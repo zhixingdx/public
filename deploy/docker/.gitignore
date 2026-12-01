@@ -1,3 +1,4 @@
 */.local/
 */.local-paas-trial/
 */.env.local
+__pycache__/

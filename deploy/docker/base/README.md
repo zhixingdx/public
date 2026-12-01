@@ -27,7 +27,7 @@ deploy/docker/base/start.sh all
 
 `deploy/docker/base/.env.local` 可设置 `OIPIVOT_TAG`、`OIPIVOT_REGISTRY` 和 `PLATFORM_PORT`。使用与目标镜像版本对应的仓库配置和迁移。单个服务的 release 标签仅对该服务有效。开发机只向回环地址发布工作台端口，其他服务可从同一 Compose 网络按服务名及各自 README 中的端口访问。管理和租户 HTTP 接口需要对应的 IAM，在单服务联调时按需同时启动工作台。
 
-扩展服务的覆盖配置位于 `.local/extended/<服务>/config.yaml`。各数据库账号和微信字段密钥首次随机生成并保留。CRDT 默认沿用 Qiyun 的文档归属服务名 `shared-resource:10108`，真实协同需要将它指向实现文档读写协议的业务服务并设置浏览器来源。RTC 音视频、OpenIM、微信、短信、模型推理、向量检索及统计查询源，按对应功能填写自己的服务地址与授权。媒体处理任务还需按 [Analysis 配置示例](../../../docker/acceptance/analysis/service.sh) 在 Artifact 登记处理器及限于 `base-analysis` 前缀的调用策略。编辑后从相同入口重新启动，必要时执行 `docker compose restart base-服务` 以重新加载配置。
+扩展服务的覆盖配置位于 `.local/extended/<服务>/config.yaml`。各数据库账号和微信字段密钥首次随机生成并保留。CRDT 默认沿用 Qiyun 的文档归属服务名 `shared-resource:10108`，真实协同需要将它指向实现文档读写协议的业务服务并设置浏览器来源。RTC 音视频、OpenIM、微信、短信、模型推理、向量检索及统计查询源，按对应功能填写自己的服务地址与授权。媒体处理任务还需在 Artifact 登记处理器及限于 `base-analysis` 前缀的调用策略。编辑后从相同入口重新启动，必要时执行 `docker compose restart base-服务` 以重新加载配置。
 
 ## 独立卷试验
 

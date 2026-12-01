@@ -64,8 +64,8 @@ require (
 	github.com/nexus-rpc/nexus-proto-annotations v0.1.0 // indirect
 	github.com/zclconf/go-cty v1.17.0 // indirect
 	github.com/zclconf/go-cty-yaml v1.2.0 // indirect
-	github.com/zhixingdx/public/api v0.0.0
-	github.com/zhixingdx/public/pkg v0.0.0
+	github.com/zhixingdx/public/api v0.0.0-20261201152010-a0928a6804fb
+	github.com/zhixingdx/public/pkg v0.0.0-20261201152845-178c305d7ae2
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
 	golang.org/x/exp v0.0.0-20260611194520-c48552f49976 // indirect
 	golang.org/x/net v0.63.0 // indirect
