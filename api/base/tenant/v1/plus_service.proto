@@ -1,0 +1,71 @@
+syntax = "proto3";
+package api.base.tenant;
+option go_package = "github.com/zhixingdx/public/api/base/tenant/v1;tenant";
+option java_multiple_files = true;
+option java_package = "api.base.tenant";
+
+import "base/tenant/v1/auto_message.proto";
+import "base/tenant/v1/plus_message.proto";
+import "google/protobuf/empty.proto";
+import "google/api/annotations.proto";
+import "apicommon/v1/common.proto";
+
+service BaseTenantManagePlus {
+  // 部署初始化专用 gRPC。固定 ID 已存在时复用，保留线上资料与启停状态。
+  rpc EnsureInitTenant(InitTenantRequest) returns (api.apicommon.Bool);
+
+  // IAM 开通执行器专用 gRPC，按申请 ID 分页读取已批准、尚未完成的任务。
+  rpc ListJoinOpenings(ListJoinOpeningsRequest) returns (ListJoinOpeningsReply);
+
+  // IAM 完成员工绑定和授权后确认开通。相同申请及目标租户可重复确认。
+  rpc ConfirmJoinOpening(ConfirmJoinOpeningRequest) returns (api.apicommon.Bool);
+
+  // IAM 开通执行器专用 gRPC，报告尚未授予首任管理员的已阻塞尝试。
+  rpc FailJoinOpening(FailJoinOpeningRequest) returns (api.apicommon.Bool);
+
+  // 内部按权威状态列举有效租户。平台管理可跨渠道；受控范围始终从当前渠道的可信来源租户出发。
+  rpc ListActiveTenants(ActiveTenantPageRequest) returns (ActiveTenantPage);
+
+  // [仅内部 gRPC] 按租户 ID 解析权威 Realm，不依赖调用方 Realm metadata
+  rpc ResolveTenantRealm(OneTenantRequest) returns (api.apicommon.Str);
+
+  // [免鉴权] 获取租户类型
+  rpc GetKindsMap(google.protobuf.Empty) returns (api.apicommon.StrMap) {
+    option (google.api.http) = {
+      get : "/api/base/tenant/manage/kinds",
+    };
+  }
+
+  // 审批租户注册
+  rpc ApproveJoin(ApproveJoinRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post : "/api/base/tenant/manage/tenant/join/approve",
+      body : "*",
+    };
+  }
+
+  // 重试已暂停的租户开通，继续核验原申请人。
+  rpc RetryJoinOpening(ChangeJoinOpeningRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {post: "/api/base/tenant/manage/tenant/join/retryOpening" body: "*"};
+  }
+
+  // 取消尚未授予管理员的开通，保留申请历史和停用租户。
+  rpc CancelJoinOpening(ChangeJoinOpeningRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {post: "/api/base/tenant/manage/tenant/join/cancelOpening" body: "*"};
+  }
+
+  // 查询可选择的上级单位
+  rpc GetSelectableParentTenants(SelectableParentTenantsRequest)
+      returns (TenantRelationBriefMultiReply) {
+    option (google.api.http) = {
+      get : "/api/base/tenant/manage/tenant/selectableParents",
+    };
+  }
+
+  // 获取供应商绑定的值选项
+  rpc GetSupplierOptions(api.apicommon.Str) returns (OptionsReply) {
+    option (google.api.http) = {
+      get : "/api/base/tenant/manage/supplier/options",
+    };
+  }
+}

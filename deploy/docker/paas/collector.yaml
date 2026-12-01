@@ -1,0 +1,16 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+        tls:
+          cert_file: /tls/cert.pem
+          key_file: /tls/key.pem
+          client_ca_file: /tls/ca.pem
+exporters:
+  file:
+    path: /events/audit.jsonl
+    rotation: {max_megabytes: 20, max_backups: 5}
+service:
+  pipelines:
+    logs: {receivers: [otlp], exporters: [file]}

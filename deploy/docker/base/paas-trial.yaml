@@ -1,0 +1,22 @@
+name: oipivot-paas-trial
+include: !override
+  - path: [../paas/compose.yaml, ../paas/trial.yaml]
+services:
+  base-static:
+    depends_on:
+      temporal-namespace: {condition: service_completed_successfully}
+  base-artifact:
+    depends_on:
+      temporal-namespace: {condition: service_completed_successfully}
+  base-analysis:
+    depends_on:
+      temporal-namespace: {condition: service_completed_successfully}
+  base-rag:
+    depends_on:
+      temporal-namespace: {condition: service_completed_successfully}
+  base-workflow:
+    depends_on:
+      temporal-namespace: {condition: service_completed_successfully}
+  base-stat:
+    depends_on:
+      temporal-namespace: {condition: service_completed_successfully}

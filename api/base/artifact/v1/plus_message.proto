@@ -1,0 +1,156 @@
+syntax = "proto3";
+package api.base.artifact;
+option go_package = "github.com/zhixingdx/public/api/base/artifact/v1;artifact";
+option java_multiple_files = true;
+option java_package = "api.base.artifact";
+
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+import "base/artifact/v1/auto_message.proto";
+
+// CreateArtifactTaskRequest 定义内部服务创建文件处理任务的稳定契约。
+message CreateArtifactTaskRequest {
+  string idempotencyKey = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 127}
+  ];
+  string requestID = 2 [ (buf.validate.field).string = {max_len : 127} ];
+  string bizID = 3 [ (buf.validate.field).string = {max_len : 127} ];
+  string sourceURI = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 4095}
+  ];
+  string operationCode = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 127}
+  ];
+  string processorVersion = 6 [ (buf.validate.field).string = {max_len : 31} ];
+  string presetCode = 7 [ (buf.validate.field).string = {max_len : 127} ];
+  string targetProfileCode = 8 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 63}
+  ];
+  string targetKeyPrefix = 9 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 1023}
+  ];
+  google.protobuf.Struct parameters = 10;
+  int64 maxSourceBytes = 11 [ (buf.validate.field).int64 = {gte : 0} ];
+  string visibility = 12
+      [ (buf.validate.field).string = {in : [ "private", "public" ]} ];
+}
+
+// CreateManagedArtifactTaskRequest 允许平台在明确调用方策略下发起人工任务。
+message CreateManagedArtifactTaskRequest {
+  string callerService = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 127}
+  ];
+  CreateArtifactTaskRequest task = 2 [ (buf.validate.field).required = true ];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+}
+
+// RetryArtifactTaskRequest 定义人工重试时允许覆盖的幂等键和业务关联。
+message RetryArtifactTaskRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 15}
+  ];
+  string idempotencyKey = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 127}
+  ];
+  string requestID = 3 [ (buf.validate.field).string = {max_len : 127} ];
+}
+
+// ArtifactTaskRuntimeReply 聚合任务、阶段和产物，供平台详情与内部查询共享。
+message ArtifactTaskRuntimeReply {
+  ArtifactTaskDetailReply task = 1;
+  repeated ArtifactTaskStageDetailReply stages = 2;
+  repeated ArtifactOutputDetailReply outputs = 3;
+}
+
+// GetArtifactAccessURLRequest 请求对既有产物生成短时访问地址。
+message GetArtifactAccessURLRequest {
+  string outputID = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 15}
+  ];
+  int32 expiresSeconds = 2
+      [ (buf.validate.field).int32 = {gte : 60, lte : 604800} ];
+}
+
+// 平台按目标租户为产物签发下载地址。
+message GetManagedArtifactAccessURLRequest {
+  string outputID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  int32 expiresSeconds = 2 [(buf.validate.field).int32 = {gte: 60, lte: 604800}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+}
+
+// ArtifactAccessURLReply 返回短时 URL，服务端不会持久化签名参数。
+message ArtifactAccessURLReply {
+  string url = 1;
+  int64 expiresAt = 2;
+}
+
+// CreateArtifactUploadURLRequest 请求在受控 Profile 和 Prefix 下生成上传地址。
+message CreateArtifactUploadURLRequest {
+  string profileCode = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 63}
+  ];
+  string objectKey = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 2047}
+  ];
+  string contentType = 3 [ (buf.validate.field).string = {max_len : 255} ];
+  int64 contentLength = 4 [ (buf.validate.field).int64 = {gte : 0} ];
+  int32 expiresSeconds = 5
+      [ (buf.validate.field).int32 = {gte : 60, lte : 86400} ];
+}
+
+// ArtifactUploadURLReply 返回浏览器或服务可直接使用的受限上传地址。
+message ArtifactUploadURLReply {
+  string url = 1;
+  string method = 2;
+  map<string, string> headers = 3;
+  string profileCode = 4;
+  string objectKey = 5;
+  int64 expiresAt = 6;
+}
+
+// CreateManagedArtifactUploadURLRequest
+// 允许平台复用指定调用方的上传范围和容量策略。
+message CreateManagedArtifactUploadURLRequest {
+  string callerService = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 127}
+  ];
+  CreateArtifactUploadURLRequest upload = 2
+      [ (buf.validate.field).required = true ];
+}
+
+// TestArtifactStorageProfileRequest 请求平台测试一条存储配置，不接受临时凭据。
+message TestArtifactStorageProfileRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 15}
+  ];
+}
+
+// ArtifactStorageProfileTestReply 返回连接检查结果和不含密钥的诊断摘要。
+message ArtifactStorageProfileTestReply {
+  bool reachable = 1;
+  int64 durationMillis = 2;
+  string errorCode = 3;
+  string message = 4;
+}
+
+// 内部任务定位，资源租户由可信 metadata 提供。
+message ArtifactTaskIDRequest {
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message ArtifactTaskIDsRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}

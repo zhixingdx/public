@@ -1,0 +1,9 @@
+docker.io/library/nginx:1.30.8 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-nginx:1.30.8 sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a
+docker.io/oryd/hydra:v25.4.0 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-hydra:v25.4.0 sha256:22f9bded0bfba97e2ce26bd19c926376b0c5280d415c3b31531d139d69cc97d1
+docker.io/oryd/hydra:v26.2.0 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-hydra:v26.2.0 sha256:f59c2f7f4969269b154fa34c57bc4b849263ebedbcaf8114aaeb1658a3007b4b
+docker.io/temporalio/admin-tools:1.32.2 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-admin-tools:1.32.2 sha256:d6655e288364110b61204fbae5f103232b2c5c78e647a27bc11603d274145809
+docker.io/temporalio/auto-setup:1.29.7 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-auto-setup:1.29.7 sha256:e6177198ce6031f289bf24d80c42bf6b50f19768a8833d043eb74422430b054e
+docker.io/temporalio/server:1.32.2 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-server:1.32.2 sha256:3e11544607762c3187c12a63e289e03beddf46c21ebb52b47ccb77db179d6313
+ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector:0.166.0 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-otel-collector:0.166.0 sha256:eb2ba41336360f803f17538beaa916d3797f068a65a65f7efadaa0650be038b3
+registry.cn-gdgz1.ctyun.cn/paas/mysql:8.4.4 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-mysql:8.4.4 sha256:574ea22c342e9f2160b862056ef7fce50979f04d0b9a23662d1ec7b3e16b3e9c
+registry.cn-gdgz1.ctyun.cn/paas/redis:7.4.2 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-redis:7.4.2 sha256:6c62fe34d420b3f0e72f912b50f99c3e99d6ec8c8ac6bfe1015b3535d301e7b8

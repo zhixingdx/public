@@ -1,0 +1,3 @@
+extra:
+  oauth_admin_url: "http://hydra:4445"
+  oauth_client_url: "http://hydra:4444"

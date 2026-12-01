@@ -1,0 +1,91 @@
+
+
+syntax = "proto3";
+package api.base.wechat;
+option go_package = "github.com/zhixingdx/public/api/base/wechat/v1;wechat";
+option java_multiple_files = true;
+option java_package = "api.base.wechat";
+
+import "buf/validate/validate.proto";
+
+// 小程序 Miniprogram
+message MiniCode2SessionRequest {
+  string js_code = 1 [ (buf.validate.field).string = {min_len : 6} ];
+}
+
+message MiniCode2SessionReply {
+  int32 errcode = 1;
+  string errmsg = 2;
+  string openid = 3;
+  string session_key = 4;
+  string unionid = 5;
+}
+
+message MiniGetPhoneNumberRequest {
+  string code = 1 [ (buf.validate.field).required = true ];
+  optional string openid = 2;
+}
+
+message MiniGetPhoneNumberReply {
+  int32 errcode = 1;
+  string errmsg = 2;
+  message PhoneInfo {
+    string phoneNumber = 1;
+    string purePhoneNumber = 2;
+    string countryCode = 3;
+    message Watermark {
+      string appid = 1;
+      int64 timestamp = 2;
+    }
+    Watermark watermark = 4;
+  }
+  PhoneInfo phone_info = 3;
+}
+
+// 获取用户 encryptKey
+message MiniGetUserEncryptKeyRequest {
+  string openid = 1 [ (buf.validate.field).required = true ];
+  // 不传则必须传 session_key
+  optional string signature = 2;
+  optional string session_key = 3;
+  // 如果 session_key 为空 可通过 js_code 获取
+  optional string js_code = 4;
+  // 签名方法，只支持 hmac_sha256 不传则自动填上，留参待后续扩展
+  optional string sig_method = 5;
+}
+
+message MiniGetUserEncryptKeyReply {
+  int32 errcode = 1;
+  string errmsg = 2;
+  message KeyInfo {
+    string encrypt_key = 1;
+    int32 version = 2;
+    int32 expire_in = 3;
+    string iv = 4;
+    int64 create_time = 5;
+  }
+  repeated KeyInfo key_info_list = 3;
+}
+message MiniDecryptRequest {
+  // 版本号
+  int32 version = 1;
+  // 加密的数据
+  string value = 2;
+  // 对称加密的方式 默认 aes-256-cbc 支持 aes-256-cbc ecb 后续扩展
+  optional string method = 3;
+  MiniGetUserEncryptKeyRequest encrypt = 4;
+}
+
+message MiniVerifySignatureRequest {
+  // 版本号
+  int32 version = 1;
+  // 原文
+  string original = 2;
+  // 签名
+  string signature = 3;
+  // nonce
+  string nonce = 4;
+  // 非对称加密的方式 默认 sha256 (待后续扩展)
+  optional string method = 5;
+  MiniGetUserEncryptKeyRequest encrypt = 6;
+}

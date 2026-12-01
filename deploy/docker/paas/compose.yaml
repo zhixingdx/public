@@ -1,0 +1,95 @@
+services:
+  mysql:
+    platform: linux/amd64
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-mysql:8.4.4@sha256:574ea22c342e9f2160b862056ef7fce50979f04d0b9a23662d1ec7b3e16b3e9c
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD_FILE: /run/db-root
+    volumes:
+      - mysql:/var/lib/mysql
+      - ${OIPIVOT_LOCAL_DIR:-../base/.local}/db-root:/run/db-root:ro
+      - ${OIPIVOT_LOCAL_DIR:-../base/.local}/init.sql:/docker-entrypoint-initdb.d/00-platform.sql:ro
+    healthcheck: &mysql-health
+      test: [CMD-SHELL, 'MYSQL_PWD="$$(cat /run/db-root)" mysql -h127.0.0.1 -uroot iam -e "SELECT 1"']
+      interval: 3s
+      timeout: 3s
+      retries: 60
+  redis:
+    platform: linux/amd64
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-redis:7.4.2@sha256:6c62fe34d420b3f0e72f912b50f99c3e99d6ec8c8ac6bfe1015b3535d301e7b8
+    restart: unless-stopped
+    volumes: [redis:/data]
+  identity-mysql:
+    platform: linux/amd64
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-mysql:8.4.4@sha256:574ea22c342e9f2160b862056ef7fce50979f04d0b9a23662d1ec7b3e16b3e9c
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD_FILE: /run/db-root
+    volumes:
+      - identity-mysql:/var/lib/mysql
+      - ${OIPIVOT_LOCAL_DIR:-../base/.local}/tenant-identity/db-root:/run/db-root:ro
+      - ${OIPIVOT_LOCAL_DIR:-../base/.local}/tenant-identity/init.sql:/docker-entrypoint-initdb.d/00-identity.sql:ro
+    healthcheck: *mysql-health
+  identity-redis:
+    platform: linux/amd64
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-redis:7.4.2@sha256:6c62fe34d420b3f0e72f912b50f99c3e99d6ec8c8ac6bfe1015b3535d301e7b8
+    restart: unless-stopped
+    volumes: [identity-redis:/data]
+  collector:
+    platform: linux/amd64
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-otel-collector:0.166.0@sha256:eb2ba41336360f803f17538beaa916d3797f068a65a65f7efadaa0650be038b3
+    restart: unless-stopped
+    command: [--config=/etc/otelcol/platform.yaml]
+    volumes:
+      - ./collector.yaml:/etc/otelcol/platform.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-../base/.local}/collector-tls:/tls:ro
+      - ${OIPIVOT_LOCAL_DIR:-../base/.local}/audit-events:/events
+  object-store:
+    platform: linux/amd64
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-minio:RELEASE.2025-04-22T22-12-26Z@sha256:b76e28ad674bf58d312a11c4a60572f0fb243b42203e2a3a267b53b4e68f563e
+    command: [server, /data]
+    env_file: ${OIPIVOT_LOCAL_DIR:-../base/.local}/management/storage.env
+    volumes: [objects:/data]
+    restart: unless-stopped
+  object-bucket:
+    platform: linux/amd64
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-minio:RELEASE.2025-04-22T22-12-26Z@sha256:b76e28ad674bf58d312a11c4a60572f0fb243b42203e2a3a267b53b4e68f563e
+    depends_on: [object-store]
+    env_file: ${OIPIVOT_LOCAL_DIR:-../base/.local}/management/storage.env
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - 'until mc alias set local http://object-store:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" >/dev/null; do sleep 1; done; mc mb --ignore-existing local/platform-files'
+  temporal:
+    platform: linux/amd64
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-auto-setup:1.29.7@sha256:e6177198ce6031f289bf24d80c42bf6b50f19768a8833d043eb74422430b054e
+    depends_on: {mysql: {condition: service_healthy}}
+    env_file: ${OIPIVOT_LOCAL_DIR:-../base/.local}/management/temporal.env
+    environment: {DB: mysql8, DB_PORT: "3306", MYSQL_USER: temporal, MYSQL_SEEDS: mysql, SKIP_DB_CREATE: "true"}
+    healthcheck:
+      test: [CMD, temporal, operator, namespace, describe, --address, 'temporal:7233', -n, default]
+      interval: 30s
+      start_period: 120s
+      start_interval: 3s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  hydra-migrate:
+    platform: linux/amd64
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-hydra:v25.4.0@sha256:22f9bded0bfba97e2ce26bd19c926376b0c5280d415c3b31531d139d69cc97d1
+    depends_on: {mysql: {condition: service_healthy}}
+    env_file: ${OIPIVOT_LOCAL_DIR:-../base/.local}/management/hydra.env
+    command: [migrate, sql, up, --yes, --read-from-env]
+  hydra:
+    platform: linux/amd64
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-hydra:v25.4.0@sha256:22f9bded0bfba97e2ce26bd19c926376b0c5280d415c3b31531d139d69cc97d1
+    depends_on: {hydra-migrate: {condition: service_completed_successfully}}
+    env_file: ${OIPIVOT_LOCAL_DIR:-../base/.local}/management/hydra.env
+    environment: {URLS_SELF_ISSUER: "http://hydra:4444"}
+    command: [serve, all, --dev]
+    restart: unless-stopped
+volumes:
+  objects:
+  identity-mysql:
+  identity-redis:
+  mysql:
+  redis:

@@ -1,0 +1,34 @@
+syntax = "proto3";
+package api.base.static;
+option go_package = "github.com/zhixingdx/public/api/base/static/v1;static";
+option java_multiple_files = true;
+option java_package = "api.base.static";
+
+import "base/static/v1/auto_message.proto";
+import "base/static/v1/auto_portal_message.proto";
+import "base/static/v1/plus_message.proto";
+import "apicommon/v1/common.proto";
+
+service BaseStaticManagePlus {
+  // 跨租户查询上传任务状态，仅供内部服务调用
+  rpc GetUploadTaskCrossTenant(OneUploadTaskPortalRequest)
+      returns (UploadTaskDetailReply) {};
+  // 取消上传任务
+  rpc CancelUploadTaskCrossTenant(OneUploadTaskPortalRequest)
+      returns (api.apicommon.Bool) {};
+  // 管理端获取上传凭证，仅供内部服务调用
+  rpc GetUploadCredential(ManageGetUploadCredentialRequest)
+      returns (GetUploadCredentialReply) {};
+  // 管理端确认临时上传对象，仅供内部服务调用
+  rpc ConfirmTemporaryUploads(ManageConfirmTemporaryUploadsRequest)
+      returns (ConfirmTemporaryUploadsReply) {};
+  // 管理端批量获取私有文件预签名访问地址，仅供内部服务调用
+  rpc GetPrivateFileAccess(ManageGetPrivateFileAccessRequest)
+      returns (GetPrivateFileAccessReply) {};
+  // 管理端读取文件元数据，仅供内部服务调用
+  rpc GetFileMetadata(ManageGetFileMetadataRequest)
+      returns (GetFileMetadataReply) {};
+  // 管理端批量删除对象，仅供内部服务调用
+  rpc DeleteObjects(ManageDeleteObjectsRequest)
+      returns (DeleteObjectsReply) {};
+}

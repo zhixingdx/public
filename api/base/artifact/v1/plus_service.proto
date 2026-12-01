@@ -1,0 +1,63 @@
+syntax = "proto3";
+package api.base.artifact;
+option go_package = "github.com/zhixingdx/public/api/base/artifact/v1;artifact";
+option java_multiple_files = true;
+option java_package = "api.base.artifact";
+
+import "google/api/annotations.proto";
+import "base/artifact/v1/auto_message.proto";
+import "base/artifact/v1/plus_message.proto";
+
+// BaseArtifactManagePlus 提供平台任务及存储运维 HTTP API。
+service BaseArtifactManagePlus {
+  rpc CreateTask(CreateManagedArtifactTaskRequest)
+      returns (ArtifactTaskDetailReply) {
+    option (google.api.http) = {
+      post : "/api/base/artifact/manage/task/create"
+      body : "*"
+    };
+  }
+  rpc ListTasks(ListArtifactTaskRequest) returns (ArtifactTaskListReply) {
+    option (google.api.http) = {
+      post : "/api/base/artifact/manage/task/list"
+      body : "*"
+    };
+  }
+  rpc GetTask(OneArtifactTaskRequest) returns (ArtifactTaskRuntimeReply) {
+    option (google.api.http) = {
+      get : "/api/base/artifact/manage/task/detail"
+    };
+  }
+  rpc CancelTask(OneArtifactTaskRequest) returns (ArtifactTaskRuntimeReply) {
+    option (google.api.http) = {
+      post : "/api/base/artifact/manage/task/cancel"
+      body : "*"
+    };
+  }
+  rpc RetryTask(RetryArtifactTaskRequest) returns (ArtifactTaskDetailReply) {
+    option (google.api.http) = {
+      post : "/api/base/artifact/manage/task/retry"
+      body : "*"
+    };
+  }
+  rpc GetAccessURL(GetManagedArtifactAccessURLRequest)
+      returns (ArtifactAccessURLReply) {
+    option (google.api.http) = {
+      get : "/api/base/artifact/manage/output/accessURL"
+    };
+  }
+  rpc CreateUploadURL(CreateManagedArtifactUploadURLRequest)
+      returns (ArtifactUploadURLReply) {
+    option (google.api.http) = {
+      post : "/api/base/artifact/manage/uploadURL/create"
+      body : "*"
+    };
+  }
+  rpc TestStorageProfile(TestArtifactStorageProfileRequest)
+      returns (ArtifactStorageProfileTestReply) {
+    option (google.api.http) = {
+      post : "/api/base/artifact/manage/storageProfile/test"
+      body : "*"
+    };
+  }
+}

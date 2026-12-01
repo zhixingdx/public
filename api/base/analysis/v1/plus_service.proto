@@ -1,0 +1,86 @@
+
+
+syntax = "proto3";
+package api.base.analysis;
+option go_package = "github.com/zhixingdx/public/api/base/analysis/v1;analysis";
+option java_multiple_files = true;
+option java_package = "api.base.analysis";
+
+import "google/api/annotations.proto";
+import "base/analysis/v1/auto_message.proto";
+import "base/analysis/v1/plus_message.proto";
+
+service BaseAnalysisManagePlus {
+  rpc SubmitAnalysis(SubmitManagedAnalysisRequest)
+      returns (AnalysisJobDetailReply) {
+    option (google.api.http) = {
+      post : "/api/base/analysis/manage/job/submit"
+      body : "*"
+    };
+  }
+  rpc GetAnalysis(OneAnalysisJobRequest) returns (AnalysisJobRuntimeReply) {
+    option (google.api.http) = {
+      get : "/api/base/analysis/manage/job/detail"
+    };
+  }
+  rpc CancelAnalysis(OneAnalysisJobRequest) returns (AnalysisJobRuntimeReply) {
+    option (google.api.http) = {
+      post : "/api/base/analysis/manage/job/cancel"
+      body : "*"
+    };
+  }
+  rpc RetryAnalysis(RetryAnalysisRequest) returns (AnalysisJobDetailReply) {
+    option (google.api.http) = {
+      post : "/api/base/analysis/manage/job/retry"
+      body : "*"
+    };
+  }
+  rpc ListOutputs(ListAnalysisJobOutputsRequest)
+      returns (AnalysisOutputMultiReply) {
+    option (google.api.http) = {
+      post : "/api/base/analysis/manage/output/list"
+      body : "*"
+    };
+  }
+  rpc GetOutputAccess(GetAnalysisOutputAccessRequest)
+      returns (AnalysisOutputAccessReply) {
+    option (google.api.http) = {
+      get : "/api/base/analysis/manage/output/access"
+    };
+  }
+  rpc DashboardSummary(AnalysisDashboardSummaryRequest)
+      returns (AnalysisDashboardSummaryReply) {
+    option (google.api.http) = {
+      post : "/api/base/analysis/manage/dashboard/summary"
+      body : "*"
+    };
+  }
+  rpc CreateModelProfile(CreateAnalysisModelProfileRequest)
+      returns (AnalysisModelProfileDetailReply) {
+    option (google.api.http) = {
+      post : "/api/base/analysis/manage/modelProfile/create"
+      body : "*"
+    };
+  }
+  rpc TestModelProfile(AnalysisModelProfileActionRequest)
+      returns (AnalysisModelProfileTestReply) {
+    option (google.api.http) = {
+      post : "/api/base/analysis/manage/modelProfile/test"
+      body : "*"
+    };
+  }
+  rpc ActivateModelProfile(AnalysisModelProfileActionRequest)
+      returns (AnalysisModelProfileDetailReply) {
+    option (google.api.http) = {
+      post : "/api/base/analysis/manage/modelProfile/activate"
+      body : "*"
+    };
+  }
+  rpc DeprecateModelProfile(AnalysisModelProfileActionRequest)
+      returns (AnalysisModelProfileDetailReply) {
+    option (google.api.http) = {
+      post : "/api/base/analysis/manage/modelProfile/deprecate"
+      body : "*"
+    };
+  }
+}

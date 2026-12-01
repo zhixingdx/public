@@ -1,0 +1,17 @@
+syntax = "proto3";
+package api.base.wechat;
+option go_package = "github.com/zhixingdx/public/api/base/wechat/v1;wechat";
+option java_multiple_files = true;
+option java_package = "api.base.wechat";
+
+import "apicommon/v1/common.proto";
+import "base/wechat/v1/plus_message.proto";
+
+// 微信用户凭据只经受信内网调用。
+service BaseWechatPortalPlus {
+  rpc MiniCode2Session(MiniCode2SessionRequest) returns (MiniCode2SessionReply);
+  rpc MiniGetPhoneNumber(MiniGetPhoneNumberRequest) returns (MiniGetPhoneNumberReply);
+  rpc MiniGetUserEncryptKey(MiniGetUserEncryptKeyRequest) returns (MiniGetUserEncryptKeyReply);
+  rpc MiniDecrypt(MiniDecryptRequest) returns (api.apicommon.Str);
+  rpc MiniVerifySignature(MiniVerifySignatureRequest) returns (api.apicommon.Bool);
+}

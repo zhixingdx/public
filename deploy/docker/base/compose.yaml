@@ -1,0 +1,230 @@
+name: oipivot-base
+
+x-service: &service
+  pull_policy: always
+  platform: linux/amd64
+  restart: unless-stopped
+  depends_on:
+    mysql: {condition: service_healthy}
+    redis: {condition: service_started}
+
+include:
+  - ../paas/compose.yaml
+
+services:
+  base-audit:
+    <<: *service
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_started}
+      collector: {condition: service_started}
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-audit:${OIPIVOT_TAG:-dev}
+    volumes:
+      - ./manage-auth.yaml:/etc/oipivot/audit/zzz-auth.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/audit/config.local.yaml:/etc/oipivot/audit/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/audit-tls:/tls:ro
+  base-safe:
+    <<: *service
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-safe:${OIPIVOT_TAG:-dev}
+    volumes:
+      - ./safe-manage.yaml:/etc/oipivot/safe/zzz-http.yaml:ro
+      - ./manage-auth.yaml:/etc/oipivot/safe/zzz-auth.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/safe/config.local.yaml:/etc/oipivot/safe/zz.local.yaml:ro
+  base-user:
+    <<: *service
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-user:${OIPIVOT_TAG:-dev}
+    environment: &keys
+      OIPIVOT_FIELD_KEYS_FILE: /run/fields.json
+      OIPIVOT_PASSWORD_KEYS_FILE: /run/password.pem
+    volumes:
+      - ./user-hydra.yaml:/etc/oipivot/user/zzz-hydra.yaml:ro
+      - ./manage-auth.yaml:/etc/oipivot/user/zzz-auth.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/user/config.local.yaml:/etc/oipivot/user/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/user/fields.json:/run/fields.json:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/user/password.pem:/run/password.pem:ro
+  base-tenant:
+    <<: *service
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-tenant:${OIPIVOT_TAG:-dev}
+    environment:
+      OIPIVOT_FIELD_KEYS_FILE: /run/fields.json
+    volumes:
+      - ./manage-auth.yaml:/etc/oipivot/tenant/zzz-auth.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/tenant/config.local.yaml:/etc/oipivot/tenant/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/tenant/fields.json:/run/fields.json:ro
+  base-dataset:
+    <<: *service
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-dataset:${OIPIVOT_TAG:-dev}
+    volumes:
+      - ./manage-auth.yaml:/etc/oipivot/dataset/zzz-auth.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/dataset/config.local.yaml:/etc/oipivot/dataset/zz.local.yaml:ro
+  platform-base-iam:
+    <<: *service
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_started}
+      base-tenant: {condition: service_started}
+      base-user: {condition: service_started}
+      base-safe: {condition: service_started}
+      base-audit: {condition: service_started}
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-iam:${OIPIVOT_TAG:-dev}
+    environment: *keys
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/iam/config.local.yaml:/etc/oipivot/iam/zz.local.yaml:ro
+      - ./platform-menu.yaml:/etc/oipivot/iam/zzz-menu.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/iam/login.local.yaml:/etc/oipivot/iam/zzz-login.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/iam/fields.json:/run/fields.json:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/iam/password.pem:/run/password.pem:ro
+  base-iam:
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-iam:${OIPIVOT_TAG:-dev}
+    platform: linux/amd64
+    restart: unless-stopped
+    depends_on:
+      identity-mysql: {condition: service_healthy}
+      identity-redis: {condition: service_started}
+      platform-base-iam: {condition: service_started}
+      base-safe: {condition: service_started}
+    pull_policy: always
+    environment: *keys
+    volumes:
+      - ./tenant-iam.yaml:/etc/oipivot/iam/zzz-safe.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/tenant-identity/iam/config.local.yaml:/etc/oipivot/iam/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/tenant-identity/iam/fields.json:/run/fields.json:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/tenant-identity/iam/password.pem:/run/password.pem:ro
+  base-static:
+    <<: *service
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-static:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-artifact: {condition: service_started}
+      temporal: {condition: service_healthy}
+      object-bucket: {condition: service_completed_successfully}
+      base-audit: {condition: service_started}
+    environment: {OIPIVOT_FIELD_KEYS_FILE: /run/fields.json}
+    volumes:
+      - ./manage-auth.yaml:/etc/oipivot/static/zzz-auth.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/management/static.yaml:/etc/oipivot/static/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/management/fields.json:/run/fields.json:ro
+  base-artifact:
+    <<: *service
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-artifact:${OIPIVOT_TAG:-dev}
+    depends_on:
+      temporal: {condition: service_healthy}
+      object-bucket: {condition: service_completed_successfully}
+      base-audit: {condition: service_started}
+    volumes:
+      - ./manage-auth.yaml:/etc/oipivot/artifact/zzz-auth.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/management/artifact.yaml:/etc/oipivot/artifact/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/management/credentials.json:/run/platform-storage.json:ro
+  base-analysis:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-analysis:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-artifact: {condition: service_started}
+      temporal: {condition: service_healthy}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/analysis/config.yaml:/etc/oipivot/analysis/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/management/object-store.yaml:/etc/oipivot/analysis/zz.storage.yaml:ro
+  base-crdt:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-crdt:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/crdt/config.yaml:/etc/oipivot/crdt/zz.local.yaml:ro
+  base-im:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-im:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-safe: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/im/config.yaml:/etc/oipivot/im/zz.local.yaml:ro
+  base-notify:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-notify:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/notify/config.yaml:/etc/oipivot/notify/zz.local.yaml:ro
+  base-ontology:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-ontology:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/ontology/config.yaml:/etc/oipivot/ontology/zz.local.yaml:ro
+  base-rag:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-rag:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-workflow: {condition: service_started}
+      temporal: {condition: service_healthy}
+      object-bucket: {condition: service_completed_successfully}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/rag/config.yaml:/etc/oipivot/rag/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/management/object-store.yaml:/etc/oipivot/rag/zz.storage.yaml:ro
+  base-rtc:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-rtc:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/rtc/config.yaml:/etc/oipivot/rtc/zz.local.yaml:ro
+  base-stat:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-stat:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-tenant: {condition: service_started}
+      temporal: {condition: service_healthy}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/stat/config.yaml:/etc/oipivot/stat/zz.local.yaml:ro
+  base-subscription:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-subscription:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/subscription/config.yaml:/etc/oipivot/subscription/zz.local.yaml:ro
+  base-wechat:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-wechat:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-user: {condition: service_started}
+      base-safe: {condition: service_started}
+    environment: {OIPIVOT_FIELD_KEYS_FILE: /run/fields.json}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/wechat/config.yaml:/etc/oipivot/wechat/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/wechat/fields.json:/run/fields.json:ro
+  base-workflow:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-workflow:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      temporal: {condition: service_healthy}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/workflow/config.yaml:/etc/oipivot/workflow/zz.local.yaml:ro
+  web:
+    platform: linux/amd64
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/web-platform:${OIPIVOT_TAG:-dev}
+    pull_policy: always
+    restart: unless-stopped
+    depends_on: [base-iam]
+    ports: ["127.0.0.1:${PLATFORM_PORT:-8002}:443"]
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/web-tls:/tls:ro
+      - ./nginx.conf:/etc/nginx/templates/default.conf.template:ro

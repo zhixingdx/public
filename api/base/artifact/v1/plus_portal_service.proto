@@ -1,0 +1,21 @@
+syntax = "proto3";
+package api.base.artifact;
+option go_package = "github.com/zhixingdx/public/api/base/artifact/v1;artifact";
+option java_multiple_files = true;
+option java_package = "api.base.artifact";
+
+import "base/artifact/v1/auto_message.proto";
+import "base/artifact/v1/plus_message.proto";
+
+// BaseArtifactPortalPlus 只注册到内部 gRPC Server，不暴露 HTTP 路由。
+service BaseArtifactPortalPlus {
+  rpc CreateTask(CreateArtifactTaskRequest) returns (ArtifactTaskDetailReply);
+  rpc GetTask(ArtifactTaskIDRequest) returns (ArtifactTaskRuntimeReply);
+  rpc BatchGetTasks(ArtifactTaskIDsRequest) returns (ArtifactTaskMultiReply);
+  rpc CancelTask(ArtifactTaskIDRequest) returns (ArtifactTaskRuntimeReply);
+  rpc RetryTask(RetryArtifactTaskRequest) returns (ArtifactTaskDetailReply);
+  rpc GetAccessURL(GetArtifactAccessURLRequest)
+      returns (ArtifactAccessURLReply);
+  rpc CreateUploadURL(CreateArtifactUploadURLRequest)
+      returns (ArtifactUploadURLReply);
+}

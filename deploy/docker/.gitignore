@@ -1,0 +1,3 @@
+*/.local/
+*/.local-paas-trial/
+*/.env.local

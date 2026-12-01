@@ -1,0 +1,38 @@
+syntax = "proto3";
+package api.base.rtc;
+import "base/rtc/v1/auto_portal_message.proto";
+import "base/rtc/v1/plus_message.proto";
+option go_package = "github.com/zhixingdx/public/api/base/rtc/v1;rtc";
+option java_multiple_files = true;
+option java_package = "api.base.rtc";
+
+service BaseRtcPortalPlus {
+  // 资源服务按完整业务键幂等建房，固定该房间的服务商应用。
+  rpc CreateRoom(CreateRoomRequest) returns (RoomPortalDetailReply);
+  // 上游每次核验参与资格和媒体权限，首次入会与续签使用同一入口。
+  rpc IssueRoomCredential(IssueRoomCredentialRequest) returns (RoomCredentialReply);
+  // 提交关闭后停止签发；重复关闭返回原关闭时间。
+  rpc CloseRoom(OneRoomPortalRequest) returns (RoomPortalDetailReply);
+  // 按租户专属应用和调用用途签发房外信令身份。
+  rpc IssueEndpointCredential(EndpointCredentialRequest) returns (RoomCredentialReply);
+  // 签发与父房间隔离、受同一授权终态约束的协作通道凭据。
+  rpc IssueCollaborationCredential(IssueRoomCredentialRequest) returns (RoomCredentialReply);
+  // 可信接入服务报告当前连接状态，重复和乱序事件不覆盖新状态。
+  rpc ReportRoomPresence(RoomPresenceRequest) returns (RoomMemberState);
+  // 按调用者能力和成员版本申请、裁决或执行房间内控制。
+  rpc ControlRoomMember(MemberControlRequest) returns (RoomMemberState);
+  // 按房间分页同步成员在线状态、申请和控制结果。
+  rpc ListRoomMembers(RoomMembersRequest) returns (RoomMembersReply);
+  // 具备成员读权限的服务按平台受理顺序分页读取待审连麦申请。
+  rpc ListPublishRequests(ListPublishRequestsRequest) returns (ListPublishRequestsReply);
+  // 具备成员申请权限的服务代当前登录主体在本次会话主动下麦。
+  rpc LeavePublish(LeavePublishRequest) returns (RoomMemberState);
+  // 按完整业务引用创建录制任务，启动结果可在重试后核对。
+  rpc StartRecording(StartRecordingRequest) returns (RecordingState);
+  // 持久化停止意图，等待供应商最终上传结果。
+  rpc StopRecording(RecordingCommandRequest) returns (RecordingState);
+  // 读取已有录制任务和全部已核验文件的元信息。
+  rpc GetRecording(RecordingCommandRequest) returns (RecordingState);
+  // 在房间授权域内获取指定录制文件的短时访问地址。
+  rpc GetRecordingAccess(RecordingAccessRequest) returns (RecordingAccessReply);
+}

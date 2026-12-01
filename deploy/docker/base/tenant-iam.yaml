@@ -1,0 +1,2 @@
+services:
+  base-safe: "base-safe:10003"

@@ -1,0 +1,528 @@
+syntax = "proto3";
+package api.base.rag;
+option go_package = "github.com/zhixingdx/public/api/base/rag/v1;rag";
+option java_multiple_files = true;
+option java_package = "api.base.rag";
+
+import "buf/validate/validate.proto";
+import "apicommon/v1/common.proto";
+import "base/rag/v1/auto_message.proto";
+import "google/protobuf/struct.proto";
+
+// ReadinessCheckReply 返回一个不包含连接串和凭据的依赖检查。
+message ReadinessCheckReply {
+  string name = 1;
+  bool ready = 2;
+  string message = 3;
+}
+
+// ReadinessReply 汇总数据库和生产向量后端的实时接流量状态。
+message ReadinessReply {
+  bool ready = 1;
+  repeated ReadinessCheckReply checks = 2;
+}
+
+message SetModelDefaultRequest {
+  string category = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      in : [ "llm", "embedding", "vlm", "asr", "rerank", "tts" ]
+    }
+  ];
+  string modelConfigID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+}
+
+message ResolveModelRequest {
+  string category = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      in : [ "llm", "embedding", "vlm", "asr", "rerank", "tts" ]
+    }
+  ];
+  optional string code = 2 [ (buf.validate.field).string = {max_len : 63} ];
+}
+
+message ResolvedModelReply {
+  string id = 1;
+  string code = 2;
+  string category = 3;
+  string title = 4;
+  string provider = 5;
+  string model = 6;
+  int32 dimension = 9;
+  int32 timeoutSeconds = 10;
+  bool isDefault = 12;
+}
+
+// ResolveConfigReferencesRequest 批量解析 Library 保存的精确 RAG 配置引用。
+message ResolveConfigReferencesRequest {
+  optional string pipelineVersionID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  optional string retrievalProfileVersionID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+}
+
+// ResolveConfigReferencesReply 返回可安全写入业务快照的 ID、版本和摘要。
+message ResolveConfigReferencesReply {
+  optional api.apicommon.ResolvedVersionedRef pipeline = 1;
+  optional api.apicommon.ResolvedVersionedRef retrievalProfile = 2;
+}
+
+// RagSourceRef 定位 shared-ai 等业务服务拥有的资源。
+message RagSourceRef {
+  string service = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
+  string resourceType = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string resourceID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
+  string revision = 4 [ (buf.validate.field).string = {max_len : 127} ];
+  string contentHash = 5 [ (buf.validate.field).string = {max_len : 128} ];
+  string title = 6 [ (buf.validate.field).string = {max_len : 255} ];
+}
+
+// RagArtifactRef 描述由 base-static 或受信资源服务保存的原始物料。
+message RagArtifactRef {
+  // 受信物料存储中的稳定资源标识，不绑定 base-static 或具体对象存储实现。
+  // 保留旧 JSON 名供滚动升级期间的 HTTP 客户端读写，Proto
+  // 字段名继续使用中立语义。
+  string resourceID = 1 [
+    json_name = "staticResourceID",
+    (buf.validate.field).string = {max_len : 127}
+  ];
+  string contentURI = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 1023} ];
+  string metadataURI = 3 [ (buf.validate.field).string = {max_len : 1023} ];
+  string mimeType = 4
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+}
+
+// RagNormalizedArtifactRef
+// 描述分析服务发布的不可变标准化文档及本次短时访问地址。
+message RagNormalizedArtifactRef {
+  string outputID = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 127}
+  ];
+  string schemaVersion = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 127}
+  ];
+  string sha256 = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {len : 64}
+  ];
+  string mediaType = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 255}
+  ];
+  string compression = 5 [ (buf.validate.field).string = {max_len : 31} ];
+  int64 byteSize = 6;
+  string accessURI = 7 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 2047}
+  ];
+  // expiresAt 使用 Unix 秒；base-rag 必须在接受异步任务前完成固化。
+  int64 expiresAt = 8;
+  // sourceRevision 是 base-analysis 产物中的输入修订，用于防止 Output 串用。
+  string sourceRevision = 9 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 127}
+  ];
+}
+
+// PipelineSelector 允许业务显式选择绑定或让 base-rag 按受控规则解析。
+message PipelineSelector {
+  string mode = 1
+      [ (buf.validate.field).string = {in : [ "", "auto", "version" ]} ];
+  string pipelineVersionID = 2 [ (buf.validate.field).string = {max_len : 15} ];
+  string businessScene = 3 [ (buf.validate.field).string = {max_len : 127} ];
+  string sourceKindID = 4 [ (buf.validate.field).string = {max_len : 127} ];
+  repeated string sourceTagIDs = 5
+      [ (buf.validate.field).repeated = {unique : true, max_items : 100} ];
+  reserved 6, 7;
+  string mimeType = 8 [ (buf.validate.field).string = {max_len : 255} ];
+}
+
+// ResolvePipelineRequest 解释一次 Pipeline 匹配但不产生写入。
+message ResolvePipelineRequest {
+  string tenantID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  PipelineSelector selector = 2 [ (buf.validate.field).required = true ];
+}
+
+// ResolvedPipelineReply 返回精确绑定和可调试的规则命中过程。
+message ResolvedPipelineReply {
+  string pipelineID = 1;
+  string pipelineCode = 2;
+  int64 pipelineRevision = 3;
+  string pipelineVersionID = 4;
+  string workflowDefinitionVersionID = 5;
+  int64 workflowDefinitionRevision = 6;
+  string workflowDefinitionHash = 7;
+  string workflowTaskQueue = 8;
+  string matchedRuleID = 9;
+  string matchedRuleCode = 10;
+  string resolution = 11;
+  google.protobuf.Struct explanation = 12;
+}
+
+// EnsureIndexCollectionRequest 幂等建立业务知识库的技术索引投影。
+message EnsureIndexCollectionRequest {
+  RagSourceRef source = 2 [ (buf.validate.field).required = true ];
+  PipelineSelector pipelineSelector = 3
+      [ (buf.validate.field).required = true ];
+  string retrievalProfileVersionID = 4
+      [ (buf.validate.field).string = {max_len : 15} ];
+  repeated string collectionTagIDs = 5
+      [ (buf.validate.field).repeated = {unique : true, max_items : 200} ];
+  string collectionFilterHash = 6
+      [ (buf.validate.field).string = {max_len : 64} ];
+  ProjectionVersionRef metadataSchema = 7;
+  ProjectionVersionRef ragPipeline = 8;
+  ProjectionVersionRef retrievalProfile = 9;
+}
+
+// ProjectionVersionRef 固化业务方已解析的不可变配置身份。
+message ProjectionVersionRef {
+  string id = 1 [ (buf.validate.field).string = {max_len : 127} ];
+  string version = 2 [ (buf.validate.field).string = {max_len : 31} ];
+  string hash = 3 [ (buf.validate.field).string = {max_len : 64} ];
+}
+
+// EnsureIndexCollectionReply 返回新建或已复用的集合投影。
+message EnsureIndexCollectionReply {
+  IndexCollectionDetailReply collection = 1;
+  bool reused = 2;
+  ResolvedPipelineReply pipeline = 3;
+}
+
+// GetIndexCollectionRuntimeRequest 按业务 source ref 查询知识库技术投影。
+message GetIndexCollectionRuntimeRequest {
+  RagSourceRef source = 2 [ (buf.validate.field).required = true ];
+}
+
+// IndexCollectionRuntimeReply 返回知识库投影及其当前任务时间线。
+message IndexCollectionRuntimeReply {
+  IndexCollectionDetailReply collection = 1;
+  IndexJobRuntimeReply currentJob = 2;
+}
+
+// DeleteIndexCollectionRequest 在业务文档索引清空后删除知识库技术投影。
+message DeleteIndexCollectionRequest {
+  RagSourceRef source = 2 [ (buf.validate.field).required = true ];
+}
+
+// DeleteIndexCollectionReply 返回删除后的投影和幂等复用标记。
+message DeleteIndexCollectionReply {
+  IndexCollectionDetailReply collection = 1;
+  bool reused = 2;
+  // completed=false 表示集合已阻止新写入，但仍在等待文档索引删除完成。
+  bool completed = 3;
+}
+
+// UpsertIndexedSourceRequest 幂等提交一个业务文档 revision 的异步索引命令。
+message UpsertIndexedSourceRequest {
+  RagSourceRef collectionSource = 2 [ (buf.validate.field).required = true ];
+  RagSourceRef source = 3 [ (buf.validate.field).required = true ];
+  // artifact 承载文档和图片；音视频使用 normalizedArtifact。
+  // 两者必须且只能提供一个，避免同一 revision 重复解析。
+  RagArtifactRef artifact = 4;
+  string sourceKindID = 5 [ (buf.validate.field).string = {max_len : 127} ];
+  repeated string sourceTagIDs = 6
+      [ (buf.validate.field).repeated = {unique : true, max_items : 200} ];
+  string filterHash = 7 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {len : 64}
+  ];
+  string filterRevision = 8 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 127}
+  ];
+  string mimeType = 9
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+  string traceID = 10 [ (buf.validate.field).string = {max_len : 127} ];
+  RagNormalizedArtifactRef normalizedArtifact = 11;
+}
+
+// UpsertIndexedSourceReply 返回文档投影与已创建或复用的索引任务。
+message UpsertIndexedSourceReply {
+  IndexedSourceDetailReply source = 1;
+  IndexJobDetailReply job = 2;
+  bool reused = 3;
+}
+
+// PatchIndexedSourceMetadataRequest 只更新已经提交内容 revision
+// 的通用过滤投影。
+message PatchIndexedSourceMetadataRequest {
+  RagSourceRef collectionSource = 2 [ (buf.validate.field).required = true ];
+  // source.contentHash 是并发前提；不匹配时必须把旧属性命令标记为 superseded。
+  RagSourceRef source = 3 [ (buf.validate.field).required = true ];
+  string filterRevision = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 127}
+  ];
+  string sourceKindID = 5 [ (buf.validate.field).string = {max_len : 127} ];
+  repeated string sourceTagIDs = 6
+      [ (buf.validate.field).repeated = {unique : true, max_items : 200} ];
+  string mimeType = 7
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+  string filterHash = 8 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {len : 64}
+  ];
+  string traceID = 9 [ (buf.validate.field).string = {max_len : 127} ];
+}
+
+// PatchIndexedSourceMetadataReply 返回属性投影终态，不创建 Parser、Chunker 或
+// Embedding 任务。
+message PatchIndexedSourceMetadataReply {
+  IndexedSourceDetailReply source = 1;
+  bool reused = 2;
+  bool superseded = 3;
+}
+
+// DeleteIndexedSourceRequest 幂等删除文档当前索引，不删除业务文档。
+message DeleteIndexedSourceRequest {
+  RagSourceRef collectionSource = 2 [ (buf.validate.field).required = true ];
+  RagSourceRef source = 3 [ (buf.validate.field).required = true ];
+  string traceID = 4 [ (buf.validate.field).string = {max_len : 127} ];
+}
+
+// GetIndexedSourceRuntimeRequest 按业务 source ref 查询文档索引状态。
+message GetIndexedSourceRuntimeRequest {
+  RagSourceRef collectionSource = 2 [ (buf.validate.field).required = true ];
+  RagSourceRef source = 3 [ (buf.validate.field).required = true ];
+}
+
+// IndexedSourceRuntimeReply 返回文档投影及其当前任务时间线。
+message IndexedSourceRuntimeReply {
+  IndexedSourceDetailReply source = 1;
+  IndexJobRuntimeReply currentJob = 2;
+}
+
+// RetryIndexedSourceRequest 按业务 source ref 重试当前失败或取消的任务。
+message RetryIndexedSourceRequest {
+  RagSourceRef collectionSource = 2 [ (buf.validate.field).required = true ];
+  RagSourceRef source = 3 [ (buf.validate.field).required = true ];
+  string requestID = 4
+      [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
+}
+
+// GetIndexJobRequest 查询一个索引任务和全部阶段。
+message GetIndexJobRequest {
+  string tenantID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string id = 2 [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+}
+
+// IndexJobRuntimeReply 组合任务主记录和阶段时间线。
+message IndexJobRuntimeReply {
+  IndexJobDetailReply job = 1;
+  repeated IndexJobStageDetailReply stages = 2;
+}
+
+// RetryIndexJobRequest 对失败或取消任务创建一个新尝试。
+message RetryIndexJobRequest {
+  string tenantID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string id = 2 [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string requestID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
+}
+
+// CancelIndexJobRequest 请求协作式取消任务。
+message CancelIndexJobRequest {
+  string tenantID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string id = 2 [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+}
+
+// RetrievalCollectionRef 是业务层授权后允许访问的知识库 source ref。
+message RetrievalCollectionRef {
+  string sourceService = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
+  string sourceResourceType = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string sourceResourceID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
+}
+
+// StringSetFilter 定义标签集合的至少一个、全部和排除语义。
+message StringSetFilter {
+  repeated string any = 1 [ (buf.validate.field).repeated = {
+    unique : true,
+    max_items : 100,
+    items : {string : {min_len : 1, max_len : 127}}
+  } ];
+  repeated string all = 2 [ (buf.validate.field).repeated = {
+    unique : true,
+    max_items : 100,
+    items : {string : {min_len : 1, max_len : 127}}
+  } ];
+  repeated string none = 3 [ (buf.validate.field).repeated = {
+    unique : true,
+    max_items : 100,
+    items : {string : {min_len : 1, max_len : 127}}
+  } ];
+}
+
+// RetrievalFilter 只暴露跨行业稳定且可由向量后端前置执行的条件。
+message RetrievalFilter {
+  repeated string sourceKindIDs = 1 [ (buf.validate.field).repeated = {
+    unique : true,
+    max_items : 100,
+    items : {string : {min_len : 1, max_len : 127}}
+  } ];
+  repeated string mimeTypes = 2 [ (buf.validate.field).repeated = {
+    unique : true,
+    max_items : 100,
+    items : {string : {min_len : 1, max_len : 127}}
+  } ];
+  StringSetFilter sourceTagIDs = 3;
+  repeated string contentRoles = 4 [ (buf.validate.field).repeated = {
+    unique : true,
+    max_items : 100,
+    items : {string : {min_len : 1, max_len : 127}}
+  } ];
+}
+
+// RetrieveChunksRequest 在业务已授权集合内执行低延迟召回和重排。
+message RetrieveChunksRequest {
+  repeated RetrievalCollectionRef allowedCollections = 2
+      [ (buf.validate.field).repeated = {min_items : 1, max_items : 100} ];
+  string query = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 4096} ];
+  // 0 表示调用方未覆盖，由绑定或显式检索配置补齐默认值。
+  int32 topK = 4 [ (buf.validate.field).int32 = {gte : 0, lte : 100} ];
+  reserved 5, 6;
+  reserved "filters", "profileVersionID";
+  bool returnContent = 7;
+  bool returnPositions = 8;
+  bool explain = 9;
+  // 可选的文档级授权范围；base-rag 会在允许集合内解析为内部
+  // source_id，调用方不能直接传技术主键。
+  repeated RagSourceRef allowedSources = 10;
+  RetrievalFilter retrievalFilter = 11;
+}
+
+// RetrievalScoreDetail 暴露 dense、sparse、fusion 和 rerank 各阶段得分。
+message RetrievalScoreDetail {
+  double dense = 1;
+  double sparse = 2;
+  double fusion = 3;
+  double rerank = 4;
+}
+
+// RetrievedChunkReply 是带业务 source ref 和精确位置的召回片段。
+message RetrievedChunkReply {
+  string chunkID = 1;
+  string indexedSourceID = 2;
+  string indexCollectionID = 3;
+  RagSourceRef source = 4;
+  string title = 5;
+  string contentRole = 6;
+  string content = 7;
+  double score = 8;
+  RetrievalScoreDetail scoreDetail = 9;
+  google.protobuf.Struct positions = 10;
+  reserved 11;
+}
+
+// RetrievalTimingReply 分拆查询嵌入、向量召回、融合、重排和数据回表耗时。
+message RetrievalTimingReply {
+  int64 embeddingMilliseconds = 1;
+  int64 vectorMilliseconds = 2;
+  int64 rerankMilliseconds = 3;
+  int64 hydrateMilliseconds = 4;
+  int64 totalMilliseconds = 5;
+}
+
+// RetrieveChunksReply 返回结构化片段、得分和可选调试说明。
+message RetrieveChunksReply {
+  repeated RetrievedChunkReply chunks = 1;
+  RetrievalTimingReply timing = 2;
+  google.protobuf.Struct explanation = 3;
+  string profileVersionID = 4;
+  string embeddingModelCode = 5;
+  string rerankModelCode = 6;
+  string vectorProviderCode = 7;
+}
+
+// PipelineOptionReply 是租户知识库表单可选择的已激活处理流程。
+message PipelineOptionReply {
+  string id = 1;
+  string pipelineID = 2;
+  string title = 3;
+  string code = 4;
+  int64 pipelineRevision = 5;
+  int64 workflowDefinitionRevision = 6;
+  string vectorProviderCode = 7;
+}
+
+// RetrievalProfileOptionReply 是租户知识库表单可选择的已启用检索方案。
+message RetrievalProfileOptionReply {
+  string id = 1;
+  string title = 2;
+  string code = 3;
+  int64 revision = 4;
+  string mode = 5;
+  string vectorProviderCode = 6;
+  bool platformDefault = 7;
+  string profileID = 8;
+}
+
+// KnowledgeLibraryConfigCatalogReply 返回知识库需要的只读 RAG 配置目录。
+message KnowledgeLibraryConfigCatalogReply {
+  repeated PipelineOptionReply pipelines = 1;
+  repeated RetrievalProfileOptionReply retrievalProfiles = 2;
+}
+
+// ManageDeleteIndexCollectionRequest 为平台操作指定资源租户。
+message ManageDeleteIndexCollectionRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  DeleteIndexCollectionRequest request = 2 [(buf.validate.field).required = true];
+}
+
+// ManageDeleteIndexedSourceRequest 为平台操作指定资源租户。
+message ManageDeleteIndexedSourceRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  DeleteIndexedSourceRequest request = 2 [(buf.validate.field).required = true];
+}
+
+// ManageEnsureIndexCollectionRequest 为平台操作指定资源租户。
+message ManageEnsureIndexCollectionRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  EnsureIndexCollectionRequest request = 2 [(buf.validate.field).required = true];
+}
+
+// ManageGetIndexCollectionRuntimeRequest 为平台操作指定资源租户。
+message ManageGetIndexCollectionRuntimeRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  GetIndexCollectionRuntimeRequest request = 2 [(buf.validate.field).required = true];
+}
+
+// ManageGetIndexedSourceRuntimeRequest 为平台操作指定资源租户。
+message ManageGetIndexedSourceRuntimeRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  GetIndexedSourceRuntimeRequest request = 2 [(buf.validate.field).required = true];
+}
+
+// ManageRetrieveChunksRequest 为平台操作指定资源租户。
+message ManageRetrieveChunksRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  RetrieveChunksRequest request = 2 [(buf.validate.field).required = true];
+}
+
+// ManageRetryIndexedSourceRequest 为平台操作指定资源租户。
+message ManageRetryIndexedSourceRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  RetryIndexedSourceRequest request = 2 [(buf.validate.field).required = true];
+}
+
+// ManageUpsertIndexedSourceRequest 为平台操作指定资源租户。
+message ManageUpsertIndexedSourceRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  UpsertIndexedSourceRequest request = 2 [(buf.validate.field).required = true];
+}

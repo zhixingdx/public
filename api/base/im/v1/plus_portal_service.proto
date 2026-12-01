@@ -1,0 +1,26 @@
+syntax = "proto3";
+package api.base.im;
+
+import "base/im/v1/plus_message.proto";
+import "google/api/annotations.proto";
+
+option go_package = "github.com/zhixingdx/public/api/base/im/v1;im";
+option java_multiple_files = true;
+option java_package = "api.base.im";
+
+service BaseImPortalPlus {
+  rpc GetMyStaffIMToken(MyStaffIMTokenRequest) returns (MyStaffIMTokenReply) {
+    option (google.api.http) = {get: "/api/base/im/portal/my/getIMToken"};
+  }
+  rpc SystemTenantNotify(SystemTenantNotifyRequest) returns (SystemTenantNotifyReply);
+  rpc CreateGroupChatConversation(CreateGroupChatConversationRequest) returns (CreateGroupChatConversationReply);
+  rpc DestroyGroupChatConversation(DestroyGroupChatConversationRequest) returns (DestroyGroupChatConversationReply);
+  // 上游完成业务资源授权后，才允许将指定员工加入群。
+  rpc AddGroupMember(AddGroupMemberRequest) returns (AddGroupMemberReply);
+
+  rpc ListConversationMessages(ListConversationMessagesRequest) returns (ListConversationMessagesReply);
+  // 调用方先授权业务资源，并在 metadata 传入资源所属租户。
+  rpc LookupGroupConversations(LookupGroupConversationsRequest) returns (LookupGroupConversationsReply);
+  // 调用方先授权关联业务记录，并在 metadata 传入记录所属租户。
+  rpc LookupNotification(LookupNotificationRequest) returns (LookupNotificationReply);
+}

@@ -1,0 +1,25 @@
+
+
+syntax = "proto3";
+package api.base.analysis;
+option go_package = "github.com/zhixingdx/public/api/base/analysis/v1;analysis";
+option java_multiple_files = true;
+option java_package = "api.base.analysis";
+
+import "base/analysis/v1/auto_message.proto";
+import "base/analysis/v1/plus_message.proto";
+
+// 业务租户从 x-md-global-tenantid 获取，供内部服务调用。
+service BaseAnalysisPortalPlus {
+  rpc ResolveReferences(ResolveAnalysisReferencesRequest)
+      returns (ResolveAnalysisReferencesReply);
+  rpc SubmitAnalysis(SubmitAnalysisRequest) returns (AnalysisJobDetailReply);
+  rpc GetAnalysis(GetAnalysisRequest) returns (AnalysisJobRuntimeReply);
+  rpc BatchGetAnalysis(BatchGetAnalysisRequest) returns (AnalysisJobMultiReply);
+  rpc ListOutputs(ListAnalysisJobOutputsRequest)
+      returns (AnalysisOutputMultiReply);
+  rpc GetOutputAccess(GetAnalysisOutputAccessRequest)
+      returns (AnalysisOutputAccessReply);
+  rpc CancelAnalysis(GetAnalysisRequest) returns (AnalysisJobRuntimeReply);
+  rpc RetryAnalysis(RetryAnalysisRequest) returns (AnalysisJobDetailReply);
+}

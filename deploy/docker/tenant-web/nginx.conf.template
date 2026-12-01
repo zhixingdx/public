@@ -1,0 +1,76 @@
+map $uri $resource_tenant {
+    default "${PLATFORM_TENANT_ID}";
+    # 员工态 Portal 使用当前单位。绑定、自动准入及换取凭据使用平台租户。
+    ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "${PLATFORM_TENANT_ID}";
+    ~^/api/base/(?:iam/portal/|tenant/portal/tenant/|(?:dataset|stat|static)/portal/) $http_x_md_global_tenantid;
+}
+# 渠道读取使用部署的站点身份，宿主可显式读取 default 作为回退。
+map $arg_name $profile_realm {
+    default "${TENANT_WEB_REALM}";
+    ~^default$ default;
+}
+map $uri $resource_realm {
+    default default;
+    /api/base/tenant/portal/realm/current $profile_realm;
+    /api/base/stat/portal/statQuery/exec "${TENANT_WEB_REALM}";
+    ~^/api/base/(?:dataset|static)/portal/ $http_x_md_global_realm;
+}
+map $http_x_md_global_app $menu_app {
+    default workspace;
+    personal personal;
+    console console;
+}
+server {
+    listen 443 ssl;
+    ssl_certificate /tls/cert.pem;
+    ssl_certificate_key /tls/key.pem;
+    root /usr/share/nginx/html;
+    resolver 127.0.0.11 valid=10s;
+    access_log off;
+    add_header Cache-Control no-store always;
+    add_header Referrer-Policy no-referrer always;
+    proxy_pass_request_headers off;
+    proxy_set_header Content-Type $http_content_type;
+    proxy_set_header Authorization $http_authorization;
+    proxy_set_header User-Agent $http_user_agent;
+    proxy_set_header X-Md-Global-Client-Id $http_x_md_global_client_id;
+    proxy_set_header X-Md-Global-Language $http_x_md_global_language;
+    proxy_set_header X-Md-Global-Realm $resource_realm;
+    proxy_set_header X-Md-Global-Tenantid $resource_tenant;
+    proxy_set_header X-Md-Global-App $menu_app;
+    proxy_hide_header Set-Cookie;
+    location = /healthz { return 200 "ok\n"; }
+    location ~ ^/api/base/user/portal/(?:auth/config|id/create|password/key|login(?:/phone)?|captcha/(?:image|phone)|my/(?:info|captcha/phone|password/update)|oauth/third/loginByCode|logout)$ {
+        set $service base-user:12007;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser|staff/info|my/menu|logout)$ {
+        set $service base-iam:12006;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/iam/portal/(?:department/(?:query|accessible/query|add|edit|del)|staff/(?:list|query|accessible/query|listRecords|getAllCache|detail|add|batchAdd|edit|enable|disable|policies|role(?:/update)?|createInviteLink)|role/(?:mergedTree|policies|staff(?:/add|/del)?)|privateRole/(?:add|edit|del|policies(?:/add|/del)?)|tenant/policies(?:/tree)?)$ {
+        set $service base-iam:12006;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/tenant/portal/(?:realm/current|tenant/(?:info|accessible/all|children))$ {
+        set $service base-tenant:12017;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/dataset/portal/(?:read|regions/(?:children|lookup))$ {
+        set $service base-dataset:12019;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/static/portal/(?:storage/usage|uploadTask/(?:fromURL|get|cancel))$ {
+        set $service base-static:12004;
+        proxy_pass http://$service;
+    }
+    location = /api/base/stat/portal/statQuery/exec {
+        set $service base-stat:12005;
+        proxy_pass http://$service;
+    }
+    location /api/ { return 404; }
+    location = /module-versions.json { try_files $uri =404; }
+    location /remotes/ { try_files $uri =404; }
+    location /assets/ { try_files $uri =404; }
+    location / { try_files $uri /index.html; }
+}

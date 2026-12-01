@@ -1,0 +1,44 @@
+# 将本文件复制为 .local/iam/login.local.yaml，填写管理员手机号及本机飞书应用参数。
+extra:
+  initTenants:
+    data:
+    - id: '1000'
+      name: OIPivot
+      realm: default
+      adminPhone: ''
+      tenantModules:
+      - admin
+      staffRoles:
+      - admin
+  third_oauth:
+    tenant_configs:
+      '1000':
+      - name: 飞书 AnyCross
+        provider: anycross
+        base_url: https://anycross.feishu.cn
+        scope: ''
+        paths:
+          authorize: /sso/YOUR_ANYCROSS_CONNECTION/oauth2/auth?client_id=%s&redirect_uri=%s&response_type=code&scope=%s&state=%s
+          access_token: /sso/YOUR_ANYCROSS_CONNECTION/oauth2/token?grant_type=authorization_code&client_id=%s&redirect_uri=%s&client_secret=%s&code=%s
+          refresh_token: /sso/YOUR_ANYCROSS_CONNECTION/oauth2/token?grant_type=refresh_token&client_id=%s&refresh_token=%s&client_secret=%s&scope=%s
+          user: /sso/YOUR_ANYCROSS_CONNECTION/oauth2/userinfo?access_token=%s
+        methods:
+          access_token: POST
+          refresh_token: POST
+          user: GET
+        user_fields:
+          providerUserID: sub
+          providerAccountID: sub
+          unionID: union_id
+          providerUserName: name
+          providerUserAvatar: picture
+          phone: short_phone_number
+          mail: enterprise_email
+        auto_create:
+          enabled: false
+          match_type: client
+          allow_missing_organization: true
+        client_id: YOUR_ANYCROSS_CLIENT_ID
+        client_secret: YOUR_ANYCROSS_CLIENT_SECRET
+        redirect_urls:
+        - https://platform.local.huashicloud.com:8002/staff/oauth/callback

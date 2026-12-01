@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package api.base.workflow;
+
+import "apicommon/v1/biz_call.proto";
+import "base/workflow/v1/auto_message.proto";
+import "base/workflow/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/base/workflow/v1;workflow";
+option java_multiple_files = true;
+option java_package = "api.base.workflow";
+
+service BaseWorkflowPortalPlus {
+  rpc StartInstance(StartInstanceRequest) returns (InstanceDetailReply) {}
+  rpc ResolveDefinition(ResolveDefinitionRequest) returns (PublishedDefinitionReply) {}
+  // DetailInstance 供评审读取指定实例的状态和输入。
+  rpc DetailInstance(OneInstanceRequest) returns (InstanceDetailReply) {}
+  // QueryInstancesByIDs 供网课按本次轮询中的实例 ID 读取状态。
+  rpc QueryInstancesByIDs(MultiInstanceRequest) returns (InstanceRowsReply) {}
+  rpc QueryInstanceByBizCall(api.apicommon.BizCallRequest) returns (InstanceRowsReply) {}
+  rpc QueryInstancesByInputDocIDs(QueryInstancesByInputDocIDsRequest) returns (InstanceInputDocIDRowsReply) {}
+  rpc CancelInstance(OneInstanceRequest) returns (InstanceDetailReply) {}
+}

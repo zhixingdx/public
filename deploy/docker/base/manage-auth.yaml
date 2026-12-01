@@ -1,0 +1,7 @@
+manageAuth:
+  type: iam
+  addr: platform-base-iam:10006
+  tenantID: "1000"
+portalAuth:
+  type: iam
+  addr: base-iam:10006

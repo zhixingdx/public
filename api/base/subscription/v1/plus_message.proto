@@ -1,0 +1,48 @@
+syntax = "proto3";
+package api.base.subscription;
+option go_package = "github.com/zhixingdx/public/api/base/subscription/v1;subscription";
+option java_multiple_files = true;
+option java_package = "api.base.subscription";
+
+import "buf/validate/validate.proto";
+
+message CheckQuotaRequest {
+  string subscriptionID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string featureKey = 2 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
+}
+
+message CheckQuotaReply {
+  int64 totalLimit = 1;
+  int64 usedCount = 2;
+  int64 remaining = 3;
+  int64 validUntil = 4;
+  string status = 5;
+}
+
+message ConsumeQuotaRequest {
+  string subscriptionID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string featureKey = 2 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
+  int64 quantity = 3 [(buf.validate.field).int64 = {gt: 0}];
+  // 调用方应保证单次业务操作的键在租户内唯一，建议带上服务名。
+  string idempotencyKey = 4 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
+}
+
+message ConsumeQuotaReply {
+  int64 remainingAfter = 1;
+  bool duplicate = 2;
+}
+
+message OpenRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string planID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  // Unix 秒。省略开始时间时使用当前时间，省略结束时间时按套餐周期计算。
+  optional int64 validFrom = 3 [(buf.validate.field).int64 = {gte: -30610224000, lte: 253402300799}];
+  optional int64 validUntil = 4 [(buf.validate.field).int64 = {gte: -30610224000, lte: 253402300799}];
+}
+
+message SetQuotaLimitRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string id = 2 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  // -1 表示不限，其他值须大于等于已用量。
+  optional int64 totalLimit = 3 [(buf.validate.field).required = true, (buf.validate.field).int64 = {gte: -1}];
+}

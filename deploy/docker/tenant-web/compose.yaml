@@ -1,0 +1,14 @@
+services:
+  tenant-web:
+    platform: linux/amd64
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/web-tenant-web:${OIPIVOT_TAG:-dev}
+    pull_policy: always
+    restart: unless-stopped
+    environment:
+      TENANT_WEB_REALM: ${VITE_REALM:-default}
+      PLATFORM_TENANT_ID: ${VITE_PLATFORM_TENANT_ID:-1000}
+    depends_on: [base-user, base-iam, base-tenant, base-dataset, base-static, base-safe, base-audit, collector]
+    ports: ["127.0.0.1:${TENANT_WEB_PORT:-8011}:443"]
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-../base/.local}/web-tls:/tls:ro
+      - ../tenant-web/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro

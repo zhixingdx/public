@@ -1,0 +1,195 @@
+
+
+syntax = "proto3";
+package api.base.analysis;
+option go_package = "github.com/zhixingdx/public/api/base/analysis/v1;analysis";
+option java_multiple_files = true;
+option java_package = "api.base.analysis";
+
+import "buf/validate/validate.proto";
+import "apicommon/v1/common.proto";
+import "google/protobuf/struct.proto";
+import "base/analysis/v1/auto_message.proto";
+
+// SubmitAnalysisRequest 定义可信内部服务提交通用分析任务的稳定契约。
+message SubmitAnalysisRequest {
+  reserved 1;
+  string idempotencyKey = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 255}
+  ];
+  string sourceType = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 63}
+  ];
+  string sourceID = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 255}
+  ];
+  string sourceRevision = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 127}
+  ];
+  reserved 6, 7;
+  reserved "pipelineCode", "pipelineVersion";
+  google.protobuf.Struct input = 8;
+  api.apicommon.VersionedRef analysisPipeline = 9
+      [ (buf.validate.field).required = true ];
+  api.apicommon.VersionedRef analysisSchema = 10;
+}
+
+// SubmitManagedAnalysisRequest 允许平台在指定调用方策略下创建受控测试任务。
+message SubmitManagedAnalysisRequest {
+  string callerService = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 127}
+  ];
+  string tenantID = 3 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  SubmitAnalysisRequest job = 2 [ (buf.validate.field).required = true ];
+}
+
+// GetAnalysisRequest 查询当前调用租户的一个任务。
+message GetAnalysisRequest {
+  reserved 1;
+  string id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 15}
+  ];
+}
+
+// BatchGetAnalysisRequest 批量查询同一租户分区内的任务。
+message BatchGetAnalysisRequest {
+  reserved 1;
+  repeated string ids = 2
+      [ (buf.validate.field).repeated = {min_items : 1, max_items : 100} ];
+}
+
+// RetryAnalysisRequest 使用新幂等键重试一个失败或取消的任务。
+message RetryAnalysisRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 15}
+  ];
+  string idempotencyKey = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 255}
+  ];
+  reserved 3;
+}
+
+// AnalysisJobRuntimeReply 聚合任务、阶段和产物元数据，不加载产物正文。
+message AnalysisJobRuntimeReply {
+  AnalysisJobDetailReply job = 1;
+  repeated AnalysisJobStageDetailReply stages = 2;
+  repeated AnalysisOutputDetailReply outputs = 3;
+}
+
+// ListAnalysisJobOutputsRequest 查询一个任务的产物元数据。
+message ListAnalysisJobOutputsRequest {
+  string jobID = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 15}
+  ];
+  repeated string outputTypes = 2
+      [ (buf.validate.field).repeated = {max_items : 50} ];
+  reserved 3;
+}
+
+// GetAnalysisOutputAccessRequest 请求为已授权产物生成短时访问地址。
+message GetAnalysisOutputAccessRequest {
+  string outputID = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 15}
+  ];
+  int32 expiresSeconds = 2
+      [ (buf.validate.field).int32 = {gte : 60, lte : 3600} ];
+  reserved 3;
+}
+
+// AnalysisOutputAccessReply 返回短时 URL，签名参数不会被持久化。
+message AnalysisOutputAccessReply {
+  string outputID = 1;
+  string url = 2;
+  int64 expiresAt = 3;
+  string mediaType = 4;
+  string compression = 5;
+  string sha256 = 6;
+  int64 byteSize = 7;
+}
+
+// AnalysisDashboardSummaryRequest 定义平台总览可选的时间范围。
+message AnalysisDashboardSummaryRequest {
+  optional int64 createTimeGte = 1;
+  optional int64 createTimeLte = 2;
+}
+
+// AnalysisDashboardSummaryReply 返回轻量任务统计，不读取产物正文。
+message AnalysisDashboardSummaryReply {
+  int64 total = 1;
+  int64 pending = 2;
+  int64 queued = 3;
+  int64 running = 4;
+  int64 succeeded = 5;
+  int64 partiallySucceeded = 6;
+  int64 failed = 7;
+  int64 cancelled = 8;
+}
+
+// ResolveAnalysisReferencesRequest 批量解析一次 Doc 或 Analyze 所需的配置引用。
+message ResolveAnalysisReferencesRequest {
+  api.apicommon.VersionedRef analysisPipeline = 1
+      [ (buf.validate.field).required = true ];
+  api.apicommon.VersionedRef analysisSchema = 2;
+}
+
+// ResolveAnalysisReferencesReply 返回配置 owner
+// 确认的安全摘要，不包含定义正文。
+message ResolveAnalysisReferencesReply {
+  api.apicommon.ResolvedVersionedRef analysisPipeline = 1;
+  api.apicommon.ResolvedVersionedRef analysisSchema = 2;
+  api.apicommon.ResolvedVersionedRef workflowDefinition = 3;
+  string pipelineCode = 4;
+}
+
+// CreateAnalysisModelProfileRequest 创建不含真实密钥的 Provider 配置版本。
+message CreateAnalysisModelProfileRequest {
+  string code = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
+  string version = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+  string title = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+  string summary = 4 [ (buf.validate.field).string = {max_len : 1023} ];
+  string capability = 5 [ (buf.validate.field).string = {
+    in : [ "asr", "vad", "diarization", "alignment", "ocr", "vlm", "llm" ]
+  } ];
+  string provider = 6
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string protocol = 7 [ (buf.validate.field).string = {
+    in : [ "openai", "openai_async", "http_json", "grpc" ]
+  } ];
+  string endpointRef = 8
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+  string model = 9
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+  string modelVersion = 10 [ (buf.validate.field).string = {max_len : 127} ];
+  google.protobuf.Struct limits = 11;
+  string secretRef = 12
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+}
+
+// AnalysisModelProfileActionRequest 对配置执行连通性测试、激活或废弃动作。
+message AnalysisModelProfileActionRequest {
+  string id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len : 1, max_len : 15}
+  ];
+}
+
+// AnalysisModelProfileTestReply 返回不含 Endpoint 和密钥的诊断摘要。
+message AnalysisModelProfileTestReply {
+  bool reachable = 1;
+  int64 durationMillis = 2;
+  string errorCode = 3;
+  string message = 4;
+}

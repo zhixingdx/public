@@ -1,0 +1,40 @@
+syntax = "proto3";
+package api.base.ontology;
+option go_package = "github.com/zhixingdx/public/api/base/ontology/v1;ontology";
+option java_multiple_files = true;
+option java_package = "api.base.ontology";
+import "google/api/annotations.proto";
+import "base/ontology/v1/auto_message.proto";
+import "base/ontology/v1/plus_message.proto";
+// BaseOntologyManagePlus 提供当前定义的离线校验，不执行外部请求。
+service BaseOntologyManagePlus {
+  // 校验Object当前持久化定义。
+  rpc ValidateObject(OneObjectRequest) returns (ValidateReply) {
+    option (google.api.http) = {
+      post : "/api/base/ontology/manage/object/validate"
+      body : "*"
+    };
+  }
+  // 校验Mapping当前持久化定义。
+  rpc ValidateMapping(OneMappingRequest) returns (ValidateReply) {
+    option (google.api.http) = {
+      post : "/api/base/ontology/manage/mapping/validate"
+      body : "*"
+    };
+  }
+  // 校验EndpointVersion当前持久化定义。
+  rpc ValidateEndpointVersion(OneEndpointVersionRequest)
+      returns (ValidateReply) {
+    option (google.api.http) = {
+      post : "/api/base/ontology/manage/endpointVersion/validate"
+      body : "*"
+    };
+  }
+  // 校验ActionVersion当前持久化定义。
+  rpc ValidateActionVersion(OneActionVersionRequest) returns (ValidateReply) {
+    option (google.api.http) = {
+      post : "/api/base/ontology/manage/actionVersion/validate"
+      body : "*"
+    };
+  }
+}

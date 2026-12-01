@@ -1,0 +1,289 @@
+"""首次建立本地部署材料，重跑保留原密钥。"""
+import base64
+import fcntl
+import json
+import os
+import re
+from pathlib import Path
+import secrets
+import shutil
+import subprocess
+import tempfile
+import sys
+
+from state import (CORE_SERVICES, EXTENDED_SERVICES, REMOTE_TRANSFER_PROCESSOR, STATIC_TRANSFER_POLICY,
+                   TRANSFER_PROCESSOR, check_material, configure_login, existing_volumes, layout, upgrade_artifact_seeds)
+
+here = Path(__file__).resolve().parent
+
+
+def write(path, content, mode=0o444):
+    path.write_text(content)
+    path.chmod(mode)
+
+
+def b64(value):
+    return base64.b64encode(value).decode()
+
+
+def run(*args):
+    subprocess.run(args, check=True, stdout=subprocess.DEVNULL)
+
+
+def prepare(root):
+    web = root / "web-tls"
+    web.mkdir()
+    run("mkcert", "-cert-file", web / "cert.pem", "-key-file", web / "key.pem",
+        "localhost", "127.0.0.1", os.getenv("PLATFORM_HOST", "platform.local.huashicloud.com"))
+
+    shutil.copyfile(Path(subprocess.check_output(["mkcert", "-CAROOT"], text=True).strip()) / "rootCA.pem", web / "rootCA.pem")
+
+    ca = root / "ca"
+    ca.mkdir()
+    run("openssl", "req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:P-256",
+        "-nodes", "-days", "825", "-subj", "/CN=OIPivot Local Audit", "-keyout", ca / "key", "-out", ca / "cert")
+    for name, usage in [("audit", "clientAuth"), ("collector", "serverAuth")]:
+        tls = root / (name + "-tls")
+        tls.mkdir()
+        run("openssl", "req", "-new", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:P-256",
+            "-nodes", "-subj", "/CN=" + name, "-keyout", tls / "key.pem", "-out", ca / "req")
+        (ca / "ext").write_text(f"subjectAltName=DNS:{name}\nextendedKeyUsage={usage}\n")
+        run("openssl", "x509", "-req", "-in", ca / "req", "-CA", ca / "cert", "-CAkey", ca / "key",
+            "-CAcreateserial", "-days", "825", "-extfile", ca / "ext", "-out", tls / "cert.pem")
+        shutil.copyfile(ca / "cert", tls / "ca.pem")
+        tls.chmod(0o755)
+        for path in tls.iterdir():
+            path.chmod(0o444)
+    # 配置根目录仅本机用户能进入，挂载点单独授予容器 UID 访问。
+    events = root / "audit-events"
+    events.mkdir()
+    events.chmod(0o777)
+    sql = []
+    write(root / "db-root", secrets.token_hex(24))
+    for service in CORE_SERVICES:
+        folder = root / service
+        folder.mkdir()
+        password = secrets.token_hex(24)
+        sql.extend([f"CREATE DATABASE {service};", f"CREATE USER '{service}'@'%' IDENTIFIED BY '{password}';",
+                    f"GRANT ALL ON {service}.* TO '{service}'@'%';", f"USE {service};"])
+        extra = {"project": "oipivot-local", "auditProducer": {"unscopedTenant": "1000"}}
+        if service == "tenant":
+            extra["initRealms"] = {"data": [{"name": "default", "payload": {"title": "OIPivot", "webProfile": {"theme": {"name": "oipivot"}}}}]}
+        if service == "iam":
+            extra.update(allow_password_login=True, staff_token_strong=True, disable_join_openings=True)
+        if service == "audit":
+            extra = {"producer": {"project": "oipivot-local"}, "audit": {
+                "defaultDestination": "local", "destinations": {"local": {
+                    "endpoint": "collector:4317", "serverName": "collector", "timeoutSeconds": 5,
+                    "caFile": "/tls/ca.pem", "certFile": "/tls/cert.pem", "keyFile": "/tls/key.pem"}}}}
+        config = {"extra": extra, "data": {"noCreateSchema": False, "secret": secrets.token_hex(16),
+                  "database": {"driver": "mysql", "source": f"{service}:{password}@tcp(mysql:3306)/{service}?parseTime=true"},
+                  "cache": {"prefix": f"base-{service}:", "expiration": 600}}}
+        write(folder / "config.local.yaml", json.dumps(config, ensure_ascii=False, indent=2))
+        if service in ("iam", "tenant", "user"):
+            keys = {"active": "v1", "encryption": {"v1": b64(secrets.token_bytes(32))}, "index": b64(secrets.token_bytes(32))}
+            write(folder / "fields.json", json.dumps(keys))
+        if service in ("iam", "user"):
+            run("openssl", "genpkey", "-algorithm", "EC", "-pkeyopt", "ec_paramgen_curve:P-256", "-out", folder / "password.pem")
+            (folder / "password.pem").chmod(0o444)
+    write(root / "init.sql", "\n".join(sql) + "\n")
+    password = secrets.token_urlsafe(24)
+    write(root / "staff-password", password, 0o600)
+    write(root / "iam/login.local.yaml", login_template(password), 0o644)
+
+
+def login_template(password):
+    template = (here / "login.example.yaml").read_text()
+    return template.replace("adminPhone: ''", "adminPhone: ''\n      adminPassword: " + json.dumps(password), 1)
+
+
+def prepare_tenant_identity(root):
+    """独立初始化普通 IAM 的员工目录和凭据密钥。"""
+    write(root / "db-root", secrets.token_hex(24))
+    sql = []
+    name = "iam"
+    folder = root / name
+    folder.mkdir()
+    password = secrets.token_hex(24)
+    sql.extend([f"CREATE DATABASE {name};", f"CREATE USER '{name}'@'%' IDENTIFIED BY '{password}';",
+                f"GRANT ALL ON {name}.* TO '{name}'@'%';", f"USE {name};"])
+    config = {
+        "extra": {"project": "oipivot-local", "auditProducer": {"unscopedTenant": "1000"}},
+        "data": {"noCreateSchema": False, "secret": secrets.token_hex(16),
+                 "database": {"driver": "mysql", "source": f"{name}:{password}@tcp(identity-mysql:3306)/{name}?parseTime=true"},
+                 "redis": {"isSingle": True, "addr": "identity-redis:6379"},
+                 "cache": {"prefix": f"tenant-{name}:", "expiration": 600}},
+    }
+    config["manageAuth"] = {"type": "iam", "addr": "platform-base-iam:10006", "tenantID": "1000"}
+    config["extra"].update(allow_password_login=True, staff_token_strong=True)
+    keys = {"active": "v1", "encryption": {"v1": b64(secrets.token_bytes(32))}, "index": b64(secrets.token_bytes(32))}
+    write(folder / "fields.json", json.dumps(keys))
+    run("openssl", "genpkey", "-algorithm", "EC", "-pkeyopt", "ec_paramgen_curve:P-256", "-out", folder / "password.pem")
+    (folder / "password.pem").chmod(0o444)
+    write(folder / "config.local.yaml", json.dumps(config, indent=2))
+    write(root / "init.sql", "\n".join(sql) + "\n")
+
+
+def prepare_management(root):
+    """扩展现有本机项目时只补齐这些服务的独立库和密钥。"""
+    passwords = {name: secrets.token_hex(24) for name in ("artifact", "static", "hydra", "temporal")}
+    sql = []
+    for name, user in (("artifact", "artifact"), ("static", "static"), ("hydra", "hydra"),
+                       ("temporal", "temporal"), ("temporal_visibility", "temporal")):
+        sql.extend([f"CREATE DATABASE IF NOT EXISTS {name};",
+                    f"CREATE USER IF NOT EXISTS '{user}'@'%' IDENTIFIED BY '{passwords[user]}';",
+                    f"GRANT ALL ON {name}.* TO '{user}'@'%';"])
+    write(root / "setup.sql", "\n".join(sql) + "\n", 0o600)
+    key, secret = "platform-files", secrets.token_hex(32)
+    write(root / "storage.env", f"MINIO_ROOT_USER={key}\nMINIO_ROOT_PASSWORD={secret}\n", 0o600)
+    write(root / "credentials.json", json.dumps({"accessKeyID": key, "secretAccessKey": secret}))
+    write(root / "hydra.env", f"DSN=mysql://hydra:{passwords['hydra']}@tcp(mysql:3306)/hydra?parseTime=true\nSECRETS_SYSTEM={secrets.token_hex(32)}\n", 0o600)
+    write(root / "temporal.env", f"MYSQL_PWD={passwords['temporal']}\n", 0o600)
+    write(root / "fields.json", json.dumps({"active": "v1", "encryption": {"v1": b64(secrets.token_bytes(32))}, "index": b64(secrets.token_bytes(32))}))
+    for name in ("static", "artifact"):
+        extra = {"project": "oipivot-local", "auditProducer": {"unscopedTenant": "1000"}}
+        if name == "static":
+            # 浏览器 PUT 和 GET 都通过本机同源网关，内网任务单独使用对象存储地址。
+            extra["storage"] = {"use_platform": True, "platform": {
+                "provider": "custom", "secret_id": key, "secret_key": secret, "artifact_profile_code": "platform-files",
+                "bucket": {"bucket": "platform-files", "region": "us-east-1", "dir": "tenants",
+                           "endpoint": os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002"),
+                           "internal_endpoint": "http://object-store:9000", "internal_endpoint_path_style": True}}}
+        else:
+            extra["initStorageProfiles"] = {"data": [{"code": "platform-files", "name": "本地文件",
+                "region": "us-east-1", "bucket": "platform-files", "endpoint": "http://object-store:9000",
+                "usePathStyle": True, "credentialRef": "file:///run/platform-storage.json", "switch": True}]}
+            extra["initProcessors"] = {"data": [TRANSFER_PROCESSOR, REMOTE_TRANSFER_PROCESSOR]}
+            extra["initCallerPolicies"] = {"data": [STATIC_TRANSFER_POLICY]}
+        config = {"extra": extra, "workflow": {"hostPort": "temporal:7233", "namespace": "default"},
+                  "services": {"base-artifact": "base-artifact:10014", "base-audit": "base-audit:10012"},
+                  "data": {"noCreateSchema": False, "secret": secrets.token_hex(16), "database": {
+                      "driver": "mysql", "source": f"{name}:{passwords[name]}@tcp(mysql:3306)/{name}?parseTime=true"}}}
+        write(root / (name + ".yaml"), json.dumps(config, ensure_ascii=False, indent=2))
+
+
+def prepare_dataset(root):
+    """为本机 Dataset 初始化独立库，保留已有工作台配置。"""
+    password = secrets.token_hex(24)
+    sql = [
+        "CREATE DATABASE IF NOT EXISTS dataset;",
+        f"CREATE USER IF NOT EXISTS 'dataset'@'%' IDENTIFIED BY '{password}';",
+        "GRANT ALL ON dataset.* TO 'dataset'@'%';",
+        "USE dataset;",
+    ]
+    config = {
+        "extra": {"project": "oipivot-local", "auditProducer": {"unscopedTenant": "1000"}},
+        "data": {"noCreateSchema": False, "secret": secrets.token_hex(16), "database": {
+            "driver": "mysql", "source": f"dataset:{password}@tcp(mysql:3306)/dataset?parseTime=true"}},
+    }
+    write(root / "setup.sql", "\n".join(sql), 0o600)
+    write(root / "config.local.yaml", json.dumps(config, indent=2))
+
+
+def prepare_extended(folder, name):
+    """单独分配账号和加密材料，已有配置由本机维护。"""
+    if name == "crdt":
+        config = {
+            "services": {"shared-resource": "shared-resource:10108"},
+            "extra": {"project": "oipivot-local", "crdt": {
+                "owners": ["shared-resource"], "allowedOrigins": [os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002")]}},
+            "data": {"redis": {"isSingle": True, "addr": "redis:6379"}},
+        }
+    else:
+        password = secrets.token_hex(24)
+        config = {
+            "extra": {"project": "oipivot-local", "auditProducer": {"unscopedTenant": "1000"}},
+            "data": {"noCreateSchema": False, "secret": secrets.token_hex(16), "database": {
+                "driver": "mysql", "source": f"{name}:{password}@tcp(mysql:3306)/{name}?parseTime=true"}},
+        }
+        if name == "analysis":
+            config["extra"]["artifact"] = {"targetProfileCode": "platform-files", "targetKeyPrefix": "base-analysis"}
+        if name == "rtc":
+            del config["extra"]["project"]
+        sql = [f"CREATE DATABASE IF NOT EXISTS `{name}`;",
+               f"CREATE USER IF NOT EXISTS '{name}'@'%' IDENTIFIED BY '{password}';",
+               f"GRANT ALL ON `{name}`.* TO '{name}'@'%';"]
+        write(folder / "setup.sql", "\n".join(sql) + "\n", 0o600)
+        if name == "wechat":
+            write(folder / "fields.json", json.dumps({"active": "v1", "encryption": {
+                "v1": b64(secrets.token_bytes(32))}, "index": b64(secrets.token_bytes(32))}))
+    write(folder / "config.yaml", json.dumps(config, ensure_ascii=False, indent=2), 0o644)
+
+
+def initialize_extended(target):
+    extended = target / "extended"
+    missing = [name for name in EXTENDED_SERVICES if not (extended / name).exists()]
+    if not missing:
+        return
+    with tempfile.TemporaryDirectory(dir=target) as staging:
+        root = Path(staging) / "extended"
+        root.mkdir(mode=0o700)
+        for name in missing:
+            folder = root / name
+            folder.mkdir(mode=0o700)
+            prepare_extended(folder, name)
+        if extended.exists():
+            for name in missing:
+                (root / name).rename(extended / name)
+        else:
+            # 旧工作台升级途中中断时，整组新材料可安全重试。
+            root.rename(extended)
+
+
+# 串行化同一部署目录的首次初始化，临时文件与最终文件位于同一文件系统。
+lock = os.open(here, os.O_RDONLY)
+fcntl.flock(lock, fcntl.LOCK_EX)
+target, _, volumes, _ = layout(init_origin=True)
+has_volumes = bool(existing_volumes(volumes))
+if target.is_dir() and not any(target.iterdir()) and not has_volumes:
+    target.rmdir()
+check_material(target, has_volumes)
+phone = os.getenv("OIPIVOT_ADMIN_PHONE", "")
+if phone and not re.fullmatch(r"[0-9]{6,15}", phone):
+    raise SystemExit("OIPIVOT_ADMIN_PHONE 需填写 6 至 15 位数字。")
+if not target.exists():
+    os.umask(0o077)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as staging:
+        root = Path(staging) / ".local"
+        root.mkdir()
+        prepare(root)
+        root.rename(target)
+configure_login(target / "iam/login.local.yaml", login_template((target / "staff-password").read_text()), phone)
+tenant_identity = target / "tenant-identity"
+if not tenant_identity.exists():
+    os.umask(0o077)
+    with tempfile.TemporaryDirectory(dir=target) as staging:
+        root = Path(staging) / "tenant-identity"
+        root.mkdir()
+        prepare_tenant_identity(root)
+        root.rename(tenant_identity)
+if not (target / "management").exists():
+    os.umask(0o077)
+    with tempfile.TemporaryDirectory(dir=target) as staging:
+        root = Path(staging) / "management"
+        root.mkdir()
+        prepare_management(root)
+        root.rename(target / "management")
+else:
+    upgrade_artifact_seeds(target / "management/artifact.yaml")
+if not (target / "dataset").exists():
+    os.umask(0o077)
+    with tempfile.TemporaryDirectory(dir=target) as staging:
+        root = Path(staging) / "dataset"
+        root.mkdir()
+        prepare_dataset(root)
+        root.rename(target / "dataset")
+# 复用已有工作台的本机桶和账号，旧版 .local 也能补齐该挂载文件。
+store_config = target / "management/object-store.yaml"
+if not store_config.exists():
+    credentials = json.loads((target / "management/credentials.json").read_text())
+    endpoint = "http://object-store:9000"
+    host = endpoint + "/platform-files"
+    write(store_config, json.dumps({"data": {"objectStore": {
+        "mode": "s3", "endpoint": endpoint, "host": host, "region": "us-east-1",
+        "bucket": "platform-files", "secretID": credentials["accessKeyID"],
+        "secretKey": credentials["secretAccessKey"], "s3Presign": {"matchPrefixes": [host + "/"]},
+    }}}))
+initialize_extended(target)
+print(target if sys.argv[1:] == ["--print-dir"] else f"本地配置位于 {target}。")

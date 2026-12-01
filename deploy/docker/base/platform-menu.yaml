@@ -1,0 +1,304 @@
+extra:
+  syncRBAC:
+    policies:
+      data:
+        - {"id": "platform-app", "name": "app-platform", "level": "app", "service": "base-iam", "title": "启云中枢", "switch": true, "root_id": "platform-app"}
+        - {"id": "plat-govern", "name": "plat-govern", "level": "menu", "service": "base-iam", "title": "组织治理", "path": "/governance", "switch": true, "parent_id": "platform-app", "root_id": "platform-app"}
+        - {"id": "plat-config", "name": "plat-config", "level": "menu", "service": "base-iam", "title": "业务配置", "path": "/governance/config", "switch": true, "parent_id": "plat-govern", "root_id": "platform-app"}
+        - {"id": "platform-auth", "name": "platform-user-auth", "level": "menu", "service": "base-user", "title": "用户认证配置", "path": "/governance/config/auth", "switch": true, "parent_id": "plat-config", "root_id": "platform-app"}
+        - {"id": "plat-settings", "name": "plat-settings", "level": "menu", "title": "设置", "path": "/settings", "parent_id": "platform-app", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "plat-access", "name": "plat-access", "level": "menu", "title": "平台权限", "path": "/settings/access", "parent_id": "plat-settings", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "plat-ops", "name": "plat-ops", "level": "menu", "title": "运行配置", "path": "/settings/operations", "parent_id": "plat-settings", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "biz-access", "name": "biz-access", "level": "menu", "title": "业务权限", "path": "/governance/access", "parent_id": "plat-govern", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "platform-roles", "name": "platform-roles", "level": "menu", "title": "角色", "path": "/settings/access/roles", "parent_id": "plat-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "plat-operations", "name": "platform-operations", "level": "menu", "title": "操作项", "path": "/settings/access/operations", "parent_id": "plat-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "plat-policies", "name": "platform-policies", "level": "menu", "title": "权限策略", "path": "/settings/access/policies", "parent_id": "plat-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "biz-roles", "name": "biz-roles", "level": "menu", "title": "角色", "path": "/governance/access/roles", "parent_id": "biz-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "biz-operations", "name": "biz-operations", "level": "menu", "title": "操作项", "path": "/governance/access/operations", "parent_id": "biz-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "biz-policies", "name": "biz-policies", "level": "menu", "title": "权限策略", "path": "/governance/access/policies", "parent_id": "biz-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "plat-staff", "name": "plat-staff", "level": "menu", "title": "平台员工", "path": "/settings/access/staff", "parent_id": "plat-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "plat-dict", "name": "plat-dict", "level": "menu", "title": "平台字典", "path": "/settings/operations/dictionaries", "parent_id": "plat-ops", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "biz-dict", "name": "biz-dict", "level": "menu", "title": "业务字典", "path": "/governance/config/dictionaries", "parent_id": "plat-config", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "biz-unit-types", "name": "biz-unit-types", "level": "menu", "title": "单位类型", "path": "/governance/config/unit-types", "parent_id": "plat-config", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "biz-realms", "name": "biz-realms", "level": "menu", "title": "渠道", "path": "/governance/config/realms", "parent_id": "plat-config", "root_id": "platform-app", "service": "base-tenant", "switch": true}
+        - {"id": "biz-modules", "name": "biz-modules", "level": "menu", "title": "业务模块", "path": "/governance/access/modules", "parent_id": "biz-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
+        - {"id": "biz-units", "name": "biz-units", "level": "menu", "title": "组织单位", "path": "/governance/access/units", "parent_id": "biz-access", "root_id": "platform-app", "service": "base-tenant", "switch": true}
+        - {"id": "biz-accounts", "name": "biz-accounts", "level": "menu", "title": "用户管理", "path": "/governance/accounts", "parent_id": "plat-govern", "root_id": "platform-app", "service": "base-user", "switch": true}
+        - {"id": "biz-users", "name": "biz-users", "level": "menu", "title": "平台用户", "path": "/governance/accounts/users", "parent_id": "biz-accounts", "root_id": "platform-app", "service": "base-user", "switch": true}
+        - {"id": "biz-bindings", "name": "biz-bindings", "level": "menu", "title": "第三方账号绑定", "path": "/governance/accounts/third-party-bindings", "parent_id": "biz-accounts", "root_id": "platform-app", "service": "base-user", "switch": true}
+        - {"id": "biz-apps", "name": "biz-apps", "level": "menu", "title": "应用", "path": "/governance/config/apps", "parent_id": "plat-config", "root_id": "platform-app", "service": "base-user", "switch": true}
+        - {"id": "biz-provider", "name": "biz-provider", "level": "menu", "title": "第三方登录", "path": "/governance/config/third-party-login", "parent_id": "plat-config", "root_id": "platform-app", "service": "base-user", "switch": true}
+        - {"id": "plat-words", "name": "plat-words", "level": "menu", "title": "敏感词管理", "path": "/settings/operations/security/sensitive-words", "parent_id": "plat-ops", "root_id": "platform-app", "service": "base-safe", "switch": true}
+        - {"id": "plat-actions", "name": "plat-actions", "level": "menu", "title": "行动中心", "path": "/actions", "parent_id": "platform-app", "root_id": "platform-app", "service": "base-artifact", "switch": true}
+        - {"id": "plat-artifact", "name": "plat-artifact", "level": "menu", "title": "制品管理", "path": "/actions/artifact", "parent_id": "plat-actions", "root_id": "platform-app", "service": "base-artifact", "switch": true}
+        - {"id": "plat-tasks", "name": "plat-tasks", "level": "menu", "title": "任务中心", "path": "/actions/tasks", "parent_id": "plat-actions", "root_id": "platform-app", "service": "base-artifact", "switch": true}
+        - {"id": "art-storage", "name": "art-storage", "level": "menu", "title": "存储配置", "path": "/actions/artifact/storage-profiles", "parent_id": "plat-artifact", "root_id": "platform-app", "service": "base-artifact", "switch": true}
+        - {"id": "art-callers", "name": "art-callers", "level": "menu", "title": "调用方策略", "path": "/actions/artifact/caller-policies", "parent_id": "plat-artifact", "root_id": "platform-app", "service": "base-artifact", "switch": true}
+        - {"id": "art-processors", "name": "art-processors", "level": "menu", "title": "处理器", "path": "/actions/artifact/processors", "parent_id": "plat-artifact", "root_id": "platform-app", "service": "base-artifact", "switch": true}
+        - {"id": "art-presets", "name": "art-presets", "level": "menu", "title": "处理预设", "path": "/actions/artifact/presets", "parent_id": "plat-artifact", "root_id": "platform-app", "service": "base-artifact", "switch": true}
+    operations:
+      data:
+        - {"name": "/api.base.iam.BaseIamManage/AddRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 AddRole"}
+        - {"name": "/api.base.iam.BaseIamManage/BatchAddRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 BatchAddRole"}
+        - {"name": "/api.base.iam.BaseIamManage/EditRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 EditRole"}
+        - {"name": "/api.base.iam.BaseIamManage/BatchEditRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 BatchEditRole"}
+        - {"name": "/api.base.iam.BaseIamManage/DetailRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 DetailRole"}
+        - {"name": "/api.base.iam.BaseIamManage/MultiRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 MultiRole"}
+        - {"name": "/api.base.iam.BaseIamManage/DelRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 DelRole"}
+        - {"name": "/api.base.iam.BaseIamManage/QueryOneRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 QueryOneRole"}
+        - {"name": "/api.base.iam.BaseIamManage/QueryRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 QueryRole"}
+        - {"name": "/api.base.iam.BaseIamManage/ListRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 ListRole"}
+        - {"name": "/api.base.iam.BaseIamManage/CountRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 CountRole"}
+        - {"name": "/api.base.iam.BaseIamManage/AllRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 AllRole"}
+        - {"name": "/api.base.iam.BaseIamManage/TreeRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 TreeRole"}
+        - {"name": "/api.base.iam.BaseIamManage/GetRoleAllCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 GetRoleAllCache"}
+        - {"name": "/api.base.iam.BaseIamManagePlus/AddRolePolicies", "package": "api.base.iam", "service": "BaseIamManagePlus", "title": "平台 AddRolePolicies"}
+        - {"name": "/api.base.iam.BaseIamManagePlus/DelRolePolicies", "package": "api.base.iam", "service": "BaseIamManagePlus", "title": "平台 DelRolePolicies"}
+        - {"name": "/api.base.iam.BaseIamManagePlus/GetRolePolicies", "package": "api.base.iam", "service": "BaseIamManagePlus", "title": "平台 GetRolePolicies"}
+        - {"name": "/api.base.iam.BaseIamPortalPlus/GetRoleStaffs", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 GetRoleStaffs"}
+        - {"name": "/api.base.iam.BaseIamPortalPlus/AddRoleStaff", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 AddRoleStaff"}
+        - {"name": "/api.base.iam.BaseIamManage/GetPoliciesAllCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 GetPoliciesAllCache"}
+        - {"name": "/api.base.iam.BaseIamManage/AddOperation", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 AddOperation"}
+        - {"name": "/api.base.iam.BaseIamManage/BatchEditOperation", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 BatchEditOperation"}
+        - {"name": "/api.base.iam.BaseIamManage/EditOperation", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 EditOperation"}
+        - {"name": "/api.base.iam.BaseIamManage/DetailOperation", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 DetailOperation"}
+        - {"name": "/api.base.iam.BaseIamManage/MultiOperation", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 MultiOperation"}
+        - {"name": "/api.base.iam.BaseIamManage/DelOperation", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 DelOperation"}
+        - {"name": "/api.base.iam.BaseIamManage/QueryOneOperation", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 QueryOneOperation"}
+        - {"name": "/api.base.iam.BaseIamManage/QueryOperation", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 QueryOperation"}
+        - {"name": "/api.base.iam.BaseIamManage/ListOperation", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 ListOperation"}
+        - {"name": "/api.base.iam.BaseIamManage/CountOperation", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 CountOperation"}
+        - {"name": "/api.base.iam.BaseIamManage/GetOperationAllCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 GetOperationAllCache"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/AddRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 AddRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/BatchAddRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 BatchAddRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/EditRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 EditRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/BatchEditRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 BatchEditRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/DetailRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DetailRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/MultiRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 MultiRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/DelRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DelRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/QueryOneRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 QueryOneRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/QueryRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 QueryRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/ListRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 ListRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/CountRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 CountRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/AllRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 AllRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/TreeRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 TreeRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/GetRoleAllCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 GetRoleAllCache"}
+        - {"name": "/tenant/api.base.iam.BaseIamManagePlus/AddRolePolicies", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 AddRolePolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManagePlus/DelRolePolicies", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 DelRolePolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManagePlus/GetRolePolicies", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 GetRolePolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/GetPoliciesAllCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 GetPoliciesAllCache"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/AddOperation", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 AddOperation"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/BatchEditOperation", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 BatchEditOperation"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/EditOperation", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 EditOperation"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/DetailOperation", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DetailOperation"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/MultiOperation", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 MultiOperation"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/DelOperation", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DelOperation"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/QueryOneOperation", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 QueryOneOperation"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/QueryOperation", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 QueryOperation"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/ListOperation", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 ListOperation"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/CountOperation", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 CountOperation"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/GetOperationAllCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 GetOperationAllCache"}
+        - {"name": "/api.base.iam.BaseIamPortal/ListStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 ListStaff"}
+        - {"name": "/api.base.iam.BaseIamPortal/AddStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 AddStaff"}
+        - {"name": "/api.base.iam.BaseIamPortal/BatchAddStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 BatchAddStaff"}
+        - {"name": "/api.base.iam.BaseIamPortal/EditStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 EditStaff"}
+        - {"name": "/api.base.iam.BaseIamPortal/DelStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 DelStaff"}
+        - {"name": "/api.base.iam.BaseIamPortal/EnableStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 EnableStaff"}
+        - {"name": "/api.base.iam.BaseIamPortal/DisableStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 DisableStaff"}
+        - {"name": "/api.base.iam.BaseIamPortal/DetailStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 DetailStaff"}
+        - {"name": "/api.base.iam.BaseIamPortal/QueryStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 QueryStaff"}
+        - {"name": "/api.base.iam.BaseIamPortal/QueryOneStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 QueryOneStaff"}
+        - {"name": "/api.base.iam.BaseIamPortalPlus/GetStaffRole", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 GetStaffRole"}
+        - {"name": "/api.base.iam.BaseIamPortalPlus/UpdateStaffRole", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 UpdateStaffRole"}
+        - {"name": "/api.base.iam.BaseIamPortalPlus/GetStaffPolicies", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 GetStaffPolicies"}
+        - {"name": "/api.base.iam.BaseIamPortalPlus/GetMergedRoleTree", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 GetMergedRoleTree"}
+        - {"name": "/api.base.iam.BaseIamPortalPlus/GetUploadCredential", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 GetUploadCredential"}
+        - {"name": "/api.base.tenant.BaseTenantManage/DetailRealm", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DetailRealm"}
+        - {"name": "/api.base.tenant.BaseTenantManage/QueryRealm", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "QueryRealm"}
+        - {"name": "/api.base.tenant.BaseTenantManage/ListRealm", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "ListRealm"}
+        - {"name": "/api.base.tenant.BaseTenantManage/EnableRealm", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "EnableRealm"}
+        - {"name": "/api.base.tenant.BaseTenantManage/DisableRealm", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DisableRealm"}
+        - {"name": "/tenant/api.base.iam.BaseIamManagePlus/GetModules", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 GetModules"}
+        - {"name": "/api.base.tenant.BaseTenantManagePlus/GetKindsMap", "package": "api.base.tenant", "service": "BaseTenantManagePlus", "title": "GetKindsMap"}
+        - {"name": "/api.base.tenant.BaseTenantManage/ListTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "ListTenant"}
+        - {"name": "/api.base.tenant.BaseTenantManage/AddTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "AddTenant"}
+        - {"name": "/api.base.tenant.BaseTenantManage/EditTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "EditTenant"}
+        - {"name": "/api.base.tenant.BaseTenantManage/BatchAddTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "BatchAddTenant"}
+        - {"name": "/api.base.tenant.BaseTenantManage/BatchEditTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "BatchEditTenant"}
+        - {"name": "/api.base.tenant.BaseTenantManage/DetailTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DetailTenant"}
+        - {"name": "/api.base.tenant.BaseTenantManage/MultiTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "MultiTenant"}
+        - {"name": "/api.base.tenant.BaseTenantManage/DelTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DelTenant"}
+        - {"name": "/api.base.tenant.BaseTenantManage/QueryOneTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "QueryOneTenant"}
+        - {"name": "/api.base.tenant.BaseTenantManage/QueryTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "QueryTenant"}
+        - {"name": "/api.base.tenant.BaseTenantManage/CountTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "CountTenant"}
+        - {"name": "/api.base.tenant.BaseTenantManage/EnableTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "EnableTenant"}
+        - {"name": "/api.base.tenant.BaseTenantManage/DisableTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DisableTenant"}
+        - {"name": "/api.base.tenant.BaseTenantManage/GetTenantCache", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "GetTenantCache"}
+        - {"name": "/api.base.tenant.BaseTenantManage/SetTenantCache", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "SetTenantCache"}
+        - {"name": "/api.base.tenant.BaseTenantManage/MGetTenantCache", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "MGetTenantCache"}
+        - {"name": "/api.base.tenant.BaseTenantManage/MSetTenantCache", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "MSetTenantCache"}
+        - {"name": "/api.base.tenant.BaseTenantManage/DelTenantCache", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DelTenantCache"}
+        - {"name": "/tenant/api.base.iam.BaseIamManagePlus/UpdateTenantModules", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 UpdateTenantModules"}
+        - {"name": "/tenant/api.base.iam.BaseIamManagePlus/GetTenantModules", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 GetTenantModules"}
+        - {"name": "/api.base.tenant.BaseTenantManagePlus/GetSelectableParentTenants", "package": "api.base.tenant", "service": "BaseTenantManagePlus", "title": "GetSelectableParentTenants"}
+        - {"name": "/api.base.user.BaseUserManage/AddUser", "package": "api.base.user", "service": "BaseUserManage", "title": "AddUser"}
+        - {"name": "/api.base.user.BaseUserManage/DetailUser", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailUser"}
+        - {"name": "/api.base.user.BaseUserManage/MultiUser", "package": "api.base.user", "service": "BaseUserManage", "title": "MultiUser"}
+        - {"name": "/api.base.user.BaseUserManage/DelUser", "package": "api.base.user", "service": "BaseUserManage", "title": "DelUser"}
+        - {"name": "/api.base.user.BaseUserManage/QueryOneUser", "package": "api.base.user", "service": "BaseUserManage", "title": "QueryOneUser"}
+        - {"name": "/api.base.user.BaseUserManage/QueryUser", "package": "api.base.user", "service": "BaseUserManage", "title": "QueryUser"}
+        - {"name": "/api.base.user.BaseUserManage/ListUser", "package": "api.base.user", "service": "BaseUserManage", "title": "ListUser"}
+        - {"name": "/api.base.user.BaseUserManage/CountUser", "package": "api.base.user", "service": "BaseUserManage", "title": "CountUser"}
+        - {"name": "/api.base.user.BaseUserManage/EnableUser", "package": "api.base.user", "service": "BaseUserManage", "title": "EnableUser"}
+        - {"name": "/api.base.user.BaseUserManage/DisableUser", "package": "api.base.user", "service": "BaseUserManage", "title": "DisableUser"}
+        - {"name": "/api.base.user.BaseUserManage/ListThirdOAuthAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "ListThirdOAuthAccount"}
+        - {"name": "/api.base.user.BaseUserManage/DetailThirdOAuthAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailThirdOAuthAccount"}
+        - {"name": "/api.base.user.BaseUserManage/QueryThirdOAuthAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "QueryThirdOAuthAccount"}
+        - {"name": "/api.base.user.BaseUserManage/AddApp", "package": "api.base.user", "service": "BaseUserManage", "title": "AddApp"}
+        - {"name": "/api.base.user.BaseUserManage/DetailApp", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailApp"}
+        - {"name": "/api.base.user.BaseUserManage/MultiApp", "package": "api.base.user", "service": "BaseUserManage", "title": "MultiApp"}
+        - {"name": "/api.base.user.BaseUserManage/DelApp", "package": "api.base.user", "service": "BaseUserManage", "title": "DelApp"}
+        - {"name": "/api.base.user.BaseUserManage/QueryOneApp", "package": "api.base.user", "service": "BaseUserManage", "title": "QueryOneApp"}
+        - {"name": "/api.base.user.BaseUserManage/QueryApp", "package": "api.base.user", "service": "BaseUserManage", "title": "QueryApp"}
+        - {"name": "/api.base.user.BaseUserManage/ListApp", "package": "api.base.user", "service": "BaseUserManage", "title": "ListApp"}
+        - {"name": "/api.base.user.BaseUserManage/CountApp", "package": "api.base.user", "service": "BaseUserManage", "title": "CountApp"}
+        - {"name": "/api.base.user.BaseUserManage/EnableApp", "package": "api.base.user", "service": "BaseUserManage", "title": "EnableApp"}
+        - {"name": "/api.base.user.BaseUserManage/DisableApp", "package": "api.base.user", "service": "BaseUserManage", "title": "DisableApp"}
+        - {"name": "/api.base.user.BaseUserManage/GetAppCache", "package": "api.base.user", "service": "BaseUserManage", "title": "GetAppCache"}
+        - {"name": "/api.base.user.BaseUserManage/SetAppCache", "package": "api.base.user", "service": "BaseUserManage", "title": "SetAppCache"}
+        - {"name": "/api.base.user.BaseUserManage/MGetAppCache", "package": "api.base.user", "service": "BaseUserManage", "title": "MGetAppCache"}
+        - {"name": "/api.base.user.BaseUserManage/MSetAppCache", "package": "api.base.user", "service": "BaseUserManage", "title": "MSetAppCache"}
+        - {"name": "/api.base.user.BaseUserManage/DelAppCache", "package": "api.base.user", "service": "BaseUserManage", "title": "DelAppCache"}
+        - {"name": "/api.base.user.BaseUserManage/GetAppCacheByDomain", "package": "api.base.user", "service": "BaseUserManage", "title": "GetAppCacheByDomain"}
+        - {"name": "/api.base.user.BaseUserManage/SetAppCacheByDomain", "package": "api.base.user", "service": "BaseUserManage", "title": "SetAppCacheByDomain"}
+        - {"name": "/api.base.user.BaseUserManage/MGetAppCacheByDomain", "package": "api.base.user", "service": "BaseUserManage", "title": "MGetAppCacheByDomain"}
+        - {"name": "/api.base.user.BaseUserManage/MSetAppCacheByDomain", "package": "api.base.user", "service": "BaseUserManage", "title": "MSetAppCacheByDomain"}
+        - {"name": "/api.base.user.BaseUserManage/DelAppCacheByDomain", "package": "api.base.user", "service": "BaseUserManage", "title": "DelAppCacheByDomain"}
+        - {"name": "/api.base.user.BaseUserManage/AddAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "AddAuthThirdOAuth"}
+        - {"name": "/api.base.user.BaseUserManage/EditAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "EditAuthThirdOAuth"}
+        - {"name": "/api.base.user.BaseUserManage/DetailAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailAuthThirdOAuth"}
+        - {"name": "/api.base.user.BaseUserManage/DelAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "DelAuthThirdOAuth"}
+        - {"name": "/api.base.user.BaseUserManage/ListAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "ListAuthThirdOAuth"}
+        - {"name": "/api.base.user.BaseUserManage/EnableAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "EnableAuthThirdOAuth"}
+        - {"name": "/api.base.user.BaseUserManage/DisableAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "DisableAuthThirdOAuth"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/ListArtifactStorageProfile", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "ListArtifactStorageProfile"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/AddArtifactStorageProfile", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "AddArtifactStorageProfile"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/EditArtifactStorageProfile", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "EditArtifactStorageProfile"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/DetailArtifactStorageProfile", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "DetailArtifactStorageProfile"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/DelArtifactStorageProfile", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "DelArtifactStorageProfile"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/EnableArtifactStorageProfile", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "EnableArtifactStorageProfile"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/DisableArtifactStorageProfile", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "DisableArtifactStorageProfile"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/ListArtifactCallerPolicy", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "ListArtifactCallerPolicy"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/AddArtifactCallerPolicy", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "AddArtifactCallerPolicy"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/EditArtifactCallerPolicy", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "EditArtifactCallerPolicy"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/DetailArtifactCallerPolicy", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "DetailArtifactCallerPolicy"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/DelArtifactCallerPolicy", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "DelArtifactCallerPolicy"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/EnableArtifactCallerPolicy", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "EnableArtifactCallerPolicy"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/DisableArtifactCallerPolicy", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "DisableArtifactCallerPolicy"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/ListArtifactProcessorDefinition", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "ListArtifactProcessorDefinition"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/AddArtifactProcessorDefinition", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "AddArtifactProcessorDefinition"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/EditArtifactProcessorDefinition", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "EditArtifactProcessorDefinition"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/DetailArtifactProcessorDefinition", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "DetailArtifactProcessorDefinition"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/DelArtifactProcessorDefinition", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "DelArtifactProcessorDefinition"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/EnableArtifactProcessorDefinition", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "EnableArtifactProcessorDefinition"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/DisableArtifactProcessorDefinition", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "DisableArtifactProcessorDefinition"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/ListArtifactPreset", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "ListArtifactPreset"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/AddArtifactOutput", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "AddArtifactOutput"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/EditArtifactPreset", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "EditArtifactPreset"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/DetailArtifactPreset", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "DetailArtifactPreset"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/DelArtifactPreset", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "DelArtifactPreset"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/EnableArtifactPreset", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "EnableArtifactPreset"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/DisableArtifactPreset", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "DisableArtifactPreset"}
+        - {"name": "/api.base.safe.BaseSafeManagePlus/GetSensitiveWordStatus", "package": "api.base.safe", "service": "BaseSafeManagePlus", "title": "GetSensitiveWordStatus"}
+        - {"name": "/api.base.safe.BaseSafeManagePlus/ReloadSensitiveWords", "package": "api.base.safe", "service": "BaseSafeManagePlus", "title": "ReloadSensitiveWords"}
+        - {"name": "/api.base.safe.BaseSafeManage/DetailSensitiveWord", "package": "api.base.safe", "service": "BaseSafeManage", "title": "DetailSensitiveWord"}
+        - {"name": "/api.base.safe.BaseSafeManage/MultiSensitiveWord", "package": "api.base.safe", "service": "BaseSafeManage", "title": "MultiSensitiveWord"}
+        - {"name": "/api.base.safe.BaseSafeManage/QueryOneSensitiveWord", "package": "api.base.safe", "service": "BaseSafeManage", "title": "QueryOneSensitiveWord"}
+        - {"name": "/api.base.safe.BaseSafeManage/QuerySensitiveWord", "package": "api.base.safe", "service": "BaseSafeManage", "title": "QuerySensitiveWord"}
+        - {"name": "/api.base.safe.BaseSafeManage/CountSensitiveWord", "package": "api.base.safe", "service": "BaseSafeManage", "title": "CountSensitiveWord"}
+        - {"name": "/api.base.safe.BaseSafeManage/ListSensitiveWord", "package": "api.base.safe", "service": "BaseSafeManage", "title": "ListSensitiveWord"}
+        - {"name": "/api.base.safe.BaseSafeManage/AddSensitiveWordDraft", "package": "api.base.safe", "service": "BaseSafeManage", "title": "AddSensitiveWordDraft"}
+        - {"name": "/api.base.safe.BaseSafeManage/EditSensitiveWordDraft", "package": "api.base.safe", "service": "BaseSafeManage", "title": "EditSensitiveWordDraft"}
+        - {"name": "/api.base.safe.BaseSafeManage/PublishSensitiveWordDraft", "package": "api.base.safe", "service": "BaseSafeManage", "title": "PublishSensitiveWordDraft"}
+        - {"name": "/api.base.safe.BaseSafeManage/DelSensitiveWordDraft", "package": "api.base.safe", "service": "BaseSafeManage", "title": "DelSensitiveWordDraft"}
+        - {"name": "/api.base.safe.BaseSafeManage/DeprecateSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "DeprecateSensitiveWordVersion"}
+        - {"name": "/api.base.safe.BaseSafeManage/ActivateSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "ActivateSensitiveWordVersion"}
+        - {"name": "/api.base.safe.BaseSafeManage/DetailSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "DetailSensitiveWordVersion"}
+        - {"name": "/api.base.safe.BaseSafeManage/MultiSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "MultiSensitiveWordVersion"}
+        - {"name": "/api.base.safe.BaseSafeManage/QueryOneSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "QueryOneSensitiveWordVersion"}
+        - {"name": "/api.base.safe.BaseSafeManage/QuerySensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "QuerySensitiveWordVersion"}
+        - {"name": "/api.base.safe.BaseSafeManage/CountSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "CountSensitiveWordVersion"}
+        - {"name": "/api.base.safe.BaseSafeManage/ListSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "ListSensitiveWordVersion"}
+        - {"name": "/api.base.user.BaseUserManage/EditAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "EditAuth"}
+        - {"name": "/api.base.user.BaseUserManage/DetailAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailAuth"}
+        - {"name": "/api.base.user.BaseUserManage/GetAuthCache", "package": "api.base.user", "service": "BaseUserManage", "title": "GetAuthCache"}
+        - {"name": "/api.base.user.BaseUserManage/SetAuthCache", "package": "api.base.user", "service": "BaseUserManage", "title": "SetAuthCache"}
+        - {"name": "/api.base.user.BaseUserManage/DelAuthCache", "package": "api.base.user", "service": "BaseUserManage", "title": "DelAuthCache"}
+        - {"name": "/tenant/api.base.iam.BaseIamManagePlus/AssignTenantAdmin", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 AssignTenantAdmin"}
+        - {"name": "/tenant/api.base.iam.BaseIamManagePlus/GetPoliciesOperations", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 GetPoliciesOperations"}
+        - {"name": "/api.base.iam.BaseIamManagePlus/GetPoliciesOperations", "package": "api.base.iam", "service": "BaseIamManagePlus", "title": "平台 GetPoliciesOperations"}
+        - {"name": "/tenant/api.base.iam.BaseIamManagePlus/AddPoliciesOperations", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 AddPoliciesOperations"}
+        - {"name": "/api.base.iam.BaseIamManagePlus/AddPoliciesOperations", "package": "api.base.iam", "service": "BaseIamManagePlus", "title": "平台 AddPoliciesOperations"}
+        - {"name": "/tenant/api.base.iam.BaseIamManagePlus/DelPoliciesOperations", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 DelPoliciesOperations"}
+        - {"name": "/api.base.iam.BaseIamManagePlus/DelPoliciesOperations", "package": "api.base.iam", "service": "BaseIamManagePlus", "title": "平台 DelPoliciesOperations"}
+        - {"name": "/tenant/api.base.iam.BaseIamManagePlus/GetRoleOperations", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 GetRoleOperations"}
+        - {"name": "/api.base.iam.BaseIamManagePlus/GetRoleOperations", "package": "api.base.iam", "service": "BaseIamManagePlus", "title": "平台 GetRoleOperations"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/AddPolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 AddPolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/AddPolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 AddPolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/EditPolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 EditPolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/EditPolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 EditPolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/DetailPolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DetailPolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/DetailPolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 DetailPolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/MultiPolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 MultiPolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/MultiPolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 MultiPolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/DelPolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DelPolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/DelPolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 DelPolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/QueryOnePolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 QueryOnePolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/QueryOnePolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 QueryOnePolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/QueryPolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 QueryPolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/QueryPolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 QueryPolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/CountPolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 CountPolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/CountPolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 CountPolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/ListPolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 ListPolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/ListPolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 ListPolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/AllPolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 AllPolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/AllPolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 AllPolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/TreePolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 TreePolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/TreePolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 TreePolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/TreeCachePolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 TreeCachePolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/TreeCachePolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 TreeCachePolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/MovePoliciesTreeNode", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 MovePoliciesTreeNode"}
+        - {"name": "/api.base.iam.BaseIamManage/MovePoliciesTreeNode", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 MovePoliciesTreeNode"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/RepairPoliciesTreeRootID", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 RepairPoliciesTreeRootID"}
+        - {"name": "/api.base.iam.BaseIamManage/RepairPoliciesTreeRootID", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 RepairPoliciesTreeRootID"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/EnablePolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 EnablePolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/EnablePolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 EnablePolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/DisablePolicies", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DisablePolicies"}
+        - {"name": "/api.base.iam.BaseIamManage/DisablePolicies", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 DisablePolicies"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/SetPoliciesAllCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 SetPoliciesAllCache"}
+        - {"name": "/api.base.iam.BaseIamManage/SetPoliciesAllCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 SetPoliciesAllCache"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/DelPoliciesAllCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DelPoliciesAllCache"}
+        - {"name": "/api.base.iam.BaseIamManage/DelPoliciesAllCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 DelPoliciesAllCache"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/TreeCacheRole", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 TreeCacheRole"}
+        - {"name": "/api.base.iam.BaseIamManage/TreeCacheRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 TreeCacheRole"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/GetRoleCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 GetRoleCache"}
+        - {"name": "/api.base.iam.BaseIamManage/GetRoleCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 GetRoleCache"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/SetRoleCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 SetRoleCache"}
+        - {"name": "/api.base.iam.BaseIamManage/SetRoleCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 SetRoleCache"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/MGetRoleCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 MGetRoleCache"}
+        - {"name": "/api.base.iam.BaseIamManage/MGetRoleCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 MGetRoleCache"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/MSetRoleCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 MSetRoleCache"}
+        - {"name": "/api.base.iam.BaseIamManage/MSetRoleCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 MSetRoleCache"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/DelRoleCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DelRoleCache"}
+        - {"name": "/api.base.iam.BaseIamManage/DelRoleCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 DelRoleCache"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/SetRoleAllCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 SetRoleAllCache"}
+        - {"name": "/api.base.iam.BaseIamManage/SetRoleAllCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 SetRoleAllCache"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/DelRoleAllCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DelRoleAllCache"}
+        - {"name": "/api.base.iam.BaseIamManage/DelRoleAllCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 DelRoleAllCache"}
+        - {"name": "/api.base.artifact.BaseArtifactManagePlus/CreateTask", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "CreateTask"}
+        - {"name": "/api.base.artifact.BaseArtifactManagePlus/ListTasks", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "ListTasks"}
+        - {"name": "/api.base.artifact.BaseArtifactManagePlus/GetTask", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "GetTask"}
+        - {"name": "/api.base.artifact.BaseArtifactManagePlus/CancelTask", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "CancelTask"}
+        - {"name": "/api.base.artifact.BaseArtifactManagePlus/RetryTask", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "RetryTask"}
+        - {"name": "/api.base.artifact.BaseArtifactManagePlus/TestStorageProfile", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "TestStorageProfile"}
+        - {"name": "/api.base.iam.BaseIamPortalPlus/GetStaffOperations", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 GetStaffOperations"}

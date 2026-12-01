@@ -1,0 +1,390 @@
+
+
+syntax = "proto3";
+package api.base.stat;
+option go_package = "github.com/zhixingdx/public/api/base/stat/v1;stat";
+option java_multiple_files = true;
+option java_package = "api.base.stat";
+
+import "apicommon/v1/biz_call.proto";
+import "google/protobuf/struct.proto";
+
+// 返回 data 为 map 类型
+message GetCountReply {
+  // 返回数据
+  map<string, int64> data = 1;
+}
+
+// 获取多个计数 如文章阅读数/点赞数/收藏数 存储使用 redis 的 map 类型
+message GetCountMapReply {
+  // 返回数据
+  map<string, GetCountReply> data = 1;
+}
+
+// 计数操作
+message CountOpItem {
+  // type 重置 / 向上累加 / 向下累加
+  // 可取 reset / incr / decr
+  string type = 1;
+  // value
+  int64 value = 2;
+}
+
+// 计数 key 操作
+message CountKeyOpItem {
+  // key
+  string key = 1;
+  // 操作
+  repeated CountOpItem ops = 2;
+  // 扩展信息，用于写入日志，确保可序列化
+  google.protobuf.Struct extra = 3;
+}
+
+// 计数操作
+message CountOpRequest {
+  //  服务
+  string service = 1;
+  // 操作
+  string action = 2;
+  // ops
+  repeated CountKeyOpItem ops = 3;
+  google.protobuf.Struct extra = 4;
+}
+
+// map 类型的计数操作
+message CountMapKeyOpItem {
+  string key = 1;
+  repeated CountKeyOpItem ops = 3;
+}
+
+// map 类型的计数操作
+message CountMapOpRequest {
+  //  服务
+  string service = 1;
+  // 操作
+  string action = 2;
+  // keys
+  repeated CountMapKeyOpItem ops = 3;
+  // 扩展信息，用于写入日志，确保可序列化
+  google.protobuf.Struct extra = 4;
+}
+
+// 获取计数 如文章阅读数
+message GetCountRequest {
+  //  服务
+  string service = 1;
+  // 操作
+  string action = 2;
+  // keys
+  repeated string keys = 3;
+  // 操作 如果有值则进行操作 再返回最新数据
+  repeated CountKeyOpItem ops = 4;
+}
+
+message GetCountMapRequest {
+  //  服务
+  string service = 1;
+  // 操作
+  string action = 2;
+  // keys
+  repeated string keys = 3;
+  // 操作 如果有值则进行操作 再返回最新数据
+  repeated CountMapKeyOpItem ops = 4;
+}
+
+// 执行统计查询请求
+message ExecStatQueryRequest {
+  // 模板的稳定编码。
+  string code = 1;
+  // 动态参数
+  google.protobuf.Struct params = 2;
+}
+
+// 执行统计查询响应
+message ExecStatQueryReply {
+  // 查询结果（原始 OpenSearch 响应）
+  google.protobuf.Struct data = 1;
+  // 是否来自缓存
+  bool fromCache = 2;
+  // 命中总数
+  int64 total = 3;
+  // 实际执行的发布版本 ID。
+  string versionID = 4;
+}
+
+// 清除统计查询缓存请求
+message ClearStatQueryCacheRequest {
+  // 模板编码，空表示当前 Realm 全部模板。
+  string code = 1;
+}
+
+message SetQueryTemplateVisibilityRequest {
+  string id = 1;
+  string visibilityScope = 2;
+  repeated string visibleTenants = 3;
+}
+
+// 投影配置
+message ProjectionConfig {
+  string service = 1;
+  string action = 2;
+  string sourceType = 3;
+  string targetType = 4;
+  string targetIndex = 5;
+  string docIDMode = 6;
+  string rootField = 7;
+  repeated string subFields = 8;
+  map<string, string> fieldMapping = 9;
+  bool enabled = 10;
+  string remark = 11;
+}
+
+// 幂等注册投影配置
+message EnsureProjectionRequest { ProjectionConfig projection = 1; }
+
+// 查询投影配置
+message GetProjectionRequest {
+  string service = 1;
+  string action = 2;
+  string targetType = 3;
+  string sourceType = 4;
+}
+
+// 投影配置响应
+message ProjectionReply { ProjectionConfig projection = 1; }
+
+// 显式校准投影请求
+message SyncProjectionRequest {
+  string service = 1;
+  string action = 2;
+  string targetType = 3;
+  repeated string keys = 4;
+  int32 limit = 5;
+  string sourceType = 6;
+}
+
+// 显式校准投影响应
+message SyncProjectionReply {
+  int32 success = 1;
+  int32 failed = 2;
+  repeated string failedKeys = 3;
+}
+
+// EngagementPrincipal 是已由可信接入层验证的稳定账号主体引用。
+message EngagementPrincipal {
+  // authority 必须原样使用 BaseSafe ParseToken 返回的 service。
+  string authority = 1;
+  // id 必须是该 authority 下跨 Token 换发不变的账号 ID。
+  string id = 2;
+}
+
+// EngagementContext 是可选的业务无关上下文引用。
+message EngagementContext {
+  string type = 1;
+  string id = 2;
+}
+
+// EngagementRoute 是 Open 返回的不可信分片定位提示，不承担授权。
+message EngagementRoute {
+  string version = 1;
+  uint32 shard = 2;
+}
+
+// EngagementSignal 只表达通用参与状态，不编码业务事件。
+enum EngagementSignal {
+  ENGAGEMENT_SIGNAL_UNSPECIFIED = 0;
+  ENGAGEMENT_SIGNAL_ACTIVE = 1;
+  ENGAGEMENT_SIGNAL_HEARTBEAT = 2;
+  ENGAGEMENT_SIGNAL_INACTIVE = 3;
+  ENGAGEMENT_SIGNAL_BLOCKED = 4;
+  ENGAGEMENT_SIGNAL_RESET = 5;
+}
+
+// EngagementDecision 是 Runtime 对单次证据的稳定领域判定。
+enum EngagementDecision {
+  ENGAGEMENT_DECISION_UNSPECIFIED = 0;
+  ENGAGEMENT_DECISION_ACCEPTED = 1;
+  ENGAGEMENT_DECISION_IGNORED = 2;
+  ENGAGEMENT_DECISION_RESYNC_REQUIRED = 3;
+  ENGAGEMENT_DECISION_TERMINAL = 4;
+}
+
+// EngagementProgressSnapshot 是 MySQL 权威进度的精确键快照。
+message EngagementProgressSnapshot {
+  int64 acceptedDurationMS = 1;
+  uint64 sessionCount = 2;
+  uint64 revision = 3;
+  int64 asOfUnixMS = 4;
+  string lastEventID = 5;
+  // 同身份、业务对象及内容版本的有效服务端时间区间并集。
+  int64 uniqueAcceptedDurationMS = 6;
+  // 历史未回填或证据不完整时为 false，禁止回退原始累计。
+  bool uniqueDurationComplete = 7;
+}
+
+// OpenEngagementSessionRequest 打开一个冻结身份、对象、策略与截止时间的会话。
+// Runtime 请求刻意不声明 buf.validate 规则，避免全局校验器回显敏感字段值。
+message OpenEngagementSessionRequest {
+  api.apicommon.BizCall bizCall = 1;
+  // revision 是调用业务维护的不透明、不可变版本；base-stat 内部自行派生摘要。
+  string revision = 2;
+  EngagementPrincipal principal = 3;
+  EngagementContext context = 4;
+  int64 authorizationNotAfterUnixMS = 5;
+  optional int64 absoluteDeadlineUnixMS = 6;
+  string openIdempotencyKey = 7;
+}
+
+// OpenEngagementSessionReply 返回后续写入所需的会话凭据和持久进度快照。
+message OpenEngagementSessionReply {
+  string sessionID = 1;
+  EngagementRoute route = 2;
+  string fence = 3;
+  uint64 nextSequence = 4;
+  string nonce = 5;
+  int64 heartbeatMS = 6;
+  int64 maxGapMS = 7;
+  int64 idleMS = 8;
+  int64 sessionHardDeadlineUnixMS = 9;
+  int64 authorizationNotAfterUnixMS = 10;
+  int64 openRetryUntilUnixMS = 11;
+  int64 openedAtUnixMS = 12;
+  EngagementProgressSnapshot progress = 13;
+}
+
+// RefreshEngagementSessionRequest 原子延长同一会话的授权租约。
+message RefreshEngagementSessionRequest {
+  string sessionID = 1;
+  EngagementRoute route = 2;
+  string fence = 3;
+  uint64 sequence = 4;
+  string nonce = 5;
+  int64 authorizationNotAfterUnixMS = 6;
+  string refreshIdempotencyKey = 7;
+}
+
+// RefreshEngagementSessionReply 返回零增量有序操作的新续做凭据。
+message RefreshEngagementSessionReply {
+  string sessionID = 1;
+  EngagementRoute route = 2;
+  string fence = 3;
+  string newNonce = 4;
+  uint64 nextSequence = 5;
+  int64 authorizationNotAfterUnixMS = 6;
+  uint64 persistedThroughSequence = 7;
+}
+
+// ReportEngagementSignalRequest 提交单个有序状态证据。
+message ReportEngagementSignalRequest {
+  string sessionID = 1;
+  EngagementRoute route = 2;
+  string fence = 3;
+  uint64 sequence = 4;
+  string nonce = 5;
+  EngagementSignal signal = 6;
+  optional int64 progressOffset = 7;
+  optional int64 clientOccurredAtUnixMS = 8;
+}
+
+// ReportEngagementSignalReply 返回服务端判定和下一次续做凭据。
+message ReportEngagementSignalReply {
+  EngagementDecision decision = 1;
+  string newNonce = 2;
+  uint64 nextSequence = 3;
+  int64 acceptedDeltaMS = 4;
+  int64 hotAcceptedDurationMS = 5;
+  uint64 persistedThroughSequence = 6;
+  int64 serverTimeUnixMS = 7;
+}
+
+// CloseEngagementSessionRequest 幂等关闭会话并消费一个客户端序列。
+message CloseEngagementSessionRequest {
+  string sessionID = 1;
+  EngagementRoute route = 2;
+  string fence = 3;
+  uint64 sequence = 4;
+  string nonce = 5;
+  string closeIdempotencyKey = 6;
+}
+
+// CloseEngagementSessionReply 返回终态判定和最终热水位。
+message CloseEngagementSessionReply {
+  EngagementDecision decision = 1;
+  int64 acceptedDeltaMS = 2;
+  int64 hotAcceptedDurationMS = 3;
+  uint64 persistedThroughSequence = 4;
+  int64 serverTimeUnixMS = 5;
+}
+
+// GetEngagementProgressRequest 按 principal 或当前 metadata Client ID
+// 查询精确权威结果。
+message GetEngagementProgressRequest {
+  api.apicommon.BizCall bizCall = 1;
+  string revision = 2;
+  EngagementPrincipal principal = 3;
+}
+
+// GetEngagementProgressReply 返回 MySQL 权威进度，不混入 Redis 热值。
+message GetEngagementProgressReply { EngagementProgressSnapshot progress = 1; }
+
+// EngagementIdentityKind 是权威进度的归属类型；UNSPECIFIED 仅用于列表不过滤。
+enum EngagementIdentityKind {
+  ENGAGEMENT_IDENTITY_KIND_UNSPECIFIED = 0;
+  ENGAGEMENT_IDENTITY_KIND_CLIENT = 1;
+  ENGAGEMENT_IDENTITY_KIND_PRINCIPAL = 2;
+}
+
+// EngagementBizCallParticipant 是一个产生过正有效时长的通用参与身份。
+// principal 与 clientID 字段按 identityKind 二选一返回，不包含内部摘要或事件
+// ID。
+message EngagementBizCallParticipant {
+  EngagementIdentityKind identityKind = 1;
+  EngagementPrincipal principal = 2;
+  string clientIDVersion = 3;
+  string clientID = 4;
+  int64 acceptedDurationMS = 5;
+  uint64 sessionCount = 6;
+  uint64 revision = 7;
+  int64 asOfUnixMS = 8;
+  int64 uniqueAcceptedDurationMS = 9;
+  bool uniqueDurationComplete = 10;
+}
+
+// ListEngagementBizCallParticipantsRequest
+// 按 BizCall 不可变版本分页读取权威参与结果。identityKind
+// 未指定时同时返回游客和登录主体；cursor 只能用于原查询续页。
+message ListEngagementBizCallParticipantsRequest {
+  api.apicommon.BizCall bizCall = 1;
+  string revision = 2;
+  EngagementIdentityKind identityKind = 3;
+  uint32 pageSize = 4;
+  string cursor = 5;
+}
+
+// ListEngagementBizCallParticipantsReply 使用 keyset
+// cursor，刻意不执行高成本总数统计。
+message ListEngagementBizCallParticipantsReply {
+  repeated EngagementBizCallParticipant data = 1;
+  string nextCursor = 2;
+}
+
+// GetEngagementBizCallSummaryRequest 按 BizCall 不可变版本读取固定汇总。
+message GetEngagementBizCallSummaryRequest {
+  api.apicommon.BizCall bizCall = 1;
+  string revision = 2;
+  EngagementIdentityKind identityKind = 3;
+}
+
+// GetEngagementBizCallSummaryReply 返回已持久化权威进度的通用汇总。
+message GetEngagementBizCallSummaryReply {
+  uint64 participantCount = 1;
+  uint64 principalParticipantCount = 2;
+  uint64 clientParticipantCount = 3;
+  int64 totalAcceptedDurationMS = 4;
+  int64 averageAcceptedDurationMS = 5;
+  uint64 totalSessionCount = 6;
+  // 只汇总完整投影；存在待校准人员时不能展示为全量观看时长。
+  int64 totalUniqueAcceptedDurationMS = 7;
+  int64 averageUniqueAcceptedDurationMS = 8;
+  uint64 incompleteParticipantCount = 9;
+}

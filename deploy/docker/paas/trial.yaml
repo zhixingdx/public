@@ -1,0 +1,34 @@
+services:
+  hydra:
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-hydra:v26.2.0@sha256:f59c2f7f4969269b154fa34c57bc4b849263ebedbcaf8114aaeb1658a3007b4b
+  hydra-migrate:
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-hydra:v26.2.0@sha256:f59c2f7f4969269b154fa34c57bc4b849263ebedbcaf8114aaeb1658a3007b4b
+  object-store:
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-minio:RELEASE.2025-10-15T17-29-55Z@sha256:137cb7f17812c965fb22f59b49cc5d18bf90d7d26b7020d6c6701eff127ea1a2
+  object-bucket:
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-minio:RELEASE.2025-10-15T17-29-55Z@sha256:137cb7f17812c965fb22f59b49cc5d18bf90d7d26b7020d6c6701eff127ea1a2
+  temporal-schema:
+    platform: linux/amd64
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-admin-tools:1.32.2@sha256:d6655e288364110b61204fbae5f103232b2c5c78e647a27bc11603d274145809
+    depends_on: {mysql: {condition: service_healthy}}
+    env_file: ${OIPIVOT_LOCAL_DIR:-../base/.local}/management/temporal.env
+    entrypoint: [sh, /setup.sh]
+    volumes: [./temporal-schema.sh:/setup.sh:ro]
+  temporal:
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-server:1.32.2@sha256:3e11544607762c3187c12a63e289e03beddf46c21ebb52b47ccb77db179d6313
+    depends_on:
+      temporal-schema: {condition: service_completed_successfully}
+    volumes: [./temporal-dynamic.yaml:/etc/temporal/config/dynamicconfig/docker.yaml:ro]
+    healthcheck:
+      test: [CMD, nc, -z, temporal, '7233']
+      interval: 3s
+      timeout: 3s
+      retries: 60
+  temporal-namespace:
+    platform: linux/amd64
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-admin-tools:1.32.2@sha256:d6655e288364110b61204fbae5f103232b2c5c78e647a27bc11603d274145809
+    depends_on: {temporal: {condition: service_healthy}}
+    environment: {TEMPORAL_ADDRESS: 'temporal:7233'}
+    entrypoint: [sh, -ec]
+    command: ['temporal operator namespace describe -n default >/dev/null 2>&1 || temporal operator namespace create -n default']
+    restart: 'on-failure:5'

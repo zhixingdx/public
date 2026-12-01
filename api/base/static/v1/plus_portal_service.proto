@@ -1,0 +1,70 @@
+syntax = "proto3";
+package api.base.static;
+option go_package = "github.com/zhixingdx/public/api/base/static/v1;static";
+option java_multiple_files = true;
+option java_package = "api.base.static";
+
+import "google/api/annotations.proto";
+import "base/static/v1/plus_message.proto";
+import "base/static/v1/auto_portal_message.proto";
+import "apicommon/v1/common.proto";
+
+service BaseStaticPortalPlus {
+  // [免鉴权] 获取公开文件访问权限（通过 URL host 匹配，验证 publicDir）
+  rpc GetPublicFileAccess(GetPublicFileAccessRequest)
+      returns (GetPublicFileAccessReply) {
+    option (google.api.http) = {
+      get : "/api/base/static/portal/file/public/access",
+    };
+  };
+  // 获取上传凭证
+  rpc GetUploadCredential(GetUploadCredentialRequest)
+      returns (GetUploadCredentialReply) {
+    option (google.api.http) = {
+      get : "/api/base/static/portal/getUploadCredential",
+    };
+  };
+  // 获取当前租户对象存储用量（总字节及一级子路径聚合）；租户由登录上下文决定，路径突出存储资源
+  rpc GetTenantStorageUsage(GetTenantStorageUsageRequest)
+      returns (GetTenantStorageUsageReply) {
+    option (google.api.http) = {
+      get : "/api/base/static/portal/storage/usage",
+    };
+  };
+  // 获取文件元数据（通过 S3 key 或 URL，无需下载文件）
+  rpc GetFileMetadata(GetFileMetadataRequest) returns (GetFileMetadataReply) {};
+  // 内网业务保存前确认租户的临时直传对象，返回可持久化的地址。
+  rpc ConfirmTemporaryUploads(ConfirmTemporaryUploadsRequest)
+      returns (ConfirmTemporaryUploadsReply) {};
+  // 按 key 或 URL 批量删除对象
+  rpc DeleteObjects(DeleteObjectsRequest) returns (DeleteObjectsReply) {};
+  // 获取私有文件访问权限（支持批量，返回预签名 URL）
+  rpc GetPrivateFileAccess(GetPrivateFileAccessRequest)
+      returns (GetPrivateFileAccessReply) {};
+  // 清理文档内容中的预签名 URL（移除授权参数）
+  rpc CleanPresignedURLsInContent(CleanPresignedURLsInContentRequest)
+      returns (api.apicommon.Str) {};
+  // 重新授权文档内容中的 URL（添加授权参数）
+  rpc ReauthorizeURLsInContent(ReauthorizeURLsInContentRequest)
+      returns (ReauthorizeURLsInContentReply) {};
+  // [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
+  rpc UploadFromURL(UploadFromURLRequest) returns (UploadTaskPortalDetailReply) {
+    option (google.api.http) = {
+      post : "/api/base/static/portal/uploadTask/fromURL",
+      body : "*"
+    };
+  };
+  // [免权限] 查询当前租户上传任务状态（仍需登录）。
+  rpc GetUploadTask(OneUploadTaskPortalRequest) returns (UploadTaskPortalDetailReply) {
+    option (google.api.http) = {
+      get : "/api/base/static/portal/uploadTask/get"
+    };
+  };
+  // [免权限] 取消当前租户上传任务（仍需登录）。
+  rpc CancelUploadTask(OneUploadTaskPortalRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post : "/api/base/static/portal/uploadTask/cancel",
+      body : "*"
+    };
+  };
+}

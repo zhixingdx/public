@@ -1,0 +1,43 @@
+syntax = "proto3";
+package api.base.dataset;
+import "google/protobuf/struct.proto";
+option java_multiple_files = true;
+option java_package = "api.base.dataset";
+option go_package = "github.com/zhixingdx/public/api/base/dataset/v1;dataset";
+
+// 范围属于稳定资源，同一 Realm 的所有版本共享一次授权决定。
+message SetVisibilityRequest {
+  string kind = 1;
+  string id = 2;
+  string visibilityScope = 3;
+  repeated string visibleTenants = 4;
+}
+message ReadDatasetRequest {
+  string kind = 1;
+  string name = 2;
+  optional string versionID = 3;
+}
+message PublishedDatasetReply {
+  string kind = 1;
+  string name = 2;
+  string title = 3;
+  string versionID = 4;
+  int64 revision = 5;
+  repeated google.protobuf.Struct options = 6;
+  google.protobuf.Struct content = 7;
+  google.protobuf.Struct schema = 8;
+}
+message RegionChildrenRequest {
+  // 空父编码仅查询国家和地区；非空时仅查询该编码的直接下级。
+  string parentCode = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+}
+message RegionCodesRequest { repeated string codes = 1; }
+message RegionItem {
+  string code = 1;
+  string parentCode = 2;
+  string level = 3;
+  string title = 4;
+}
+message RegionItemsReply { repeated RegionItem data = 1; bool hasMore = 2; }

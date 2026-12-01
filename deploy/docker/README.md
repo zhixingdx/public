@@ -1,0 +1,49 @@
+# OIPivot Docker 部署包
+
+业务方可在公共仓的 `deploy/docker/` 直接运行以下命令，或在固定版本的部署包中运行。需要 Docker（支持 linux/amd64）、支持 `config --no-env-resolution` 的 Docker Compose、Bash、Python 3.9 或以上版本、OpenSSL、mkcert 和 curl，并能拉取广州 SWR 公开镜像。首次启动前执行 `mkcert -install`，让本机浏览器信任本地证书。平台与租户页面使用已编译的公开镜像。MySQL 初始化只分配库和账号，各后端启动时创建自己的表、索引并读取业务种子。
+
+```sh
+# 首次把下面的示例替换为管理员实际手机号
+OIPIVOT_ADMIN_PHONE=13800000000 ./base/start.sh
+./tenant-web/start.sh
+```
+
+员工工作台地址为 `https://localhost:8002/staff/login`，用户名为 `admin-1000`，首次密码保存在 `base/.local/staff-password`。租户宿主地址为 `https://localhost:8011`。启动会自动创建缺少的 `.env.local`。如需自定义，可在首次启动前按 `.env.example` 创建它，在 `base/.env.local` 设置 `PLATFORM_PORT` 和固定的 `COMPOSE_PROJECT_NAME`，租户端口在 `tenant-web/.env.local` 设置 `TENANT_WEB_PORT`。请在首次启动前确定项目名，Docker 按该名称识别数据卷。手机号仅用于初始化原始登录模板，已有管理员和自定义登录配置会继续沿用。
+
+再次执行相同的启动命令即可复用密码、加密密钥和数据卷。单项示例为 `./base/start.sh base-notify`，`./base/start.sh all` 启动全部 19 个后端。扩展服务所需的短信、RTC、模型或其他外部供应商凭据由业务方填写。部署包按 digest 固定本次打包的后端和基础镜像，升级前保留当前部署包和配套备份。
+
+## 内网 gRPC
+
+默认部署使用当前 Compose 项目的受信网络，后端 gRPC 端口仅在项目网络内访问。只将受信容器加入该网络。服务镜像负责发送调用方身份；平台和租户页面仍通过 HTTPS 与 IAM 登录。需要强工作负载身份的环境可单独配置接收端 `server.grpc.mtls` 和调用端 `grpcClientTLS`，并为各工作负载签发匹配其服务身份的 SPIFFE 证书。
+
+升级到统一 gRPC 身份头时，同批更新 Static、Analysis 和 Artifact，以及 RAG 和 Workflow。业务方应使用同一批部署包内锁定的镜像。平台桶的远程转存使用 `base-static:platform-files` 策略，只授权 `remote_transfer` 写入 `platform-files` 的 `artifact-transfer/tenants` 前缀。初始化会更新旧包的原始默认清单。自定义清单需按实际 Profile、操作和目标目录核对；已登记的数据库策略保留原设置。若升级时复用正在运行的同一 Artifact 镜像，请在初始化后执行以下命令，让容器重新挂载更新后的配置并载入新增策略。
+
+```sh
+docker compose --env-file base/.env.local -f base/compose.yaml up -d --no-deps --force-recreate base-artifact
+```
+
+## 备份与恢复
+
+在部署包目录执行下列命令。备份包含私钥与业务数据，目录应放在仅管理员可读的加密存储。先停止本项目全部容器，保留数据卷。备份工具会拒绝复制仍在使用的卷。
+
+```sh
+docker compose --env-file base/.env.local -f base/compose.yaml --profile extended stop
+# 已启动租户宿主时也停止它
+docker compose --env-file base/.env.local --env-file tenant-web/.env.local -f base/compose.yaml -f tenant-web/compose.yaml stop tenant-web
+python3 backup.py backup /安全目录/oipivot-backup
+```
+
+恢复时解压同版部署包到空目录，使用已停止的原项目以外的新项目名，或在新机器上使用原项目名。备份会记录原部署的环境文件。用环境变量可以指定恢复演练的项目名及端口；后续每次操作都要使用同一组设置。恢复会先验证文件校验和，目标已存在配置或卷时会停止。备份的端口及域名保存在配置里，迁移到其他浏览器时须信任原 HTTPS 公共根证书 `base/.local/web-tls/rootCA.pem`（旧安装可从原机 mkcert 获取）。
+
+```sh
+export COMPOSE_PROJECT_NAME=oipivot-restored
+python3 backup.py restore /安全目录/oipivot-backup
+./base/start.sh
+./tenant-web/start.sh
+```
+
+遇到“请从同一次备份恢复”时，保留现场，用上述流程在干净目标恢复并验证，再切换业务。数据库、对象存储和密钥目录需要来自同一备份。备份后原部署可直接重新启动。
+
+## 维护者打包
+
+需要归档并锁定镜像时，在仓库根目录安装 PyYAML，执行 `python3 deploy/docker/package.py --tag dev --pull`。产物为 `out/oipivot-docker.tar.gz`。省略 `--pull` 会优先使用本机已拉取标签的 SWR digest。流水线可通过 `--output` 指定导出位置。
