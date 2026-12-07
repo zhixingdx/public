@@ -8,6 +8,7 @@ package tenant
 
 import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
+	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -2803,6 +2804,432 @@ func (x *TenantCrossListRow) GetNameI18N() map[string]string {
 	return nil
 }
 
+// QueryCrossTenantPortalRequest 限定门户跨租户目录查询仅允许公开目录筛选条件，剥离联系方式盲索引枚举。
+type QueryCrossTenantPortalRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	Company       *string                `protobuf:"bytes,4,opt,name=company,proto3,oneof" json:"company,omitempty"`
+	Kind          *string                `protobuf:"bytes,7,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
+	Country       *string                `protobuf:"bytes,8,opt,name=country,proto3,oneof" json:"country,omitempty"`
+	Province      *string                `protobuf:"bytes,9,opt,name=province,proto3,oneof" json:"province,omitempty"`
+	City          *string                `protobuf:"bytes,10,opt,name=city,proto3,oneof" json:"city,omitempty"`
+	IsVerified    *bool                  `protobuf:"varint,12,opt,name=isVerified,proto3,oneof" json:"isVerified,omitempty"`
+	UnitTypeID    *string                `protobuf:"bytes,13,opt,name=unitTypeID,proto3,oneof" json:"unitTypeID,omitempty"`
+	RegionID      *string                `protobuf:"bytes,15,opt,name=regionID,proto3,oneof" json:"regionID,omitempty"`
+	IdNot         *string                `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	IdIn          []string               `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	IdNotIn       []string               `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	NameLike      *string                `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	KindIn        []string               `protobuf:"bytes,641,rep,name=kindIn,proto3" json:"kindIn,omitempty"`
+	KindNotIn     []string               `protobuf:"bytes,642,rep,name=kindNotIn,proto3" json:"kindNotIn,omitempty"`
+	CountryIn     []string               `protobuf:"bytes,661,rep,name=countryIn,proto3" json:"countryIn,omitempty"`
+	ProvinceIn    []string               `protobuf:"bytes,681,rep,name=provinceIn,proto3" json:"provinceIn,omitempty"`
+	CityIn        []string               `protobuf:"bytes,701,rep,name=cityIn,proto3" json:"cityIn,omitempty"`
+	Limit         *int32                 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	Offset        *int64                 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	SortOrder     []*v1.SortOrder        `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryCrossTenantPortalRequest) Reset() {
+	*x = QueryCrossTenantPortalRequest{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryCrossTenantPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryCrossTenantPortalRequest) ProtoMessage() {}
+
+func (x *QueryCrossTenantPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryCrossTenantPortalRequest.ProtoReflect.Descriptor instead.
+func (*QueryCrossTenantPortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *QueryCrossTenantPortalRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetCompany() string {
+	if x != nil && x.Company != nil {
+		return *x.Company
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetCountry() string {
+	if x != nil && x.Country != nil {
+		return *x.Country
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetProvince() string {
+	if x != nil && x.Province != nil {
+		return *x.Province
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetCity() string {
+	if x != nil && x.City != nil {
+		return *x.City
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetIsVerified() bool {
+	if x != nil && x.IsVerified != nil {
+		return *x.IsVerified
+	}
+	return false
+}
+
+func (x *QueryCrossTenantPortalRequest) GetUnitTypeID() string {
+	if x != nil && x.UnitTypeID != nil {
+		return *x.UnitTypeID
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetRegionID() string {
+	if x != nil && x.RegionID != nil {
+		return *x.RegionID
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetKindIn() []string {
+	if x != nil {
+		return x.KindIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetKindNotIn() []string {
+	if x != nil {
+		return x.KindNotIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetCountryIn() []string {
+	if x != nil {
+		return x.CountryIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetProvinceIn() []string {
+	if x != nil {
+		return x.ProvinceIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetCityIn() []string {
+	if x != nil {
+		return x.CityIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetLimit() int32 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+func (x *QueryCrossTenantPortalRequest) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *QueryCrossTenantPortalRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+// ListCrossTenantPortalRequest 限定门户跨租户目录分页查询仅允许公开目录筛选条件。
+type ListCrossTenantPortalRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	Company       *string                `protobuf:"bytes,4,opt,name=company,proto3,oneof" json:"company,omitempty"`
+	Kind          *string                `protobuf:"bytes,7,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
+	Country       *string                `protobuf:"bytes,8,opt,name=country,proto3,oneof" json:"country,omitempty"`
+	Province      *string                `protobuf:"bytes,9,opt,name=province,proto3,oneof" json:"province,omitempty"`
+	City          *string                `protobuf:"bytes,10,opt,name=city,proto3,oneof" json:"city,omitempty"`
+	IsVerified    *bool                  `protobuf:"varint,12,opt,name=isVerified,proto3,oneof" json:"isVerified,omitempty"`
+	UnitTypeID    *string                `protobuf:"bytes,13,opt,name=unitTypeID,proto3,oneof" json:"unitTypeID,omitempty"`
+	RegionID      *string                `protobuf:"bytes,15,opt,name=regionID,proto3,oneof" json:"regionID,omitempty"`
+	IdNot         *string                `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	IdIn          []string               `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	IdNotIn       []string               `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	NameLike      *string                `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	KindIn        []string               `protobuf:"bytes,641,rep,name=kindIn,proto3" json:"kindIn,omitempty"`
+	KindNotIn     []string               `protobuf:"bytes,642,rep,name=kindNotIn,proto3" json:"kindNotIn,omitempty"`
+	CountryIn     []string               `protobuf:"bytes,661,rep,name=countryIn,proto3" json:"countryIn,omitempty"`
+	ProvinceIn    []string               `protobuf:"bytes,681,rep,name=provinceIn,proto3" json:"provinceIn,omitempty"`
+	CityIn        []string               `protobuf:"bytes,701,rep,name=cityIn,proto3" json:"cityIn,omitempty"`
+	Page          *int32                 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize      *int32                 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
+	SortOrder     []*v1.SortOrder        `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListCrossTenantPortalRequest) Reset() {
+	*x = ListCrossTenantPortalRequest{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCrossTenantPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCrossTenantPortalRequest) ProtoMessage() {}
+
+func (x *ListCrossTenantPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCrossTenantPortalRequest.ProtoReflect.Descriptor instead.
+func (*ListCrossTenantPortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *ListCrossTenantPortalRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetCompany() string {
+	if x != nil && x.Company != nil {
+		return *x.Company
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetCountry() string {
+	if x != nil && x.Country != nil {
+		return *x.Country
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetProvince() string {
+	if x != nil && x.Province != nil {
+		return *x.Province
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetCity() string {
+	if x != nil && x.City != nil {
+		return *x.City
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetIsVerified() bool {
+	if x != nil && x.IsVerified != nil {
+		return *x.IsVerified
+	}
+	return false
+}
+
+func (x *ListCrossTenantPortalRequest) GetUnitTypeID() string {
+	if x != nil && x.UnitTypeID != nil {
+		return *x.UnitTypeID
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetRegionID() string {
+	if x != nil && x.RegionID != nil {
+		return *x.RegionID
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetKindIn() []string {
+	if x != nil {
+		return x.KindIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetKindNotIn() []string {
+	if x != nil {
+		return x.KindNotIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetCountryIn() []string {
+	if x != nil {
+		return x.CountryIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetProvinceIn() []string {
+	if x != nil {
+		return x.ProvinceIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetCityIn() []string {
+	if x != nil {
+		return x.CityIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListCrossTenantPortalRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListCrossTenantPortalRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
 // 按调用身份限定查询范围，分页按租户 ID 升序。
 type ActiveTenantPageRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
@@ -2815,7 +3242,7 @@ type ActiveTenantPageRequest struct {
 
 func (x *ActiveTenantPageRequest) Reset() {
 	*x = ActiveTenantPageRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[40]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2827,7 +3254,7 @@ func (x *ActiveTenantPageRequest) String() string {
 func (*ActiveTenantPageRequest) ProtoMessage() {}
 
 func (x *ActiveTenantPageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[40]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2840,7 +3267,7 @@ func (x *ActiveTenantPageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActiveTenantPageRequest.ProtoReflect.Descriptor instead.
 func (*ActiveTenantPageRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{40}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ActiveTenantPageRequest) GetAfter() string {
@@ -2879,7 +3306,7 @@ type ActiveTenant struct {
 
 func (x *ActiveTenant) Reset() {
 	*x = ActiveTenant{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[41]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2891,7 +3318,7 @@ func (x *ActiveTenant) String() string {
 func (*ActiveTenant) ProtoMessage() {}
 
 func (x *ActiveTenant) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[41]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2904,7 +3331,7 @@ func (x *ActiveTenant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActiveTenant.ProtoReflect.Descriptor instead.
 func (*ActiveTenant) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{41}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ActiveTenant) GetId() string {
@@ -2966,7 +3393,7 @@ type ActiveTenantPage struct {
 
 func (x *ActiveTenantPage) Reset() {
 	*x = ActiveTenantPage{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[42]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2978,7 +3405,7 @@ func (x *ActiveTenantPage) String() string {
 func (*ActiveTenantPage) ProtoMessage() {}
 
 func (x *ActiveTenantPage) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[42]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2991,7 +3418,7 @@ func (x *ActiveTenantPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActiveTenantPage.ProtoReflect.Descriptor instead.
 func (*ActiveTenantPage) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{42}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ActiveTenantPage) GetData() []*ActiveTenant {
@@ -3021,7 +3448,7 @@ type LookupSupplierBindingsRequest struct {
 
 func (x *LookupSupplierBindingsRequest) Reset() {
 	*x = LookupSupplierBindingsRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[43]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3033,7 +3460,7 @@ func (x *LookupSupplierBindingsRequest) String() string {
 func (*LookupSupplierBindingsRequest) ProtoMessage() {}
 
 func (x *LookupSupplierBindingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[43]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3046,7 +3473,7 @@ func (x *LookupSupplierBindingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LookupSupplierBindingsRequest.ProtoReflect.Descriptor instead.
 func (*LookupSupplierBindingsRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{43}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *LookupSupplierBindingsRequest) GetTenantIds() []string {
@@ -3090,7 +3517,7 @@ type InitTenantRequest struct {
 
 func (x *InitTenantRequest) Reset() {
 	*x = InitTenantRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[44]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3102,7 +3529,7 @@ func (x *InitTenantRequest) String() string {
 func (*InitTenantRequest) ProtoMessage() {}
 
 func (x *InitTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[44]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3115,7 +3542,7 @@ func (x *InitTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitTenantRequest.ProtoReflect.Descriptor instead.
 func (*InitTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{44}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *InitTenantRequest) GetId() string {
@@ -3143,7 +3570,7 @@ var File_base_tenant_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"!base/tenant/v1/plus_message.proto\x12\x0fapi.base.tenant\x1a!base/tenant/v1/auto_message.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1bbuf/validate/validate.proto\"5\n" +
+	"!base/tenant/v1/plus_message.proto\x12\x0fapi.base.tenant\x1a\x19apicommon/v1/common.proto\x1a!base/tenant/v1/auto_message.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1bbuf/validate/validate.proto\"5\n" +
 	"\x14SearchTenantsRequest\x12\x1d\n" +
 	"\x04name\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x04name\"[\n" +
 	"\x12TenantSearchResult\x12\x0e\n" +
@@ -3165,12 +3592,12 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\x05_kindB\a\n" +
 	"\x05_logo\"O\n" +
 	"\x16AccessibleTenantsReply\x125\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.base.tenant.AccessibleTenantR\x04data\"\x8e\x01\n" +
-	"\x12ApproveJoinRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x18\n" +
-	"\aapprove\x18\x02 \x01(\bR\aapprove\x12\x1b\n" +
-	"\x06reason\x18\x03 \x01(\tH\x00R\x06reason\x88\x01\x01\x12\x1b\n" +
-	"\x06remark\x18\x04 \x01(\tH\x01R\x06remark\x88\x01\x01B\t\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.base.tenant.AccessibleTenantR\x04data\"\xab\x01\n" +
+	"\x12ApproveJoinRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\x12\x18\n" +
+	"\aapprove\x18\x02 \x01(\bR\aapprove\x12%\n" +
+	"\x06reason\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x00R\x06reason\x88\x01\x01\x12%\n" +
+	"\x06remark\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01B\t\n" +
 	"\a_reasonB\t\n" +
 	"\a_remark\"\x87\x01\n" +
 	"\vJoinOpening\x12\x0e\n" +
@@ -3238,9 +3665,9 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\a_switchB\x06\n" +
 	"\x04_del\";\n" +
 	"\fOptionsReply\x12+\n" +
-	"\x04data\x18\x01 \x03(\v2\x17.api.base.tenant.OptionR\x04data\"A\n" +
-	"\x17QueryTenantRangeRequest\x12\x1b\n" +
-	"\x06action\x18\x01 \x01(\tH\x00R\x06action\x88\x01\x01B\t\n" +
+	"\x04data\x18\x01 \x03(\v2\x17.api.base.tenant.OptionR\x04data\"J\n" +
+	"\x17QueryTenantRangeRequest\x12$\n" +
+	"\x06action\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x06action\x88\x01\x01B\t\n" +
 	"\a_action\"d\n" +
 	"\x18QueryTenantRangeResponse\x12H\n" +
 	"\rtenantDetails\x18\x02 \x03(\v2\".api.base.tenant.TenantBriefDetailR\rtenantDetails\"Q\n" +
@@ -3271,20 +3698,21 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\bregionID\x18\x03 \x01(\tR\bregionID\x12\x12\n" +
 	"\x04kind\x18\x04 \x01(\tR\x04kind\"[\n" +
 	"\x1eSelectableCoopTenantMultiReply\x129\n" +
-	"\x04data\x18\x01 \x03(\v2%.api.base.tenant.SelectableCoopTenantR\x04data\"\xd6\x02\n" +
+	"\x04data\x18\x01 \x03(\v2%.api.base.tenant.SelectableCoopTenantR\x04data\"\xda\x02\n" +
 	"\x1bInitiateCoopRelationRequest\x125\n" +
 	"\x10receiverTenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x10receiverTenantID\x123\n" +
-	"\x06action\x18\x02 \x01(\tB\x1b\xbaH\x18r\x16R\tESTABLISHR\tTERMINATER\x06action\x12 \n" +
-	"\apurpose\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\apurpose\x12D\n" +
+	"\x06action\x18\x02 \x01(\tB\x1b\xbaH\x18r\x16R\tESTABLISHR\tTERMINATER\x06action\x12$\n" +
+	"\apurpose\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\aR\apurpose\x12D\n" +
 	"\x16parentApprovalTenantID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\x16parentApprovalTenantID\x88\x01\x01\x125\n" +
 	"\x0eidempotencyKey\x18\x05 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x01R\x0eidempotencyKey\x88\x01\x01B\x19\n" +
 	"\x17_parentApprovalTenantIDB\x11\n" +
-	"\x0f_idempotencyKey\"\xf7\x01\n" +
+	"\x0f_idempotencyKey\"\x9a\x02\n" +
 	"\x1aApproveCoopRelationRequest\x12!\n" +
-	"\x06nodeID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x06nodeID\x12!\n" +
-	"\x06action\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x06action\x12@\n" +
-	"\x14nextApprovalTenantID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\x14nextApprovalTenantID\x88\x01\x01\x12'\n" +
-	"\frejectReason\x18\x04 \x01(\tH\x01R\frejectReason\x88\x01\x01B\x17\n" +
+	"\x06nodeID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x06nodeID\x12:\n" +
+	"\x06action\x18\x02 \x01(\tB\"\xbaH\x1fr\x1dR\x04passR\rpass_continueR\x06rejectR\x06action\x12@\n" +
+	"\x14nextApprovalTenantID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\x14nextApprovalTenantID\x88\x01\x01\x121\n" +
+	"\frejectReason\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\frejectReason\x88\x01\x01B\x17\n" +
 	"\x15_nextApprovalTenantIDB\x0f\n" +
 	"\r_rejectReason\"F\n" +
 	"\x1bWithdrawCoopRelationRequest\x12'\n" +
@@ -3346,12 +3774,13 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\xb4\x01\n" +
+	"totalPages\"\xbc\x01\n" +
 	"\x13TenantAccessRequest\x121\n" +
 	"\x0etargetTenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x0etargetTenantID\x12%\n" +
 	"\bresource\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\bresource\x12!\n" +
-	"\x06action\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\x06action\x12 \n" +
-	"\x06fields\x18\x04 \x03(\tB\b\xbaH\x05\x92\x01\x02\x10dR\x06fields\"\xc2\x01\n" +
+	"\x06action\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\x06action\x12(\n" +
+	"\x06fields\x18\x04 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18?R\x06fields\"\xc2\x01\n" +
 	"\x14TenantAccessDecision\x12&\n" +
 	"\x0etargetTenantID\x18\x01 \x01(\tR\x0etargetTenantID\x12\x1a\n" +
 	"\bresource\x18\x02 \x01(\tR\bresource\x12\x16\n" +
@@ -3402,10 +3831,118 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\bnameI18n\x18\t \x03(\v21.api.base.tenant.TenantCrossListRow.NameI18nEntryR\bnameI18n\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01J\x04\b\b\x10\t\"~\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01J\x04\b\b\x10\t\"\xdb\b\n" +
+	"\x1dQueryCrossTenantPortalRequest\x12\x1c\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\x02id\x88\x01\x01\x12 \n" +
+	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x01R\x04name\x88\x01\x01\x12&\n" +
+	"\acompany\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x02R\acompany\x88\x01\x01\x12 \n" +
+	"\x04kind\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x03R\x04kind\x88\x01\x01\x12&\n" +
+	"\acountry\x18\b \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x04R\acountry\x88\x01\x01\x12(\n" +
+	"\bprovince\x18\t \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x05R\bprovince\x88\x01\x01\x12 \n" +
+	"\x04city\x18\n" +
+	" \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x06R\x04city\x88\x01\x01\x12#\n" +
+	"\n" +
+	"isVerified\x18\f \x01(\bH\aR\n" +
+	"isVerified\x88\x01\x01\x12,\n" +
+	"\n" +
+	"unitTypeID\x18\r \x01(\tB\a\xbaH\x04r\x02\x18?H\bR\n" +
+	"unitTypeID\x88\x01\x01\x12(\n" +
+	"\bregionID\x18\x0f \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\tR\bregionID\x88\x01\x01\x12#\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\n" +
+	"R\x05idNot\x88\x01\x01\x12&\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18\x0fR\x04idIn\x12,\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18\x0fR\aidNotIn\x12)\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\vR\bnameLike\x88\x01\x01\x12)\n" +
+	"\x06kindIn\x18\x81\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x102\"\x06r\x04\x10\x01\x18\x1fR\x06kindIn\x12/\n" +
+	"\tkindNotIn\x18\x82\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x102\"\x06r\x04\x10\x01\x18\x1fR\tkindNotIn\x12/\n" +
+	"\tcountryIn\x18\x95\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18\x1fR\tcountryIn\x121\n" +
+	"\n" +
+	"provinceIn\x18\xa9\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18\x1fR\n" +
+	"provinceIn\x12)\n" +
+	"\x06cityIn\x18\xbd\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18\x1fR\x06cityIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xc8\x01 \x00H\fR\x05limit\x88\x01\x01\x12'\n" +
+	"\x06offset\x18f \x01(\x03B\n" +
+	"\xbaH\a\"\x05\x18\x90N(\x00H\rR\x06offset\x88\x01\x01\x12@\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderB\b\xbaH\x05\x92\x01\x02\x10\x05R\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\n" +
+	"\n" +
+	"\b_companyB\a\n" +
+	"\x05_kindB\n" +
+	"\n" +
+	"\b_countryB\v\n" +
+	"\t_provinceB\a\n" +
+	"\x05_cityB\r\n" +
+	"\v_isVerifiedB\r\n" +
+	"\v_unitTypeIDB\v\n" +
+	"\t_regionIDB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\b\n" +
+	"\x06_limitB\t\n" +
+	"\a_offset\"\xdd\b\n" +
+	"\x1cListCrossTenantPortalRequest\x12\x1c\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\x02id\x88\x01\x01\x12 \n" +
+	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x01R\x04name\x88\x01\x01\x12&\n" +
+	"\acompany\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x02R\acompany\x88\x01\x01\x12 \n" +
+	"\x04kind\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x03R\x04kind\x88\x01\x01\x12&\n" +
+	"\acountry\x18\b \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x04R\acountry\x88\x01\x01\x12(\n" +
+	"\bprovince\x18\t \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x05R\bprovince\x88\x01\x01\x12 \n" +
+	"\x04city\x18\n" +
+	" \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x06R\x04city\x88\x01\x01\x12#\n" +
+	"\n" +
+	"isVerified\x18\f \x01(\bH\aR\n" +
+	"isVerified\x88\x01\x01\x12,\n" +
+	"\n" +
+	"unitTypeID\x18\r \x01(\tB\a\xbaH\x04r\x02\x18?H\bR\n" +
+	"unitTypeID\x88\x01\x01\x12(\n" +
+	"\bregionID\x18\x0f \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\tR\bregionID\x88\x01\x01\x12#\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\n" +
+	"R\x05idNot\x88\x01\x01\x12&\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18\x0fR\x04idIn\x12,\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18\x0fR\aidNotIn\x12)\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\vR\bnameLike\x88\x01\x01\x12)\n" +
+	"\x06kindIn\x18\x81\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x102\"\x06r\x04\x10\x01\x18\x1fR\x06kindIn\x12/\n" +
+	"\tkindNotIn\x18\x82\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x102\"\x06r\x04\x10\x01\x18\x1fR\tkindNotIn\x12/\n" +
+	"\tcountryIn\x18\x95\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18\x1fR\tcountryIn\x121\n" +
+	"\n" +
+	"provinceIn\x18\xa9\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18\x1fR\n" +
+	"provinceIn\x12)\n" +
+	"\x06cityIn\x18\xbd\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18\x1fR\x06cityIn\x12#\n" +
+	"\x04page\x18g \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90N \x00H\fR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xc8\x01 \x00H\rR\bpageSize\x88\x01\x01\x12@\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderB\b\xbaH\x05\x92\x01\x02\x10\x05R\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\n" +
+	"\n" +
+	"\b_companyB\a\n" +
+	"\x05_kindB\n" +
+	"\n" +
+	"\b_countryB\v\n" +
+	"\t_provinceB\a\n" +
+	"\x05_cityB\r\n" +
+	"\v_isVerifiedB\r\n" +
+	"\v_unitTypeIDB\v\n" +
+	"\t_regionIDB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\a\n" +
+	"\x05_pageB\v\n" +
+	"\t_pageSize\"\x86\x01\n" +
 	"\x17ActiveTenantPageRequest\x12\x1d\n" +
-	"\x05after\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x05after\x12\x1b\n" +
-	"\x03ids\x18\x02 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x03ids\x12'\n" +
+	"\x05after\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x05after\x12#\n" +
+	"\x03ids\x18\x02 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18\x0fR\x03ids\x12'\n" +
 	"\x0fcontrolled_only\x18\x03 \x01(\bR\x0econtrolledOnly\"\x8e\x02\n" +
 	"\fActiveTenant\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
@@ -3420,11 +3957,12 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"Y\n" +
 	"\x10ActiveTenantPage\x121\n" +
 	"\x04data\x18\x01 \x03(\v2\x1d.api.base.tenant.ActiveTenantR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\xda\x01\n" +
-	"\x1dLookupSupplierBindingsRequest\x12-\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xe1\x01\n" +
+	"\x1dLookupSupplierBindingsRequest\x120\n" +
 	"\n" +
-	"tenant_ids\x18\x01 \x03(\tB\x0e\xbaH\v\x92\x01\b\"\x06r\x04\x10\x01\x18\x0fR\ttenantIds\x12\"\n" +
-	"\x05codes\x18\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02\x10\x01R\x05codes\x123\n" +
+	"tenant_ids\x18\x01 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18\x0fR\ttenantIds\x12&\n" +
+	"\x05codes\x18\x02 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18?R\x05codes\x123\n" +
 	"\forganization\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01H\x00R\forganization\x88\x01\x01\x12 \n" +
 	"\x05limit\x18\x04 \x01(\x05B\n" +
@@ -3448,7 +3986,7 @@ func file_base_tenant_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_tenant_v1_plus_message_proto_rawDescData
 }
 
-var file_base_tenant_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 48)
+var file_base_tenant_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
 var file_base_tenant_v1_plus_message_proto_goTypes = []any{
 	(*SearchTenantsRequest)(nil),               // 0: api.base.tenant.SearchTenantsRequest
 	(*TenantSearchResult)(nil),                 // 1: api.base.tenant.TenantSearchResult
@@ -3490,27 +4028,30 @@ var file_base_tenant_v1_plus_message_proto_goTypes = []any{
 	(*HierarchyReply)(nil),                     // 37: api.base.tenant.HierarchyReply
 	(*TenantProfileDetailReply)(nil),           // 38: api.base.tenant.TenantProfileDetailReply
 	(*TenantCrossListRow)(nil),                 // 39: api.base.tenant.TenantCrossListRow
-	(*ActiveTenantPageRequest)(nil),            // 40: api.base.tenant.ActiveTenantPageRequest
-	(*ActiveTenant)(nil),                       // 41: api.base.tenant.ActiveTenant
-	(*ActiveTenantPage)(nil),                   // 42: api.base.tenant.ActiveTenantPage
-	(*LookupSupplierBindingsRequest)(nil),      // 43: api.base.tenant.LookupSupplierBindingsRequest
-	(*InitTenantRequest)(nil),                  // 44: api.base.tenant.InitTenantRequest
-	nil,                                        // 45: api.base.tenant.TenantRelationBrief.NameI18nEntry
-	nil,                                        // 46: api.base.tenant.TenantCrossListRow.NameI18nEntry
-	nil,                                        // 47: api.base.tenant.ActiveTenant.NameI18nEntry
-	(*structpb.Struct)(nil),                    // 48: google.protobuf.Struct
-	(*AddTenantRequest)(nil),                   // 49: api.base.tenant.AddTenantRequest
+	(*QueryCrossTenantPortalRequest)(nil),      // 40: api.base.tenant.QueryCrossTenantPortalRequest
+	(*ListCrossTenantPortalRequest)(nil),       // 41: api.base.tenant.ListCrossTenantPortalRequest
+	(*ActiveTenantPageRequest)(nil),            // 42: api.base.tenant.ActiveTenantPageRequest
+	(*ActiveTenant)(nil),                       // 43: api.base.tenant.ActiveTenant
+	(*ActiveTenantPage)(nil),                   // 44: api.base.tenant.ActiveTenantPage
+	(*LookupSupplierBindingsRequest)(nil),      // 45: api.base.tenant.LookupSupplierBindingsRequest
+	(*InitTenantRequest)(nil),                  // 46: api.base.tenant.InitTenantRequest
+	nil,                                        // 47: api.base.tenant.TenantRelationBrief.NameI18nEntry
+	nil,                                        // 48: api.base.tenant.TenantCrossListRow.NameI18nEntry
+	nil,                                        // 49: api.base.tenant.ActiveTenant.NameI18nEntry
+	(*structpb.Struct)(nil),                    // 50: google.protobuf.Struct
+	(*v1.SortOrder)(nil),                       // 51: api.apicommon.SortOrder
+	(*AddTenantRequest)(nil),                   // 52: api.base.tenant.AddTenantRequest
 }
 var file_base_tenant_v1_plus_message_proto_depIdxs = []int32{
 	1,  // 0: api.base.tenant.SearchTenantsReply.data:type_name -> api.base.tenant.TenantSearchResult
 	3,  // 1: api.base.tenant.AccessibleTenantsReply.data:type_name -> api.base.tenant.AccessibleTenant
 	6,  // 2: api.base.tenant.ListJoinOpeningsReply.data:type_name -> api.base.tenant.JoinOpening
 	9,  // 3: api.base.tenant.FailJoinOpeningRequest.opening:type_name -> api.base.tenant.ConfirmJoinOpeningRequest
-	48, // 4: api.base.tenant.Option.extra:type_name -> google.protobuf.Struct
+	50, // 4: api.base.tenant.Option.extra:type_name -> google.protobuf.Struct
 	13, // 5: api.base.tenant.Option.children:type_name -> api.base.tenant.Option
 	13, // 6: api.base.tenant.OptionsReply.data:type_name -> api.base.tenant.Option
 	17, // 7: api.base.tenant.QueryTenantRangeResponse.tenantDetails:type_name -> api.base.tenant.TenantBriefDetail
-	45, // 8: api.base.tenant.TenantRelationBrief.nameI18n:type_name -> api.base.tenant.TenantRelationBrief.NameI18nEntry
+	47, // 8: api.base.tenant.TenantRelationBrief.nameI18n:type_name -> api.base.tenant.TenantRelationBrief.NameI18nEntry
 	19, // 9: api.base.tenant.TenantRelationBriefMultiReply.data:type_name -> api.base.tenant.TenantRelationBrief
 	21, // 10: api.base.tenant.SelectableCoopTenantMultiReply.data:type_name -> api.base.tenant.SelectableCoopTenant
 	26, // 11: api.base.tenant.CoopRelationApprovalChain.steps:type_name -> api.base.tenant.CoopRelationApprovalStep
@@ -3521,15 +4062,17 @@ var file_base_tenant_v1_plus_message_proto_depIdxs = []int32{
 	31, // 16: api.base.tenant.BatchTenantAccessRequest.data:type_name -> api.base.tenant.TenantAccessRequest
 	32, // 17: api.base.tenant.BatchTenantAccessReply.data:type_name -> api.base.tenant.TenantAccessDecision
 	36, // 18: api.base.tenant.HierarchyReply.data:type_name -> api.base.tenant.HierarchyNode
-	46, // 19: api.base.tenant.TenantCrossListRow.nameI18n:type_name -> api.base.tenant.TenantCrossListRow.NameI18nEntry
-	47, // 20: api.base.tenant.ActiveTenant.nameI18n:type_name -> api.base.tenant.ActiveTenant.NameI18nEntry
-	41, // 21: api.base.tenant.ActiveTenantPage.data:type_name -> api.base.tenant.ActiveTenant
-	49, // 22: api.base.tenant.InitTenantRequest.tenant:type_name -> api.base.tenant.AddTenantRequest
-	23, // [23:23] is the sub-list for method output_type
-	23, // [23:23] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	48, // 19: api.base.tenant.TenantCrossListRow.nameI18n:type_name -> api.base.tenant.TenantCrossListRow.NameI18nEntry
+	51, // 20: api.base.tenant.QueryCrossTenantPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	51, // 21: api.base.tenant.ListCrossTenantPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	49, // 22: api.base.tenant.ActiveTenant.nameI18n:type_name -> api.base.tenant.ActiveTenant.NameI18nEntry
+	43, // 23: api.base.tenant.ActiveTenantPage.data:type_name -> api.base.tenant.ActiveTenant
+	52, // 24: api.base.tenant.InitTenantRequest.tenant:type_name -> api.base.tenant.AddTenantRequest
+	25, // [25:25] is the sub-list for method output_type
+	25, // [25:25] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_base_tenant_v1_plus_message_proto_init() }
@@ -3547,14 +4090,16 @@ func file_base_tenant_v1_plus_message_proto_init() {
 	file_base_tenant_v1_plus_message_proto_msgTypes[23].OneofWrappers = []any{}
 	file_base_tenant_v1_plus_message_proto_msgTypes[24].OneofWrappers = []any{}
 	file_base_tenant_v1_plus_message_proto_msgTypes[26].OneofWrappers = []any{}
-	file_base_tenant_v1_plus_message_proto_msgTypes[43].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[40].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[41].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[45].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_tenant_v1_plus_message_proto_rawDesc), len(file_base_tenant_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   48,
+			NumMessages:   50,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

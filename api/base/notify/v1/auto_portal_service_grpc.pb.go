@@ -27,8 +27,10 @@ const (
 	BaseNotifyPortal_Health_FullMethodName           = "/api.base.notify.BaseNotifyPortal/Health"
 	BaseNotifyPortal_DetailMailRecord_FullMethodName = "/api.base.notify.BaseNotifyPortal/DetailMailRecord"
 	BaseNotifyPortal_QueryMailRecord_FullMethodName  = "/api.base.notify.BaseNotifyPortal/QueryMailRecord"
+	BaseNotifyPortal_ListMailRecord_FullMethodName   = "/api.base.notify.BaseNotifyPortal/ListMailRecord"
 	BaseNotifyPortal_DetailSmsRecord_FullMethodName  = "/api.base.notify.BaseNotifyPortal/DetailSmsRecord"
 	BaseNotifyPortal_QuerySmsRecord_FullMethodName   = "/api.base.notify.BaseNotifyPortal/QuerySmsRecord"
+	BaseNotifyPortal_ListSmsRecord_FullMethodName    = "/api.base.notify.BaseNotifyPortal/ListSmsRecord"
 )
 
 // BaseNotifyPortalClient is the client API for BaseNotifyPortal service.
@@ -41,10 +43,14 @@ type BaseNotifyPortalClient interface {
 	DetailMailRecord(ctx context.Context, in *OneMailRecordPortalRequest, opts ...grpc.CallOption) (*MailRecordPortalDetailReply, error)
 	// 查询邮件发送记录
 	QueryMailRecord(ctx context.Context, in *QueryMailRecordPortalRequest, opts ...grpc.CallOption) (*MailRecordPortalMultiReply, error)
+	// 获取邮件发送记录列表
+	ListMailRecord(ctx context.Context, in *ListMailRecordPortalRequest, opts ...grpc.CallOption) (*MailRecordPortalListReply, error)
 	// 获取短信发送记录详情
 	DetailSmsRecord(ctx context.Context, in *OneSmsRecordPortalRequest, opts ...grpc.CallOption) (*SmsRecordPortalDetailReply, error)
 	// 查询短信发送记录
 	QuerySmsRecord(ctx context.Context, in *QuerySmsRecordPortalRequest, opts ...grpc.CallOption) (*SmsRecordPortalMultiReply, error)
+	// 获取短信发送记录列表
+	ListSmsRecord(ctx context.Context, in *ListSmsRecordPortalRequest, opts ...grpc.CallOption) (*SmsRecordPortalListReply, error)
 }
 
 type baseNotifyPortalClient struct {
@@ -85,6 +91,16 @@ func (c *baseNotifyPortalClient) QueryMailRecord(ctx context.Context, in *QueryM
 	return out, nil
 }
 
+func (c *baseNotifyPortalClient) ListMailRecord(ctx context.Context, in *ListMailRecordPortalRequest, opts ...grpc.CallOption) (*MailRecordPortalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MailRecordPortalListReply)
+	err := c.cc.Invoke(ctx, BaseNotifyPortal_ListMailRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseNotifyPortalClient) DetailSmsRecord(ctx context.Context, in *OneSmsRecordPortalRequest, opts ...grpc.CallOption) (*SmsRecordPortalDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SmsRecordPortalDetailReply)
@@ -105,6 +121,16 @@ func (c *baseNotifyPortalClient) QuerySmsRecord(ctx context.Context, in *QuerySm
 	return out, nil
 }
 
+func (c *baseNotifyPortalClient) ListSmsRecord(ctx context.Context, in *ListSmsRecordPortalRequest, opts ...grpc.CallOption) (*SmsRecordPortalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SmsRecordPortalListReply)
+	err := c.cc.Invoke(ctx, BaseNotifyPortal_ListSmsRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // BaseNotifyPortalServer is the server API for BaseNotifyPortal service.
 // All implementations must embed UnimplementedBaseNotifyPortalServer
 // for forward compatibility.
@@ -115,10 +141,14 @@ type BaseNotifyPortalServer interface {
 	DetailMailRecord(context.Context, *OneMailRecordPortalRequest) (*MailRecordPortalDetailReply, error)
 	// 查询邮件发送记录
 	QueryMailRecord(context.Context, *QueryMailRecordPortalRequest) (*MailRecordPortalMultiReply, error)
+	// 获取邮件发送记录列表
+	ListMailRecord(context.Context, *ListMailRecordPortalRequest) (*MailRecordPortalListReply, error)
 	// 获取短信发送记录详情
 	DetailSmsRecord(context.Context, *OneSmsRecordPortalRequest) (*SmsRecordPortalDetailReply, error)
 	// 查询短信发送记录
 	QuerySmsRecord(context.Context, *QuerySmsRecordPortalRequest) (*SmsRecordPortalMultiReply, error)
+	// 获取短信发送记录列表
+	ListSmsRecord(context.Context, *ListSmsRecordPortalRequest) (*SmsRecordPortalListReply, error)
 	mustEmbedUnimplementedBaseNotifyPortalServer()
 }
 
@@ -138,11 +168,17 @@ func (UnimplementedBaseNotifyPortalServer) DetailMailRecord(context.Context, *On
 func (UnimplementedBaseNotifyPortalServer) QueryMailRecord(context.Context, *QueryMailRecordPortalRequest) (*MailRecordPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryMailRecord not implemented")
 }
+func (UnimplementedBaseNotifyPortalServer) ListMailRecord(context.Context, *ListMailRecordPortalRequest) (*MailRecordPortalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMailRecord not implemented")
+}
 func (UnimplementedBaseNotifyPortalServer) DetailSmsRecord(context.Context, *OneSmsRecordPortalRequest) (*SmsRecordPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailSmsRecord not implemented")
 }
 func (UnimplementedBaseNotifyPortalServer) QuerySmsRecord(context.Context, *QuerySmsRecordPortalRequest) (*SmsRecordPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QuerySmsRecord not implemented")
+}
+func (UnimplementedBaseNotifyPortalServer) ListSmsRecord(context.Context, *ListSmsRecordPortalRequest) (*SmsRecordPortalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSmsRecord not implemented")
 }
 func (UnimplementedBaseNotifyPortalServer) mustEmbedUnimplementedBaseNotifyPortalServer() {}
 func (UnimplementedBaseNotifyPortalServer) testEmbeddedByValue()                          {}
@@ -219,6 +255,24 @@ func _BaseNotifyPortal_QueryMailRecord_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseNotifyPortal_ListMailRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMailRecordPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseNotifyPortalServer).ListMailRecord(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseNotifyPortal_ListMailRecord_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseNotifyPortalServer).ListMailRecord(ctx, req.(*ListMailRecordPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseNotifyPortal_DetailSmsRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OneSmsRecordPortalRequest)
 	if err := dec(in); err != nil {
@@ -255,6 +309,24 @@ func _BaseNotifyPortal_QuerySmsRecord_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseNotifyPortal_ListSmsRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSmsRecordPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseNotifyPortalServer).ListSmsRecord(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseNotifyPortal_ListSmsRecord_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseNotifyPortalServer).ListSmsRecord(ctx, req.(*ListSmsRecordPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // BaseNotifyPortal_ServiceDesc is the grpc.ServiceDesc for BaseNotifyPortal service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -275,12 +347,20 @@ var BaseNotifyPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseNotifyPortal_QueryMailRecord_Handler,
 		},
 		{
+			MethodName: "ListMailRecord",
+			Handler:    _BaseNotifyPortal_ListMailRecord_Handler,
+		},
+		{
 			MethodName: "DetailSmsRecord",
 			Handler:    _BaseNotifyPortal_DetailSmsRecord_Handler,
 		},
 		{
 			MethodName: "QuerySmsRecord",
 			Handler:    _BaseNotifyPortal_QuerySmsRecord_Handler,
+		},
+		{
+			MethodName: "ListSmsRecord",
+			Handler:    _BaseNotifyPortal_ListSmsRecord_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

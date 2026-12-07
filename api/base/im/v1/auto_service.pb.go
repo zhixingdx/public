@@ -30,7 +30,7 @@ var File_base_im_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_base_im_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1dbase/im/v1/auto_service.proto\x12\vapi.base.im\x1a\x19apicommon/v1/common.proto\x1a\x1dbase/im/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xf6\x17\n" +
+	"\x1dbase/im/v1/auto_service.proto\x12\vapi.base.im\x1a\x19apicommon/v1/common.proto\x1a\x1dbase/im/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xb6\r\n" +
 	"\fBaseImManage\x12Y\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/base/im/manage/health\x12\x90\x01\n" +
 	"\x12DetailConversation\x12#.api.base.im.OneConversationRequest\x1a$.api.base.im.ConversationDetailReply\"/\x82\xd3\xe4\x93\x02)\x12'/api/base/im/manage/conversation/detail\x12\x8f\x01\n" +
@@ -38,24 +38,14 @@ const file_base_im_v1_auto_service_proto_rawDesc = "" +
 	"\x14QueryOneConversation\x12%.api.base.im.QueryConversationRequest\x1a$.api.base.im.ConversationDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/im/manage/conversation/queryOne\x12\x92\x01\n" +
 	"\x11QueryConversation\x12%.api.base.im.QueryConversationRequest\x1a#.api.base.im.ConversationMultiReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/im/manage/conversation/query\x12\x84\x01\n" +
 	"\x11CountConversation\x12%.api.base.im.QueryConversationRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/im/manage/conversation/count\x12\x8e\x01\n" +
-	"\x10ListConversation\x12$.api.base.im.ListConversationRequest\x1a\".api.base.im.ConversationListReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/im/manage/conversation/list\x12\x94\x01\n" +
-	"\x14GetConversationCache\x12#.api.base.im.OneConversationRequest\x1a$.api.base.im.ConversationDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/im/manage/conversation/getCache\x12\x86\x01\n" +
-	"\x14SetConversationCache\x12#.api.base.im.OneConversationRequest\x1a\x13.api.apicommon.Bool\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/im/manage/conversation/setCache\x12\x9a\x01\n" +
-	"\x15MGetConversationCache\x12%.api.base.im.MultiConversationRequest\x1a#.api.base.im.ConversationMultiReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/im/manage/conversation/mGetCache\x12\x8a\x01\n" +
-	"\x15MSetConversationCache\x12%.api.base.im.MultiConversationRequest\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/im/manage/conversation/mSetCache\x12\x88\x01\n" +
-	"\x14DelConversationCache\x12%.api.base.im.MultiConversationRequest\x1a\x13.api.apicommon.Bool\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/im/manage/conversation/delCache\x12x\n" +
+	"\x10ListConversation\x12$.api.base.im.ListConversationRequest\x1a\".api.base.im.ConversationListReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/im/manage/conversation/list\x12x\n" +
 	"\fDetailIMUser\x12\x1d.api.base.im.OneIMUserRequest\x1a\x1e.api.base.im.IMUserDetailReply\")\x82\xd3\xe4\x93\x02#\x12!/api/base/im/manage/imUser/detail\x12w\n" +
 	"\vMultiIMUser\x12\x1f.api.base.im.MultiIMUserRequest\x1a\x1d.api.base.im.IMUserMultiReply\"(\x82\xd3\xe4\x93\x02\"\x12 /api/base/im/manage/imUser/multi\x12\x81\x01\n" +
 	"\x0eQueryOneIMUser\x12\x1f.api.base.im.QueryIMUserRequest\x1a\x1e.api.base.im.IMUserDetailReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/im/manage/imUser/queryOne\x12z\n" +
 	"\vQueryIMUser\x12\x1f.api.base.im.QueryIMUserRequest\x1a\x1d.api.base.im.IMUserMultiReply\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/im/manage/imUser/query\x12r\n" +
 	"\vCountIMUser\x12\x1f.api.base.im.QueryIMUserRequest\x1a\x15.api.apicommon.BigNum\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/im/manage/imUser/count\x12v\n" +
 	"\n" +
-	"ListIMUser\x12\x1e.api.base.im.ListIMUserRequest\x1a\x1c.api.base.im.IMUserListReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/im/manage/imUser/list\x12|\n" +
-	"\x0eGetIMUserCache\x12\x1d.api.base.im.OneIMUserRequest\x1a\x1e.api.base.im.IMUserDetailReply\"+\x82\xd3\xe4\x93\x02%\x12#/api/base/im/manage/imUser/getCache\x12t\n" +
-	"\x0eSetIMUserCache\x12\x1d.api.base.im.OneIMUserRequest\x1a\x13.api.apicommon.Bool\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/im/manage/imUser/setCache\x12\x82\x01\n" +
-	"\x0fMGetIMUserCache\x12\x1f.api.base.im.MultiIMUserRequest\x1a\x1d.api.base.im.IMUserMultiReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/im/manage/imUser/mGetCache\x12x\n" +
-	"\x0fMSetIMUserCache\x12\x1f.api.base.im.MultiIMUserRequest\x1a\x13.api.apicommon.Bool\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/im/manage/imUser/mSetCache\x12v\n" +
-	"\x0eDelIMUserCache\x12\x1f.api.base.im.MultiIMUserRequest\x1a\x13.api.apicommon.Bool\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/im/manage/imUser/delCacheB>\n" +
+	"ListIMUser\x12\x1e.api.base.im.ListIMUserRequest\x1a\x1c.api.base.im.IMUserListReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/im/manage/imUser/listB>\n" +
 	"\vapi.base.imP\x01Z-github.com/zhixingdx/public/api/base/im/v1;imb\x06proto3"
 
 var file_base_im_v1_auto_service_proto_goTypes = []any{
@@ -85,47 +75,27 @@ var file_base_im_v1_auto_service_proto_depIdxs = []int32{
 	3,  // 4: api.base.im.BaseImManage.QueryConversation:input_type -> api.base.im.QueryConversationRequest
 	3,  // 5: api.base.im.BaseImManage.CountConversation:input_type -> api.base.im.QueryConversationRequest
 	4,  // 6: api.base.im.BaseImManage.ListConversation:input_type -> api.base.im.ListConversationRequest
-	1,  // 7: api.base.im.BaseImManage.GetConversationCache:input_type -> api.base.im.OneConversationRequest
-	1,  // 8: api.base.im.BaseImManage.SetConversationCache:input_type -> api.base.im.OneConversationRequest
-	2,  // 9: api.base.im.BaseImManage.MGetConversationCache:input_type -> api.base.im.MultiConversationRequest
-	2,  // 10: api.base.im.BaseImManage.MSetConversationCache:input_type -> api.base.im.MultiConversationRequest
-	2,  // 11: api.base.im.BaseImManage.DelConversationCache:input_type -> api.base.im.MultiConversationRequest
-	5,  // 12: api.base.im.BaseImManage.DetailIMUser:input_type -> api.base.im.OneIMUserRequest
-	6,  // 13: api.base.im.BaseImManage.MultiIMUser:input_type -> api.base.im.MultiIMUserRequest
-	7,  // 14: api.base.im.BaseImManage.QueryOneIMUser:input_type -> api.base.im.QueryIMUserRequest
-	7,  // 15: api.base.im.BaseImManage.QueryIMUser:input_type -> api.base.im.QueryIMUserRequest
-	7,  // 16: api.base.im.BaseImManage.CountIMUser:input_type -> api.base.im.QueryIMUserRequest
-	8,  // 17: api.base.im.BaseImManage.ListIMUser:input_type -> api.base.im.ListIMUserRequest
-	5,  // 18: api.base.im.BaseImManage.GetIMUserCache:input_type -> api.base.im.OneIMUserRequest
-	5,  // 19: api.base.im.BaseImManage.SetIMUserCache:input_type -> api.base.im.OneIMUserRequest
-	6,  // 20: api.base.im.BaseImManage.MGetIMUserCache:input_type -> api.base.im.MultiIMUserRequest
-	6,  // 21: api.base.im.BaseImManage.MSetIMUserCache:input_type -> api.base.im.MultiIMUserRequest
-	6,  // 22: api.base.im.BaseImManage.DelIMUserCache:input_type -> api.base.im.MultiIMUserRequest
-	9,  // 23: api.base.im.BaseImManage.Health:output_type -> api.apicommon.Bool
-	10, // 24: api.base.im.BaseImManage.DetailConversation:output_type -> api.base.im.ConversationDetailReply
-	11, // 25: api.base.im.BaseImManage.MultiConversation:output_type -> api.base.im.ConversationMultiReply
-	10, // 26: api.base.im.BaseImManage.QueryOneConversation:output_type -> api.base.im.ConversationDetailReply
-	11, // 27: api.base.im.BaseImManage.QueryConversation:output_type -> api.base.im.ConversationMultiReply
-	12, // 28: api.base.im.BaseImManage.CountConversation:output_type -> api.apicommon.BigNum
-	13, // 29: api.base.im.BaseImManage.ListConversation:output_type -> api.base.im.ConversationListReply
-	10, // 30: api.base.im.BaseImManage.GetConversationCache:output_type -> api.base.im.ConversationDetailReply
-	9,  // 31: api.base.im.BaseImManage.SetConversationCache:output_type -> api.apicommon.Bool
-	11, // 32: api.base.im.BaseImManage.MGetConversationCache:output_type -> api.base.im.ConversationMultiReply
-	9,  // 33: api.base.im.BaseImManage.MSetConversationCache:output_type -> api.apicommon.Bool
-	9,  // 34: api.base.im.BaseImManage.DelConversationCache:output_type -> api.apicommon.Bool
-	14, // 35: api.base.im.BaseImManage.DetailIMUser:output_type -> api.base.im.IMUserDetailReply
-	15, // 36: api.base.im.BaseImManage.MultiIMUser:output_type -> api.base.im.IMUserMultiReply
-	14, // 37: api.base.im.BaseImManage.QueryOneIMUser:output_type -> api.base.im.IMUserDetailReply
-	15, // 38: api.base.im.BaseImManage.QueryIMUser:output_type -> api.base.im.IMUserMultiReply
-	12, // 39: api.base.im.BaseImManage.CountIMUser:output_type -> api.apicommon.BigNum
-	16, // 40: api.base.im.BaseImManage.ListIMUser:output_type -> api.base.im.IMUserListReply
-	14, // 41: api.base.im.BaseImManage.GetIMUserCache:output_type -> api.base.im.IMUserDetailReply
-	9,  // 42: api.base.im.BaseImManage.SetIMUserCache:output_type -> api.apicommon.Bool
-	15, // 43: api.base.im.BaseImManage.MGetIMUserCache:output_type -> api.base.im.IMUserMultiReply
-	9,  // 44: api.base.im.BaseImManage.MSetIMUserCache:output_type -> api.apicommon.Bool
-	9,  // 45: api.base.im.BaseImManage.DelIMUserCache:output_type -> api.apicommon.Bool
-	23, // [23:46] is the sub-list for method output_type
-	0,  // [0:23] is the sub-list for method input_type
+	5,  // 7: api.base.im.BaseImManage.DetailIMUser:input_type -> api.base.im.OneIMUserRequest
+	6,  // 8: api.base.im.BaseImManage.MultiIMUser:input_type -> api.base.im.MultiIMUserRequest
+	7,  // 9: api.base.im.BaseImManage.QueryOneIMUser:input_type -> api.base.im.QueryIMUserRequest
+	7,  // 10: api.base.im.BaseImManage.QueryIMUser:input_type -> api.base.im.QueryIMUserRequest
+	7,  // 11: api.base.im.BaseImManage.CountIMUser:input_type -> api.base.im.QueryIMUserRequest
+	8,  // 12: api.base.im.BaseImManage.ListIMUser:input_type -> api.base.im.ListIMUserRequest
+	9,  // 13: api.base.im.BaseImManage.Health:output_type -> api.apicommon.Bool
+	10, // 14: api.base.im.BaseImManage.DetailConversation:output_type -> api.base.im.ConversationDetailReply
+	11, // 15: api.base.im.BaseImManage.MultiConversation:output_type -> api.base.im.ConversationMultiReply
+	10, // 16: api.base.im.BaseImManage.QueryOneConversation:output_type -> api.base.im.ConversationDetailReply
+	11, // 17: api.base.im.BaseImManage.QueryConversation:output_type -> api.base.im.ConversationMultiReply
+	12, // 18: api.base.im.BaseImManage.CountConversation:output_type -> api.apicommon.BigNum
+	13, // 19: api.base.im.BaseImManage.ListConversation:output_type -> api.base.im.ConversationListReply
+	14, // 20: api.base.im.BaseImManage.DetailIMUser:output_type -> api.base.im.IMUserDetailReply
+	15, // 21: api.base.im.BaseImManage.MultiIMUser:output_type -> api.base.im.IMUserMultiReply
+	14, // 22: api.base.im.BaseImManage.QueryOneIMUser:output_type -> api.base.im.IMUserDetailReply
+	15, // 23: api.base.im.BaseImManage.QueryIMUser:output_type -> api.base.im.IMUserMultiReply
+	12, // 24: api.base.im.BaseImManage.CountIMUser:output_type -> api.apicommon.BigNum
+	16, // 25: api.base.im.BaseImManage.ListIMUser:output_type -> api.base.im.IMUserListReply
+	13, // [13:26] is the sub-list for method output_type
+	0,  // [0:13] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

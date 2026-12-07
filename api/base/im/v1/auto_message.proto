@@ -34,6 +34,8 @@ message ConversationDetailReply {
   optional string bizID = 17;
   // 创建时间
   int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
   // 租户 ID
   string tenantID = 205;
 
@@ -64,7 +66,10 @@ message OneConversationRequest {
 }
 
 message MultiConversationRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
   string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
@@ -103,6 +108,8 @@ message QueryConversationRequest {
   optional string bizID = 17;
   // 创建时间
   optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
   // 租户 ID
   string tenantID = 205;
 
@@ -140,11 +147,22 @@ message QueryConversationRequest {
   optional int64 createTimeLt = 4525;
   // 创建时间 小于等于
   optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -184,6 +202,8 @@ message ListConversationRequest {
   optional string bizID = 17;
   // 创建时间
   optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
   // 租户 ID
   string tenantID = 205;
 
@@ -221,11 +241,22 @@ message ListConversationRequest {
   optional int64 createTimeLt = 4525;
   // 创建时间 小于等于
   optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -279,7 +310,10 @@ message OneIMUserRequest {
 }
 
 message MultiIMUserRequest {
-  repeated int64 ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated int64 ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
   string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
@@ -343,9 +377,12 @@ message QueryIMUserRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -410,9 +447,12 @@ message ListIMUserRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

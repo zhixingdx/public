@@ -28,10 +28,11 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseNotifyPortalPlusClient interface {
-	// 资源租户取自 x-md-global-tenantid。普通发送携带用户或员工 ID，两者都有时归属员工。
-	// 登录前的两个验证码 RPC 仅接受 base-safe 使用授权凭据投递，biz_call.biz_id 记录挑战 ID。
+	// 投递短信验证码通知（支持已认证人员上下文或 base-safe 持授权凭据代发登录前挑战）。
 	SendSmsCode(ctx context.Context, in *SendSmsCodeRequest, opts ...grpc.CallOption) (*SendSmsCodeResponse, error)
+	// 投递邮箱验证码通知（支持已认证人员上下文或 base-safe 持授权凭据代发登录前挑战）。
 	SendEmailCode(ctx context.Context, in *SendEmailCodeRequest, opts ...grpc.CallOption) (*SendEmailCodeResponse, error)
+	// 按租户渠道投递业务通知邮件（要求已认证人员上下文）。
 	SendEmail(ctx context.Context, in *SendEmailRequest, opts ...grpc.CallOption) (*SendEmailResponse, error)
 }
 
@@ -77,10 +78,11 @@ func (c *baseNotifyPortalPlusClient) SendEmail(ctx context.Context, in *SendEmai
 // All implementations must embed UnimplementedBaseNotifyPortalPlusServer
 // for forward compatibility.
 type BaseNotifyPortalPlusServer interface {
-	// 资源租户取自 x-md-global-tenantid。普通发送携带用户或员工 ID，两者都有时归属员工。
-	// 登录前的两个验证码 RPC 仅接受 base-safe 使用授权凭据投递，biz_call.biz_id 记录挑战 ID。
+	// 投递短信验证码通知（支持已认证人员上下文或 base-safe 持授权凭据代发登录前挑战）。
 	SendSmsCode(context.Context, *SendSmsCodeRequest) (*SendSmsCodeResponse, error)
+	// 投递邮箱验证码通知（支持已认证人员上下文或 base-safe 持授权凭据代发登录前挑战）。
 	SendEmailCode(context.Context, *SendEmailCodeRequest) (*SendEmailCodeResponse, error)
+	// 按租户渠道投递业务通知邮件（要求已认证人员上下文）。
 	SendEmail(context.Context, *SendEmailRequest) (*SendEmailResponse, error)
 	mustEmbedUnimplementedBaseNotifyPortalPlusServer()
 }

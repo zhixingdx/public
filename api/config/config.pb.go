@@ -643,11 +643,8 @@ type Data struct {
 	Redis    *Redis                 `protobuf:"bytes,2,opt,name=redis,proto3" json:"redis,omitempty"`
 	Cache    *Cache                 `protobuf:"bytes,3,opt,name=cache,proto3" json:"cache,omitempty"`
 	Search   *Search                `protobuf:"bytes,4,opt,name=search,proto3" json:"search,omitempty"`
-	// 密钥，用于落库加密
-	// 默认密钥
+	// 密钥，用于落库加密（支持字面量或 file:///... / env://... 引用）
 	Secret string `protobuf:"bytes,5,opt,name=secret,proto3" json:"secret,omitempty"`
-	// 自定义密钥，不同库或者表可以使用不同的密钥
-	Secrets map[string]string `protobuf:"bytes,6,rep,name=secrets,proto3" json:"secrets,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 不创建表结构 通常生产环境账号只给读写数据权限，结果更改走审计
 	NoCreateSchema bool `protobuf:"varint,7,opt,name=noCreateSchema,proto3" json:"noCreateSchema,omitempty"`
 	// 大字段对象存储配置（仅在 schema 使用了 ObjectStore 注解时需要配置）
@@ -719,13 +716,6 @@ func (x *Data) GetSecret() string {
 		return x.Secret
 	}
 	return ""
-}
-
-func (x *Data) GetSecrets() map[string]string {
-	if x != nil {
-		return x.Secrets
-	}
-	return nil
 }
 
 func (x *Data) GetNoCreateSchema() bool {
@@ -2703,7 +2693,7 @@ type Consumer_DLQ struct {
 
 func (x *Consumer_DLQ) Reset() {
 	*x = Consumer_DLQ{}
-	mi := &file_config_config_proto_msgTypes[34]
+	mi := &file_config_config_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2715,7 +2705,7 @@ func (x *Consumer_DLQ) String() string {
 func (*Consumer_DLQ) ProtoMessage() {}
 
 func (x *Consumer_DLQ) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[34]
+	mi := &file_config_config_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2841,19 +2831,15 @@ const file_config_config_proto_rawDesc = "" +
 	"\vserverNames\x18\x05 \x03(\v2&.api.config.ClientTLS.ServerNamesEntryR\vserverNames\x1a>\n" +
 	"\x10ServerNamesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xaa\x03\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xc4\x02\n" +
 	"\x04Data\x120\n" +
 	"\bdatabase\x18\x01 \x01(\v2\x14.api.config.DatabaseR\bdatabase\x12'\n" +
 	"\x05redis\x18\x02 \x01(\v2\x11.api.config.RedisR\x05redis\x12'\n" +
 	"\x05cache\x18\x03 \x01(\v2\x11.api.config.CacheR\x05cache\x12*\n" +
 	"\x06search\x18\x04 \x01(\v2\x12.api.config.SearchR\x06search\x12\x16\n" +
-	"\x06secret\x18\x05 \x01(\tR\x06secret\x127\n" +
-	"\asecrets\x18\x06 \x03(\v2\x1d.api.config.Data.SecretsEntryR\asecrets\x12&\n" +
+	"\x06secret\x18\x05 \x01(\tR\x06secret\x12&\n" +
 	"\x0enoCreateSchema\x18\a \x01(\bR\x0enoCreateSchema\x12=\n" +
-	"\vobjectStore\x18\b \x01(\v2\x1b.api.config.ObjectStoreConfR\vobjectStore\x1a:\n" +
-	"\fSecretsEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xd6\x02\n" +
+	"\vobjectStore\x18\b \x01(\v2\x1b.api.config.ObjectStoreConfR\vobjectStoreJ\x04\b\x06\x10\aR\asecrets\"\xd6\x02\n" +
 	"\x0fObjectStoreConf\x12\x1a\n" +
 	"\bprovider\x18\x01 \x01(\tR\bprovider\x12\x1a\n" +
 	"\bsecretID\x18\x02 \x01(\tR\bsecretID\x12\x1c\n" +
@@ -3079,7 +3065,7 @@ func file_config_config_proto_rawDescGZIP() []byte {
 	return file_config_config_proto_rawDescData
 }
 
-var file_config_config_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
+var file_config_config_proto_msgTypes = make([]protoimpl.MessageInfo, 41)
 var file_config_config_proto_goTypes = []any{
 	(*Config)(nil),              // 0: api.config.Config
 	(*Server)(nil),              // 1: api.config.Server
@@ -3112,19 +3098,18 @@ var file_config_config_proto_goTypes = []any{
 	nil,                         // 28: api.config.Config.LanguagesEntry
 	nil,                         // 29: api.config.Config.CommonLangsEntry
 	nil,                         // 30: api.config.ClientTLS.ServerNamesEntry
-	nil,                         // 31: api.config.Data.SecretsEntry
-	nil,                         // 32: api.config.MQ.ConsumersEntry
-	nil,                         // 33: api.config.MQ.ProducersEntry
-	(*Consumer_DLQ)(nil),        // 34: api.config.Consumer.DLQ
-	nil,                         // 35: api.config.Logger.HeadersEntry
-	nil,                         // 36: api.config.Trace.HeadersEntry
-	nil,                         // 37: api.config.Metrics.LabelsEntry
-	nil,                         // 38: api.config.Metrics.HeadersEntry
-	nil,                         // 39: api.config.Lang.DictEntry
-	nil,                         // 40: api.config.DictData.DataEntry
-	nil,                         // 41: api.config.Workflow.WorkersEntry
-	(*structpb.Struct)(nil),     // 42: google.protobuf.Struct
-	(*durationpb.Duration)(nil), // 43: google.protobuf.Duration
+	nil,                         // 31: api.config.MQ.ConsumersEntry
+	nil,                         // 32: api.config.MQ.ProducersEntry
+	(*Consumer_DLQ)(nil),        // 33: api.config.Consumer.DLQ
+	nil,                         // 34: api.config.Logger.HeadersEntry
+	nil,                         // 35: api.config.Trace.HeadersEntry
+	nil,                         // 36: api.config.Metrics.LabelsEntry
+	nil,                         // 37: api.config.Metrics.HeadersEntry
+	nil,                         // 38: api.config.Lang.DictEntry
+	nil,                         // 39: api.config.DictData.DataEntry
+	nil,                         // 40: api.config.Workflow.WorkersEntry
+	(*structpb.Struct)(nil),     // 41: google.protobuf.Struct
+	(*durationpb.Duration)(nil), // 42: google.protobuf.Duration
 }
 var file_config_config_proto_depIdxs = []int32{
 	1,  // 0: api.config.Config.server:type_name -> api.config.Server
@@ -3141,49 +3126,48 @@ var file_config_config_proto_depIdxs = []int32{
 	26, // 11: api.config.Config.manageAuth:type_name -> api.config.Auth
 	26, // 12: api.config.Config.portalAuth:type_name -> api.config.Auth
 	4,  // 13: api.config.Config.grpcClientTLS:type_name -> api.config.ClientTLS
-	42, // 14: api.config.Config.extra:type_name -> google.protobuf.Struct
+	41, // 14: api.config.Config.extra:type_name -> google.protobuf.Struct
 	2,  // 15: api.config.Server.grpc:type_name -> api.config.ServerItem
 	2,  // 16: api.config.Server.httpManage:type_name -> api.config.ServerItem
 	2,  // 17: api.config.Server.httpPortal:type_name -> api.config.ServerItem
-	43, // 18: api.config.ServerItem.timeout:type_name -> google.protobuf.Duration
+	42, // 18: api.config.ServerItem.timeout:type_name -> google.protobuf.Duration
 	3,  // 19: api.config.ServerItem.mtls:type_name -> api.config.MutualTLS
 	30, // 20: api.config.ClientTLS.serverNames:type_name -> api.config.ClientTLS.ServerNamesEntry
 	8,  // 21: api.config.Data.database:type_name -> api.config.Database
 	9,  // 22: api.config.Data.redis:type_name -> api.config.Redis
 	10, // 23: api.config.Data.cache:type_name -> api.config.Cache
 	11, // 24: api.config.Data.search:type_name -> api.config.Search
-	31, // 25: api.config.Data.secrets:type_name -> api.config.Data.SecretsEntry
-	6,  // 26: api.config.Data.objectStore:type_name -> api.config.ObjectStoreConf
-	7,  // 27: api.config.ObjectStoreConf.s3Presign:type_name -> api.config.S3PresignConf
-	43, // 28: api.config.Database.connMaxLifetime:type_name -> google.protobuf.Duration
-	43, // 29: api.config.Database.connMaxIdleTime:type_name -> google.protobuf.Duration
-	43, // 30: api.config.Redis.dial_timeout:type_name -> google.protobuf.Duration
-	43, // 31: api.config.Redis.read_timeout:type_name -> google.protobuf.Duration
-	43, // 32: api.config.Redis.write_timeout:type_name -> google.protobuf.Duration
-	13, // 33: api.config.MQ.pulsar:type_name -> api.config.Pulsar
-	32, // 34: api.config.MQ.consumers:type_name -> api.config.MQ.ConsumersEntry
-	33, // 35: api.config.MQ.producers:type_name -> api.config.MQ.ProducersEntry
-	34, // 36: api.config.Consumer.dlq:type_name -> api.config.Consumer.DLQ
-	35, // 37: api.config.Logger.headers:type_name -> api.config.Logger.HeadersEntry
-	18, // 38: api.config.Trace.auth:type_name -> api.config.TraceAuth
-	36, // 39: api.config.Trace.headers:type_name -> api.config.Trace.HeadersEntry
-	37, // 40: api.config.Metrics.labels:type_name -> api.config.Metrics.LabelsEntry
-	38, // 41: api.config.Metrics.headers:type_name -> api.config.Metrics.HeadersEntry
-	22, // 42: api.config.Lang.messages:type_name -> api.config.LangMessage
-	39, // 43: api.config.Lang.dict:type_name -> api.config.Lang.DictEntry
-	40, // 44: api.config.DictData.data:type_name -> api.config.DictData.DataEntry
-	41, // 45: api.config.Workflow.workers:type_name -> api.config.Workflow.WorkersEntry
-	21, // 46: api.config.Config.LanguagesEntry.value:type_name -> api.config.Lang
-	21, // 47: api.config.Config.CommonLangsEntry.value:type_name -> api.config.Lang
-	14, // 48: api.config.MQ.ConsumersEntry.value:type_name -> api.config.Consumer
-	15, // 49: api.config.MQ.ProducersEntry.value:type_name -> api.config.Producer
-	23, // 50: api.config.Lang.DictEntry.value:type_name -> api.config.DictData
-	25, // 51: api.config.Workflow.WorkersEntry.value:type_name -> api.config.Worker
-	52, // [52:52] is the sub-list for method output_type
-	52, // [52:52] is the sub-list for method input_type
-	52, // [52:52] is the sub-list for extension type_name
-	52, // [52:52] is the sub-list for extension extendee
-	0,  // [0:52] is the sub-list for field type_name
+	6,  // 25: api.config.Data.objectStore:type_name -> api.config.ObjectStoreConf
+	7,  // 26: api.config.ObjectStoreConf.s3Presign:type_name -> api.config.S3PresignConf
+	42, // 27: api.config.Database.connMaxLifetime:type_name -> google.protobuf.Duration
+	42, // 28: api.config.Database.connMaxIdleTime:type_name -> google.protobuf.Duration
+	42, // 29: api.config.Redis.dial_timeout:type_name -> google.protobuf.Duration
+	42, // 30: api.config.Redis.read_timeout:type_name -> google.protobuf.Duration
+	42, // 31: api.config.Redis.write_timeout:type_name -> google.protobuf.Duration
+	13, // 32: api.config.MQ.pulsar:type_name -> api.config.Pulsar
+	31, // 33: api.config.MQ.consumers:type_name -> api.config.MQ.ConsumersEntry
+	32, // 34: api.config.MQ.producers:type_name -> api.config.MQ.ProducersEntry
+	33, // 35: api.config.Consumer.dlq:type_name -> api.config.Consumer.DLQ
+	34, // 36: api.config.Logger.headers:type_name -> api.config.Logger.HeadersEntry
+	18, // 37: api.config.Trace.auth:type_name -> api.config.TraceAuth
+	35, // 38: api.config.Trace.headers:type_name -> api.config.Trace.HeadersEntry
+	36, // 39: api.config.Metrics.labels:type_name -> api.config.Metrics.LabelsEntry
+	37, // 40: api.config.Metrics.headers:type_name -> api.config.Metrics.HeadersEntry
+	22, // 41: api.config.Lang.messages:type_name -> api.config.LangMessage
+	38, // 42: api.config.Lang.dict:type_name -> api.config.Lang.DictEntry
+	39, // 43: api.config.DictData.data:type_name -> api.config.DictData.DataEntry
+	40, // 44: api.config.Workflow.workers:type_name -> api.config.Workflow.WorkersEntry
+	21, // 45: api.config.Config.LanguagesEntry.value:type_name -> api.config.Lang
+	21, // 46: api.config.Config.CommonLangsEntry.value:type_name -> api.config.Lang
+	14, // 47: api.config.MQ.ConsumersEntry.value:type_name -> api.config.Consumer
+	15, // 48: api.config.MQ.ProducersEntry.value:type_name -> api.config.Producer
+	23, // 49: api.config.Lang.DictEntry.value:type_name -> api.config.DictData
+	25, // 50: api.config.Workflow.WorkersEntry.value:type_name -> api.config.Worker
+	51, // [51:51] is the sub-list for method output_type
+	51, // [51:51] is the sub-list for method input_type
+	51, // [51:51] is the sub-list for extension type_name
+	51, // [51:51] is the sub-list for extension extendee
+	0,  // [0:51] is the sub-list for field type_name
 }
 
 func init() { file_config_config_proto_init() }
@@ -3200,7 +3184,7 @@ func file_config_config_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_config_config_proto_rawDesc), len(file_config_config_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   42,
+			NumMessages:   41,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

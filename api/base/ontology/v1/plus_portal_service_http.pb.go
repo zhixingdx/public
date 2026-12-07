@@ -23,13 +23,13 @@ const OperationBaseOntologyPortalPlusGetReadAction = "/api.base.ontology.BaseOnt
 const OperationBaseOntologyPortalPlusListAgentScopes = "/api.base.ontology.BaseOntologyPortalPlus/ListAgentScopes"
 
 type BaseOntologyPortalPlusHTTPServer interface {
-	// DiscoverReadActions 发现指定领域中已启用且可执行的发布动作。
+	// DiscoverReadActions [免权限] 发现指定领域中已启用且可执行的发布动作。
 	DiscoverReadActions(context.Context, *DiscoverReadActionsRequest) (*DiscoverReadActionsReply, error)
-	// ExecuteReadAction 以认证后的租户员工身份执行只读动作，业务 owner 继续校验数据范围。
+	// ExecuteReadAction [免权限] 以认证后的租户员工身份执行只读动作，业务 owner 继续校验数据范围。
 	ExecuteReadAction(context.Context, *ExecuteReadActionRequest) (*ExecuteReadActionReply, error)
-	// GetReadAction 获取精确发布版本的受控工具描述。
+	// GetReadAction [免权限] 获取精确发布版本的受控工具描述。
 	GetReadAction(context.Context, *ReadActionRequest) (*ReadActionReply, error)
-	// ListAgentScopes ListAgentScopes 查询租户可浏览的目录或领域安全摘要，不授予动作执行权限。
+	// ListAgentScopes [免权限] 查询租户可浏览的目录或领域安全摘要，不授予动作执行权限。
 	ListAgentScopes(context.Context, *ListAgentScopesRequest) (*ListAgentScopesReply, error)
 }
 
@@ -118,13 +118,13 @@ func _BaseOntologyPortalPlus_ExecuteReadAction0_HTTP_Handler(srv BaseOntologyPor
 }
 
 type BaseOntologyPortalPlusHTTPClient interface {
-	// DiscoverReadActions 发现指定领域中已启用且可执行的发布动作。
+	// DiscoverReadActions [免权限] 发现指定领域中已启用且可执行的发布动作。
 	DiscoverReadActions(ctx context.Context, req *DiscoverReadActionsRequest, opts ...http.CallOption) (rsp *DiscoverReadActionsReply, err error)
-	// ExecuteReadAction 以认证后的租户员工身份执行只读动作，业务 owner 继续校验数据范围。
+	// ExecuteReadAction [免权限] 以认证后的租户员工身份执行只读动作，业务 owner 继续校验数据范围。
 	ExecuteReadAction(ctx context.Context, req *ExecuteReadActionRequest, opts ...http.CallOption) (rsp *ExecuteReadActionReply, err error)
-	// GetReadAction 获取精确发布版本的受控工具描述。
+	// GetReadAction [免权限] 获取精确发布版本的受控工具描述。
 	GetReadAction(ctx context.Context, req *ReadActionRequest, opts ...http.CallOption) (rsp *ReadActionReply, err error)
-	// ListAgentScopes ListAgentScopes 查询租户可浏览的目录或领域安全摘要，不授予动作执行权限。
+	// ListAgentScopes [免权限] 查询租户可浏览的目录或领域安全摘要，不授予动作执行权限。
 	ListAgentScopes(ctx context.Context, req *ListAgentScopesRequest, opts ...http.CallOption) (rsp *ListAgentScopesReply, err error)
 }
 
@@ -136,7 +136,7 @@ func NewBaseOntologyPortalPlusHTTPClient(client *http.Client) BaseOntologyPortal
 	return &BaseOntologyPortalPlusHTTPClientImpl{client}
 }
 
-// DiscoverReadActions 发现指定领域中已启用且可执行的发布动作。
+// DiscoverReadActions [免权限] 发现指定领域中已启用且可执行的发布动作。
 func (c *BaseOntologyPortalPlusHTTPClientImpl) DiscoverReadActions(ctx context.Context, in *DiscoverReadActionsRequest, opts ...http.CallOption) (*DiscoverReadActionsReply, error) {
 	var out DiscoverReadActionsReply
 	pattern := "/api/base/ontology/portal/action/read/discover"
@@ -154,7 +154,7 @@ func (c *BaseOntologyPortalPlusHTTPClientImpl) DiscoverReadActions(ctx context.C
 	return &out, nil
 }
 
-// ExecuteReadAction 以认证后的租户员工身份执行只读动作，业务 owner 继续校验数据范围。
+// ExecuteReadAction [免权限] 以认证后的租户员工身份执行只读动作，业务 owner 继续校验数据范围。
 func (c *BaseOntologyPortalPlusHTTPClientImpl) ExecuteReadAction(ctx context.Context, in *ExecuteReadActionRequest, opts ...http.CallOption) (*ExecuteReadActionReply, error) {
 	var out ExecuteReadActionReply
 	pattern := "/api/base/ontology/portal/action/read/execute"
@@ -172,7 +172,7 @@ func (c *BaseOntologyPortalPlusHTTPClientImpl) ExecuteReadAction(ctx context.Con
 	return &out, nil
 }
 
-// GetReadAction 获取精确发布版本的受控工具描述。
+// GetReadAction [免权限] 获取精确发布版本的受控工具描述。
 func (c *BaseOntologyPortalPlusHTTPClientImpl) GetReadAction(ctx context.Context, in *ReadActionRequest, opts ...http.CallOption) (*ReadActionReply, error) {
 	var out ReadActionReply
 	pattern := "/api/base/ontology/portal/action/read/detail"
@@ -189,7 +189,7 @@ func (c *BaseOntologyPortalPlusHTTPClientImpl) GetReadAction(ctx context.Context
 	return &out, nil
 }
 
-// ListAgentScopes ListAgentScopes 查询租户可浏览的目录或领域安全摘要，不授予动作执行权限。
+// ListAgentScopes [免权限] 查询租户可浏览的目录或领域安全摘要，不授予动作执行权限。
 func (c *BaseOntologyPortalPlusHTTPClientImpl) ListAgentScopes(ctx context.Context, in *ListAgentScopesRequest, opts ...http.CallOption) (*ListAgentScopesReply, error) {
 	var out ListAgentScopesReply
 	pattern := "/api/base/ontology/portal/agentScope/list"

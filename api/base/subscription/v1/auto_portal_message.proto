@@ -72,9 +72,12 @@ message QueryQuotaPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -123,9 +126,12 @@ message ListQuotaPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -230,9 +236,12 @@ message QuerySubscriptionPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -297,9 +306,12 @@ message ListSubscriptionPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -386,9 +398,12 @@ message QueryUsageRecordPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -435,9 +450,12 @@ message ListUsageRecordPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

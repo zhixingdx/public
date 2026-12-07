@@ -20,14 +20,11 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationBaseUserPortalGetAppCacheByDomain = "/api.base.user.BaseUserPortal/GetAppCacheByDomain"
-const OperationBaseUserPortalGetAuthCache = "/api.base.user.BaseUserPortal/GetAuthCache"
 const OperationBaseUserPortalHealth = "/api.base.user.BaseUserPortal/Health"
 
 type BaseUserPortalHTTPServer interface {
 	// GetAppCacheByDomain [免权限] 通过访问域名获取应用详情缓存
-	GetAppCacheByDomain(context.Context, *OneAppByDomainPortalRequest) (*AppPortalDetailReply, error)
-	// GetAuthCache [免权限] 获取认证配置详情缓存
-	GetAuthCache(context.Context, *emptypb.Empty) (*AuthPortalDetailReply, error)
+	GetAppCacheByDomain(context.Context, *OneAppByDomainRequest) (*AppPortalDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 }
@@ -36,7 +33,6 @@ func RegisterBaseUserPortalHTTPServer(s *http.Server, srv BaseUserPortalHTTPServ
 	r := s.Route("/")
 	r.Handle("GET", "/api/base/user/portal/health", _BaseUserPortal_Health0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/portal/app/getCacheByDomain", _BaseUserPortal_GetAppCacheByDomain0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/user/portal/auth/getCache", _BaseUserPortal_GetAuthCache0_HTTP_Handler(srv))
 }
 
 func _BaseUserPortal_Health0_HTTP_Handler(srv BaseUserPortalHTTPServer) func(ctx http.Context) error {
@@ -60,13 +56,13 @@ func _BaseUserPortal_Health0_HTTP_Handler(srv BaseUserPortalHTTPServer) func(ctx
 
 func _BaseUserPortal_GetAppCacheByDomain0_HTTP_Handler(srv BaseUserPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneAppByDomainPortalRequest
+		var in OneAppByDomainRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseUserPortalGetAppCacheByDomain)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetAppCacheByDomain(ctx, req.(*OneAppByDomainPortalRequest))
+			return srv.GetAppCacheByDomain(ctx, req.(*OneAppByDomainRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -77,30 +73,9 @@ func _BaseUserPortal_GetAppCacheByDomain0_HTTP_Handler(srv BaseUserPortalHTTPSer
 	}
 }
 
-func _BaseUserPortal_GetAuthCache0_HTTP_Handler(srv BaseUserPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserPortalGetAuthCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetAuthCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AuthPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 type BaseUserPortalHTTPClient interface {
 	// GetAppCacheByDomain [免权限] 通过访问域名获取应用详情缓存
-	GetAppCacheByDomain(ctx context.Context, req *OneAppByDomainPortalRequest, opts ...http.CallOption) (rsp *AppPortalDetailReply, err error)
-	// GetAuthCache [免权限] 获取认证配置详情缓存
-	GetAuthCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AuthPortalDetailReply, err error)
+	GetAppCacheByDomain(ctx context.Context, req *OneAppByDomainRequest, opts ...http.CallOption) (rsp *AppPortalDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
@@ -114,30 +89,13 @@ func NewBaseUserPortalHTTPClient(client *http.Client) BaseUserPortalHTTPClient {
 }
 
 // GetAppCacheByDomain [免权限] 通过访问域名获取应用详情缓存
-func (c *BaseUserPortalHTTPClientImpl) GetAppCacheByDomain(ctx context.Context, in *OneAppByDomainPortalRequest, opts ...http.CallOption) (*AppPortalDetailReply, error) {
+func (c *BaseUserPortalHTTPClientImpl) GetAppCacheByDomain(ctx context.Context, in *OneAppByDomainRequest, opts ...http.CallOption) (*AppPortalDetailReply, error) {
 	var out AppPortalDetailReply
 	pattern := "/api/base/user/portal/app/getCacheByDomain"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseUserPortalGetAppCacheByDomain),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetAuthCache [免权限] 获取认证配置详情缓存
-func (c *BaseUserPortalHTTPClientImpl) GetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*AuthPortalDetailReply, error) {
-	var out AuthPortalDetailReply
-	pattern := "/api/base/user/portal/auth/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseUserPortalGetAuthCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)

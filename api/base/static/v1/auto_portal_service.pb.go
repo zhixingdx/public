@@ -30,11 +30,13 @@ var File_base_static_v1_auto_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_static_v1_auto_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"(base/static/v1/auto_portal_service.proto\x12\x0fapi.base.static\x1a\x19apicommon/v1/common.proto\x1a(base/static/v1/auto_portal_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xef\x83\x01\n" +
+	"(base/static/v1/auto_portal_service.proto\x12\x0fapi.base.static\x1a\x19apicommon/v1/common.proto\x1a(base/static/v1/auto_portal_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xa1\x9f\x01\n" +
 	"\x10BaseStaticPortal\x12]\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/base/static/portal/health\x12\x89\x01\n" +
-	"\bAddAudio\x12&.api.base.static.AddAudioPortalRequest\x1a'.api.base.static.AudioPortalDetailReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/static/portal/audio/add\x12\x8c\x01\n" +
-	"\tEditAudio\x12'.api.base.static.EditAudioPortalRequest\x1a'.api.base.static.AudioPortalDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/static/portal/audio/edit\x12\x8c\x01\n" +
+	"\bAddAudio\x12&.api.base.static.AddAudioPortalRequest\x1a'.api.base.static.AudioPortalDetailReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/static/portal/audio/add\x12\x97\x01\n" +
+	"\rBatchAddAudio\x12+.api.base.static.BatchAddAudioPortalRequest\x1a&.api.base.static.AudioPortalMultiReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/static/portal/audio/batchAdd\x12\x8c\x01\n" +
+	"\tEditAudio\x12'.api.base.static.EditAudioPortalRequest\x1a'.api.base.static.AudioPortalDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/static/portal/audio/edit\x12\x9a\x01\n" +
+	"\x0eBatchEditAudio\x12,.api.base.static.BatchEditAudioPortalRequest\x1a&.api.base.static.AudioPortalMultiReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/static/portal/audio/batchEdit\x12\x8c\x01\n" +
 	"\vDetailAudio\x12&.api.base.static.OneAudioPortalRequest\x1a'.api.base.static.AudioPortalDetailReply\",\x82\xd3\xe4\x93\x02&\x12$/api/base/static/portal/audio/detail\x12\x8e\x01\n" +
 	"\n" +
 	"MultiAudio\x12(.api.base.static.MultiAudioPortalRequest\x1a&.api.base.static.AudioPortalMultiReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/static/portal/audio/multi\x12y\n" +
@@ -46,19 +48,23 @@ const file_base_static_v1_auto_portal_service_proto_rawDesc = "" +
 	"CountAudio\x12(.api.base.static.QueryAudioPortalRequest\x1a\x15.api.apicommon.BigNum\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/static/portal/audio/count\x12\x8a\x01\n" +
 	"\tListAudio\x12'.api.base.static.ListAudioPortalRequest\x1a%.api.base.static.AudioPortalListReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/static/portal/audio/list\x12\x95\x01\n" +
 	"\fRestoreAudio\x12*.api.base.static.RestoreAudioPortalRequest\x1a'.api.base.static.AudioPortalDetailReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/static/portal/audio/restore\x12\xa9\x01\n" +
-	"\x10AddAudioCategory\x12..api.base.static.AddAudioCategoryPortalRequest\x1a/.api.base.static.AudioCategoryPortalDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/audioCategory/add\x12\xac\x01\n" +
-	"\x11EditAudioCategory\x12/.api.base.static.EditAudioCategoryPortalRequest\x1a/.api.base.static.AudioCategoryPortalDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/audioCategory/edit\x12\xac\x01\n" +
+	"\x10AddAudioCategory\x12..api.base.static.AddAudioCategoryPortalRequest\x1a/.api.base.static.AudioCategoryPortalDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/audioCategory/add\x12\xb7\x01\n" +
+	"\x15BatchAddAudioCategory\x123.api.base.static.BatchAddAudioCategoryPortalRequest\x1a..api.base.static.AudioCategoryPortalMultiReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/static/portal/audioCategory/batchAdd\x12\xac\x01\n" +
+	"\x11EditAudioCategory\x12/.api.base.static.EditAudioCategoryPortalRequest\x1a/.api.base.static.AudioCategoryPortalDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/audioCategory/edit\x12\xba\x01\n" +
+	"\x16BatchEditAudioCategory\x124.api.base.static.BatchEditAudioCategoryPortalRequest\x1a..api.base.static.AudioCategoryPortalMultiReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/static/portal/audioCategory/batchEdit\x12\xac\x01\n" +
 	"\x13DetailAudioCategory\x12..api.base.static.OneAudioCategoryPortalRequest\x1a/.api.base.static.AudioCategoryPortalDetailReply\"4\x82\xd3\xe4\x93\x02.\x12,/api/base/static/portal/audioCategory/detail\x12\xae\x01\n" +
 	"\x12MultiAudioCategory\x120.api.base.static.MultiAudioCategoryPortalRequest\x1a..api.base.static.AudioCategoryPortalMultiReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/static/portal/audioCategory/multi\x12\x91\x01\n" +
 	"\x10DelAudioCategory\x120.api.base.static.MultiAudioCategoryPortalRequest\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/audioCategory/del\x12\xb5\x01\n" +
 	"\x15QueryOneAudioCategory\x120.api.base.static.QueryAudioCategoryPortalRequest\x1a/.api.base.static.AudioCategoryPortalDetailReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/static/portal/audioCategory/queryOne\x12\xae\x01\n" +
 	"\x12QueryAudioCategory\x120.api.base.static.QueryAudioCategoryPortalRequest\x1a..api.base.static.AudioCategoryPortalMultiReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/static/portal/audioCategory/query\x12\x95\x01\n" +
 	"\x12CountAudioCategory\x120.api.base.static.QueryAudioCategoryPortalRequest\x1a\x15.api.apicommon.BigNum\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/static/portal/audioCategory/count\x12\xaa\x01\n" +
-	"\x11ListAudioCategory\x12/.api.base.static.ListAudioCategoryPortalRequest\x1a-.api.base.static.AudioCategoryPortalListReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/audioCategory/list\x12\x8d\x01\n" +
-	"\x10AllAudioCategory\x12\x16.google.protobuf.Empty\x1a..api.base.static.AudioCategoryPortalMultiReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/static/portal/audioCategory/all\x12\xb5\x01\n" +
+	"\x11ListAudioCategory\x12/.api.base.static.ListAudioCategoryPortalRequest\x1a-.api.base.static.AudioCategoryPortalListReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/audioCategory/list\x12\xa8\x01\n" +
+	"\x10AllAudioCategory\x12..api.base.static.AllAudioCategoryPortalRequest\x1a..api.base.static.AudioCategoryPortalMultiReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/audioCategory/all\x12\xb5\x01\n" +
 	"\x14RestoreAudioCategory\x122.api.base.static.RestoreAudioCategoryPortalRequest\x1a/.api.base.static.AudioCategoryPortalDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/static/portal/audioCategory/restore\x12\x85\x01\n" +
-	"\aAddFile\x12%.api.base.static.AddFilePortalRequest\x1a&.api.base.static.FilePortalDetailReply\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/static/portal/file/add\x12\x88\x01\n" +
-	"\bEditFile\x12&.api.base.static.EditFilePortalRequest\x1a&.api.base.static.FilePortalDetailReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/static/portal/file/edit\x12\x88\x01\n" +
+	"\aAddFile\x12%.api.base.static.AddFilePortalRequest\x1a&.api.base.static.FilePortalDetailReply\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/static/portal/file/add\x12\x93\x01\n" +
+	"\fBatchAddFile\x12*.api.base.static.BatchAddFilePortalRequest\x1a%.api.base.static.FilePortalMultiReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/static/portal/file/batchAdd\x12\x88\x01\n" +
+	"\bEditFile\x12&.api.base.static.EditFilePortalRequest\x1a&.api.base.static.FilePortalDetailReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/static/portal/file/edit\x12\x96\x01\n" +
+	"\rBatchEditFile\x12+.api.base.static.BatchEditFilePortalRequest\x1a%.api.base.static.FilePortalMultiReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/static/portal/file/batchEdit\x12\x88\x01\n" +
 	"\n" +
 	"DetailFile\x12%.api.base.static.OneFilePortalRequest\x1a&.api.base.static.FilePortalDetailReply\"+\x82\xd3\xe4\x93\x02%\x12#/api/base/static/portal/file/detail\x12\x8a\x01\n" +
 	"\tMultiFile\x12'.api.base.static.MultiFilePortalRequest\x1a%.api.base.static.FilePortalMultiReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/static/portal/file/multi\x12v\n" +
@@ -68,19 +74,23 @@ const file_base_static_v1_auto_portal_service_proto_rawDesc = "" +
 	"\tCountFile\x12'.api.base.static.QueryFilePortalRequest\x1a\x15.api.apicommon.BigNum\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/static/portal/file/count\x12\x86\x01\n" +
 	"\bListFile\x12&.api.base.static.ListFilePortalRequest\x1a$.api.base.static.FilePortalListReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/static/portal/file/list\x12\x91\x01\n" +
 	"\vRestoreFile\x12).api.base.static.RestoreFilePortalRequest\x1a&.api.base.static.FilePortalDetailReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/static/portal/file/restore\x12\xa5\x01\n" +
-	"\x0fAddFileCategory\x12-.api.base.static.AddFileCategoryPortalRequest\x1a..api.base.static.FileCategoryPortalDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/static/portal/fileCategory/add\x12\xa8\x01\n" +
-	"\x10EditFileCategory\x12..api.base.static.EditFileCategoryPortalRequest\x1a..api.base.static.FileCategoryPortalDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/fileCategory/edit\x12\xa8\x01\n" +
+	"\x0fAddFileCategory\x12-.api.base.static.AddFileCategoryPortalRequest\x1a..api.base.static.FileCategoryPortalDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/static/portal/fileCategory/add\x12\xb3\x01\n" +
+	"\x14BatchAddFileCategory\x122.api.base.static.BatchAddFileCategoryPortalRequest\x1a-.api.base.static.FileCategoryPortalMultiReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/static/portal/fileCategory/batchAdd\x12\xa8\x01\n" +
+	"\x10EditFileCategory\x12..api.base.static.EditFileCategoryPortalRequest\x1a..api.base.static.FileCategoryPortalDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/fileCategory/edit\x12\xb6\x01\n" +
+	"\x15BatchEditFileCategory\x123.api.base.static.BatchEditFileCategoryPortalRequest\x1a-.api.base.static.FileCategoryPortalMultiReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/static/portal/fileCategory/batchEdit\x12\xa8\x01\n" +
 	"\x12DetailFileCategory\x12-.api.base.static.OneFileCategoryPortalRequest\x1a..api.base.static.FileCategoryPortalDetailReply\"3\x82\xd3\xe4\x93\x02-\x12+/api/base/static/portal/fileCategory/detail\x12\xaa\x01\n" +
 	"\x11MultiFileCategory\x12/.api.base.static.MultiFileCategoryPortalRequest\x1a-.api.base.static.FileCategoryPortalMultiReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/fileCategory/multi\x12\x8e\x01\n" +
 	"\x0fDelFileCategory\x12/.api.base.static.MultiFileCategoryPortalRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/static/portal/fileCategory/del\x12\xb1\x01\n" +
 	"\x14QueryOneFileCategory\x12/.api.base.static.QueryFileCategoryPortalRequest\x1a..api.base.static.FileCategoryPortalDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/static/portal/fileCategory/queryOne\x12\xaa\x01\n" +
 	"\x11QueryFileCategory\x12/.api.base.static.QueryFileCategoryPortalRequest\x1a-.api.base.static.FileCategoryPortalMultiReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/fileCategory/query\x12\x92\x01\n" +
 	"\x11CountFileCategory\x12/.api.base.static.QueryFileCategoryPortalRequest\x1a\x15.api.apicommon.BigNum\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/fileCategory/count\x12\xa6\x01\n" +
-	"\x10ListFileCategory\x12..api.base.static.ListFileCategoryPortalRequest\x1a,.api.base.static.FileCategoryPortalListReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/fileCategory/list\x12\x8a\x01\n" +
-	"\x0fAllFileCategory\x12\x16.google.protobuf.Empty\x1a-.api.base.static.FileCategoryPortalMultiReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/static/portal/fileCategory/all\x12\xb1\x01\n" +
+	"\x10ListFileCategory\x12..api.base.static.ListFileCategoryPortalRequest\x1a,.api.base.static.FileCategoryPortalListReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/fileCategory/list\x12\xa4\x01\n" +
+	"\x0fAllFileCategory\x12-.api.base.static.AllFileCategoryPortalRequest\x1a-.api.base.static.FileCategoryPortalMultiReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/static/portal/fileCategory/all\x12\xb1\x01\n" +
 	"\x13RestoreFileCategory\x121.api.base.static.RestoreFileCategoryPortalRequest\x1a..api.base.static.FileCategoryPortalDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/static/portal/fileCategory/restore\x12\x89\x01\n" +
-	"\bAddImage\x12&.api.base.static.AddImagePortalRequest\x1a'.api.base.static.ImagePortalDetailReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/static/portal/image/add\x12\x8c\x01\n" +
-	"\tEditImage\x12'.api.base.static.EditImagePortalRequest\x1a'.api.base.static.ImagePortalDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/static/portal/image/edit\x12\x8c\x01\n" +
+	"\bAddImage\x12&.api.base.static.AddImagePortalRequest\x1a'.api.base.static.ImagePortalDetailReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/static/portal/image/add\x12\x97\x01\n" +
+	"\rBatchAddImage\x12+.api.base.static.BatchAddImagePortalRequest\x1a&.api.base.static.ImagePortalMultiReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/static/portal/image/batchAdd\x12\x8c\x01\n" +
+	"\tEditImage\x12'.api.base.static.EditImagePortalRequest\x1a'.api.base.static.ImagePortalDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/static/portal/image/edit\x12\x9a\x01\n" +
+	"\x0eBatchEditImage\x12,.api.base.static.BatchEditImagePortalRequest\x1a&.api.base.static.ImagePortalMultiReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/static/portal/image/batchEdit\x12\x8c\x01\n" +
 	"\vDetailImage\x12&.api.base.static.OneImagePortalRequest\x1a'.api.base.static.ImagePortalDetailReply\",\x82\xd3\xe4\x93\x02&\x12$/api/base/static/portal/image/detail\x12\x8e\x01\n" +
 	"\n" +
 	"MultiImage\x12(.api.base.static.MultiImagePortalRequest\x1a&.api.base.static.ImagePortalMultiReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/static/portal/image/multi\x12y\n" +
@@ -92,16 +102,18 @@ const file_base_static_v1_auto_portal_service_proto_rawDesc = "" +
 	"CountImage\x12(.api.base.static.QueryImagePortalRequest\x1a\x15.api.apicommon.BigNum\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/static/portal/image/count\x12\x8a\x01\n" +
 	"\tListImage\x12'.api.base.static.ListImagePortalRequest\x1a%.api.base.static.ImagePortalListReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/static/portal/image/list\x12\x95\x01\n" +
 	"\fRestoreImage\x12*.api.base.static.RestoreImagePortalRequest\x1a'.api.base.static.ImagePortalDetailReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/static/portal/image/restore\x12\xa9\x01\n" +
-	"\x10AddImageCategory\x12..api.base.static.AddImageCategoryPortalRequest\x1a/.api.base.static.ImageCategoryPortalDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/imageCategory/add\x12\xac\x01\n" +
-	"\x11EditImageCategory\x12/.api.base.static.EditImageCategoryPortalRequest\x1a/.api.base.static.ImageCategoryPortalDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/imageCategory/edit\x12\xac\x01\n" +
+	"\x10AddImageCategory\x12..api.base.static.AddImageCategoryPortalRequest\x1a/.api.base.static.ImageCategoryPortalDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/imageCategory/add\x12\xb7\x01\n" +
+	"\x15BatchAddImageCategory\x123.api.base.static.BatchAddImageCategoryPortalRequest\x1a..api.base.static.ImageCategoryPortalMultiReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/static/portal/imageCategory/batchAdd\x12\xac\x01\n" +
+	"\x11EditImageCategory\x12/.api.base.static.EditImageCategoryPortalRequest\x1a/.api.base.static.ImageCategoryPortalDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/imageCategory/edit\x12\xba\x01\n" +
+	"\x16BatchEditImageCategory\x124.api.base.static.BatchEditImageCategoryPortalRequest\x1a..api.base.static.ImageCategoryPortalMultiReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/static/portal/imageCategory/batchEdit\x12\xac\x01\n" +
 	"\x13DetailImageCategory\x12..api.base.static.OneImageCategoryPortalRequest\x1a/.api.base.static.ImageCategoryPortalDetailReply\"4\x82\xd3\xe4\x93\x02.\x12,/api/base/static/portal/imageCategory/detail\x12\xae\x01\n" +
 	"\x12MultiImageCategory\x120.api.base.static.MultiImageCategoryPortalRequest\x1a..api.base.static.ImageCategoryPortalMultiReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/static/portal/imageCategory/multi\x12\x91\x01\n" +
 	"\x10DelImageCategory\x120.api.base.static.MultiImageCategoryPortalRequest\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/imageCategory/del\x12\xb5\x01\n" +
 	"\x15QueryOneImageCategory\x120.api.base.static.QueryImageCategoryPortalRequest\x1a/.api.base.static.ImageCategoryPortalDetailReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/static/portal/imageCategory/queryOne\x12\xae\x01\n" +
 	"\x12QueryImageCategory\x120.api.base.static.QueryImageCategoryPortalRequest\x1a..api.base.static.ImageCategoryPortalMultiReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/static/portal/imageCategory/query\x12\x95\x01\n" +
 	"\x12CountImageCategory\x120.api.base.static.QueryImageCategoryPortalRequest\x1a\x15.api.apicommon.BigNum\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/static/portal/imageCategory/count\x12\xaa\x01\n" +
-	"\x11ListImageCategory\x12/.api.base.static.ListImageCategoryPortalRequest\x1a-.api.base.static.ImageCategoryPortalListReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/imageCategory/list\x12\x8d\x01\n" +
-	"\x10AllImageCategory\x12\x16.google.protobuf.Empty\x1a..api.base.static.ImageCategoryPortalMultiReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/static/portal/imageCategory/all\x12\xb5\x01\n" +
+	"\x11ListImageCategory\x12/.api.base.static.ListImageCategoryPortalRequest\x1a-.api.base.static.ImageCategoryPortalListReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/imageCategory/list\x12\xa8\x01\n" +
+	"\x10AllImageCategory\x12..api.base.static.AllImageCategoryPortalRequest\x1a..api.base.static.ImageCategoryPortalMultiReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/imageCategory/all\x12\xb5\x01\n" +
 	"\x14RestoreImageCategory\x122.api.base.static.RestoreImageCategoryPortalRequest\x1a/.api.base.static.ImageCategoryPortalDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/static/portal/imageCategory/restore\x12\x8d\x01\n" +
 	"\tAddSecret\x12'.api.base.static.AddSecretPortalRequest\x1a(.api.base.static.SecretPortalDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/static/portal/secret/add\x12\x90\x01\n" +
 	"\n" +
@@ -113,28 +125,34 @@ const file_base_static_v1_auto_portal_service_proto_rawDesc = "" +
 	"\vQuerySecret\x12).api.base.static.QuerySecretPortalRequest\x1a'.api.base.static.SecretPortalMultiReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/static/portal/secret/query\x12\x80\x01\n" +
 	"\vCountSecret\x12).api.base.static.QuerySecretPortalRequest\x1a\x15.api.apicommon.BigNum\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/static/portal/secret/count\x12\x8e\x01\n" +
 	"\n" +
-	"ListSecret\x12(.api.base.static.ListSecretPortalRequest\x1a&.api.base.static.SecretPortalListReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/static/portal/secret/list\x12x\n" +
-	"\tAllSecret\x12\x16.google.protobuf.Empty\x1a'.api.base.static.SecretPortalMultiReply\"*\x82\xd3\xe4\x93\x02$\x12\"/api/base/static/portal/secret/all\x12\x82\x01\n" +
+	"ListSecret\x12(.api.base.static.ListSecretPortalRequest\x1a&.api.base.static.SecretPortalListReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/static/portal/secret/list\x12\x8c\x01\n" +
+	"\tAllSecret\x12'.api.base.static.AllSecretPortalRequest\x1a'.api.base.static.SecretPortalMultiReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/static/portal/secret/all\x12\x82\x01\n" +
 	"\fEnableSecret\x12).api.base.static.MultiSecretPortalRequest\x1a\x15.api.apicommon.BigNum\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/static/portal/secret/enable\x12\x84\x01\n" +
 	"\rDisableSecret\x12).api.base.static.MultiSecretPortalRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/static/portal/secret/disable\x12\x99\x01\n" +
 	"\rRestoreSecret\x12+.api.base.static.RestoreSecretPortalRequest\x1a(.api.base.static.SecretPortalDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/static/portal/secret/restore\x12\x81\x01\n" +
-	"\x06AddTag\x12$.api.base.static.AddTagPortalRequest\x1a%.api.base.static.TagPortalDetailReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/static/portal/tag/add\x12\x84\x01\n" +
-	"\aEditTag\x12%.api.base.static.EditTagPortalRequest\x1a%.api.base.static.TagPortalDetailReply\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/static/portal/tag/edit\x12\x84\x01\n" +
+	"\x06AddTag\x12$.api.base.static.AddTagPortalRequest\x1a%.api.base.static.TagPortalDetailReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/static/portal/tag/add\x12\x8f\x01\n" +
+	"\vBatchAddTag\x12).api.base.static.BatchAddTagPortalRequest\x1a$.api.base.static.TagPortalMultiReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/static/portal/tag/batchAdd\x12\x84\x01\n" +
+	"\aEditTag\x12%.api.base.static.EditTagPortalRequest\x1a%.api.base.static.TagPortalDetailReply\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/static/portal/tag/edit\x12\x92\x01\n" +
+	"\fBatchEditTag\x12*.api.base.static.BatchEditTagPortalRequest\x1a$.api.base.static.TagPortalMultiReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/static/portal/tag/batchEdit\x12\x84\x01\n" +
 	"\tDetailTag\x12$.api.base.static.OneTagPortalRequest\x1a%.api.base.static.TagPortalDetailReply\"*\x82\xd3\xe4\x93\x02$\x12\"/api/base/static/portal/tag/detail\x12\x86\x01\n" +
 	"\bMultiTag\x12&.api.base.static.MultiTagPortalRequest\x1a$.api.base.static.TagPortalMultiReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/static/portal/tag/multi\x12s\n" +
 	"\x06DelTag\x12&.api.base.static.MultiTagPortalRequest\x1a\x15.api.apicommon.BigNum\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/static/portal/tag/del\x12\x8d\x01\n" +
 	"\vQueryOneTag\x12&.api.base.static.QueryTagPortalRequest\x1a%.api.base.static.TagPortalDetailReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/static/portal/tag/queryOne\x12\x86\x01\n" +
 	"\bQueryTag\x12&.api.base.static.QueryTagPortalRequest\x1a$.api.base.static.TagPortalMultiReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/static/portal/tag/query\x12w\n" +
 	"\bCountTag\x12&.api.base.static.QueryTagPortalRequest\x1a\x15.api.apicommon.BigNum\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/static/portal/tag/count\x12\x82\x01\n" +
-	"\aListTag\x12%.api.base.static.ListTagPortalRequest\x1a#.api.base.static.TagPortalListReply\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/static/portal/tag/list\x12o\n" +
-	"\x06AllTag\x12\x16.google.protobuf.Empty\x1a$.api.base.static.TagPortalMultiReply\"'\x82\xd3\xe4\x93\x02!\x12\x1f/api/base/static/portal/tag/all\x12\x8d\x01\n" +
+	"\aListTag\x12%.api.base.static.ListTagPortalRequest\x1a#.api.base.static.TagPortalListReply\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/static/portal/tag/list\x12\x80\x01\n" +
+	"\x06AllTag\x12$.api.base.static.AllTagPortalRequest\x1a$.api.base.static.TagPortalMultiReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/static/portal/tag/all\x12\x8d\x01\n" +
 	"\n" +
 	"RestoreTag\x12(.api.base.static.RestoreTagPortalRequest\x1a%.api.base.static.TagPortalDetailReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/static/portal/tag/restore\x12\xa2\x01\n" +
+	"\x0fMultiUploadTask\x12-.api.base.static.MultiUploadTaskPortalRequest\x1a+.api.base.static.UploadTaskPortalMultiReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/static/portal/uploadTask/multi\x12\xa9\x01\n" +
+	"\x12QueryOneUploadTask\x12-.api.base.static.QueryUploadTaskPortalRequest\x1a,.api.base.static.UploadTaskPortalDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/static/portal/uploadTask/queryOne\x12\xa2\x01\n" +
 	"\x0fQueryUploadTask\x12-.api.base.static.QueryUploadTaskPortalRequest\x1a+.api.base.static.UploadTaskPortalMultiReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/static/portal/uploadTask/query\x12\x8c\x01\n" +
 	"\x0fCountUploadTask\x12-.api.base.static.QueryUploadTaskPortalRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/static/portal/uploadTask/count\x12\x9e\x01\n" +
 	"\x0eListUploadTask\x12,.api.base.static.ListUploadTaskPortalRequest\x1a*.api.base.static.UploadTaskPortalListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/static/portal/uploadTask/list\x12\x89\x01\n" +
-	"\bAddVideo\x12&.api.base.static.AddVideoPortalRequest\x1a'.api.base.static.VideoPortalDetailReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/static/portal/video/add\x12\x8c\x01\n" +
-	"\tEditVideo\x12'.api.base.static.EditVideoPortalRequest\x1a'.api.base.static.VideoPortalDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/static/portal/video/edit\x12\x8c\x01\n" +
+	"\bAddVideo\x12&.api.base.static.AddVideoPortalRequest\x1a'.api.base.static.VideoPortalDetailReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/static/portal/video/add\x12\x97\x01\n" +
+	"\rBatchAddVideo\x12+.api.base.static.BatchAddVideoPortalRequest\x1a&.api.base.static.VideoPortalMultiReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/static/portal/video/batchAdd\x12\x8c\x01\n" +
+	"\tEditVideo\x12'.api.base.static.EditVideoPortalRequest\x1a'.api.base.static.VideoPortalDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/static/portal/video/edit\x12\x9a\x01\n" +
+	"\x0eBatchEditVideo\x12,.api.base.static.BatchEditVideoPortalRequest\x1a&.api.base.static.VideoPortalMultiReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/static/portal/video/batchEdit\x12\x8c\x01\n" +
 	"\vDetailVideo\x12&.api.base.static.OneVideoPortalRequest\x1a'.api.base.static.VideoPortalDetailReply\",\x82\xd3\xe4\x93\x02&\x12$/api/base/static/portal/video/detail\x12\x8e\x01\n" +
 	"\n" +
 	"MultiVideo\x12(.api.base.static.MultiVideoPortalRequest\x1a&.api.base.static.VideoPortalMultiReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/static/portal/video/multi\x12y\n" +
@@ -146,355 +164,423 @@ const file_base_static_v1_auto_portal_service_proto_rawDesc = "" +
 	"CountVideo\x12(.api.base.static.QueryVideoPortalRequest\x1a\x15.api.apicommon.BigNum\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/static/portal/video/count\x12\x8a\x01\n" +
 	"\tListVideo\x12'.api.base.static.ListVideoPortalRequest\x1a%.api.base.static.VideoPortalListReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/static/portal/video/list\x12\x95\x01\n" +
 	"\fRestoreVideo\x12*.api.base.static.RestoreVideoPortalRequest\x1a'.api.base.static.VideoPortalDetailReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/static/portal/video/restore\x12\xa9\x01\n" +
-	"\x10AddVideoCategory\x12..api.base.static.AddVideoCategoryPortalRequest\x1a/.api.base.static.VideoCategoryPortalDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/videoCategory/add\x12\xac\x01\n" +
-	"\x11EditVideoCategory\x12/.api.base.static.EditVideoCategoryPortalRequest\x1a/.api.base.static.VideoCategoryPortalDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/videoCategory/edit\x12\xac\x01\n" +
+	"\x10AddVideoCategory\x12..api.base.static.AddVideoCategoryPortalRequest\x1a/.api.base.static.VideoCategoryPortalDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/videoCategory/add\x12\xb7\x01\n" +
+	"\x15BatchAddVideoCategory\x123.api.base.static.BatchAddVideoCategoryPortalRequest\x1a..api.base.static.VideoCategoryPortalMultiReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/static/portal/videoCategory/batchAdd\x12\xac\x01\n" +
+	"\x11EditVideoCategory\x12/.api.base.static.EditVideoCategoryPortalRequest\x1a/.api.base.static.VideoCategoryPortalDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/videoCategory/edit\x12\xba\x01\n" +
+	"\x16BatchEditVideoCategory\x124.api.base.static.BatchEditVideoCategoryPortalRequest\x1a..api.base.static.VideoCategoryPortalMultiReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/static/portal/videoCategory/batchEdit\x12\xac\x01\n" +
 	"\x13DetailVideoCategory\x12..api.base.static.OneVideoCategoryPortalRequest\x1a/.api.base.static.VideoCategoryPortalDetailReply\"4\x82\xd3\xe4\x93\x02.\x12,/api/base/static/portal/videoCategory/detail\x12\xae\x01\n" +
 	"\x12MultiVideoCategory\x120.api.base.static.MultiVideoCategoryPortalRequest\x1a..api.base.static.VideoCategoryPortalMultiReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/static/portal/videoCategory/multi\x12\x91\x01\n" +
 	"\x10DelVideoCategory\x120.api.base.static.MultiVideoCategoryPortalRequest\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/videoCategory/del\x12\xb5\x01\n" +
 	"\x15QueryOneVideoCategory\x120.api.base.static.QueryVideoCategoryPortalRequest\x1a/.api.base.static.VideoCategoryPortalDetailReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/static/portal/videoCategory/queryOne\x12\xae\x01\n" +
 	"\x12QueryVideoCategory\x120.api.base.static.QueryVideoCategoryPortalRequest\x1a..api.base.static.VideoCategoryPortalMultiReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/static/portal/videoCategory/query\x12\x95\x01\n" +
 	"\x12CountVideoCategory\x120.api.base.static.QueryVideoCategoryPortalRequest\x1a\x15.api.apicommon.BigNum\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/static/portal/videoCategory/count\x12\xaa\x01\n" +
-	"\x11ListVideoCategory\x12/.api.base.static.ListVideoCategoryPortalRequest\x1a-.api.base.static.VideoCategoryPortalListReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/videoCategory/list\x12\x8d\x01\n" +
-	"\x10AllVideoCategory\x12\x16.google.protobuf.Empty\x1a..api.base.static.VideoCategoryPortalMultiReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/static/portal/videoCategory/all\x12\xb5\x01\n" +
+	"\x11ListVideoCategory\x12/.api.base.static.ListVideoCategoryPortalRequest\x1a-.api.base.static.VideoCategoryPortalListReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/videoCategory/list\x12\xa8\x01\n" +
+	"\x10AllVideoCategory\x12..api.base.static.AllVideoCategoryPortalRequest\x1a..api.base.static.VideoCategoryPortalMultiReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/videoCategory/all\x12\xb5\x01\n" +
 	"\x14RestoreVideoCategory\x122.api.base.static.RestoreVideoCategoryPortalRequest\x1a/.api.base.static.VideoCategoryPortalDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/static/portal/videoCategory/restoreBJ\n" +
 	"\x0fapi.base.staticP\x01Z5github.com/zhixingdx/public/api/base/static/v1;staticb\x06proto3"
 
 var file_base_static_v1_auto_portal_service_proto_goTypes = []any{
-	(*emptypb.Empty)(nil),                     // 0: google.protobuf.Empty
-	(*AddAudioPortalRequest)(nil),             // 1: api.base.static.AddAudioPortalRequest
-	(*EditAudioPortalRequest)(nil),            // 2: api.base.static.EditAudioPortalRequest
-	(*OneAudioPortalRequest)(nil),             // 3: api.base.static.OneAudioPortalRequest
-	(*MultiAudioPortalRequest)(nil),           // 4: api.base.static.MultiAudioPortalRequest
-	(*QueryAudioPortalRequest)(nil),           // 5: api.base.static.QueryAudioPortalRequest
-	(*ListAudioPortalRequest)(nil),            // 6: api.base.static.ListAudioPortalRequest
-	(*RestoreAudioPortalRequest)(nil),         // 7: api.base.static.RestoreAudioPortalRequest
-	(*AddAudioCategoryPortalRequest)(nil),     // 8: api.base.static.AddAudioCategoryPortalRequest
-	(*EditAudioCategoryPortalRequest)(nil),    // 9: api.base.static.EditAudioCategoryPortalRequest
-	(*OneAudioCategoryPortalRequest)(nil),     // 10: api.base.static.OneAudioCategoryPortalRequest
-	(*MultiAudioCategoryPortalRequest)(nil),   // 11: api.base.static.MultiAudioCategoryPortalRequest
-	(*QueryAudioCategoryPortalRequest)(nil),   // 12: api.base.static.QueryAudioCategoryPortalRequest
-	(*ListAudioCategoryPortalRequest)(nil),    // 13: api.base.static.ListAudioCategoryPortalRequest
-	(*RestoreAudioCategoryPortalRequest)(nil), // 14: api.base.static.RestoreAudioCategoryPortalRequest
-	(*AddFilePortalRequest)(nil),              // 15: api.base.static.AddFilePortalRequest
-	(*EditFilePortalRequest)(nil),             // 16: api.base.static.EditFilePortalRequest
-	(*OneFilePortalRequest)(nil),              // 17: api.base.static.OneFilePortalRequest
-	(*MultiFilePortalRequest)(nil),            // 18: api.base.static.MultiFilePortalRequest
-	(*QueryFilePortalRequest)(nil),            // 19: api.base.static.QueryFilePortalRequest
-	(*ListFilePortalRequest)(nil),             // 20: api.base.static.ListFilePortalRequest
-	(*RestoreFilePortalRequest)(nil),          // 21: api.base.static.RestoreFilePortalRequest
-	(*AddFileCategoryPortalRequest)(nil),      // 22: api.base.static.AddFileCategoryPortalRequest
-	(*EditFileCategoryPortalRequest)(nil),     // 23: api.base.static.EditFileCategoryPortalRequest
-	(*OneFileCategoryPortalRequest)(nil),      // 24: api.base.static.OneFileCategoryPortalRequest
-	(*MultiFileCategoryPortalRequest)(nil),    // 25: api.base.static.MultiFileCategoryPortalRequest
-	(*QueryFileCategoryPortalRequest)(nil),    // 26: api.base.static.QueryFileCategoryPortalRequest
-	(*ListFileCategoryPortalRequest)(nil),     // 27: api.base.static.ListFileCategoryPortalRequest
-	(*RestoreFileCategoryPortalRequest)(nil),  // 28: api.base.static.RestoreFileCategoryPortalRequest
-	(*AddImagePortalRequest)(nil),             // 29: api.base.static.AddImagePortalRequest
-	(*EditImagePortalRequest)(nil),            // 30: api.base.static.EditImagePortalRequest
-	(*OneImagePortalRequest)(nil),             // 31: api.base.static.OneImagePortalRequest
-	(*MultiImagePortalRequest)(nil),           // 32: api.base.static.MultiImagePortalRequest
-	(*QueryImagePortalRequest)(nil),           // 33: api.base.static.QueryImagePortalRequest
-	(*ListImagePortalRequest)(nil),            // 34: api.base.static.ListImagePortalRequest
-	(*RestoreImagePortalRequest)(nil),         // 35: api.base.static.RestoreImagePortalRequest
-	(*AddImageCategoryPortalRequest)(nil),     // 36: api.base.static.AddImageCategoryPortalRequest
-	(*EditImageCategoryPortalRequest)(nil),    // 37: api.base.static.EditImageCategoryPortalRequest
-	(*OneImageCategoryPortalRequest)(nil),     // 38: api.base.static.OneImageCategoryPortalRequest
-	(*MultiImageCategoryPortalRequest)(nil),   // 39: api.base.static.MultiImageCategoryPortalRequest
-	(*QueryImageCategoryPortalRequest)(nil),   // 40: api.base.static.QueryImageCategoryPortalRequest
-	(*ListImageCategoryPortalRequest)(nil),    // 41: api.base.static.ListImageCategoryPortalRequest
-	(*RestoreImageCategoryPortalRequest)(nil), // 42: api.base.static.RestoreImageCategoryPortalRequest
-	(*AddSecretPortalRequest)(nil),            // 43: api.base.static.AddSecretPortalRequest
-	(*EditSecretPortalRequest)(nil),           // 44: api.base.static.EditSecretPortalRequest
-	(*OneSecretPortalRequest)(nil),            // 45: api.base.static.OneSecretPortalRequest
-	(*MultiSecretPortalRequest)(nil),          // 46: api.base.static.MultiSecretPortalRequest
-	(*QuerySecretPortalRequest)(nil),          // 47: api.base.static.QuerySecretPortalRequest
-	(*ListSecretPortalRequest)(nil),           // 48: api.base.static.ListSecretPortalRequest
-	(*RestoreSecretPortalRequest)(nil),        // 49: api.base.static.RestoreSecretPortalRequest
-	(*AddTagPortalRequest)(nil),               // 50: api.base.static.AddTagPortalRequest
-	(*EditTagPortalRequest)(nil),              // 51: api.base.static.EditTagPortalRequest
-	(*OneTagPortalRequest)(nil),               // 52: api.base.static.OneTagPortalRequest
-	(*MultiTagPortalRequest)(nil),             // 53: api.base.static.MultiTagPortalRequest
-	(*QueryTagPortalRequest)(nil),             // 54: api.base.static.QueryTagPortalRequest
-	(*ListTagPortalRequest)(nil),              // 55: api.base.static.ListTagPortalRequest
-	(*RestoreTagPortalRequest)(nil),           // 56: api.base.static.RestoreTagPortalRequest
-	(*QueryUploadTaskPortalRequest)(nil),      // 57: api.base.static.QueryUploadTaskPortalRequest
-	(*ListUploadTaskPortalRequest)(nil),       // 58: api.base.static.ListUploadTaskPortalRequest
-	(*AddVideoPortalRequest)(nil),             // 59: api.base.static.AddVideoPortalRequest
-	(*EditVideoPortalRequest)(nil),            // 60: api.base.static.EditVideoPortalRequest
-	(*OneVideoPortalRequest)(nil),             // 61: api.base.static.OneVideoPortalRequest
-	(*MultiVideoPortalRequest)(nil),           // 62: api.base.static.MultiVideoPortalRequest
-	(*QueryVideoPortalRequest)(nil),           // 63: api.base.static.QueryVideoPortalRequest
-	(*ListVideoPortalRequest)(nil),            // 64: api.base.static.ListVideoPortalRequest
-	(*RestoreVideoPortalRequest)(nil),         // 65: api.base.static.RestoreVideoPortalRequest
-	(*AddVideoCategoryPortalRequest)(nil),     // 66: api.base.static.AddVideoCategoryPortalRequest
-	(*EditVideoCategoryPortalRequest)(nil),    // 67: api.base.static.EditVideoCategoryPortalRequest
-	(*OneVideoCategoryPortalRequest)(nil),     // 68: api.base.static.OneVideoCategoryPortalRequest
-	(*MultiVideoCategoryPortalRequest)(nil),   // 69: api.base.static.MultiVideoCategoryPortalRequest
-	(*QueryVideoCategoryPortalRequest)(nil),   // 70: api.base.static.QueryVideoCategoryPortalRequest
-	(*ListVideoCategoryPortalRequest)(nil),    // 71: api.base.static.ListVideoCategoryPortalRequest
-	(*RestoreVideoCategoryPortalRequest)(nil), // 72: api.base.static.RestoreVideoCategoryPortalRequest
-	(*v1.Bool)(nil),                           // 73: api.apicommon.Bool
-	(*AudioPortalDetailReply)(nil),            // 74: api.base.static.AudioPortalDetailReply
-	(*AudioPortalMultiReply)(nil),             // 75: api.base.static.AudioPortalMultiReply
-	(*v1.BigNum)(nil),                         // 76: api.apicommon.BigNum
-	(*AudioPortalListReply)(nil),              // 77: api.base.static.AudioPortalListReply
-	(*AudioCategoryPortalDetailReply)(nil),    // 78: api.base.static.AudioCategoryPortalDetailReply
-	(*AudioCategoryPortalMultiReply)(nil),     // 79: api.base.static.AudioCategoryPortalMultiReply
-	(*AudioCategoryPortalListReply)(nil),      // 80: api.base.static.AudioCategoryPortalListReply
-	(*FilePortalDetailReply)(nil),             // 81: api.base.static.FilePortalDetailReply
-	(*FilePortalMultiReply)(nil),              // 82: api.base.static.FilePortalMultiReply
-	(*FilePortalListReply)(nil),               // 83: api.base.static.FilePortalListReply
-	(*FileCategoryPortalDetailReply)(nil),     // 84: api.base.static.FileCategoryPortalDetailReply
-	(*FileCategoryPortalMultiReply)(nil),      // 85: api.base.static.FileCategoryPortalMultiReply
-	(*FileCategoryPortalListReply)(nil),       // 86: api.base.static.FileCategoryPortalListReply
-	(*ImagePortalDetailReply)(nil),            // 87: api.base.static.ImagePortalDetailReply
-	(*ImagePortalMultiReply)(nil),             // 88: api.base.static.ImagePortalMultiReply
-	(*ImagePortalListReply)(nil),              // 89: api.base.static.ImagePortalListReply
-	(*ImageCategoryPortalDetailReply)(nil),    // 90: api.base.static.ImageCategoryPortalDetailReply
-	(*ImageCategoryPortalMultiReply)(nil),     // 91: api.base.static.ImageCategoryPortalMultiReply
-	(*ImageCategoryPortalListReply)(nil),      // 92: api.base.static.ImageCategoryPortalListReply
-	(*SecretPortalDetailReply)(nil),           // 93: api.base.static.SecretPortalDetailReply
-	(*SecretPortalMultiReply)(nil),            // 94: api.base.static.SecretPortalMultiReply
-	(*SecretPortalListReply)(nil),             // 95: api.base.static.SecretPortalListReply
-	(*TagPortalDetailReply)(nil),              // 96: api.base.static.TagPortalDetailReply
-	(*TagPortalMultiReply)(nil),               // 97: api.base.static.TagPortalMultiReply
-	(*TagPortalListReply)(nil),                // 98: api.base.static.TagPortalListReply
-	(*UploadTaskPortalMultiReply)(nil),        // 99: api.base.static.UploadTaskPortalMultiReply
-	(*UploadTaskPortalListReply)(nil),         // 100: api.base.static.UploadTaskPortalListReply
-	(*VideoPortalDetailReply)(nil),            // 101: api.base.static.VideoPortalDetailReply
-	(*VideoPortalMultiReply)(nil),             // 102: api.base.static.VideoPortalMultiReply
-	(*VideoPortalListReply)(nil),              // 103: api.base.static.VideoPortalListReply
-	(*VideoCategoryPortalDetailReply)(nil),    // 104: api.base.static.VideoCategoryPortalDetailReply
-	(*VideoCategoryPortalMultiReply)(nil),     // 105: api.base.static.VideoCategoryPortalMultiReply
-	(*VideoCategoryPortalListReply)(nil),      // 106: api.base.static.VideoCategoryPortalListReply
+	(*emptypb.Empty)(nil),                       // 0: google.protobuf.Empty
+	(*AddAudioPortalRequest)(nil),               // 1: api.base.static.AddAudioPortalRequest
+	(*BatchAddAudioPortalRequest)(nil),          // 2: api.base.static.BatchAddAudioPortalRequest
+	(*EditAudioPortalRequest)(nil),              // 3: api.base.static.EditAudioPortalRequest
+	(*BatchEditAudioPortalRequest)(nil),         // 4: api.base.static.BatchEditAudioPortalRequest
+	(*OneAudioPortalRequest)(nil),               // 5: api.base.static.OneAudioPortalRequest
+	(*MultiAudioPortalRequest)(nil),             // 6: api.base.static.MultiAudioPortalRequest
+	(*QueryAudioPortalRequest)(nil),             // 7: api.base.static.QueryAudioPortalRequest
+	(*ListAudioPortalRequest)(nil),              // 8: api.base.static.ListAudioPortalRequest
+	(*RestoreAudioPortalRequest)(nil),           // 9: api.base.static.RestoreAudioPortalRequest
+	(*AddAudioCategoryPortalRequest)(nil),       // 10: api.base.static.AddAudioCategoryPortalRequest
+	(*BatchAddAudioCategoryPortalRequest)(nil),  // 11: api.base.static.BatchAddAudioCategoryPortalRequest
+	(*EditAudioCategoryPortalRequest)(nil),      // 12: api.base.static.EditAudioCategoryPortalRequest
+	(*BatchEditAudioCategoryPortalRequest)(nil), // 13: api.base.static.BatchEditAudioCategoryPortalRequest
+	(*OneAudioCategoryPortalRequest)(nil),       // 14: api.base.static.OneAudioCategoryPortalRequest
+	(*MultiAudioCategoryPortalRequest)(nil),     // 15: api.base.static.MultiAudioCategoryPortalRequest
+	(*QueryAudioCategoryPortalRequest)(nil),     // 16: api.base.static.QueryAudioCategoryPortalRequest
+	(*ListAudioCategoryPortalRequest)(nil),      // 17: api.base.static.ListAudioCategoryPortalRequest
+	(*AllAudioCategoryPortalRequest)(nil),       // 18: api.base.static.AllAudioCategoryPortalRequest
+	(*RestoreAudioCategoryPortalRequest)(nil),   // 19: api.base.static.RestoreAudioCategoryPortalRequest
+	(*AddFilePortalRequest)(nil),                // 20: api.base.static.AddFilePortalRequest
+	(*BatchAddFilePortalRequest)(nil),           // 21: api.base.static.BatchAddFilePortalRequest
+	(*EditFilePortalRequest)(nil),               // 22: api.base.static.EditFilePortalRequest
+	(*BatchEditFilePortalRequest)(nil),          // 23: api.base.static.BatchEditFilePortalRequest
+	(*OneFilePortalRequest)(nil),                // 24: api.base.static.OneFilePortalRequest
+	(*MultiFilePortalRequest)(nil),              // 25: api.base.static.MultiFilePortalRequest
+	(*QueryFilePortalRequest)(nil),              // 26: api.base.static.QueryFilePortalRequest
+	(*ListFilePortalRequest)(nil),               // 27: api.base.static.ListFilePortalRequest
+	(*RestoreFilePortalRequest)(nil),            // 28: api.base.static.RestoreFilePortalRequest
+	(*AddFileCategoryPortalRequest)(nil),        // 29: api.base.static.AddFileCategoryPortalRequest
+	(*BatchAddFileCategoryPortalRequest)(nil),   // 30: api.base.static.BatchAddFileCategoryPortalRequest
+	(*EditFileCategoryPortalRequest)(nil),       // 31: api.base.static.EditFileCategoryPortalRequest
+	(*BatchEditFileCategoryPortalRequest)(nil),  // 32: api.base.static.BatchEditFileCategoryPortalRequest
+	(*OneFileCategoryPortalRequest)(nil),        // 33: api.base.static.OneFileCategoryPortalRequest
+	(*MultiFileCategoryPortalRequest)(nil),      // 34: api.base.static.MultiFileCategoryPortalRequest
+	(*QueryFileCategoryPortalRequest)(nil),      // 35: api.base.static.QueryFileCategoryPortalRequest
+	(*ListFileCategoryPortalRequest)(nil),       // 36: api.base.static.ListFileCategoryPortalRequest
+	(*AllFileCategoryPortalRequest)(nil),        // 37: api.base.static.AllFileCategoryPortalRequest
+	(*RestoreFileCategoryPortalRequest)(nil),    // 38: api.base.static.RestoreFileCategoryPortalRequest
+	(*AddImagePortalRequest)(nil),               // 39: api.base.static.AddImagePortalRequest
+	(*BatchAddImagePortalRequest)(nil),          // 40: api.base.static.BatchAddImagePortalRequest
+	(*EditImagePortalRequest)(nil),              // 41: api.base.static.EditImagePortalRequest
+	(*BatchEditImagePortalRequest)(nil),         // 42: api.base.static.BatchEditImagePortalRequest
+	(*OneImagePortalRequest)(nil),               // 43: api.base.static.OneImagePortalRequest
+	(*MultiImagePortalRequest)(nil),             // 44: api.base.static.MultiImagePortalRequest
+	(*QueryImagePortalRequest)(nil),             // 45: api.base.static.QueryImagePortalRequest
+	(*ListImagePortalRequest)(nil),              // 46: api.base.static.ListImagePortalRequest
+	(*RestoreImagePortalRequest)(nil),           // 47: api.base.static.RestoreImagePortalRequest
+	(*AddImageCategoryPortalRequest)(nil),       // 48: api.base.static.AddImageCategoryPortalRequest
+	(*BatchAddImageCategoryPortalRequest)(nil),  // 49: api.base.static.BatchAddImageCategoryPortalRequest
+	(*EditImageCategoryPortalRequest)(nil),      // 50: api.base.static.EditImageCategoryPortalRequest
+	(*BatchEditImageCategoryPortalRequest)(nil), // 51: api.base.static.BatchEditImageCategoryPortalRequest
+	(*OneImageCategoryPortalRequest)(nil),       // 52: api.base.static.OneImageCategoryPortalRequest
+	(*MultiImageCategoryPortalRequest)(nil),     // 53: api.base.static.MultiImageCategoryPortalRequest
+	(*QueryImageCategoryPortalRequest)(nil),     // 54: api.base.static.QueryImageCategoryPortalRequest
+	(*ListImageCategoryPortalRequest)(nil),      // 55: api.base.static.ListImageCategoryPortalRequest
+	(*AllImageCategoryPortalRequest)(nil),       // 56: api.base.static.AllImageCategoryPortalRequest
+	(*RestoreImageCategoryPortalRequest)(nil),   // 57: api.base.static.RestoreImageCategoryPortalRequest
+	(*AddSecretPortalRequest)(nil),              // 58: api.base.static.AddSecretPortalRequest
+	(*EditSecretPortalRequest)(nil),             // 59: api.base.static.EditSecretPortalRequest
+	(*OneSecretPortalRequest)(nil),              // 60: api.base.static.OneSecretPortalRequest
+	(*MultiSecretPortalRequest)(nil),            // 61: api.base.static.MultiSecretPortalRequest
+	(*QuerySecretPortalRequest)(nil),            // 62: api.base.static.QuerySecretPortalRequest
+	(*ListSecretPortalRequest)(nil),             // 63: api.base.static.ListSecretPortalRequest
+	(*AllSecretPortalRequest)(nil),              // 64: api.base.static.AllSecretPortalRequest
+	(*RestoreSecretPortalRequest)(nil),          // 65: api.base.static.RestoreSecretPortalRequest
+	(*AddTagPortalRequest)(nil),                 // 66: api.base.static.AddTagPortalRequest
+	(*BatchAddTagPortalRequest)(nil),            // 67: api.base.static.BatchAddTagPortalRequest
+	(*EditTagPortalRequest)(nil),                // 68: api.base.static.EditTagPortalRequest
+	(*BatchEditTagPortalRequest)(nil),           // 69: api.base.static.BatchEditTagPortalRequest
+	(*OneTagPortalRequest)(nil),                 // 70: api.base.static.OneTagPortalRequest
+	(*MultiTagPortalRequest)(nil),               // 71: api.base.static.MultiTagPortalRequest
+	(*QueryTagPortalRequest)(nil),               // 72: api.base.static.QueryTagPortalRequest
+	(*ListTagPortalRequest)(nil),                // 73: api.base.static.ListTagPortalRequest
+	(*AllTagPortalRequest)(nil),                 // 74: api.base.static.AllTagPortalRequest
+	(*RestoreTagPortalRequest)(nil),             // 75: api.base.static.RestoreTagPortalRequest
+	(*MultiUploadTaskPortalRequest)(nil),        // 76: api.base.static.MultiUploadTaskPortalRequest
+	(*QueryUploadTaskPortalRequest)(nil),        // 77: api.base.static.QueryUploadTaskPortalRequest
+	(*ListUploadTaskPortalRequest)(nil),         // 78: api.base.static.ListUploadTaskPortalRequest
+	(*AddVideoPortalRequest)(nil),               // 79: api.base.static.AddVideoPortalRequest
+	(*BatchAddVideoPortalRequest)(nil),          // 80: api.base.static.BatchAddVideoPortalRequest
+	(*EditVideoPortalRequest)(nil),              // 81: api.base.static.EditVideoPortalRequest
+	(*BatchEditVideoPortalRequest)(nil),         // 82: api.base.static.BatchEditVideoPortalRequest
+	(*OneVideoPortalRequest)(nil),               // 83: api.base.static.OneVideoPortalRequest
+	(*MultiVideoPortalRequest)(nil),             // 84: api.base.static.MultiVideoPortalRequest
+	(*QueryVideoPortalRequest)(nil),             // 85: api.base.static.QueryVideoPortalRequest
+	(*ListVideoPortalRequest)(nil),              // 86: api.base.static.ListVideoPortalRequest
+	(*RestoreVideoPortalRequest)(nil),           // 87: api.base.static.RestoreVideoPortalRequest
+	(*AddVideoCategoryPortalRequest)(nil),       // 88: api.base.static.AddVideoCategoryPortalRequest
+	(*BatchAddVideoCategoryPortalRequest)(nil),  // 89: api.base.static.BatchAddVideoCategoryPortalRequest
+	(*EditVideoCategoryPortalRequest)(nil),      // 90: api.base.static.EditVideoCategoryPortalRequest
+	(*BatchEditVideoCategoryPortalRequest)(nil), // 91: api.base.static.BatchEditVideoCategoryPortalRequest
+	(*OneVideoCategoryPortalRequest)(nil),       // 92: api.base.static.OneVideoCategoryPortalRequest
+	(*MultiVideoCategoryPortalRequest)(nil),     // 93: api.base.static.MultiVideoCategoryPortalRequest
+	(*QueryVideoCategoryPortalRequest)(nil),     // 94: api.base.static.QueryVideoCategoryPortalRequest
+	(*ListVideoCategoryPortalRequest)(nil),      // 95: api.base.static.ListVideoCategoryPortalRequest
+	(*AllVideoCategoryPortalRequest)(nil),       // 96: api.base.static.AllVideoCategoryPortalRequest
+	(*RestoreVideoCategoryPortalRequest)(nil),   // 97: api.base.static.RestoreVideoCategoryPortalRequest
+	(*v1.Bool)(nil),                             // 98: api.apicommon.Bool
+	(*AudioPortalDetailReply)(nil),              // 99: api.base.static.AudioPortalDetailReply
+	(*AudioPortalMultiReply)(nil),               // 100: api.base.static.AudioPortalMultiReply
+	(*v1.BigNum)(nil),                           // 101: api.apicommon.BigNum
+	(*AudioPortalListReply)(nil),                // 102: api.base.static.AudioPortalListReply
+	(*AudioCategoryPortalDetailReply)(nil),      // 103: api.base.static.AudioCategoryPortalDetailReply
+	(*AudioCategoryPortalMultiReply)(nil),       // 104: api.base.static.AudioCategoryPortalMultiReply
+	(*AudioCategoryPortalListReply)(nil),        // 105: api.base.static.AudioCategoryPortalListReply
+	(*FilePortalDetailReply)(nil),               // 106: api.base.static.FilePortalDetailReply
+	(*FilePortalMultiReply)(nil),                // 107: api.base.static.FilePortalMultiReply
+	(*FilePortalListReply)(nil),                 // 108: api.base.static.FilePortalListReply
+	(*FileCategoryPortalDetailReply)(nil),       // 109: api.base.static.FileCategoryPortalDetailReply
+	(*FileCategoryPortalMultiReply)(nil),        // 110: api.base.static.FileCategoryPortalMultiReply
+	(*FileCategoryPortalListReply)(nil),         // 111: api.base.static.FileCategoryPortalListReply
+	(*ImagePortalDetailReply)(nil),              // 112: api.base.static.ImagePortalDetailReply
+	(*ImagePortalMultiReply)(nil),               // 113: api.base.static.ImagePortalMultiReply
+	(*ImagePortalListReply)(nil),                // 114: api.base.static.ImagePortalListReply
+	(*ImageCategoryPortalDetailReply)(nil),      // 115: api.base.static.ImageCategoryPortalDetailReply
+	(*ImageCategoryPortalMultiReply)(nil),       // 116: api.base.static.ImageCategoryPortalMultiReply
+	(*ImageCategoryPortalListReply)(nil),        // 117: api.base.static.ImageCategoryPortalListReply
+	(*SecretPortalDetailReply)(nil),             // 118: api.base.static.SecretPortalDetailReply
+	(*SecretPortalMultiReply)(nil),              // 119: api.base.static.SecretPortalMultiReply
+	(*SecretPortalListReply)(nil),               // 120: api.base.static.SecretPortalListReply
+	(*TagPortalDetailReply)(nil),                // 121: api.base.static.TagPortalDetailReply
+	(*TagPortalMultiReply)(nil),                 // 122: api.base.static.TagPortalMultiReply
+	(*TagPortalListReply)(nil),                  // 123: api.base.static.TagPortalListReply
+	(*UploadTaskPortalMultiReply)(nil),          // 124: api.base.static.UploadTaskPortalMultiReply
+	(*UploadTaskPortalDetailReply)(nil),         // 125: api.base.static.UploadTaskPortalDetailReply
+	(*UploadTaskPortalListReply)(nil),           // 126: api.base.static.UploadTaskPortalListReply
+	(*VideoPortalDetailReply)(nil),              // 127: api.base.static.VideoPortalDetailReply
+	(*VideoPortalMultiReply)(nil),               // 128: api.base.static.VideoPortalMultiReply
+	(*VideoPortalListReply)(nil),                // 129: api.base.static.VideoPortalListReply
+	(*VideoCategoryPortalDetailReply)(nil),      // 130: api.base.static.VideoCategoryPortalDetailReply
+	(*VideoCategoryPortalMultiReply)(nil),       // 131: api.base.static.VideoCategoryPortalMultiReply
+	(*VideoCategoryPortalListReply)(nil),        // 132: api.base.static.VideoCategoryPortalListReply
 }
 var file_base_static_v1_auto_portal_service_proto_depIdxs = []int32{
 	0,   // 0: api.base.static.BaseStaticPortal.Health:input_type -> google.protobuf.Empty
 	1,   // 1: api.base.static.BaseStaticPortal.AddAudio:input_type -> api.base.static.AddAudioPortalRequest
-	2,   // 2: api.base.static.BaseStaticPortal.EditAudio:input_type -> api.base.static.EditAudioPortalRequest
-	3,   // 3: api.base.static.BaseStaticPortal.DetailAudio:input_type -> api.base.static.OneAudioPortalRequest
-	4,   // 4: api.base.static.BaseStaticPortal.MultiAudio:input_type -> api.base.static.MultiAudioPortalRequest
-	4,   // 5: api.base.static.BaseStaticPortal.DelAudio:input_type -> api.base.static.MultiAudioPortalRequest
-	5,   // 6: api.base.static.BaseStaticPortal.QueryOneAudio:input_type -> api.base.static.QueryAudioPortalRequest
-	5,   // 7: api.base.static.BaseStaticPortal.QueryAudio:input_type -> api.base.static.QueryAudioPortalRequest
-	5,   // 8: api.base.static.BaseStaticPortal.CountAudio:input_type -> api.base.static.QueryAudioPortalRequest
-	6,   // 9: api.base.static.BaseStaticPortal.ListAudio:input_type -> api.base.static.ListAudioPortalRequest
-	7,   // 10: api.base.static.BaseStaticPortal.RestoreAudio:input_type -> api.base.static.RestoreAudioPortalRequest
-	8,   // 11: api.base.static.BaseStaticPortal.AddAudioCategory:input_type -> api.base.static.AddAudioCategoryPortalRequest
-	9,   // 12: api.base.static.BaseStaticPortal.EditAudioCategory:input_type -> api.base.static.EditAudioCategoryPortalRequest
-	10,  // 13: api.base.static.BaseStaticPortal.DetailAudioCategory:input_type -> api.base.static.OneAudioCategoryPortalRequest
-	11,  // 14: api.base.static.BaseStaticPortal.MultiAudioCategory:input_type -> api.base.static.MultiAudioCategoryPortalRequest
-	11,  // 15: api.base.static.BaseStaticPortal.DelAudioCategory:input_type -> api.base.static.MultiAudioCategoryPortalRequest
-	12,  // 16: api.base.static.BaseStaticPortal.QueryOneAudioCategory:input_type -> api.base.static.QueryAudioCategoryPortalRequest
-	12,  // 17: api.base.static.BaseStaticPortal.QueryAudioCategory:input_type -> api.base.static.QueryAudioCategoryPortalRequest
-	12,  // 18: api.base.static.BaseStaticPortal.CountAudioCategory:input_type -> api.base.static.QueryAudioCategoryPortalRequest
-	13,  // 19: api.base.static.BaseStaticPortal.ListAudioCategory:input_type -> api.base.static.ListAudioCategoryPortalRequest
-	0,   // 20: api.base.static.BaseStaticPortal.AllAudioCategory:input_type -> google.protobuf.Empty
-	14,  // 21: api.base.static.BaseStaticPortal.RestoreAudioCategory:input_type -> api.base.static.RestoreAudioCategoryPortalRequest
-	15,  // 22: api.base.static.BaseStaticPortal.AddFile:input_type -> api.base.static.AddFilePortalRequest
-	16,  // 23: api.base.static.BaseStaticPortal.EditFile:input_type -> api.base.static.EditFilePortalRequest
-	17,  // 24: api.base.static.BaseStaticPortal.DetailFile:input_type -> api.base.static.OneFilePortalRequest
-	18,  // 25: api.base.static.BaseStaticPortal.MultiFile:input_type -> api.base.static.MultiFilePortalRequest
-	18,  // 26: api.base.static.BaseStaticPortal.DelFile:input_type -> api.base.static.MultiFilePortalRequest
-	19,  // 27: api.base.static.BaseStaticPortal.QueryOneFile:input_type -> api.base.static.QueryFilePortalRequest
-	19,  // 28: api.base.static.BaseStaticPortal.QueryFile:input_type -> api.base.static.QueryFilePortalRequest
-	19,  // 29: api.base.static.BaseStaticPortal.CountFile:input_type -> api.base.static.QueryFilePortalRequest
-	20,  // 30: api.base.static.BaseStaticPortal.ListFile:input_type -> api.base.static.ListFilePortalRequest
-	21,  // 31: api.base.static.BaseStaticPortal.RestoreFile:input_type -> api.base.static.RestoreFilePortalRequest
-	22,  // 32: api.base.static.BaseStaticPortal.AddFileCategory:input_type -> api.base.static.AddFileCategoryPortalRequest
-	23,  // 33: api.base.static.BaseStaticPortal.EditFileCategory:input_type -> api.base.static.EditFileCategoryPortalRequest
-	24,  // 34: api.base.static.BaseStaticPortal.DetailFileCategory:input_type -> api.base.static.OneFileCategoryPortalRequest
-	25,  // 35: api.base.static.BaseStaticPortal.MultiFileCategory:input_type -> api.base.static.MultiFileCategoryPortalRequest
-	25,  // 36: api.base.static.BaseStaticPortal.DelFileCategory:input_type -> api.base.static.MultiFileCategoryPortalRequest
-	26,  // 37: api.base.static.BaseStaticPortal.QueryOneFileCategory:input_type -> api.base.static.QueryFileCategoryPortalRequest
-	26,  // 38: api.base.static.BaseStaticPortal.QueryFileCategory:input_type -> api.base.static.QueryFileCategoryPortalRequest
-	26,  // 39: api.base.static.BaseStaticPortal.CountFileCategory:input_type -> api.base.static.QueryFileCategoryPortalRequest
-	27,  // 40: api.base.static.BaseStaticPortal.ListFileCategory:input_type -> api.base.static.ListFileCategoryPortalRequest
-	0,   // 41: api.base.static.BaseStaticPortal.AllFileCategory:input_type -> google.protobuf.Empty
-	28,  // 42: api.base.static.BaseStaticPortal.RestoreFileCategory:input_type -> api.base.static.RestoreFileCategoryPortalRequest
-	29,  // 43: api.base.static.BaseStaticPortal.AddImage:input_type -> api.base.static.AddImagePortalRequest
-	30,  // 44: api.base.static.BaseStaticPortal.EditImage:input_type -> api.base.static.EditImagePortalRequest
-	31,  // 45: api.base.static.BaseStaticPortal.DetailImage:input_type -> api.base.static.OneImagePortalRequest
-	32,  // 46: api.base.static.BaseStaticPortal.MultiImage:input_type -> api.base.static.MultiImagePortalRequest
-	32,  // 47: api.base.static.BaseStaticPortal.DelImage:input_type -> api.base.static.MultiImagePortalRequest
-	33,  // 48: api.base.static.BaseStaticPortal.QueryOneImage:input_type -> api.base.static.QueryImagePortalRequest
-	33,  // 49: api.base.static.BaseStaticPortal.QueryImage:input_type -> api.base.static.QueryImagePortalRequest
-	33,  // 50: api.base.static.BaseStaticPortal.CountImage:input_type -> api.base.static.QueryImagePortalRequest
-	34,  // 51: api.base.static.BaseStaticPortal.ListImage:input_type -> api.base.static.ListImagePortalRequest
-	35,  // 52: api.base.static.BaseStaticPortal.RestoreImage:input_type -> api.base.static.RestoreImagePortalRequest
-	36,  // 53: api.base.static.BaseStaticPortal.AddImageCategory:input_type -> api.base.static.AddImageCategoryPortalRequest
-	37,  // 54: api.base.static.BaseStaticPortal.EditImageCategory:input_type -> api.base.static.EditImageCategoryPortalRequest
-	38,  // 55: api.base.static.BaseStaticPortal.DetailImageCategory:input_type -> api.base.static.OneImageCategoryPortalRequest
-	39,  // 56: api.base.static.BaseStaticPortal.MultiImageCategory:input_type -> api.base.static.MultiImageCategoryPortalRequest
-	39,  // 57: api.base.static.BaseStaticPortal.DelImageCategory:input_type -> api.base.static.MultiImageCategoryPortalRequest
-	40,  // 58: api.base.static.BaseStaticPortal.QueryOneImageCategory:input_type -> api.base.static.QueryImageCategoryPortalRequest
-	40,  // 59: api.base.static.BaseStaticPortal.QueryImageCategory:input_type -> api.base.static.QueryImageCategoryPortalRequest
-	40,  // 60: api.base.static.BaseStaticPortal.CountImageCategory:input_type -> api.base.static.QueryImageCategoryPortalRequest
-	41,  // 61: api.base.static.BaseStaticPortal.ListImageCategory:input_type -> api.base.static.ListImageCategoryPortalRequest
-	0,   // 62: api.base.static.BaseStaticPortal.AllImageCategory:input_type -> google.protobuf.Empty
-	42,  // 63: api.base.static.BaseStaticPortal.RestoreImageCategory:input_type -> api.base.static.RestoreImageCategoryPortalRequest
-	43,  // 64: api.base.static.BaseStaticPortal.AddSecret:input_type -> api.base.static.AddSecretPortalRequest
-	44,  // 65: api.base.static.BaseStaticPortal.EditSecret:input_type -> api.base.static.EditSecretPortalRequest
-	45,  // 66: api.base.static.BaseStaticPortal.DetailSecret:input_type -> api.base.static.OneSecretPortalRequest
-	46,  // 67: api.base.static.BaseStaticPortal.MultiSecret:input_type -> api.base.static.MultiSecretPortalRequest
-	46,  // 68: api.base.static.BaseStaticPortal.DelSecret:input_type -> api.base.static.MultiSecretPortalRequest
-	47,  // 69: api.base.static.BaseStaticPortal.QueryOneSecret:input_type -> api.base.static.QuerySecretPortalRequest
-	47,  // 70: api.base.static.BaseStaticPortal.QuerySecret:input_type -> api.base.static.QuerySecretPortalRequest
-	47,  // 71: api.base.static.BaseStaticPortal.CountSecret:input_type -> api.base.static.QuerySecretPortalRequest
-	48,  // 72: api.base.static.BaseStaticPortal.ListSecret:input_type -> api.base.static.ListSecretPortalRequest
-	0,   // 73: api.base.static.BaseStaticPortal.AllSecret:input_type -> google.protobuf.Empty
-	46,  // 74: api.base.static.BaseStaticPortal.EnableSecret:input_type -> api.base.static.MultiSecretPortalRequest
-	46,  // 75: api.base.static.BaseStaticPortal.DisableSecret:input_type -> api.base.static.MultiSecretPortalRequest
-	49,  // 76: api.base.static.BaseStaticPortal.RestoreSecret:input_type -> api.base.static.RestoreSecretPortalRequest
-	50,  // 77: api.base.static.BaseStaticPortal.AddTag:input_type -> api.base.static.AddTagPortalRequest
-	51,  // 78: api.base.static.BaseStaticPortal.EditTag:input_type -> api.base.static.EditTagPortalRequest
-	52,  // 79: api.base.static.BaseStaticPortal.DetailTag:input_type -> api.base.static.OneTagPortalRequest
-	53,  // 80: api.base.static.BaseStaticPortal.MultiTag:input_type -> api.base.static.MultiTagPortalRequest
-	53,  // 81: api.base.static.BaseStaticPortal.DelTag:input_type -> api.base.static.MultiTagPortalRequest
-	54,  // 82: api.base.static.BaseStaticPortal.QueryOneTag:input_type -> api.base.static.QueryTagPortalRequest
-	54,  // 83: api.base.static.BaseStaticPortal.QueryTag:input_type -> api.base.static.QueryTagPortalRequest
-	54,  // 84: api.base.static.BaseStaticPortal.CountTag:input_type -> api.base.static.QueryTagPortalRequest
-	55,  // 85: api.base.static.BaseStaticPortal.ListTag:input_type -> api.base.static.ListTagPortalRequest
-	0,   // 86: api.base.static.BaseStaticPortal.AllTag:input_type -> google.protobuf.Empty
-	56,  // 87: api.base.static.BaseStaticPortal.RestoreTag:input_type -> api.base.static.RestoreTagPortalRequest
-	57,  // 88: api.base.static.BaseStaticPortal.QueryUploadTask:input_type -> api.base.static.QueryUploadTaskPortalRequest
-	57,  // 89: api.base.static.BaseStaticPortal.CountUploadTask:input_type -> api.base.static.QueryUploadTaskPortalRequest
-	58,  // 90: api.base.static.BaseStaticPortal.ListUploadTask:input_type -> api.base.static.ListUploadTaskPortalRequest
-	59,  // 91: api.base.static.BaseStaticPortal.AddVideo:input_type -> api.base.static.AddVideoPortalRequest
-	60,  // 92: api.base.static.BaseStaticPortal.EditVideo:input_type -> api.base.static.EditVideoPortalRequest
-	61,  // 93: api.base.static.BaseStaticPortal.DetailVideo:input_type -> api.base.static.OneVideoPortalRequest
-	62,  // 94: api.base.static.BaseStaticPortal.MultiVideo:input_type -> api.base.static.MultiVideoPortalRequest
-	62,  // 95: api.base.static.BaseStaticPortal.DelVideo:input_type -> api.base.static.MultiVideoPortalRequest
-	63,  // 96: api.base.static.BaseStaticPortal.QueryOneVideo:input_type -> api.base.static.QueryVideoPortalRequest
-	63,  // 97: api.base.static.BaseStaticPortal.QueryVideo:input_type -> api.base.static.QueryVideoPortalRequest
-	63,  // 98: api.base.static.BaseStaticPortal.CountVideo:input_type -> api.base.static.QueryVideoPortalRequest
-	64,  // 99: api.base.static.BaseStaticPortal.ListVideo:input_type -> api.base.static.ListVideoPortalRequest
-	65,  // 100: api.base.static.BaseStaticPortal.RestoreVideo:input_type -> api.base.static.RestoreVideoPortalRequest
-	66,  // 101: api.base.static.BaseStaticPortal.AddVideoCategory:input_type -> api.base.static.AddVideoCategoryPortalRequest
-	67,  // 102: api.base.static.BaseStaticPortal.EditVideoCategory:input_type -> api.base.static.EditVideoCategoryPortalRequest
-	68,  // 103: api.base.static.BaseStaticPortal.DetailVideoCategory:input_type -> api.base.static.OneVideoCategoryPortalRequest
-	69,  // 104: api.base.static.BaseStaticPortal.MultiVideoCategory:input_type -> api.base.static.MultiVideoCategoryPortalRequest
-	69,  // 105: api.base.static.BaseStaticPortal.DelVideoCategory:input_type -> api.base.static.MultiVideoCategoryPortalRequest
-	70,  // 106: api.base.static.BaseStaticPortal.QueryOneVideoCategory:input_type -> api.base.static.QueryVideoCategoryPortalRequest
-	70,  // 107: api.base.static.BaseStaticPortal.QueryVideoCategory:input_type -> api.base.static.QueryVideoCategoryPortalRequest
-	70,  // 108: api.base.static.BaseStaticPortal.CountVideoCategory:input_type -> api.base.static.QueryVideoCategoryPortalRequest
-	71,  // 109: api.base.static.BaseStaticPortal.ListVideoCategory:input_type -> api.base.static.ListVideoCategoryPortalRequest
-	0,   // 110: api.base.static.BaseStaticPortal.AllVideoCategory:input_type -> google.protobuf.Empty
-	72,  // 111: api.base.static.BaseStaticPortal.RestoreVideoCategory:input_type -> api.base.static.RestoreVideoCategoryPortalRequest
-	73,  // 112: api.base.static.BaseStaticPortal.Health:output_type -> api.apicommon.Bool
-	74,  // 113: api.base.static.BaseStaticPortal.AddAudio:output_type -> api.base.static.AudioPortalDetailReply
-	74,  // 114: api.base.static.BaseStaticPortal.EditAudio:output_type -> api.base.static.AudioPortalDetailReply
-	74,  // 115: api.base.static.BaseStaticPortal.DetailAudio:output_type -> api.base.static.AudioPortalDetailReply
-	75,  // 116: api.base.static.BaseStaticPortal.MultiAudio:output_type -> api.base.static.AudioPortalMultiReply
-	76,  // 117: api.base.static.BaseStaticPortal.DelAudio:output_type -> api.apicommon.BigNum
-	74,  // 118: api.base.static.BaseStaticPortal.QueryOneAudio:output_type -> api.base.static.AudioPortalDetailReply
-	75,  // 119: api.base.static.BaseStaticPortal.QueryAudio:output_type -> api.base.static.AudioPortalMultiReply
-	76,  // 120: api.base.static.BaseStaticPortal.CountAudio:output_type -> api.apicommon.BigNum
-	77,  // 121: api.base.static.BaseStaticPortal.ListAudio:output_type -> api.base.static.AudioPortalListReply
-	74,  // 122: api.base.static.BaseStaticPortal.RestoreAudio:output_type -> api.base.static.AudioPortalDetailReply
-	78,  // 123: api.base.static.BaseStaticPortal.AddAudioCategory:output_type -> api.base.static.AudioCategoryPortalDetailReply
-	78,  // 124: api.base.static.BaseStaticPortal.EditAudioCategory:output_type -> api.base.static.AudioCategoryPortalDetailReply
-	78,  // 125: api.base.static.BaseStaticPortal.DetailAudioCategory:output_type -> api.base.static.AudioCategoryPortalDetailReply
-	79,  // 126: api.base.static.BaseStaticPortal.MultiAudioCategory:output_type -> api.base.static.AudioCategoryPortalMultiReply
-	76,  // 127: api.base.static.BaseStaticPortal.DelAudioCategory:output_type -> api.apicommon.BigNum
-	78,  // 128: api.base.static.BaseStaticPortal.QueryOneAudioCategory:output_type -> api.base.static.AudioCategoryPortalDetailReply
-	79,  // 129: api.base.static.BaseStaticPortal.QueryAudioCategory:output_type -> api.base.static.AudioCategoryPortalMultiReply
-	76,  // 130: api.base.static.BaseStaticPortal.CountAudioCategory:output_type -> api.apicommon.BigNum
-	80,  // 131: api.base.static.BaseStaticPortal.ListAudioCategory:output_type -> api.base.static.AudioCategoryPortalListReply
-	79,  // 132: api.base.static.BaseStaticPortal.AllAudioCategory:output_type -> api.base.static.AudioCategoryPortalMultiReply
-	78,  // 133: api.base.static.BaseStaticPortal.RestoreAudioCategory:output_type -> api.base.static.AudioCategoryPortalDetailReply
-	81,  // 134: api.base.static.BaseStaticPortal.AddFile:output_type -> api.base.static.FilePortalDetailReply
-	81,  // 135: api.base.static.BaseStaticPortal.EditFile:output_type -> api.base.static.FilePortalDetailReply
-	81,  // 136: api.base.static.BaseStaticPortal.DetailFile:output_type -> api.base.static.FilePortalDetailReply
-	82,  // 137: api.base.static.BaseStaticPortal.MultiFile:output_type -> api.base.static.FilePortalMultiReply
-	76,  // 138: api.base.static.BaseStaticPortal.DelFile:output_type -> api.apicommon.BigNum
-	81,  // 139: api.base.static.BaseStaticPortal.QueryOneFile:output_type -> api.base.static.FilePortalDetailReply
-	82,  // 140: api.base.static.BaseStaticPortal.QueryFile:output_type -> api.base.static.FilePortalMultiReply
-	76,  // 141: api.base.static.BaseStaticPortal.CountFile:output_type -> api.apicommon.BigNum
-	83,  // 142: api.base.static.BaseStaticPortal.ListFile:output_type -> api.base.static.FilePortalListReply
-	81,  // 143: api.base.static.BaseStaticPortal.RestoreFile:output_type -> api.base.static.FilePortalDetailReply
-	84,  // 144: api.base.static.BaseStaticPortal.AddFileCategory:output_type -> api.base.static.FileCategoryPortalDetailReply
-	84,  // 145: api.base.static.BaseStaticPortal.EditFileCategory:output_type -> api.base.static.FileCategoryPortalDetailReply
-	84,  // 146: api.base.static.BaseStaticPortal.DetailFileCategory:output_type -> api.base.static.FileCategoryPortalDetailReply
-	85,  // 147: api.base.static.BaseStaticPortal.MultiFileCategory:output_type -> api.base.static.FileCategoryPortalMultiReply
-	76,  // 148: api.base.static.BaseStaticPortal.DelFileCategory:output_type -> api.apicommon.BigNum
-	84,  // 149: api.base.static.BaseStaticPortal.QueryOneFileCategory:output_type -> api.base.static.FileCategoryPortalDetailReply
-	85,  // 150: api.base.static.BaseStaticPortal.QueryFileCategory:output_type -> api.base.static.FileCategoryPortalMultiReply
-	76,  // 151: api.base.static.BaseStaticPortal.CountFileCategory:output_type -> api.apicommon.BigNum
-	86,  // 152: api.base.static.BaseStaticPortal.ListFileCategory:output_type -> api.base.static.FileCategoryPortalListReply
-	85,  // 153: api.base.static.BaseStaticPortal.AllFileCategory:output_type -> api.base.static.FileCategoryPortalMultiReply
-	84,  // 154: api.base.static.BaseStaticPortal.RestoreFileCategory:output_type -> api.base.static.FileCategoryPortalDetailReply
-	87,  // 155: api.base.static.BaseStaticPortal.AddImage:output_type -> api.base.static.ImagePortalDetailReply
-	87,  // 156: api.base.static.BaseStaticPortal.EditImage:output_type -> api.base.static.ImagePortalDetailReply
-	87,  // 157: api.base.static.BaseStaticPortal.DetailImage:output_type -> api.base.static.ImagePortalDetailReply
-	88,  // 158: api.base.static.BaseStaticPortal.MultiImage:output_type -> api.base.static.ImagePortalMultiReply
-	76,  // 159: api.base.static.BaseStaticPortal.DelImage:output_type -> api.apicommon.BigNum
-	87,  // 160: api.base.static.BaseStaticPortal.QueryOneImage:output_type -> api.base.static.ImagePortalDetailReply
-	88,  // 161: api.base.static.BaseStaticPortal.QueryImage:output_type -> api.base.static.ImagePortalMultiReply
-	76,  // 162: api.base.static.BaseStaticPortal.CountImage:output_type -> api.apicommon.BigNum
-	89,  // 163: api.base.static.BaseStaticPortal.ListImage:output_type -> api.base.static.ImagePortalListReply
-	87,  // 164: api.base.static.BaseStaticPortal.RestoreImage:output_type -> api.base.static.ImagePortalDetailReply
-	90,  // 165: api.base.static.BaseStaticPortal.AddImageCategory:output_type -> api.base.static.ImageCategoryPortalDetailReply
-	90,  // 166: api.base.static.BaseStaticPortal.EditImageCategory:output_type -> api.base.static.ImageCategoryPortalDetailReply
-	90,  // 167: api.base.static.BaseStaticPortal.DetailImageCategory:output_type -> api.base.static.ImageCategoryPortalDetailReply
-	91,  // 168: api.base.static.BaseStaticPortal.MultiImageCategory:output_type -> api.base.static.ImageCategoryPortalMultiReply
-	76,  // 169: api.base.static.BaseStaticPortal.DelImageCategory:output_type -> api.apicommon.BigNum
-	90,  // 170: api.base.static.BaseStaticPortal.QueryOneImageCategory:output_type -> api.base.static.ImageCategoryPortalDetailReply
-	91,  // 171: api.base.static.BaseStaticPortal.QueryImageCategory:output_type -> api.base.static.ImageCategoryPortalMultiReply
-	76,  // 172: api.base.static.BaseStaticPortal.CountImageCategory:output_type -> api.apicommon.BigNum
-	92,  // 173: api.base.static.BaseStaticPortal.ListImageCategory:output_type -> api.base.static.ImageCategoryPortalListReply
-	91,  // 174: api.base.static.BaseStaticPortal.AllImageCategory:output_type -> api.base.static.ImageCategoryPortalMultiReply
-	90,  // 175: api.base.static.BaseStaticPortal.RestoreImageCategory:output_type -> api.base.static.ImageCategoryPortalDetailReply
-	93,  // 176: api.base.static.BaseStaticPortal.AddSecret:output_type -> api.base.static.SecretPortalDetailReply
-	93,  // 177: api.base.static.BaseStaticPortal.EditSecret:output_type -> api.base.static.SecretPortalDetailReply
-	93,  // 178: api.base.static.BaseStaticPortal.DetailSecret:output_type -> api.base.static.SecretPortalDetailReply
-	94,  // 179: api.base.static.BaseStaticPortal.MultiSecret:output_type -> api.base.static.SecretPortalMultiReply
-	76,  // 180: api.base.static.BaseStaticPortal.DelSecret:output_type -> api.apicommon.BigNum
-	93,  // 181: api.base.static.BaseStaticPortal.QueryOneSecret:output_type -> api.base.static.SecretPortalDetailReply
-	94,  // 182: api.base.static.BaseStaticPortal.QuerySecret:output_type -> api.base.static.SecretPortalMultiReply
-	76,  // 183: api.base.static.BaseStaticPortal.CountSecret:output_type -> api.apicommon.BigNum
-	95,  // 184: api.base.static.BaseStaticPortal.ListSecret:output_type -> api.base.static.SecretPortalListReply
-	94,  // 185: api.base.static.BaseStaticPortal.AllSecret:output_type -> api.base.static.SecretPortalMultiReply
-	76,  // 186: api.base.static.BaseStaticPortal.EnableSecret:output_type -> api.apicommon.BigNum
-	76,  // 187: api.base.static.BaseStaticPortal.DisableSecret:output_type -> api.apicommon.BigNum
-	93,  // 188: api.base.static.BaseStaticPortal.RestoreSecret:output_type -> api.base.static.SecretPortalDetailReply
-	96,  // 189: api.base.static.BaseStaticPortal.AddTag:output_type -> api.base.static.TagPortalDetailReply
-	96,  // 190: api.base.static.BaseStaticPortal.EditTag:output_type -> api.base.static.TagPortalDetailReply
-	96,  // 191: api.base.static.BaseStaticPortal.DetailTag:output_type -> api.base.static.TagPortalDetailReply
-	97,  // 192: api.base.static.BaseStaticPortal.MultiTag:output_type -> api.base.static.TagPortalMultiReply
-	76,  // 193: api.base.static.BaseStaticPortal.DelTag:output_type -> api.apicommon.BigNum
-	96,  // 194: api.base.static.BaseStaticPortal.QueryOneTag:output_type -> api.base.static.TagPortalDetailReply
-	97,  // 195: api.base.static.BaseStaticPortal.QueryTag:output_type -> api.base.static.TagPortalMultiReply
-	76,  // 196: api.base.static.BaseStaticPortal.CountTag:output_type -> api.apicommon.BigNum
-	98,  // 197: api.base.static.BaseStaticPortal.ListTag:output_type -> api.base.static.TagPortalListReply
-	97,  // 198: api.base.static.BaseStaticPortal.AllTag:output_type -> api.base.static.TagPortalMultiReply
-	96,  // 199: api.base.static.BaseStaticPortal.RestoreTag:output_type -> api.base.static.TagPortalDetailReply
-	99,  // 200: api.base.static.BaseStaticPortal.QueryUploadTask:output_type -> api.base.static.UploadTaskPortalMultiReply
-	76,  // 201: api.base.static.BaseStaticPortal.CountUploadTask:output_type -> api.apicommon.BigNum
-	100, // 202: api.base.static.BaseStaticPortal.ListUploadTask:output_type -> api.base.static.UploadTaskPortalListReply
-	101, // 203: api.base.static.BaseStaticPortal.AddVideo:output_type -> api.base.static.VideoPortalDetailReply
-	101, // 204: api.base.static.BaseStaticPortal.EditVideo:output_type -> api.base.static.VideoPortalDetailReply
-	101, // 205: api.base.static.BaseStaticPortal.DetailVideo:output_type -> api.base.static.VideoPortalDetailReply
-	102, // 206: api.base.static.BaseStaticPortal.MultiVideo:output_type -> api.base.static.VideoPortalMultiReply
-	76,  // 207: api.base.static.BaseStaticPortal.DelVideo:output_type -> api.apicommon.BigNum
-	101, // 208: api.base.static.BaseStaticPortal.QueryOneVideo:output_type -> api.base.static.VideoPortalDetailReply
-	102, // 209: api.base.static.BaseStaticPortal.QueryVideo:output_type -> api.base.static.VideoPortalMultiReply
-	76,  // 210: api.base.static.BaseStaticPortal.CountVideo:output_type -> api.apicommon.BigNum
-	103, // 211: api.base.static.BaseStaticPortal.ListVideo:output_type -> api.base.static.VideoPortalListReply
-	101, // 212: api.base.static.BaseStaticPortal.RestoreVideo:output_type -> api.base.static.VideoPortalDetailReply
-	104, // 213: api.base.static.BaseStaticPortal.AddVideoCategory:output_type -> api.base.static.VideoCategoryPortalDetailReply
-	104, // 214: api.base.static.BaseStaticPortal.EditVideoCategory:output_type -> api.base.static.VideoCategoryPortalDetailReply
-	104, // 215: api.base.static.BaseStaticPortal.DetailVideoCategory:output_type -> api.base.static.VideoCategoryPortalDetailReply
-	105, // 216: api.base.static.BaseStaticPortal.MultiVideoCategory:output_type -> api.base.static.VideoCategoryPortalMultiReply
-	76,  // 217: api.base.static.BaseStaticPortal.DelVideoCategory:output_type -> api.apicommon.BigNum
-	104, // 218: api.base.static.BaseStaticPortal.QueryOneVideoCategory:output_type -> api.base.static.VideoCategoryPortalDetailReply
-	105, // 219: api.base.static.BaseStaticPortal.QueryVideoCategory:output_type -> api.base.static.VideoCategoryPortalMultiReply
-	76,  // 220: api.base.static.BaseStaticPortal.CountVideoCategory:output_type -> api.apicommon.BigNum
-	106, // 221: api.base.static.BaseStaticPortal.ListVideoCategory:output_type -> api.base.static.VideoCategoryPortalListReply
-	105, // 222: api.base.static.BaseStaticPortal.AllVideoCategory:output_type -> api.base.static.VideoCategoryPortalMultiReply
-	104, // 223: api.base.static.BaseStaticPortal.RestoreVideoCategory:output_type -> api.base.static.VideoCategoryPortalDetailReply
-	112, // [112:224] is the sub-list for method output_type
-	0,   // [0:112] is the sub-list for method input_type
+	2,   // 2: api.base.static.BaseStaticPortal.BatchAddAudio:input_type -> api.base.static.BatchAddAudioPortalRequest
+	3,   // 3: api.base.static.BaseStaticPortal.EditAudio:input_type -> api.base.static.EditAudioPortalRequest
+	4,   // 4: api.base.static.BaseStaticPortal.BatchEditAudio:input_type -> api.base.static.BatchEditAudioPortalRequest
+	5,   // 5: api.base.static.BaseStaticPortal.DetailAudio:input_type -> api.base.static.OneAudioPortalRequest
+	6,   // 6: api.base.static.BaseStaticPortal.MultiAudio:input_type -> api.base.static.MultiAudioPortalRequest
+	6,   // 7: api.base.static.BaseStaticPortal.DelAudio:input_type -> api.base.static.MultiAudioPortalRequest
+	7,   // 8: api.base.static.BaseStaticPortal.QueryOneAudio:input_type -> api.base.static.QueryAudioPortalRequest
+	7,   // 9: api.base.static.BaseStaticPortal.QueryAudio:input_type -> api.base.static.QueryAudioPortalRequest
+	7,   // 10: api.base.static.BaseStaticPortal.CountAudio:input_type -> api.base.static.QueryAudioPortalRequest
+	8,   // 11: api.base.static.BaseStaticPortal.ListAudio:input_type -> api.base.static.ListAudioPortalRequest
+	9,   // 12: api.base.static.BaseStaticPortal.RestoreAudio:input_type -> api.base.static.RestoreAudioPortalRequest
+	10,  // 13: api.base.static.BaseStaticPortal.AddAudioCategory:input_type -> api.base.static.AddAudioCategoryPortalRequest
+	11,  // 14: api.base.static.BaseStaticPortal.BatchAddAudioCategory:input_type -> api.base.static.BatchAddAudioCategoryPortalRequest
+	12,  // 15: api.base.static.BaseStaticPortal.EditAudioCategory:input_type -> api.base.static.EditAudioCategoryPortalRequest
+	13,  // 16: api.base.static.BaseStaticPortal.BatchEditAudioCategory:input_type -> api.base.static.BatchEditAudioCategoryPortalRequest
+	14,  // 17: api.base.static.BaseStaticPortal.DetailAudioCategory:input_type -> api.base.static.OneAudioCategoryPortalRequest
+	15,  // 18: api.base.static.BaseStaticPortal.MultiAudioCategory:input_type -> api.base.static.MultiAudioCategoryPortalRequest
+	15,  // 19: api.base.static.BaseStaticPortal.DelAudioCategory:input_type -> api.base.static.MultiAudioCategoryPortalRequest
+	16,  // 20: api.base.static.BaseStaticPortal.QueryOneAudioCategory:input_type -> api.base.static.QueryAudioCategoryPortalRequest
+	16,  // 21: api.base.static.BaseStaticPortal.QueryAudioCategory:input_type -> api.base.static.QueryAudioCategoryPortalRequest
+	16,  // 22: api.base.static.BaseStaticPortal.CountAudioCategory:input_type -> api.base.static.QueryAudioCategoryPortalRequest
+	17,  // 23: api.base.static.BaseStaticPortal.ListAudioCategory:input_type -> api.base.static.ListAudioCategoryPortalRequest
+	18,  // 24: api.base.static.BaseStaticPortal.AllAudioCategory:input_type -> api.base.static.AllAudioCategoryPortalRequest
+	19,  // 25: api.base.static.BaseStaticPortal.RestoreAudioCategory:input_type -> api.base.static.RestoreAudioCategoryPortalRequest
+	20,  // 26: api.base.static.BaseStaticPortal.AddFile:input_type -> api.base.static.AddFilePortalRequest
+	21,  // 27: api.base.static.BaseStaticPortal.BatchAddFile:input_type -> api.base.static.BatchAddFilePortalRequest
+	22,  // 28: api.base.static.BaseStaticPortal.EditFile:input_type -> api.base.static.EditFilePortalRequest
+	23,  // 29: api.base.static.BaseStaticPortal.BatchEditFile:input_type -> api.base.static.BatchEditFilePortalRequest
+	24,  // 30: api.base.static.BaseStaticPortal.DetailFile:input_type -> api.base.static.OneFilePortalRequest
+	25,  // 31: api.base.static.BaseStaticPortal.MultiFile:input_type -> api.base.static.MultiFilePortalRequest
+	25,  // 32: api.base.static.BaseStaticPortal.DelFile:input_type -> api.base.static.MultiFilePortalRequest
+	26,  // 33: api.base.static.BaseStaticPortal.QueryOneFile:input_type -> api.base.static.QueryFilePortalRequest
+	26,  // 34: api.base.static.BaseStaticPortal.QueryFile:input_type -> api.base.static.QueryFilePortalRequest
+	26,  // 35: api.base.static.BaseStaticPortal.CountFile:input_type -> api.base.static.QueryFilePortalRequest
+	27,  // 36: api.base.static.BaseStaticPortal.ListFile:input_type -> api.base.static.ListFilePortalRequest
+	28,  // 37: api.base.static.BaseStaticPortal.RestoreFile:input_type -> api.base.static.RestoreFilePortalRequest
+	29,  // 38: api.base.static.BaseStaticPortal.AddFileCategory:input_type -> api.base.static.AddFileCategoryPortalRequest
+	30,  // 39: api.base.static.BaseStaticPortal.BatchAddFileCategory:input_type -> api.base.static.BatchAddFileCategoryPortalRequest
+	31,  // 40: api.base.static.BaseStaticPortal.EditFileCategory:input_type -> api.base.static.EditFileCategoryPortalRequest
+	32,  // 41: api.base.static.BaseStaticPortal.BatchEditFileCategory:input_type -> api.base.static.BatchEditFileCategoryPortalRequest
+	33,  // 42: api.base.static.BaseStaticPortal.DetailFileCategory:input_type -> api.base.static.OneFileCategoryPortalRequest
+	34,  // 43: api.base.static.BaseStaticPortal.MultiFileCategory:input_type -> api.base.static.MultiFileCategoryPortalRequest
+	34,  // 44: api.base.static.BaseStaticPortal.DelFileCategory:input_type -> api.base.static.MultiFileCategoryPortalRequest
+	35,  // 45: api.base.static.BaseStaticPortal.QueryOneFileCategory:input_type -> api.base.static.QueryFileCategoryPortalRequest
+	35,  // 46: api.base.static.BaseStaticPortal.QueryFileCategory:input_type -> api.base.static.QueryFileCategoryPortalRequest
+	35,  // 47: api.base.static.BaseStaticPortal.CountFileCategory:input_type -> api.base.static.QueryFileCategoryPortalRequest
+	36,  // 48: api.base.static.BaseStaticPortal.ListFileCategory:input_type -> api.base.static.ListFileCategoryPortalRequest
+	37,  // 49: api.base.static.BaseStaticPortal.AllFileCategory:input_type -> api.base.static.AllFileCategoryPortalRequest
+	38,  // 50: api.base.static.BaseStaticPortal.RestoreFileCategory:input_type -> api.base.static.RestoreFileCategoryPortalRequest
+	39,  // 51: api.base.static.BaseStaticPortal.AddImage:input_type -> api.base.static.AddImagePortalRequest
+	40,  // 52: api.base.static.BaseStaticPortal.BatchAddImage:input_type -> api.base.static.BatchAddImagePortalRequest
+	41,  // 53: api.base.static.BaseStaticPortal.EditImage:input_type -> api.base.static.EditImagePortalRequest
+	42,  // 54: api.base.static.BaseStaticPortal.BatchEditImage:input_type -> api.base.static.BatchEditImagePortalRequest
+	43,  // 55: api.base.static.BaseStaticPortal.DetailImage:input_type -> api.base.static.OneImagePortalRequest
+	44,  // 56: api.base.static.BaseStaticPortal.MultiImage:input_type -> api.base.static.MultiImagePortalRequest
+	44,  // 57: api.base.static.BaseStaticPortal.DelImage:input_type -> api.base.static.MultiImagePortalRequest
+	45,  // 58: api.base.static.BaseStaticPortal.QueryOneImage:input_type -> api.base.static.QueryImagePortalRequest
+	45,  // 59: api.base.static.BaseStaticPortal.QueryImage:input_type -> api.base.static.QueryImagePortalRequest
+	45,  // 60: api.base.static.BaseStaticPortal.CountImage:input_type -> api.base.static.QueryImagePortalRequest
+	46,  // 61: api.base.static.BaseStaticPortal.ListImage:input_type -> api.base.static.ListImagePortalRequest
+	47,  // 62: api.base.static.BaseStaticPortal.RestoreImage:input_type -> api.base.static.RestoreImagePortalRequest
+	48,  // 63: api.base.static.BaseStaticPortal.AddImageCategory:input_type -> api.base.static.AddImageCategoryPortalRequest
+	49,  // 64: api.base.static.BaseStaticPortal.BatchAddImageCategory:input_type -> api.base.static.BatchAddImageCategoryPortalRequest
+	50,  // 65: api.base.static.BaseStaticPortal.EditImageCategory:input_type -> api.base.static.EditImageCategoryPortalRequest
+	51,  // 66: api.base.static.BaseStaticPortal.BatchEditImageCategory:input_type -> api.base.static.BatchEditImageCategoryPortalRequest
+	52,  // 67: api.base.static.BaseStaticPortal.DetailImageCategory:input_type -> api.base.static.OneImageCategoryPortalRequest
+	53,  // 68: api.base.static.BaseStaticPortal.MultiImageCategory:input_type -> api.base.static.MultiImageCategoryPortalRequest
+	53,  // 69: api.base.static.BaseStaticPortal.DelImageCategory:input_type -> api.base.static.MultiImageCategoryPortalRequest
+	54,  // 70: api.base.static.BaseStaticPortal.QueryOneImageCategory:input_type -> api.base.static.QueryImageCategoryPortalRequest
+	54,  // 71: api.base.static.BaseStaticPortal.QueryImageCategory:input_type -> api.base.static.QueryImageCategoryPortalRequest
+	54,  // 72: api.base.static.BaseStaticPortal.CountImageCategory:input_type -> api.base.static.QueryImageCategoryPortalRequest
+	55,  // 73: api.base.static.BaseStaticPortal.ListImageCategory:input_type -> api.base.static.ListImageCategoryPortalRequest
+	56,  // 74: api.base.static.BaseStaticPortal.AllImageCategory:input_type -> api.base.static.AllImageCategoryPortalRequest
+	57,  // 75: api.base.static.BaseStaticPortal.RestoreImageCategory:input_type -> api.base.static.RestoreImageCategoryPortalRequest
+	58,  // 76: api.base.static.BaseStaticPortal.AddSecret:input_type -> api.base.static.AddSecretPortalRequest
+	59,  // 77: api.base.static.BaseStaticPortal.EditSecret:input_type -> api.base.static.EditSecretPortalRequest
+	60,  // 78: api.base.static.BaseStaticPortal.DetailSecret:input_type -> api.base.static.OneSecretPortalRequest
+	61,  // 79: api.base.static.BaseStaticPortal.MultiSecret:input_type -> api.base.static.MultiSecretPortalRequest
+	61,  // 80: api.base.static.BaseStaticPortal.DelSecret:input_type -> api.base.static.MultiSecretPortalRequest
+	62,  // 81: api.base.static.BaseStaticPortal.QueryOneSecret:input_type -> api.base.static.QuerySecretPortalRequest
+	62,  // 82: api.base.static.BaseStaticPortal.QuerySecret:input_type -> api.base.static.QuerySecretPortalRequest
+	62,  // 83: api.base.static.BaseStaticPortal.CountSecret:input_type -> api.base.static.QuerySecretPortalRequest
+	63,  // 84: api.base.static.BaseStaticPortal.ListSecret:input_type -> api.base.static.ListSecretPortalRequest
+	64,  // 85: api.base.static.BaseStaticPortal.AllSecret:input_type -> api.base.static.AllSecretPortalRequest
+	61,  // 86: api.base.static.BaseStaticPortal.EnableSecret:input_type -> api.base.static.MultiSecretPortalRequest
+	61,  // 87: api.base.static.BaseStaticPortal.DisableSecret:input_type -> api.base.static.MultiSecretPortalRequest
+	65,  // 88: api.base.static.BaseStaticPortal.RestoreSecret:input_type -> api.base.static.RestoreSecretPortalRequest
+	66,  // 89: api.base.static.BaseStaticPortal.AddTag:input_type -> api.base.static.AddTagPortalRequest
+	67,  // 90: api.base.static.BaseStaticPortal.BatchAddTag:input_type -> api.base.static.BatchAddTagPortalRequest
+	68,  // 91: api.base.static.BaseStaticPortal.EditTag:input_type -> api.base.static.EditTagPortalRequest
+	69,  // 92: api.base.static.BaseStaticPortal.BatchEditTag:input_type -> api.base.static.BatchEditTagPortalRequest
+	70,  // 93: api.base.static.BaseStaticPortal.DetailTag:input_type -> api.base.static.OneTagPortalRequest
+	71,  // 94: api.base.static.BaseStaticPortal.MultiTag:input_type -> api.base.static.MultiTagPortalRequest
+	71,  // 95: api.base.static.BaseStaticPortal.DelTag:input_type -> api.base.static.MultiTagPortalRequest
+	72,  // 96: api.base.static.BaseStaticPortal.QueryOneTag:input_type -> api.base.static.QueryTagPortalRequest
+	72,  // 97: api.base.static.BaseStaticPortal.QueryTag:input_type -> api.base.static.QueryTagPortalRequest
+	72,  // 98: api.base.static.BaseStaticPortal.CountTag:input_type -> api.base.static.QueryTagPortalRequest
+	73,  // 99: api.base.static.BaseStaticPortal.ListTag:input_type -> api.base.static.ListTagPortalRequest
+	74,  // 100: api.base.static.BaseStaticPortal.AllTag:input_type -> api.base.static.AllTagPortalRequest
+	75,  // 101: api.base.static.BaseStaticPortal.RestoreTag:input_type -> api.base.static.RestoreTagPortalRequest
+	76,  // 102: api.base.static.BaseStaticPortal.MultiUploadTask:input_type -> api.base.static.MultiUploadTaskPortalRequest
+	77,  // 103: api.base.static.BaseStaticPortal.QueryOneUploadTask:input_type -> api.base.static.QueryUploadTaskPortalRequest
+	77,  // 104: api.base.static.BaseStaticPortal.QueryUploadTask:input_type -> api.base.static.QueryUploadTaskPortalRequest
+	77,  // 105: api.base.static.BaseStaticPortal.CountUploadTask:input_type -> api.base.static.QueryUploadTaskPortalRequest
+	78,  // 106: api.base.static.BaseStaticPortal.ListUploadTask:input_type -> api.base.static.ListUploadTaskPortalRequest
+	79,  // 107: api.base.static.BaseStaticPortal.AddVideo:input_type -> api.base.static.AddVideoPortalRequest
+	80,  // 108: api.base.static.BaseStaticPortal.BatchAddVideo:input_type -> api.base.static.BatchAddVideoPortalRequest
+	81,  // 109: api.base.static.BaseStaticPortal.EditVideo:input_type -> api.base.static.EditVideoPortalRequest
+	82,  // 110: api.base.static.BaseStaticPortal.BatchEditVideo:input_type -> api.base.static.BatchEditVideoPortalRequest
+	83,  // 111: api.base.static.BaseStaticPortal.DetailVideo:input_type -> api.base.static.OneVideoPortalRequest
+	84,  // 112: api.base.static.BaseStaticPortal.MultiVideo:input_type -> api.base.static.MultiVideoPortalRequest
+	84,  // 113: api.base.static.BaseStaticPortal.DelVideo:input_type -> api.base.static.MultiVideoPortalRequest
+	85,  // 114: api.base.static.BaseStaticPortal.QueryOneVideo:input_type -> api.base.static.QueryVideoPortalRequest
+	85,  // 115: api.base.static.BaseStaticPortal.QueryVideo:input_type -> api.base.static.QueryVideoPortalRequest
+	85,  // 116: api.base.static.BaseStaticPortal.CountVideo:input_type -> api.base.static.QueryVideoPortalRequest
+	86,  // 117: api.base.static.BaseStaticPortal.ListVideo:input_type -> api.base.static.ListVideoPortalRequest
+	87,  // 118: api.base.static.BaseStaticPortal.RestoreVideo:input_type -> api.base.static.RestoreVideoPortalRequest
+	88,  // 119: api.base.static.BaseStaticPortal.AddVideoCategory:input_type -> api.base.static.AddVideoCategoryPortalRequest
+	89,  // 120: api.base.static.BaseStaticPortal.BatchAddVideoCategory:input_type -> api.base.static.BatchAddVideoCategoryPortalRequest
+	90,  // 121: api.base.static.BaseStaticPortal.EditVideoCategory:input_type -> api.base.static.EditVideoCategoryPortalRequest
+	91,  // 122: api.base.static.BaseStaticPortal.BatchEditVideoCategory:input_type -> api.base.static.BatchEditVideoCategoryPortalRequest
+	92,  // 123: api.base.static.BaseStaticPortal.DetailVideoCategory:input_type -> api.base.static.OneVideoCategoryPortalRequest
+	93,  // 124: api.base.static.BaseStaticPortal.MultiVideoCategory:input_type -> api.base.static.MultiVideoCategoryPortalRequest
+	93,  // 125: api.base.static.BaseStaticPortal.DelVideoCategory:input_type -> api.base.static.MultiVideoCategoryPortalRequest
+	94,  // 126: api.base.static.BaseStaticPortal.QueryOneVideoCategory:input_type -> api.base.static.QueryVideoCategoryPortalRequest
+	94,  // 127: api.base.static.BaseStaticPortal.QueryVideoCategory:input_type -> api.base.static.QueryVideoCategoryPortalRequest
+	94,  // 128: api.base.static.BaseStaticPortal.CountVideoCategory:input_type -> api.base.static.QueryVideoCategoryPortalRequest
+	95,  // 129: api.base.static.BaseStaticPortal.ListVideoCategory:input_type -> api.base.static.ListVideoCategoryPortalRequest
+	96,  // 130: api.base.static.BaseStaticPortal.AllVideoCategory:input_type -> api.base.static.AllVideoCategoryPortalRequest
+	97,  // 131: api.base.static.BaseStaticPortal.RestoreVideoCategory:input_type -> api.base.static.RestoreVideoCategoryPortalRequest
+	98,  // 132: api.base.static.BaseStaticPortal.Health:output_type -> api.apicommon.Bool
+	99,  // 133: api.base.static.BaseStaticPortal.AddAudio:output_type -> api.base.static.AudioPortalDetailReply
+	100, // 134: api.base.static.BaseStaticPortal.BatchAddAudio:output_type -> api.base.static.AudioPortalMultiReply
+	99,  // 135: api.base.static.BaseStaticPortal.EditAudio:output_type -> api.base.static.AudioPortalDetailReply
+	100, // 136: api.base.static.BaseStaticPortal.BatchEditAudio:output_type -> api.base.static.AudioPortalMultiReply
+	99,  // 137: api.base.static.BaseStaticPortal.DetailAudio:output_type -> api.base.static.AudioPortalDetailReply
+	100, // 138: api.base.static.BaseStaticPortal.MultiAudio:output_type -> api.base.static.AudioPortalMultiReply
+	101, // 139: api.base.static.BaseStaticPortal.DelAudio:output_type -> api.apicommon.BigNum
+	99,  // 140: api.base.static.BaseStaticPortal.QueryOneAudio:output_type -> api.base.static.AudioPortalDetailReply
+	100, // 141: api.base.static.BaseStaticPortal.QueryAudio:output_type -> api.base.static.AudioPortalMultiReply
+	101, // 142: api.base.static.BaseStaticPortal.CountAudio:output_type -> api.apicommon.BigNum
+	102, // 143: api.base.static.BaseStaticPortal.ListAudio:output_type -> api.base.static.AudioPortalListReply
+	99,  // 144: api.base.static.BaseStaticPortal.RestoreAudio:output_type -> api.base.static.AudioPortalDetailReply
+	103, // 145: api.base.static.BaseStaticPortal.AddAudioCategory:output_type -> api.base.static.AudioCategoryPortalDetailReply
+	104, // 146: api.base.static.BaseStaticPortal.BatchAddAudioCategory:output_type -> api.base.static.AudioCategoryPortalMultiReply
+	103, // 147: api.base.static.BaseStaticPortal.EditAudioCategory:output_type -> api.base.static.AudioCategoryPortalDetailReply
+	104, // 148: api.base.static.BaseStaticPortal.BatchEditAudioCategory:output_type -> api.base.static.AudioCategoryPortalMultiReply
+	103, // 149: api.base.static.BaseStaticPortal.DetailAudioCategory:output_type -> api.base.static.AudioCategoryPortalDetailReply
+	104, // 150: api.base.static.BaseStaticPortal.MultiAudioCategory:output_type -> api.base.static.AudioCategoryPortalMultiReply
+	101, // 151: api.base.static.BaseStaticPortal.DelAudioCategory:output_type -> api.apicommon.BigNum
+	103, // 152: api.base.static.BaseStaticPortal.QueryOneAudioCategory:output_type -> api.base.static.AudioCategoryPortalDetailReply
+	104, // 153: api.base.static.BaseStaticPortal.QueryAudioCategory:output_type -> api.base.static.AudioCategoryPortalMultiReply
+	101, // 154: api.base.static.BaseStaticPortal.CountAudioCategory:output_type -> api.apicommon.BigNum
+	105, // 155: api.base.static.BaseStaticPortal.ListAudioCategory:output_type -> api.base.static.AudioCategoryPortalListReply
+	104, // 156: api.base.static.BaseStaticPortal.AllAudioCategory:output_type -> api.base.static.AudioCategoryPortalMultiReply
+	103, // 157: api.base.static.BaseStaticPortal.RestoreAudioCategory:output_type -> api.base.static.AudioCategoryPortalDetailReply
+	106, // 158: api.base.static.BaseStaticPortal.AddFile:output_type -> api.base.static.FilePortalDetailReply
+	107, // 159: api.base.static.BaseStaticPortal.BatchAddFile:output_type -> api.base.static.FilePortalMultiReply
+	106, // 160: api.base.static.BaseStaticPortal.EditFile:output_type -> api.base.static.FilePortalDetailReply
+	107, // 161: api.base.static.BaseStaticPortal.BatchEditFile:output_type -> api.base.static.FilePortalMultiReply
+	106, // 162: api.base.static.BaseStaticPortal.DetailFile:output_type -> api.base.static.FilePortalDetailReply
+	107, // 163: api.base.static.BaseStaticPortal.MultiFile:output_type -> api.base.static.FilePortalMultiReply
+	101, // 164: api.base.static.BaseStaticPortal.DelFile:output_type -> api.apicommon.BigNum
+	106, // 165: api.base.static.BaseStaticPortal.QueryOneFile:output_type -> api.base.static.FilePortalDetailReply
+	107, // 166: api.base.static.BaseStaticPortal.QueryFile:output_type -> api.base.static.FilePortalMultiReply
+	101, // 167: api.base.static.BaseStaticPortal.CountFile:output_type -> api.apicommon.BigNum
+	108, // 168: api.base.static.BaseStaticPortal.ListFile:output_type -> api.base.static.FilePortalListReply
+	106, // 169: api.base.static.BaseStaticPortal.RestoreFile:output_type -> api.base.static.FilePortalDetailReply
+	109, // 170: api.base.static.BaseStaticPortal.AddFileCategory:output_type -> api.base.static.FileCategoryPortalDetailReply
+	110, // 171: api.base.static.BaseStaticPortal.BatchAddFileCategory:output_type -> api.base.static.FileCategoryPortalMultiReply
+	109, // 172: api.base.static.BaseStaticPortal.EditFileCategory:output_type -> api.base.static.FileCategoryPortalDetailReply
+	110, // 173: api.base.static.BaseStaticPortal.BatchEditFileCategory:output_type -> api.base.static.FileCategoryPortalMultiReply
+	109, // 174: api.base.static.BaseStaticPortal.DetailFileCategory:output_type -> api.base.static.FileCategoryPortalDetailReply
+	110, // 175: api.base.static.BaseStaticPortal.MultiFileCategory:output_type -> api.base.static.FileCategoryPortalMultiReply
+	101, // 176: api.base.static.BaseStaticPortal.DelFileCategory:output_type -> api.apicommon.BigNum
+	109, // 177: api.base.static.BaseStaticPortal.QueryOneFileCategory:output_type -> api.base.static.FileCategoryPortalDetailReply
+	110, // 178: api.base.static.BaseStaticPortal.QueryFileCategory:output_type -> api.base.static.FileCategoryPortalMultiReply
+	101, // 179: api.base.static.BaseStaticPortal.CountFileCategory:output_type -> api.apicommon.BigNum
+	111, // 180: api.base.static.BaseStaticPortal.ListFileCategory:output_type -> api.base.static.FileCategoryPortalListReply
+	110, // 181: api.base.static.BaseStaticPortal.AllFileCategory:output_type -> api.base.static.FileCategoryPortalMultiReply
+	109, // 182: api.base.static.BaseStaticPortal.RestoreFileCategory:output_type -> api.base.static.FileCategoryPortalDetailReply
+	112, // 183: api.base.static.BaseStaticPortal.AddImage:output_type -> api.base.static.ImagePortalDetailReply
+	113, // 184: api.base.static.BaseStaticPortal.BatchAddImage:output_type -> api.base.static.ImagePortalMultiReply
+	112, // 185: api.base.static.BaseStaticPortal.EditImage:output_type -> api.base.static.ImagePortalDetailReply
+	113, // 186: api.base.static.BaseStaticPortal.BatchEditImage:output_type -> api.base.static.ImagePortalMultiReply
+	112, // 187: api.base.static.BaseStaticPortal.DetailImage:output_type -> api.base.static.ImagePortalDetailReply
+	113, // 188: api.base.static.BaseStaticPortal.MultiImage:output_type -> api.base.static.ImagePortalMultiReply
+	101, // 189: api.base.static.BaseStaticPortal.DelImage:output_type -> api.apicommon.BigNum
+	112, // 190: api.base.static.BaseStaticPortal.QueryOneImage:output_type -> api.base.static.ImagePortalDetailReply
+	113, // 191: api.base.static.BaseStaticPortal.QueryImage:output_type -> api.base.static.ImagePortalMultiReply
+	101, // 192: api.base.static.BaseStaticPortal.CountImage:output_type -> api.apicommon.BigNum
+	114, // 193: api.base.static.BaseStaticPortal.ListImage:output_type -> api.base.static.ImagePortalListReply
+	112, // 194: api.base.static.BaseStaticPortal.RestoreImage:output_type -> api.base.static.ImagePortalDetailReply
+	115, // 195: api.base.static.BaseStaticPortal.AddImageCategory:output_type -> api.base.static.ImageCategoryPortalDetailReply
+	116, // 196: api.base.static.BaseStaticPortal.BatchAddImageCategory:output_type -> api.base.static.ImageCategoryPortalMultiReply
+	115, // 197: api.base.static.BaseStaticPortal.EditImageCategory:output_type -> api.base.static.ImageCategoryPortalDetailReply
+	116, // 198: api.base.static.BaseStaticPortal.BatchEditImageCategory:output_type -> api.base.static.ImageCategoryPortalMultiReply
+	115, // 199: api.base.static.BaseStaticPortal.DetailImageCategory:output_type -> api.base.static.ImageCategoryPortalDetailReply
+	116, // 200: api.base.static.BaseStaticPortal.MultiImageCategory:output_type -> api.base.static.ImageCategoryPortalMultiReply
+	101, // 201: api.base.static.BaseStaticPortal.DelImageCategory:output_type -> api.apicommon.BigNum
+	115, // 202: api.base.static.BaseStaticPortal.QueryOneImageCategory:output_type -> api.base.static.ImageCategoryPortalDetailReply
+	116, // 203: api.base.static.BaseStaticPortal.QueryImageCategory:output_type -> api.base.static.ImageCategoryPortalMultiReply
+	101, // 204: api.base.static.BaseStaticPortal.CountImageCategory:output_type -> api.apicommon.BigNum
+	117, // 205: api.base.static.BaseStaticPortal.ListImageCategory:output_type -> api.base.static.ImageCategoryPortalListReply
+	116, // 206: api.base.static.BaseStaticPortal.AllImageCategory:output_type -> api.base.static.ImageCategoryPortalMultiReply
+	115, // 207: api.base.static.BaseStaticPortal.RestoreImageCategory:output_type -> api.base.static.ImageCategoryPortalDetailReply
+	118, // 208: api.base.static.BaseStaticPortal.AddSecret:output_type -> api.base.static.SecretPortalDetailReply
+	118, // 209: api.base.static.BaseStaticPortal.EditSecret:output_type -> api.base.static.SecretPortalDetailReply
+	118, // 210: api.base.static.BaseStaticPortal.DetailSecret:output_type -> api.base.static.SecretPortalDetailReply
+	119, // 211: api.base.static.BaseStaticPortal.MultiSecret:output_type -> api.base.static.SecretPortalMultiReply
+	101, // 212: api.base.static.BaseStaticPortal.DelSecret:output_type -> api.apicommon.BigNum
+	118, // 213: api.base.static.BaseStaticPortal.QueryOneSecret:output_type -> api.base.static.SecretPortalDetailReply
+	119, // 214: api.base.static.BaseStaticPortal.QuerySecret:output_type -> api.base.static.SecretPortalMultiReply
+	101, // 215: api.base.static.BaseStaticPortal.CountSecret:output_type -> api.apicommon.BigNum
+	120, // 216: api.base.static.BaseStaticPortal.ListSecret:output_type -> api.base.static.SecretPortalListReply
+	119, // 217: api.base.static.BaseStaticPortal.AllSecret:output_type -> api.base.static.SecretPortalMultiReply
+	101, // 218: api.base.static.BaseStaticPortal.EnableSecret:output_type -> api.apicommon.BigNum
+	101, // 219: api.base.static.BaseStaticPortal.DisableSecret:output_type -> api.apicommon.BigNum
+	118, // 220: api.base.static.BaseStaticPortal.RestoreSecret:output_type -> api.base.static.SecretPortalDetailReply
+	121, // 221: api.base.static.BaseStaticPortal.AddTag:output_type -> api.base.static.TagPortalDetailReply
+	122, // 222: api.base.static.BaseStaticPortal.BatchAddTag:output_type -> api.base.static.TagPortalMultiReply
+	121, // 223: api.base.static.BaseStaticPortal.EditTag:output_type -> api.base.static.TagPortalDetailReply
+	122, // 224: api.base.static.BaseStaticPortal.BatchEditTag:output_type -> api.base.static.TagPortalMultiReply
+	121, // 225: api.base.static.BaseStaticPortal.DetailTag:output_type -> api.base.static.TagPortalDetailReply
+	122, // 226: api.base.static.BaseStaticPortal.MultiTag:output_type -> api.base.static.TagPortalMultiReply
+	101, // 227: api.base.static.BaseStaticPortal.DelTag:output_type -> api.apicommon.BigNum
+	121, // 228: api.base.static.BaseStaticPortal.QueryOneTag:output_type -> api.base.static.TagPortalDetailReply
+	122, // 229: api.base.static.BaseStaticPortal.QueryTag:output_type -> api.base.static.TagPortalMultiReply
+	101, // 230: api.base.static.BaseStaticPortal.CountTag:output_type -> api.apicommon.BigNum
+	123, // 231: api.base.static.BaseStaticPortal.ListTag:output_type -> api.base.static.TagPortalListReply
+	122, // 232: api.base.static.BaseStaticPortal.AllTag:output_type -> api.base.static.TagPortalMultiReply
+	121, // 233: api.base.static.BaseStaticPortal.RestoreTag:output_type -> api.base.static.TagPortalDetailReply
+	124, // 234: api.base.static.BaseStaticPortal.MultiUploadTask:output_type -> api.base.static.UploadTaskPortalMultiReply
+	125, // 235: api.base.static.BaseStaticPortal.QueryOneUploadTask:output_type -> api.base.static.UploadTaskPortalDetailReply
+	124, // 236: api.base.static.BaseStaticPortal.QueryUploadTask:output_type -> api.base.static.UploadTaskPortalMultiReply
+	101, // 237: api.base.static.BaseStaticPortal.CountUploadTask:output_type -> api.apicommon.BigNum
+	126, // 238: api.base.static.BaseStaticPortal.ListUploadTask:output_type -> api.base.static.UploadTaskPortalListReply
+	127, // 239: api.base.static.BaseStaticPortal.AddVideo:output_type -> api.base.static.VideoPortalDetailReply
+	128, // 240: api.base.static.BaseStaticPortal.BatchAddVideo:output_type -> api.base.static.VideoPortalMultiReply
+	127, // 241: api.base.static.BaseStaticPortal.EditVideo:output_type -> api.base.static.VideoPortalDetailReply
+	128, // 242: api.base.static.BaseStaticPortal.BatchEditVideo:output_type -> api.base.static.VideoPortalMultiReply
+	127, // 243: api.base.static.BaseStaticPortal.DetailVideo:output_type -> api.base.static.VideoPortalDetailReply
+	128, // 244: api.base.static.BaseStaticPortal.MultiVideo:output_type -> api.base.static.VideoPortalMultiReply
+	101, // 245: api.base.static.BaseStaticPortal.DelVideo:output_type -> api.apicommon.BigNum
+	127, // 246: api.base.static.BaseStaticPortal.QueryOneVideo:output_type -> api.base.static.VideoPortalDetailReply
+	128, // 247: api.base.static.BaseStaticPortal.QueryVideo:output_type -> api.base.static.VideoPortalMultiReply
+	101, // 248: api.base.static.BaseStaticPortal.CountVideo:output_type -> api.apicommon.BigNum
+	129, // 249: api.base.static.BaseStaticPortal.ListVideo:output_type -> api.base.static.VideoPortalListReply
+	127, // 250: api.base.static.BaseStaticPortal.RestoreVideo:output_type -> api.base.static.VideoPortalDetailReply
+	130, // 251: api.base.static.BaseStaticPortal.AddVideoCategory:output_type -> api.base.static.VideoCategoryPortalDetailReply
+	131, // 252: api.base.static.BaseStaticPortal.BatchAddVideoCategory:output_type -> api.base.static.VideoCategoryPortalMultiReply
+	130, // 253: api.base.static.BaseStaticPortal.EditVideoCategory:output_type -> api.base.static.VideoCategoryPortalDetailReply
+	131, // 254: api.base.static.BaseStaticPortal.BatchEditVideoCategory:output_type -> api.base.static.VideoCategoryPortalMultiReply
+	130, // 255: api.base.static.BaseStaticPortal.DetailVideoCategory:output_type -> api.base.static.VideoCategoryPortalDetailReply
+	131, // 256: api.base.static.BaseStaticPortal.MultiVideoCategory:output_type -> api.base.static.VideoCategoryPortalMultiReply
+	101, // 257: api.base.static.BaseStaticPortal.DelVideoCategory:output_type -> api.apicommon.BigNum
+	130, // 258: api.base.static.BaseStaticPortal.QueryOneVideoCategory:output_type -> api.base.static.VideoCategoryPortalDetailReply
+	131, // 259: api.base.static.BaseStaticPortal.QueryVideoCategory:output_type -> api.base.static.VideoCategoryPortalMultiReply
+	101, // 260: api.base.static.BaseStaticPortal.CountVideoCategory:output_type -> api.apicommon.BigNum
+	132, // 261: api.base.static.BaseStaticPortal.ListVideoCategory:output_type -> api.base.static.VideoCategoryPortalListReply
+	131, // 262: api.base.static.BaseStaticPortal.AllVideoCategory:output_type -> api.base.static.VideoCategoryPortalMultiReply
+	130, // 263: api.base.static.BaseStaticPortal.RestoreVideoCategory:output_type -> api.base.static.VideoCategoryPortalDetailReply
+	132, // [132:264] is the sub-list for method output_type
+	0,   // [0:132] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

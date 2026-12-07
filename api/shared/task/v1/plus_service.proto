@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package api.shared.task;
+option go_package = "github.com/zhixingdx/public/api/shared/task/v1;task";
+option java_multiple_files = true;
+option java_package = "api.shared.task";
+
+import "apicommon/v1/common.proto";
+import "shared/task/v1/plus_message.proto";
+
+// SharedTaskManagePlus 仅在内网 gRPC 对白名单业务来源服务开放，按 caller 服务身份与可信租户/员工上下文隔离。
+service SharedTaskManagePlus {
+  // 受信业务来源服务在原归属租户按操作员工身份恢复整组已确认归档任务
+  rpc RestoreSourceTasks(TaskRestore) returns (TaskViews);
+  // 受信业务来源服务在所属资源租户内有界查询本来源任务节点
+  rpc QueryTask(TaskSelection) returns (TaskViews);
+  // 受信业务来源服务在所属资源租户内读取本来源单个任务节点详情
+  rpc DetailTask(TaskKey) returns (TaskView);
+  // 受信业务来源服务按操作员工身份创建本来源跨租户任务树
+  rpc CreateTaskCrossTenant(DispatchRequest) returns (TaskViews);
+  // 受信业务来源服务按预期版本替换本来源根任务下的子树
+  rpc UpdateTaskTreeCrossTenant(TreeChangeRequest) returns (TaskViews);
+  // 受信业务来源服务按预期版本向本来源既有任务节点追加子树
+  rpc AddChildTask(TreeChangeRequest) returns (TaskViews);
+  // 受信业务来源服务归档删除本来源根任务或同根叶子节点
+  rpc AdminDelTaskCrossTenant(TaskDelete) returns (api.apicommon.BigNum);
+  // 受信业务来源服务重置本来源已完成的叶子任务进入新一轮
+  rpc AdminResetTask(TaskCommand) returns (api.apicommon.Bool);
+  // 受信业务来源服务按来源管理身份代办完成本来源任务节点
+  rpc AdminTaskAction(TaskCommand) returns (api.apicommon.Bool);
+  // 受信业务来源服务代表已核验处理员工完成本来源任务节点
+  rpc MyTaskAction(TaskCommand) returns (api.apicommon.Bool);
+  // 受信业务来源服务有界查询受托员工在本来源下的任务列表
+  rpc QueryMyTask(TaskSelection) returns (TaskViews);
+  // 受信业务来源服务分页查询受托员工在本来源下的任务列表
+  rpc ListMyTask(TaskSelection) returns (TaskPage);
+  // 受信业务来源服务批量更新所属任务的展示字段、有效期或终态
+  rpc BatchPatchAssignedTaskCrossTenant(TaskPatch) returns (TaskViews);
+  // 受信业务来源服务为已核验的受邀员工建立跨租户定向任务待办
+  rpc AcceptAssignedTaskCrossTenant(AcceptTaskRequest) returns (TaskViews);
+}

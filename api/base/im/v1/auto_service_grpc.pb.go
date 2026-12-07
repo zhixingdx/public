@@ -24,29 +24,19 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseImManage_Health_FullMethodName                = "/api.base.im.BaseImManage/Health"
-	BaseImManage_DetailConversation_FullMethodName    = "/api.base.im.BaseImManage/DetailConversation"
-	BaseImManage_MultiConversation_FullMethodName     = "/api.base.im.BaseImManage/MultiConversation"
-	BaseImManage_QueryOneConversation_FullMethodName  = "/api.base.im.BaseImManage/QueryOneConversation"
-	BaseImManage_QueryConversation_FullMethodName     = "/api.base.im.BaseImManage/QueryConversation"
-	BaseImManage_CountConversation_FullMethodName     = "/api.base.im.BaseImManage/CountConversation"
-	BaseImManage_ListConversation_FullMethodName      = "/api.base.im.BaseImManage/ListConversation"
-	BaseImManage_GetConversationCache_FullMethodName  = "/api.base.im.BaseImManage/GetConversationCache"
-	BaseImManage_SetConversationCache_FullMethodName  = "/api.base.im.BaseImManage/SetConversationCache"
-	BaseImManage_MGetConversationCache_FullMethodName = "/api.base.im.BaseImManage/MGetConversationCache"
-	BaseImManage_MSetConversationCache_FullMethodName = "/api.base.im.BaseImManage/MSetConversationCache"
-	BaseImManage_DelConversationCache_FullMethodName  = "/api.base.im.BaseImManage/DelConversationCache"
-	BaseImManage_DetailIMUser_FullMethodName          = "/api.base.im.BaseImManage/DetailIMUser"
-	BaseImManage_MultiIMUser_FullMethodName           = "/api.base.im.BaseImManage/MultiIMUser"
-	BaseImManage_QueryOneIMUser_FullMethodName        = "/api.base.im.BaseImManage/QueryOneIMUser"
-	BaseImManage_QueryIMUser_FullMethodName           = "/api.base.im.BaseImManage/QueryIMUser"
-	BaseImManage_CountIMUser_FullMethodName           = "/api.base.im.BaseImManage/CountIMUser"
-	BaseImManage_ListIMUser_FullMethodName            = "/api.base.im.BaseImManage/ListIMUser"
-	BaseImManage_GetIMUserCache_FullMethodName        = "/api.base.im.BaseImManage/GetIMUserCache"
-	BaseImManage_SetIMUserCache_FullMethodName        = "/api.base.im.BaseImManage/SetIMUserCache"
-	BaseImManage_MGetIMUserCache_FullMethodName       = "/api.base.im.BaseImManage/MGetIMUserCache"
-	BaseImManage_MSetIMUserCache_FullMethodName       = "/api.base.im.BaseImManage/MSetIMUserCache"
-	BaseImManage_DelIMUserCache_FullMethodName        = "/api.base.im.BaseImManage/DelIMUserCache"
+	BaseImManage_Health_FullMethodName               = "/api.base.im.BaseImManage/Health"
+	BaseImManage_DetailConversation_FullMethodName   = "/api.base.im.BaseImManage/DetailConversation"
+	BaseImManage_MultiConversation_FullMethodName    = "/api.base.im.BaseImManage/MultiConversation"
+	BaseImManage_QueryOneConversation_FullMethodName = "/api.base.im.BaseImManage/QueryOneConversation"
+	BaseImManage_QueryConversation_FullMethodName    = "/api.base.im.BaseImManage/QueryConversation"
+	BaseImManage_CountConversation_FullMethodName    = "/api.base.im.BaseImManage/CountConversation"
+	BaseImManage_ListConversation_FullMethodName     = "/api.base.im.BaseImManage/ListConversation"
+	BaseImManage_DetailIMUser_FullMethodName         = "/api.base.im.BaseImManage/DetailIMUser"
+	BaseImManage_MultiIMUser_FullMethodName          = "/api.base.im.BaseImManage/MultiIMUser"
+	BaseImManage_QueryOneIMUser_FullMethodName       = "/api.base.im.BaseImManage/QueryOneIMUser"
+	BaseImManage_QueryIMUser_FullMethodName          = "/api.base.im.BaseImManage/QueryIMUser"
+	BaseImManage_CountIMUser_FullMethodName          = "/api.base.im.BaseImManage/CountIMUser"
+	BaseImManage_ListIMUser_FullMethodName           = "/api.base.im.BaseImManage/ListIMUser"
 )
 
 // BaseImManageClient is the client API for BaseImManage service.
@@ -67,16 +57,6 @@ type BaseImManageClient interface {
 	CountConversation(ctx context.Context, in *QueryConversationRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取会话列表
 	ListConversation(ctx context.Context, in *ListConversationRequest, opts ...grpc.CallOption) (*ConversationListReply, error)
-	// 获取会话详情缓存
-	GetConversationCache(ctx context.Context, in *OneConversationRequest, opts ...grpc.CallOption) (*ConversationDetailReply, error)
-	// 设置会话详情缓存
-	SetConversationCache(ctx context.Context, in *OneConversationRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取会话详情缓存
-	MGetConversationCache(ctx context.Context, in *MultiConversationRequest, opts ...grpc.CallOption) (*ConversationMultiReply, error)
-	// 批量设置会话详情缓存
-	MSetConversationCache(ctx context.Context, in *MultiConversationRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除会话详情缓存
-	DelConversationCache(ctx context.Context, in *MultiConversationRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取IM用户详情
 	DetailIMUser(ctx context.Context, in *OneIMUserRequest, opts ...grpc.CallOption) (*IMUserDetailReply, error)
 	// 获取多个IM用户详情
@@ -89,16 +69,6 @@ type BaseImManageClient interface {
 	CountIMUser(ctx context.Context, in *QueryIMUserRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取IM用户列表
 	ListIMUser(ctx context.Context, in *ListIMUserRequest, opts ...grpc.CallOption) (*IMUserListReply, error)
-	// 获取IM用户详情缓存
-	GetIMUserCache(ctx context.Context, in *OneIMUserRequest, opts ...grpc.CallOption) (*IMUserDetailReply, error)
-	// 设置IM用户详情缓存
-	SetIMUserCache(ctx context.Context, in *OneIMUserRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取IM用户详情缓存
-	MGetIMUserCache(ctx context.Context, in *MultiIMUserRequest, opts ...grpc.CallOption) (*IMUserMultiReply, error)
-	// 批量设置IM用户详情缓存
-	MSetIMUserCache(ctx context.Context, in *MultiIMUserRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除IM用户详情缓存
-	DelIMUserCache(ctx context.Context, in *MultiIMUserRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 }
 
 type baseImManageClient struct {
@@ -179,56 +149,6 @@ func (c *baseImManageClient) ListConversation(ctx context.Context, in *ListConve
 	return out, nil
 }
 
-func (c *baseImManageClient) GetConversationCache(ctx context.Context, in *OneConversationRequest, opts ...grpc.CallOption) (*ConversationDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ConversationDetailReply)
-	err := c.cc.Invoke(ctx, BaseImManage_GetConversationCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseImManageClient) SetConversationCache(ctx context.Context, in *OneConversationRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseImManage_SetConversationCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseImManageClient) MGetConversationCache(ctx context.Context, in *MultiConversationRequest, opts ...grpc.CallOption) (*ConversationMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ConversationMultiReply)
-	err := c.cc.Invoke(ctx, BaseImManage_MGetConversationCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseImManageClient) MSetConversationCache(ctx context.Context, in *MultiConversationRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseImManage_MSetConversationCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseImManageClient) DelConversationCache(ctx context.Context, in *MultiConversationRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseImManage_DelConversationCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseImManageClient) DetailIMUser(ctx context.Context, in *OneIMUserRequest, opts ...grpc.CallOption) (*IMUserDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IMUserDetailReply)
@@ -289,56 +209,6 @@ func (c *baseImManageClient) ListIMUser(ctx context.Context, in *ListIMUserReque
 	return out, nil
 }
 
-func (c *baseImManageClient) GetIMUserCache(ctx context.Context, in *OneIMUserRequest, opts ...grpc.CallOption) (*IMUserDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(IMUserDetailReply)
-	err := c.cc.Invoke(ctx, BaseImManage_GetIMUserCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseImManageClient) SetIMUserCache(ctx context.Context, in *OneIMUserRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseImManage_SetIMUserCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseImManageClient) MGetIMUserCache(ctx context.Context, in *MultiIMUserRequest, opts ...grpc.CallOption) (*IMUserMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(IMUserMultiReply)
-	err := c.cc.Invoke(ctx, BaseImManage_MGetIMUserCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseImManageClient) MSetIMUserCache(ctx context.Context, in *MultiIMUserRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseImManage_MSetIMUserCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseImManageClient) DelIMUserCache(ctx context.Context, in *MultiIMUserRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseImManage_DelIMUserCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // BaseImManageServer is the server API for BaseImManage service.
 // All implementations must embed UnimplementedBaseImManageServer
 // for forward compatibility.
@@ -357,16 +227,6 @@ type BaseImManageServer interface {
 	CountConversation(context.Context, *QueryConversationRequest) (*v1.BigNum, error)
 	// 获取会话列表
 	ListConversation(context.Context, *ListConversationRequest) (*ConversationListReply, error)
-	// 获取会话详情缓存
-	GetConversationCache(context.Context, *OneConversationRequest) (*ConversationDetailReply, error)
-	// 设置会话详情缓存
-	SetConversationCache(context.Context, *OneConversationRequest) (*v1.Bool, error)
-	// 批量获取会话详情缓存
-	MGetConversationCache(context.Context, *MultiConversationRequest) (*ConversationMultiReply, error)
-	// 批量设置会话详情缓存
-	MSetConversationCache(context.Context, *MultiConversationRequest) (*v1.Bool, error)
-	// 批量删除会话详情缓存
-	DelConversationCache(context.Context, *MultiConversationRequest) (*v1.Bool, error)
 	// 获取IM用户详情
 	DetailIMUser(context.Context, *OneIMUserRequest) (*IMUserDetailReply, error)
 	// 获取多个IM用户详情
@@ -379,16 +239,6 @@ type BaseImManageServer interface {
 	CountIMUser(context.Context, *QueryIMUserRequest) (*v1.BigNum, error)
 	// 获取IM用户列表
 	ListIMUser(context.Context, *ListIMUserRequest) (*IMUserListReply, error)
-	// 获取IM用户详情缓存
-	GetIMUserCache(context.Context, *OneIMUserRequest) (*IMUserDetailReply, error)
-	// 设置IM用户详情缓存
-	SetIMUserCache(context.Context, *OneIMUserRequest) (*v1.Bool, error)
-	// 批量获取IM用户详情缓存
-	MGetIMUserCache(context.Context, *MultiIMUserRequest) (*IMUserMultiReply, error)
-	// 批量设置IM用户详情缓存
-	MSetIMUserCache(context.Context, *MultiIMUserRequest) (*v1.Bool, error)
-	// 批量删除IM用户详情缓存
-	DelIMUserCache(context.Context, *MultiIMUserRequest) (*v1.Bool, error)
 	mustEmbedUnimplementedBaseImManageServer()
 }
 
@@ -420,21 +270,6 @@ func (UnimplementedBaseImManageServer) CountConversation(context.Context, *Query
 func (UnimplementedBaseImManageServer) ListConversation(context.Context, *ListConversationRequest) (*ConversationListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListConversation not implemented")
 }
-func (UnimplementedBaseImManageServer) GetConversationCache(context.Context, *OneConversationRequest) (*ConversationDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetConversationCache not implemented")
-}
-func (UnimplementedBaseImManageServer) SetConversationCache(context.Context, *OneConversationRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetConversationCache not implemented")
-}
-func (UnimplementedBaseImManageServer) MGetConversationCache(context.Context, *MultiConversationRequest) (*ConversationMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetConversationCache not implemented")
-}
-func (UnimplementedBaseImManageServer) MSetConversationCache(context.Context, *MultiConversationRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetConversationCache not implemented")
-}
-func (UnimplementedBaseImManageServer) DelConversationCache(context.Context, *MultiConversationRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelConversationCache not implemented")
-}
 func (UnimplementedBaseImManageServer) DetailIMUser(context.Context, *OneIMUserRequest) (*IMUserDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailIMUser not implemented")
 }
@@ -452,21 +287,6 @@ func (UnimplementedBaseImManageServer) CountIMUser(context.Context, *QueryIMUser
 }
 func (UnimplementedBaseImManageServer) ListIMUser(context.Context, *ListIMUserRequest) (*IMUserListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListIMUser not implemented")
-}
-func (UnimplementedBaseImManageServer) GetIMUserCache(context.Context, *OneIMUserRequest) (*IMUserDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetIMUserCache not implemented")
-}
-func (UnimplementedBaseImManageServer) SetIMUserCache(context.Context, *OneIMUserRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetIMUserCache not implemented")
-}
-func (UnimplementedBaseImManageServer) MGetIMUserCache(context.Context, *MultiIMUserRequest) (*IMUserMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetIMUserCache not implemented")
-}
-func (UnimplementedBaseImManageServer) MSetIMUserCache(context.Context, *MultiIMUserRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetIMUserCache not implemented")
-}
-func (UnimplementedBaseImManageServer) DelIMUserCache(context.Context, *MultiIMUserRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelIMUserCache not implemented")
 }
 func (UnimplementedBaseImManageServer) mustEmbedUnimplementedBaseImManageServer() {}
 func (UnimplementedBaseImManageServer) testEmbeddedByValue()                      {}
@@ -615,96 +435,6 @@ func _BaseImManage_ListConversation_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseImManage_GetConversationCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneConversationRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseImManageServer).GetConversationCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseImManage_GetConversationCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseImManageServer).GetConversationCache(ctx, req.(*OneConversationRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseImManage_SetConversationCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneConversationRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseImManageServer).SetConversationCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseImManage_SetConversationCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseImManageServer).SetConversationCache(ctx, req.(*OneConversationRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseImManage_MGetConversationCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiConversationRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseImManageServer).MGetConversationCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseImManage_MGetConversationCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseImManageServer).MGetConversationCache(ctx, req.(*MultiConversationRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseImManage_MSetConversationCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiConversationRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseImManageServer).MSetConversationCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseImManage_MSetConversationCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseImManageServer).MSetConversationCache(ctx, req.(*MultiConversationRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseImManage_DelConversationCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiConversationRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseImManageServer).DelConversationCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseImManage_DelConversationCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseImManageServer).DelConversationCache(ctx, req.(*MultiConversationRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseImManage_DetailIMUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OneIMUserRequest)
 	if err := dec(in); err != nil {
@@ -813,96 +543,6 @@ func _BaseImManage_ListIMUser_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseImManage_GetIMUserCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneIMUserRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseImManageServer).GetIMUserCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseImManage_GetIMUserCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseImManageServer).GetIMUserCache(ctx, req.(*OneIMUserRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseImManage_SetIMUserCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneIMUserRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseImManageServer).SetIMUserCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseImManage_SetIMUserCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseImManageServer).SetIMUserCache(ctx, req.(*OneIMUserRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseImManage_MGetIMUserCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiIMUserRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseImManageServer).MGetIMUserCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseImManage_MGetIMUserCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseImManageServer).MGetIMUserCache(ctx, req.(*MultiIMUserRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseImManage_MSetIMUserCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiIMUserRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseImManageServer).MSetIMUserCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseImManage_MSetIMUserCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseImManageServer).MSetIMUserCache(ctx, req.(*MultiIMUserRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseImManage_DelIMUserCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiIMUserRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseImManageServer).DelIMUserCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseImManage_DelIMUserCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseImManageServer).DelIMUserCache(ctx, req.(*MultiIMUserRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // BaseImManage_ServiceDesc is the grpc.ServiceDesc for BaseImManage service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -939,26 +579,6 @@ var BaseImManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseImManage_ListConversation_Handler,
 		},
 		{
-			MethodName: "GetConversationCache",
-			Handler:    _BaseImManage_GetConversationCache_Handler,
-		},
-		{
-			MethodName: "SetConversationCache",
-			Handler:    _BaseImManage_SetConversationCache_Handler,
-		},
-		{
-			MethodName: "MGetConversationCache",
-			Handler:    _BaseImManage_MGetConversationCache_Handler,
-		},
-		{
-			MethodName: "MSetConversationCache",
-			Handler:    _BaseImManage_MSetConversationCache_Handler,
-		},
-		{
-			MethodName: "DelConversationCache",
-			Handler:    _BaseImManage_DelConversationCache_Handler,
-		},
-		{
 			MethodName: "DetailIMUser",
 			Handler:    _BaseImManage_DetailIMUser_Handler,
 		},
@@ -981,26 +601,6 @@ var BaseImManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListIMUser",
 			Handler:    _BaseImManage_ListIMUser_Handler,
-		},
-		{
-			MethodName: "GetIMUserCache",
-			Handler:    _BaseImManage_GetIMUserCache_Handler,
-		},
-		{
-			MethodName: "SetIMUserCache",
-			Handler:    _BaseImManage_SetIMUserCache_Handler,
-		},
-		{
-			MethodName: "MGetIMUserCache",
-			Handler:    _BaseImManage_MGetIMUserCache_Handler,
-		},
-		{
-			MethodName: "MSetIMUserCache",
-			Handler:    _BaseImManage_MSetIMUserCache_Handler,
-		},
-		{
-			MethodName: "DelIMUserCache",
-			Handler:    _BaseImManage_DelIMUserCache_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

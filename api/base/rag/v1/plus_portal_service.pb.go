@@ -26,7 +26,7 @@ var File_base_rag_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_rag_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"%base/rag/v1/plus_portal_service.proto\x12\fapi.base.rag\x1a\x1cgoogle/api/annotations.proto\x1a\x1ebase/rag/v1/plus_message.proto\x1a\x1bgoogle/protobuf/empty.proto2\x8f\n" +
+	"%base/rag/v1/plus_portal_service.proto\x12\fapi.base.rag\x1a\x1cgoogle/api/annotations.proto\x1a\x1ebase/rag/v1/plus_message.proto\x1a\"base/rag/v1/plus_message_dag.proto\x1a\x1bgoogle/protobuf/empty.proto2\x8f\n" +
 	"\n" +
 	"\x11BaseRagPortalPlus\x12\xaa\x01\n" +
 	"!ListKnowledgeLibraryConfigCatalog\x12\x16.google.protobuf.Empty\x1a0.api.base.rag.KnowledgeLibraryConfigCatalogReply\";\x82\xd3\xe4\x93\x025\x123/api/base/rag/portal/knowledgeLibrary/configCatalog\x12s\n" +
@@ -100,6 +100,7 @@ func file_base_rag_v1_plus_portal_service_proto_init() {
 		return
 	}
 	file_base_rag_v1_plus_message_proto_init()
+	file_base_rag_v1_plus_message_dag_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

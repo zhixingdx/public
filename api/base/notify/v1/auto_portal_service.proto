@@ -32,6 +32,14 @@ service BaseNotifyPortal {
     };
   }
 
+  // 获取邮件发送记录列表
+  rpc ListMailRecord(ListMailRecordPortalRequest) returns (MailRecordPortalListReply) {
+    option (google.api.http) = {
+      post: "/api/base/notify/portal/mailRecord/list"
+      body: "*"
+    };
+  }
+
   // 获取短信发送记录详情
   rpc DetailSmsRecord(OneSmsRecordPortalRequest) returns (SmsRecordPortalDetailReply) {
     option (google.api.http) = {get: "/api/base/notify/portal/smsRecord/detail"};
@@ -41,6 +49,14 @@ service BaseNotifyPortal {
   rpc QuerySmsRecord(QuerySmsRecordPortalRequest) returns (SmsRecordPortalMultiReply) {
     option (google.api.http) = {
       post: "/api/base/notify/portal/smsRecord/query"
+      body: "*"
+    };
+  }
+
+  // 获取短信发送记录列表
+  rpc ListSmsRecord(ListSmsRecordPortalRequest) returns (SmsRecordPortalListReply) {
+    option (google.api.http) = {
+      post: "/api/base/notify/portal/smsRecord/list"
       body: "*"
     };
   }

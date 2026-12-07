@@ -20,40 +20,88 @@ service BaseTenantManage {
   }
 
   // 获取协作关系审批节点详情
-  rpc DetailCoopRelationApproval(OneCoopRelationApprovalRequest) returns (CoopRelationApprovalDetailReply) {}
+  rpc DetailCoopRelationApproval(OneCoopRelationApprovalRequest) returns (CoopRelationApprovalDetailReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/coopRelationApproval/detail"};
+  }
 
   // 获取多个协作关系审批节点详情
-  rpc MultiCoopRelationApproval(MultiCoopRelationApprovalRequest) returns (CoopRelationApprovalMultiReply) {}
+  rpc MultiCoopRelationApproval(MultiCoopRelationApprovalRequest) returns (CoopRelationApprovalMultiReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/coopRelationApproval/multi"};
+  }
 
   // 查询单个协作关系审批节点
-  rpc QueryOneCoopRelationApproval(QueryCoopRelationApprovalRequest) returns (CoopRelationApprovalDetailReply) {}
+  rpc QueryOneCoopRelationApproval(QueryCoopRelationApprovalRequest) returns (CoopRelationApprovalDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationApproval/queryOne"
+      body: "*"
+    };
+  }
 
   // 查询协作关系审批节点
-  rpc QueryCoopRelationApproval(QueryCoopRelationApprovalRequest) returns (CoopRelationApprovalMultiReply) {}
+  rpc QueryCoopRelationApproval(QueryCoopRelationApprovalRequest) returns (CoopRelationApprovalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationApproval/query"
+      body: "*"
+    };
+  }
 
   // 查询协作关系审批节点数量
-  rpc CountCoopRelationApproval(QueryCoopRelationApprovalRequest) returns (api.apicommon.BigNum) {}
+  rpc CountCoopRelationApproval(QueryCoopRelationApprovalRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationApproval/count"
+      body: "*"
+    };
+  }
 
   // 获取协作关系审批节点列表
-  rpc ListCoopRelationApproval(ListCoopRelationApprovalRequest) returns (CoopRelationApprovalListReply) {}
+  rpc ListCoopRelationApproval(ListCoopRelationApprovalRequest) returns (CoopRelationApprovalListReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationApproval/list"
+      body: "*"
+    };
+  }
 
   // 获取协作关系申请详情
-  rpc DetailCoopRelationRequest(OneCoopRelationRequestRequest) returns (CoopRelationRequestDetailReply) {}
+  rpc DetailCoopRelationRequest(OneCoopRelationRequestRequest) returns (CoopRelationRequestDetailReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/coopRelationRequest/detail"};
+  }
 
   // 获取多个协作关系申请详情
-  rpc MultiCoopRelationRequest(MultiCoopRelationRequestRequest) returns (CoopRelationRequestMultiReply) {}
+  rpc MultiCoopRelationRequest(MultiCoopRelationRequestRequest) returns (CoopRelationRequestMultiReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/coopRelationRequest/multi"};
+  }
 
   // 查询单个协作关系申请
-  rpc QueryOneCoopRelationRequest(QueryCoopRelationRequestRequest) returns (CoopRelationRequestDetailReply) {}
+  rpc QueryOneCoopRelationRequest(QueryCoopRelationRequestRequest) returns (CoopRelationRequestDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationRequest/queryOne"
+      body: "*"
+    };
+  }
 
   // 查询协作关系申请
-  rpc QueryCoopRelationRequest(QueryCoopRelationRequestRequest) returns (CoopRelationRequestMultiReply) {}
+  rpc QueryCoopRelationRequest(QueryCoopRelationRequestRequest) returns (CoopRelationRequestMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationRequest/query"
+      body: "*"
+    };
+  }
 
   // 查询协作关系申请数量
-  rpc CountCoopRelationRequest(QueryCoopRelationRequestRequest) returns (api.apicommon.BigNum) {}
+  rpc CountCoopRelationRequest(QueryCoopRelationRequestRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationRequest/count"
+      body: "*"
+    };
+  }
 
   // 获取协作关系申请列表
-  rpc ListCoopRelationRequest(ListCoopRelationRequestRequest) returns (CoopRelationRequestListReply) {}
+  rpc ListCoopRelationRequest(ListCoopRelationRequestRequest) returns (CoopRelationRequestListReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationRequest/list"
+      body: "*"
+    };
+  }
 
   // 添加租户直接上下级关系
   rpc AddHierarchy(AddHierarchyRequest) returns (HierarchyDetailReply) {
@@ -109,6 +157,14 @@ service BaseTenantManage {
   rpc ListHierarchy(ListHierarchyRequest) returns (HierarchyListReply) {
     option (google.api.http) = {
       post: "/api/base/tenant/manage/hierarchy/list"
+      body: "*"
+    };
+  }
+
+  // 获取所有租户直接上下级关系
+  rpc AllHierarchy(AllHierarchyRequest) returns (HierarchyMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/hierarchy/all"
       body: "*"
     };
   }
@@ -221,6 +277,14 @@ service BaseTenantManage {
     };
   }
 
+  // 获取所有渠道表
+  rpc AllRealm(AllRealmRequest) returns (RealmRowsReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/realm/all"
+      body: "*"
+    };
+  }
+
   // 批量启用渠道表
   rpc EnableRealm(MultiRealmRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
@@ -233,39 +297,6 @@ service BaseTenantManage {
   rpc DisableRealm(MultiRealmRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
       post: "/api/base/tenant/manage/realm/disable"
-      body: "*"
-    };
-  }
-
-  // 获取渠道表详情缓存
-  rpc GetRealmCache(OneRealmRequest) returns (RealmDetailReply) {
-    option (google.api.http) = {get: "/api/base/tenant/manage/realm/getCache"};
-  }
-  // 设置渠道表详情缓存
-  rpc SetRealmCache(OneRealmRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realm/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取渠道表详情缓存
-  rpc MGetRealmCache(MultiRealmRequest) returns (RealmMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realm/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置渠道表详情缓存
-  rpc MSetRealmCache(MultiRealmRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realm/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除渠道表详情缓存
-  rpc DelRealmCache(MultiRealmRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realm/delCache"
       body: "*"
     };
   }
@@ -355,39 +386,6 @@ service BaseTenantManage {
     };
   }
 
-  // 获取渠道品牌版本详情缓存
-  rpc GetRealmVersionCache(OneRealmVersionRequest) returns (RealmVersionDetailReply) {
-    option (google.api.http) = {get: "/api/base/tenant/manage/realmVersion/getCache"};
-  }
-  // 设置渠道品牌版本详情缓存
-  rpc SetRealmVersionCache(OneRealmVersionRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realmVersion/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取渠道品牌版本详情缓存
-  rpc MGetRealmVersionCache(MultiRealmVersionRequest) returns (RealmVersionMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realmVersion/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置渠道品牌版本详情缓存
-  rpc MSetRealmVersionCache(MultiRealmVersionRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realmVersion/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除渠道品牌版本详情缓存
-  rpc DelRealmVersionCache(MultiRealmVersionRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realmVersion/delCache"
-      body: "*"
-    };
-  }
-
   // 编辑版本控制元数据
   rpc EditRealmVersionMetadata(EditRealmVersionMetadataRequest) returns (RealmVersionDetailReply) {
     option (google.api.http) = {
@@ -458,6 +456,14 @@ service BaseTenantManage {
   rpc ListSupplier(ListSupplierRequest) returns (SupplierListReply) {
     option (google.api.http) = {
       post: "/api/base/tenant/manage/supplier/list"
+      body: "*"
+    };
+  }
+
+  // 获取所有租户供应商关系
+  rpc AllSupplier(AllSupplierRequest) returns (SupplierMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/supplier/all"
       body: "*"
     };
   }

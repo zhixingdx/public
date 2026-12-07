@@ -16,6 +16,28 @@ func ValidID(s string) bool {
 	return len(s) > 0 && len(s) <= 63 && utf8.ValidString(s) && strings.TrimSpace(s) == s && strings.IndexFunc(s, unicode.IsControl) < 0
 }
 
+// ActorType 表示经校验的发起者身份类别（终端用户 user、员工 staff、受控认证服务 service）。
+type ActorType string
+
+const (
+	ActorTypeUser    ActorType = "user"
+	ActorTypeStaff   ActorType = "staff"
+	ActorTypeService ActorType = "service"
+)
+
+// Values 实现 Ent EnumValues 接口，保持存储与协议枚举值一致。
+func (ActorType) Values() []string {
+	return []string{
+		string(ActorTypeUser),
+		string(ActorTypeStaff),
+		string(ActorTypeService),
+	}
+}
+
+func (t ActorType) String() string {
+	return string(t)
+}
+
 type Actor struct {
 	Type string
 	ID   string

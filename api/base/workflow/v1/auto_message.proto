@@ -16,13 +16,13 @@ option java_package = "api.base.workflow";
 message DefinitionDetailReply {
   // ID
   string id = 1;
-  //
+  // 工作流命名空间
   string namespace = 2;
-  //
+  // 工作流稳定名称
   string name = 3;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 4;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 5;
   // 创建时间
   int64 createTime = 201;
@@ -50,13 +50,13 @@ message DefinitionMultiReply {
 message DefinitionRowsItem {
   // ID
   string id = 1;
-  //
+  // 工作流命名空间
   string namespace = 2;
-  //
+  // 工作流稳定名称
   string name = 3;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 4;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 5;
   // 创建时间
   int64 createTime = 201;
@@ -100,19 +100,22 @@ message OneDefinitionRequest {
 }
 
 message MultiDefinitionRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
 }
 
 message QueryDefinitionRequest {
   // ID
   optional string id = 1;
-  //
+  // 工作流命名空间
   optional string namespace = 2;
-  //
+  // 工作流稳定名称
   optional string name = 3;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 4;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 5;
   // 创建时间
   optional int64 createTime = 201;
@@ -161,9 +164,12 @@ message QueryDefinitionRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -171,13 +177,13 @@ message QueryDefinitionRequest {
 message ListDefinitionRequest {
   // ID
   optional string id = 1;
-  //
+  // 工作流命名空间
   optional string namespace = 2;
-  //
+  // 工作流稳定名称
   optional string name = 3;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 4;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 5;
   // 创建时间
   optional int64 createTime = 201;
@@ -226,9 +232,12 @@ message ListDefinitionRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -242,7 +251,7 @@ message DefinitionDraftInput {
   optional string description = 35;
   // 定义归属服务，仅用于治理展示
   optional string ownerService = 38 [(buf.validate.field).string = {max_len: 127}];
-  // 默认 Temporal Task Queue
+  // 编排器 Temporal Task Queue
   optional string taskQueue = 39 [(buf.validate.field).string = {max_len: 127}];
   // [必填] 标题
   string title = 219 [
@@ -254,7 +263,7 @@ message DefinitionDraftInput {
 }
 
 message AddDefinitionRequest {
-  // [必填]
+  // [必填] 工作流命名空间
   string namespace = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
@@ -262,7 +271,7 @@ message AddDefinitionRequest {
       max_len: 127
     }
   ];
-  // [必填]
+  // [必填] 工作流稳定名称
   string name = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
@@ -309,7 +318,7 @@ message ActivateDefinitionVersionRequest {
 message DefinitionVersionDetailReply {
   // ID
   string id = 1;
-  //
+  // 所属工作流定义 ID
   string definitionID = 2;
   // 工作流说明
   optional string description = 35;
@@ -317,7 +326,7 @@ message DefinitionVersionDetailReply {
   google.protobuf.Struct content = 36;
   // 定义归属服务，仅用于治理展示
   optional string ownerService = 38;
-  // 默认 Temporal Task Queue
+  // 编排器 Temporal Task Queue
   optional string taskQueue = 39;
   // 默认超时时间（秒），0 表示不限制
   optional int32 defaultTimeout = 40;
@@ -354,13 +363,13 @@ message DefinitionVersionMultiReply {
 message DefinitionVersionRowsItem {
   // ID
   string id = 1;
-  //
+  // 所属工作流定义 ID
   string definitionID = 2;
   // 工作流说明
   optional string description = 35;
   // 定义归属服务，仅用于治理展示
   optional string ownerService = 38;
-  // 默认 Temporal Task Queue
+  // 编排器 Temporal Task Queue
   optional string taskQueue = 39;
   // 默认超时时间（秒），0 表示不限制
   optional int32 defaultTimeout = 40;
@@ -411,19 +420,22 @@ message OneDefinitionVersionRequest {
 }
 
 message MultiDefinitionVersionRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
 }
 
 message QueryDefinitionVersionRequest {
   // ID
   optional string id = 1;
-  //
+  // 所属工作流定义 ID
   optional string definitionID = 2;
   // 工作流说明
   optional string description = 35;
   // 定义归属服务，仅用于治理展示
   optional string ownerService = 38;
-  // 默认 Temporal Task Queue
+  // 编排器 Temporal Task Queue
   optional string taskQueue = 39;
   // 默认超时时间（秒），0 表示不限制
   optional int32 defaultTimeout = 40;
@@ -460,7 +472,7 @@ message QueryDefinitionVersionRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 所属工作流定义 ID 包含
   repeated string definitionIDIn = 541;
   // 定义归属服务，仅用于治理展示 包含
   repeated string ownerServiceIn = 1261;
@@ -526,9 +538,12 @@ message QueryDefinitionVersionRequest {
   optional int64 publishedTimeLte = 5346;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -536,13 +551,13 @@ message QueryDefinitionVersionRequest {
 message ListDefinitionVersionRequest {
   // ID
   optional string id = 1;
-  //
+  // 所属工作流定义 ID
   optional string definitionID = 2;
   // 工作流说明
   optional string description = 35;
   // 定义归属服务，仅用于治理展示
   optional string ownerService = 38;
-  // 默认 Temporal Task Queue
+  // 编排器 Temporal Task Queue
   optional string taskQueue = 39;
   // 默认超时时间（秒），0 表示不限制
   optional int32 defaultTimeout = 40;
@@ -579,7 +594,7 @@ message ListDefinitionVersionRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 所属工作流定义 ID 包含
   repeated string definitionIDIn = 541;
   // 定义归属服务，仅用于治理展示 包含
   repeated string ownerServiceIn = 1261;
@@ -645,9 +660,12 @@ message ListDefinitionVersionRequest {
   optional int64 publishedTimeLte = 5346;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -741,14 +759,6 @@ message InstanceRowsItem {
   optional int64 definitionRevision = 3;
   // 执行状态
   string status = 4;
-  // 输入参数
-  google.protobuf.Struct input = 5;
-  // 输出结果
-  google.protobuf.Struct output = 6;
-  // 错误信息
-  google.protobuf.Struct error = 7;
-  // workflow 配置
-  temporal.api.workflowservice.v1.StartWorkflowExecutionRequest callback = 9;
   // 开始时间
   optional int64 startTime = 10;
   // 完成时间
@@ -765,12 +775,6 @@ message InstanceRowsItem {
   optional string definitionTitle = 16;
   // 执行绑定的 DSL 内容摘要
   optional string definitionContentHash = 17;
-  // 不可变标准 DSL 执行快照
-  google.protobuf.Struct definitionSnapshot = 18;
-  // 不可变可视图快照
-  google.protobuf.Struct visualGraphSnapshot = 19;
-  // 节点版本、标题和能力绑定快照
-  google.protobuf.Struct nodeSnapshots = 20;
   // 本次执行精确 Task Queue
   optional string taskQueue = 21;
   // 实例触发来源
@@ -791,10 +795,6 @@ message InstanceRowsItem {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // workflow 配置
-  temporal.api.workflowservice.v1.StartWorkflowExecutionRequest workflowOptions = 224;
   // 服务
   optional string service = 227;
   // 操作
@@ -828,7 +828,10 @@ message OneInstanceRequest {
 }
 
 message MultiInstanceRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 1000
+  }];
 }
 
 message QueryInstanceRequest {
@@ -1001,9 +1004,12 @@ message QueryInstanceRequest {
   repeated string bizIDNotIn = 5082;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1178,9 +1184,12 @@ message ListInstanceRequest {
   repeated string bizIDNotIn = 5082;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1251,7 +1260,10 @@ message OneInstanceEventRequest {
 }
 
 message MultiInstanceEventRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
 }
 
 message QueryInstanceEventRequest {
@@ -1358,9 +1370,12 @@ message QueryInstanceEventRequest {
   optional int64 createTimeLte = 4526;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1469,9 +1484,12 @@ message ListInstanceEventRequest {
   optional int64 createTimeLte = 4526;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1479,11 +1497,11 @@ message ListInstanceEventRequest {
 message NodeDetailReply {
   // ID
   string id = 1;
-  //
+  // 工作流节点稳定编码
   string code = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 4;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 5;
   // 创建时间
   int64 createTime = 201;
@@ -1511,11 +1529,11 @@ message NodeMultiReply {
 message NodeRowsItem {
   // ID
   string id = 1;
-  //
+  // 工作流节点稳定编码
   string code = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 4;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 5;
   // 创建时间
   int64 createTime = 201;
@@ -1559,17 +1577,20 @@ message OneNodeRequest {
 }
 
 message MultiNodeRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
 }
 
 message QueryNodeRequest {
   // ID
   optional string id = 1;
-  //
+  // 工作流节点稳定编码
   optional string code = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 4;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 5;
   // 创建时间
   optional int64 createTime = 201;
@@ -1618,9 +1639,12 @@ message QueryNodeRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1628,11 +1652,11 @@ message QueryNodeRequest {
 message ListNodeRequest {
   // ID
   optional string id = 1;
-  //
+  // 工作流节点稳定编码
   optional string code = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 4;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 5;
   // 创建时间
   optional int64 createTime = 201;
@@ -1681,9 +1705,12 @@ message ListNodeRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1750,7 +1777,7 @@ message NodeDraftInput {
 }
 
 message AddNodeRequest {
-  // [必填]
+  // [必填] 工作流节点稳定编码
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
@@ -1876,7 +1903,10 @@ message OneNodeInstanceRequest {
 }
 
 message MultiNodeInstanceRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
 }
 
 message QueryNodeInstanceRequest {
@@ -2014,9 +2044,12 @@ message QueryNodeInstanceRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2156,9 +2189,12 @@ message ListNodeInstanceRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2166,7 +2202,7 @@ message ListNodeInstanceRequest {
 message NodeVersionDetailReply {
   // ID
   string id = 1;
-  //
+  // 所属工作流节点 ID
   string nodeID = 2;
   // 节点目录分类
   string category = 34;
@@ -2235,7 +2271,7 @@ message NodeVersionMultiReply {
 message NodeVersionRowsItem {
   // ID
   string id = 1;
-  //
+  // 所属工作流节点 ID
   string nodeID = 2;
   // 节点目录分类
   string category = 34;
@@ -2308,13 +2344,16 @@ message OneNodeVersionRequest {
 }
 
 message MultiNodeVersionRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
 }
 
 message QueryNodeVersionRequest {
   // ID
   optional string id = 1;
-  //
+  // 所属工作流节点 ID
   optional string nodeID = 2;
   // 节点目录分类 取值:service,business
   optional string category = 34 [(buf.validate.field).string = {
@@ -2388,7 +2427,7 @@ message QueryNodeVersionRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 所属工作流节点 ID 包含
   repeated string nodeIDIn = 541;
   // 节点目录分类 包含 单项取值:service,business
   repeated string categoryIn = 1181;
@@ -2484,9 +2523,12 @@ message QueryNodeVersionRequest {
   optional int64 publishedTimeLte = 5346;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2494,7 +2536,7 @@ message QueryNodeVersionRequest {
 message ListNodeVersionRequest {
   // ID
   optional string id = 1;
-  //
+  // 所属工作流节点 ID
   optional string nodeID = 2;
   // 节点目录分类 取值:service,business
   optional string category = 34 [(buf.validate.field).string = {
@@ -2568,7 +2610,7 @@ message ListNodeVersionRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 所属工作流节点 ID 包含
   repeated string nodeIDIn = 541;
   // 节点目录分类 包含 单项取值:service,business
   repeated string categoryIn = 1181;
@@ -2664,9 +2706,12 @@ message ListNodeVersionRequest {
   optional int64 publishedTimeLte = 5346;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

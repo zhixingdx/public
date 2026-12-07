@@ -31,13 +31,13 @@ const (
 //
 // BaseOntologyPortalPlus 通过认证 HTTP 入口提供已发布且启用的只读动作。
 type BaseOntologyPortalPlusClient interface {
-	// ListAgentScopes 查询租户可浏览的目录或领域安全摘要，不授予动作执行权限。
+	// [免权限] 查询租户可浏览的目录或领域安全摘要，不授予动作执行权限。
 	ListAgentScopes(ctx context.Context, in *ListAgentScopesRequest, opts ...grpc.CallOption) (*ListAgentScopesReply, error)
-	// 发现指定领域中已启用且可执行的发布动作。
+	// [免权限] 发现指定领域中已启用且可执行的发布动作。
 	DiscoverReadActions(ctx context.Context, in *DiscoverReadActionsRequest, opts ...grpc.CallOption) (*DiscoverReadActionsReply, error)
-	// 获取精确发布版本的受控工具描述。
+	// [免权限] 获取精确发布版本的受控工具描述。
 	GetReadAction(ctx context.Context, in *ReadActionRequest, opts ...grpc.CallOption) (*ReadActionReply, error)
-	// 以认证后的租户员工身份执行只读动作，业务 owner 继续校验数据范围。
+	// [免权限] 以认证后的租户员工身份执行只读动作，业务 owner 继续校验数据范围。
 	ExecuteReadAction(ctx context.Context, in *ExecuteReadActionRequest, opts ...grpc.CallOption) (*ExecuteReadActionReply, error)
 }
 
@@ -95,13 +95,13 @@ func (c *baseOntologyPortalPlusClient) ExecuteReadAction(ctx context.Context, in
 //
 // BaseOntologyPortalPlus 通过认证 HTTP 入口提供已发布且启用的只读动作。
 type BaseOntologyPortalPlusServer interface {
-	// ListAgentScopes 查询租户可浏览的目录或领域安全摘要，不授予动作执行权限。
+	// [免权限] 查询租户可浏览的目录或领域安全摘要，不授予动作执行权限。
 	ListAgentScopes(context.Context, *ListAgentScopesRequest) (*ListAgentScopesReply, error)
-	// 发现指定领域中已启用且可执行的发布动作。
+	// [免权限] 发现指定领域中已启用且可执行的发布动作。
 	DiscoverReadActions(context.Context, *DiscoverReadActionsRequest) (*DiscoverReadActionsReply, error)
-	// 获取精确发布版本的受控工具描述。
+	// [免权限] 获取精确发布版本的受控工具描述。
 	GetReadAction(context.Context, *ReadActionRequest) (*ReadActionReply, error)
-	// 以认证后的租户员工身份执行只读动作，业务 owner 继续校验数据范围。
+	// [免权限] 以认证后的租户员工身份执行只读动作，业务 owner 继续校验数据范围。
 	ExecuteReadAction(context.Context, *ExecuteReadActionRequest) (*ExecuteReadActionReply, error)
 	mustEmbedUnimplementedBaseOntologyPortalPlusServer()
 }

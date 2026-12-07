@@ -138,6 +138,7 @@ func (x *ReadinessReply) GetChecks() []*ReadinessCheckReply {
 	return nil
 }
 
+// SetModelDefaultRequest 指定某一模型类别的唯一平台默认配置。
 type SetModelDefaultRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Category      string                 `protobuf:"bytes,1,opt,name=category,proto3" json:"category,omitempty"`
@@ -190,6 +191,7 @@ func (x *SetModelDefaultRequest) GetModelConfigID() string {
 	return ""
 }
 
+// ResolveModelRequest 按显式模型编码或类别默认值解析可调用模型。
 type ResolveModelRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Category      string                 `protobuf:"bytes,1,opt,name=category,proto3" json:"category,omitempty"`
@@ -242,6 +244,7 @@ func (x *ResolveModelRequest) GetCode() string {
 	return ""
 }
 
+// ResolvedModelReply 返回不包含内部地址与凭据的模型脱敏视图。
 type ResolvedModelReply struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1158,67 +1161,6 @@ func (x *ProjectionVersionRef) GetHash() string {
 	return ""
 }
 
-// EnsureIndexCollectionReply 返回新建或已复用的集合投影。
-type EnsureIndexCollectionReply struct {
-	state         protoimpl.MessageState      `protogen:"open.v1"`
-	Collection    *IndexCollectionDetailReply `protobuf:"bytes,1,opt,name=collection,proto3" json:"collection,omitempty"`
-	Reused        bool                        `protobuf:"varint,2,opt,name=reused,proto3" json:"reused,omitempty"`
-	Pipeline      *ResolvedPipelineReply      `protobuf:"bytes,3,opt,name=pipeline,proto3" json:"pipeline,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *EnsureIndexCollectionReply) Reset() {
-	*x = EnsureIndexCollectionReply{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EnsureIndexCollectionReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EnsureIndexCollectionReply) ProtoMessage() {}
-
-func (x *EnsureIndexCollectionReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EnsureIndexCollectionReply.ProtoReflect.Descriptor instead.
-func (*EnsureIndexCollectionReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{15}
-}
-
-func (x *EnsureIndexCollectionReply) GetCollection() *IndexCollectionDetailReply {
-	if x != nil {
-		return x.Collection
-	}
-	return nil
-}
-
-func (x *EnsureIndexCollectionReply) GetReused() bool {
-	if x != nil {
-		return x.Reused
-	}
-	return false
-}
-
-func (x *EnsureIndexCollectionReply) GetPipeline() *ResolvedPipelineReply {
-	if x != nil {
-		return x.Pipeline
-	}
-	return nil
-}
-
 // GetIndexCollectionRuntimeRequest 按业务 source ref 查询知识库技术投影。
 type GetIndexCollectionRuntimeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1229,7 +1171,7 @@ type GetIndexCollectionRuntimeRequest struct {
 
 func (x *GetIndexCollectionRuntimeRequest) Reset() {
 	*x = GetIndexCollectionRuntimeRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[16]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1241,7 +1183,7 @@ func (x *GetIndexCollectionRuntimeRequest) String() string {
 func (*GetIndexCollectionRuntimeRequest) ProtoMessage() {}
 
 func (x *GetIndexCollectionRuntimeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[16]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1254,65 +1196,12 @@ func (x *GetIndexCollectionRuntimeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIndexCollectionRuntimeRequest.ProtoReflect.Descriptor instead.
 func (*GetIndexCollectionRuntimeRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{16}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetIndexCollectionRuntimeRequest) GetSource() *RagSourceRef {
 	if x != nil {
 		return x.Source
-	}
-	return nil
-}
-
-// IndexCollectionRuntimeReply 返回知识库投影及其当前任务时间线。
-type IndexCollectionRuntimeReply struct {
-	state         protoimpl.MessageState      `protogen:"open.v1"`
-	Collection    *IndexCollectionDetailReply `protobuf:"bytes,1,opt,name=collection,proto3" json:"collection,omitempty"`
-	CurrentJob    *IndexJobRuntimeReply       `protobuf:"bytes,2,opt,name=currentJob,proto3" json:"currentJob,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *IndexCollectionRuntimeReply) Reset() {
-	*x = IndexCollectionRuntimeReply{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[17]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *IndexCollectionRuntimeReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*IndexCollectionRuntimeReply) ProtoMessage() {}
-
-func (x *IndexCollectionRuntimeReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[17]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use IndexCollectionRuntimeReply.ProtoReflect.Descriptor instead.
-func (*IndexCollectionRuntimeReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{17}
-}
-
-func (x *IndexCollectionRuntimeReply) GetCollection() *IndexCollectionDetailReply {
-	if x != nil {
-		return x.Collection
-	}
-	return nil
-}
-
-func (x *IndexCollectionRuntimeReply) GetCurrentJob() *IndexJobRuntimeReply {
-	if x != nil {
-		return x.CurrentJob
 	}
 	return nil
 }
@@ -1327,7 +1216,7 @@ type DeleteIndexCollectionRequest struct {
 
 func (x *DeleteIndexCollectionRequest) Reset() {
 	*x = DeleteIndexCollectionRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[18]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1339,7 +1228,7 @@ func (x *DeleteIndexCollectionRequest) String() string {
 func (*DeleteIndexCollectionRequest) ProtoMessage() {}
 
 func (x *DeleteIndexCollectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[18]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1352,7 +1241,7 @@ func (x *DeleteIndexCollectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteIndexCollectionRequest.ProtoReflect.Descriptor instead.
 func (*DeleteIndexCollectionRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{18}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *DeleteIndexCollectionRequest) GetSource() *RagSourceRef {
@@ -1360,68 +1249,6 @@ func (x *DeleteIndexCollectionRequest) GetSource() *RagSourceRef {
 		return x.Source
 	}
 	return nil
-}
-
-// DeleteIndexCollectionReply 返回删除后的投影和幂等复用标记。
-type DeleteIndexCollectionReply struct {
-	state      protoimpl.MessageState      `protogen:"open.v1"`
-	Collection *IndexCollectionDetailReply `protobuf:"bytes,1,opt,name=collection,proto3" json:"collection,omitempty"`
-	Reused     bool                        `protobuf:"varint,2,opt,name=reused,proto3" json:"reused,omitempty"`
-	// completed=false 表示集合已阻止新写入，但仍在等待文档索引删除完成。
-	Completed     bool `protobuf:"varint,3,opt,name=completed,proto3" json:"completed,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DeleteIndexCollectionReply) Reset() {
-	*x = DeleteIndexCollectionReply{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[19]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DeleteIndexCollectionReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DeleteIndexCollectionReply) ProtoMessage() {}
-
-func (x *DeleteIndexCollectionReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[19]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DeleteIndexCollectionReply.ProtoReflect.Descriptor instead.
-func (*DeleteIndexCollectionReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{19}
-}
-
-func (x *DeleteIndexCollectionReply) GetCollection() *IndexCollectionDetailReply {
-	if x != nil {
-		return x.Collection
-	}
-	return nil
-}
-
-func (x *DeleteIndexCollectionReply) GetReused() bool {
-	if x != nil {
-		return x.Reused
-	}
-	return false
-}
-
-func (x *DeleteIndexCollectionReply) GetCompleted() bool {
-	if x != nil {
-		return x.Completed
-	}
-	return false
 }
 
 // UpsertIndexedSourceRequest 幂等提交一个业务文档 revision 的异步索引命令。
@@ -1445,7 +1272,7 @@ type UpsertIndexedSourceRequest struct {
 
 func (x *UpsertIndexedSourceRequest) Reset() {
 	*x = UpsertIndexedSourceRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1457,7 +1284,7 @@ func (x *UpsertIndexedSourceRequest) String() string {
 func (*UpsertIndexedSourceRequest) ProtoMessage() {}
 
 func (x *UpsertIndexedSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1470,7 +1297,7 @@ func (x *UpsertIndexedSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertIndexedSourceRequest.ProtoReflect.Descriptor instead.
 func (*UpsertIndexedSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{20}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *UpsertIndexedSourceRequest) GetCollectionSource() *RagSourceRef {
@@ -1543,67 +1370,6 @@ func (x *UpsertIndexedSourceRequest) GetNormalizedArtifact() *RagNormalizedArtif
 	return nil
 }
 
-// UpsertIndexedSourceReply 返回文档投影与已创建或复用的索引任务。
-type UpsertIndexedSourceReply struct {
-	state         protoimpl.MessageState    `protogen:"open.v1"`
-	Source        *IndexedSourceDetailReply `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
-	Job           *IndexJobDetailReply      `protobuf:"bytes,2,opt,name=job,proto3" json:"job,omitempty"`
-	Reused        bool                      `protobuf:"varint,3,opt,name=reused,proto3" json:"reused,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *UpsertIndexedSourceReply) Reset() {
-	*x = UpsertIndexedSourceReply{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[21]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UpsertIndexedSourceReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UpsertIndexedSourceReply) ProtoMessage() {}
-
-func (x *UpsertIndexedSourceReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[21]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UpsertIndexedSourceReply.ProtoReflect.Descriptor instead.
-func (*UpsertIndexedSourceReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{21}
-}
-
-func (x *UpsertIndexedSourceReply) GetSource() *IndexedSourceDetailReply {
-	if x != nil {
-		return x.Source
-	}
-	return nil
-}
-
-func (x *UpsertIndexedSourceReply) GetJob() *IndexJobDetailReply {
-	if x != nil {
-		return x.Job
-	}
-	return nil
-}
-
-func (x *UpsertIndexedSourceReply) GetReused() bool {
-	if x != nil {
-		return x.Reused
-	}
-	return false
-}
-
 // PatchIndexedSourceMetadataRequest 只更新已经提交内容 revision
 // 的通用过滤投影。
 type PatchIndexedSourceMetadataRequest struct {
@@ -1623,7 +1389,7 @@ type PatchIndexedSourceMetadataRequest struct {
 
 func (x *PatchIndexedSourceMetadataRequest) Reset() {
 	*x = PatchIndexedSourceMetadataRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1635,7 +1401,7 @@ func (x *PatchIndexedSourceMetadataRequest) String() string {
 func (*PatchIndexedSourceMetadataRequest) ProtoMessage() {}
 
 func (x *PatchIndexedSourceMetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1648,7 +1414,7 @@ func (x *PatchIndexedSourceMetadataRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use PatchIndexedSourceMetadataRequest.ProtoReflect.Descriptor instead.
 func (*PatchIndexedSourceMetadataRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{22}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *PatchIndexedSourceMetadataRequest) GetCollectionSource() *RagSourceRef {
@@ -1707,68 +1473,6 @@ func (x *PatchIndexedSourceMetadataRequest) GetTraceID() string {
 	return ""
 }
 
-// PatchIndexedSourceMetadataReply 返回属性投影终态，不创建 Parser、Chunker 或
-// Embedding 任务。
-type PatchIndexedSourceMetadataReply struct {
-	state         protoimpl.MessageState    `protogen:"open.v1"`
-	Source        *IndexedSourceDetailReply `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
-	Reused        bool                      `protobuf:"varint,2,opt,name=reused,proto3" json:"reused,omitempty"`
-	Superseded    bool                      `protobuf:"varint,3,opt,name=superseded,proto3" json:"superseded,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PatchIndexedSourceMetadataReply) Reset() {
-	*x = PatchIndexedSourceMetadataReply{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[23]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PatchIndexedSourceMetadataReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PatchIndexedSourceMetadataReply) ProtoMessage() {}
-
-func (x *PatchIndexedSourceMetadataReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[23]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PatchIndexedSourceMetadataReply.ProtoReflect.Descriptor instead.
-func (*PatchIndexedSourceMetadataReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{23}
-}
-
-func (x *PatchIndexedSourceMetadataReply) GetSource() *IndexedSourceDetailReply {
-	if x != nil {
-		return x.Source
-	}
-	return nil
-}
-
-func (x *PatchIndexedSourceMetadataReply) GetReused() bool {
-	if x != nil {
-		return x.Reused
-	}
-	return false
-}
-
-func (x *PatchIndexedSourceMetadataReply) GetSuperseded() bool {
-	if x != nil {
-		return x.Superseded
-	}
-	return false
-}
-
 // DeleteIndexedSourceRequest 幂等删除文档当前索引，不删除业务文档。
 type DeleteIndexedSourceRequest struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
@@ -1781,7 +1485,7 @@ type DeleteIndexedSourceRequest struct {
 
 func (x *DeleteIndexedSourceRequest) Reset() {
 	*x = DeleteIndexedSourceRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1793,7 +1497,7 @@ func (x *DeleteIndexedSourceRequest) String() string {
 func (*DeleteIndexedSourceRequest) ProtoMessage() {}
 
 func (x *DeleteIndexedSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1806,7 +1510,7 @@ func (x *DeleteIndexedSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteIndexedSourceRequest.ProtoReflect.Descriptor instead.
 func (*DeleteIndexedSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{24}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *DeleteIndexedSourceRequest) GetCollectionSource() *RagSourceRef {
@@ -1841,7 +1545,7 @@ type GetIndexedSourceRuntimeRequest struct {
 
 func (x *GetIndexedSourceRuntimeRequest) Reset() {
 	*x = GetIndexedSourceRuntimeRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1853,7 +1557,7 @@ func (x *GetIndexedSourceRuntimeRequest) String() string {
 func (*GetIndexedSourceRuntimeRequest) ProtoMessage() {}
 
 func (x *GetIndexedSourceRuntimeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1866,7 +1570,7 @@ func (x *GetIndexedSourceRuntimeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIndexedSourceRuntimeRequest.ProtoReflect.Descriptor instead.
 func (*GetIndexedSourceRuntimeRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{25}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *GetIndexedSourceRuntimeRequest) GetCollectionSource() *RagSourceRef {
@@ -1883,59 +1587,6 @@ func (x *GetIndexedSourceRuntimeRequest) GetSource() *RagSourceRef {
 	return nil
 }
 
-// IndexedSourceRuntimeReply 返回文档投影及其当前任务时间线。
-type IndexedSourceRuntimeReply struct {
-	state         protoimpl.MessageState    `protogen:"open.v1"`
-	Source        *IndexedSourceDetailReply `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
-	CurrentJob    *IndexJobRuntimeReply     `protobuf:"bytes,2,opt,name=currentJob,proto3" json:"currentJob,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *IndexedSourceRuntimeReply) Reset() {
-	*x = IndexedSourceRuntimeReply{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[26]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *IndexedSourceRuntimeReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*IndexedSourceRuntimeReply) ProtoMessage() {}
-
-func (x *IndexedSourceRuntimeReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[26]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use IndexedSourceRuntimeReply.ProtoReflect.Descriptor instead.
-func (*IndexedSourceRuntimeReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{26}
-}
-
-func (x *IndexedSourceRuntimeReply) GetSource() *IndexedSourceDetailReply {
-	if x != nil {
-		return x.Source
-	}
-	return nil
-}
-
-func (x *IndexedSourceRuntimeReply) GetCurrentJob() *IndexJobRuntimeReply {
-	if x != nil {
-		return x.CurrentJob
-	}
-	return nil
-}
-
 // RetryIndexedSourceRequest 按业务 source ref 重试当前失败或取消的任务。
 type RetryIndexedSourceRequest struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
@@ -1948,7 +1599,7 @@ type RetryIndexedSourceRequest struct {
 
 func (x *RetryIndexedSourceRequest) Reset() {
 	*x = RetryIndexedSourceRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[27]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1960,7 +1611,7 @@ func (x *RetryIndexedSourceRequest) String() string {
 func (*RetryIndexedSourceRequest) ProtoMessage() {}
 
 func (x *RetryIndexedSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[27]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1973,7 +1624,7 @@ func (x *RetryIndexedSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetryIndexedSourceRequest.ProtoReflect.Descriptor instead.
 func (*RetryIndexedSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{27}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *RetryIndexedSourceRequest) GetCollectionSource() *RagSourceRef {
@@ -2008,7 +1659,7 @@ type GetIndexJobRequest struct {
 
 func (x *GetIndexJobRequest) Reset() {
 	*x = GetIndexJobRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[28]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2020,7 +1671,7 @@ func (x *GetIndexJobRequest) String() string {
 func (*GetIndexJobRequest) ProtoMessage() {}
 
 func (x *GetIndexJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[28]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2033,7 +1684,7 @@ func (x *GetIndexJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIndexJobRequest.ProtoReflect.Descriptor instead.
 func (*GetIndexJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{28}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *GetIndexJobRequest) GetTenantID() string {
@@ -2050,59 +1701,6 @@ func (x *GetIndexJobRequest) GetId() string {
 	return ""
 }
 
-// IndexJobRuntimeReply 组合任务主记录和阶段时间线。
-type IndexJobRuntimeReply struct {
-	state         protoimpl.MessageState      `protogen:"open.v1"`
-	Job           *IndexJobDetailReply        `protobuf:"bytes,1,opt,name=job,proto3" json:"job,omitempty"`
-	Stages        []*IndexJobStageDetailReply `protobuf:"bytes,2,rep,name=stages,proto3" json:"stages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *IndexJobRuntimeReply) Reset() {
-	*x = IndexJobRuntimeReply{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[29]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *IndexJobRuntimeReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*IndexJobRuntimeReply) ProtoMessage() {}
-
-func (x *IndexJobRuntimeReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[29]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use IndexJobRuntimeReply.ProtoReflect.Descriptor instead.
-func (*IndexJobRuntimeReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{29}
-}
-
-func (x *IndexJobRuntimeReply) GetJob() *IndexJobDetailReply {
-	if x != nil {
-		return x.Job
-	}
-	return nil
-}
-
-func (x *IndexJobRuntimeReply) GetStages() []*IndexJobStageDetailReply {
-	if x != nil {
-		return x.Stages
-	}
-	return nil
-}
-
 // RetryIndexJobRequest 对失败或取消任务创建一个新尝试。
 type RetryIndexJobRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -2115,7 +1713,7 @@ type RetryIndexJobRequest struct {
 
 func (x *RetryIndexJobRequest) Reset() {
 	*x = RetryIndexJobRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[30]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2127,7 +1725,7 @@ func (x *RetryIndexJobRequest) String() string {
 func (*RetryIndexJobRequest) ProtoMessage() {}
 
 func (x *RetryIndexJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[30]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2140,7 +1738,7 @@ func (x *RetryIndexJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetryIndexJobRequest.ProtoReflect.Descriptor instead.
 func (*RetryIndexJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{30}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *RetryIndexJobRequest) GetTenantID() string {
@@ -2175,7 +1773,7 @@ type CancelIndexJobRequest struct {
 
 func (x *CancelIndexJobRequest) Reset() {
 	*x = CancelIndexJobRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[31]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2187,7 +1785,7 @@ func (x *CancelIndexJobRequest) String() string {
 func (*CancelIndexJobRequest) ProtoMessage() {}
 
 func (x *CancelIndexJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[31]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2200,7 +1798,7 @@ func (x *CancelIndexJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelIndexJobRequest.ProtoReflect.Descriptor instead.
 func (*CancelIndexJobRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{31}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *CancelIndexJobRequest) GetTenantID() string {
@@ -2229,7 +1827,7 @@ type RetrievalCollectionRef struct {
 
 func (x *RetrievalCollectionRef) Reset() {
 	*x = RetrievalCollectionRef{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[32]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2241,7 +1839,7 @@ func (x *RetrievalCollectionRef) String() string {
 func (*RetrievalCollectionRef) ProtoMessage() {}
 
 func (x *RetrievalCollectionRef) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[32]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2254,7 +1852,7 @@ func (x *RetrievalCollectionRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievalCollectionRef.ProtoReflect.Descriptor instead.
 func (*RetrievalCollectionRef) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{32}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *RetrievalCollectionRef) GetSourceService() string {
@@ -2290,7 +1888,7 @@ type StringSetFilter struct {
 
 func (x *StringSetFilter) Reset() {
 	*x = StringSetFilter{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[33]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2302,7 +1900,7 @@ func (x *StringSetFilter) String() string {
 func (*StringSetFilter) ProtoMessage() {}
 
 func (x *StringSetFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[33]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2315,7 +1913,7 @@ func (x *StringSetFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StringSetFilter.ProtoReflect.Descriptor instead.
 func (*StringSetFilter) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{33}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *StringSetFilter) GetAny() []string {
@@ -2352,7 +1950,7 @@ type RetrievalFilter struct {
 
 func (x *RetrievalFilter) Reset() {
 	*x = RetrievalFilter{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[34]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2364,7 +1962,7 @@ func (x *RetrievalFilter) String() string {
 func (*RetrievalFilter) ProtoMessage() {}
 
 func (x *RetrievalFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[34]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2377,7 +1975,7 @@ func (x *RetrievalFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievalFilter.ProtoReflect.Descriptor instead.
 func (*RetrievalFilter) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{34}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *RetrievalFilter) GetSourceKindIDs() []string {
@@ -2428,7 +2026,7 @@ type RetrieveChunksRequest struct {
 
 func (x *RetrieveChunksRequest) Reset() {
 	*x = RetrieveChunksRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[35]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2440,7 +2038,7 @@ func (x *RetrieveChunksRequest) String() string {
 func (*RetrieveChunksRequest) ProtoMessage() {}
 
 func (x *RetrieveChunksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[35]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2453,7 +2051,7 @@ func (x *RetrieveChunksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrieveChunksRequest.ProtoReflect.Descriptor instead.
 func (*RetrieveChunksRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{35}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *RetrieveChunksRequest) GetAllowedCollections() []*RetrievalCollectionRef {
@@ -2525,7 +2123,7 @@ type RetrievalScoreDetail struct {
 
 func (x *RetrievalScoreDetail) Reset() {
 	*x = RetrievalScoreDetail{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[36]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2537,7 +2135,7 @@ func (x *RetrievalScoreDetail) String() string {
 func (*RetrievalScoreDetail) ProtoMessage() {}
 
 func (x *RetrievalScoreDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[36]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2550,7 +2148,7 @@ func (x *RetrievalScoreDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievalScoreDetail.ProtoReflect.Descriptor instead.
 func (*RetrievalScoreDetail) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{36}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *RetrievalScoreDetail) GetDense() float64 {
@@ -2600,7 +2198,7 @@ type RetrievedChunkReply struct {
 
 func (x *RetrievedChunkReply) Reset() {
 	*x = RetrievedChunkReply{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[37]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2612,7 +2210,7 @@ func (x *RetrievedChunkReply) String() string {
 func (*RetrievedChunkReply) ProtoMessage() {}
 
 func (x *RetrievedChunkReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[37]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2625,7 +2223,7 @@ func (x *RetrievedChunkReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievedChunkReply.ProtoReflect.Descriptor instead.
 func (*RetrievedChunkReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{37}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *RetrievedChunkReply) GetChunkID() string {
@@ -2712,7 +2310,7 @@ type RetrievalTimingReply struct {
 
 func (x *RetrievalTimingReply) Reset() {
 	*x = RetrievalTimingReply{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[38]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2724,7 +2322,7 @@ func (x *RetrievalTimingReply) String() string {
 func (*RetrievalTimingReply) ProtoMessage() {}
 
 func (x *RetrievalTimingReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[38]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2737,7 +2335,7 @@ func (x *RetrievalTimingReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievalTimingReply.ProtoReflect.Descriptor instead.
 func (*RetrievalTimingReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{38}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *RetrievalTimingReply) GetEmbeddingMilliseconds() int64 {
@@ -2791,7 +2389,7 @@ type RetrieveChunksReply struct {
 
 func (x *RetrieveChunksReply) Reset() {
 	*x = RetrieveChunksReply{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[39]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2803,7 +2401,7 @@ func (x *RetrieveChunksReply) String() string {
 func (*RetrieveChunksReply) ProtoMessage() {}
 
 func (x *RetrieveChunksReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[39]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2816,7 +2414,7 @@ func (x *RetrieveChunksReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrieveChunksReply.ProtoReflect.Descriptor instead.
 func (*RetrieveChunksReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{39}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *RetrieveChunksReply) GetChunks() []*RetrievedChunkReply {
@@ -2884,7 +2482,7 @@ type PipelineOptionReply struct {
 
 func (x *PipelineOptionReply) Reset() {
 	*x = PipelineOptionReply{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[40]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2896,7 +2494,7 @@ func (x *PipelineOptionReply) String() string {
 func (*PipelineOptionReply) ProtoMessage() {}
 
 func (x *PipelineOptionReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[40]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2909,7 +2507,7 @@ func (x *PipelineOptionReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PipelineOptionReply.ProtoReflect.Descriptor instead.
 func (*PipelineOptionReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{40}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *PipelineOptionReply) GetId() string {
@@ -2978,7 +2576,7 @@ type RetrievalProfileOptionReply struct {
 
 func (x *RetrievalProfileOptionReply) Reset() {
 	*x = RetrievalProfileOptionReply{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[41]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2990,7 +2588,7 @@ func (x *RetrievalProfileOptionReply) String() string {
 func (*RetrievalProfileOptionReply) ProtoMessage() {}
 
 func (x *RetrievalProfileOptionReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[41]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3003,7 +2601,7 @@ func (x *RetrievalProfileOptionReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetrievalProfileOptionReply.ProtoReflect.Descriptor instead.
 func (*RetrievalProfileOptionReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{41}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *RetrievalProfileOptionReply) GetId() string {
@@ -3073,7 +2671,7 @@ type KnowledgeLibraryConfigCatalogReply struct {
 
 func (x *KnowledgeLibraryConfigCatalogReply) Reset() {
 	*x = KnowledgeLibraryConfigCatalogReply{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[42]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3085,7 +2683,7 @@ func (x *KnowledgeLibraryConfigCatalogReply) String() string {
 func (*KnowledgeLibraryConfigCatalogReply) ProtoMessage() {}
 
 func (x *KnowledgeLibraryConfigCatalogReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[42]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3098,7 +2696,7 @@ func (x *KnowledgeLibraryConfigCatalogReply) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use KnowledgeLibraryConfigCatalogReply.ProtoReflect.Descriptor instead.
 func (*KnowledgeLibraryConfigCatalogReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{42}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *KnowledgeLibraryConfigCatalogReply) GetPipelines() []*PipelineOptionReply {
@@ -3126,7 +2724,7 @@ type ManageDeleteIndexCollectionRequest struct {
 
 func (x *ManageDeleteIndexCollectionRequest) Reset() {
 	*x = ManageDeleteIndexCollectionRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[43]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3138,7 +2736,7 @@ func (x *ManageDeleteIndexCollectionRequest) String() string {
 func (*ManageDeleteIndexCollectionRequest) ProtoMessage() {}
 
 func (x *ManageDeleteIndexCollectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[43]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3151,7 +2749,7 @@ func (x *ManageDeleteIndexCollectionRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ManageDeleteIndexCollectionRequest.ProtoReflect.Descriptor instead.
 func (*ManageDeleteIndexCollectionRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{43}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ManageDeleteIndexCollectionRequest) GetTenantID() string {
@@ -3179,7 +2777,7 @@ type ManageDeleteIndexedSourceRequest struct {
 
 func (x *ManageDeleteIndexedSourceRequest) Reset() {
 	*x = ManageDeleteIndexedSourceRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[44]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3191,7 +2789,7 @@ func (x *ManageDeleteIndexedSourceRequest) String() string {
 func (*ManageDeleteIndexedSourceRequest) ProtoMessage() {}
 
 func (x *ManageDeleteIndexedSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[44]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3204,7 +2802,7 @@ func (x *ManageDeleteIndexedSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManageDeleteIndexedSourceRequest.ProtoReflect.Descriptor instead.
 func (*ManageDeleteIndexedSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{44}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ManageDeleteIndexedSourceRequest) GetTenantID() string {
@@ -3232,7 +2830,7 @@ type ManageEnsureIndexCollectionRequest struct {
 
 func (x *ManageEnsureIndexCollectionRequest) Reset() {
 	*x = ManageEnsureIndexCollectionRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[45]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3244,7 +2842,7 @@ func (x *ManageEnsureIndexCollectionRequest) String() string {
 func (*ManageEnsureIndexCollectionRequest) ProtoMessage() {}
 
 func (x *ManageEnsureIndexCollectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[45]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3257,7 +2855,7 @@ func (x *ManageEnsureIndexCollectionRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ManageEnsureIndexCollectionRequest.ProtoReflect.Descriptor instead.
 func (*ManageEnsureIndexCollectionRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{45}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ManageEnsureIndexCollectionRequest) GetTenantID() string {
@@ -3285,7 +2883,7 @@ type ManageGetIndexCollectionRuntimeRequest struct {
 
 func (x *ManageGetIndexCollectionRuntimeRequest) Reset() {
 	*x = ManageGetIndexCollectionRuntimeRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[46]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3297,7 +2895,7 @@ func (x *ManageGetIndexCollectionRuntimeRequest) String() string {
 func (*ManageGetIndexCollectionRuntimeRequest) ProtoMessage() {}
 
 func (x *ManageGetIndexCollectionRuntimeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[46]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3310,7 +2908,7 @@ func (x *ManageGetIndexCollectionRuntimeRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ManageGetIndexCollectionRuntimeRequest.ProtoReflect.Descriptor instead.
 func (*ManageGetIndexCollectionRuntimeRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{46}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ManageGetIndexCollectionRuntimeRequest) GetTenantID() string {
@@ -3338,7 +2936,7 @@ type ManageGetIndexedSourceRuntimeRequest struct {
 
 func (x *ManageGetIndexedSourceRuntimeRequest) Reset() {
 	*x = ManageGetIndexedSourceRuntimeRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[47]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3350,7 +2948,7 @@ func (x *ManageGetIndexedSourceRuntimeRequest) String() string {
 func (*ManageGetIndexedSourceRuntimeRequest) ProtoMessage() {}
 
 func (x *ManageGetIndexedSourceRuntimeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[47]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3363,7 +2961,7 @@ func (x *ManageGetIndexedSourceRuntimeRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ManageGetIndexedSourceRuntimeRequest.ProtoReflect.Descriptor instead.
 func (*ManageGetIndexedSourceRuntimeRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{47}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ManageGetIndexedSourceRuntimeRequest) GetTenantID() string {
@@ -3391,7 +2989,7 @@ type ManageRetrieveChunksRequest struct {
 
 func (x *ManageRetrieveChunksRequest) Reset() {
 	*x = ManageRetrieveChunksRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[48]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3403,7 +3001,7 @@ func (x *ManageRetrieveChunksRequest) String() string {
 func (*ManageRetrieveChunksRequest) ProtoMessage() {}
 
 func (x *ManageRetrieveChunksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[48]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3416,7 +3014,7 @@ func (x *ManageRetrieveChunksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManageRetrieveChunksRequest.ProtoReflect.Descriptor instead.
 func (*ManageRetrieveChunksRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{48}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ManageRetrieveChunksRequest) GetTenantID() string {
@@ -3444,7 +3042,7 @@ type ManageRetryIndexedSourceRequest struct {
 
 func (x *ManageRetryIndexedSourceRequest) Reset() {
 	*x = ManageRetryIndexedSourceRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[49]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3456,7 +3054,7 @@ func (x *ManageRetryIndexedSourceRequest) String() string {
 func (*ManageRetryIndexedSourceRequest) ProtoMessage() {}
 
 func (x *ManageRetryIndexedSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[49]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3469,7 +3067,7 @@ func (x *ManageRetryIndexedSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManageRetryIndexedSourceRequest.ProtoReflect.Descriptor instead.
 func (*ManageRetryIndexedSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{49}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ManageRetryIndexedSourceRequest) GetTenantID() string {
@@ -3497,7 +3095,7 @@ type ManageUpsertIndexedSourceRequest struct {
 
 func (x *ManageUpsertIndexedSourceRequest) Reset() {
 	*x = ManageUpsertIndexedSourceRequest{}
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[50]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3509,7 +3107,7 @@ func (x *ManageUpsertIndexedSourceRequest) String() string {
 func (*ManageUpsertIndexedSourceRequest) ProtoMessage() {}
 
 func (x *ManageUpsertIndexedSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_plus_message_proto_msgTypes[50]
+	mi := &file_base_rag_v1_plus_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3522,7 +3120,7 @@ func (x *ManageUpsertIndexedSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManageUpsertIndexedSourceRequest.ProtoReflect.Descriptor instead.
 func (*ManageUpsertIndexedSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{50}
+	return file_base_rag_v1_plus_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ManageUpsertIndexedSourceRequest) GetTenantID() string {
@@ -3543,7 +3141,7 @@ var File_base_rag_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_rag_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"\x1ebase/rag/v1/plus_message.proto\x12\fapi.base.rag\x1a\x1bbuf/validate/validate.proto\x1a\x19apicommon/v1/common.proto\x1a\x1ebase/rag/v1/auto_message.proto\x1a\x1cgoogle/protobuf/struct.proto\"Y\n" +
+	"\x1ebase/rag/v1/plus_message.proto\x12\fapi.base.rag\x1a\x1bbuf/validate/validate.proto\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/protobuf/struct.proto\"Y\n" +
 	"\x13ReadinessCheckReply\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
 	"\x05ready\x18\x02 \x01(\bR\x05ready\x12\x18\n" +
@@ -3597,26 +3195,25 @@ const file_base_rag_v1_plus_message_proto_rawDesc = "" +
 	"contentURI\x12*\n" +
 	"\vmetadataURI\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\vmetadataURI\x12&\n" +
 	"\bmimeType\x18\x04 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\bmimeType\"\x92\x03\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\bmimeType\"\xa4\x03\n" +
 	"\x18RagNormalizedArtifactRef\x12(\n" +
 	"\boutputID\x18\x01 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\boutputID\x122\n" +
 	"\rschemaVersion\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\rschemaVersion\x12#\n" +
 	"\x06sha256\x18\x03 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x98\x01@R\x06sha256\x12+\n" +
 	"\tmediaType\x18\x04 \x01(\tB\r\xbaH\n" +
 	"\xc8\x01\x01r\x05\x10\x01\x18\xff\x01R\tmediaType\x12)\n" +
-	"\vcompression\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\vcompression\x12\x1a\n" +
-	"\bbyteSize\x18\x06 \x01(\x03R\bbyteSize\x12+\n" +
+	"\vcompression\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\vcompression\x12#\n" +
+	"\bbyteSize\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\bbyteSize\x12+\n" +
 	"\taccessURI\x18\a \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x01\x18\xff\x0fR\taccessURI\x12\x1c\n" +
-	"\texpiresAt\x18\b \x01(\x03R\texpiresAt\x124\n" +
-	"\x0esourceRevision\x18\t \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\x0esourceRevision\"\xb3\x02\n" +
+	"\xc8\x01\x01r\x05\x10\x01\x18\xff\x0fR\taccessURI\x12%\n" +
+	"\texpiresAt\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\texpiresAt\x124\n" +
+	"\x0esourceRevision\x18\t \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\x0esourceRevision\"\xbb\x02\n" +
 	"\x10PipelineSelector\x12*\n" +
 	"\x04mode\x18\x01 \x01(\tB\x16\xbaH\x13r\x11R\x00R\x04autoR\aversionR\x04mode\x125\n" +
 	"\x11pipelineVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x11pipelineVersionID\x12-\n" +
 	"\rbusinessScene\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\rbusinessScene\x12+\n" +
-	"\fsourceKindID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\fsourceKindID\x12.\n" +
-	"\fsourceTagIDs\x18\x05 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\x10d\x18\x01R\fsourceTagIDs\x12$\n" +
+	"\fsourceKindID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\fsourceKindID\x126\n" +
+	"\fsourceTagIDs\x18\x05 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10d\x18\x01\"\x06r\x04\x10\x01\x18\x7fR\fsourceTagIDs\x12$\n" +
 	"\bmimeType\x18\b \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\bmimeTypeJ\x04\b\x06\x10\aJ\x04\b\a\x10\b\"\x83\x01\n" +
 	"\x16ResolvePipelineRequest\x12%\n" +
 	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\x12B\n" +
@@ -3638,12 +3235,12 @@ const file_base_rag_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"resolution\x18\v \x01(\tR\n" +
 	"resolution\x129\n" +
-	"\vexplanation\x18\f \x01(\v2\x17.google.protobuf.StructR\vexplanation\"\xcd\x04\n" +
+	"\vexplanation\x18\f \x01(\v2\x17.google.protobuf.StructR\vexplanation\"\xd5\x04\n" +
 	"\x1cEnsureIndexCollectionRequest\x12:\n" +
 	"\x06source\x18\x02 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x06source\x12R\n" +
 	"\x10pipelineSelector\x18\x03 \x01(\v2\x1e.api.base.rag.PipelineSelectorB\x06\xbaH\x03\xc8\x01\x01R\x10pipelineSelector\x12E\n" +
-	"\x19retrievalProfileVersionID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x19retrievalProfileVersionID\x127\n" +
-	"\x10collectionTagIDs\x18\x05 \x03(\tB\v\xbaH\b\x92\x01\x05\x10\xc8\x01\x18\x01R\x10collectionTagIDs\x12;\n" +
+	"\x19retrievalProfileVersionID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x19retrievalProfileVersionID\x12?\n" +
+	"\x10collectionTagIDs\x18\x05 \x03(\tB\x13\xbaH\x10\x92\x01\r\x10\xc8\x01\x18\x01\"\x06r\x04\x10\x01\x18\x7fR\x10collectionTagIDs\x12;\n" +
 	"\x14collectionFilterHash\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18@R\x14collectionFilterHash\x12J\n" +
 	"\x0emetadataSchema\x18\a \x01(\v2\".api.base.rag.ProjectionVersionRefR\x0emetadataSchema\x12D\n" +
 	"\vragPipeline\x18\b \x01(\v2\".api.base.rag.ProjectionVersionRefR\vragPipeline\x12N\n" +
@@ -3651,36 +3248,17 @@ const file_base_rag_v1_plus_message_proto_rawDesc = "" +
 	"\x14ProjectionVersionRef\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x02id\x12!\n" +
 	"\aversion\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\aversion\x12\x1b\n" +
-	"\x04hash\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18@R\x04hash\"\xbf\x01\n" +
-	"\x1aEnsureIndexCollectionReply\x12H\n" +
-	"\n" +
-	"collection\x18\x01 \x01(\v2(.api.base.rag.IndexCollectionDetailReplyR\n" +
-	"collection\x12\x16\n" +
-	"\x06reused\x18\x02 \x01(\bR\x06reused\x12?\n" +
-	"\bpipeline\x18\x03 \x01(\v2#.api.base.rag.ResolvedPipelineReplyR\bpipeline\"^\n" +
+	"\x04hash\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18@R\x04hash\"^\n" +
 	" GetIndexCollectionRuntimeRequest\x12:\n" +
-	"\x06source\x18\x02 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x06source\"\xab\x01\n" +
-	"\x1bIndexCollectionRuntimeReply\x12H\n" +
-	"\n" +
-	"collection\x18\x01 \x01(\v2(.api.base.rag.IndexCollectionDetailReplyR\n" +
-	"collection\x12B\n" +
-	"\n" +
-	"currentJob\x18\x02 \x01(\v2\".api.base.rag.IndexJobRuntimeReplyR\n" +
-	"currentJob\"Z\n" +
+	"\x06source\x18\x02 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x06source\"Z\n" +
 	"\x1cDeleteIndexCollectionRequest\x12:\n" +
-	"\x06source\x18\x02 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x06source\"\x9c\x01\n" +
-	"\x1aDeleteIndexCollectionReply\x12H\n" +
-	"\n" +
-	"collection\x18\x01 \x01(\v2(.api.base.rag.IndexCollectionDetailReplyR\n" +
-	"collection\x12\x16\n" +
-	"\x06reused\x18\x02 \x01(\bR\x06reused\x12\x1c\n" +
-	"\tcompleted\x18\x03 \x01(\bR\tcompleted\"\xc6\x04\n" +
+	"\x06source\x18\x02 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x06source\"\xce\x04\n" +
 	"\x1aUpsertIndexedSourceRequest\x12N\n" +
 	"\x10collectionSource\x18\x02 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x10collectionSource\x12:\n" +
 	"\x06source\x18\x03 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x06source\x128\n" +
 	"\bartifact\x18\x04 \x01(\v2\x1c.api.base.rag.RagArtifactRefR\bartifact\x12+\n" +
-	"\fsourceKindID\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\fsourceKindID\x12/\n" +
-	"\fsourceTagIDs\x18\x06 \x03(\tB\v\xbaH\b\x92\x01\x05\x10\xc8\x01\x18\x01R\fsourceTagIDs\x12+\n" +
+	"\fsourceKindID\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\fsourceKindID\x127\n" +
+	"\fsourceTagIDs\x18\x06 \x03(\tB\x13\xbaH\x10\x92\x01\r\x10\xc8\x01\x18\x01\"\x06r\x04\x10\x01\x18\x7fR\fsourceTagIDs\x12+\n" +
 	"\n" +
 	"filterHash\x18\a \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x98\x01@R\n" +
 	"filterHash\x124\n" +
@@ -3689,51 +3267,33 @@ const file_base_rag_v1_plus_message_proto_rawDesc = "" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\bmimeType\x12!\n" +
 	"\atraceID\x18\n" +
 	" \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\atraceID\x12V\n" +
-	"\x12normalizedArtifact\x18\v \x01(\v2&.api.base.rag.RagNormalizedArtifactRefR\x12normalizedArtifact\"\xa7\x01\n" +
-	"\x18UpsertIndexedSourceReply\x12>\n" +
-	"\x06source\x18\x01 \x01(\v2&.api.base.rag.IndexedSourceDetailReplyR\x06source\x123\n" +
-	"\x03job\x18\x02 \x01(\v2!.api.base.rag.IndexJobDetailReplyR\x03job\x12\x16\n" +
-	"\x06reused\x18\x03 \x01(\bR\x06reused\"\xbb\x03\n" +
+	"\x12normalizedArtifact\x18\v \x01(\v2&.api.base.rag.RagNormalizedArtifactRefR\x12normalizedArtifact\"\xc3\x03\n" +
 	"!PatchIndexedSourceMetadataRequest\x12N\n" +
 	"\x10collectionSource\x18\x02 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x10collectionSource\x12:\n" +
 	"\x06source\x18\x03 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x06source\x124\n" +
 	"\x0efilterRevision\x18\x04 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\x0efilterRevision\x12+\n" +
-	"\fsourceKindID\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\fsourceKindID\x12/\n" +
-	"\fsourceTagIDs\x18\x06 \x03(\tB\v\xbaH\b\x92\x01\x05\x10\xc8\x01\x18\x01R\fsourceTagIDs\x12&\n" +
+	"\fsourceKindID\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\fsourceKindID\x127\n" +
+	"\fsourceTagIDs\x18\x06 \x03(\tB\x13\xbaH\x10\x92\x01\r\x10\xc8\x01\x18\x01\"\x06r\x04\x10\x01\x18\x7fR\fsourceTagIDs\x12&\n" +
 	"\bmimeType\x18\a \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\bmimeType\x12+\n" +
 	"\n" +
 	"filterHash\x18\b \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x98\x01@R\n" +
 	"filterHash\x12!\n" +
-	"\atraceID\x18\t \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\atraceID\"\x99\x01\n" +
-	"\x1fPatchIndexedSourceMetadataReply\x12>\n" +
-	"\x06source\x18\x01 \x01(\v2&.api.base.rag.IndexedSourceDetailReplyR\x06source\x12\x16\n" +
-	"\x06reused\x18\x02 \x01(\bR\x06reused\x12\x1e\n" +
-	"\n" +
-	"superseded\x18\x03 \x01(\bR\n" +
-	"superseded\"\xcb\x01\n" +
+	"\atraceID\x18\t \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\atraceID\"\xcb\x01\n" +
 	"\x1aDeleteIndexedSourceRequest\x12N\n" +
 	"\x10collectionSource\x18\x02 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x10collectionSource\x12:\n" +
 	"\x06source\x18\x03 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x06source\x12!\n" +
 	"\atraceID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\atraceID\"\xac\x01\n" +
 	"\x1eGetIndexedSourceRuntimeRequest\x12N\n" +
 	"\x10collectionSource\x18\x02 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x10collectionSource\x12:\n" +
-	"\x06source\x18\x03 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x06source\"\x9f\x01\n" +
-	"\x19IndexedSourceRuntimeReply\x12>\n" +
-	"\x06source\x18\x01 \x01(\v2&.api.base.rag.IndexedSourceDetailReplyR\x06source\x12B\n" +
-	"\n" +
-	"currentJob\x18\x02 \x01(\v2\".api.base.rag.IndexJobRuntimeReplyR\n" +
-	"currentJob\"\xd0\x01\n" +
+	"\x06source\x18\x03 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x06source\"\xd0\x01\n" +
 	"\x19RetryIndexedSourceRequest\x12N\n" +
 	"\x10collectionSource\x18\x02 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x10collectionSource\x12:\n" +
 	"\x06source\x18\x03 \x01(\v2\x1a.api.base.rag.RagSourceRefB\x06\xbaH\x03\xc8\x01\x01R\x06source\x12'\n" +
 	"\trequestID\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\trequestID\"V\n" +
 	"\x12GetIndexJobRequest\x12%\n" +
 	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\x12\x19\n" +
-	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x02id\"\x8b\x01\n" +
-	"\x14IndexJobRuntimeReply\x123\n" +
-	"\x03job\x18\x01 \x01(\v2!.api.base.rag.IndexJobDetailReplyR\x03job\x12>\n" +
-	"\x06stages\x18\x02 \x03(\v2&.api.base.rag.IndexJobStageDetailReplyR\x06stages\"\x81\x01\n" +
+	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x02id\"\x81\x01\n" +
 	"\x14RetryIndexJobRequest\x12%\n" +
 	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\x12\x19\n" +
 	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x02id\x12'\n" +
@@ -3753,7 +3313,7 @@ const file_base_rag_v1_plus_message_proto_rawDesc = "" +
 	"\rsourceKindIDs\x18\x01 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10d\x18\x01\"\x06r\x04\x10\x01\x18\x7fR\rsourceKindIDs\x120\n" +
 	"\tmimeTypes\x18\x02 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10d\x18\x01\"\x06r\x04\x10\x01\x18\x7fR\tmimeTypes\x12A\n" +
 	"\fsourceTagIDs\x18\x03 \x01(\v2\x1d.api.base.rag.StringSetFilterR\fsourceTagIDs\x126\n" +
-	"\fcontentRoles\x18\x04 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10d\x18\x01\"\x06r\x04\x10\x01\x18\x7fR\fcontentRoles\"\xd8\x03\n" +
+	"\fcontentRoles\x18\x04 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10d\x18\x01\"\x06r\x04\x10\x01\x18\x7fR\fcontentRoles\"\xe2\x03\n" +
 	"\x15RetrieveChunksRequest\x12`\n" +
 	"\x12allowedCollections\x18\x02 \x03(\v2$.api.base.rag.RetrievalCollectionRefB\n" +
 	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x12allowedCollections\x12 \n" +
@@ -3762,9 +3322,9 @@ const file_base_rag_v1_plus_message_proto_rawDesc = "" +
 	"\x04topK\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x04topK\x12$\n" +
 	"\rreturnContent\x18\a \x01(\bR\rreturnContent\x12(\n" +
 	"\x0freturnPositions\x18\b \x01(\bR\x0freturnPositions\x12\x18\n" +
-	"\aexplain\x18\t \x01(\bR\aexplain\x12B\n" +
+	"\aexplain\x18\t \x01(\bR\aexplain\x12L\n" +
 	"\x0eallowedSources\x18\n" +
-	" \x03(\v2\x1a.api.base.rag.RagSourceRefR\x0eallowedSources\x12G\n" +
+	" \x03(\v2\x1a.api.base.rag.RagSourceRefB\b\xbaH\x05\x92\x01\x02\x10dR\x0eallowedSources\x12G\n" +
 	"\x0fretrievalFilter\x18\v \x01(\v2\x1d.api.base.rag.RetrievalFilterR\x0fretrievalFilterJ\x04\b\x05\x10\x06J\x04\b\x06\x10\aR\afiltersR\x10profileVersionID\"t\n" +
 	"\x14RetrievalScoreDetail\x12\x14\n" +
 	"\x05dense\x18\x01 \x01(\x01R\x05dense\x12\x16\n" +
@@ -3857,7 +3417,7 @@ func file_base_rag_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_rag_v1_plus_message_proto_rawDescData
 }
 
-var file_base_rag_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 51)
+var file_base_rag_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 44)
 var file_base_rag_v1_plus_message_proto_goTypes = []any{
 	(*ReadinessCheckReply)(nil),                    // 0: api.base.rag.ReadinessCheckReply
 	(*ReadinessReply)(nil),                         // 1: api.base.rag.ReadinessReply
@@ -3874,111 +3434,88 @@ var file_base_rag_v1_plus_message_proto_goTypes = []any{
 	(*ResolvedPipelineReply)(nil),                  // 12: api.base.rag.ResolvedPipelineReply
 	(*EnsureIndexCollectionRequest)(nil),           // 13: api.base.rag.EnsureIndexCollectionRequest
 	(*ProjectionVersionRef)(nil),                   // 14: api.base.rag.ProjectionVersionRef
-	(*EnsureIndexCollectionReply)(nil),             // 15: api.base.rag.EnsureIndexCollectionReply
-	(*GetIndexCollectionRuntimeRequest)(nil),       // 16: api.base.rag.GetIndexCollectionRuntimeRequest
-	(*IndexCollectionRuntimeReply)(nil),            // 17: api.base.rag.IndexCollectionRuntimeReply
-	(*DeleteIndexCollectionRequest)(nil),           // 18: api.base.rag.DeleteIndexCollectionRequest
-	(*DeleteIndexCollectionReply)(nil),             // 19: api.base.rag.DeleteIndexCollectionReply
-	(*UpsertIndexedSourceRequest)(nil),             // 20: api.base.rag.UpsertIndexedSourceRequest
-	(*UpsertIndexedSourceReply)(nil),               // 21: api.base.rag.UpsertIndexedSourceReply
-	(*PatchIndexedSourceMetadataRequest)(nil),      // 22: api.base.rag.PatchIndexedSourceMetadataRequest
-	(*PatchIndexedSourceMetadataReply)(nil),        // 23: api.base.rag.PatchIndexedSourceMetadataReply
-	(*DeleteIndexedSourceRequest)(nil),             // 24: api.base.rag.DeleteIndexedSourceRequest
-	(*GetIndexedSourceRuntimeRequest)(nil),         // 25: api.base.rag.GetIndexedSourceRuntimeRequest
-	(*IndexedSourceRuntimeReply)(nil),              // 26: api.base.rag.IndexedSourceRuntimeReply
-	(*RetryIndexedSourceRequest)(nil),              // 27: api.base.rag.RetryIndexedSourceRequest
-	(*GetIndexJobRequest)(nil),                     // 28: api.base.rag.GetIndexJobRequest
-	(*IndexJobRuntimeReply)(nil),                   // 29: api.base.rag.IndexJobRuntimeReply
-	(*RetryIndexJobRequest)(nil),                   // 30: api.base.rag.RetryIndexJobRequest
-	(*CancelIndexJobRequest)(nil),                  // 31: api.base.rag.CancelIndexJobRequest
-	(*RetrievalCollectionRef)(nil),                 // 32: api.base.rag.RetrievalCollectionRef
-	(*StringSetFilter)(nil),                        // 33: api.base.rag.StringSetFilter
-	(*RetrievalFilter)(nil),                        // 34: api.base.rag.RetrievalFilter
-	(*RetrieveChunksRequest)(nil),                  // 35: api.base.rag.RetrieveChunksRequest
-	(*RetrievalScoreDetail)(nil),                   // 36: api.base.rag.RetrievalScoreDetail
-	(*RetrievedChunkReply)(nil),                    // 37: api.base.rag.RetrievedChunkReply
-	(*RetrievalTimingReply)(nil),                   // 38: api.base.rag.RetrievalTimingReply
-	(*RetrieveChunksReply)(nil),                    // 39: api.base.rag.RetrieveChunksReply
-	(*PipelineOptionReply)(nil),                    // 40: api.base.rag.PipelineOptionReply
-	(*RetrievalProfileOptionReply)(nil),            // 41: api.base.rag.RetrievalProfileOptionReply
-	(*KnowledgeLibraryConfigCatalogReply)(nil),     // 42: api.base.rag.KnowledgeLibraryConfigCatalogReply
-	(*ManageDeleteIndexCollectionRequest)(nil),     // 43: api.base.rag.ManageDeleteIndexCollectionRequest
-	(*ManageDeleteIndexedSourceRequest)(nil),       // 44: api.base.rag.ManageDeleteIndexedSourceRequest
-	(*ManageEnsureIndexCollectionRequest)(nil),     // 45: api.base.rag.ManageEnsureIndexCollectionRequest
-	(*ManageGetIndexCollectionRuntimeRequest)(nil), // 46: api.base.rag.ManageGetIndexCollectionRuntimeRequest
-	(*ManageGetIndexedSourceRuntimeRequest)(nil),   // 47: api.base.rag.ManageGetIndexedSourceRuntimeRequest
-	(*ManageRetrieveChunksRequest)(nil),            // 48: api.base.rag.ManageRetrieveChunksRequest
-	(*ManageRetryIndexedSourceRequest)(nil),        // 49: api.base.rag.ManageRetryIndexedSourceRequest
-	(*ManageUpsertIndexedSourceRequest)(nil),       // 50: api.base.rag.ManageUpsertIndexedSourceRequest
-	(*v1.ResolvedVersionedRef)(nil),                // 51: api.apicommon.ResolvedVersionedRef
-	(*structpb.Struct)(nil),                        // 52: google.protobuf.Struct
-	(*IndexCollectionDetailReply)(nil),             // 53: api.base.rag.IndexCollectionDetailReply
-	(*IndexedSourceDetailReply)(nil),               // 54: api.base.rag.IndexedSourceDetailReply
-	(*IndexJobDetailReply)(nil),                    // 55: api.base.rag.IndexJobDetailReply
-	(*IndexJobStageDetailReply)(nil),               // 56: api.base.rag.IndexJobStageDetailReply
+	(*GetIndexCollectionRuntimeRequest)(nil),       // 15: api.base.rag.GetIndexCollectionRuntimeRequest
+	(*DeleteIndexCollectionRequest)(nil),           // 16: api.base.rag.DeleteIndexCollectionRequest
+	(*UpsertIndexedSourceRequest)(nil),             // 17: api.base.rag.UpsertIndexedSourceRequest
+	(*PatchIndexedSourceMetadataRequest)(nil),      // 18: api.base.rag.PatchIndexedSourceMetadataRequest
+	(*DeleteIndexedSourceRequest)(nil),             // 19: api.base.rag.DeleteIndexedSourceRequest
+	(*GetIndexedSourceRuntimeRequest)(nil),         // 20: api.base.rag.GetIndexedSourceRuntimeRequest
+	(*RetryIndexedSourceRequest)(nil),              // 21: api.base.rag.RetryIndexedSourceRequest
+	(*GetIndexJobRequest)(nil),                     // 22: api.base.rag.GetIndexJobRequest
+	(*RetryIndexJobRequest)(nil),                   // 23: api.base.rag.RetryIndexJobRequest
+	(*CancelIndexJobRequest)(nil),                  // 24: api.base.rag.CancelIndexJobRequest
+	(*RetrievalCollectionRef)(nil),                 // 25: api.base.rag.RetrievalCollectionRef
+	(*StringSetFilter)(nil),                        // 26: api.base.rag.StringSetFilter
+	(*RetrievalFilter)(nil),                        // 27: api.base.rag.RetrievalFilter
+	(*RetrieveChunksRequest)(nil),                  // 28: api.base.rag.RetrieveChunksRequest
+	(*RetrievalScoreDetail)(nil),                   // 29: api.base.rag.RetrievalScoreDetail
+	(*RetrievedChunkReply)(nil),                    // 30: api.base.rag.RetrievedChunkReply
+	(*RetrievalTimingReply)(nil),                   // 31: api.base.rag.RetrievalTimingReply
+	(*RetrieveChunksReply)(nil),                    // 32: api.base.rag.RetrieveChunksReply
+	(*PipelineOptionReply)(nil),                    // 33: api.base.rag.PipelineOptionReply
+	(*RetrievalProfileOptionReply)(nil),            // 34: api.base.rag.RetrievalProfileOptionReply
+	(*KnowledgeLibraryConfigCatalogReply)(nil),     // 35: api.base.rag.KnowledgeLibraryConfigCatalogReply
+	(*ManageDeleteIndexCollectionRequest)(nil),     // 36: api.base.rag.ManageDeleteIndexCollectionRequest
+	(*ManageDeleteIndexedSourceRequest)(nil),       // 37: api.base.rag.ManageDeleteIndexedSourceRequest
+	(*ManageEnsureIndexCollectionRequest)(nil),     // 38: api.base.rag.ManageEnsureIndexCollectionRequest
+	(*ManageGetIndexCollectionRuntimeRequest)(nil), // 39: api.base.rag.ManageGetIndexCollectionRuntimeRequest
+	(*ManageGetIndexedSourceRuntimeRequest)(nil),   // 40: api.base.rag.ManageGetIndexedSourceRuntimeRequest
+	(*ManageRetrieveChunksRequest)(nil),            // 41: api.base.rag.ManageRetrieveChunksRequest
+	(*ManageRetryIndexedSourceRequest)(nil),        // 42: api.base.rag.ManageRetryIndexedSourceRequest
+	(*ManageUpsertIndexedSourceRequest)(nil),       // 43: api.base.rag.ManageUpsertIndexedSourceRequest
+	(*v1.ResolvedVersionedRef)(nil),                // 44: api.apicommon.ResolvedVersionedRef
+	(*structpb.Struct)(nil),                        // 45: google.protobuf.Struct
 }
 var file_base_rag_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.base.rag.ReadinessReply.checks:type_name -> api.base.rag.ReadinessCheckReply
-	51, // 1: api.base.rag.ResolveConfigReferencesReply.pipeline:type_name -> api.apicommon.ResolvedVersionedRef
-	51, // 2: api.base.rag.ResolveConfigReferencesReply.retrievalProfile:type_name -> api.apicommon.ResolvedVersionedRef
+	44, // 1: api.base.rag.ResolveConfigReferencesReply.pipeline:type_name -> api.apicommon.ResolvedVersionedRef
+	44, // 2: api.base.rag.ResolveConfigReferencesReply.retrievalProfile:type_name -> api.apicommon.ResolvedVersionedRef
 	10, // 3: api.base.rag.ResolvePipelineRequest.selector:type_name -> api.base.rag.PipelineSelector
-	52, // 4: api.base.rag.ResolvedPipelineReply.explanation:type_name -> google.protobuf.Struct
+	45, // 4: api.base.rag.ResolvedPipelineReply.explanation:type_name -> google.protobuf.Struct
 	7,  // 5: api.base.rag.EnsureIndexCollectionRequest.source:type_name -> api.base.rag.RagSourceRef
 	10, // 6: api.base.rag.EnsureIndexCollectionRequest.pipelineSelector:type_name -> api.base.rag.PipelineSelector
 	14, // 7: api.base.rag.EnsureIndexCollectionRequest.metadataSchema:type_name -> api.base.rag.ProjectionVersionRef
 	14, // 8: api.base.rag.EnsureIndexCollectionRequest.ragPipeline:type_name -> api.base.rag.ProjectionVersionRef
 	14, // 9: api.base.rag.EnsureIndexCollectionRequest.retrievalProfile:type_name -> api.base.rag.ProjectionVersionRef
-	53, // 10: api.base.rag.EnsureIndexCollectionReply.collection:type_name -> api.base.rag.IndexCollectionDetailReply
-	12, // 11: api.base.rag.EnsureIndexCollectionReply.pipeline:type_name -> api.base.rag.ResolvedPipelineReply
-	7,  // 12: api.base.rag.GetIndexCollectionRuntimeRequest.source:type_name -> api.base.rag.RagSourceRef
-	53, // 13: api.base.rag.IndexCollectionRuntimeReply.collection:type_name -> api.base.rag.IndexCollectionDetailReply
-	29, // 14: api.base.rag.IndexCollectionRuntimeReply.currentJob:type_name -> api.base.rag.IndexJobRuntimeReply
-	7,  // 15: api.base.rag.DeleteIndexCollectionRequest.source:type_name -> api.base.rag.RagSourceRef
-	53, // 16: api.base.rag.DeleteIndexCollectionReply.collection:type_name -> api.base.rag.IndexCollectionDetailReply
-	7,  // 17: api.base.rag.UpsertIndexedSourceRequest.collectionSource:type_name -> api.base.rag.RagSourceRef
-	7,  // 18: api.base.rag.UpsertIndexedSourceRequest.source:type_name -> api.base.rag.RagSourceRef
-	8,  // 19: api.base.rag.UpsertIndexedSourceRequest.artifact:type_name -> api.base.rag.RagArtifactRef
-	9,  // 20: api.base.rag.UpsertIndexedSourceRequest.normalizedArtifact:type_name -> api.base.rag.RagNormalizedArtifactRef
-	54, // 21: api.base.rag.UpsertIndexedSourceReply.source:type_name -> api.base.rag.IndexedSourceDetailReply
-	55, // 22: api.base.rag.UpsertIndexedSourceReply.job:type_name -> api.base.rag.IndexJobDetailReply
-	7,  // 23: api.base.rag.PatchIndexedSourceMetadataRequest.collectionSource:type_name -> api.base.rag.RagSourceRef
-	7,  // 24: api.base.rag.PatchIndexedSourceMetadataRequest.source:type_name -> api.base.rag.RagSourceRef
-	54, // 25: api.base.rag.PatchIndexedSourceMetadataReply.source:type_name -> api.base.rag.IndexedSourceDetailReply
-	7,  // 26: api.base.rag.DeleteIndexedSourceRequest.collectionSource:type_name -> api.base.rag.RagSourceRef
-	7,  // 27: api.base.rag.DeleteIndexedSourceRequest.source:type_name -> api.base.rag.RagSourceRef
-	7,  // 28: api.base.rag.GetIndexedSourceRuntimeRequest.collectionSource:type_name -> api.base.rag.RagSourceRef
-	7,  // 29: api.base.rag.GetIndexedSourceRuntimeRequest.source:type_name -> api.base.rag.RagSourceRef
-	54, // 30: api.base.rag.IndexedSourceRuntimeReply.source:type_name -> api.base.rag.IndexedSourceDetailReply
-	29, // 31: api.base.rag.IndexedSourceRuntimeReply.currentJob:type_name -> api.base.rag.IndexJobRuntimeReply
-	7,  // 32: api.base.rag.RetryIndexedSourceRequest.collectionSource:type_name -> api.base.rag.RagSourceRef
-	7,  // 33: api.base.rag.RetryIndexedSourceRequest.source:type_name -> api.base.rag.RagSourceRef
-	55, // 34: api.base.rag.IndexJobRuntimeReply.job:type_name -> api.base.rag.IndexJobDetailReply
-	56, // 35: api.base.rag.IndexJobRuntimeReply.stages:type_name -> api.base.rag.IndexJobStageDetailReply
-	33, // 36: api.base.rag.RetrievalFilter.sourceTagIDs:type_name -> api.base.rag.StringSetFilter
-	32, // 37: api.base.rag.RetrieveChunksRequest.allowedCollections:type_name -> api.base.rag.RetrievalCollectionRef
-	7,  // 38: api.base.rag.RetrieveChunksRequest.allowedSources:type_name -> api.base.rag.RagSourceRef
-	34, // 39: api.base.rag.RetrieveChunksRequest.retrievalFilter:type_name -> api.base.rag.RetrievalFilter
-	7,  // 40: api.base.rag.RetrievedChunkReply.source:type_name -> api.base.rag.RagSourceRef
-	36, // 41: api.base.rag.RetrievedChunkReply.scoreDetail:type_name -> api.base.rag.RetrievalScoreDetail
-	52, // 42: api.base.rag.RetrievedChunkReply.positions:type_name -> google.protobuf.Struct
-	37, // 43: api.base.rag.RetrieveChunksReply.chunks:type_name -> api.base.rag.RetrievedChunkReply
-	38, // 44: api.base.rag.RetrieveChunksReply.timing:type_name -> api.base.rag.RetrievalTimingReply
-	52, // 45: api.base.rag.RetrieveChunksReply.explanation:type_name -> google.protobuf.Struct
-	40, // 46: api.base.rag.KnowledgeLibraryConfigCatalogReply.pipelines:type_name -> api.base.rag.PipelineOptionReply
-	41, // 47: api.base.rag.KnowledgeLibraryConfigCatalogReply.retrievalProfiles:type_name -> api.base.rag.RetrievalProfileOptionReply
-	18, // 48: api.base.rag.ManageDeleteIndexCollectionRequest.request:type_name -> api.base.rag.DeleteIndexCollectionRequest
-	24, // 49: api.base.rag.ManageDeleteIndexedSourceRequest.request:type_name -> api.base.rag.DeleteIndexedSourceRequest
-	13, // 50: api.base.rag.ManageEnsureIndexCollectionRequest.request:type_name -> api.base.rag.EnsureIndexCollectionRequest
-	16, // 51: api.base.rag.ManageGetIndexCollectionRuntimeRequest.request:type_name -> api.base.rag.GetIndexCollectionRuntimeRequest
-	25, // 52: api.base.rag.ManageGetIndexedSourceRuntimeRequest.request:type_name -> api.base.rag.GetIndexedSourceRuntimeRequest
-	35, // 53: api.base.rag.ManageRetrieveChunksRequest.request:type_name -> api.base.rag.RetrieveChunksRequest
-	27, // 54: api.base.rag.ManageRetryIndexedSourceRequest.request:type_name -> api.base.rag.RetryIndexedSourceRequest
-	20, // 55: api.base.rag.ManageUpsertIndexedSourceRequest.request:type_name -> api.base.rag.UpsertIndexedSourceRequest
-	56, // [56:56] is the sub-list for method output_type
-	56, // [56:56] is the sub-list for method input_type
-	56, // [56:56] is the sub-list for extension type_name
-	56, // [56:56] is the sub-list for extension extendee
-	0,  // [0:56] is the sub-list for field type_name
+	7,  // 10: api.base.rag.GetIndexCollectionRuntimeRequest.source:type_name -> api.base.rag.RagSourceRef
+	7,  // 11: api.base.rag.DeleteIndexCollectionRequest.source:type_name -> api.base.rag.RagSourceRef
+	7,  // 12: api.base.rag.UpsertIndexedSourceRequest.collectionSource:type_name -> api.base.rag.RagSourceRef
+	7,  // 13: api.base.rag.UpsertIndexedSourceRequest.source:type_name -> api.base.rag.RagSourceRef
+	8,  // 14: api.base.rag.UpsertIndexedSourceRequest.artifact:type_name -> api.base.rag.RagArtifactRef
+	9,  // 15: api.base.rag.UpsertIndexedSourceRequest.normalizedArtifact:type_name -> api.base.rag.RagNormalizedArtifactRef
+	7,  // 16: api.base.rag.PatchIndexedSourceMetadataRequest.collectionSource:type_name -> api.base.rag.RagSourceRef
+	7,  // 17: api.base.rag.PatchIndexedSourceMetadataRequest.source:type_name -> api.base.rag.RagSourceRef
+	7,  // 18: api.base.rag.DeleteIndexedSourceRequest.collectionSource:type_name -> api.base.rag.RagSourceRef
+	7,  // 19: api.base.rag.DeleteIndexedSourceRequest.source:type_name -> api.base.rag.RagSourceRef
+	7,  // 20: api.base.rag.GetIndexedSourceRuntimeRequest.collectionSource:type_name -> api.base.rag.RagSourceRef
+	7,  // 21: api.base.rag.GetIndexedSourceRuntimeRequest.source:type_name -> api.base.rag.RagSourceRef
+	7,  // 22: api.base.rag.RetryIndexedSourceRequest.collectionSource:type_name -> api.base.rag.RagSourceRef
+	7,  // 23: api.base.rag.RetryIndexedSourceRequest.source:type_name -> api.base.rag.RagSourceRef
+	26, // 24: api.base.rag.RetrievalFilter.sourceTagIDs:type_name -> api.base.rag.StringSetFilter
+	25, // 25: api.base.rag.RetrieveChunksRequest.allowedCollections:type_name -> api.base.rag.RetrievalCollectionRef
+	7,  // 26: api.base.rag.RetrieveChunksRequest.allowedSources:type_name -> api.base.rag.RagSourceRef
+	27, // 27: api.base.rag.RetrieveChunksRequest.retrievalFilter:type_name -> api.base.rag.RetrievalFilter
+	7,  // 28: api.base.rag.RetrievedChunkReply.source:type_name -> api.base.rag.RagSourceRef
+	29, // 29: api.base.rag.RetrievedChunkReply.scoreDetail:type_name -> api.base.rag.RetrievalScoreDetail
+	45, // 30: api.base.rag.RetrievedChunkReply.positions:type_name -> google.protobuf.Struct
+	30, // 31: api.base.rag.RetrieveChunksReply.chunks:type_name -> api.base.rag.RetrievedChunkReply
+	31, // 32: api.base.rag.RetrieveChunksReply.timing:type_name -> api.base.rag.RetrievalTimingReply
+	45, // 33: api.base.rag.RetrieveChunksReply.explanation:type_name -> google.protobuf.Struct
+	33, // 34: api.base.rag.KnowledgeLibraryConfigCatalogReply.pipelines:type_name -> api.base.rag.PipelineOptionReply
+	34, // 35: api.base.rag.KnowledgeLibraryConfigCatalogReply.retrievalProfiles:type_name -> api.base.rag.RetrievalProfileOptionReply
+	16, // 36: api.base.rag.ManageDeleteIndexCollectionRequest.request:type_name -> api.base.rag.DeleteIndexCollectionRequest
+	19, // 37: api.base.rag.ManageDeleteIndexedSourceRequest.request:type_name -> api.base.rag.DeleteIndexedSourceRequest
+	13, // 38: api.base.rag.ManageEnsureIndexCollectionRequest.request:type_name -> api.base.rag.EnsureIndexCollectionRequest
+	15, // 39: api.base.rag.ManageGetIndexCollectionRuntimeRequest.request:type_name -> api.base.rag.GetIndexCollectionRuntimeRequest
+	20, // 40: api.base.rag.ManageGetIndexedSourceRuntimeRequest.request:type_name -> api.base.rag.GetIndexedSourceRuntimeRequest
+	28, // 41: api.base.rag.ManageRetrieveChunksRequest.request:type_name -> api.base.rag.RetrieveChunksRequest
+	21, // 42: api.base.rag.ManageRetryIndexedSourceRequest.request:type_name -> api.base.rag.RetryIndexedSourceRequest
+	17, // 43: api.base.rag.ManageUpsertIndexedSourceRequest.request:type_name -> api.base.rag.UpsertIndexedSourceRequest
+	44, // [44:44] is the sub-list for method output_type
+	44, // [44:44] is the sub-list for method input_type
+	44, // [44:44] is the sub-list for extension type_name
+	44, // [44:44] is the sub-list for extension extendee
+	0,  // [0:44] is the sub-list for field type_name
 }
 
 func init() { file_base_rag_v1_plus_message_proto_init() }
@@ -3986,7 +3523,6 @@ func file_base_rag_v1_plus_message_proto_init() {
 	if File_base_rag_v1_plus_message_proto != nil {
 		return
 	}
-	file_base_rag_v1_auto_message_proto_init()
 	file_base_rag_v1_plus_message_proto_msgTypes[3].OneofWrappers = []any{}
 	file_base_rag_v1_plus_message_proto_msgTypes[5].OneofWrappers = []any{}
 	file_base_rag_v1_plus_message_proto_msgTypes[6].OneofWrappers = []any{}
@@ -3996,7 +3532,7 @@ func file_base_rag_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_rag_v1_plus_message_proto_rawDesc), len(file_base_rag_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   51,
+			NumMessages:   44,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

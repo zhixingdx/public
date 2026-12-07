@@ -15,11 +15,11 @@ option java_package = "api.base.dataset";
 message DataObjectDetailReply {
   // ID
   string id = 1;
-  //
+  // 数据对象稳定名称
   string name = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   int64 createTime = 201;
@@ -51,11 +51,11 @@ message DataObjectMultiReply {
 message DataObjectRowsItem {
   // ID
   string id = 1;
-  //
+  // 数据对象稳定名称
   string name = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   int64 createTime = 201;
@@ -109,11 +109,11 @@ message MultiDataObjectRequest {
 message QueryDataObjectRequest {
   // ID
   optional string id = 1;
-  //
+  // 数据对象稳定名称
   optional string name = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   optional int64 createTime = 201;
@@ -143,7 +143,7 @@ message QueryDataObjectRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 数据对象稳定名称 包含
   repeated string nameIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -181,9 +181,12 @@ message QueryDataObjectRequest {
   repeated string visibleTenantsAnd = 5149;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -191,11 +194,11 @@ message QueryDataObjectRequest {
 message ListDataObjectRequest {
   // ID
   optional string id = 1;
-  //
+  // 数据对象稳定名称
   optional string name = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   optional int64 createTime = 201;
@@ -225,7 +228,7 @@ message ListDataObjectRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 数据对象稳定名称 包含
   repeated string nameIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -263,23 +266,26 @@ message ListDataObjectRequest {
   repeated string visibleTenantsAnd = 5149;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message DataObjectDraftInput {
-  //
+  // 编辑器与渲染扩展配置
   google.protobuf.Struct config = 3;
-  //
+  // 默认语言对象正文
   google.protobuf.Struct content = 4;
-  //
+  // 按语言组织的对象本地化正文
   map<string, google.protobuf.Struct> contentI18n = 5;
-  //
+  // 管理端收藏标记
   bool favorite = 7;
-  //
+  // 绑定的已发布 Schema 版本 ID
   string schemaVersionID = 6;
   // [必填] 标题
   string title = 219 [
@@ -291,7 +297,7 @@ message DataObjectDraftInput {
 }
 
 message AddDataObjectRequest {
-  // [必填]
+  // [必填] 数据对象稳定名称
   string name = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
@@ -355,17 +361,17 @@ message ActivateDataObjectVersionRequest {
 message DataObjectVersionDetailReply {
   // ID
   string id = 1;
-  //
+  // 所属数据对象 ID
   string dataObjectID = 2;
-  //
+  // 编辑器与渲染扩展配置
   google.protobuf.Struct config = 3;
-  //
+  // 默认语言对象正文
   google.protobuf.Struct content = 4;
-  //
+  // 按语言组织的对象本地化正文
   map<string, google.protobuf.Struct> contentI18n = 5;
-  //
+  // 绑定的已发布 Schema 版本 ID
   string schemaVersionID = 6;
-  //
+  // 管理端收藏标记
   bool favorite = 7;
   // 创建时间
   int64 createTime = 201;
@@ -402,11 +408,11 @@ message DataObjectVersionMultiReply {
 message DataObjectVersionRowsItem {
   // ID
   string id = 1;
-  //
+  // 所属数据对象 ID
   string dataObjectID = 2;
-  //
+  // 绑定的已发布 Schema 版本 ID
   string schemaVersionID = 6;
-  //
+  // 管理端收藏标记
   bool favorite = 7;
   // 创建时间
   int64 createTime = 201;
@@ -465,11 +471,11 @@ message MultiDataObjectVersionRequest {
 message QueryDataObjectVersionRequest {
   // ID
   optional string id = 1;
-  //
+  // 所属数据对象 ID
   optional string dataObjectID = 2;
-  //
+  // 绑定的已发布 Schema 版本 ID
   optional string schemaVersionID = 6;
-  //
+  // 管理端收藏标记
   optional bool favorite = 7;
   // 创建时间
   optional int64 createTime = 201;
@@ -508,9 +514,9 @@ message QueryDataObjectVersionRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 所属数据对象 ID 包含
   repeated string dataObjectIDIn = 541;
-  //  包含
+  // 绑定的已发布 Schema 版本 ID 包含
   repeated string schemaVersionIDIn = 621;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -578,9 +584,12 @@ message QueryDataObjectVersionRequest {
   map<string, string> titleI18nNotLike = 6588;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -588,11 +597,11 @@ message QueryDataObjectVersionRequest {
 message ListDataObjectVersionRequest {
   // ID
   optional string id = 1;
-  //
+  // 所属数据对象 ID
   optional string dataObjectID = 2;
-  //
+  // 绑定的已发布 Schema 版本 ID
   optional string schemaVersionID = 6;
-  //
+  // 管理端收藏标记
   optional bool favorite = 7;
   // 创建时间
   optional int64 createTime = 201;
@@ -631,9 +640,9 @@ message ListDataObjectVersionRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 所属数据对象 ID 包含
   repeated string dataObjectIDIn = 541;
-  //  包含
+  // 绑定的已发布 Schema 版本 ID 包含
   repeated string schemaVersionIDIn = 621;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -701,9 +710,12 @@ message ListDataObjectVersionRequest {
   map<string, string> titleI18nNotLike = 6588;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -718,11 +730,11 @@ message EditDataObjectVersionMetadataRequest {
 message DataSchemaDetailReply {
   // ID
   string id = 1;
-  //
+  // Schema 稳定名称
   string name = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   int64 createTime = 201;
@@ -754,11 +766,11 @@ message DataSchemaMultiReply {
 message DataSchemaRowsItem {
   // ID
   string id = 1;
-  //
+  // Schema 稳定名称
   string name = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   int64 createTime = 201;
@@ -812,11 +824,11 @@ message MultiDataSchemaRequest {
 message QueryDataSchemaRequest {
   // ID
   optional string id = 1;
-  //
+  // Schema 稳定名称
   optional string name = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   optional int64 createTime = 201;
@@ -846,7 +858,7 @@ message QueryDataSchemaRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // Schema 稳定名称 包含
   repeated string nameIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -884,9 +896,12 @@ message QueryDataSchemaRequest {
   repeated string visibleTenantsAnd = 5149;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -894,11 +909,11 @@ message QueryDataSchemaRequest {
 message ListDataSchemaRequest {
   // ID
   optional string id = 1;
-  //
+  // Schema 稳定名称
   optional string name = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   optional int64 createTime = 201;
@@ -928,7 +943,7 @@ message ListDataSchemaRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // Schema 稳定名称 包含
   repeated string nameIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -966,15 +981,18 @@ message ListDataSchemaRequest {
   repeated string visibleTenantsAnd = 5149;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message DataSchemaDraftInput {
-  //
+  // JSON Schema 定义正文
   google.protobuf.Struct schema = 3;
   // [必填] 标题
   string title = 219 [
@@ -986,7 +1004,7 @@ message DataSchemaDraftInput {
 }
 
 message AddDataSchemaRequest {
-  // [必填]
+  // [必填] Schema 稳定名称
   string name = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
@@ -1050,11 +1068,11 @@ message ActivateDataSchemaVersionRequest {
 message DictionaryDetailReply {
   // ID
   string id = 1;
-  //
+  // 字典稳定名称
   string name = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   int64 createTime = 201;
@@ -1086,11 +1104,11 @@ message DictionaryMultiReply {
 message DictionaryRowsItem {
   // ID
   string id = 1;
-  //
+  // 字典稳定名称
   string name = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   int64 createTime = 201;
@@ -1144,11 +1162,11 @@ message MultiDictionaryRequest {
 message QueryDictionaryRequest {
   // ID
   optional string id = 1;
-  //
+  // 字典稳定名称
   optional string name = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   optional int64 createTime = 201;
@@ -1178,7 +1196,7 @@ message QueryDictionaryRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 字典稳定名称 包含
   repeated string nameIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -1216,9 +1234,12 @@ message QueryDictionaryRequest {
   repeated string visibleTenantsAnd = 5149;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1226,11 +1247,11 @@ message QueryDictionaryRequest {
 message ListDictionaryRequest {
   // ID
   optional string id = 1;
-  //
+  // 字典稳定名称
   optional string name = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   optional int64 createTime = 201;
@@ -1260,7 +1281,7 @@ message ListDictionaryRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 字典稳定名称 包含
   repeated string nameIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -1298,17 +1319,20 @@ message ListDictionaryRequest {
   repeated string visibleTenantsAnd = 5149;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message DictionaryDraftInput {
-  //
+  // 字典默认选项列表
   repeated google.protobuf.Struct options = 3;
-  //
+  // 按语言组织的本地化选项列表
   google.protobuf.Struct optionsI18n = 4;
   // [必填] 标题
   string title = 219 [
@@ -1320,7 +1344,7 @@ message DictionaryDraftInput {
 }
 
 message AddDictionaryRequest {
-  // [必填]
+  // [必填] 字典稳定名称
   string name = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
@@ -1384,11 +1408,11 @@ message ActivateDictionaryVersionRequest {
 message DictionaryVersionDetailReply {
   // ID
   string id = 1;
-  //
+  // 所属公共字典 ID
   string dictionaryID = 2;
-  //
+  // 字典默认选项列表
   repeated google.protobuf.Struct options = 3;
-  //
+  // 按语言组织的本地化选项列表
   google.protobuf.Struct optionsI18n = 4;
   // 创建时间
   int64 createTime = 201;
@@ -1425,7 +1449,7 @@ message DictionaryVersionMultiReply {
 message DictionaryVersionRowsItem {
   // ID
   string id = 1;
-  //
+  // 所属公共字典 ID
   string dictionaryID = 2;
   // 创建时间
   int64 createTime = 201;
@@ -1484,7 +1508,7 @@ message MultiDictionaryVersionRequest {
 message QueryDictionaryVersionRequest {
   // ID
   optional string id = 1;
-  //
+  // 所属公共字典 ID
   optional string dictionaryID = 2;
   // 创建时间
   optional int64 createTime = 201;
@@ -1523,7 +1547,7 @@ message QueryDictionaryVersionRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 所属公共字典 ID 包含
   repeated string dictionaryIDIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -1591,9 +1615,12 @@ message QueryDictionaryVersionRequest {
   map<string, string> titleI18nNotLike = 6588;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1601,7 +1628,7 @@ message QueryDictionaryVersionRequest {
 message ListDictionaryVersionRequest {
   // ID
   optional string id = 1;
-  //
+  // 所属公共字典 ID
   optional string dictionaryID = 2;
   // 创建时间
   optional int64 createTime = 201;
@@ -1640,7 +1667,7 @@ message ListDictionaryVersionRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 所属公共字典 ID 包含
   repeated string dictionaryIDIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -1708,9 +1735,12 @@ message ListDictionaryVersionRequest {
   map<string, string> titleI18nNotLike = 6588;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1955,9 +1985,12 @@ message QueryRegionRequest {
   map<string, string> titleI18nNotLike = 6588;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2051,9 +2084,12 @@ message ListRegionRequest {
   map<string, string> titleI18nNotLike = 6588;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2061,9 +2097,9 @@ message ListRegionRequest {
 message SchemaVersionDetailReply {
   // ID
   string id = 1;
-  //
+  // 所属数据 Schema ID
   string dataSchemaID = 2;
-  //
+  // JSON Schema 定义正文
   google.protobuf.Struct schema = 3;
   // 创建时间
   int64 createTime = 201;
@@ -2100,7 +2136,7 @@ message SchemaVersionMultiReply {
 message SchemaVersionRowsItem {
   // ID
   string id = 1;
-  //
+  // 所属数据 Schema ID
   string dataSchemaID = 2;
   // 创建时间
   int64 createTime = 201;
@@ -2159,7 +2195,7 @@ message MultiSchemaVersionRequest {
 message QuerySchemaVersionRequest {
   // ID
   optional string id = 1;
-  //
+  // 所属数据 Schema ID
   optional string dataSchemaID = 2;
   // 创建时间
   optional int64 createTime = 201;
@@ -2198,7 +2234,7 @@ message QuerySchemaVersionRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 所属数据 Schema ID 包含
   repeated string dataSchemaIDIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -2266,9 +2302,12 @@ message QuerySchemaVersionRequest {
   map<string, string> titleI18nNotLike = 6588;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2276,7 +2315,7 @@ message QuerySchemaVersionRequest {
 message ListSchemaVersionRequest {
   // ID
   optional string id = 1;
-  //
+  // 所属数据 Schema ID
   optional string dataSchemaID = 2;
   // 创建时间
   optional int64 createTime = 201;
@@ -2315,7 +2354,7 @@ message ListSchemaVersionRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 所属数据 Schema ID 包含
   repeated string dataSchemaIDIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -2383,9 +2422,12 @@ message ListSchemaVersionRequest {
   map<string, string> titleI18nNotLike = 6588;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

@@ -39,41 +39,42 @@ const OperationBaseWorkflowManagePlusUnpauseWorkflowSchedule = "/api.base.workfl
 const OperationBaseWorkflowManagePlusUpdateWorkflowSchedule = "/api.base.workflow.BaseWorkflowManagePlus/UpdateWorkflowSchedule"
 
 type BaseWorkflowManagePlusHTTPServer interface {
-	// CancelInstance CancelInstance 请求 Temporal 协作式取消实例。
+	// CancelInstance 请求 Temporal 协作式取消实例。
 	CancelInstance(context.Context, *InstanceActionRequest) (*InstanceDetailReply, error)
-	// CreateWorkflowSchedule CreateWorkflowSchedule 直接创建 Temporal Schedule。
+	// CreateWorkflowSchedule 直接创建 Temporal Schedule。
 	CreateWorkflowSchedule(context.Context, *UpsertWorkflowScheduleRequest) (*WorkflowScheduleReply, error)
-	// DeleteWorkflowSchedule DeleteWorkflowSchedule 直接删除 Temporal Schedule。
+	// DeleteWorkflowSchedule 直接删除 Temporal Schedule。
 	DeleteWorkflowSchedule(context.Context, *OneWorkflowScheduleRequest) (*v1.Bool, error)
-	// DetailInstanceRuntime DetailInstanceRuntime 查询实例快照、节点状态与脱敏 Temporal 时间线。
+	// DetailInstanceRuntime 查询实例快照、节点状态与脱敏 Temporal 时间线。
 	DetailInstanceRuntime(context.Context, *InstanceActionRequest) (*InstanceRuntimeReply, error)
-	// DetailTaskQueue DetailTaskQueue 查询一个 Temporal Task Queue 实时状态。
+	// DetailTaskQueue 查询一个 Temporal Task Queue 实时状态。
 	DetailTaskQueue(context.Context, *OneTaskQueueRequest) (*TaskQueueReply, error)
-	// DetailTemporalWorkflowHistory DetailTemporalWorkflowHistory 查询任意 Workflow Run 的脱敏 History。
+	// DetailTemporalWorkflowHistory 查询任意 Workflow Run 的脱敏 History。
 	DetailTemporalWorkflowHistory(context.Context, *TemporalWorkflowHistoryRequest) (*TemporalWorkflowHistoryReply, error)
-	// DetailWorkflowSchedule DetailWorkflowSchedule 直接查询 Temporal Schedule。
+	// DetailWorkflowSchedule 直接查询 Temporal Schedule。
 	DetailWorkflowSchedule(context.Context, *OneWorkflowScheduleRequest) (*WorkflowScheduleReply, error)
-	// ListInstanceRuntimeEvents ListInstanceRuntimeEvents 分页查询本地追加式运行事件投影。
+	// ListInstanceRuntimeEvents 分页查询本地追加式运行事件投影。
 	ListInstanceRuntimeEvents(context.Context, *ListInstanceRuntimeEventsRequest) (*InstanceRuntimeEventListReply, error)
-	// ListTaskQueues ListTaskQueues 查询节点和定义引用到的 Temporal Task Queue 实时状态。
+	// ListTaskQueues 查询节点和定义引用到的 Temporal Task Queue 实时状态。
 	ListTaskQueues(context.Context, *emptypb.Empty) (*TaskQueueListReply, error)
-	// ListTemporalWorkflowExecutions ListTemporalWorkflowExecutions 查询 namespace 内全量 Temporal Workflow
+	// ListTemporalWorkflowExecutions 查询 namespace 内全量 Temporal Workflow
 	// Visibility。
 	ListTemporalWorkflowExecutions(context.Context, *ListTemporalWorkflowExecutionsRequest) (*TemporalWorkflowExecutionListReply, error)
-	// ListWorkflowSchedules ListWorkflowSchedules 直接查询 Temporal Schedule Visibility。
+	// ListWorkflowSchedules 直接查询 Temporal Schedule Visibility。
 	ListWorkflowSchedules(context.Context, *ListWorkflowSchedulesRequest) (*WorkflowScheduleListReply, error)
-	// PauseWorkflowSchedule PauseWorkflowSchedule 暂停 Temporal Schedule。
+	// PauseWorkflowSchedule 暂停 Temporal Schedule。
 	PauseWorkflowSchedule(context.Context, *WorkflowScheduleOperationRequest) (*WorkflowScheduleReply, error)
-	// RefreshInstance RefreshInstance 从 Temporal History 刷新实例投影。
+	// RefreshInstance 从 Temporal History 刷新实例投影。
 	RefreshInstance(context.Context, *InstanceActionRequest) (*InstanceDetailReply, error)
+	// StartManagedInstance 启动平台管理侧工作流实例。
 	StartManagedInstance(context.Context, *StartManagedInstanceRequest) (*InstanceDetailReply, error)
-	// TerminateInstance TerminateInstance 强制终止 Temporal 实例。
+	// TerminateInstance 强制终止 Temporal 实例。
 	TerminateInstance(context.Context, *InstanceActionRequest) (*InstanceDetailReply, error)
-	// TriggerWorkflowSchedule TriggerWorkflowSchedule 立即触发一次 Temporal Schedule。
+	// TriggerWorkflowSchedule 立即触发一次 Temporal Schedule。
 	TriggerWorkflowSchedule(context.Context, *WorkflowScheduleOperationRequest) (*WorkflowScheduleReply, error)
-	// UnpauseWorkflowSchedule UnpauseWorkflowSchedule 恢复 Temporal Schedule。
+	// UnpauseWorkflowSchedule 恢复 Temporal Schedule。
 	UnpauseWorkflowSchedule(context.Context, *WorkflowScheduleOperationRequest) (*WorkflowScheduleReply, error)
-	// UpdateWorkflowSchedule UpdateWorkflowSchedule 直接更新 Temporal Schedule。
+	// UpdateWorkflowSchedule 直接更新 Temporal Schedule。
 	UpdateWorkflowSchedule(context.Context, *UpsertWorkflowScheduleRequest) (*WorkflowScheduleReply, error)
 }
 
@@ -442,41 +443,42 @@ func _BaseWorkflowManagePlus_DetailTaskQueue0_HTTP_Handler(srv BaseWorkflowManag
 }
 
 type BaseWorkflowManagePlusHTTPClient interface {
-	// CancelInstance CancelInstance 请求 Temporal 协作式取消实例。
+	// CancelInstance 请求 Temporal 协作式取消实例。
 	CancelInstance(ctx context.Context, req *InstanceActionRequest, opts ...http.CallOption) (rsp *InstanceDetailReply, err error)
-	// CreateWorkflowSchedule CreateWorkflowSchedule 直接创建 Temporal Schedule。
+	// CreateWorkflowSchedule 直接创建 Temporal Schedule。
 	CreateWorkflowSchedule(ctx context.Context, req *UpsertWorkflowScheduleRequest, opts ...http.CallOption) (rsp *WorkflowScheduleReply, err error)
-	// DeleteWorkflowSchedule DeleteWorkflowSchedule 直接删除 Temporal Schedule。
+	// DeleteWorkflowSchedule 直接删除 Temporal Schedule。
 	DeleteWorkflowSchedule(ctx context.Context, req *OneWorkflowScheduleRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DetailInstanceRuntime DetailInstanceRuntime 查询实例快照、节点状态与脱敏 Temporal 时间线。
+	// DetailInstanceRuntime 查询实例快照、节点状态与脱敏 Temporal 时间线。
 	DetailInstanceRuntime(ctx context.Context, req *InstanceActionRequest, opts ...http.CallOption) (rsp *InstanceRuntimeReply, err error)
-	// DetailTaskQueue DetailTaskQueue 查询一个 Temporal Task Queue 实时状态。
+	// DetailTaskQueue 查询一个 Temporal Task Queue 实时状态。
 	DetailTaskQueue(ctx context.Context, req *OneTaskQueueRequest, opts ...http.CallOption) (rsp *TaskQueueReply, err error)
-	// DetailTemporalWorkflowHistory DetailTemporalWorkflowHistory 查询任意 Workflow Run 的脱敏 History。
+	// DetailTemporalWorkflowHistory 查询任意 Workflow Run 的脱敏 History。
 	DetailTemporalWorkflowHistory(ctx context.Context, req *TemporalWorkflowHistoryRequest, opts ...http.CallOption) (rsp *TemporalWorkflowHistoryReply, err error)
-	// DetailWorkflowSchedule DetailWorkflowSchedule 直接查询 Temporal Schedule。
+	// DetailWorkflowSchedule 直接查询 Temporal Schedule。
 	DetailWorkflowSchedule(ctx context.Context, req *OneWorkflowScheduleRequest, opts ...http.CallOption) (rsp *WorkflowScheduleReply, err error)
-	// ListInstanceRuntimeEvents ListInstanceRuntimeEvents 分页查询本地追加式运行事件投影。
+	// ListInstanceRuntimeEvents 分页查询本地追加式运行事件投影。
 	ListInstanceRuntimeEvents(ctx context.Context, req *ListInstanceRuntimeEventsRequest, opts ...http.CallOption) (rsp *InstanceRuntimeEventListReply, err error)
-	// ListTaskQueues ListTaskQueues 查询节点和定义引用到的 Temporal Task Queue 实时状态。
+	// ListTaskQueues 查询节点和定义引用到的 Temporal Task Queue 实时状态。
 	ListTaskQueues(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TaskQueueListReply, err error)
-	// ListTemporalWorkflowExecutions ListTemporalWorkflowExecutions 查询 namespace 内全量 Temporal Workflow
+	// ListTemporalWorkflowExecutions 查询 namespace 内全量 Temporal Workflow
 	// Visibility。
 	ListTemporalWorkflowExecutions(ctx context.Context, req *ListTemporalWorkflowExecutionsRequest, opts ...http.CallOption) (rsp *TemporalWorkflowExecutionListReply, err error)
-	// ListWorkflowSchedules ListWorkflowSchedules 直接查询 Temporal Schedule Visibility。
+	// ListWorkflowSchedules 直接查询 Temporal Schedule Visibility。
 	ListWorkflowSchedules(ctx context.Context, req *ListWorkflowSchedulesRequest, opts ...http.CallOption) (rsp *WorkflowScheduleListReply, err error)
-	// PauseWorkflowSchedule PauseWorkflowSchedule 暂停 Temporal Schedule。
+	// PauseWorkflowSchedule 暂停 Temporal Schedule。
 	PauseWorkflowSchedule(ctx context.Context, req *WorkflowScheduleOperationRequest, opts ...http.CallOption) (rsp *WorkflowScheduleReply, err error)
-	// RefreshInstance RefreshInstance 从 Temporal History 刷新实例投影。
+	// RefreshInstance 从 Temporal History 刷新实例投影。
 	RefreshInstance(ctx context.Context, req *InstanceActionRequest, opts ...http.CallOption) (rsp *InstanceDetailReply, err error)
+	// StartManagedInstance 启动平台管理侧工作流实例。
 	StartManagedInstance(ctx context.Context, req *StartManagedInstanceRequest, opts ...http.CallOption) (rsp *InstanceDetailReply, err error)
-	// TerminateInstance TerminateInstance 强制终止 Temporal 实例。
+	// TerminateInstance 强制终止 Temporal 实例。
 	TerminateInstance(ctx context.Context, req *InstanceActionRequest, opts ...http.CallOption) (rsp *InstanceDetailReply, err error)
-	// TriggerWorkflowSchedule TriggerWorkflowSchedule 立即触发一次 Temporal Schedule。
+	// TriggerWorkflowSchedule 立即触发一次 Temporal Schedule。
 	TriggerWorkflowSchedule(ctx context.Context, req *WorkflowScheduleOperationRequest, opts ...http.CallOption) (rsp *WorkflowScheduleReply, err error)
-	// UnpauseWorkflowSchedule UnpauseWorkflowSchedule 恢复 Temporal Schedule。
+	// UnpauseWorkflowSchedule 恢复 Temporal Schedule。
 	UnpauseWorkflowSchedule(ctx context.Context, req *WorkflowScheduleOperationRequest, opts ...http.CallOption) (rsp *WorkflowScheduleReply, err error)
-	// UpdateWorkflowSchedule UpdateWorkflowSchedule 直接更新 Temporal Schedule。
+	// UpdateWorkflowSchedule 直接更新 Temporal Schedule。
 	UpdateWorkflowSchedule(ctx context.Context, req *UpsertWorkflowScheduleRequest, opts ...http.CallOption) (rsp *WorkflowScheduleReply, err error)
 }
 
@@ -488,7 +490,7 @@ func NewBaseWorkflowManagePlusHTTPClient(client *http.Client) BaseWorkflowManage
 	return &BaseWorkflowManagePlusHTTPClientImpl{client}
 }
 
-// CancelInstance CancelInstance 请求 Temporal 协作式取消实例。
+// CancelInstance 请求 Temporal 协作式取消实例。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) CancelInstance(ctx context.Context, in *InstanceActionRequest, opts ...http.CallOption) (*InstanceDetailReply, error) {
 	var out InstanceDetailReply
 	pattern := "/api/base/workflow/manage/instance/cancel"
@@ -506,7 +508,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) CancelInstance(ctx context.Contex
 	return &out, nil
 }
 
-// CreateWorkflowSchedule CreateWorkflowSchedule 直接创建 Temporal Schedule。
+// CreateWorkflowSchedule 直接创建 Temporal Schedule。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) CreateWorkflowSchedule(ctx context.Context, in *UpsertWorkflowScheduleRequest, opts ...http.CallOption) (*WorkflowScheduleReply, error) {
 	var out WorkflowScheduleReply
 	pattern := "/api/base/workflow/manage/schedule/create"
@@ -524,7 +526,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) CreateWorkflowSchedule(ctx contex
 	return &out, nil
 }
 
-// DeleteWorkflowSchedule DeleteWorkflowSchedule 直接删除 Temporal Schedule。
+// DeleteWorkflowSchedule 直接删除 Temporal Schedule。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) DeleteWorkflowSchedule(ctx context.Context, in *OneWorkflowScheduleRequest, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/workflow/manage/schedule/delete"
@@ -542,7 +544,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) DeleteWorkflowSchedule(ctx contex
 	return &out, nil
 }
 
-// DetailInstanceRuntime DetailInstanceRuntime 查询实例快照、节点状态与脱敏 Temporal 时间线。
+// DetailInstanceRuntime 查询实例快照、节点状态与脱敏 Temporal 时间线。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) DetailInstanceRuntime(ctx context.Context, in *InstanceActionRequest, opts ...http.CallOption) (*InstanceRuntimeReply, error) {
 	var out InstanceRuntimeReply
 	pattern := "/api/base/workflow/manage/instance/runtime"
@@ -559,7 +561,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) DetailInstanceRuntime(ctx context
 	return &out, nil
 }
 
-// DetailTaskQueue DetailTaskQueue 查询一个 Temporal Task Queue 实时状态。
+// DetailTaskQueue 查询一个 Temporal Task Queue 实时状态。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) DetailTaskQueue(ctx context.Context, in *OneTaskQueueRequest, opts ...http.CallOption) (*TaskQueueReply, error) {
 	var out TaskQueueReply
 	pattern := "/api/base/workflow/manage/taskQueue/detail"
@@ -576,7 +578,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) DetailTaskQueue(ctx context.Conte
 	return &out, nil
 }
 
-// DetailTemporalWorkflowHistory DetailTemporalWorkflowHistory 查询任意 Workflow Run 的脱敏 History。
+// DetailTemporalWorkflowHistory 查询任意 Workflow Run 的脱敏 History。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) DetailTemporalWorkflowHistory(ctx context.Context, in *TemporalWorkflowHistoryRequest, opts ...http.CallOption) (*TemporalWorkflowHistoryReply, error) {
 	var out TemporalWorkflowHistoryReply
 	pattern := "/api/base/workflow/manage/execution/history"
@@ -593,7 +595,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) DetailTemporalWorkflowHistory(ctx
 	return &out, nil
 }
 
-// DetailWorkflowSchedule DetailWorkflowSchedule 直接查询 Temporal Schedule。
+// DetailWorkflowSchedule 直接查询 Temporal Schedule。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) DetailWorkflowSchedule(ctx context.Context, in *OneWorkflowScheduleRequest, opts ...http.CallOption) (*WorkflowScheduleReply, error) {
 	var out WorkflowScheduleReply
 	pattern := "/api/base/workflow/manage/schedule/detail"
@@ -610,7 +612,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) DetailWorkflowSchedule(ctx contex
 	return &out, nil
 }
 
-// ListInstanceRuntimeEvents ListInstanceRuntimeEvents 分页查询本地追加式运行事件投影。
+// ListInstanceRuntimeEvents 分页查询本地追加式运行事件投影。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) ListInstanceRuntimeEvents(ctx context.Context, in *ListInstanceRuntimeEventsRequest, opts ...http.CallOption) (*InstanceRuntimeEventListReply, error) {
 	var out InstanceRuntimeEventListReply
 	pattern := "/api/base/workflow/manage/instance/events"
@@ -628,7 +630,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) ListInstanceRuntimeEvents(ctx con
 	return &out, nil
 }
 
-// ListTaskQueues ListTaskQueues 查询节点和定义引用到的 Temporal Task Queue 实时状态。
+// ListTaskQueues 查询节点和定义引用到的 Temporal Task Queue 实时状态。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) ListTaskQueues(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*TaskQueueListReply, error) {
 	var out TaskQueueListReply
 	pattern := "/api/base/workflow/manage/taskQueue/list"
@@ -645,7 +647,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) ListTaskQueues(ctx context.Contex
 	return &out, nil
 }
 
-// ListTemporalWorkflowExecutions ListTemporalWorkflowExecutions 查询 namespace 内全量 Temporal Workflow
+// ListTemporalWorkflowExecutions 查询 namespace 内全量 Temporal Workflow
 // Visibility。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) ListTemporalWorkflowExecutions(ctx context.Context, in *ListTemporalWorkflowExecutionsRequest, opts ...http.CallOption) (*TemporalWorkflowExecutionListReply, error) {
 	var out TemporalWorkflowExecutionListReply
@@ -664,7 +666,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) ListTemporalWorkflowExecutions(ct
 	return &out, nil
 }
 
-// ListWorkflowSchedules ListWorkflowSchedules 直接查询 Temporal Schedule Visibility。
+// ListWorkflowSchedules 直接查询 Temporal Schedule Visibility。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) ListWorkflowSchedules(ctx context.Context, in *ListWorkflowSchedulesRequest, opts ...http.CallOption) (*WorkflowScheduleListReply, error) {
 	var out WorkflowScheduleListReply
 	pattern := "/api/base/workflow/manage/schedule/list"
@@ -682,7 +684,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) ListWorkflowSchedules(ctx context
 	return &out, nil
 }
 
-// PauseWorkflowSchedule PauseWorkflowSchedule 暂停 Temporal Schedule。
+// PauseWorkflowSchedule 暂停 Temporal Schedule。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) PauseWorkflowSchedule(ctx context.Context, in *WorkflowScheduleOperationRequest, opts ...http.CallOption) (*WorkflowScheduleReply, error) {
 	var out WorkflowScheduleReply
 	pattern := "/api/base/workflow/manage/schedule/pause"
@@ -700,7 +702,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) PauseWorkflowSchedule(ctx context
 	return &out, nil
 }
 
-// RefreshInstance RefreshInstance 从 Temporal History 刷新实例投影。
+// RefreshInstance 从 Temporal History 刷新实例投影。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) RefreshInstance(ctx context.Context, in *InstanceActionRequest, opts ...http.CallOption) (*InstanceDetailReply, error) {
 	var out InstanceDetailReply
 	pattern := "/api/base/workflow/manage/instance/refresh"
@@ -718,6 +720,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) RefreshInstance(ctx context.Conte
 	return &out, nil
 }
 
+// StartManagedInstance 启动平台管理侧工作流实例。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) StartManagedInstance(ctx context.Context, in *StartManagedInstanceRequest, opts ...http.CallOption) (*InstanceDetailReply, error) {
 	var out InstanceDetailReply
 	pattern := "/api/base/workflow/manage/instance/start"
@@ -735,7 +738,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) StartManagedInstance(ctx context.
 	return &out, nil
 }
 
-// TerminateInstance TerminateInstance 强制终止 Temporal 实例。
+// TerminateInstance 强制终止 Temporal 实例。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) TerminateInstance(ctx context.Context, in *InstanceActionRequest, opts ...http.CallOption) (*InstanceDetailReply, error) {
 	var out InstanceDetailReply
 	pattern := "/api/base/workflow/manage/instance/terminate"
@@ -753,7 +756,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) TerminateInstance(ctx context.Con
 	return &out, nil
 }
 
-// TriggerWorkflowSchedule TriggerWorkflowSchedule 立即触发一次 Temporal Schedule。
+// TriggerWorkflowSchedule 立即触发一次 Temporal Schedule。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) TriggerWorkflowSchedule(ctx context.Context, in *WorkflowScheduleOperationRequest, opts ...http.CallOption) (*WorkflowScheduleReply, error) {
 	var out WorkflowScheduleReply
 	pattern := "/api/base/workflow/manage/schedule/trigger"
@@ -771,7 +774,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) TriggerWorkflowSchedule(ctx conte
 	return &out, nil
 }
 
-// UnpauseWorkflowSchedule UnpauseWorkflowSchedule 恢复 Temporal Schedule。
+// UnpauseWorkflowSchedule 恢复 Temporal Schedule。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) UnpauseWorkflowSchedule(ctx context.Context, in *WorkflowScheduleOperationRequest, opts ...http.CallOption) (*WorkflowScheduleReply, error) {
 	var out WorkflowScheduleReply
 	pattern := "/api/base/workflow/manage/schedule/unpause"
@@ -789,7 +792,7 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) UnpauseWorkflowSchedule(ctx conte
 	return &out, nil
 }
 
-// UpdateWorkflowSchedule UpdateWorkflowSchedule 直接更新 Temporal Schedule。
+// UpdateWorkflowSchedule 直接更新 Temporal Schedule。
 func (c *BaseWorkflowManagePlusHTTPClientImpl) UpdateWorkflowSchedule(ctx context.Context, in *UpsertWorkflowScheduleRequest, opts ...http.CallOption) (*WorkflowScheduleReply, error) {
 	var out WorkflowScheduleReply
 	pattern := "/api/base/workflow/manage/schedule/update"

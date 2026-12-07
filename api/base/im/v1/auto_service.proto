@@ -61,39 +61,6 @@ service BaseImManage {
     };
   }
 
-  // 获取会话详情缓存
-  rpc GetConversationCache(OneConversationRequest) returns (ConversationDetailReply) {
-    option (google.api.http) = {get: "/api/base/im/manage/conversation/getCache"};
-  }
-  // 设置会话详情缓存
-  rpc SetConversationCache(OneConversationRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/im/manage/conversation/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取会话详情缓存
-  rpc MGetConversationCache(MultiConversationRequest) returns (ConversationMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/im/manage/conversation/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置会话详情缓存
-  rpc MSetConversationCache(MultiConversationRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/im/manage/conversation/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除会话详情缓存
-  rpc DelConversationCache(MultiConversationRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/im/manage/conversation/delCache"
-      body: "*"
-    };
-  }
-
   // 获取IM用户详情
   rpc DetailIMUser(OneIMUserRequest) returns (IMUserDetailReply) {
     option (google.api.http) = {get: "/api/base/im/manage/imUser/detail"};
@@ -132,39 +99,6 @@ service BaseImManage {
   rpc ListIMUser(ListIMUserRequest) returns (IMUserListReply) {
     option (google.api.http) = {
       post: "/api/base/im/manage/imUser/list"
-      body: "*"
-    };
-  }
-
-  // 获取IM用户详情缓存
-  rpc GetIMUserCache(OneIMUserRequest) returns (IMUserDetailReply) {
-    option (google.api.http) = {get: "/api/base/im/manage/imUser/getCache"};
-  }
-  // 设置IM用户详情缓存
-  rpc SetIMUserCache(OneIMUserRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/im/manage/imUser/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取IM用户详情缓存
-  rpc MGetIMUserCache(MultiIMUserRequest) returns (IMUserMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/im/manage/imUser/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置IM用户详情缓存
-  rpc MSetIMUserCache(MultiIMUserRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/im/manage/imUser/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除IM用户详情缓存
-  rpc DelIMUserCache(MultiIMUserRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/im/manage/imUser/delCache"
       body: "*"
     };
   }

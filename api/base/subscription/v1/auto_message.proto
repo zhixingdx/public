@@ -23,9 +23,9 @@ message PlanDetailReply {
   // 功能键到默认配额的映射
   map<string, int64> featureQuotas = 5;
   // 订阅周期天数，用于开通时计算到期日
-  int32 periodDays = 6;
+  optional int32 periodDays = 6;
   // 是否上架
-  bool enabled = 7;
+  optional bool enabled = 7;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -76,9 +76,12 @@ message AddPlanRequest {
   // [必填] 功能键到默认配额的映射
   map<string, int64> featureQuotas = 5 [(buf.validate.field).required = true];
   // 订阅周期天数，用于开通时计算到期日
-  int32 periodDays = 6;
+  optional int32 periodDays = 6 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 36500
+  }];
   // 是否上架
-  bool enabled = 7;
+  optional bool enabled = 7;
 }
 
 message BatchAddPlanRequest {
@@ -99,7 +102,10 @@ message EditPlanRequest {
   // 功能键到默认配额的映射 为空时忽略更新
   bool featureQuotasIgnoreUpdateIfEmpty = 601;
   // 订阅周期天数，用于开通时计算到期日
-  optional int32 periodDays = 6;
+  optional int32 periodDays = 6 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 36500
+  }];
   // 是否上架
   optional bool enabled = 7;
 }
@@ -154,9 +160,12 @@ message QueryPlanRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -207,9 +216,12 @@ message ListPlanRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -309,9 +321,12 @@ message QueryQuotaRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -362,9 +377,12 @@ message ListQuotaRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -480,9 +498,12 @@ message QuerySubscriptionRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -549,9 +570,12 @@ message ListSubscriptionRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -649,9 +673,12 @@ message QueryUsageRecordRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -700,9 +727,12 @@ message ListUsageRecordRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

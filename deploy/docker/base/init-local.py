@@ -185,7 +185,7 @@ def prepare_extended(folder, name):
     if name == "crdt":
         config = {
             "services": {"shared-resource": "shared-resource:10108"},
-            "extra": {"project": "oipivot-local", "crdt": {
+            "extra": {"crdt": {
                 "owners": ["shared-resource"], "allowedOrigins": [os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002")]}},
             "data": {"redis": {"isSingle": True, "addr": "redis:6379"}},
         }
@@ -285,5 +285,11 @@ if not store_config.exists():
         "bucket": "platform-files", "secretID": credentials["accessKeyID"],
         "secretKey": credentials["secretAccessKey"], "s3Presign": {"matchPrefixes": [host + "/"]},
     }}}))
+# 只把各宿主自己的公开配置目录挂入 Nginx。本机密钥保存在上级私有目录。
+for site in ("platform-web", "tenant-web"):
+    folder = target / site
+    if not folder.exists():
+        folder.mkdir()
+        folder.chmod(0o755)
 initialize_extended(target)
 print(target if sys.argv[1:] == ["--print-dir"] else f"本地配置位于 {target}。")

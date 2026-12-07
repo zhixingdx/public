@@ -13,8 +13,8 @@ option java_multiple_files = true;
 option java_package = "api.base.stat";
 
 message CountsDetailReply {
-  //
-  int32 id = 1;
+  // ID
+  int64 id = 1;
   // 键
   string key = 2;
   // 值
@@ -47,26 +47,17 @@ message CountsListReply {
 }
 
 message OneCountsRequest {
-  //
-  int32 id = 1 [(buf.validate.field).int32 = {gte: 1}];
+  // ID
+  int64 id = 1 [(buf.validate.field).int64 = {gte: 1}];
 }
 
 message MultiCountsRequest {
-  repeated int32 ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message OneCountsByKeyRequest {
-  // 键
-  string key = 2 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiCountsByKeyRequest {
-  repeated string keys = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated int64 ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message QueryCountsRequest {
-  //
-  optional int32 id = 1;
+  // ID
+  optional int64 id = 1;
   // 键
   optional string key = 2;
   // 值
@@ -100,16 +91,19 @@ message QueryCountsRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message ListCountsRequest {
-  //
-  optional int32 id = 1;
+  // ID
+  optional int64 id = 1;
   // 键
   optional string key = 2;
   // 值
@@ -143,16 +137,19 @@ message ListCountsRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message CountsMapDetailReply {
-  //
-  int32 id = 1;
+  // ID
+  int64 id = 1;
   // 键
   string key = 2;
   // 值
@@ -185,17 +182,17 @@ message CountsMapListReply {
 }
 
 message OneCountsMapRequest {
-  //
-  int32 id = 1 [(buf.validate.field).int32 = {gte: 1}];
+  // ID
+  int64 id = 1 [(buf.validate.field).int64 = {gte: 1}];
 }
 
 message MultiCountsMapRequest {
-  repeated int32 ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated int64 ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message QueryCountsMapRequest {
-  //
-  optional int32 id = 1;
+  // ID
+  optional int64 id = 1;
   // 键
   optional string key = 2;
   // 值
@@ -229,16 +226,19 @@ message QueryCountsMapRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message ListCountsMapRequest {
-  //
-  optional int32 id = 1;
+  // ID
+  optional int64 id = 1;
   // 键
   optional string key = 2;
   // 值
@@ -272,9 +272,12 @@ message ListCountsMapRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -282,36 +285,6 @@ message ListCountsMapRequest {
 message EngagementActiveFenceDetailReply {
   // ID
   string id = 1;
-  // BizCall 服务
-  string service = 2;
-  // 归属键摘要
-  string identityDigest = 3;
-  // BizCall 稳定动作
-  string action = 4;
-  // 并发范围摘要
-  string scopeDigest = 5;
-  // 当前会话 ID
-  optional string currentSessionID = 6;
-  // 当前 fence generation
-  optional string currentFenceGeneration = 7;
-  // 当前热状态 epoch
-  uint64 currentHotStateEpoch = 8;
-  // 当前会话状态
-  string currentStatus = 9;
-  // pending Open 或清理 operation
-  optional string pendingOperationID = 10;
-  // pending 会话 ID
-  optional string pendingSessionID = 11;
-  // 预期 predecessor 会话
-  optional string expectedCurrentSessionID = 12;
-  // 预期 predecessor fence
-  optional string expectedCurrentFence = 13;
-  // 预期 predecessor epoch
-  optional uint64 expectedCurrentEpoch = 14;
-  // pending 阶段
-  string pendingPhase = 15;
-  // pending 更新时间
-  optional int64 pendingUpdatedAtUnixMS = 16;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -353,46 +326,6 @@ message MultiEngagementActiveFenceRequest {
 message EngagementConsumerCheckpointDetailReply {
   // ID
   string id = 1;
-  // 路由版本
-  string routeVersion = 2;
-  // 路由分片
-  uint32 routeShard = 3;
-  // 当前协调者
-  optional string ownerID = 4;
-  // 单调 lease fence
-  uint64 leaseFence = 5;
-  // lease 截止时间
-  int64 leaseUntilUnixMS = 6;
-  // 已投递水位
-  string deliveredStreamID = 7;
-  // 已投递毫秒段
-  uint64 deliveredStreamMillis = 8;
-  // 已投递序列段
-  uint64 deliveredStreamSequence = 9;
-  // 已建账水位
-  string ledgeredThroughStreamID = 10;
-  // 已建账毫秒段
-  uint64 ledgeredThroughMillis = 11;
-  // 已建账序列段
-  uint64 ledgeredThroughSequence = 12;
-  // 安全提交水位
-  string safeCommittedStreamID = 13;
-  // 安全提交毫秒段
-  uint64 safeCommittedMillis = 14;
-  // 安全提交序列段
-  uint64 safeCommittedSequence = 15;
-  // 最早阻塞水位
-  optional string earliestHoleStreamID = 16;
-  // 最早阻塞毫秒段
-  optional uint64 earliestHoleMillis = 17;
-  // 最早阻塞序列段
-  optional uint64 earliestHoleSequence = 18;
-  // 阻塞条目数量
-  uint64 holeCount = 19;
-  // 未裁剪事件数
-  uint64 untrimmedEventCount = 20;
-  // 协调者心跳时间
-  int64 heartbeatAtUnixMS = 21;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -430,54 +363,6 @@ message MultiEngagementConsumerCheckpointRequest {
 message EngagementControlAuditDetailReply {
   // ID
   string id = 1;
-  // 控制操作 ID
-  string operationID = 2;
-  // 控制 manifest 摘要
-  string manifestDigest = 3;
-  // 控制动作
-  string action = 4;
-  // 控制状态
-  string status = 5;
-  // 操作员标识
-  string operator = 6;
-  // 审批或工单标识
-  string ticket = 7;
-  // 操作原因
-  string reason = 8;
-  // 路由版本
-  string routeVersion = 9;
-  // 预期 epoch
-  uint64 expectedEpoch = 10;
-  // 操作前 epoch
-  optional uint64 beforeEpoch = 11;
-  // 操作后 epoch
-  optional uint64 afterEpoch = 12;
-  // 操作前 registry 摘要
-  optional string beforeRegistryDigest = 13;
-  // 操作后 registry 摘要
-  optional string afterRegistryDigest = 14;
-  // 操作前 active-set 摘要
-  optional string beforeActiveSetDigest = 15;
-  // 操作后 active-set 摘要
-  optional string afterActiveSetDigest = 16;
-  // 操作前 gate 摘要
-  optional string beforeGateDigest = 17;
-  // 操作后 gate 摘要
-  optional string afterGateDigest = 18;
-  // 容量报告摘要
-  string capacityDigest = 19;
-  // 运行证据摘要
-  string evidenceDigest = 20;
-  // 持久化 provider 摘要
-  string providerDigest = 21;
-  // 拓扑摘要
-  string topologyDigest = 22;
-  // 错误类别
-  optional string errorClass = 23;
-  // 请求时间
-  int64 requestedAtUnixMS = 24;
-  // 完成时间
-  optional int64 completedAtUnixMS = 25;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -515,16 +400,6 @@ message MultiEngagementControlAuditRequest {
 message EngagementCoverageBucketDetailReply {
   // ID
   string id = 1;
-  // 归属键摘要
-  string identityDigest = 2;
-  // 业务对象摘要
-  string bizCallDigest = 3;
-  // 内容版本摘要
-  string revisionDigest = 4;
-  // 分钟桶起始毫秒
-  int64 bucketStartUnixMS = 5;
-  // 有序且不相交的半开毫秒区间 JSON
-  string intervals = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -566,88 +441,6 @@ message MultiEngagementCoverageBucketRequest {
 message EngagementEventLedgerDetailReply {
   // ID
   string id = 1;
-  // 路由版本
-  string routeVersion = 2;
-  // 路由分片
-  uint32 routeShard = 3;
-  // Canonical Stream ID
-  string streamID = 4;
-  // Stream ID 毫秒段
-  uint64 streamMillis = 5;
-  // Stream ID 序列段
-  uint64 streamSequence = 6;
-  // 原始 payload 摘要
-  string rawPayloadDigest = 7;
-  // 领域事件 ID
-  optional string eventID = 8;
-  // Canonical replacement Stream ID
-  optional string canonicalStreamID = 9;
-  // 替换 Stream ID
-  optional string replacementStreamID = 10;
-  // 可解析租户 ID
-  optional string tenantID = 11;
-  // 可解析 BizCall 服务
-  optional string service = 12;
-  // 可解析会话 ID
-  optional string sessionID = 13;
-  // 领域序列
-  optional uint64 sequence = 14;
-  // 缺口起点
-  optional uint64 gapFrom = 15;
-  // 缺口终点
-  optional uint64 gapTo = 16;
-  // 服务端判定
-  optional string decision = 17;
-  // 安全原因码
-  optional string reason = 18;
-  // 请求摘要
-  optional string requestDigest = 19;
-  // 本事件接受毫秒
-  int64 acceptedMS = 20;
-  // 服务端时间下界
-  optional int64 serverTimeLowerUnixMS = 21;
-  // 服务端时间上界
-  optional int64 serverTimeUpperUnixMS = 22;
-  // 消费状态
-  string consumeStatus = 23;
-  // 追加耐久状态
-  string appendDurabilityState = 24;
-  // APPEND_DURABLE marker 摘要
-  optional string appendMarkerDigest = 25;
-  // producer finalized 摘要
-  optional string producerFinalizedDigest = 26;
-  // append marker 清理状态
-  string appendMarkerCleanupStatus = 27;
-  // 解析错误类别
-  optional string parseErrorClass = 28;
-  // 有限风险码
-  optional string riskCode = 29;
-  // 最新修复 attempt
-  optional string latestRepairAttemptID = 30;
-  // 最新修复动作
-  optional string latestRepairAction = 31;
-  // 最新修复状态
-  optional string latestRepairStatus = 32;
-  // 最新修复后摘要
-  optional string latestRepairAfterDigest = 33;
-  // 事件配额 reservation
-  optional string quotaReservationID = 34;
-  // 配额释放状态
-  string releaseStatus = 35;
-  // 配额释放尝试次数
-  uint32 releaseAttempt = 36;
-  // 配额释放错误类别
-  optional string releaseErrorClass = 37;
-  // 配额释放时间
-  optional int64 releasedAtUnixMS = 38;
-  // 配额 marker 清理状态
-  string markerCleanupStatus = 39;
-  // 本事件区间的客户端坐标起点
-  optional int64 progressOffsetBegin = 40;
-  // 本事件报告的客户端坐标终点
-  optional int64 progressOffsetEnd = 41;
-  // 客户端自报发生时间，仅作风险证据
-  optional int64 clientOccurredAtUnixMS = 42;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -685,44 +478,6 @@ message MultiEngagementEventLedgerRequest {
 message EngagementProgressDetailReply {
   // ID
   string id = 1;
-  // BizCall 服务
-  string service = 2;
-  // 归属类型
-  string identityKind = 3;
-  // 归属键摘要
-  string identityDigest = 4;
-  // 匿名 Client ID 版本
-  optional string clientIDVersion = 5;
-  // 匿名 Client ID
-  optional string clientID = 6;
-  // 主体账号域
-  optional string principalAuthority = 7;
-  // 主体不透明 ID
-  optional string principalID = 8;
-  // BizCall 稳定动作
-  string action = 9;
-  // BizCall 业务对象 ID
-  string bizID = 10;
-  // BizCall 引用摘要
-  string bizCallDigest = 11;
-  // 业务不可变版本
-  string bizRevision = 12;
-  // 业务版本摘要
-  string revisionDigest = 13;
-  // 权威累计毫秒
-  int64 acceptedMS = 14;
-  // 产生过正增量的不同会话数
-  uint64 sessionCount = 15;
-  // 最后领域事件 ID
-  optional string lastEventID = 16;
-  // 权威聚合修订号
-  uint64 revision = 17;
-  // 权威结果时间水位
-  int64 asOfUnixMS = 18;
-  // 跨会话有效时间区间并集毫秒
-  int64 uniqueAcceptedMS = 19;
-  // 已纳入并集投影的原始增量毫秒，与 acceptedMS 相等才完整
-  int64 uniqueSourceMS = 20;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -764,42 +519,6 @@ message MultiEngagementProgressRequest {
 message EngagementRepairAuditDetailReply {
   // ID
   string id = 1;
-  // 修复尝试 ID
-  string attemptID = 2;
-  // 路由版本
-  string routeVersion = 3;
-  // 路由分片
-  uint32 routeShard = 4;
-  // 目标 Stream ID
-  string streamID = 5;
-  // Stream 毫秒段
-  uint64 streamMillis = 6;
-  // Stream 序列段
-  uint64 streamSequence = 7;
-  // 修复动作
-  string action = 8;
-  // 尝试状态
-  string status = 9;
-  // 操作员标识
-  string operator = 10;
-  // 审批或工单标识
-  string ticket = 11;
-  // 操作原因
-  string reason = 12;
-  // 预期目标摘要
-  string expectedDigest = 13;
-  // 修复前摘要
-  optional string beforeDigest = 14;
-  // 修复后摘要
-  optional string afterDigest = 15;
-  // 修复 manifest 摘要
-  string manifestDigest = 16;
-  // 错误类别
-  optional string errorClass = 17;
-  // 请求时间
-  int64 requestedAtUnixMS = 18;
-  // 完成时间
-  optional int64 completedAtUnixMS = 19;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -837,34 +556,6 @@ message MultiEngagementRepairAuditRequest {
 message EngagementSegmentDetailReply {
   // ID
   string id = 1;
-  // 区间 ID
-  string segmentID = 2;
-  // 会话 ID
-  string sessionID = 3;
-  // 会话内区间序号
-  uint32 segmentNo = 4;
-  // 首序列
-  uint64 firstSequence = 5;
-  // 末序列
-  uint64 lastSequence = 6;
-  // 服务端开始下界
-  int64 serverStartLowerUnixMS = 7;
-  // 服务端开始上界
-  int64 serverStartUpperUnixMS = 8;
-  // 服务端结束下界
-  int64 serverEndLowerUnixMS = 9;
-  // 服务端结束上界
-  int64 serverEndUpperUnixMS = 10;
-  // 区间权威累计毫秒
-  int64 acceptedMS = 11;
-  // 可选坐标起点
-  optional int64 offsetBegin = 12;
-  // 可选坐标终点
-  optional int64 offsetEnd = 13;
-  // 封段原因
-  string closeReason = 14;
-  // 策略版本
-  string policyVersion = 15;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -906,142 +597,6 @@ message MultiEngagementSegmentRequest {
 message EngagementSessionDetailReply {
   // ID
   string id = 1;
-  // 会话 UUID
-  string sessionID = 2;
-  // BizCall 服务
-  string service = 3;
-  // BizCall 稳定动作
-  string action = 4;
-  // Client ID 版本
-  string clientIDVersion = 5;
-  // 客户端实例 ID
-  string clientID = 6;
-  // 主体账号域
-  optional string principalAuthority = 7;
-  // 主体不透明 ID
-  optional string principalID = 8;
-  // 归属类型
-  string identityKind = 9;
-  // 归属键摘要
-  string identityDigest = 10;
-  // BizCall 业务对象 ID
-  string bizID = 11;
-  // BizCall 引用摘要
-  string bizCallDigest = 12;
-  // 业务不可变版本
-  string bizRevision = 13;
-  // 业务版本摘要
-  string revisionDigest = 14;
-  // 上下文类型
-  optional string contextType = 15;
-  // 上下文不透明 ID
-  optional string contextID = 16;
-  // 冻结策略版本
-  string policyVersion = 17;
-  // 冻结策略摘要
-  string policySnapshotDigest = 18;
-  // 版本化策略快照
-  string policySnapshot = 19;
-  // 路由版本
-  string routeVersion = 20;
-  // 路由分片
-  uint32 routeShard = 21;
-  // Open 幂等键摘要
-  string openKeyHash = 22;
-  // Open 调用输入摘要
-  string openInputDigest = 23;
-  // Open 预准入 reservation
-  string openReservationID = 24;
-  // Open 预准入状态
-  string openPreAdmissionState = 25;
-  // Open saga 阶段
-  string sagaPhase = 26;
-  // 打开时间下界
-  int64 openedAtLowerUnixMS = 27;
-  // 打开时间上界
-  int64 openedAtUpperUnixMS = 28;
-  // 对外打开时间
-  int64 openedAtUnixMS = 29;
-  // 授权截止时间
-  int64 authorizationNotAfterUnixMS = 30;
-  // 业务绝对截止时间
-  optional int64 absoluteDeadlineUnixMS = 31;
-  // 会话硬截止时间
-  int64 sessionHardDeadlineUnixMS = 32;
-  // Open 最晚收敛时间
-  int64 openSagaLatestFinalizeAtUnixMS = 33;
-  // 下次终止候选时间
-  optional int64 nextExpiryAtUnixMS = 34;
-  // 高熵 fence generation
-  string fenceGeneration = 35;
-  // 热状态 epoch
-  uint64 hotStateEpoch = 36;
-  // 最后完成序列
-  uint64 lastFinalizedSequence = 37;
-  // 已持久化序列
-  uint64 persistedSequence = 38;
-  // 阻塞序列
-  optional uint64 blockedSequence = 39;
-  // 最后事件 ID
-  optional string lastEventID = 40;
-  // 终态事件 ID
-  optional string terminalEventID = 41;
-  // 终态截断序列
-  optional uint64 terminalCutoffSequence = 42;
-  // 终态 fence
-  optional string terminalFence = 43;
-  // 终态 epoch
-  optional uint64 terminalEpoch = 44;
-  // 终态原因
-  optional string terminalReason = 45;
-  // 终态时间
-  optional int64 terminalAtUnixMS = 46;
-  // 最后处理的 Stream ID
-  optional string lastProcessedStreamID = 47;
-  // 最后 Stream 毫秒段
-  optional uint64 lastProcessedStreamMillis = 48;
-  // 最后 Stream 序列段
-  optional uint64 lastProcessedStreamSequence = 49;
-  // 权威累计毫秒
-  int64 acceptedMS = 50;
-  // 是否已计入 Session 数
-  bool progressCounted = 51;
-  // 会话状态
-  string status = 52;
-  // 有限风险码
-  optional string riskCode = 53;
-  // Canonical Open Reply
-  optional string openReplySnapshot = 54;
-  // Canonical Open Reply 摘要
-  optional string openReplyDigest = 55;
-  // Open receipt 完成时间
-  optional int64 openReceiptCompletedAtUnixMS = 56;
-  // Open 最短恢复窗口
-  optional int64 openRetryUntilUnixMS = 57;
-  // Open 是否仍可恢复原响应
-  bool openIdempotencyQueryable = 58;
-  // Open receipt 清理状态
-  string openReceiptCleanupStatus = 59;
-  // Open key tombstone 状态
-  string openKeyTombstoneStatus = 60;
-  // Open key tombstone 摘要
-  optional string openKeyTombstoneDigest = 61;
-  // Open abort 状态
-  string openAbortStatus = 62;
-  // Open abort 摘要
-  optional string openAbortDigest = 63;
-  // 热状态清理状态
-  string hotCleanupStatus = 64;
-  // 回复 tombstone 状态
-  string replyTombstoneStatus = 65;
-  // 回复 tombstone 截止时间
-  optional int64 replyTombstoneUntilUnixMS = 66;
-  // 活跃会话配额 reservation
-  optional string activeQuotaReservationID = 67;
-  // 活跃配额状态
-  string activeQuotaState = 68;
-  // 活跃配额 marker 清理状态
-  string activeQuotaMarkerCleanupStatus = 69;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -1139,79 +694,6 @@ message MultiProjectionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
-message AddProjectionRequest {
-  // [必填] 调用方服务
-  string service = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
-  // [必填] 业务动作
-  string action = 3 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
-  // 统计来源类型
-  string sourceType = 4 [(buf.validate.field).string = {max_len: 31}];
-  // 投影目标类型
-  string targetType = 5 [(buf.validate.field).string = {max_len: 31}];
-  // [必填] 目标索引
-  string targetIndex = 6 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
-  ];
-  // 文档 ID 模式
-  string docIDMode = 7 [(buf.validate.field).string = {max_len: 31}];
-  // 投影主字段
-  string rootField = 8 [(buf.validate.field).string = {max_len: 63}];
-  // 允许投影的子字段
-  repeated string subFields = 9;
-  // 字段映射
-  map<string, string> fieldMapping = 10;
-  // 是否启用
-  bool enabled = 11;
-  // 备注
-  optional string remark = 12 [(buf.validate.field).string = {max_len: 511}];
-}
-
-message BatchAddProjectionRequest {
-  repeated AddProjectionRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message EditProjectionRequest {
-  // ID
-  string id = 1;
-  // 调用方服务
-  optional string service = 2 [(buf.validate.field).string = {max_len: 63}];
-  // 业务动作
-  optional string action = 3 [(buf.validate.field).string = {max_len: 63}];
-  // 统计来源类型
-  optional string sourceType = 4 [(buf.validate.field).string = {max_len: 31}];
-  // 投影目标类型
-  optional string targetType = 5 [(buf.validate.field).string = {max_len: 31}];
-  // 目标索引
-  optional string targetIndex = 6 [(buf.validate.field).string = {max_len: 127}];
-  // 文档 ID 模式
-  optional string docIDMode = 7 [(buf.validate.field).string = {max_len: 31}];
-  // 投影主字段
-  optional string rootField = 8 [(buf.validate.field).string = {max_len: 63}];
-  // 允许投影的子字段
-  repeated string subFields = 9;
-  // 允许投影的子字段 为空时忽略更新
-  bool subFieldsIgnoreUpdateIfEmpty = 681;
-  // 字段映射
-  map<string, string> fieldMapping = 10;
-  // 字段映射 为空时忽略更新
-  bool fieldMappingIgnoreUpdateIfEmpty = 701;
-  // 是否启用
-  optional bool enabled = 11;
-  // 备注
-  optional string remark = 12 [(buf.validate.field).string = {max_len: 511}];
-}
-
-message BatchEditProjectionRequest {
-  repeated EditProjectionRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
 message QueryProjectionRequest {
   // ID
   optional string id = 1;
@@ -1276,9 +758,12 @@ message QueryProjectionRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1347,9 +832,12 @@ message ListProjectionRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1357,11 +845,11 @@ message ListProjectionRequest {
 message QueryTemplateDetailReply {
   // ID
   string id = 1;
-  //
+  // 模板稳定编码
   string code = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   int64 createTime = 201;
@@ -1393,11 +881,11 @@ message QueryTemplateMultiReply {
 message QueryTemplateRowsItem {
   // ID
   string id = 1;
-  //
+  // 模板稳定编码
   string code = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   int64 createTime = 201;
@@ -1451,11 +939,11 @@ message MultiQueryTemplateRequest {
 message QueryQueryTemplateRequest {
   // ID
   optional string id = 1;
-  //
+  // 模板稳定编码
   optional string code = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   optional int64 createTime = 201;
@@ -1485,7 +973,7 @@ message QueryQueryTemplateRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 模板稳定编码 包含
   repeated string codeIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -1523,9 +1011,12 @@ message QueryQueryTemplateRequest {
   repeated string visibleTenantsAnd = 5149;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1533,11 +1024,11 @@ message QueryQueryTemplateRequest {
 message ListQueryTemplateRequest {
   // ID
   optional string id = 1;
-  //
+  // 模板稳定编码
   optional string code = 2;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 3;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 4;
   // 创建时间
   optional int64 createTime = 201;
@@ -1567,7 +1058,7 @@ message ListQueryTemplateRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 模板稳定编码 包含
   repeated string codeIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -1605,17 +1096,20 @@ message ListQueryTemplateRequest {
   repeated string visibleTenantsAnd = 5149;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message QueryTemplateDraftInput {
-  //
+  // 结果缓存秒数
   int32 cacheTTLSeconds = 7;
-  //
+  // 查询租户数据范围
   string dataScope = 11 [(buf.validate.field).string = {
     in: [
       "tenant",
@@ -1623,17 +1117,17 @@ message QueryTemplateDraftInput {
       "public"
     ]
   }];
-  // [必填]
+  // [必填] OpenSearch 数据源编码
   string dataSource = 5 [(buf.validate.field).required = true];
-  //
+  // 版本说明
   optional string description = 4;
-  //
+  // 模板参数定义
   google.protobuf.Struct parameters = 8;
-  // [必填]
+  // [必填] 受控 OpenSearch 查询 DSL
   google.protobuf.Struct queryDSL = 9 [(buf.validate.field).required = true];
-  //
+  // 明细模式允许返回的字段列表
   repeated string resultFields = 10;
-  // [必填]
+  // [必填] 查询结果模式
   string resultMode = 6 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
@@ -1644,12 +1138,12 @@ message QueryTemplateDraftInput {
       ]
     }
   ];
-  // [必填]
+  // [必填] 版本标题
   string title = 3 [(buf.validate.field).required = true];
 }
 
 message AddQueryTemplateRequest {
-  // [必填]
+  // [必填] 模板稳定编码
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
@@ -1697,25 +1191,25 @@ message ActivateQueryTemplateVersionRequest {
 message QueryTemplateVersionDetailReply {
   // ID
   string id = 1;
-  //
+  // 所属统计查询模板 ID
   string queryTemplateID = 2;
-  //
+  // 版本标题
   string title = 3;
-  //
+  // 版本说明
   optional string description = 4;
-  //
+  // OpenSearch 数据源编码
   string dataSource = 5;
-  //
+  // 查询结果模式
   string resultMode = 6;
-  //
+  // 结果缓存秒数
   int32 cacheTTLSeconds = 7;
-  //
+  // 模板参数定义
   google.protobuf.Struct parameters = 8;
-  //
+  // 受控 OpenSearch 查询 DSL
   google.protobuf.Struct queryDSL = 9;
-  //
+  // 明细模式允许返回的字段列表
   repeated string resultFields = 10;
-  //
+  // 查询租户数据范围
   string dataScope = 11;
   // 创建时间
   int64 createTime = 201;
@@ -1746,19 +1240,19 @@ message QueryTemplateVersionMultiReply {
 message QueryTemplateVersionRowsItem {
   // ID
   string id = 1;
-  //
+  // 所属统计查询模板 ID
   string queryTemplateID = 2;
-  //
+  // 版本标题
   string title = 3;
-  //
+  // 版本说明
   optional string description = 4;
-  //
+  // OpenSearch 数据源编码
   string dataSource = 5;
-  //
+  // 查询结果模式
   string resultMode = 6;
-  //
+  // 结果缓存秒数
   int32 cacheTTLSeconds = 7;
-  //
+  // 查询租户数据范围
   string dataScope = 11;
   // 创建时间
   int64 createTime = 201;
@@ -1811,15 +1305,15 @@ message MultiQueryTemplateVersionRequest {
 message QueryQueryTemplateVersionRequest {
   // ID
   optional string id = 1;
-  //
+  // 所属统计查询模板 ID
   optional string queryTemplateID = 2;
-  //
+  // 版本标题
   optional string title = 3;
-  //
+  // 版本说明
   optional string description = 4;
-  //
+  // OpenSearch 数据源编码
   optional string dataSource = 5;
-  //  取值:aggregation,hits,count
+  // 查询结果模式 取值:aggregation,hits,count
   optional string resultMode = 6 [(buf.validate.field).string = {
     in: [
       "aggregation",
@@ -1827,9 +1321,9 @@ message QueryQueryTemplateVersionRequest {
       "count"
     ]
   }];
-  //
+  // 结果缓存秒数
   optional int32 cacheTTLSeconds = 7;
-  //  取值:tenant,related,public
+  // 查询租户数据范围 取值:tenant,related,public
   optional string dataScope = 11 [(buf.validate.field).string = {
     in: [
       "tenant",
@@ -1868,7 +1362,7 @@ message QueryQueryTemplateVersionRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 所属统计查询模板 ID 包含
   repeated string queryTemplateIDIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -1926,9 +1420,12 @@ message QueryQueryTemplateVersionRequest {
   optional int64 publishedTimeLte = 5346;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1936,15 +1433,15 @@ message QueryQueryTemplateVersionRequest {
 message ListQueryTemplateVersionRequest {
   // ID
   optional string id = 1;
-  //
+  // 所属统计查询模板 ID
   optional string queryTemplateID = 2;
-  //
+  // 版本标题
   optional string title = 3;
-  //
+  // 版本说明
   optional string description = 4;
-  //
+  // OpenSearch 数据源编码
   optional string dataSource = 5;
-  //  取值:aggregation,hits,count
+  // 查询结果模式 取值:aggregation,hits,count
   optional string resultMode = 6 [(buf.validate.field).string = {
     in: [
       "aggregation",
@@ -1952,9 +1449,9 @@ message ListQueryTemplateVersionRequest {
       "count"
     ]
   }];
-  //
+  // 结果缓存秒数
   optional int32 cacheTTLSeconds = 7;
-  //  取值:tenant,related,public
+  // 查询租户数据范围 取值:tenant,related,public
   optional string dataScope = 11 [(buf.validate.field).string = {
     in: [
       "tenant",
@@ -1993,7 +1490,7 @@ message ListQueryTemplateVersionRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 所属统计查询模板 ID 包含
   repeated string queryTemplateIDIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -2051,9 +1548,12 @@ message ListQueryTemplateVersionRequest {
   optional int64 publishedTimeLte = 5346;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

@@ -41,12 +41,6 @@ service BaseStaticPortalPlus {
   // 获取私有文件访问权限（支持批量，返回预签名 URL）
   rpc GetPrivateFileAccess(GetPrivateFileAccessRequest)
       returns (GetPrivateFileAccessReply) {};
-  // 清理文档内容中的预签名 URL（移除授权参数）
-  rpc CleanPresignedURLsInContent(CleanPresignedURLsInContentRequest)
-      returns (api.apicommon.Str) {};
-  // 重新授权文档内容中的 URL（添加授权参数）
-  rpc ReauthorizeURLsInContent(ReauthorizeURLsInContentRequest)
-      returns (ReauthorizeURLsInContentReply) {};
   // [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
   rpc UploadFromURL(UploadFromURLRequest) returns (UploadTaskPortalDetailReply) {
     option (google.api.http) = {

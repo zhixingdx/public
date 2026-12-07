@@ -7,6 +7,7 @@
 package dataset
 
 import (
+	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -480,16 +481,18 @@ var File_base_dataset_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_dataset_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"\"base/dataset/v1/plus_message.proto\x12\x10api.base.dataset\x1a\x1cgoogle/protobuf/struct.proto\"\x8c\x01\n" +
-	"\x14SetVisibilityRequest\x12\x12\n" +
-	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\tR\x02id\x12(\n" +
-	"\x0fvisibilityScope\x18\x03 \x01(\tR\x0fvisibilityScope\x12&\n" +
-	"\x0evisibleTenants\x18\x04 \x03(\tR\x0evisibleTenants\"m\n" +
-	"\x12ReadDatasetRequest\x12\x12\n" +
-	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12!\n" +
-	"\tversionID\x18\x03 \x01(\tH\x00R\tversionID\x88\x01\x01B\f\n" +
+	"\"base/dataset/v1/plus_message.proto\x12\x10api.base.dataset\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xfe\x01\n" +
+	"\x14SetVisibilityRequest\x12=\n" +
+	"\x04kind\x18\x01 \x01(\tB)\xbaH&r$R\n" +
+	"dictionaryR\x06objectR\x06schemaR\x06regionR\x04kind\x12\x19\n" +
+	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x02id\x12Q\n" +
+	"\x0fvisibilityScope\x18\x03 \x01(\tB'\xbaH$r\"R\binternalR\atenantsR\x05crossR\x06publicR\x0fvisibilityScope\x129\n" +
+	"\x0evisibleTenants\x18\x04 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18?R\x0evisibleTenants\"\xa4\x01\n" +
+	"\x12ReadDatasetRequest\x125\n" +
+	"\x04kind\x18\x01 \x01(\tB!\xbaH\x1er\x1cR\n" +
+	"dictionaryR\x06objectR\x06schemaR\x04kind\x12\x1d\n" +
+	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\x04name\x12*\n" +
+	"\tversionID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x00R\tversionID\x88\x01\x01B\f\n" +
 	"\n" +
 	"_versionID\"\xa6\x02\n" +
 	"\x15PublishedDatasetReply\x12\x12\n" +
@@ -500,15 +503,16 @@ const file_base_dataset_v1_plus_message_proto_rawDesc = "" +
 	"\brevision\x18\x05 \x01(\x03R\brevision\x121\n" +
 	"\aoptions\x18\x06 \x03(\v2\x17.google.protobuf.StructR\aoptions\x121\n" +
 	"\acontent\x18\a \x01(\v2\x17.google.protobuf.StructR\acontent\x12/\n" +
-	"\x06schema\x18\b \x01(\v2\x17.google.protobuf.StructR\x06schema\"e\n" +
-	"\x15RegionChildrenRequest\x12\x1e\n" +
+	"\x06schema\x18\b \x01(\v2\x17.google.protobuf.StructR\x06schema\"\x87\x01\n" +
+	"\x15RegionChildrenRequest\x12'\n" +
 	"\n" +
-	"parentCode\x18\x01 \x01(\tR\n" +
-	"parentCode\x12\x14\n" +
-	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12\x16\n" +
-	"\x06offset\x18\x03 \x01(\x05R\x06offset\"*\n" +
-	"\x12RegionCodesRequest\x12\x14\n" +
-	"\x05codes\x18\x01 \x03(\tR\x05codes\"l\n" +
+	"parentCode\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\n" +
+	"parentCode\x12 \n" +
+	"\x05limit\x18\x02 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xfa\x01(\x00R\x05limit\x12#\n" +
+	"\x06offset\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x00R\x06offset\"?\n" +
+	"\x12RegionCodesRequest\x12)\n" +
+	"\x05codes\x18\x01 \x03(\tB\x13\xbaH\x10\x92\x01\r\b\x01\x10\xc8\x01\"\x06r\x04\x10\x01\x18\x1fR\x05codes\"l\n" +
 	"\n" +
 	"RegionItem\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x1e\n" +

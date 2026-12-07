@@ -13,6 +13,7 @@ option java_multiple_files = true;
 option java_package = "api.base.workflow";
 
 service BaseWorkflowManagePlus {
+  // 启动平台管理侧工作流实例。
   rpc StartManagedInstance(StartManagedInstanceRequest) returns (InstanceDetailReply) {
     option (google.api.http) = {
       post: "/api/base/workflow/manage/instance/start"
@@ -20,39 +21,39 @@ service BaseWorkflowManagePlus {
     };
   }
 
-  // CancelInstance 请求 Temporal 协作式取消实例。
+  // 请求 Temporal 协作式取消实例。
   rpc CancelInstance(InstanceActionRequest) returns (InstanceDetailReply) {
     option (google.api.http) = {
       post: "/api/base/workflow/manage/instance/cancel"
       body: "*"
     };
   }
-  // TerminateInstance 强制终止 Temporal 实例。
+  // 强制终止 Temporal 实例。
   rpc TerminateInstance(InstanceActionRequest) returns (InstanceDetailReply) {
     option (google.api.http) = {
       post: "/api/base/workflow/manage/instance/terminate"
       body: "*"
     };
   }
-  // RefreshInstance 从 Temporal History 刷新实例投影。
+  // 从 Temporal History 刷新实例投影。
   rpc RefreshInstance(InstanceActionRequest) returns (InstanceDetailReply) {
     option (google.api.http) = {
       post: "/api/base/workflow/manage/instance/refresh"
       body: "*"
     };
   }
-  // DetailInstanceRuntime 查询实例快照、节点状态与脱敏 Temporal 时间线。
+  // 查询实例快照、节点状态与脱敏 Temporal 时间线。
   rpc DetailInstanceRuntime(InstanceActionRequest) returns (InstanceRuntimeReply) {
     option (google.api.http) = {get: "/api/base/workflow/manage/instance/runtime"};
   }
-  // ListInstanceRuntimeEvents 分页查询本地追加式运行事件投影。
+  // 分页查询本地追加式运行事件投影。
   rpc ListInstanceRuntimeEvents(ListInstanceRuntimeEventsRequest) returns (InstanceRuntimeEventListReply) {
     option (google.api.http) = {
       post: "/api/base/workflow/manage/instance/events"
       body: "*"
     };
   }
-  // ListTemporalWorkflowExecutions 查询 namespace 内全量 Temporal Workflow
+  // 查询 namespace 内全量 Temporal Workflow
   // Visibility。
   rpc ListTemporalWorkflowExecutions(ListTemporalWorkflowExecutionsRequest) returns (TemporalWorkflowExecutionListReply) {
     option (google.api.http) = {
@@ -60,68 +61,68 @@ service BaseWorkflowManagePlus {
       body: "*"
     };
   }
-  // DetailTemporalWorkflowHistory 查询任意 Workflow Run 的脱敏 History。
+  // 查询任意 Workflow Run 的脱敏 History。
   rpc DetailTemporalWorkflowHistory(TemporalWorkflowHistoryRequest) returns (TemporalWorkflowHistoryReply) {
     option (google.api.http) = {get: "/api/base/workflow/manage/execution/history"};
   }
-  // CreateWorkflowSchedule 直接创建 Temporal Schedule。
+  // 直接创建 Temporal Schedule。
   rpc CreateWorkflowSchedule(UpsertWorkflowScheduleRequest) returns (WorkflowScheduleReply) {
     option (google.api.http) = {
       post: "/api/base/workflow/manage/schedule/create"
       body: "*"
     };
   }
-  // UpdateWorkflowSchedule 直接更新 Temporal Schedule。
+  // 直接更新 Temporal Schedule。
   rpc UpdateWorkflowSchedule(UpsertWorkflowScheduleRequest) returns (WorkflowScheduleReply) {
     option (google.api.http) = {
       post: "/api/base/workflow/manage/schedule/update"
       body: "*"
     };
   }
-  // DetailWorkflowSchedule 直接查询 Temporal Schedule。
+  // 直接查询 Temporal Schedule。
   rpc DetailWorkflowSchedule(OneWorkflowScheduleRequest) returns (WorkflowScheduleReply) {
     option (google.api.http) = {get: "/api/base/workflow/manage/schedule/detail"};
   }
-  // ListWorkflowSchedules 直接查询 Temporal Schedule Visibility。
+  // 直接查询 Temporal Schedule Visibility。
   rpc ListWorkflowSchedules(ListWorkflowSchedulesRequest) returns (WorkflowScheduleListReply) {
     option (google.api.http) = {
       post: "/api/base/workflow/manage/schedule/list"
       body: "*"
     };
   }
-  // DeleteWorkflowSchedule 直接删除 Temporal Schedule。
+  // 直接删除 Temporal Schedule。
   rpc DeleteWorkflowSchedule(OneWorkflowScheduleRequest) returns (api.apicommon.Bool) {
     option (google.api.http) = {
       post: "/api/base/workflow/manage/schedule/delete"
       body: "*"
     };
   }
-  // PauseWorkflowSchedule 暂停 Temporal Schedule。
+  // 暂停 Temporal Schedule。
   rpc PauseWorkflowSchedule(WorkflowScheduleOperationRequest) returns (WorkflowScheduleReply) {
     option (google.api.http) = {
       post: "/api/base/workflow/manage/schedule/pause"
       body: "*"
     };
   }
-  // UnpauseWorkflowSchedule 恢复 Temporal Schedule。
+  // 恢复 Temporal Schedule。
   rpc UnpauseWorkflowSchedule(WorkflowScheduleOperationRequest) returns (WorkflowScheduleReply) {
     option (google.api.http) = {
       post: "/api/base/workflow/manage/schedule/unpause"
       body: "*"
     };
   }
-  // TriggerWorkflowSchedule 立即触发一次 Temporal Schedule。
+  // 立即触发一次 Temporal Schedule。
   rpc TriggerWorkflowSchedule(WorkflowScheduleOperationRequest) returns (WorkflowScheduleReply) {
     option (google.api.http) = {
       post: "/api/base/workflow/manage/schedule/trigger"
       body: "*"
     };
   }
-  // ListTaskQueues 查询节点和定义引用到的 Temporal Task Queue 实时状态。
+  // 查询节点和定义引用到的 Temporal Task Queue 实时状态。
   rpc ListTaskQueues(google.protobuf.Empty) returns (TaskQueueListReply) {
     option (google.api.http) = {get: "/api/base/workflow/manage/taskQueue/list"};
   }
-  // DetailTaskQueue 查询一个 Temporal Task Queue 实时状态。
+  // 查询一个 Temporal Task Queue 实时状态。
   rpc DetailTaskQueue(OneTaskQueueRequest) returns (TaskQueueReply) {
     option (google.api.http) = {get: "/api/base/workflow/manage/taskQueue/detail"};
   }

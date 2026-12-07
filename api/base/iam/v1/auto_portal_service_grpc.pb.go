@@ -35,6 +35,7 @@ const (
 	BaseIamPortal_QueryOneDepartment_FullMethodName            = "/api.base.iam.BaseIamPortal/QueryOneDepartment"
 	BaseIamPortal_QueryDepartment_FullMethodName               = "/api.base.iam.BaseIamPortal/QueryDepartment"
 	BaseIamPortal_ListDepartment_FullMethodName                = "/api.base.iam.BaseIamPortal/ListDepartment"
+	BaseIamPortal_AllDepartment_FullMethodName                 = "/api.base.iam.BaseIamPortal/AllDepartment"
 	BaseIamPortal_EnableDepartment_FullMethodName              = "/api.base.iam.BaseIamPortal/EnableDepartment"
 	BaseIamPortal_DisableDepartment_FullMethodName             = "/api.base.iam.BaseIamPortal/DisableDepartment"
 	BaseIamPortal_RestoreDepartment_FullMethodName             = "/api.base.iam.BaseIamPortal/RestoreDepartment"
@@ -74,7 +75,6 @@ const (
 	BaseIamPortal_EnableGroupRel_FullMethodName                = "/api.base.iam.BaseIamPortal/EnableGroupRel"
 	BaseIamPortal_DisableGroupRel_FullMethodName               = "/api.base.iam.BaseIamPortal/DisableGroupRel"
 	BaseIamPortal_GetGroupRelAllCache_FullMethodName           = "/api.base.iam.BaseIamPortal/GetGroupRelAllCache"
-	BaseIamPortal_GetPoliciesAllCache_FullMethodName           = "/api.base.iam.BaseIamPortal/GetPoliciesAllCache"
 	BaseIamPortal_AddPrivateRole_FullMethodName                = "/api.base.iam.BaseIamPortal/AddPrivateRole"
 	BaseIamPortal_BatchAddPrivateRole_FullMethodName           = "/api.base.iam.BaseIamPortal/BatchAddPrivateRole"
 	BaseIamPortal_EditPrivateRole_FullMethodName               = "/api.base.iam.BaseIamPortal/EditPrivateRole"
@@ -86,8 +86,6 @@ const (
 	BaseIamPortal_QueryPrivateRole_FullMethodName              = "/api.base.iam.BaseIamPortal/QueryPrivateRole"
 	BaseIamPortal_ListPrivateRole_FullMethodName               = "/api.base.iam.BaseIamPortal/ListPrivateRole"
 	BaseIamPortal_AllPrivateRole_FullMethodName                = "/api.base.iam.BaseIamPortal/AllPrivateRole"
-	BaseIamPortal_TreeRole_FullMethodName                      = "/api.base.iam.BaseIamPortal/TreeRole"
-	BaseIamPortal_TreeCacheRole_FullMethodName                 = "/api.base.iam.BaseIamPortal/TreeCacheRole"
 	BaseIamPortal_AddStaff_FullMethodName                      = "/api.base.iam.BaseIamPortal/AddStaff"
 	BaseIamPortal_BatchAddStaff_FullMethodName                 = "/api.base.iam.BaseIamPortal/BatchAddStaff"
 	BaseIamPortal_EditStaff_FullMethodName                     = "/api.base.iam.BaseIamPortal/EditStaff"
@@ -99,6 +97,7 @@ const (
 	BaseIamPortal_QueryStaff_FullMethodName                    = "/api.base.iam.BaseIamPortal/QueryStaff"
 	BaseIamPortal_CountStaff_FullMethodName                    = "/api.base.iam.BaseIamPortal/CountStaff"
 	BaseIamPortal_ListStaff_FullMethodName                     = "/api.base.iam.BaseIamPortal/ListStaff"
+	BaseIamPortal_AllStaff_FullMethodName                      = "/api.base.iam.BaseIamPortal/AllStaff"
 	BaseIamPortal_EnableStaff_FullMethodName                   = "/api.base.iam.BaseIamPortal/EnableStaff"
 	BaseIamPortal_DisableStaff_FullMethodName                  = "/api.base.iam.BaseIamPortal/DisableStaff"
 	BaseIamPortal_RestoreStaff_FullMethodName                  = "/api.base.iam.BaseIamPortal/RestoreStaff"
@@ -149,13 +148,15 @@ type BaseIamPortalClient interface {
 	QueryDepartment(ctx context.Context, in *QueryDepartmentPortalRequest, opts ...grpc.CallOption) (*DepartmentPortalMultiReply, error)
 	// 获取部门列表
 	ListDepartment(ctx context.Context, in *ListDepartmentPortalRequest, opts ...grpc.CallOption) (*DepartmentPortalListReply, error)
+	// 获取所有部门
+	AllDepartment(ctx context.Context, in *AllDepartmentPortalRequest, opts ...grpc.CallOption) (*DepartmentPortalMultiReply, error)
 	// 批量启用部门
 	EnableDepartment(ctx context.Context, in *MultiDepartmentPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用部门
 	DisableDepartment(ctx context.Context, in *MultiDepartmentPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 恢复部门归档
 	RestoreDepartment(ctx context.Context, in *RestoreDepartmentPortalRequest, opts ...grpc.CallOption) (*DepartmentPortalDetailReply, error)
-	// [免鉴权] 获取部门所有缓存
+	// [免权限] 获取部门所有缓存
 	GetDepartmentAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*DepartmentPortalMultiReply, error)
 	// 获取部门详情(跨租户)
 	DetailDepartmentCrossTenant(ctx context.Context, in *OneDepartmentPortalRequest, opts ...grpc.CallOption) (*DepartmentPortalDetailReply, error)
@@ -190,7 +191,7 @@ type BaseIamPortalClient interface {
 	// 获取员工组列表
 	ListGroup(ctx context.Context, in *ListGroupPortalRequest, opts ...grpc.CallOption) (*GroupPortalListReply, error)
 	// 获取所有员工组
-	AllGroup(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GroupPortalMultiReply, error)
+	AllGroup(ctx context.Context, in *AllGroupPortalRequest, opts ...grpc.CallOption) (*GroupPortalMultiReply, error)
 	// 批量启用员工组
 	EnableGroup(ctx context.Context, in *MultiGroupPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用员工组
@@ -220,15 +221,13 @@ type BaseIamPortalClient interface {
 	// 获取员工组成员关系列表
 	ListGroupRel(ctx context.Context, in *ListGroupRelPortalRequest, opts ...grpc.CallOption) (*GroupRelPortalListReply, error)
 	// 获取所有员工组成员关系
-	AllGroupRel(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GroupRelPortalMultiReply, error)
+	AllGroupRel(ctx context.Context, in *AllGroupRelPortalRequest, opts ...grpc.CallOption) (*GroupRelPortalMultiReply, error)
 	// 批量启用员工组成员关系
 	EnableGroupRel(ctx context.Context, in *MultiGroupRelPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用员工组成员关系
 	DisableGroupRel(ctx context.Context, in *MultiGroupRelPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取员工组成员关系所有缓存
 	GetGroupRelAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GroupRelPortalMultiReply, error)
-	// 获取策略所有缓存
-	GetPoliciesAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PoliciesPortalMultiReply, error)
 	// 添加私有角色
 	AddPrivateRole(ctx context.Context, in *AddPrivateRolePortalRequest, opts ...grpc.CallOption) (*PrivateRolePortalDetailReply, error)
 	// 批量添加私有角色
@@ -250,11 +249,7 @@ type BaseIamPortalClient interface {
 	// 获取私有角色列表
 	ListPrivateRole(ctx context.Context, in *ListPrivateRolePortalRequest, opts ...grpc.CallOption) (*PrivateRolePortalListReply, error)
 	// 获取所有私有角色
-	AllPrivateRole(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PrivateRolePortalMultiReply, error)
-	// 获取树结构系统角色
-	TreeRole(ctx context.Context, in *TreeRoleRequest, opts ...grpc.CallOption) (*RolePortalTreeReply, error)
-	// 获取树结构缓存系统角色
-	TreeCacheRole(ctx context.Context, in *TreeRoleRequest, opts ...grpc.CallOption) (*RolePortalTreeReply, error)
+	AllPrivateRole(ctx context.Context, in *AllPrivateRolePortalRequest, opts ...grpc.CallOption) (*PrivateRolePortalMultiReply, error)
 	// 添加人员
 	AddStaff(ctx context.Context, in *AddStaffPortalRequest, opts ...grpc.CallOption) (*StaffPortalDetailReply, error)
 	// 批量添加人员
@@ -277,6 +272,8 @@ type BaseIamPortalClient interface {
 	CountStaff(ctx context.Context, in *QueryStaffPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取人员列表
 	ListStaff(ctx context.Context, in *ListStaffPortalRequest, opts ...grpc.CallOption) (*StaffPortalListReply, error)
+	// 获取所有人员
+	AllStaff(ctx context.Context, in *AllStaffPortalRequest, opts ...grpc.CallOption) (*StaffPortalRowsReply, error)
 	// 批量启用人员
 	EnableStaff(ctx context.Context, in *MultiStaffPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用人员
@@ -301,15 +298,15 @@ type BaseIamPortalClient interface {
 	CountStaffCrossTenant(ctx context.Context, in *QueryStaffPortalCrossTenantRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取人员列表(跨租户)
 	ListStaffCrossTenant(ctx context.Context, in *ListStaffPortalCrossTenantRequest, opts ...grpc.CallOption) (*StaffPortalListReply, error)
-	// [免鉴权] 获取人员公开详情
+	// [免权限] 获取人员公开详情
 	PublicDetailStaff(ctx context.Context, in *OneStaffPortalRequest, opts ...grpc.CallOption) (*StaffPortalPublicDetailReply, error)
-	// [免鉴权] 批量获取人员公开详情
+	// [免权限] 批量获取人员公开详情
 	PublicMultiStaff(ctx context.Context, in *MultiStaffPortalRequest, opts ...grpc.CallOption) (*StaffPortalPublicMultiReply, error)
-	// [免鉴权] 查询人员公开
+	// [免权限] 查询人员公开
 	PublicQueryStaff(ctx context.Context, in *QueryStaffPortalRequest, opts ...grpc.CallOption) (*StaffPortalPublicMultiReply, error)
-	// [免鉴权] 获取人员公开列表
+	// [免权限] 获取人员公开列表
 	PublicListStaff(ctx context.Context, in *ListStaffPortalRequest, opts ...grpc.CallOption) (*StaffPortalPublicListReply, error)
-	// [免鉴权] 获取所有人员公开
+	// [免权限] 获取所有人员公开
 	PublicAllStaff(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*StaffPortalPublicMultiReply, error)
 	// 敏感读取仅 gRPC，明文输出前必须完成独立授权和审计。
 	DetailStaffWithoutMask(ctx context.Context, in *OneStaffPortalRequest, opts ...grpc.CallOption) (*StaffPortalDetailReply, error)
@@ -435,6 +432,16 @@ func (c *baseIamPortalClient) ListDepartment(ctx context.Context, in *ListDepart
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DepartmentPortalListReply)
 	err := c.cc.Invoke(ctx, BaseIamPortal_ListDepartment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseIamPortalClient) AllDepartment(ctx context.Context, in *AllDepartmentPortalRequest, opts ...grpc.CallOption) (*DepartmentPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DepartmentPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseIamPortal_AllDepartment_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -641,7 +648,7 @@ func (c *baseIamPortalClient) ListGroup(ctx context.Context, in *ListGroupPortal
 	return out, nil
 }
 
-func (c *baseIamPortalClient) AllGroup(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GroupPortalMultiReply, error) {
+func (c *baseIamPortalClient) AllGroup(ctx context.Context, in *AllGroupPortalRequest, opts ...grpc.CallOption) (*GroupPortalMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GroupPortalMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamPortal_AllGroup_FullMethodName, in, out, cOpts...)
@@ -791,7 +798,7 @@ func (c *baseIamPortalClient) ListGroupRel(ctx context.Context, in *ListGroupRel
 	return out, nil
 }
 
-func (c *baseIamPortalClient) AllGroupRel(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GroupRelPortalMultiReply, error) {
+func (c *baseIamPortalClient) AllGroupRel(ctx context.Context, in *AllGroupRelPortalRequest, opts ...grpc.CallOption) (*GroupRelPortalMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GroupRelPortalMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamPortal_AllGroupRel_FullMethodName, in, out, cOpts...)
@@ -825,16 +832,6 @@ func (c *baseIamPortalClient) GetGroupRelAllCache(ctx context.Context, in *empty
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GroupRelPortalMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamPortal_GetGroupRelAllCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamPortalClient) GetPoliciesAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PoliciesPortalMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PoliciesPortalMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamPortal_GetPoliciesAllCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -941,30 +938,10 @@ func (c *baseIamPortalClient) ListPrivateRole(ctx context.Context, in *ListPriva
 	return out, nil
 }
 
-func (c *baseIamPortalClient) AllPrivateRole(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PrivateRolePortalMultiReply, error) {
+func (c *baseIamPortalClient) AllPrivateRole(ctx context.Context, in *AllPrivateRolePortalRequest, opts ...grpc.CallOption) (*PrivateRolePortalMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PrivateRolePortalMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamPortal_AllPrivateRole_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamPortalClient) TreeRole(ctx context.Context, in *TreeRoleRequest, opts ...grpc.CallOption) (*RolePortalTreeReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RolePortalTreeReply)
-	err := c.cc.Invoke(ctx, BaseIamPortal_TreeRole_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamPortalClient) TreeCacheRole(ctx context.Context, in *TreeRoleRequest, opts ...grpc.CallOption) (*RolePortalTreeReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RolePortalTreeReply)
-	err := c.cc.Invoke(ctx, BaseIamPortal_TreeCacheRole_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1075,6 +1052,16 @@ func (c *baseIamPortalClient) ListStaff(ctx context.Context, in *ListStaffPortal
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(StaffPortalListReply)
 	err := c.cc.Invoke(ctx, BaseIamPortal_ListStaff_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseIamPortalClient) AllStaff(ctx context.Context, in *AllStaffPortalRequest, opts ...grpc.CallOption) (*StaffPortalRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StaffPortalRowsReply)
+	err := c.cc.Invoke(ctx, BaseIamPortal_AllStaff_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1327,13 +1314,15 @@ type BaseIamPortalServer interface {
 	QueryDepartment(context.Context, *QueryDepartmentPortalRequest) (*DepartmentPortalMultiReply, error)
 	// 获取部门列表
 	ListDepartment(context.Context, *ListDepartmentPortalRequest) (*DepartmentPortalListReply, error)
+	// 获取所有部门
+	AllDepartment(context.Context, *AllDepartmentPortalRequest) (*DepartmentPortalMultiReply, error)
 	// 批量启用部门
 	EnableDepartment(context.Context, *MultiDepartmentPortalRequest) (*v1.BigNum, error)
 	// 批量禁用部门
 	DisableDepartment(context.Context, *MultiDepartmentPortalRequest) (*v1.BigNum, error)
 	// 恢复部门归档
 	RestoreDepartment(context.Context, *RestoreDepartmentPortalRequest) (*DepartmentPortalDetailReply, error)
-	// [免鉴权] 获取部门所有缓存
+	// [免权限] 获取部门所有缓存
 	GetDepartmentAllCache(context.Context, *emptypb.Empty) (*DepartmentPortalMultiReply, error)
 	// 获取部门详情(跨租户)
 	DetailDepartmentCrossTenant(context.Context, *OneDepartmentPortalRequest) (*DepartmentPortalDetailReply, error)
@@ -1368,7 +1357,7 @@ type BaseIamPortalServer interface {
 	// 获取员工组列表
 	ListGroup(context.Context, *ListGroupPortalRequest) (*GroupPortalListReply, error)
 	// 获取所有员工组
-	AllGroup(context.Context, *emptypb.Empty) (*GroupPortalMultiReply, error)
+	AllGroup(context.Context, *AllGroupPortalRequest) (*GroupPortalMultiReply, error)
 	// 批量启用员工组
 	EnableGroup(context.Context, *MultiGroupPortalRequest) (*v1.BigNum, error)
 	// 批量禁用员工组
@@ -1398,15 +1387,13 @@ type BaseIamPortalServer interface {
 	// 获取员工组成员关系列表
 	ListGroupRel(context.Context, *ListGroupRelPortalRequest) (*GroupRelPortalListReply, error)
 	// 获取所有员工组成员关系
-	AllGroupRel(context.Context, *emptypb.Empty) (*GroupRelPortalMultiReply, error)
+	AllGroupRel(context.Context, *AllGroupRelPortalRequest) (*GroupRelPortalMultiReply, error)
 	// 批量启用员工组成员关系
 	EnableGroupRel(context.Context, *MultiGroupRelPortalRequest) (*v1.BigNum, error)
 	// 批量禁用员工组成员关系
 	DisableGroupRel(context.Context, *MultiGroupRelPortalRequest) (*v1.BigNum, error)
 	// 获取员工组成员关系所有缓存
 	GetGroupRelAllCache(context.Context, *emptypb.Empty) (*GroupRelPortalMultiReply, error)
-	// 获取策略所有缓存
-	GetPoliciesAllCache(context.Context, *emptypb.Empty) (*PoliciesPortalMultiReply, error)
 	// 添加私有角色
 	AddPrivateRole(context.Context, *AddPrivateRolePortalRequest) (*PrivateRolePortalDetailReply, error)
 	// 批量添加私有角色
@@ -1428,11 +1415,7 @@ type BaseIamPortalServer interface {
 	// 获取私有角色列表
 	ListPrivateRole(context.Context, *ListPrivateRolePortalRequest) (*PrivateRolePortalListReply, error)
 	// 获取所有私有角色
-	AllPrivateRole(context.Context, *emptypb.Empty) (*PrivateRolePortalMultiReply, error)
-	// 获取树结构系统角色
-	TreeRole(context.Context, *TreeRoleRequest) (*RolePortalTreeReply, error)
-	// 获取树结构缓存系统角色
-	TreeCacheRole(context.Context, *TreeRoleRequest) (*RolePortalTreeReply, error)
+	AllPrivateRole(context.Context, *AllPrivateRolePortalRequest) (*PrivateRolePortalMultiReply, error)
 	// 添加人员
 	AddStaff(context.Context, *AddStaffPortalRequest) (*StaffPortalDetailReply, error)
 	// 批量添加人员
@@ -1455,6 +1438,8 @@ type BaseIamPortalServer interface {
 	CountStaff(context.Context, *QueryStaffPortalRequest) (*v1.BigNum, error)
 	// 获取人员列表
 	ListStaff(context.Context, *ListStaffPortalRequest) (*StaffPortalListReply, error)
+	// 获取所有人员
+	AllStaff(context.Context, *AllStaffPortalRequest) (*StaffPortalRowsReply, error)
 	// 批量启用人员
 	EnableStaff(context.Context, *MultiStaffPortalRequest) (*v1.BigNum, error)
 	// 批量禁用人员
@@ -1479,15 +1464,15 @@ type BaseIamPortalServer interface {
 	CountStaffCrossTenant(context.Context, *QueryStaffPortalCrossTenantRequest) (*v1.BigNum, error)
 	// 获取人员列表(跨租户)
 	ListStaffCrossTenant(context.Context, *ListStaffPortalCrossTenantRequest) (*StaffPortalListReply, error)
-	// [免鉴权] 获取人员公开详情
+	// [免权限] 获取人员公开详情
 	PublicDetailStaff(context.Context, *OneStaffPortalRequest) (*StaffPortalPublicDetailReply, error)
-	// [免鉴权] 批量获取人员公开详情
+	// [免权限] 批量获取人员公开详情
 	PublicMultiStaff(context.Context, *MultiStaffPortalRequest) (*StaffPortalPublicMultiReply, error)
-	// [免鉴权] 查询人员公开
+	// [免权限] 查询人员公开
 	PublicQueryStaff(context.Context, *QueryStaffPortalRequest) (*StaffPortalPublicMultiReply, error)
-	// [免鉴权] 获取人员公开列表
+	// [免权限] 获取人员公开列表
 	PublicListStaff(context.Context, *ListStaffPortalRequest) (*StaffPortalPublicListReply, error)
-	// [免鉴权] 获取所有人员公开
+	// [免权限] 获取所有人员公开
 	PublicAllStaff(context.Context, *emptypb.Empty) (*StaffPortalPublicMultiReply, error)
 	// 敏感读取仅 gRPC，明文输出前必须完成独立授权和审计。
 	DetailStaffWithoutMask(context.Context, *OneStaffPortalRequest) (*StaffPortalDetailReply, error)
@@ -1541,6 +1526,9 @@ func (UnimplementedBaseIamPortalServer) QueryDepartment(context.Context, *QueryD
 }
 func (UnimplementedBaseIamPortalServer) ListDepartment(context.Context, *ListDepartmentPortalRequest) (*DepartmentPortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListDepartment not implemented")
+}
+func (UnimplementedBaseIamPortalServer) AllDepartment(context.Context, *AllDepartmentPortalRequest) (*DepartmentPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllDepartment not implemented")
 }
 func (UnimplementedBaseIamPortalServer) EnableDepartment(context.Context, *MultiDepartmentPortalRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnableDepartment not implemented")
@@ -1602,7 +1590,7 @@ func (UnimplementedBaseIamPortalServer) QueryGroup(context.Context, *QueryGroupP
 func (UnimplementedBaseIamPortalServer) ListGroup(context.Context, *ListGroupPortalRequest) (*GroupPortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListGroup not implemented")
 }
-func (UnimplementedBaseIamPortalServer) AllGroup(context.Context, *emptypb.Empty) (*GroupPortalMultiReply, error) {
+func (UnimplementedBaseIamPortalServer) AllGroup(context.Context, *AllGroupPortalRequest) (*GroupPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllGroup not implemented")
 }
 func (UnimplementedBaseIamPortalServer) EnableGroup(context.Context, *MultiGroupPortalRequest) (*v1.BigNum, error) {
@@ -1647,7 +1635,7 @@ func (UnimplementedBaseIamPortalServer) QueryGroupRel(context.Context, *QueryGro
 func (UnimplementedBaseIamPortalServer) ListGroupRel(context.Context, *ListGroupRelPortalRequest) (*GroupRelPortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListGroupRel not implemented")
 }
-func (UnimplementedBaseIamPortalServer) AllGroupRel(context.Context, *emptypb.Empty) (*GroupRelPortalMultiReply, error) {
+func (UnimplementedBaseIamPortalServer) AllGroupRel(context.Context, *AllGroupRelPortalRequest) (*GroupRelPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllGroupRel not implemented")
 }
 func (UnimplementedBaseIamPortalServer) EnableGroupRel(context.Context, *MultiGroupRelPortalRequest) (*v1.BigNum, error) {
@@ -1658,9 +1646,6 @@ func (UnimplementedBaseIamPortalServer) DisableGroupRel(context.Context, *MultiG
 }
 func (UnimplementedBaseIamPortalServer) GetGroupRelAllCache(context.Context, *emptypb.Empty) (*GroupRelPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetGroupRelAllCache not implemented")
-}
-func (UnimplementedBaseIamPortalServer) GetPoliciesAllCache(context.Context, *emptypb.Empty) (*PoliciesPortalMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetPoliciesAllCache not implemented")
 }
 func (UnimplementedBaseIamPortalServer) AddPrivateRole(context.Context, *AddPrivateRolePortalRequest) (*PrivateRolePortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddPrivateRole not implemented")
@@ -1692,14 +1677,8 @@ func (UnimplementedBaseIamPortalServer) QueryPrivateRole(context.Context, *Query
 func (UnimplementedBaseIamPortalServer) ListPrivateRole(context.Context, *ListPrivateRolePortalRequest) (*PrivateRolePortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPrivateRole not implemented")
 }
-func (UnimplementedBaseIamPortalServer) AllPrivateRole(context.Context, *emptypb.Empty) (*PrivateRolePortalMultiReply, error) {
+func (UnimplementedBaseIamPortalServer) AllPrivateRole(context.Context, *AllPrivateRolePortalRequest) (*PrivateRolePortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllPrivateRole not implemented")
-}
-func (UnimplementedBaseIamPortalServer) TreeRole(context.Context, *TreeRoleRequest) (*RolePortalTreeReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method TreeRole not implemented")
-}
-func (UnimplementedBaseIamPortalServer) TreeCacheRole(context.Context, *TreeRoleRequest) (*RolePortalTreeReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method TreeCacheRole not implemented")
 }
 func (UnimplementedBaseIamPortalServer) AddStaff(context.Context, *AddStaffPortalRequest) (*StaffPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddStaff not implemented")
@@ -1733,6 +1712,9 @@ func (UnimplementedBaseIamPortalServer) CountStaff(context.Context, *QueryStaffP
 }
 func (UnimplementedBaseIamPortalServer) ListStaff(context.Context, *ListStaffPortalRequest) (*StaffPortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListStaff not implemented")
+}
+func (UnimplementedBaseIamPortalServer) AllStaff(context.Context, *AllStaffPortalRequest) (*StaffPortalRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllStaff not implemented")
 }
 func (UnimplementedBaseIamPortalServer) EnableStaff(context.Context, *MultiStaffPortalRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnableStaff not implemented")
@@ -2015,6 +1997,24 @@ func _BaseIamPortal_ListDepartment_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamPortalServer).ListDepartment(ctx, req.(*ListDepartmentPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseIamPortal_AllDepartment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllDepartmentPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseIamPortalServer).AllDepartment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseIamPortal_AllDepartment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseIamPortalServer).AllDepartment(ctx, req.(*AllDepartmentPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2380,7 +2380,7 @@ func _BaseIamPortal_ListGroup_Handler(srv interface{}, ctx context.Context, dec 
 }
 
 func _BaseIamPortal_AllGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllGroupPortalRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -2392,7 +2392,7 @@ func _BaseIamPortal_AllGroup_Handler(srv interface{}, ctx context.Context, dec f
 		FullMethod: BaseIamPortal_AllGroup_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalServer).AllGroup(ctx, req.(*emptypb.Empty))
+		return srv.(BaseIamPortalServer).AllGroup(ctx, req.(*AllGroupPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2650,7 +2650,7 @@ func _BaseIamPortal_ListGroupRel_Handler(srv interface{}, ctx context.Context, d
 }
 
 func _BaseIamPortal_AllGroupRel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllGroupRelPortalRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -2662,7 +2662,7 @@ func _BaseIamPortal_AllGroupRel_Handler(srv interface{}, ctx context.Context, de
 		FullMethod: BaseIamPortal_AllGroupRel_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalServer).AllGroupRel(ctx, req.(*emptypb.Empty))
+		return srv.(BaseIamPortalServer).AllGroupRel(ctx, req.(*AllGroupRelPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2717,24 +2717,6 @@ func _BaseIamPortal_GetGroupRelAllCache_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamPortalServer).GetGroupRelAllCache(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamPortal_GetPoliciesAllCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamPortalServer).GetPoliciesAllCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamPortal_GetPoliciesAllCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalServer).GetPoliciesAllCache(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2920,7 +2902,7 @@ func _BaseIamPortal_ListPrivateRole_Handler(srv interface{}, ctx context.Context
 }
 
 func _BaseIamPortal_AllPrivateRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllPrivateRolePortalRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -2932,43 +2914,7 @@ func _BaseIamPortal_AllPrivateRole_Handler(srv interface{}, ctx context.Context,
 		FullMethod: BaseIamPortal_AllPrivateRole_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalServer).AllPrivateRole(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamPortal_TreeRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(TreeRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamPortalServer).TreeRole(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamPortal_TreeRole_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalServer).TreeRole(ctx, req.(*TreeRoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamPortal_TreeCacheRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(TreeRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamPortalServer).TreeCacheRole(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamPortal_TreeCacheRole_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalServer).TreeCacheRole(ctx, req.(*TreeRoleRequest))
+		return srv.(BaseIamPortalServer).AllPrivateRole(ctx, req.(*AllPrivateRolePortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3167,6 +3113,24 @@ func _BaseIamPortal_ListStaff_Handler(srv interface{}, ctx context.Context, dec 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamPortalServer).ListStaff(ctx, req.(*ListStaffPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseIamPortal_AllStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllStaffPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseIamPortalServer).AllStaff(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseIamPortal_AllStaff_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseIamPortalServer).AllStaff(ctx, req.(*AllStaffPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3619,6 +3583,10 @@ var BaseIamPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamPortal_ListDepartment_Handler,
 		},
 		{
+			MethodName: "AllDepartment",
+			Handler:    _BaseIamPortal_AllDepartment_Handler,
+		},
+		{
 			MethodName: "EnableDepartment",
 			Handler:    _BaseIamPortal_EnableDepartment_Handler,
 		},
@@ -3775,10 +3743,6 @@ var BaseIamPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamPortal_GetGroupRelAllCache_Handler,
 		},
 		{
-			MethodName: "GetPoliciesAllCache",
-			Handler:    _BaseIamPortal_GetPoliciesAllCache_Handler,
-		},
-		{
 			MethodName: "AddPrivateRole",
 			Handler:    _BaseIamPortal_AddPrivateRole_Handler,
 		},
@@ -3823,14 +3787,6 @@ var BaseIamPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamPortal_AllPrivateRole_Handler,
 		},
 		{
-			MethodName: "TreeRole",
-			Handler:    _BaseIamPortal_TreeRole_Handler,
-		},
-		{
-			MethodName: "TreeCacheRole",
-			Handler:    _BaseIamPortal_TreeCacheRole_Handler,
-		},
-		{
 			MethodName: "AddStaff",
 			Handler:    _BaseIamPortal_AddStaff_Handler,
 		},
@@ -3873,6 +3829,10 @@ var BaseIamPortal_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListStaff",
 			Handler:    _BaseIamPortal_ListStaff_Handler,
+		},
+		{
+			MethodName: "AllStaff",
+			Handler:    _BaseIamPortal_AllStaff_Handler,
 		},
 		{
 			MethodName: "EnableStaff",

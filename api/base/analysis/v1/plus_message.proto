@@ -9,7 +9,6 @@ option java_package = "api.base.analysis";
 import "buf/validate/validate.proto";
 import "apicommon/v1/common.proto";
 import "google/protobuf/struct.proto";
-import "base/analysis/v1/auto_message.proto";
 
 // SubmitAnalysisRequest 定义可信内部服务提交通用分析任务的稳定契约。
 message SubmitAnalysisRequest {
@@ -75,13 +74,6 @@ message RetryAnalysisRequest {
     (buf.validate.field).string = {min_len : 1, max_len : 255}
   ];
   reserved 3;
-}
-
-// AnalysisJobRuntimeReply 聚合任务、阶段和产物元数据，不加载产物正文。
-message AnalysisJobRuntimeReply {
-  AnalysisJobDetailReply job = 1;
-  repeated AnalysisJobStageDetailReply stages = 2;
-  repeated AnalysisOutputDetailReply outputs = 3;
 }
 
 // ListAnalysisJobOutputsRequest 查询一个任务的产物元数据。

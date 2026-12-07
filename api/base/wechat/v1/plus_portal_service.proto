@@ -9,9 +9,14 @@ import "base/wechat/v1/plus_message.proto";
 
 // 微信用户凭据只经受信内网调用。
 service BaseWechatPortalPlus {
+  // 通过微信小程序临时登录凭证换取会话标识。
   rpc MiniCode2Session(MiniCode2SessionRequest) returns (MiniCode2SessionReply);
+  // 通过微信小程序手机号凭证换取绑定手机号。
   rpc MiniGetPhoneNumber(MiniGetPhoneNumberRequest) returns (MiniGetPhoneNumberReply);
+  // 获取微信小程序用户最近加密密钥列表。
   rpc MiniGetUserEncryptKey(MiniGetUserEncryptKeyRequest) returns (MiniGetUserEncryptKeyReply);
+  // 使用微信小程序会话密钥解密敏感数据。
   rpc MiniDecrypt(MiniDecryptRequest) returns (api.apicommon.Str);
+  // 校验微信小程序服务端数据签名。
   rpc MiniVerifySignature(MiniVerifySignatureRequest) returns (api.apicommon.Bool);
 }

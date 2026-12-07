@@ -1,0 +1,55 @@
+syntax = "proto3";
+package api.base.rag;
+option go_package = "github.com/zhixingdx/public/api/base/rag/v1;rag";
+option java_multiple_files = true;
+option java_package = "api.base.rag";
+
+import "base/rag/v1/auto_message.proto";
+import "base/rag/v1/plus_message.proto";
+
+// EnsureIndexCollectionReply 返回新建或已复用的集合投影。
+message EnsureIndexCollectionReply {
+  IndexCollectionDetailReply collection = 1;
+  bool reused = 2;
+  ResolvedPipelineReply pipeline = 3;
+}
+
+// IndexCollectionRuntimeReply 返回知识库投影及其当前任务时间线。
+message IndexCollectionRuntimeReply {
+  IndexCollectionDetailReply collection = 1;
+  IndexJobRuntimeReply currentJob = 2;
+}
+
+// DeleteIndexCollectionReply 返回删除后的投影和幂等复用标记。
+message DeleteIndexCollectionReply {
+  IndexCollectionDetailReply collection = 1;
+  bool reused = 2;
+  // completed=false 表示集合已阻止新写入，但仍在等待文档索引删除完成。
+  bool completed = 3;
+}
+
+// UpsertIndexedSourceReply 返回文档投影与已创建或复用的索引任务。
+message UpsertIndexedSourceReply {
+  IndexedSourceDetailReply source = 1;
+  IndexJobDetailReply job = 2;
+  bool reused = 3;
+}
+
+// PatchIndexedSourceMetadataReply 返回属性投影终态，不创建 Parser、Chunker 或 Embedding 任务。
+message PatchIndexedSourceMetadataReply {
+  IndexedSourceDetailReply source = 1;
+  bool reused = 2;
+  bool superseded = 3;
+}
+
+// IndexedSourceRuntimeReply 返回文档投影及其当前任务时间线。
+message IndexedSourceRuntimeReply {
+  IndexedSourceDetailReply source = 1;
+  IndexJobRuntimeReply currentJob = 2;
+}
+
+// IndexJobRuntimeReply 组合任务主记录和阶段时间线。
+message IndexJobRuntimeReply {
+  IndexJobDetailReply job = 1;
+  repeated IndexJobStageDetailReply stages = 2;
+}

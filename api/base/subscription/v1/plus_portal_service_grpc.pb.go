@@ -27,7 +27,9 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseSubscriptionPortalPlusClient interface {
+	// 校验租户当前有效订阅与配额余量。
 	CheckQuota(ctx context.Context, in *CheckQuotaRequest, opts ...grpc.CallOption) (*CheckQuotaReply, error)
+	// 按幂等业务键扣减或回滚租户配额用量。
 	ConsumeQuota(ctx context.Context, in *ConsumeQuotaRequest, opts ...grpc.CallOption) (*ConsumeQuotaReply, error)
 }
 
@@ -63,7 +65,9 @@ func (c *baseSubscriptionPortalPlusClient) ConsumeQuota(ctx context.Context, in 
 // All implementations must embed UnimplementedBaseSubscriptionPortalPlusServer
 // for forward compatibility.
 type BaseSubscriptionPortalPlusServer interface {
+	// 校验租户当前有效订阅与配额余量。
 	CheckQuota(context.Context, *CheckQuotaRequest) (*CheckQuotaReply, error)
+	// 按幂等业务键扣减或回滚租户配额用量。
 	ConsumeQuota(context.Context, *ConsumeQuotaRequest) (*ConsumeQuotaReply, error)
 	mustEmbedUnimplementedBaseSubscriptionPortalPlusServer()
 }

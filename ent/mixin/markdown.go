@@ -26,8 +26,3 @@ func (Markdown) Fields() []ent.Field {
 			}),
 	}
 }
-
-// Index _
-func (Markdown) Index() []ent.Index {
-	return []ent.Index{}
-}

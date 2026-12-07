@@ -29,6 +29,7 @@ const OperationBaseUserPortalPlusBindWechatMini = "/api.base.user.BaseUserPortal
 const OperationBaseUserPortalPlusCreateID = "/api.base.user.BaseUserPortalPlus/CreateID"
 const OperationBaseUserPortalPlusDestroy = "/api.base.user.BaseUserPortalPlus/Destroy"
 const OperationBaseUserPortalPlusGetAppDisplay = "/api.base.user.BaseUserPortalPlus/GetAppDisplay"
+const OperationBaseUserPortalPlusGetAuthCache = "/api.base.user.BaseUserPortalPlus/GetAuthCache"
 const OperationBaseUserPortalPlusGetAuthConfig = "/api.base.user.BaseUserPortalPlus/GetAuthConfig"
 const OperationBaseUserPortalPlusGetImageCaptcha = "/api.base.user.BaseUserPortalPlus/GetImageCaptcha"
 const OperationBaseUserPortalPlusGetMailCaptcha = "/api.base.user.BaseUserPortalPlus/GetMailCaptcha"
@@ -74,9 +75,11 @@ type BaseUserPortalPlusHTTPServer interface {
 	CreateID(context.Context, *emptypb.Empty) (*v1.Str, error)
 	// Destroy [免权限] 注销账号
 	Destroy(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// GetAppDisplay 登录页仅读应用展示字段。
+	// GetAppDisplay [免鉴权] 登录页仅读应用展示字段。
 	GetAppDisplay(context.Context, *ResourceIDRequest) (*AppDisplayReply, error)
-	// GetAuthConfig [免鉴权] 获取当前租户的认证公开配置
+	// GetAuthCache [免权限] 获取全局认证配置详情缓存
+	GetAuthCache(context.Context, *emptypb.Empty) (*AuthPortalDetailReply, error)
+	// GetAuthConfig [免鉴权] 获取全局认证公开配置
 	GetAuthConfig(context.Context, *emptypb.Empty) (*AuthConfigReply, error)
 	// GetImageCaptcha [免鉴权] 获取图片验证码
 	GetImageCaptcha(context.Context, *ImageRequest) (*v12.ImageCaptchaReply, error)
@@ -156,6 +159,7 @@ func RegisterBaseUserPortalPlusHTTPServer(s *http.Server, srv BaseUserPortalPlus
 	r.Handle("GET", "/api/base/user/portal/getUploadCredential", _BaseUserPortalPlus_GetUploadCredential0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/portal/captcha/image", _BaseUserPortalPlus_GetImageCaptcha0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/portal/auth/config", _BaseUserPortalPlus_GetAuthConfig0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/user/portal/auth/getCache", _BaseUserPortalPlus_GetAuthCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/login", _BaseUserPortalPlus_Login0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/join", _BaseUserPortalPlus_Join0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/logout", _BaseUserPortalPlus_Logout0_HTTP_Handler(srv))
@@ -319,6 +323,25 @@ func _BaseUserPortalPlus_GetAuthConfig0_HTTP_Handler(srv BaseUserPortalPlusHTTPS
 			return err
 		}
 		reply := out.(*AuthConfigReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserPortalPlus_GetAuthCache0_HTTP_Handler(srv BaseUserPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in emptypb.Empty
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserPortalPlusGetAuthCache)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetAuthCache(ctx, req.(*emptypb.Empty))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AuthPortalDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -942,9 +965,11 @@ type BaseUserPortalPlusHTTPClient interface {
 	CreateID(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Str, err error)
 	// Destroy [免权限] 注销账号
 	Destroy(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// GetAppDisplay 登录页仅读应用展示字段。
+	// GetAppDisplay [免鉴权] 登录页仅读应用展示字段。
 	GetAppDisplay(ctx context.Context, req *ResourceIDRequest, opts ...http.CallOption) (rsp *AppDisplayReply, err error)
-	// GetAuthConfig [免鉴权] 获取当前租户的认证公开配置
+	// GetAuthCache [免权限] 获取全局认证配置详情缓存
+	GetAuthCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AuthPortalDetailReply, err error)
+	// GetAuthConfig [免鉴权] 获取全局认证公开配置
 	GetAuthConfig(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AuthConfigReply, err error)
 	// GetImageCaptcha [免鉴权] 获取图片验证码
 	GetImageCaptcha(ctx context.Context, req *ImageRequest, opts ...http.CallOption) (rsp *v12.ImageCaptchaReply, err error)
@@ -1113,7 +1138,7 @@ func (c *BaseUserPortalPlusHTTPClientImpl) Destroy(ctx context.Context, in *empt
 	return &out, nil
 }
 
-// GetAppDisplay 登录页仅读应用展示字段。
+// GetAppDisplay [免鉴权] 登录页仅读应用展示字段。
 func (c *BaseUserPortalPlusHTTPClientImpl) GetAppDisplay(ctx context.Context, in *ResourceIDRequest, opts ...http.CallOption) (*AppDisplayReply, error) {
 	var out AppDisplayReply
 	pattern := "/api/base/user/portal/app/getCache"
@@ -1130,7 +1155,24 @@ func (c *BaseUserPortalPlusHTTPClientImpl) GetAppDisplay(ctx context.Context, in
 	return &out, nil
 }
 
-// GetAuthConfig [免鉴权] 获取当前租户的认证公开配置
+// GetAuthCache [免权限] 获取全局认证配置详情缓存
+func (c *BaseUserPortalPlusHTTPClientImpl) GetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*AuthPortalDetailReply, error) {
+	var out AuthPortalDetailReply
+	pattern := "/api/base/user/portal/auth/getCache"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseUserPortalPlusGetAuthCache),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetAuthConfig [免鉴权] 获取全局认证公开配置
 func (c *BaseUserPortalPlusHTTPClientImpl) GetAuthConfig(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*AuthConfigReply, error) {
 	var out AuthConfigReply
 	pattern := "/api/base/user/portal/auth/config"

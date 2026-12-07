@@ -35,13 +35,21 @@ const (
 //
 // 业务租户从 x-md-global-tenantid 获取，供内部服务调用。
 type BaseAnalysisPortalPlusClient interface {
+	// 解析并锁定分析模板与提示词版本引用。
 	ResolveReferences(ctx context.Context, in *ResolveAnalysisReferencesRequest, opts ...grpc.CallOption) (*ResolveAnalysisReferencesReply, error)
+	// 提交租户业务分析任务。
 	SubmitAnalysis(ctx context.Context, in *SubmitAnalysisRequest, opts ...grpc.CallOption) (*AnalysisJobDetailReply, error)
+	// 查询单个分析任务详情与运行状态。
 	GetAnalysis(ctx context.Context, in *GetAnalysisRequest, opts ...grpc.CallOption) (*AnalysisJobRuntimeReply, error)
+	// 批量查询分析任务状态。
 	BatchGetAnalysis(ctx context.Context, in *BatchGetAnalysisRequest, opts ...grpc.CallOption) (*AnalysisJobMultiReply, error)
+	// 查询分析任务产物列表。
 	ListOutputs(ctx context.Context, in *ListAnalysisJobOutputsRequest, opts ...grpc.CallOption) (*AnalysisOutputMultiReply, error)
+	// 获取分析任务产物的短时访问凭证。
 	GetOutputAccess(ctx context.Context, in *GetAnalysisOutputAccessRequest, opts ...grpc.CallOption) (*AnalysisOutputAccessReply, error)
+	// 取消运行中的分析任务。
 	CancelAnalysis(ctx context.Context, in *GetAnalysisRequest, opts ...grpc.CallOption) (*AnalysisJobRuntimeReply, error)
+	// 重试失败或已取消的分析任务。
 	RetryAnalysis(ctx context.Context, in *RetryAnalysisRequest, opts ...grpc.CallOption) (*AnalysisJobDetailReply, error)
 }
 
@@ -139,13 +147,21 @@ func (c *baseAnalysisPortalPlusClient) RetryAnalysis(ctx context.Context, in *Re
 //
 // 业务租户从 x-md-global-tenantid 获取，供内部服务调用。
 type BaseAnalysisPortalPlusServer interface {
+	// 解析并锁定分析模板与提示词版本引用。
 	ResolveReferences(context.Context, *ResolveAnalysisReferencesRequest) (*ResolveAnalysisReferencesReply, error)
+	// 提交租户业务分析任务。
 	SubmitAnalysis(context.Context, *SubmitAnalysisRequest) (*AnalysisJobDetailReply, error)
+	// 查询单个分析任务详情与运行状态。
 	GetAnalysis(context.Context, *GetAnalysisRequest) (*AnalysisJobRuntimeReply, error)
+	// 批量查询分析任务状态。
 	BatchGetAnalysis(context.Context, *BatchGetAnalysisRequest) (*AnalysisJobMultiReply, error)
+	// 查询分析任务产物列表。
 	ListOutputs(context.Context, *ListAnalysisJobOutputsRequest) (*AnalysisOutputMultiReply, error)
+	// 获取分析任务产物的短时访问凭证。
 	GetOutputAccess(context.Context, *GetAnalysisOutputAccessRequest) (*AnalysisOutputAccessReply, error)
+	// 取消运行中的分析任务。
 	CancelAnalysis(context.Context, *GetAnalysisRequest) (*AnalysisJobRuntimeReply, error)
+	// 重试失败或已取消的分析任务。
 	RetryAnalysis(context.Context, *RetryAnalysisRequest) (*AnalysisJobDetailReply, error)
 	mustEmbedUnimplementedBaseAnalysisPortalPlusServer()
 }

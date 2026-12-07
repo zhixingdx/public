@@ -9,15 +9,20 @@ option java_multiple_files = true;
 option java_package = "api.base.im";
 
 service BaseImPortalPlus {
+  // [免权限] 获取当前员工即时通讯令牌。
   rpc GetMyStaffIMToken(MyStaffIMTokenRequest) returns (MyStaffIMTokenReply) {
     option (google.api.http) = {get: "/api/base/im/portal/my/getIMToken"};
   }
+  // 向租户员工投递系统会话通知。
   rpc SystemTenantNotify(SystemTenantNotifyRequest) returns (SystemTenantNotifyReply);
+  // 创建业务关联群聊会话。
   rpc CreateGroupChatConversation(CreateGroupChatConversationRequest) returns (CreateGroupChatConversationReply);
+  // 解散业务关联群聊会话。
   rpc DestroyGroupChatConversation(DestroyGroupChatConversationRequest) returns (DestroyGroupChatConversationReply);
   // 上游完成业务资源授权后，才允许将指定员工加入群。
   rpc AddGroupMember(AddGroupMemberRequest) returns (AddGroupMemberReply);
 
+  // 分页读取会话历史消息。
   rpc ListConversationMessages(ListConversationMessagesRequest) returns (ListConversationMessagesReply);
   // 调用方先授权业务资源，并在 metadata 传入资源所属租户。
   rpc LookupGroupConversations(LookupGroupConversationsRequest) returns (LookupGroupConversationsReply);

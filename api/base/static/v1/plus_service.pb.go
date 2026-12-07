@@ -25,7 +25,7 @@ var File_base_static_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_static_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"!base/static/v1/plus_service.proto\x12\x0fapi.base.static\x1a!base/static/v1/auto_message.proto\x1a(base/static/v1/auto_portal_message.proto\x1a!base/static/v1/plus_message.proto\x1a\x19apicommon/v1/common.proto2\xb1\x06\n" +
+	"!base/static/v1/plus_service.proto\x12\x0fapi.base.static\x1a\x19apicommon/v1/common.proto\x1a!base/static/v1/auto_message.proto\x1a(base/static/v1/auto_portal_message.proto\x1a!base/static/v1/plus_message.proto2\xb1\x06\n" +
 	"\x14BaseStaticManagePlus\x12q\n" +
 	"\x18GetUploadTaskCrossTenant\x12+.api.base.static.OneUploadTaskPortalRequest\x1a&.api.base.static.UploadTaskDetailReply\"\x00\x12a\n" +
 	"\x1bCancelUploadTaskCrossTenant\x12+.api.base.static.OneUploadTaskPortalRequest\x1a\x13.api.apicommon.Bool\"\x00\x12u\n" +

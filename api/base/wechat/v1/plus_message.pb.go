@@ -401,7 +401,7 @@ type MiniDecryptRequest struct {
 	Version int32 `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
 	// 加密的数据
 	Value string `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
-	// 对称加密的方式 默认 aes-256-cbc 支持 aes-256-cbc ecb 后续扩展
+	// 解密方式，默认 aes-256-cbc，也支持 ecb。
 	Method        *string                       `protobuf:"bytes,3,opt,name=method,proto3,oneof" json:"method,omitempty"`
 	Encrypt       *MiniGetUserEncryptKeyRequest `protobuf:"bytes,4,opt,name=encrypt,proto3" json:"encrypt,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -476,7 +476,7 @@ type MiniVerifySignatureRequest struct {
 	Signature string `protobuf:"bytes,3,opt,name=signature,proto3" json:"signature,omitempty"`
 	// nonce
 	Nonce string `protobuf:"bytes,4,opt,name=nonce,proto3" json:"nonce,omitempty"`
-	// 非对称加密的方式 默认 sha256 (待后续扩展)
+	// 验签使用的摘要算法，默认为 sha256。
 	Method        *string                       `protobuf:"bytes,5,opt,name=method,proto3,oneof" json:"method,omitempty"`
 	Encrypt       *MiniGetUserEncryptKeyRequest `protobuf:"bytes,6,opt,name=encrypt,proto3" json:"encrypt,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -755,19 +755,22 @@ var File_base_wechat_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_wechat_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"!base/wechat/v1/plus_message.proto\x12\x0fapi.base.wechat\x1a\x1bbuf/validate/validate.proto\";\n" +
-	"\x17MiniCode2SessionRequest\x12 \n" +
-	"\ajs_code\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x06R\x06jsCode\"\x9c\x01\n" +
+	"!base/wechat/v1/plus_message.proto\x12\x0fapi.base.wechat\x1a\x1bbuf/validate/validate.proto\">\n" +
+	"\x17MiniCode2SessionRequest\x12#\n" +
+	"\ajs_code\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x06\x18\x80\x04R\x06jsCode\"\x9c\x01\n" +
 	"\x15MiniCode2SessionReply\x12\x18\n" +
 	"\aerrcode\x18\x01 \x01(\x05R\aerrcode\x12\x16\n" +
 	"\x06errmsg\x18\x02 \x01(\tR\x06errmsg\x12\x16\n" +
 	"\x06openid\x18\x03 \x01(\tR\x06openid\x12\x1f\n" +
 	"\vsession_key\x18\x04 \x01(\tR\n" +
 	"sessionKey\x12\x18\n" +
-	"\aunionid\x18\x05 \x01(\tR\aunionid\"_\n" +
-	"\x19MiniGetPhoneNumberRequest\x12\x1a\n" +
-	"\x04code\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12\x1b\n" +
-	"\x06openid\x18\x02 \x01(\tH\x00R\x06openid\x88\x01\x01B\t\n" +
+	"\aunionid\x18\x05 \x01(\tR\aunionid\"r\n" +
+	"\x19MiniGetPhoneNumberRequest\x12!\n" +
+	"\x04code\x18\x01 \x01(\tB\r\xbaH\n" +
+	"\xc8\x01\x01r\x05\x10\x01\x18\x80\x04R\x04code\x12'\n" +
+	"\x06openid\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01H\x00R\x06openid\x88\x01\x01B\t\n" +
 	"\a_openid\"\xb7\x03\n" +
 	"\x17MiniGetPhoneNumberReply\x12\x18\n" +
 	"\aerrcode\x18\x01 \x01(\x05R\aerrcode\x12\x16\n" +
@@ -781,15 +784,16 @@ const file_base_wechat_v1_plus_message_proto_rawDesc = "" +
 	"\twatermark\x18\x04 \x01(\v2<.api.base.wechat.MiniGetPhoneNumberReply.PhoneInfo.WatermarkR\twatermark\x1a?\n" +
 	"\tWatermark\x12\x14\n" +
 	"\x05appid\x18\x01 \x01(\tR\x05appid\x12\x1c\n" +
-	"\ttimestamp\x18\x02 \x01(\x03R\ttimestamp\"\x82\x02\n" +
-	"\x1cMiniGetUserEncryptKeyRequest\x12\x1e\n" +
-	"\x06openid\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06openid\x12!\n" +
-	"\tsignature\x18\x02 \x01(\tH\x00R\tsignature\x88\x01\x01\x12$\n" +
-	"\vsession_key\x18\x03 \x01(\tH\x01R\n" +
-	"sessionKey\x88\x01\x01\x12\x1c\n" +
-	"\ajs_code\x18\x04 \x01(\tH\x02R\x06jsCode\x88\x01\x01\x12\"\n" +
+	"\ttimestamp\x18\x02 \x01(\x03R\ttimestamp\"\xb0\x02\n" +
+	"\x1cMiniGetUserEncryptKeyRequest\x12%\n" +
+	"\x06openid\x18\x01 \x01(\tB\r\xbaH\n" +
+	"\xc8\x01\x01r\x05\x10\x01\x18\x80\x01R\x06openid\x12+\n" +
+	"\tsignature\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02H\x00R\tsignature\x88\x01\x01\x12.\n" +
+	"\vsession_key\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02H\x01R\n" +
+	"sessionKey\x88\x01\x01\x12&\n" +
+	"\ajs_code\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x04H\x02R\x06jsCode\x88\x01\x01\x12+\n" +
 	"\n" +
-	"sig_method\x18\x05 \x01(\tH\x03R\tsigMethod\x88\x01\x01B\f\n" +
+	"sig_method\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18 H\x03R\tsigMethod\x88\x01\x01B\f\n" +
 	"\n" +
 	"_signatureB\x0e\n" +
 	"\f_session_keyB\n" +
@@ -807,20 +811,22 @@ const file_base_wechat_v1_plus_message_proto_rawDesc = "" +
 	"\texpire_in\x18\x03 \x01(\x05R\bexpireIn\x12\x0e\n" +
 	"\x02iv\x18\x04 \x01(\tR\x02iv\x12\x1f\n" +
 	"\vcreate_time\x18\x05 \x01(\x03R\n" +
-	"createTime\"\xb5\x01\n" +
+	"createTime\"\xe7\x01\n" +
 	"\x12MiniDecryptRequest\x12\x18\n" +
-	"\aversion\x18\x01 \x01(\x05R\aversion\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value\x12\x1b\n" +
-	"\x06method\x18\x03 \x01(\tH\x00R\x06method\x88\x01\x01\x12G\n" +
-	"\aencrypt\x18\x04 \x01(\v2-.api.base.wechat.MiniGetUserEncryptKeyRequestR\aencryptB\t\n" +
-	"\a_method\"\xf7\x01\n" +
+	"\aversion\x18\x01 \x01(\x05R\aversion\x12!\n" +
+	"\x05value\x18\x02 \x01(\tB\v\xbaH\br\x06\x10\x01(\x80\x80@R\x05value\x128\n" +
+	"\x06method\x18\x03 \x01(\tB\x1b\xbaH\x18r\x16\x18 R\x00R\vaes-256-cbcR\x03ecbH\x00R\x06method\x88\x01\x01\x12O\n" +
+	"\aencrypt\x18\x04 \x01(\v2-.api.base.wechat.MiniGetUserEncryptKeyRequestB\x06\xbaH\x03\xc8\x01\x01R\aencryptB\t\n" +
+	"\a_method\"\xb7\x02\n" +
 	"\x1aMiniVerifySignatureRequest\x12\x18\n" +
-	"\aversion\x18\x01 \x01(\x05R\aversion\x12\x1a\n" +
-	"\boriginal\x18\x02 \x01(\tR\boriginal\x12\x1c\n" +
-	"\tsignature\x18\x03 \x01(\tR\tsignature\x12\x14\n" +
-	"\x05nonce\x18\x04 \x01(\tR\x05nonce\x12\x1b\n" +
-	"\x06method\x18\x05 \x01(\tH\x00R\x06method\x88\x01\x01\x12G\n" +
-	"\aencrypt\x18\x06 \x01(\v2-.api.base.wechat.MiniGetUserEncryptKeyRequestR\aencryptB\t\n" +
+	"\aversion\x18\x01 \x01(\x05R\aversion\x12'\n" +
+	"\boriginal\x18\x02 \x01(\tB\v\xbaH\br\x06\x10\x01(\x80\x80@R\boriginal\x12(\n" +
+	"\tsignature\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\tsignature\x12 \n" +
+	"\x05nonce\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\x05nonce\x12.\n" +
+	"\x06method\x18\x05 \x01(\tB\x11\xbaH\x0er\f\x18 R\x00R\x06sha256H\x00R\x06method\x88\x01\x01\x12O\n" +
+	"\aencrypt\x18\x06 \x01(\v2-.api.base.wechat.MiniGetUserEncryptKeyRequestB\x06\xbaH\x03\xc8\x01\x01R\aencryptB\t\n" +
 	"\a_methodBJ\n" +
 	"\x0fapi.base.wechatP\x01Z5github.com/zhixingdx/public/api/base/wechat/v1;wechatb\x06proto3"
 

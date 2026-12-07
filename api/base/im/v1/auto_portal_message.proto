@@ -17,7 +17,10 @@ message OneConversationPortalRequest {
 }
 
 message MultiConversationPortalRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
 }
 
 message QueryConversationPortalRequest {
@@ -55,6 +58,8 @@ message QueryConversationPortalRequest {
   optional string bizID = 17;
   // 创建时间
   optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
 
   // ID 不等于
   optional string idNot = 520;
@@ -90,11 +95,22 @@ message QueryConversationPortalRequest {
   optional int64 createTimeLt = 4525;
   // 创建时间 小于等于
   optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -134,6 +150,8 @@ message ListConversationPortalRequest {
   optional string bizID = 17;
   // 创建时间
   optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
 
   // ID 不等于
   optional string idNot = 520;
@@ -169,11 +187,22 @@ message ListConversationPortalRequest {
   optional int64 createTimeLt = 4525;
   // 创建时间 小于等于
   optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -201,6 +230,8 @@ message ConversationPortalDetailReply {
   optional string bizID = 17;
   // 创建时间
   int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
 
   // 边
 }
@@ -223,7 +254,10 @@ message OneIMUserPortalRequest {
 }
 
 message MultiIMUserPortalRequest {
-  repeated int64 ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated int64 ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
 }
 
 message QueryIMUserPortalRequest {
@@ -284,9 +318,12 @@ message QueryIMUserPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -349,9 +386,12 @@ message ListIMUserPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

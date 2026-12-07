@@ -27,10 +27,26 @@ service BaseStaticPortal {
     };
   }
 
+  // 批量添加音频
+  rpc BatchAddAudio(BatchAddAudioPortalRequest) returns (AudioPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/audio/batchAdd"
+      body: "*"
+    };
+  }
+
   // 编辑音频
   rpc EditAudio(EditAudioPortalRequest) returns (AudioPortalDetailReply) {
     option (google.api.http) = {
       post: "/api/base/static/portal/audio/edit"
+      body: "*"
+    };
+  }
+
+  // 批量编辑音频
+  rpc BatchEditAudio(BatchEditAudioPortalRequest) returns (AudioPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/audio/batchEdit"
       body: "*"
     };
   }
@@ -104,10 +120,26 @@ service BaseStaticPortal {
     };
   }
 
+  // 批量添加音频分类
+  rpc BatchAddAudioCategory(BatchAddAudioCategoryPortalRequest) returns (AudioCategoryPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/audioCategory/batchAdd"
+      body: "*"
+    };
+  }
+
   // 编辑音频分类
   rpc EditAudioCategory(EditAudioCategoryPortalRequest) returns (AudioCategoryPortalDetailReply) {
     option (google.api.http) = {
       post: "/api/base/static/portal/audioCategory/edit"
+      body: "*"
+    };
+  }
+
+  // 批量编辑音频分类
+  rpc BatchEditAudioCategory(BatchEditAudioCategoryPortalRequest) returns (AudioCategoryPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/audioCategory/batchEdit"
       body: "*"
     };
   }
@@ -166,8 +198,11 @@ service BaseStaticPortal {
   }
 
   // 获取所有音频分类
-  rpc AllAudioCategory(google.protobuf.Empty) returns (AudioCategoryPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/static/portal/audioCategory/all"};
+  rpc AllAudioCategory(AllAudioCategoryPortalRequest) returns (AudioCategoryPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/audioCategory/all"
+      body: "*"
+    };
   }
 
   // 恢复音频分类归档
@@ -186,10 +221,26 @@ service BaseStaticPortal {
     };
   }
 
+  // 批量添加文件
+  rpc BatchAddFile(BatchAddFilePortalRequest) returns (FilePortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/file/batchAdd"
+      body: "*"
+    };
+  }
+
   // 编辑文件
   rpc EditFile(EditFilePortalRequest) returns (FilePortalDetailReply) {
     option (google.api.http) = {
       post: "/api/base/static/portal/file/edit"
+      body: "*"
+    };
+  }
+
+  // 批量编辑文件
+  rpc BatchEditFile(BatchEditFilePortalRequest) returns (FilePortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/file/batchEdit"
       body: "*"
     };
   }
@@ -263,10 +314,26 @@ service BaseStaticPortal {
     };
   }
 
+  // 批量添加文件分类
+  rpc BatchAddFileCategory(BatchAddFileCategoryPortalRequest) returns (FileCategoryPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/fileCategory/batchAdd"
+      body: "*"
+    };
+  }
+
   // 编辑文件分类
   rpc EditFileCategory(EditFileCategoryPortalRequest) returns (FileCategoryPortalDetailReply) {
     option (google.api.http) = {
       post: "/api/base/static/portal/fileCategory/edit"
+      body: "*"
+    };
+  }
+
+  // 批量编辑文件分类
+  rpc BatchEditFileCategory(BatchEditFileCategoryPortalRequest) returns (FileCategoryPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/fileCategory/batchEdit"
       body: "*"
     };
   }
@@ -325,8 +392,11 @@ service BaseStaticPortal {
   }
 
   // 获取所有文件分类
-  rpc AllFileCategory(google.protobuf.Empty) returns (FileCategoryPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/static/portal/fileCategory/all"};
+  rpc AllFileCategory(AllFileCategoryPortalRequest) returns (FileCategoryPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/fileCategory/all"
+      body: "*"
+    };
   }
 
   // 恢复文件分类归档
@@ -345,10 +415,26 @@ service BaseStaticPortal {
     };
   }
 
+  // 批量添加图片
+  rpc BatchAddImage(BatchAddImagePortalRequest) returns (ImagePortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/image/batchAdd"
+      body: "*"
+    };
+  }
+
   // 编辑图片
   rpc EditImage(EditImagePortalRequest) returns (ImagePortalDetailReply) {
     option (google.api.http) = {
       post: "/api/base/static/portal/image/edit"
+      body: "*"
+    };
+  }
+
+  // 批量编辑图片
+  rpc BatchEditImage(BatchEditImagePortalRequest) returns (ImagePortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/image/batchEdit"
       body: "*"
     };
   }
@@ -422,10 +508,26 @@ service BaseStaticPortal {
     };
   }
 
+  // 批量添加图片分类
+  rpc BatchAddImageCategory(BatchAddImageCategoryPortalRequest) returns (ImageCategoryPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/imageCategory/batchAdd"
+      body: "*"
+    };
+  }
+
   // 编辑图片分类
   rpc EditImageCategory(EditImageCategoryPortalRequest) returns (ImageCategoryPortalDetailReply) {
     option (google.api.http) = {
       post: "/api/base/static/portal/imageCategory/edit"
+      body: "*"
+    };
+  }
+
+  // 批量编辑图片分类
+  rpc BatchEditImageCategory(BatchEditImageCategoryPortalRequest) returns (ImageCategoryPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/imageCategory/batchEdit"
       body: "*"
     };
   }
@@ -484,8 +586,11 @@ service BaseStaticPortal {
   }
 
   // 获取所有图片分类
-  rpc AllImageCategory(google.protobuf.Empty) returns (ImageCategoryPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/static/portal/imageCategory/all"};
+  rpc AllImageCategory(AllImageCategoryPortalRequest) returns (ImageCategoryPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/imageCategory/all"
+      body: "*"
+    };
   }
 
   // 恢复图片分类归档
@@ -566,8 +671,11 @@ service BaseStaticPortal {
   }
 
   // 获取所有存储配置
-  rpc AllSecret(google.protobuf.Empty) returns (SecretPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/static/portal/secret/all"};
+  rpc AllSecret(AllSecretPortalRequest) returns (SecretPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/secret/all"
+      body: "*"
+    };
   }
 
   // 批量启用存储配置
@@ -602,10 +710,26 @@ service BaseStaticPortal {
     };
   }
 
+  // 批量添加标签
+  rpc BatchAddTag(BatchAddTagPortalRequest) returns (TagPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/tag/batchAdd"
+      body: "*"
+    };
+  }
+
   // 编辑标签
   rpc EditTag(EditTagPortalRequest) returns (TagPortalDetailReply) {
     option (google.api.http) = {
       post: "/api/base/static/portal/tag/edit"
+      body: "*"
+    };
+  }
+
+  // 批量编辑标签
+  rpc BatchEditTag(BatchEditTagPortalRequest) returns (TagPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/tag/batchEdit"
       body: "*"
     };
   }
@@ -664,14 +788,33 @@ service BaseStaticPortal {
   }
 
   // 获取所有标签
-  rpc AllTag(google.protobuf.Empty) returns (TagPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/static/portal/tag/all"};
+  rpc AllTag(AllTagPortalRequest) returns (TagPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/tag/all"
+      body: "*"
+    };
   }
 
   // 恢复标签归档
   rpc RestoreTag(RestoreTagPortalRequest) returns (TagPortalDetailReply) {
     option (google.api.http) = {
       post: "/api/base/static/portal/tag/restore"
+      body: "*"
+    };
+  }
+
+  // 批量获取上传任务详情
+  rpc MultiUploadTask(MultiUploadTaskPortalRequest) returns (UploadTaskPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/uploadTask/multi"
+      body: "*"
+    };
+  }
+
+  // 查询单个上传任务
+  rpc QueryOneUploadTask(QueryUploadTaskPortalRequest) returns (UploadTaskPortalDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/uploadTask/queryOne"
       body: "*"
     };
   }
@@ -708,10 +851,26 @@ service BaseStaticPortal {
     };
   }
 
+  // 批量添加视频
+  rpc BatchAddVideo(BatchAddVideoPortalRequest) returns (VideoPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/video/batchAdd"
+      body: "*"
+    };
+  }
+
   // 编辑视频
   rpc EditVideo(EditVideoPortalRequest) returns (VideoPortalDetailReply) {
     option (google.api.http) = {
       post: "/api/base/static/portal/video/edit"
+      body: "*"
+    };
+  }
+
+  // 批量编辑视频
+  rpc BatchEditVideo(BatchEditVideoPortalRequest) returns (VideoPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/video/batchEdit"
       body: "*"
     };
   }
@@ -785,10 +944,26 @@ service BaseStaticPortal {
     };
   }
 
+  // 批量添加视频分类
+  rpc BatchAddVideoCategory(BatchAddVideoCategoryPortalRequest) returns (VideoCategoryPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/videoCategory/batchAdd"
+      body: "*"
+    };
+  }
+
   // 编辑视频分类
   rpc EditVideoCategory(EditVideoCategoryPortalRequest) returns (VideoCategoryPortalDetailReply) {
     option (google.api.http) = {
       post: "/api/base/static/portal/videoCategory/edit"
+      body: "*"
+    };
+  }
+
+  // 批量编辑视频分类
+  rpc BatchEditVideoCategory(BatchEditVideoCategoryPortalRequest) returns (VideoCategoryPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/videoCategory/batchEdit"
       body: "*"
     };
   }
@@ -847,8 +1022,11 @@ service BaseStaticPortal {
   }
 
   // 获取所有视频分类
-  rpc AllVideoCategory(google.protobuf.Empty) returns (VideoCategoryPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/static/portal/videoCategory/all"};
+  rpc AllVideoCategory(AllVideoCategoryPortalRequest) returns (VideoCategoryPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/static/portal/videoCategory/all"
+      body: "*"
+    };
   }
 
   // 恢复视频分类归档

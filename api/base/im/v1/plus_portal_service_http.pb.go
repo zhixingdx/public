@@ -20,6 +20,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationBaseImPortalPlusGetMyStaffIMToken = "/api.base.im.BaseImPortalPlus/GetMyStaffIMToken"
 
 type BaseImPortalPlusHTTPServer interface {
+	// GetMyStaffIMToken [免权限] 获取当前员工即时通讯令牌。
 	GetMyStaffIMToken(context.Context, *MyStaffIMTokenRequest) (*MyStaffIMTokenReply, error)
 }
 
@@ -48,6 +49,7 @@ func _BaseImPortalPlus_GetMyStaffIMToken0_HTTP_Handler(srv BaseImPortalPlusHTTPS
 }
 
 type BaseImPortalPlusHTTPClient interface {
+	// GetMyStaffIMToken [免权限] 获取当前员工即时通讯令牌。
 	GetMyStaffIMToken(ctx context.Context, req *MyStaffIMTokenRequest, opts ...http.CallOption) (rsp *MyStaffIMTokenReply, err error)
 }
 
@@ -59,6 +61,7 @@ func NewBaseImPortalPlusHTTPClient(client *http.Client) BaseImPortalPlusHTTPClie
 	return &BaseImPortalPlusHTTPClientImpl{client}
 }
 
+// GetMyStaffIMToken [免权限] 获取当前员工即时通讯令牌。
 func (c *BaseImPortalPlusHTTPClientImpl) GetMyStaffIMToken(ctx context.Context, in *MyStaffIMTokenRequest, opts ...http.CallOption) (*MyStaffIMTokenReply, error) {
 	var out MyStaffIMTokenReply
 	pattern := "/api/base/im/portal/my/getIMToken"

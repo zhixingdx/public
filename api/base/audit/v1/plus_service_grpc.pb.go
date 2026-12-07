@@ -31,17 +31,17 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseAuditManagePlusClient interface {
-	// AppendRecords 仅内部RPC按显式归属租户追加管理面或无租户列审计。
+	// 仅内部RPC按显式归属租户追加管理面或无租户列审计。
 	AppendRecords(ctx context.Context, in *ManageAppendRecordsRequest, opts ...grpc.CallOption) (*AppendRecordsReply, error)
-	// ConfirmSoftDelete 仅内部RPC按显式归属租户确认源库软删，不提供HTTP路由。
+	// 仅内部RPC按显式归属租户确认源库软删，不提供HTTP路由。
 	ConfirmSoftDelete(ctx context.Context, in *ManageConfirmSoftDeleteRequest, opts ...grpc.CallOption) (*AppendRecordsReply, error)
-	// ConfirmArchiveRestore 仅内部RPC按显式归属租户确认归档恢复，不提供HTTP路由。
+	// 仅内部RPC按显式归属租户确认归档恢复，不提供HTTP路由。
 	ConfirmArchiveRestore(ctx context.Context, in *ManageConfirmArchiveRestoreRequest, opts ...grpc.CallOption) (*AppendRecordsReply, error)
-	// GetPayload 仅内部RPC按显式归属租户读取并留存访问证据。
+	// 仅内部RPC按显式归属租户读取并留存访问证据。
 	GetPayload(ctx context.Context, in *ManageGetPayloadRequest, opts ...grpc.CallOption) (*PayloadReply, error)
-	// QueryRecords 只允许平台HTTP索引查询。
+	// 只允许平台HTTP索引查询。
 	QueryRecords(ctx context.Context, in *ManageQueryRecordsRequest, opts ...grpc.CallOption) (*QueryRecordsReply, error)
-	// ReadPayload 只允许平台HTTP经授权与访问留痕后读取。
+	// [免权限] 只允许平台HTTP经授权与访问留痕后读取。
 	ReadPayload(ctx context.Context, in *ManageReadPayloadRequest, opts ...grpc.CallOption) (*PayloadReply, error)
 }
 
@@ -117,17 +117,17 @@ func (c *baseAuditManagePlusClient) ReadPayload(ctx context.Context, in *ManageR
 // All implementations must embed UnimplementedBaseAuditManagePlusServer
 // for forward compatibility.
 type BaseAuditManagePlusServer interface {
-	// AppendRecords 仅内部RPC按显式归属租户追加管理面或无租户列审计。
+	// 仅内部RPC按显式归属租户追加管理面或无租户列审计。
 	AppendRecords(context.Context, *ManageAppendRecordsRequest) (*AppendRecordsReply, error)
-	// ConfirmSoftDelete 仅内部RPC按显式归属租户确认源库软删，不提供HTTP路由。
+	// 仅内部RPC按显式归属租户确认源库软删，不提供HTTP路由。
 	ConfirmSoftDelete(context.Context, *ManageConfirmSoftDeleteRequest) (*AppendRecordsReply, error)
-	// ConfirmArchiveRestore 仅内部RPC按显式归属租户确认归档恢复，不提供HTTP路由。
+	// 仅内部RPC按显式归属租户确认归档恢复，不提供HTTP路由。
 	ConfirmArchiveRestore(context.Context, *ManageConfirmArchiveRestoreRequest) (*AppendRecordsReply, error)
-	// GetPayload 仅内部RPC按显式归属租户读取并留存访问证据。
+	// 仅内部RPC按显式归属租户读取并留存访问证据。
 	GetPayload(context.Context, *ManageGetPayloadRequest) (*PayloadReply, error)
-	// QueryRecords 只允许平台HTTP索引查询。
+	// 只允许平台HTTP索引查询。
 	QueryRecords(context.Context, *ManageQueryRecordsRequest) (*QueryRecordsReply, error)
-	// ReadPayload 只允许平台HTTP经授权与访问留痕后读取。
+	// [免权限] 只允许平台HTTP经授权与访问留痕后读取。
 	ReadPayload(context.Context, *ManageReadPayloadRequest) (*PayloadReply, error)
 	mustEmbedUnimplementedBaseAuditManagePlusServer()
 }

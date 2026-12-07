@@ -33,6 +33,7 @@ type BaseSubscriptionManagePlusClient interface {
 	Open(ctx context.Context, in *OpenRequest, opts ...grpc.CallOption) (*SubscriptionDetailReply, error)
 	// 取消保留订阅、配额和用量凭证。
 	Cancel(ctx context.Context, in *OneSubscriptionRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 调整订阅配额上限。
 	SetQuotaLimit(ctx context.Context, in *SetQuotaLimitRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 }
 
@@ -82,6 +83,7 @@ type BaseSubscriptionManagePlusServer interface {
 	Open(context.Context, *OpenRequest) (*SubscriptionDetailReply, error)
 	// 取消保留订阅、配额和用量凭证。
 	Cancel(context.Context, *OneSubscriptionRequest) (*v1.Bool, error)
+	// 调整订阅配额上限。
 	SetQuotaLimit(context.Context, *SetQuotaLimitRequest) (*v1.Bool, error)
 	mustEmbedUnimplementedBaseSubscriptionManagePlusServer()
 }

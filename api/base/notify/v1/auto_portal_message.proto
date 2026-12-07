@@ -41,7 +41,10 @@ message AddMailConfigPortalRequest {
   // SMTP 服务器
   optional string host = 7 [(buf.validate.field).string = {max_len: 127}];
   // 端口
-  optional int32 port = 8 [(buf.validate.field).int32 = {lte: 65535}];
+  optional int32 port = 8 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 65535
+  }];
   // 用户名
   optional string user = 9 [(buf.validate.field).string = {max_len: 63}];
   // 密码
@@ -78,7 +81,10 @@ message EditMailConfigPortalRequest {
   // SMTP 服务器
   optional string host = 7 [(buf.validate.field).string = {max_len: 127}];
   // 端口
-  optional int32 port = 8 [(buf.validate.field).int32 = {lte: 65535}];
+  optional int32 port = 8 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 65535
+  }];
   // 用户名
   optional string user = 9 [(buf.validate.field).string = {max_len: 63}];
   // 密码
@@ -120,24 +126,14 @@ message QueryMailConfigPortalRequest {
   optional string host = 7;
   // 端口
   optional int32 port = 8;
-  // 用户名
-  optional string user = 9;
-  // 密码
-  optional string password = 10;
   // 发件人
   optional string sender = 11;
-  // 默认模板
-  map<string, string> template = 12;
-  // 模板内容
-  map<string, string> templateContent = 13;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
   // 密钥ID
   optional string secretID = 211;
-  // 密钥Key
-  optional string secretKey = 212;
 
   // ID 不等于
   optional string idNot = 520;
@@ -171,9 +167,12 @@ message QueryMailConfigPortalRequest {
   repeated string secretIDNotIn = 4722;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -195,24 +194,14 @@ message ListMailConfigPortalRequest {
   optional string host = 7;
   // 端口
   optional int32 port = 8;
-  // 用户名
-  optional string user = 9;
-  // 密码
-  optional string password = 10;
   // 发件人
   optional string sender = 11;
-  // 默认模板
-  map<string, string> template = 12;
-  // 模板内容
-  map<string, string> templateContent = 13;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
   // 密钥ID
   optional string secretID = 211;
-  // 密钥Key
-  optional string secretKey = 212;
 
   // ID 不等于
   optional string idNot = 520;
@@ -246,9 +235,12 @@ message ListMailConfigPortalRequest {
   repeated string secretIDNotIn = 4722;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -361,9 +353,12 @@ message QueryMailRecordPortalRequest {
   repeated string bizIDNotIn = 5082;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -420,9 +415,12 @@ message ListMailRecordPortalRequest {
   repeated string bizIDNotIn = 5082;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -537,16 +535,12 @@ message QuerySmsConfigPortalRequest {
   optional string endpoint = 4;
   // 地域
   optional string region = 5;
-  // 配置信息
-  repeated SmsConfig configs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
   // 密钥ID
   optional string secretID = 211;
-  // 密钥Key
-  optional string secretKey = 212;
 
   // ID 不等于
   optional string idNot = 520;
@@ -580,9 +574,12 @@ message QuerySmsConfigPortalRequest {
   repeated string secretIDNotIn = 4722;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -598,16 +595,12 @@ message ListSmsConfigPortalRequest {
   optional string endpoint = 4;
   // 地域
   optional string region = 5;
-  // 配置信息
-  repeated SmsConfig configs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
   // 密钥ID
   optional string secretID = 211;
-  // 密钥Key
-  optional string secretKey = 212;
 
   // ID 不等于
   optional string idNot = 520;
@@ -641,9 +634,12 @@ message ListSmsConfigPortalRequest {
   repeated string secretIDNotIn = 4722;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -752,9 +748,12 @@ message QuerySmsRecordPortalRequest {
   repeated string bizIDNotIn = 5082;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -819,9 +818,12 @@ message ListSmsRecordPortalRequest {
   repeated string bizIDNotIn = 5082;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

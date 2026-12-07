@@ -25,7 +25,7 @@ var File_base_artifact_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_artifact_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"#base/artifact/v1/plus_service.proto\x12\x11api.base.artifact\x1a\x1cgoogle/api/annotations.proto\x1a#base/artifact/v1/auto_message.proto\x1a#base/artifact/v1/plus_message.proto2\xa4\n" +
+	"#base/artifact/v1/plus_service.proto\x12\x11api.base.artifact\x1a\x1cgoogle/api/annotations.proto\x1a#base/artifact/v1/auto_message.proto\x1a#base/artifact/v1/plus_message.proto\x1a'base/artifact/v1/plus_message_dag.proto2\xa4\n" +
 	"\n" +
 	"\x16BaseArtifactManagePlus\x12\x9f\x01\n" +
 	"\n" +
@@ -86,6 +86,7 @@ func file_base_artifact_v1_plus_service_proto_init() {
 	}
 	file_base_artifact_v1_auto_message_proto_init()
 	file_base_artifact_v1_plus_message_proto_init()
+	file_base_artifact_v1_plus_message_dag_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

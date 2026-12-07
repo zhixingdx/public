@@ -6,7 +6,6 @@ option java_package = "api.base.artifact";
 
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
-import "base/artifact/v1/auto_message.proto";
 
 // CreateArtifactTaskRequest 定义内部服务创建文件处理任务的稳定契约。
 message CreateArtifactTaskRequest {
@@ -61,13 +60,6 @@ message RetryArtifactTaskRequest {
     (buf.validate.field).string = {min_len : 1, max_len : 127}
   ];
   string requestID = 3 [ (buf.validate.field).string = {max_len : 127} ];
-}
-
-// ArtifactTaskRuntimeReply 聚合任务、阶段和产物，供平台详情与内部查询共享。
-message ArtifactTaskRuntimeReply {
-  ArtifactTaskDetailReply task = 1;
-  repeated ArtifactTaskStageDetailReply stages = 2;
-  repeated ArtifactOutputDetailReply outputs = 3;
 }
 
 // GetArtifactAccessURLRequest 请求对既有产物生成短时访问地址。
@@ -148,9 +140,14 @@ message ArtifactStorageProfileTestReply {
 
 // 内部任务定位，资源租户由可信 metadata 提供。
 message ArtifactTaskIDRequest {
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string id = 1 [(buf.validate.field).string = {min_len: 1, max_len: 64}];
 }
 
+// 单次最多查询 100 个任务，按输入顺序返回。
 message ArtifactTaskIDsRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1,
+    max_items: 100,
+    items: {string: {min_len: 1, max_len: 64}}
+  }];
 }

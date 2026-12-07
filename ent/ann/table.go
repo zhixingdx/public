@@ -15,6 +15,8 @@ const (
 	BatchMaximumSize = 1000
 	// BatchEditBulkMaximumPatches 是单次异构批量更新的全仓硬上限，避免 SQL 参数、锁集合与请求体无界增长。
 	BatchEditBulkMaximumPatches = BatchMaximumSize
+	// DefaultMaxAllSize 是 All 接口单次返回记录数的默认安全上限，避免无界全表查询拖垮内存与传输。
+	DefaultMaxAllSize = 5000
 )
 
 // BatchEditBulkMode 定义 BatchEdit 在标准 Ent 更新与派生表批量更新之间的选择策略。
@@ -76,8 +78,6 @@ type Table struct {
 	ManageRestore bool `json:"manageRestore,omitempty"`
 	// Audit 启用普通增改与硬删元数据采集。只设置 DeletionModeArchive 时仅在删除前归档。
 	Audit *AuditConfig `json:"audit,omitempty"`
-	// Polling 为单个实体显式启用通用轮询查询与独立检查事实写入。
-	Polling *PollingConfig `json:"polling,omitempty"`
 
 	// 表名 用于展示
 	TableName string `json:"tableName"`
@@ -86,8 +86,6 @@ type Table struct {
 	DefaultPageSize int `json:"defaultPageSize"`
 	// 最大每页数量 默认 1000
 	MaxPageSize int `json:"maxPageSize"`
-	// RequirePositivePageSize 显式拒绝 pageSize=0；缺省保留既有“不加 LIMIT”兼容语义。
-	RequirePositivePageSize bool `json:"requirePositivePageSize,omitempty"`
 	// 批量请求最大元素数，0 表示使用全仓硬上限；正数只能进一步收窄，不能超过全仓硬上限。
 	MaxBatchSize int `json:"maxBatchSize"`
 	// BatchEditBulkMode 控制 BatchEdit 使用 Ent、自动降级或强制批量更新；零值保持 Ent 兼容路径。
@@ -99,8 +97,10 @@ type Table struct {
 	// 默认排序
 	DefaultSortOrder []*apicommon.SortOrder `json:"defaultSort"`
 
-	// 是否启用返回所有记录 默认不启用
+	// 是否启用管理端按条件返回全部匹配记录接口 默认不启用
 	EnableQueryAll bool `json:"enableQueryAll"`
+	// All 接口单次最大返回记录数 默认 5000；超出上限返回参数错误以防大表无界拉取
+	MaxAllSize int `json:"maxAllSize,omitempty"`
 	// 缓存 缓存以单表在 data 层进行存储，边数据，为防边循环和与data数据一致，只取一层边关系数据
 	Cache TableCache `json:"cache"`
 	// 聚合与分组
@@ -117,6 +117,8 @@ type Table struct {
 	Custom TableCustom `json:"custom"`
 	// ServiceOnlyCustom 只关闭自动 Service/Proto/权限入口，保留生成的 Biz/Data 供受控入口复用。
 	ServiceOnlyCustom TableFn `json:"serviceOnlyCustom"`
+	// ManagePlusListRequest 为手写 ManagePlus 列表保留标准分页请求和领域转换。
+	ManagePlusListRequest bool `json:"managePlusListRequest,omitempty"`
 	// ManageBatchAPI 显式控制 Manage 批量新增、批量编辑接口；默认关闭以收窄高放大写入口。
 	ManageBatchAPI BatchAPI `json:"manageBatchApi"`
 	// ManageNoPermission 仅给常规 Manage RPC 的指定动作生成免权限注释，供操作项清单排除既有业务授权入口。
@@ -411,6 +413,8 @@ type VersionedResourceConfig struct {
 	PayloadFields []string `json:"payloadFields"`
 	// StableFields 指定保留在 Head 上且创建后不可变的业务稳定标识。
 	StableFields []string `json:"stableFields,omitempty"`
+	// MutableHeadFields 指定由 Head 标准编辑即时更新的业务字段，发布与选版保留当前值。
+	MutableHeadFields []string `json:"mutableHeadFields,omitempty"`
 	// MutableMetadataFields 指定 Version 上不参与 contentHash 的可变控制元数据。
 	MutableMetadataFields []string `json:"mutableMetadataFields,omitempty"`
 	// DisableHeadCreate 用于由部署预置 Head 的资源，关闭创建 Head 和首个草稿的聚合动作。
@@ -419,6 +423,8 @@ type VersionedResourceConfig struct {
 	ActivatePublished bool `json:"activatePublished,omitempty"`
 	// PublishBefore 声明 Biz 层必须在短事务前执行纯本地发布预检钩子。
 	PublishBefore bool `json:"publishBefore,omitempty"`
+	// PortalCurrentNoAuth 声明 Portal 当前发布版本读取接口无需登录鉴权。
+	PortalCurrentNoAuth bool `json:"portalCurrentNoAuth,omitempty"`
 }
 
 // IsExcluded 检查字段是否被排除
@@ -490,11 +496,14 @@ func GetTableConfig(node *gen.Type) *Table {
 	if err != nil {
 		log.Fatal(err)
 	}
-	if conf.DefaultPageSize == 0 {
+	if conf.DefaultPageSize <= 0 {
 		conf.DefaultPageSize = 20
 	}
-	if conf.MaxPageSize == 0 {
+	if conf.MaxPageSize <= 0 {
 		conf.MaxPageSize = 1000
+	}
+	if conf.MaxAllSize <= 0 {
+		conf.MaxAllSize = DefaultMaxAllSize
 	}
 	return &conf
 }
@@ -503,6 +512,8 @@ func GetTableConfig(node *gen.Type) *Table {
 type TableCache struct {
 	// 详情缓存 支持配置多个字段 请确保字段的值唯一
 	Detail []string `json:"detail"`
+	// Manage 详情缓存显式开放的方法；未配置时仅保留 Data/Biz 内部缓存，不对外暴露 Manage 缓存接口。
+	ManageDetailFn map[string]TableCacheFn `json:"manageDetailFn,omitempty"`
 
 	DetailBizBefore map[string]TableCacheFn `json:"detailBizBefore"`
 	DetailBizAfter  map[string]TableCacheFn `json:"detailBizAfter"`
@@ -510,8 +521,10 @@ type TableCache struct {
 	DetailBefore map[string]TableCacheFn `json:"detailBefore"`
 	DetailAfter  map[string]TableCacheFn `json:"detailAfter"`
 	// 详情缓存免鉴权配置（默认仅放开 Get）
-	DetailNoAuth   map[string]TableCacheFn `json:"detailNoAuth"`
-	PortalDetailFn map[string]TableCacheFn `json:"portalDetailFn"`
+	DetailNoAuth map[string]TableCacheFn `json:"detailNoAuth"`
+	// 详情缓存免权限配置（仍需登录，默认仅放开 Get）
+	DetailNoPermission map[string]TableCacheFn `json:"detailNoPermission,omitempty"`
+	PortalDetailFn     map[string]TableCacheFn `json:"portalDetailFn"`
 	// Portal 详情缓存免鉴权配置（默认仅放开 Get）
 	PortalDetailNoAuth map[string]TableCacheFn `json:"portalDetailNoAuth"`
 	// Portal 详情缓存免权限配置（仍需登录，默认仅放开 Get）
@@ -521,14 +534,20 @@ type TableCache struct {
 
 	// 启用查询所有缓存
 	QueryAll bool `json:"queryAll"`
+	// Manage 查询所有缓存显式开放的方法（Get / Set / Del）。
+	ManageQueryAllFn TableCacheFn `json:"manageQueryAll,omitempty"`
+	// Manage 树缓存接口是否对外开放（需同时配置 TreeParent 与 QueryAll）。
+	ManageTreeCache bool `json:"manageTreeCache,omitempty"`
 	// 树缓存接口免鉴权配置（Manage）
 	TreeCacheNoAuth bool `json:"treeCacheNoAuth"`
 	// 树缓存接口免鉴权配置（Portal）
 	PortalTreeCacheNoAuth bool `json:"portalTreeCacheNoAuth"`
 	// 查询所有缓存免鉴权配置（默认仅放开 Get）
-	QueryAllNoAuth    TableCacheFn `json:"queryAllNoAuth"`
-	QueryAllBizBefore TableCacheFn `json:"queryAllBizBefore"`
-	QueryAllBizAfter  TableCacheFn `json:"queryAllBizAfter"`
+	QueryAllNoAuth TableCacheFn `json:"queryAllNoAuth"`
+	// 查询所有缓存免权限配置（仍需登录，默认仅放开 Get）
+	QueryAllNoPermission TableCacheFn `json:"queryAllNoPermission,omitempty"`
+	QueryAllBizBefore    TableCacheFn `json:"queryAllBizBefore"`
+	QueryAllBizAfter     TableCacheFn `json:"queryAllBizAfter"`
 
 	QueryAllBefore TableCacheFn `json:"queryAllBefore"`
 	QueryAllAfter  TableCacheFn `json:"queryAllAfter"`
@@ -536,11 +555,14 @@ type TableCache struct {
 	PortalQueryAllFn TableCacheFn `json:"portalQueryAll"`
 	// Portal 查询所有缓存免鉴权配置（默认仅放开 Get）
 	PortalQueryAllNoAuth TableCacheFn `json:"portalQueryAllNoAuth"`
-	PortalQueryAllBefore TableCacheFn `json:"portalQueryAllBefore"`
-	PortalQueryAllAfter  TableCacheFn `json:"portalQueryAllAfter"`
+	// Portal 查询所有缓存免权限配置（仍需登录，默认仅放开 Get）
+	PortalQueryAllNoPermission TableCacheFn `json:"portalQueryAllNoPermission,omitempty"`
+	PortalQueryAllBefore       TableCacheFn `json:"portalQueryAllBefore"`
+	PortalQueryAllAfter        TableCacheFn `json:"portalQueryAllAfter"`
 
 	// 查询缓存 支持配置多个字段
 	Query          []string                `json:"query"`
+	ManageQueryFn  map[string]TableCacheFn `json:"manageQueryFn,omitempty"`
 	QueryBizBefore map[string]TableCacheFn `json:"queryBizBefore"`
 	QueryBizAfter  map[string]TableCacheFn `json:"queryBizAfter"`
 
@@ -548,12 +570,16 @@ type TableCache struct {
 	QueryAfter  map[string]TableCacheFn `json:"queryAfter"`
 	// 查询缓存免鉴权配置（默认仅放开 Get）
 	QueryNoAuth map[string]TableCacheFn `json:"queryNoAuth"`
+	// 查询缓存免权限配置（仍需登录，默认仅放开 Get）
+	QueryNoPermission map[string]TableCacheFn `json:"queryNoPermission,omitempty"`
 	// Portal层查询缓存 启用的方法
 	PortalQueryFn map[string]TableCacheFn `json:"portalQueryFn"`
 	// Portal 查询缓存免鉴权配置（默认仅放开 Get）
 	PortalQueryNoAuth map[string]TableCacheFn `json:"portalQueryNoAuth"`
-	PortalQueryBefore map[string]TableCacheFn `json:"portalQueryBefore"`
-	PortalQueryAfter  map[string]TableCacheFn `json:"portalQueryAfter"`
+	// Portal 查询缓存免权限配置（仍需登录，默认仅放开 Get）
+	PortalQueryNoPermission map[string]TableCacheFn `json:"portalQueryNoPermission,omitempty"`
+	PortalQueryBefore       map[string]TableCacheFn `json:"portalQueryBefore"`
+	PortalQueryAfter        map[string]TableCacheFn `json:"portalQueryAfter"`
 
 	// 是否不开启穿透保护
 	// 穿透保护查询不到的数据 会缓存一个空值

@@ -7,6 +7,7 @@
 package stat
 
 import (
+	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -2975,7 +2976,7 @@ var File_base_stat_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_stat_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"\x1fbase/stat/v1/plus_message.proto\x12\rapi.base.stat\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1cgoogle/protobuf/struct.proto\"\x84\x01\n" +
+	"\x1fbase/stat/v1/plus_message.proto\x12\rapi.base.stat\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\x84\x01\n" +
 	"\rGetCountReply\x12:\n" +
 	"\x04data\x18\x01 \x03(\v2&.api.base.stat.GetCountReply.DataEntryR\x04data\x1a7\n" +
 	"\tDataEntry\x12\x10\n" +
@@ -2985,98 +2986,101 @@ const file_base_stat_v1_plus_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2).api.base.stat.GetCountMapReply.DataEntryR\x04data\x1aU\n" +
 	"\tDataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x122\n" +
-	"\x05value\x18\x02 \x01(\v2\x1c.api.base.stat.GetCountReplyR\x05value:\x028\x01\"7\n" +
-	"\vCountOpItem\x12\x12\n" +
-	"\x04type\x18\x01 \x01(\tR\x04type\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x03R\x05value\"\x7f\n" +
-	"\x0eCountKeyOpItem\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
-	"\x03ops\x18\x02 \x03(\v2\x1a.api.base.stat.CountOpItemR\x03ops\x12-\n" +
-	"\x05extra\x18\x03 \x01(\v2\x17.google.protobuf.StructR\x05extra\"\xa2\x01\n" +
-	"\x0eCountOpRequest\x12\x18\n" +
-	"\aservice\x18\x01 \x01(\tR\aservice\x12\x16\n" +
-	"\x06action\x18\x02 \x01(\tR\x06action\x12/\n" +
-	"\x03ops\x18\x03 \x03(\v2\x1d.api.base.stat.CountKeyOpItemR\x03ops\x12-\n" +
-	"\x05extra\x18\x04 \x01(\v2\x17.google.protobuf.StructR\x05extra\"V\n" +
-	"\x11CountMapKeyOpItem\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12/\n" +
-	"\x03ops\x18\x03 \x03(\v2\x1d.api.base.stat.CountKeyOpItemR\x03ops\"\xa8\x01\n" +
-	"\x11CountMapOpRequest\x12\x18\n" +
-	"\aservice\x18\x01 \x01(\tR\aservice\x12\x16\n" +
-	"\x06action\x18\x02 \x01(\tR\x06action\x122\n" +
-	"\x03ops\x18\x03 \x03(\v2 .api.base.stat.CountMapKeyOpItemR\x03ops\x12-\n" +
-	"\x05extra\x18\x04 \x01(\v2\x17.google.protobuf.StructR\x05extra\"\x88\x01\n" +
-	"\x0fGetCountRequest\x12\x18\n" +
-	"\aservice\x18\x01 \x01(\tR\aservice\x12\x16\n" +
-	"\x06action\x18\x02 \x01(\tR\x06action\x12\x12\n" +
-	"\x04keys\x18\x03 \x03(\tR\x04keys\x12/\n" +
-	"\x03ops\x18\x04 \x03(\v2\x1d.api.base.stat.CountKeyOpItemR\x03ops\"\x8e\x01\n" +
-	"\x12GetCountMapRequest\x12\x18\n" +
-	"\aservice\x18\x01 \x01(\tR\aservice\x12\x16\n" +
-	"\x06action\x18\x02 \x01(\tR\x06action\x12\x12\n" +
-	"\x04keys\x18\x03 \x03(\tR\x04keys\x122\n" +
-	"\x03ops\x18\x04 \x03(\v2 .api.base.stat.CountMapKeyOpItemR\x03ops\"[\n" +
-	"\x14ExecStatQueryRequest\x12\x12\n" +
-	"\x04code\x18\x01 \x01(\tR\x04code\x12/\n" +
+	"\x05value\x18\x02 \x01(\v2\x1c.api.base.stat.GetCountReplyR\x05value:\x028\x01\"Q\n" +
+	"\vCountOpItem\x12,\n" +
+	"\x04type\x18\x01 \x01(\tB\x18\xbaH\x15r\x13R\x05resetR\x04incrR\x04decrR\x04type\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x03R\x05value\"\xa7\x01\n" +
+	"\x0eCountKeyOpItem\x12,\n" +
+	"\x03key\x18\x01 \x01(\tB\x1a\xbaH\x17r\x15\x10\x01\x18\x7f2\x0f^[^:\\r\\n\\x00]+$R\x03key\x128\n" +
+	"\x03ops\x18\x02 \x03(\v2\x1a.api.base.stat.CountOpItemB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ops\x12-\n" +
+	"\x05extra\x18\x03 \x01(\v2\x17.google.protobuf.StructR\x05extra\"\x8b\x02\n" +
+	"\x0eCountOpRequest\x12F\n" +
+	"\aservice\x18\x01 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\aservice\x12D\n" +
+	"\x06action\x18\x02 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\x06action\x12<\n" +
+	"\x03ops\x18\x03 \x03(\v2\x1d.api.base.stat.CountKeyOpItemB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x03ops\x12-\n" +
+	"\x05extra\x18\x04 \x01(\v2\x17.google.protobuf.StructR\x05extra\"~\n" +
+	"\x11CountMapKeyOpItem\x12,\n" +
+	"\x03key\x18\x01 \x01(\tB\x1a\xbaH\x17r\x15\x10\x01\x18\x7f2\x0f^[^:\\r\\n\\x00]+$R\x03key\x12;\n" +
+	"\x03ops\x18\x03 \x03(\v2\x1d.api.base.stat.CountKeyOpItemB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ops\"\x91\x02\n" +
+	"\x11CountMapOpRequest\x12F\n" +
+	"\aservice\x18\x01 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\aservice\x12D\n" +
+	"\x06action\x18\x02 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\x06action\x12?\n" +
+	"\x03ops\x18\x03 \x03(\v2 .api.base.stat.CountMapKeyOpItemB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x03ops\x12-\n" +
+	"\x05extra\x18\x04 \x01(\v2\x17.google.protobuf.StructR\x05extra\"\x95\x02\n" +
+	"\x0fGetCountRequest\x12F\n" +
+	"\aservice\x18\x01 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\aservice\x12D\n" +
+	"\x06action\x18\x02 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\x06action\x128\n" +
+	"\x04keys\x18\x03 \x03(\tB$\xbaH!\x92\x01\x1e\b\x01\x10\xe8\a\"\x17r\x15\x10\x01\x18\x7f2\x0f^[^:\\r\\n\\x00]+$R\x04keys\x12:\n" +
+	"\x03ops\x18\x04 \x03(\v2\x1d.api.base.stat.CountKeyOpItemB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x03ops\"\x9b\x02\n" +
+	"\x12GetCountMapRequest\x12F\n" +
+	"\aservice\x18\x01 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\aservice\x12D\n" +
+	"\x06action\x18\x02 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\x06action\x128\n" +
+	"\x04keys\x18\x03 \x03(\tB$\xbaH!\x92\x01\x1e\b\x01\x10\xe8\a\"\x17r\x15\x10\x01\x18\x7f2\x0f^[^:\\r\\n\\x00]+$R\x04keys\x12=\n" +
+	"\x03ops\x18\x04 \x03(\v2 .api.base.stat.CountMapKeyOpItemB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x03ops\"\x80\x01\n" +
+	"\x14ExecStatQueryRequest\x127\n" +
+	"\x04code\x18\x01 \x01(\tB#\xbaH r\x1e\x10\x01\x18?2\x18^[a-z][a-z0-9._-]{0,62}$R\x04code\x12/\n" +
 	"\x06params\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x06params\"\x93\x01\n" +
 	"\x12ExecStatQueryReply\x12+\n" +
 	"\x04data\x18\x01 \x01(\v2\x17.google.protobuf.StructR\x04data\x12\x1c\n" +
 	"\tfromCache\x18\x02 \x01(\bR\tfromCache\x12\x14\n" +
 	"\x05total\x18\x03 \x01(\x03R\x05total\x12\x1c\n" +
-	"\tversionID\x18\x04 \x01(\tR\tversionID\"0\n" +
-	"\x1aClearStatQueryCacheRequest\x12\x12\n" +
-	"\x04code\x18\x01 \x01(\tR\x04code\"\x85\x01\n" +
-	"!SetQueryTemplateVisibilityRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12(\n" +
-	"\x0fvisibilityScope\x18\x02 \x01(\tR\x0fvisibilityScope\x12&\n" +
-	"\x0evisibleTenants\x18\x03 \x03(\tR\x0evisibleTenants\"\xca\x03\n" +
-	"\x10ProjectionConfig\x12\x18\n" +
-	"\aservice\x18\x01 \x01(\tR\aservice\x12\x16\n" +
-	"\x06action\x18\x02 \x01(\tR\x06action\x12\x1e\n" +
+	"\tversionID\x18\x04 \x01(\tR\tversionID\"9\n" +
+	"\x1aClearStatQueryCacheRequest\x12\x1b\n" +
+	"\x04code\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\x04code\"\xcc\x01\n" +
+	"!SetQueryTemplateVisibilityRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x02id\x12Q\n" +
+	"\x0fvisibilityScope\x18\x02 \x01(\tB'\xbaH$r\"R\binternalR\atenantsR\x05crossR\x06publicR\x0fvisibilityScope\x129\n" +
+	"\x0evisibleTenants\x18\x03 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18?R\x0evisibleTenants\"\xae\x05\n" +
+	"\x10ProjectionConfig\x12F\n" +
+	"\aservice\x18\x01 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\aservice\x12D\n" +
+	"\x06action\x18\x02 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\x06action\x12'\n" +
 	"\n" +
-	"sourceType\x18\x03 \x01(\tR\n" +
-	"sourceType\x12\x1e\n" +
+	"sourceType\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\n" +
+	"sourceType\x12'\n" +
 	"\n" +
-	"targetType\x18\x04 \x01(\tR\n" +
-	"targetType\x12 \n" +
-	"\vtargetIndex\x18\x05 \x01(\tR\vtargetIndex\x12\x1c\n" +
-	"\tdocIDMode\x18\x06 \x01(\tR\tdocIDMode\x12\x1c\n" +
-	"\trootField\x18\a \x01(\tR\trootField\x12\x1c\n" +
-	"\tsubFields\x18\b \x03(\tR\tsubFields\x12U\n" +
-	"\ffieldMapping\x18\t \x03(\v21.api.base.stat.ProjectionConfig.FieldMappingEntryR\ffieldMapping\x12\x18\n" +
+	"targetType\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\n" +
+	"targetType\x12+\n" +
+	"\vtargetIndex\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\vtargetIndex\x12%\n" +
+	"\tdocIDMode\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\tdocIDMode\x12%\n" +
+	"\trootField\x18\a \x01(\tB\a\xbaH\x04r\x02\x18?R\trootField\x12?\n" +
+	"\tsubFields\x18\b \x03(\tB!\xbaH\x1e\x92\x01\x1b\x10d\"\x17r\x15\x10\x01\x18?2\x0f^[^:\\r\\n\\x00]+$R\tsubFields\x12\x80\x01\n" +
+	"\ffieldMapping\x18\t \x03(\v21.api.base.stat.ProjectionConfig.FieldMappingEntryB)\xbaH&\x9a\x01#\x10d\"\x17r\x15\x10\x01\x18?2\x0f^[^:\\r\\n\\x00]+$*\x06r\x04\x10\x01\x18\x7fR\ffieldMapping\x12\x18\n" +
 	"\aenabled\x18\n" +
-	" \x01(\bR\aenabled\x12\x16\n" +
-	"\x06remark\x18\v \x01(\tR\x06remark\x1a?\n" +
+	" \x01(\bR\aenabled\x12 \n" +
+	"\x06remark\x18\v \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\x06remark\x1a?\n" +
 	"\x11FieldMappingEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"Z\n" +
-	"\x17EnsureProjectionRequest\x12?\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"b\n" +
+	"\x17EnsureProjectionRequest\x12G\n" +
 	"\n" +
-	"projection\x18\x01 \x01(\v2\x1f.api.base.stat.ProjectionConfigR\n" +
-	"projection\"\x88\x01\n" +
-	"\x14GetProjectionRequest\x12\x18\n" +
-	"\aservice\x18\x01 \x01(\tR\aservice\x12\x16\n" +
-	"\x06action\x18\x02 \x01(\tR\x06action\x12\x1e\n" +
+	"projection\x18\x01 \x01(\v2\x1f.api.base.stat.ProjectionConfigB\x06\xbaH\x03\xc8\x01\x01R\n" +
+	"projection\"\xf6\x01\n" +
+	"\x14GetProjectionRequest\x12F\n" +
+	"\aservice\x18\x01 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\aservice\x12D\n" +
+	"\x06action\x18\x02 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\x06action\x12'\n" +
 	"\n" +
-	"targetType\x18\x03 \x01(\tR\n" +
-	"targetType\x12\x1e\n" +
+	"targetType\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\n" +
+	"targetType\x12'\n" +
 	"\n" +
-	"sourceType\x18\x04 \x01(\tR\n" +
+	"sourceType\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\n" +
 	"sourceType\"R\n" +
 	"\x0fProjectionReply\x12?\n" +
 	"\n" +
 	"projection\x18\x01 \x01(\v2\x1f.api.base.stat.ProjectionConfigR\n" +
-	"projection\"\xb3\x01\n" +
-	"\x15SyncProjectionRequest\x12\x18\n" +
-	"\aservice\x18\x01 \x01(\tR\aservice\x12\x16\n" +
-	"\x06action\x18\x02 \x01(\tR\x06action\x12\x1e\n" +
+	"projection\"\xd1\x02\n" +
+	"\x15SyncProjectionRequest\x12F\n" +
+	"\aservice\x18\x01 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\aservice\x12D\n" +
+	"\x06action\x18\x02 \x01(\tB,\xbaH)r'\x10\x01\x18?2!^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$R\x06action\x12'\n" +
 	"\n" +
-	"targetType\x18\x03 \x01(\tR\n" +
-	"targetType\x12\x12\n" +
-	"\x04keys\x18\x04 \x03(\tR\x04keys\x12\x14\n" +
-	"\x05limit\x18\x05 \x01(\x05R\x05limit\x12\x1e\n" +
+	"targetType\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\n" +
+	"targetType\x126\n" +
+	"\x04keys\x18\x04 \x03(\tB\"\xbaH\x1f\x92\x01\x1c\x10\xe8\a\"\x17r\x15\x10\x01\x18\x7f2\x0f^[^:\\r\\n\\x00]+$R\x04keys\x12 \n" +
+	"\x05limit\x18\x05 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x05limit\x12'\n" +
 	"\n" +
-	"sourceType\x18\x06 \x01(\tR\n" +
+	"sourceType\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\n" +
 	"sourceType\"g\n" +
 	"\x13SyncProjectionReply\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\x05R\asuccess\x12\x16\n" +

@@ -41,6 +41,16 @@ func GetServiceID(ctx context.Context) (string, error) {
 	return values[0], nil
 }
 
+// GetRequiredStaffID 读取并严格校验唯一非空的员工身份元数据，阻断缺失、空值、重复或格式非法的头注入。
+func GetRequiredStaffID(ctx context.Context) (string, error) {
+	md, _ := metadata.FromServerContext(ctx)
+	values := md.Values(globalPrefix + staffIDKey)
+	if len(values) != 1 || !ValidTenantID(values[0]) {
+		return "", fault.ErrorUnauthorized("expected one valid staff identity")
+	}
+	return values[0], nil
+}
+
 // SetClientServiceID 在出站客户端上下文中设置唯一调用方服务标识（覆盖已有同名键，避免重复追加）。
 func SetClientServiceID(ctx context.Context, serviceID string) context.Context {
 	var clean metadata.Metadata

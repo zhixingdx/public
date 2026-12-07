@@ -4,13 +4,40 @@ option go_package = "github.com/zhixingdx/public/api/base/tenant/v1;tenant";
 option java_multiple_files = true;
 option java_package = "api.base.tenant";
 
-import "base/tenant/v1/auto_message.proto";
+// RelationPortalTenant 是门户关系接口允许返回的关联租户安全投影，剥离内部备注、审批规则、发现开关、扩展配置、操作人与联系方式。
+message RelationPortalTenant {
+  string id = 1;
+  string name = 2;
+  string realm = 3;
+  optional string company = 4;
+  optional string address = 5;
+  optional string contact = 6;
+  optional string kind = 7;
+  optional string country = 8;
+  optional string province = 9;
+  optional string city = 10;
+  bool isVerified = 12;
+  optional string unitTypeID = 13;
+  optional string regionID = 15;
+  map<string, string> nameI18n = 21;
+  map<string, string> companyI18n = 22;
+  map<string, string> addressI18n = 23;
+  map<string, string> contactI18n = 24;
+  repeated string languageCodes = 35;
+  repeated string directionCodes = 36;
+  string timezone = 38;
+  int64 createTime = 201;
+  int64 updateTime = 202;
+  optional string summary = 217;
+  optional string logo = 234;
+  map<string, string> summaryI18n = 302;
+}
 
 message RelationPortalMultiReply {
   repeated RelationPortalDetailReply data = 1;
 }
 
 message RelationPortalDetailReply {
-  TenantDetailReply relationTenant = 1;
+  RelationPortalTenant relationTenant = 1;
   string relationType = 2;
 }

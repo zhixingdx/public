@@ -93,39 +93,6 @@ service BaseStaticManage {
     };
   }
 
-  // 获取音频详情缓存
-  rpc GetAudioCache(OneAudioRequest) returns (AudioDetailReply) {
-    option (google.api.http) = {get: "/api/base/static/manage/audio/getCache"};
-  }
-  // 设置音频详情缓存
-  rpc SetAudioCache(OneAudioRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/audio/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取音频详情缓存
-  rpc MGetAudioCache(MultiAudioRequest) returns (AudioMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/audio/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置音频详情缓存
-  rpc MSetAudioCache(MultiAudioRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/audio/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除音频详情缓存
-  rpc DelAudioCache(MultiAudioRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/audio/delCache"
-      body: "*"
-    };
-  }
-
   // 恢复音频分类归档
   rpc RestoreAudioCategory(RestoreAudioCategoryRequest) returns (AudioCategoryDetailReply) {
     option (google.api.http) = {
@@ -200,35 +167,10 @@ service BaseStaticManage {
     };
   }
 
-  // 获取音频分类详情缓存
-  rpc GetAudioCategoryCache(OneAudioCategoryRequest) returns (AudioCategoryDetailReply) {
-    option (google.api.http) = {get: "/api/base/static/manage/audioCategory/getCache"};
-  }
-  // 设置音频分类详情缓存
-  rpc SetAudioCategoryCache(OneAudioCategoryRequest) returns (api.apicommon.Bool) {
+  // 获取所有音频分类
+  rpc AllAudioCategory(AllAudioCategoryRequest) returns (AudioCategoryMultiReply) {
     option (google.api.http) = {
-      post: "/api/base/static/manage/audioCategory/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取音频分类详情缓存
-  rpc MGetAudioCategoryCache(MultiAudioCategoryRequest) returns (AudioCategoryMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/audioCategory/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置音频分类详情缓存
-  rpc MSetAudioCategoryCache(MultiAudioCategoryRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/audioCategory/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除音频分类详情缓存
-  rpc DelAudioCategoryCache(MultiAudioCategoryRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/audioCategory/delCache"
+      post: "/api/base/static/manage/audioCategory/all"
       body: "*"
     };
   }
@@ -307,39 +249,6 @@ service BaseStaticManage {
     };
   }
 
-  // 获取文件详情缓存
-  rpc GetFileCache(OneFileRequest) returns (FileDetailReply) {
-    option (google.api.http) = {get: "/api/base/static/manage/file/getCache"};
-  }
-  // 设置文件详情缓存
-  rpc SetFileCache(OneFileRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/file/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取文件详情缓存
-  rpc MGetFileCache(MultiFileRequest) returns (FileMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/file/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置文件详情缓存
-  rpc MSetFileCache(MultiFileRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/file/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除文件详情缓存
-  rpc DelFileCache(MultiFileRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/file/delCache"
-      body: "*"
-    };
-  }
-
   // 恢复文件分类归档
   rpc RestoreFileCategory(RestoreFileCategoryRequest) returns (FileCategoryDetailReply) {
     option (google.api.http) = {
@@ -414,35 +323,10 @@ service BaseStaticManage {
     };
   }
 
-  // 获取文件分类详情缓存
-  rpc GetFileCategoryCache(OneFileCategoryRequest) returns (FileCategoryDetailReply) {
-    option (google.api.http) = {get: "/api/base/static/manage/fileCategory/getCache"};
-  }
-  // 设置文件分类详情缓存
-  rpc SetFileCategoryCache(OneFileCategoryRequest) returns (api.apicommon.Bool) {
+  // 获取所有文件分类
+  rpc AllFileCategory(AllFileCategoryRequest) returns (FileCategoryMultiReply) {
     option (google.api.http) = {
-      post: "/api/base/static/manage/fileCategory/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取文件分类详情缓存
-  rpc MGetFileCategoryCache(MultiFileCategoryRequest) returns (FileCategoryMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/fileCategory/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置文件分类详情缓存
-  rpc MSetFileCategoryCache(MultiFileCategoryRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/fileCategory/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除文件分类详情缓存
-  rpc DelFileCategoryCache(MultiFileCategoryRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/fileCategory/delCache"
+      post: "/api/base/static/manage/fileCategory/all"
       body: "*"
     };
   }
@@ -521,39 +405,6 @@ service BaseStaticManage {
     };
   }
 
-  // 获取图片详情缓存
-  rpc GetImageCache(OneImageRequest) returns (ImageDetailReply) {
-    option (google.api.http) = {get: "/api/base/static/manage/image/getCache"};
-  }
-  // 设置图片详情缓存
-  rpc SetImageCache(OneImageRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/image/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取图片详情缓存
-  rpc MGetImageCache(MultiImageRequest) returns (ImageMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/image/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置图片详情缓存
-  rpc MSetImageCache(MultiImageRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/image/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除图片详情缓存
-  rpc DelImageCache(MultiImageRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/image/delCache"
-      body: "*"
-    };
-  }
-
   // 恢复图片分类归档
   rpc RestoreImageCategory(RestoreImageCategoryRequest) returns (ImageCategoryDetailReply) {
     option (google.api.http) = {
@@ -628,59 +479,10 @@ service BaseStaticManage {
     };
   }
 
-  // 获取图片分类详情缓存
-  rpc GetImageCategoryCache(OneImageCategoryRequest) returns (ImageCategoryDetailReply) {
-    option (google.api.http) = {get: "/api/base/static/manage/imageCategory/getCache"};
-  }
-  // 设置图片分类详情缓存
-  rpc SetImageCategoryCache(OneImageCategoryRequest) returns (api.apicommon.Bool) {
+  // 获取所有图片分类
+  rpc AllImageCategory(AllImageCategoryRequest) returns (ImageCategoryMultiReply) {
     option (google.api.http) = {
-      post: "/api/base/static/manage/imageCategory/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取图片分类详情缓存
-  rpc MGetImageCategoryCache(MultiImageCategoryRequest) returns (ImageCategoryMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/imageCategory/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置图片分类详情缓存
-  rpc MSetImageCategoryCache(MultiImageCategoryRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/imageCategory/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除图片分类详情缓存
-  rpc DelImageCategoryCache(MultiImageCategoryRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/imageCategory/delCache"
-      body: "*"
-    };
-  }
-
-  // 恢复存储配置归档
-  rpc RestoreSecret(RestoreSecretRequest) returns (SecretDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/secret/restore"
-      body: "*"
-    };
-  }
-
-  // 添加存储配置
-  rpc AddSecret(AddSecretRequest) returns (SecretDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/secret/add"
-      body: "*"
-    };
-  }
-
-  // 编辑存储配置
-  rpc EditSecret(EditSecretRequest) returns (SecretDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/secret/edit"
+      post: "/api/base/static/manage/imageCategory/all"
       body: "*"
     };
   }
@@ -735,35 +537,10 @@ service BaseStaticManage {
     };
   }
 
-  // 获取存储配置详情缓存
-  rpc GetSecretCache(OneSecretRequest) returns (SecretDetailReply) {
-    option (google.api.http) = {get: "/api/base/static/manage/secret/getCache"};
-  }
-  // 设置存储配置详情缓存
-  rpc SetSecretCache(OneSecretRequest) returns (api.apicommon.Bool) {
+  // 获取所有存储配置
+  rpc AllSecret(AllSecretRequest) returns (SecretMultiReply) {
     option (google.api.http) = {
-      post: "/api/base/static/manage/secret/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取存储配置详情缓存
-  rpc MGetSecretCache(MultiSecretRequest) returns (SecretMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/secret/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置存储配置详情缓存
-  rpc MSetSecretCache(MultiSecretRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/secret/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除存储配置详情缓存
-  rpc DelSecretCache(MultiSecretRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/secret/delCache"
+      post: "/api/base/static/manage/secret/all"
       body: "*"
     };
   }
@@ -842,42 +619,30 @@ service BaseStaticManage {
     };
   }
 
-  // 获取标签详情缓存
-  rpc GetTagCache(OneTagRequest) returns (TagDetailReply) {
-    option (google.api.http) = {get: "/api/base/static/manage/tag/getCache"};
-  }
-  // 设置标签详情缓存
-  rpc SetTagCache(OneTagRequest) returns (api.apicommon.Bool) {
+  // 获取所有标签
+  rpc AllTag(AllTagRequest) returns (TagMultiReply) {
     option (google.api.http) = {
-      post: "/api/base/static/manage/tag/setCache"
+      post: "/api/base/static/manage/tag/all"
       body: "*"
     };
   }
-  // 批量获取标签详情缓存
-  rpc MGetTagCache(MultiTagRequest) returns (TagMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/tag/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置标签详情缓存
-  rpc MSetTagCache(MultiTagRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/tag/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除标签详情缓存
-  rpc DelTagCache(MultiTagRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/tag/delCache"
-      body: "*"
-    };
+
+  // 获取上传任务详情
+  rpc DetailUploadTask(OneUploadTaskRequest) returns (UploadTaskDetailReply) {
+    option (google.api.http) = {get: "/api/base/static/manage/uploadTask/detail"};
   }
 
   // 获取多个上传任务详情
   rpc MultiUploadTask(MultiUploadTaskRequest) returns (UploadTaskMultiReply) {
     option (google.api.http) = {get: "/api/base/static/manage/uploadTask/multi"};
+  }
+
+  // 批量删除上传任务
+  rpc DelUploadTask(MultiUploadTaskRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/static/manage/uploadTask/del"
+      body: "*"
+    };
   }
 
   // 查询单个上传任务
@@ -908,39 +673,6 @@ service BaseStaticManage {
   rpc ListUploadTask(ListUploadTaskRequest) returns (UploadTaskListReply) {
     option (google.api.http) = {
       post: "/api/base/static/manage/uploadTask/list"
-      body: "*"
-    };
-  }
-
-  // 获取上传任务详情缓存
-  rpc GetUploadTaskCache(OneUploadTaskRequest) returns (UploadTaskDetailReply) {
-    option (google.api.http) = {get: "/api/base/static/manage/uploadTask/getCache"};
-  }
-  // 设置上传任务详情缓存
-  rpc SetUploadTaskCache(OneUploadTaskRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/uploadTask/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取上传任务详情缓存
-  rpc MGetUploadTaskCache(MultiUploadTaskRequest) returns (UploadTaskMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/uploadTask/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置上传任务详情缓存
-  rpc MSetUploadTaskCache(MultiUploadTaskRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/uploadTask/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除上传任务详情缓存
-  rpc DelUploadTaskCache(MultiUploadTaskRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/uploadTask/delCache"
       body: "*"
     };
   }
@@ -1019,39 +751,6 @@ service BaseStaticManage {
     };
   }
 
-  // 获取视频详情缓存
-  rpc GetVideoCache(OneVideoRequest) returns (VideoDetailReply) {
-    option (google.api.http) = {get: "/api/base/static/manage/video/getCache"};
-  }
-  // 设置视频详情缓存
-  rpc SetVideoCache(OneVideoRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/video/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取视频详情缓存
-  rpc MGetVideoCache(MultiVideoRequest) returns (VideoMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/video/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置视频详情缓存
-  rpc MSetVideoCache(MultiVideoRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/video/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除视频详情缓存
-  rpc DelVideoCache(MultiVideoRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/video/delCache"
-      body: "*"
-    };
-  }
-
   // 恢复视频分类归档
   rpc RestoreVideoCategory(RestoreVideoCategoryRequest) returns (VideoCategoryDetailReply) {
     option (google.api.http) = {
@@ -1126,35 +825,10 @@ service BaseStaticManage {
     };
   }
 
-  // 获取视频分类详情缓存
-  rpc GetVideoCategoryCache(OneVideoCategoryRequest) returns (VideoCategoryDetailReply) {
-    option (google.api.http) = {get: "/api/base/static/manage/videoCategory/getCache"};
-  }
-  // 设置视频分类详情缓存
-  rpc SetVideoCategoryCache(OneVideoCategoryRequest) returns (api.apicommon.Bool) {
+  // 获取所有视频分类
+  rpc AllVideoCategory(AllVideoCategoryRequest) returns (VideoCategoryMultiReply) {
     option (google.api.http) = {
-      post: "/api/base/static/manage/videoCategory/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取视频分类详情缓存
-  rpc MGetVideoCategoryCache(MultiVideoCategoryRequest) returns (VideoCategoryMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/videoCategory/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置视频分类详情缓存
-  rpc MSetVideoCategoryCache(MultiVideoCategoryRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/videoCategory/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除视频分类详情缓存
-  rpc DelVideoCategoryCache(MultiVideoCategoryRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/static/manage/videoCategory/delCache"
+      post: "/api/base/static/manage/videoCategory/all"
       body: "*"
     };
   }

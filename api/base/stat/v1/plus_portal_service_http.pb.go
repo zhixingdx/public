@@ -23,7 +23,7 @@ const OperationBaseStatPortalPlusPublicExecStatQuery = "/api.base.stat.BaseStatP
 type BaseStatPortalPlusHTTPServer interface {
 	// ExecStatQuery 执行统计查询
 	ExecStatQuery(context.Context, *ExecStatQueryRequest) (*ExecStatQueryReply, error)
-	// PublicExecStatQuery 执行已发布的公开统计模板，仅查询登记的公开数据源。
+	// PublicExecStatQuery [免鉴权] 执行已发布的公开统计模板，仅查询登记的公开数据源。
 	PublicExecStatQuery(context.Context, *ExecStatQueryRequest) (*ExecStatQueryReply, error)
 }
 
@@ -74,7 +74,7 @@ func _BaseStatPortalPlus_PublicExecStatQuery0_HTTP_Handler(srv BaseStatPortalPlu
 type BaseStatPortalPlusHTTPClient interface {
 	// ExecStatQuery 执行统计查询
 	ExecStatQuery(ctx context.Context, req *ExecStatQueryRequest, opts ...http.CallOption) (rsp *ExecStatQueryReply, err error)
-	// PublicExecStatQuery 执行已发布的公开统计模板，仅查询登记的公开数据源。
+	// PublicExecStatQuery [免鉴权] 执行已发布的公开统计模板，仅查询登记的公开数据源。
 	PublicExecStatQuery(ctx context.Context, req *ExecStatQueryRequest, opts ...http.CallOption) (rsp *ExecStatQueryReply, err error)
 }
 
@@ -104,7 +104,7 @@ func (c *BaseStatPortalPlusHTTPClientImpl) ExecStatQuery(ctx context.Context, in
 	return &out, nil
 }
 
-// PublicExecStatQuery 执行已发布的公开统计模板，仅查询登记的公开数据源。
+// PublicExecStatQuery [免鉴权] 执行已发布的公开统计模板，仅查询登记的公开数据源。
 func (c *BaseStatPortalPlusHTTPClientImpl) PublicExecStatQuery(ctx context.Context, in *ExecStatQueryRequest, opts ...http.CallOption) (*ExecStatQueryReply, error) {
 	var out ExecStatQueryReply
 	pattern := "/api/base/stat/portal/public/statQuery/exec"

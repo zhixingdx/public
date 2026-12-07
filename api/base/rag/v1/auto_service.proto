@@ -206,7 +206,7 @@ service BaseRagManage {
   }
 
   // 查询RAG 索引文档
-  rpc QueryIndexedSource(QueryIndexedSourceRequest) returns (IndexedSourceRowsReply) {
+  rpc QueryIndexedSource(QueryIndexedSourceRequest) returns (IndexedSourceMultiReply) {
     option (google.api.http) = {
       post: "/api/base/rag/manage/indexedSource/query"
       body: "*"
@@ -248,7 +248,7 @@ service BaseRagManage {
   }
 
   // 查询RAG 知识片段
-  rpc QueryKnowledgeChunk(QueryKnowledgeChunkRequest) returns (KnowledgeChunkMultiReply) {
+  rpc QueryKnowledgeChunk(QueryKnowledgeChunkRequest) returns (KnowledgeChunkRowsReply) {
     option (google.api.http) = {
       post: "/api/base/rag/manage/knowledgeChunk/query"
       body: "*"
@@ -353,39 +353,6 @@ service BaseRagManage {
     };
   }
 
-  // 获取RAG 模型配置详情缓存
-  rpc GetModelConfigCache(OneModelConfigRequest) returns (ModelConfigDetailReply) {
-    option (google.api.http) = {get: "/api/base/rag/manage/modelConfig/getCache"};
-  }
-  // 设置RAG 模型配置详情缓存
-  rpc SetModelConfigCache(OneModelConfigRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/rag/manage/modelConfig/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取RAG 模型配置详情缓存
-  rpc MGetModelConfigCache(MultiModelConfigRequest) returns (ModelConfigMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/rag/manage/modelConfig/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置RAG 模型配置详情缓存
-  rpc MSetModelConfigCache(MultiModelConfigRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/rag/manage/modelConfig/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除RAG 模型配置详情缓存
-  rpc DelModelConfigCache(MultiModelConfigRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/rag/manage/modelConfig/delCache"
-      body: "*"
-    };
-  }
-
   // 添加RAG 默认模型
   rpc AddModelDefault(AddModelDefaultRequest) returns (ModelDefaultDetailReply) {
     option (google.api.http) = {
@@ -448,39 +415,6 @@ service BaseRagManage {
   rpc ListModelDefault(ListModelDefaultRequest) returns (ModelDefaultListReply) {
     option (google.api.http) = {
       post: "/api/base/rag/manage/modelDefault/list"
-      body: "*"
-    };
-  }
-
-  // 获取RAG 默认模型详情缓存
-  rpc GetModelDefaultCache(OneModelDefaultRequest) returns (ModelDefaultDetailReply) {
-    option (google.api.http) = {get: "/api/base/rag/manage/modelDefault/getCache"};
-  }
-  // 设置RAG 默认模型详情缓存
-  rpc SetModelDefaultCache(OneModelDefaultRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/rag/manage/modelDefault/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取RAG 默认模型详情缓存
-  rpc MGetModelDefaultCache(MultiModelDefaultRequest) returns (ModelDefaultMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/rag/manage/modelDefault/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置RAG 默认模型详情缓存
-  rpc MSetModelDefaultCache(MultiModelDefaultRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/rag/manage/modelDefault/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除RAG 默认模型详情缓存
-  rpc DelModelDefaultCache(MultiModelDefaultRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/rag/manage/modelDefault/delCache"
       body: "*"
     };
   }

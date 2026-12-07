@@ -6,9 +6,9 @@ services:
     restart: unless-stopped
     environment:
       TENANT_WEB_REALM: ${VITE_REALM:-default}
-      PLATFORM_TENANT_ID: ${VITE_PLATFORM_TENANT_ID:-1000}
     depends_on: [base-user, base-iam, base-tenant, base-dataset, base-static, base-safe, base-audit, collector]
     ports: ["127.0.0.1:${TENANT_WEB_PORT:-8011}:443"]
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-../base/.local}/web-tls:/tls:ro
+      - ${OIPIVOT_LOCAL_DIR:-../base/.local}/tenant-web:/etc/oipivot:ro
       - ../tenant-web/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro

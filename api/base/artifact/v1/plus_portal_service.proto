@@ -6,16 +6,24 @@ option java_package = "api.base.artifact";
 
 import "base/artifact/v1/auto_message.proto";
 import "base/artifact/v1/plus_message.proto";
+import "base/artifact/v1/plus_message_dag.proto";
 
 // BaseArtifactPortalPlus 只注册到内部 gRPC Server，不暴露 HTTP 路由。
 service BaseArtifactPortalPlus {
+  // 创建租户业务产物处理任务。
   rpc CreateTask(CreateArtifactTaskRequest) returns (ArtifactTaskDetailReply);
+  // 查询单个产物处理任务详情与运行状态。
   rpc GetTask(ArtifactTaskIDRequest) returns (ArtifactTaskRuntimeReply);
+  // 批量查询产物处理任务状态。
   rpc BatchGetTasks(ArtifactTaskIDsRequest) returns (ArtifactTaskMultiReply);
+  // 取消运行中的产物处理任务。
   rpc CancelTask(ArtifactTaskIDRequest) returns (ArtifactTaskRuntimeReply);
+  // 重试失败或已取消的产物处理任务。
   rpc RetryTask(RetryArtifactTaskRequest) returns (ArtifactTaskDetailReply);
+  // 签发产物的短时读取地址。
   rpc GetAccessURL(GetArtifactAccessURLRequest)
       returns (ArtifactAccessURLReply);
+  // 签发源文件的短时上传地址。
   rpc CreateUploadURL(CreateArtifactUploadURLRequest)
       returns (ArtifactUploadURLReply);
 }

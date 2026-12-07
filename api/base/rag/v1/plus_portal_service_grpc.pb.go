@@ -41,25 +41,25 @@ const (
 type BaseRagPortalPlusClient interface {
 	// [免权限] 返回知识库表单可选择的已激活 RAG 配置（仍需登录）。
 	ListKnowledgeLibraryConfigCatalog(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*KnowledgeLibraryConfigCatalogReply, error)
-	// ResolveConfigReferences 供业务服务在保存 Library 前解析配置引用。
+	// 供业务服务在保存 Library 前解析配置引用。
 	ResolveConfigReferences(ctx context.Context, in *ResolveConfigReferencesRequest, opts ...grpc.CallOption) (*ResolveConfigReferencesReply, error)
-	// EnsureIndexCollection 幂等建立业务知识库技术投影，仅开放服务间 gRPC。
+	// 幂等建立业务知识库技术投影，仅开放服务间 gRPC。
 	EnsureIndexCollection(ctx context.Context, in *EnsureIndexCollectionRequest, opts ...grpc.CallOption) (*EnsureIndexCollectionReply, error)
-	// GetIndexCollectionRuntime 按业务引用读取知识库投影状态。
+	// 按业务引用读取知识库投影状态。
 	GetIndexCollectionRuntime(ctx context.Context, in *GetIndexCollectionRuntimeRequest, opts ...grpc.CallOption) (*IndexCollectionRuntimeReply, error)
-	// DeleteIndexCollection 在所有文档索引删除后幂等删除知识库技术投影。
+	// 在所有文档索引删除后幂等删除知识库技术投影。
 	DeleteIndexCollection(ctx context.Context, in *DeleteIndexCollectionRequest, opts ...grpc.CallOption) (*DeleteIndexCollectionReply, error)
-	// UpsertIndexedSource 异步提交文档 revision 索引命令。
+	// 异步提交文档 revision 索引命令。
 	UpsertIndexedSource(ctx context.Context, in *UpsertIndexedSourceRequest, opts ...grpc.CallOption) (*UpsertIndexedSourceReply, error)
-	// PatchIndexedSourceMetadata 只更新已提交向量的通用过滤属性。
+	// 只更新已提交向量的通用过滤属性。
 	PatchIndexedSourceMetadata(ctx context.Context, in *PatchIndexedSourceMetadataRequest, opts ...grpc.CallOption) (*PatchIndexedSourceMetadataReply, error)
-	// DeleteIndexedSource 异步删除文档索引。
+	// 异步删除文档索引。
 	DeleteIndexedSource(ctx context.Context, in *DeleteIndexedSourceRequest, opts ...grpc.CallOption) (*UpsertIndexedSourceReply, error)
-	// GetIndexedSourceRuntime 按业务引用读取文档投影与任务时间线。
+	// 按业务引用读取文档投影与任务时间线。
 	GetIndexedSourceRuntime(ctx context.Context, in *GetIndexedSourceRuntimeRequest, opts ...grpc.CallOption) (*IndexedSourceRuntimeReply, error)
-	// RetryIndexedSource 按业务引用重试当前失败或取消的文档任务。
+	// 按业务引用重试当前失败或取消的文档任务。
 	RetryIndexedSource(ctx context.Context, in *RetryIndexedSourceRequest, opts ...grpc.CallOption) (*IndexedSourceRuntimeReply, error)
-	// RetrieveChunks 执行低延迟向量召回与重排，不启动 Workflow。
+	// 执行低延迟向量召回与重排，不启动 Workflow。
 	RetrieveChunks(ctx context.Context, in *RetrieveChunksRequest, opts ...grpc.CallOption) (*RetrieveChunksReply, error)
 }
 
@@ -189,25 +189,25 @@ func (c *baseRagPortalPlusClient) RetrieveChunks(ctx context.Context, in *Retrie
 type BaseRagPortalPlusServer interface {
 	// [免权限] 返回知识库表单可选择的已激活 RAG 配置（仍需登录）。
 	ListKnowledgeLibraryConfigCatalog(context.Context, *emptypb.Empty) (*KnowledgeLibraryConfigCatalogReply, error)
-	// ResolveConfigReferences 供业务服务在保存 Library 前解析配置引用。
+	// 供业务服务在保存 Library 前解析配置引用。
 	ResolveConfigReferences(context.Context, *ResolveConfigReferencesRequest) (*ResolveConfigReferencesReply, error)
-	// EnsureIndexCollection 幂等建立业务知识库技术投影，仅开放服务间 gRPC。
+	// 幂等建立业务知识库技术投影，仅开放服务间 gRPC。
 	EnsureIndexCollection(context.Context, *EnsureIndexCollectionRequest) (*EnsureIndexCollectionReply, error)
-	// GetIndexCollectionRuntime 按业务引用读取知识库投影状态。
+	// 按业务引用读取知识库投影状态。
 	GetIndexCollectionRuntime(context.Context, *GetIndexCollectionRuntimeRequest) (*IndexCollectionRuntimeReply, error)
-	// DeleteIndexCollection 在所有文档索引删除后幂等删除知识库技术投影。
+	// 在所有文档索引删除后幂等删除知识库技术投影。
 	DeleteIndexCollection(context.Context, *DeleteIndexCollectionRequest) (*DeleteIndexCollectionReply, error)
-	// UpsertIndexedSource 异步提交文档 revision 索引命令。
+	// 异步提交文档 revision 索引命令。
 	UpsertIndexedSource(context.Context, *UpsertIndexedSourceRequest) (*UpsertIndexedSourceReply, error)
-	// PatchIndexedSourceMetadata 只更新已提交向量的通用过滤属性。
+	// 只更新已提交向量的通用过滤属性。
 	PatchIndexedSourceMetadata(context.Context, *PatchIndexedSourceMetadataRequest) (*PatchIndexedSourceMetadataReply, error)
-	// DeleteIndexedSource 异步删除文档索引。
+	// 异步删除文档索引。
 	DeleteIndexedSource(context.Context, *DeleteIndexedSourceRequest) (*UpsertIndexedSourceReply, error)
-	// GetIndexedSourceRuntime 按业务引用读取文档投影与任务时间线。
+	// 按业务引用读取文档投影与任务时间线。
 	GetIndexedSourceRuntime(context.Context, *GetIndexedSourceRuntimeRequest) (*IndexedSourceRuntimeReply, error)
-	// RetryIndexedSource 按业务引用重试当前失败或取消的文档任务。
+	// 按业务引用重试当前失败或取消的文档任务。
 	RetryIndexedSource(context.Context, *RetryIndexedSourceRequest) (*IndexedSourceRuntimeReply, error)
-	// RetrieveChunks 执行低延迟向量召回与重排，不启动 Workflow。
+	// 执行低延迟向量召回与重排，不启动 Workflow。
 	RetrieveChunks(context.Context, *RetrieveChunksRequest) (*RetrieveChunksReply, error)
 	mustEmbedUnimplementedBaseRagPortalPlusServer()
 }

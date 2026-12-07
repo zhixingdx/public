@@ -59,8 +59,6 @@ type AppDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 备注
@@ -218,13 +216,6 @@ func (x *AppDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
-}
-
-func (x *AppDetailReply) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *AppDetailReply) GetSwitch() bool {
@@ -609,7 +600,6 @@ type OneAppRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -651,17 +641,9 @@ func (x *OneAppRequest) GetId() string {
 	return ""
 }
 
-func (x *OneAppRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type MultiAppRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -703,18 +685,10 @@ func (x *MultiAppRequest) GetIds() []string {
 	return nil
 }
 
-func (x *MultiAppRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type OneAppByDomainRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 访问域名
 	Domain        string `protobuf:"bytes,13,opt,name=domain,proto3" json:"domain,omitempty"`
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -756,17 +730,9 @@ func (x *OneAppByDomainRequest) GetDomain() string {
 	return ""
 }
 
-func (x *OneAppByDomainRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type MultiAppByDomainRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Domains       []string               `protobuf:"bytes,1,rep,name=domains,proto3" json:"domains,omitempty"`
-	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -808,13 +774,6 @@ func (x *MultiAppByDomainRequest) GetDomains() []string {
 	return nil
 }
 
-func (x *MultiAppByDomainRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type AddAppRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 应用密钥
@@ -843,8 +802,6 @@ type AddAppRequest struct {
 	SkipConsent bool `protobuf:"varint,16,opt,name=skipConsent,proto3" json:"skipConsent,omitempty"`
 	// 允许获取的供应商
 	AllowedSupplierCodes []string `protobuf:"bytes,17,rep,name=allowedSupplierCodes,proto3" json:"allowedSupplierCodes,omitempty"`
-	// [必填] 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 备注
@@ -986,13 +943,6 @@ func (x *AddAppRequest) GetAllowedSupplierCodes() []string {
 	return nil
 }
 
-func (x *AddAppRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 func (x *AddAppRequest) GetSwitch() bool {
 	if x != nil {
 		return x.Switch
@@ -1049,12 +999,324 @@ func (x *AddAppRequest) GetTitleI18N() map[string]string {
 	return nil
 }
 
+type EditAppRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 应用密钥
+	AppSecret *string `protobuf:"bytes,3,opt,name=appSecret,proto3,oneof" json:"appSecret,omitempty"`
+	// 渠道 取值:web,h5,app,miniprogram,desktop,embed
+	Channel *string `protobuf:"bytes,4,opt,name=channel,proto3,oneof" json:"channel,omitempty"`
+	// 平台 取值:android,ios,mac,windows,linux,Pad,POS,PDA,other
+	Platform *string `protobuf:"bytes,5,opt,name=platform,proto3,oneof" json:"platform,omitempty"`
+	// 小程序平台 取值:wechat,jd,baidu,alipay,douyin,qq,dingtalk,wecom,alipayiot,feishu,other
+	MiniPlatform *string `protobuf:"bytes,6,opt,name=miniPlatform,proto3,oneof" json:"miniPlatform,omitempty"`
+	// icp
+	Icp *string `protobuf:"bytes,9,opt,name=icp,proto3,oneof" json:"icp,omitempty"`
+	// 主题
+	Theme *structpb.Struct `protobuf:"bytes,10,opt,name=theme,proto3" json:"theme,omitempty"`
+	// 内部应用
+	IsInternal *bool `protobuf:"varint,11,opt,name=isInternal,proto3,oneof" json:"isInternal,omitempty"`
+	// 负责人
+	OwnerID *string `protobuf:"bytes,12,opt,name=ownerID,proto3,oneof" json:"ownerID,omitempty"`
+	// 访问域名
+	Domain *string `protobuf:"bytes,13,opt,name=domain,proto3,oneof" json:"domain,omitempty"`
+	// 回调域名
+	RedirectUris []string `protobuf:"bytes,14,rep,name=redirectUris,proto3" json:"redirectUris,omitempty"`
+	// 回调域名 为空时忽略更新
+	RedirectUrisIgnoreUpdateIfEmpty bool `protobuf:"varint,781,opt,name=redirectUrisIgnoreUpdateIfEmpty,proto3" json:"redirectUrisIgnoreUpdateIfEmpty,omitempty"`
+	// 授权类型 取值:authorization_code,implicit,password,client_credentials,device_code
+	GrantType *string `protobuf:"bytes,15,opt,name=grantType,proto3,oneof" json:"grantType,omitempty"`
+	// 跳过 consent
+	SkipConsent *bool `protobuf:"varint,16,opt,name=skipConsent,proto3,oneof" json:"skipConsent,omitempty"`
+	// 允许获取的供应商
+	AllowedSupplierCodes []string `protobuf:"bytes,17,rep,name=allowedSupplierCodes,proto3" json:"allowedSupplierCodes,omitempty"`
+	// 允许获取的供应商 为空时忽略更新
+	AllowedSupplierCodesIgnoreUpdateIfEmpty bool `protobuf:"varint,841,opt,name=allowedSupplierCodesIgnoreUpdateIfEmpty,proto3" json:"allowedSupplierCodesIgnoreUpdateIfEmpty,omitempty"`
+	// 开关
+	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 扩展信息
+	Extra *structpb.Struct `protobuf:"bytes,215,opt,name=extra,proto3" json:"extra,omitempty"`
+	// 标题
+	Title *string `protobuf:"bytes,219,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// logo
+	Logo *string `protobuf:"bytes,234,opt,name=logo,proto3,oneof" json:"logo,omitempty"`
+	// favicon
+	Favicon *string `protobuf:"bytes,235,opt,name=favicon,proto3,oneof" json:"favicon,omitempty"`
+	// 国际化扩展信息
+	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化扩展信息 为空时忽略更新
+	ExtraI18NIgnoreUpdateIfEmpty bool `protobuf:"varint,6501,opt,name=extraI18nIgnoreUpdateIfEmpty,proto3" json:"extraI18nIgnoreUpdateIfEmpty,omitempty"`
+	// 国际化标题
+	TitleI18N map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化标题 为空时忽略更新
+	TitleI18NIgnoreUpdateIfEmpty bool `protobuf:"varint,6581,opt,name=titleI18nIgnoreUpdateIfEmpty,proto3" json:"titleI18nIgnoreUpdateIfEmpty,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
+}
+
+func (x *EditAppRequest) Reset() {
+	*x = EditAppRequest{}
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditAppRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditAppRequest) ProtoMessage() {}
+
+func (x *EditAppRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditAppRequest.ProtoReflect.Descriptor instead.
+func (*EditAppRequest) Descriptor() ([]byte, []int) {
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *EditAppRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EditAppRequest) GetAppSecret() string {
+	if x != nil && x.AppSecret != nil {
+		return *x.AppSecret
+	}
+	return ""
+}
+
+func (x *EditAppRequest) GetChannel() string {
+	if x != nil && x.Channel != nil {
+		return *x.Channel
+	}
+	return ""
+}
+
+func (x *EditAppRequest) GetPlatform() string {
+	if x != nil && x.Platform != nil {
+		return *x.Platform
+	}
+	return ""
+}
+
+func (x *EditAppRequest) GetMiniPlatform() string {
+	if x != nil && x.MiniPlatform != nil {
+		return *x.MiniPlatform
+	}
+	return ""
+}
+
+func (x *EditAppRequest) GetIcp() string {
+	if x != nil && x.Icp != nil {
+		return *x.Icp
+	}
+	return ""
+}
+
+func (x *EditAppRequest) GetTheme() *structpb.Struct {
+	if x != nil {
+		return x.Theme
+	}
+	return nil
+}
+
+func (x *EditAppRequest) GetIsInternal() bool {
+	if x != nil && x.IsInternal != nil {
+		return *x.IsInternal
+	}
+	return false
+}
+
+func (x *EditAppRequest) GetOwnerID() string {
+	if x != nil && x.OwnerID != nil {
+		return *x.OwnerID
+	}
+	return ""
+}
+
+func (x *EditAppRequest) GetDomain() string {
+	if x != nil && x.Domain != nil {
+		return *x.Domain
+	}
+	return ""
+}
+
+func (x *EditAppRequest) GetRedirectUris() []string {
+	if x != nil {
+		return x.RedirectUris
+	}
+	return nil
+}
+
+func (x *EditAppRequest) GetRedirectUrisIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.RedirectUrisIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
+func (x *EditAppRequest) GetGrantType() string {
+	if x != nil && x.GrantType != nil {
+		return *x.GrantType
+	}
+	return ""
+}
+
+func (x *EditAppRequest) GetSkipConsent() bool {
+	if x != nil && x.SkipConsent != nil {
+		return *x.SkipConsent
+	}
+	return false
+}
+
+func (x *EditAppRequest) GetAllowedSupplierCodes() []string {
+	if x != nil {
+		return x.AllowedSupplierCodes
+	}
+	return nil
+}
+
+func (x *EditAppRequest) GetAllowedSupplierCodesIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.AllowedSupplierCodesIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
+func (x *EditAppRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *EditAppRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *EditAppRequest) GetExtra() *structpb.Struct {
+	if x != nil {
+		return x.Extra
+	}
+	return nil
+}
+
+func (x *EditAppRequest) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *EditAppRequest) GetLogo() string {
+	if x != nil && x.Logo != nil {
+		return *x.Logo
+	}
+	return ""
+}
+
+func (x *EditAppRequest) GetFavicon() string {
+	if x != nil && x.Favicon != nil {
+		return *x.Favicon
+	}
+	return ""
+}
+
+func (x *EditAppRequest) GetExtraI18N() map[string]*structpb.Struct {
+	if x != nil {
+		return x.ExtraI18N
+	}
+	return nil
+}
+
+func (x *EditAppRequest) GetExtraI18NIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.ExtraI18NIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
+func (x *EditAppRequest) GetTitleI18N() map[string]string {
+	if x != nil {
+		return x.TitleI18N
+	}
+	return nil
+}
+
+func (x *EditAppRequest) GetTitleI18NIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.TitleI18NIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
+type BatchEditAppRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*EditAppRequest      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchEditAppRequest) Reset() {
+	*x = BatchEditAppRequest{}
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchEditAppRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchEditAppRequest) ProtoMessage() {}
+
+func (x *BatchEditAppRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchEditAppRequest.ProtoReflect.Descriptor instead.
+func (*BatchEditAppRequest) Descriptor() ([]byte, []int) {
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *BatchEditAppRequest) GetData() []*EditAppRequest {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
 type QueryAppRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// 应用密钥
-	AppSecret *string `protobuf:"bytes,3,opt,name=appSecret,proto3,oneof" json:"appSecret,omitempty"`
 	// 渠道 取值:web,h5,app,miniprogram,desktop,embed
 	Channel *string `protobuf:"bytes,4,opt,name=channel,proto3,oneof" json:"channel,omitempty"`
 	// 平台 取值:android,ios,mac,windows,linux,Pad,POS,PDA,other
@@ -1083,8 +1345,6 @@ type QueryAppRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -1157,7 +1417,7 @@ type QueryAppRequest struct {
 
 func (x *QueryAppRequest) Reset() {
 	*x = QueryAppRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[11]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1169,7 +1429,7 @@ func (x *QueryAppRequest) String() string {
 func (*QueryAppRequest) ProtoMessage() {}
 
 func (x *QueryAppRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[11]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1182,19 +1442,12 @@ func (x *QueryAppRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryAppRequest.ProtoReflect.Descriptor instead.
 func (*QueryAppRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{11}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *QueryAppRequest) GetId() string {
 	if x != nil && x.Id != nil {
 		return *x.Id
-	}
-	return ""
-}
-
-func (x *QueryAppRequest) GetAppSecret() string {
-	if x != nil && x.AppSecret != nil {
-		return *x.AppSecret
 	}
 	return ""
 }
@@ -1295,13 +1548,6 @@ func (x *QueryAppRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
-}
-
-func (x *QueryAppRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *QueryAppRequest) GetSwitch() bool {
@@ -1539,8 +1785,6 @@ type ListAppRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// 应用密钥
-	AppSecret *string `protobuf:"bytes,3,opt,name=appSecret,proto3,oneof" json:"appSecret,omitempty"`
 	// 渠道 取值:web,h5,app,miniprogram,desktop,embed
 	Channel *string `protobuf:"bytes,4,opt,name=channel,proto3,oneof" json:"channel,omitempty"`
 	// 平台 取值:android,ios,mac,windows,linux,Pad,POS,PDA,other
@@ -1569,8 +1813,6 @@ type ListAppRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -1643,7 +1885,7 @@ type ListAppRequest struct {
 
 func (x *ListAppRequest) Reset() {
 	*x = ListAppRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[12]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1655,7 +1897,7 @@ func (x *ListAppRequest) String() string {
 func (*ListAppRequest) ProtoMessage() {}
 
 func (x *ListAppRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[12]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1668,19 +1910,12 @@ func (x *ListAppRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppRequest.ProtoReflect.Descriptor instead.
 func (*ListAppRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{12}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ListAppRequest) GetId() string {
 	if x != nil && x.Id != nil {
 		return *x.Id
-	}
-	return ""
-}
-
-func (x *ListAppRequest) GetAppSecret() string {
-	if x != nil && x.AppSecret != nil {
-		return *x.AppSecret
 	}
 	return ""
 }
@@ -1781,13 +2016,6 @@ func (x *ListAppRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
-}
-
-func (x *ListAppRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *ListAppRequest) GetSwitch() bool {
@@ -2029,12 +2257,12 @@ type AuthDetailReply struct {
 	Join *JoinConfig `protobuf:"bytes,2,opt,name=join,proto3" json:"join,omitempty"`
 	// 登录配置
 	Login *LoginConfig `protobuf:"bytes,3,opt,name=login,proto3" json:"login,omitempty"`
+	// 配置键
+	Code string `protobuf:"bytes,4,opt,name=code,proto3" json:"code,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark        *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -2043,7 +2271,7 @@ type AuthDetailReply struct {
 
 func (x *AuthDetailReply) Reset() {
 	*x = AuthDetailReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[13]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2055,7 +2283,7 @@ func (x *AuthDetailReply) String() string {
 func (*AuthDetailReply) ProtoMessage() {}
 
 func (x *AuthDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[13]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2068,7 +2296,7 @@ func (x *AuthDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthDetailReply.ProtoReflect.Descriptor instead.
 func (*AuthDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{13}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *AuthDetailReply) GetId() string {
@@ -2092,6 +2320,13 @@ func (x *AuthDetailReply) GetLogin() *LoginConfig {
 	return nil
 }
 
+func (x *AuthDetailReply) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
 func (x *AuthDetailReply) GetCreateTime() int64 {
 	if x != nil {
 		return x.CreateTime
@@ -2104,13 +2339,6 @@ func (x *AuthDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
-}
-
-func (x *AuthDetailReply) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *AuthDetailReply) GetRemark() string {
@@ -2129,7 +2357,7 @@ type AuthMultiReply struct {
 
 func (x *AuthMultiReply) Reset() {
 	*x = AuthMultiReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[14]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2141,7 +2369,7 @@ func (x *AuthMultiReply) String() string {
 func (*AuthMultiReply) ProtoMessage() {}
 
 func (x *AuthMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[14]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2154,7 +2382,7 @@ func (x *AuthMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthMultiReply.ProtoReflect.Descriptor instead.
 func (*AuthMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{14}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *AuthMultiReply) GetData() []*AuthDetailReply {
@@ -2182,7 +2410,7 @@ type AuthListReply struct {
 
 func (x *AuthListReply) Reset() {
 	*x = AuthListReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[15]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2194,7 +2422,7 @@ func (x *AuthListReply) String() string {
 func (*AuthListReply) ProtoMessage() {}
 
 func (x *AuthListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[15]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2207,7 +2435,7 @@ func (x *AuthListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthListReply.ProtoReflect.Descriptor instead.
 func (*AuthListReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{15}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *AuthListReply) GetData() []*AuthDetailReply {
@@ -2247,15 +2475,15 @@ func (x *AuthListReply) GetTotalPages() int32 {
 
 type OneAuthRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 租户 ID
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	// 配置键
+	Code          string `protobuf:"bytes,4,opt,name=code,proto3" json:"code,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneAuthRequest) Reset() {
 	*x = OneAuthRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[16]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2267,7 +2495,7 @@ func (x *OneAuthRequest) String() string {
 func (*OneAuthRequest) ProtoMessage() {}
 
 func (x *OneAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[16]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2280,26 +2508,26 @@ func (x *OneAuthRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAuthRequest.ProtoReflect.Descriptor instead.
 func (*OneAuthRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{16}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{18}
 }
 
-func (x *OneAuthRequest) GetTenantID() string {
+func (x *OneAuthRequest) GetCode() string {
 	if x != nil {
-		return x.TenantID
+		return x.Code
 	}
 	return ""
 }
 
 type MultiAuthRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	TenantIDs     []string               `protobuf:"bytes,1,rep,name=tenantIDs,proto3" json:"tenantIDs,omitempty"`
+	Codes         []string               `protobuf:"bytes,1,rep,name=codes,proto3" json:"codes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiAuthRequest) Reset() {
 	*x = MultiAuthRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[17]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2311,7 +2539,7 @@ func (x *MultiAuthRequest) String() string {
 func (*MultiAuthRequest) ProtoMessage() {}
 
 func (x *MultiAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[17]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2324,86 +2552,14 @@ func (x *MultiAuthRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAuthRequest.ProtoReflect.Descriptor instead.
 func (*MultiAuthRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{17}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{19}
 }
 
-func (x *MultiAuthRequest) GetTenantIDs() []string {
+func (x *MultiAuthRequest) GetCodes() []string {
 	if x != nil {
-		return x.TenantIDs
+		return x.Codes
 	}
 	return nil
-}
-
-type EditAuthRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 注册配置
-	Join *JoinConfig `protobuf:"bytes,2,opt,name=join,proto3" json:"join,omitempty"`
-	// 登录配置
-	Login *LoginConfig `protobuf:"bytes,3,opt,name=login,proto3" json:"login,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	// 备注
-	Remark        *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *EditAuthRequest) Reset() {
-	*x = EditAuthRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EditAuthRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EditAuthRequest) ProtoMessage() {}
-
-func (x *EditAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EditAuthRequest.ProtoReflect.Descriptor instead.
-func (*EditAuthRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{18}
-}
-
-func (x *EditAuthRequest) GetJoin() *JoinConfig {
-	if x != nil {
-		return x.Join
-	}
-	return nil
-}
-
-func (x *EditAuthRequest) GetLogin() *LoginConfig {
-	if x != nil {
-		return x.Login
-	}
-	return nil
-}
-
-func (x *EditAuthRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
-func (x *EditAuthRequest) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
 }
 
 type AuthThirdOAuthDetailReply struct {
@@ -2438,8 +2594,6 @@ type AuthThirdOAuthDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 备注
@@ -2450,7 +2604,7 @@ type AuthThirdOAuthDetailReply struct {
 
 func (x *AuthThirdOAuthDetailReply) Reset() {
 	*x = AuthThirdOAuthDetailReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[19]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2462,7 +2616,7 @@ func (x *AuthThirdOAuthDetailReply) String() string {
 func (*AuthThirdOAuthDetailReply) ProtoMessage() {}
 
 func (x *AuthThirdOAuthDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[19]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2475,7 +2629,7 @@ func (x *AuthThirdOAuthDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthThirdOAuthDetailReply.ProtoReflect.Descriptor instead.
 func (*AuthThirdOAuthDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{19}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *AuthThirdOAuthDetailReply) GetId() string {
@@ -2583,13 +2737,6 @@ func (x *AuthThirdOAuthDetailReply) GetUpdateTime() int64 {
 	return 0
 }
 
-func (x *AuthThirdOAuthDetailReply) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 func (x *AuthThirdOAuthDetailReply) GetSwitch() bool {
 	if x != nil {
 		return x.Switch
@@ -2613,7 +2760,7 @@ type AuthThirdOAuthMultiReply struct {
 
 func (x *AuthThirdOAuthMultiReply) Reset() {
 	*x = AuthThirdOAuthMultiReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[20]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2625,7 +2772,7 @@ func (x *AuthThirdOAuthMultiReply) String() string {
 func (*AuthThirdOAuthMultiReply) ProtoMessage() {}
 
 func (x *AuthThirdOAuthMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[20]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2638,7 +2785,7 @@ func (x *AuthThirdOAuthMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthThirdOAuthMultiReply.ProtoReflect.Descriptor instead.
 func (*AuthThirdOAuthMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *AuthThirdOAuthMultiReply) GetData() []*AuthThirdOAuthDetailReply {
@@ -2670,8 +2817,6 @@ type AuthThirdOAuthRowsItem struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 备注
@@ -2682,7 +2827,7 @@ type AuthThirdOAuthRowsItem struct {
 
 func (x *AuthThirdOAuthRowsItem) Reset() {
 	*x = AuthThirdOAuthRowsItem{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[21]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2694,7 +2839,7 @@ func (x *AuthThirdOAuthRowsItem) String() string {
 func (*AuthThirdOAuthRowsItem) ProtoMessage() {}
 
 func (x *AuthThirdOAuthRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[21]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2707,7 +2852,7 @@ func (x *AuthThirdOAuthRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthThirdOAuthRowsItem.ProtoReflect.Descriptor instead.
 func (*AuthThirdOAuthRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{21}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AuthThirdOAuthRowsItem) GetId() string {
@@ -2780,13 +2925,6 @@ func (x *AuthThirdOAuthRowsItem) GetUpdateTime() int64 {
 	return 0
 }
 
-func (x *AuthThirdOAuthRowsItem) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 func (x *AuthThirdOAuthRowsItem) GetSwitch() bool {
 	if x != nil {
 		return x.Switch
@@ -2810,7 +2948,7 @@ type AuthThirdOAuthRowsReply struct {
 
 func (x *AuthThirdOAuthRowsReply) Reset() {
 	*x = AuthThirdOAuthRowsReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[22]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2822,7 +2960,7 @@ func (x *AuthThirdOAuthRowsReply) String() string {
 func (*AuthThirdOAuthRowsReply) ProtoMessage() {}
 
 func (x *AuthThirdOAuthRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[22]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2835,7 +2973,7 @@ func (x *AuthThirdOAuthRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthThirdOAuthRowsReply.ProtoReflect.Descriptor instead.
 func (*AuthThirdOAuthRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *AuthThirdOAuthRowsReply) GetData() []*AuthThirdOAuthRowsItem {
@@ -2863,7 +3001,7 @@ type AuthThirdOAuthListReply struct {
 
 func (x *AuthThirdOAuthListReply) Reset() {
 	*x = AuthThirdOAuthListReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[23]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2875,7 +3013,7 @@ func (x *AuthThirdOAuthListReply) String() string {
 func (*AuthThirdOAuthListReply) ProtoMessage() {}
 
 func (x *AuthThirdOAuthListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[23]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2888,7 +3026,7 @@ func (x *AuthThirdOAuthListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthThirdOAuthListReply.ProtoReflect.Descriptor instead.
 func (*AuthThirdOAuthListReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *AuthThirdOAuthListReply) GetData() []*AuthThirdOAuthRowsItem {
@@ -2930,14 +3068,13 @@ type OneAuthThirdOAuthRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneAuthThirdOAuthRequest) Reset() {
 	*x = OneAuthThirdOAuthRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[24]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2949,7 +3086,7 @@ func (x *OneAuthThirdOAuthRequest) String() string {
 func (*OneAuthThirdOAuthRequest) ProtoMessage() {}
 
 func (x *OneAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[24]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2962,7 +3099,7 @@ func (x *OneAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAuthThirdOAuthRequest.ProtoReflect.Descriptor instead.
 func (*OneAuthThirdOAuthRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *OneAuthThirdOAuthRequest) GetId() string {
@@ -2972,24 +3109,16 @@ func (x *OneAuthThirdOAuthRequest) GetId() string {
 	return ""
 }
 
-func (x *OneAuthThirdOAuthRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type MultiAuthThirdOAuthRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiAuthThirdOAuthRequest) Reset() {
 	*x = MultiAuthThirdOAuthRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[25]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3001,7 +3130,7 @@ func (x *MultiAuthThirdOAuthRequest) String() string {
 func (*MultiAuthThirdOAuthRequest) ProtoMessage() {}
 
 func (x *MultiAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[25]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3014,7 +3143,7 @@ func (x *MultiAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAuthThirdOAuthRequest.ProtoReflect.Descriptor instead.
 func (*MultiAuthThirdOAuthRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *MultiAuthThirdOAuthRequest) GetIds() []string {
@@ -3022,13 +3151,6 @@ func (x *MultiAuthThirdOAuthRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
-}
-
-func (x *MultiAuthThirdOAuthRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 type AddAuthThirdOAuthRequest struct {
@@ -3059,8 +3181,6 @@ type AddAuthThirdOAuthRequest struct {
 	UserFields *ThirdOAuthUserFields `protobuf:"bytes,13,opt,name=userFields,proto3" json:"userFields,omitempty"`
 	// 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail）
 	AutoLinkFields []string `protobuf:"bytes,14,rep,name=autoLinkFields,proto3" json:"autoLinkFields,omitempty"`
-	// [必填] 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 备注
@@ -3071,7 +3191,7 @@ type AddAuthThirdOAuthRequest struct {
 
 func (x *AddAuthThirdOAuthRequest) Reset() {
 	*x = AddAuthThirdOAuthRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3083,7 +3203,7 @@ func (x *AddAuthThirdOAuthRequest) String() string {
 func (*AddAuthThirdOAuthRequest) ProtoMessage() {}
 
 func (x *AddAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3096,7 +3216,7 @@ func (x *AddAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddAuthThirdOAuthRequest.ProtoReflect.Descriptor instead.
 func (*AddAuthThirdOAuthRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *AddAuthThirdOAuthRequest) GetProvider() string {
@@ -3190,13 +3310,6 @@ func (x *AddAuthThirdOAuthRequest) GetAutoLinkFields() []string {
 	return nil
 }
 
-func (x *AddAuthThirdOAuthRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 func (x *AddAuthThirdOAuthRequest) GetSwitch() bool {
 	if x != nil {
 		return x.Switch
@@ -3212,17 +3325,15 @@ func (x *AddAuthThirdOAuthRequest) GetRemark() string {
 }
 
 type BatchAddAuthThirdOAuthRequest struct {
-	state protoimpl.MessageState      `protogen:"open.v1"`
-	Data  []*AddAuthThirdOAuthRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// [必填] 租户 ID
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Data          []*AddAuthThirdOAuthRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddAuthThirdOAuthRequest) Reset() {
 	*x = BatchAddAuthThirdOAuthRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3234,7 +3345,7 @@ func (x *BatchAddAuthThirdOAuthRequest) String() string {
 func (*BatchAddAuthThirdOAuthRequest) ProtoMessage() {}
 
 func (x *BatchAddAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3247,7 +3358,7 @@ func (x *BatchAddAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddAuthThirdOAuthRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddAuthThirdOAuthRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *BatchAddAuthThirdOAuthRequest) GetData() []*AddAuthThirdOAuthRequest {
@@ -3255,13 +3366,6 @@ func (x *BatchAddAuthThirdOAuthRequest) GetData() []*AddAuthThirdOAuthRequest {
 		return x.Data
 	}
 	return nil
-}
-
-func (x *BatchAddAuthThirdOAuthRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 type EditAuthThirdOAuthRequest struct {
@@ -3298,8 +3402,6 @@ type EditAuthThirdOAuthRequest struct {
 	AutoLinkFields []string `protobuf:"bytes,14,rep,name=autoLinkFields,proto3" json:"autoLinkFields,omitempty"`
 	// 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail） 为空时忽略更新
 	AutoLinkFieldsIgnoreUpdateIfEmpty bool `protobuf:"varint,781,opt,name=autoLinkFieldsIgnoreUpdateIfEmpty,proto3" json:"autoLinkFieldsIgnoreUpdateIfEmpty,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -3310,7 +3412,7 @@ type EditAuthThirdOAuthRequest struct {
 
 func (x *EditAuthThirdOAuthRequest) Reset() {
 	*x = EditAuthThirdOAuthRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3322,7 +3424,7 @@ func (x *EditAuthThirdOAuthRequest) String() string {
 func (*EditAuthThirdOAuthRequest) ProtoMessage() {}
 
 func (x *EditAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3335,7 +3437,7 @@ func (x *EditAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditAuthThirdOAuthRequest.ProtoReflect.Descriptor instead.
 func (*EditAuthThirdOAuthRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *EditAuthThirdOAuthRequest) GetId() string {
@@ -3450,13 +3552,6 @@ func (x *EditAuthThirdOAuthRequest) GetAutoLinkFieldsIgnoreUpdateIfEmpty() bool 
 	return false
 }
 
-func (x *EditAuthThirdOAuthRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 func (x *EditAuthThirdOAuthRequest) GetSwitch() bool {
 	if x != nil && x.Switch != nil {
 		return *x.Switch
@@ -3472,17 +3567,15 @@ func (x *EditAuthThirdOAuthRequest) GetRemark() string {
 }
 
 type BatchEditAuthThirdOAuthRequest struct {
-	state protoimpl.MessageState       `protogen:"open.v1"`
-	Data  []*EditAuthThirdOAuthRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// [必填] 租户 ID
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Data          []*EditAuthThirdOAuthRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchEditAuthThirdOAuthRequest) Reset() {
 	*x = BatchEditAuthThirdOAuthRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3494,7 +3587,7 @@ func (x *BatchEditAuthThirdOAuthRequest) String() string {
 func (*BatchEditAuthThirdOAuthRequest) ProtoMessage() {}
 
 func (x *BatchEditAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3507,7 +3600,7 @@ func (x *BatchEditAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditAuthThirdOAuthRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditAuthThirdOAuthRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *BatchEditAuthThirdOAuthRequest) GetData() []*EditAuthThirdOAuthRequest {
@@ -3515,13 +3608,6 @@ func (x *BatchEditAuthThirdOAuthRequest) GetData() []*EditAuthThirdOAuthRequest 
 		return x.Data
 	}
 	return nil
-}
-
-func (x *BatchEditAuthThirdOAuthRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 type QueryAuthThirdOAuthRequest struct {
@@ -3532,32 +3618,12 @@ type QueryAuthThirdOAuthRequest struct {
 	Provider *string `protobuf:"bytes,2,opt,name=provider,proto3,oneof" json:"provider,omitempty"`
 	// 客户端 ID
 	ClientID *string `protobuf:"bytes,3,opt,name=clientID,proto3,oneof" json:"clientID,omitempty"`
-	// OAuth 服务基础 URL
-	BaseURL *string `protobuf:"bytes,5,opt,name=baseURL,proto3,oneof" json:"baseURL,omitempty"`
 	// 登录入口名称
 	Name *string `protobuf:"bytes,6,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	// 登录入口 Logo URL
-	Logo *string `protobuf:"bytes,7,opt,name=logo,proto3,oneof" json:"logo,omitempty"`
-	// 授权范围
-	Scope *string `protobuf:"bytes,8,opt,name=scope,proto3,oneof" json:"scope,omitempty"`
-	// 允许的回调地址
-	RedirectURLs []string `protobuf:"bytes,9,rep,name=redirectURLs,proto3" json:"redirectURLs,omitempty"`
-	// OAuth API 路径映射
-	Paths *ThirdOAuthPaths `protobuf:"bytes,10,opt,name=paths,proto3" json:"paths,omitempty"`
-	// OAuth API 请求方法映射
-	Methods *ThirdOAuthPaths `protobuf:"bytes,11,opt,name=methods,proto3" json:"methods,omitempty"`
-	// 特殊数据处理映射
-	SpecialHandling *ThirdOAuthPaths `protobuf:"bytes,12,opt,name=specialHandling,proto3" json:"specialHandling,omitempty"`
-	// 第三方用户字段映射
-	UserFields *ThirdOAuthUserFields `protobuf:"bytes,13,opt,name=userFields,proto3" json:"userFields,omitempty"`
-	// 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail）
-	AutoLinkFields []string `protobuf:"bytes,14,rep,name=autoLinkFields,proto3" json:"autoLinkFields,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -3570,10 +3636,6 @@ type QueryAuthThirdOAuthRequest struct {
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
 	// 提供商 包含
 	ProviderIn []string `protobuf:"bytes,541,rep,name=providerIn,proto3" json:"providerIn,omitempty"`
-	// 允许的回调地址 包含且
-	RedirectURLsAnd []string `protobuf:"bytes,689,rep,name=redirectURLsAnd,proto3" json:"redirectURLsAnd,omitempty"`
-	// 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail） 包含且
-	AutoLinkFieldsAnd []string `protobuf:"bytes,789,rep,name=autoLinkFieldsAnd,proto3" json:"autoLinkFieldsAnd,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
 	// 创建时间 大于等于
@@ -3604,7 +3666,7 @@ type QueryAuthThirdOAuthRequest struct {
 
 func (x *QueryAuthThirdOAuthRequest) Reset() {
 	*x = QueryAuthThirdOAuthRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3616,7 +3678,7 @@ func (x *QueryAuthThirdOAuthRequest) String() string {
 func (*QueryAuthThirdOAuthRequest) ProtoMessage() {}
 
 func (x *QueryAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3629,7 +3691,7 @@ func (x *QueryAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryAuthThirdOAuthRequest.ProtoReflect.Descriptor instead.
 func (*QueryAuthThirdOAuthRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *QueryAuthThirdOAuthRequest) GetId() string {
@@ -3653,74 +3715,11 @@ func (x *QueryAuthThirdOAuthRequest) GetClientID() string {
 	return ""
 }
 
-func (x *QueryAuthThirdOAuthRequest) GetBaseURL() string {
-	if x != nil && x.BaseURL != nil {
-		return *x.BaseURL
-	}
-	return ""
-}
-
 func (x *QueryAuthThirdOAuthRequest) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
 	}
 	return ""
-}
-
-func (x *QueryAuthThirdOAuthRequest) GetLogo() string {
-	if x != nil && x.Logo != nil {
-		return *x.Logo
-	}
-	return ""
-}
-
-func (x *QueryAuthThirdOAuthRequest) GetScope() string {
-	if x != nil && x.Scope != nil {
-		return *x.Scope
-	}
-	return ""
-}
-
-func (x *QueryAuthThirdOAuthRequest) GetRedirectURLs() []string {
-	if x != nil {
-		return x.RedirectURLs
-	}
-	return nil
-}
-
-func (x *QueryAuthThirdOAuthRequest) GetPaths() *ThirdOAuthPaths {
-	if x != nil {
-		return x.Paths
-	}
-	return nil
-}
-
-func (x *QueryAuthThirdOAuthRequest) GetMethods() *ThirdOAuthPaths {
-	if x != nil {
-		return x.Methods
-	}
-	return nil
-}
-
-func (x *QueryAuthThirdOAuthRequest) GetSpecialHandling() *ThirdOAuthPaths {
-	if x != nil {
-		return x.SpecialHandling
-	}
-	return nil
-}
-
-func (x *QueryAuthThirdOAuthRequest) GetUserFields() *ThirdOAuthUserFields {
-	if x != nil {
-		return x.UserFields
-	}
-	return nil
-}
-
-func (x *QueryAuthThirdOAuthRequest) GetAutoLinkFields() []string {
-	if x != nil {
-		return x.AutoLinkFields
-	}
-	return nil
 }
 
 func (x *QueryAuthThirdOAuthRequest) GetCreateTime() int64 {
@@ -3735,13 +3734,6 @@ func (x *QueryAuthThirdOAuthRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
-}
-
-func (x *QueryAuthThirdOAuthRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *QueryAuthThirdOAuthRequest) GetSwitch() bool {
@@ -3782,20 +3774,6 @@ func (x *QueryAuthThirdOAuthRequest) GetIdNotIn() []string {
 func (x *QueryAuthThirdOAuthRequest) GetProviderIn() []string {
 	if x != nil {
 		return x.ProviderIn
-	}
-	return nil
-}
-
-func (x *QueryAuthThirdOAuthRequest) GetRedirectURLsAnd() []string {
-	if x != nil {
-		return x.RedirectURLsAnd
-	}
-	return nil
-}
-
-func (x *QueryAuthThirdOAuthRequest) GetAutoLinkFieldsAnd() []string {
-	if x != nil {
-		return x.AutoLinkFieldsAnd
 	}
 	return nil
 }
@@ -3892,32 +3870,12 @@ type ListAuthThirdOAuthRequest struct {
 	Provider *string `protobuf:"bytes,2,opt,name=provider,proto3,oneof" json:"provider,omitempty"`
 	// 客户端 ID
 	ClientID *string `protobuf:"bytes,3,opt,name=clientID,proto3,oneof" json:"clientID,omitempty"`
-	// OAuth 服务基础 URL
-	BaseURL *string `protobuf:"bytes,5,opt,name=baseURL,proto3,oneof" json:"baseURL,omitempty"`
 	// 登录入口名称
 	Name *string `protobuf:"bytes,6,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	// 登录入口 Logo URL
-	Logo *string `protobuf:"bytes,7,opt,name=logo,proto3,oneof" json:"logo,omitempty"`
-	// 授权范围
-	Scope *string `protobuf:"bytes,8,opt,name=scope,proto3,oneof" json:"scope,omitempty"`
-	// 允许的回调地址
-	RedirectURLs []string `protobuf:"bytes,9,rep,name=redirectURLs,proto3" json:"redirectURLs,omitempty"`
-	// OAuth API 路径映射
-	Paths *ThirdOAuthPaths `protobuf:"bytes,10,opt,name=paths,proto3" json:"paths,omitempty"`
-	// OAuth API 请求方法映射
-	Methods *ThirdOAuthPaths `protobuf:"bytes,11,opt,name=methods,proto3" json:"methods,omitempty"`
-	// 特殊数据处理映射
-	SpecialHandling *ThirdOAuthPaths `protobuf:"bytes,12,opt,name=specialHandling,proto3" json:"specialHandling,omitempty"`
-	// 第三方用户字段映射
-	UserFields *ThirdOAuthUserFields `protobuf:"bytes,13,opt,name=userFields,proto3" json:"userFields,omitempty"`
-	// 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail）
-	AutoLinkFields []string `protobuf:"bytes,14,rep,name=autoLinkFields,proto3" json:"autoLinkFields,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -3930,10 +3888,6 @@ type ListAuthThirdOAuthRequest struct {
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
 	// 提供商 包含
 	ProviderIn []string `protobuf:"bytes,541,rep,name=providerIn,proto3" json:"providerIn,omitempty"`
-	// 允许的回调地址 包含且
-	RedirectURLsAnd []string `protobuf:"bytes,689,rep,name=redirectURLsAnd,proto3" json:"redirectURLsAnd,omitempty"`
-	// 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail） 包含且
-	AutoLinkFieldsAnd []string `protobuf:"bytes,789,rep,name=autoLinkFieldsAnd,proto3" json:"autoLinkFieldsAnd,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
 	// 创建时间 大于等于
@@ -3964,7 +3918,7 @@ type ListAuthThirdOAuthRequest struct {
 
 func (x *ListAuthThirdOAuthRequest) Reset() {
 	*x = ListAuthThirdOAuthRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3976,7 +3930,7 @@ func (x *ListAuthThirdOAuthRequest) String() string {
 func (*ListAuthThirdOAuthRequest) ProtoMessage() {}
 
 func (x *ListAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3989,7 +3943,7 @@ func (x *ListAuthThirdOAuthRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAuthThirdOAuthRequest.ProtoReflect.Descriptor instead.
 func (*ListAuthThirdOAuthRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ListAuthThirdOAuthRequest) GetId() string {
@@ -4013,74 +3967,11 @@ func (x *ListAuthThirdOAuthRequest) GetClientID() string {
 	return ""
 }
 
-func (x *ListAuthThirdOAuthRequest) GetBaseURL() string {
-	if x != nil && x.BaseURL != nil {
-		return *x.BaseURL
-	}
-	return ""
-}
-
 func (x *ListAuthThirdOAuthRequest) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
 	}
 	return ""
-}
-
-func (x *ListAuthThirdOAuthRequest) GetLogo() string {
-	if x != nil && x.Logo != nil {
-		return *x.Logo
-	}
-	return ""
-}
-
-func (x *ListAuthThirdOAuthRequest) GetScope() string {
-	if x != nil && x.Scope != nil {
-		return *x.Scope
-	}
-	return ""
-}
-
-func (x *ListAuthThirdOAuthRequest) GetRedirectURLs() []string {
-	if x != nil {
-		return x.RedirectURLs
-	}
-	return nil
-}
-
-func (x *ListAuthThirdOAuthRequest) GetPaths() *ThirdOAuthPaths {
-	if x != nil {
-		return x.Paths
-	}
-	return nil
-}
-
-func (x *ListAuthThirdOAuthRequest) GetMethods() *ThirdOAuthPaths {
-	if x != nil {
-		return x.Methods
-	}
-	return nil
-}
-
-func (x *ListAuthThirdOAuthRequest) GetSpecialHandling() *ThirdOAuthPaths {
-	if x != nil {
-		return x.SpecialHandling
-	}
-	return nil
-}
-
-func (x *ListAuthThirdOAuthRequest) GetUserFields() *ThirdOAuthUserFields {
-	if x != nil {
-		return x.UserFields
-	}
-	return nil
-}
-
-func (x *ListAuthThirdOAuthRequest) GetAutoLinkFields() []string {
-	if x != nil {
-		return x.AutoLinkFields
-	}
-	return nil
 }
 
 func (x *ListAuthThirdOAuthRequest) GetCreateTime() int64 {
@@ -4095,13 +3986,6 @@ func (x *ListAuthThirdOAuthRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
-}
-
-func (x *ListAuthThirdOAuthRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *ListAuthThirdOAuthRequest) GetSwitch() bool {
@@ -4142,20 +4026,6 @@ func (x *ListAuthThirdOAuthRequest) GetIdNotIn() []string {
 func (x *ListAuthThirdOAuthRequest) GetProviderIn() []string {
 	if x != nil {
 		return x.ProviderIn
-	}
-	return nil
-}
-
-func (x *ListAuthThirdOAuthRequest) GetRedirectURLsAnd() []string {
-	if x != nil {
-		return x.RedirectURLsAnd
-	}
-	return nil
-}
-
-func (x *ListAuthThirdOAuthRequest) GetAutoLinkFieldsAnd() []string {
-	if x != nil {
-		return x.AutoLinkFieldsAnd
 	}
 	return nil
 }
@@ -4282,8 +4152,6 @@ type ThirdAccountSyncItemDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 区号
 	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
 	// 手机号码
@@ -4298,7 +4166,7 @@ type ThirdAccountSyncItemDetailReply struct {
 
 func (x *ThirdAccountSyncItemDetailReply) Reset() {
 	*x = ThirdAccountSyncItemDetailReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4310,7 +4178,7 @@ func (x *ThirdAccountSyncItemDetailReply) String() string {
 func (*ThirdAccountSyncItemDetailReply) ProtoMessage() {}
 
 func (x *ThirdAccountSyncItemDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4323,7 +4191,7 @@ func (x *ThirdAccountSyncItemDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAccountSyncItemDetailReply.ProtoReflect.Descriptor instead.
 func (*ThirdAccountSyncItemDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ThirdAccountSyncItemDetailReply) GetId() string {
@@ -4452,13 +4320,6 @@ func (x *ThirdAccountSyncItemDetailReply) GetUpdateTime() int64 {
 	return 0
 }
 
-func (x *ThirdAccountSyncItemDetailReply) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 func (x *ThirdAccountSyncItemDetailReply) GetPhonePrefix() string {
 	if x != nil && x.PhonePrefix != nil {
 		return *x.PhonePrefix
@@ -4496,7 +4357,7 @@ type ThirdAccountSyncItemMultiReply struct {
 
 func (x *ThirdAccountSyncItemMultiReply) Reset() {
 	*x = ThirdAccountSyncItemMultiReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4508,7 +4369,7 @@ func (x *ThirdAccountSyncItemMultiReply) String() string {
 func (*ThirdAccountSyncItemMultiReply) ProtoMessage() {}
 
 func (x *ThirdAccountSyncItemMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4521,7 +4382,7 @@ func (x *ThirdAccountSyncItemMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAccountSyncItemMultiReply.ProtoReflect.Descriptor instead.
 func (*ThirdAccountSyncItemMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ThirdAccountSyncItemMultiReply) GetData() []*ThirdAccountSyncItemDetailReply {
@@ -4549,7 +4410,7 @@ type ThirdAccountSyncItemListReply struct {
 
 func (x *ThirdAccountSyncItemListReply) Reset() {
 	*x = ThirdAccountSyncItemListReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4561,7 +4422,7 @@ func (x *ThirdAccountSyncItemListReply) String() string {
 func (*ThirdAccountSyncItemListReply) ProtoMessage() {}
 
 func (x *ThirdAccountSyncItemListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4574,7 +4435,7 @@ func (x *ThirdAccountSyncItemListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAccountSyncItemListReply.ProtoReflect.Descriptor instead.
 func (*ThirdAccountSyncItemListReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *ThirdAccountSyncItemListReply) GetData() []*ThirdAccountSyncItemDetailReply {
@@ -4616,14 +4477,13 @@ type OneThirdAccountSyncItemRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneThirdAccountSyncItemRequest) Reset() {
 	*x = OneThirdAccountSyncItemRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4635,7 +4495,7 @@ func (x *OneThirdAccountSyncItemRequest) String() string {
 func (*OneThirdAccountSyncItemRequest) ProtoMessage() {}
 
 func (x *OneThirdAccountSyncItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4648,7 +4508,7 @@ func (x *OneThirdAccountSyncItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneThirdAccountSyncItemRequest.ProtoReflect.Descriptor instead.
 func (*OneThirdAccountSyncItemRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *OneThirdAccountSyncItemRequest) GetId() string {
@@ -4658,24 +4518,16 @@ func (x *OneThirdAccountSyncItemRequest) GetId() string {
 	return ""
 }
 
-func (x *OneThirdAccountSyncItemRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type MultiThirdAccountSyncItemRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiThirdAccountSyncItemRequest) Reset() {
 	*x = MultiThirdAccountSyncItemRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4687,7 +4539,7 @@ func (x *MultiThirdAccountSyncItemRequest) String() string {
 func (*MultiThirdAccountSyncItemRequest) ProtoMessage() {}
 
 func (x *MultiThirdAccountSyncItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4700,7 +4552,7 @@ func (x *MultiThirdAccountSyncItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiThirdAccountSyncItemRequest.ProtoReflect.Descriptor instead.
 func (*MultiThirdAccountSyncItemRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{36}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *MultiThirdAccountSyncItemRequest) GetIds() []string {
@@ -4708,13 +4560,6 @@ func (x *MultiThirdAccountSyncItemRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
-}
-
-func (x *MultiThirdAccountSyncItemRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 type AddThirdAccountSyncItemRequest struct {
@@ -4739,8 +4584,6 @@ type AddThirdAccountSyncItemRequest struct {
 	OrganizationName *string `protobuf:"bytes,10,opt,name=organizationName,proto3,oneof" json:"organizationName,omitempty"`
 	// [必填] 来源快照时间（Unix秒）
 	SourceTime int64 `protobuf:"varint,11,opt,name=sourceTime,proto3" json:"sourceTime,omitempty"`
-	// [必填] 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 区号
 	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
 	// 手机号码
@@ -4755,7 +4598,7 @@ type AddThirdAccountSyncItemRequest struct {
 
 func (x *AddThirdAccountSyncItemRequest) Reset() {
 	*x = AddThirdAccountSyncItemRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4767,7 +4610,7 @@ func (x *AddThirdAccountSyncItemRequest) String() string {
 func (*AddThirdAccountSyncItemRequest) ProtoMessage() {}
 
 func (x *AddThirdAccountSyncItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4780,7 +4623,7 @@ func (x *AddThirdAccountSyncItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddThirdAccountSyncItemRequest.ProtoReflect.Descriptor instead.
 func (*AddThirdAccountSyncItemRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *AddThirdAccountSyncItemRequest) GetBatchID() string {
@@ -4853,13 +4696,6 @@ func (x *AddThirdAccountSyncItemRequest) GetSourceTime() int64 {
 	return 0
 }
 
-func (x *AddThirdAccountSyncItemRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 func (x *AddThirdAccountSyncItemRequest) GetPhonePrefix() string {
 	if x != nil && x.PhonePrefix != nil {
 		return *x.PhonePrefix
@@ -4889,17 +4725,15 @@ func (x *AddThirdAccountSyncItemRequest) GetIdCard() string {
 }
 
 type BatchAddThirdAccountSyncItemRequest struct {
-	state protoimpl.MessageState            `protogen:"open.v1"`
-	Data  []*AddThirdAccountSyncItemRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// [必填] 租户 ID
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	state         protoimpl.MessageState            `protogen:"open.v1"`
+	Data          []*AddThirdAccountSyncItemRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddThirdAccountSyncItemRequest) Reset() {
 	*x = BatchAddThirdAccountSyncItemRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4911,7 +4745,7 @@ func (x *BatchAddThirdAccountSyncItemRequest) String() string {
 func (*BatchAddThirdAccountSyncItemRequest) ProtoMessage() {}
 
 func (x *BatchAddThirdAccountSyncItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4924,7 +4758,7 @@ func (x *BatchAddThirdAccountSyncItemRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use BatchAddThirdAccountSyncItemRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddThirdAccountSyncItemRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{38}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *BatchAddThirdAccountSyncItemRequest) GetData() []*AddThirdAccountSyncItemRequest {
@@ -4932,13 +4766,6 @@ func (x *BatchAddThirdAccountSyncItemRequest) GetData() []*AddThirdAccountSyncIt
 		return x.Data
 	}
 	return nil
-}
-
-func (x *BatchAddThirdAccountSyncItemRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 type ListThirdAccountSyncItemRequest struct {
@@ -4979,8 +4806,6 @@ type ListThirdAccountSyncItemRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 区号
 	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
 	// 手机号码
@@ -5047,7 +4872,7 @@ type ListThirdAccountSyncItemRequest struct {
 
 func (x *ListThirdAccountSyncItemRequest) Reset() {
 	*x = ListThirdAccountSyncItemRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[39]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5059,7 +4884,7 @@ func (x *ListThirdAccountSyncItemRequest) String() string {
 func (*ListThirdAccountSyncItemRequest) ProtoMessage() {}
 
 func (x *ListThirdAccountSyncItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[39]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5072,7 +4897,7 @@ func (x *ListThirdAccountSyncItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListThirdAccountSyncItemRequest.ProtoReflect.Descriptor instead.
 func (*ListThirdAccountSyncItemRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{39}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ListThirdAccountSyncItemRequest) GetId() string {
@@ -5199,13 +5024,6 @@ func (x *ListThirdAccountSyncItemRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
-}
-
-func (x *ListThirdAccountSyncItemRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *ListThirdAccountSyncItemRequest) GetPhonePrefix() string {
@@ -5450,8 +5268,6 @@ type ThirdOAuthAccountDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 区号
 	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
 	// 手机号码
@@ -5468,7 +5284,7 @@ type ThirdOAuthAccountDetailReply struct {
 
 func (x *ThirdOAuthAccountDetailReply) Reset() {
 	*x = ThirdOAuthAccountDetailReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[40]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5480,7 +5296,7 @@ func (x *ThirdOAuthAccountDetailReply) String() string {
 func (*ThirdOAuthAccountDetailReply) ProtoMessage() {}
 
 func (x *ThirdOAuthAccountDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[40]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5493,7 +5309,7 @@ func (x *ThirdOAuthAccountDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdOAuthAccountDetailReply.ProtoReflect.Descriptor instead.
 func (*ThirdOAuthAccountDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{40}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ThirdOAuthAccountDetailReply) GetId() string {
@@ -5601,13 +5417,6 @@ func (x *ThirdOAuthAccountDetailReply) GetUpdateTime() int64 {
 	return 0
 }
 
-func (x *ThirdOAuthAccountDetailReply) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 func (x *ThirdOAuthAccountDetailReply) GetPhonePrefix() string {
 	if x != nil && x.PhonePrefix != nil {
 		return *x.PhonePrefix
@@ -5652,7 +5461,7 @@ type ThirdOAuthAccountMultiReply struct {
 
 func (x *ThirdOAuthAccountMultiReply) Reset() {
 	*x = ThirdOAuthAccountMultiReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[41]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5664,7 +5473,7 @@ func (x *ThirdOAuthAccountMultiReply) String() string {
 func (*ThirdOAuthAccountMultiReply) ProtoMessage() {}
 
 func (x *ThirdOAuthAccountMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[41]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5677,7 +5486,7 @@ func (x *ThirdOAuthAccountMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdOAuthAccountMultiReply.ProtoReflect.Descriptor instead.
 func (*ThirdOAuthAccountMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{41}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ThirdOAuthAccountMultiReply) GetData() []*ThirdOAuthAccountDetailReply {
@@ -5705,7 +5514,7 @@ type ThirdOAuthAccountListReply struct {
 
 func (x *ThirdOAuthAccountListReply) Reset() {
 	*x = ThirdOAuthAccountListReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[42]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5717,7 +5526,7 @@ func (x *ThirdOAuthAccountListReply) String() string {
 func (*ThirdOAuthAccountListReply) ProtoMessage() {}
 
 func (x *ThirdOAuthAccountListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[42]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5730,7 +5539,7 @@ func (x *ThirdOAuthAccountListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdOAuthAccountListReply.ProtoReflect.Descriptor instead.
 func (*ThirdOAuthAccountListReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{42}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ThirdOAuthAccountListReply) GetData() []*ThirdOAuthAccountDetailReply {
@@ -5772,14 +5581,13 @@ type OneThirdOAuthAccountRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneThirdOAuthAccountRequest) Reset() {
 	*x = OneThirdOAuthAccountRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[43]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5791,7 +5599,7 @@ func (x *OneThirdOAuthAccountRequest) String() string {
 func (*OneThirdOAuthAccountRequest) ProtoMessage() {}
 
 func (x *OneThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[43]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5804,7 +5612,7 @@ func (x *OneThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneThirdOAuthAccountRequest.ProtoReflect.Descriptor instead.
 func (*OneThirdOAuthAccountRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{43}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *OneThirdOAuthAccountRequest) GetId() string {
@@ -5814,24 +5622,16 @@ func (x *OneThirdOAuthAccountRequest) GetId() string {
 	return ""
 }
 
-func (x *OneThirdOAuthAccountRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type MultiThirdOAuthAccountRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiThirdOAuthAccountRequest) Reset() {
 	*x = MultiThirdOAuthAccountRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[44]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5843,7 +5643,7 @@ func (x *MultiThirdOAuthAccountRequest) String() string {
 func (*MultiThirdOAuthAccountRequest) ProtoMessage() {}
 
 func (x *MultiThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[44]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5856,7 +5656,7 @@ func (x *MultiThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiThirdOAuthAccountRequest.ProtoReflect.Descriptor instead.
 func (*MultiThirdOAuthAccountRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{44}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *MultiThirdOAuthAccountRequest) GetIds() []string {
@@ -5864,13 +5664,6 @@ func (x *MultiThirdOAuthAccountRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
-}
-
-func (x *MultiThirdOAuthAccountRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 type AddThirdOAuthAccountRequest struct {
@@ -5897,8 +5690,6 @@ type AddThirdOAuthAccountRequest struct {
 	OrganizationID *string `protobuf:"bytes,11,opt,name=organizationID,proto3,oneof" json:"organizationID,omitempty"`
 	// 组织名称
 	OrganizationName *string `protobuf:"bytes,12,opt,name=organizationName,proto3,oneof" json:"organizationName,omitempty"`
-	// [必填] 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 区号
 	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
 	// 手机号码
@@ -5915,7 +5706,7 @@ type AddThirdOAuthAccountRequest struct {
 
 func (x *AddThirdOAuthAccountRequest) Reset() {
 	*x = AddThirdOAuthAccountRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[45]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5927,7 +5718,7 @@ func (x *AddThirdOAuthAccountRequest) String() string {
 func (*AddThirdOAuthAccountRequest) ProtoMessage() {}
 
 func (x *AddThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[45]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5940,7 +5731,7 @@ func (x *AddThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddThirdOAuthAccountRequest.ProtoReflect.Descriptor instead.
 func (*AddThirdOAuthAccountRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{45}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *AddThirdOAuthAccountRequest) GetProvider() string {
@@ -6020,13 +5811,6 @@ func (x *AddThirdOAuthAccountRequest) GetOrganizationName() string {
 	return ""
 }
 
-func (x *AddThirdOAuthAccountRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 func (x *AddThirdOAuthAccountRequest) GetPhonePrefix() string {
 	if x != nil && x.PhonePrefix != nil {
 		return *x.PhonePrefix
@@ -6063,17 +5847,15 @@ func (x *AddThirdOAuthAccountRequest) GetIdCard() string {
 }
 
 type BatchAddThirdOAuthAccountRequest struct {
-	state protoimpl.MessageState         `protogen:"open.v1"`
-	Data  []*AddThirdOAuthAccountRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// [必填] 租户 ID
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	Data          []*AddThirdOAuthAccountRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddThirdOAuthAccountRequest) Reset() {
 	*x = BatchAddThirdOAuthAccountRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[46]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6085,7 +5867,7 @@ func (x *BatchAddThirdOAuthAccountRequest) String() string {
 func (*BatchAddThirdOAuthAccountRequest) ProtoMessage() {}
 
 func (x *BatchAddThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[46]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6098,7 +5880,7 @@ func (x *BatchAddThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddThirdOAuthAccountRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddThirdOAuthAccountRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{46}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *BatchAddThirdOAuthAccountRequest) GetData() []*AddThirdOAuthAccountRequest {
@@ -6106,13 +5888,6 @@ func (x *BatchAddThirdOAuthAccountRequest) GetData() []*AddThirdOAuthAccountRequ
 		return x.Data
 	}
 	return nil
-}
-
-func (x *BatchAddThirdOAuthAccountRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 type EditThirdOAuthAccountRequest struct {
@@ -6143,8 +5918,6 @@ type EditThirdOAuthAccountRequest struct {
 	OrganizationName *string `protobuf:"bytes,12,opt,name=organizationName,proto3,oneof" json:"organizationName,omitempty"`
 	// 最后登录时间
 	LastLoginTime *int64 `protobuf:"varint,13,opt,name=lastLoginTime,proto3,oneof" json:"lastLoginTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 区号
 	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
 	// 手机号码
@@ -6161,7 +5934,7 @@ type EditThirdOAuthAccountRequest struct {
 
 func (x *EditThirdOAuthAccountRequest) Reset() {
 	*x = EditThirdOAuthAccountRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[47]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6173,7 +5946,7 @@ func (x *EditThirdOAuthAccountRequest) String() string {
 func (*EditThirdOAuthAccountRequest) ProtoMessage() {}
 
 func (x *EditThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[47]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6186,7 +5959,7 @@ func (x *EditThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditThirdOAuthAccountRequest.ProtoReflect.Descriptor instead.
 func (*EditThirdOAuthAccountRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{47}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *EditThirdOAuthAccountRequest) GetId() string {
@@ -6280,13 +6053,6 @@ func (x *EditThirdOAuthAccountRequest) GetLastLoginTime() int64 {
 	return 0
 }
 
-func (x *EditThirdOAuthAccountRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 func (x *EditThirdOAuthAccountRequest) GetPhonePrefix() string {
 	if x != nil && x.PhonePrefix != nil {
 		return *x.PhonePrefix
@@ -6354,8 +6120,6 @@ type QueryThirdOAuthAccountRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 区号
 	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
 	// 手机号码
@@ -6454,7 +6218,7 @@ type QueryThirdOAuthAccountRequest struct {
 
 func (x *QueryThirdOAuthAccountRequest) Reset() {
 	*x = QueryThirdOAuthAccountRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[48]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6466,7 +6230,7 @@ func (x *QueryThirdOAuthAccountRequest) String() string {
 func (*QueryThirdOAuthAccountRequest) ProtoMessage() {}
 
 func (x *QueryThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[48]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6479,7 +6243,7 @@ func (x *QueryThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryThirdOAuthAccountRequest.ProtoReflect.Descriptor instead.
 func (*QueryThirdOAuthAccountRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{48}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *QueryThirdOAuthAccountRequest) GetId() string {
@@ -6585,13 +6349,6 @@ func (x *QueryThirdOAuthAccountRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
-}
-
-func (x *QueryThirdOAuthAccountRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *QueryThirdOAuthAccountRequest) GetPhonePrefix() string {
@@ -6948,8 +6705,6 @@ type ListThirdOAuthAccountRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 区号
 	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
 	// 手机号码
@@ -7048,7 +6803,7 @@ type ListThirdOAuthAccountRequest struct {
 
 func (x *ListThirdOAuthAccountRequest) Reset() {
 	*x = ListThirdOAuthAccountRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[49]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7060,7 +6815,7 @@ func (x *ListThirdOAuthAccountRequest) String() string {
 func (*ListThirdOAuthAccountRequest) ProtoMessage() {}
 
 func (x *ListThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[49]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7073,7 +6828,7 @@ func (x *ListThirdOAuthAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListThirdOAuthAccountRequest.ProtoReflect.Descriptor instead.
 func (*ListThirdOAuthAccountRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{49}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ListThirdOAuthAccountRequest) GetId() string {
@@ -7179,13 +6934,6 @@ func (x *ListThirdOAuthAccountRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
-}
-
-func (x *ListThirdOAuthAccountRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *ListThirdOAuthAccountRequest) GetPhonePrefix() string {
@@ -7528,8 +7276,6 @@ type UserDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 区号
 	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
 	// 手机号码
@@ -7548,7 +7294,7 @@ type UserDetailReply struct {
 
 func (x *UserDetailReply) Reset() {
 	*x = UserDetailReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[50]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7560,7 +7306,7 @@ func (x *UserDetailReply) String() string {
 func (*UserDetailReply) ProtoMessage() {}
 
 func (x *UserDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[50]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7573,7 +7319,7 @@ func (x *UserDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserDetailReply.ProtoReflect.Descriptor instead.
 func (*UserDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{50}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *UserDetailReply) GetId() string {
@@ -7632,13 +7378,6 @@ func (x *UserDetailReply) GetUpdateTime() int64 {
 	return 0
 }
 
-func (x *UserDetailReply) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 func (x *UserDetailReply) GetPhonePrefix() string {
 	if x != nil && x.PhonePrefix != nil {
 		return *x.PhonePrefix
@@ -7690,7 +7429,7 @@ type UserMultiReply struct {
 
 func (x *UserMultiReply) Reset() {
 	*x = UserMultiReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[51]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7702,7 +7441,7 @@ func (x *UserMultiReply) String() string {
 func (*UserMultiReply) ProtoMessage() {}
 
 func (x *UserMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[51]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7715,7 +7454,7 @@ func (x *UserMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserMultiReply.ProtoReflect.Descriptor instead.
 func (*UserMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{51}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *UserMultiReply) GetData() []*UserDetailReply {
@@ -7743,7 +7482,7 @@ type UserListReply struct {
 
 func (x *UserListReply) Reset() {
 	*x = UserListReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[52]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7755,7 +7494,7 @@ func (x *UserListReply) String() string {
 func (*UserListReply) ProtoMessage() {}
 
 func (x *UserListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[52]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7768,7 +7507,7 @@ func (x *UserListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserListReply.ProtoReflect.Descriptor instead.
 func (*UserListReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{52}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *UserListReply) GetData() []*UserDetailReply {
@@ -7818,7 +7557,7 @@ type UserPublicDetailReply struct {
 
 func (x *UserPublicDetailReply) Reset() {
 	*x = UserPublicDetailReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[53]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7830,7 +7569,7 @@ func (x *UserPublicDetailReply) String() string {
 func (*UserPublicDetailReply) ProtoMessage() {}
 
 func (x *UserPublicDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[53]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7843,7 +7582,7 @@ func (x *UserPublicDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserPublicDetailReply.ProtoReflect.Descriptor instead.
 func (*UserPublicDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{53}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *UserPublicDetailReply) GetAvatar() string {
@@ -7869,7 +7608,7 @@ type UserPublicMultiReply struct {
 
 func (x *UserPublicMultiReply) Reset() {
 	*x = UserPublicMultiReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[54]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7881,7 +7620,7 @@ func (x *UserPublicMultiReply) String() string {
 func (*UserPublicMultiReply) ProtoMessage() {}
 
 func (x *UserPublicMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[54]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7894,7 +7633,7 @@ func (x *UserPublicMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserPublicMultiReply.ProtoReflect.Descriptor instead.
 func (*UserPublicMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{54}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *UserPublicMultiReply) GetData() []*UserPublicDetailReply {
@@ -7917,7 +7656,7 @@ type UserPublicListReply struct {
 
 func (x *UserPublicListReply) Reset() {
 	*x = UserPublicListReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[55]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7929,7 +7668,7 @@ func (x *UserPublicListReply) String() string {
 func (*UserPublicListReply) ProtoMessage() {}
 
 func (x *UserPublicListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[55]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7942,7 +7681,7 @@ func (x *UserPublicListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserPublicListReply.ProtoReflect.Descriptor instead.
 func (*UserPublicListReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{55}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *UserPublicListReply) GetData() []*UserPublicDetailReply {
@@ -7984,14 +7723,13 @@ type OneUserRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneUserRequest) Reset() {
 	*x = OneUserRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[56]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8003,7 +7741,7 @@ func (x *OneUserRequest) String() string {
 func (*OneUserRequest) ProtoMessage() {}
 
 func (x *OneUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[56]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8016,7 +7754,7 @@ func (x *OneUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneUserRequest.ProtoReflect.Descriptor instead.
 func (*OneUserRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{56}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *OneUserRequest) GetId() string {
@@ -8026,24 +7764,16 @@ func (x *OneUserRequest) GetId() string {
 	return ""
 }
 
-func (x *OneUserRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type MultiUserRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiUserRequest) Reset() {
 	*x = MultiUserRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[57]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8055,7 +7785,7 @@ func (x *MultiUserRequest) String() string {
 func (*MultiUserRequest) ProtoMessage() {}
 
 func (x *MultiUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[57]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8068,7 +7798,7 @@ func (x *MultiUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiUserRequest.ProtoReflect.Descriptor instead.
 func (*MultiUserRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{57}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *MultiUserRequest) GetIds() []string {
@@ -8076,13 +7806,6 @@ func (x *MultiUserRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
-}
-
-func (x *MultiUserRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 type AddUserRequest struct {
@@ -8097,8 +7820,6 @@ type AddUserRequest struct {
 	Verified bool `protobuf:"varint,6,opt,name=verified,proto3" json:"verified,omitempty"`
 	// 已实名认证
 	RealNameVerified bool `protobuf:"varint,7,opt,name=realNameVerified,proto3" json:"realNameVerified,omitempty"`
-	// [必填] 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 区号
 	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
 	// 手机号码
@@ -8119,7 +7840,7 @@ type AddUserRequest struct {
 
 func (x *AddUserRequest) Reset() {
 	*x = AddUserRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[58]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8131,7 +7852,7 @@ func (x *AddUserRequest) String() string {
 func (*AddUserRequest) ProtoMessage() {}
 
 func (x *AddUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[58]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8144,7 +7865,7 @@ func (x *AddUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddUserRequest.ProtoReflect.Descriptor instead.
 func (*AddUserRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{58}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *AddUserRequest) GetName() string {
@@ -8180,13 +7901,6 @@ func (x *AddUserRequest) GetRealNameVerified() bool {
 		return x.RealNameVerified
 	}
 	return false
-}
-
-func (x *AddUserRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *AddUserRequest) GetPhonePrefix() string {
@@ -8239,17 +7953,15 @@ func (x *AddUserRequest) GetIdCard() string {
 }
 
 type BatchAddUserRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	Data  []*AddUserRequest      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// [必填] 租户 ID
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*AddUserRequest      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddUserRequest) Reset() {
 	*x = BatchAddUserRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[59]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8261,7 +7973,7 @@ func (x *BatchAddUserRequest) String() string {
 func (*BatchAddUserRequest) ProtoMessage() {}
 
 func (x *BatchAddUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[59]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8274,7 +7986,7 @@ func (x *BatchAddUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddUserRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddUserRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{59}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *BatchAddUserRequest) GetData() []*AddUserRequest {
@@ -8282,13 +7994,6 @@ func (x *BatchAddUserRequest) GetData() []*AddUserRequest {
 		return x.Data
 	}
 	return nil
-}
-
-func (x *BatchAddUserRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 type EditUserRequest struct {
@@ -8305,8 +8010,6 @@ type EditUserRequest struct {
 	Verified *bool `protobuf:"varint,6,opt,name=verified,proto3,oneof" json:"verified,omitempty"`
 	// 已实名认证
 	RealNameVerified *bool `protobuf:"varint,7,opt,name=realNameVerified,proto3,oneof" json:"realNameVerified,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 区号
 	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
 	// 手机号码
@@ -8327,7 +8030,7 @@ type EditUserRequest struct {
 
 func (x *EditUserRequest) Reset() {
 	*x = EditUserRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[60]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8339,7 +8042,7 @@ func (x *EditUserRequest) String() string {
 func (*EditUserRequest) ProtoMessage() {}
 
 func (x *EditUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[60]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8352,7 +8055,7 @@ func (x *EditUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditUserRequest.ProtoReflect.Descriptor instead.
 func (*EditUserRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{60}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *EditUserRequest) GetId() string {
@@ -8395,13 +8098,6 @@ func (x *EditUserRequest) GetRealNameVerified() bool {
 		return *x.RealNameVerified
 	}
 	return false
-}
-
-func (x *EditUserRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *EditUserRequest) GetPhonePrefix() string {
@@ -8454,17 +8150,15 @@ func (x *EditUserRequest) GetIdCard() string {
 }
 
 type BatchEditUserRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	Data  []*EditUserRequest     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// [必填] 租户 ID
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*EditUserRequest     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchEditUserRequest) Reset() {
 	*x = BatchEditUserRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8476,7 +8170,7 @@ func (x *BatchEditUserRequest) String() string {
 func (*BatchEditUserRequest) ProtoMessage() {}
 
 func (x *BatchEditUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8489,7 +8183,7 @@ func (x *BatchEditUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditUserRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditUserRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{61}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *BatchEditUserRequest) GetData() []*EditUserRequest {
@@ -8497,13 +8191,6 @@ func (x *BatchEditUserRequest) GetData() []*EditUserRequest {
 		return x.Data
 	}
 	return nil
-}
-
-func (x *BatchEditUserRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 type QueryUserRequest struct {
@@ -8524,8 +8211,6 @@ type QueryUserRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 区号
 	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
 	// 手机号码
@@ -8602,7 +8287,7 @@ type QueryUserRequest struct {
 
 func (x *QueryUserRequest) Reset() {
 	*x = QueryUserRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8614,7 +8299,7 @@ func (x *QueryUserRequest) String() string {
 func (*QueryUserRequest) ProtoMessage() {}
 
 func (x *QueryUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8627,7 +8312,7 @@ func (x *QueryUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryUserRequest.ProtoReflect.Descriptor instead.
 func (*QueryUserRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{62}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *QueryUserRequest) GetId() string {
@@ -8684,13 +8369,6 @@ func (x *QueryUserRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
-}
-
-func (x *QueryUserRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *QueryUserRequest) GetPhonePrefix() string {
@@ -8956,8 +8634,6 @@ type ListUserRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 区号
 	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
 	// 手机号码
@@ -9034,7 +8710,7 @@ type ListUserRequest struct {
 
 func (x *ListUserRequest) Reset() {
 	*x = ListUserRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9046,7 +8722,7 @@ func (x *ListUserRequest) String() string {
 func (*ListUserRequest) ProtoMessage() {}
 
 func (x *ListUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9059,7 +8735,7 @@ func (x *ListUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUserRequest.ProtoReflect.Descriptor instead.
 func (*ListUserRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{63}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ListUserRequest) GetId() string {
@@ -9116,13 +8792,6 @@ func (x *ListUserRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
-}
-
-func (x *ListUserRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *ListUserRequest) GetPhonePrefix() string {
@@ -9387,16 +9056,14 @@ type WechatDetailReply struct {
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
-	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *WechatDetailReply) Reset() {
 	*x = WechatDetailReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9408,7 +9075,7 @@ func (x *WechatDetailReply) String() string {
 func (*WechatDetailReply) ProtoMessage() {}
 
 func (x *WechatDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9421,7 +9088,7 @@ func (x *WechatDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WechatDetailReply.ProtoReflect.Descriptor instead.
 func (*WechatDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{64}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *WechatDetailReply) GetId() string {
@@ -9480,13 +9147,6 @@ func (x *WechatDetailReply) GetUpdateTime() int64 {
 	return 0
 }
 
-func (x *WechatDetailReply) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type WechatMultiReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*WechatDetailReply   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -9496,7 +9156,7 @@ type WechatMultiReply struct {
 
 func (x *WechatMultiReply) Reset() {
 	*x = WechatMultiReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9508,7 +9168,7 @@ func (x *WechatMultiReply) String() string {
 func (*WechatMultiReply) ProtoMessage() {}
 
 func (x *WechatMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9521,7 +9181,7 @@ func (x *WechatMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WechatMultiReply.ProtoReflect.Descriptor instead.
 func (*WechatMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{65}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *WechatMultiReply) GetData() []*WechatDetailReply {
@@ -9549,7 +9209,7 @@ type WechatListReply struct {
 
 func (x *WechatListReply) Reset() {
 	*x = WechatListReply{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[66]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9561,7 +9221,7 @@ func (x *WechatListReply) String() string {
 func (*WechatListReply) ProtoMessage() {}
 
 func (x *WechatListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[66]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9574,7 +9234,7 @@ func (x *WechatListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WechatListReply.ProtoReflect.Descriptor instead.
 func (*WechatListReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{66}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *WechatListReply) GetData() []*WechatDetailReply {
@@ -9616,14 +9276,13 @@ type OneWechatRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneWechatRequest) Reset() {
 	*x = OneWechatRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[67]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9635,7 +9294,7 @@ func (x *OneWechatRequest) String() string {
 func (*OneWechatRequest) ProtoMessage() {}
 
 func (x *OneWechatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[67]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9648,7 +9307,7 @@ func (x *OneWechatRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneWechatRequest.ProtoReflect.Descriptor instead.
 func (*OneWechatRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{67}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *OneWechatRequest) GetId() string {
@@ -9658,24 +9317,16 @@ func (x *OneWechatRequest) GetId() string {
 	return ""
 }
 
-func (x *OneWechatRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type MultiWechatRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiWechatRequest) Reset() {
 	*x = MultiWechatRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[68]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9687,7 +9338,7 @@ func (x *MultiWechatRequest) String() string {
 func (*MultiWechatRequest) ProtoMessage() {}
 
 func (x *MultiWechatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[68]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9700,7 +9351,7 @@ func (x *MultiWechatRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiWechatRequest.ProtoReflect.Descriptor instead.
 func (*MultiWechatRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{68}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *MultiWechatRequest) GetIds() []string {
@@ -9710,25 +9361,17 @@ func (x *MultiWechatRequest) GetIds() []string {
 	return nil
 }
 
-func (x *MultiWechatRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type OneWechatByOpenIDRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// openID
 	OpenID        string `protobuf:"bytes,4,opt,name=openID,proto3" json:"openID,omitempty"`
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneWechatByOpenIDRequest) Reset() {
 	*x = OneWechatByOpenIDRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[69]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9740,7 +9383,7 @@ func (x *OneWechatByOpenIDRequest) String() string {
 func (*OneWechatByOpenIDRequest) ProtoMessage() {}
 
 func (x *OneWechatByOpenIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[69]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9753,7 +9396,7 @@ func (x *OneWechatByOpenIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneWechatByOpenIDRequest.ProtoReflect.Descriptor instead.
 func (*OneWechatByOpenIDRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{69}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *OneWechatByOpenIDRequest) GetOpenID() string {
@@ -9763,24 +9406,16 @@ func (x *OneWechatByOpenIDRequest) GetOpenID() string {
 	return ""
 }
 
-func (x *OneWechatByOpenIDRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type MultiWechatByOpenIDRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	OpenIDs       []string               `protobuf:"bytes,1,rep,name=openIDs,proto3" json:"openIDs,omitempty"`
-	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiWechatByOpenIDRequest) Reset() {
 	*x = MultiWechatByOpenIDRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[70]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9792,7 +9427,7 @@ func (x *MultiWechatByOpenIDRequest) String() string {
 func (*MultiWechatByOpenIDRequest) ProtoMessage() {}
 
 func (x *MultiWechatByOpenIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[70]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9805,7 +9440,7 @@ func (x *MultiWechatByOpenIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiWechatByOpenIDRequest.ProtoReflect.Descriptor instead.
 func (*MultiWechatByOpenIDRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{70}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *MultiWechatByOpenIDRequest) GetOpenIDs() []string {
@@ -9815,25 +9450,17 @@ func (x *MultiWechatByOpenIDRequest) GetOpenIDs() []string {
 	return nil
 }
 
-func (x *MultiWechatByOpenIDRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type OneWechatByUnionIDRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// unionID
 	UnionID       string `protobuf:"bytes,7,opt,name=unionID,proto3" json:"unionID,omitempty"`
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneWechatByUnionIDRequest) Reset() {
 	*x = OneWechatByUnionIDRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[71]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9845,7 +9472,7 @@ func (x *OneWechatByUnionIDRequest) String() string {
 func (*OneWechatByUnionIDRequest) ProtoMessage() {}
 
 func (x *OneWechatByUnionIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[71]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9858,7 +9485,7 @@ func (x *OneWechatByUnionIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneWechatByUnionIDRequest.ProtoReflect.Descriptor instead.
 func (*OneWechatByUnionIDRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{71}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *OneWechatByUnionIDRequest) GetUnionID() string {
@@ -9868,24 +9495,16 @@ func (x *OneWechatByUnionIDRequest) GetUnionID() string {
 	return ""
 }
 
-func (x *OneWechatByUnionIDRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 type MultiWechatByUnionIDRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UnionIDs      []string               `protobuf:"bytes,1,rep,name=unionIDs,proto3" json:"unionIDs,omitempty"`
-	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiWechatByUnionIDRequest) Reset() {
 	*x = MultiWechatByUnionIDRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[72]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9897,7 +9516,7 @@ func (x *MultiWechatByUnionIDRequest) String() string {
 func (*MultiWechatByUnionIDRequest) ProtoMessage() {}
 
 func (x *MultiWechatByUnionIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[72]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9910,7 +9529,7 @@ func (x *MultiWechatByUnionIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiWechatByUnionIDRequest.ProtoReflect.Descriptor instead.
 func (*MultiWechatByUnionIDRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{72}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *MultiWechatByUnionIDRequest) GetUnionIDs() []string {
@@ -9918,13 +9537,6 @@ func (x *MultiWechatByUnionIDRequest) GetUnionIDs() []string {
 		return x.UnionIDs
 	}
 	return nil
-}
-
-func (x *MultiWechatByUnionIDRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 type QueryWechatRequest struct {
@@ -9945,8 +9557,6 @@ type QueryWechatRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -9991,7 +9601,7 @@ type QueryWechatRequest struct {
 
 func (x *QueryWechatRequest) Reset() {
 	*x = QueryWechatRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[73]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10003,7 +9613,7 @@ func (x *QueryWechatRequest) String() string {
 func (*QueryWechatRequest) ProtoMessage() {}
 
 func (x *QueryWechatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[73]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10016,7 +9626,7 @@ func (x *QueryWechatRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryWechatRequest.ProtoReflect.Descriptor instead.
 func (*QueryWechatRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{73}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *QueryWechatRequest) GetId() string {
@@ -10073,13 +9683,6 @@ func (x *QueryWechatRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
-}
-
-func (x *QueryWechatRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *QueryWechatRequest) GetIdNot() string {
@@ -10233,8 +9836,6 @@ type ListWechatRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -10279,7 +9880,7 @@ type ListWechatRequest struct {
 
 func (x *ListWechatRequest) Reset() {
 	*x = ListWechatRequest{}
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[74]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10291,7 +9892,7 @@ func (x *ListWechatRequest) String() string {
 func (*ListWechatRequest) ProtoMessage() {}
 
 func (x *ListWechatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_auto_message_proto_msgTypes[74]
+	mi := &file_base_user_v1_auto_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10304,7 +9905,7 @@ func (x *ListWechatRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListWechatRequest.ProtoReflect.Descriptor instead.
 func (*ListWechatRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{74}
+	return file_base_user_v1_auto_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *ListWechatRequest) GetId() string {
@@ -10361,13 +9962,6 @@ func (x *ListWechatRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
-}
-
-func (x *ListWechatRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *ListWechatRequest) GetIdNot() string {
@@ -10507,8 +10101,7 @@ var File_base_user_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"\x1fbase/user/v1/auto_message.proto\x12\rapi.base.user\x1a\x19apicommon/v1/common.proto\x1a\x1fbase/user/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\x87\n" +
-	"\n" +
+	"\x1fbase/user/v1/auto_message.proto\x12\rapi.base.user\x1a\x19apicommon/v1/common.proto\x1a\x1fbase/user/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xea\t\n" +
 	"\x0eAppDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\achannel\x18\x04 \x01(\tH\x00R\achannel\x88\x01\x01\x12\x1f\n" +
@@ -10531,8 +10124,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x17\n" +
+	"updateTime\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\aR\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x15\n" +
@@ -10592,19 +10184,15 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"N\n" +
+	"totalPages\"(\n" +
 	"\rOneAppRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"S\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"-\n" +
 	"\x0fMultiAppRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"^\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"8\n" +
 	"\x15OneAppByDomainRequest\x12\x1f\n" +
-	"\x06domain\x18\r \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x06domain\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"c\n" +
+	"\x06domain\x18\r \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x06domain\"=\n" +
 	"\x17MultiAppByDomainRequest\x12\"\n" +
-	"\adomains\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\adomains\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xda\v\n" +
+	"\adomains\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\adomains\"\xb1\v\n" +
 	"\rAddAppRequest\x12+\n" +
 	"\tappSecret\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\tappSecret\x88\x01\x01\x12O\n" +
 	"\achannel\x18\x04 \x01(\tB0\xbaH-r+R\x03webR\x02h5R\x03appR\vminiprogramR\adesktopR\x05embedH\x01R\achannel\x88\x01\x01\x12_\n" +
@@ -10621,9 +10209,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\fredirectUris\x18\x0e \x03(\tR\fredirectUris\x12q\n" +
 	"\tgrantType\x18\x0f \x01(\tBN\xbaHKrIR\x12authorization_codeR\bimplicitR\bpasswordR\x12client_credentialsR\vdevice_codeH\aR\tgrantType\x88\x01\x01\x12 \n" +
 	"\vskipConsent\x18\x10 \x01(\bR\vskipConsent\x122\n" +
-	"\x14allowedSupplierCodes\x18\x11 \x03(\tR\x14allowedSupplierCodes\x12'\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12\x17\n" +
+	"\x14allowedSupplierCodes\x18\x11 \x03(\tR\x14allowedSupplierCodes\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\bR\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\"\n" +
@@ -10654,67 +10240,125 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\a\n" +
 	"\x05_logoB\n" +
 	"\n" +
-	"\b_favicon\"\x8e\x18\n" +
-	"\x0fQueryAppRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12!\n" +
-	"\tappSecret\x18\x03 \x01(\tH\x01R\tappSecret\x88\x01\x01\x12O\n" +
-	"\achannel\x18\x04 \x01(\tB0\xbaH-r+R\x03webR\x02h5R\x03appR\vminiprogramR\adesktopR\x05embedH\x02R\achannel\x88\x01\x01\x12_\n" +
-	"\bplatform\x18\x05 \x01(\tB>\xbaH;r9R\aandroidR\x03iosR\x03macR\awindowsR\x05linuxR\x03PadR\x03POSR\x03PDAR\x05otherH\x03R\bplatform\x88\x01\x01\x12\x80\x01\n" +
-	"\fminiPlatform\x18\x06 \x01(\tBW\xbaHTrRR\x06wechatR\x02jdR\x05baiduR\x06alipayR\x06douyinR\x02qqR\bdingtalkR\x05wecomR\talipayiotR\x06feishuR\x05otherH\x04R\fminiPlatform\x88\x01\x01\x12\x15\n" +
-	"\x03icp\x18\t \x01(\tH\x05R\x03icp\x88\x01\x01\x12-\n" +
+	"\b_favicon\"\xb9\x0e\n" +
+	"\x0eEditAppRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12+\n" +
+	"\tappSecret\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\tappSecret\x88\x01\x01\x12O\n" +
+	"\achannel\x18\x04 \x01(\tB0\xbaH-r+R\x03webR\x02h5R\x03appR\vminiprogramR\adesktopR\x05embedH\x01R\achannel\x88\x01\x01\x12_\n" +
+	"\bplatform\x18\x05 \x01(\tB>\xbaH;r9R\aandroidR\x03iosR\x03macR\awindowsR\x05linuxR\x03PadR\x03POSR\x03PDAR\x05otherH\x02R\bplatform\x88\x01\x01\x12\x80\x01\n" +
+	"\fminiPlatform\x18\x06 \x01(\tBW\xbaHTrRR\x06wechatR\x02jdR\x05baiduR\x06alipayR\x06douyinR\x02qqR\bdingtalkR\x05wecomR\talipayiotR\x06feishuR\x05otherH\x03R\fminiPlatform\x88\x01\x01\x12\x1e\n" +
+	"\x03icp\x18\t \x01(\tB\a\xbaH\x04r\x02\x18?H\x04R\x03icp\x88\x01\x01\x12-\n" +
 	"\x05theme\x18\n" +
 	" \x01(\v2\x17.google.protobuf.StructR\x05theme\x12#\n" +
 	"\n" +
-	"isInternal\x18\v \x01(\bH\x06R\n" +
+	"isInternal\x18\v \x01(\bH\x05R\n" +
+	"isInternal\x88\x01\x01\x12&\n" +
+	"\aownerID\x18\f \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x06R\aownerID\x88\x01\x01\x12%\n" +
+	"\x06domain\x18\r \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\aR\x06domain\x88\x01\x01\x12\"\n" +
+	"\fredirectUris\x18\x0e \x03(\tR\fredirectUris\x12I\n" +
+	"\x1fredirectUrisIgnoreUpdateIfEmpty\x18\x8d\x06 \x01(\bR\x1fredirectUrisIgnoreUpdateIfEmpty\x12q\n" +
+	"\tgrantType\x18\x0f \x01(\tBN\xbaHKrIR\x12authorization_codeR\bimplicitR\bpasswordR\x12client_credentialsR\vdevice_codeH\bR\tgrantType\x88\x01\x01\x12%\n" +
+	"\vskipConsent\x18\x10 \x01(\bH\tR\vskipConsent\x88\x01\x01\x122\n" +
+	"\x14allowedSupplierCodes\x18\x11 \x03(\tR\x14allowedSupplierCodes\x12Y\n" +
+	"'allowedSupplierCodesIgnoreUpdateIfEmpty\x18\xc9\x06 \x01(\bR'allowedSupplierCodesIgnoreUpdateIfEmpty\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\n" +
+	"R\x06switch\x88\x01\x01\x12&\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\vR\x06remark\x88\x01\x01\x12.\n" +
+	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12$\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\fR\x05title\x88\x01\x01\x12\"\n" +
+	"\x04logo\x18\xea\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\rR\x04logo\x88\x01\x01\x12(\n" +
+	"\afavicon\x18\xeb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x0eR\afavicon\x88\x01\x01\x12K\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v2,.api.base.user.EditAppRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
+	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12K\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2,.api.base.user.EditAppRequest.TitleI18nEntryR\ttitleI18n\x12C\n" +
+	"\x1ctitleI18nIgnoreUpdateIfEmpty\x18\xb53 \x01(\bR\x1ctitleI18nIgnoreUpdateIfEmpty\x1aU\n" +
+	"\x0eExtraI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
+	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01\x1a<\n" +
+	"\x0eTitleI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\f\n" +
+	"\n" +
+	"_appSecretB\n" +
+	"\n" +
+	"\b_channelB\v\n" +
+	"\t_platformB\x0f\n" +
+	"\r_miniPlatformB\x06\n" +
+	"\x04_icpB\r\n" +
+	"\v_isInternalB\n" +
+	"\n" +
+	"\b_ownerIDB\t\n" +
+	"\a_domainB\f\n" +
+	"\n" +
+	"_grantTypeB\x0e\n" +
+	"\f_skipConsentB\t\n" +
+	"\a_switchB\t\n" +
+	"\a_remarkB\b\n" +
+	"\x06_titleB\a\n" +
+	"\x05_logoB\n" +
+	"\n" +
+	"\b_favicon\"R\n" +
+	"\x13BatchEditAppRequest\x12;\n" +
+	"\x04data\x18\x01 \x03(\v2\x1d.api.base.user.EditAppRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xd5\x17\n" +
+	"\x0fQueryAppRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12O\n" +
+	"\achannel\x18\x04 \x01(\tB0\xbaH-r+R\x03webR\x02h5R\x03appR\vminiprogramR\adesktopR\x05embedH\x01R\achannel\x88\x01\x01\x12_\n" +
+	"\bplatform\x18\x05 \x01(\tB>\xbaH;r9R\aandroidR\x03iosR\x03macR\awindowsR\x05linuxR\x03PadR\x03POSR\x03PDAR\x05otherH\x02R\bplatform\x88\x01\x01\x12\x80\x01\n" +
+	"\fminiPlatform\x18\x06 \x01(\tBW\xbaHTrRR\x06wechatR\x02jdR\x05baiduR\x06alipayR\x06douyinR\x02qqR\bdingtalkR\x05wecomR\talipayiotR\x06feishuR\x05otherH\x03R\fminiPlatform\x88\x01\x01\x12\x15\n" +
+	"\x03icp\x18\t \x01(\tH\x04R\x03icp\x88\x01\x01\x12-\n" +
+	"\x05theme\x18\n" +
+	" \x01(\v2\x17.google.protobuf.StructR\x05theme\x12#\n" +
+	"\n" +
+	"isInternal\x18\v \x01(\bH\x05R\n" +
 	"isInternal\x88\x01\x01\x12\x1d\n" +
-	"\aownerID\x18\f \x01(\tH\aR\aownerID\x88\x01\x01\x12\x1b\n" +
-	"\x06domain\x18\r \x01(\tH\bR\x06domain\x88\x01\x01\x12\"\n" +
+	"\aownerID\x18\f \x01(\tH\x06R\aownerID\x88\x01\x01\x12\x1b\n" +
+	"\x06domain\x18\r \x01(\tH\aR\x06domain\x88\x01\x01\x12\"\n" +
 	"\fredirectUris\x18\x0e \x03(\tR\fredirectUris\x12q\n" +
-	"\tgrantType\x18\x0f \x01(\tBN\xbaHKrIR\x12authorization_codeR\bimplicitR\bpasswordR\x12client_credentialsR\vdevice_codeH\tR\tgrantType\x88\x01\x01\x12%\n" +
-	"\vskipConsent\x18\x10 \x01(\bH\n" +
-	"R\vskipConsent\x88\x01\x01\x122\n" +
+	"\tgrantType\x18\x0f \x01(\tBN\xbaHKrIR\x12authorization_codeR\bimplicitR\bpasswordR\x12client_credentialsR\vdevice_codeH\bR\tgrantType\x88\x01\x01\x12%\n" +
+	"\vskipConsent\x18\x10 \x01(\bH\tR\vskipConsent\x88\x01\x01\x122\n" +
 	"\x14allowedSupplierCodes\x18\x11 \x03(\tR\x14allowedSupplierCodes\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\vR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\n" +
+	"R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\fR\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\rR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\x0eR\x06remark\x88\x01\x01\x12\x1a\n" +
-	"\x05title\x18\xdb\x01 \x01(\tH\x0fR\x05title\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x10R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x11R\x0eupdaterByStaff\x88\x01\x01\x12L\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\vR\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\fR\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\rR\x06remark\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\x0eR\x05title\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x0fR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x10R\x0eupdaterByStaff\x88\x01\x01\x12L\n" +
 	"\ttitleI18n\x18\xb0\x02 \x03(\v2-.api.base.user.QueryAppRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x12R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x11R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12)\n" +
 	"\x0fredirectUrisAnd\x18\x95\x06 \x03(\tR\x0fredirectUrisAnd\x129\n" +
 	"\x17allowedSupplierCodesAnd\x18\xd1\x06 \x03(\tR\x17allowedSupplierCodesAnd\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x13R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x14R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x15R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x16R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x17R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x18R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x19R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1aR\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x12R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x13R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x14R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x15R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x16R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x17R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x18R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x1bR\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x1aR\n" +
 	"remarkLike\x88\x01\x01\x12\"\n" +
-	"\ttitleLike\x18\x97& \x01(\tH\x1cR\ttitleLike\x88\x01\x01\x12(\n" +
-	"\ftitleNotLike\x18\x98& \x01(\tH\x1dR\ftitleNotLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1eR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\ttitleLike\x18\x97& \x01(\tH\x1bR\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH\x1cR\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1dR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1fR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1eR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
 	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12X\n" +
 	"\rtitleI18nLike\x18\xbb3 \x03(\v21.api.base.user.QueryAppRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12a\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v24.api.base.user.QueryAppRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H!R\x06offset\x88\x01\x01\x126\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v24.api.base.user.QueryAppRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1fR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -10725,9 +10369,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x15TitleI18nNotLikeEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
-	"\x03_idB\f\n" +
-	"\n" +
-	"_appSecretB\n" +
+	"\x03_idB\n" +
 	"\n" +
 	"\b_channelB\v\n" +
 	"\t_platformB\x0f\n" +
@@ -10763,67 +10405,66 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x8d\x18\n" +
+	"\a_offset\"\xd4\x17\n" +
 	"\x0eListAppRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12!\n" +
-	"\tappSecret\x18\x03 \x01(\tH\x01R\tappSecret\x88\x01\x01\x12O\n" +
-	"\achannel\x18\x04 \x01(\tB0\xbaH-r+R\x03webR\x02h5R\x03appR\vminiprogramR\adesktopR\x05embedH\x02R\achannel\x88\x01\x01\x12_\n" +
-	"\bplatform\x18\x05 \x01(\tB>\xbaH;r9R\aandroidR\x03iosR\x03macR\awindowsR\x05linuxR\x03PadR\x03POSR\x03PDAR\x05otherH\x03R\bplatform\x88\x01\x01\x12\x80\x01\n" +
-	"\fminiPlatform\x18\x06 \x01(\tBW\xbaHTrRR\x06wechatR\x02jdR\x05baiduR\x06alipayR\x06douyinR\x02qqR\bdingtalkR\x05wecomR\talipayiotR\x06feishuR\x05otherH\x04R\fminiPlatform\x88\x01\x01\x12\x15\n" +
-	"\x03icp\x18\t \x01(\tH\x05R\x03icp\x88\x01\x01\x12-\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12O\n" +
+	"\achannel\x18\x04 \x01(\tB0\xbaH-r+R\x03webR\x02h5R\x03appR\vminiprogramR\adesktopR\x05embedH\x01R\achannel\x88\x01\x01\x12_\n" +
+	"\bplatform\x18\x05 \x01(\tB>\xbaH;r9R\aandroidR\x03iosR\x03macR\awindowsR\x05linuxR\x03PadR\x03POSR\x03PDAR\x05otherH\x02R\bplatform\x88\x01\x01\x12\x80\x01\n" +
+	"\fminiPlatform\x18\x06 \x01(\tBW\xbaHTrRR\x06wechatR\x02jdR\x05baiduR\x06alipayR\x06douyinR\x02qqR\bdingtalkR\x05wecomR\talipayiotR\x06feishuR\x05otherH\x03R\fminiPlatform\x88\x01\x01\x12\x15\n" +
+	"\x03icp\x18\t \x01(\tH\x04R\x03icp\x88\x01\x01\x12-\n" +
 	"\x05theme\x18\n" +
 	" \x01(\v2\x17.google.protobuf.StructR\x05theme\x12#\n" +
 	"\n" +
-	"isInternal\x18\v \x01(\bH\x06R\n" +
+	"isInternal\x18\v \x01(\bH\x05R\n" +
 	"isInternal\x88\x01\x01\x12\x1d\n" +
-	"\aownerID\x18\f \x01(\tH\aR\aownerID\x88\x01\x01\x12\x1b\n" +
-	"\x06domain\x18\r \x01(\tH\bR\x06domain\x88\x01\x01\x12\"\n" +
+	"\aownerID\x18\f \x01(\tH\x06R\aownerID\x88\x01\x01\x12\x1b\n" +
+	"\x06domain\x18\r \x01(\tH\aR\x06domain\x88\x01\x01\x12\"\n" +
 	"\fredirectUris\x18\x0e \x03(\tR\fredirectUris\x12q\n" +
-	"\tgrantType\x18\x0f \x01(\tBN\xbaHKrIR\x12authorization_codeR\bimplicitR\bpasswordR\x12client_credentialsR\vdevice_codeH\tR\tgrantType\x88\x01\x01\x12%\n" +
-	"\vskipConsent\x18\x10 \x01(\bH\n" +
-	"R\vskipConsent\x88\x01\x01\x122\n" +
+	"\tgrantType\x18\x0f \x01(\tBN\xbaHKrIR\x12authorization_codeR\bimplicitR\bpasswordR\x12client_credentialsR\vdevice_codeH\bR\tgrantType\x88\x01\x01\x12%\n" +
+	"\vskipConsent\x18\x10 \x01(\bH\tR\vskipConsent\x88\x01\x01\x122\n" +
 	"\x14allowedSupplierCodes\x18\x11 \x03(\tR\x14allowedSupplierCodes\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\vR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\n" +
+	"R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\fR\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\rR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\x0eR\x06remark\x88\x01\x01\x12\x1a\n" +
-	"\x05title\x18\xdb\x01 \x01(\tH\x0fR\x05title\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x10R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x11R\x0eupdaterByStaff\x88\x01\x01\x12K\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\vR\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\fR\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\rR\x06remark\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\x0eR\x05title\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x0fR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x10R\x0eupdaterByStaff\x88\x01\x01\x12K\n" +
 	"\ttitleI18n\x18\xb0\x02 \x03(\v2,.api.base.user.ListAppRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x12R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x11R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12)\n" +
 	"\x0fredirectUrisAnd\x18\x95\x06 \x03(\tR\x0fredirectUrisAnd\x129\n" +
 	"\x17allowedSupplierCodesAnd\x18\xd1\x06 \x03(\tR\x17allowedSupplierCodesAnd\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x13R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x14R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x15R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x16R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x17R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x18R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x19R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1aR\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x12R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x13R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x14R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x15R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x16R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x17R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x18R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x1bR\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x1aR\n" +
 	"remarkLike\x88\x01\x01\x12\"\n" +
-	"\ttitleLike\x18\x97& \x01(\tH\x1cR\ttitleLike\x88\x01\x01\x12(\n" +
-	"\ftitleNotLike\x18\x98& \x01(\tH\x1dR\ftitleNotLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1eR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\ttitleLike\x18\x97& \x01(\tH\x1bR\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH\x1cR\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1dR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1fR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1eR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
 	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12W\n" +
 	"\rtitleI18nLike\x18\xbb3 \x03(\v20.api.base.user.ListAppRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12`\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v23.api.base.user.ListAppRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H!R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v23.api.base.user.ListAppRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1fR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -10834,9 +10475,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x15TitleI18nNotLikeEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
-	"\x03_idB\f\n" +
-	"\n" +
-	"_appSecretB\n" +
+	"\x03_idB\n" +
 	"\n" +
 	"\b_channelB\v\n" +
 	"\t_platformB\x0f\n" +
@@ -10872,18 +10511,18 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x8a\x02\n" +
+	"\t_pageSize\"\x81\x02\n" +
 	"\x0fAuthDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12-\n" +
 	"\x04join\x18\x02 \x01(\v2\x19.api.base.user.JoinConfigR\x04join\x120\n" +
-	"\x05login\x18\x03 \x01(\v2\x1a.api.base.user.LoginConfigR\x05login\x12\x1f\n" +
+	"\x05login\x18\x03 \x01(\v2\x1a.api.base.user.LoginConfigR\x05login\x12\x12\n" +
+	"\x04code\x18\x04 \x01(\tR\x04code\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
+	"updateTime\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x00R\x06remark\x88\x01\x01B\t\n" +
 	"\a_remark\"D\n" +
 	"\x0eAuthMultiReply\x122\n" +
@@ -10895,17 +10534,11 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"6\n" +
-	"\x0eOneAuthRequest\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\":\n" +
-	"\x10MultiAuthRequest\x12&\n" +
-	"\ttenantIDs\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\ttenantIDs\"\xcb\x01\n" +
-	"\x0fEditAuthRequest\x12-\n" +
-	"\x04join\x18\x02 \x01(\v2\x19.api.base.user.JoinConfigR\x04join\x120\n" +
-	"\x05login\x18\x03 \x01(\v2\x1a.api.base.user.LoginConfigR\x05login\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12&\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01B\t\n" +
-	"\a_remark\"\xd2\x05\n" +
+	"totalPages\"-\n" +
+	"\x0eOneAuthRequest\x12\x1b\n" +
+	"\x04code\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x04code\"2\n" +
+	"\x10MultiAuthRequest\x12\x1e\n" +
+	"\x05codes\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x05codes\"\xb5\x05\n" +
 	"\x19AuthThirdOAuthDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\bprovider\x18\x02 \x01(\tR\bprovider\x12\x1a\n" +
@@ -10928,8 +10561,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x17\n" +
+	"updateTime\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x03R\x06remark\x88\x01\x01B\a\n" +
 	"\x05_nameB\a\n" +
@@ -10937,7 +10569,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x06_scopeB\t\n" +
 	"\a_remark\"X\n" +
 	"\x18AuthThirdOAuthMultiReply\x12<\n" +
-	"\x04data\x18\x01 \x03(\v2(.api.base.user.AuthThirdOAuthDetailReplyR\x04data\"\xa8\x03\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.base.user.AuthThirdOAuthDetailReplyR\x04data\"\x8b\x03\n" +
 	"\x16AuthThirdOAuthRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\bprovider\x18\x02 \x01(\tR\bprovider\x12\x1a\n" +
@@ -10952,8 +10584,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x17\n" +
+	"updateTime\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x03R\x06remark\x88\x01\x01B\a\n" +
 	"\x05_nameB\a\n" +
@@ -10969,13 +10600,11 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"Y\n" +
+	"totalPages\"3\n" +
 	"\x18OneAuthThirdOAuthRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"^\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x1aMultiAuthThirdOAuthRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x9b\x06\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf2\x05\n" +
 	"\x18AddAuthThirdOAuthRequest\x12&\n" +
 	"\bprovider\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x18\x1fR\bprovider\x12&\n" +
@@ -10994,20 +10623,16 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"userFields\x18\r \x01(\v2#.api.base.user.ThirdOAuthUserFieldsR\n" +
 	"userFields\x12&\n" +
-	"\x0eautoLinkFields\x18\x0e \x03(\tR\x0eautoLinkFields\x12'\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12\x17\n" +
+	"\x0eautoLinkFields\x18\x0e \x03(\tR\x0eautoLinkFields\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x04R\x06remark\x88\x01\x01B\x0f\n" +
 	"\r_clientSecretB\a\n" +
 	"\x05_nameB\a\n" +
 	"\x05_logoB\b\n" +
 	"\x06_scopeB\t\n" +
-	"\a_remark\"\x8f\x01\n" +
+	"\a_remark\"f\n" +
 	"\x1dBatchAddAuthThirdOAuthRequest\x12E\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.base.user.AddAuthThirdOAuthRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xff\a\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.base.user.AddAuthThirdOAuthRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xd9\a\n" +
 	"\x19EditAuthThirdOAuthRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12(\n" +
 	"\bprovider\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x00R\bprovider\x88\x01\x01\x12(\n" +
@@ -11027,8 +10652,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"userFields\x18\r \x01(\v2#.api.base.user.ThirdOAuthUserFieldsR\n" +
 	"userFields\x12&\n" +
 	"\x0eautoLinkFields\x18\x0e \x03(\tR\x0eautoLinkFields\x12M\n" +
-	"!autoLinkFieldsIgnoreUpdateIfEmpty\x18\x8d\x06 \x01(\bR!autoLinkFieldsIgnoreUpdateIfEmpty\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12\x1c\n" +
+	"!autoLinkFieldsIgnoreUpdateIfEmpty\x18\x8d\x06 \x01(\bR!autoLinkFieldsIgnoreUpdateIfEmpty\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\aR\x06switch\x88\x01\x01\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\bR\x06remark\x88\x01\x01B\v\n" +
 	"\t_providerB\v\n" +
@@ -11040,68 +10664,48 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x05_logoB\b\n" +
 	"\x06_scopeB\t\n" +
 	"\a_switchB\t\n" +
-	"\a_remark\"\x91\x01\n" +
+	"\a_remark\"h\n" +
 	"\x1eBatchEditAuthThirdOAuthRequest\x12F\n" +
-	"\x04data\x18\x01 \x03(\v2(.api.base.user.EditAuthThirdOAuthRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xbb\r\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.base.user.EditAuthThirdOAuthRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x9c\t\n" +
 	"\x1aQueryAuthThirdOAuthRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x02 \x01(\tH\x01R\bprovider\x88\x01\x01\x12\x1f\n" +
-	"\bclientID\x18\x03 \x01(\tH\x02R\bclientID\x88\x01\x01\x12\x1d\n" +
-	"\abaseURL\x18\x05 \x01(\tH\x03R\abaseURL\x88\x01\x01\x12\x17\n" +
-	"\x04name\x18\x06 \x01(\tH\x04R\x04name\x88\x01\x01\x12\x17\n" +
-	"\x04logo\x18\a \x01(\tH\x05R\x04logo\x88\x01\x01\x12\x19\n" +
-	"\x05scope\x18\b \x01(\tH\x06R\x05scope\x88\x01\x01\x12\"\n" +
-	"\fredirectURLs\x18\t \x03(\tR\fredirectURLs\x124\n" +
-	"\x05paths\x18\n" +
-	" \x01(\v2\x1e.api.base.user.ThirdOAuthPathsR\x05paths\x128\n" +
-	"\amethods\x18\v \x01(\v2\x1e.api.base.user.ThirdOAuthPathsR\amethods\x12H\n" +
-	"\x0fspecialHandling\x18\f \x01(\v2\x1e.api.base.user.ThirdOAuthPathsR\x0fspecialHandling\x12C\n" +
+	"\bclientID\x18\x03 \x01(\tH\x02R\bclientID\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x06 \x01(\tH\x03R\x04name\x88\x01\x01\x12$\n" +
 	"\n" +
-	"userFields\x18\r \x01(\v2#.api.base.user.ThirdOAuthUserFieldsR\n" +
-	"userFields\x12&\n" +
-	"\x0eautoLinkFields\x18\x0e \x03(\tR\x0eautoLinkFields\x12$\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\aR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\bR\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\tR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\n" +
-	"R\x06remark\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\vR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\aR\x06remark\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1f\n" +
 	"\n" +
 	"providerIn\x18\x9d\x04 \x03(\tR\n" +
-	"providerIn\x12)\n" +
-	"\x0fredirectURLsAnd\x18\xb1\x05 \x03(\tR\x0fredirectURLsAnd\x12-\n" +
-	"\x11autoLinkFieldsAnd\x18\x95\x06 \x03(\tR\x11autoLinkFieldsAnd\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x10R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x11R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x12R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x13R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"providerIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\tR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\n" +
+	"R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\vR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\rR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x14R\n" +
-	"remarkLike\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x11R\n" +
+	"remarkLike\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x13R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_providerB\v\n" +
-	"\t_clientIDB\n" +
-	"\n" +
-	"\b_baseURLB\a\n" +
-	"\x05_nameB\a\n" +
-	"\x05_logoB\b\n" +
-	"\x06_scopeB\r\n" +
+	"\t_clientIDB\a\n" +
+	"\x05_nameB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\t\n" +
 	"\a_switchB\t\n" +
@@ -11117,64 +10721,46 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x0e_updateTimeLteB\r\n" +
 	"\v_remarkLikeB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xbd\r\n" +
+	"\a_offset\"\x9e\t\n" +
 	"\x19ListAuthThirdOAuthRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x02 \x01(\tH\x01R\bprovider\x88\x01\x01\x12\x1f\n" +
-	"\bclientID\x18\x03 \x01(\tH\x02R\bclientID\x88\x01\x01\x12\x1d\n" +
-	"\abaseURL\x18\x05 \x01(\tH\x03R\abaseURL\x88\x01\x01\x12\x17\n" +
-	"\x04name\x18\x06 \x01(\tH\x04R\x04name\x88\x01\x01\x12\x17\n" +
-	"\x04logo\x18\a \x01(\tH\x05R\x04logo\x88\x01\x01\x12\x19\n" +
-	"\x05scope\x18\b \x01(\tH\x06R\x05scope\x88\x01\x01\x12\"\n" +
-	"\fredirectURLs\x18\t \x03(\tR\fredirectURLs\x124\n" +
-	"\x05paths\x18\n" +
-	" \x01(\v2\x1e.api.base.user.ThirdOAuthPathsR\x05paths\x128\n" +
-	"\amethods\x18\v \x01(\v2\x1e.api.base.user.ThirdOAuthPathsR\amethods\x12H\n" +
-	"\x0fspecialHandling\x18\f \x01(\v2\x1e.api.base.user.ThirdOAuthPathsR\x0fspecialHandling\x12C\n" +
+	"\bclientID\x18\x03 \x01(\tH\x02R\bclientID\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x06 \x01(\tH\x03R\x04name\x88\x01\x01\x12$\n" +
 	"\n" +
-	"userFields\x18\r \x01(\v2#.api.base.user.ThirdOAuthUserFieldsR\n" +
-	"userFields\x12&\n" +
-	"\x0eautoLinkFields\x18\x0e \x03(\tR\x0eautoLinkFields\x12$\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\aR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\bR\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\tR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\n" +
-	"R\x06remark\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\vR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\aR\x06remark\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1f\n" +
 	"\n" +
 	"providerIn\x18\x9d\x04 \x03(\tR\n" +
-	"providerIn\x12)\n" +
-	"\x0fredirectURLsAnd\x18\xb1\x05 \x03(\tR\x0fredirectURLsAnd\x12-\n" +
-	"\x11autoLinkFieldsAnd\x18\x95\x06 \x03(\tR\x11autoLinkFieldsAnd\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x10R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x11R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x12R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x13R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"providerIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\tR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\n" +
+	"R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\vR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\rR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x14R\n" +
-	"remarkLike\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x11R\n" +
+	"remarkLike\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x12R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x13R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_providerB\v\n" +
-	"\t_clientIDB\n" +
-	"\n" +
-	"\b_baseURLB\a\n" +
-	"\x05_nameB\a\n" +
-	"\x05_logoB\b\n" +
-	"\x06_scopeB\r\n" +
+	"\t_clientIDB\a\n" +
+	"\x05_nameB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\t\n" +
 	"\a_switchB\t\n" +
@@ -11190,7 +10776,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x0e_updateTimeLteB\r\n" +
 	"\v_remarkLikeB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xd5\a\n" +
+	"\t_pageSize\"\xb8\a\n" +
 	"\x1fThirdAccountSyncItemDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\abatchID\x18\x02 \x01(\tR\abatchID\x12\x1a\n" +
@@ -11216,8 +10802,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12&\n" +
+	"updateTime\x12&\n" +
 	"\vphonePrefix\x18\xcf\x01 \x01(\tH\tR\vphonePrefix\x88\x01\x01\x12\x1a\n" +
 	"\x05phone\x18\xd0\x01 \x01(\tH\n" +
 	"R\x05phone\x88\x01\x01\x12\x18\n" +
@@ -11248,13 +10833,11 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"_\n" +
+	"totalPages\"9\n" +
 	"\x1eOneThirdAccountSyncItemRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"d\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\">\n" +
 	" MultiThirdAccountSyncItemRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xe7\x06\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xbe\x06\n" +
 	"\x1eAddThirdAccountSyncItemRequest\x12&\n" +
 	"\abatchID\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18?R\abatchID\x12(\n" +
 	"\bprovider\x18\x03 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x1fR\bprovider\x12(\n" +
@@ -11270,9 +10853,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"sourceTime\x18\v \x01(\x03B\n" +
 	"\xbaH\a\xc8\x01\x01\"\x02 \x00R\n" +
-	"sourceTime\x12'\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12/\n" +
+	"sourceTime\x12/\n" +
 	"\vphonePrefix\x18\xcf\x01 \x01(\tB\a\xbaH\x04r\x02\x18\aH\x05R\vphonePrefix\x88\x01\x01\x12#\n" +
 	"\x05phone\x18\xd0\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x06R\x05phone\x88\x01\x01\x12#\n" +
 	"\x04mail\x18\xd1\x01 \x01(\tB\t\xbaH\x06r\x04\x18?`\x01H\aR\x04mail\x88\x01\x01\x12%\n" +
@@ -11286,11 +10867,9 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\f_phonePrefixB\b\n" +
 	"\x06_phoneB\a\n" +
 	"\x05_mailB\t\n" +
-	"\a_idCard\"\x9b\x01\n" +
+	"\a_idCard\"r\n" +
 	"#BatchAddThirdAccountSyncItemRequest\x12K\n" +
-	"\x04data\x18\x01 \x03(\v2-.api.base.user.AddThirdAccountSyncItemRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\x95\x12\n" +
+	"\x04data\x18\x01 \x03(\v2-.api.base.user.AddThirdAccountSyncItemRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x8d\x12\n" +
 	"\x1fListThirdAccountSyncItemRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1d\n" +
 	"\abatchID\x18\x02 \x01(\tH\x01R\abatchID\x88\x01\x01\x12\x1f\n" +
@@ -11317,8 +10896,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x11R\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12&\n" +
+	"updateTime\x88\x01\x01\x12&\n" +
 	"\vphonePrefix\x18\xcf\x01 \x01(\tH\x12R\vphonePrefix\x88\x01\x01\x12\x1a\n" +
 	"\x05phone\x18\xd0\x01 \x01(\tH\x13R\x05phone\x88\x01\x01\x12\x18\n" +
 	"\x04mail\x18\xd1\x01 \x01(\tH\x14R\x04mail\x88\x01\x01\x12\x1c\n" +
@@ -11347,9 +10925,10 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
 	"\tidCardNot\x18\xe8* \x01(\tH\"R\tidCardNot\x88\x01\x01\x12\x1b\n" +
 	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
-	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H#R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H$R\bpageSize\x88\x01\x01\x126\n" +
+	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H#R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H$R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\n" +
 	"\n" +
@@ -11393,7 +10972,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"_idCardNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xde\a\n" +
+	"\t_pageSize\"\xc1\a\n" +
 	"\x1cThirdOAuthAccountDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\bprovider\x18\x02 \x01(\tR\bprovider\x12\x1a\n" +
@@ -11414,8 +10993,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12&\n" +
+	"updateTime\x12&\n" +
 	"\vphonePrefix\x18\xcf\x01 \x01(\tH\tR\vphonePrefix\x88\x01\x01\x12\x1a\n" +
 	"\x05phone\x18\xd0\x01 \x01(\tH\n" +
 	"R\x05phone\x88\x01\x01\x12\x18\n" +
@@ -11445,13 +11023,11 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\\\n" +
+	"totalPages\"6\n" +
 	"\x1bOneThirdOAuthAccountRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"a\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
 	"\x1dMultiThirdOAuthAccountRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x88\b\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xdf\a\n" +
 	"\x1bAddThirdOAuthAccountRequest\x12&\n" +
 	"\bprovider\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x18\x1fR\bprovider\x12&\n" +
@@ -11466,9 +11042,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x06userID\x18\n" +
 	" \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x06R\x06userID\x88\x01\x01\x125\n" +
 	"\x0eorganizationID\x18\v \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\aR\x0eorganizationID\x88\x01\x01\x129\n" +
-	"\x10organizationName\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\bR\x10organizationName\x88\x01\x01\x12'\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12/\n" +
+	"\x10organizationName\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\bR\x10organizationName\x88\x01\x01\x12/\n" +
 	"\vphonePrefix\x18\xcf\x01 \x01(\tB\a\xbaH\x04r\x02\x18\aH\tR\vphonePrefix\x88\x01\x01\x12#\n" +
 	"\x05phone\x18\xd0\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\n" +
 	"R\x05phone\x88\x01\x01\x12#\n" +
@@ -11488,11 +11062,9 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\f_phonePrefixB\b\n" +
 	"\x06_phoneB\a\n" +
 	"\x05_mailB\t\n" +
-	"\a_idCard\"\x95\x01\n" +
+	"\a_idCard\"l\n" +
 	" BatchAddThirdOAuthAccountRequest\x12H\n" +
-	"\x04data\x18\x01 \x03(\v2*.api.base.user.AddThirdOAuthAccountRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xf1\b\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.base.user.AddThirdOAuthAccountRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xcb\b\n" +
 	"\x1cEditThirdOAuthAccountRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12(\n" +
 	"\bprovider\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x00R\bprovider\x88\x01\x01\x12(\n" +
@@ -11508,8 +11080,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x0eorganizationID\x18\v \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\tR\x0eorganizationID\x88\x01\x01\x129\n" +
 	"\x10organizationName\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\n" +
 	"R\x10organizationName\x88\x01\x01\x12)\n" +
-	"\rlastLoginTime\x18\r \x01(\x03H\vR\rlastLoginTime\x88\x01\x01\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12/\n" +
+	"\rlastLoginTime\x18\r \x01(\x03H\vR\rlastLoginTime\x88\x01\x01\x12/\n" +
 	"\vphonePrefix\x18\xcf\x01 \x01(\tB\a\xbaH\x04r\x02\x18\aH\fR\vphonePrefix\x88\x01\x01\x12#\n" +
 	"\x05phone\x18\xd0\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\rR\x05phone\x88\x01\x01\x12#\n" +
 	"\x04mail\x18\xd1\x01 \x01(\tB\t\xbaH\x06r\x04\x18?`\x01H\x0eR\x04mail\x88\x01\x01\x12.\n" +
@@ -11531,7 +11102,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\f_phonePrefixB\b\n" +
 	"\x06_phoneB\a\n" +
 	"\x05_mailB\t\n" +
-	"\a_idCard\"\xd7\x18\n" +
+	"\a_idCard\"\xcf\x18\n" +
 	"\x1dQueryThirdOAuthAccountRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x02 \x01(\tH\x01R\bprovider\x88\x01\x01\x12\x1f\n" +
@@ -11553,8 +11124,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x0eR\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12&\n" +
+	"updateTime\x88\x01\x01\x12&\n" +
 	"\vphonePrefix\x18\xcf\x01 \x01(\tH\x0fR\vphonePrefix\x88\x01\x01\x12\x1a\n" +
 	"\x05phone\x18\xd0\x01 \x01(\tH\x10R\x05phone\x88\x01\x01\x12\x18\n" +
 	"\x04mail\x18\xd1\x01 \x01(\tH\x11R\x04mail\x88\x01\x01\x12\x1c\n" +
@@ -11601,9 +11171,10 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
 	"\tidCardNot\x18\xe8* \x01(\tH)R\tidCardNot\x88\x01\x01\x12\x1b\n" +
 	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
-	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H*R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H+R\x06offset\x88\x01\x01\x126\n" +
+	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H*R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H+R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_providerB\v\n" +
@@ -11652,7 +11223,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"_idCardNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd9\x18\n" +
+	"\a_offset\"\xd1\x18\n" +
 	"\x1cListThirdOAuthAccountRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x02 \x01(\tH\x01R\bprovider\x88\x01\x01\x12\x1f\n" +
@@ -11674,8 +11245,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x0eR\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12&\n" +
+	"updateTime\x88\x01\x01\x12&\n" +
 	"\vphonePrefix\x18\xcf\x01 \x01(\tH\x0fR\vphonePrefix\x88\x01\x01\x12\x1a\n" +
 	"\x05phone\x18\xd0\x01 \x01(\tH\x10R\x05phone\x88\x01\x01\x12\x18\n" +
 	"\x04mail\x18\xd1\x01 \x01(\tH\x11R\x04mail\x88\x01\x01\x12\x1c\n" +
@@ -11722,9 +11292,10 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
 	"\tidCardNot\x18\xe8* \x01(\tH)R\tidCardNot\x88\x01\x01\x12\x1b\n" +
 	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
-	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H*R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H+R\bpageSize\x88\x01\x01\x126\n" +
+	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H*R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H+R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_providerB\v\n" +
@@ -11773,7 +11344,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"_idCardNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xbb\x04\n" +
+	"\t_pageSize\"\x9e\x04\n" +
 	"\x0fUserDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x00R\x04name\x88\x01\x01\x12#\n" +
@@ -11788,8 +11359,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12&\n" +
+	"updateTime\x12&\n" +
 	"\vphonePrefix\x18\xcf\x01 \x01(\tH\x03R\vphonePrefix\x88\x01\x01\x12\x1a\n" +
 	"\x05phone\x18\xd0\x01 \x01(\tH\x04R\x05phone\x88\x01\x01\x12\x18\n" +
 	"\x04mail\x18\xd1\x01 \x01(\tH\x05R\x04mail\x88\x01\x01\x12\x17\n" +
@@ -11828,13 +11398,11 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"O\n" +
+	"totalPages\")\n" +
 	"\x0eOneUserRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"T\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\".\n" +
 	"\x10MultiUserRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xf1\x04\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc8\x04\n" +
 	"\x0eAddUserRequest\x12\"\n" +
 	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x06\x18?H\x00R\x04name\x88\x01\x01\x12,\n" +
 	"\n" +
@@ -11842,9 +11410,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"actualName\x88\x01\x01\x12!\n" +
 	"\tbirthDate\x18\x05 \x01(\x03H\x02R\tbirthDate\x88\x01\x01\x12\x1a\n" +
 	"\bverified\x18\x06 \x01(\bR\bverified\x12*\n" +
-	"\x10realNameVerified\x18\a \x01(\bR\x10realNameVerified\x12'\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12/\n" +
+	"\x10realNameVerified\x18\a \x01(\bR\x10realNameVerified\x12/\n" +
 	"\vphonePrefix\x18\xcf\x01 \x01(\tB\a\xbaH\x04r\x02\x18\aH\x03R\vphonePrefix\x88\x01\x01\x12#\n" +
 	"\x05phone\x18\xd0\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x04R\x05phone\x88\x01\x01\x12#\n" +
 	"\x04mail\x18\xd1\x01 \x01(\tB\t\xbaH\x06r\x04\x18?`\x01H\x05R\x04mail\x88\x01\x01\x12*\n" +
@@ -11861,11 +11427,9 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x05_mailB\v\n" +
 	"\t_passwordB\t\n" +
 	"\a_avatarB\t\n" +
-	"\a_idCard\"{\n" +
+	"\a_idCard\"R\n" +
 	"\x13BatchAddUserRequest\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2\x1d.api.base.user.AddUserRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xbb\x05\n" +
+	"\x04data\x18\x01 \x03(\v2\x1d.api.base.user.AddUserRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x95\x05\n" +
 	"\x0fEditUserRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
 	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x06\x18?H\x00R\x04name\x88\x01\x01\x12,\n" +
@@ -11874,8 +11438,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"actualName\x88\x01\x01\x12!\n" +
 	"\tbirthDate\x18\x05 \x01(\x03H\x02R\tbirthDate\x88\x01\x01\x12\x1f\n" +
 	"\bverified\x18\x06 \x01(\bH\x03R\bverified\x88\x01\x01\x12/\n" +
-	"\x10realNameVerified\x18\a \x01(\bH\x04R\x10realNameVerified\x88\x01\x01\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12/\n" +
+	"\x10realNameVerified\x18\a \x01(\bH\x04R\x10realNameVerified\x88\x01\x01\x12/\n" +
 	"\vphonePrefix\x18\xcf\x01 \x01(\tB\a\xbaH\x04r\x02\x18\aH\x05R\vphonePrefix\x88\x01\x01\x12#\n" +
 	"\x05phone\x18\xd0\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x06R\x05phone\x88\x01\x01\x12#\n" +
 	"\x04mail\x18\xd1\x01 \x01(\tB\t\xbaH\x06r\x04\x18?`\x01H\aR\x04mail\x88\x01\x01\x12*\n" +
@@ -11896,11 +11459,9 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\t_passwordB\t\n" +
 	"\a_switchB\t\n" +
 	"\a_avatarB\t\n" +
-	"\a_idCard\"}\n" +
+	"\a_idCard\"T\n" +
 	"\x14BatchEditUserRequest\x12<\n" +
-	"\x04data\x18\x01 \x03(\v2\x1e.api.base.user.EditUserRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xc6\x0f\n" +
+	"\x04data\x18\x01 \x03(\v2\x1e.api.base.user.EditUserRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xbe\x0f\n" +
 	"\x10QueryUserRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12#\n" +
@@ -11915,8 +11476,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\aR\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12&\n" +
+	"updateTime\x88\x01\x01\x12&\n" +
 	"\vphonePrefix\x18\xcf\x01 \x01(\tH\bR\vphonePrefix\x88\x01\x01\x12\x1a\n" +
 	"\x05phone\x18\xd0\x01 \x01(\tH\tR\x05phone\x88\x01\x01\x12\x18\n" +
 	"\x04mail\x18\xd1\x01 \x01(\tH\n" +
@@ -11951,9 +11511,10 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
 	"\tidCardNot\x18\xe8* \x01(\tH\x1bR\tidCardNot\x88\x01\x01\x12\x1b\n" +
 	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
-	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1cR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x1dR\x06offset\x88\x01\x01\x126\n" +
+	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1cR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1dR\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -11987,7 +11548,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"_idCardNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xc8\x0f\n" +
+	"\a_offset\"\xc0\x0f\n" +
 	"\x0fListUserRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12#\n" +
@@ -12002,8 +11563,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\aR\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12&\n" +
+	"updateTime\x88\x01\x01\x12&\n" +
 	"\vphonePrefix\x18\xcf\x01 \x01(\tH\bR\vphonePrefix\x88\x01\x01\x12\x1a\n" +
 	"\x05phone\x18\xd0\x01 \x01(\tH\tR\x05phone\x88\x01\x01\x12\x18\n" +
 	"\x04mail\x18\xd1\x01 \x01(\tH\n" +
@@ -12038,9 +11598,10 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
 	"\tidCardNot\x18\xe8* \x01(\tH\x1bR\tidCardNot\x88\x01\x01\x12\x1b\n" +
 	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
-	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1cR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x1dR\bpageSize\x88\x01\x01\x126\n" +
+	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1cR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1dR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -12074,7 +11635,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"_idCardNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x9d\x02\n" +
+	"\t_pageSize\"\x80\x02\n" +
 	"\x11WechatDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04type\x18\x02 \x01(\tR\x04type\x12\x1a\n" +
@@ -12087,8 +11648,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantIDB\t\n" +
+	"updateTimeB\t\n" +
 	"\a_userIDB\n" +
 	"\n" +
 	"\b_unionID\"H\n" +
@@ -12101,25 +11661,19 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"Q\n" +
+	"totalPages\"+\n" +
 	"\x10OneWechatRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"V\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
 	"\x12MultiWechatRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\";\n" +
 	"\x18OneWechatByOpenIDRequest\x12\x1f\n" +
-	"\x06openID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x06openID\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"f\n" +
+	"\x06openID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x06openID\"@\n" +
 	"\x1aMultiWechatByOpenIDRequest\x12\"\n" +
-	"\aopenIDs\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\aopenIDs\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"d\n" +
+	"\aopenIDs\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\aopenIDs\">\n" +
 	"\x19OneWechatByUnionIDRequest\x12!\n" +
-	"\aunionID\x18\a \x01(\tB\a\xbaH\x04r\x02\x10\x01R\aunionID\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"i\n" +
+	"\aunionID\x18\a \x01(\tB\a\xbaH\x04r\x02\x10\x01R\aunionID\"C\n" +
 	"\x1bMultiWechatByUnionIDRequest\x12$\n" +
-	"\bunionIDs\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\bunionIDs\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xd2\t\n" +
+	"\bunionIDs\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\bunionIDs\"\xca\t\n" +
 	"\x12QueryWechatRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04type\x18\x02 \x01(\tH\x01R\x04type\x88\x01\x01\x12\x1f\n" +
@@ -12132,8 +11686,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\aR\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1a\n" +
+	"updateTime\x88\x01\x01\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x17\n" +
@@ -12150,9 +11703,10 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\rR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x11R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x12R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x11R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x12R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_typeB\v\n" +
@@ -12173,7 +11727,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd4\t\n" +
+	"\a_offset\"\xcc\t\n" +
 	"\x11ListWechatRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04type\x18\x02 \x01(\tH\x01R\x04type\x88\x01\x01\x12\x1f\n" +
@@ -12186,8 +11740,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\aR\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1a\n" +
+	"updateTime\x88\x01\x01\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x17\n" +
@@ -12204,9 +11757,10 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\rR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x11R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x12R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x11R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_typeB\v\n" +
@@ -12242,7 +11796,7 @@ func file_base_user_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_base_user_v1_auto_message_proto_rawDescData
 }
 
-var file_base_user_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 85)
+var file_base_user_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 88)
 var file_base_user_v1_auto_message_proto_goTypes = []any{
 	(*AppDetailReply)(nil),                      // 0: api.base.user.AppDetailReply
 	(*AppMultiReply)(nil),                       // 1: api.base.user.AppMultiReply
@@ -12255,174 +11809,173 @@ var file_base_user_v1_auto_message_proto_goTypes = []any{
 	(*OneAppByDomainRequest)(nil),               // 8: api.base.user.OneAppByDomainRequest
 	(*MultiAppByDomainRequest)(nil),             // 9: api.base.user.MultiAppByDomainRequest
 	(*AddAppRequest)(nil),                       // 10: api.base.user.AddAppRequest
-	(*QueryAppRequest)(nil),                     // 11: api.base.user.QueryAppRequest
-	(*ListAppRequest)(nil),                      // 12: api.base.user.ListAppRequest
-	(*AuthDetailReply)(nil),                     // 13: api.base.user.AuthDetailReply
-	(*AuthMultiReply)(nil),                      // 14: api.base.user.AuthMultiReply
-	(*AuthListReply)(nil),                       // 15: api.base.user.AuthListReply
-	(*OneAuthRequest)(nil),                      // 16: api.base.user.OneAuthRequest
-	(*MultiAuthRequest)(nil),                    // 17: api.base.user.MultiAuthRequest
-	(*EditAuthRequest)(nil),                     // 18: api.base.user.EditAuthRequest
-	(*AuthThirdOAuthDetailReply)(nil),           // 19: api.base.user.AuthThirdOAuthDetailReply
-	(*AuthThirdOAuthMultiReply)(nil),            // 20: api.base.user.AuthThirdOAuthMultiReply
-	(*AuthThirdOAuthRowsItem)(nil),              // 21: api.base.user.AuthThirdOAuthRowsItem
-	(*AuthThirdOAuthRowsReply)(nil),             // 22: api.base.user.AuthThirdOAuthRowsReply
-	(*AuthThirdOAuthListReply)(nil),             // 23: api.base.user.AuthThirdOAuthListReply
-	(*OneAuthThirdOAuthRequest)(nil),            // 24: api.base.user.OneAuthThirdOAuthRequest
-	(*MultiAuthThirdOAuthRequest)(nil),          // 25: api.base.user.MultiAuthThirdOAuthRequest
-	(*AddAuthThirdOAuthRequest)(nil),            // 26: api.base.user.AddAuthThirdOAuthRequest
-	(*BatchAddAuthThirdOAuthRequest)(nil),       // 27: api.base.user.BatchAddAuthThirdOAuthRequest
-	(*EditAuthThirdOAuthRequest)(nil),           // 28: api.base.user.EditAuthThirdOAuthRequest
-	(*BatchEditAuthThirdOAuthRequest)(nil),      // 29: api.base.user.BatchEditAuthThirdOAuthRequest
-	(*QueryAuthThirdOAuthRequest)(nil),          // 30: api.base.user.QueryAuthThirdOAuthRequest
-	(*ListAuthThirdOAuthRequest)(nil),           // 31: api.base.user.ListAuthThirdOAuthRequest
-	(*ThirdAccountSyncItemDetailReply)(nil),     // 32: api.base.user.ThirdAccountSyncItemDetailReply
-	(*ThirdAccountSyncItemMultiReply)(nil),      // 33: api.base.user.ThirdAccountSyncItemMultiReply
-	(*ThirdAccountSyncItemListReply)(nil),       // 34: api.base.user.ThirdAccountSyncItemListReply
-	(*OneThirdAccountSyncItemRequest)(nil),      // 35: api.base.user.OneThirdAccountSyncItemRequest
-	(*MultiThirdAccountSyncItemRequest)(nil),    // 36: api.base.user.MultiThirdAccountSyncItemRequest
-	(*AddThirdAccountSyncItemRequest)(nil),      // 37: api.base.user.AddThirdAccountSyncItemRequest
-	(*BatchAddThirdAccountSyncItemRequest)(nil), // 38: api.base.user.BatchAddThirdAccountSyncItemRequest
-	(*ListThirdAccountSyncItemRequest)(nil),     // 39: api.base.user.ListThirdAccountSyncItemRequest
-	(*ThirdOAuthAccountDetailReply)(nil),        // 40: api.base.user.ThirdOAuthAccountDetailReply
-	(*ThirdOAuthAccountMultiReply)(nil),         // 41: api.base.user.ThirdOAuthAccountMultiReply
-	(*ThirdOAuthAccountListReply)(nil),          // 42: api.base.user.ThirdOAuthAccountListReply
-	(*OneThirdOAuthAccountRequest)(nil),         // 43: api.base.user.OneThirdOAuthAccountRequest
-	(*MultiThirdOAuthAccountRequest)(nil),       // 44: api.base.user.MultiThirdOAuthAccountRequest
-	(*AddThirdOAuthAccountRequest)(nil),         // 45: api.base.user.AddThirdOAuthAccountRequest
-	(*BatchAddThirdOAuthAccountRequest)(nil),    // 46: api.base.user.BatchAddThirdOAuthAccountRequest
-	(*EditThirdOAuthAccountRequest)(nil),        // 47: api.base.user.EditThirdOAuthAccountRequest
-	(*QueryThirdOAuthAccountRequest)(nil),       // 48: api.base.user.QueryThirdOAuthAccountRequest
-	(*ListThirdOAuthAccountRequest)(nil),        // 49: api.base.user.ListThirdOAuthAccountRequest
-	(*UserDetailReply)(nil),                     // 50: api.base.user.UserDetailReply
-	(*UserMultiReply)(nil),                      // 51: api.base.user.UserMultiReply
-	(*UserListReply)(nil),                       // 52: api.base.user.UserListReply
-	(*UserPublicDetailReply)(nil),               // 53: api.base.user.UserPublicDetailReply
-	(*UserPublicMultiReply)(nil),                // 54: api.base.user.UserPublicMultiReply
-	(*UserPublicListReply)(nil),                 // 55: api.base.user.UserPublicListReply
-	(*OneUserRequest)(nil),                      // 56: api.base.user.OneUserRequest
-	(*MultiUserRequest)(nil),                    // 57: api.base.user.MultiUserRequest
-	(*AddUserRequest)(nil),                      // 58: api.base.user.AddUserRequest
-	(*BatchAddUserRequest)(nil),                 // 59: api.base.user.BatchAddUserRequest
-	(*EditUserRequest)(nil),                     // 60: api.base.user.EditUserRequest
-	(*BatchEditUserRequest)(nil),                // 61: api.base.user.BatchEditUserRequest
-	(*QueryUserRequest)(nil),                    // 62: api.base.user.QueryUserRequest
-	(*ListUserRequest)(nil),                     // 63: api.base.user.ListUserRequest
-	(*WechatDetailReply)(nil),                   // 64: api.base.user.WechatDetailReply
-	(*WechatMultiReply)(nil),                    // 65: api.base.user.WechatMultiReply
-	(*WechatListReply)(nil),                     // 66: api.base.user.WechatListReply
-	(*OneWechatRequest)(nil),                    // 67: api.base.user.OneWechatRequest
-	(*MultiWechatRequest)(nil),                  // 68: api.base.user.MultiWechatRequest
-	(*OneWechatByOpenIDRequest)(nil),            // 69: api.base.user.OneWechatByOpenIDRequest
-	(*MultiWechatByOpenIDRequest)(nil),          // 70: api.base.user.MultiWechatByOpenIDRequest
-	(*OneWechatByUnionIDRequest)(nil),           // 71: api.base.user.OneWechatByUnionIDRequest
-	(*MultiWechatByUnionIDRequest)(nil),         // 72: api.base.user.MultiWechatByUnionIDRequest
-	(*QueryWechatRequest)(nil),                  // 73: api.base.user.QueryWechatRequest
-	(*ListWechatRequest)(nil),                   // 74: api.base.user.ListWechatRequest
-	nil,                                         // 75: api.base.user.AppDetailReply.ExtraI18nEntry
-	nil,                                         // 76: api.base.user.AppDetailReply.TitleI18nEntry
-	nil,                                         // 77: api.base.user.AddAppRequest.ExtraI18nEntry
-	nil,                                         // 78: api.base.user.AddAppRequest.TitleI18nEntry
-	nil,                                         // 79: api.base.user.QueryAppRequest.TitleI18nEntry
-	nil,                                         // 80: api.base.user.QueryAppRequest.TitleI18nLikeEntry
-	nil,                                         // 81: api.base.user.QueryAppRequest.TitleI18nNotLikeEntry
-	nil,                                         // 82: api.base.user.ListAppRequest.TitleI18nEntry
-	nil,                                         // 83: api.base.user.ListAppRequest.TitleI18nLikeEntry
-	nil,                                         // 84: api.base.user.ListAppRequest.TitleI18nNotLikeEntry
-	(*structpb.Struct)(nil),                     // 85: google.protobuf.Struct
-	(*v1.SortOrder)(nil),                        // 86: api.apicommon.SortOrder
-	(*JoinConfig)(nil),                          // 87: api.base.user.JoinConfig
-	(*LoginConfig)(nil),                         // 88: api.base.user.LoginConfig
-	(*ThirdOAuthPaths)(nil),                     // 89: api.base.user.ThirdOAuthPaths
-	(*ThirdOAuthUserFields)(nil),                // 90: api.base.user.ThirdOAuthUserFields
+	(*EditAppRequest)(nil),                      // 11: api.base.user.EditAppRequest
+	(*BatchEditAppRequest)(nil),                 // 12: api.base.user.BatchEditAppRequest
+	(*QueryAppRequest)(nil),                     // 13: api.base.user.QueryAppRequest
+	(*ListAppRequest)(nil),                      // 14: api.base.user.ListAppRequest
+	(*AuthDetailReply)(nil),                     // 15: api.base.user.AuthDetailReply
+	(*AuthMultiReply)(nil),                      // 16: api.base.user.AuthMultiReply
+	(*AuthListReply)(nil),                       // 17: api.base.user.AuthListReply
+	(*OneAuthRequest)(nil),                      // 18: api.base.user.OneAuthRequest
+	(*MultiAuthRequest)(nil),                    // 19: api.base.user.MultiAuthRequest
+	(*AuthThirdOAuthDetailReply)(nil),           // 20: api.base.user.AuthThirdOAuthDetailReply
+	(*AuthThirdOAuthMultiReply)(nil),            // 21: api.base.user.AuthThirdOAuthMultiReply
+	(*AuthThirdOAuthRowsItem)(nil),              // 22: api.base.user.AuthThirdOAuthRowsItem
+	(*AuthThirdOAuthRowsReply)(nil),             // 23: api.base.user.AuthThirdOAuthRowsReply
+	(*AuthThirdOAuthListReply)(nil),             // 24: api.base.user.AuthThirdOAuthListReply
+	(*OneAuthThirdOAuthRequest)(nil),            // 25: api.base.user.OneAuthThirdOAuthRequest
+	(*MultiAuthThirdOAuthRequest)(nil),          // 26: api.base.user.MultiAuthThirdOAuthRequest
+	(*AddAuthThirdOAuthRequest)(nil),            // 27: api.base.user.AddAuthThirdOAuthRequest
+	(*BatchAddAuthThirdOAuthRequest)(nil),       // 28: api.base.user.BatchAddAuthThirdOAuthRequest
+	(*EditAuthThirdOAuthRequest)(nil),           // 29: api.base.user.EditAuthThirdOAuthRequest
+	(*BatchEditAuthThirdOAuthRequest)(nil),      // 30: api.base.user.BatchEditAuthThirdOAuthRequest
+	(*QueryAuthThirdOAuthRequest)(nil),          // 31: api.base.user.QueryAuthThirdOAuthRequest
+	(*ListAuthThirdOAuthRequest)(nil),           // 32: api.base.user.ListAuthThirdOAuthRequest
+	(*ThirdAccountSyncItemDetailReply)(nil),     // 33: api.base.user.ThirdAccountSyncItemDetailReply
+	(*ThirdAccountSyncItemMultiReply)(nil),      // 34: api.base.user.ThirdAccountSyncItemMultiReply
+	(*ThirdAccountSyncItemListReply)(nil),       // 35: api.base.user.ThirdAccountSyncItemListReply
+	(*OneThirdAccountSyncItemRequest)(nil),      // 36: api.base.user.OneThirdAccountSyncItemRequest
+	(*MultiThirdAccountSyncItemRequest)(nil),    // 37: api.base.user.MultiThirdAccountSyncItemRequest
+	(*AddThirdAccountSyncItemRequest)(nil),      // 38: api.base.user.AddThirdAccountSyncItemRequest
+	(*BatchAddThirdAccountSyncItemRequest)(nil), // 39: api.base.user.BatchAddThirdAccountSyncItemRequest
+	(*ListThirdAccountSyncItemRequest)(nil),     // 40: api.base.user.ListThirdAccountSyncItemRequest
+	(*ThirdOAuthAccountDetailReply)(nil),        // 41: api.base.user.ThirdOAuthAccountDetailReply
+	(*ThirdOAuthAccountMultiReply)(nil),         // 42: api.base.user.ThirdOAuthAccountMultiReply
+	(*ThirdOAuthAccountListReply)(nil),          // 43: api.base.user.ThirdOAuthAccountListReply
+	(*OneThirdOAuthAccountRequest)(nil),         // 44: api.base.user.OneThirdOAuthAccountRequest
+	(*MultiThirdOAuthAccountRequest)(nil),       // 45: api.base.user.MultiThirdOAuthAccountRequest
+	(*AddThirdOAuthAccountRequest)(nil),         // 46: api.base.user.AddThirdOAuthAccountRequest
+	(*BatchAddThirdOAuthAccountRequest)(nil),    // 47: api.base.user.BatchAddThirdOAuthAccountRequest
+	(*EditThirdOAuthAccountRequest)(nil),        // 48: api.base.user.EditThirdOAuthAccountRequest
+	(*QueryThirdOAuthAccountRequest)(nil),       // 49: api.base.user.QueryThirdOAuthAccountRequest
+	(*ListThirdOAuthAccountRequest)(nil),        // 50: api.base.user.ListThirdOAuthAccountRequest
+	(*UserDetailReply)(nil),                     // 51: api.base.user.UserDetailReply
+	(*UserMultiReply)(nil),                      // 52: api.base.user.UserMultiReply
+	(*UserListReply)(nil),                       // 53: api.base.user.UserListReply
+	(*UserPublicDetailReply)(nil),               // 54: api.base.user.UserPublicDetailReply
+	(*UserPublicMultiReply)(nil),                // 55: api.base.user.UserPublicMultiReply
+	(*UserPublicListReply)(nil),                 // 56: api.base.user.UserPublicListReply
+	(*OneUserRequest)(nil),                      // 57: api.base.user.OneUserRequest
+	(*MultiUserRequest)(nil),                    // 58: api.base.user.MultiUserRequest
+	(*AddUserRequest)(nil),                      // 59: api.base.user.AddUserRequest
+	(*BatchAddUserRequest)(nil),                 // 60: api.base.user.BatchAddUserRequest
+	(*EditUserRequest)(nil),                     // 61: api.base.user.EditUserRequest
+	(*BatchEditUserRequest)(nil),                // 62: api.base.user.BatchEditUserRequest
+	(*QueryUserRequest)(nil),                    // 63: api.base.user.QueryUserRequest
+	(*ListUserRequest)(nil),                     // 64: api.base.user.ListUserRequest
+	(*WechatDetailReply)(nil),                   // 65: api.base.user.WechatDetailReply
+	(*WechatMultiReply)(nil),                    // 66: api.base.user.WechatMultiReply
+	(*WechatListReply)(nil),                     // 67: api.base.user.WechatListReply
+	(*OneWechatRequest)(nil),                    // 68: api.base.user.OneWechatRequest
+	(*MultiWechatRequest)(nil),                  // 69: api.base.user.MultiWechatRequest
+	(*OneWechatByOpenIDRequest)(nil),            // 70: api.base.user.OneWechatByOpenIDRequest
+	(*MultiWechatByOpenIDRequest)(nil),          // 71: api.base.user.MultiWechatByOpenIDRequest
+	(*OneWechatByUnionIDRequest)(nil),           // 72: api.base.user.OneWechatByUnionIDRequest
+	(*MultiWechatByUnionIDRequest)(nil),         // 73: api.base.user.MultiWechatByUnionIDRequest
+	(*QueryWechatRequest)(nil),                  // 74: api.base.user.QueryWechatRequest
+	(*ListWechatRequest)(nil),                   // 75: api.base.user.ListWechatRequest
+	nil,                                         // 76: api.base.user.AppDetailReply.ExtraI18nEntry
+	nil,                                         // 77: api.base.user.AppDetailReply.TitleI18nEntry
+	nil,                                         // 78: api.base.user.AddAppRequest.ExtraI18nEntry
+	nil,                                         // 79: api.base.user.AddAppRequest.TitleI18nEntry
+	nil,                                         // 80: api.base.user.EditAppRequest.ExtraI18nEntry
+	nil,                                         // 81: api.base.user.EditAppRequest.TitleI18nEntry
+	nil,                                         // 82: api.base.user.QueryAppRequest.TitleI18nEntry
+	nil,                                         // 83: api.base.user.QueryAppRequest.TitleI18nLikeEntry
+	nil,                                         // 84: api.base.user.QueryAppRequest.TitleI18nNotLikeEntry
+	nil,                                         // 85: api.base.user.ListAppRequest.TitleI18nEntry
+	nil,                                         // 86: api.base.user.ListAppRequest.TitleI18nLikeEntry
+	nil,                                         // 87: api.base.user.ListAppRequest.TitleI18nNotLikeEntry
+	(*structpb.Struct)(nil),                     // 88: google.protobuf.Struct
+	(*v1.SortOrder)(nil),                        // 89: api.apicommon.SortOrder
+	(*JoinConfig)(nil),                          // 90: api.base.user.JoinConfig
+	(*LoginConfig)(nil),                         // 91: api.base.user.LoginConfig
+	(*ThirdOAuthPaths)(nil),                     // 92: api.base.user.ThirdOAuthPaths
+	(*ThirdOAuthUserFields)(nil),                // 93: api.base.user.ThirdOAuthUserFields
 }
 var file_base_user_v1_auto_message_proto_depIdxs = []int32{
-	85, // 0: api.base.user.AppDetailReply.theme:type_name -> google.protobuf.Struct
-	85, // 1: api.base.user.AppDetailReply.extra:type_name -> google.protobuf.Struct
-	75, // 2: api.base.user.AppDetailReply.extraI18n:type_name -> api.base.user.AppDetailReply.ExtraI18nEntry
-	76, // 3: api.base.user.AppDetailReply.titleI18n:type_name -> api.base.user.AppDetailReply.TitleI18nEntry
+	88, // 0: api.base.user.AppDetailReply.theme:type_name -> google.protobuf.Struct
+	88, // 1: api.base.user.AppDetailReply.extra:type_name -> google.protobuf.Struct
+	76, // 2: api.base.user.AppDetailReply.extraI18n:type_name -> api.base.user.AppDetailReply.ExtraI18nEntry
+	77, // 3: api.base.user.AppDetailReply.titleI18n:type_name -> api.base.user.AppDetailReply.TitleI18nEntry
 	0,  // 4: api.base.user.AppMultiReply.data:type_name -> api.base.user.AppDetailReply
 	0,  // 5: api.base.user.AppListReply.data:type_name -> api.base.user.AppDetailReply
 	3,  // 6: api.base.user.AppPublicMultiReply.data:type_name -> api.base.user.AppPublicDetailReply
 	3,  // 7: api.base.user.AppPublicListReply.data:type_name -> api.base.user.AppPublicDetailReply
-	85, // 8: api.base.user.AddAppRequest.theme:type_name -> google.protobuf.Struct
-	85, // 9: api.base.user.AddAppRequest.extra:type_name -> google.protobuf.Struct
-	77, // 10: api.base.user.AddAppRequest.extraI18n:type_name -> api.base.user.AddAppRequest.ExtraI18nEntry
-	78, // 11: api.base.user.AddAppRequest.titleI18n:type_name -> api.base.user.AddAppRequest.TitleI18nEntry
-	85, // 12: api.base.user.QueryAppRequest.theme:type_name -> google.protobuf.Struct
-	79, // 13: api.base.user.QueryAppRequest.titleI18n:type_name -> api.base.user.QueryAppRequest.TitleI18nEntry
-	80, // 14: api.base.user.QueryAppRequest.titleI18nLike:type_name -> api.base.user.QueryAppRequest.TitleI18nLikeEntry
-	81, // 15: api.base.user.QueryAppRequest.titleI18nNotLike:type_name -> api.base.user.QueryAppRequest.TitleI18nNotLikeEntry
-	86, // 16: api.base.user.QueryAppRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	85, // 17: api.base.user.ListAppRequest.theme:type_name -> google.protobuf.Struct
-	82, // 18: api.base.user.ListAppRequest.titleI18n:type_name -> api.base.user.ListAppRequest.TitleI18nEntry
-	83, // 19: api.base.user.ListAppRequest.titleI18nLike:type_name -> api.base.user.ListAppRequest.TitleI18nLikeEntry
-	84, // 20: api.base.user.ListAppRequest.titleI18nNotLike:type_name -> api.base.user.ListAppRequest.TitleI18nNotLikeEntry
-	86, // 21: api.base.user.ListAppRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	87, // 22: api.base.user.AuthDetailReply.join:type_name -> api.base.user.JoinConfig
-	88, // 23: api.base.user.AuthDetailReply.login:type_name -> api.base.user.LoginConfig
-	13, // 24: api.base.user.AuthMultiReply.data:type_name -> api.base.user.AuthDetailReply
-	13, // 25: api.base.user.AuthListReply.data:type_name -> api.base.user.AuthDetailReply
-	87, // 26: api.base.user.EditAuthRequest.join:type_name -> api.base.user.JoinConfig
-	88, // 27: api.base.user.EditAuthRequest.login:type_name -> api.base.user.LoginConfig
-	89, // 28: api.base.user.AuthThirdOAuthDetailReply.paths:type_name -> api.base.user.ThirdOAuthPaths
-	89, // 29: api.base.user.AuthThirdOAuthDetailReply.methods:type_name -> api.base.user.ThirdOAuthPaths
-	89, // 30: api.base.user.AuthThirdOAuthDetailReply.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
-	90, // 31: api.base.user.AuthThirdOAuthDetailReply.userFields:type_name -> api.base.user.ThirdOAuthUserFields
-	19, // 32: api.base.user.AuthThirdOAuthMultiReply.data:type_name -> api.base.user.AuthThirdOAuthDetailReply
-	21, // 33: api.base.user.AuthThirdOAuthRowsReply.data:type_name -> api.base.user.AuthThirdOAuthRowsItem
-	21, // 34: api.base.user.AuthThirdOAuthListReply.data:type_name -> api.base.user.AuthThirdOAuthRowsItem
-	89, // 35: api.base.user.AddAuthThirdOAuthRequest.paths:type_name -> api.base.user.ThirdOAuthPaths
-	89, // 36: api.base.user.AddAuthThirdOAuthRequest.methods:type_name -> api.base.user.ThirdOAuthPaths
-	89, // 37: api.base.user.AddAuthThirdOAuthRequest.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
-	90, // 38: api.base.user.AddAuthThirdOAuthRequest.userFields:type_name -> api.base.user.ThirdOAuthUserFields
-	26, // 39: api.base.user.BatchAddAuthThirdOAuthRequest.data:type_name -> api.base.user.AddAuthThirdOAuthRequest
-	89, // 40: api.base.user.EditAuthThirdOAuthRequest.paths:type_name -> api.base.user.ThirdOAuthPaths
-	89, // 41: api.base.user.EditAuthThirdOAuthRequest.methods:type_name -> api.base.user.ThirdOAuthPaths
-	89, // 42: api.base.user.EditAuthThirdOAuthRequest.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
-	90, // 43: api.base.user.EditAuthThirdOAuthRequest.userFields:type_name -> api.base.user.ThirdOAuthUserFields
-	28, // 44: api.base.user.BatchEditAuthThirdOAuthRequest.data:type_name -> api.base.user.EditAuthThirdOAuthRequest
-	89, // 45: api.base.user.QueryAuthThirdOAuthRequest.paths:type_name -> api.base.user.ThirdOAuthPaths
-	89, // 46: api.base.user.QueryAuthThirdOAuthRequest.methods:type_name -> api.base.user.ThirdOAuthPaths
-	89, // 47: api.base.user.QueryAuthThirdOAuthRequest.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
-	90, // 48: api.base.user.QueryAuthThirdOAuthRequest.userFields:type_name -> api.base.user.ThirdOAuthUserFields
-	86, // 49: api.base.user.QueryAuthThirdOAuthRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	89, // 50: api.base.user.ListAuthThirdOAuthRequest.paths:type_name -> api.base.user.ThirdOAuthPaths
-	89, // 51: api.base.user.ListAuthThirdOAuthRequest.methods:type_name -> api.base.user.ThirdOAuthPaths
-	89, // 52: api.base.user.ListAuthThirdOAuthRequest.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
-	90, // 53: api.base.user.ListAuthThirdOAuthRequest.userFields:type_name -> api.base.user.ThirdOAuthUserFields
-	86, // 54: api.base.user.ListAuthThirdOAuthRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	32, // 55: api.base.user.ThirdAccountSyncItemMultiReply.data:type_name -> api.base.user.ThirdAccountSyncItemDetailReply
-	32, // 56: api.base.user.ThirdAccountSyncItemListReply.data:type_name -> api.base.user.ThirdAccountSyncItemDetailReply
-	37, // 57: api.base.user.BatchAddThirdAccountSyncItemRequest.data:type_name -> api.base.user.AddThirdAccountSyncItemRequest
-	86, // 58: api.base.user.ListThirdAccountSyncItemRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	85, // 59: api.base.user.ThirdOAuthAccountDetailReply.extra:type_name -> google.protobuf.Struct
-	40, // 60: api.base.user.ThirdOAuthAccountMultiReply.data:type_name -> api.base.user.ThirdOAuthAccountDetailReply
-	40, // 61: api.base.user.ThirdOAuthAccountListReply.data:type_name -> api.base.user.ThirdOAuthAccountDetailReply
-	85, // 62: api.base.user.AddThirdOAuthAccountRequest.extra:type_name -> google.protobuf.Struct
-	45, // 63: api.base.user.BatchAddThirdOAuthAccountRequest.data:type_name -> api.base.user.AddThirdOAuthAccountRequest
-	85, // 64: api.base.user.EditThirdOAuthAccountRequest.extra:type_name -> google.protobuf.Struct
-	86, // 65: api.base.user.QueryThirdOAuthAccountRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	86, // 66: api.base.user.ListThirdOAuthAccountRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	50, // 67: api.base.user.UserMultiReply.data:type_name -> api.base.user.UserDetailReply
-	50, // 68: api.base.user.UserListReply.data:type_name -> api.base.user.UserDetailReply
-	53, // 69: api.base.user.UserPublicMultiReply.data:type_name -> api.base.user.UserPublicDetailReply
-	53, // 70: api.base.user.UserPublicListReply.data:type_name -> api.base.user.UserPublicDetailReply
-	58, // 71: api.base.user.BatchAddUserRequest.data:type_name -> api.base.user.AddUserRequest
-	60, // 72: api.base.user.BatchEditUserRequest.data:type_name -> api.base.user.EditUserRequest
-	86, // 73: api.base.user.QueryUserRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	86, // 74: api.base.user.ListUserRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	64, // 75: api.base.user.WechatMultiReply.data:type_name -> api.base.user.WechatDetailReply
-	64, // 76: api.base.user.WechatListReply.data:type_name -> api.base.user.WechatDetailReply
-	86, // 77: api.base.user.QueryWechatRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	86, // 78: api.base.user.ListWechatRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	85, // 79: api.base.user.AppDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	85, // 80: api.base.user.AddAppRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	81, // [81:81] is the sub-list for method output_type
-	81, // [81:81] is the sub-list for method input_type
-	81, // [81:81] is the sub-list for extension type_name
-	81, // [81:81] is the sub-list for extension extendee
-	0,  // [0:81] is the sub-list for field type_name
+	88, // 8: api.base.user.AddAppRequest.theme:type_name -> google.protobuf.Struct
+	88, // 9: api.base.user.AddAppRequest.extra:type_name -> google.protobuf.Struct
+	78, // 10: api.base.user.AddAppRequest.extraI18n:type_name -> api.base.user.AddAppRequest.ExtraI18nEntry
+	79, // 11: api.base.user.AddAppRequest.titleI18n:type_name -> api.base.user.AddAppRequest.TitleI18nEntry
+	88, // 12: api.base.user.EditAppRequest.theme:type_name -> google.protobuf.Struct
+	88, // 13: api.base.user.EditAppRequest.extra:type_name -> google.protobuf.Struct
+	80, // 14: api.base.user.EditAppRequest.extraI18n:type_name -> api.base.user.EditAppRequest.ExtraI18nEntry
+	81, // 15: api.base.user.EditAppRequest.titleI18n:type_name -> api.base.user.EditAppRequest.TitleI18nEntry
+	11, // 16: api.base.user.BatchEditAppRequest.data:type_name -> api.base.user.EditAppRequest
+	88, // 17: api.base.user.QueryAppRequest.theme:type_name -> google.protobuf.Struct
+	82, // 18: api.base.user.QueryAppRequest.titleI18n:type_name -> api.base.user.QueryAppRequest.TitleI18nEntry
+	83, // 19: api.base.user.QueryAppRequest.titleI18nLike:type_name -> api.base.user.QueryAppRequest.TitleI18nLikeEntry
+	84, // 20: api.base.user.QueryAppRequest.titleI18nNotLike:type_name -> api.base.user.QueryAppRequest.TitleI18nNotLikeEntry
+	89, // 21: api.base.user.QueryAppRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	88, // 22: api.base.user.ListAppRequest.theme:type_name -> google.protobuf.Struct
+	85, // 23: api.base.user.ListAppRequest.titleI18n:type_name -> api.base.user.ListAppRequest.TitleI18nEntry
+	86, // 24: api.base.user.ListAppRequest.titleI18nLike:type_name -> api.base.user.ListAppRequest.TitleI18nLikeEntry
+	87, // 25: api.base.user.ListAppRequest.titleI18nNotLike:type_name -> api.base.user.ListAppRequest.TitleI18nNotLikeEntry
+	89, // 26: api.base.user.ListAppRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	90, // 27: api.base.user.AuthDetailReply.join:type_name -> api.base.user.JoinConfig
+	91, // 28: api.base.user.AuthDetailReply.login:type_name -> api.base.user.LoginConfig
+	15, // 29: api.base.user.AuthMultiReply.data:type_name -> api.base.user.AuthDetailReply
+	15, // 30: api.base.user.AuthListReply.data:type_name -> api.base.user.AuthDetailReply
+	92, // 31: api.base.user.AuthThirdOAuthDetailReply.paths:type_name -> api.base.user.ThirdOAuthPaths
+	92, // 32: api.base.user.AuthThirdOAuthDetailReply.methods:type_name -> api.base.user.ThirdOAuthPaths
+	92, // 33: api.base.user.AuthThirdOAuthDetailReply.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
+	93, // 34: api.base.user.AuthThirdOAuthDetailReply.userFields:type_name -> api.base.user.ThirdOAuthUserFields
+	20, // 35: api.base.user.AuthThirdOAuthMultiReply.data:type_name -> api.base.user.AuthThirdOAuthDetailReply
+	22, // 36: api.base.user.AuthThirdOAuthRowsReply.data:type_name -> api.base.user.AuthThirdOAuthRowsItem
+	22, // 37: api.base.user.AuthThirdOAuthListReply.data:type_name -> api.base.user.AuthThirdOAuthRowsItem
+	92, // 38: api.base.user.AddAuthThirdOAuthRequest.paths:type_name -> api.base.user.ThirdOAuthPaths
+	92, // 39: api.base.user.AddAuthThirdOAuthRequest.methods:type_name -> api.base.user.ThirdOAuthPaths
+	92, // 40: api.base.user.AddAuthThirdOAuthRequest.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
+	93, // 41: api.base.user.AddAuthThirdOAuthRequest.userFields:type_name -> api.base.user.ThirdOAuthUserFields
+	27, // 42: api.base.user.BatchAddAuthThirdOAuthRequest.data:type_name -> api.base.user.AddAuthThirdOAuthRequest
+	92, // 43: api.base.user.EditAuthThirdOAuthRequest.paths:type_name -> api.base.user.ThirdOAuthPaths
+	92, // 44: api.base.user.EditAuthThirdOAuthRequest.methods:type_name -> api.base.user.ThirdOAuthPaths
+	92, // 45: api.base.user.EditAuthThirdOAuthRequest.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
+	93, // 46: api.base.user.EditAuthThirdOAuthRequest.userFields:type_name -> api.base.user.ThirdOAuthUserFields
+	29, // 47: api.base.user.BatchEditAuthThirdOAuthRequest.data:type_name -> api.base.user.EditAuthThirdOAuthRequest
+	89, // 48: api.base.user.QueryAuthThirdOAuthRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	89, // 49: api.base.user.ListAuthThirdOAuthRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	33, // 50: api.base.user.ThirdAccountSyncItemMultiReply.data:type_name -> api.base.user.ThirdAccountSyncItemDetailReply
+	33, // 51: api.base.user.ThirdAccountSyncItemListReply.data:type_name -> api.base.user.ThirdAccountSyncItemDetailReply
+	38, // 52: api.base.user.BatchAddThirdAccountSyncItemRequest.data:type_name -> api.base.user.AddThirdAccountSyncItemRequest
+	89, // 53: api.base.user.ListThirdAccountSyncItemRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	88, // 54: api.base.user.ThirdOAuthAccountDetailReply.extra:type_name -> google.protobuf.Struct
+	41, // 55: api.base.user.ThirdOAuthAccountMultiReply.data:type_name -> api.base.user.ThirdOAuthAccountDetailReply
+	41, // 56: api.base.user.ThirdOAuthAccountListReply.data:type_name -> api.base.user.ThirdOAuthAccountDetailReply
+	88, // 57: api.base.user.AddThirdOAuthAccountRequest.extra:type_name -> google.protobuf.Struct
+	46, // 58: api.base.user.BatchAddThirdOAuthAccountRequest.data:type_name -> api.base.user.AddThirdOAuthAccountRequest
+	88, // 59: api.base.user.EditThirdOAuthAccountRequest.extra:type_name -> google.protobuf.Struct
+	89, // 60: api.base.user.QueryThirdOAuthAccountRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	89, // 61: api.base.user.ListThirdOAuthAccountRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	51, // 62: api.base.user.UserMultiReply.data:type_name -> api.base.user.UserDetailReply
+	51, // 63: api.base.user.UserListReply.data:type_name -> api.base.user.UserDetailReply
+	54, // 64: api.base.user.UserPublicMultiReply.data:type_name -> api.base.user.UserPublicDetailReply
+	54, // 65: api.base.user.UserPublicListReply.data:type_name -> api.base.user.UserPublicDetailReply
+	59, // 66: api.base.user.BatchAddUserRequest.data:type_name -> api.base.user.AddUserRequest
+	61, // 67: api.base.user.BatchEditUserRequest.data:type_name -> api.base.user.EditUserRequest
+	89, // 68: api.base.user.QueryUserRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	89, // 69: api.base.user.ListUserRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	65, // 70: api.base.user.WechatMultiReply.data:type_name -> api.base.user.WechatDetailReply
+	65, // 71: api.base.user.WechatListReply.data:type_name -> api.base.user.WechatDetailReply
+	89, // 72: api.base.user.QueryWechatRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	89, // 73: api.base.user.ListWechatRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	88, // 74: api.base.user.AppDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	88, // 75: api.base.user.AddAppRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	88, // 76: api.base.user.EditAppRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	77, // [77:77] is the sub-list for method output_type
+	77, // [77:77] is the sub-list for method input_type
+	77, // [77:77] is the sub-list for extension type_name
+	77, // [77:77] is the sub-list for extension extendee
+	0,  // [0:77] is the sub-list for field type_name
 }
 
 func init() { file_base_user_v1_auto_message_proto_init() }
@@ -12435,39 +11988,39 @@ func file_base_user_v1_auto_message_proto_init() {
 	file_base_user_v1_auto_message_proto_msgTypes[3].OneofWrappers = []any{}
 	file_base_user_v1_auto_message_proto_msgTypes[10].OneofWrappers = []any{}
 	file_base_user_v1_auto_message_proto_msgTypes[11].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[12].OneofWrappers = []any{}
 	file_base_user_v1_auto_message_proto_msgTypes[13].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[18].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[19].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[21].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[26].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[28].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[30].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[14].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[15].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[20].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[22].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[27].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[29].OneofWrappers = []any{}
 	file_base_user_v1_auto_message_proto_msgTypes[31].OneofWrappers = []any{}
 	file_base_user_v1_auto_message_proto_msgTypes[32].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[37].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[39].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[33].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[38].OneofWrappers = []any{}
 	file_base_user_v1_auto_message_proto_msgTypes[40].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[45].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[47].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[41].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[46].OneofWrappers = []any{}
 	file_base_user_v1_auto_message_proto_msgTypes[48].OneofWrappers = []any{}
 	file_base_user_v1_auto_message_proto_msgTypes[49].OneofWrappers = []any{}
 	file_base_user_v1_auto_message_proto_msgTypes[50].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[53].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[58].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[60].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[62].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[51].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[54].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[59].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[61].OneofWrappers = []any{}
 	file_base_user_v1_auto_message_proto_msgTypes[63].OneofWrappers = []any{}
 	file_base_user_v1_auto_message_proto_msgTypes[64].OneofWrappers = []any{}
-	file_base_user_v1_auto_message_proto_msgTypes[73].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[65].OneofWrappers = []any{}
 	file_base_user_v1_auto_message_proto_msgTypes[74].OneofWrappers = []any{}
+	file_base_user_v1_auto_message_proto_msgTypes[75].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_user_v1_auto_message_proto_rawDesc), len(file_base_user_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   85,
+			NumMessages:   88,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

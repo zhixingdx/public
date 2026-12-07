@@ -44,9 +44,7 @@ const OperationBaseRagManageCountProcessorDefinition = "/api.base.rag.BaseRagMan
 const OperationBaseRagManageCountRetrievalProfile = "/api.base.rag.BaseRagManage/CountRetrievalProfile"
 const OperationBaseRagManageCountRetrievalProfileVersion = "/api.base.rag.BaseRagManage/CountRetrievalProfileVersion"
 const OperationBaseRagManageDelModelConfig = "/api.base.rag.BaseRagManage/DelModelConfig"
-const OperationBaseRagManageDelModelConfigCache = "/api.base.rag.BaseRagManage/DelModelConfigCache"
 const OperationBaseRagManageDelModelDefault = "/api.base.rag.BaseRagManage/DelModelDefault"
-const OperationBaseRagManageDelModelDefaultCache = "/api.base.rag.BaseRagManage/DelModelDefaultCache"
 const OperationBaseRagManageDelPipelineDraft = "/api.base.rag.BaseRagManage/DelPipelineDraft"
 const OperationBaseRagManageDelPipelineMatchRule = "/api.base.rag.BaseRagManage/DelPipelineMatchRule"
 const OperationBaseRagManageDelProcessorDefinition = "/api.base.rag.BaseRagManage/DelProcessorDefinition"
@@ -79,8 +77,6 @@ const OperationBaseRagManageEditRetrievalProfileDraft = "/api.base.rag.BaseRagMa
 const OperationBaseRagManageEnableModelConfig = "/api.base.rag.BaseRagManage/EnableModelConfig"
 const OperationBaseRagManageEnablePipelineMatchRule = "/api.base.rag.BaseRagManage/EnablePipelineMatchRule"
 const OperationBaseRagManageEnableProcessorDefinition = "/api.base.rag.BaseRagManage/EnableProcessorDefinition"
-const OperationBaseRagManageGetModelConfigCache = "/api.base.rag.BaseRagManage/GetModelConfigCache"
-const OperationBaseRagManageGetModelDefaultCache = "/api.base.rag.BaseRagManage/GetModelDefaultCache"
 const OperationBaseRagManageHealth = "/api.base.rag.BaseRagManage/Health"
 const OperationBaseRagManageListIndexBinding = "/api.base.rag.BaseRagManage/ListIndexBinding"
 const OperationBaseRagManageListIndexCollection = "/api.base.rag.BaseRagManage/ListIndexCollection"
@@ -96,10 +92,6 @@ const OperationBaseRagManageListPipelineVersion = "/api.base.rag.BaseRagManage/L
 const OperationBaseRagManageListProcessorDefinition = "/api.base.rag.BaseRagManage/ListProcessorDefinition"
 const OperationBaseRagManageListRetrievalProfile = "/api.base.rag.BaseRagManage/ListRetrievalProfile"
 const OperationBaseRagManageListRetrievalProfileVersion = "/api.base.rag.BaseRagManage/ListRetrievalProfileVersion"
-const OperationBaseRagManageMGetModelConfigCache = "/api.base.rag.BaseRagManage/MGetModelConfigCache"
-const OperationBaseRagManageMGetModelDefaultCache = "/api.base.rag.BaseRagManage/MGetModelDefaultCache"
-const OperationBaseRagManageMSetModelConfigCache = "/api.base.rag.BaseRagManage/MSetModelConfigCache"
-const OperationBaseRagManageMSetModelDefaultCache = "/api.base.rag.BaseRagManage/MSetModelDefaultCache"
 const OperationBaseRagManageMultiIndexBinding = "/api.base.rag.BaseRagManage/MultiIndexBinding"
 const OperationBaseRagManageMultiIndexCollection = "/api.base.rag.BaseRagManage/MultiIndexCollection"
 const OperationBaseRagManageMultiIndexJob = "/api.base.rag.BaseRagManage/MultiIndexJob"
@@ -144,8 +136,6 @@ const OperationBaseRagManageQueryPipelineVersion = "/api.base.rag.BaseRagManage/
 const OperationBaseRagManageQueryProcessorDefinition = "/api.base.rag.BaseRagManage/QueryProcessorDefinition"
 const OperationBaseRagManageQueryRetrievalProfile = "/api.base.rag.BaseRagManage/QueryRetrievalProfile"
 const OperationBaseRagManageQueryRetrievalProfileVersion = "/api.base.rag.BaseRagManage/QueryRetrievalProfileVersion"
-const OperationBaseRagManageSetModelConfigCache = "/api.base.rag.BaseRagManage/SetModelConfigCache"
-const OperationBaseRagManageSetModelDefaultCache = "/api.base.rag.BaseRagManage/SetModelDefaultCache"
 
 type BaseRagManageHTTPServer interface {
 	// ActivatePipelineVersion 激活历史发布版本，保留原修订号和当前草稿
@@ -198,12 +188,8 @@ type BaseRagManageHTTPServer interface {
 	CountRetrievalProfileVersion(context.Context, *QueryRetrievalProfileVersionRequest) (*v1.BigNum, error)
 	// DelModelConfig 批量删除RAG 模型配置
 	DelModelConfig(context.Context, *MultiModelConfigRequest) (*v1.BigNum, error)
-	// DelModelConfigCache 批量删除RAG 模型配置详情缓存
-	DelModelConfigCache(context.Context, *MultiModelConfigRequest) (*v1.Bool, error)
 	// DelModelDefault 批量删除RAG 默认模型
 	DelModelDefault(context.Context, *MultiModelDefaultRequest) (*v1.BigNum, error)
-	// DelModelDefaultCache 批量删除RAG 默认模型详情缓存
-	DelModelDefaultCache(context.Context, *MultiModelDefaultRequest) (*v1.Bool, error)
 	// DelPipelineDraft 删除当前草稿
 	DelPipelineDraft(context.Context, *DelPipelineDraftRequest) (*PipelineDetailReply, error)
 	// DelPipelineMatchRule 批量删除索引配方匹配规则
@@ -268,10 +254,6 @@ type BaseRagManageHTTPServer interface {
 	EnablePipelineMatchRule(context.Context, *MultiPipelineMatchRuleRequest) (*v1.BigNum, error)
 	// EnableProcessorDefinition 批量启用RAG 处理器定义
 	EnableProcessorDefinition(context.Context, *MultiProcessorDefinitionRequest) (*v1.BigNum, error)
-	// GetModelConfigCache 获取RAG 模型配置详情缓存
-	GetModelConfigCache(context.Context, *OneModelConfigRequest) (*ModelConfigDetailReply, error)
-	// GetModelDefaultCache 获取RAG 默认模型详情缓存
-	GetModelDefaultCache(context.Context, *OneModelDefaultRequest) (*ModelDefaultDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListIndexBinding 获取RAG 索引绑定列表
@@ -302,14 +284,6 @@ type BaseRagManageHTTPServer interface {
 	ListRetrievalProfile(context.Context, *ListRetrievalProfileRequest) (*RetrievalProfileListReply, error)
 	// ListRetrievalProfileVersion 获取检索配置版本列表
 	ListRetrievalProfileVersion(context.Context, *ListRetrievalProfileVersionRequest) (*RetrievalProfileVersionListReply, error)
-	// MGetModelConfigCache 批量获取RAG 模型配置详情缓存
-	MGetModelConfigCache(context.Context, *MultiModelConfigRequest) (*ModelConfigMultiReply, error)
-	// MGetModelDefaultCache 批量获取RAG 默认模型详情缓存
-	MGetModelDefaultCache(context.Context, *MultiModelDefaultRequest) (*ModelDefaultMultiReply, error)
-	// MSetModelConfigCache 批量设置RAG 模型配置详情缓存
-	MSetModelConfigCache(context.Context, *MultiModelConfigRequest) (*v1.Bool, error)
-	// MSetModelDefaultCache 批量设置RAG 默认模型详情缓存
-	MSetModelDefaultCache(context.Context, *MultiModelDefaultRequest) (*v1.Bool, error)
 	// MultiIndexBinding 获取多个RAG 索引绑定详情
 	MultiIndexBinding(context.Context, *MultiIndexBindingRequest) (*IndexBindingMultiReply, error)
 	// MultiIndexCollection 获取多个RAG 索引集合详情
@@ -351,9 +325,9 @@ type BaseRagManageHTTPServer interface {
 	// QueryIndexJobStage 查询RAG 索引任务阶段
 	QueryIndexJobStage(context.Context, *QueryIndexJobStageRequest) (*IndexJobStageMultiReply, error)
 	// QueryIndexedSource 查询RAG 索引文档
-	QueryIndexedSource(context.Context, *QueryIndexedSourceRequest) (*IndexedSourceRowsReply, error)
+	QueryIndexedSource(context.Context, *QueryIndexedSourceRequest) (*IndexedSourceMultiReply, error)
 	// QueryKnowledgeChunk 查询RAG 知识片段
-	QueryKnowledgeChunk(context.Context, *QueryKnowledgeChunkRequest) (*KnowledgeChunkMultiReply, error)
+	QueryKnowledgeChunk(context.Context, *QueryKnowledgeChunkRequest) (*KnowledgeChunkRowsReply, error)
 	// QueryModelConfig 查询RAG 模型配置
 	QueryModelConfig(context.Context, *QueryModelConfigRequest) (*ModelConfigMultiReply, error)
 	// QueryModelDefault 查询RAG 默认模型
@@ -398,10 +372,6 @@ type BaseRagManageHTTPServer interface {
 	QueryRetrievalProfile(context.Context, *QueryRetrievalProfileRequest) (*RetrievalProfileRowsReply, error)
 	// QueryRetrievalProfileVersion 查询检索配置版本
 	QueryRetrievalProfileVersion(context.Context, *QueryRetrievalProfileVersionRequest) (*RetrievalProfileVersionRowsReply, error)
-	// SetModelConfigCache 设置RAG 模型配置详情缓存
-	SetModelConfigCache(context.Context, *OneModelConfigRequest) (*v1.Bool, error)
-	// SetModelDefaultCache 设置RAG 默认模型详情缓存
-	SetModelDefaultCache(context.Context, *OneModelDefaultRequest) (*v1.Bool, error)
 }
 
 func RegisterBaseRagManageHTTPServer(s *http.Server, srv BaseRagManageHTTPServer) {
@@ -454,11 +424,6 @@ func RegisterBaseRagManageHTTPServer(s *http.Server, srv BaseRagManageHTTPServer
 	r.Handle("POST", "/api/base/rag/manage/modelConfig/list", _BaseRagManage_ListModelConfig0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/rag/manage/modelConfig/enable", _BaseRagManage_EnableModelConfig0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/rag/manage/modelConfig/disable", _BaseRagManage_DisableModelConfig0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/rag/manage/modelConfig/getCache", _BaseRagManage_GetModelConfigCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/rag/manage/modelConfig/setCache", _BaseRagManage_SetModelConfigCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/rag/manage/modelConfig/mGetCache", _BaseRagManage_MGetModelConfigCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/rag/manage/modelConfig/mSetCache", _BaseRagManage_MSetModelConfigCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/rag/manage/modelConfig/delCache", _BaseRagManage_DelModelConfigCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/rag/manage/modelDefault/add", _BaseRagManage_AddModelDefault0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/rag/manage/modelDefault/edit", _BaseRagManage_EditModelDefault0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/rag/manage/modelDefault/detail", _BaseRagManage_DetailModelDefault0_HTTP_Handler(srv))
@@ -468,11 +433,6 @@ func RegisterBaseRagManageHTTPServer(s *http.Server, srv BaseRagManageHTTPServer
 	r.Handle("POST", "/api/base/rag/manage/modelDefault/query", _BaseRagManage_QueryModelDefault0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/rag/manage/modelDefault/count", _BaseRagManage_CountModelDefault0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/rag/manage/modelDefault/list", _BaseRagManage_ListModelDefault0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/rag/manage/modelDefault/getCache", _BaseRagManage_GetModelDefaultCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/rag/manage/modelDefault/setCache", _BaseRagManage_SetModelDefaultCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/rag/manage/modelDefault/mGetCache", _BaseRagManage_MGetModelDefaultCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/rag/manage/modelDefault/mSetCache", _BaseRagManage_MSetModelDefaultCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/rag/manage/modelDefault/delCache", _BaseRagManage_DelModelDefaultCache0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/rag/manage/pipeline/detail", _BaseRagManage_DetailPipeline0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/rag/manage/pipeline/multi", _BaseRagManage_MultiPipeline0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/rag/manage/pipeline/queryOne", _BaseRagManage_QueryOnePipeline0_HTTP_Handler(srv))
@@ -1081,7 +1041,7 @@ func _BaseRagManage_QueryIndexedSource0_HTTP_Handler(srv BaseRagManageHTTPServer
 		if err != nil {
 			return err
 		}
-		reply := out.(*IndexedSourceRowsReply)
+		reply := out.(*IndexedSourceMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1195,7 +1155,7 @@ func _BaseRagManage_QueryKnowledgeChunk0_HTTP_Handler(srv BaseRagManageHTTPServe
 		if err != nil {
 			return err
 		}
-		reply := out.(*KnowledgeChunkMultiReply)
+		reply := out.(*KnowledgeChunkRowsReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1447,101 +1407,6 @@ func _BaseRagManage_DisableModelConfig0_HTTP_Handler(srv BaseRagManageHTTPServer
 	}
 }
 
-func _BaseRagManage_GetModelConfigCache0_HTTP_Handler(srv BaseRagManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneModelConfigRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseRagManageGetModelConfigCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetModelConfigCache(ctx, req.(*OneModelConfigRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelConfigDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseRagManage_SetModelConfigCache0_HTTP_Handler(srv BaseRagManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneModelConfigRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseRagManageSetModelConfigCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetModelConfigCache(ctx, req.(*OneModelConfigRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseRagManage_MGetModelConfigCache0_HTTP_Handler(srv BaseRagManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiModelConfigRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseRagManageMGetModelConfigCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetModelConfigCache(ctx, req.(*MultiModelConfigRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelConfigMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseRagManage_MSetModelConfigCache0_HTTP_Handler(srv BaseRagManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiModelConfigRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseRagManageMSetModelConfigCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetModelConfigCache(ctx, req.(*MultiModelConfigRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseRagManage_DelModelConfigCache0_HTTP_Handler(srv BaseRagManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiModelConfigRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseRagManageDelModelConfigCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelModelConfigCache(ctx, req.(*MultiModelConfigRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseRagManage_AddModelDefault0_HTTP_Handler(srv BaseRagManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddModelDefaultRequest
@@ -1709,101 +1574,6 @@ func _BaseRagManage_ListModelDefault0_HTTP_Handler(srv BaseRagManageHTTPServer) 
 			return err
 		}
 		reply := out.(*ModelDefaultListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseRagManage_GetModelDefaultCache0_HTTP_Handler(srv BaseRagManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneModelDefaultRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseRagManageGetModelDefaultCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetModelDefaultCache(ctx, req.(*OneModelDefaultRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelDefaultDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseRagManage_SetModelDefaultCache0_HTTP_Handler(srv BaseRagManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneModelDefaultRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseRagManageSetModelDefaultCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetModelDefaultCache(ctx, req.(*OneModelDefaultRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseRagManage_MGetModelDefaultCache0_HTTP_Handler(srv BaseRagManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiModelDefaultRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseRagManageMGetModelDefaultCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetModelDefaultCache(ctx, req.(*MultiModelDefaultRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelDefaultMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseRagManage_MSetModelDefaultCache0_HTTP_Handler(srv BaseRagManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiModelDefaultRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseRagManageMSetModelDefaultCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetModelDefaultCache(ctx, req.(*MultiModelDefaultRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseRagManage_DelModelDefaultCache0_HTTP_Handler(srv BaseRagManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiModelDefaultRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseRagManageDelModelDefaultCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelModelDefaultCache(ctx, req.(*MultiModelDefaultRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2999,12 +2769,8 @@ type BaseRagManageHTTPClient interface {
 	CountRetrievalProfileVersion(ctx context.Context, req *QueryRetrievalProfileVersionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelModelConfig 批量删除RAG 模型配置
 	DelModelConfig(ctx context.Context, req *MultiModelConfigRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelModelConfigCache 批量删除RAG 模型配置详情缓存
-	DelModelConfigCache(ctx context.Context, req *MultiModelConfigRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelModelDefault 批量删除RAG 默认模型
 	DelModelDefault(ctx context.Context, req *MultiModelDefaultRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelModelDefaultCache 批量删除RAG 默认模型详情缓存
-	DelModelDefaultCache(ctx context.Context, req *MultiModelDefaultRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelPipelineDraft 删除当前草稿
 	DelPipelineDraft(ctx context.Context, req *DelPipelineDraftRequest, opts ...http.CallOption) (rsp *PipelineDetailReply, err error)
 	// DelPipelineMatchRule 批量删除索引配方匹配规则
@@ -3069,10 +2835,6 @@ type BaseRagManageHTTPClient interface {
 	EnablePipelineMatchRule(ctx context.Context, req *MultiPipelineMatchRuleRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableProcessorDefinition 批量启用RAG 处理器定义
 	EnableProcessorDefinition(ctx context.Context, req *MultiProcessorDefinitionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// GetModelConfigCache 获取RAG 模型配置详情缓存
-	GetModelConfigCache(ctx context.Context, req *OneModelConfigRequest, opts ...http.CallOption) (rsp *ModelConfigDetailReply, err error)
-	// GetModelDefaultCache 获取RAG 默认模型详情缓存
-	GetModelDefaultCache(ctx context.Context, req *OneModelDefaultRequest, opts ...http.CallOption) (rsp *ModelDefaultDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListIndexBinding 获取RAG 索引绑定列表
@@ -3103,14 +2865,6 @@ type BaseRagManageHTTPClient interface {
 	ListRetrievalProfile(ctx context.Context, req *ListRetrievalProfileRequest, opts ...http.CallOption) (rsp *RetrievalProfileListReply, err error)
 	// ListRetrievalProfileVersion 获取检索配置版本列表
 	ListRetrievalProfileVersion(ctx context.Context, req *ListRetrievalProfileVersionRequest, opts ...http.CallOption) (rsp *RetrievalProfileVersionListReply, err error)
-	// MGetModelConfigCache 批量获取RAG 模型配置详情缓存
-	MGetModelConfigCache(ctx context.Context, req *MultiModelConfigRequest, opts ...http.CallOption) (rsp *ModelConfigMultiReply, err error)
-	// MGetModelDefaultCache 批量获取RAG 默认模型详情缓存
-	MGetModelDefaultCache(ctx context.Context, req *MultiModelDefaultRequest, opts ...http.CallOption) (rsp *ModelDefaultMultiReply, err error)
-	// MSetModelConfigCache 批量设置RAG 模型配置详情缓存
-	MSetModelConfigCache(ctx context.Context, req *MultiModelConfigRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetModelDefaultCache 批量设置RAG 默认模型详情缓存
-	MSetModelDefaultCache(ctx context.Context, req *MultiModelDefaultRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MultiIndexBinding 获取多个RAG 索引绑定详情
 	MultiIndexBinding(ctx context.Context, req *MultiIndexBindingRequest, opts ...http.CallOption) (rsp *IndexBindingMultiReply, err error)
 	// MultiIndexCollection 获取多个RAG 索引集合详情
@@ -3152,9 +2906,9 @@ type BaseRagManageHTTPClient interface {
 	// QueryIndexJobStage 查询RAG 索引任务阶段
 	QueryIndexJobStage(ctx context.Context, req *QueryIndexJobStageRequest, opts ...http.CallOption) (rsp *IndexJobStageMultiReply, err error)
 	// QueryIndexedSource 查询RAG 索引文档
-	QueryIndexedSource(ctx context.Context, req *QueryIndexedSourceRequest, opts ...http.CallOption) (rsp *IndexedSourceRowsReply, err error)
+	QueryIndexedSource(ctx context.Context, req *QueryIndexedSourceRequest, opts ...http.CallOption) (rsp *IndexedSourceMultiReply, err error)
 	// QueryKnowledgeChunk 查询RAG 知识片段
-	QueryKnowledgeChunk(ctx context.Context, req *QueryKnowledgeChunkRequest, opts ...http.CallOption) (rsp *KnowledgeChunkMultiReply, err error)
+	QueryKnowledgeChunk(ctx context.Context, req *QueryKnowledgeChunkRequest, opts ...http.CallOption) (rsp *KnowledgeChunkRowsReply, err error)
 	// QueryModelConfig 查询RAG 模型配置
 	QueryModelConfig(ctx context.Context, req *QueryModelConfigRequest, opts ...http.CallOption) (rsp *ModelConfigMultiReply, err error)
 	// QueryModelDefault 查询RAG 默认模型
@@ -3199,10 +2953,6 @@ type BaseRagManageHTTPClient interface {
 	QueryRetrievalProfile(ctx context.Context, req *QueryRetrievalProfileRequest, opts ...http.CallOption) (rsp *RetrievalProfileRowsReply, err error)
 	// QueryRetrievalProfileVersion 查询检索配置版本
 	QueryRetrievalProfileVersion(ctx context.Context, req *QueryRetrievalProfileVersionRequest, opts ...http.CallOption) (rsp *RetrievalProfileVersionRowsReply, err error)
-	// SetModelConfigCache 设置RAG 模型配置详情缓存
-	SetModelConfigCache(ctx context.Context, req *OneModelConfigRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetModelDefaultCache 设置RAG 默认模型详情缓存
-	SetModelDefaultCache(ctx context.Context, req *OneModelDefaultRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
 type BaseRagManageHTTPClientImpl struct {
@@ -3663,24 +3413,6 @@ func (c *BaseRagManageHTTPClientImpl) DelModelConfig(ctx context.Context, in *Mu
 	return &out, nil
 }
 
-// DelModelConfigCache 批量删除RAG 模型配置详情缓存
-func (c *BaseRagManageHTTPClientImpl) DelModelConfigCache(ctx context.Context, in *MultiModelConfigRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/rag/manage/modelConfig/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseRagManageDelModelConfigCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DelModelDefault 批量删除RAG 默认模型
 func (c *BaseRagManageHTTPClientImpl) DelModelDefault(ctx context.Context, in *MultiModelDefaultRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -3690,24 +3422,6 @@ func (c *BaseRagManageHTTPClientImpl) DelModelDefault(ctx context.Context, in *M
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseRagManageDelModelDefault),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelModelDefaultCache 批量删除RAG 默认模型详情缓存
-func (c *BaseRagManageHTTPClientImpl) DelModelDefaultCache(ctx context.Context, in *MultiModelDefaultRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/rag/manage/modelDefault/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseRagManageDelModelDefaultCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -4279,40 +3993,6 @@ func (c *BaseRagManageHTTPClientImpl) EnableProcessorDefinition(ctx context.Cont
 	return &out, nil
 }
 
-// GetModelConfigCache 获取RAG 模型配置详情缓存
-func (c *BaseRagManageHTTPClientImpl) GetModelConfigCache(ctx context.Context, in *OneModelConfigRequest, opts ...http.CallOption) (*ModelConfigDetailReply, error) {
-	var out ModelConfigDetailReply
-	pattern := "/api/base/rag/manage/modelConfig/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseRagManageGetModelConfigCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetModelDefaultCache 获取RAG 默认模型详情缓存
-func (c *BaseRagManageHTTPClientImpl) GetModelDefaultCache(ctx context.Context, in *OneModelDefaultRequest, opts ...http.CallOption) (*ModelDefaultDetailReply, error) {
-	var out ModelDefaultDetailReply
-	pattern := "/api/base/rag/manage/modelDefault/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseRagManageGetModelDefaultCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // Health 健康检查 Health
 func (c *BaseRagManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
@@ -4573,78 +4253,6 @@ func (c *BaseRagManageHTTPClientImpl) ListRetrievalProfileVersion(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseRagManageListRetrievalProfileVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetModelConfigCache 批量获取RAG 模型配置详情缓存
-func (c *BaseRagManageHTTPClientImpl) MGetModelConfigCache(ctx context.Context, in *MultiModelConfigRequest, opts ...http.CallOption) (*ModelConfigMultiReply, error) {
-	var out ModelConfigMultiReply
-	pattern := "/api/base/rag/manage/modelConfig/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseRagManageMGetModelConfigCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetModelDefaultCache 批量获取RAG 默认模型详情缓存
-func (c *BaseRagManageHTTPClientImpl) MGetModelDefaultCache(ctx context.Context, in *MultiModelDefaultRequest, opts ...http.CallOption) (*ModelDefaultMultiReply, error) {
-	var out ModelDefaultMultiReply
-	pattern := "/api/base/rag/manage/modelDefault/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseRagManageMGetModelDefaultCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetModelConfigCache 批量设置RAG 模型配置详情缓存
-func (c *BaseRagManageHTTPClientImpl) MSetModelConfigCache(ctx context.Context, in *MultiModelConfigRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/rag/manage/modelConfig/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseRagManageMSetModelConfigCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetModelDefaultCache 批量设置RAG 默认模型详情缓存
-func (c *BaseRagManageHTTPClientImpl) MSetModelDefaultCache(ctx context.Context, in *MultiModelDefaultRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/rag/manage/modelDefault/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseRagManageMSetModelDefaultCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -5001,8 +4609,8 @@ func (c *BaseRagManageHTTPClientImpl) QueryIndexJobStage(ctx context.Context, in
 }
 
 // QueryIndexedSource 查询RAG 索引文档
-func (c *BaseRagManageHTTPClientImpl) QueryIndexedSource(ctx context.Context, in *QueryIndexedSourceRequest, opts ...http.CallOption) (*IndexedSourceRowsReply, error) {
-	var out IndexedSourceRowsReply
+func (c *BaseRagManageHTTPClientImpl) QueryIndexedSource(ctx context.Context, in *QueryIndexedSourceRequest, opts ...http.CallOption) (*IndexedSourceMultiReply, error) {
+	var out IndexedSourceMultiReply
 	pattern := "/api/base/rag/manage/indexedSource/query"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -5019,8 +4627,8 @@ func (c *BaseRagManageHTTPClientImpl) QueryIndexedSource(ctx context.Context, in
 }
 
 // QueryKnowledgeChunk 查询RAG 知识片段
-func (c *BaseRagManageHTTPClientImpl) QueryKnowledgeChunk(ctx context.Context, in *QueryKnowledgeChunkRequest, opts ...http.CallOption) (*KnowledgeChunkMultiReply, error) {
-	var out KnowledgeChunkMultiReply
+func (c *BaseRagManageHTTPClientImpl) QueryKnowledgeChunk(ctx context.Context, in *QueryKnowledgeChunkRequest, opts ...http.CallOption) (*KnowledgeChunkRowsReply, error) {
+	var out KnowledgeChunkRowsReply
 	pattern := "/api/base/rag/manage/knowledgeChunk/query"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -5423,42 +5031,6 @@ func (c *BaseRagManageHTTPClientImpl) QueryRetrievalProfileVersion(ctx context.C
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseRagManageQueryRetrievalProfileVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetModelConfigCache 设置RAG 模型配置详情缓存
-func (c *BaseRagManageHTTPClientImpl) SetModelConfigCache(ctx context.Context, in *OneModelConfigRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/rag/manage/modelConfig/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseRagManageSetModelConfigCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetModelDefaultCache 设置RAG 默认模型详情缓存
-func (c *BaseRagManageHTTPClientImpl) SetModelDefaultCache(ctx context.Context, in *OneModelDefaultRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/rag/manage/modelDefault/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseRagManageSetModelDefaultCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

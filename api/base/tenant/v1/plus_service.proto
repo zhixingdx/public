@@ -29,7 +29,7 @@ service BaseTenantManagePlus {
   // [仅内部 gRPC] 按租户 ID 解析权威 Realm，不依赖调用方 Realm metadata
   rpc ResolveTenantRealm(OneTenantRequest) returns (api.apicommon.Str);
 
-  // [免鉴权] 获取租户类型
+  // [免权限] 获取租户类型
   rpc GetKindsMap(google.protobuf.Empty) returns (api.apicommon.StrMap) {
     option (google.api.http) = {
       get : "/api/base/tenant/manage/kinds",

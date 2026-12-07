@@ -278,67 +278,6 @@ func (x *RetryArtifactTaskRequest) GetRequestID() string {
 	return ""
 }
 
-// ArtifactTaskRuntimeReply 聚合任务、阶段和产物，供平台详情与内部查询共享。
-type ArtifactTaskRuntimeReply struct {
-	state         protoimpl.MessageState          `protogen:"open.v1"`
-	Task          *ArtifactTaskDetailReply        `protobuf:"bytes,1,opt,name=task,proto3" json:"task,omitempty"`
-	Stages        []*ArtifactTaskStageDetailReply `protobuf:"bytes,2,rep,name=stages,proto3" json:"stages,omitempty"`
-	Outputs       []*ArtifactOutputDetailReply    `protobuf:"bytes,3,rep,name=outputs,proto3" json:"outputs,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ArtifactTaskRuntimeReply) Reset() {
-	*x = ArtifactTaskRuntimeReply{}
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ArtifactTaskRuntimeReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ArtifactTaskRuntimeReply) ProtoMessage() {}
-
-func (x *ArtifactTaskRuntimeReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ArtifactTaskRuntimeReply.ProtoReflect.Descriptor instead.
-func (*ArtifactTaskRuntimeReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *ArtifactTaskRuntimeReply) GetTask() *ArtifactTaskDetailReply {
-	if x != nil {
-		return x.Task
-	}
-	return nil
-}
-
-func (x *ArtifactTaskRuntimeReply) GetStages() []*ArtifactTaskStageDetailReply {
-	if x != nil {
-		return x.Stages
-	}
-	return nil
-}
-
-func (x *ArtifactTaskRuntimeReply) GetOutputs() []*ArtifactOutputDetailReply {
-	if x != nil {
-		return x.Outputs
-	}
-	return nil
-}
-
 // GetArtifactAccessURLRequest 请求对既有产物生成短时访问地址。
 type GetArtifactAccessURLRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
@@ -350,7 +289,7 @@ type GetArtifactAccessURLRequest struct {
 
 func (x *GetArtifactAccessURLRequest) Reset() {
 	*x = GetArtifactAccessURLRequest{}
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[4]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -362,7 +301,7 @@ func (x *GetArtifactAccessURLRequest) String() string {
 func (*GetArtifactAccessURLRequest) ProtoMessage() {}
 
 func (x *GetArtifactAccessURLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[4]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -375,7 +314,7 @@ func (x *GetArtifactAccessURLRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetArtifactAccessURLRequest.ProtoReflect.Descriptor instead.
 func (*GetArtifactAccessURLRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{4}
+	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetArtifactAccessURLRequest) GetOutputID() string {
@@ -404,7 +343,7 @@ type GetManagedArtifactAccessURLRequest struct {
 
 func (x *GetManagedArtifactAccessURLRequest) Reset() {
 	*x = GetManagedArtifactAccessURLRequest{}
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[5]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -416,7 +355,7 @@ func (x *GetManagedArtifactAccessURLRequest) String() string {
 func (*GetManagedArtifactAccessURLRequest) ProtoMessage() {}
 
 func (x *GetManagedArtifactAccessURLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[5]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -429,7 +368,7 @@ func (x *GetManagedArtifactAccessURLRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetManagedArtifactAccessURLRequest.ProtoReflect.Descriptor instead.
 func (*GetManagedArtifactAccessURLRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{5}
+	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GetManagedArtifactAccessURLRequest) GetOutputID() string {
@@ -464,7 +403,7 @@ type ArtifactAccessURLReply struct {
 
 func (x *ArtifactAccessURLReply) Reset() {
 	*x = ArtifactAccessURLReply{}
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[6]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -476,7 +415,7 @@ func (x *ArtifactAccessURLReply) String() string {
 func (*ArtifactAccessURLReply) ProtoMessage() {}
 
 func (x *ArtifactAccessURLReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[6]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -489,7 +428,7 @@ func (x *ArtifactAccessURLReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactAccessURLReply.ProtoReflect.Descriptor instead.
 func (*ArtifactAccessURLReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{6}
+	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ArtifactAccessURLReply) GetUrl() string {
@@ -520,7 +459,7 @@ type CreateArtifactUploadURLRequest struct {
 
 func (x *CreateArtifactUploadURLRequest) Reset() {
 	*x = CreateArtifactUploadURLRequest{}
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[7]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -532,7 +471,7 @@ func (x *CreateArtifactUploadURLRequest) String() string {
 func (*CreateArtifactUploadURLRequest) ProtoMessage() {}
 
 func (x *CreateArtifactUploadURLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[7]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -545,7 +484,7 @@ func (x *CreateArtifactUploadURLRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateArtifactUploadURLRequest.ProtoReflect.Descriptor instead.
 func (*CreateArtifactUploadURLRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{7}
+	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CreateArtifactUploadURLRequest) GetProfileCode() string {
@@ -598,7 +537,7 @@ type ArtifactUploadURLReply struct {
 
 func (x *ArtifactUploadURLReply) Reset() {
 	*x = ArtifactUploadURLReply{}
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[8]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -610,7 +549,7 @@ func (x *ArtifactUploadURLReply) String() string {
 func (*ArtifactUploadURLReply) ProtoMessage() {}
 
 func (x *ArtifactUploadURLReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[8]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -623,7 +562,7 @@ func (x *ArtifactUploadURLReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactUploadURLReply.ProtoReflect.Descriptor instead.
 func (*ArtifactUploadURLReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{8}
+	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ArtifactUploadURLReply) GetUrl() string {
@@ -680,7 +619,7 @@ type CreateManagedArtifactUploadURLRequest struct {
 
 func (x *CreateManagedArtifactUploadURLRequest) Reset() {
 	*x = CreateManagedArtifactUploadURLRequest{}
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[9]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -692,7 +631,7 @@ func (x *CreateManagedArtifactUploadURLRequest) String() string {
 func (*CreateManagedArtifactUploadURLRequest) ProtoMessage() {}
 
 func (x *CreateManagedArtifactUploadURLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[9]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -705,7 +644,7 @@ func (x *CreateManagedArtifactUploadURLRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use CreateManagedArtifactUploadURLRequest.ProtoReflect.Descriptor instead.
 func (*CreateManagedArtifactUploadURLRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{9}
+	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *CreateManagedArtifactUploadURLRequest) GetCallerService() string {
@@ -732,7 +671,7 @@ type TestArtifactStorageProfileRequest struct {
 
 func (x *TestArtifactStorageProfileRequest) Reset() {
 	*x = TestArtifactStorageProfileRequest{}
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -744,7 +683,7 @@ func (x *TestArtifactStorageProfileRequest) String() string {
 func (*TestArtifactStorageProfileRequest) ProtoMessage() {}
 
 func (x *TestArtifactStorageProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -757,7 +696,7 @@ func (x *TestArtifactStorageProfileRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use TestArtifactStorageProfileRequest.ProtoReflect.Descriptor instead.
 func (*TestArtifactStorageProfileRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{10}
+	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *TestArtifactStorageProfileRequest) GetId() string {
@@ -780,7 +719,7 @@ type ArtifactStorageProfileTestReply struct {
 
 func (x *ArtifactStorageProfileTestReply) Reset() {
 	*x = ArtifactStorageProfileTestReply{}
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -792,7 +731,7 @@ func (x *ArtifactStorageProfileTestReply) String() string {
 func (*ArtifactStorageProfileTestReply) ProtoMessage() {}
 
 func (x *ArtifactStorageProfileTestReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -805,7 +744,7 @@ func (x *ArtifactStorageProfileTestReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactStorageProfileTestReply.ProtoReflect.Descriptor instead.
 func (*ArtifactStorageProfileTestReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{11}
+	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ArtifactStorageProfileTestReply) GetReachable() bool {
@@ -846,7 +785,7 @@ type ArtifactTaskIDRequest struct {
 
 func (x *ArtifactTaskIDRequest) Reset() {
 	*x = ArtifactTaskIDRequest{}
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -858,7 +797,7 @@ func (x *ArtifactTaskIDRequest) String() string {
 func (*ArtifactTaskIDRequest) ProtoMessage() {}
 
 func (x *ArtifactTaskIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -871,7 +810,7 @@ func (x *ArtifactTaskIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskIDRequest.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskIDRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{12}
+	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ArtifactTaskIDRequest) GetId() string {
@@ -881,6 +820,7 @@ func (x *ArtifactTaskIDRequest) GetId() string {
 	return ""
 }
 
+// 单次最多查询 100 个任务，按输入顺序返回。
 type ArtifactTaskIDsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
@@ -890,7 +830,7 @@ type ArtifactTaskIDsRequest struct {
 
 func (x *ArtifactTaskIDsRequest) Reset() {
 	*x = ArtifactTaskIDsRequest{}
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -902,7 +842,7 @@ func (x *ArtifactTaskIDsRequest) String() string {
 func (*ArtifactTaskIDsRequest) ProtoMessage() {}
 
 func (x *ArtifactTaskIDsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_artifact_v1_plus_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -915,7 +855,7 @@ func (x *ArtifactTaskIDsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskIDsRequest.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskIDsRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{13}
+	return file_base_artifact_v1_plus_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ArtifactTaskIDsRequest) GetIds() []string {
@@ -929,7 +869,7 @@ var File_base_artifact_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_artifact_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"#base/artifact/v1/plus_message.proto\x12\x11api.base.artifact\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a#base/artifact/v1/auto_message.proto\"\xed\x04\n" +
+	"#base/artifact/v1/plus_message.proto\x12\x11api.base.artifact\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xed\x04\n" +
 	"\x19CreateArtifactTaskRequest\x124\n" +
 	"\x0eidempotencyKey\x18\x01 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\x0eidempotencyKey\x12%\n" +
 	"\trequestID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\trequestID\x12\x1d\n" +
@@ -959,11 +899,7 @@ const file_base_artifact_v1_plus_message_proto_rawDesc = "" +
 	"\x18RetryArtifactTaskRequest\x12\x1c\n" +
 	"\x02id\x18\x01 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x0fR\x02id\x124\n" +
 	"\x0eidempotencyKey\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\x0eidempotencyKey\x12%\n" +
-	"\trequestID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\trequestID\"\xeb\x01\n" +
-	"\x18ArtifactTaskRuntimeReply\x12>\n" +
-	"\x04task\x18\x01 \x01(\v2*.api.base.artifact.ArtifactTaskDetailReplyR\x04task\x12G\n" +
-	"\x06stages\x18\x02 \x03(\v2/.api.base.artifact.ArtifactTaskStageDetailReplyR\x06stages\x12F\n" +
-	"\aoutputs\x18\x03 \x03(\v2,.api.base.artifact.ArtifactOutputDetailReplyR\aoutputs\"|\n" +
+	"\trequestID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\trequestID\"|\n" +
 	"\x1bGetArtifactAccessURLRequest\x12(\n" +
 	"\boutputID\x18\x01 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x0fR\boutputID\x123\n" +
 	"\x0eexpiresSeconds\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\xf5$(<R\x0eexpiresSeconds\"\xa8\x01\n" +
@@ -1000,11 +936,11 @@ const file_base_artifact_v1_plus_message_proto_rawDesc = "" +
 	"\treachable\x18\x01 \x01(\bR\treachable\x12&\n" +
 	"\x0edurationMillis\x18\x02 \x01(\x03R\x0edurationMillis\x12\x1c\n" +
 	"\terrorCode\x18\x03 \x01(\tR\terrorCode\x12\x18\n" +
-	"\amessage\x18\x04 \x01(\tR\amessage\"0\n" +
-	"\x15ArtifactTaskIDRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
-	"\x16ArtifactTaskIDsRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03idsBP\n" +
+	"\amessage\x18\x04 \x01(\tR\amessage\"2\n" +
+	"\x15ArtifactTaskIDRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x02id\">\n" +
+	"\x16ArtifactTaskIDsRequest\x12$\n" +
+	"\x03ids\x18\x01 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10d\"\x06r\x04\x10\x01\x18@R\x03idsBP\n" +
 	"\x11api.base.artifactP\x01Z9github.com/zhixingdx/public/api/base/artifact/v1;artifactb\x06proto3"
 
 var (
@@ -1019,41 +955,34 @@ func file_base_artifact_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_artifact_v1_plus_message_proto_rawDescData
 }
 
-var file_base_artifact_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_base_artifact_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_base_artifact_v1_plus_message_proto_goTypes = []any{
 	(*CreateArtifactTaskRequest)(nil),             // 0: api.base.artifact.CreateArtifactTaskRequest
 	(*CreateManagedArtifactTaskRequest)(nil),      // 1: api.base.artifact.CreateManagedArtifactTaskRequest
 	(*RetryArtifactTaskRequest)(nil),              // 2: api.base.artifact.RetryArtifactTaskRequest
-	(*ArtifactTaskRuntimeReply)(nil),              // 3: api.base.artifact.ArtifactTaskRuntimeReply
-	(*GetArtifactAccessURLRequest)(nil),           // 4: api.base.artifact.GetArtifactAccessURLRequest
-	(*GetManagedArtifactAccessURLRequest)(nil),    // 5: api.base.artifact.GetManagedArtifactAccessURLRequest
-	(*ArtifactAccessURLReply)(nil),                // 6: api.base.artifact.ArtifactAccessURLReply
-	(*CreateArtifactUploadURLRequest)(nil),        // 7: api.base.artifact.CreateArtifactUploadURLRequest
-	(*ArtifactUploadURLReply)(nil),                // 8: api.base.artifact.ArtifactUploadURLReply
-	(*CreateManagedArtifactUploadURLRequest)(nil), // 9: api.base.artifact.CreateManagedArtifactUploadURLRequest
-	(*TestArtifactStorageProfileRequest)(nil),     // 10: api.base.artifact.TestArtifactStorageProfileRequest
-	(*ArtifactStorageProfileTestReply)(nil),       // 11: api.base.artifact.ArtifactStorageProfileTestReply
-	(*ArtifactTaskIDRequest)(nil),                 // 12: api.base.artifact.ArtifactTaskIDRequest
-	(*ArtifactTaskIDsRequest)(nil),                // 13: api.base.artifact.ArtifactTaskIDsRequest
-	nil,                                           // 14: api.base.artifact.ArtifactUploadURLReply.HeadersEntry
-	(*structpb.Struct)(nil),                       // 15: google.protobuf.Struct
-	(*ArtifactTaskDetailReply)(nil),               // 16: api.base.artifact.ArtifactTaskDetailReply
-	(*ArtifactTaskStageDetailReply)(nil),          // 17: api.base.artifact.ArtifactTaskStageDetailReply
-	(*ArtifactOutputDetailReply)(nil),             // 18: api.base.artifact.ArtifactOutputDetailReply
+	(*GetArtifactAccessURLRequest)(nil),           // 3: api.base.artifact.GetArtifactAccessURLRequest
+	(*GetManagedArtifactAccessURLRequest)(nil),    // 4: api.base.artifact.GetManagedArtifactAccessURLRequest
+	(*ArtifactAccessURLReply)(nil),                // 5: api.base.artifact.ArtifactAccessURLReply
+	(*CreateArtifactUploadURLRequest)(nil),        // 6: api.base.artifact.CreateArtifactUploadURLRequest
+	(*ArtifactUploadURLReply)(nil),                // 7: api.base.artifact.ArtifactUploadURLReply
+	(*CreateManagedArtifactUploadURLRequest)(nil), // 8: api.base.artifact.CreateManagedArtifactUploadURLRequest
+	(*TestArtifactStorageProfileRequest)(nil),     // 9: api.base.artifact.TestArtifactStorageProfileRequest
+	(*ArtifactStorageProfileTestReply)(nil),       // 10: api.base.artifact.ArtifactStorageProfileTestReply
+	(*ArtifactTaskIDRequest)(nil),                 // 11: api.base.artifact.ArtifactTaskIDRequest
+	(*ArtifactTaskIDsRequest)(nil),                // 12: api.base.artifact.ArtifactTaskIDsRequest
+	nil,                                           // 13: api.base.artifact.ArtifactUploadURLReply.HeadersEntry
+	(*structpb.Struct)(nil),                       // 14: google.protobuf.Struct
 }
 var file_base_artifact_v1_plus_message_proto_depIdxs = []int32{
-	15, // 0: api.base.artifact.CreateArtifactTaskRequest.parameters:type_name -> google.protobuf.Struct
+	14, // 0: api.base.artifact.CreateArtifactTaskRequest.parameters:type_name -> google.protobuf.Struct
 	0,  // 1: api.base.artifact.CreateManagedArtifactTaskRequest.task:type_name -> api.base.artifact.CreateArtifactTaskRequest
-	16, // 2: api.base.artifact.ArtifactTaskRuntimeReply.task:type_name -> api.base.artifact.ArtifactTaskDetailReply
-	17, // 3: api.base.artifact.ArtifactTaskRuntimeReply.stages:type_name -> api.base.artifact.ArtifactTaskStageDetailReply
-	18, // 4: api.base.artifact.ArtifactTaskRuntimeReply.outputs:type_name -> api.base.artifact.ArtifactOutputDetailReply
-	14, // 5: api.base.artifact.ArtifactUploadURLReply.headers:type_name -> api.base.artifact.ArtifactUploadURLReply.HeadersEntry
-	7,  // 6: api.base.artifact.CreateManagedArtifactUploadURLRequest.upload:type_name -> api.base.artifact.CreateArtifactUploadURLRequest
-	7,  // [7:7] is the sub-list for method output_type
-	7,  // [7:7] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	13, // 2: api.base.artifact.ArtifactUploadURLReply.headers:type_name -> api.base.artifact.ArtifactUploadURLReply.HeadersEntry
+	6,  // 3: api.base.artifact.CreateManagedArtifactUploadURLRequest.upload:type_name -> api.base.artifact.CreateArtifactUploadURLRequest
+	4,  // [4:4] is the sub-list for method output_type
+	4,  // [4:4] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_base_artifact_v1_plus_message_proto_init() }
@@ -1061,14 +990,13 @@ func file_base_artifact_v1_plus_message_proto_init() {
 	if File_base_artifact_v1_plus_message_proto != nil {
 		return
 	}
-	file_base_artifact_v1_auto_message_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_artifact_v1_plus_message_proto_rawDesc), len(file_base_artifact_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   15,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

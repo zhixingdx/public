@@ -33,12 +33,17 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseImPortalPlusClient interface {
+	// [免权限] 获取当前员工即时通讯令牌。
 	GetMyStaffIMToken(ctx context.Context, in *MyStaffIMTokenRequest, opts ...grpc.CallOption) (*MyStaffIMTokenReply, error)
+	// 向租户员工投递系统会话通知。
 	SystemTenantNotify(ctx context.Context, in *SystemTenantNotifyRequest, opts ...grpc.CallOption) (*SystemTenantNotifyReply, error)
+	// 创建业务关联群聊会话。
 	CreateGroupChatConversation(ctx context.Context, in *CreateGroupChatConversationRequest, opts ...grpc.CallOption) (*CreateGroupChatConversationReply, error)
+	// 解散业务关联群聊会话。
 	DestroyGroupChatConversation(ctx context.Context, in *DestroyGroupChatConversationRequest, opts ...grpc.CallOption) (*DestroyGroupChatConversationReply, error)
 	// 上游完成业务资源授权后，才允许将指定员工加入群。
 	AddGroupMember(ctx context.Context, in *AddGroupMemberRequest, opts ...grpc.CallOption) (*AddGroupMemberReply, error)
+	// 分页读取会话历史消息。
 	ListConversationMessages(ctx context.Context, in *ListConversationMessagesRequest, opts ...grpc.CallOption) (*ListConversationMessagesReply, error)
 	// 调用方先授权业务资源，并在 metadata 传入资源所属租户。
 	LookupGroupConversations(ctx context.Context, in *LookupGroupConversationsRequest, opts ...grpc.CallOption) (*LookupGroupConversationsReply, error)
@@ -138,12 +143,17 @@ func (c *baseImPortalPlusClient) LookupNotification(ctx context.Context, in *Loo
 // All implementations must embed UnimplementedBaseImPortalPlusServer
 // for forward compatibility.
 type BaseImPortalPlusServer interface {
+	// [免权限] 获取当前员工即时通讯令牌。
 	GetMyStaffIMToken(context.Context, *MyStaffIMTokenRequest) (*MyStaffIMTokenReply, error)
+	// 向租户员工投递系统会话通知。
 	SystemTenantNotify(context.Context, *SystemTenantNotifyRequest) (*SystemTenantNotifyReply, error)
+	// 创建业务关联群聊会话。
 	CreateGroupChatConversation(context.Context, *CreateGroupChatConversationRequest) (*CreateGroupChatConversationReply, error)
+	// 解散业务关联群聊会话。
 	DestroyGroupChatConversation(context.Context, *DestroyGroupChatConversationRequest) (*DestroyGroupChatConversationReply, error)
 	// 上游完成业务资源授权后，才允许将指定员工加入群。
 	AddGroupMember(context.Context, *AddGroupMemberRequest) (*AddGroupMemberReply, error)
+	// 分页读取会话历史消息。
 	ListConversationMessages(context.Context, *ListConversationMessagesRequest) (*ListConversationMessagesReply, error)
 	// 调用方先授权业务资源，并在 metadata 传入资源所属租户。
 	LookupGroupConversations(context.Context, *LookupGroupConversationsRequest) (*LookupGroupConversationsReply, error)

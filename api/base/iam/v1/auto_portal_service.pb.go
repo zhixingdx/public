@@ -30,7 +30,7 @@ var File_base_iam_v1_auto_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_iam_v1_auto_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"%base/iam/v1/auto_portal_service.proto\x12\fapi.base.iam\x1a\x19apicommon/v1/common.proto\x1a\x1ebase/iam/v1/auto_message.proto\x1a%base/iam/v1/auto_portal_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xf9l\n" +
+	"%base/iam/v1/auto_portal_service.proto\x12\fapi.base.iam\x1a\x19apicommon/v1/common.proto\x1a%base/iam/v1/auto_portal_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xc8l\n" +
 	"\rBaseIamPortal\x12Z\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/base/iam/portal/health\x12\x94\x01\n" +
 	"\rAddDepartment\x12(.api.base.iam.AddDepartmentPortalRequest\x1a).api.base.iam.DepartmentPortalDetailReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/portal/department/add\x12\xa2\x01\n" +
@@ -42,7 +42,8 @@ const file_base_iam_v1_auto_portal_service_proto_rawDesc = "" +
 	"\rDelDepartment\x12*.api.base.iam.MultiDepartmentPortalRequest\x1a\x15.api.apicommon.BigNum\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/portal/department/del\x12\xa0\x01\n" +
 	"\x12QueryOneDepartment\x12*.api.base.iam.QueryDepartmentPortalRequest\x1a).api.base.iam.DepartmentPortalDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/iam/portal/department/queryOne\x12\x99\x01\n" +
 	"\x0fQueryDepartment\x12*.api.base.iam.QueryDepartmentPortalRequest\x1a(.api.base.iam.DepartmentPortalMultiReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/iam/portal/department/query\x12\x95\x01\n" +
-	"\x0eListDepartment\x12).api.base.iam.ListDepartmentPortalRequest\x1a'.api.base.iam.DepartmentPortalListReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/portal/department/list\x12\x88\x01\n" +
+	"\x0eListDepartment\x12).api.base.iam.ListDepartmentPortalRequest\x1a'.api.base.iam.DepartmentPortalListReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/portal/department/list\x12\x93\x01\n" +
+	"\rAllDepartment\x12(.api.base.iam.AllDepartmentPortalRequest\x1a(.api.base.iam.DepartmentPortalMultiReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/portal/department/all\x12\x88\x01\n" +
 	"\x10EnableDepartment\x12*.api.base.iam.MultiDepartmentPortalRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/iam/portal/department/enable\x12\x8a\x01\n" +
 	"\x11DisableDepartment\x12*.api.base.iam.MultiDepartmentPortalRequest\x1a\x15.api.apicommon.BigNum\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/iam/portal/department/disable\x12\xa0\x01\n" +
 	"\x11RestoreDepartment\x12,.api.base.iam.RestoreDepartmentPortalRequest\x1a).api.base.iam.DepartmentPortalDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/iam/portal/department/restore\x12\x8e\x01\n" +
@@ -64,8 +65,8 @@ const file_base_iam_v1_auto_portal_service_proto_rawDesc = "" +
 	"\rQueryOneGroup\x12%.api.base.iam.QueryGroupPortalRequest\x1a$.api.base.iam.GroupPortalDetailReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/portal/group/queryOne\x12\x85\x01\n" +
 	"\n" +
 	"QueryGroup\x12%.api.base.iam.QueryGroupPortalRequest\x1a#.api.base.iam.GroupPortalMultiReply\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/iam/portal/group/query\x12\x81\x01\n" +
-	"\tListGroup\x12$.api.base.iam.ListGroupPortalRequest\x1a\".api.base.iam.GroupPortalListReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/iam/portal/group/list\x12o\n" +
-	"\bAllGroup\x12\x16.google.protobuf.Empty\x1a#.api.base.iam.GroupPortalMultiReply\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/base/iam/portal/group/all\x12y\n" +
+	"\tListGroup\x12$.api.base.iam.ListGroupPortalRequest\x1a\".api.base.iam.GroupPortalListReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/iam/portal/group/list\x12\x7f\n" +
+	"\bAllGroup\x12#.api.base.iam.AllGroupPortalRequest\x1a#.api.base.iam.GroupPortalMultiReply\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/base/iam/portal/group/all\x12y\n" +
 	"\vEnableGroup\x12%.api.base.iam.MultiGroupPortalRequest\x1a\x15.api.apicommon.BigNum\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/iam/portal/group/enable\x12{\n" +
 	"\fDisableGroup\x12%.api.base.iam.MultiGroupPortalRequest\x1a\x15.api.apicommon.BigNum\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/portal/group/disable\x12\x8c\x01\n" +
 	"\fRestoreGroup\x12'.api.base.iam.RestoreGroupPortalRequest\x1a$.api.base.iam.GroupPortalDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/portal/group/restore\x12\x7f\n" +
@@ -79,12 +80,11 @@ const file_base_iam_v1_auto_portal_service_proto_rawDesc = "" +
 	"\vDelGroupRel\x12(.api.base.iam.MultiGroupRelPortalRequest\x1a\x15.api.apicommon.BigNum\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/iam/portal/groupRel/del\x12\x98\x01\n" +
 	"\x10QueryOneGroupRel\x12(.api.base.iam.QueryGroupRelPortalRequest\x1a'.api.base.iam.GroupRelPortalDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/iam/portal/groupRel/queryOne\x12\x91\x01\n" +
 	"\rQueryGroupRel\x12(.api.base.iam.QueryGroupRelPortalRequest\x1a&.api.base.iam.GroupRelPortalMultiReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/portal/groupRel/query\x12\x8d\x01\n" +
-	"\fListGroupRel\x12'.api.base.iam.ListGroupRelPortalRequest\x1a%.api.base.iam.GroupRelPortalListReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/portal/groupRel/list\x12x\n" +
-	"\vAllGroupRel\x12\x16.google.protobuf.Empty\x1a&.api.base.iam.GroupRelPortalMultiReply\")\x82\xd3\xe4\x93\x02#\x12!/api/base/iam/portal/groupRel/all\x12\x82\x01\n" +
+	"\fListGroupRel\x12'.api.base.iam.ListGroupRelPortalRequest\x1a%.api.base.iam.GroupRelPortalListReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/portal/groupRel/list\x12\x8b\x01\n" +
+	"\vAllGroupRel\x12&.api.base.iam.AllGroupRelPortalRequest\x1a&.api.base.iam.GroupRelPortalMultiReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/iam/portal/groupRel/all\x12\x82\x01\n" +
 	"\x0eEnableGroupRel\x12(.api.base.iam.MultiGroupRelPortalRequest\x1a\x15.api.apicommon.BigNum\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/portal/groupRel/enable\x12\x84\x01\n" +
 	"\x0fDisableGroupRel\x12(.api.base.iam.MultiGroupRelPortalRequest\x1a\x15.api.apicommon.BigNum\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/iam/portal/groupRel/disable\x12\x88\x01\n" +
-	"\x13GetGroupRelAllCache\x12\x16.google.protobuf.Empty\x1a&.api.base.iam.GroupRelPortalMultiReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/iam/portal/groupRel/getAllCache\x12\x88\x01\n" +
-	"\x13GetPoliciesAllCache\x12\x16.google.protobuf.Empty\x1a&.api.base.iam.PoliciesPortalMultiReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/iam/portal/policies/getAllCache\x12\x98\x01\n" +
+	"\x13GetGroupRelAllCache\x12\x16.google.protobuf.Empty\x1a&.api.base.iam.GroupRelPortalMultiReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/iam/portal/groupRel/getAllCache\x12\x98\x01\n" +
 	"\x0eAddPrivateRole\x12).api.base.iam.AddPrivateRolePortalRequest\x1a*.api.base.iam.PrivateRolePortalDetailReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/portal/privateRole/add\x12\xa6\x01\n" +
 	"\x13BatchAddPrivateRole\x12..api.base.iam.BatchAddPrivateRolePortalRequest\x1a).api.base.iam.PrivateRolePortalMultiReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/iam/portal/privateRole/batchAdd\x12\x9b\x01\n" +
 	"\x0fEditPrivateRole\x12*.api.base.iam.EditPrivateRolePortalRequest\x1a*.api.base.iam.PrivateRolePortalDetailReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/iam/portal/privateRole/edit\x12\xa9\x01\n" +
@@ -94,10 +94,8 @@ const file_base_iam_v1_auto_portal_service_proto_rawDesc = "" +
 	"\x0eDelPrivateRole\x12+.api.base.iam.MultiPrivateRolePortalRequest\x1a\x15.api.apicommon.BigNum\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/portal/privateRole/del\x12\xa4\x01\n" +
 	"\x13QueryOnePrivateRole\x12+.api.base.iam.QueryPrivateRolePortalRequest\x1a*.api.base.iam.PrivateRolePortalDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/iam/portal/privateRole/queryOne\x12\x9d\x01\n" +
 	"\x10QueryPrivateRole\x12+.api.base.iam.QueryPrivateRolePortalRequest\x1a).api.base.iam.PrivateRolePortalMultiReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/iam/portal/privateRole/query\x12\x99\x01\n" +
-	"\x0fListPrivateRole\x12*.api.base.iam.ListPrivateRolePortalRequest\x1a(.api.base.iam.PrivateRolePortalListReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/iam/portal/privateRole/list\x12\x81\x01\n" +
-	"\x0eAllPrivateRole\x12\x16.google.protobuf.Empty\x1a).api.base.iam.PrivateRolePortalMultiReply\",\x82\xd3\xe4\x93\x02&\x12$/api/base/iam/portal/privateRole/all\x12t\n" +
-	"\bTreeRole\x12\x1d.api.base.iam.TreeRoleRequest\x1a!.api.base.iam.RolePortalTreeReply\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/base/iam/portal/role/tree\x12~\n" +
-	"\rTreeCacheRole\x12\x1d.api.base.iam.TreeRoleRequest\x1a!.api.base.iam.RolePortalTreeReply\"+\x82\xd3\xe4\x93\x02%\x12#/api/base/iam/portal/role/treeCache\x12\x80\x01\n" +
+	"\x0fListPrivateRole\x12*.api.base.iam.ListPrivateRolePortalRequest\x1a(.api.base.iam.PrivateRolePortalListReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/iam/portal/privateRole/list\x12\x97\x01\n" +
+	"\x0eAllPrivateRole\x12).api.base.iam.AllPrivateRolePortalRequest\x1a).api.base.iam.PrivateRolePortalMultiReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/portal/privateRole/all\x12\x80\x01\n" +
 	"\bAddStaff\x12#.api.base.iam.AddStaffPortalRequest\x1a$.api.base.iam.StaffPortalDetailReply\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/base/iam/portal/staff/add\x12\x8e\x01\n" +
 	"\rBatchAddStaff\x12(.api.base.iam.BatchAddStaffPortalRequest\x1a#.api.base.iam.StaffPortalMultiReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/portal/staff/batchAdd\x12\x83\x01\n" +
 	"\tEditStaff\x12$.api.base.iam.EditStaffPortalRequest\x1a$.api.base.iam.StaffPortalDetailReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/iam/portal/staff/edit\x12\x91\x01\n" +
@@ -111,7 +109,8 @@ const file_base_iam_v1_auto_portal_service_proto_rawDesc = "" +
 	"QueryStaff\x12%.api.base.iam.QueryStaffPortalRequest\x1a\".api.base.iam.StaffPortalRowsReply\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/iam/portal/staff/query\x12w\n" +
 	"\n" +
 	"CountStaff\x12%.api.base.iam.QueryStaffPortalRequest\x1a\x15.api.apicommon.BigNum\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/iam/portal/staff/count\x12\x81\x01\n" +
-	"\tListStaff\x12$.api.base.iam.ListStaffPortalRequest\x1a\".api.base.iam.StaffPortalListReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/iam/portal/staff/list\x12y\n" +
+	"\tListStaff\x12$.api.base.iam.ListStaffPortalRequest\x1a\".api.base.iam.StaffPortalListReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/iam/portal/staff/list\x12~\n" +
+	"\bAllStaff\x12#.api.base.iam.AllStaffPortalRequest\x1a\".api.base.iam.StaffPortalRowsReply\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/base/iam/portal/staff/all\x12y\n" +
 	"\vEnableStaff\x12%.api.base.iam.MultiStaffPortalRequest\x1a\x15.api.apicommon.BigNum\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/iam/portal/staff/enable\x12{\n" +
 	"\fDisableStaff\x12%.api.base.iam.MultiStaffPortalRequest\x1a\x15.api.apicommon.BigNum\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/portal/staff/disable\x12\x8c\x01\n" +
 	"\fRestoreStaff\x12'.api.base.iam.RestoreStaffPortalRequest\x1a$.api.base.iam.StaffPortalDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/portal/staff/restore\x12\x87\x01\n" +
@@ -146,70 +145,72 @@ var file_base_iam_v1_auto_portal_service_proto_goTypes = []any{
 	(*MultiDepartmentPortalRequest)(nil),            // 6: api.base.iam.MultiDepartmentPortalRequest
 	(*QueryDepartmentPortalRequest)(nil),            // 7: api.base.iam.QueryDepartmentPortalRequest
 	(*ListDepartmentPortalRequest)(nil),             // 8: api.base.iam.ListDepartmentPortalRequest
-	(*RestoreDepartmentPortalRequest)(nil),          // 9: api.base.iam.RestoreDepartmentPortalRequest
-	(*QueryDepartmentPortalCrossTenantRequest)(nil), // 10: api.base.iam.QueryDepartmentPortalCrossTenantRequest
-	(*ListDepartmentPortalCrossTenantRequest)(nil),  // 11: api.base.iam.ListDepartmentPortalCrossTenantRequest
-	(*AddGroupPortalRequest)(nil),                   // 12: api.base.iam.AddGroupPortalRequest
-	(*BatchAddGroupPortalRequest)(nil),              // 13: api.base.iam.BatchAddGroupPortalRequest
-	(*EditGroupPortalRequest)(nil),                  // 14: api.base.iam.EditGroupPortalRequest
-	(*BatchEditGroupPortalRequest)(nil),             // 15: api.base.iam.BatchEditGroupPortalRequest
-	(*OneGroupPortalRequest)(nil),                   // 16: api.base.iam.OneGroupPortalRequest
-	(*MultiGroupPortalRequest)(nil),                 // 17: api.base.iam.MultiGroupPortalRequest
-	(*QueryGroupPortalRequest)(nil),                 // 18: api.base.iam.QueryGroupPortalRequest
-	(*ListGroupPortalRequest)(nil),                  // 19: api.base.iam.ListGroupPortalRequest
-	(*RestoreGroupPortalRequest)(nil),               // 20: api.base.iam.RestoreGroupPortalRequest
-	(*AddGroupRelPortalRequest)(nil),                // 21: api.base.iam.AddGroupRelPortalRequest
-	(*BatchAddGroupRelPortalRequest)(nil),           // 22: api.base.iam.BatchAddGroupRelPortalRequest
-	(*EditGroupRelPortalRequest)(nil),               // 23: api.base.iam.EditGroupRelPortalRequest
-	(*BatchEditGroupRelPortalRequest)(nil),          // 24: api.base.iam.BatchEditGroupRelPortalRequest
-	(*OneGroupRelPortalRequest)(nil),                // 25: api.base.iam.OneGroupRelPortalRequest
-	(*MultiGroupRelPortalRequest)(nil),              // 26: api.base.iam.MultiGroupRelPortalRequest
-	(*QueryGroupRelPortalRequest)(nil),              // 27: api.base.iam.QueryGroupRelPortalRequest
-	(*ListGroupRelPortalRequest)(nil),               // 28: api.base.iam.ListGroupRelPortalRequest
-	(*AddPrivateRolePortalRequest)(nil),             // 29: api.base.iam.AddPrivateRolePortalRequest
-	(*BatchAddPrivateRolePortalRequest)(nil),        // 30: api.base.iam.BatchAddPrivateRolePortalRequest
-	(*EditPrivateRolePortalRequest)(nil),            // 31: api.base.iam.EditPrivateRolePortalRequest
-	(*BatchEditPrivateRolePortalRequest)(nil),       // 32: api.base.iam.BatchEditPrivateRolePortalRequest
-	(*OnePrivateRolePortalRequest)(nil),             // 33: api.base.iam.OnePrivateRolePortalRequest
-	(*MultiPrivateRolePortalRequest)(nil),           // 34: api.base.iam.MultiPrivateRolePortalRequest
-	(*QueryPrivateRolePortalRequest)(nil),           // 35: api.base.iam.QueryPrivateRolePortalRequest
-	(*ListPrivateRolePortalRequest)(nil),            // 36: api.base.iam.ListPrivateRolePortalRequest
-	(*TreeRoleRequest)(nil),                         // 37: api.base.iam.TreeRoleRequest
-	(*AddStaffPortalRequest)(nil),                   // 38: api.base.iam.AddStaffPortalRequest
-	(*BatchAddStaffPortalRequest)(nil),              // 39: api.base.iam.BatchAddStaffPortalRequest
-	(*EditStaffPortalRequest)(nil),                  // 40: api.base.iam.EditStaffPortalRequest
-	(*BatchEditStaffPortalRequest)(nil),             // 41: api.base.iam.BatchEditStaffPortalRequest
-	(*OneStaffPortalRequest)(nil),                   // 42: api.base.iam.OneStaffPortalRequest
-	(*MultiStaffPortalRequest)(nil),                 // 43: api.base.iam.MultiStaffPortalRequest
-	(*QueryStaffPortalRequest)(nil),                 // 44: api.base.iam.QueryStaffPortalRequest
-	(*ListStaffPortalRequest)(nil),                  // 45: api.base.iam.ListStaffPortalRequest
-	(*RestoreStaffPortalRequest)(nil),               // 46: api.base.iam.RestoreStaffPortalRequest
-	(*QueryStaffPortalCrossTenantRequest)(nil),      // 47: api.base.iam.QueryStaffPortalCrossTenantRequest
-	(*ListStaffPortalCrossTenantRequest)(nil),       // 48: api.base.iam.ListStaffPortalCrossTenantRequest
-	(*v1.Bool)(nil),                                 // 49: api.apicommon.Bool
-	(*DepartmentPortalDetailReply)(nil),             // 50: api.base.iam.DepartmentPortalDetailReply
-	(*DepartmentPortalMultiReply)(nil),              // 51: api.base.iam.DepartmentPortalMultiReply
-	(*v1.BigNum)(nil),                               // 52: api.apicommon.BigNum
-	(*DepartmentPortalListReply)(nil),               // 53: api.base.iam.DepartmentPortalListReply
-	(*GroupPortalDetailReply)(nil),                  // 54: api.base.iam.GroupPortalDetailReply
-	(*GroupPortalMultiReply)(nil),                   // 55: api.base.iam.GroupPortalMultiReply
-	(*GroupPortalListReply)(nil),                    // 56: api.base.iam.GroupPortalListReply
-	(*GroupRelPortalDetailReply)(nil),               // 57: api.base.iam.GroupRelPortalDetailReply
-	(*GroupRelPortalMultiReply)(nil),                // 58: api.base.iam.GroupRelPortalMultiReply
-	(*GroupRelPortalListReply)(nil),                 // 59: api.base.iam.GroupRelPortalListReply
-	(*PoliciesPortalMultiReply)(nil),                // 60: api.base.iam.PoliciesPortalMultiReply
-	(*PrivateRolePortalDetailReply)(nil),            // 61: api.base.iam.PrivateRolePortalDetailReply
-	(*PrivateRolePortalMultiReply)(nil),             // 62: api.base.iam.PrivateRolePortalMultiReply
-	(*PrivateRolePortalListReply)(nil),              // 63: api.base.iam.PrivateRolePortalListReply
-	(*RolePortalTreeReply)(nil),                     // 64: api.base.iam.RolePortalTreeReply
-	(*StaffPortalDetailReply)(nil),                  // 65: api.base.iam.StaffPortalDetailReply
-	(*StaffPortalMultiReply)(nil),                   // 66: api.base.iam.StaffPortalMultiReply
-	(*StaffPortalRowsReply)(nil),                    // 67: api.base.iam.StaffPortalRowsReply
-	(*StaffPortalListReply)(nil),                    // 68: api.base.iam.StaffPortalListReply
-	(*StaffPortalPublicDetailReply)(nil),            // 69: api.base.iam.StaffPortalPublicDetailReply
-	(*StaffPortalPublicMultiReply)(nil),             // 70: api.base.iam.StaffPortalPublicMultiReply
-	(*StaffPortalPublicListReply)(nil),              // 71: api.base.iam.StaffPortalPublicListReply
-	(*StaffPortalRowsItem)(nil),                     // 72: api.base.iam.StaffPortalRowsItem
+	(*AllDepartmentPortalRequest)(nil),              // 9: api.base.iam.AllDepartmentPortalRequest
+	(*RestoreDepartmentPortalRequest)(nil),          // 10: api.base.iam.RestoreDepartmentPortalRequest
+	(*QueryDepartmentPortalCrossTenantRequest)(nil), // 11: api.base.iam.QueryDepartmentPortalCrossTenantRequest
+	(*ListDepartmentPortalCrossTenantRequest)(nil),  // 12: api.base.iam.ListDepartmentPortalCrossTenantRequest
+	(*AddGroupPortalRequest)(nil),                   // 13: api.base.iam.AddGroupPortalRequest
+	(*BatchAddGroupPortalRequest)(nil),              // 14: api.base.iam.BatchAddGroupPortalRequest
+	(*EditGroupPortalRequest)(nil),                  // 15: api.base.iam.EditGroupPortalRequest
+	(*BatchEditGroupPortalRequest)(nil),             // 16: api.base.iam.BatchEditGroupPortalRequest
+	(*OneGroupPortalRequest)(nil),                   // 17: api.base.iam.OneGroupPortalRequest
+	(*MultiGroupPortalRequest)(nil),                 // 18: api.base.iam.MultiGroupPortalRequest
+	(*QueryGroupPortalRequest)(nil),                 // 19: api.base.iam.QueryGroupPortalRequest
+	(*ListGroupPortalRequest)(nil),                  // 20: api.base.iam.ListGroupPortalRequest
+	(*AllGroupPortalRequest)(nil),                   // 21: api.base.iam.AllGroupPortalRequest
+	(*RestoreGroupPortalRequest)(nil),               // 22: api.base.iam.RestoreGroupPortalRequest
+	(*AddGroupRelPortalRequest)(nil),                // 23: api.base.iam.AddGroupRelPortalRequest
+	(*BatchAddGroupRelPortalRequest)(nil),           // 24: api.base.iam.BatchAddGroupRelPortalRequest
+	(*EditGroupRelPortalRequest)(nil),               // 25: api.base.iam.EditGroupRelPortalRequest
+	(*BatchEditGroupRelPortalRequest)(nil),          // 26: api.base.iam.BatchEditGroupRelPortalRequest
+	(*OneGroupRelPortalRequest)(nil),                // 27: api.base.iam.OneGroupRelPortalRequest
+	(*MultiGroupRelPortalRequest)(nil),              // 28: api.base.iam.MultiGroupRelPortalRequest
+	(*QueryGroupRelPortalRequest)(nil),              // 29: api.base.iam.QueryGroupRelPortalRequest
+	(*ListGroupRelPortalRequest)(nil),               // 30: api.base.iam.ListGroupRelPortalRequest
+	(*AllGroupRelPortalRequest)(nil),                // 31: api.base.iam.AllGroupRelPortalRequest
+	(*AddPrivateRolePortalRequest)(nil),             // 32: api.base.iam.AddPrivateRolePortalRequest
+	(*BatchAddPrivateRolePortalRequest)(nil),        // 33: api.base.iam.BatchAddPrivateRolePortalRequest
+	(*EditPrivateRolePortalRequest)(nil),            // 34: api.base.iam.EditPrivateRolePortalRequest
+	(*BatchEditPrivateRolePortalRequest)(nil),       // 35: api.base.iam.BatchEditPrivateRolePortalRequest
+	(*OnePrivateRolePortalRequest)(nil),             // 36: api.base.iam.OnePrivateRolePortalRequest
+	(*MultiPrivateRolePortalRequest)(nil),           // 37: api.base.iam.MultiPrivateRolePortalRequest
+	(*QueryPrivateRolePortalRequest)(nil),           // 38: api.base.iam.QueryPrivateRolePortalRequest
+	(*ListPrivateRolePortalRequest)(nil),            // 39: api.base.iam.ListPrivateRolePortalRequest
+	(*AllPrivateRolePortalRequest)(nil),             // 40: api.base.iam.AllPrivateRolePortalRequest
+	(*AddStaffPortalRequest)(nil),                   // 41: api.base.iam.AddStaffPortalRequest
+	(*BatchAddStaffPortalRequest)(nil),              // 42: api.base.iam.BatchAddStaffPortalRequest
+	(*EditStaffPortalRequest)(nil),                  // 43: api.base.iam.EditStaffPortalRequest
+	(*BatchEditStaffPortalRequest)(nil),             // 44: api.base.iam.BatchEditStaffPortalRequest
+	(*OneStaffPortalRequest)(nil),                   // 45: api.base.iam.OneStaffPortalRequest
+	(*MultiStaffPortalRequest)(nil),                 // 46: api.base.iam.MultiStaffPortalRequest
+	(*QueryStaffPortalRequest)(nil),                 // 47: api.base.iam.QueryStaffPortalRequest
+	(*ListStaffPortalRequest)(nil),                  // 48: api.base.iam.ListStaffPortalRequest
+	(*AllStaffPortalRequest)(nil),                   // 49: api.base.iam.AllStaffPortalRequest
+	(*RestoreStaffPortalRequest)(nil),               // 50: api.base.iam.RestoreStaffPortalRequest
+	(*QueryStaffPortalCrossTenantRequest)(nil),      // 51: api.base.iam.QueryStaffPortalCrossTenantRequest
+	(*ListStaffPortalCrossTenantRequest)(nil),       // 52: api.base.iam.ListStaffPortalCrossTenantRequest
+	(*v1.Bool)(nil),                                 // 53: api.apicommon.Bool
+	(*DepartmentPortalDetailReply)(nil),             // 54: api.base.iam.DepartmentPortalDetailReply
+	(*DepartmentPortalMultiReply)(nil),              // 55: api.base.iam.DepartmentPortalMultiReply
+	(*v1.BigNum)(nil),                               // 56: api.apicommon.BigNum
+	(*DepartmentPortalListReply)(nil),               // 57: api.base.iam.DepartmentPortalListReply
+	(*GroupPortalDetailReply)(nil),                  // 58: api.base.iam.GroupPortalDetailReply
+	(*GroupPortalMultiReply)(nil),                   // 59: api.base.iam.GroupPortalMultiReply
+	(*GroupPortalListReply)(nil),                    // 60: api.base.iam.GroupPortalListReply
+	(*GroupRelPortalDetailReply)(nil),               // 61: api.base.iam.GroupRelPortalDetailReply
+	(*GroupRelPortalMultiReply)(nil),                // 62: api.base.iam.GroupRelPortalMultiReply
+	(*GroupRelPortalListReply)(nil),                 // 63: api.base.iam.GroupRelPortalListReply
+	(*PrivateRolePortalDetailReply)(nil),            // 64: api.base.iam.PrivateRolePortalDetailReply
+	(*PrivateRolePortalMultiReply)(nil),             // 65: api.base.iam.PrivateRolePortalMultiReply
+	(*PrivateRolePortalListReply)(nil),              // 66: api.base.iam.PrivateRolePortalListReply
+	(*StaffPortalDetailReply)(nil),                  // 67: api.base.iam.StaffPortalDetailReply
+	(*StaffPortalMultiReply)(nil),                   // 68: api.base.iam.StaffPortalMultiReply
+	(*StaffPortalRowsReply)(nil),                    // 69: api.base.iam.StaffPortalRowsReply
+	(*StaffPortalListReply)(nil),                    // 70: api.base.iam.StaffPortalListReply
+	(*StaffPortalPublicDetailReply)(nil),            // 71: api.base.iam.StaffPortalPublicDetailReply
+	(*StaffPortalPublicMultiReply)(nil),             // 72: api.base.iam.StaffPortalPublicMultiReply
+	(*StaffPortalPublicListReply)(nil),              // 73: api.base.iam.StaffPortalPublicListReply
+	(*StaffPortalRowsItem)(nil),                     // 74: api.base.iam.StaffPortalRowsItem
 }
 var file_base_iam_v1_auto_portal_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.iam.BaseIamPortal.Health:input_type -> google.protobuf.Empty
@@ -223,191 +224,189 @@ var file_base_iam_v1_auto_portal_service_proto_depIdxs = []int32{
 	7,  // 8: api.base.iam.BaseIamPortal.QueryOneDepartment:input_type -> api.base.iam.QueryDepartmentPortalRequest
 	7,  // 9: api.base.iam.BaseIamPortal.QueryDepartment:input_type -> api.base.iam.QueryDepartmentPortalRequest
 	8,  // 10: api.base.iam.BaseIamPortal.ListDepartment:input_type -> api.base.iam.ListDepartmentPortalRequest
-	6,  // 11: api.base.iam.BaseIamPortal.EnableDepartment:input_type -> api.base.iam.MultiDepartmentPortalRequest
-	6,  // 12: api.base.iam.BaseIamPortal.DisableDepartment:input_type -> api.base.iam.MultiDepartmentPortalRequest
-	9,  // 13: api.base.iam.BaseIamPortal.RestoreDepartment:input_type -> api.base.iam.RestoreDepartmentPortalRequest
-	0,  // 14: api.base.iam.BaseIamPortal.GetDepartmentAllCache:input_type -> google.protobuf.Empty
-	5,  // 15: api.base.iam.BaseIamPortal.DetailDepartmentCrossTenant:input_type -> api.base.iam.OneDepartmentPortalRequest
-	6,  // 16: api.base.iam.BaseIamPortal.MultiDepartmentCrossTenant:input_type -> api.base.iam.MultiDepartmentPortalRequest
-	10, // 17: api.base.iam.BaseIamPortal.QueryOneDepartmentCrossTenant:input_type -> api.base.iam.QueryDepartmentPortalCrossTenantRequest
-	10, // 18: api.base.iam.BaseIamPortal.QueryDepartmentCrossTenant:input_type -> api.base.iam.QueryDepartmentPortalCrossTenantRequest
-	10, // 19: api.base.iam.BaseIamPortal.CountDepartmentCrossTenant:input_type -> api.base.iam.QueryDepartmentPortalCrossTenantRequest
-	11, // 20: api.base.iam.BaseIamPortal.ListDepartmentCrossTenant:input_type -> api.base.iam.ListDepartmentPortalCrossTenantRequest
-	12, // 21: api.base.iam.BaseIamPortal.AddGroup:input_type -> api.base.iam.AddGroupPortalRequest
-	13, // 22: api.base.iam.BaseIamPortal.BatchAddGroup:input_type -> api.base.iam.BatchAddGroupPortalRequest
-	14, // 23: api.base.iam.BaseIamPortal.EditGroup:input_type -> api.base.iam.EditGroupPortalRequest
-	15, // 24: api.base.iam.BaseIamPortal.BatchEditGroup:input_type -> api.base.iam.BatchEditGroupPortalRequest
-	16, // 25: api.base.iam.BaseIamPortal.DetailGroup:input_type -> api.base.iam.OneGroupPortalRequest
-	17, // 26: api.base.iam.BaseIamPortal.MultiGroup:input_type -> api.base.iam.MultiGroupPortalRequest
-	17, // 27: api.base.iam.BaseIamPortal.DelGroup:input_type -> api.base.iam.MultiGroupPortalRequest
-	18, // 28: api.base.iam.BaseIamPortal.QueryOneGroup:input_type -> api.base.iam.QueryGroupPortalRequest
-	18, // 29: api.base.iam.BaseIamPortal.QueryGroup:input_type -> api.base.iam.QueryGroupPortalRequest
-	19, // 30: api.base.iam.BaseIamPortal.ListGroup:input_type -> api.base.iam.ListGroupPortalRequest
-	0,  // 31: api.base.iam.BaseIamPortal.AllGroup:input_type -> google.protobuf.Empty
-	17, // 32: api.base.iam.BaseIamPortal.EnableGroup:input_type -> api.base.iam.MultiGroupPortalRequest
-	17, // 33: api.base.iam.BaseIamPortal.DisableGroup:input_type -> api.base.iam.MultiGroupPortalRequest
-	20, // 34: api.base.iam.BaseIamPortal.RestoreGroup:input_type -> api.base.iam.RestoreGroupPortalRequest
-	0,  // 35: api.base.iam.BaseIamPortal.GetGroupAllCache:input_type -> google.protobuf.Empty
-	21, // 36: api.base.iam.BaseIamPortal.AddGroupRel:input_type -> api.base.iam.AddGroupRelPortalRequest
-	22, // 37: api.base.iam.BaseIamPortal.BatchAddGroupRel:input_type -> api.base.iam.BatchAddGroupRelPortalRequest
-	23, // 38: api.base.iam.BaseIamPortal.EditGroupRel:input_type -> api.base.iam.EditGroupRelPortalRequest
-	24, // 39: api.base.iam.BaseIamPortal.BatchEditGroupRel:input_type -> api.base.iam.BatchEditGroupRelPortalRequest
-	25, // 40: api.base.iam.BaseIamPortal.DetailGroupRel:input_type -> api.base.iam.OneGroupRelPortalRequest
-	26, // 41: api.base.iam.BaseIamPortal.MultiGroupRel:input_type -> api.base.iam.MultiGroupRelPortalRequest
-	26, // 42: api.base.iam.BaseIamPortal.DelGroupRel:input_type -> api.base.iam.MultiGroupRelPortalRequest
-	27, // 43: api.base.iam.BaseIamPortal.QueryOneGroupRel:input_type -> api.base.iam.QueryGroupRelPortalRequest
-	27, // 44: api.base.iam.BaseIamPortal.QueryGroupRel:input_type -> api.base.iam.QueryGroupRelPortalRequest
-	28, // 45: api.base.iam.BaseIamPortal.ListGroupRel:input_type -> api.base.iam.ListGroupRelPortalRequest
-	0,  // 46: api.base.iam.BaseIamPortal.AllGroupRel:input_type -> google.protobuf.Empty
-	26, // 47: api.base.iam.BaseIamPortal.EnableGroupRel:input_type -> api.base.iam.MultiGroupRelPortalRequest
-	26, // 48: api.base.iam.BaseIamPortal.DisableGroupRel:input_type -> api.base.iam.MultiGroupRelPortalRequest
-	0,  // 49: api.base.iam.BaseIamPortal.GetGroupRelAllCache:input_type -> google.protobuf.Empty
-	0,  // 50: api.base.iam.BaseIamPortal.GetPoliciesAllCache:input_type -> google.protobuf.Empty
-	29, // 51: api.base.iam.BaseIamPortal.AddPrivateRole:input_type -> api.base.iam.AddPrivateRolePortalRequest
-	30, // 52: api.base.iam.BaseIamPortal.BatchAddPrivateRole:input_type -> api.base.iam.BatchAddPrivateRolePortalRequest
-	31, // 53: api.base.iam.BaseIamPortal.EditPrivateRole:input_type -> api.base.iam.EditPrivateRolePortalRequest
-	32, // 54: api.base.iam.BaseIamPortal.BatchEditPrivateRole:input_type -> api.base.iam.BatchEditPrivateRolePortalRequest
-	33, // 55: api.base.iam.BaseIamPortal.DetailPrivateRole:input_type -> api.base.iam.OnePrivateRolePortalRequest
-	34, // 56: api.base.iam.BaseIamPortal.MultiPrivateRole:input_type -> api.base.iam.MultiPrivateRolePortalRequest
-	34, // 57: api.base.iam.BaseIamPortal.DelPrivateRole:input_type -> api.base.iam.MultiPrivateRolePortalRequest
-	35, // 58: api.base.iam.BaseIamPortal.QueryOnePrivateRole:input_type -> api.base.iam.QueryPrivateRolePortalRequest
-	35, // 59: api.base.iam.BaseIamPortal.QueryPrivateRole:input_type -> api.base.iam.QueryPrivateRolePortalRequest
-	36, // 60: api.base.iam.BaseIamPortal.ListPrivateRole:input_type -> api.base.iam.ListPrivateRolePortalRequest
-	0,  // 61: api.base.iam.BaseIamPortal.AllPrivateRole:input_type -> google.protobuf.Empty
-	37, // 62: api.base.iam.BaseIamPortal.TreeRole:input_type -> api.base.iam.TreeRoleRequest
-	37, // 63: api.base.iam.BaseIamPortal.TreeCacheRole:input_type -> api.base.iam.TreeRoleRequest
-	38, // 64: api.base.iam.BaseIamPortal.AddStaff:input_type -> api.base.iam.AddStaffPortalRequest
-	39, // 65: api.base.iam.BaseIamPortal.BatchAddStaff:input_type -> api.base.iam.BatchAddStaffPortalRequest
-	40, // 66: api.base.iam.BaseIamPortal.EditStaff:input_type -> api.base.iam.EditStaffPortalRequest
-	41, // 67: api.base.iam.BaseIamPortal.BatchEditStaff:input_type -> api.base.iam.BatchEditStaffPortalRequest
-	42, // 68: api.base.iam.BaseIamPortal.DetailStaff:input_type -> api.base.iam.OneStaffPortalRequest
-	43, // 69: api.base.iam.BaseIamPortal.MultiStaff:input_type -> api.base.iam.MultiStaffPortalRequest
-	43, // 70: api.base.iam.BaseIamPortal.DelStaff:input_type -> api.base.iam.MultiStaffPortalRequest
-	44, // 71: api.base.iam.BaseIamPortal.QueryOneStaff:input_type -> api.base.iam.QueryStaffPortalRequest
-	44, // 72: api.base.iam.BaseIamPortal.QueryStaff:input_type -> api.base.iam.QueryStaffPortalRequest
-	44, // 73: api.base.iam.BaseIamPortal.CountStaff:input_type -> api.base.iam.QueryStaffPortalRequest
-	45, // 74: api.base.iam.BaseIamPortal.ListStaff:input_type -> api.base.iam.ListStaffPortalRequest
-	43, // 75: api.base.iam.BaseIamPortal.EnableStaff:input_type -> api.base.iam.MultiStaffPortalRequest
-	43, // 76: api.base.iam.BaseIamPortal.DisableStaff:input_type -> api.base.iam.MultiStaffPortalRequest
-	46, // 77: api.base.iam.BaseIamPortal.RestoreStaff:input_type -> api.base.iam.RestoreStaffPortalRequest
-	42, // 78: api.base.iam.BaseIamPortal.GetStaffCache:input_type -> api.base.iam.OneStaffPortalRequest
-	43, // 79: api.base.iam.BaseIamPortal.MGetStaffCache:input_type -> api.base.iam.MultiStaffPortalRequest
-	0,  // 80: api.base.iam.BaseIamPortal.GetStaffAllCache:input_type -> google.protobuf.Empty
-	42, // 81: api.base.iam.BaseIamPortal.DetailStaffCrossTenant:input_type -> api.base.iam.OneStaffPortalRequest
-	43, // 82: api.base.iam.BaseIamPortal.MultiStaffCrossTenant:input_type -> api.base.iam.MultiStaffPortalRequest
-	47, // 83: api.base.iam.BaseIamPortal.QueryOneStaffCrossTenant:input_type -> api.base.iam.QueryStaffPortalCrossTenantRequest
-	47, // 84: api.base.iam.BaseIamPortal.QueryStaffCrossTenant:input_type -> api.base.iam.QueryStaffPortalCrossTenantRequest
-	47, // 85: api.base.iam.BaseIamPortal.CountStaffCrossTenant:input_type -> api.base.iam.QueryStaffPortalCrossTenantRequest
-	48, // 86: api.base.iam.BaseIamPortal.ListStaffCrossTenant:input_type -> api.base.iam.ListStaffPortalCrossTenantRequest
-	42, // 87: api.base.iam.BaseIamPortal.PublicDetailStaff:input_type -> api.base.iam.OneStaffPortalRequest
-	43, // 88: api.base.iam.BaseIamPortal.PublicMultiStaff:input_type -> api.base.iam.MultiStaffPortalRequest
-	44, // 89: api.base.iam.BaseIamPortal.PublicQueryStaff:input_type -> api.base.iam.QueryStaffPortalRequest
-	45, // 90: api.base.iam.BaseIamPortal.PublicListStaff:input_type -> api.base.iam.ListStaffPortalRequest
-	0,  // 91: api.base.iam.BaseIamPortal.PublicAllStaff:input_type -> google.protobuf.Empty
-	42, // 92: api.base.iam.BaseIamPortal.DetailStaffWithoutMask:input_type -> api.base.iam.OneStaffPortalRequest
-	43, // 93: api.base.iam.BaseIamPortal.MultiStaffWithoutMask:input_type -> api.base.iam.MultiStaffPortalRequest
-	44, // 94: api.base.iam.BaseIamPortal.QueryOneStaffWithoutMask:input_type -> api.base.iam.QueryStaffPortalRequest
-	44, // 95: api.base.iam.BaseIamPortal.QueryStaffWithoutMask:input_type -> api.base.iam.QueryStaffPortalRequest
-	45, // 96: api.base.iam.BaseIamPortal.ListStaffWithoutMask:input_type -> api.base.iam.ListStaffPortalRequest
-	49, // 97: api.base.iam.BaseIamPortal.Health:output_type -> api.apicommon.Bool
-	50, // 98: api.base.iam.BaseIamPortal.AddDepartment:output_type -> api.base.iam.DepartmentPortalDetailReply
-	51, // 99: api.base.iam.BaseIamPortal.BatchAddDepartment:output_type -> api.base.iam.DepartmentPortalMultiReply
-	50, // 100: api.base.iam.BaseIamPortal.EditDepartment:output_type -> api.base.iam.DepartmentPortalDetailReply
-	51, // 101: api.base.iam.BaseIamPortal.BatchEditDepartment:output_type -> api.base.iam.DepartmentPortalMultiReply
-	50, // 102: api.base.iam.BaseIamPortal.DetailDepartment:output_type -> api.base.iam.DepartmentPortalDetailReply
-	51, // 103: api.base.iam.BaseIamPortal.MultiDepartment:output_type -> api.base.iam.DepartmentPortalMultiReply
-	52, // 104: api.base.iam.BaseIamPortal.DelDepartment:output_type -> api.apicommon.BigNum
-	50, // 105: api.base.iam.BaseIamPortal.QueryOneDepartment:output_type -> api.base.iam.DepartmentPortalDetailReply
-	51, // 106: api.base.iam.BaseIamPortal.QueryDepartment:output_type -> api.base.iam.DepartmentPortalMultiReply
-	53, // 107: api.base.iam.BaseIamPortal.ListDepartment:output_type -> api.base.iam.DepartmentPortalListReply
-	52, // 108: api.base.iam.BaseIamPortal.EnableDepartment:output_type -> api.apicommon.BigNum
-	52, // 109: api.base.iam.BaseIamPortal.DisableDepartment:output_type -> api.apicommon.BigNum
-	50, // 110: api.base.iam.BaseIamPortal.RestoreDepartment:output_type -> api.base.iam.DepartmentPortalDetailReply
-	51, // 111: api.base.iam.BaseIamPortal.GetDepartmentAllCache:output_type -> api.base.iam.DepartmentPortalMultiReply
-	50, // 112: api.base.iam.BaseIamPortal.DetailDepartmentCrossTenant:output_type -> api.base.iam.DepartmentPortalDetailReply
-	51, // 113: api.base.iam.BaseIamPortal.MultiDepartmentCrossTenant:output_type -> api.base.iam.DepartmentPortalMultiReply
-	50, // 114: api.base.iam.BaseIamPortal.QueryOneDepartmentCrossTenant:output_type -> api.base.iam.DepartmentPortalDetailReply
-	51, // 115: api.base.iam.BaseIamPortal.QueryDepartmentCrossTenant:output_type -> api.base.iam.DepartmentPortalMultiReply
-	52, // 116: api.base.iam.BaseIamPortal.CountDepartmentCrossTenant:output_type -> api.apicommon.BigNum
-	53, // 117: api.base.iam.BaseIamPortal.ListDepartmentCrossTenant:output_type -> api.base.iam.DepartmentPortalListReply
-	54, // 118: api.base.iam.BaseIamPortal.AddGroup:output_type -> api.base.iam.GroupPortalDetailReply
-	55, // 119: api.base.iam.BaseIamPortal.BatchAddGroup:output_type -> api.base.iam.GroupPortalMultiReply
-	54, // 120: api.base.iam.BaseIamPortal.EditGroup:output_type -> api.base.iam.GroupPortalDetailReply
-	55, // 121: api.base.iam.BaseIamPortal.BatchEditGroup:output_type -> api.base.iam.GroupPortalMultiReply
-	54, // 122: api.base.iam.BaseIamPortal.DetailGroup:output_type -> api.base.iam.GroupPortalDetailReply
-	55, // 123: api.base.iam.BaseIamPortal.MultiGroup:output_type -> api.base.iam.GroupPortalMultiReply
-	52, // 124: api.base.iam.BaseIamPortal.DelGroup:output_type -> api.apicommon.BigNum
-	54, // 125: api.base.iam.BaseIamPortal.QueryOneGroup:output_type -> api.base.iam.GroupPortalDetailReply
-	55, // 126: api.base.iam.BaseIamPortal.QueryGroup:output_type -> api.base.iam.GroupPortalMultiReply
-	56, // 127: api.base.iam.BaseIamPortal.ListGroup:output_type -> api.base.iam.GroupPortalListReply
-	55, // 128: api.base.iam.BaseIamPortal.AllGroup:output_type -> api.base.iam.GroupPortalMultiReply
-	52, // 129: api.base.iam.BaseIamPortal.EnableGroup:output_type -> api.apicommon.BigNum
-	52, // 130: api.base.iam.BaseIamPortal.DisableGroup:output_type -> api.apicommon.BigNum
-	54, // 131: api.base.iam.BaseIamPortal.RestoreGroup:output_type -> api.base.iam.GroupPortalDetailReply
-	55, // 132: api.base.iam.BaseIamPortal.GetGroupAllCache:output_type -> api.base.iam.GroupPortalMultiReply
-	57, // 133: api.base.iam.BaseIamPortal.AddGroupRel:output_type -> api.base.iam.GroupRelPortalDetailReply
-	58, // 134: api.base.iam.BaseIamPortal.BatchAddGroupRel:output_type -> api.base.iam.GroupRelPortalMultiReply
-	57, // 135: api.base.iam.BaseIamPortal.EditGroupRel:output_type -> api.base.iam.GroupRelPortalDetailReply
-	58, // 136: api.base.iam.BaseIamPortal.BatchEditGroupRel:output_type -> api.base.iam.GroupRelPortalMultiReply
-	57, // 137: api.base.iam.BaseIamPortal.DetailGroupRel:output_type -> api.base.iam.GroupRelPortalDetailReply
-	58, // 138: api.base.iam.BaseIamPortal.MultiGroupRel:output_type -> api.base.iam.GroupRelPortalMultiReply
-	52, // 139: api.base.iam.BaseIamPortal.DelGroupRel:output_type -> api.apicommon.BigNum
-	57, // 140: api.base.iam.BaseIamPortal.QueryOneGroupRel:output_type -> api.base.iam.GroupRelPortalDetailReply
-	58, // 141: api.base.iam.BaseIamPortal.QueryGroupRel:output_type -> api.base.iam.GroupRelPortalMultiReply
-	59, // 142: api.base.iam.BaseIamPortal.ListGroupRel:output_type -> api.base.iam.GroupRelPortalListReply
-	58, // 143: api.base.iam.BaseIamPortal.AllGroupRel:output_type -> api.base.iam.GroupRelPortalMultiReply
-	52, // 144: api.base.iam.BaseIamPortal.EnableGroupRel:output_type -> api.apicommon.BigNum
-	52, // 145: api.base.iam.BaseIamPortal.DisableGroupRel:output_type -> api.apicommon.BigNum
-	58, // 146: api.base.iam.BaseIamPortal.GetGroupRelAllCache:output_type -> api.base.iam.GroupRelPortalMultiReply
-	60, // 147: api.base.iam.BaseIamPortal.GetPoliciesAllCache:output_type -> api.base.iam.PoliciesPortalMultiReply
-	61, // 148: api.base.iam.BaseIamPortal.AddPrivateRole:output_type -> api.base.iam.PrivateRolePortalDetailReply
-	62, // 149: api.base.iam.BaseIamPortal.BatchAddPrivateRole:output_type -> api.base.iam.PrivateRolePortalMultiReply
-	61, // 150: api.base.iam.BaseIamPortal.EditPrivateRole:output_type -> api.base.iam.PrivateRolePortalDetailReply
-	62, // 151: api.base.iam.BaseIamPortal.BatchEditPrivateRole:output_type -> api.base.iam.PrivateRolePortalMultiReply
-	61, // 152: api.base.iam.BaseIamPortal.DetailPrivateRole:output_type -> api.base.iam.PrivateRolePortalDetailReply
-	62, // 153: api.base.iam.BaseIamPortal.MultiPrivateRole:output_type -> api.base.iam.PrivateRolePortalMultiReply
-	52, // 154: api.base.iam.BaseIamPortal.DelPrivateRole:output_type -> api.apicommon.BigNum
-	61, // 155: api.base.iam.BaseIamPortal.QueryOnePrivateRole:output_type -> api.base.iam.PrivateRolePortalDetailReply
-	62, // 156: api.base.iam.BaseIamPortal.QueryPrivateRole:output_type -> api.base.iam.PrivateRolePortalMultiReply
-	63, // 157: api.base.iam.BaseIamPortal.ListPrivateRole:output_type -> api.base.iam.PrivateRolePortalListReply
-	62, // 158: api.base.iam.BaseIamPortal.AllPrivateRole:output_type -> api.base.iam.PrivateRolePortalMultiReply
-	64, // 159: api.base.iam.BaseIamPortal.TreeRole:output_type -> api.base.iam.RolePortalTreeReply
-	64, // 160: api.base.iam.BaseIamPortal.TreeCacheRole:output_type -> api.base.iam.RolePortalTreeReply
-	65, // 161: api.base.iam.BaseIamPortal.AddStaff:output_type -> api.base.iam.StaffPortalDetailReply
-	66, // 162: api.base.iam.BaseIamPortal.BatchAddStaff:output_type -> api.base.iam.StaffPortalMultiReply
-	65, // 163: api.base.iam.BaseIamPortal.EditStaff:output_type -> api.base.iam.StaffPortalDetailReply
-	66, // 164: api.base.iam.BaseIamPortal.BatchEditStaff:output_type -> api.base.iam.StaffPortalMultiReply
-	65, // 165: api.base.iam.BaseIamPortal.DetailStaff:output_type -> api.base.iam.StaffPortalDetailReply
-	66, // 166: api.base.iam.BaseIamPortal.MultiStaff:output_type -> api.base.iam.StaffPortalMultiReply
-	52, // 167: api.base.iam.BaseIamPortal.DelStaff:output_type -> api.apicommon.BigNum
-	65, // 168: api.base.iam.BaseIamPortal.QueryOneStaff:output_type -> api.base.iam.StaffPortalDetailReply
-	67, // 169: api.base.iam.BaseIamPortal.QueryStaff:output_type -> api.base.iam.StaffPortalRowsReply
-	52, // 170: api.base.iam.BaseIamPortal.CountStaff:output_type -> api.apicommon.BigNum
-	68, // 171: api.base.iam.BaseIamPortal.ListStaff:output_type -> api.base.iam.StaffPortalListReply
-	52, // 172: api.base.iam.BaseIamPortal.EnableStaff:output_type -> api.apicommon.BigNum
-	52, // 173: api.base.iam.BaseIamPortal.DisableStaff:output_type -> api.apicommon.BigNum
-	65, // 174: api.base.iam.BaseIamPortal.RestoreStaff:output_type -> api.base.iam.StaffPortalDetailReply
-	65, // 175: api.base.iam.BaseIamPortal.GetStaffCache:output_type -> api.base.iam.StaffPortalDetailReply
-	66, // 176: api.base.iam.BaseIamPortal.MGetStaffCache:output_type -> api.base.iam.StaffPortalMultiReply
-	67, // 177: api.base.iam.BaseIamPortal.GetStaffAllCache:output_type -> api.base.iam.StaffPortalRowsReply
-	65, // 178: api.base.iam.BaseIamPortal.DetailStaffCrossTenant:output_type -> api.base.iam.StaffPortalDetailReply
-	66, // 179: api.base.iam.BaseIamPortal.MultiStaffCrossTenant:output_type -> api.base.iam.StaffPortalMultiReply
-	65, // 180: api.base.iam.BaseIamPortal.QueryOneStaffCrossTenant:output_type -> api.base.iam.StaffPortalDetailReply
-	67, // 181: api.base.iam.BaseIamPortal.QueryStaffCrossTenant:output_type -> api.base.iam.StaffPortalRowsReply
-	52, // 182: api.base.iam.BaseIamPortal.CountStaffCrossTenant:output_type -> api.apicommon.BigNum
-	68, // 183: api.base.iam.BaseIamPortal.ListStaffCrossTenant:output_type -> api.base.iam.StaffPortalListReply
-	69, // 184: api.base.iam.BaseIamPortal.PublicDetailStaff:output_type -> api.base.iam.StaffPortalPublicDetailReply
-	70, // 185: api.base.iam.BaseIamPortal.PublicMultiStaff:output_type -> api.base.iam.StaffPortalPublicMultiReply
-	70, // 186: api.base.iam.BaseIamPortal.PublicQueryStaff:output_type -> api.base.iam.StaffPortalPublicMultiReply
-	71, // 187: api.base.iam.BaseIamPortal.PublicListStaff:output_type -> api.base.iam.StaffPortalPublicListReply
-	70, // 188: api.base.iam.BaseIamPortal.PublicAllStaff:output_type -> api.base.iam.StaffPortalPublicMultiReply
-	65, // 189: api.base.iam.BaseIamPortal.DetailStaffWithoutMask:output_type -> api.base.iam.StaffPortalDetailReply
-	66, // 190: api.base.iam.BaseIamPortal.MultiStaffWithoutMask:output_type -> api.base.iam.StaffPortalMultiReply
-	72, // 191: api.base.iam.BaseIamPortal.QueryOneStaffWithoutMask:output_type -> api.base.iam.StaffPortalRowsItem
-	67, // 192: api.base.iam.BaseIamPortal.QueryStaffWithoutMask:output_type -> api.base.iam.StaffPortalRowsReply
-	68, // 193: api.base.iam.BaseIamPortal.ListStaffWithoutMask:output_type -> api.base.iam.StaffPortalListReply
-	97, // [97:194] is the sub-list for method output_type
-	0,  // [0:97] is the sub-list for method input_type
+	9,  // 11: api.base.iam.BaseIamPortal.AllDepartment:input_type -> api.base.iam.AllDepartmentPortalRequest
+	6,  // 12: api.base.iam.BaseIamPortal.EnableDepartment:input_type -> api.base.iam.MultiDepartmentPortalRequest
+	6,  // 13: api.base.iam.BaseIamPortal.DisableDepartment:input_type -> api.base.iam.MultiDepartmentPortalRequest
+	10, // 14: api.base.iam.BaseIamPortal.RestoreDepartment:input_type -> api.base.iam.RestoreDepartmentPortalRequest
+	0,  // 15: api.base.iam.BaseIamPortal.GetDepartmentAllCache:input_type -> google.protobuf.Empty
+	5,  // 16: api.base.iam.BaseIamPortal.DetailDepartmentCrossTenant:input_type -> api.base.iam.OneDepartmentPortalRequest
+	6,  // 17: api.base.iam.BaseIamPortal.MultiDepartmentCrossTenant:input_type -> api.base.iam.MultiDepartmentPortalRequest
+	11, // 18: api.base.iam.BaseIamPortal.QueryOneDepartmentCrossTenant:input_type -> api.base.iam.QueryDepartmentPortalCrossTenantRequest
+	11, // 19: api.base.iam.BaseIamPortal.QueryDepartmentCrossTenant:input_type -> api.base.iam.QueryDepartmentPortalCrossTenantRequest
+	11, // 20: api.base.iam.BaseIamPortal.CountDepartmentCrossTenant:input_type -> api.base.iam.QueryDepartmentPortalCrossTenantRequest
+	12, // 21: api.base.iam.BaseIamPortal.ListDepartmentCrossTenant:input_type -> api.base.iam.ListDepartmentPortalCrossTenantRequest
+	13, // 22: api.base.iam.BaseIamPortal.AddGroup:input_type -> api.base.iam.AddGroupPortalRequest
+	14, // 23: api.base.iam.BaseIamPortal.BatchAddGroup:input_type -> api.base.iam.BatchAddGroupPortalRequest
+	15, // 24: api.base.iam.BaseIamPortal.EditGroup:input_type -> api.base.iam.EditGroupPortalRequest
+	16, // 25: api.base.iam.BaseIamPortal.BatchEditGroup:input_type -> api.base.iam.BatchEditGroupPortalRequest
+	17, // 26: api.base.iam.BaseIamPortal.DetailGroup:input_type -> api.base.iam.OneGroupPortalRequest
+	18, // 27: api.base.iam.BaseIamPortal.MultiGroup:input_type -> api.base.iam.MultiGroupPortalRequest
+	18, // 28: api.base.iam.BaseIamPortal.DelGroup:input_type -> api.base.iam.MultiGroupPortalRequest
+	19, // 29: api.base.iam.BaseIamPortal.QueryOneGroup:input_type -> api.base.iam.QueryGroupPortalRequest
+	19, // 30: api.base.iam.BaseIamPortal.QueryGroup:input_type -> api.base.iam.QueryGroupPortalRequest
+	20, // 31: api.base.iam.BaseIamPortal.ListGroup:input_type -> api.base.iam.ListGroupPortalRequest
+	21, // 32: api.base.iam.BaseIamPortal.AllGroup:input_type -> api.base.iam.AllGroupPortalRequest
+	18, // 33: api.base.iam.BaseIamPortal.EnableGroup:input_type -> api.base.iam.MultiGroupPortalRequest
+	18, // 34: api.base.iam.BaseIamPortal.DisableGroup:input_type -> api.base.iam.MultiGroupPortalRequest
+	22, // 35: api.base.iam.BaseIamPortal.RestoreGroup:input_type -> api.base.iam.RestoreGroupPortalRequest
+	0,  // 36: api.base.iam.BaseIamPortal.GetGroupAllCache:input_type -> google.protobuf.Empty
+	23, // 37: api.base.iam.BaseIamPortal.AddGroupRel:input_type -> api.base.iam.AddGroupRelPortalRequest
+	24, // 38: api.base.iam.BaseIamPortal.BatchAddGroupRel:input_type -> api.base.iam.BatchAddGroupRelPortalRequest
+	25, // 39: api.base.iam.BaseIamPortal.EditGroupRel:input_type -> api.base.iam.EditGroupRelPortalRequest
+	26, // 40: api.base.iam.BaseIamPortal.BatchEditGroupRel:input_type -> api.base.iam.BatchEditGroupRelPortalRequest
+	27, // 41: api.base.iam.BaseIamPortal.DetailGroupRel:input_type -> api.base.iam.OneGroupRelPortalRequest
+	28, // 42: api.base.iam.BaseIamPortal.MultiGroupRel:input_type -> api.base.iam.MultiGroupRelPortalRequest
+	28, // 43: api.base.iam.BaseIamPortal.DelGroupRel:input_type -> api.base.iam.MultiGroupRelPortalRequest
+	29, // 44: api.base.iam.BaseIamPortal.QueryOneGroupRel:input_type -> api.base.iam.QueryGroupRelPortalRequest
+	29, // 45: api.base.iam.BaseIamPortal.QueryGroupRel:input_type -> api.base.iam.QueryGroupRelPortalRequest
+	30, // 46: api.base.iam.BaseIamPortal.ListGroupRel:input_type -> api.base.iam.ListGroupRelPortalRequest
+	31, // 47: api.base.iam.BaseIamPortal.AllGroupRel:input_type -> api.base.iam.AllGroupRelPortalRequest
+	28, // 48: api.base.iam.BaseIamPortal.EnableGroupRel:input_type -> api.base.iam.MultiGroupRelPortalRequest
+	28, // 49: api.base.iam.BaseIamPortal.DisableGroupRel:input_type -> api.base.iam.MultiGroupRelPortalRequest
+	0,  // 50: api.base.iam.BaseIamPortal.GetGroupRelAllCache:input_type -> google.protobuf.Empty
+	32, // 51: api.base.iam.BaseIamPortal.AddPrivateRole:input_type -> api.base.iam.AddPrivateRolePortalRequest
+	33, // 52: api.base.iam.BaseIamPortal.BatchAddPrivateRole:input_type -> api.base.iam.BatchAddPrivateRolePortalRequest
+	34, // 53: api.base.iam.BaseIamPortal.EditPrivateRole:input_type -> api.base.iam.EditPrivateRolePortalRequest
+	35, // 54: api.base.iam.BaseIamPortal.BatchEditPrivateRole:input_type -> api.base.iam.BatchEditPrivateRolePortalRequest
+	36, // 55: api.base.iam.BaseIamPortal.DetailPrivateRole:input_type -> api.base.iam.OnePrivateRolePortalRequest
+	37, // 56: api.base.iam.BaseIamPortal.MultiPrivateRole:input_type -> api.base.iam.MultiPrivateRolePortalRequest
+	37, // 57: api.base.iam.BaseIamPortal.DelPrivateRole:input_type -> api.base.iam.MultiPrivateRolePortalRequest
+	38, // 58: api.base.iam.BaseIamPortal.QueryOnePrivateRole:input_type -> api.base.iam.QueryPrivateRolePortalRequest
+	38, // 59: api.base.iam.BaseIamPortal.QueryPrivateRole:input_type -> api.base.iam.QueryPrivateRolePortalRequest
+	39, // 60: api.base.iam.BaseIamPortal.ListPrivateRole:input_type -> api.base.iam.ListPrivateRolePortalRequest
+	40, // 61: api.base.iam.BaseIamPortal.AllPrivateRole:input_type -> api.base.iam.AllPrivateRolePortalRequest
+	41, // 62: api.base.iam.BaseIamPortal.AddStaff:input_type -> api.base.iam.AddStaffPortalRequest
+	42, // 63: api.base.iam.BaseIamPortal.BatchAddStaff:input_type -> api.base.iam.BatchAddStaffPortalRequest
+	43, // 64: api.base.iam.BaseIamPortal.EditStaff:input_type -> api.base.iam.EditStaffPortalRequest
+	44, // 65: api.base.iam.BaseIamPortal.BatchEditStaff:input_type -> api.base.iam.BatchEditStaffPortalRequest
+	45, // 66: api.base.iam.BaseIamPortal.DetailStaff:input_type -> api.base.iam.OneStaffPortalRequest
+	46, // 67: api.base.iam.BaseIamPortal.MultiStaff:input_type -> api.base.iam.MultiStaffPortalRequest
+	46, // 68: api.base.iam.BaseIamPortal.DelStaff:input_type -> api.base.iam.MultiStaffPortalRequest
+	47, // 69: api.base.iam.BaseIamPortal.QueryOneStaff:input_type -> api.base.iam.QueryStaffPortalRequest
+	47, // 70: api.base.iam.BaseIamPortal.QueryStaff:input_type -> api.base.iam.QueryStaffPortalRequest
+	47, // 71: api.base.iam.BaseIamPortal.CountStaff:input_type -> api.base.iam.QueryStaffPortalRequest
+	48, // 72: api.base.iam.BaseIamPortal.ListStaff:input_type -> api.base.iam.ListStaffPortalRequest
+	49, // 73: api.base.iam.BaseIamPortal.AllStaff:input_type -> api.base.iam.AllStaffPortalRequest
+	46, // 74: api.base.iam.BaseIamPortal.EnableStaff:input_type -> api.base.iam.MultiStaffPortalRequest
+	46, // 75: api.base.iam.BaseIamPortal.DisableStaff:input_type -> api.base.iam.MultiStaffPortalRequest
+	50, // 76: api.base.iam.BaseIamPortal.RestoreStaff:input_type -> api.base.iam.RestoreStaffPortalRequest
+	45, // 77: api.base.iam.BaseIamPortal.GetStaffCache:input_type -> api.base.iam.OneStaffPortalRequest
+	46, // 78: api.base.iam.BaseIamPortal.MGetStaffCache:input_type -> api.base.iam.MultiStaffPortalRequest
+	0,  // 79: api.base.iam.BaseIamPortal.GetStaffAllCache:input_type -> google.protobuf.Empty
+	45, // 80: api.base.iam.BaseIamPortal.DetailStaffCrossTenant:input_type -> api.base.iam.OneStaffPortalRequest
+	46, // 81: api.base.iam.BaseIamPortal.MultiStaffCrossTenant:input_type -> api.base.iam.MultiStaffPortalRequest
+	51, // 82: api.base.iam.BaseIamPortal.QueryOneStaffCrossTenant:input_type -> api.base.iam.QueryStaffPortalCrossTenantRequest
+	51, // 83: api.base.iam.BaseIamPortal.QueryStaffCrossTenant:input_type -> api.base.iam.QueryStaffPortalCrossTenantRequest
+	51, // 84: api.base.iam.BaseIamPortal.CountStaffCrossTenant:input_type -> api.base.iam.QueryStaffPortalCrossTenantRequest
+	52, // 85: api.base.iam.BaseIamPortal.ListStaffCrossTenant:input_type -> api.base.iam.ListStaffPortalCrossTenantRequest
+	45, // 86: api.base.iam.BaseIamPortal.PublicDetailStaff:input_type -> api.base.iam.OneStaffPortalRequest
+	46, // 87: api.base.iam.BaseIamPortal.PublicMultiStaff:input_type -> api.base.iam.MultiStaffPortalRequest
+	47, // 88: api.base.iam.BaseIamPortal.PublicQueryStaff:input_type -> api.base.iam.QueryStaffPortalRequest
+	48, // 89: api.base.iam.BaseIamPortal.PublicListStaff:input_type -> api.base.iam.ListStaffPortalRequest
+	0,  // 90: api.base.iam.BaseIamPortal.PublicAllStaff:input_type -> google.protobuf.Empty
+	45, // 91: api.base.iam.BaseIamPortal.DetailStaffWithoutMask:input_type -> api.base.iam.OneStaffPortalRequest
+	46, // 92: api.base.iam.BaseIamPortal.MultiStaffWithoutMask:input_type -> api.base.iam.MultiStaffPortalRequest
+	47, // 93: api.base.iam.BaseIamPortal.QueryOneStaffWithoutMask:input_type -> api.base.iam.QueryStaffPortalRequest
+	47, // 94: api.base.iam.BaseIamPortal.QueryStaffWithoutMask:input_type -> api.base.iam.QueryStaffPortalRequest
+	48, // 95: api.base.iam.BaseIamPortal.ListStaffWithoutMask:input_type -> api.base.iam.ListStaffPortalRequest
+	53, // 96: api.base.iam.BaseIamPortal.Health:output_type -> api.apicommon.Bool
+	54, // 97: api.base.iam.BaseIamPortal.AddDepartment:output_type -> api.base.iam.DepartmentPortalDetailReply
+	55, // 98: api.base.iam.BaseIamPortal.BatchAddDepartment:output_type -> api.base.iam.DepartmentPortalMultiReply
+	54, // 99: api.base.iam.BaseIamPortal.EditDepartment:output_type -> api.base.iam.DepartmentPortalDetailReply
+	55, // 100: api.base.iam.BaseIamPortal.BatchEditDepartment:output_type -> api.base.iam.DepartmentPortalMultiReply
+	54, // 101: api.base.iam.BaseIamPortal.DetailDepartment:output_type -> api.base.iam.DepartmentPortalDetailReply
+	55, // 102: api.base.iam.BaseIamPortal.MultiDepartment:output_type -> api.base.iam.DepartmentPortalMultiReply
+	56, // 103: api.base.iam.BaseIamPortal.DelDepartment:output_type -> api.apicommon.BigNum
+	54, // 104: api.base.iam.BaseIamPortal.QueryOneDepartment:output_type -> api.base.iam.DepartmentPortalDetailReply
+	55, // 105: api.base.iam.BaseIamPortal.QueryDepartment:output_type -> api.base.iam.DepartmentPortalMultiReply
+	57, // 106: api.base.iam.BaseIamPortal.ListDepartment:output_type -> api.base.iam.DepartmentPortalListReply
+	55, // 107: api.base.iam.BaseIamPortal.AllDepartment:output_type -> api.base.iam.DepartmentPortalMultiReply
+	56, // 108: api.base.iam.BaseIamPortal.EnableDepartment:output_type -> api.apicommon.BigNum
+	56, // 109: api.base.iam.BaseIamPortal.DisableDepartment:output_type -> api.apicommon.BigNum
+	54, // 110: api.base.iam.BaseIamPortal.RestoreDepartment:output_type -> api.base.iam.DepartmentPortalDetailReply
+	55, // 111: api.base.iam.BaseIamPortal.GetDepartmentAllCache:output_type -> api.base.iam.DepartmentPortalMultiReply
+	54, // 112: api.base.iam.BaseIamPortal.DetailDepartmentCrossTenant:output_type -> api.base.iam.DepartmentPortalDetailReply
+	55, // 113: api.base.iam.BaseIamPortal.MultiDepartmentCrossTenant:output_type -> api.base.iam.DepartmentPortalMultiReply
+	54, // 114: api.base.iam.BaseIamPortal.QueryOneDepartmentCrossTenant:output_type -> api.base.iam.DepartmentPortalDetailReply
+	55, // 115: api.base.iam.BaseIamPortal.QueryDepartmentCrossTenant:output_type -> api.base.iam.DepartmentPortalMultiReply
+	56, // 116: api.base.iam.BaseIamPortal.CountDepartmentCrossTenant:output_type -> api.apicommon.BigNum
+	57, // 117: api.base.iam.BaseIamPortal.ListDepartmentCrossTenant:output_type -> api.base.iam.DepartmentPortalListReply
+	58, // 118: api.base.iam.BaseIamPortal.AddGroup:output_type -> api.base.iam.GroupPortalDetailReply
+	59, // 119: api.base.iam.BaseIamPortal.BatchAddGroup:output_type -> api.base.iam.GroupPortalMultiReply
+	58, // 120: api.base.iam.BaseIamPortal.EditGroup:output_type -> api.base.iam.GroupPortalDetailReply
+	59, // 121: api.base.iam.BaseIamPortal.BatchEditGroup:output_type -> api.base.iam.GroupPortalMultiReply
+	58, // 122: api.base.iam.BaseIamPortal.DetailGroup:output_type -> api.base.iam.GroupPortalDetailReply
+	59, // 123: api.base.iam.BaseIamPortal.MultiGroup:output_type -> api.base.iam.GroupPortalMultiReply
+	56, // 124: api.base.iam.BaseIamPortal.DelGroup:output_type -> api.apicommon.BigNum
+	58, // 125: api.base.iam.BaseIamPortal.QueryOneGroup:output_type -> api.base.iam.GroupPortalDetailReply
+	59, // 126: api.base.iam.BaseIamPortal.QueryGroup:output_type -> api.base.iam.GroupPortalMultiReply
+	60, // 127: api.base.iam.BaseIamPortal.ListGroup:output_type -> api.base.iam.GroupPortalListReply
+	59, // 128: api.base.iam.BaseIamPortal.AllGroup:output_type -> api.base.iam.GroupPortalMultiReply
+	56, // 129: api.base.iam.BaseIamPortal.EnableGroup:output_type -> api.apicommon.BigNum
+	56, // 130: api.base.iam.BaseIamPortal.DisableGroup:output_type -> api.apicommon.BigNum
+	58, // 131: api.base.iam.BaseIamPortal.RestoreGroup:output_type -> api.base.iam.GroupPortalDetailReply
+	59, // 132: api.base.iam.BaseIamPortal.GetGroupAllCache:output_type -> api.base.iam.GroupPortalMultiReply
+	61, // 133: api.base.iam.BaseIamPortal.AddGroupRel:output_type -> api.base.iam.GroupRelPortalDetailReply
+	62, // 134: api.base.iam.BaseIamPortal.BatchAddGroupRel:output_type -> api.base.iam.GroupRelPortalMultiReply
+	61, // 135: api.base.iam.BaseIamPortal.EditGroupRel:output_type -> api.base.iam.GroupRelPortalDetailReply
+	62, // 136: api.base.iam.BaseIamPortal.BatchEditGroupRel:output_type -> api.base.iam.GroupRelPortalMultiReply
+	61, // 137: api.base.iam.BaseIamPortal.DetailGroupRel:output_type -> api.base.iam.GroupRelPortalDetailReply
+	62, // 138: api.base.iam.BaseIamPortal.MultiGroupRel:output_type -> api.base.iam.GroupRelPortalMultiReply
+	56, // 139: api.base.iam.BaseIamPortal.DelGroupRel:output_type -> api.apicommon.BigNum
+	61, // 140: api.base.iam.BaseIamPortal.QueryOneGroupRel:output_type -> api.base.iam.GroupRelPortalDetailReply
+	62, // 141: api.base.iam.BaseIamPortal.QueryGroupRel:output_type -> api.base.iam.GroupRelPortalMultiReply
+	63, // 142: api.base.iam.BaseIamPortal.ListGroupRel:output_type -> api.base.iam.GroupRelPortalListReply
+	62, // 143: api.base.iam.BaseIamPortal.AllGroupRel:output_type -> api.base.iam.GroupRelPortalMultiReply
+	56, // 144: api.base.iam.BaseIamPortal.EnableGroupRel:output_type -> api.apicommon.BigNum
+	56, // 145: api.base.iam.BaseIamPortal.DisableGroupRel:output_type -> api.apicommon.BigNum
+	62, // 146: api.base.iam.BaseIamPortal.GetGroupRelAllCache:output_type -> api.base.iam.GroupRelPortalMultiReply
+	64, // 147: api.base.iam.BaseIamPortal.AddPrivateRole:output_type -> api.base.iam.PrivateRolePortalDetailReply
+	65, // 148: api.base.iam.BaseIamPortal.BatchAddPrivateRole:output_type -> api.base.iam.PrivateRolePortalMultiReply
+	64, // 149: api.base.iam.BaseIamPortal.EditPrivateRole:output_type -> api.base.iam.PrivateRolePortalDetailReply
+	65, // 150: api.base.iam.BaseIamPortal.BatchEditPrivateRole:output_type -> api.base.iam.PrivateRolePortalMultiReply
+	64, // 151: api.base.iam.BaseIamPortal.DetailPrivateRole:output_type -> api.base.iam.PrivateRolePortalDetailReply
+	65, // 152: api.base.iam.BaseIamPortal.MultiPrivateRole:output_type -> api.base.iam.PrivateRolePortalMultiReply
+	56, // 153: api.base.iam.BaseIamPortal.DelPrivateRole:output_type -> api.apicommon.BigNum
+	64, // 154: api.base.iam.BaseIamPortal.QueryOnePrivateRole:output_type -> api.base.iam.PrivateRolePortalDetailReply
+	65, // 155: api.base.iam.BaseIamPortal.QueryPrivateRole:output_type -> api.base.iam.PrivateRolePortalMultiReply
+	66, // 156: api.base.iam.BaseIamPortal.ListPrivateRole:output_type -> api.base.iam.PrivateRolePortalListReply
+	65, // 157: api.base.iam.BaseIamPortal.AllPrivateRole:output_type -> api.base.iam.PrivateRolePortalMultiReply
+	67, // 158: api.base.iam.BaseIamPortal.AddStaff:output_type -> api.base.iam.StaffPortalDetailReply
+	68, // 159: api.base.iam.BaseIamPortal.BatchAddStaff:output_type -> api.base.iam.StaffPortalMultiReply
+	67, // 160: api.base.iam.BaseIamPortal.EditStaff:output_type -> api.base.iam.StaffPortalDetailReply
+	68, // 161: api.base.iam.BaseIamPortal.BatchEditStaff:output_type -> api.base.iam.StaffPortalMultiReply
+	67, // 162: api.base.iam.BaseIamPortal.DetailStaff:output_type -> api.base.iam.StaffPortalDetailReply
+	68, // 163: api.base.iam.BaseIamPortal.MultiStaff:output_type -> api.base.iam.StaffPortalMultiReply
+	56, // 164: api.base.iam.BaseIamPortal.DelStaff:output_type -> api.apicommon.BigNum
+	67, // 165: api.base.iam.BaseIamPortal.QueryOneStaff:output_type -> api.base.iam.StaffPortalDetailReply
+	69, // 166: api.base.iam.BaseIamPortal.QueryStaff:output_type -> api.base.iam.StaffPortalRowsReply
+	56, // 167: api.base.iam.BaseIamPortal.CountStaff:output_type -> api.apicommon.BigNum
+	70, // 168: api.base.iam.BaseIamPortal.ListStaff:output_type -> api.base.iam.StaffPortalListReply
+	69, // 169: api.base.iam.BaseIamPortal.AllStaff:output_type -> api.base.iam.StaffPortalRowsReply
+	56, // 170: api.base.iam.BaseIamPortal.EnableStaff:output_type -> api.apicommon.BigNum
+	56, // 171: api.base.iam.BaseIamPortal.DisableStaff:output_type -> api.apicommon.BigNum
+	67, // 172: api.base.iam.BaseIamPortal.RestoreStaff:output_type -> api.base.iam.StaffPortalDetailReply
+	67, // 173: api.base.iam.BaseIamPortal.GetStaffCache:output_type -> api.base.iam.StaffPortalDetailReply
+	68, // 174: api.base.iam.BaseIamPortal.MGetStaffCache:output_type -> api.base.iam.StaffPortalMultiReply
+	69, // 175: api.base.iam.BaseIamPortal.GetStaffAllCache:output_type -> api.base.iam.StaffPortalRowsReply
+	67, // 176: api.base.iam.BaseIamPortal.DetailStaffCrossTenant:output_type -> api.base.iam.StaffPortalDetailReply
+	68, // 177: api.base.iam.BaseIamPortal.MultiStaffCrossTenant:output_type -> api.base.iam.StaffPortalMultiReply
+	67, // 178: api.base.iam.BaseIamPortal.QueryOneStaffCrossTenant:output_type -> api.base.iam.StaffPortalDetailReply
+	69, // 179: api.base.iam.BaseIamPortal.QueryStaffCrossTenant:output_type -> api.base.iam.StaffPortalRowsReply
+	56, // 180: api.base.iam.BaseIamPortal.CountStaffCrossTenant:output_type -> api.apicommon.BigNum
+	70, // 181: api.base.iam.BaseIamPortal.ListStaffCrossTenant:output_type -> api.base.iam.StaffPortalListReply
+	71, // 182: api.base.iam.BaseIamPortal.PublicDetailStaff:output_type -> api.base.iam.StaffPortalPublicDetailReply
+	72, // 183: api.base.iam.BaseIamPortal.PublicMultiStaff:output_type -> api.base.iam.StaffPortalPublicMultiReply
+	72, // 184: api.base.iam.BaseIamPortal.PublicQueryStaff:output_type -> api.base.iam.StaffPortalPublicMultiReply
+	73, // 185: api.base.iam.BaseIamPortal.PublicListStaff:output_type -> api.base.iam.StaffPortalPublicListReply
+	72, // 186: api.base.iam.BaseIamPortal.PublicAllStaff:output_type -> api.base.iam.StaffPortalPublicMultiReply
+	67, // 187: api.base.iam.BaseIamPortal.DetailStaffWithoutMask:output_type -> api.base.iam.StaffPortalDetailReply
+	68, // 188: api.base.iam.BaseIamPortal.MultiStaffWithoutMask:output_type -> api.base.iam.StaffPortalMultiReply
+	74, // 189: api.base.iam.BaseIamPortal.QueryOneStaffWithoutMask:output_type -> api.base.iam.StaffPortalRowsItem
+	69, // 190: api.base.iam.BaseIamPortal.QueryStaffWithoutMask:output_type -> api.base.iam.StaffPortalRowsReply
+	70, // 191: api.base.iam.BaseIamPortal.ListStaffWithoutMask:output_type -> api.base.iam.StaffPortalListReply
+	96, // [96:192] is the sub-list for method output_type
+	0,  // [0:96] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
@@ -418,7 +417,6 @@ func file_base_iam_v1_auto_portal_service_proto_init() {
 	if File_base_iam_v1_auto_portal_service_proto != nil {
 		return
 	}
-	file_base_iam_v1_auto_message_proto_init()
 	file_base_iam_v1_auto_portal_message_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{

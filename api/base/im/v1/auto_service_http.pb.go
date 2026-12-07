@@ -21,59 +21,33 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationBaseImManageCountConversation = "/api.base.im.BaseImManage/CountConversation"
 const OperationBaseImManageCountIMUser = "/api.base.im.BaseImManage/CountIMUser"
-const OperationBaseImManageDelConversationCache = "/api.base.im.BaseImManage/DelConversationCache"
-const OperationBaseImManageDelIMUserCache = "/api.base.im.BaseImManage/DelIMUserCache"
 const OperationBaseImManageDetailConversation = "/api.base.im.BaseImManage/DetailConversation"
 const OperationBaseImManageDetailIMUser = "/api.base.im.BaseImManage/DetailIMUser"
-const OperationBaseImManageGetConversationCache = "/api.base.im.BaseImManage/GetConversationCache"
-const OperationBaseImManageGetIMUserCache = "/api.base.im.BaseImManage/GetIMUserCache"
 const OperationBaseImManageHealth = "/api.base.im.BaseImManage/Health"
 const OperationBaseImManageListConversation = "/api.base.im.BaseImManage/ListConversation"
 const OperationBaseImManageListIMUser = "/api.base.im.BaseImManage/ListIMUser"
-const OperationBaseImManageMGetConversationCache = "/api.base.im.BaseImManage/MGetConversationCache"
-const OperationBaseImManageMGetIMUserCache = "/api.base.im.BaseImManage/MGetIMUserCache"
-const OperationBaseImManageMSetConversationCache = "/api.base.im.BaseImManage/MSetConversationCache"
-const OperationBaseImManageMSetIMUserCache = "/api.base.im.BaseImManage/MSetIMUserCache"
 const OperationBaseImManageMultiConversation = "/api.base.im.BaseImManage/MultiConversation"
 const OperationBaseImManageMultiIMUser = "/api.base.im.BaseImManage/MultiIMUser"
 const OperationBaseImManageQueryConversation = "/api.base.im.BaseImManage/QueryConversation"
 const OperationBaseImManageQueryIMUser = "/api.base.im.BaseImManage/QueryIMUser"
 const OperationBaseImManageQueryOneConversation = "/api.base.im.BaseImManage/QueryOneConversation"
 const OperationBaseImManageQueryOneIMUser = "/api.base.im.BaseImManage/QueryOneIMUser"
-const OperationBaseImManageSetConversationCache = "/api.base.im.BaseImManage/SetConversationCache"
-const OperationBaseImManageSetIMUserCache = "/api.base.im.BaseImManage/SetIMUserCache"
 
 type BaseImManageHTTPServer interface {
 	// CountConversation 查询会话数量
 	CountConversation(context.Context, *QueryConversationRequest) (*v1.BigNum, error)
 	// CountIMUser 查询IM用户数量
 	CountIMUser(context.Context, *QueryIMUserRequest) (*v1.BigNum, error)
-	// DelConversationCache 批量删除会话详情缓存
-	DelConversationCache(context.Context, *MultiConversationRequest) (*v1.Bool, error)
-	// DelIMUserCache 批量删除IM用户详情缓存
-	DelIMUserCache(context.Context, *MultiIMUserRequest) (*v1.Bool, error)
 	// DetailConversation 获取会话详情
 	DetailConversation(context.Context, *OneConversationRequest) (*ConversationDetailReply, error)
 	// DetailIMUser 获取IM用户详情
 	DetailIMUser(context.Context, *OneIMUserRequest) (*IMUserDetailReply, error)
-	// GetConversationCache 获取会话详情缓存
-	GetConversationCache(context.Context, *OneConversationRequest) (*ConversationDetailReply, error)
-	// GetIMUserCache 获取IM用户详情缓存
-	GetIMUserCache(context.Context, *OneIMUserRequest) (*IMUserDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListConversation 获取会话列表
 	ListConversation(context.Context, *ListConversationRequest) (*ConversationListReply, error)
 	// ListIMUser 获取IM用户列表
 	ListIMUser(context.Context, *ListIMUserRequest) (*IMUserListReply, error)
-	// MGetConversationCache 批量获取会话详情缓存
-	MGetConversationCache(context.Context, *MultiConversationRequest) (*ConversationMultiReply, error)
-	// MGetIMUserCache 批量获取IM用户详情缓存
-	MGetIMUserCache(context.Context, *MultiIMUserRequest) (*IMUserMultiReply, error)
-	// MSetConversationCache 批量设置会话详情缓存
-	MSetConversationCache(context.Context, *MultiConversationRequest) (*v1.Bool, error)
-	// MSetIMUserCache 批量设置IM用户详情缓存
-	MSetIMUserCache(context.Context, *MultiIMUserRequest) (*v1.Bool, error)
 	// MultiConversation 获取多个会话详情
 	MultiConversation(context.Context, *MultiConversationRequest) (*ConversationMultiReply, error)
 	// MultiIMUser 获取多个IM用户详情
@@ -86,10 +60,6 @@ type BaseImManageHTTPServer interface {
 	QueryOneConversation(context.Context, *QueryConversationRequest) (*ConversationDetailReply, error)
 	// QueryOneIMUser 查询单个IM用户
 	QueryOneIMUser(context.Context, *QueryIMUserRequest) (*IMUserDetailReply, error)
-	// SetConversationCache 设置会话详情缓存
-	SetConversationCache(context.Context, *OneConversationRequest) (*v1.Bool, error)
-	// SetIMUserCache 设置IM用户详情缓存
-	SetIMUserCache(context.Context, *OneIMUserRequest) (*v1.Bool, error)
 }
 
 func RegisterBaseImManageHTTPServer(s *http.Server, srv BaseImManageHTTPServer) {
@@ -101,22 +71,12 @@ func RegisterBaseImManageHTTPServer(s *http.Server, srv BaseImManageHTTPServer) 
 	r.Handle("POST", "/api/base/im/manage/conversation/query", _BaseImManage_QueryConversation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/im/manage/conversation/count", _BaseImManage_CountConversation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/im/manage/conversation/list", _BaseImManage_ListConversation0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/im/manage/conversation/getCache", _BaseImManage_GetConversationCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/im/manage/conversation/setCache", _BaseImManage_SetConversationCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/im/manage/conversation/mGetCache", _BaseImManage_MGetConversationCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/im/manage/conversation/mSetCache", _BaseImManage_MSetConversationCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/im/manage/conversation/delCache", _BaseImManage_DelConversationCache0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/im/manage/imUser/detail", _BaseImManage_DetailIMUser0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/im/manage/imUser/multi", _BaseImManage_MultiIMUser1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/im/manage/imUser/queryOne", _BaseImManage_QueryOneIMUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/im/manage/imUser/query", _BaseImManage_QueryIMUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/im/manage/imUser/count", _BaseImManage_CountIMUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/im/manage/imUser/list", _BaseImManage_ListIMUser0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/im/manage/imUser/getCache", _BaseImManage_GetIMUserCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/im/manage/imUser/setCache", _BaseImManage_SetIMUserCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/im/manage/imUser/mGetCache", _BaseImManage_MGetIMUserCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/im/manage/imUser/mSetCache", _BaseImManage_MSetIMUserCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/im/manage/imUser/delCache", _BaseImManage_DelIMUserCache0_HTTP_Handler(srv))
 }
 
 func _BaseImManage_Health1_HTTP_Handler(srv BaseImManageHTTPServer) func(ctx http.Context) error {
@@ -252,101 +212,6 @@ func _BaseImManage_ListConversation0_HTTP_Handler(srv BaseImManageHTTPServer) fu
 	}
 }
 
-func _BaseImManage_GetConversationCache0_HTTP_Handler(srv BaseImManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneConversationRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseImManageGetConversationCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetConversationCache(ctx, req.(*OneConversationRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ConversationDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseImManage_SetConversationCache0_HTTP_Handler(srv BaseImManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneConversationRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseImManageSetConversationCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetConversationCache(ctx, req.(*OneConversationRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseImManage_MGetConversationCache0_HTTP_Handler(srv BaseImManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiConversationRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseImManageMGetConversationCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetConversationCache(ctx, req.(*MultiConversationRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ConversationMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseImManage_MSetConversationCache0_HTTP_Handler(srv BaseImManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiConversationRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseImManageMSetConversationCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetConversationCache(ctx, req.(*MultiConversationRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseImManage_DelConversationCache0_HTTP_Handler(srv BaseImManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiConversationRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseImManageDelConversationCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelConversationCache(ctx, req.(*MultiConversationRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseImManage_DetailIMUser0_HTTP_Handler(srv BaseImManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneIMUserRequest
@@ -461,132 +326,21 @@ func _BaseImManage_ListIMUser0_HTTP_Handler(srv BaseImManageHTTPServer) func(ctx
 	}
 }
 
-func _BaseImManage_GetIMUserCache0_HTTP_Handler(srv BaseImManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneIMUserRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseImManageGetIMUserCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetIMUserCache(ctx, req.(*OneIMUserRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*IMUserDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseImManage_SetIMUserCache0_HTTP_Handler(srv BaseImManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneIMUserRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseImManageSetIMUserCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetIMUserCache(ctx, req.(*OneIMUserRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseImManage_MGetIMUserCache0_HTTP_Handler(srv BaseImManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiIMUserRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseImManageMGetIMUserCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetIMUserCache(ctx, req.(*MultiIMUserRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*IMUserMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseImManage_MSetIMUserCache0_HTTP_Handler(srv BaseImManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiIMUserRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseImManageMSetIMUserCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetIMUserCache(ctx, req.(*MultiIMUserRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseImManage_DelIMUserCache0_HTTP_Handler(srv BaseImManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiIMUserRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseImManageDelIMUserCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelIMUserCache(ctx, req.(*MultiIMUserRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
 type BaseImManageHTTPClient interface {
 	// CountConversation 查询会话数量
 	CountConversation(ctx context.Context, req *QueryConversationRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountIMUser 查询IM用户数量
 	CountIMUser(ctx context.Context, req *QueryIMUserRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelConversationCache 批量删除会话详情缓存
-	DelConversationCache(ctx context.Context, req *MultiConversationRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelIMUserCache 批量删除IM用户详情缓存
-	DelIMUserCache(ctx context.Context, req *MultiIMUserRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DetailConversation 获取会话详情
 	DetailConversation(ctx context.Context, req *OneConversationRequest, opts ...http.CallOption) (rsp *ConversationDetailReply, err error)
 	// DetailIMUser 获取IM用户详情
 	DetailIMUser(ctx context.Context, req *OneIMUserRequest, opts ...http.CallOption) (rsp *IMUserDetailReply, err error)
-	// GetConversationCache 获取会话详情缓存
-	GetConversationCache(ctx context.Context, req *OneConversationRequest, opts ...http.CallOption) (rsp *ConversationDetailReply, err error)
-	// GetIMUserCache 获取IM用户详情缓存
-	GetIMUserCache(ctx context.Context, req *OneIMUserRequest, opts ...http.CallOption) (rsp *IMUserDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListConversation 获取会话列表
 	ListConversation(ctx context.Context, req *ListConversationRequest, opts ...http.CallOption) (rsp *ConversationListReply, err error)
 	// ListIMUser 获取IM用户列表
 	ListIMUser(ctx context.Context, req *ListIMUserRequest, opts ...http.CallOption) (rsp *IMUserListReply, err error)
-	// MGetConversationCache 批量获取会话详情缓存
-	MGetConversationCache(ctx context.Context, req *MultiConversationRequest, opts ...http.CallOption) (rsp *ConversationMultiReply, err error)
-	// MGetIMUserCache 批量获取IM用户详情缓存
-	MGetIMUserCache(ctx context.Context, req *MultiIMUserRequest, opts ...http.CallOption) (rsp *IMUserMultiReply, err error)
-	// MSetConversationCache 批量设置会话详情缓存
-	MSetConversationCache(ctx context.Context, req *MultiConversationRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetIMUserCache 批量设置IM用户详情缓存
-	MSetIMUserCache(ctx context.Context, req *MultiIMUserRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MultiConversation 获取多个会话详情
 	MultiConversation(ctx context.Context, req *MultiConversationRequest, opts ...http.CallOption) (rsp *ConversationMultiReply, err error)
 	// MultiIMUser 获取多个IM用户详情
@@ -599,10 +353,6 @@ type BaseImManageHTTPClient interface {
 	QueryOneConversation(ctx context.Context, req *QueryConversationRequest, opts ...http.CallOption) (rsp *ConversationDetailReply, err error)
 	// QueryOneIMUser 查询单个IM用户
 	QueryOneIMUser(ctx context.Context, req *QueryIMUserRequest, opts ...http.CallOption) (rsp *IMUserDetailReply, err error)
-	// SetConversationCache 设置会话详情缓存
-	SetConversationCache(ctx context.Context, req *OneConversationRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetIMUserCache 设置IM用户详情缓存
-	SetIMUserCache(ctx context.Context, req *OneIMUserRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
 type BaseImManageHTTPClientImpl struct {
@@ -649,42 +399,6 @@ func (c *BaseImManageHTTPClientImpl) CountIMUser(ctx context.Context, in *QueryI
 	return &out, nil
 }
 
-// DelConversationCache 批量删除会话详情缓存
-func (c *BaseImManageHTTPClientImpl) DelConversationCache(ctx context.Context, in *MultiConversationRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/im/manage/conversation/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseImManageDelConversationCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelIMUserCache 批量删除IM用户详情缓存
-func (c *BaseImManageHTTPClientImpl) DelIMUserCache(ctx context.Context, in *MultiIMUserRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/im/manage/imUser/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseImManageDelIMUserCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DetailConversation 获取会话详情
 func (c *BaseImManageHTTPClientImpl) DetailConversation(ctx context.Context, in *OneConversationRequest, opts ...http.CallOption) (*ConversationDetailReply, error) {
 	var out ConversationDetailReply
@@ -710,40 +424,6 @@ func (c *BaseImManageHTTPClientImpl) DetailIMUser(ctx context.Context, in *OneIM
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseImManageDetailIMUser),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetConversationCache 获取会话详情缓存
-func (c *BaseImManageHTTPClientImpl) GetConversationCache(ctx context.Context, in *OneConversationRequest, opts ...http.CallOption) (*ConversationDetailReply, error) {
-	var out ConversationDetailReply
-	pattern := "/api/base/im/manage/conversation/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseImManageGetConversationCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetIMUserCache 获取IM用户详情缓存
-func (c *BaseImManageHTTPClientImpl) GetIMUserCache(ctx context.Context, in *OneIMUserRequest, opts ...http.CallOption) (*IMUserDetailReply, error) {
-	var out IMUserDetailReply
-	pattern := "/api/base/im/manage/imUser/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseImManageGetIMUserCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -797,78 +477,6 @@ func (c *BaseImManageHTTPClientImpl) ListIMUser(ctx context.Context, in *ListIMU
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseImManageListIMUser),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetConversationCache 批量获取会话详情缓存
-func (c *BaseImManageHTTPClientImpl) MGetConversationCache(ctx context.Context, in *MultiConversationRequest, opts ...http.CallOption) (*ConversationMultiReply, error) {
-	var out ConversationMultiReply
-	pattern := "/api/base/im/manage/conversation/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseImManageMGetConversationCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetIMUserCache 批量获取IM用户详情缓存
-func (c *BaseImManageHTTPClientImpl) MGetIMUserCache(ctx context.Context, in *MultiIMUserRequest, opts ...http.CallOption) (*IMUserMultiReply, error) {
-	var out IMUserMultiReply
-	pattern := "/api/base/im/manage/imUser/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseImManageMGetIMUserCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetConversationCache 批量设置会话详情缓存
-func (c *BaseImManageHTTPClientImpl) MSetConversationCache(ctx context.Context, in *MultiConversationRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/im/manage/conversation/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseImManageMSetConversationCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetIMUserCache 批量设置IM用户详情缓存
-func (c *BaseImManageHTTPClientImpl) MSetIMUserCache(ctx context.Context, in *MultiIMUserRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/im/manage/imUser/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseImManageMSetIMUserCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -975,42 +583,6 @@ func (c *BaseImManageHTTPClientImpl) QueryOneIMUser(ctx context.Context, in *Que
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseImManageQueryOneIMUser),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetConversationCache 设置会话详情缓存
-func (c *BaseImManageHTTPClientImpl) SetConversationCache(ctx context.Context, in *OneConversationRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/im/manage/conversation/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseImManageSetConversationCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetIMUserCache 设置IM用户详情缓存
-func (c *BaseImManageHTTPClientImpl) SetIMUserCache(ctx context.Context, in *OneIMUserRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/im/manage/imUser/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseImManageSetIMUserCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

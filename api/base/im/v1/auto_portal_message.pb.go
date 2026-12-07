@@ -139,6 +139,8 @@ type QueryConversationPortalRequest struct {
 	BizID *string `protobuf:"bytes,17,opt,name=bizID,proto3,oneof" json:"bizID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -173,6 +175,14 @@ type QueryConversationPortalRequest struct {
 	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
 	// 创建时间 小于等于
 	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
 	// 条数
 	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
 	// 偏移数
@@ -286,6 +296,13 @@ func (x *QueryConversationPortalRequest) GetBizID() string {
 func (x *QueryConversationPortalRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *QueryConversationPortalRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
 	}
 	return 0
 }
@@ -409,6 +426,34 @@ func (x *QueryConversationPortalRequest) GetCreateTimeLte() int64 {
 	return 0
 }
 
+func (x *QueryConversationPortalRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryConversationPortalRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryConversationPortalRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryConversationPortalRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
 func (x *QueryConversationPortalRequest) GetLimit() int32 {
 	if x != nil && x.Limit != nil {
 		return *x.Limit
@@ -454,6 +499,8 @@ type ListConversationPortalRequest struct {
 	BizID *string `protobuf:"bytes,17,opt,name=bizID,proto3,oneof" json:"bizID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -488,6 +535,14 @@ type ListConversationPortalRequest struct {
 	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
 	// 创建时间 小于等于
 	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
 	// 页码
 	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
 	// 每页条数
@@ -601,6 +656,13 @@ func (x *ListConversationPortalRequest) GetBizID() string {
 func (x *ListConversationPortalRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *ListConversationPortalRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
 	}
 	return 0
 }
@@ -724,6 +786,34 @@ func (x *ListConversationPortalRequest) GetCreateTimeLte() int64 {
 	return 0
 }
 
+func (x *ListConversationPortalRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *ListConversationPortalRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *ListConversationPortalRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *ListConversationPortalRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
 func (x *ListConversationPortalRequest) GetPage() int32 {
 	if x != nil && x.Page != nil {
 		return *x.Page
@@ -768,7 +858,9 @@ type ConversationPortalDetailReply struct {
 	// 业务对象ID
 	BizID *string `protobuf:"bytes,17,opt,name=bizID,proto3,oneof" json:"bizID,omitempty"`
 	// 创建时间
-	CreateTime    int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -876,6 +968,13 @@ func (x *ConversationPortalDetailReply) GetBizID() string {
 func (x *ConversationPortalDetailReply) GetCreateTime() int64 {
 	if x != nil {
 		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *ConversationPortalDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
 	}
 	return 0
 }
@@ -1944,9 +2043,10 @@ const file_base_im_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"$base/im/v1/auto_portal_message.proto\x12\vapi.base.im\x1a\x19apicommon/v1/common.proto\x1a\x1bbuf/validate/validate.proto\"7\n" +
 	"\x1cOneConversationPortalRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"<\n" +
-	"\x1eMultiConversationPortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xeb\v\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\">\n" +
+	"\x1eMultiConversationPortalRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xa7\x0e\n" +
 	"\x1eQueryConversationPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06sender\x18\x03 \x01(\tH\x01R\x06sender\x88\x01\x01\x12%\n" +
@@ -1961,8 +2061,11 @@ const file_base_im_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\n" +
 	"R\n" +
-	"createTime\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\vR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\vR\n" +
+	"updateTime\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1b\n" +
 	"\bsenderIn\x18\xb1\x04 \x03(\tR\bsenderIn\x12!\n" +
@@ -1975,12 +2078,17 @@ const file_base_im_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x13conversationIDNotIn\x18\x96\x05 \x03(\tR\x13conversationIDNotIn\x12+\n" +
 	"\x10deliveryStatusIn\x18\xd1\x05 \x03(\tR\x10deliveryStatusIn\x121\n" +
 	"\x13deliveryStatusNotIn\x18\xd2\x05 \x03(\tR\x13deliveryStatusNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0fR\rcreateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x10R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x11R\x06offset\x88\x01\x01\x126\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0eR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x10R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x11R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x12R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x13R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x14R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_senderB\x0e\n" +
@@ -1993,14 +2101,19 @@ const file_base_im_v1_auto_portal_message_proto_rawDesc = "" +
 	"\b_serviceB\t\n" +
 	"\a_actionB\b\n" +
 	"\x06_bizIDB\r\n" +
-	"\v_createTimeB\b\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\b\n" +
 	"\x06_idNotB\x0f\n" +
 	"\r_createTimeGtB\x10\n" +
 	"\x0e_createTimeGteB\x0f\n" +
 	"\r_createTimeLtB\x10\n" +
-	"\x0e_createTimeLteB\b\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xed\v\n" +
+	"\a_offset\"\xa9\x0e\n" +
 	"\x1dListConversationPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06sender\x18\x03 \x01(\tH\x01R\x06sender\x88\x01\x01\x12%\n" +
@@ -2015,8 +2128,11 @@ const file_base_im_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\n" +
 	"R\n" +
-	"createTime\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\vR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\vR\n" +
+	"updateTime\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1b\n" +
 	"\bsenderIn\x18\xb1\x04 \x03(\tR\bsenderIn\x12!\n" +
@@ -2029,12 +2145,17 @@ const file_base_im_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x13conversationIDNotIn\x18\x96\x05 \x03(\tR\x13conversationIDNotIn\x12+\n" +
 	"\x10deliveryStatusIn\x18\xd1\x05 \x03(\tR\x10deliveryStatusIn\x121\n" +
 	"\x13deliveryStatusNotIn\x18\xd2\x05 \x03(\tR\x13deliveryStatusNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0fR\rcreateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x10R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x11R\bpageSize\x88\x01\x01\x126\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0eR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x10R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x11R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x12R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x13R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x14R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_senderB\x0e\n" +
@@ -2047,14 +2168,19 @@ const file_base_im_v1_auto_portal_message_proto_rawDesc = "" +
 	"\b_serviceB\t\n" +
 	"\a_actionB\b\n" +
 	"\x06_bizIDB\r\n" +
-	"\v_createTimeB\b\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\b\n" +
 	"\x06_idNotB\x0f\n" +
 	"\r_createTimeGtB\x10\n" +
 	"\x0e_createTimeGteB\x0f\n" +
 	"\r_createTimeLtB\x10\n" +
-	"\x0e_createTimeLteB\a\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xcf\x03\n" +
+	"\t_pageSize\"\xf0\x03\n" +
 	"\x1dConversationPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06sender\x18\x03 \x01(\tR\x06sender\x12 \n" +
@@ -2068,7 +2194,10 @@ const file_base_im_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x05bizID\x18\x11 \x01(\tH\x04R\x05bizID\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
-	"createTimeB\x0e\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTimeB\x0e\n" +
 	"\f_contextTypeB\x11\n" +
 	"\x0f_conversationIDB\x11\n" +
 	"\x0f_deliveryStatusB\x0e\n" +
@@ -2085,9 +2214,10 @@ const file_base_im_v1_auto_portal_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"1\n" +
 	"\x16OneIMUserPortalRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x02id\"6\n" +
-	"\x18MultiIMUserPortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\x03B\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xea\n" +
+	"\x02id\x18\x01 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x02id\"8\n" +
+	"\x18MultiIMUserPortalRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\x03B\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xff\n" +
 	"\n" +
 	"\x18QueryIMUserPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\x03H\x00R\x02id\x88\x01\x01\x12\x1d\n" +
@@ -2123,9 +2253,10 @@ const file_base_im_v1_auto_portal_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x12R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x13R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x13R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\n" +
 	"\n" +
@@ -2149,8 +2280,7 @@ const file_base_im_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xec\n" +
-	"\n" +
+	"\a_offset\"\x81\v\n" +
 	"\x17ListIMUserPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\x03H\x00R\x02id\x88\x01\x01\x12\x1d\n" +
 	"\astaffID\x18\x02 \x01(\tH\x01R\astaffID\x88\x01\x01\x12\x1d\n" +
@@ -2185,9 +2315,10 @@ const file_base_im_v1_auto_portal_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x12R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x13R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x12R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x13R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\n" +
 	"\n" +

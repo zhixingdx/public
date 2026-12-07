@@ -4,7 +4,6 @@ package mixin
 import (
 	"entgo.io/ent"
 	"entgo.io/ent/schema/field"
-	"entgo.io/ent/schema/index"
 	"entgo.io/ent/schema/mixin"
 	"github.com/zhixingdx/public/ent/ann"
 )
@@ -29,13 +28,6 @@ func (Appid) Fields() []ent.Field {
 	}
 }
 
-// Index _
-func (Appid) Index() []ent.Index {
-	return []ent.Index{
-		index.Fields("appid"),
-	}
-}
-
 // AppidOnlyPortal mixin 通常用于 sass 场景中标识不同的 app
 type AppidOnlyPortal struct {
 	mixin.Schema
@@ -52,12 +44,5 @@ func (AppidOnlyPortal) Fields() []ent.Field {
 				SassField:      true,
 				SassOnlyPortal: true,
 			}),
-	}
-}
-
-// Index _
-func (AppidOnlyPortal) Index() []ent.Index {
-	return []ent.Index{
-		index.Fields("appid"),
 	}
 }

@@ -119,11 +119,10 @@ message Data {
   Cache cache = 3;
   Search search = 4;
 
-  // 密钥，用于落库加密
-  // 默认密钥
+  // 密钥，用于落库加密（支持字面量或 file:///... / env://... 引用）
   string secret = 5;
-  // 自定义密钥，不同库或者表可以使用不同的密钥
-  map<string, string> secrets = 6;
+  reserved 6;
+  reserved "secrets";
   // 不创建表结构 通常生产环境账号只给读写数据权限，结果更改走审计
   bool noCreateSchema = 7;
   // 大字段对象存储配置（仅在 schema 使用了 ObjectStore 注解时需要配置）

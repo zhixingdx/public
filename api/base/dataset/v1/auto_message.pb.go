@@ -31,8 +31,11 @@ type DataObjectDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 数据对象稳定名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -225,8 +228,11 @@ type DataObjectRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 数据对象稳定名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -589,8 +595,11 @@ type QueryDataObjectRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 数据对象稳定名称
 	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -612,7 +621,7 @@ type QueryDataObjectRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 数据对象稳定名称 包含
 	NameIn []string `protobuf:"bytes,541,rep,name=nameIn,proto3" json:"nameIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -937,8 +946,11 @@ type ListDataObjectRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 数据对象稳定名称
 	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -960,7 +972,7 @@ type ListDataObjectRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 数据对象稳定名称 包含
 	NameIn []string `protobuf:"bytes,541,rep,name=nameIn,proto3" json:"nameIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -1283,10 +1295,15 @@ func (x *ListDataObjectRequest) GetSortOrder() []*v1.SortOrder {
 
 type DataObjectDraftInput struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// 编辑器与渲染扩展配置
 	Config *structpb.Struct `protobuf:"bytes,3,opt,name=config,proto3" json:"config,omitempty"`
+	// 默认语言对象正文
 	Content *structpb.Struct `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
+	// 按语言组织的对象本地化正文
 	ContentI18N map[string]*structpb.Struct `protobuf:"bytes,5,rep,name=contentI18n,proto3" json:"contentI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 管理端收藏标记
 	Favorite bool `protobuf:"varint,7,opt,name=favorite,proto3" json:"favorite,omitempty"`
+	// 绑定的已发布 Schema 版本 ID
 	SchemaVersionID string `protobuf:"bytes,6,opt,name=schemaVersionID,proto3" json:"schemaVersionID,omitempty"`
 	// [必填] 标题
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
@@ -1377,7 +1394,7 @@ func (x *DataObjectDraftInput) GetTitleI18N() map[string]string {
 
 type AddDataObjectRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填]
+	// [必填] 数据对象稳定名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
@@ -1765,11 +1782,17 @@ type DataObjectVersionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属数据对象 ID
 	DataObjectID string `protobuf:"bytes,2,opt,name=dataObjectID,proto3" json:"dataObjectID,omitempty"`
+	// 编辑器与渲染扩展配置
 	Config *structpb.Struct `protobuf:"bytes,3,opt,name=config,proto3" json:"config,omitempty"`
+	// 默认语言对象正文
 	Content *structpb.Struct `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
+	// 按语言组织的对象本地化正文
 	ContentI18N map[string]*structpb.Struct `protobuf:"bytes,5,rep,name=contentI18n,proto3" json:"contentI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 绑定的已发布 Schema 版本 ID
 	SchemaVersionID string `protobuf:"bytes,6,opt,name=schemaVersionID,proto3" json:"schemaVersionID,omitempty"`
+	// 管理端收藏标记
 	Favorite bool `protobuf:"varint,7,opt,name=favorite,proto3" json:"favorite,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -2010,8 +2033,11 @@ type DataObjectVersionRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属数据对象 ID
 	DataObjectID string `protobuf:"bytes,2,opt,name=dataObjectID,proto3" json:"dataObjectID,omitempty"`
+	// 绑定的已发布 Schema 版本 ID
 	SchemaVersionID string `protobuf:"bytes,6,opt,name=schemaVersionID,proto3" json:"schemaVersionID,omitempty"`
+	// 管理端收藏标记
 	Favorite bool `protobuf:"varint,7,opt,name=favorite,proto3" json:"favorite,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -2401,8 +2427,11 @@ type QueryDataObjectVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 所属数据对象 ID
 	DataObjectID *string `protobuf:"bytes,2,opt,name=dataObjectID,proto3,oneof" json:"dataObjectID,omitempty"`
+	// 绑定的已发布 Schema 版本 ID
 	SchemaVersionID *string `protobuf:"bytes,6,opt,name=schemaVersionID,proto3,oneof" json:"schemaVersionID,omitempty"`
+	// 管理端收藏标记
 	Favorite *bool `protobuf:"varint,7,opt,name=favorite,proto3,oneof" json:"favorite,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -2434,9 +2463,9 @@ type QueryDataObjectVersionRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 所属数据对象 ID 包含
 	DataObjectIDIn []string `protobuf:"bytes,541,rep,name=dataObjectIDIn,proto3" json:"dataObjectIDIn,omitempty"`
-	// 包含
+	// 绑定的已发布 Schema 版本 ID 包含
 	SchemaVersionIDIn []string `protobuf:"bytes,621,rep,name=schemaVersionIDIn,proto3" json:"schemaVersionIDIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -2938,8 +2967,11 @@ type ListDataObjectVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 所属数据对象 ID
 	DataObjectID *string `protobuf:"bytes,2,opt,name=dataObjectID,proto3,oneof" json:"dataObjectID,omitempty"`
+	// 绑定的已发布 Schema 版本 ID
 	SchemaVersionID *string `protobuf:"bytes,6,opt,name=schemaVersionID,proto3,oneof" json:"schemaVersionID,omitempty"`
+	// 管理端收藏标记
 	Favorite *bool `protobuf:"varint,7,opt,name=favorite,proto3,oneof" json:"favorite,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -2971,9 +3003,9 @@ type ListDataObjectVersionRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 所属数据对象 ID 包含
 	DataObjectIDIn []string `protobuf:"bytes,541,rep,name=dataObjectIDIn,proto3" json:"dataObjectIDIn,omitempty"`
-	// 包含
+	// 绑定的已发布 Schema 版本 ID 包含
 	SchemaVersionIDIn []string `protobuf:"bytes,621,rep,name=schemaVersionIDIn,proto3" json:"schemaVersionIDIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -3529,8 +3561,11 @@ type DataSchemaDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// Schema 稳定名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -3723,8 +3758,11 @@ type DataSchemaRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// Schema 稳定名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -4087,8 +4125,11 @@ type QueryDataSchemaRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// Schema 稳定名称
 	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -4110,7 +4151,7 @@ type QueryDataSchemaRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// Schema 稳定名称 包含
 	NameIn []string `protobuf:"bytes,541,rep,name=nameIn,proto3" json:"nameIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -4435,8 +4476,11 @@ type ListDataSchemaRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// Schema 稳定名称
 	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -4458,7 +4502,7 @@ type ListDataSchemaRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// Schema 稳定名称 包含
 	NameIn []string `protobuf:"bytes,541,rep,name=nameIn,proto3" json:"nameIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -4781,6 +4825,7 @@ func (x *ListDataSchemaRequest) GetSortOrder() []*v1.SortOrder {
 
 type DataSchemaDraftInput struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// JSON Schema 定义正文
 	Schema *structpb.Struct `protobuf:"bytes,3,opt,name=schema,proto3" json:"schema,omitempty"`
 	// [必填] 标题
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
@@ -4843,7 +4888,7 @@ func (x *DataSchemaDraftInput) GetTitleI18N() map[string]string {
 
 type AddDataSchemaRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填]
+	// [必填] Schema 稳定名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
@@ -5231,8 +5276,11 @@ type DictionaryDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 字典稳定名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -5425,8 +5473,11 @@ type DictionaryRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 字典稳定名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -5789,8 +5840,11 @@ type QueryDictionaryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 字典稳定名称
 	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -5812,7 +5866,7 @@ type QueryDictionaryRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 字典稳定名称 包含
 	NameIn []string `protobuf:"bytes,541,rep,name=nameIn,proto3" json:"nameIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -6137,8 +6191,11 @@ type ListDictionaryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 字典稳定名称
 	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -6160,7 +6217,7 @@ type ListDictionaryRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 字典稳定名称 包含
 	NameIn []string `protobuf:"bytes,541,rep,name=nameIn,proto3" json:"nameIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -6483,7 +6540,9 @@ func (x *ListDictionaryRequest) GetSortOrder() []*v1.SortOrder {
 
 type DictionaryDraftInput struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// 字典默认选项列表
 	Options []*structpb.Struct `protobuf:"bytes,3,rep,name=options,proto3" json:"options,omitempty"`
+	// 按语言组织的本地化选项列表
 	OptionsI18N *structpb.Struct `protobuf:"bytes,4,opt,name=optionsI18n,proto3" json:"optionsI18n,omitempty"`
 	// [必填] 标题
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
@@ -6553,7 +6612,7 @@ func (x *DictionaryDraftInput) GetTitleI18N() map[string]string {
 
 type AddDictionaryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填]
+	// [必填] 字典稳定名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
@@ -6941,8 +7000,11 @@ type DictionaryVersionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属公共字典 ID
 	DictionaryID string `protobuf:"bytes,2,opt,name=dictionaryID,proto3" json:"dictionaryID,omitempty"`
+	// 字典默认选项列表
 	Options []*structpb.Struct `protobuf:"bytes,3,rep,name=options,proto3" json:"options,omitempty"`
+	// 按语言组织的本地化选项列表
 	OptionsI18N *structpb.Struct `protobuf:"bytes,4,opt,name=optionsI18n,proto3" json:"optionsI18n,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -7162,6 +7224,7 @@ type DictionaryVersionRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属公共字典 ID
 	DictionaryID string `protobuf:"bytes,2,opt,name=dictionaryID,proto3" json:"dictionaryID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -7537,6 +7600,7 @@ type QueryDictionaryVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 所属公共字典 ID
 	DictionaryID *string `protobuf:"bytes,2,opt,name=dictionaryID,proto3,oneof" json:"dictionaryID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -7568,7 +7632,7 @@ type QueryDictionaryVersionRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 所属公共字典 ID 包含
 	DictionaryIDIn []string `protobuf:"bytes,541,rep,name=dictionaryIDIn,proto3" json:"dictionaryIDIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -8049,6 +8113,7 @@ type ListDictionaryVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 所属公共字典 ID
 	DictionaryID *string `protobuf:"bytes,2,opt,name=dictionaryID,proto3,oneof" json:"dictionaryID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -8080,7 +8145,7 @@ type ListDictionaryVersionRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 所属公共字典 ID 包含
 	DictionaryIDIn []string `protobuf:"bytes,541,rep,name=dictionaryIDIn,proto3" json:"dictionaryIDIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -10187,7 +10252,9 @@ type SchemaVersionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属数据 Schema ID
 	DataSchemaID string `protobuf:"bytes,2,opt,name=dataSchemaID,proto3" json:"dataSchemaID,omitempty"`
+	// JSON Schema 定义正文
 	Schema *structpb.Struct `protobuf:"bytes,3,opt,name=schema,proto3" json:"schema,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -10400,6 +10467,7 @@ type SchemaVersionRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属数据 Schema ID
 	DataSchemaID string `protobuf:"bytes,2,opt,name=dataSchemaID,proto3" json:"dataSchemaID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -10775,6 +10843,7 @@ type QuerySchemaVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 所属数据 Schema ID
 	DataSchemaID *string `protobuf:"bytes,2,opt,name=dataSchemaID,proto3,oneof" json:"dataSchemaID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -10806,7 +10875,7 @@ type QuerySchemaVersionRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 所属数据 Schema ID 包含
 	DataSchemaIDIn []string `protobuf:"bytes,541,rep,name=dataSchemaIDIn,proto3" json:"dataSchemaIDIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -11287,6 +11356,7 @@ type ListSchemaVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 所属数据 Schema ID
 	DataSchemaID *string `protobuf:"bytes,2,opt,name=dataSchemaID,proto3,oneof" json:"dataSchemaID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -11318,7 +11388,7 @@ type ListSchemaVersionRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 所属数据 Schema ID 包含
 	DataSchemaIDIn []string `protobuf:"bytes,541,rep,name=dataSchemaIDIn,proto3" json:"dataSchemaIDIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -11919,7 +11989,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x14OneDataObjectRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x16MultiDataObjectRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xcc\x0e\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe1\x0e\n" +
 	"\x16QueryDataObjectRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12+\n" +
@@ -11957,9 +12027,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
 	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
 	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
-	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x11\n" +
@@ -11983,7 +12054,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xce\x0e\n" +
+	"\a_offset\"\xe3\x0e\n" +
 	"\x15ListDataObjectRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12+\n" +
@@ -12021,9 +12092,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
 	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
 	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
-	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x11\n" +
@@ -12172,7 +12244,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x1bOneDataObjectVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
 	"\x1dMultiDataObjectVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8a\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x9f\x1a\n" +
 	"\x1dQueryDataObjectVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdataObjectID\x18\x02 \x01(\tH\x01R\fdataObjectID\x88\x01\x01\x12-\n" +
@@ -12240,9 +12312,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H#R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeLte\x18\xe2) \x01(\x03H$R\x10publishedTimeLte\x88\x01\x01\x12i\n" +
 	"\rtitleI18nLike\x18\xbb3 \x03(\v2B.api.base.dataset.QueryDataObjectVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12r\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2E.api.base.dataset.QueryDataObjectVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H%R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H&R\x06offset\x88\x01\x01\x126\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2E.api.base.dataset.QueryDataObjectVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H%R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H&R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -12292,7 +12365,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x89\x1a\n" +
+	"\a_offset\"\x9e\x1a\n" +
 	"\x1cListDataObjectVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdataObjectID\x18\x02 \x01(\tH\x01R\fdataObjectID\x88\x01\x01\x12-\n" +
@@ -12360,9 +12433,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H#R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeLte\x18\xe2) \x01(\x03H$R\x10publishedTimeLte\x88\x01\x01\x12h\n" +
 	"\rtitleI18nLike\x18\xbb3 \x03(\v2A.api.base.dataset.ListDataObjectVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12q\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2D.api.base.dataset.ListDataObjectVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H%R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H&R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2D.api.base.dataset.ListDataObjectVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H%R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H&R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -12482,7 +12556,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x14OneDataSchemaRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x16MultiDataSchemaRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xcc\x0e\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe1\x0e\n" +
 	"\x16QueryDataSchemaRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12+\n" +
@@ -12520,9 +12594,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
 	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
 	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
-	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x11\n" +
@@ -12546,7 +12621,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xce\x0e\n" +
+	"\a_offset\"\xe3\x0e\n" +
 	"\x15ListDataSchemaRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12+\n" +
@@ -12584,9 +12659,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
 	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
 	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
-	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x11\n" +
@@ -12714,7 +12790,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x14OneDictionaryRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x16MultiDictionaryRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xcc\x0e\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe1\x0e\n" +
 	"\x16QueryDictionaryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12+\n" +
@@ -12752,9 +12828,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
 	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
 	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
-	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x11\n" +
@@ -12778,7 +12855,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xce\x0e\n" +
+	"\a_offset\"\xe3\x0e\n" +
 	"\x15ListDictionaryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12+\n" +
@@ -12816,9 +12893,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
 	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
 	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
-	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x11\n" +
@@ -12953,7 +13031,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x1bOneDictionaryVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
 	"\x1dMultiDictionaryVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xea\x18\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xff\x18\n" +
 	"\x1dQueryDictionaryVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdictionaryID\x18\x02 \x01(\tH\x01R\fdictionaryID\x88\x01\x01\x12$\n" +
@@ -13018,9 +13096,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H!R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12i\n" +
 	"\rtitleI18nLike\x18\xbb3 \x03(\v2B.api.base.dataset.QueryDictionaryVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12r\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2E.api.base.dataset.QueryDictionaryVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H#R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H$R\x06offset\x88\x01\x01\x126\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2E.api.base.dataset.QueryDictionaryVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H#R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H$R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -13068,7 +13147,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xe9\x18\n" +
+	"\a_offset\"\xfe\x18\n" +
 	"\x1cListDictionaryVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdictionaryID\x18\x02 \x01(\tH\x01R\fdictionaryID\x88\x01\x01\x12$\n" +
@@ -13133,9 +13212,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H!R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12h\n" +
 	"\rtitleI18nLike\x18\xbb3 \x03(\v2A.api.base.dataset.ListDictionaryVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12q\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2D.api.base.dataset.ListDictionaryVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H#R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H$R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2D.api.base.dataset.ListDictionaryVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H#R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H$R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -13272,7 +13352,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x06_titleB\x12\n" +
 	"\x10_visibilityScope\"[\n" +
 	"\x16BatchEditRegionRequest\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2#.api.base.dataset.EditRegionRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xaf\x13\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.base.dataset.EditRegionRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xc4\x13\n" +
 	"\x12QueryRegionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12#\n" +
 	"\n" +
@@ -13319,9 +13399,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
 	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12^\n" +
 	"\rtitleI18nLike\x18\xbb3 \x03(\v27.api.base.dataset.QueryRegionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12g\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2:.api.base.dataset.QueryRegionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x18R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x19R\x06offset\x88\x01\x01\x126\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2:.api.base.dataset.QueryRegionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x19R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -13358,7 +13439,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xae\x13\n" +
+	"\a_offset\"\xc3\x13\n" +
 	"\x11ListRegionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12#\n" +
 	"\n" +
@@ -13405,9 +13486,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
 	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12]\n" +
 	"\rtitleI18nLike\x18\xbb3 \x03(\v26.api.base.dataset.ListRegionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12f\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v29.api.base.dataset.ListRegionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x18R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x19R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v29.api.base.dataset.ListRegionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x18R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x19R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -13515,7 +13597,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x17OneSchemaVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
 	"\x19MultiSchemaVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xda\x18\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xef\x18\n" +
 	"\x19QuerySchemaVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdataSchemaID\x18\x02 \x01(\tH\x01R\fdataSchemaID\x88\x01\x01\x12$\n" +
@@ -13580,9 +13662,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H!R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12e\n" +
 	"\rtitleI18nLike\x18\xbb3 \x03(\v2>.api.base.dataset.QuerySchemaVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12n\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2A.api.base.dataset.QuerySchemaVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H#R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H$R\x06offset\x88\x01\x01\x126\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2A.api.base.dataset.QuerySchemaVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H#R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H$R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -13630,7 +13713,7 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd9\x18\n" +
+	"\a_offset\"\xee\x18\n" +
 	"\x18ListSchemaVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdataSchemaID\x18\x02 \x01(\tH\x01R\fdataSchemaID\x88\x01\x01\x12$\n" +
@@ -13695,9 +13778,10 @@ const file_base_dataset_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H!R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12d\n" +
 	"\rtitleI18nLike\x18\xbb3 \x03(\v2=.api.base.dataset.ListSchemaVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12m\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2@.api.base.dataset.ListSchemaVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H#R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H$R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2@.api.base.dataset.ListSchemaVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H#R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H$R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +

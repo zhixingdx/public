@@ -41,38 +41,40 @@ const (
 // BaseRagManagePlusClient is the client API for BaseRagManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// BaseRagManagePlus 提供平台治理、配置解析、任务控制与调试检索接口。
 type BaseRagManagePlusClient interface {
-	// Readiness 验证数据库和全部生产向量后端是否可以接收流量。
+	// 验证数据库和全部生产向量后端是否可以接收流量。
 	Readiness(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ReadinessReply, error)
-	// SetModelDefault 原子地设置一个模型类别的唯一默认配置。
+	// 原子地设置一个模型类别的唯一默认配置。
 	SetModelDefault(ctx context.Context, in *SetModelDefaultRequest, opts ...grpc.CallOption) (*ModelDefaultDetailReply, error)
-	// ResolveModel 按 Workflow 指定编码或类别默认值解析可调用模型。
+	// 按 Workflow 指定编码或类别默认值解析可调用模型。
 	ResolveModel(ctx context.Context, in *ResolveModelRequest, opts ...grpc.CallOption) (*ResolvedModelReply, error)
-	// ResolveConfigReferences 校验并解析 Library 使用的精确 RAG 配置版本。
+	// 校验并解析 Library 使用的精确 RAG 配置版本。
 	ResolveConfigReferences(ctx context.Context, in *ResolveConfigReferencesRequest, opts ...grpc.CallOption) (*ResolveConfigReferencesReply, error)
-	// ResolvePipeline 解释业务场景将命中的精确 Pipeline 版本。
+	// 解释业务场景将命中的精确 Pipeline 版本。
 	ResolvePipeline(ctx context.Context, in *ResolvePipelineRequest, opts ...grpc.CallOption) (*ResolvedPipelineReply, error)
-	// EnsureIndexCollection 幂等建立业务知识库的技术索引投影。
+	// 幂等建立业务知识库的技术索引投影。
 	EnsureIndexCollection(ctx context.Context, in *ManageEnsureIndexCollectionRequest, opts ...grpc.CallOption) (*EnsureIndexCollectionReply, error)
-	// GetIndexCollectionRuntime 按业务引用读取集合与当前任务状态。
+	// 按业务引用读取集合与当前任务状态。
 	GetIndexCollectionRuntime(ctx context.Context, in *ManageGetIndexCollectionRuntimeRequest, opts ...grpc.CallOption) (*IndexCollectionRuntimeReply, error)
-	// DeleteIndexCollection 在文档索引清空后删除知识库技术投影。
+	// 在文档索引清空后删除知识库技术投影。
 	DeleteIndexCollection(ctx context.Context, in *ManageDeleteIndexCollectionRequest, opts ...grpc.CallOption) (*DeleteIndexCollectionReply, error)
-	// GetIndexedSourceRuntime 按业务引用读取文档与当前任务状态。
+	// 按业务引用读取文档与当前任务状态。
 	GetIndexedSourceRuntime(ctx context.Context, in *ManageGetIndexedSourceRuntimeRequest, opts ...grpc.CallOption) (*IndexedSourceRuntimeReply, error)
-	// RetryIndexedSource 按业务引用重试当前文档任务。
+	// 按业务引用重试当前文档任务。
 	RetryIndexedSource(ctx context.Context, in *ManageRetryIndexedSourceRequest, opts ...grpc.CallOption) (*IndexedSourceRuntimeReply, error)
-	// GetIndexJob 查询任务和全部阶段时间线。
+	// 查询任务和全部阶段时间线。
 	GetIndexJob(ctx context.Context, in *GetIndexJobRequest, opts ...grpc.CallOption) (*IndexJobRuntimeReply, error)
-	// RetryIndexJob 对可重试终态创建新尝试。
+	// 对可重试终态创建新尝试。
 	RetryIndexJob(ctx context.Context, in *RetryIndexJobRequest, opts ...grpc.CallOption) (*IndexJobDetailReply, error)
-	// CancelIndexJob 协作式取消运行中任务。
+	// 协作式取消运行中任务。
 	CancelIndexJob(ctx context.Context, in *CancelIndexJobRequest, opts ...grpc.CallOption) (*IndexJobDetailReply, error)
-	// DebugUpsertIndexedSource 供平台调试中心提交索引命令并查看完整链路。
+	// 供平台调试中心提交索引命令并查看完整链路。
 	DebugUpsertIndexedSource(ctx context.Context, in *ManageUpsertIndexedSourceRequest, opts ...grpc.CallOption) (*UpsertIndexedSourceReply, error)
-	// DebugDeleteIndexedSource 供平台调试中心验证索引删除和幂等恢复。
+	// 供平台调试中心验证索引删除和幂等恢复。
 	DebugDeleteIndexedSource(ctx context.Context, in *ManageDeleteIndexedSourceRequest, opts ...grpc.CallOption) (*UpsertIndexedSourceReply, error)
-	// DebugRetrieveChunks 供平台调试中心展示召回、重排、耗时和溯源信息。
+	// 供平台调试中心展示召回、重排、耗时和溯源信息。
 	DebugRetrieveChunks(ctx context.Context, in *ManageRetrieveChunksRequest, opts ...grpc.CallOption) (*RetrieveChunksReply, error)
 }
 
@@ -247,38 +249,40 @@ func (c *baseRagManagePlusClient) DebugRetrieveChunks(ctx context.Context, in *M
 // BaseRagManagePlusServer is the server API for BaseRagManagePlus service.
 // All implementations must embed UnimplementedBaseRagManagePlusServer
 // for forward compatibility.
+//
+// BaseRagManagePlus 提供平台治理、配置解析、任务控制与调试检索接口。
 type BaseRagManagePlusServer interface {
-	// Readiness 验证数据库和全部生产向量后端是否可以接收流量。
+	// 验证数据库和全部生产向量后端是否可以接收流量。
 	Readiness(context.Context, *emptypb.Empty) (*ReadinessReply, error)
-	// SetModelDefault 原子地设置一个模型类别的唯一默认配置。
+	// 原子地设置一个模型类别的唯一默认配置。
 	SetModelDefault(context.Context, *SetModelDefaultRequest) (*ModelDefaultDetailReply, error)
-	// ResolveModel 按 Workflow 指定编码或类别默认值解析可调用模型。
+	// 按 Workflow 指定编码或类别默认值解析可调用模型。
 	ResolveModel(context.Context, *ResolveModelRequest) (*ResolvedModelReply, error)
-	// ResolveConfigReferences 校验并解析 Library 使用的精确 RAG 配置版本。
+	// 校验并解析 Library 使用的精确 RAG 配置版本。
 	ResolveConfigReferences(context.Context, *ResolveConfigReferencesRequest) (*ResolveConfigReferencesReply, error)
-	// ResolvePipeline 解释业务场景将命中的精确 Pipeline 版本。
+	// 解释业务场景将命中的精确 Pipeline 版本。
 	ResolvePipeline(context.Context, *ResolvePipelineRequest) (*ResolvedPipelineReply, error)
-	// EnsureIndexCollection 幂等建立业务知识库的技术索引投影。
+	// 幂等建立业务知识库的技术索引投影。
 	EnsureIndexCollection(context.Context, *ManageEnsureIndexCollectionRequest) (*EnsureIndexCollectionReply, error)
-	// GetIndexCollectionRuntime 按业务引用读取集合与当前任务状态。
+	// 按业务引用读取集合与当前任务状态。
 	GetIndexCollectionRuntime(context.Context, *ManageGetIndexCollectionRuntimeRequest) (*IndexCollectionRuntimeReply, error)
-	// DeleteIndexCollection 在文档索引清空后删除知识库技术投影。
+	// 在文档索引清空后删除知识库技术投影。
 	DeleteIndexCollection(context.Context, *ManageDeleteIndexCollectionRequest) (*DeleteIndexCollectionReply, error)
-	// GetIndexedSourceRuntime 按业务引用读取文档与当前任务状态。
+	// 按业务引用读取文档与当前任务状态。
 	GetIndexedSourceRuntime(context.Context, *ManageGetIndexedSourceRuntimeRequest) (*IndexedSourceRuntimeReply, error)
-	// RetryIndexedSource 按业务引用重试当前文档任务。
+	// 按业务引用重试当前文档任务。
 	RetryIndexedSource(context.Context, *ManageRetryIndexedSourceRequest) (*IndexedSourceRuntimeReply, error)
-	// GetIndexJob 查询任务和全部阶段时间线。
+	// 查询任务和全部阶段时间线。
 	GetIndexJob(context.Context, *GetIndexJobRequest) (*IndexJobRuntimeReply, error)
-	// RetryIndexJob 对可重试终态创建新尝试。
+	// 对可重试终态创建新尝试。
 	RetryIndexJob(context.Context, *RetryIndexJobRequest) (*IndexJobDetailReply, error)
-	// CancelIndexJob 协作式取消运行中任务。
+	// 协作式取消运行中任务。
 	CancelIndexJob(context.Context, *CancelIndexJobRequest) (*IndexJobDetailReply, error)
-	// DebugUpsertIndexedSource 供平台调试中心提交索引命令并查看完整链路。
+	// 供平台调试中心提交索引命令并查看完整链路。
 	DebugUpsertIndexedSource(context.Context, *ManageUpsertIndexedSourceRequest) (*UpsertIndexedSourceReply, error)
-	// DebugDeleteIndexedSource 供平台调试中心验证索引删除和幂等恢复。
+	// 供平台调试中心验证索引删除和幂等恢复。
 	DebugDeleteIndexedSource(context.Context, *ManageDeleteIndexedSourceRequest) (*UpsertIndexedSourceReply, error)
-	// DebugRetrieveChunks 供平台调试中心展示召回、重排、耗时和溯源信息。
+	// 供平台调试中心展示召回、重排、耗时和溯源信息。
 	DebugRetrieveChunks(context.Context, *ManageRetrieveChunksRequest) (*RetrieveChunksReply, error)
 	mustEmbedUnimplementedBaseRagManagePlusServer()
 }

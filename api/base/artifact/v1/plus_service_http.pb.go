@@ -27,13 +27,21 @@ const OperationBaseArtifactManagePlusRetryTask = "/api.base.artifact.BaseArtifac
 const OperationBaseArtifactManagePlusTestStorageProfile = "/api.base.artifact.BaseArtifactManagePlus/TestStorageProfile"
 
 type BaseArtifactManagePlusHTTPServer interface {
+	// CancelTask 取消运行中的产物处理任务。
 	CancelTask(context.Context, *OneArtifactTaskRequest) (*ArtifactTaskRuntimeReply, error)
+	// CreateTask 创建平台管理侧产物处理任务。
 	CreateTask(context.Context, *CreateManagedArtifactTaskRequest) (*ArtifactTaskDetailReply, error)
+	// CreateUploadURL 签发管理侧源文件的短时上传地址。
 	CreateUploadURL(context.Context, *CreateManagedArtifactUploadURLRequest) (*ArtifactUploadURLReply, error)
+	// GetAccessURL 签发管理侧产物的短时读取地址。
 	GetAccessURL(context.Context, *GetManagedArtifactAccessURLRequest) (*ArtifactAccessURLReply, error)
+	// GetTask 查询单个产物处理任务详情与运行状态。
 	GetTask(context.Context, *OneArtifactTaskRequest) (*ArtifactTaskRuntimeReply, error)
+	// ListTasks 分页查询产物处理任务列表。
 	ListTasks(context.Context, *ListArtifactTaskRequest) (*ArtifactTaskListReply, error)
+	// RetryTask 重试失败或已取消的产物处理任务。
 	RetryTask(context.Context, *RetryArtifactTaskRequest) (*ArtifactTaskDetailReply, error)
+	// TestStorageProfile 连通性测试对象存储配置。
 	TestStorageProfile(context.Context, *TestArtifactStorageProfileRequest) (*ArtifactStorageProfileTestReply, error)
 }
 
@@ -202,13 +210,21 @@ func _BaseArtifactManagePlus_TestStorageProfile0_HTTP_Handler(srv BaseArtifactMa
 }
 
 type BaseArtifactManagePlusHTTPClient interface {
+	// CancelTask 取消运行中的产物处理任务。
 	CancelTask(ctx context.Context, req *OneArtifactTaskRequest, opts ...http.CallOption) (rsp *ArtifactTaskRuntimeReply, err error)
+	// CreateTask 创建平台管理侧产物处理任务。
 	CreateTask(ctx context.Context, req *CreateManagedArtifactTaskRequest, opts ...http.CallOption) (rsp *ArtifactTaskDetailReply, err error)
+	// CreateUploadURL 签发管理侧源文件的短时上传地址。
 	CreateUploadURL(ctx context.Context, req *CreateManagedArtifactUploadURLRequest, opts ...http.CallOption) (rsp *ArtifactUploadURLReply, err error)
+	// GetAccessURL 签发管理侧产物的短时读取地址。
 	GetAccessURL(ctx context.Context, req *GetManagedArtifactAccessURLRequest, opts ...http.CallOption) (rsp *ArtifactAccessURLReply, err error)
+	// GetTask 查询单个产物处理任务详情与运行状态。
 	GetTask(ctx context.Context, req *OneArtifactTaskRequest, opts ...http.CallOption) (rsp *ArtifactTaskRuntimeReply, err error)
+	// ListTasks 分页查询产物处理任务列表。
 	ListTasks(ctx context.Context, req *ListArtifactTaskRequest, opts ...http.CallOption) (rsp *ArtifactTaskListReply, err error)
+	// RetryTask 重试失败或已取消的产物处理任务。
 	RetryTask(ctx context.Context, req *RetryArtifactTaskRequest, opts ...http.CallOption) (rsp *ArtifactTaskDetailReply, err error)
+	// TestStorageProfile 连通性测试对象存储配置。
 	TestStorageProfile(ctx context.Context, req *TestArtifactStorageProfileRequest, opts ...http.CallOption) (rsp *ArtifactStorageProfileTestReply, err error)
 }
 
@@ -220,6 +236,7 @@ func NewBaseArtifactManagePlusHTTPClient(client *http.Client) BaseArtifactManage
 	return &BaseArtifactManagePlusHTTPClientImpl{client}
 }
 
+// CancelTask 取消运行中的产物处理任务。
 func (c *BaseArtifactManagePlusHTTPClientImpl) CancelTask(ctx context.Context, in *OneArtifactTaskRequest, opts ...http.CallOption) (*ArtifactTaskRuntimeReply, error) {
 	var out ArtifactTaskRuntimeReply
 	pattern := "/api/base/artifact/manage/task/cancel"
@@ -237,6 +254,7 @@ func (c *BaseArtifactManagePlusHTTPClientImpl) CancelTask(ctx context.Context, i
 	return &out, nil
 }
 
+// CreateTask 创建平台管理侧产物处理任务。
 func (c *BaseArtifactManagePlusHTTPClientImpl) CreateTask(ctx context.Context, in *CreateManagedArtifactTaskRequest, opts ...http.CallOption) (*ArtifactTaskDetailReply, error) {
 	var out ArtifactTaskDetailReply
 	pattern := "/api/base/artifact/manage/task/create"
@@ -254,6 +272,7 @@ func (c *BaseArtifactManagePlusHTTPClientImpl) CreateTask(ctx context.Context, i
 	return &out, nil
 }
 
+// CreateUploadURL 签发管理侧源文件的短时上传地址。
 func (c *BaseArtifactManagePlusHTTPClientImpl) CreateUploadURL(ctx context.Context, in *CreateManagedArtifactUploadURLRequest, opts ...http.CallOption) (*ArtifactUploadURLReply, error) {
 	var out ArtifactUploadURLReply
 	pattern := "/api/base/artifact/manage/uploadURL/create"
@@ -271,6 +290,7 @@ func (c *BaseArtifactManagePlusHTTPClientImpl) CreateUploadURL(ctx context.Conte
 	return &out, nil
 }
 
+// GetAccessURL 签发管理侧产物的短时读取地址。
 func (c *BaseArtifactManagePlusHTTPClientImpl) GetAccessURL(ctx context.Context, in *GetManagedArtifactAccessURLRequest, opts ...http.CallOption) (*ArtifactAccessURLReply, error) {
 	var out ArtifactAccessURLReply
 	pattern := "/api/base/artifact/manage/output/accessURL"
@@ -287,6 +307,7 @@ func (c *BaseArtifactManagePlusHTTPClientImpl) GetAccessURL(ctx context.Context,
 	return &out, nil
 }
 
+// GetTask 查询单个产物处理任务详情与运行状态。
 func (c *BaseArtifactManagePlusHTTPClientImpl) GetTask(ctx context.Context, in *OneArtifactTaskRequest, opts ...http.CallOption) (*ArtifactTaskRuntimeReply, error) {
 	var out ArtifactTaskRuntimeReply
 	pattern := "/api/base/artifact/manage/task/detail"
@@ -303,6 +324,7 @@ func (c *BaseArtifactManagePlusHTTPClientImpl) GetTask(ctx context.Context, in *
 	return &out, nil
 }
 
+// ListTasks 分页查询产物处理任务列表。
 func (c *BaseArtifactManagePlusHTTPClientImpl) ListTasks(ctx context.Context, in *ListArtifactTaskRequest, opts ...http.CallOption) (*ArtifactTaskListReply, error) {
 	var out ArtifactTaskListReply
 	pattern := "/api/base/artifact/manage/task/list"
@@ -320,6 +342,7 @@ func (c *BaseArtifactManagePlusHTTPClientImpl) ListTasks(ctx context.Context, in
 	return &out, nil
 }
 
+// RetryTask 重试失败或已取消的产物处理任务。
 func (c *BaseArtifactManagePlusHTTPClientImpl) RetryTask(ctx context.Context, in *RetryArtifactTaskRequest, opts ...http.CallOption) (*ArtifactTaskDetailReply, error) {
 	var out ArtifactTaskDetailReply
 	pattern := "/api/base/artifact/manage/task/retry"
@@ -337,6 +360,7 @@ func (c *BaseArtifactManagePlusHTTPClientImpl) RetryTask(ctx context.Context, in
 	return &out, nil
 }
 
+// TestStorageProfile 连通性测试对象存储配置。
 func (c *BaseArtifactManagePlusHTTPClientImpl) TestStorageProfile(ctx context.Context, in *TestArtifactStorageProfileRequest, opts ...http.CallOption) (*ArtifactStorageProfileTestReply, error) {
 	var out ArtifactStorageProfileTestReply
 	pattern := "/api/base/artifact/manage/storageProfile/test"

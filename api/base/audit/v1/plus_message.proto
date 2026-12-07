@@ -7,62 +7,74 @@ option java_multiple_files = true;
 option java_package = "api.base.audit";
 
 import "apicommon/v1/biz_call.proto";
+import "buf/validate/validate.proto";
 
 // Change 使用原始JSON文本区分缺失与null，避免大整数经double损失。
 message Change {
-  string path = 1;
+  string path = 1 [(buf.validate.field).string.max_bytes = 512];
   bool beforePresent = 2;
-  optional string before = 3;
+  optional string before = 3 [(buf.validate.field).string.max_bytes = 65536];
   bool afterPresent = 4;
-  optional string after = 5;
+  optional string after = 5 [(buf.validate.field).string.max_bytes = 65536];
 }
 // RecordEnvelope
 // 是不可变证据命令，生成Add无法表达事务、内容presence和策略约束。
 message RecordEnvelope {
-  string eventID = 1;
-  string operationID = 2;
+  string eventID = 1 [(buf.validate.field).string.max_bytes = 127];
+  string operationID = 2 [(buf.validate.field).string.max_bytes = 127];
   // 稳定逻辑部署来源，扩缩容和重启保持不变；不是 Pod/进程实例 ID。
-  string sourceDeploymentID = 3;
+  string sourceDeploymentID = 3 [(buf.validate.field).string.max_bytes = 127];
   api.apicommon.BizCall bizCall = 4;
-  string actorID = 5;
-  string actorType = 6;
-  string outcome = 7;
+  string actorID = 5 [(buf.validate.field).string.max_bytes = 127];
+  string actorType = 6 [(buf.validate.field).string.max_bytes = 63];
+  string outcome = 7 [(buf.validate.field).string.max_bytes = 63];
   // 业务发生时间，Unix 毫秒。
   int64 occurredAt = 8;
-  string traceID = 9;
-  string spanID = 10;
+  string traceID = 9 [(buf.validate.field).string.max_bytes = 32];
+  string spanID = 10 [(buf.validate.field).string.max_bytes = 16];
   // 采集与留存策略版本。
   int32 policyVersion = 11;
   // 事件信封结构版本。
   int32 schemaVersion = 12;
-  string category = 13;
-  string captureMode = 14;
-  string deleteMode = 15;
-  string detail = 16;
-  repeated Change changes = 17;
+  string category = 13 [(buf.validate.field).string.max_bytes = 63];
+  string captureMode = 14 [(buf.validate.field).string.max_bytes = 63];
+  string deleteMode = 15 [(buf.validate.field).string.max_bytes = 63];
+  string detail = 16 [(buf.validate.field).string.max_bytes = 16384];
+  repeated Change changes = 17 [(buf.validate.field).repeated.max_items = 200];
   string snapshot = 18;
-  repeated string omittedFields = 19;
+  repeated string omittedFields = 19 [(buf.validate.field).repeated = {
+    max_items: 200,
+    items: {string: {max_bytes: 512}}
+  }];
   // 客户端报告的单个 IP；仅可信代理保证来源，不用于授权。
-  optional string clientIP = 20;
+  optional string clientIP = 20 [(buf.validate.field).string.max_bytes = 64];
   // 客户端自报 User-Agent，不用于授权。
-  optional string userAgent = 21;
+  optional string userAgent = 21 [(buf.validate.field).string.max_bytes = 1024];
   // 客户端自报终端标识，不是用户身份。
-  optional string clientID = 22;
+  optional string clientID = 22 [(buf.validate.field).string.max_bytes = 127];
   // 业务渠道，与终端 Channel 独立。
-  optional string realm = 23;
+  optional string realm = 23 [(buf.validate.field).string.max_bytes = 63];
   // 客户端自报终端渠道，如 web、ios。
-  optional string channel = 24;
+  optional string channel = 24 [(buf.validate.field).string.max_bytes = 63];
   // 客户端自报平台类型。
-  optional string platform = 25;
+  optional string platform = 25 [(buf.validate.field).string.max_bytes = 63];
   // 生产者本地配置的来源环境。
-  optional string sourceEnvironment = 26;
+  optional string sourceEnvironment = 26 [(buf.validate.field).string.max_bytes = 63];
   // 生产者本地配置的服务版本。
-  optional string serviceVersion = 27;
+  optional string serviceVersion = 27 [(buf.validate.field).string.max_bytes = 127];
 }
-message AppendRecordsRequest { repeated RecordEnvelope items = 1; }
+message AppendRecordsRequest {
+  repeated RecordEnvelope items = 1 [(buf.validate.field).repeated = {
+    min_items: 1,
+    max_items: 100
+  }];
+}
 message ManageAppendRecordsRequest {
-  string tenantID = 1;
-  repeated RecordEnvelope items = 2;
+  string tenantID = 1 [(buf.validate.field).string.max_bytes = 63];
+  repeated RecordEnvelope items = 2 [(buf.validate.field).repeated = {
+    min_items: 1,
+    max_items: 100
+  }];
 }
 message RecordReceipt {
   // 稳定逻辑部署来源，扩缩容和重启保持不变；不是 Pod/进程实例 ID。
@@ -75,61 +87,75 @@ message RecordReceipt {
 message AppendRecordsReply { repeated RecordReceipt data = 1; }
 // ConfirmSoftDeleteRequest 仅确认同租户和同来源已经提交的源库软删。
 message ConfirmSoftDeleteRequest {
-  string sourceService = 1;
-  string sourceDeploymentID = 2;
-  repeated string recordIDs = 3;
+  string sourceService = 1 [(buf.validate.field).string.max_bytes = 127];
+  string sourceDeploymentID = 2 [(buf.validate.field).string.max_bytes = 127];
+  repeated string recordIDs = 3 [(buf.validate.field).repeated = {
+    min_items: 1,
+    max_items: 100,
+    items: {string: {max_bytes: 127}}
+  }];
 }
 // ManageConfirmSoftDeleteRequest 显式指定目标归属租户确认源库已提交的软删。
 message ManageConfirmSoftDeleteRequest {
-  string tenantID = 1;
-  string sourceService = 2;
-  string sourceDeploymentID = 3;
-  repeated string recordIDs = 4;
+  string tenantID = 1 [(buf.validate.field).string.max_bytes = 63];
+  string sourceService = 2 [(buf.validate.field).string.max_bytes = 127];
+  string sourceDeploymentID = 3 [(buf.validate.field).string.max_bytes = 127];
+  repeated string recordIDs = 4 [(buf.validate.field).repeated = {
+    min_items: 1,
+    max_items: 100,
+    items: {string: {max_bytes: 127}}
+  }];
 }
 // ArchiveRestoreItem 记录单条已确认删除快照在源库完成恢复的事实。
 message ArchiveRestoreItem {
-  string recordID = 1;
-  string restoredBizID = 2;
-  string actorID = 3;
-  string actorType = 4;
+  string recordID = 1 [(buf.validate.field).string.max_bytes = 127];
+  string restoredBizID = 2 [(buf.validate.field).string.max_bytes = 127];
+  string actorID = 3 [(buf.validate.field).string.max_bytes = 127];
+  string actorType = 4 [(buf.validate.field).string.max_bytes = 63];
 }
 // ConfirmArchiveRestoreRequest 仅确认同租户和同来源已经提交的归档恢复。
 message ConfirmArchiveRestoreRequest {
-  string sourceService = 1;
-  string sourceDeploymentID = 2;
-  repeated ArchiveRestoreItem items = 3;
+  string sourceService = 1 [(buf.validate.field).string.max_bytes = 127];
+  string sourceDeploymentID = 2 [(buf.validate.field).string.max_bytes = 127];
+  repeated ArchiveRestoreItem items = 3 [(buf.validate.field).repeated = {
+    min_items: 1,
+    max_items: 100
+  }];
 }
 // ManageConfirmArchiveRestoreRequest 显式指定目标归属租户确认源库已提交的归档恢复。
 message ManageConfirmArchiveRestoreRequest {
-  string tenantID = 1;
-  string sourceService = 2;
-  string sourceDeploymentID = 3;
-  repeated ArchiveRestoreItem items = 4;
+  string tenantID = 1 [(buf.validate.field).string.max_bytes = 63];
+  string sourceService = 2 [(buf.validate.field).string.max_bytes = 127];
+  string sourceDeploymentID = 3 [(buf.validate.field).string.max_bytes = 127];
+  repeated ArchiveRestoreItem items = 4 [(buf.validate.field).repeated = {
+    min_items: 1,
+    max_items: 100
+  }];
 }
 // RecordFilter 只接受索引条件，避免泛化查询暴露正文。
 message RecordFilter {
-  string service = 1;
-  string action = 2;
-  string bizID = 3;
-  string actorID = 4;
-  string category = 5;
-  string captureMode = 6;
-  string traceID = 7;
-  int64 occurredAtGte = 8;
-  int64 occurredAtLte = 9;
-  int32 limit = 10;
-  string cursor = 11;
-  string clientID = 12;
-  string realm = 13;
-  string channel = 14;
-  string sourceEnvironment = 15;
+  string service = 1 [(buf.validate.field).string.max_bytes = 255];
+  string action = 2 [(buf.validate.field).string.max_bytes = 255];
+  string bizID = 3 [(buf.validate.field).string.max_bytes = 255];
+  string actorID = 4 [(buf.validate.field).string.max_bytes = 255];
+  string category = 5 [(buf.validate.field).string.max_bytes = 63];
+  string captureMode = 6 [(buf.validate.field).string.max_bytes = 63];
+  string traceID = 7 [(buf.validate.field).string.max_bytes = 64];
+  int64 occurredAtGte = 8 [(buf.validate.field).int64.gte = 0];
+  int64 occurredAtLte = 9 [(buf.validate.field).int64.gte = 0];
+  int32 limit = 10 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string cursor = 11 [(buf.validate.field).string.max_bytes = 4096];
+  string clientID = 12 [(buf.validate.field).string.max_bytes = 255];
+  string realm = 13 [(buf.validate.field).string.max_bytes = 63];
+  string channel = 14 [(buf.validate.field).string.max_bytes = 63];
+  string sourceEnvironment = 15 [(buf.validate.field).string.max_bytes = 63];
   // 已登记的云日志目标名。省略时查询数据库归档。
-  string cloudTarget = 16;
+  string cloudTarget = 16 [(buf.validate.field).string.max_bytes = 63];
   // 按删除归档状态筛选：archived、deletion_confirmed 或 restored（仅数据库归档支持）。
-  string softDeleteStatus = 17;
+  string softDeleteStatus = 17 [(buf.validate.field).string.max_bytes = 63];
 }
 message ManageQueryRecordsRequest {
-  optional string tenantID = 1;
+  optional string tenantID = 1 [(buf.validate.field).string.max_bytes = 63];
   RecordFilter filter = 2;
 }
 message PortalQueryRecordsRequest { RecordFilter filter = 1; }
@@ -188,28 +214,28 @@ message QueryRecordsReply {
   string scope = 3;
 }
 message GetPayloadRequest {
-  string recordID = 1;
-  string purpose = 2;
-  string sourceService = 3;
+  string recordID = 1 [(buf.validate.field).string.max_bytes = 4096];
+  string purpose = 2 [(buf.validate.field).string.max_bytes = 4096];
+  string sourceService = 3 [(buf.validate.field).string.max_bytes = 4096];
   // 稳定逻辑部署来源，扩缩容和重启保持不变；不是 Pod/进程实例 ID。
-  string sourceDeploymentID = 4;
+  string sourceDeploymentID = 4 [(buf.validate.field).string.max_bytes = 4096];
 }
 message ManageGetPayloadRequest {
-  string tenantID = 1;
-  string recordID = 2;
-  string purpose = 3;
-  string sourceService = 4;
+  string tenantID = 1 [(buf.validate.field).string.max_bytes = 4096];
+  string recordID = 2 [(buf.validate.field).string.max_bytes = 4096];
+  string purpose = 3 [(buf.validate.field).string.max_bytes = 4096];
+  string sourceService = 4 [(buf.validate.field).string.max_bytes = 4096];
   // 稳定逻辑部署来源，扩缩容和重启保持不变；不是 Pod/进程实例 ID。
-  string sourceDeploymentID = 5;
+  string sourceDeploymentID = 5 [(buf.validate.field).string.max_bytes = 4096];
 }
 message ManageReadPayloadRequest {
-  string tenantID = 1;
-  string recordID = 2;
-  string purpose = 3;
+  string tenantID = 1 [(buf.validate.field).string.max_bytes = 4096];
+  string recordID = 2 [(buf.validate.field).string.max_bytes = 4096];
+  string purpose = 3 [(buf.validate.field).string.max_bytes = 4096];
 }
 message PortalReadPayloadRequest {
-  string recordID = 1;
-  string purpose = 2;
+  string recordID = 1 [(buf.validate.field).string.max_bytes = 4096];
+  string purpose = 2 [(buf.validate.field).string.max_bytes = 4096];
 }
 message PayloadReply {
   RecordSummary metadata = 1;

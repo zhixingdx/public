@@ -30,7 +30,7 @@ var File_base_stat_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_base_stat_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1fbase/stat/v1/auto_service.proto\x12\rapi.base.stat\x1a\x19apicommon/v1/common.proto\x1a\x1fbase/stat/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xe18\n" +
+	"\x1fbase/stat/v1/auto_service.proto\x12\rapi.base.stat\x1a\x19apicommon/v1/common.proto\x1a\x1fbase/stat/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xf0/\n" +
 	"\x0eBaseStatManage\x12[\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/base/stat/manage/health\x12~\n" +
 	"\fDetailCounts\x12\x1f.api.base.stat.OneCountsRequest\x1a .api.base.stat.CountsDetailReply\"+\x82\xd3\xe4\x93\x02%\x12#/api/base/stat/manage/counts/detail\x12}\n" +
@@ -39,23 +39,15 @@ const file_base_stat_v1_auto_service_proto_rawDesc = "" +
 	"\vQueryCounts\x12!.api.base.stat.QueryCountsRequest\x1a\x1f.api.base.stat.CountsMultiReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/stat/manage/counts/query\x12v\n" +
 	"\vCountCounts\x12!.api.base.stat.QueryCountsRequest\x1a\x15.api.apicommon.BigNum\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/stat/manage/counts/count\x12|\n" +
 	"\n" +
-	"ListCounts\x12 .api.base.stat.ListCountsRequest\x1a\x1e.api.base.stat.CountsListReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/stat/manage/counts/list\x12\x91\x01\n" +
-	"\x13GetCountsCacheByKey\x12$.api.base.stat.OneCountsByKeyRequest\x1a .api.base.stat.CountsDetailReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/stat/manage/counts/getCacheByKey\x12\x87\x01\n" +
-	"\x13SetCountsCacheByKey\x12$.api.base.stat.OneCountsByKeyRequest\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/stat/manage/counts/setCacheByKey\x12\x97\x01\n" +
-	"\x14MGetCountsCacheByKey\x12&.api.base.stat.MultiCountsByKeyRequest\x1a\x1f.api.base.stat.CountsMultiReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/stat/manage/counts/mGetCacheByKey\x12\x8b\x01\n" +
-	"\x14MSetCountsCacheByKey\x12&.api.base.stat.MultiCountsByKeyRequest\x1a\x13.api.apicommon.Bool\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/stat/manage/counts/mSetCacheByKey\x12\x89\x01\n" +
-	"\x13DelCountsCacheByKey\x12&.api.base.stat.MultiCountsByKeyRequest\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/stat/manage/counts/delCacheByKey\x12\x8a\x01\n" +
+	"ListCounts\x12 .api.base.stat.ListCountsRequest\x1a\x1e.api.base.stat.CountsListReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/stat/manage/counts/list\x12\x8a\x01\n" +
 	"\x0fDetailCountsMap\x12\".api.base.stat.OneCountsMapRequest\x1a#.api.base.stat.CountsMapDetailReply\".\x82\xd3\xe4\x93\x02(\x12&/api/base/stat/manage/countsMap/detail\x12\x89\x01\n" +
 	"\x0eMultiCountsMap\x12$.api.base.stat.MultiCountsMapRequest\x1a\".api.base.stat.CountsMapMultiReply\"-\x82\xd3\xe4\x93\x02'\x12%/api/base/stat/manage/countsMap/multi\x12\x93\x01\n" +
 	"\x11QueryOneCountsMap\x12$.api.base.stat.QueryCountsMapRequest\x1a#.api.base.stat.CountsMapDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/stat/manage/countsMap/queryOne\x12\x8c\x01\n" +
 	"\x0eQueryCountsMap\x12$.api.base.stat.QueryCountsMapRequest\x1a\".api.base.stat.CountsMapMultiReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/stat/manage/countsMap/query\x12\x7f\n" +
 	"\x0eCountCountsMap\x12$.api.base.stat.QueryCountsMapRequest\x1a\x15.api.apicommon.BigNum\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/stat/manage/countsMap/count\x12\x88\x01\n" +
-	"\rListCountsMap\x12#.api.base.stat.ListCountsMapRequest\x1a!.api.base.stat.CountsMapListReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/stat/manage/countsMap/list\x12\x8b\x01\n" +
-	"\rAddProjection\x12#.api.base.stat.AddProjectionRequest\x1a$.api.base.stat.ProjectionDetailReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/stat/manage/projection/add\x12\x8e\x01\n" +
-	"\x0eEditProjection\x12$.api.base.stat.EditProjectionRequest\x1a$.api.base.stat.ProjectionDetailReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/stat/manage/projection/edit\x12\x8e\x01\n" +
+	"\rListCountsMap\x12#.api.base.stat.ListCountsMapRequest\x1a!.api.base.stat.CountsMapListReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/stat/manage/countsMap/list\x12\x8e\x01\n" +
 	"\x10DetailProjection\x12#.api.base.stat.OneProjectionRequest\x1a$.api.base.stat.ProjectionDetailReply\"/\x82\xd3\xe4\x93\x02)\x12'/api/base/stat/manage/projection/detail\x12\x8d\x01\n" +
-	"\x0fMultiProjection\x12%.api.base.stat.MultiProjectionRequest\x1a#.api.base.stat.ProjectionMultiReply\".\x82\xd3\xe4\x93\x02(\x12&/api/base/stat/manage/projection/multi\x12~\n" +
-	"\rDelProjection\x12%.api.base.stat.MultiProjectionRequest\x1a\x15.api.apicommon.BigNum\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/stat/manage/projection/del\x12\x97\x01\n" +
+	"\x0fMultiProjection\x12%.api.base.stat.MultiProjectionRequest\x1a#.api.base.stat.ProjectionMultiReply\".\x82\xd3\xe4\x93\x02(\x12&/api/base/stat/manage/projection/multi\x12\x97\x01\n" +
 	"\x12QueryOneProjection\x12%.api.base.stat.QueryProjectionRequest\x1a$.api.base.stat.ProjectionDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/stat/manage/projection/queryOne\x12\x90\x01\n" +
 	"\x0fQueryProjection\x12%.api.base.stat.QueryProjectionRequest\x1a#.api.base.stat.ProjectionMultiReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/stat/manage/projection/query\x12\x82\x01\n" +
 	"\x0fCountProjection\x12%.api.base.stat.QueryProjectionRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/stat/manage/projection/count\x12\x8c\x01\n" +
@@ -89,51 +81,47 @@ var file_base_stat_v1_auto_service_proto_goTypes = []any{
 	(*MultiCountsRequest)(nil),                  // 2: api.base.stat.MultiCountsRequest
 	(*QueryCountsRequest)(nil),                  // 3: api.base.stat.QueryCountsRequest
 	(*ListCountsRequest)(nil),                   // 4: api.base.stat.ListCountsRequest
-	(*OneCountsByKeyRequest)(nil),               // 5: api.base.stat.OneCountsByKeyRequest
-	(*MultiCountsByKeyRequest)(nil),             // 6: api.base.stat.MultiCountsByKeyRequest
-	(*OneCountsMapRequest)(nil),                 // 7: api.base.stat.OneCountsMapRequest
-	(*MultiCountsMapRequest)(nil),               // 8: api.base.stat.MultiCountsMapRequest
-	(*QueryCountsMapRequest)(nil),               // 9: api.base.stat.QueryCountsMapRequest
-	(*ListCountsMapRequest)(nil),                // 10: api.base.stat.ListCountsMapRequest
-	(*AddProjectionRequest)(nil),                // 11: api.base.stat.AddProjectionRequest
-	(*EditProjectionRequest)(nil),               // 12: api.base.stat.EditProjectionRequest
-	(*OneProjectionRequest)(nil),                // 13: api.base.stat.OneProjectionRequest
-	(*MultiProjectionRequest)(nil),              // 14: api.base.stat.MultiProjectionRequest
-	(*QueryProjectionRequest)(nil),              // 15: api.base.stat.QueryProjectionRequest
-	(*ListProjectionRequest)(nil),               // 16: api.base.stat.ListProjectionRequest
-	(*OneQueryTemplateRequest)(nil),             // 17: api.base.stat.OneQueryTemplateRequest
-	(*MultiQueryTemplateRequest)(nil),           // 18: api.base.stat.MultiQueryTemplateRequest
-	(*QueryQueryTemplateRequest)(nil),           // 19: api.base.stat.QueryQueryTemplateRequest
-	(*ListQueryTemplateRequest)(nil),            // 20: api.base.stat.ListQueryTemplateRequest
-	(*AddQueryTemplateRequest)(nil),             // 21: api.base.stat.AddQueryTemplateRequest
-	(*AddQueryTemplateDraftRequest)(nil),        // 22: api.base.stat.AddQueryTemplateDraftRequest
-	(*EditQueryTemplateDraftRequest)(nil),       // 23: api.base.stat.EditQueryTemplateDraftRequest
-	(*PublishQueryTemplateDraftRequest)(nil),    // 24: api.base.stat.PublishQueryTemplateDraftRequest
-	(*DelQueryTemplateDraftRequest)(nil),        // 25: api.base.stat.DelQueryTemplateDraftRequest
-	(*OneQueryTemplateVersionRequest)(nil),      // 26: api.base.stat.OneQueryTemplateVersionRequest
-	(*ActivateQueryTemplateVersionRequest)(nil), // 27: api.base.stat.ActivateQueryTemplateVersionRequest
-	(*MultiQueryTemplateVersionRequest)(nil),    // 28: api.base.stat.MultiQueryTemplateVersionRequest
-	(*QueryQueryTemplateVersionRequest)(nil),    // 29: api.base.stat.QueryQueryTemplateVersionRequest
-	(*ListQueryTemplateVersionRequest)(nil),     // 30: api.base.stat.ListQueryTemplateVersionRequest
-	(*v1.Bool)(nil),                             // 31: api.apicommon.Bool
-	(*CountsDetailReply)(nil),                   // 32: api.base.stat.CountsDetailReply
-	(*CountsMultiReply)(nil),                    // 33: api.base.stat.CountsMultiReply
-	(*v1.BigNum)(nil),                           // 34: api.apicommon.BigNum
-	(*CountsListReply)(nil),                     // 35: api.base.stat.CountsListReply
-	(*CountsMapDetailReply)(nil),                // 36: api.base.stat.CountsMapDetailReply
-	(*CountsMapMultiReply)(nil),                 // 37: api.base.stat.CountsMapMultiReply
-	(*CountsMapListReply)(nil),                  // 38: api.base.stat.CountsMapListReply
-	(*ProjectionDetailReply)(nil),               // 39: api.base.stat.ProjectionDetailReply
-	(*ProjectionMultiReply)(nil),                // 40: api.base.stat.ProjectionMultiReply
-	(*ProjectionListReply)(nil),                 // 41: api.base.stat.ProjectionListReply
-	(*QueryTemplateDetailReply)(nil),            // 42: api.base.stat.QueryTemplateDetailReply
-	(*QueryTemplateMultiReply)(nil),             // 43: api.base.stat.QueryTemplateMultiReply
-	(*QueryTemplateRowsReply)(nil),              // 44: api.base.stat.QueryTemplateRowsReply
-	(*QueryTemplateListReply)(nil),              // 45: api.base.stat.QueryTemplateListReply
-	(*QueryTemplateVersionDetailReply)(nil),     // 46: api.base.stat.QueryTemplateVersionDetailReply
-	(*QueryTemplateVersionMultiReply)(nil),      // 47: api.base.stat.QueryTemplateVersionMultiReply
-	(*QueryTemplateVersionRowsReply)(nil),       // 48: api.base.stat.QueryTemplateVersionRowsReply
-	(*QueryTemplateVersionListReply)(nil),       // 49: api.base.stat.QueryTemplateVersionListReply
+	(*OneCountsMapRequest)(nil),                 // 5: api.base.stat.OneCountsMapRequest
+	(*MultiCountsMapRequest)(nil),               // 6: api.base.stat.MultiCountsMapRequest
+	(*QueryCountsMapRequest)(nil),               // 7: api.base.stat.QueryCountsMapRequest
+	(*ListCountsMapRequest)(nil),                // 8: api.base.stat.ListCountsMapRequest
+	(*OneProjectionRequest)(nil),                // 9: api.base.stat.OneProjectionRequest
+	(*MultiProjectionRequest)(nil),              // 10: api.base.stat.MultiProjectionRequest
+	(*QueryProjectionRequest)(nil),              // 11: api.base.stat.QueryProjectionRequest
+	(*ListProjectionRequest)(nil),               // 12: api.base.stat.ListProjectionRequest
+	(*OneQueryTemplateRequest)(nil),             // 13: api.base.stat.OneQueryTemplateRequest
+	(*MultiQueryTemplateRequest)(nil),           // 14: api.base.stat.MultiQueryTemplateRequest
+	(*QueryQueryTemplateRequest)(nil),           // 15: api.base.stat.QueryQueryTemplateRequest
+	(*ListQueryTemplateRequest)(nil),            // 16: api.base.stat.ListQueryTemplateRequest
+	(*AddQueryTemplateRequest)(nil),             // 17: api.base.stat.AddQueryTemplateRequest
+	(*AddQueryTemplateDraftRequest)(nil),        // 18: api.base.stat.AddQueryTemplateDraftRequest
+	(*EditQueryTemplateDraftRequest)(nil),       // 19: api.base.stat.EditQueryTemplateDraftRequest
+	(*PublishQueryTemplateDraftRequest)(nil),    // 20: api.base.stat.PublishQueryTemplateDraftRequest
+	(*DelQueryTemplateDraftRequest)(nil),        // 21: api.base.stat.DelQueryTemplateDraftRequest
+	(*OneQueryTemplateVersionRequest)(nil),      // 22: api.base.stat.OneQueryTemplateVersionRequest
+	(*ActivateQueryTemplateVersionRequest)(nil), // 23: api.base.stat.ActivateQueryTemplateVersionRequest
+	(*MultiQueryTemplateVersionRequest)(nil),    // 24: api.base.stat.MultiQueryTemplateVersionRequest
+	(*QueryQueryTemplateVersionRequest)(nil),    // 25: api.base.stat.QueryQueryTemplateVersionRequest
+	(*ListQueryTemplateVersionRequest)(nil),     // 26: api.base.stat.ListQueryTemplateVersionRequest
+	(*v1.Bool)(nil),                             // 27: api.apicommon.Bool
+	(*CountsDetailReply)(nil),                   // 28: api.base.stat.CountsDetailReply
+	(*CountsMultiReply)(nil),                    // 29: api.base.stat.CountsMultiReply
+	(*v1.BigNum)(nil),                           // 30: api.apicommon.BigNum
+	(*CountsListReply)(nil),                     // 31: api.base.stat.CountsListReply
+	(*CountsMapDetailReply)(nil),                // 32: api.base.stat.CountsMapDetailReply
+	(*CountsMapMultiReply)(nil),                 // 33: api.base.stat.CountsMapMultiReply
+	(*CountsMapListReply)(nil),                  // 34: api.base.stat.CountsMapListReply
+	(*ProjectionDetailReply)(nil),               // 35: api.base.stat.ProjectionDetailReply
+	(*ProjectionMultiReply)(nil),                // 36: api.base.stat.ProjectionMultiReply
+	(*ProjectionListReply)(nil),                 // 37: api.base.stat.ProjectionListReply
+	(*QueryTemplateDetailReply)(nil),            // 38: api.base.stat.QueryTemplateDetailReply
+	(*QueryTemplateMultiReply)(nil),             // 39: api.base.stat.QueryTemplateMultiReply
+	(*QueryTemplateRowsReply)(nil),              // 40: api.base.stat.QueryTemplateRowsReply
+	(*QueryTemplateListReply)(nil),              // 41: api.base.stat.QueryTemplateListReply
+	(*QueryTemplateVersionDetailReply)(nil),     // 42: api.base.stat.QueryTemplateVersionDetailReply
+	(*QueryTemplateVersionMultiReply)(nil),      // 43: api.base.stat.QueryTemplateVersionMultiReply
+	(*QueryTemplateVersionRowsReply)(nil),       // 44: api.base.stat.QueryTemplateVersionRowsReply
+	(*QueryTemplateVersionListReply)(nil),       // 45: api.base.stat.QueryTemplateVersionListReply
 }
 var file_base_stat_v1_auto_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.stat.BaseStatManage.Health:input_type -> google.protobuf.Empty
@@ -143,97 +131,81 @@ var file_base_stat_v1_auto_service_proto_depIdxs = []int32{
 	3,  // 4: api.base.stat.BaseStatManage.QueryCounts:input_type -> api.base.stat.QueryCountsRequest
 	3,  // 5: api.base.stat.BaseStatManage.CountCounts:input_type -> api.base.stat.QueryCountsRequest
 	4,  // 6: api.base.stat.BaseStatManage.ListCounts:input_type -> api.base.stat.ListCountsRequest
-	5,  // 7: api.base.stat.BaseStatManage.GetCountsCacheByKey:input_type -> api.base.stat.OneCountsByKeyRequest
-	5,  // 8: api.base.stat.BaseStatManage.SetCountsCacheByKey:input_type -> api.base.stat.OneCountsByKeyRequest
-	6,  // 9: api.base.stat.BaseStatManage.MGetCountsCacheByKey:input_type -> api.base.stat.MultiCountsByKeyRequest
-	6,  // 10: api.base.stat.BaseStatManage.MSetCountsCacheByKey:input_type -> api.base.stat.MultiCountsByKeyRequest
-	6,  // 11: api.base.stat.BaseStatManage.DelCountsCacheByKey:input_type -> api.base.stat.MultiCountsByKeyRequest
-	7,  // 12: api.base.stat.BaseStatManage.DetailCountsMap:input_type -> api.base.stat.OneCountsMapRequest
-	8,  // 13: api.base.stat.BaseStatManage.MultiCountsMap:input_type -> api.base.stat.MultiCountsMapRequest
-	9,  // 14: api.base.stat.BaseStatManage.QueryOneCountsMap:input_type -> api.base.stat.QueryCountsMapRequest
-	9,  // 15: api.base.stat.BaseStatManage.QueryCountsMap:input_type -> api.base.stat.QueryCountsMapRequest
-	9,  // 16: api.base.stat.BaseStatManage.CountCountsMap:input_type -> api.base.stat.QueryCountsMapRequest
-	10, // 17: api.base.stat.BaseStatManage.ListCountsMap:input_type -> api.base.stat.ListCountsMapRequest
-	11, // 18: api.base.stat.BaseStatManage.AddProjection:input_type -> api.base.stat.AddProjectionRequest
-	12, // 19: api.base.stat.BaseStatManage.EditProjection:input_type -> api.base.stat.EditProjectionRequest
-	13, // 20: api.base.stat.BaseStatManage.DetailProjection:input_type -> api.base.stat.OneProjectionRequest
-	14, // 21: api.base.stat.BaseStatManage.MultiProjection:input_type -> api.base.stat.MultiProjectionRequest
-	14, // 22: api.base.stat.BaseStatManage.DelProjection:input_type -> api.base.stat.MultiProjectionRequest
-	15, // 23: api.base.stat.BaseStatManage.QueryOneProjection:input_type -> api.base.stat.QueryProjectionRequest
-	15, // 24: api.base.stat.BaseStatManage.QueryProjection:input_type -> api.base.stat.QueryProjectionRequest
-	15, // 25: api.base.stat.BaseStatManage.CountProjection:input_type -> api.base.stat.QueryProjectionRequest
-	16, // 26: api.base.stat.BaseStatManage.ListProjection:input_type -> api.base.stat.ListProjectionRequest
-	17, // 27: api.base.stat.BaseStatManage.DetailQueryTemplate:input_type -> api.base.stat.OneQueryTemplateRequest
-	18, // 28: api.base.stat.BaseStatManage.MultiQueryTemplate:input_type -> api.base.stat.MultiQueryTemplateRequest
-	19, // 29: api.base.stat.BaseStatManage.QueryOneQueryTemplate:input_type -> api.base.stat.QueryQueryTemplateRequest
-	19, // 30: api.base.stat.BaseStatManage.QueryQueryTemplate:input_type -> api.base.stat.QueryQueryTemplateRequest
-	19, // 31: api.base.stat.BaseStatManage.CountQueryTemplate:input_type -> api.base.stat.QueryQueryTemplateRequest
-	20, // 32: api.base.stat.BaseStatManage.ListQueryTemplate:input_type -> api.base.stat.ListQueryTemplateRequest
-	18, // 33: api.base.stat.BaseStatManage.EnableQueryTemplate:input_type -> api.base.stat.MultiQueryTemplateRequest
-	18, // 34: api.base.stat.BaseStatManage.DisableQueryTemplate:input_type -> api.base.stat.MultiQueryTemplateRequest
-	21, // 35: api.base.stat.BaseStatManage.AddQueryTemplate:input_type -> api.base.stat.AddQueryTemplateRequest
-	22, // 36: api.base.stat.BaseStatManage.AddQueryTemplateDraft:input_type -> api.base.stat.AddQueryTemplateDraftRequest
-	23, // 37: api.base.stat.BaseStatManage.EditQueryTemplateDraft:input_type -> api.base.stat.EditQueryTemplateDraftRequest
-	24, // 38: api.base.stat.BaseStatManage.PublishQueryTemplateDraft:input_type -> api.base.stat.PublishQueryTemplateDraftRequest
-	25, // 39: api.base.stat.BaseStatManage.DelQueryTemplateDraft:input_type -> api.base.stat.DelQueryTemplateDraftRequest
-	26, // 40: api.base.stat.BaseStatManage.DeprecateQueryTemplateVersion:input_type -> api.base.stat.OneQueryTemplateVersionRequest
-	27, // 41: api.base.stat.BaseStatManage.ActivateQueryTemplateVersion:input_type -> api.base.stat.ActivateQueryTemplateVersionRequest
-	26, // 42: api.base.stat.BaseStatManage.DetailQueryTemplateVersion:input_type -> api.base.stat.OneQueryTemplateVersionRequest
-	28, // 43: api.base.stat.BaseStatManage.MultiQueryTemplateVersion:input_type -> api.base.stat.MultiQueryTemplateVersionRequest
-	29, // 44: api.base.stat.BaseStatManage.QueryOneQueryTemplateVersion:input_type -> api.base.stat.QueryQueryTemplateVersionRequest
-	29, // 45: api.base.stat.BaseStatManage.QueryQueryTemplateVersion:input_type -> api.base.stat.QueryQueryTemplateVersionRequest
-	29, // 46: api.base.stat.BaseStatManage.CountQueryTemplateVersion:input_type -> api.base.stat.QueryQueryTemplateVersionRequest
-	30, // 47: api.base.stat.BaseStatManage.ListQueryTemplateVersion:input_type -> api.base.stat.ListQueryTemplateVersionRequest
-	31, // 48: api.base.stat.BaseStatManage.Health:output_type -> api.apicommon.Bool
-	32, // 49: api.base.stat.BaseStatManage.DetailCounts:output_type -> api.base.stat.CountsDetailReply
-	33, // 50: api.base.stat.BaseStatManage.MultiCounts:output_type -> api.base.stat.CountsMultiReply
-	32, // 51: api.base.stat.BaseStatManage.QueryOneCounts:output_type -> api.base.stat.CountsDetailReply
-	33, // 52: api.base.stat.BaseStatManage.QueryCounts:output_type -> api.base.stat.CountsMultiReply
-	34, // 53: api.base.stat.BaseStatManage.CountCounts:output_type -> api.apicommon.BigNum
-	35, // 54: api.base.stat.BaseStatManage.ListCounts:output_type -> api.base.stat.CountsListReply
-	32, // 55: api.base.stat.BaseStatManage.GetCountsCacheByKey:output_type -> api.base.stat.CountsDetailReply
-	31, // 56: api.base.stat.BaseStatManage.SetCountsCacheByKey:output_type -> api.apicommon.Bool
-	33, // 57: api.base.stat.BaseStatManage.MGetCountsCacheByKey:output_type -> api.base.stat.CountsMultiReply
-	31, // 58: api.base.stat.BaseStatManage.MSetCountsCacheByKey:output_type -> api.apicommon.Bool
-	31, // 59: api.base.stat.BaseStatManage.DelCountsCacheByKey:output_type -> api.apicommon.Bool
-	36, // 60: api.base.stat.BaseStatManage.DetailCountsMap:output_type -> api.base.stat.CountsMapDetailReply
-	37, // 61: api.base.stat.BaseStatManage.MultiCountsMap:output_type -> api.base.stat.CountsMapMultiReply
-	36, // 62: api.base.stat.BaseStatManage.QueryOneCountsMap:output_type -> api.base.stat.CountsMapDetailReply
-	37, // 63: api.base.stat.BaseStatManage.QueryCountsMap:output_type -> api.base.stat.CountsMapMultiReply
-	34, // 64: api.base.stat.BaseStatManage.CountCountsMap:output_type -> api.apicommon.BigNum
-	38, // 65: api.base.stat.BaseStatManage.ListCountsMap:output_type -> api.base.stat.CountsMapListReply
-	39, // 66: api.base.stat.BaseStatManage.AddProjection:output_type -> api.base.stat.ProjectionDetailReply
-	39, // 67: api.base.stat.BaseStatManage.EditProjection:output_type -> api.base.stat.ProjectionDetailReply
-	39, // 68: api.base.stat.BaseStatManage.DetailProjection:output_type -> api.base.stat.ProjectionDetailReply
-	40, // 69: api.base.stat.BaseStatManage.MultiProjection:output_type -> api.base.stat.ProjectionMultiReply
-	34, // 70: api.base.stat.BaseStatManage.DelProjection:output_type -> api.apicommon.BigNum
-	39, // 71: api.base.stat.BaseStatManage.QueryOneProjection:output_type -> api.base.stat.ProjectionDetailReply
-	40, // 72: api.base.stat.BaseStatManage.QueryProjection:output_type -> api.base.stat.ProjectionMultiReply
-	34, // 73: api.base.stat.BaseStatManage.CountProjection:output_type -> api.apicommon.BigNum
-	41, // 74: api.base.stat.BaseStatManage.ListProjection:output_type -> api.base.stat.ProjectionListReply
-	42, // 75: api.base.stat.BaseStatManage.DetailQueryTemplate:output_type -> api.base.stat.QueryTemplateDetailReply
-	43, // 76: api.base.stat.BaseStatManage.MultiQueryTemplate:output_type -> api.base.stat.QueryTemplateMultiReply
-	42, // 77: api.base.stat.BaseStatManage.QueryOneQueryTemplate:output_type -> api.base.stat.QueryTemplateDetailReply
-	44, // 78: api.base.stat.BaseStatManage.QueryQueryTemplate:output_type -> api.base.stat.QueryTemplateRowsReply
-	34, // 79: api.base.stat.BaseStatManage.CountQueryTemplate:output_type -> api.apicommon.BigNum
-	45, // 80: api.base.stat.BaseStatManage.ListQueryTemplate:output_type -> api.base.stat.QueryTemplateListReply
-	34, // 81: api.base.stat.BaseStatManage.EnableQueryTemplate:output_type -> api.apicommon.BigNum
-	34, // 82: api.base.stat.BaseStatManage.DisableQueryTemplate:output_type -> api.apicommon.BigNum
-	42, // 83: api.base.stat.BaseStatManage.AddQueryTemplate:output_type -> api.base.stat.QueryTemplateDetailReply
-	42, // 84: api.base.stat.BaseStatManage.AddQueryTemplateDraft:output_type -> api.base.stat.QueryTemplateDetailReply
-	42, // 85: api.base.stat.BaseStatManage.EditQueryTemplateDraft:output_type -> api.base.stat.QueryTemplateDetailReply
-	42, // 86: api.base.stat.BaseStatManage.PublishQueryTemplateDraft:output_type -> api.base.stat.QueryTemplateDetailReply
-	42, // 87: api.base.stat.BaseStatManage.DelQueryTemplateDraft:output_type -> api.base.stat.QueryTemplateDetailReply
-	42, // 88: api.base.stat.BaseStatManage.DeprecateQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateDetailReply
-	42, // 89: api.base.stat.BaseStatManage.ActivateQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateDetailReply
-	46, // 90: api.base.stat.BaseStatManage.DetailQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateVersionDetailReply
-	47, // 91: api.base.stat.BaseStatManage.MultiQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateVersionMultiReply
-	46, // 92: api.base.stat.BaseStatManage.QueryOneQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateVersionDetailReply
-	48, // 93: api.base.stat.BaseStatManage.QueryQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateVersionRowsReply
-	34, // 94: api.base.stat.BaseStatManage.CountQueryTemplateVersion:output_type -> api.apicommon.BigNum
-	49, // 95: api.base.stat.BaseStatManage.ListQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateVersionListReply
-	48, // [48:96] is the sub-list for method output_type
-	0,  // [0:48] is the sub-list for method input_type
+	5,  // 7: api.base.stat.BaseStatManage.DetailCountsMap:input_type -> api.base.stat.OneCountsMapRequest
+	6,  // 8: api.base.stat.BaseStatManage.MultiCountsMap:input_type -> api.base.stat.MultiCountsMapRequest
+	7,  // 9: api.base.stat.BaseStatManage.QueryOneCountsMap:input_type -> api.base.stat.QueryCountsMapRequest
+	7,  // 10: api.base.stat.BaseStatManage.QueryCountsMap:input_type -> api.base.stat.QueryCountsMapRequest
+	7,  // 11: api.base.stat.BaseStatManage.CountCountsMap:input_type -> api.base.stat.QueryCountsMapRequest
+	8,  // 12: api.base.stat.BaseStatManage.ListCountsMap:input_type -> api.base.stat.ListCountsMapRequest
+	9,  // 13: api.base.stat.BaseStatManage.DetailProjection:input_type -> api.base.stat.OneProjectionRequest
+	10, // 14: api.base.stat.BaseStatManage.MultiProjection:input_type -> api.base.stat.MultiProjectionRequest
+	11, // 15: api.base.stat.BaseStatManage.QueryOneProjection:input_type -> api.base.stat.QueryProjectionRequest
+	11, // 16: api.base.stat.BaseStatManage.QueryProjection:input_type -> api.base.stat.QueryProjectionRequest
+	11, // 17: api.base.stat.BaseStatManage.CountProjection:input_type -> api.base.stat.QueryProjectionRequest
+	12, // 18: api.base.stat.BaseStatManage.ListProjection:input_type -> api.base.stat.ListProjectionRequest
+	13, // 19: api.base.stat.BaseStatManage.DetailQueryTemplate:input_type -> api.base.stat.OneQueryTemplateRequest
+	14, // 20: api.base.stat.BaseStatManage.MultiQueryTemplate:input_type -> api.base.stat.MultiQueryTemplateRequest
+	15, // 21: api.base.stat.BaseStatManage.QueryOneQueryTemplate:input_type -> api.base.stat.QueryQueryTemplateRequest
+	15, // 22: api.base.stat.BaseStatManage.QueryQueryTemplate:input_type -> api.base.stat.QueryQueryTemplateRequest
+	15, // 23: api.base.stat.BaseStatManage.CountQueryTemplate:input_type -> api.base.stat.QueryQueryTemplateRequest
+	16, // 24: api.base.stat.BaseStatManage.ListQueryTemplate:input_type -> api.base.stat.ListQueryTemplateRequest
+	14, // 25: api.base.stat.BaseStatManage.EnableQueryTemplate:input_type -> api.base.stat.MultiQueryTemplateRequest
+	14, // 26: api.base.stat.BaseStatManage.DisableQueryTemplate:input_type -> api.base.stat.MultiQueryTemplateRequest
+	17, // 27: api.base.stat.BaseStatManage.AddQueryTemplate:input_type -> api.base.stat.AddQueryTemplateRequest
+	18, // 28: api.base.stat.BaseStatManage.AddQueryTemplateDraft:input_type -> api.base.stat.AddQueryTemplateDraftRequest
+	19, // 29: api.base.stat.BaseStatManage.EditQueryTemplateDraft:input_type -> api.base.stat.EditQueryTemplateDraftRequest
+	20, // 30: api.base.stat.BaseStatManage.PublishQueryTemplateDraft:input_type -> api.base.stat.PublishQueryTemplateDraftRequest
+	21, // 31: api.base.stat.BaseStatManage.DelQueryTemplateDraft:input_type -> api.base.stat.DelQueryTemplateDraftRequest
+	22, // 32: api.base.stat.BaseStatManage.DeprecateQueryTemplateVersion:input_type -> api.base.stat.OneQueryTemplateVersionRequest
+	23, // 33: api.base.stat.BaseStatManage.ActivateQueryTemplateVersion:input_type -> api.base.stat.ActivateQueryTemplateVersionRequest
+	22, // 34: api.base.stat.BaseStatManage.DetailQueryTemplateVersion:input_type -> api.base.stat.OneQueryTemplateVersionRequest
+	24, // 35: api.base.stat.BaseStatManage.MultiQueryTemplateVersion:input_type -> api.base.stat.MultiQueryTemplateVersionRequest
+	25, // 36: api.base.stat.BaseStatManage.QueryOneQueryTemplateVersion:input_type -> api.base.stat.QueryQueryTemplateVersionRequest
+	25, // 37: api.base.stat.BaseStatManage.QueryQueryTemplateVersion:input_type -> api.base.stat.QueryQueryTemplateVersionRequest
+	25, // 38: api.base.stat.BaseStatManage.CountQueryTemplateVersion:input_type -> api.base.stat.QueryQueryTemplateVersionRequest
+	26, // 39: api.base.stat.BaseStatManage.ListQueryTemplateVersion:input_type -> api.base.stat.ListQueryTemplateVersionRequest
+	27, // 40: api.base.stat.BaseStatManage.Health:output_type -> api.apicommon.Bool
+	28, // 41: api.base.stat.BaseStatManage.DetailCounts:output_type -> api.base.stat.CountsDetailReply
+	29, // 42: api.base.stat.BaseStatManage.MultiCounts:output_type -> api.base.stat.CountsMultiReply
+	28, // 43: api.base.stat.BaseStatManage.QueryOneCounts:output_type -> api.base.stat.CountsDetailReply
+	29, // 44: api.base.stat.BaseStatManage.QueryCounts:output_type -> api.base.stat.CountsMultiReply
+	30, // 45: api.base.stat.BaseStatManage.CountCounts:output_type -> api.apicommon.BigNum
+	31, // 46: api.base.stat.BaseStatManage.ListCounts:output_type -> api.base.stat.CountsListReply
+	32, // 47: api.base.stat.BaseStatManage.DetailCountsMap:output_type -> api.base.stat.CountsMapDetailReply
+	33, // 48: api.base.stat.BaseStatManage.MultiCountsMap:output_type -> api.base.stat.CountsMapMultiReply
+	32, // 49: api.base.stat.BaseStatManage.QueryOneCountsMap:output_type -> api.base.stat.CountsMapDetailReply
+	33, // 50: api.base.stat.BaseStatManage.QueryCountsMap:output_type -> api.base.stat.CountsMapMultiReply
+	30, // 51: api.base.stat.BaseStatManage.CountCountsMap:output_type -> api.apicommon.BigNum
+	34, // 52: api.base.stat.BaseStatManage.ListCountsMap:output_type -> api.base.stat.CountsMapListReply
+	35, // 53: api.base.stat.BaseStatManage.DetailProjection:output_type -> api.base.stat.ProjectionDetailReply
+	36, // 54: api.base.stat.BaseStatManage.MultiProjection:output_type -> api.base.stat.ProjectionMultiReply
+	35, // 55: api.base.stat.BaseStatManage.QueryOneProjection:output_type -> api.base.stat.ProjectionDetailReply
+	36, // 56: api.base.stat.BaseStatManage.QueryProjection:output_type -> api.base.stat.ProjectionMultiReply
+	30, // 57: api.base.stat.BaseStatManage.CountProjection:output_type -> api.apicommon.BigNum
+	37, // 58: api.base.stat.BaseStatManage.ListProjection:output_type -> api.base.stat.ProjectionListReply
+	38, // 59: api.base.stat.BaseStatManage.DetailQueryTemplate:output_type -> api.base.stat.QueryTemplateDetailReply
+	39, // 60: api.base.stat.BaseStatManage.MultiQueryTemplate:output_type -> api.base.stat.QueryTemplateMultiReply
+	38, // 61: api.base.stat.BaseStatManage.QueryOneQueryTemplate:output_type -> api.base.stat.QueryTemplateDetailReply
+	40, // 62: api.base.stat.BaseStatManage.QueryQueryTemplate:output_type -> api.base.stat.QueryTemplateRowsReply
+	30, // 63: api.base.stat.BaseStatManage.CountQueryTemplate:output_type -> api.apicommon.BigNum
+	41, // 64: api.base.stat.BaseStatManage.ListQueryTemplate:output_type -> api.base.stat.QueryTemplateListReply
+	30, // 65: api.base.stat.BaseStatManage.EnableQueryTemplate:output_type -> api.apicommon.BigNum
+	30, // 66: api.base.stat.BaseStatManage.DisableQueryTemplate:output_type -> api.apicommon.BigNum
+	38, // 67: api.base.stat.BaseStatManage.AddQueryTemplate:output_type -> api.base.stat.QueryTemplateDetailReply
+	38, // 68: api.base.stat.BaseStatManage.AddQueryTemplateDraft:output_type -> api.base.stat.QueryTemplateDetailReply
+	38, // 69: api.base.stat.BaseStatManage.EditQueryTemplateDraft:output_type -> api.base.stat.QueryTemplateDetailReply
+	38, // 70: api.base.stat.BaseStatManage.PublishQueryTemplateDraft:output_type -> api.base.stat.QueryTemplateDetailReply
+	38, // 71: api.base.stat.BaseStatManage.DelQueryTemplateDraft:output_type -> api.base.stat.QueryTemplateDetailReply
+	38, // 72: api.base.stat.BaseStatManage.DeprecateQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateDetailReply
+	38, // 73: api.base.stat.BaseStatManage.ActivateQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateDetailReply
+	42, // 74: api.base.stat.BaseStatManage.DetailQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateVersionDetailReply
+	43, // 75: api.base.stat.BaseStatManage.MultiQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateVersionMultiReply
+	42, // 76: api.base.stat.BaseStatManage.QueryOneQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateVersionDetailReply
+	44, // 77: api.base.stat.BaseStatManage.QueryQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateVersionRowsReply
+	30, // 78: api.base.stat.BaseStatManage.CountQueryTemplateVersion:output_type -> api.apicommon.BigNum
+	45, // 79: api.base.stat.BaseStatManage.ListQueryTemplateVersion:output_type -> api.base.stat.QueryTemplateVersionListReply
+	40, // [40:80] is the sub-list for method output_type
+	0,  // [0:40] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

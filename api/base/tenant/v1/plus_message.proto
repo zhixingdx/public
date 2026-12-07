@@ -4,6 +4,7 @@ option go_package = "github.com/zhixingdx/public/api/base/tenant/v1;tenant";
 option java_multiple_files = true;
 option java_package = "api.base.tenant";
 
+import "apicommon/v1/common.proto";
 import "base/tenant/v1/auto_message.proto";
 import "google/protobuf/struct.proto";
 import "buf/validate/validate.proto";
@@ -37,13 +38,13 @@ message AccessibleTenantsReply {
 
 message ApproveJoinRequest {
   // 申请ID
-  int32 id = 1;
+  int32 id = 1 [(buf.validate.field).int32.gt = 0];
   // 是否通过
   bool approve = 2;
   // 拒绝原因
-  optional string reason = 3;
+  optional string reason = 3 [(buf.validate.field).string = {max_len: 511}];
   // 备注
-  optional string remark = 4;
+  optional string remark = 4 [(buf.validate.field).string = {max_len: 1023}];
 }
 
 message JoinOpening {
@@ -113,7 +114,9 @@ message Option {
 message OptionsReply { repeated Option data = 1; }
 
 // 根据当前租户过滤租户可查询列表范围
-message QueryTenantRangeRequest { optional string action = 1; }
+message QueryTenantRangeRequest {
+  optional string action = 1 [(buf.validate.field).string = {max_len: 63}];
+}
 
 message QueryTenantRangeResponse {
   repeated TenantBriefDetail tenantDetails = 2;
@@ -172,7 +175,8 @@ message InitiateCoopRelationRequest {
   string action = 2
       [ (buf.validate.field).string = {in : [ "ESTABLISH", "TERMINATE" ]} ];
   // 建立事由或解除原因。
-  string purpose = 3 [ (buf.validate.field).required = true ];
+  string purpose = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 1023} ];
   // 发起方的上级审批租户编码；是否必填由发起方 coopRule 决定。
   optional string parentApprovalTenantID = 4
       [ (buf.validate.field).string = {max_len : 15} ];
@@ -187,12 +191,14 @@ message ApproveCoopRelationRequest {
       [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
   // 审批动作：pass、pass_continue 或 reject。
   string action = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string =
+            {in : [ "pass", "pass_continue", "reject" ]} ];
   // 继续上级审批时选择的当前审批租户直接上级。
   optional string nextApprovalTenantID = 3
       [ (buf.validate.field).string = {max_len : 15} ];
   // 拒绝时填写的原因。
-  optional string rejectReason = 4;
+  optional string rejectReason = 4
+      [ (buf.validate.field).string = {max_len : 1023} ];
 }
 
 // WithdrawCoopRelationRequest 撤回当前租户发起的待处理协作关系申请。
@@ -287,8 +293,10 @@ message TenantAccessRequest {
       [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
   string action = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
-  repeated string fields = 4
-      [ (buf.validate.field).repeated = {max_items : 100} ];
+  repeated string fields = 4 [ (buf.validate.field).repeated = {
+    max_items : 100,
+    items : {string : {min_len : 1, max_len : 63}}
+  } ];
 }
 
 message TenantAccessDecision {
@@ -354,10 +362,69 @@ message TenantCrossListRow {
   map<string, string> nameI18n = 9;
 }
 
+// QueryCrossTenantPortalRequest 限定门户跨租户目录查询仅允许公开目录筛选条件，剥离联系方式盲索引枚举。
+message QueryCrossTenantPortalRequest {
+  optional string id = 1 [(buf.validate.field).string = {max_len: 15}];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 63}];
+  optional string company = 4 [(buf.validate.field).string = {max_len: 127}];
+  optional string kind = 7 [(buf.validate.field).string = {max_len: 31}];
+  optional string country = 8 [(buf.validate.field).string = {max_len: 31}];
+  optional string province = 9 [(buf.validate.field).string = {max_len: 31}];
+  optional string city = 10 [(buf.validate.field).string = {max_len: 31}];
+  optional bool isVerified = 12;
+  optional string unitTypeID = 13 [(buf.validate.field).string = {max_len: 63}];
+  optional string regionID = 15 [(buf.validate.field).string = {max_len: 15}];
+
+  optional string idNot = 520 [(buf.validate.field).string = {max_len: 15}];
+  repeated string idIn = 521 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_len: 1, max_len: 15}}}];
+  repeated string idNotIn = 522 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_len: 1, max_len: 15}}}];
+  optional string nameLike = 547 [(buf.validate.field).string = {max_len: 63}];
+  repeated string kindIn = 641 [(buf.validate.field).repeated = {max_items: 50, items: {string: {min_len: 1, max_len: 31}}}];
+  repeated string kindNotIn = 642 [(buf.validate.field).repeated = {max_items: 50, items: {string: {min_len: 1, max_len: 31}}}];
+  repeated string countryIn = 661 [(buf.validate.field).repeated = {max_items: 100, items: {string: {min_len: 1, max_len: 31}}}];
+  repeated string provinceIn = 681 [(buf.validate.field).repeated = {max_items: 100, items: {string: {min_len: 1, max_len: 31}}}];
+  repeated string cityIn = 701 [(buf.validate.field).repeated = {max_items: 100, items: {string: {min_len: 1, max_len: 31}}}];
+
+  optional int32 limit = 101 [(buf.validate.field).int32 = {gt: 0, lte: 200}];
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0, lte: 10000}];
+  repeated api.apicommon.SortOrder sortOrder = 105 [(buf.validate.field).repeated = {max_items: 5}];
+}
+
+// ListCrossTenantPortalRequest 限定门户跨租户目录分页查询仅允许公开目录筛选条件。
+message ListCrossTenantPortalRequest {
+  optional string id = 1 [(buf.validate.field).string = {max_len: 15}];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 63}];
+  optional string company = 4 [(buf.validate.field).string = {max_len: 127}];
+  optional string kind = 7 [(buf.validate.field).string = {max_len: 31}];
+  optional string country = 8 [(buf.validate.field).string = {max_len: 31}];
+  optional string province = 9 [(buf.validate.field).string = {max_len: 31}];
+  optional string city = 10 [(buf.validate.field).string = {max_len: 31}];
+  optional bool isVerified = 12;
+  optional string unitTypeID = 13 [(buf.validate.field).string = {max_len: 63}];
+  optional string regionID = 15 [(buf.validate.field).string = {max_len: 15}];
+
+  optional string idNot = 520 [(buf.validate.field).string = {max_len: 15}];
+  repeated string idIn = 521 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_len: 1, max_len: 15}}}];
+  repeated string idNotIn = 522 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_len: 1, max_len: 15}}}];
+  optional string nameLike = 547 [(buf.validate.field).string = {max_len: 63}];
+  repeated string kindIn = 641 [(buf.validate.field).repeated = {max_items: 50, items: {string: {min_len: 1, max_len: 31}}}];
+  repeated string kindNotIn = 642 [(buf.validate.field).repeated = {max_items: 50, items: {string: {min_len: 1, max_len: 31}}}];
+  repeated string countryIn = 661 [(buf.validate.field).repeated = {max_items: 100, items: {string: {min_len: 1, max_len: 31}}}];
+  repeated string provinceIn = 681 [(buf.validate.field).repeated = {max_items: 100, items: {string: {min_len: 1, max_len: 31}}}];
+  repeated string cityIn = 701 [(buf.validate.field).repeated = {max_items: 100, items: {string: {min_len: 1, max_len: 31}}}];
+
+  optional int32 page = 103 [(buf.validate.field).int32 = {gt: 0, lte: 10000}];
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {gt: 0, lte: 200}];
+  repeated api.apicommon.SortOrder sortOrder = 105 [(buf.validate.field).repeated = {max_items: 5}];
+}
+
 // 按调用身份限定查询范围，分页按租户 ID 升序。
 message ActiveTenantPageRequest {
   string after = 1 [(buf.validate.field).string.max_len = 15];
-  repeated string ids = 2 [(buf.validate.field).repeated.max_items = 1000];
+  repeated string ids = 2 [(buf.validate.field).repeated = {
+    max_items: 1000
+    items: {string: {min_len: 1, max_len: 15}}
+  }];
   bool controlled_only = 3;
 }
 
@@ -378,8 +445,14 @@ message ActiveTenantPage {
 
 // 解析业务渠道内的供应商绑定。用户选单位按已验证的单位与供应商过滤，第三方登录按组织标识过滤。
 message LookupSupplierBindingsRequest {
-  repeated string tenant_ids = 1 [(buf.validate.field).repeated.items.string = {min_len: 1, max_len: 15}];
-  repeated string codes = 2 [(buf.validate.field).repeated.items.string.min_len = 1];
+  repeated string tenant_ids = 1 [(buf.validate.field).repeated = {
+    max_items: 1000
+    items: {string: {min_len: 1, max_len: 15}}
+  }];
+  repeated string codes = 2 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {string: {min_len: 1, max_len: 63}}
+  }];
   optional string organization = 3 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
   int32 limit = 4 [(buf.validate.field).int32 = {gte: 0, lte: 1000}];
 }

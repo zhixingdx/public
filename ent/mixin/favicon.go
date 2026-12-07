@@ -31,8 +31,3 @@ func (Favicon) Fields() []ent.Field {
 			}),
 	}
 }
-
-// Index _
-func (Favicon) Index() []ent.Index {
-	return []ent.Index{}
-}

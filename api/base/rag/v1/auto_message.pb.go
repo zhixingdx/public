@@ -5441,8 +5441,6 @@ type IndexedSourceDetailReply struct {
 	SourceTitle *string `protobuf:"bytes,9,opt,name=sourceTitle,proto3,oneof" json:"sourceTitle,omitempty"`
 	// 受信物料存储的稳定资源 ID
 	ArtifactResourceID *string `protobuf:"bytes,10,opt,name=artifactResourceID,proto3,oneof" json:"artifactResourceID,omitempty"`
-	// 可由 ArtifactStore 解析的稳定物料 URI
-	ArtifactURI *string `protobuf:"bytes,11,opt,name=artifactURI,proto3,oneof" json:"artifactURI,omitempty"`
 	// 文件 MIME 类型
 	MimeType string `protobuf:"bytes,12,opt,name=mimeType,proto3" json:"mimeType,omitempty"`
 	// 业务文档类型的通用稳定 ID
@@ -5569,13 +5567,6 @@ func (x *IndexedSourceDetailReply) GetSourceTitle() string {
 func (x *IndexedSourceDetailReply) GetArtifactResourceID() string {
 	if x != nil && x.ArtifactResourceID != nil {
 		return *x.ArtifactResourceID
-	}
-	return ""
-}
-
-func (x *IndexedSourceDetailReply) GetArtifactURI() string {
-	if x != nil && x.ArtifactURI != nil {
-		return *x.ArtifactURI
 	}
 	return ""
 }
@@ -5715,297 +5706,10 @@ func (x *IndexedSourceMultiReply) GetData() []*IndexedSourceDetailReply {
 	return nil
 }
 
-type IndexedSourceRowsItem struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 不透明租户分区 ID
-	TenantID string `protobuf:"bytes,2,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	// 所属索引集合 ID
-	IndexCollectionID string `protobuf:"bytes,3,opt,name=indexCollectionID,proto3" json:"indexCollectionID,omitempty"`
-	// 业务资源来源服务
-	SourceService string `protobuf:"bytes,4,opt,name=sourceService,proto3" json:"sourceService,omitempty"`
-	// 业务资源类型
-	SourceResourceType string `protobuf:"bytes,5,opt,name=sourceResourceType,proto3" json:"sourceResourceType,omitempty"`
-	// 业务资源 ID
-	SourceResourceID string `protobuf:"bytes,6,opt,name=sourceResourceID,proto3" json:"sourceResourceID,omitempty"`
-	// 调用方单调递增的业务 revision
-	SourceRevision string `protobuf:"bytes,7,opt,name=sourceRevision,proto3" json:"sourceRevision,omitempty"`
-	// 原始内容摘要
-	ContentHash string `protobuf:"bytes,8,opt,name=contentHash,proto3" json:"contentHash,omitempty"`
-	// 仅用于运维和引用展示的标题快照
-	SourceTitle *string `protobuf:"bytes,9,opt,name=sourceTitle,proto3,oneof" json:"sourceTitle,omitempty"`
-	// 受信物料存储的稳定资源 ID
-	ArtifactResourceID *string `protobuf:"bytes,10,opt,name=artifactResourceID,proto3,oneof" json:"artifactResourceID,omitempty"`
-	// 文件 MIME 类型
-	MimeType string `protobuf:"bytes,12,opt,name=mimeType,proto3" json:"mimeType,omitempty"`
-	// 业务文档类型的通用稳定 ID
-	SourceKindID *string `protobuf:"bytes,13,opt,name=sourceKindID,proto3,oneof" json:"sourceKindID,omitempty"`
-	// 业务方投影的通用文档标签
-	SourceTagIDs []string `protobuf:"bytes,14,rep,name=sourceTagIDs,proto3" json:"sourceTagIDs,omitempty"`
-	// 文档过滤投影摘要
-	FilterHash string `protobuf:"bytes,15,opt,name=filterHash,proto3" json:"filterHash,omitempty"`
-	// 业务方过滤投影的单调 revision
-	FilterRevision string `protobuf:"bytes,16,opt,name=filterRevision,proto3" json:"filterRevision,omitempty"`
-	// 文档索引状态
-	Status string `protobuf:"bytes,17,opt,name=status,proto3" json:"status,omitempty"`
-	// 已提交到向量库的索引 revision
-	IndexRevision *string `protobuf:"bytes,18,opt,name=indexRevision,proto3,oneof" json:"indexRevision,omitempty"`
-	// 当前或最后一个 IndexJob ID
-	CurrentJobID *string `protobuf:"bytes,19,opt,name=currentJobID,proto3,oneof" json:"currentJobID,omitempty"`
-	// 最后一次失败的脱敏错误
-	LastError *structpb.Struct `protobuf:"bytes,22,opt,name=lastError,proto3" json:"lastError,omitempty"`
-	// 用于防止旧 revision 覆盖新 revision 的单调序号
-	SourceRevisionNumber int64 `protobuf:"varint,23,opt,name=sourceRevisionNumber,proto3" json:"sourceRevisionNumber,omitempty"`
-	// 用于防止旧过滤投影覆盖新属性的单调序号
-	FilterRevisionNumber int64 `protobuf:"varint,24,opt,name=filterRevisionNumber,proto3" json:"filterRevisionNumber,omitempty"`
-	// 创建时间
-	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
-	// 更新时间
-	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *IndexedSourceRowsItem) Reset() {
-	*x = IndexedSourceRowsItem{}
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[30]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *IndexedSourceRowsItem) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*IndexedSourceRowsItem) ProtoMessage() {}
-
-func (x *IndexedSourceRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[30]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use IndexedSourceRowsItem.ProtoReflect.Descriptor instead.
-func (*IndexedSourceRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{30}
-}
-
-func (x *IndexedSourceRowsItem) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetIndexCollectionID() string {
-	if x != nil {
-		return x.IndexCollectionID
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetSourceService() string {
-	if x != nil {
-		return x.SourceService
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetSourceResourceType() string {
-	if x != nil {
-		return x.SourceResourceType
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetSourceResourceID() string {
-	if x != nil {
-		return x.SourceResourceID
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetSourceRevision() string {
-	if x != nil {
-		return x.SourceRevision
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetContentHash() string {
-	if x != nil {
-		return x.ContentHash
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetSourceTitle() string {
-	if x != nil && x.SourceTitle != nil {
-		return *x.SourceTitle
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetArtifactResourceID() string {
-	if x != nil && x.ArtifactResourceID != nil {
-		return *x.ArtifactResourceID
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetMimeType() string {
-	if x != nil {
-		return x.MimeType
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetSourceKindID() string {
-	if x != nil && x.SourceKindID != nil {
-		return *x.SourceKindID
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetSourceTagIDs() []string {
-	if x != nil {
-		return x.SourceTagIDs
-	}
-	return nil
-}
-
-func (x *IndexedSourceRowsItem) GetFilterHash() string {
-	if x != nil {
-		return x.FilterHash
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetFilterRevision() string {
-	if x != nil {
-		return x.FilterRevision
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetIndexRevision() string {
-	if x != nil && x.IndexRevision != nil {
-		return *x.IndexRevision
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetCurrentJobID() string {
-	if x != nil && x.CurrentJobID != nil {
-		return *x.CurrentJobID
-	}
-	return ""
-}
-
-func (x *IndexedSourceRowsItem) GetLastError() *structpb.Struct {
-	if x != nil {
-		return x.LastError
-	}
-	return nil
-}
-
-func (x *IndexedSourceRowsItem) GetSourceRevisionNumber() int64 {
-	if x != nil {
-		return x.SourceRevisionNumber
-	}
-	return 0
-}
-
-func (x *IndexedSourceRowsItem) GetFilterRevisionNumber() int64 {
-	if x != nil {
-		return x.FilterRevisionNumber
-	}
-	return 0
-}
-
-func (x *IndexedSourceRowsItem) GetCreateTime() int64 {
-	if x != nil {
-		return x.CreateTime
-	}
-	return 0
-}
-
-func (x *IndexedSourceRowsItem) GetUpdateTime() int64 {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return 0
-}
-
-type IndexedSourceRowsReply struct {
-	state         protoimpl.MessageState   `protogen:"open.v1"`
-	Data          []*IndexedSourceRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *IndexedSourceRowsReply) Reset() {
-	*x = IndexedSourceRowsReply{}
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[31]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *IndexedSourceRowsReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*IndexedSourceRowsReply) ProtoMessage() {}
-
-func (x *IndexedSourceRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[31]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use IndexedSourceRowsReply.ProtoReflect.Descriptor instead.
-func (*IndexedSourceRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{31}
-}
-
-func (x *IndexedSourceRowsReply) GetData() []*IndexedSourceRowsItem {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
 type IndexedSourceListReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 数据
-	Data []*IndexedSourceRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Data []*IndexedSourceDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	// 当前页
 	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
 	// 每页条数
@@ -6020,7 +5724,7 @@ type IndexedSourceListReply struct {
 
 func (x *IndexedSourceListReply) Reset() {
 	*x = IndexedSourceListReply{}
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6032,7 +5736,7 @@ func (x *IndexedSourceListReply) String() string {
 func (*IndexedSourceListReply) ProtoMessage() {}
 
 func (x *IndexedSourceListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6045,10 +5749,10 @@ func (x *IndexedSourceListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IndexedSourceListReply.ProtoReflect.Descriptor instead.
 func (*IndexedSourceListReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
-func (x *IndexedSourceListReply) GetData() []*IndexedSourceRowsItem {
+func (x *IndexedSourceListReply) GetData() []*IndexedSourceDetailReply {
 	if x != nil {
 		return x.Data
 	}
@@ -6093,7 +5797,7 @@ type OneIndexedSourceRequest struct {
 
 func (x *OneIndexedSourceRequest) Reset() {
 	*x = OneIndexedSourceRequest{}
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6105,7 +5809,7 @@ func (x *OneIndexedSourceRequest) String() string {
 func (*OneIndexedSourceRequest) ProtoMessage() {}
 
 func (x *OneIndexedSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6118,7 +5822,7 @@ func (x *OneIndexedSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneIndexedSourceRequest.ProtoReflect.Descriptor instead.
 func (*OneIndexedSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *OneIndexedSourceRequest) GetId() string {
@@ -6137,7 +5841,7 @@ type MultiIndexedSourceRequest struct {
 
 func (x *MultiIndexedSourceRequest) Reset() {
 	*x = MultiIndexedSourceRequest{}
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6149,7 +5853,7 @@ func (x *MultiIndexedSourceRequest) String() string {
 func (*MultiIndexedSourceRequest) ProtoMessage() {}
 
 func (x *MultiIndexedSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6162,7 +5866,7 @@ func (x *MultiIndexedSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiIndexedSourceRequest.ProtoReflect.Descriptor instead.
 func (*MultiIndexedSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *MultiIndexedSourceRequest) GetIds() []string {
@@ -6300,7 +6004,7 @@ type QueryIndexedSourceRequest struct {
 
 func (x *QueryIndexedSourceRequest) Reset() {
 	*x = QueryIndexedSourceRequest{}
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6312,7 +6016,7 @@ func (x *QueryIndexedSourceRequest) String() string {
 func (*QueryIndexedSourceRequest) ProtoMessage() {}
 
 func (x *QueryIndexedSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6325,7 +6029,7 @@ func (x *QueryIndexedSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryIndexedSourceRequest.ProtoReflect.Descriptor instead.
 func (*QueryIndexedSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *QueryIndexedSourceRequest) GetId() string {
@@ -6876,7 +6580,7 @@ type ListIndexedSourceRequest struct {
 
 func (x *ListIndexedSourceRequest) Reset() {
 	*x = ListIndexedSourceRequest{}
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6888,7 +6592,7 @@ func (x *ListIndexedSourceRequest) String() string {
 func (*ListIndexedSourceRequest) ProtoMessage() {}
 
 func (x *ListIndexedSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6901,7 +6605,7 @@ func (x *ListIndexedSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListIndexedSourceRequest.ProtoReflect.Descriptor instead.
 func (*ListIndexedSourceRequest) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{36}
+	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ListIndexedSourceRequest) GetId() string {
@@ -7372,7 +7076,7 @@ type KnowledgeChunkDetailReply struct {
 
 func (x *KnowledgeChunkDetailReply) Reset() {
 	*x = KnowledgeChunkDetailReply{}
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7384,7 +7088,7 @@ func (x *KnowledgeChunkDetailReply) String() string {
 func (*KnowledgeChunkDetailReply) ProtoMessage() {}
 
 func (x *KnowledgeChunkDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7397,7 +7101,7 @@ func (x *KnowledgeChunkDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KnowledgeChunkDetailReply.ProtoReflect.Descriptor instead.
 func (*KnowledgeChunkDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *KnowledgeChunkDetailReply) GetId() string {
@@ -7549,7 +7253,7 @@ type KnowledgeChunkMultiReply struct {
 
 func (x *KnowledgeChunkMultiReply) Reset() {
 	*x = KnowledgeChunkMultiReply{}
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7561,7 +7265,7 @@ func (x *KnowledgeChunkMultiReply) String() string {
 func (*KnowledgeChunkMultiReply) ProtoMessage() {}
 
 func (x *KnowledgeChunkMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_rag_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7574,7 +7278,7 @@ func (x *KnowledgeChunkMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KnowledgeChunkMultiReply.ProtoReflect.Descriptor instead.
 func (*KnowledgeChunkMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{38}
+	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *KnowledgeChunkMultiReply) GetData() []*KnowledgeChunkDetailReply {
@@ -7584,10 +7288,261 @@ func (x *KnowledgeChunkMultiReply) GetData() []*KnowledgeChunkDetailReply {
 	return nil
 }
 
+type KnowledgeChunkRowsItem struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 不透明租户分区 ID
+	TenantID string `protobuf:"bytes,2,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	// 索引集合 ID
+	IndexCollectionID string `protobuf:"bytes,3,opt,name=indexCollectionID,proto3" json:"indexCollectionID,omitempty"`
+	// 索引文档 ID
+	IndexedSourceID string `protobuf:"bytes,4,opt,name=indexedSourceID,proto3" json:"indexedSourceID,omitempty"`
+	// 文档 revision 内稳定片段键
+	ChunkKey string `protobuf:"bytes,5,opt,name=chunkKey,proto3" json:"chunkKey,omitempty"`
+	// 索引 revision
+	IndexRevision string `protobuf:"bytes,6,opt,name=indexRevision,proto3" json:"indexRevision,omitempty"`
+	// 父片段 ID，用于父子检索
+	ParentChunkID *string `protobuf:"bytes,7,opt,name=parentChunkID,proto3,oneof" json:"parentChunkID,omitempty"`
+	// 学习对象或检索片段
+	Kind string `protobuf:"bytes,8,opt,name=kind,proto3" json:"kind,omitempty"`
+	// Processor 目录约束的通用内容角色
+	ContentRole string `protobuf:"bytes,9,opt,name=contentRole,proto3" json:"contentRole,omitempty"`
+	// 结构化标题路径
+	Title *string `protobuf:"bytes,10,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// 用于回答引用的原始证据文本
+	EvidenceText string `protobuf:"bytes,11,opt,name=evidenceText,proto3" json:"evidenceText,omitempty"`
+	// 索引文本 token 数
+	TokenCount int32 `protobuf:"varint,13,opt,name=tokenCount,proto3" json:"tokenCount,omitempty"`
+	// 文档内顺序
+	Ordinal int32 `protobuf:"varint,14,opt,name=ordinal,proto3" json:"ordinal,omitempty"`
+	// PDF 页码/bbox、Office 段落、文本行或媒体时间范围
+	SourcePositions *structpb.Struct `protobuf:"bytes,15,opt,name=sourcePositions,proto3" json:"sourcePositions,omitempty"`
+	// 向量库稳定主键
+	VectorID string `protobuf:"bytes,17,opt,name=vectorID,proto3" json:"vectorID,omitempty"`
+	// 片段内容摘要
+	ContentHash string `protobuf:"bytes,18,opt,name=contentHash,proto3" json:"contentHash,omitempty"`
+	// 片段索引状态
+	Status string `protobuf:"bytes,19,opt,name=status,proto3" json:"status,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeChunkRowsItem) Reset() {
+	*x = KnowledgeChunkRowsItem{}
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeChunkRowsItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeChunkRowsItem) ProtoMessage() {}
+
+func (x *KnowledgeChunkRowsItem) ProtoReflect() protoreflect.Message {
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeChunkRowsItem.ProtoReflect.Descriptor instead.
+func (*KnowledgeChunkRowsItem) Descriptor() ([]byte, []int) {
+	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *KnowledgeChunkRowsItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetIndexCollectionID() string {
+	if x != nil {
+		return x.IndexCollectionID
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetIndexedSourceID() string {
+	if x != nil {
+		return x.IndexedSourceID
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetChunkKey() string {
+	if x != nil {
+		return x.ChunkKey
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetIndexRevision() string {
+	if x != nil {
+		return x.IndexRevision
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetParentChunkID() string {
+	if x != nil && x.ParentChunkID != nil {
+		return *x.ParentChunkID
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetContentRole() string {
+	if x != nil {
+		return x.ContentRole
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetEvidenceText() string {
+	if x != nil {
+		return x.EvidenceText
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetTokenCount() int32 {
+	if x != nil {
+		return x.TokenCount
+	}
+	return 0
+}
+
+func (x *KnowledgeChunkRowsItem) GetOrdinal() int32 {
+	if x != nil {
+		return x.Ordinal
+	}
+	return 0
+}
+
+func (x *KnowledgeChunkRowsItem) GetSourcePositions() *structpb.Struct {
+	if x != nil {
+		return x.SourcePositions
+	}
+	return nil
+}
+
+func (x *KnowledgeChunkRowsItem) GetVectorID() string {
+	if x != nil {
+		return x.VectorID
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *KnowledgeChunkRowsItem) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *KnowledgeChunkRowsItem) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type KnowledgeChunkRowsReply struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Data          []*KnowledgeChunkRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *KnowledgeChunkRowsReply) Reset() {
+	*x = KnowledgeChunkRowsReply{}
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *KnowledgeChunkRowsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KnowledgeChunkRowsReply) ProtoMessage() {}
+
+func (x *KnowledgeChunkRowsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_rag_v1_auto_message_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KnowledgeChunkRowsReply.ProtoReflect.Descriptor instead.
+func (*KnowledgeChunkRowsReply) Descriptor() ([]byte, []int) {
+	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *KnowledgeChunkRowsReply) GetData() []*KnowledgeChunkRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
 type KnowledgeChunkListReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 数据
-	Data []*KnowledgeChunkDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Data []*KnowledgeChunkRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	// 当前页
 	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
 	// 每页条数
@@ -7630,7 +7585,7 @@ func (*KnowledgeChunkListReply) Descriptor() ([]byte, []int) {
 	return file_base_rag_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
-func (x *KnowledgeChunkListReply) GetData() []*KnowledgeChunkDetailReply {
+func (x *KnowledgeChunkListReply) GetData() []*KnowledgeChunkRowsItem {
 	if x != nil {
 		return x.Data
 	}
@@ -9427,10 +9382,6 @@ type QueryModelConfigRequest struct {
 	Provider *string `protobuf:"bytes,4,opt,name=provider,proto3,oneof" json:"provider,omitempty"`
 	// 模型名称
 	Model *string `protobuf:"bytes,5,opt,name=model,proto3,oneof" json:"model,omitempty"`
-	// 自部署或兼容 API 的基础 URL
-	BaseURL *string `protobuf:"bytes,6,opt,name=baseURL,proto3,oneof" json:"baseURL,omitempty"`
-	// 已在部署配置中登记的凭据引用
-	CredentialRef *string `protobuf:"bytes,8,opt,name=credentialRef,proto3,oneof" json:"credentialRef,omitempty"`
 	// 向量维度，仅 Embedding 类模型使用
 	Dimension *int32 `protobuf:"varint,9,opt,name=dimension,proto3,oneof" json:"dimension,omitempty"`
 	// 调用超时时间（秒）
@@ -9570,20 +9521,6 @@ func (x *QueryModelConfigRequest) GetProvider() string {
 func (x *QueryModelConfigRequest) GetModel() string {
 	if x != nil && x.Model != nil {
 		return *x.Model
-	}
-	return ""
-}
-
-func (x *QueryModelConfigRequest) GetBaseURL() string {
-	if x != nil && x.BaseURL != nil {
-		return *x.BaseURL
-	}
-	return ""
-}
-
-func (x *QueryModelConfigRequest) GetCredentialRef() string {
-	if x != nil && x.CredentialRef != nil {
-		return *x.CredentialRef
 	}
 	return ""
 }
@@ -9859,10 +9796,6 @@ type ListModelConfigRequest struct {
 	Provider *string `protobuf:"bytes,4,opt,name=provider,proto3,oneof" json:"provider,omitempty"`
 	// 模型名称
 	Model *string `protobuf:"bytes,5,opt,name=model,proto3,oneof" json:"model,omitempty"`
-	// 自部署或兼容 API 的基础 URL
-	BaseURL *string `protobuf:"bytes,6,opt,name=baseURL,proto3,oneof" json:"baseURL,omitempty"`
-	// 已在部署配置中登记的凭据引用
-	CredentialRef *string `protobuf:"bytes,8,opt,name=credentialRef,proto3,oneof" json:"credentialRef,omitempty"`
 	// 向量维度，仅 Embedding 类模型使用
 	Dimension *int32 `protobuf:"varint,9,opt,name=dimension,proto3,oneof" json:"dimension,omitempty"`
 	// 调用超时时间（秒）
@@ -10002,20 +9935,6 @@ func (x *ListModelConfigRequest) GetProvider() string {
 func (x *ListModelConfigRequest) GetModel() string {
 	if x != nil && x.Model != nil {
 		return *x.Model
-	}
-	return ""
-}
-
-func (x *ListModelConfigRequest) GetBaseURL() string {
-	if x != nil && x.BaseURL != nil {
-		return *x.BaseURL
-	}
-	return ""
-}
-
-func (x *ListModelConfigRequest) GetCredentialRef() string {
-	if x != nil && x.CredentialRef != nil {
-		return *x.CredentialRef
 	}
 	return ""
 }
@@ -11415,7 +11334,9 @@ type PipelineDetailReply struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 稳定编码
 	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -11583,7 +11504,9 @@ type PipelineRowsItem struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 稳定编码
 	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -11921,7 +11844,9 @@ type QueryPipelineRequest struct {
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
 	// 稳定编码
 	Code *string `protobuf:"bytes,2,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -12225,7 +12150,9 @@ type ListPipelineRequest struct {
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
 	// 稳定编码
 	Code *string `protobuf:"bytes,2,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -18583,7 +18510,9 @@ type RetrievalProfileDetailReply struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 稳定编码
 	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -18751,7 +18680,9 @@ type RetrievalProfileRowsItem struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 稳定编码
 	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -19089,7 +19020,9 @@ type QueryRetrievalProfileRequest struct {
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
 	// 稳定编码
 	Code *string `protobuf:"bytes,2,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -19393,7 +19326,9 @@ type ListRetrievalProfileRequest struct {
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
 	// 稳定编码
 	Code *string `protobuf:"bytes,2,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -22454,9 +22389,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"1\n" +
 	"\x16OneIndexBindingRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
-	"\x18MultiIndexBindingRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf5\x0e\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
+	"\x18MultiIndexBindingRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x8a\x0f\n" +
 	"\x18QueryIndexBindingRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x121\n" +
@@ -22499,9 +22435,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x14R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x15R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x16R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x18R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x19R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x19R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\x14\n" +
@@ -22528,7 +22465,7 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xf7\x0e\n" +
+	"\a_offset\"\x8c\x0f\n" +
 	"\x17ListIndexBindingRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x121\n" +
@@ -22571,9 +22508,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x14R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x15R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x16R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x18R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x19R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x18R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x19R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\x14\n" +
@@ -22663,9 +22601,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"4\n" +
 	"\x19OneIndexCollectionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
-	"\x1bMultiIndexCollectionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xd2\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
+	"\x1bMultiIndexCollectionRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xe7\x1b\n" +
 	"\x1bQueryIndexCollectionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x12)\n" +
@@ -22730,9 +22669,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\"R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H#R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H$R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H%R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H&R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H'R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H%R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H&R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H'R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\x10\n" +
@@ -22773,7 +22713,7 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd4\x1b\n" +
+	"\a_offset\"\xe9\x1b\n" +
 	"\x1aListIndexCollectionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x12)\n" +
@@ -22838,9 +22778,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\"R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H#R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H$R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H%R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H&R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H'R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H%R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H&R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H'R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\x10\n" +
@@ -22934,9 +22875,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"-\n" +
 	"\x12OneIndexJobRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"2\n" +
-	"\x14MultiIndexJobRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe8\x1c\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
+	"\x14MultiIndexJobRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xfd\x1c\n" +
 	"\x14QueryIndexJobRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x12+\n" +
@@ -23004,9 +22946,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H(R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H)R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H*R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H+R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H,R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H-R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H+R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H,R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H-R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\x11\n" +
@@ -23057,7 +23000,7 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xea\x1c\n" +
+	"\a_offset\"\xff\x1c\n" +
 	"\x13ListIndexJobRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x12+\n" +
@@ -23125,9 +23068,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H(R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H)R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H*R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H+R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H,R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H-R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H+R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H,R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H-R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\x11\n" +
@@ -23215,9 +23159,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"2\n" +
 	"\x17OneIndexJobStageRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
-	"\x19MultiIndexJobStageRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc8\f\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
+	"\x19MultiIndexJobStageRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xdd\f\n" +
 	"\x19QueryIndexJobStageRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x12#\n" +
@@ -23258,9 +23203,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x16R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x17R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x17R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\r\n" +
@@ -23288,7 +23234,7 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xca\f\n" +
+	"\a_offset\"\xdf\f\n" +
 	"\x18ListIndexJobStageRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x12#\n" +
@@ -23329,9 +23275,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x16R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x17R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x16R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x17R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\r\n" +
@@ -23359,48 +23306,8 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xac\b\n" +
+	"\t_pageSize\"\xf5\a\n" +
 	"\x18IndexedSourceDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
-	"\btenantID\x18\x02 \x01(\tR\btenantID\x12,\n" +
-	"\x11indexCollectionID\x18\x03 \x01(\tR\x11indexCollectionID\x12$\n" +
-	"\rsourceService\x18\x04 \x01(\tR\rsourceService\x12.\n" +
-	"\x12sourceResourceType\x18\x05 \x01(\tR\x12sourceResourceType\x12*\n" +
-	"\x10sourceResourceID\x18\x06 \x01(\tR\x10sourceResourceID\x12&\n" +
-	"\x0esourceRevision\x18\a \x01(\tR\x0esourceRevision\x12 \n" +
-	"\vcontentHash\x18\b \x01(\tR\vcontentHash\x12%\n" +
-	"\vsourceTitle\x18\t \x01(\tH\x00R\vsourceTitle\x88\x01\x01\x123\n" +
-	"\x12artifactResourceID\x18\n" +
-	" \x01(\tH\x01R\x12artifactResourceID\x88\x01\x01\x12%\n" +
-	"\vartifactURI\x18\v \x01(\tH\x02R\vartifactURI\x88\x01\x01\x12\x1a\n" +
-	"\bmimeType\x18\f \x01(\tR\bmimeType\x12'\n" +
-	"\fsourceKindID\x18\r \x01(\tH\x03R\fsourceKindID\x88\x01\x01\x12\"\n" +
-	"\fsourceTagIDs\x18\x0e \x03(\tR\fsourceTagIDs\x12\x1e\n" +
-	"\n" +
-	"filterHash\x18\x0f \x01(\tR\n" +
-	"filterHash\x12&\n" +
-	"\x0efilterRevision\x18\x10 \x01(\tR\x0efilterRevision\x12\x16\n" +
-	"\x06status\x18\x11 \x01(\tR\x06status\x12)\n" +
-	"\rindexRevision\x18\x12 \x01(\tH\x04R\rindexRevision\x88\x01\x01\x12'\n" +
-	"\fcurrentJobID\x18\x13 \x01(\tH\x05R\fcurrentJobID\x88\x01\x01\x125\n" +
-	"\tlastError\x18\x16 \x01(\v2\x17.google.protobuf.StructR\tlastError\x122\n" +
-	"\x14sourceRevisionNumber\x18\x17 \x01(\x03R\x14sourceRevisionNumber\x122\n" +
-	"\x14filterRevisionNumber\x18\x18 \x01(\x03R\x14filterRevisionNumber\x12\x1f\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03R\n" +
-	"createTime\x12\x1f\n" +
-	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTimeB\x0e\n" +
-	"\f_sourceTitleB\x15\n" +
-	"\x13_artifactResourceIDB\x0e\n" +
-	"\f_artifactURIB\x0f\n" +
-	"\r_sourceKindIDB\x10\n" +
-	"\x0e_indexRevisionB\x0f\n" +
-	"\r_currentJobID\"U\n" +
-	"\x17IndexedSourceMultiReply\x12:\n" +
-	"\x04data\x18\x01 \x03(\v2&.api.base.rag.IndexedSourceDetailReplyR\x04data\"\xf2\a\n" +
-	"\x15IndexedSourceRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\btenantID\x18\x02 \x01(\tR\btenantID\x12,\n" +
 	"\x11indexCollectionID\x18\x03 \x01(\tR\x11indexCollectionID\x12$\n" +
@@ -23435,11 +23342,11 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x13_artifactResourceIDB\x0f\n" +
 	"\r_sourceKindIDB\x10\n" +
 	"\x0e_indexRevisionB\x0f\n" +
-	"\r_currentJobID\"Q\n" +
-	"\x16IndexedSourceRowsReply\x127\n" +
-	"\x04data\x18\x01 \x03(\v2#.api.base.rag.IndexedSourceRowsItemR\x04data\"\xb7\x01\n" +
-	"\x16IndexedSourceListReply\x127\n" +
-	"\x04data\x18\x01 \x03(\v2#.api.base.rag.IndexedSourceRowsItemR\x04data\x12\x12\n" +
+	"\r_currentJobID\"U\n" +
+	"\x17IndexedSourceMultiReply\x12:\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.base.rag.IndexedSourceDetailReplyR\x04data\"\xba\x01\n" +
+	"\x16IndexedSourceListReply\x12:\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.base.rag.IndexedSourceDetailReplyR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
 	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
@@ -23447,9 +23354,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"2\n" +
 	"\x17OneIndexedSourceRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
-	"\x19MultiIndexedSourceRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe6\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
+	"\x19MultiIndexedSourceRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xfb\x1b\n" +
 	"\x19QueryIndexedSourceRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x121\n" +
@@ -23521,9 +23429,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H%R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H&R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H'R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H(R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H)R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H*R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H(R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H)R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H*R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\x14\n" +
@@ -23567,7 +23476,7 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xe8\x1b\n" +
+	"\a_offset\"\xfd\x1b\n" +
 	"\x18ListIndexedSourceRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x121\n" +
@@ -23639,9 +23548,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H%R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H&R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H'R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H(R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H)R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H*R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H(R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H)R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H*R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\x14\n" +
@@ -23717,9 +23627,40 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x0e_parentChunkIDB\b\n" +
 	"\x06_title\"W\n" +
 	"\x18KnowledgeChunkMultiReply\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.base.rag.KnowledgeChunkDetailReplyR\x04data\"\xbc\x01\n" +
-	"\x17KnowledgeChunkListReply\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.base.rag.KnowledgeChunkDetailReplyR\x04data\x12\x12\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.base.rag.KnowledgeChunkDetailReplyR\x04data\"\xaf\x05\n" +
+	"\x16KnowledgeChunkRowsItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
+	"\btenantID\x18\x02 \x01(\tR\btenantID\x12,\n" +
+	"\x11indexCollectionID\x18\x03 \x01(\tR\x11indexCollectionID\x12(\n" +
+	"\x0findexedSourceID\x18\x04 \x01(\tR\x0findexedSourceID\x12\x1a\n" +
+	"\bchunkKey\x18\x05 \x01(\tR\bchunkKey\x12$\n" +
+	"\rindexRevision\x18\x06 \x01(\tR\rindexRevision\x12)\n" +
+	"\rparentChunkID\x18\a \x01(\tH\x00R\rparentChunkID\x88\x01\x01\x12\x12\n" +
+	"\x04kind\x18\b \x01(\tR\x04kind\x12 \n" +
+	"\vcontentRole\x18\t \x01(\tR\vcontentRole\x12\x19\n" +
+	"\x05title\x18\n" +
+	" \x01(\tH\x01R\x05title\x88\x01\x01\x12\"\n" +
+	"\fevidenceText\x18\v \x01(\tR\fevidenceText\x12\x1e\n" +
+	"\n" +
+	"tokenCount\x18\r \x01(\x05R\n" +
+	"tokenCount\x12\x18\n" +
+	"\aordinal\x18\x0e \x01(\x05R\aordinal\x12A\n" +
+	"\x0fsourcePositions\x18\x0f \x01(\v2\x17.google.protobuf.StructR\x0fsourcePositions\x12\x1a\n" +
+	"\bvectorID\x18\x11 \x01(\tR\bvectorID\x12 \n" +
+	"\vcontentHash\x18\x12 \x01(\tR\vcontentHash\x12\x16\n" +
+	"\x06status\x18\x13 \x01(\tR\x06status\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTimeB\x10\n" +
+	"\x0e_parentChunkIDB\b\n" +
+	"\x06_title\"S\n" +
+	"\x17KnowledgeChunkRowsReply\x128\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.base.rag.KnowledgeChunkRowsItemR\x04data\"\xb9\x01\n" +
+	"\x17KnowledgeChunkListReply\x128\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.base.rag.KnowledgeChunkRowsItemR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
 	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
@@ -23727,9 +23668,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"3\n" +
 	"\x18OneKnowledgeChunkRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
-	"\x1aMultiKnowledgeChunkRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xec\x11\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
+	"\x1aMultiKnowledgeChunkRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x81\x12\n" +
 	"\x1aQueryKnowledgeChunkRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x121\n" +
@@ -23792,9 +23734,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x1bR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1cR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1dR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1eR\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1fR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1eR\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1fR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\x14\n" +
@@ -23832,7 +23775,7 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xee\x11\n" +
+	"\a_offset\"\x83\x12\n" +
 	"\x19ListKnowledgeChunkRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x121\n" +
@@ -23895,9 +23838,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x1bR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1cR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1dR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1eR\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1fR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1eR\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1fR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\x14\n" +
@@ -23975,9 +23919,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"0\n" +
 	"\x15OneModelConfigRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
-	"\x17MultiModelConfigRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe4\x04\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
+	"\x17MultiModelConfigRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xe4\x04\n" +
 	"\x15AddModelConfigRequest\x12\x1e\n" +
 	"\x04code\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x18?R\x04code\x12K\n" +
@@ -24002,9 +23947,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"_dimensionB\x11\n" +
 	"\x0f_timeoutSecondsB\n" +
 	"\n" +
-	"\b_summary\"_\n" +
-	"\x1aBatchAddModelConfigRequest\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2#.api.base.rag.AddModelConfigRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xb7\x05\n" +
+	"\b_summary\"a\n" +
+	"\x1aBatchAddModelConfigRequest\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.base.rag.AddModelConfigRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xb7\x05\n" +
 	"\x16EditModelConfigRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\x04code\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x04code\x88\x01\x01\x12M\n" +
@@ -24034,32 +23980,31 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\a_switchB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_title\"a\n" +
-	"\x1bBatchEditModelConfigRequest\x12B\n" +
-	"\x04data\x18\x01 \x03(\v2$.api.base.rag.EditModelConfigRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xff\x10\n" +
+	"\x06_title\"c\n" +
+	"\x1bBatchEditModelConfigRequest\x12D\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.base.rag.EditModelConfigRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xac\x10\n" +
 	"\x17QueryModelConfigRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12M\n" +
 	"\bcategory\x18\x03 \x01(\tB,\xbaH)r'R\x03llmR\tembeddingR\x03vlmR\x03asrR\x06rerankR\x03ttsH\x02R\bcategory\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x04 \x01(\tH\x03R\bprovider\x88\x01\x01\x12\x19\n" +
-	"\x05model\x18\x05 \x01(\tH\x04R\x05model\x88\x01\x01\x12\x1d\n" +
-	"\abaseURL\x18\x06 \x01(\tH\x05R\abaseURL\x88\x01\x01\x12)\n" +
-	"\rcredentialRef\x18\b \x01(\tH\x06R\rcredentialRef\x88\x01\x01\x12!\n" +
-	"\tdimension\x18\t \x01(\x05H\aR\tdimension\x88\x01\x01\x12+\n" +
+	"\x05model\x18\x05 \x01(\tH\x04R\x05model\x88\x01\x01\x12!\n" +
+	"\tdimension\x18\t \x01(\x05H\x05R\tdimension\x88\x01\x01\x12+\n" +
 	"\x0etimeoutSeconds\x18\n" +
-	" \x01(\x05H\bR\x0etimeoutSeconds\x88\x01\x01\x12$\n" +
+	" \x01(\x05H\x06R\x0etimeoutSeconds\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\tR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\aR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\n" +
-	"R\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\bR\n" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\vR\x06switch\x88\x01\x01\x12\x1a\n" +
-	"\x05title\x18\xdb\x01 \x01(\tH\fR\x05title\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\rR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0eR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x0fR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\tR\x06switch\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\n" +
+	"R\x05title\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\vR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\fR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x17\n" +
 	"\x06codeIn\x18\x9d\x04 \x03(\tR\x06codeIn\x12\x1f\n" +
@@ -24075,33 +24020,31 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"modelNotIn\x18\xda\x04 \x03(\tR\n" +
 	"modelNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x10R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x11R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x12R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x13R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x14R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x15R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x16R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12\"\n" +
-	"\ttitleLike\x18\x97& \x01(\tH\x18R\ttitleLike\x88\x01\x01\x12(\n" +
-	"\ftitleNotLike\x18\x98& \x01(\tH\x19R\ftitleNotLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1aR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x11R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH\x16R\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH\x17R\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x18R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1bR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x19R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1cR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x1dR\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1aR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1bR\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\v\n" +
 	"\t_categoryB\v\n" +
 	"\t_providerB\b\n" +
-	"\x06_modelB\n" +
-	"\n" +
-	"\b_baseURLB\x10\n" +
-	"\x0e_credentialRefB\f\n" +
+	"\x06_modelB\f\n" +
 	"\n" +
 	"_dimensionB\x11\n" +
 	"\x0f_timeoutSecondsB\r\n" +
@@ -24126,30 +24069,28 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x81\x11\n" +
+	"\a_offset\"\xae\x10\n" +
 	"\x16ListModelConfigRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12M\n" +
 	"\bcategory\x18\x03 \x01(\tB,\xbaH)r'R\x03llmR\tembeddingR\x03vlmR\x03asrR\x06rerankR\x03ttsH\x02R\bcategory\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x04 \x01(\tH\x03R\bprovider\x88\x01\x01\x12\x19\n" +
-	"\x05model\x18\x05 \x01(\tH\x04R\x05model\x88\x01\x01\x12\x1d\n" +
-	"\abaseURL\x18\x06 \x01(\tH\x05R\abaseURL\x88\x01\x01\x12)\n" +
-	"\rcredentialRef\x18\b \x01(\tH\x06R\rcredentialRef\x88\x01\x01\x12!\n" +
-	"\tdimension\x18\t \x01(\x05H\aR\tdimension\x88\x01\x01\x12+\n" +
+	"\x05model\x18\x05 \x01(\tH\x04R\x05model\x88\x01\x01\x12!\n" +
+	"\tdimension\x18\t \x01(\x05H\x05R\tdimension\x88\x01\x01\x12+\n" +
 	"\x0etimeoutSeconds\x18\n" +
-	" \x01(\x05H\bR\x0etimeoutSeconds\x88\x01\x01\x12$\n" +
+	" \x01(\x05H\x06R\x0etimeoutSeconds\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\tR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\aR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\n" +
-	"R\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\bR\n" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\vR\x06switch\x88\x01\x01\x12\x1a\n" +
-	"\x05title\x18\xdb\x01 \x01(\tH\fR\x05title\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\rR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0eR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x0fR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\tR\x06switch\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\n" +
+	"R\x05title\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\vR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\fR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x17\n" +
 	"\x06codeIn\x18\x9d\x04 \x03(\tR\x06codeIn\x12\x1f\n" +
@@ -24165,33 +24106,31 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"modelNotIn\x18\xda\x04 \x03(\tR\n" +
 	"modelNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x10R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x11R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x12R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x13R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x14R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x15R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x16R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12\"\n" +
-	"\ttitleLike\x18\x97& \x01(\tH\x18R\ttitleLike\x88\x01\x01\x12(\n" +
-	"\ftitleNotLike\x18\x98& \x01(\tH\x19R\ftitleNotLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1aR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x11R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH\x16R\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH\x17R\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x18R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1bR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x19R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1cR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x1dR\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1aR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1bR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\v\n" +
 	"\t_categoryB\v\n" +
 	"\t_providerB\b\n" +
-	"\x06_modelB\n" +
-	"\n" +
-	"\b_baseURLB\x10\n" +
-	"\x0e_credentialRefB\f\n" +
+	"\x06_modelB\f\n" +
 	"\n" +
 	"_dimensionB\x11\n" +
 	"\x0f_timeoutSecondsB\r\n" +
@@ -24242,23 +24181,26 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"1\n" +
 	"\x16OneModelDefaultRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
-	"\x18MultiModelDefaultRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x97\x01\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
+	"\x18MultiModelDefaultRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x97\x01\n" +
 	"\x16AddModelDefaultRequest\x12K\n" +
 	"\bcategory\x18\x02 \x01(\tB/\xbaH,\xc8\x01\x01r'R\x03llmR\tembeddingR\x03vlmR\x03asrR\x06rerankR\x03ttsR\bcategory\x120\n" +
 	"\rmodelConfigID\x18\x03 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18\x0fR\rmodelConfigID\"a\n" +
-	"\x1bBatchAddModelDefaultRequest\x12B\n" +
-	"\x04data\x18\x01 \x03(\v2$.api.base.rag.AddModelDefaultRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xcb\x01\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18\x0fR\rmodelConfigID\"c\n" +
+	"\x1bBatchAddModelDefaultRequest\x12D\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.base.rag.AddModelDefaultRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xcb\x01\n" +
 	"\x17EditModelDefaultRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12M\n" +
 	"\bcategory\x18\x02 \x01(\tB,\xbaH)r'R\x03llmR\tembeddingR\x03vlmR\x03asrR\x06rerankR\x03ttsH\x00R\bcategory\x88\x01\x01\x122\n" +
 	"\rmodelConfigID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x01R\rmodelConfigID\x88\x01\x01B\v\n" +
 	"\t_categoryB\x10\n" +
-	"\x0e_modelConfigID\"c\n" +
-	"\x1cBatchEditModelDefaultRequest\x12C\n" +
-	"\x04data\x18\x01 \x03(\v2%.api.base.rag.EditModelDefaultRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xc1\f\n" +
+	"\x0e_modelConfigID\"e\n" +
+	"\x1cBatchEditModelDefaultRequest\x12E\n" +
+	"\x04data\x18\x01 \x03(\v2%.api.base.rag.EditModelDefaultRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xd6\f\n" +
 	"\x18QueryModelDefaultRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12M\n" +
 	"\bcategory\x18\x02 \x01(\tB,\xbaH)r'R\x03llmR\tembeddingR\x03vlmR\x03asrR\x06rerankR\x03ttsH\x01R\bcategory\x88\x01\x01\x12)\n" +
@@ -24293,9 +24235,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x11R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x12R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x13R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x13R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_categoryB\x10\n" +
@@ -24316,7 +24259,7 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xc3\f\n" +
+	"\a_offset\"\xd8\f\n" +
 	"\x17ListModelDefaultRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12M\n" +
 	"\bcategory\x18\x02 \x01(\tB,\xbaH)r'R\x03llmR\tembeddingR\x03vlmR\x03asrR\x06rerankR\x03ttsH\x01R\bcategory\x88\x01\x01\x12)\n" +
@@ -24351,9 +24294,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x11R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x12R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x13R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x12R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x13R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_categoryB\x10\n" +
@@ -24430,9 +24374,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"-\n" +
 	"\x12OnePipelineRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"2\n" +
-	"\x14MultiPipelineRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa7\f\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
+	"\x14MultiPipelineRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xbc\f\n" +
 	"\x14QueryPipelineRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -24465,9 +24410,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x13R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x14R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x15R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x14R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x15R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\x11\n" +
@@ -24490,7 +24436,7 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xa9\f\n" +
+	"\a_offset\"\xbe\f\n" +
 	"\x13ListPipelineRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -24523,9 +24469,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x13R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x14R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x15R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x14R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\x11\n" +
@@ -24640,9 +24587,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"6\n" +
 	"\x1bOnePipelineMatchRuleRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
-	"\x1dMultiPipelineMatchRuleRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb3\x04\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"=\n" +
+	"\x1dMultiPipelineMatchRuleRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xb3\x04\n" +
 	"\x1bAddPipelineMatchRuleRequest\x12\x1e\n" +
 	"\x04code\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\x04code\x124\n" +
@@ -24664,9 +24612,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\t_tenantIDB\x10\n" +
 	"\x0e_businessSceneB\n" +
 	"\n" +
-	"\b_summary\"k\n" +
-	" BatchAddPipelineMatchRuleRequest\x12G\n" +
-	"\x04data\x18\x01 \x03(\v2).api.base.rag.AddPipelineMatchRuleRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x93\a\n" +
+	"\b_summary\"m\n" +
+	" BatchAddPipelineMatchRuleRequest\x12I\n" +
+	"\x04data\x18\x01 \x03(\v2).api.base.rag.AddPipelineMatchRuleRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x93\a\n" +
 	"\x1cEditPipelineMatchRuleRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\x04code\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\x04code\x88\x01\x01\x129\n" +
@@ -24697,9 +24646,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\a_switchB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_title\"m\n" +
-	"!BatchEditPipelineMatchRuleRequest\x12H\n" +
-	"\x04data\x18\x01 \x03(\v2*.api.base.rag.EditPipelineMatchRuleRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xea\x12\n" +
+	"\x06_title\"o\n" +
+	"!BatchEditPipelineMatchRuleRequest\x12J\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.base.rag.EditPipelineMatchRuleRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xff\x12\n" +
 	"\x1dQueryPipelineMatchRuleRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x129\n" +
@@ -24758,9 +24708,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1fR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H!R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H!R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\b\n" +
@@ -24796,7 +24747,7 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xec\x12\n" +
+	"\a_offset\"\x81\x13\n" +
 	"\x1cListPipelineMatchRuleRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x129\n" +
@@ -24855,9 +24806,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1fR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H!R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H!R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\b\n" +
@@ -24992,9 +24944,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"4\n" +
 	"\x19OnePipelineVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
-	"\x1bMultiPipelineVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb3\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
+	"\x1bMultiPipelineVersionRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xc8\x1b\n" +
 	"\x1bQueryPipelineVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12#\n" +
 	"\n" +
@@ -25068,9 +25021,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H'R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H(R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H)R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H*R\x10publishedTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H+R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H,R\x06offset\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H*R\x10publishedTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H+R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H,R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\r\n" +
 	"\v_pipelineIDB\x10\n" +
@@ -25117,7 +25071,7 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xb5\x1b\n" +
+	"\a_offset\"\xca\x1b\n" +
 	"\x1aListPipelineVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12#\n" +
 	"\n" +
@@ -25191,9 +25145,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H'R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H(R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H)R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H*R\x10publishedTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H+R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H,R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H*R\x10publishedTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H+R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H,R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\r\n" +
 	"\v_pipelineIDB\x10\n" +
@@ -25284,9 +25239,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"8\n" +
 	"\x1dOneProcessorDefinitionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"=\n" +
-	"\x1fMultiProcessorDefinitionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xd8\x06\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"?\n" +
+	"\x1fMultiProcessorDefinitionRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xd8\x06\n" +
 	"\x1dAddProcessorDefinitionRequest\x12\x1e\n" +
 	"\x04code\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\x04code\x12$\n" +
@@ -25311,9 +25267,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05titleB\x11\n" +
 	"\x0f_implementationB\n" +
 	"\n" +
-	"\b_summary\"o\n" +
-	"\"BatchAddProcessorDefinitionRequest\x12I\n" +
-	"\x04data\x18\x01 \x03(\v2+.api.base.rag.AddProcessorDefinitionRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x8f\b\n" +
+	"\b_summary\"q\n" +
+	"\"BatchAddProcessorDefinitionRequest\x12K\n" +
+	"\x04data\x18\x01 \x03(\v2+.api.base.rag.AddProcessorDefinitionRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x8f\b\n" +
 	"\x1eEditProcessorDefinitionRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\x04code\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\x04code\x88\x01\x01\x12&\n" +
@@ -25350,9 +25307,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\a_switchB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_title\"q\n" +
-	"#BatchEditProcessorDefinitionRequest\x12J\n" +
-	"\x04data\x18\x01 \x03(\v2,.api.base.rag.EditProcessorDefinitionRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xfb\x12\n" +
+	"\x06_title\"s\n" +
+	"#BatchEditProcessorDefinitionRequest\x12L\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.base.rag.EditProcessorDefinitionRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x90\x13\n" +
 	"\x1fQueryProcessorDefinitionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x1d\n" +
@@ -25408,9 +25366,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1eR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1fR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1fR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\n" +
@@ -25447,7 +25406,7 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xfd\x12\n" +
+	"\a_offset\"\x92\x13\n" +
 	"\x1eListProcessorDefinitionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x1d\n" +
@@ -25503,9 +25462,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1eR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1fR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1fR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\n" +
@@ -25598,9 +25558,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"5\n" +
 	"\x1aOneRetrievalProfileRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
-	"\x1cMultiRetrievalProfileRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xaf\f\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"<\n" +
+	"\x1cMultiRetrievalProfileRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xc4\f\n" +
 	"\x1cQueryRetrievalProfileRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -25633,9 +25594,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x13R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x14R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x15R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x14R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x15R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\x11\n" +
@@ -25658,7 +25620,7 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xb1\f\n" +
+	"\a_offset\"\xc6\f\n" +
 	"\x1bListRetrievalProfileRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -25691,9 +25653,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x13R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x14R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x15R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x14R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\x11\n" +
@@ -25918,9 +25881,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"<\n" +
 	"!OneRetrievalProfileVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"A\n" +
-	"#MultiRetrievalProfileVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8f\x1d\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"C\n" +
+	"#MultiRetrievalProfileVersionRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xa4\x1d\n" +
 	"#QueryRetrievalProfileVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x123\n" +
 	"\x12retrievalProfileID\x18\x02 \x01(\tH\x01R\x12retrievalProfileID\x88\x01\x01\x12-\n" +
@@ -26001,9 +25965,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H.R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H/R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H0R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H1R\x10publishedTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H2R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H3R\x06offset\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H1R\x10publishedTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H2R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H3R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x15\n" +
 	"\x13_retrievalProfileIDB\a\n" +
@@ -26057,7 +26022,7 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x91\x1d\n" +
+	"\a_offset\"\xa6\x1d\n" +
 	"\"ListRetrievalProfileVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x123\n" +
 	"\x12retrievalProfileID\x18\x02 \x01(\tH\x01R\x12retrievalProfileID\x88\x01\x01\x12-\n" +
@@ -26138,9 +26103,10 @@ const file_base_rag_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H.R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H/R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H0R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H1R\x10publishedTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H2R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H3R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H1R\x10publishedTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H2R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H3R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x15\n" +
 	"\x13_retrievalProfileIDB\a\n" +
@@ -26241,15 +26207,15 @@ var file_base_rag_v1_auto_message_proto_goTypes = []any{
 	(*ListIndexJobStageRequest)(nil),               // 27: api.base.rag.ListIndexJobStageRequest
 	(*IndexedSourceDetailReply)(nil),               // 28: api.base.rag.IndexedSourceDetailReply
 	(*IndexedSourceMultiReply)(nil),                // 29: api.base.rag.IndexedSourceMultiReply
-	(*IndexedSourceRowsItem)(nil),                  // 30: api.base.rag.IndexedSourceRowsItem
-	(*IndexedSourceRowsReply)(nil),                 // 31: api.base.rag.IndexedSourceRowsReply
-	(*IndexedSourceListReply)(nil),                 // 32: api.base.rag.IndexedSourceListReply
-	(*OneIndexedSourceRequest)(nil),                // 33: api.base.rag.OneIndexedSourceRequest
-	(*MultiIndexedSourceRequest)(nil),              // 34: api.base.rag.MultiIndexedSourceRequest
-	(*QueryIndexedSourceRequest)(nil),              // 35: api.base.rag.QueryIndexedSourceRequest
-	(*ListIndexedSourceRequest)(nil),               // 36: api.base.rag.ListIndexedSourceRequest
-	(*KnowledgeChunkDetailReply)(nil),              // 37: api.base.rag.KnowledgeChunkDetailReply
-	(*KnowledgeChunkMultiReply)(nil),               // 38: api.base.rag.KnowledgeChunkMultiReply
+	(*IndexedSourceListReply)(nil),                 // 30: api.base.rag.IndexedSourceListReply
+	(*OneIndexedSourceRequest)(nil),                // 31: api.base.rag.OneIndexedSourceRequest
+	(*MultiIndexedSourceRequest)(nil),              // 32: api.base.rag.MultiIndexedSourceRequest
+	(*QueryIndexedSourceRequest)(nil),              // 33: api.base.rag.QueryIndexedSourceRequest
+	(*ListIndexedSourceRequest)(nil),               // 34: api.base.rag.ListIndexedSourceRequest
+	(*KnowledgeChunkDetailReply)(nil),              // 35: api.base.rag.KnowledgeChunkDetailReply
+	(*KnowledgeChunkMultiReply)(nil),               // 36: api.base.rag.KnowledgeChunkMultiReply
+	(*KnowledgeChunkRowsItem)(nil),                 // 37: api.base.rag.KnowledgeChunkRowsItem
+	(*KnowledgeChunkRowsReply)(nil),                // 38: api.base.rag.KnowledgeChunkRowsReply
 	(*KnowledgeChunkListReply)(nil),                // 39: api.base.rag.KnowledgeChunkListReply
 	(*OneKnowledgeChunkRequest)(nil),               // 40: api.base.rag.OneKnowledgeChunkRequest
 	(*MultiKnowledgeChunkRequest)(nil),             // 41: api.base.rag.MultiKnowledgeChunkRequest
@@ -26376,14 +26342,14 @@ var file_base_rag_v1_auto_message_proto_depIdxs = []int32{
 	138, // 20: api.base.rag.ListIndexJobStageRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	139, // 21: api.base.rag.IndexedSourceDetailReply.lastError:type_name -> google.protobuf.Struct
 	28,  // 22: api.base.rag.IndexedSourceMultiReply.data:type_name -> api.base.rag.IndexedSourceDetailReply
-	139, // 23: api.base.rag.IndexedSourceRowsItem.lastError:type_name -> google.protobuf.Struct
-	30,  // 24: api.base.rag.IndexedSourceRowsReply.data:type_name -> api.base.rag.IndexedSourceRowsItem
-	30,  // 25: api.base.rag.IndexedSourceListReply.data:type_name -> api.base.rag.IndexedSourceRowsItem
-	138, // 26: api.base.rag.QueryIndexedSourceRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	138, // 27: api.base.rag.ListIndexedSourceRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	139, // 28: api.base.rag.KnowledgeChunkDetailReply.sourcePositions:type_name -> google.protobuf.Struct
-	37,  // 29: api.base.rag.KnowledgeChunkMultiReply.data:type_name -> api.base.rag.KnowledgeChunkDetailReply
-	37,  // 30: api.base.rag.KnowledgeChunkListReply.data:type_name -> api.base.rag.KnowledgeChunkDetailReply
+	28,  // 23: api.base.rag.IndexedSourceListReply.data:type_name -> api.base.rag.IndexedSourceDetailReply
+	138, // 24: api.base.rag.QueryIndexedSourceRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	138, // 25: api.base.rag.ListIndexedSourceRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	139, // 26: api.base.rag.KnowledgeChunkDetailReply.sourcePositions:type_name -> google.protobuf.Struct
+	35,  // 27: api.base.rag.KnowledgeChunkMultiReply.data:type_name -> api.base.rag.KnowledgeChunkDetailReply
+	139, // 28: api.base.rag.KnowledgeChunkRowsItem.sourcePositions:type_name -> google.protobuf.Struct
+	37,  // 29: api.base.rag.KnowledgeChunkRowsReply.data:type_name -> api.base.rag.KnowledgeChunkRowsItem
+	37,  // 30: api.base.rag.KnowledgeChunkListReply.data:type_name -> api.base.rag.KnowledgeChunkRowsItem
 	138, // 31: api.base.rag.QueryKnowledgeChunkRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	138, // 32: api.base.rag.ListKnowledgeChunkRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	44,  // 33: api.base.rag.ModelConfigMultiReply.data:type_name -> api.base.rag.ModelConfigDetailReply
@@ -26487,9 +26453,9 @@ func file_base_rag_v1_auto_message_proto_init() {
 	file_base_rag_v1_auto_message_proto_msgTypes[26].OneofWrappers = []any{}
 	file_base_rag_v1_auto_message_proto_msgTypes[27].OneofWrappers = []any{}
 	file_base_rag_v1_auto_message_proto_msgTypes[28].OneofWrappers = []any{}
-	file_base_rag_v1_auto_message_proto_msgTypes[30].OneofWrappers = []any{}
+	file_base_rag_v1_auto_message_proto_msgTypes[33].OneofWrappers = []any{}
+	file_base_rag_v1_auto_message_proto_msgTypes[34].OneofWrappers = []any{}
 	file_base_rag_v1_auto_message_proto_msgTypes[35].OneofWrappers = []any{}
-	file_base_rag_v1_auto_message_proto_msgTypes[36].OneofWrappers = []any{}
 	file_base_rag_v1_auto_message_proto_msgTypes[37].OneofWrappers = []any{}
 	file_base_rag_v1_auto_message_proto_msgTypes[42].OneofWrappers = []any{}
 	file_base_rag_v1_auto_message_proto_msgTypes[43].OneofWrappers = []any{}

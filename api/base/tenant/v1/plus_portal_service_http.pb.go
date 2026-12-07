@@ -59,33 +59,33 @@ type BaseTenantPortalPlusHTTPServer interface {
 	DetailMyCoopRelationApproval(context.Context, *OneCoopRelationApprovalRequest) (*MyCoopRelationApprovalDetailReply, error)
 	// DetailMyInitiatedCoopRelation 查看当前租户发起的协作关系申请详情和双侧审批链
 	DetailMyInitiatedCoopRelation(context.Context, *OneCoopRelationRequestRequest) (*MyInitiatedCoopRelationDetailReply, error)
-	// DetailTenantProfile 已登录员工查询权限范围内的单位资料。
+	// DetailTenantProfile [免权限] 已登录员工查询权限范围内的单位资料。
 	DetailTenantProfile(context.Context, *OneTenantRequest) (*TenantProfileDetailReply, error)
 	// EditJoin [免鉴权] 编辑租户注册信息
 	EditJoin(context.Context, *EditJoinPortalRequest) (*JoinPortalDetailReply, error)
 	// EditTenantInfo 修改租户信息
 	EditTenantInfo(context.Context, *EditTenantPortalRequest) (*TenantPortalDetailReply, error)
-	// GetAccessibleTenants [免鉴权] 获取所有可访问的租户公开信息
+	// GetAccessibleTenants [免权限] 获取所有可访问的租户公开信息
 	GetAccessibleTenants(context.Context, *emptypb.Empty) (*AccessibleTenantsReply, error)
 	// GetAllowTenants 查询当前+下级+协作租户（可选参数 action 当 action
 	// 不为空时，进一步判断具体的权限)
 	GetAllowTenants(context.Context, *QueryTenantRangeRequest) (*QueryTenantRangeResponse, error)
-	// GetChildrenTenants 查询下级租户 （上级租户默认拥有所有租户的权限）
+	// GetChildrenTenants [免权限] 查询下级租户 （上级租户默认拥有所有租户的权限）
 	GetChildrenTenants(context.Context, *emptypb.Empty) (*QueryTenantRangeResponse, error)
-	// GetKindsMap 获取租户类型
+	// GetKindsMap [免权限] 获取租户类型
 	GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error)
-	// GetMyDirectParentTenants 查询我的直接上级单位
+	// GetMyDirectParentTenants [免权限] 查询我的直接上级单位
 	GetMyDirectParentTenants(context.Context, *emptypb.Empty) (*TenantRelationBriefMultiReply, error)
 	// GetPartnerTenants 查询协作租户 （可选参数 action 当 action 不为空时，进一步判断具体的权限)
 	GetPartnerTenants(context.Context, *QueryTenantRangeRequest) (*QueryTenantRangeResponse, error)
 	// GetSelectableCoopTenants 查询当前租户可选择的协作单位
 	GetSelectableCoopTenants(context.Context, *emptypb.Empty) (*SelectableCoopTenantMultiReply, error)
-	// GetTenantInfo 获取当前租户的普通资料，联系方式只返回掩码。
+	// GetTenantInfo [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
 	GetTenantInfo(context.Context, *emptypb.Empty) (*TenantPortalDetailReply, error)
 	// InitiateCoopRelation 发起建立或解除协作关系申请
 	InitiateCoopRelation(context.Context, *InitiateCoopRelationRequest) (*v1.Str, error)
 	// ListCrossTenant 获取跨租户租户列表
-	ListCrossTenant(context.Context, *ListTenantRequest) (*TenantCrossListReply, error)
+	ListCrossTenant(context.Context, *ListCrossTenantPortalRequest) (*TenantCrossListReply, error)
 	// ListJoin [免鉴权] 获取租户注册列表
 	ListJoin(context.Context, *ListJoinRequest) (*JoinPortalListReply, error)
 	// ListMyHierarchy 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
@@ -93,10 +93,10 @@ type BaseTenantPortalPlusHTTPServer interface {
 	// QueryCoopRelationAndParent 查询当前租户下的上级单位、协作单位、下级单位
 	QueryCoopRelationAndParent(context.Context, *emptypb.Empty) (*RelationPortalMultiReply, error)
 	// QueryCrossTenant 查询跨租户租户
-	QueryCrossTenant(context.Context, *QueryTenantRequest) (*QueryTenantRangeResponse, error)
+	QueryCrossTenant(context.Context, *QueryCrossTenantPortalRequest) (*QueryTenantRangeResponse, error)
 	// ReadTenantContact 当前单位联系方式原值，单独授权并同步审计。
 	ReadTenantContact(context.Context, *emptypb.Empty) (*TenantContactReply, error)
-	// SearchTenants 登录前按名称查找允许发现的租户。
+	// SearchTenants [免鉴权] 登录前按名称查找允许发现的租户。
 	SearchTenants(context.Context, *SearchTenantsRequest) (*SearchTenantsReply, error)
 	// WithdrawCoopRelation 撤回协作关系申请
 	WithdrawCoopRelation(context.Context, *WithdrawCoopRelationRequest) (*v1.Bool, error)
@@ -457,13 +457,13 @@ func _BaseTenantPortalPlus_GetAccessibleTenants0_HTTP_Handler(srv BaseTenantPort
 
 func _BaseTenantPortalPlus_QueryCrossTenant0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in QueryTenantRequest
+		var in QueryCrossTenantPortalRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseTenantPortalPlusQueryCrossTenant)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryCrossTenant(ctx, req.(*QueryTenantRequest))
+			return srv.QueryCrossTenant(ctx, req.(*QueryCrossTenantPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -476,13 +476,13 @@ func _BaseTenantPortalPlus_QueryCrossTenant0_HTTP_Handler(srv BaseTenantPortalPl
 
 func _BaseTenantPortalPlus_ListCrossTenant0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in ListTenantRequest
+		var in ListCrossTenantPortalRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseTenantPortalPlusListCrossTenant)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListCrossTenant(ctx, req.(*ListTenantRequest))
+			return srv.ListCrossTenant(ctx, req.(*ListCrossTenantPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -639,33 +639,33 @@ type BaseTenantPortalPlusHTTPClient interface {
 	DetailMyCoopRelationApproval(ctx context.Context, req *OneCoopRelationApprovalRequest, opts ...http.CallOption) (rsp *MyCoopRelationApprovalDetailReply, err error)
 	// DetailMyInitiatedCoopRelation 查看当前租户发起的协作关系申请详情和双侧审批链
 	DetailMyInitiatedCoopRelation(ctx context.Context, req *OneCoopRelationRequestRequest, opts ...http.CallOption) (rsp *MyInitiatedCoopRelationDetailReply, err error)
-	// DetailTenantProfile 已登录员工查询权限范围内的单位资料。
+	// DetailTenantProfile [免权限] 已登录员工查询权限范围内的单位资料。
 	DetailTenantProfile(ctx context.Context, req *OneTenantRequest, opts ...http.CallOption) (rsp *TenantProfileDetailReply, err error)
 	// EditJoin [免鉴权] 编辑租户注册信息
 	EditJoin(ctx context.Context, req *EditJoinPortalRequest, opts ...http.CallOption) (rsp *JoinPortalDetailReply, err error)
 	// EditTenantInfo 修改租户信息
 	EditTenantInfo(ctx context.Context, req *EditTenantPortalRequest, opts ...http.CallOption) (rsp *TenantPortalDetailReply, err error)
-	// GetAccessibleTenants [免鉴权] 获取所有可访问的租户公开信息
+	// GetAccessibleTenants [免权限] 获取所有可访问的租户公开信息
 	GetAccessibleTenants(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AccessibleTenantsReply, err error)
 	// GetAllowTenants 查询当前+下级+协作租户（可选参数 action 当 action
 	// 不为空时，进一步判断具体的权限)
 	GetAllowTenants(ctx context.Context, req *QueryTenantRangeRequest, opts ...http.CallOption) (rsp *QueryTenantRangeResponse, err error)
-	// GetChildrenTenants 查询下级租户 （上级租户默认拥有所有租户的权限）
+	// GetChildrenTenants [免权限] 查询下级租户 （上级租户默认拥有所有租户的权限）
 	GetChildrenTenants(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *QueryTenantRangeResponse, err error)
-	// GetKindsMap 获取租户类型
+	// GetKindsMap [免权限] 获取租户类型
 	GetKindsMap(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.StrMap, err error)
-	// GetMyDirectParentTenants 查询我的直接上级单位
+	// GetMyDirectParentTenants [免权限] 查询我的直接上级单位
 	GetMyDirectParentTenants(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TenantRelationBriefMultiReply, err error)
 	// GetPartnerTenants 查询协作租户 （可选参数 action 当 action 不为空时，进一步判断具体的权限)
 	GetPartnerTenants(ctx context.Context, req *QueryTenantRangeRequest, opts ...http.CallOption) (rsp *QueryTenantRangeResponse, err error)
 	// GetSelectableCoopTenants 查询当前租户可选择的协作单位
 	GetSelectableCoopTenants(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *SelectableCoopTenantMultiReply, err error)
-	// GetTenantInfo 获取当前租户的普通资料，联系方式只返回掩码。
+	// GetTenantInfo [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
 	GetTenantInfo(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TenantPortalDetailReply, err error)
 	// InitiateCoopRelation 发起建立或解除协作关系申请
 	InitiateCoopRelation(ctx context.Context, req *InitiateCoopRelationRequest, opts ...http.CallOption) (rsp *v1.Str, err error)
 	// ListCrossTenant 获取跨租户租户列表
-	ListCrossTenant(ctx context.Context, req *ListTenantRequest, opts ...http.CallOption) (rsp *TenantCrossListReply, err error)
+	ListCrossTenant(ctx context.Context, req *ListCrossTenantPortalRequest, opts ...http.CallOption) (rsp *TenantCrossListReply, err error)
 	// ListJoin [免鉴权] 获取租户注册列表
 	ListJoin(ctx context.Context, req *ListJoinRequest, opts ...http.CallOption) (rsp *JoinPortalListReply, err error)
 	// ListMyHierarchy 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
@@ -673,10 +673,10 @@ type BaseTenantPortalPlusHTTPClient interface {
 	// QueryCoopRelationAndParent 查询当前租户下的上级单位、协作单位、下级单位
 	QueryCoopRelationAndParent(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *RelationPortalMultiReply, err error)
 	// QueryCrossTenant 查询跨租户租户
-	QueryCrossTenant(ctx context.Context, req *QueryTenantRequest, opts ...http.CallOption) (rsp *QueryTenantRangeResponse, err error)
+	QueryCrossTenant(ctx context.Context, req *QueryCrossTenantPortalRequest, opts ...http.CallOption) (rsp *QueryTenantRangeResponse, err error)
 	// ReadTenantContact 当前单位联系方式原值，单独授权并同步审计。
 	ReadTenantContact(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TenantContactReply, err error)
-	// SearchTenants 登录前按名称查找允许发现的租户。
+	// SearchTenants [免鉴权] 登录前按名称查找允许发现的租户。
 	SearchTenants(ctx context.Context, req *SearchTenantsRequest, opts ...http.CallOption) (rsp *SearchTenantsReply, err error)
 	// WithdrawCoopRelation 撤回协作关系申请
 	WithdrawCoopRelation(ctx context.Context, req *WithdrawCoopRelationRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
@@ -795,7 +795,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) DetailMyInitiatedCoopRelation(ctx c
 	return &out, nil
 }
 
-// DetailTenantProfile 已登录员工查询权限范围内的单位资料。
+// DetailTenantProfile [免权限] 已登录员工查询权限范围内的单位资料。
 func (c *BaseTenantPortalPlusHTTPClientImpl) DetailTenantProfile(ctx context.Context, in *OneTenantRequest, opts ...http.CallOption) (*TenantProfileDetailReply, error) {
 	var out TenantProfileDetailReply
 	pattern := "/api/base/tenant/portal/tenant/profile/detail"
@@ -848,7 +848,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) EditTenantInfo(ctx context.Context,
 	return &out, nil
 }
 
-// GetAccessibleTenants [免鉴权] 获取所有可访问的租户公开信息
+// GetAccessibleTenants [免权限] 获取所有可访问的租户公开信息
 func (c *BaseTenantPortalPlusHTTPClientImpl) GetAccessibleTenants(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*AccessibleTenantsReply, error) {
 	var out AccessibleTenantsReply
 	pattern := "/api/base/tenant/portal/tenant/accessible/all"
@@ -883,7 +883,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) GetAllowTenants(ctx context.Context
 	return &out, nil
 }
 
-// GetChildrenTenants 查询下级租户 （上级租户默认拥有所有租户的权限）
+// GetChildrenTenants [免权限] 查询下级租户 （上级租户默认拥有所有租户的权限）
 func (c *BaseTenantPortalPlusHTTPClientImpl) GetChildrenTenants(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*QueryTenantRangeResponse, error) {
 	var out QueryTenantRangeResponse
 	pattern := "/api/base/tenant/portal/tenant/children"
@@ -900,7 +900,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) GetChildrenTenants(ctx context.Cont
 	return &out, nil
 }
 
-// GetKindsMap 获取租户类型
+// GetKindsMap [免权限] 获取租户类型
 func (c *BaseTenantPortalPlusHTTPClientImpl) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.StrMap, error) {
 	var out v1.StrMap
 	pattern := "/api/base/tenant/portal/kinds"
@@ -917,7 +917,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) GetKindsMap(ctx context.Context, in
 	return &out, nil
 }
 
-// GetMyDirectParentTenants 查询我的直接上级单位
+// GetMyDirectParentTenants [免权限] 查询我的直接上级单位
 func (c *BaseTenantPortalPlusHTTPClientImpl) GetMyDirectParentTenants(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*TenantRelationBriefMultiReply, error) {
 	var out TenantRelationBriefMultiReply
 	pattern := "/api/base/tenant/portal/tenant/my/directParents"
@@ -968,7 +968,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) GetSelectableCoopTenants(ctx contex
 	return &out, nil
 }
 
-// GetTenantInfo 获取当前租户的普通资料，联系方式只返回掩码。
+// GetTenantInfo [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
 func (c *BaseTenantPortalPlusHTTPClientImpl) GetTenantInfo(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*TenantPortalDetailReply, error) {
 	var out TenantPortalDetailReply
 	pattern := "/api/base/tenant/portal/tenant/info"
@@ -1004,7 +1004,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) InitiateCoopRelation(ctx context.Co
 }
 
 // ListCrossTenant 获取跨租户租户列表
-func (c *BaseTenantPortalPlusHTTPClientImpl) ListCrossTenant(ctx context.Context, in *ListTenantRequest, opts ...http.CallOption) (*TenantCrossListReply, error) {
+func (c *BaseTenantPortalPlusHTTPClientImpl) ListCrossTenant(ctx context.Context, in *ListCrossTenantPortalRequest, opts ...http.CallOption) (*TenantCrossListReply, error) {
 	var out TenantCrossListReply
 	pattern := "/api/base/tenant/portal/crossTenant/list"
 	path := http.BuildPath(pattern, in)
@@ -1075,7 +1075,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) QueryCoopRelationAndParent(ctx cont
 }
 
 // QueryCrossTenant 查询跨租户租户
-func (c *BaseTenantPortalPlusHTTPClientImpl) QueryCrossTenant(ctx context.Context, in *QueryTenantRequest, opts ...http.CallOption) (*QueryTenantRangeResponse, error) {
+func (c *BaseTenantPortalPlusHTTPClientImpl) QueryCrossTenant(ctx context.Context, in *QueryCrossTenantPortalRequest, opts ...http.CallOption) (*QueryTenantRangeResponse, error) {
 	var out QueryTenantRangeResponse
 	pattern := "/api/base/tenant/portal/crossTenant/query"
 	path := http.BuildPath(pattern, in)
@@ -1109,7 +1109,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) ReadTenantContact(ctx context.Conte
 	return &out, nil
 }
 
-// SearchTenants 登录前按名称查找允许发现的租户。
+// SearchTenants [免鉴权] 登录前按名称查找允许发现的租户。
 func (c *BaseTenantPortalPlusHTTPClientImpl) SearchTenants(ctx context.Context, in *SearchTenantsRequest, opts ...http.CallOption) (*SearchTenantsReply, error) {
 	var out SearchTenantsReply
 	pattern := "/api/base/tenant/portal/tenant/search"

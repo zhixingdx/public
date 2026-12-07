@@ -33,18 +33,18 @@ const file_base_notify_v1_auto_service_proto_rawDesc = "" +
 	"!base/notify/v1/auto_service.proto\x12\x0fapi.base.notify\x1a\x19apicommon/v1/common.proto\x1a!base/notify/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x8d*\n" +
 	"\x10BaseNotifyManage\x12]\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/base/notify/manage/health\x12\x9d\x01\n" +
-	"\x11RestoreMailConfig\x12).api.base.notify.RestoreMailConfigRequest\x1a&.api.base.notify.MailConfigDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/notify/manage/MailConfig/restore\x12\x91\x01\n" +
-	"\rAddMailConfig\x12%.api.base.notify.AddMailConfigRequest\x1a&.api.base.notify.MailConfigDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/notify/manage/MailConfig/add\x12\x94\x01\n" +
-	"\x0eEditMailConfig\x12&.api.base.notify.EditMailConfigRequest\x1a&.api.base.notify.MailConfigDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/notify/manage/MailConfig/edit\x12\x94\x01\n" +
-	"\x10DetailMailConfig\x12%.api.base.notify.OneMailConfigRequest\x1a&.api.base.notify.MailConfigDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/notify/manage/MailConfig/detail\x12\x93\x01\n" +
-	"\x0fMultiMailConfig\x12'.api.base.notify.MultiMailConfigRequest\x1a%.api.base.notify.MailConfigMultiReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/notify/manage/MailConfig/multi\x12\x82\x01\n" +
-	"\rDelMailConfig\x12'.api.base.notify.MultiMailConfigRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/notify/manage/MailConfig/del\x12\x9d\x01\n" +
-	"\x12QueryOneMailConfig\x12'.api.base.notify.QueryMailConfigRequest\x1a&.api.base.notify.MailConfigDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/notify/manage/MailConfig/queryOne\x12\x96\x01\n" +
-	"\x0fQueryMailConfig\x12'.api.base.notify.QueryMailConfigRequest\x1a%.api.base.notify.MailConfigMultiReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/notify/manage/MailConfig/query\x12\x86\x01\n" +
-	"\x0fCountMailConfig\x12'.api.base.notify.QueryMailConfigRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/notify/manage/MailConfig/count\x12\x92\x01\n" +
-	"\x0eListMailConfig\x12&.api.base.notify.ListMailConfigRequest\x1a$.api.base.notify.MailConfigListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/notify/manage/MailConfig/list\x12\x88\x01\n" +
-	"\x10EnableMailConfig\x12'.api.base.notify.MultiMailConfigRequest\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/notify/manage/MailConfig/enable\x12\x8a\x01\n" +
-	"\x11DisableMailConfig\x12'.api.base.notify.MultiMailConfigRequest\x1a\x15.api.apicommon.BigNum\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/notify/manage/MailConfig/disable\x12\x94\x01\n" +
+	"\x11RestoreMailConfig\x12).api.base.notify.RestoreMailConfigRequest\x1a&.api.base.notify.MailConfigDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/notify/manage/mailConfig/restore\x12\x91\x01\n" +
+	"\rAddMailConfig\x12%.api.base.notify.AddMailConfigRequest\x1a&.api.base.notify.MailConfigDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/notify/manage/mailConfig/add\x12\x94\x01\n" +
+	"\x0eEditMailConfig\x12&.api.base.notify.EditMailConfigRequest\x1a&.api.base.notify.MailConfigDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/notify/manage/mailConfig/edit\x12\x94\x01\n" +
+	"\x10DetailMailConfig\x12%.api.base.notify.OneMailConfigRequest\x1a&.api.base.notify.MailConfigDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/notify/manage/mailConfig/detail\x12\x93\x01\n" +
+	"\x0fMultiMailConfig\x12'.api.base.notify.MultiMailConfigRequest\x1a%.api.base.notify.MailConfigMultiReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/notify/manage/mailConfig/multi\x12\x82\x01\n" +
+	"\rDelMailConfig\x12'.api.base.notify.MultiMailConfigRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/notify/manage/mailConfig/del\x12\x9d\x01\n" +
+	"\x12QueryOneMailConfig\x12'.api.base.notify.QueryMailConfigRequest\x1a&.api.base.notify.MailConfigDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/notify/manage/mailConfig/queryOne\x12\x96\x01\n" +
+	"\x0fQueryMailConfig\x12'.api.base.notify.QueryMailConfigRequest\x1a%.api.base.notify.MailConfigMultiReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/notify/manage/mailConfig/query\x12\x86\x01\n" +
+	"\x0fCountMailConfig\x12'.api.base.notify.QueryMailConfigRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/notify/manage/mailConfig/count\x12\x92\x01\n" +
+	"\x0eListMailConfig\x12&.api.base.notify.ListMailConfigRequest\x1a$.api.base.notify.MailConfigListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/notify/manage/mailConfig/list\x12\x88\x01\n" +
+	"\x10EnableMailConfig\x12'.api.base.notify.MultiMailConfigRequest\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/notify/manage/mailConfig/enable\x12\x8a\x01\n" +
+	"\x11DisableMailConfig\x12'.api.base.notify.MultiMailConfigRequest\x1a\x15.api.apicommon.BigNum\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/notify/manage/mailConfig/disable\x12\x94\x01\n" +
 	"\x10DetailMailRecord\x12%.api.base.notify.OneMailRecordRequest\x1a&.api.base.notify.MailRecordDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/notify/manage/mailRecord/detail\x12\x93\x01\n" +
 	"\x0fMultiMailRecord\x12'.api.base.notify.MultiMailRecordRequest\x1a%.api.base.notify.MailRecordMultiReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/notify/manage/mailRecord/multi\x12\x9d\x01\n" +
 	"\x12QueryOneMailRecord\x12'.api.base.notify.QueryMailRecordRequest\x1a&.api.base.notify.MailRecordDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/notify/manage/mailRecord/queryOne\x12\x96\x01\n" +

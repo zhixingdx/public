@@ -8,18 +8,27 @@ option java_package = "api.base.analysis";
 
 import "base/analysis/v1/auto_message.proto";
 import "base/analysis/v1/plus_message.proto";
+import "base/analysis/v1/plus_message_dag.proto";
 
 // 业务租户从 x-md-global-tenantid 获取，供内部服务调用。
 service BaseAnalysisPortalPlus {
+  // 解析并锁定分析模板与提示词版本引用。
   rpc ResolveReferences(ResolveAnalysisReferencesRequest)
       returns (ResolveAnalysisReferencesReply);
+  // 提交租户业务分析任务。
   rpc SubmitAnalysis(SubmitAnalysisRequest) returns (AnalysisJobDetailReply);
+  // 查询单个分析任务详情与运行状态。
   rpc GetAnalysis(GetAnalysisRequest) returns (AnalysisJobRuntimeReply);
+  // 批量查询分析任务状态。
   rpc BatchGetAnalysis(BatchGetAnalysisRequest) returns (AnalysisJobMultiReply);
+  // 查询分析任务产物列表。
   rpc ListOutputs(ListAnalysisJobOutputsRequest)
       returns (AnalysisOutputMultiReply);
+  // 获取分析任务产物的短时访问凭证。
   rpc GetOutputAccess(GetAnalysisOutputAccessRequest)
       returns (AnalysisOutputAccessReply);
+  // 取消运行中的分析任务。
   rpc CancelAnalysis(GetAnalysisRequest) returns (AnalysisJobRuntimeReply);
+  // 重试失败或已取消的分析任务。
   rpc RetryAnalysis(RetryAnalysisRequest) returns (AnalysisJobDetailReply);
 }

@@ -24,7 +24,7 @@ var File_base_analysis_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_analysis_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"*base/analysis/v1/plus_portal_service.proto\x12\x11api.base.analysis\x1a#base/analysis/v1/auto_message.proto\x1a#base/analysis/v1/plus_message.proto2\xf4\x06\n" +
+	"*base/analysis/v1/plus_portal_service.proto\x12\x11api.base.analysis\x1a#base/analysis/v1/auto_message.proto\x1a#base/analysis/v1/plus_message.proto\x1a'base/analysis/v1/plus_message_dag.proto2\xf4\x06\n" +
 	"\x16BaseAnalysisPortalPlus\x12{\n" +
 	"\x11ResolveReferences\x123.api.base.analysis.ResolveAnalysisReferencesRequest\x1a1.api.base.analysis.ResolveAnalysisReferencesReply\x12e\n" +
 	"\x0eSubmitAnalysis\x12(.api.base.analysis.SubmitAnalysisRequest\x1a).api.base.analysis.AnalysisJobDetailReply\x12`\n" +
@@ -82,6 +82,7 @@ func file_base_analysis_v1_plus_portal_service_proto_init() {
 	}
 	file_base_analysis_v1_auto_message_proto_init()
 	file_base_analysis_v1_plus_message_proto_init()
+	file_base_analysis_v1_plus_message_dag_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

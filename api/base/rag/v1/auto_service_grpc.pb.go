@@ -72,11 +72,6 @@ const (
 	BaseRagManage_ListModelConfig_FullMethodName                  = "/api.base.rag.BaseRagManage/ListModelConfig"
 	BaseRagManage_EnableModelConfig_FullMethodName                = "/api.base.rag.BaseRagManage/EnableModelConfig"
 	BaseRagManage_DisableModelConfig_FullMethodName               = "/api.base.rag.BaseRagManage/DisableModelConfig"
-	BaseRagManage_GetModelConfigCache_FullMethodName              = "/api.base.rag.BaseRagManage/GetModelConfigCache"
-	BaseRagManage_SetModelConfigCache_FullMethodName              = "/api.base.rag.BaseRagManage/SetModelConfigCache"
-	BaseRagManage_MGetModelConfigCache_FullMethodName             = "/api.base.rag.BaseRagManage/MGetModelConfigCache"
-	BaseRagManage_MSetModelConfigCache_FullMethodName             = "/api.base.rag.BaseRagManage/MSetModelConfigCache"
-	BaseRagManage_DelModelConfigCache_FullMethodName              = "/api.base.rag.BaseRagManage/DelModelConfigCache"
 	BaseRagManage_AddModelDefault_FullMethodName                  = "/api.base.rag.BaseRagManage/AddModelDefault"
 	BaseRagManage_EditModelDefault_FullMethodName                 = "/api.base.rag.BaseRagManage/EditModelDefault"
 	BaseRagManage_DetailModelDefault_FullMethodName               = "/api.base.rag.BaseRagManage/DetailModelDefault"
@@ -86,11 +81,6 @@ const (
 	BaseRagManage_QueryModelDefault_FullMethodName                = "/api.base.rag.BaseRagManage/QueryModelDefault"
 	BaseRagManage_CountModelDefault_FullMethodName                = "/api.base.rag.BaseRagManage/CountModelDefault"
 	BaseRagManage_ListModelDefault_FullMethodName                 = "/api.base.rag.BaseRagManage/ListModelDefault"
-	BaseRagManage_GetModelDefaultCache_FullMethodName             = "/api.base.rag.BaseRagManage/GetModelDefaultCache"
-	BaseRagManage_SetModelDefaultCache_FullMethodName             = "/api.base.rag.BaseRagManage/SetModelDefaultCache"
-	BaseRagManage_MGetModelDefaultCache_FullMethodName            = "/api.base.rag.BaseRagManage/MGetModelDefaultCache"
-	BaseRagManage_MSetModelDefaultCache_FullMethodName            = "/api.base.rag.BaseRagManage/MSetModelDefaultCache"
-	BaseRagManage_DelModelDefaultCache_FullMethodName             = "/api.base.rag.BaseRagManage/DelModelDefaultCache"
 	BaseRagManage_DetailPipeline_FullMethodName                   = "/api.base.rag.BaseRagManage/DetailPipeline"
 	BaseRagManage_MultiPipeline_FullMethodName                    = "/api.base.rag.BaseRagManage/MultiPipeline"
 	BaseRagManage_QueryOnePipeline_FullMethodName                 = "/api.base.rag.BaseRagManage/QueryOnePipeline"
@@ -214,7 +204,7 @@ type BaseRagManageClient interface {
 	// 查询单个RAG 索引文档
 	QueryOneIndexedSource(ctx context.Context, in *QueryIndexedSourceRequest, opts ...grpc.CallOption) (*IndexedSourceDetailReply, error)
 	// 查询RAG 索引文档
-	QueryIndexedSource(ctx context.Context, in *QueryIndexedSourceRequest, opts ...grpc.CallOption) (*IndexedSourceRowsReply, error)
+	QueryIndexedSource(ctx context.Context, in *QueryIndexedSourceRequest, opts ...grpc.CallOption) (*IndexedSourceMultiReply, error)
 	// 查询RAG 索引文档数量
 	CountIndexedSource(ctx context.Context, in *QueryIndexedSourceRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取RAG 索引文档列表
@@ -226,7 +216,7 @@ type BaseRagManageClient interface {
 	// 查询单个RAG 知识片段
 	QueryOneKnowledgeChunk(ctx context.Context, in *QueryKnowledgeChunkRequest, opts ...grpc.CallOption) (*KnowledgeChunkDetailReply, error)
 	// 查询RAG 知识片段
-	QueryKnowledgeChunk(ctx context.Context, in *QueryKnowledgeChunkRequest, opts ...grpc.CallOption) (*KnowledgeChunkMultiReply, error)
+	QueryKnowledgeChunk(ctx context.Context, in *QueryKnowledgeChunkRequest, opts ...grpc.CallOption) (*KnowledgeChunkRowsReply, error)
 	// 查询RAG 知识片段数量
 	CountKnowledgeChunk(ctx context.Context, in *QueryKnowledgeChunkRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取RAG 知识片段列表
@@ -253,16 +243,6 @@ type BaseRagManageClient interface {
 	EnableModelConfig(ctx context.Context, in *MultiModelConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用RAG 模型配置
 	DisableModelConfig(ctx context.Context, in *MultiModelConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取RAG 模型配置详情缓存
-	GetModelConfigCache(ctx context.Context, in *OneModelConfigRequest, opts ...grpc.CallOption) (*ModelConfigDetailReply, error)
-	// 设置RAG 模型配置详情缓存
-	SetModelConfigCache(ctx context.Context, in *OneModelConfigRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取RAG 模型配置详情缓存
-	MGetModelConfigCache(ctx context.Context, in *MultiModelConfigRequest, opts ...grpc.CallOption) (*ModelConfigMultiReply, error)
-	// 批量设置RAG 模型配置详情缓存
-	MSetModelConfigCache(ctx context.Context, in *MultiModelConfigRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除RAG 模型配置详情缓存
-	DelModelConfigCache(ctx context.Context, in *MultiModelConfigRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加RAG 默认模型
 	AddModelDefault(ctx context.Context, in *AddModelDefaultRequest, opts ...grpc.CallOption) (*ModelDefaultDetailReply, error)
 	// 编辑RAG 默认模型
@@ -281,16 +261,6 @@ type BaseRagManageClient interface {
 	CountModelDefault(ctx context.Context, in *QueryModelDefaultRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取RAG 默认模型列表
 	ListModelDefault(ctx context.Context, in *ListModelDefaultRequest, opts ...grpc.CallOption) (*ModelDefaultListReply, error)
-	// 获取RAG 默认模型详情缓存
-	GetModelDefaultCache(ctx context.Context, in *OneModelDefaultRequest, opts ...grpc.CallOption) (*ModelDefaultDetailReply, error)
-	// 设置RAG 默认模型详情缓存
-	SetModelDefaultCache(ctx context.Context, in *OneModelDefaultRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取RAG 默认模型详情缓存
-	MGetModelDefaultCache(ctx context.Context, in *MultiModelDefaultRequest, opts ...grpc.CallOption) (*ModelDefaultMultiReply, error)
-	// 批量设置RAG 默认模型详情缓存
-	MSetModelDefaultCache(ctx context.Context, in *MultiModelDefaultRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除RAG 默认模型详情缓存
-	DelModelDefaultCache(ctx context.Context, in *MultiModelDefaultRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取索引配方详情
 	DetailPipeline(ctx context.Context, in *OnePipelineRequest, opts ...grpc.CallOption) (*PipelineDetailReply, error)
 	// 获取多个索引配方详情
@@ -701,9 +671,9 @@ func (c *baseRagManageClient) QueryOneIndexedSource(ctx context.Context, in *Que
 	return out, nil
 }
 
-func (c *baseRagManageClient) QueryIndexedSource(ctx context.Context, in *QueryIndexedSourceRequest, opts ...grpc.CallOption) (*IndexedSourceRowsReply, error) {
+func (c *baseRagManageClient) QueryIndexedSource(ctx context.Context, in *QueryIndexedSourceRequest, opts ...grpc.CallOption) (*IndexedSourceMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(IndexedSourceRowsReply)
+	out := new(IndexedSourceMultiReply)
 	err := c.cc.Invoke(ctx, BaseRagManage_QueryIndexedSource_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -761,9 +731,9 @@ func (c *baseRagManageClient) QueryOneKnowledgeChunk(ctx context.Context, in *Qu
 	return out, nil
 }
 
-func (c *baseRagManageClient) QueryKnowledgeChunk(ctx context.Context, in *QueryKnowledgeChunkRequest, opts ...grpc.CallOption) (*KnowledgeChunkMultiReply, error) {
+func (c *baseRagManageClient) QueryKnowledgeChunk(ctx context.Context, in *QueryKnowledgeChunkRequest, opts ...grpc.CallOption) (*KnowledgeChunkRowsReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(KnowledgeChunkMultiReply)
+	out := new(KnowledgeChunkRowsReply)
 	err := c.cc.Invoke(ctx, BaseRagManage_QueryKnowledgeChunk_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -901,56 +871,6 @@ func (c *baseRagManageClient) DisableModelConfig(ctx context.Context, in *MultiM
 	return out, nil
 }
 
-func (c *baseRagManageClient) GetModelConfigCache(ctx context.Context, in *OneModelConfigRequest, opts ...grpc.CallOption) (*ModelConfigDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ModelConfigDetailReply)
-	err := c.cc.Invoke(ctx, BaseRagManage_GetModelConfigCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseRagManageClient) SetModelConfigCache(ctx context.Context, in *OneModelConfigRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseRagManage_SetModelConfigCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseRagManageClient) MGetModelConfigCache(ctx context.Context, in *MultiModelConfigRequest, opts ...grpc.CallOption) (*ModelConfigMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ModelConfigMultiReply)
-	err := c.cc.Invoke(ctx, BaseRagManage_MGetModelConfigCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseRagManageClient) MSetModelConfigCache(ctx context.Context, in *MultiModelConfigRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseRagManage_MSetModelConfigCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseRagManageClient) DelModelConfigCache(ctx context.Context, in *MultiModelConfigRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseRagManage_DelModelConfigCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseRagManageClient) AddModelDefault(ctx context.Context, in *AddModelDefaultRequest, opts ...grpc.CallOption) (*ModelDefaultDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ModelDefaultDetailReply)
@@ -1035,56 +955,6 @@ func (c *baseRagManageClient) ListModelDefault(ctx context.Context, in *ListMode
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ModelDefaultListReply)
 	err := c.cc.Invoke(ctx, BaseRagManage_ListModelDefault_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseRagManageClient) GetModelDefaultCache(ctx context.Context, in *OneModelDefaultRequest, opts ...grpc.CallOption) (*ModelDefaultDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ModelDefaultDetailReply)
-	err := c.cc.Invoke(ctx, BaseRagManage_GetModelDefaultCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseRagManageClient) SetModelDefaultCache(ctx context.Context, in *OneModelDefaultRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseRagManage_SetModelDefaultCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseRagManageClient) MGetModelDefaultCache(ctx context.Context, in *MultiModelDefaultRequest, opts ...grpc.CallOption) (*ModelDefaultMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ModelDefaultMultiReply)
-	err := c.cc.Invoke(ctx, BaseRagManage_MGetModelDefaultCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseRagManageClient) MSetModelDefaultCache(ctx context.Context, in *MultiModelDefaultRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseRagManage_MSetModelDefaultCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseRagManageClient) DelModelDefaultCache(ctx context.Context, in *MultiModelDefaultRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseRagManage_DelModelDefaultCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1752,7 +1622,7 @@ type BaseRagManageServer interface {
 	// 查询单个RAG 索引文档
 	QueryOneIndexedSource(context.Context, *QueryIndexedSourceRequest) (*IndexedSourceDetailReply, error)
 	// 查询RAG 索引文档
-	QueryIndexedSource(context.Context, *QueryIndexedSourceRequest) (*IndexedSourceRowsReply, error)
+	QueryIndexedSource(context.Context, *QueryIndexedSourceRequest) (*IndexedSourceMultiReply, error)
 	// 查询RAG 索引文档数量
 	CountIndexedSource(context.Context, *QueryIndexedSourceRequest) (*v1.BigNum, error)
 	// 获取RAG 索引文档列表
@@ -1764,7 +1634,7 @@ type BaseRagManageServer interface {
 	// 查询单个RAG 知识片段
 	QueryOneKnowledgeChunk(context.Context, *QueryKnowledgeChunkRequest) (*KnowledgeChunkDetailReply, error)
 	// 查询RAG 知识片段
-	QueryKnowledgeChunk(context.Context, *QueryKnowledgeChunkRequest) (*KnowledgeChunkMultiReply, error)
+	QueryKnowledgeChunk(context.Context, *QueryKnowledgeChunkRequest) (*KnowledgeChunkRowsReply, error)
 	// 查询RAG 知识片段数量
 	CountKnowledgeChunk(context.Context, *QueryKnowledgeChunkRequest) (*v1.BigNum, error)
 	// 获取RAG 知识片段列表
@@ -1791,16 +1661,6 @@ type BaseRagManageServer interface {
 	EnableModelConfig(context.Context, *MultiModelConfigRequest) (*v1.BigNum, error)
 	// 批量禁用RAG 模型配置
 	DisableModelConfig(context.Context, *MultiModelConfigRequest) (*v1.BigNum, error)
-	// 获取RAG 模型配置详情缓存
-	GetModelConfigCache(context.Context, *OneModelConfigRequest) (*ModelConfigDetailReply, error)
-	// 设置RAG 模型配置详情缓存
-	SetModelConfigCache(context.Context, *OneModelConfigRequest) (*v1.Bool, error)
-	// 批量获取RAG 模型配置详情缓存
-	MGetModelConfigCache(context.Context, *MultiModelConfigRequest) (*ModelConfigMultiReply, error)
-	// 批量设置RAG 模型配置详情缓存
-	MSetModelConfigCache(context.Context, *MultiModelConfigRequest) (*v1.Bool, error)
-	// 批量删除RAG 模型配置详情缓存
-	DelModelConfigCache(context.Context, *MultiModelConfigRequest) (*v1.Bool, error)
 	// 添加RAG 默认模型
 	AddModelDefault(context.Context, *AddModelDefaultRequest) (*ModelDefaultDetailReply, error)
 	// 编辑RAG 默认模型
@@ -1819,16 +1679,6 @@ type BaseRagManageServer interface {
 	CountModelDefault(context.Context, *QueryModelDefaultRequest) (*v1.BigNum, error)
 	// 获取RAG 默认模型列表
 	ListModelDefault(context.Context, *ListModelDefaultRequest) (*ModelDefaultListReply, error)
-	// 获取RAG 默认模型详情缓存
-	GetModelDefaultCache(context.Context, *OneModelDefaultRequest) (*ModelDefaultDetailReply, error)
-	// 设置RAG 默认模型详情缓存
-	SetModelDefaultCache(context.Context, *OneModelDefaultRequest) (*v1.Bool, error)
-	// 批量获取RAG 默认模型详情缓存
-	MGetModelDefaultCache(context.Context, *MultiModelDefaultRequest) (*ModelDefaultMultiReply, error)
-	// 批量设置RAG 默认模型详情缓存
-	MSetModelDefaultCache(context.Context, *MultiModelDefaultRequest) (*v1.Bool, error)
-	// 批量删除RAG 默认模型详情缓存
-	DelModelDefaultCache(context.Context, *MultiModelDefaultRequest) (*v1.Bool, error)
 	// 获取索引配方详情
 	DetailPipeline(context.Context, *OnePipelineRequest) (*PipelineDetailReply, error)
 	// 获取多个索引配方详情
@@ -2043,7 +1893,7 @@ func (UnimplementedBaseRagManageServer) MultiIndexedSource(context.Context, *Mul
 func (UnimplementedBaseRagManageServer) QueryOneIndexedSource(context.Context, *QueryIndexedSourceRequest) (*IndexedSourceDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryOneIndexedSource not implemented")
 }
-func (UnimplementedBaseRagManageServer) QueryIndexedSource(context.Context, *QueryIndexedSourceRequest) (*IndexedSourceRowsReply, error) {
+func (UnimplementedBaseRagManageServer) QueryIndexedSource(context.Context, *QueryIndexedSourceRequest) (*IndexedSourceMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryIndexedSource not implemented")
 }
 func (UnimplementedBaseRagManageServer) CountIndexedSource(context.Context, *QueryIndexedSourceRequest) (*v1.BigNum, error) {
@@ -2061,7 +1911,7 @@ func (UnimplementedBaseRagManageServer) MultiKnowledgeChunk(context.Context, *Mu
 func (UnimplementedBaseRagManageServer) QueryOneKnowledgeChunk(context.Context, *QueryKnowledgeChunkRequest) (*KnowledgeChunkDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryOneKnowledgeChunk not implemented")
 }
-func (UnimplementedBaseRagManageServer) QueryKnowledgeChunk(context.Context, *QueryKnowledgeChunkRequest) (*KnowledgeChunkMultiReply, error) {
+func (UnimplementedBaseRagManageServer) QueryKnowledgeChunk(context.Context, *QueryKnowledgeChunkRequest) (*KnowledgeChunkRowsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryKnowledgeChunk not implemented")
 }
 func (UnimplementedBaseRagManageServer) CountKnowledgeChunk(context.Context, *QueryKnowledgeChunkRequest) (*v1.BigNum, error) {
@@ -2103,21 +1953,6 @@ func (UnimplementedBaseRagManageServer) EnableModelConfig(context.Context, *Mult
 func (UnimplementedBaseRagManageServer) DisableModelConfig(context.Context, *MultiModelConfigRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableModelConfig not implemented")
 }
-func (UnimplementedBaseRagManageServer) GetModelConfigCache(context.Context, *OneModelConfigRequest) (*ModelConfigDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetModelConfigCache not implemented")
-}
-func (UnimplementedBaseRagManageServer) SetModelConfigCache(context.Context, *OneModelConfigRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetModelConfigCache not implemented")
-}
-func (UnimplementedBaseRagManageServer) MGetModelConfigCache(context.Context, *MultiModelConfigRequest) (*ModelConfigMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetModelConfigCache not implemented")
-}
-func (UnimplementedBaseRagManageServer) MSetModelConfigCache(context.Context, *MultiModelConfigRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetModelConfigCache not implemented")
-}
-func (UnimplementedBaseRagManageServer) DelModelConfigCache(context.Context, *MultiModelConfigRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelModelConfigCache not implemented")
-}
 func (UnimplementedBaseRagManageServer) AddModelDefault(context.Context, *AddModelDefaultRequest) (*ModelDefaultDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddModelDefault not implemented")
 }
@@ -2144,21 +1979,6 @@ func (UnimplementedBaseRagManageServer) CountModelDefault(context.Context, *Quer
 }
 func (UnimplementedBaseRagManageServer) ListModelDefault(context.Context, *ListModelDefaultRequest) (*ModelDefaultListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListModelDefault not implemented")
-}
-func (UnimplementedBaseRagManageServer) GetModelDefaultCache(context.Context, *OneModelDefaultRequest) (*ModelDefaultDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetModelDefaultCache not implemented")
-}
-func (UnimplementedBaseRagManageServer) SetModelDefaultCache(context.Context, *OneModelDefaultRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetModelDefaultCache not implemented")
-}
-func (UnimplementedBaseRagManageServer) MGetModelDefaultCache(context.Context, *MultiModelDefaultRequest) (*ModelDefaultMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetModelDefaultCache not implemented")
-}
-func (UnimplementedBaseRagManageServer) MSetModelDefaultCache(context.Context, *MultiModelDefaultRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetModelDefaultCache not implemented")
-}
-func (UnimplementedBaseRagManageServer) DelModelDefaultCache(context.Context, *MultiModelDefaultRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelModelDefaultCache not implemented")
 }
 func (UnimplementedBaseRagManageServer) DetailPipeline(context.Context, *OnePipelineRequest) (*PipelineDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailPipeline not implemented")
@@ -3225,96 +3045,6 @@ func _BaseRagManage_DisableModelConfig_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseRagManage_GetModelConfigCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneModelConfigRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseRagManageServer).GetModelConfigCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseRagManage_GetModelConfigCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseRagManageServer).GetModelConfigCache(ctx, req.(*OneModelConfigRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseRagManage_SetModelConfigCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneModelConfigRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseRagManageServer).SetModelConfigCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseRagManage_SetModelConfigCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseRagManageServer).SetModelConfigCache(ctx, req.(*OneModelConfigRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseRagManage_MGetModelConfigCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiModelConfigRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseRagManageServer).MGetModelConfigCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseRagManage_MGetModelConfigCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseRagManageServer).MGetModelConfigCache(ctx, req.(*MultiModelConfigRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseRagManage_MSetModelConfigCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiModelConfigRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseRagManageServer).MSetModelConfigCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseRagManage_MSetModelConfigCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseRagManageServer).MSetModelConfigCache(ctx, req.(*MultiModelConfigRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseRagManage_DelModelConfigCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiModelConfigRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseRagManageServer).DelModelConfigCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseRagManage_DelModelConfigCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseRagManageServer).DelModelConfigCache(ctx, req.(*MultiModelConfigRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseRagManage_AddModelDefault_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AddModelDefaultRequest)
 	if err := dec(in); err != nil {
@@ -3473,96 +3203,6 @@ func _BaseRagManage_ListModelDefault_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseRagManageServer).ListModelDefault(ctx, req.(*ListModelDefaultRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseRagManage_GetModelDefaultCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneModelDefaultRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseRagManageServer).GetModelDefaultCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseRagManage_GetModelDefaultCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseRagManageServer).GetModelDefaultCache(ctx, req.(*OneModelDefaultRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseRagManage_SetModelDefaultCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneModelDefaultRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseRagManageServer).SetModelDefaultCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseRagManage_SetModelDefaultCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseRagManageServer).SetModelDefaultCache(ctx, req.(*OneModelDefaultRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseRagManage_MGetModelDefaultCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiModelDefaultRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseRagManageServer).MGetModelDefaultCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseRagManage_MGetModelDefaultCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseRagManageServer).MGetModelDefaultCache(ctx, req.(*MultiModelDefaultRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseRagManage_MSetModelDefaultCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiModelDefaultRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseRagManageServer).MSetModelDefaultCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseRagManage_MSetModelDefaultCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseRagManageServer).MSetModelDefaultCache(ctx, req.(*MultiModelDefaultRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseRagManage_DelModelDefaultCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiModelDefaultRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseRagManageServer).DelModelDefaultCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseRagManage_DelModelDefaultCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseRagManageServer).DelModelDefaultCache(ctx, req.(*MultiModelDefaultRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -4847,26 +4487,6 @@ var BaseRagManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseRagManage_DisableModelConfig_Handler,
 		},
 		{
-			MethodName: "GetModelConfigCache",
-			Handler:    _BaseRagManage_GetModelConfigCache_Handler,
-		},
-		{
-			MethodName: "SetModelConfigCache",
-			Handler:    _BaseRagManage_SetModelConfigCache_Handler,
-		},
-		{
-			MethodName: "MGetModelConfigCache",
-			Handler:    _BaseRagManage_MGetModelConfigCache_Handler,
-		},
-		{
-			MethodName: "MSetModelConfigCache",
-			Handler:    _BaseRagManage_MSetModelConfigCache_Handler,
-		},
-		{
-			MethodName: "DelModelConfigCache",
-			Handler:    _BaseRagManage_DelModelConfigCache_Handler,
-		},
-		{
 			MethodName: "AddModelDefault",
 			Handler:    _BaseRagManage_AddModelDefault_Handler,
 		},
@@ -4901,26 +4521,6 @@ var BaseRagManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListModelDefault",
 			Handler:    _BaseRagManage_ListModelDefault_Handler,
-		},
-		{
-			MethodName: "GetModelDefaultCache",
-			Handler:    _BaseRagManage_GetModelDefaultCache_Handler,
-		},
-		{
-			MethodName: "SetModelDefaultCache",
-			Handler:    _BaseRagManage_SetModelDefaultCache_Handler,
-		},
-		{
-			MethodName: "MGetModelDefaultCache",
-			Handler:    _BaseRagManage_MGetModelDefaultCache_Handler,
-		},
-		{
-			MethodName: "MSetModelDefaultCache",
-			Handler:    _BaseRagManage_MSetModelDefaultCache_Handler,
-		},
-		{
-			MethodName: "DelModelDefaultCache",
-			Handler:    _BaseRagManage_DelModelDefaultCache_Handler,
 		},
 		{
 			MethodName: "DetailPipeline",

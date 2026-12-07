@@ -34,12 +34,19 @@ const (
 //
 // BaseArtifactPortalPlus 只注册到内部 gRPC Server，不暴露 HTTP 路由。
 type BaseArtifactPortalPlusClient interface {
+	// 创建租户业务产物处理任务。
 	CreateTask(ctx context.Context, in *CreateArtifactTaskRequest, opts ...grpc.CallOption) (*ArtifactTaskDetailReply, error)
+	// 查询单个产物处理任务详情与运行状态。
 	GetTask(ctx context.Context, in *ArtifactTaskIDRequest, opts ...grpc.CallOption) (*ArtifactTaskRuntimeReply, error)
+	// 批量查询产物处理任务状态。
 	BatchGetTasks(ctx context.Context, in *ArtifactTaskIDsRequest, opts ...grpc.CallOption) (*ArtifactTaskMultiReply, error)
+	// 取消运行中的产物处理任务。
 	CancelTask(ctx context.Context, in *ArtifactTaskIDRequest, opts ...grpc.CallOption) (*ArtifactTaskRuntimeReply, error)
+	// 重试失败或已取消的产物处理任务。
 	RetryTask(ctx context.Context, in *RetryArtifactTaskRequest, opts ...grpc.CallOption) (*ArtifactTaskDetailReply, error)
+	// 签发产物的短时读取地址。
 	GetAccessURL(ctx context.Context, in *GetArtifactAccessURLRequest, opts ...grpc.CallOption) (*ArtifactAccessURLReply, error)
+	// 签发源文件的短时上传地址。
 	CreateUploadURL(ctx context.Context, in *CreateArtifactUploadURLRequest, opts ...grpc.CallOption) (*ArtifactUploadURLReply, error)
 }
 
@@ -127,12 +134,19 @@ func (c *baseArtifactPortalPlusClient) CreateUploadURL(ctx context.Context, in *
 //
 // BaseArtifactPortalPlus 只注册到内部 gRPC Server，不暴露 HTTP 路由。
 type BaseArtifactPortalPlusServer interface {
+	// 创建租户业务产物处理任务。
 	CreateTask(context.Context, *CreateArtifactTaskRequest) (*ArtifactTaskDetailReply, error)
+	// 查询单个产物处理任务详情与运行状态。
 	GetTask(context.Context, *ArtifactTaskIDRequest) (*ArtifactTaskRuntimeReply, error)
+	// 批量查询产物处理任务状态。
 	BatchGetTasks(context.Context, *ArtifactTaskIDsRequest) (*ArtifactTaskMultiReply, error)
+	// 取消运行中的产物处理任务。
 	CancelTask(context.Context, *ArtifactTaskIDRequest) (*ArtifactTaskRuntimeReply, error)
+	// 重试失败或已取消的产物处理任务。
 	RetryTask(context.Context, *RetryArtifactTaskRequest) (*ArtifactTaskDetailReply, error)
+	// 签发产物的短时读取地址。
 	GetAccessURL(context.Context, *GetArtifactAccessURLRequest) (*ArtifactAccessURLReply, error)
+	// 签发源文件的短时上传地址。
 	CreateUploadURL(context.Context, *CreateArtifactUploadURLRequest) (*ArtifactUploadURLReply, error)
 	mustEmbedUnimplementedBaseArtifactPortalPlusServer()
 }

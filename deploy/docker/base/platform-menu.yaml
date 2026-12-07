@@ -3,39 +3,132 @@ extra:
     policies:
       data:
         - {"id": "platform-app", "name": "app-platform", "level": "app", "service": "base-iam", "title": "启云中枢", "switch": true, "root_id": "platform-app"}
-        - {"id": "plat-govern", "name": "plat-govern", "level": "menu", "service": "base-iam", "title": "组织治理", "path": "/governance", "switch": true, "parent_id": "platform-app", "root_id": "platform-app"}
-        - {"id": "plat-config", "name": "plat-config", "level": "menu", "service": "base-iam", "title": "业务配置", "path": "/governance/config", "switch": true, "parent_id": "plat-govern", "root_id": "platform-app"}
-        - {"id": "platform-auth", "name": "platform-user-auth", "level": "menu", "service": "base-user", "title": "用户认证配置", "path": "/governance/config/auth", "switch": true, "parent_id": "plat-config", "root_id": "platform-app"}
-        - {"id": "plat-settings", "name": "plat-settings", "level": "menu", "title": "设置", "path": "/settings", "parent_id": "platform-app", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "plat-access", "name": "plat-access", "level": "menu", "title": "平台权限", "path": "/settings/access", "parent_id": "plat-settings", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "plat-ops", "name": "plat-ops", "level": "menu", "title": "运行配置", "path": "/settings/operations", "parent_id": "plat-settings", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "biz-access", "name": "biz-access", "level": "menu", "title": "业务权限", "path": "/governance/access", "parent_id": "plat-govern", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "platform-roles", "name": "platform-roles", "level": "menu", "title": "角色", "path": "/settings/access/roles", "parent_id": "plat-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "plat-operations", "name": "platform-operations", "level": "menu", "title": "操作项", "path": "/settings/access/operations", "parent_id": "plat-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "plat-policies", "name": "platform-policies", "level": "menu", "title": "权限策略", "path": "/settings/access/policies", "parent_id": "plat-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "biz-roles", "name": "biz-roles", "level": "menu", "title": "角色", "path": "/governance/access/roles", "parent_id": "biz-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "biz-operations", "name": "biz-operations", "level": "menu", "title": "操作项", "path": "/governance/access/operations", "parent_id": "biz-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "biz-policies", "name": "biz-policies", "level": "menu", "title": "权限策略", "path": "/governance/access/policies", "parent_id": "biz-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "plat-staff", "name": "plat-staff", "level": "menu", "title": "平台员工", "path": "/settings/access/staff", "parent_id": "plat-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "plat-dict", "name": "plat-dict", "level": "menu", "title": "平台字典", "path": "/settings/operations/dictionaries", "parent_id": "plat-ops", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "biz-dict", "name": "biz-dict", "level": "menu", "title": "业务字典", "path": "/governance/config/dictionaries", "parent_id": "plat-config", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "biz-unit-types", "name": "biz-unit-types", "level": "menu", "title": "单位类型", "path": "/governance/config/unit-types", "parent_id": "plat-config", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "biz-realms", "name": "biz-realms", "level": "menu", "title": "渠道", "path": "/governance/config/realms", "parent_id": "plat-config", "root_id": "platform-app", "service": "base-tenant", "switch": true}
-        - {"id": "biz-modules", "name": "biz-modules", "level": "menu", "title": "业务模块", "path": "/governance/access/modules", "parent_id": "biz-access", "root_id": "platform-app", "service": "base-iam", "switch": true}
-        - {"id": "biz-units", "name": "biz-units", "level": "menu", "title": "组织单位", "path": "/governance/access/units", "parent_id": "biz-access", "root_id": "platform-app", "service": "base-tenant", "switch": true}
-        - {"id": "biz-accounts", "name": "biz-accounts", "level": "menu", "title": "用户管理", "path": "/governance/accounts", "parent_id": "plat-govern", "root_id": "platform-app", "service": "base-user", "switch": true}
-        - {"id": "biz-users", "name": "biz-users", "level": "menu", "title": "平台用户", "path": "/governance/accounts/users", "parent_id": "biz-accounts", "root_id": "platform-app", "service": "base-user", "switch": true}
-        - {"id": "biz-bindings", "name": "biz-bindings", "level": "menu", "title": "第三方账号绑定", "path": "/governance/accounts/third-party-bindings", "parent_id": "biz-accounts", "root_id": "platform-app", "service": "base-user", "switch": true}
-        - {"id": "biz-apps", "name": "biz-apps", "level": "menu", "title": "应用", "path": "/governance/config/apps", "parent_id": "plat-config", "root_id": "platform-app", "service": "base-user", "switch": true}
-        - {"id": "biz-provider", "name": "biz-provider", "level": "menu", "title": "第三方登录", "path": "/governance/config/third-party-login", "parent_id": "plat-config", "root_id": "platform-app", "service": "base-user", "switch": true}
-        - {"id": "plat-words", "name": "plat-words", "level": "menu", "title": "敏感词管理", "path": "/settings/operations/security/sensitive-words", "parent_id": "plat-ops", "root_id": "platform-app", "service": "base-safe", "switch": true}
-        - {"id": "plat-actions", "name": "plat-actions", "level": "menu", "title": "行动中心", "path": "/actions", "parent_id": "platform-app", "root_id": "platform-app", "service": "base-artifact", "switch": true}
-        - {"id": "plat-artifact", "name": "plat-artifact", "level": "menu", "title": "制品管理", "path": "/actions/artifact", "parent_id": "plat-actions", "root_id": "platform-app", "service": "base-artifact", "switch": true}
-        - {"id": "plat-tasks", "name": "plat-tasks", "level": "menu", "title": "任务中心", "path": "/actions/tasks", "parent_id": "plat-actions", "root_id": "platform-app", "service": "base-artifact", "switch": true}
-        - {"id": "art-storage", "name": "art-storage", "level": "menu", "title": "存储配置", "path": "/actions/artifact/storage-profiles", "parent_id": "plat-artifact", "root_id": "platform-app", "service": "base-artifact", "switch": true}
-        - {"id": "art-callers", "name": "art-callers", "level": "menu", "title": "调用方策略", "path": "/actions/artifact/caller-policies", "parent_id": "plat-artifact", "root_id": "platform-app", "service": "base-artifact", "switch": true}
-        - {"id": "art-processors", "name": "art-processors", "level": "menu", "title": "处理器", "path": "/actions/artifact/processors", "parent_id": "plat-artifact", "root_id": "platform-app", "service": "base-artifact", "switch": true}
-        - {"id": "art-presets", "name": "art-presets", "level": "menu", "title": "处理预设", "path": "/actions/artifact/presets", "parent_id": "plat-artifact", "root_id": "platform-app", "service": "base-artifact", "switch": true}
+        - {"id": "plat-govern", "name": "plat-govern", "level": "menu", "service": "base-iam", "title": "组织治理", "path": "/governance", "switch": true, "parent_id": "platform-app", "root_id": "platform-app", "sort": 10}
+        - {"id": "p-0d452ac9c877", "name": "p-0d452ac9c877", "title": "组织与签约", "level": "menu", "service": "base-tenant", "path": "/governance/organization", "parent_id": "plat-govern", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-3c9053f104e0", "name": "p-3c9053f104e0", "title": "单位管理", "level": "menu", "service": "base-tenant", "path": "/governance/organization/units", "parent_id": "p-0d452ac9c877", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "biz-units", "name": "biz-units", "level": "menu", "title": "组织单位", "path": "/governance/access/units", "parent_id": "p-3c9053f104e0", "root_id": "platform-app", "service": "base-tenant", "switch": true, "sort": 10}
+        - {"id": "p-7a388d108d8c", "name": "platform-tenant-join", "title": "入驻申请", "level": "menu", "service": "base-tenant", "path": "/settings/services/tenant/join-requests", "parent_id": "p-3c9053f104e0", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "biz-unit-types", "name": "biz-unit-types", "level": "menu", "title": "单位类型", "path": "/governance/config/unit-types", "parent_id": "p-3c9053f104e0", "root_id": "platform-app", "service": "base-tenant", "switch": true, "sort": 30}
+        - {"id": "biz-realms", "name": "biz-realms", "level": "menu", "title": "接入渠道", "path": "/governance/config/realms", "parent_id": "p-0d452ac9c877", "root_id": "platform-app", "service": "base-tenant", "switch": true, "sort": 20}
+        - {"id": "p-3c8d1ccecaa7", "name": "p-3c8d1ccecaa7", "title": "套餐与配额", "level": "menu", "service": "base-subscription", "path": "/governance/organization/subscriptions", "parent_id": "p-0d452ac9c877", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-749f83918c45", "name": "platform-subscription-plan", "title": "订阅方案", "level": "menu", "service": "base-subscription", "path": "/settings/services/subscription/plans", "parent_id": "p-3c8d1ccecaa7", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-a40ec5d5f2f2", "name": "platform-subscription-subscription", "title": "单位订阅", "level": "menu", "service": "base-subscription", "path": "/settings/services/subscription/subscriptions", "parent_id": "p-3c8d1ccecaa7", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-982a368131eb", "name": "platform-subscription-quota", "title": "功能配额", "level": "menu", "service": "base-subscription", "path": "/settings/services/subscription/quotas", "parent_id": "p-3c8d1ccecaa7", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-0daebe3793c2", "name": "platform-subscription-usageRecord", "title": "用量记录", "level": "menu", "service": "base-subscription", "path": "/settings/services/subscription/usage", "parent_id": "p-3c8d1ccecaa7", "root_id": "platform-app", "switch": true, "sort": 40}
+        - {"id": "p-9aed1e6e0cc7", "name": "p-9aed1e6e0cc7", "title": "身份与权限", "level": "menu", "service": "base-tenant", "path": "/governance/identity-access", "parent_id": "plat-govern", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-8f89d65d961c", "name": "p-8f89d65d961c", "title": "用户与认证", "level": "menu", "service": "base-tenant", "path": "/governance/identity-access/accounts-authentication", "parent_id": "p-9aed1e6e0cc7", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "biz-users", "name": "biz-users", "level": "menu", "title": "平台用户", "path": "/governance/accounts/users", "parent_id": "p-8f89d65d961c", "root_id": "platform-app", "service": "base-user", "switch": true, "sort": 10}
+        - {"id": "biz-bindings", "name": "biz-bindings", "level": "menu", "title": "三方绑定", "path": "/governance/accounts/third-party-bindings", "parent_id": "p-8f89d65d961c", "root_id": "platform-app", "service": "base-user", "switch": true, "sort": 20}
+        - {"id": "biz-provider", "name": "biz-provider", "level": "menu", "title": "三方登录", "path": "/governance/config/third-party-login", "parent_id": "p-8f89d65d961c", "root_id": "platform-app", "service": "base-user", "switch": true, "sort": 30}
+        - {"id": "platform-auth", "name": "platform-user-auth", "level": "menu", "service": "base-user", "title": "认证设置", "path": "/governance/config/auth", "switch": true, "parent_id": "p-8f89d65d961c", "root_id": "platform-app", "sort": 40}
+        - {"id": "p-e56be20dae1f", "name": "platform-user-thirdAccountSyncItem", "title": "同步记录", "level": "menu", "service": "base-user", "path": "/settings/services/user/sync-items", "parent_id": "p-8f89d65d961c", "root_id": "platform-app", "switch": true, "sort": 50}
+        - {"id": "p-26af1de3f938", "name": "platform-user-wechat", "title": "微信绑定", "level": "menu", "service": "base-user", "path": "/settings/services/user/wechat-bindings", "parent_id": "p-8f89d65d961c", "root_id": "platform-app", "switch": true, "sort": 60}
+        - {"id": "p-341738490529", "name": "p-341738490529", "title": "业务权限", "level": "menu", "service": "base-tenant", "path": "/governance/identity-access/business-access", "parent_id": "p-9aed1e6e0cc7", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "biz-roles", "name": "biz-roles", "level": "menu", "title": "业务角色", "path": "/governance/access/roles", "parent_id": "p-341738490529", "root_id": "platform-app", "service": "base-iam", "switch": true, "sort": 10}
+        - {"id": "biz-modules", "name": "biz-modules", "level": "menu", "title": "服务模块", "path": "/governance/access/modules", "parent_id": "p-341738490529", "root_id": "platform-app", "service": "base-iam", "switch": true, "sort": 20}
+        - {"id": "biz-policies", "name": "biz-policies", "level": "menu", "title": "权限策略", "path": "/governance/access/policies", "parent_id": "p-341738490529", "root_id": "platform-app", "service": "base-iam", "switch": true, "sort": 30}
+        - {"id": "biz-operations", "name": "biz-operations", "level": "menu", "title": "操作权限", "path": "/governance/access/operations", "parent_id": "p-341738490529", "root_id": "platform-app", "service": "base-iam", "switch": true, "sort": 40}
+        - {"id": "biz-apps", "name": "biz-apps", "level": "menu", "title": "OIDC 应用", "path": "/governance/config/apps", "parent_id": "p-9aed1e6e0cc7", "root_id": "platform-app", "service": "base-user", "switch": true, "sort": 30}
+        - {"id": "p-767e66f1c3ca", "name": "p-767e66f1c3ca", "title": "公共基础数据", "level": "menu", "service": "base-tenant", "path": "/governance/reference", "parent_id": "plat-govern", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "biz-dict", "name": "biz-dict", "level": "menu", "title": "数据字典", "path": "/governance/config/dictionaries", "parent_id": "p-767e66f1c3ca", "root_id": "platform-app", "service": "base-dataset", "switch": true, "sort": 10}
+        - {"id": "p-c23963e2e074", "name": "platform-dataset-region", "title": "地区管理", "level": "menu", "service": "base-dataset", "path": "/governance/config/regions", "parent_id": "p-767e66f1c3ca", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-97fb9206b1af", "name": "p-97fb9206b1af", "title": "基础设施配置", "level": "menu", "service": "base-tenant", "path": "/governance/infrastructure", "parent_id": "plat-govern", "root_id": "platform-app", "switch": true, "sort": 40}
+        - {"id": "p-4c9b3decb3f1", "name": "p-4c9b3decb3f1", "title": "存储与限流", "level": "menu", "service": "base-artifact", "path": "/governance/infrastructure/storage", "parent_id": "p-97fb9206b1af", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "art-storage", "name": "art-storage", "level": "menu", "title": "制品存储", "path": "/actions/artifact/storage-profiles", "parent_id": "p-4c9b3decb3f1", "root_id": "platform-app", "service": "base-artifact", "switch": true, "sort": 10}
+        - {"id": "art-callers", "name": "art-callers", "level": "menu", "title": "调用限流", "path": "/actions/artifact/caller-policies", "parent_id": "p-4c9b3decb3f1", "root_id": "platform-app", "service": "base-artifact", "switch": true, "sort": 20}
+        - {"id": "p-e015e14000a4", "name": "p-e015e14000a4", "title": "通知渠道", "level": "menu", "service": "base-notify", "path": "/governance/infrastructure/notifications", "parent_id": "p-97fb9206b1af", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-a56a242b6ef0", "name": "platform-notify-MailConfig", "title": "邮件渠道", "level": "menu", "service": "base-notify", "path": "/settings/services/notify/mail-configs", "parent_id": "p-e015e14000a4", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-4d8b8745b55d", "name": "platform-notify-smsConfig", "title": "短信渠道", "level": "menu", "service": "base-notify", "path": "/settings/services/notify/sms-configs", "parent_id": "p-e015e14000a4", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-c7697a8b6108", "name": "p-c7697a8b6108", "title": "安全、审计与统计", "level": "menu", "service": "base-tenant", "path": "/governance/audit", "parent_id": "plat-govern", "root_id": "platform-app", "switch": true, "sort": 50}
+        - {"id": "plat-words", "name": "plat-words", "level": "menu", "title": "敏感词库", "path": "/settings/operations/security/sensitive-words", "parent_id": "p-c7697a8b6108", "root_id": "platform-app", "service": "base-safe", "switch": true, "sort": 10}
+        - {"id": "p-9746d6804cf6", "name": "platform-audit-record", "title": "操作审计", "level": "menu", "service": "base-audit", "path": "/settings/services/audit/records", "parent_id": "p-c7697a8b6108", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-4ee648a8bc5b", "name": "p-4ee648a8bc5b", "title": "统计指标", "level": "menu", "service": "base-stat", "path": "/governance/audit/statistics", "parent_id": "p-c7697a8b6108", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-5bd405c9b35e", "name": "platform-stat-queryTemplate", "title": "统计模板", "level": "menu", "service": "base-stat", "path": "/settings/services/stat/templates", "parent_id": "p-4ee648a8bc5b", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-64861fd9d569", "name": "platform-stat-projection", "title": "统计视图", "level": "menu", "service": "base-stat", "path": "/settings/services/stat/projections", "parent_id": "p-4ee648a8bc5b", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-8c0470a5fae8", "name": "platform-stat-counts", "title": "计数指标", "level": "menu", "service": "base-stat", "path": "/settings/services/stat/counts", "parent_id": "p-4ee648a8bc5b", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-f647a93a4a90", "name": "platform-stat-countsMap", "title": "分组计数", "level": "menu", "service": "base-stat", "path": "/settings/services/stat/count-maps", "parent_id": "p-4ee648a8bc5b", "root_id": "platform-app", "switch": true, "sort": 40}
+        - {"id": "p-ac1f521b0ac9", "name": "p-ac1f521b0ac9", "title": "本体引擎", "level": "menu", "service": "base-ontology", "path": "/ontology", "parent_id": "platform-app", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-6dd268eab582", "name": "p-6dd268eab582", "title": "业务模型", "level": "menu", "service": "base-ontology", "path": "/ontology/model", "parent_id": "p-ac1f521b0ac9", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-72198d3e2a01", "name": "p-72198d3e2a01", "title": "行业与领域", "level": "menu", "service": "base-ontology", "path": "/ontology/model/business-categories", "parent_id": "p-6dd268eab582", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-1278c35b57b9", "name": "platform-ontology-catalog", "title": "本体目录", "level": "menu", "service": "base-ontology", "path": "/ontology/model/catalog", "parent_id": "p-72198d3e2a01", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-ed7620055058", "name": "platform-ontology-domain", "title": "本体领域", "level": "menu", "service": "base-ontology", "path": "/ontology/model/domain", "parent_id": "p-72198d3e2a01", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-8fa52d8db8b9", "name": "p-8fa52d8db8b9", "title": "对象与关系", "level": "menu", "service": "base-ontology", "path": "/ontology/model/business-objects", "parent_id": "p-6dd268eab582", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-19f4de94a097", "name": "platform-ontology-object", "title": "业务对象类型", "level": "menu", "service": "base-ontology", "path": "/ontology/model/object", "parent_id": "p-8fa52d8db8b9", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-2e2129cae12a", "name": "platform-ontology-property", "title": "对象属性", "level": "menu", "service": "base-ontology", "path": "/ontology/model/property", "parent_id": "p-8fa52d8db8b9", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-d7fa0db58329", "name": "platform-ontology-link", "title": "关系类型", "level": "menu", "service": "base-ontology", "path": "/ontology/model/link", "parent_id": "p-8fa52d8db8b9", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-47277c40fa39", "name": "platform-ontology-linkProperty", "title": "关系属性", "level": "menu", "service": "base-ontology", "path": "/ontology/model/link-property", "parent_id": "p-8fa52d8db8b9", "root_id": "platform-app", "switch": true, "sort": 40}
+        - {"id": "p-3d9734bae1d4", "name": "p-3d9734bae1d4", "title": "来源与接口", "level": "menu", "service": "base-ontology", "path": "/ontology/integration", "parent_id": "p-ac1f521b0ac9", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-b03d3f49ae43", "name": "p-b03d3f49ae43", "title": "来源与接口", "level": "menu", "service": "base-ontology", "path": "/ontology/integration/systems-interfaces", "parent_id": "p-3d9734bae1d4", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-dbf179e6ef67", "name": "platform-ontology-source", "title": "来源系统", "level": "menu", "service": "base-ontology", "path": "/ontology/integration/source", "parent_id": "p-b03d3f49ae43", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-27c2f0c1e2fa", "name": "platform-ontology-endpoint", "title": "接口定义", "level": "menu", "service": "base-ontology", "path": "/ontology/integration/endpoint", "parent_id": "p-b03d3f49ae43", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-00c0a40a4b86", "name": "platform-ontology-mapping", "title": "来源映射", "level": "menu", "service": "base-ontology", "path": "/ontology/integration/mapping", "parent_id": "p-b03d3f49ae43", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-91c60ad35b43", "name": "p-91c60ad35b43", "title": "规则、动作与校验", "level": "menu", "service": "base-ontology", "path": "/ontology/operations", "parent_id": "p-ac1f521b0ac9", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-856788ed5198", "name": "platform-ontology-rule", "title": "本体规则", "level": "menu", "service": "base-ontology", "path": "/ontology/operations/rule", "parent_id": "p-91c60ad35b43", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-9a306a1340dd", "name": "platform-ontology-action", "title": "本体动作定义", "level": "menu", "service": "base-ontology", "path": "/ontology/operations/action", "parent_id": "p-91c60ad35b43", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-onto-check", "name": "platform-ontology-validation", "title": "校验本体定义", "level": "menu", "service": "base-ontology", "path": "/ontology/checks/validation", "parent_id": "p-91c60ad35b43", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-f9c07e742619", "name": "p-f9c07e742619", "title": "意图编译评测", "title_i18n": {"zh": "意图编译评测", "en": "Intent Compilation Evaluation"}, "level": "menu", "service": "base-ontology", "path": "/ontology/checks/evaluation", "parent_id": "p-91c60ad35b43", "root_id": "platform-app", "switch": true, "sort": 40}
+        - {"id": "p-6a4023c37303", "name": "p-6a4023c37303", "title": "组织知识", "level": "menu", "service": "base-rag", "path": "/knowledge", "parent_id": "platform-app", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-43d25e3bd2ab", "name": "p-43d25e3bd2ab", "title": "媒体与多模态分析", "level": "menu", "service": "base-analysis", "path": "/knowledge/media", "parent_id": "p-6a4023c37303", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-1d93ffa9eaf0", "name": "p-1d93ffa9eaf0", "title": "制品能力", "level": "menu", "service": "base-artifact", "path": "/actions/file-processing-configuration", "parent_id": "p-43d25e3bd2ab", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "art-processors", "name": "art-processors", "level": "menu", "title": "制品处理器", "path": "/actions/artifact/processors", "parent_id": "p-1d93ffa9eaf0", "root_id": "platform-app", "service": "base-artifact", "switch": true, "sort": 10}
+        - {"id": "art-presets", "name": "art-presets", "level": "menu", "title": "制品处理预设", "path": "/actions/artifact/presets", "parent_id": "p-1d93ffa9eaf0", "root_id": "platform-app", "service": "base-artifact", "switch": true, "sort": 20}
+        - {"id": "p-70ab39c3e153", "name": "p-70ab39c3e153", "title": "分析配置", "level": "menu", "service": "base-analysis", "path": "/knowledge/media/analysis-configuration", "parent_id": "p-43d25e3bd2ab", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-ad8286633f6d", "name": "platform-analysis-analysisPipeline", "title": "分析管道", "level": "menu", "service": "base-analysis", "path": "/knowledge/retrieval/analysis", "parent_id": "p-70ab39c3e153", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-0bae7dfa908b", "name": "p-0bae7dfa908b", "title": "分析处理器", "level": "menu", "service": "base-analysis", "path": "/knowledge/retrieval/analysis/processors", "parent_id": "p-70ab39c3e153", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-2965afac0f2a", "name": "platform-analysis-analysisSchema", "title": "分析结构", "level": "menu", "service": "base-analysis", "path": "/settings/services/analysis/schemas", "parent_id": "p-70ab39c3e153", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-1e874acd10f3", "name": "platform-analysis-analysisModelProfile", "title": "分析模型", "level": "menu", "service": "base-analysis", "path": "/settings/ai/analysis-models", "parent_id": "p-70ab39c3e153", "root_id": "platform-app", "switch": true, "sort": 40}
+        - {"id": "p-9bb5c7400cc6", "name": "p-9bb5c7400cc6", "title": "文档与检索引擎", "level": "menu", "service": "base-rag", "path": "/knowledge/retrieval", "parent_id": "p-6a4023c37303", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-a0f3e3f5d30b", "name": "p-a0f3e3f5d30b", "title": "文档加工", "level": "menu", "service": "base-rag", "path": "/knowledge/retrieval/document-processing", "parent_id": "p-9bb5c7400cc6", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-b1b4bb5ade1d", "name": "platform-rag-pipeline", "title": "检索管道", "level": "menu", "service": "base-rag", "path": "/knowledge/retrieval/rag", "parent_id": "p-a0f3e3f5d30b", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-cf0f9b055112", "name": "platform-rag-processorDefinition", "title": "检索处理器", "level": "menu", "service": "base-rag", "path": "/knowledge/retrieval/rag/processors", "parent_id": "p-a0f3e3f5d30b", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-fc0f4476048f", "name": "platform-rag-retrievalProfile", "title": "检索策略", "level": "menu", "service": "base-rag", "path": "/knowledge/retrieval/rag/profiles", "parent_id": "p-9bb5c7400cc6", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-1c74fc5266f1", "name": "p-1c74fc5266f1", "title": "检索模型", "level": "menu", "service": "base-rag", "path": "/knowledge/retrieval/retrieval-models", "parent_id": "p-9bb5c7400cc6", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-6934e28d4d28", "name": "platform-rag-modelConfig", "title": "检索模型配置", "level": "menu", "service": "base-rag", "path": "/settings/ai/models", "parent_id": "p-1c74fc5266f1", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-8a82b32d71a3", "name": "platform-rag-modelDefault", "title": "检索默认模型", "level": "menu", "service": "base-rag", "path": "/settings/services/rag/defaults", "parent_id": "p-1c74fc5266f1", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-a7197ed315f1", "name": "p-a7197ed315f1", "title": "引擎作业观测", "level": "menu", "service": "base-rag", "path": "/knowledge/jobs", "parent_id": "p-6a4023c37303", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-1422fe504c6d", "name": "p-1422fe504c6d", "title": "预处理任务", "level": "menu", "service": "base-artifact", "path": "/knowledge/jobs/preprocessing", "parent_id": "p-a7197ed315f1", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "plat-tasks", "name": "plat-tasks", "level": "menu", "title": "制品处理任务", "path": "/actions/tasks", "parent_id": "p-1422fe504c6d", "root_id": "platform-app", "service": "base-artifact", "switch": true, "sort": 10}
+        - {"id": "p-9d865e98ecd8", "name": "platform-static-uploadTask", "title": "异步转存任务", "level": "menu", "service": "base-static", "path": "/settings/services/static/uploads", "parent_id": "p-1422fe504c6d", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-6969d36cc64b", "name": "p-6969d36cc64b", "title": "索引任务", "level": "menu", "service": "base-rag", "path": "/knowledge/jobs/index-jobs", "parent_id": "p-a7197ed315f1", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-442f6c5711cc", "name": "platform-rag-indexJob", "title": "索引任务", "level": "menu", "service": "base-rag", "path": "/knowledge/tasks/rag", "parent_id": "p-6969d36cc64b", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-2ae9fb954e52", "name": "platform-rag-indexJobStage", "title": "索引阶段", "level": "menu", "service": "base-rag", "path": "/settings/services/rag/stages", "parent_id": "p-6969d36cc64b", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-ff0dc628d3d8", "name": "p-ff0dc628d3d8", "title": "分析任务", "level": "menu", "service": "base-analysis", "path": "/knowledge/jobs/analysis-jobs", "parent_id": "p-a7197ed315f1", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-9853ad0ecadc", "name": "platform-analysis-analysisJob", "title": "分析任务", "level": "menu", "service": "base-analysis", "path": "/knowledge/tasks/analysis", "parent_id": "p-ff0dc628d3d8", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-46526dfb12d3", "name": "platform-analysis-analysisJobStage", "title": "分析阶段", "level": "menu", "service": "base-analysis", "path": "/settings/services/analysis/stages", "parent_id": "p-ff0dc628d3d8", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-3a96fc2cd9ff", "name": "platform-analysis-analysisModelInvocation", "title": "模型调用", "level": "menu", "service": "base-analysis", "path": "/settings/services/analysis/invocations", "parent_id": "p-ff0dc628d3d8", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-6b5e1b6bb63a", "name": "platform-analysis-output", "title": "产物摘要", "level": "menu", "service": "base-analysis", "path": "/settings/services/analysis/outputs", "parent_id": "p-ff0dc628d3d8", "root_id": "platform-app", "switch": true, "sort": 40}
+        - {"id": "plat-actions", "name": "plat-actions", "level": "menu", "title": "业务行动", "path": "/actions", "parent_id": "platform-app", "root_id": "platform-app", "service": "base-artifact", "switch": true, "sort": 40}
+        - {"id": "p-8a268bd76944", "name": "p-8a268bd76944", "title": "流程与算子编排", "level": "menu", "service": "base-workflow", "path": "/actions/orchestration", "parent_id": "plat-actions", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-ad228d32f76c", "name": "p-ad228d32f76c", "title": "自定义流程", "level": "menu", "service": "base-workflow", "path": "/actions/automation", "parent_id": "p-8a268bd76944", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-1f80fb0f9954", "name": "platform-workflow-definition", "title": "工作流定义", "level": "menu", "service": "base-workflow", "path": "/actions/workflows", "parent_id": "p-ad228d32f76c", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-c481487a6600", "name": "platform-workflow-node", "title": "工作流节点", "level": "menu", "service": "base-workflow", "path": "/actions/workflows/components", "parent_id": "p-ad228d32f76c", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-4411f5e67771", "name": "p-4411f5e67771", "title": "流程运行观测", "level": "menu", "service": "base-workflow", "path": "/actions/execution", "parent_id": "plat-actions", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-21c2dad54d50", "name": "p-21c2dad54d50", "title": "运行与调度", "level": "menu", "service": "base-workflow", "path": "/actions/monitoring", "parent_id": "p-4411f5e67771", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-d01211403bde", "name": "platform-workflow-instance", "title": "工作流实例", "level": "menu", "service": "base-workflow", "path": "/actions/monitoring/runs", "parent_id": "p-21c2dad54d50", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-6890660aaa6b", "name": "platform-workflow-schedule", "title": "调度计划", "level": "menu", "service": "base-workflow", "path": "/actions/monitoring/schedules", "parent_id": "p-21c2dad54d50", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-0749e7ec05c1", "name": "platform-workflow-taskQueue", "title": "任务队列", "level": "menu", "service": "base-workflow", "path": "/actions/monitoring/queues", "parent_id": "p-21c2dad54d50", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-f7725a49f0f9", "name": "p-f7725a49f0f9", "title": "执行明细", "level": "menu", "service": "base-workflow", "path": "/actions/execution/executions", "parent_id": "p-4411f5e67771", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-de40484fb1ff", "name": "platform-workflow-execution", "title": "工作流执行", "level": "menu", "service": "base-workflow", "path": "/settings/services/workflow/executions", "parent_id": "p-f7725a49f0f9", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-29de8e411df6", "name": "platform-workflow-nodeInstance", "title": "节点执行", "level": "menu", "service": "base-workflow", "path": "/settings/services/workflow/node-runs", "parent_id": "p-f7725a49f0f9", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-db32ff60af4a", "name": "platform-workflow-instanceEvent", "title": "实例事件", "level": "menu", "service": "base-workflow", "path": "/settings/services/workflow/events", "parent_id": "p-f7725a49f0f9", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-3c2b68b69239", "name": "p-3c2b68b69239", "title": "触达与执行回执", "level": "menu", "service": "base-notify", "path": "/actions/delivery", "parent_id": "plat-actions", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-b8434f161f85", "name": "p-b8434f161f85", "title": "通知回执", "level": "menu", "service": "base-notify", "path": "/actions/delivery/receipts", "parent_id": "p-3c2b68b69239", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-3de379893f45", "name": "platform-notify-smsRecord", "title": "短信回执", "level": "menu", "service": "base-notify", "path": "/settings/services/notify/sms", "parent_id": "p-b8434f161f85", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-4a109d833efd", "name": "platform-notify-mailRecord", "title": "邮件回执", "level": "menu", "service": "base-notify", "path": "/settings/services/notify/mail", "parent_id": "p-b8434f161f85", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-f726aacda123", "name": "p-f726aacda123", "title": "工作台管理", "level": "menu", "service": "base-dataset", "path": "/workbench", "parent_id": "platform-app", "root_id": "platform-app", "switch": true, "sort": 50}
+        - {"id": "p-cdd1223fea8b", "name": "p-cdd1223fea8b", "title": "公共展示配置", "level": "menu", "service": "base-dataset", "path": "/workbench/resources", "parent_id": "p-f726aacda123", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-ad2e176ff46c", "name": "platform-dataset-dictionary", "title": "界面字典", "level": "menu", "service": "base-dataset", "path": "/workbench/resources/dictionary", "parent_id": "p-cdd1223fea8b", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-15bde3330e0c", "name": "p-15bde3330e0c", "title": "智能体配置", "level": "menu", "service": "base-dataset", "path": "/workbench/agents", "parent_id": "p-f726aacda123", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-1113ec3f01f2", "name": "p-1113ec3f01f2", "title": "服务商接入", "level": "menu", "service": "base-dataset", "path": "/workbench/agents/providers", "parent_id": "p-15bde3330e0c", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "p-9562a77f42c7", "name": "p-9562a77f42c7", "title": "界面组件（A2UI）", "level": "menu", "service": "base-dataset", "path": "/workbench/agents/ui-components", "parent_id": "p-15bde3330e0c", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "p-6180978a70b5", "name": "p-6180978a70b5", "title": "协议能力（A2A）", "level": "menu", "service": "base-dataset", "path": "/workbench/agents/a2a", "parent_id": "p-15bde3330e0c", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "plat-settings", "name": "plat-settings", "level": "menu", "title": "设置", "path": "/settings", "parent_id": "platform-app", "root_id": "platform-app", "service": "base-iam", "switch": true, "sort": 60}
+        - {"id": "plat-access", "name": "plat-access", "level": "menu", "title": "人员与权限", "path": "/settings/access", "parent_id": "plat-settings", "root_id": "platform-app", "service": "base-iam", "switch": true, "sort": 10}
+        - {"id": "plat-staff", "name": "plat-staff", "level": "menu", "title": "平台人员", "path": "/settings/access/staff", "parent_id": "plat-access", "root_id": "platform-app", "service": "base-iam", "switch": true, "sort": 10}
+        - {"id": "p-3c3ecea795b3", "name": "p-3c3ecea795b3", "title": "平台权限配置", "level": "menu", "service": "base-iam", "path": "/settings/access/platform-roles-access", "parent_id": "plat-access", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "platform-roles", "name": "platform-roles", "level": "menu", "title": "平台角色", "path": "/settings/access/roles", "parent_id": "p-3c3ecea795b3", "root_id": "platform-app", "service": "base-iam", "switch": true, "sort": 10}
+        - {"id": "plat-policies", "name": "platform-policies", "level": "menu", "title": "平台权限策略", "path": "/settings/access/policies", "parent_id": "p-3c3ecea795b3", "root_id": "platform-app", "service": "base-iam", "switch": true, "sort": 20}
+        - {"id": "plat-operations", "name": "platform-operations", "level": "menu", "title": "平台操作项", "path": "/settings/access/operations", "parent_id": "p-3c3ecea795b3", "root_id": "platform-app", "service": "base-iam", "switch": true, "sort": 30}
     operations:
       data:
         - {"name": "/api.base.iam.BaseIamManage/AddRole", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 AddRole"}
@@ -98,6 +191,10 @@ extra:
         - {"name": "/tenant/api.base.iam.BaseIamManage/ListOperation", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 ListOperation"}
         - {"name": "/tenant/api.base.iam.BaseIamManage/CountOperation", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 CountOperation"}
         - {"name": "/tenant/api.base.iam.BaseIamManage/GetOperationAllCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 GetOperationAllCache"}
+        - {"name": "/api.base.iam.BaseIamManage/AddStaff", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台管理 AddStaff"}
+        - {"name": "/api.base.iam.BaseIamManage/BatchAddStaff", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台管理 BatchAddStaff"}
+        - {"name": "/api.base.iam.BaseIamManage/EditStaff", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台管理 EditStaff"}
+        - {"name": "/api.base.iam.BaseIamManage/DelStaff", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台管理 DelStaff"}
         - {"name": "/api.base.iam.BaseIamPortal/ListStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 ListStaff"}
         - {"name": "/api.base.iam.BaseIamPortal/AddStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 AddStaff"}
         - {"name": "/api.base.iam.BaseIamPortal/BatchAddStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 BatchAddStaff"}
@@ -108,6 +205,7 @@ extra:
         - {"name": "/api.base.iam.BaseIamPortal/DetailStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 DetailStaff"}
         - {"name": "/api.base.iam.BaseIamPortal/QueryStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 QueryStaff"}
         - {"name": "/api.base.iam.BaseIamPortal/QueryOneStaff", "package": "api.base.iam", "service": "BaseIamPortal", "title": "平台 QueryOneStaff"}
+        - {"name": "/api.base.iam.BaseIamPortalPlus/ResetStaffPassword", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 ResetStaffPassword"}
         - {"name": "/api.base.iam.BaseIamPortalPlus/GetStaffRole", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 GetStaffRole"}
         - {"name": "/api.base.iam.BaseIamPortalPlus/UpdateStaffRole", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 UpdateStaffRole"}
         - {"name": "/api.base.iam.BaseIamPortalPlus/GetStaffPolicies", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 GetStaffPolicies"}
@@ -115,6 +213,16 @@ extra:
         - {"name": "/api.base.iam.BaseIamPortalPlus/GetUploadCredential", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 GetUploadCredential"}
         - {"name": "/api.base.tenant.BaseTenantManage/DetailRealm", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DetailRealm"}
         - {"name": "/api.base.tenant.BaseTenantManage/QueryRealm", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "QueryRealm"}
+        - {"name": "/api.base.tenant.BaseTenantManage/AllRealm", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "AllRealm"}
+        - {"name": "/api.base.tenant.BaseTenantManage/DetailRealmVersion", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DetailRealmVersion"}
+        - {"name": "/api.base.tenant.BaseTenantManage/EditRealmDraft", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "EditRealmDraft"}
+        - {"name": "/api.base.tenant.BaseTenantManage/AddRealmDraft", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "AddRealmDraft"}
+        - {"name": "/api.base.tenant.BaseTenantManage/AddRealm", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "AddRealm"}
+        - {"name": "/api.base.tenant.BaseTenantManage/PublishRealmDraft", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "PublishRealmDraft"}
+        - {"name": "/api.base.tenant.BaseTenantManage/DelRealmDraft", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DelRealmDraft"}
+        - {"name": "/api.base.tenant.BaseTenantManage/DeprecateRealmVersion", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DeprecateRealmVersion"}
+        - {"name": "/api.base.tenant.BaseTenantManage/ListRealmVersion", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "ListRealmVersion"}
+        - {"name": "/api.base.tenant.BaseTenantManage/EditRealmVersionMetadata", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "EditRealmVersionMetadata"}
         - {"name": "/api.base.tenant.BaseTenantManage/ListRealm", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "ListRealm"}
         - {"name": "/api.base.tenant.BaseTenantManage/EnableRealm", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "EnableRealm"}
         - {"name": "/api.base.tenant.BaseTenantManage/DisableRealm", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DisableRealm"}
@@ -147,14 +255,18 @@ extra:
         - {"name": "/api.base.user.BaseUserManage/DelUser", "package": "api.base.user", "service": "BaseUserManage", "title": "DelUser"}
         - {"name": "/api.base.user.BaseUserManage/QueryOneUser", "package": "api.base.user", "service": "BaseUserManage", "title": "QueryOneUser"}
         - {"name": "/api.base.user.BaseUserManage/QueryUser", "package": "api.base.user", "service": "BaseUserManage", "title": "QueryUser"}
+        - {"name": "/api.base.user.BaseUserManage/EditUser", "package": "api.base.user", "service": "BaseUserManage", "title": "EditUser"}
         - {"name": "/api.base.user.BaseUserManage/ListUser", "package": "api.base.user", "service": "BaseUserManage", "title": "ListUser"}
         - {"name": "/api.base.user.BaseUserManage/CountUser", "package": "api.base.user", "service": "BaseUserManage", "title": "CountUser"}
         - {"name": "/api.base.user.BaseUserManage/EnableUser", "package": "api.base.user", "service": "BaseUserManage", "title": "EnableUser"}
         - {"name": "/api.base.user.BaseUserManage/DisableUser", "package": "api.base.user", "service": "BaseUserManage", "title": "DisableUser"}
+        - {"name": "/api.base.user.BaseUserManage/AddThirdOAuthAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "AddThirdOAuthAccount"}
+        - {"name": "/api.base.user.BaseUserManage/EditThirdOAuthAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "EditThirdOAuthAccount"}
         - {"name": "/api.base.user.BaseUserManage/ListThirdOAuthAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "ListThirdOAuthAccount"}
         - {"name": "/api.base.user.BaseUserManage/DetailThirdOAuthAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailThirdOAuthAccount"}
         - {"name": "/api.base.user.BaseUserManage/QueryThirdOAuthAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "QueryThirdOAuthAccount"}
         - {"name": "/api.base.user.BaseUserManage/AddApp", "package": "api.base.user", "service": "BaseUserManage", "title": "AddApp"}
+        - {"name": "/api.base.user.BaseUserManage/EditApp", "package": "api.base.user", "service": "BaseUserManage", "title": "EditApp"}
         - {"name": "/api.base.user.BaseUserManage/DetailApp", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailApp"}
         - {"name": "/api.base.user.BaseUserManage/MultiApp", "package": "api.base.user", "service": "BaseUserManage", "title": "MultiApp"}
         - {"name": "/api.base.user.BaseUserManage/DelApp", "package": "api.base.user", "service": "BaseUserManage", "title": "DelApp"}
@@ -212,11 +324,6 @@ extra:
         - {"name": "/api.base.safe.BaseSafeManagePlus/GetSensitiveWordStatus", "package": "api.base.safe", "service": "BaseSafeManagePlus", "title": "GetSensitiveWordStatus"}
         - {"name": "/api.base.safe.BaseSafeManagePlus/ReloadSensitiveWords", "package": "api.base.safe", "service": "BaseSafeManagePlus", "title": "ReloadSensitiveWords"}
         - {"name": "/api.base.safe.BaseSafeManage/DetailSensitiveWord", "package": "api.base.safe", "service": "BaseSafeManage", "title": "DetailSensitiveWord"}
-        - {"name": "/api.base.safe.BaseSafeManage/MultiSensitiveWord", "package": "api.base.safe", "service": "BaseSafeManage", "title": "MultiSensitiveWord"}
-        - {"name": "/api.base.safe.BaseSafeManage/QueryOneSensitiveWord", "package": "api.base.safe", "service": "BaseSafeManage", "title": "QueryOneSensitiveWord"}
-        - {"name": "/api.base.safe.BaseSafeManage/QuerySensitiveWord", "package": "api.base.safe", "service": "BaseSafeManage", "title": "QuerySensitiveWord"}
-        - {"name": "/api.base.safe.BaseSafeManage/CountSensitiveWord", "package": "api.base.safe", "service": "BaseSafeManage", "title": "CountSensitiveWord"}
-        - {"name": "/api.base.safe.BaseSafeManage/ListSensitiveWord", "package": "api.base.safe", "service": "BaseSafeManage", "title": "ListSensitiveWord"}
         - {"name": "/api.base.safe.BaseSafeManage/AddSensitiveWordDraft", "package": "api.base.safe", "service": "BaseSafeManage", "title": "AddSensitiveWordDraft"}
         - {"name": "/api.base.safe.BaseSafeManage/EditSensitiveWordDraft", "package": "api.base.safe", "service": "BaseSafeManage", "title": "EditSensitiveWordDraft"}
         - {"name": "/api.base.safe.BaseSafeManage/PublishSensitiveWordDraft", "package": "api.base.safe", "service": "BaseSafeManage", "title": "PublishSensitiveWordDraft"}
@@ -224,16 +331,12 @@ extra:
         - {"name": "/api.base.safe.BaseSafeManage/DeprecateSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "DeprecateSensitiveWordVersion"}
         - {"name": "/api.base.safe.BaseSafeManage/ActivateSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "ActivateSensitiveWordVersion"}
         - {"name": "/api.base.safe.BaseSafeManage/DetailSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "DetailSensitiveWordVersion"}
-        - {"name": "/api.base.safe.BaseSafeManage/MultiSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "MultiSensitiveWordVersion"}
-        - {"name": "/api.base.safe.BaseSafeManage/QueryOneSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "QueryOneSensitiveWordVersion"}
-        - {"name": "/api.base.safe.BaseSafeManage/QuerySensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "QuerySensitiveWordVersion"}
-        - {"name": "/api.base.safe.BaseSafeManage/CountSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "CountSensitiveWordVersion"}
         - {"name": "/api.base.safe.BaseSafeManage/ListSensitiveWordVersion", "package": "api.base.safe", "service": "BaseSafeManage", "title": "ListSensitiveWordVersion"}
-        - {"name": "/api.base.user.BaseUserManage/EditAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "EditAuth"}
-        - {"name": "/api.base.user.BaseUserManage/DetailAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailAuth"}
-        - {"name": "/api.base.user.BaseUserManage/GetAuthCache", "package": "api.base.user", "service": "BaseUserManage", "title": "GetAuthCache"}
-        - {"name": "/api.base.user.BaseUserManage/SetAuthCache", "package": "api.base.user", "service": "BaseUserManage", "title": "SetAuthCache"}
-        - {"name": "/api.base.user.BaseUserManage/DelAuthCache", "package": "api.base.user", "service": "BaseUserManage", "title": "DelAuthCache"}
+        - {"name": "/api.base.user.BaseUserManagePlus/EditAuth", "package": "api.base.user", "service": "BaseUserManagePlus", "title": "EditAuth"}
+        - {"name": "/api.base.user.BaseUserManagePlus/DetailAuth", "package": "api.base.user", "service": "BaseUserManagePlus", "title": "DetailAuth"}
+        - {"name": "/api.base.user.BaseUserManagePlus/GetAuthCache", "package": "api.base.user", "service": "BaseUserManagePlus", "title": "GetAuthCache"}
+        - {"name": "/api.base.user.BaseUserManagePlus/SetAuthCache", "package": "api.base.user", "service": "BaseUserManagePlus", "title": "SetAuthCache"}
+        - {"name": "/api.base.user.BaseUserManagePlus/DelAuthCache", "package": "api.base.user", "service": "BaseUserManagePlus", "title": "DelAuthCache"}
         - {"name": "/tenant/api.base.iam.BaseIamManagePlus/AssignTenantAdmin", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 AssignTenantAdmin"}
         - {"name": "/tenant/api.base.iam.BaseIamManagePlus/GetPoliciesOperations", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 GetPoliciesOperations"}
         - {"name": "/api.base.iam.BaseIamManagePlus/GetPoliciesOperations", "package": "api.base.iam", "service": "BaseIamManagePlus", "title": "平台 GetPoliciesOperations"}
@@ -295,10 +398,283 @@ extra:
         - {"name": "/api.base.iam.BaseIamManage/SetRoleAllCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 SetRoleAllCache"}
         - {"name": "/tenant/api.base.iam.BaseIamManage/DelRoleAllCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DelRoleAllCache"}
         - {"name": "/api.base.iam.BaseIamManage/DelRoleAllCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 DelRoleAllCache"}
-        - {"name": "/api.base.artifact.BaseArtifactManagePlus/CreateTask", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "CreateTask"}
         - {"name": "/api.base.artifact.BaseArtifactManagePlus/ListTasks", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "ListTasks"}
         - {"name": "/api.base.artifact.BaseArtifactManagePlus/GetTask", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "GetTask"}
         - {"name": "/api.base.artifact.BaseArtifactManagePlus/CancelTask", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "CancelTask"}
         - {"name": "/api.base.artifact.BaseArtifactManagePlus/RetryTask", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "RetryTask"}
         - {"name": "/api.base.artifact.BaseArtifactManagePlus/TestStorageProfile", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "TestStorageProfile"}
         - {"name": "/api.base.iam.BaseIamPortalPlus/GetStaffOperations", "package": "api.base.iam", "service": "BaseIamPortalPlus", "title": "平台 GetStaffOperations"}
+        - {"name": "/api.base.workflow.BaseWorkflowManagePlus/CancelInstance", "package": "api.base.workflow", "service": "BaseWorkflowManagePlus", "title": "CancelInstance"}
+        - {"name": "/api.base.workflow.BaseWorkflowManagePlus/TerminateInstance", "package": "api.base.workflow", "service": "BaseWorkflowManagePlus", "title": "TerminateInstance"}
+        - {"name": "/api.base.workflow.BaseWorkflowManagePlus/PauseWorkflowSchedule", "package": "api.base.workflow", "service": "BaseWorkflowManagePlus", "title": "PauseWorkflowSchedule"}
+        - {"name": "/api.base.workflow.BaseWorkflowManagePlus/UnpauseWorkflowSchedule", "package": "api.base.workflow", "service": "BaseWorkflowManagePlus", "title": "UnpauseWorkflowSchedule"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/EnableDefinition", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "EnableDefinition"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/DisableDefinition", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "DisableDefinition"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/AddDefinition", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "AddDefinition"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/AddDefinitionDraft", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "AddDefinitionDraft"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/EditDefinitionDraft", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "EditDefinitionDraft"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/PublishDefinitionDraft", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "PublishDefinitionDraft"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/DelDefinitionDraft", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "DelDefinitionDraft"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/DeprecateDefinitionVersion", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "DeprecateDefinitionVersion"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/ActivateDefinitionVersion", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "ActivateDefinitionVersion"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/EnableNode", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "EnableNode"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/DisableNode", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "DisableNode"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/AddNode", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "AddNode"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/AddNodeDraft", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "AddNodeDraft"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/EditNodeDraft", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "EditNodeDraft"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/PublishNodeDraft", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "PublishNodeDraft"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/DelNodeDraft", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "DelNodeDraft"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/DeprecateNodeVersion", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "DeprecateNodeVersion"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/ActivateNodeVersion", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "ActivateNodeVersion"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/DetailDefinition", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "DetailDefinition"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/DetailDefinitionVersion", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "DetailDefinitionVersion"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/DetailNode", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "DetailNode"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/DetailNodeVersion", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "DetailNodeVersion"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/DetailInstance", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "DetailInstance"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/DetailNodeInstance", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "DetailNodeInstance"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/DetailInstanceEvent", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "DetailInstanceEvent"}
+        - {"name": "/api.base.workflow.BaseWorkflowManagePlus/DetailTemporalWorkflowHistory", "package": "api.base.workflow", "service": "BaseWorkflowManagePlus", "title": "DetailTemporalWorkflowHistory"}
+        - {"name": "/api.base.workflow.BaseWorkflowManagePlus/DetailWorkflowSchedule", "package": "api.base.workflow", "service": "BaseWorkflowManagePlus", "title": "DetailWorkflowSchedule"}
+        - {"name": "/api.base.workflow.BaseWorkflowManagePlus/DetailTaskQueue", "package": "api.base.workflow", "service": "BaseWorkflowManagePlus", "title": "DetailTaskQueue"}
+        - {"name": "/api.base.workflow.BaseWorkflowManagePlus/ListTaskQueues", "package": "api.base.workflow", "service": "BaseWorkflowManagePlus", "title": "ListTaskQueues"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/ListAnalysisJob", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "ListAnalysisJob"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/ListAnalysisJobStage", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "ListAnalysisJobStage"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/ListAnalysisModelInvocation", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "ListAnalysisModelInvocation"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/ListAnalysisModelProfile", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "ListAnalysisModelProfile"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/ListAnalysisPipeline", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "ListAnalysisPipeline"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/ListAnalysisPipelineVersion", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "ListAnalysisPipelineVersion"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/ListAnalysisSchema", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "ListAnalysisSchema"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/ListAnalysisSchemaVersion", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "ListAnalysisSchemaVersion"}
+        - {"name": "/api.base.analysis.BaseAnalysisManagePlus/ListOutputs", "package": "api.base.analysis", "service": "BaseAnalysisManagePlus", "title": "ListOutputs"}
+        - {"name": "/api.base.audit.BaseAuditManagePlus/QueryRecords", "package": "api.base.audit", "service": "BaseAuditManagePlus", "title": "QueryRecords"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/AddDictionary", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "AddDictionary"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/AddDictionaryDraft", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "AddDictionaryDraft"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/EditDictionaryDraft", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "EditDictionaryDraft"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/QueryRegion", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "QueryRegion"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/DetailRegion", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "DetailRegion"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/AddRegion", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "AddRegion"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/EditRegion", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "EditRegion"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/EnableRegion", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "EnableRegion"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/DisableRegion", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "DisableRegion"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/DelRegion", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "DelRegion"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/ListDictionary", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "ListDictionary"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/PublishDictionaryDraft", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "PublishDictionaryDraft"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/QueryOneDictionary", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "QueryOneDictionary"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/ListDictionaryVersion", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "ListDictionaryVersion"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/DetailDictionaryVersion", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "DetailDictionaryVersion"}
+        - {"name": "/api.base.dataset.BaseDatasetManage/ListRegion", "package": "api.base.dataset", "service": "BaseDatasetManage", "title": "ListRegion"}
+        - {"name": "/api.base.notify.BaseNotifyManage/DetailMailConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "DetailMailConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/AddMailConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "AddMailConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/EditMailConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "EditMailConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/EnableMailConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "EnableMailConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/DisableMailConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "DisableMailConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/DelMailConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "DelMailConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/DetailSmsConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "DetailSmsConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/AddSmsConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "AddSmsConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/EditSmsConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "EditSmsConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/EnableSmsConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "EnableSmsConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/DisableSmsConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "DisableSmsConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/DelSmsConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "DelSmsConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/ListMailConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "ListMailConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/DetailMailRecord", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "DetailMailRecord"}
+        - {"name": "/api.base.notify.BaseNotifyManage/ListMailRecord", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "ListMailRecord"}
+        - {"name": "/api.base.notify.BaseNotifyManage/ListSmsConfig", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "ListSmsConfig"}
+        - {"name": "/api.base.notify.BaseNotifyManage/DetailSmsRecord", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "DetailSmsRecord"}
+        - {"name": "/api.base.notify.BaseNotifyManage/ListSmsRecord", "package": "api.base.notify", "service": "BaseNotifyManage", "title": "ListSmsRecord"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/AddAction", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "AddAction"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/AddActionDraft", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "AddActionDraft"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/AddCatalog", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "AddCatalog"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/AddDomain", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "AddDomain"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/AddEndpoint", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "AddEndpoint"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/AddEndpointDraft", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "AddEndpointDraft"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/AddLink", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "AddLink"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/AddLinkProperty", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "AddLinkProperty"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/AddMapping", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "AddMapping"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/AddObject", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "AddObject"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/AddProperty", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "AddProperty"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/AddRule", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "AddRule"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/AddSource", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "AddSource"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DelActionDraft", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DelActionDraft"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DelCatalog", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DelCatalog"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DelDomain", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DelDomain"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DelEndpointDraft", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DelEndpointDraft"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DelLink", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DelLink"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DelLinkProperty", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DelLinkProperty"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DelMapping", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DelMapping"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DelObject", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DelObject"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DelProperty", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DelProperty"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DelRule", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DelRule"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DelSource", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DelSource"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DeprecateActionVersion", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DeprecateActionVersion"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DeprecateEndpointVersion", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DeprecateEndpointVersion"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DetailAction", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DetailAction"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DetailActionVersion", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DetailActionVersion"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DetailCatalog", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DetailCatalog"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DetailDomain", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DetailDomain"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DetailEndpoint", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DetailEndpoint"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DetailEndpointVersion", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DetailEndpointVersion"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DetailLink", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DetailLink"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DetailLinkProperty", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DetailLinkProperty"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DetailMapping", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DetailMapping"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DetailObject", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DetailObject"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DetailProperty", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DetailProperty"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DetailRule", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DetailRule"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DetailSource", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DetailSource"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/DisableAction", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "DisableAction"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/EditActionDraft", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "EditActionDraft"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/EditCatalog", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "EditCatalog"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/EditDomain", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "EditDomain"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/EditEndpointDraft", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "EditEndpointDraft"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/EditLink", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "EditLink"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/EditLinkProperty", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "EditLinkProperty"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/EditMapping", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "EditMapping"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/EditObject", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "EditObject"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/EditProperty", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "EditProperty"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/EditRule", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "EditRule"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/EditSource", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "EditSource"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/EnableAction", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "EnableAction"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/ListAction", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "ListAction"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/ListActionVersion", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "ListActionVersion"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/ListCatalog", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "ListCatalog"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/ListDomain", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "ListDomain"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/ListEndpoint", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "ListEndpoint"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/ListEndpointVersion", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "ListEndpointVersion"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/ListLink", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "ListLink"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/ListLinkProperty", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "ListLinkProperty"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/ListMapping", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "ListMapping"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/ListObject", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "ListObject"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/ListProperty", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "ListProperty"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/ListRule", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "ListRule"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/ListSource", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "ListSource"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/PublishActionDraft", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "PublishActionDraft"}
+        - {"name": "/api.base.ontology.BaseOntologyManage/PublishEndpointDraft", "package": "api.base.ontology", "service": "BaseOntologyManage", "title": "PublishEndpointDraft"}
+        - {"name": "/api.base.ontology.BaseOntologyManagePlus/ValidateActionVersion", "package": "api.base.ontology", "service": "BaseOntologyManagePlus", "title": "ValidateActionVersion"}
+        - {"name": "/api.base.ontology.BaseOntologyManagePlus/ValidateEndpointVersion", "package": "api.base.ontology", "service": "BaseOntologyManagePlus", "title": "ValidateEndpointVersion"}
+        - {"name": "/api.base.ontology.BaseOntologyManagePlus/ValidateMapping", "package": "api.base.ontology", "service": "BaseOntologyManagePlus", "title": "ValidateMapping"}
+        - {"name": "/api.base.ontology.BaseOntologyManagePlus/ValidateObject", "package": "api.base.ontology", "service": "BaseOntologyManagePlus", "title": "ValidateObject"}
+        - {"name": "/api.base.rag.BaseRagManage/ListIndexJob", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListIndexJob"}
+        - {"name": "/api.base.rag.BaseRagManage/ListIndexJobStage", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListIndexJobStage"}
+        - {"name": "/api.base.rag.BaseRagManage/ListModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListModelConfig"}
+        - {"name": "/api.base.rag.BaseRagManage/ListModelDefault", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListModelDefault"}
+        - {"name": "/api.base.rag.BaseRagManage/ListPipeline", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListPipeline"}
+        - {"name": "/api.base.rag.BaseRagManage/ListPipelineVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListPipelineVersion"}
+        - {"name": "/api.base.rag.BaseRagManage/ListProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListProcessorDefinition"}
+        - {"name": "/api.base.rag.BaseRagManage/ListRetrievalProfile", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListRetrievalProfile"}
+        - {"name": "/api.base.rag.BaseRagManage/ListRetrievalProfileVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListRetrievalProfileVersion"}
+        - {"name": "/api.base.stat.BaseStatManage/DetailQueryTemplate", "package": "api.base.stat", "service": "BaseStatManage", "title": "DetailQueryTemplate"}
+        - {"name": "/api.base.stat.BaseStatManage/AddQueryTemplate", "package": "api.base.stat", "service": "BaseStatManage", "title": "AddQueryTemplate"}
+        - {"name": "/api.base.stat.BaseStatManage/AddQueryTemplateDraft", "package": "api.base.stat", "service": "BaseStatManage", "title": "AddQueryTemplateDraft"}
+        - {"name": "/api.base.stat.BaseStatManage/EditQueryTemplateDraft", "package": "api.base.stat", "service": "BaseStatManage", "title": "EditQueryTemplateDraft"}
+        - {"name": "/api.base.stat.BaseStatManage/PublishQueryTemplateDraft", "package": "api.base.stat", "service": "BaseStatManage", "title": "PublishQueryTemplateDraft"}
+        - {"name": "/api.base.stat.BaseStatManage/ActivateQueryTemplateVersion", "package": "api.base.stat", "service": "BaseStatManage", "title": "ActivateQueryTemplateVersion"}
+        - {"name": "/api.base.stat.BaseStatManage/DeprecateQueryTemplateVersion", "package": "api.base.stat", "service": "BaseStatManage", "title": "DeprecateQueryTemplateVersion"}
+        - {"name": "/api.base.stat.BaseStatManage/EnableQueryTemplate", "package": "api.base.stat", "service": "BaseStatManage", "title": "EnableQueryTemplate"}
+        - {"name": "/api.base.stat.BaseStatManage/DisableQueryTemplate", "package": "api.base.stat", "service": "BaseStatManage", "title": "DisableQueryTemplate"}
+        - {"name": "/api.base.stat.BaseStatManage/DetailQueryTemplateVersion", "package": "api.base.stat", "service": "BaseStatManage", "title": "DetailQueryTemplateVersion"}
+        - {"name": "/api.base.stat.BaseStatManage/DetailCounts", "package": "api.base.stat", "service": "BaseStatManage", "title": "DetailCounts"}
+        - {"name": "/api.base.stat.BaseStatManage/DetailCountsMap", "package": "api.base.stat", "service": "BaseStatManage", "title": "DetailCountsMap"}
+        - {"name": "/api.base.stat.BaseStatManage/DetailProjection", "package": "api.base.stat", "service": "BaseStatManage", "title": "DetailProjection"}
+        - {"name": "/api.base.stat.BaseStatManage/ListCounts", "package": "api.base.stat", "service": "BaseStatManage", "title": "ListCounts"}
+        - {"name": "/api.base.stat.BaseStatManage/ListCountsMap", "package": "api.base.stat", "service": "BaseStatManage", "title": "ListCountsMap"}
+        - {"name": "/api.base.stat.BaseStatManage/ListProjection", "package": "api.base.stat", "service": "BaseStatManage", "title": "ListProjection"}
+        - {"name": "/api.base.stat.BaseStatManage/ListQueryTemplate", "package": "api.base.stat", "service": "BaseStatManage", "title": "ListQueryTemplate"}
+        - {"name": "/api.base.stat.BaseStatManage/ListQueryTemplateVersion", "package": "api.base.stat", "service": "BaseStatManage", "title": "ListQueryTemplateVersion"}
+        - {"name": "/api.base.static.BaseStaticManage/ListUploadTask", "package": "api.base.static", "service": "BaseStaticManage", "title": "ListUploadTask"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManage/DetailPlan", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "DetailPlan"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManage/AddPlan", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "AddPlan"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManage/EditPlan", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "EditPlan"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManage/ListPlan", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "ListPlan"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManage/DetailQuota", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "DetailQuota"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/SetQuotaLimit", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "SetQuotaLimit"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManage/ListQuota", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "ListQuota"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManage/DetailSubscription", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "DetailSubscription"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/Open", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "Open"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/Cancel", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "Cancel"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManage/ListSubscription", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "ListSubscription"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManage/DetailUsageRecord", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "DetailUsageRecord"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManage/ListUsageRecord", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "ListUsageRecord"}
+        - {"name": "/api.base.tenant.BaseTenantManage/DetailJoin", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DetailJoin"}
+        - {"name": "/api.base.tenant.BaseTenantManage/ListJoin", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "ListJoin"}
+        - {"name": "/api.base.user.BaseUserManage/ListThirdAccountSyncItem", "package": "api.base.user", "service": "BaseUserManage", "title": "ListThirdAccountSyncItem"}
+        - {"name": "/api.base.user.BaseUserManage/DetailWechat", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailWechat"}
+        - {"name": "/api.base.user.BaseUserManage/ListWechat", "package": "api.base.user", "service": "BaseUserManage", "title": "ListWechat"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/ListDefinition", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "ListDefinition"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/ListDefinitionVersion", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "ListDefinitionVersion"}
+        - {"name": "/api.base.workflow.BaseWorkflowManagePlus/ListTemporalWorkflowExecutions", "package": "api.base.workflow", "service": "BaseWorkflowManagePlus", "title": "ListTemporalWorkflowExecutions"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/ListInstance", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "ListInstance"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/ListInstanceEvent", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "ListInstanceEvent"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/ListNode", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "ListNode"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/ListNodeInstance", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "ListNodeInstance"}
+        - {"name": "/api.base.workflow.BaseWorkflowManage/ListNodeVersion", "package": "api.base.workflow", "service": "BaseWorkflowManage", "title": "ListNodeVersion"}
+        - {"name": "/api.base.workflow.BaseWorkflowManagePlus/ListWorkflowSchedules", "package": "api.base.workflow", "service": "BaseWorkflowManagePlus", "title": "ListWorkflowSchedules"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/AddArtifactPreset", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "AddArtifactPreset"}
+        - {"name": "/api.base.tenant.BaseTenantManage/AddHierarchy", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "AddHierarchy"}
+        - {"name": "/api.base.tenant.BaseTenantManage/AllHierarchy", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "AllHierarchy"}
+        - {"name": "/api.base.tenant.BaseTenantManage/DelHierarchy", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DelHierarchy"}
+        - {"name": "/api.base.tenant.BaseTenantManage/AddSupplier", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "AddSupplier"}
+        - {"name": "/api.base.tenant.BaseTenantManage/AllSupplier", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "AllSupplier"}
+        - {"name": "/api.base.tenant.BaseTenantManage/DelSupplier", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DelSupplier"}
+        - {"name": "/api.base.tenant.BaseTenantManage/EditSupplier", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "EditSupplier"}
+        - {"name": "/api.base.tenant.BaseTenantManagePlus/GetSupplierOptions", "package": "api.base.tenant", "service": "BaseTenantManagePlus", "title": "GetSupplierOptions"}
+        - {"name": "/api.base.tenant.BaseTenantManage/QuerySupplier", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "QuerySupplier"}
+        - {"name": "/tenant/api.base.iam.BaseIamManage/DelStaff", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DelStaff"}
+        - {"name": "/api.base.analysis.BaseAnalysisManagePlus/CancelAnalysis", "package": "api.base.analysis", "service": "BaseAnalysisManagePlus", "title": "CancelAnalysis"}
+        - {"name": "/api.base.analysis.BaseAnalysisManagePlus/RetryAnalysis", "package": "api.base.analysis", "service": "BaseAnalysisManagePlus", "title": "RetryAnalysis"}
+        - {"name": "/api.base.analysis.BaseAnalysisManagePlus/CreateModelProfile", "package": "api.base.analysis", "service": "BaseAnalysisManagePlus", "title": "CreateModelProfile"}
+        - {"name": "/api.base.analysis.BaseAnalysisManagePlus/TestModelProfile", "package": "api.base.analysis", "service": "BaseAnalysisManagePlus", "title": "TestModelProfile"}
+        - {"name": "/api.base.analysis.BaseAnalysisManagePlus/ActivateModelProfile", "package": "api.base.analysis", "service": "BaseAnalysisManagePlus", "title": "ActivateModelProfile"}
+        - {"name": "/api.base.analysis.BaseAnalysisManagePlus/DeprecateModelProfile", "package": "api.base.analysis", "service": "BaseAnalysisManagePlus", "title": "DeprecateModelProfile"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/DetailAnalysisModelProfile", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "DetailAnalysisModelProfile"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/DetailAnalysisPipeline", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "DetailAnalysisPipeline"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/AddAnalysisPipeline", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "AddAnalysisPipeline"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/AddAnalysisPipelineDraft", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "AddAnalysisPipelineDraft"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/EditAnalysisPipelineDraft", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "EditAnalysisPipelineDraft"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/PublishAnalysisPipelineDraft", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "PublishAnalysisPipelineDraft"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/DelAnalysisPipelineDraft", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "DelAnalysisPipelineDraft"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/DeprecateAnalysisPipelineVersion", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "DeprecateAnalysisPipelineVersion"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/ActivateAnalysisPipelineVersion", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "ActivateAnalysisPipelineVersion"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/DetailAnalysisPipelineVersion", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "DetailAnalysisPipelineVersion"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/DetailAnalysisSchema", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "DetailAnalysisSchema"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/AddAnalysisSchema", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "AddAnalysisSchema"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/AddAnalysisSchemaDraft", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "AddAnalysisSchemaDraft"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/EditAnalysisSchemaDraft", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "EditAnalysisSchemaDraft"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/PublishAnalysisSchemaDraft", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "PublishAnalysisSchemaDraft"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/DelAnalysisSchemaDraft", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "DelAnalysisSchemaDraft"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/DeprecateAnalysisSchemaVersion", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "DeprecateAnalysisSchemaVersion"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/ActivateAnalysisSchemaVersion", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "ActivateAnalysisSchemaVersion"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/DetailAnalysisSchemaVersion", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "DetailAnalysisSchemaVersion"}
+        - {"name": "/api.base.rag.BaseRagManagePlus/SetModelDefault", "package": "api.base.rag", "service": "BaseRagManagePlus", "title": "SetModelDefault"}
+        - {"name": "/api.base.rag.BaseRagManagePlus/RetryIndexJob", "package": "api.base.rag", "service": "BaseRagManagePlus", "title": "RetryIndexJob"}
+        - {"name": "/api.base.rag.BaseRagManage/AddModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "AddModelConfig"}
+        - {"name": "/api.base.rag.BaseRagManage/EditModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "EditModelConfig"}
+        - {"name": "/api.base.rag.BaseRagManage/DetailModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailModelConfig"}
+        - {"name": "/api.base.rag.BaseRagManage/DelModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "DelModelConfig"}
+        - {"name": "/api.base.rag.BaseRagManage/EnableModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "EnableModelConfig"}
+        - {"name": "/api.base.rag.BaseRagManage/DisableModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "DisableModelConfig"}
+        - {"name": "/api.base.rag.BaseRagManage/DetailModelDefault", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailModelDefault"}
+        - {"name": "/api.base.rag.BaseRagManage/DelModelDefault", "package": "api.base.rag", "service": "BaseRagManage", "title": "DelModelDefault"}
+        - {"name": "/api.base.rag.BaseRagManage/DetailPipeline", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailPipeline"}
+        - {"name": "/api.base.rag.BaseRagManage/AddPipeline", "package": "api.base.rag", "service": "BaseRagManage", "title": "AddPipeline"}
+        - {"name": "/api.base.rag.BaseRagManage/AddPipelineDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "AddPipelineDraft"}
+        - {"name": "/api.base.rag.BaseRagManage/EditPipelineDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "EditPipelineDraft"}
+        - {"name": "/api.base.rag.BaseRagManage/PublishPipelineDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "PublishPipelineDraft"}
+        - {"name": "/api.base.rag.BaseRagManage/DelPipelineDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "DelPipelineDraft"}
+        - {"name": "/api.base.rag.BaseRagManage/DeprecatePipelineVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "DeprecatePipelineVersion"}
+        - {"name": "/api.base.rag.BaseRagManage/ActivatePipelineVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "ActivatePipelineVersion"}
+        - {"name": "/api.base.rag.BaseRagManage/DetailPipelineVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailPipelineVersion"}
+        - {"name": "/api.base.rag.BaseRagManage/AddProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "AddProcessorDefinition"}
+        - {"name": "/api.base.rag.BaseRagManage/EditProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "EditProcessorDefinition"}
+        - {"name": "/api.base.rag.BaseRagManage/DetailProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailProcessorDefinition"}
+        - {"name": "/api.base.rag.BaseRagManage/DelProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "DelProcessorDefinition"}
+        - {"name": "/api.base.rag.BaseRagManage/EnableProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "EnableProcessorDefinition"}
+        - {"name": "/api.base.rag.BaseRagManage/DisableProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "DisableProcessorDefinition"}
+        - {"name": "/api.base.rag.BaseRagManage/DetailRetrievalProfile", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailRetrievalProfile"}
+        - {"name": "/api.base.rag.BaseRagManage/AddRetrievalProfile", "package": "api.base.rag", "service": "BaseRagManage", "title": "AddRetrievalProfile"}
+        - {"name": "/api.base.rag.BaseRagManage/AddRetrievalProfileDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "AddRetrievalProfileDraft"}
+        - {"name": "/api.base.rag.BaseRagManage/EditRetrievalProfileDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "EditRetrievalProfileDraft"}
+        - {"name": "/api.base.rag.BaseRagManage/PublishRetrievalProfileDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "PublishRetrievalProfileDraft"}
+        - {"name": "/api.base.rag.BaseRagManage/DelRetrievalProfileDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "DelRetrievalProfileDraft"}
+        - {"name": "/api.base.rag.BaseRagManage/DeprecateRetrievalProfileVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "DeprecateRetrievalProfileVersion"}
+        - {"name": "/api.base.rag.BaseRagManage/ActivateRetrievalProfileVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "ActivateRetrievalProfileVersion"}
+        - {"name": "/api.base.rag.BaseRagManage/DetailRetrievalProfileVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailRetrievalProfileVersion"}
+        - {"name": "/api.base.static.BaseStaticManage/DetailUploadTask", "package": "api.base.static", "service": "BaseStaticManage", "title": "DetailUploadTask"}

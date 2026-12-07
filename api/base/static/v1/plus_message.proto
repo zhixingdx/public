@@ -11,55 +11,58 @@ option java_package = "api.base.static";
 // CDN URL 鉴权配置
 message CDNAuthConfig {
   // CDN URL 鉴权方式：typeA（查询参数方式，CDN 缓存友好）
-  string authType = 1;
+  string authType = 1 [(buf.validate.field).string.max_len = 32];
   // CDN URL 鉴权密钥（长度 6-32，大小写字母与数字）
-  string authKey = 2;
+  string authKey = 2 [(buf.validate.field).string.max_len = 128];
   // 鉴权 URL 有效时长（秒），默认 3600
-  int32 expires = 3;
+  int32 expires = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 604800
+  }];
   // 鉴权参数名，默认 auth_key
-  string authParam = 4;
+  string authParam = 4 [(buf.validate.field).string.max_len = 64];
 }
 
 message BucketConfig {
-  string service = 1;
-  string name = 2;
-  string region = 3;
-  string bucket = 4;
+  string service = 1 [(buf.validate.field).string.max_len = 127];
+  string name = 2 [(buf.validate.field).string.max_len = 255];
+  string region = 3 [(buf.validate.field).string.max_len = 63];
+  string bucket = 4 [(buf.validate.field).string.max_len = 127];
   // 存在则使用，不存在则使用 region 和 bucket 拼接
-  string endpoint = 5;
+  string endpoint = 5 [(buf.validate.field).string.max_len = 511];
   reserved 6; // 历史字段编号占用
-  string dir = 7;
-  string desc = 8;
+  string dir = 7 [(buf.validate.field).string.max_len = 255];
+  string desc = 8 [(buf.validate.field).string.max_len = 511];
   // 公开文件目录前缀（如 "public"），为空则不启用公开目录功能
-  string publicDir = 9;
+  string publicDir = 9 [(buf.validate.field).string.max_len = 127];
   // CDN URL 鉴权（Type A 等）；与 cdnHost 配合用于对外返回的访问 URL，上传仍走
   // endpoint
   CDNAuthConfig cdnAuth = 10;
   // 对外读链使用的 CDN 域名（不含协议，如 cdn.example.com）；为空则不替换 CDN
-  string cdnHost = 11;
+  string cdnHost = 11 [(buf.validate.field).string.max_len = 511];
   // 服务器侧上传使用的内网接入点；仅用于后台
   // UploadFromURL，不影响对外预签名与访问 URL
-  string internalEndpoint = 12;
+  string internalEndpoint = 12 [(buf.validate.field).string.max_len = 511];
   // 内网接入点是否使用路径风格（/bucket/key）；不配置时按 endpoint
   // 是否包含桶名自动判断
   optional bool internalEndpointPathStyle = 13;
   // 预签名计算使用的接入点；为空时使用 endpoint。返回给前端的 URL 仍使用
   // endpoint/cdnHost
-  string signingEndpoint = 14;
+  string signingEndpoint = 14 [(buf.validate.field).string.max_len = 511];
 }
 
 // 获取上传凭证
 message GetUploadCredentialRequest {
   // 桶名 为空则使用默认桶
-  string bucket = 1;
+  string bucket = 1 [(buf.validate.field).string.max_len = 127];
   // 服务
-  string service = 2;
+  string service = 2 [(buf.validate.field).string.max_len = 127];
   // 上传文件的目录
-  string dir = 3;
+  string dir = 3 [(buf.validate.field).string.max_len = 255];
   // type
-  string type = 4;
+  string type = 4 [(buf.validate.field).string.max_len = 127];
   // 文件名
-  string filename = 5;
+  string filename = 5 [(buf.validate.field).string.max_len = 255];
   // 私有 默认 false（公开），true 时文件为私有
   optional bool private = 6;
   // 预签名 URL 过期时间（秒），默认 3600（1小时），最大 604800（7天）
@@ -72,11 +75,11 @@ message GetUploadCredentialRequest {
 // 获取上传凭证
 message GetUploadCredentialByMicroRequest {
   // 上传文件的目录
-  string dir = 1;
+  string dir = 1 [(buf.validate.field).string.max_len = 255];
   // type
-  string type = 2;
+  string type = 2 [(buf.validate.field).string.max_len = 127];
   // 文件名
-  string filename = 3;
+  string filename = 3 [(buf.validate.field).string.max_len = 255];
   // 私有 默认 false（公开），true 时文件为私有
   bool private = 4;
   // 预签名 URL 过期时间（秒），默认 3600（1小时），最大 604800（7天）
@@ -119,9 +122,16 @@ message ConfirmTemporaryUploadsReply {
 
 // 批量删除对象请求（key 或完整 URL，与 GetPrivateFileAccess 入参风格一致）
 message DeleteObjectsRequest {
-  string bucket = 1;
-  string service = 2;
-  repeated string keysOrURLs = 3;
+  string bucket = 1 [(buf.validate.field).string.max_len = 127];
+  string service = 2 [(buf.validate.field).string.max_len = 127];
+  repeated string keysOrURLs = 3 [(buf.validate.field).repeated = {
+    max_items: 200
+    items: {
+      string: {
+        max_len: 8192
+      }
+    }
+  }];
 }
 
 // 批量删除对象响应（当前无额外字段，预留扩展）
@@ -130,11 +140,11 @@ message DeleteObjectsReply {}
 // 获取文件元数据请求
 message GetFileMetadataRequest {
   // 如为空则使用默认配置
-  string bucket = 1;
+  string bucket = 1 [(buf.validate.field).string.max_len = 127];
   // 服务
-  string service = 2;
+  string service = 2 [(buf.validate.field).string.max_len = 127];
   // S3 key 或完整的文件 URL
-  string keyOrURL = 3;
+  string keyOrURL = 3 [(buf.validate.field).string.max_len = 8192];
   // 为 true 时只读取已配置对象存储，未知 HTTP 域名在网络请求前拒绝。
   bool storageOnly = 4;
 }
@@ -164,11 +174,18 @@ message GetFileMetadataReply {
 // 获取私有文件访问权限请求
 message GetPrivateFileAccessRequest {
   // 配置 ID 如为空则使用默认配置
-  string bucket = 1;
+  string bucket = 1 [(buf.validate.field).string.max_len = 127];
   // 服务
-  string service = 2;
+  string service = 2 [(buf.validate.field).string.max_len = 127];
   // S3 key 或完整的文件 URL 列表（支持批量）
-  repeated string keysOrURLs = 3;
+  repeated string keysOrURLs = 3 [(buf.validate.field).repeated = {
+    max_items: 200
+    items: {
+      string: {
+        max_len: 8192
+      }
+    }
+  }];
   // 预签名 URL 过期时间（秒），默认 3600（1小时），最大 604800（7天）
   optional int32 expires = 4;
 }
@@ -193,7 +210,14 @@ message GetPrivateFileAccessReply {
 // 获取公开文件访问权限请求（免鉴权接口）
 message GetPublicFileAccessRequest {
   // 完整的文件 URL 列表（通过 URL 的 host 匹配配置）
-  repeated string urls = 1;
+  repeated string urls = 1 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {
+      string: {
+        max_len: 8192
+      }
+    }
+  }];
   // 预签名 URL 过期时间（秒），默认 3600，最大 604800
   optional int32 expires = 2;
 }
@@ -208,42 +232,6 @@ message GetPublicFileAccessReply {
   int32 succeeded = 4;
   int32 failed = 5;
   // 失败项：原始 URL -> 简要错误说明
-  map<string, string> errors = 6;
-}
-
-// 清理文档内容中的预签名 URL 请求
-message CleanPresignedURLsInContentRequest {
-  // 配置 ID 如为空则使用默认配置
-  string bucket = 1;
-  // 服务
-  string service = 2;
-  // 文档内容（可能是 markdown、HTML 或其他格式）
-  string content = 3;
-}
-
-// 重新授权文档内容中的 URL 请求
-message ReauthorizeURLsInContentRequest {
-  // 配置 ID 如为空则使用默认配置
-  string bucket = 1;
-  // 服务
-  string service = 2;
-  // 文档内容（可能是 markdown、HTML 或其他格式）
-  string content = 3;
-  // 预签名 URL 过期时间（秒），默认 3600（1小时），最大 604800（7天）
-  optional int32 expires = 4;
-}
-
-// 重新授权文档内容中的 URL 响应（统计字段与 GetPrivateFileAccessReply
-// 一致，便于调用方观测批量结果）
-message ReauthorizeURLsInContentReply {
-  // 与 api.apicommon.Str 一致（原 RPC 返回 Str），便于
-  // JSON/只读主文案的客户端兼容
-  string value = 1;
-  // 整体状态（英文单词）：allSuccess | partialSuccess | allFailed
-  string status = 2;
-  int32 total = 3;
-  int32 succeeded = 4;
-  int32 failed = 5;
   map<string, string> errors = 6;
 }
 
@@ -267,9 +255,9 @@ message TenantFirstLevelDirUsageItem {
 // GetTenantStorageUsageRequest 查询租户存储用量（租户 ID 取自登录上下文）
 message GetTenantStorageUsageRequest {
   // 桶配置 ID，为空则默认桶
-  string bucket = 1;
+  string bucket = 1 [(buf.validate.field).string.max_len = 127];
   // 服务标识，与现有上传/访问接口一致；为空则默认配置
-  string service = 2;
+  string service = 2 [(buf.validate.field).string.max_len = 127];
 }
 
 // GetTenantStorageUsageReply 当前租户已使用总容量及各一级子路径用量
@@ -287,7 +275,7 @@ message GetTenantStorageUsageReply {
 message UploadFromURLRequest {
   string sourceURL = 3 [(buf.validate.field).string = {
     min_len: 1
-    max_len: 1023
+    max_len: 4095
   }];
   optional string bucket = 4 [(buf.validate.field).string.max_len = 127];
   string service = 5 [(buf.validate.field).string = {

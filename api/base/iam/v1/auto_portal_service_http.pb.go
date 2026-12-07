@@ -24,9 +24,11 @@ const OperationBaseIamPortalAddGroup = "/api.base.iam.BaseIamPortal/AddGroup"
 const OperationBaseIamPortalAddGroupRel = "/api.base.iam.BaseIamPortal/AddGroupRel"
 const OperationBaseIamPortalAddPrivateRole = "/api.base.iam.BaseIamPortal/AddPrivateRole"
 const OperationBaseIamPortalAddStaff = "/api.base.iam.BaseIamPortal/AddStaff"
+const OperationBaseIamPortalAllDepartment = "/api.base.iam.BaseIamPortal/AllDepartment"
 const OperationBaseIamPortalAllGroup = "/api.base.iam.BaseIamPortal/AllGroup"
 const OperationBaseIamPortalAllGroupRel = "/api.base.iam.BaseIamPortal/AllGroupRel"
 const OperationBaseIamPortalAllPrivateRole = "/api.base.iam.BaseIamPortal/AllPrivateRole"
+const OperationBaseIamPortalAllStaff = "/api.base.iam.BaseIamPortal/AllStaff"
 const OperationBaseIamPortalBatchAddDepartment = "/api.base.iam.BaseIamPortal/BatchAddDepartment"
 const OperationBaseIamPortalBatchAddGroup = "/api.base.iam.BaseIamPortal/BatchAddGroup"
 const OperationBaseIamPortalBatchAddGroupRel = "/api.base.iam.BaseIamPortal/BatchAddGroupRel"
@@ -68,7 +70,6 @@ const OperationBaseIamPortalEnableStaff = "/api.base.iam.BaseIamPortal/EnableSta
 const OperationBaseIamPortalGetDepartmentAllCache = "/api.base.iam.BaseIamPortal/GetDepartmentAllCache"
 const OperationBaseIamPortalGetGroupAllCache = "/api.base.iam.BaseIamPortal/GetGroupAllCache"
 const OperationBaseIamPortalGetGroupRelAllCache = "/api.base.iam.BaseIamPortal/GetGroupRelAllCache"
-const OperationBaseIamPortalGetPoliciesAllCache = "/api.base.iam.BaseIamPortal/GetPoliciesAllCache"
 const OperationBaseIamPortalGetStaffAllCache = "/api.base.iam.BaseIamPortal/GetStaffAllCache"
 const OperationBaseIamPortalGetStaffCache = "/api.base.iam.BaseIamPortal/GetStaffCache"
 const OperationBaseIamPortalHealth = "/api.base.iam.BaseIamPortal/Health"
@@ -109,8 +110,6 @@ const OperationBaseIamPortalQueryStaffCrossTenant = "/api.base.iam.BaseIamPortal
 const OperationBaseIamPortalRestoreDepartment = "/api.base.iam.BaseIamPortal/RestoreDepartment"
 const OperationBaseIamPortalRestoreGroup = "/api.base.iam.BaseIamPortal/RestoreGroup"
 const OperationBaseIamPortalRestoreStaff = "/api.base.iam.BaseIamPortal/RestoreStaff"
-const OperationBaseIamPortalTreeCacheRole = "/api.base.iam.BaseIamPortal/TreeCacheRole"
-const OperationBaseIamPortalTreeRole = "/api.base.iam.BaseIamPortal/TreeRole"
 
 type BaseIamPortalHTTPServer interface {
 	// AddDepartment 添加部门
@@ -123,12 +122,16 @@ type BaseIamPortalHTTPServer interface {
 	AddPrivateRole(context.Context, *AddPrivateRolePortalRequest) (*PrivateRolePortalDetailReply, error)
 	// AddStaff 添加人员
 	AddStaff(context.Context, *AddStaffPortalRequest) (*StaffPortalDetailReply, error)
+	// AllDepartment 获取所有部门
+	AllDepartment(context.Context, *AllDepartmentPortalRequest) (*DepartmentPortalMultiReply, error)
 	// AllGroup 获取所有员工组
-	AllGroup(context.Context, *emptypb.Empty) (*GroupPortalMultiReply, error)
+	AllGroup(context.Context, *AllGroupPortalRequest) (*GroupPortalMultiReply, error)
 	// AllGroupRel 获取所有员工组成员关系
-	AllGroupRel(context.Context, *emptypb.Empty) (*GroupRelPortalMultiReply, error)
+	AllGroupRel(context.Context, *AllGroupRelPortalRequest) (*GroupRelPortalMultiReply, error)
 	// AllPrivateRole 获取所有私有角色
-	AllPrivateRole(context.Context, *emptypb.Empty) (*PrivateRolePortalMultiReply, error)
+	AllPrivateRole(context.Context, *AllPrivateRolePortalRequest) (*PrivateRolePortalMultiReply, error)
+	// AllStaff 获取所有人员
+	AllStaff(context.Context, *AllStaffPortalRequest) (*StaffPortalRowsReply, error)
 	// BatchAddDepartment 批量添加部门
 	BatchAddDepartment(context.Context, *BatchAddDepartmentPortalRequest) (*DepartmentPortalMultiReply, error)
 	// BatchAddGroup 批量添加员工组
@@ -205,14 +208,12 @@ type BaseIamPortalHTTPServer interface {
 	EnableGroupRel(context.Context, *MultiGroupRelPortalRequest) (*v1.BigNum, error)
 	// EnableStaff 批量启用人员
 	EnableStaff(context.Context, *MultiStaffPortalRequest) (*v1.BigNum, error)
-	// GetDepartmentAllCache [免鉴权] 获取部门所有缓存
+	// GetDepartmentAllCache [免权限] 获取部门所有缓存
 	GetDepartmentAllCache(context.Context, *emptypb.Empty) (*DepartmentPortalMultiReply, error)
 	// GetGroupAllCache 获取员工组所有缓存
 	GetGroupAllCache(context.Context, *emptypb.Empty) (*GroupPortalMultiReply, error)
 	// GetGroupRelAllCache 获取员工组成员关系所有缓存
 	GetGroupRelAllCache(context.Context, *emptypb.Empty) (*GroupRelPortalMultiReply, error)
-	// GetPoliciesAllCache 获取策略所有缓存
-	GetPoliciesAllCache(context.Context, *emptypb.Empty) (*PoliciesPortalMultiReply, error)
 	// GetStaffAllCache 获取人员所有缓存
 	GetStaffAllCache(context.Context, *emptypb.Empty) (*StaffPortalRowsReply, error)
 	// GetStaffCache 获取人员详情缓存
@@ -249,15 +250,15 @@ type BaseIamPortalHTTPServer interface {
 	MultiStaff(context.Context, *MultiStaffPortalRequest) (*StaffPortalMultiReply, error)
 	// MultiStaffCrossTenant 获取多个人员详情(跨租户)
 	MultiStaffCrossTenant(context.Context, *MultiStaffPortalRequest) (*StaffPortalMultiReply, error)
-	// PublicAllStaff [免鉴权] 获取所有人员公开
+	// PublicAllStaff [免权限] 获取所有人员公开
 	PublicAllStaff(context.Context, *emptypb.Empty) (*StaffPortalPublicMultiReply, error)
-	// PublicDetailStaff [免鉴权] 获取人员公开详情
+	// PublicDetailStaff [免权限] 获取人员公开详情
 	PublicDetailStaff(context.Context, *OneStaffPortalRequest) (*StaffPortalPublicDetailReply, error)
-	// PublicListStaff [免鉴权] 获取人员公开列表
+	// PublicListStaff [免权限] 获取人员公开列表
 	PublicListStaff(context.Context, *ListStaffPortalRequest) (*StaffPortalPublicListReply, error)
-	// PublicMultiStaff [免鉴权] 批量获取人员公开详情
+	// PublicMultiStaff [免权限] 批量获取人员公开详情
 	PublicMultiStaff(context.Context, *MultiStaffPortalRequest) (*StaffPortalPublicMultiReply, error)
-	// PublicQueryStaff [免鉴权] 查询人员公开
+	// PublicQueryStaff [免权限] 查询人员公开
 	PublicQueryStaff(context.Context, *QueryStaffPortalRequest) (*StaffPortalPublicMultiReply, error)
 	// QueryDepartment 查询部门
 	QueryDepartment(context.Context, *QueryDepartmentPortalRequest) (*DepartmentPortalMultiReply, error)
@@ -293,10 +294,6 @@ type BaseIamPortalHTTPServer interface {
 	RestoreGroup(context.Context, *RestoreGroupPortalRequest) (*GroupPortalDetailReply, error)
 	// RestoreStaff 恢复人员归档
 	RestoreStaff(context.Context, *RestoreStaffPortalRequest) (*StaffPortalDetailReply, error)
-	// TreeCacheRole 获取树结构缓存系统角色
-	TreeCacheRole(context.Context, *TreeRoleRequest) (*RolePortalTreeReply, error)
-	// TreeRole 获取树结构系统角色
-	TreeRole(context.Context, *TreeRoleRequest) (*RolePortalTreeReply, error)
 }
 
 func RegisterBaseIamPortalHTTPServer(s *http.Server, srv BaseIamPortalHTTPServer) {
@@ -312,6 +309,7 @@ func RegisterBaseIamPortalHTTPServer(s *http.Server, srv BaseIamPortalHTTPServer
 	r.Handle("POST", "/api/base/iam/portal/department/queryOne", _BaseIamPortal_QueryOneDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/query", _BaseIamPortal_QueryDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/list", _BaseIamPortal_ListDepartment0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/department/all", _BaseIamPortal_AllDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/enable", _BaseIamPortal_EnableDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/disable", _BaseIamPortal_DisableDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/restore", _BaseIamPortal_RestoreDepartment0_HTTP_Handler(srv))
@@ -332,7 +330,7 @@ func RegisterBaseIamPortalHTTPServer(s *http.Server, srv BaseIamPortalHTTPServer
 	r.Handle("POST", "/api/base/iam/portal/group/queryOne", _BaseIamPortal_QueryOneGroup0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/group/query", _BaseIamPortal_QueryGroup0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/group/list", _BaseIamPortal_ListGroup0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/group/all", _BaseIamPortal_AllGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/all", _BaseIamPortal_AllGroup0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/group/enable", _BaseIamPortal_EnableGroup0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/group/disable", _BaseIamPortal_DisableGroup0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/group/restore", _BaseIamPortal_RestoreGroup0_HTTP_Handler(srv))
@@ -347,11 +345,10 @@ func RegisterBaseIamPortalHTTPServer(s *http.Server, srv BaseIamPortalHTTPServer
 	r.Handle("POST", "/api/base/iam/portal/groupRel/queryOne", _BaseIamPortal_QueryOneGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/query", _BaseIamPortal_QueryGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/list", _BaseIamPortal_ListGroupRel0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/groupRel/all", _BaseIamPortal_AllGroupRel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/groupRel/all", _BaseIamPortal_AllGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/enable", _BaseIamPortal_EnableGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/disable", _BaseIamPortal_DisableGroupRel0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/groupRel/getAllCache", _BaseIamPortal_GetGroupRelAllCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/policies/getAllCache", _BaseIamPortal_GetPoliciesAllCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/add", _BaseIamPortal_AddPrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/batchAdd", _BaseIamPortal_BatchAddPrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/edit", _BaseIamPortal_EditPrivateRole0_HTTP_Handler(srv))
@@ -362,9 +359,7 @@ func RegisterBaseIamPortalHTTPServer(s *http.Server, srv BaseIamPortalHTTPServer
 	r.Handle("POST", "/api/base/iam/portal/privateRole/queryOne", _BaseIamPortal_QueryOnePrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/query", _BaseIamPortal_QueryPrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/list", _BaseIamPortal_ListPrivateRole0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/privateRole/all", _BaseIamPortal_AllPrivateRole0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/role/tree", _BaseIamPortal_TreeRole0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/role/treeCache", _BaseIamPortal_TreeCacheRole0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/privateRole/all", _BaseIamPortal_AllPrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/add", _BaseIamPortal_AddStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/batchAdd", _BaseIamPortal_BatchAddStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/edit", _BaseIamPortal_EditStaff0_HTTP_Handler(srv))
@@ -376,6 +371,7 @@ func RegisterBaseIamPortalHTTPServer(s *http.Server, srv BaseIamPortalHTTPServer
 	r.Handle("POST", "/api/base/iam/portal/staff/query", _BaseIamPortal_QueryStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/count", _BaseIamPortal_CountStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/list", _BaseIamPortal_ListStaff0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/staff/all", _BaseIamPortal_AllStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/enable", _BaseIamPortal_EnableStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/disable", _BaseIamPortal_DisableStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/restore", _BaseIamPortal_RestoreStaff0_HTTP_Handler(srv))
@@ -600,6 +596,25 @@ func _BaseIamPortal_ListDepartment0_HTTP_Handler(srv BaseIamPortalHTTPServer) fu
 			return err
 		}
 		reply := out.(*DepartmentPortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_AllDepartment0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AllDepartmentPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalAllDepartment)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AllDepartment(ctx, req.(*AllDepartmentPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DepartmentPortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -986,13 +1001,13 @@ func _BaseIamPortal_ListGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ct
 
 func _BaseIamPortal_AllGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseIamPortalAllGroup)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllGroup(ctx, req.(*emptypb.Empty))
+			return srv.AllGroup(ctx, req.(*AllGroupPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -1271,13 +1286,13 @@ func _BaseIamPortal_ListGroupRel0_HTTP_Handler(srv BaseIamPortalHTTPServer) func
 
 func _BaseIamPortal_AllGroupRel0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllGroupRelPortalRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseIamPortalAllGroupRel)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllGroupRel(ctx, req.(*emptypb.Empty))
+			return srv.AllGroupRel(ctx, req.(*AllGroupRelPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -1341,25 +1356,6 @@ func _BaseIamPortal_GetGroupRelAllCache0_HTTP_Handler(srv BaseIamPortalHTTPServe
 			return err
 		}
 		reply := out.(*GroupRelPortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_GetPoliciesAllCache0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalGetPoliciesAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetPoliciesAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PoliciesPortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1556,57 +1552,19 @@ func _BaseIamPortal_ListPrivateRole0_HTTP_Handler(srv BaseIamPortalHTTPServer) f
 
 func _BaseIamPortal_AllPrivateRole0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllPrivateRolePortalRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseIamPortalAllPrivateRole)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllPrivateRole(ctx, req.(*emptypb.Empty))
+			return srv.AllPrivateRole(ctx, req.(*AllPrivateRolePortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
 		reply := out.(*PrivateRolePortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_TreeRole0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in TreeRoleRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalTreeRole)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.TreeRole(ctx, req.(*TreeRoleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*RolePortalTreeReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_TreeCacheRole0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in TreeRoleRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalTreeCacheRole)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.TreeCacheRole(ctx, req.(*TreeRoleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*RolePortalTreeReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1816,6 +1774,25 @@ func _BaseIamPortal_ListStaff0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ct
 			return err
 		}
 		reply := out.(*StaffPortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_AllStaff0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AllStaffPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalAllStaff)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AllStaff(ctx, req.(*AllStaffPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*StaffPortalRowsReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2154,12 +2131,16 @@ type BaseIamPortalHTTPClient interface {
 	AddPrivateRole(ctx context.Context, req *AddPrivateRolePortalRequest, opts ...http.CallOption) (rsp *PrivateRolePortalDetailReply, err error)
 	// AddStaff 添加人员
 	AddStaff(ctx context.Context, req *AddStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalDetailReply, err error)
+	// AllDepartment 获取所有部门
+	AllDepartment(ctx context.Context, req *AllDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalMultiReply, err error)
 	// AllGroup 获取所有员工组
-	AllGroup(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *GroupPortalMultiReply, err error)
+	AllGroup(ctx context.Context, req *AllGroupPortalRequest, opts ...http.CallOption) (rsp *GroupPortalMultiReply, err error)
 	// AllGroupRel 获取所有员工组成员关系
-	AllGroupRel(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *GroupRelPortalMultiReply, err error)
+	AllGroupRel(ctx context.Context, req *AllGroupRelPortalRequest, opts ...http.CallOption) (rsp *GroupRelPortalMultiReply, err error)
 	// AllPrivateRole 获取所有私有角色
-	AllPrivateRole(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *PrivateRolePortalMultiReply, err error)
+	AllPrivateRole(ctx context.Context, req *AllPrivateRolePortalRequest, opts ...http.CallOption) (rsp *PrivateRolePortalMultiReply, err error)
+	// AllStaff 获取所有人员
+	AllStaff(ctx context.Context, req *AllStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalRowsReply, err error)
 	// BatchAddDepartment 批量添加部门
 	BatchAddDepartment(ctx context.Context, req *BatchAddDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalMultiReply, err error)
 	// BatchAddGroup 批量添加员工组
@@ -2236,14 +2217,12 @@ type BaseIamPortalHTTPClient interface {
 	EnableGroupRel(ctx context.Context, req *MultiGroupRelPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableStaff 批量启用人员
 	EnableStaff(ctx context.Context, req *MultiStaffPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// GetDepartmentAllCache [免鉴权] 获取部门所有缓存
+	// GetDepartmentAllCache [免权限] 获取部门所有缓存
 	GetDepartmentAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *DepartmentPortalMultiReply, err error)
 	// GetGroupAllCache 获取员工组所有缓存
 	GetGroupAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *GroupPortalMultiReply, err error)
 	// GetGroupRelAllCache 获取员工组成员关系所有缓存
 	GetGroupRelAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *GroupRelPortalMultiReply, err error)
-	// GetPoliciesAllCache 获取策略所有缓存
-	GetPoliciesAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *PoliciesPortalMultiReply, err error)
 	// GetStaffAllCache 获取人员所有缓存
 	GetStaffAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *StaffPortalRowsReply, err error)
 	// GetStaffCache 获取人员详情缓存
@@ -2280,15 +2259,15 @@ type BaseIamPortalHTTPClient interface {
 	MultiStaff(ctx context.Context, req *MultiStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalMultiReply, err error)
 	// MultiStaffCrossTenant 获取多个人员详情(跨租户)
 	MultiStaffCrossTenant(ctx context.Context, req *MultiStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalMultiReply, err error)
-	// PublicAllStaff [免鉴权] 获取所有人员公开
+	// PublicAllStaff [免权限] 获取所有人员公开
 	PublicAllStaff(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *StaffPortalPublicMultiReply, err error)
-	// PublicDetailStaff [免鉴权] 获取人员公开详情
+	// PublicDetailStaff [免权限] 获取人员公开详情
 	PublicDetailStaff(ctx context.Context, req *OneStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalPublicDetailReply, err error)
-	// PublicListStaff [免鉴权] 获取人员公开列表
+	// PublicListStaff [免权限] 获取人员公开列表
 	PublicListStaff(ctx context.Context, req *ListStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalPublicListReply, err error)
-	// PublicMultiStaff [免鉴权] 批量获取人员公开详情
+	// PublicMultiStaff [免权限] 批量获取人员公开详情
 	PublicMultiStaff(ctx context.Context, req *MultiStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalPublicMultiReply, err error)
-	// PublicQueryStaff [免鉴权] 查询人员公开
+	// PublicQueryStaff [免权限] 查询人员公开
 	PublicQueryStaff(ctx context.Context, req *QueryStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalPublicMultiReply, err error)
 	// QueryDepartment 查询部门
 	QueryDepartment(ctx context.Context, req *QueryDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalMultiReply, err error)
@@ -2324,10 +2303,6 @@ type BaseIamPortalHTTPClient interface {
 	RestoreGroup(ctx context.Context, req *RestoreGroupPortalRequest, opts ...http.CallOption) (rsp *GroupPortalDetailReply, err error)
 	// RestoreStaff 恢复人员归档
 	RestoreStaff(ctx context.Context, req *RestoreStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalDetailReply, err error)
-	// TreeCacheRole 获取树结构缓存系统角色
-	TreeCacheRole(ctx context.Context, req *TreeRoleRequest, opts ...http.CallOption) (rsp *RolePortalTreeReply, err error)
-	// TreeRole 获取树结构系统角色
-	TreeRole(ctx context.Context, req *TreeRoleRequest, opts ...http.CallOption) (rsp *RolePortalTreeReply, err error)
 }
 
 type BaseIamPortalHTTPClientImpl struct {
@@ -2428,17 +2403,36 @@ func (c *BaseIamPortalHTTPClientImpl) AddStaff(ctx context.Context, in *AddStaff
 	return &out, nil
 }
 
-// AllGroup 获取所有员工组
-func (c *BaseIamPortalHTTPClientImpl) AllGroup(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*GroupPortalMultiReply, error) {
-	var out GroupPortalMultiReply
-	pattern := "/api/base/iam/portal/group/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+// AllDepartment 获取所有部门
+func (c *BaseIamPortalHTTPClientImpl) AllDepartment(ctx context.Context, in *AllDepartmentPortalRequest, opts ...http.CallOption) (*DepartmentPortalMultiReply, error) {
+	var out DepartmentPortalMultiReply
+	pattern := "/api/base/iam/portal/department/all"
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalAllDepartment),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AllGroup 获取所有员工组
+func (c *BaseIamPortalHTTPClientImpl) AllGroup(ctx context.Context, in *AllGroupPortalRequest, opts ...http.CallOption) (*GroupPortalMultiReply, error) {
+	var out GroupPortalMultiReply
+	pattern := "/api/base/iam/portal/group/all"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamPortalAllGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2446,16 +2440,17 @@ func (c *BaseIamPortalHTTPClientImpl) AllGroup(ctx context.Context, in *emptypb.
 }
 
 // AllGroupRel 获取所有员工组成员关系
-func (c *BaseIamPortalHTTPClientImpl) AllGroupRel(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*GroupRelPortalMultiReply, error) {
+func (c *BaseIamPortalHTTPClientImpl) AllGroupRel(ctx context.Context, in *AllGroupRelPortalRequest, opts ...http.CallOption) (*GroupRelPortalMultiReply, error) {
 	var out GroupRelPortalMultiReply
 	pattern := "/api/base/iam/portal/groupRel/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamPortalAllGroupRel),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2463,16 +2458,35 @@ func (c *BaseIamPortalHTTPClientImpl) AllGroupRel(ctx context.Context, in *empty
 }
 
 // AllPrivateRole 获取所有私有角色
-func (c *BaseIamPortalHTTPClientImpl) AllPrivateRole(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*PrivateRolePortalMultiReply, error) {
+func (c *BaseIamPortalHTTPClientImpl) AllPrivateRole(ctx context.Context, in *AllPrivateRolePortalRequest, opts ...http.CallOption) (*PrivateRolePortalMultiReply, error) {
 	var out PrivateRolePortalMultiReply
 	pattern := "/api/base/iam/portal/privateRole/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamPortalAllPrivateRole),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AllStaff 获取所有人员
+func (c *BaseIamPortalHTTPClientImpl) AllStaff(ctx context.Context, in *AllStaffPortalRequest, opts ...http.CallOption) (*StaffPortalRowsReply, error) {
+	var out StaffPortalRowsReply
+	pattern := "/api/base/iam/portal/staff/all"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalAllStaff),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3156,7 +3170,7 @@ func (c *BaseIamPortalHTTPClientImpl) EnableStaff(ctx context.Context, in *Multi
 	return &out, nil
 }
 
-// GetDepartmentAllCache [免鉴权] 获取部门所有缓存
+// GetDepartmentAllCache [免权限] 获取部门所有缓存
 func (c *BaseIamPortalHTTPClientImpl) GetDepartmentAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*DepartmentPortalMultiReply, error) {
 	var out DepartmentPortalMultiReply
 	pattern := "/api/base/iam/portal/department/getAllCache"
@@ -3198,23 +3212,6 @@ func (c *BaseIamPortalHTTPClientImpl) GetGroupRelAllCache(ctx context.Context, i
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseIamPortalGetGroupRelAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetPoliciesAllCache 获取策略所有缓存
-func (c *BaseIamPortalHTTPClientImpl) GetPoliciesAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*PoliciesPortalMultiReply, error) {
-	var out PoliciesPortalMultiReply
-	pattern := "/api/base/iam/portal/policies/getAllCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamPortalGetPoliciesAllCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -3543,7 +3540,7 @@ func (c *BaseIamPortalHTTPClientImpl) MultiStaffCrossTenant(ctx context.Context,
 	return &out, nil
 }
 
-// PublicAllStaff [免鉴权] 获取所有人员公开
+// PublicAllStaff [免权限] 获取所有人员公开
 func (c *BaseIamPortalHTTPClientImpl) PublicAllStaff(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*StaffPortalPublicMultiReply, error) {
 	var out StaffPortalPublicMultiReply
 	pattern := "/api/base/iam/portal/staff/public/all"
@@ -3560,7 +3557,7 @@ func (c *BaseIamPortalHTTPClientImpl) PublicAllStaff(ctx context.Context, in *em
 	return &out, nil
 }
 
-// PublicDetailStaff [免鉴权] 获取人员公开详情
+// PublicDetailStaff [免权限] 获取人员公开详情
 func (c *BaseIamPortalHTTPClientImpl) PublicDetailStaff(ctx context.Context, in *OneStaffPortalRequest, opts ...http.CallOption) (*StaffPortalPublicDetailReply, error) {
 	var out StaffPortalPublicDetailReply
 	pattern := "/api/base/iam/portal/staff/public/detail"
@@ -3577,7 +3574,7 @@ func (c *BaseIamPortalHTTPClientImpl) PublicDetailStaff(ctx context.Context, in 
 	return &out, nil
 }
 
-// PublicListStaff [免鉴权] 获取人员公开列表
+// PublicListStaff [免权限] 获取人员公开列表
 func (c *BaseIamPortalHTTPClientImpl) PublicListStaff(ctx context.Context, in *ListStaffPortalRequest, opts ...http.CallOption) (*StaffPortalPublicListReply, error) {
 	var out StaffPortalPublicListReply
 	pattern := "/api/base/iam/portal/staff/public/list"
@@ -3595,7 +3592,7 @@ func (c *BaseIamPortalHTTPClientImpl) PublicListStaff(ctx context.Context, in *L
 	return &out, nil
 }
 
-// PublicMultiStaff [免鉴权] 批量获取人员公开详情
+// PublicMultiStaff [免权限] 批量获取人员公开详情
 func (c *BaseIamPortalHTTPClientImpl) PublicMultiStaff(ctx context.Context, in *MultiStaffPortalRequest, opts ...http.CallOption) (*StaffPortalPublicMultiReply, error) {
 	var out StaffPortalPublicMultiReply
 	pattern := "/api/base/iam/portal/staff/public/multi"
@@ -3612,7 +3609,7 @@ func (c *BaseIamPortalHTTPClientImpl) PublicMultiStaff(ctx context.Context, in *
 	return &out, nil
 }
 
-// PublicQueryStaff [免鉴权] 查询人员公开
+// PublicQueryStaff [免权限] 查询人员公开
 func (c *BaseIamPortalHTTPClientImpl) PublicQueryStaff(ctx context.Context, in *QueryStaffPortalRequest, opts ...http.CallOption) (*StaffPortalPublicMultiReply, error) {
 	var out StaffPortalPublicMultiReply
 	pattern := "/api/base/iam/portal/staff/public/query"
@@ -3930,40 +3927,6 @@ func (c *BaseIamPortalHTTPClientImpl) RestoreStaff(ctx context.Context, in *Rest
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// TreeCacheRole 获取树结构缓存系统角色
-func (c *BaseIamPortalHTTPClientImpl) TreeCacheRole(ctx context.Context, in *TreeRoleRequest, opts ...http.CallOption) (*RolePortalTreeReply, error) {
-	var out RolePortalTreeReply
-	pattern := "/api/base/iam/portal/role/treeCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamPortalTreeCacheRole),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// TreeRole 获取树结构系统角色
-func (c *BaseIamPortalHTTPClientImpl) TreeRole(ctx context.Context, in *TreeRoleRequest, opts ...http.CallOption) (*RolePortalTreeReply, error) {
-	var out RolePortalTreeReply
-	pattern := "/api/base/iam/portal/role/tree"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamPortalTreeRole),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

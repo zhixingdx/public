@@ -31,22 +31,14 @@ const (
 	BaseStatManage_QueryCounts_FullMethodName                   = "/api.base.stat.BaseStatManage/QueryCounts"
 	BaseStatManage_CountCounts_FullMethodName                   = "/api.base.stat.BaseStatManage/CountCounts"
 	BaseStatManage_ListCounts_FullMethodName                    = "/api.base.stat.BaseStatManage/ListCounts"
-	BaseStatManage_GetCountsCacheByKey_FullMethodName           = "/api.base.stat.BaseStatManage/GetCountsCacheByKey"
-	BaseStatManage_SetCountsCacheByKey_FullMethodName           = "/api.base.stat.BaseStatManage/SetCountsCacheByKey"
-	BaseStatManage_MGetCountsCacheByKey_FullMethodName          = "/api.base.stat.BaseStatManage/MGetCountsCacheByKey"
-	BaseStatManage_MSetCountsCacheByKey_FullMethodName          = "/api.base.stat.BaseStatManage/MSetCountsCacheByKey"
-	BaseStatManage_DelCountsCacheByKey_FullMethodName           = "/api.base.stat.BaseStatManage/DelCountsCacheByKey"
 	BaseStatManage_DetailCountsMap_FullMethodName               = "/api.base.stat.BaseStatManage/DetailCountsMap"
 	BaseStatManage_MultiCountsMap_FullMethodName                = "/api.base.stat.BaseStatManage/MultiCountsMap"
 	BaseStatManage_QueryOneCountsMap_FullMethodName             = "/api.base.stat.BaseStatManage/QueryOneCountsMap"
 	BaseStatManage_QueryCountsMap_FullMethodName                = "/api.base.stat.BaseStatManage/QueryCountsMap"
 	BaseStatManage_CountCountsMap_FullMethodName                = "/api.base.stat.BaseStatManage/CountCountsMap"
 	BaseStatManage_ListCountsMap_FullMethodName                 = "/api.base.stat.BaseStatManage/ListCountsMap"
-	BaseStatManage_AddProjection_FullMethodName                 = "/api.base.stat.BaseStatManage/AddProjection"
-	BaseStatManage_EditProjection_FullMethodName                = "/api.base.stat.BaseStatManage/EditProjection"
 	BaseStatManage_DetailProjection_FullMethodName              = "/api.base.stat.BaseStatManage/DetailProjection"
 	BaseStatManage_MultiProjection_FullMethodName               = "/api.base.stat.BaseStatManage/MultiProjection"
-	BaseStatManage_DelProjection_FullMethodName                 = "/api.base.stat.BaseStatManage/DelProjection"
 	BaseStatManage_QueryOneProjection_FullMethodName            = "/api.base.stat.BaseStatManage/QueryOneProjection"
 	BaseStatManage_QueryProjection_FullMethodName               = "/api.base.stat.BaseStatManage/QueryProjection"
 	BaseStatManage_CountProjection_FullMethodName               = "/api.base.stat.BaseStatManage/CountProjection"
@@ -92,16 +84,6 @@ type BaseStatManageClient interface {
 	CountCounts(ctx context.Context, in *QueryCountsRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取计数列表
 	ListCounts(ctx context.Context, in *ListCountsRequest, opts ...grpc.CallOption) (*CountsListReply, error)
-	// 通过键获取计数详情缓存
-	GetCountsCacheByKey(ctx context.Context, in *OneCountsByKeyRequest, opts ...grpc.CallOption) (*CountsDetailReply, error)
-	// 通过键设置计数详情缓存
-	SetCountsCacheByKey(ctx context.Context, in *OneCountsByKeyRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 通过键批量获取计数详情缓存
-	MGetCountsCacheByKey(ctx context.Context, in *MultiCountsByKeyRequest, opts ...grpc.CallOption) (*CountsMultiReply, error)
-	// 通过键批量设置计数详情缓存
-	MSetCountsCacheByKey(ctx context.Context, in *MultiCountsByKeyRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 通过键批量删除计数详情缓存
-	DelCountsCacheByKey(ctx context.Context, in *MultiCountsByKeyRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取计数 map详情
 	DetailCountsMap(ctx context.Context, in *OneCountsMapRequest, opts ...grpc.CallOption) (*CountsMapDetailReply, error)
 	// 获取多个计数 map详情
@@ -114,16 +96,10 @@ type BaseStatManageClient interface {
 	CountCountsMap(ctx context.Context, in *QueryCountsMapRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取计数 map列表
 	ListCountsMap(ctx context.Context, in *ListCountsMapRequest, opts ...grpc.CallOption) (*CountsMapListReply, error)
-	// 添加投影配置
-	AddProjection(ctx context.Context, in *AddProjectionRequest, opts ...grpc.CallOption) (*ProjectionDetailReply, error)
-	// 编辑投影配置
-	EditProjection(ctx context.Context, in *EditProjectionRequest, opts ...grpc.CallOption) (*ProjectionDetailReply, error)
 	// 获取投影配置详情
 	DetailProjection(ctx context.Context, in *OneProjectionRequest, opts ...grpc.CallOption) (*ProjectionDetailReply, error)
 	// 获取多个投影配置详情
 	MultiProjection(ctx context.Context, in *MultiProjectionRequest, opts ...grpc.CallOption) (*ProjectionMultiReply, error)
-	// 批量删除投影配置
-	DelProjection(ctx context.Context, in *MultiProjectionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 查询单个投影配置
 	QueryOneProjection(ctx context.Context, in *QueryProjectionRequest, opts ...grpc.CallOption) (*ProjectionDetailReply, error)
 	// 查询投影配置
@@ -254,56 +230,6 @@ func (c *baseStatManageClient) ListCounts(ctx context.Context, in *ListCountsReq
 	return out, nil
 }
 
-func (c *baseStatManageClient) GetCountsCacheByKey(ctx context.Context, in *OneCountsByKeyRequest, opts ...grpc.CallOption) (*CountsDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CountsDetailReply)
-	err := c.cc.Invoke(ctx, BaseStatManage_GetCountsCacheByKey_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStatManageClient) SetCountsCacheByKey(ctx context.Context, in *OneCountsByKeyRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStatManage_SetCountsCacheByKey_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStatManageClient) MGetCountsCacheByKey(ctx context.Context, in *MultiCountsByKeyRequest, opts ...grpc.CallOption) (*CountsMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CountsMultiReply)
-	err := c.cc.Invoke(ctx, BaseStatManage_MGetCountsCacheByKey_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStatManageClient) MSetCountsCacheByKey(ctx context.Context, in *MultiCountsByKeyRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStatManage_MSetCountsCacheByKey_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStatManageClient) DelCountsCacheByKey(ctx context.Context, in *MultiCountsByKeyRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStatManage_DelCountsCacheByKey_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseStatManageClient) DetailCountsMap(ctx context.Context, in *OneCountsMapRequest, opts ...grpc.CallOption) (*CountsMapDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CountsMapDetailReply)
@@ -364,26 +290,6 @@ func (c *baseStatManageClient) ListCountsMap(ctx context.Context, in *ListCounts
 	return out, nil
 }
 
-func (c *baseStatManageClient) AddProjection(ctx context.Context, in *AddProjectionRequest, opts ...grpc.CallOption) (*ProjectionDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ProjectionDetailReply)
-	err := c.cc.Invoke(ctx, BaseStatManage_AddProjection_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStatManageClient) EditProjection(ctx context.Context, in *EditProjectionRequest, opts ...grpc.CallOption) (*ProjectionDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ProjectionDetailReply)
-	err := c.cc.Invoke(ctx, BaseStatManage_EditProjection_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseStatManageClient) DetailProjection(ctx context.Context, in *OneProjectionRequest, opts ...grpc.CallOption) (*ProjectionDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ProjectionDetailReply)
@@ -398,16 +304,6 @@ func (c *baseStatManageClient) MultiProjection(ctx context.Context, in *MultiPro
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ProjectionMultiReply)
 	err := c.cc.Invoke(ctx, BaseStatManage_MultiProjection_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStatManageClient) DelProjection(ctx context.Context, in *MultiProjectionRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseStatManage_DelProjection_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -682,16 +578,6 @@ type BaseStatManageServer interface {
 	CountCounts(context.Context, *QueryCountsRequest) (*v1.BigNum, error)
 	// 获取计数列表
 	ListCounts(context.Context, *ListCountsRequest) (*CountsListReply, error)
-	// 通过键获取计数详情缓存
-	GetCountsCacheByKey(context.Context, *OneCountsByKeyRequest) (*CountsDetailReply, error)
-	// 通过键设置计数详情缓存
-	SetCountsCacheByKey(context.Context, *OneCountsByKeyRequest) (*v1.Bool, error)
-	// 通过键批量获取计数详情缓存
-	MGetCountsCacheByKey(context.Context, *MultiCountsByKeyRequest) (*CountsMultiReply, error)
-	// 通过键批量设置计数详情缓存
-	MSetCountsCacheByKey(context.Context, *MultiCountsByKeyRequest) (*v1.Bool, error)
-	// 通过键批量删除计数详情缓存
-	DelCountsCacheByKey(context.Context, *MultiCountsByKeyRequest) (*v1.Bool, error)
 	// 获取计数 map详情
 	DetailCountsMap(context.Context, *OneCountsMapRequest) (*CountsMapDetailReply, error)
 	// 获取多个计数 map详情
@@ -704,16 +590,10 @@ type BaseStatManageServer interface {
 	CountCountsMap(context.Context, *QueryCountsMapRequest) (*v1.BigNum, error)
 	// 获取计数 map列表
 	ListCountsMap(context.Context, *ListCountsMapRequest) (*CountsMapListReply, error)
-	// 添加投影配置
-	AddProjection(context.Context, *AddProjectionRequest) (*ProjectionDetailReply, error)
-	// 编辑投影配置
-	EditProjection(context.Context, *EditProjectionRequest) (*ProjectionDetailReply, error)
 	// 获取投影配置详情
 	DetailProjection(context.Context, *OneProjectionRequest) (*ProjectionDetailReply, error)
 	// 获取多个投影配置详情
 	MultiProjection(context.Context, *MultiProjectionRequest) (*ProjectionMultiReply, error)
-	// 批量删除投影配置
-	DelProjection(context.Context, *MultiProjectionRequest) (*v1.BigNum, error)
 	// 查询单个投影配置
 	QueryOneProjection(context.Context, *QueryProjectionRequest) (*ProjectionDetailReply, error)
 	// 查询投影配置
@@ -795,21 +675,6 @@ func (UnimplementedBaseStatManageServer) CountCounts(context.Context, *QueryCoun
 func (UnimplementedBaseStatManageServer) ListCounts(context.Context, *ListCountsRequest) (*CountsListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListCounts not implemented")
 }
-func (UnimplementedBaseStatManageServer) GetCountsCacheByKey(context.Context, *OneCountsByKeyRequest) (*CountsDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetCountsCacheByKey not implemented")
-}
-func (UnimplementedBaseStatManageServer) SetCountsCacheByKey(context.Context, *OneCountsByKeyRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetCountsCacheByKey not implemented")
-}
-func (UnimplementedBaseStatManageServer) MGetCountsCacheByKey(context.Context, *MultiCountsByKeyRequest) (*CountsMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetCountsCacheByKey not implemented")
-}
-func (UnimplementedBaseStatManageServer) MSetCountsCacheByKey(context.Context, *MultiCountsByKeyRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetCountsCacheByKey not implemented")
-}
-func (UnimplementedBaseStatManageServer) DelCountsCacheByKey(context.Context, *MultiCountsByKeyRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelCountsCacheByKey not implemented")
-}
 func (UnimplementedBaseStatManageServer) DetailCountsMap(context.Context, *OneCountsMapRequest) (*CountsMapDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailCountsMap not implemented")
 }
@@ -828,20 +693,11 @@ func (UnimplementedBaseStatManageServer) CountCountsMap(context.Context, *QueryC
 func (UnimplementedBaseStatManageServer) ListCountsMap(context.Context, *ListCountsMapRequest) (*CountsMapListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListCountsMap not implemented")
 }
-func (UnimplementedBaseStatManageServer) AddProjection(context.Context, *AddProjectionRequest) (*ProjectionDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddProjection not implemented")
-}
-func (UnimplementedBaseStatManageServer) EditProjection(context.Context, *EditProjectionRequest) (*ProjectionDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditProjection not implemented")
-}
 func (UnimplementedBaseStatManageServer) DetailProjection(context.Context, *OneProjectionRequest) (*ProjectionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailProjection not implemented")
 }
 func (UnimplementedBaseStatManageServer) MultiProjection(context.Context, *MultiProjectionRequest) (*ProjectionMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiProjection not implemented")
-}
-func (UnimplementedBaseStatManageServer) DelProjection(context.Context, *MultiProjectionRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelProjection not implemented")
 }
 func (UnimplementedBaseStatManageServer) QueryOneProjection(context.Context, *QueryProjectionRequest) (*ProjectionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryOneProjection not implemented")
@@ -1065,96 +921,6 @@ func _BaseStatManage_ListCounts_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStatManage_GetCountsCacheByKey_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneCountsByKeyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStatManageServer).GetCountsCacheByKey(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStatManage_GetCountsCacheByKey_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStatManageServer).GetCountsCacheByKey(ctx, req.(*OneCountsByKeyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStatManage_SetCountsCacheByKey_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneCountsByKeyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStatManageServer).SetCountsCacheByKey(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStatManage_SetCountsCacheByKey_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStatManageServer).SetCountsCacheByKey(ctx, req.(*OneCountsByKeyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStatManage_MGetCountsCacheByKey_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiCountsByKeyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStatManageServer).MGetCountsCacheByKey(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStatManage_MGetCountsCacheByKey_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStatManageServer).MGetCountsCacheByKey(ctx, req.(*MultiCountsByKeyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStatManage_MSetCountsCacheByKey_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiCountsByKeyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStatManageServer).MSetCountsCacheByKey(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStatManage_MSetCountsCacheByKey_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStatManageServer).MSetCountsCacheByKey(ctx, req.(*MultiCountsByKeyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStatManage_DelCountsCacheByKey_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiCountsByKeyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStatManageServer).DelCountsCacheByKey(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStatManage_DelCountsCacheByKey_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStatManageServer).DelCountsCacheByKey(ctx, req.(*MultiCountsByKeyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseStatManage_DetailCountsMap_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OneCountsMapRequest)
 	if err := dec(in); err != nil {
@@ -1263,42 +1029,6 @@ func _BaseStatManage_ListCountsMap_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStatManage_AddProjection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddProjectionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStatManageServer).AddProjection(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStatManage_AddProjection_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStatManageServer).AddProjection(ctx, req.(*AddProjectionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStatManage_EditProjection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EditProjectionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStatManageServer).EditProjection(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStatManage_EditProjection_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStatManageServer).EditProjection(ctx, req.(*EditProjectionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseStatManage_DetailProjection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OneProjectionRequest)
 	if err := dec(in); err != nil {
@@ -1331,24 +1061,6 @@ func _BaseStatManage_MultiProjection_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStatManageServer).MultiProjection(ctx, req.(*MultiProjectionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStatManage_DelProjection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiProjectionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStatManageServer).DelProjection(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStatManage_DelProjection_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStatManageServer).DelProjection(ctx, req.(*MultiProjectionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1839,26 +1551,6 @@ var BaseStatManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStatManage_ListCounts_Handler,
 		},
 		{
-			MethodName: "GetCountsCacheByKey",
-			Handler:    _BaseStatManage_GetCountsCacheByKey_Handler,
-		},
-		{
-			MethodName: "SetCountsCacheByKey",
-			Handler:    _BaseStatManage_SetCountsCacheByKey_Handler,
-		},
-		{
-			MethodName: "MGetCountsCacheByKey",
-			Handler:    _BaseStatManage_MGetCountsCacheByKey_Handler,
-		},
-		{
-			MethodName: "MSetCountsCacheByKey",
-			Handler:    _BaseStatManage_MSetCountsCacheByKey_Handler,
-		},
-		{
-			MethodName: "DelCountsCacheByKey",
-			Handler:    _BaseStatManage_DelCountsCacheByKey_Handler,
-		},
-		{
 			MethodName: "DetailCountsMap",
 			Handler:    _BaseStatManage_DetailCountsMap_Handler,
 		},
@@ -1883,24 +1575,12 @@ var BaseStatManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStatManage_ListCountsMap_Handler,
 		},
 		{
-			MethodName: "AddProjection",
-			Handler:    _BaseStatManage_AddProjection_Handler,
-		},
-		{
-			MethodName: "EditProjection",
-			Handler:    _BaseStatManage_EditProjection_Handler,
-		},
-		{
 			MethodName: "DetailProjection",
 			Handler:    _BaseStatManage_DetailProjection_Handler,
 		},
 		{
 			MethodName: "MultiProjection",
 			Handler:    _BaseStatManage_MultiProjection_Handler,
-		},
-		{
-			MethodName: "DelProjection",
-			Handler:    _BaseStatManage_DelProjection_Handler,
 		},
 		{
 			MethodName: "QueryOneProjection",

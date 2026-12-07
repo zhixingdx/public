@@ -33,6 +33,7 @@ const (
 	BaseIamPortalPlus_Login_FullMethodName                           = "/api.base.iam.BaseIamPortalPlus/Login"
 	BaseIamPortalPlus_Logout_FullMethodName                          = "/api.base.iam.BaseIamPortalPlus/Logout"
 	BaseIamPortalPlus_ChangePassword_FullMethodName                  = "/api.base.iam.BaseIamPortalPlus/ChangePassword"
+	BaseIamPortalPlus_ResetStaffPassword_FullMethodName              = "/api.base.iam.BaseIamPortalPlus/ResetStaffPassword"
 	BaseIamPortalPlus_GetStaffInfo_FullMethodName                    = "/api.base.iam.BaseIamPortalPlus/GetStaffInfo"
 	BaseIamPortalPlus_GetTimestamp_FullMethodName                    = "/api.base.iam.BaseIamPortalPlus/GetTimestamp"
 	BaseIamPortalPlus_CreateID_FullMethodName                        = "/api.base.iam.BaseIamPortalPlus/CreateID"
@@ -76,7 +77,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseIamPortalPlusClient interface {
-	// 员工口令信封，IAM 单独签发一次性挑战。
+	// [免鉴权] 员工口令信封，IAM 单独签发一次性挑战。
 	GetPasswordKey(ctx context.Context, in *v1.PasswordKeyRequest, opts ...grpc.CallOption) (*v1.PasswordKeyReply, error)
 	// [免鉴权]
 	// 获取用户名下的租户员工及当前渠道个人版候选；未加入的候选只有租户信息，员工
@@ -90,17 +91,19 @@ type BaseIamPortalPlusClient interface {
 	GetImageCaptcha(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.ImageCaptchaReply, error)
 	// [免鉴权] 员工账号登录
 	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*AuthReply, error)
-	// [免鉴权] 退出登录
+	// [免权限] 退出登录
 	Logout(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v12.Bool, error)
-	// [免鉴权] 修改密码
+	// [免权限] 修改密码
 	ChangePassword(ctx context.Context, in *ChangePasswordRequest, opts ...grpc.CallOption) (*v12.Bool, error)
-	// [免鉴权] 获取员工信息
+	// 重置本级或受控下级单位员工密码（需管理员操作权限，使用单次 JWE 口令信封）
+	ResetStaffPassword(ctx context.Context, in *ResetStaffPasswordRequest, opts ...grpc.CallOption) (*v12.Bool, error)
+	// [免权限] 获取员工信息
 	GetStaffInfo(ctx context.Context, in *StaffInfoRequest, opts ...grpc.CallOption) (*AuthReply, error)
 	// [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v12.Str, error)
 	// [免鉴权] 创建 ID
 	CreateID(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v12.Str, error)
-	// [免鉴权] 获取我的菜单
+	// [免权限] 获取我的菜单
 	MyMenu(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*MenusReply, error)
 	// 检查员工是否有权限（走操作项+策略模式，供鉴权中间件调用）
 	CheckStaffPermission(ctx context.Context, in *CheckStaffPermissionRequest, opts ...grpc.CallOption) (*v12.Bool, error)
@@ -136,7 +139,7 @@ type BaseIamPortalPlusClient interface {
 	DelRoleStaff(ctx context.Context, in *RoleStaffRequest, opts ...grpc.CallOption) (*v12.Bool, error)
 	// 添加角色的员工
 	AddRoleStaff(ctx context.Context, in *RoleStaffRequest, opts ...grpc.CallOption) (*v12.Bool, error)
-	// [免鉴权] 获取上传凭证
+	// [免权限] 获取上传凭证
 	GetUploadCredential(ctx context.Context, in *v13.GetUploadCredentialByMicroRequest, opts ...grpc.CallOption) (*v13.GetUploadCredentialReply, error)
 	// 获取部门下的员工信息
 	GetDepartmentStaffs(ctx context.Context, in *GetDepartmentStaffsRequest, opts ...grpc.CallOption) (*StaffPortalRowsReply, error)
@@ -148,11 +151,11 @@ type BaseIamPortalPlusClient interface {
 	ListGroupStaff(ctx context.Context, in *GroupRelPortalRequest, opts ...grpc.CallOption) (*StaffPortalListReply, error)
 	// 删除校验组下的老师
 	DelGroupStaffByGroupIDAndStaffs(ctx context.Context, in *DelGroupRelPortalRequest, opts ...grpc.CallOption) (*v12.Bool, error)
-	// [免鉴权] 获取可访问租户的部门公开信息
+	// [免权限] 获取可访问租户的部门公开信息
 	QueryAccessibleDepartments(ctx context.Context, in *QueryDepartmentPortalCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentPublicMultiReply, error)
-	// [免鉴权] 获取当前租户的员工信息列表
+	// [免权限] 获取当前租户的员工信息列表
 	ListMyStaffs(ctx context.Context, in *ListStaffPortalRequest, opts ...grpc.CallOption) (*StaffPortalListReply, error)
-	// [免鉴权] 获取可访问租户的员工公开信息
+	// [免权限] 获取可访问租户的员工公开信息
 	QueryAccessibleStaffs(ctx context.Context, in *QueryStaffPortalCrossTenantRequest, opts ...grpc.CallOption) (*StaffPublicMultiReply, error)
 	// 租户查询范围内的员工档案列表
 	ListStaffRecords(ctx context.Context, in *ListStaffPortalCrossTenantRequest, opts ...grpc.CallOption) (*ListStaffRecordsReply, error)
@@ -252,6 +255,16 @@ func (c *baseIamPortalPlusClient) ChangePassword(ctx context.Context, in *Change
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v12.Bool)
 	err := c.cc.Invoke(ctx, BaseIamPortalPlus_ChangePassword_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseIamPortalPlusClient) ResetStaffPassword(ctx context.Context, in *ResetStaffPasswordRequest, opts ...grpc.CallOption) (*v12.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v12.Bool)
+	err := c.cc.Invoke(ctx, BaseIamPortalPlus_ResetStaffPassword_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -632,7 +645,7 @@ func (c *baseIamPortalPlusClient) ThirdOAuthStaffLoginByCode(ctx context.Context
 // All implementations must embed UnimplementedBaseIamPortalPlusServer
 // for forward compatibility.
 type BaseIamPortalPlusServer interface {
-	// 员工口令信封，IAM 单独签发一次性挑战。
+	// [免鉴权] 员工口令信封，IAM 单独签发一次性挑战。
 	GetPasswordKey(context.Context, *v1.PasswordKeyRequest) (*v1.PasswordKeyReply, error)
 	// [免鉴权]
 	// 获取用户名下的租户员工及当前渠道个人版候选；未加入的候选只有租户信息，员工
@@ -646,17 +659,19 @@ type BaseIamPortalPlusServer interface {
 	GetImageCaptcha(context.Context, *emptypb.Empty) (*v11.ImageCaptchaReply, error)
 	// [免鉴权] 员工账号登录
 	Login(context.Context, *LoginRequest) (*AuthReply, error)
-	// [免鉴权] 退出登录
+	// [免权限] 退出登录
 	Logout(context.Context, *emptypb.Empty) (*v12.Bool, error)
-	// [免鉴权] 修改密码
+	// [免权限] 修改密码
 	ChangePassword(context.Context, *ChangePasswordRequest) (*v12.Bool, error)
-	// [免鉴权] 获取员工信息
+	// 重置本级或受控下级单位员工密码（需管理员操作权限，使用单次 JWE 口令信封）
+	ResetStaffPassword(context.Context, *ResetStaffPasswordRequest) (*v12.Bool, error)
+	// [免权限] 获取员工信息
 	GetStaffInfo(context.Context, *StaffInfoRequest) (*AuthReply, error)
 	// [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(context.Context, *emptypb.Empty) (*v12.Str, error)
 	// [免鉴权] 创建 ID
 	CreateID(context.Context, *emptypb.Empty) (*v12.Str, error)
-	// [免鉴权] 获取我的菜单
+	// [免权限] 获取我的菜单
 	MyMenu(context.Context, *emptypb.Empty) (*MenusReply, error)
 	// 检查员工是否有权限（走操作项+策略模式，供鉴权中间件调用）
 	CheckStaffPermission(context.Context, *CheckStaffPermissionRequest) (*v12.Bool, error)
@@ -692,7 +707,7 @@ type BaseIamPortalPlusServer interface {
 	DelRoleStaff(context.Context, *RoleStaffRequest) (*v12.Bool, error)
 	// 添加角色的员工
 	AddRoleStaff(context.Context, *RoleStaffRequest) (*v12.Bool, error)
-	// [免鉴权] 获取上传凭证
+	// [免权限] 获取上传凭证
 	GetUploadCredential(context.Context, *v13.GetUploadCredentialByMicroRequest) (*v13.GetUploadCredentialReply, error)
 	// 获取部门下的员工信息
 	GetDepartmentStaffs(context.Context, *GetDepartmentStaffsRequest) (*StaffPortalRowsReply, error)
@@ -704,11 +719,11 @@ type BaseIamPortalPlusServer interface {
 	ListGroupStaff(context.Context, *GroupRelPortalRequest) (*StaffPortalListReply, error)
 	// 删除校验组下的老师
 	DelGroupStaffByGroupIDAndStaffs(context.Context, *DelGroupRelPortalRequest) (*v12.Bool, error)
-	// [免鉴权] 获取可访问租户的部门公开信息
+	// [免权限] 获取可访问租户的部门公开信息
 	QueryAccessibleDepartments(context.Context, *QueryDepartmentPortalCrossTenantRequest) (*DepartmentPublicMultiReply, error)
-	// [免鉴权] 获取当前租户的员工信息列表
+	// [免权限] 获取当前租户的员工信息列表
 	ListMyStaffs(context.Context, *ListStaffPortalRequest) (*StaffPortalListReply, error)
-	// [免鉴权] 获取可访问租户的员工公开信息
+	// [免权限] 获取可访问租户的员工公开信息
 	QueryAccessibleStaffs(context.Context, *QueryStaffPortalCrossTenantRequest) (*StaffPublicMultiReply, error)
 	// 租户查询范围内的员工档案列表
 	ListStaffRecords(context.Context, *ListStaffPortalCrossTenantRequest) (*ListStaffRecordsReply, error)
@@ -757,6 +772,9 @@ func (UnimplementedBaseIamPortalPlusServer) Logout(context.Context, *emptypb.Emp
 }
 func (UnimplementedBaseIamPortalPlusServer) ChangePassword(context.Context, *ChangePasswordRequest) (*v12.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method ChangePassword not implemented")
+}
+func (UnimplementedBaseIamPortalPlusServer) ResetStaffPassword(context.Context, *ResetStaffPasswordRequest) (*v12.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResetStaffPassword not implemented")
 }
 func (UnimplementedBaseIamPortalPlusServer) GetStaffInfo(context.Context, *StaffInfoRequest) (*AuthReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetStaffInfo not implemented")
@@ -1030,6 +1048,24 @@ func _BaseIamPortalPlus_ChangePassword_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamPortalPlusServer).ChangePassword(ctx, req.(*ChangePasswordRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseIamPortalPlus_ResetStaffPassword_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResetStaffPasswordRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseIamPortalPlusServer).ResetStaffPassword(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseIamPortalPlus_ResetStaffPassword_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseIamPortalPlusServer).ResetStaffPassword(ctx, req.(*ResetStaffPasswordRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1738,6 +1774,10 @@ var BaseIamPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ChangePassword",
 			Handler:    _BaseIamPortalPlus_ChangePassword_Handler,
+		},
+		{
+			MethodName: "ResetStaffPassword",
+			Handler:    _BaseIamPortalPlus_ResetStaffPassword_Handler,
 		},
 		{
 			MethodName: "GetStaffInfo",

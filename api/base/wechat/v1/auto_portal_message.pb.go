@@ -1076,9 +1076,10 @@ const file_base_wechat_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"(base/wechat/v1/auto_portal_message.proto\x12\x0fapi.base.wechat\x1a\x19apicommon/v1/common.proto\x1a\x1bbuf/validate/validate.proto\"6\n" +
 	"\x1bOneMiniprogramPortalRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
-	"\x1dMultiMiniprogramPortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xcc\x01\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"=\n" +
+	"\x1dMultiMiniprogramPortalRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xcc\x01\n" +
 	"\x1bAddMiniprogramPortalRequest\x12 \n" +
 	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x04name\x88\x01\x01\x12 \n" +
 	"\x04type\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x01R\x04type\x88\x01\x01\x12)\n" +
@@ -1086,9 +1087,10 @@ const file_base_wechat_v1_auto_portal_message_proto_rawDesc = "" +
 	"\tsecretKey\x18\xd4\x01 \x01(\tB\r\xbaH\n" +
 	"\xc8\x01\x01r\x05\x10\x01\x18\xff\x01R\tsecretKeyB\a\n" +
 	"\x05_nameB\a\n" +
-	"\x05_type\"n\n" +
-	" BatchAddMiniprogramPortalRequest\x12J\n" +
-	"\x04data\x18\x01 \x03(\v2,.api.base.wechat.AddMiniprogramPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xa5\x02\n" +
+	"\x05_type\"p\n" +
+	" BatchAddMiniprogramPortalRequest\x12L\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.base.wechat.AddMiniprogramPortalRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xa5\x02\n" +
 	"\x1cEditMiniprogramPortalRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x04name\x88\x01\x01\x12 \n" +
@@ -1102,9 +1104,10 @@ const file_base_wechat_v1_auto_portal_message_proto_rawDesc = "" +
 	"\t_secretIDB\f\n" +
 	"\n" +
 	"_secretKeyB\t\n" +
-	"\a_switch\"p\n" +
-	"!BatchEditMiniprogramPortalRequest\x12K\n" +
-	"\x04data\x18\x01 \x03(\v2-.api.base.wechat.EditMiniprogramPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xc8\b\n" +
+	"\a_switch\"r\n" +
+	"!BatchEditMiniprogramPortalRequest\x12M\n" +
+	"\x04data\x18\x01 \x03(\v2-.api.base.wechat.EditMiniprogramPortalRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xdd\b\n" +
 	"\x1dQueryMiniprogramPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x17\n" +
@@ -1130,9 +1133,10 @@ const file_base_wechat_v1_auto_portal_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\rR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x11R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x12R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x11R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x12R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\a\n" +
@@ -1152,7 +1156,7 @@ const file_base_wechat_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xca\b\n" +
+	"\a_offset\"\xdf\b\n" +
 	"\x1cListMiniprogramPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x17\n" +
@@ -1178,9 +1182,10 @@ const file_base_wechat_v1_auto_portal_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\rR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x11R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x12R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x11R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\a\n" +

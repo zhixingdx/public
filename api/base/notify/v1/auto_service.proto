@@ -22,7 +22,7 @@ service BaseNotifyManage {
   // 恢复邮件配置归档
   rpc RestoreMailConfig(RestoreMailConfigRequest) returns (MailConfigDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/notify/manage/MailConfig/restore"
+      post: "/api/base/notify/manage/mailConfig/restore"
       body: "*"
     };
   }
@@ -30,7 +30,7 @@ service BaseNotifyManage {
   // 添加邮件配置
   rpc AddMailConfig(AddMailConfigRequest) returns (MailConfigDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/notify/manage/MailConfig/add"
+      post: "/api/base/notify/manage/mailConfig/add"
       body: "*"
     };
   }
@@ -38,25 +38,25 @@ service BaseNotifyManage {
   // 编辑邮件配置
   rpc EditMailConfig(EditMailConfigRequest) returns (MailConfigDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/notify/manage/MailConfig/edit"
+      post: "/api/base/notify/manage/mailConfig/edit"
       body: "*"
     };
   }
 
   // 获取邮件配置详情
   rpc DetailMailConfig(OneMailConfigRequest) returns (MailConfigDetailReply) {
-    option (google.api.http) = {get: "/api/base/notify/manage/MailConfig/detail"};
+    option (google.api.http) = {get: "/api/base/notify/manage/mailConfig/detail"};
   }
 
   // 获取多个邮件配置详情
   rpc MultiMailConfig(MultiMailConfigRequest) returns (MailConfigMultiReply) {
-    option (google.api.http) = {get: "/api/base/notify/manage/MailConfig/multi"};
+    option (google.api.http) = {get: "/api/base/notify/manage/mailConfig/multi"};
   }
 
   // 批量删除邮件配置
   rpc DelMailConfig(MultiMailConfigRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/base/notify/manage/MailConfig/del"
+      post: "/api/base/notify/manage/mailConfig/del"
       body: "*"
     };
   }
@@ -64,7 +64,7 @@ service BaseNotifyManage {
   // 查询单个邮件配置
   rpc QueryOneMailConfig(QueryMailConfigRequest) returns (MailConfigDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/notify/manage/MailConfig/queryOne"
+      post: "/api/base/notify/manage/mailConfig/queryOne"
       body: "*"
     };
   }
@@ -72,7 +72,7 @@ service BaseNotifyManage {
   // 查询邮件配置
   rpc QueryMailConfig(QueryMailConfigRequest) returns (MailConfigMultiReply) {
     option (google.api.http) = {
-      post: "/api/base/notify/manage/MailConfig/query"
+      post: "/api/base/notify/manage/mailConfig/query"
       body: "*"
     };
   }
@@ -80,7 +80,7 @@ service BaseNotifyManage {
   // 查询邮件配置数量
   rpc CountMailConfig(QueryMailConfigRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/base/notify/manage/MailConfig/count"
+      post: "/api/base/notify/manage/mailConfig/count"
       body: "*"
     };
   }
@@ -88,7 +88,7 @@ service BaseNotifyManage {
   // 获取邮件配置列表
   rpc ListMailConfig(ListMailConfigRequest) returns (MailConfigListReply) {
     option (google.api.http) = {
-      post: "/api/base/notify/manage/MailConfig/list"
+      post: "/api/base/notify/manage/mailConfig/list"
       body: "*"
     };
   }
@@ -96,7 +96,7 @@ service BaseNotifyManage {
   // 批量启用邮件配置
   rpc EnableMailConfig(MultiMailConfigRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/base/notify/manage/MailConfig/enable"
+      post: "/api/base/notify/manage/mailConfig/enable"
       body: "*"
     };
   }
@@ -104,7 +104,7 @@ service BaseNotifyManage {
   // 批量禁用邮件配置
   rpc DisableMailConfig(MultiMailConfigRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/base/notify/manage/MailConfig/disable"
+      post: "/api/base/notify/manage/mailConfig/disable"
       body: "*"
     };
   }

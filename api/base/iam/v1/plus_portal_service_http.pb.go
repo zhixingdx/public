@@ -61,6 +61,7 @@ const OperationBaseIamPortalPlusMyMenu = "/api.base.iam.BaseIamPortalPlus/MyMenu
 const OperationBaseIamPortalPlusOAuthGetUserTenants = "/api.base.iam.BaseIamPortalPlus/OAuthGetUserTenants"
 const OperationBaseIamPortalPlusQueryAccessibleDepartments = "/api.base.iam.BaseIamPortalPlus/QueryAccessibleDepartments"
 const OperationBaseIamPortalPlusQueryAccessibleStaffs = "/api.base.iam.BaseIamPortalPlus/QueryAccessibleStaffs"
+const OperationBaseIamPortalPlusResetStaffPassword = "/api.base.iam.BaseIamPortalPlus/ResetStaffPassword"
 const OperationBaseIamPortalPlusThirdOAuthAccessToken = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthAccessToken"
 const OperationBaseIamPortalPlusThirdOAuthProviderAccount = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthProviderAccount"
 const OperationBaseIamPortalPlusThirdOAuthRefreshToken = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthRefreshToken"
@@ -76,7 +77,7 @@ type BaseIamPortalPlusHTTPServer interface {
 	AddRoleStaff(context.Context, *RoleStaffRequest) (*v12.Bool, error)
 	// AutoCreateStaffForPlatformUser [免鉴权] 使用平台用户登录态，按独立准入策略自动创建并返回员工身份
 	AutoCreateStaffForPlatformUser(context.Context, *PlatformUserAutoCreateStaffRequest) (*StaffRowsReply, error)
-	// ChangePassword [免鉴权] 修改密码
+	// ChangePassword [免权限] 修改密码
 	ChangePassword(context.Context, *ChangePasswordRequest) (*v12.Bool, error)
 	// CheckStaffPermission 检查员工是否有权限（走操作项+策略模式，供鉴权中间件调用）
 	CheckStaffPermission(context.Context, *CheckStaffPermissionRequest) (*v12.Bool, error)
@@ -96,7 +97,7 @@ type BaseIamPortalPlusHTTPServer interface {
 	GetImageCaptcha(context.Context, *emptypb.Empty) (*v11.ImageCaptchaReply, error)
 	// GetMergedRoleTree 获取融合的角色树
 	GetMergedRoleTree(context.Context, *ChildTenantScopeRequest) (*RolePortalTreeReply, error)
-	// GetPasswordKey 员工口令信封，IAM 单独签发一次性挑战。
+	// GetPasswordKey [免鉴权] 员工口令信封，IAM 单独签发一次性挑战。
 	GetPasswordKey(context.Context, *v1.PasswordKeyRequest) (*v1.PasswordKeyReply, error)
 	// GetPrivateRoleOperations 获取私有角色的操作项
 	GetPrivateRoleOperations(context.Context, *v12.Str) (*v12.StrArray, error)
@@ -106,7 +107,7 @@ type BaseIamPortalPlusHTTPServer interface {
 	GetRolePolicies(context.Context, *v12.Str) (*v12.StrArray, error)
 	// GetRoleStaffs 获取角色的员工
 	GetRoleStaffs(context.Context, *RoleRequest) (*StaffPortalMultiReply, error)
-	// GetStaffInfo [免鉴权] 获取员工信息
+	// GetStaffInfo [免权限] 获取员工信息
 	GetStaffInfo(context.Context, *StaffInfoRequest) (*AuthReply, error)
 	// GetStaffOperations 获取员工的权限操作项
 	GetStaffOperations(context.Context, *v12.Str) (*v12.StrArray, error)
@@ -120,7 +121,7 @@ type BaseIamPortalPlusHTTPServer interface {
 	GetTenantPoliciesTree(context.Context, *ChildTenantScopeRequest) (*PoliciesTreeReply, error)
 	// GetTimestamp [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(context.Context, *emptypb.Empty) (*v12.Str, error)
-	// GetUploadCredential [免鉴权] 获取上传凭证
+	// GetUploadCredential [免权限] 获取上传凭证
 	GetUploadCredential(context.Context, *v13.GetUploadCredentialByMicroRequest) (*v13.GetUploadCredentialReply, error)
 	// GetUserBindStaffs [免鉴权]
 	// 获取用户名下的租户员工及当前渠道个人版候选；未加入的候选只有租户信息，员工
@@ -128,7 +129,7 @@ type BaseIamPortalPlusHTTPServer interface {
 	GetUserBindStaffs(context.Context, *emptypb.Empty) (*StaffRowsReply, error)
 	// ListGroupStaff 获取组下的员工列表
 	ListGroupStaff(context.Context, *GroupRelPortalRequest) (*StaffPortalListReply, error)
-	// ListMyStaffs [免鉴权] 获取当前租户的员工信息列表
+	// ListMyStaffs [免权限] 获取当前租户的员工信息列表
 	ListMyStaffs(context.Context, *ListStaffPortalRequest) (*StaffPortalListReply, error)
 	// ListStaffRecords 租户查询范围内的员工档案列表
 	ListStaffRecords(context.Context, *ListStaffPortalCrossTenantRequest) (*ListStaffRecordsReply, error)
@@ -138,16 +139,18 @@ type BaseIamPortalPlusHTTPServer interface {
 	Login(context.Context, *LoginRequest) (*AuthReply, error)
 	// LoginByUser [免鉴权] 通过用户登录员工
 	LoginByUser(context.Context, *TenantStaffRequest) (*AuthReply, error)
-	// Logout [免鉴权] 退出登录
+	// Logout [免权限] 退出登录
 	Logout(context.Context, *emptypb.Empty) (*v12.Bool, error)
-	// MyMenu [免鉴权] 获取我的菜单
+	// MyMenu [免权限] 获取我的菜单
 	MyMenu(context.Context, *emptypb.Empty) (*MenusReply, error)
 	// OAuthGetUserTenants [免鉴权] OAuth 通过 access token 获取用户绑定的租户员工信息 包含权限
 	OAuthGetUserTenants(context.Context, *OAuthAccessTokenParamsRequest) (*OAuthGetUserTenantsReply, error)
-	// QueryAccessibleDepartments [免鉴权] 获取可访问租户的部门公开信息
+	// QueryAccessibleDepartments [免权限] 获取可访问租户的部门公开信息
 	QueryAccessibleDepartments(context.Context, *QueryDepartmentPortalCrossTenantRequest) (*DepartmentPublicMultiReply, error)
-	// QueryAccessibleStaffs [免鉴权] 获取可访问租户的员工公开信息
+	// QueryAccessibleStaffs [免权限] 获取可访问租户的员工公开信息
 	QueryAccessibleStaffs(context.Context, *QueryStaffPortalCrossTenantRequest) (*StaffPublicMultiReply, error)
+	// ResetStaffPassword 重置本级或受控下级单位员工密码（需管理员操作权限，使用单次 JWE 口令信封）
+	ResetStaffPassword(context.Context, *ResetStaffPasswordRequest) (*v12.Bool, error)
 	// ThirdOAuthAccessToken [免鉴权] 第三方 OAuth 通过 code 获取 access token
 	ThirdOAuthAccessToken(context.Context, *ThirdOAuthAccessTokenRequest) (*ThirdOAuthTokenResponse, error)
 	// ThirdOAuthProviderAccount [免鉴权] 第三方 OAuth 获取账号信息
@@ -174,6 +177,7 @@ func RegisterBaseIamPortalPlusHTTPServer(s *http.Server, srv BaseIamPortalPlusHT
 	r.Handle("POST", "/api/base/iam/portal/login", _BaseIamPortalPlus_Login0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/logout", _BaseIamPortalPlus_Logout0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/password/change", _BaseIamPortalPlus_ChangePassword0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/staff/password/reset", _BaseIamPortalPlus_ResetStaffPassword0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/staff/info", _BaseIamPortalPlus_GetStaffInfo0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/timestamp", _BaseIamPortalPlus_GetTimestamp0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/id/create", _BaseIamPortalPlus_CreateID0_HTTP_Handler(srv))
@@ -355,6 +359,25 @@ func _BaseIamPortalPlus_ChangePassword0_HTTP_Handler(srv BaseIamPortalPlusHTTPSe
 		http.SetOperation(ctx, OperationBaseIamPortalPlusChangePassword)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ChangePassword(ctx, req.(*ChangePasswordRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v12.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortalPlus_ResetStaffPassword0_HTTP_Handler(srv BaseIamPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ResetStaffPasswordRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalPlusResetStaffPassword)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ResetStaffPassword(ctx, req.(*ResetStaffPasswordRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -1075,7 +1098,7 @@ type BaseIamPortalPlusHTTPClient interface {
 	AddRoleStaff(ctx context.Context, req *RoleStaffRequest, opts ...http.CallOption) (rsp *v12.Bool, err error)
 	// AutoCreateStaffForPlatformUser [免鉴权] 使用平台用户登录态，按独立准入策略自动创建并返回员工身份
 	AutoCreateStaffForPlatformUser(ctx context.Context, req *PlatformUserAutoCreateStaffRequest, opts ...http.CallOption) (rsp *StaffRowsReply, err error)
-	// ChangePassword [免鉴权] 修改密码
+	// ChangePassword [免权限] 修改密码
 	ChangePassword(ctx context.Context, req *ChangePasswordRequest, opts ...http.CallOption) (rsp *v12.Bool, err error)
 	// CheckStaffPermission 检查员工是否有权限（走操作项+策略模式，供鉴权中间件调用）
 	CheckStaffPermission(ctx context.Context, req *CheckStaffPermissionRequest, opts ...http.CallOption) (rsp *v12.Bool, err error)
@@ -1095,7 +1118,7 @@ type BaseIamPortalPlusHTTPClient interface {
 	GetImageCaptcha(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v11.ImageCaptchaReply, err error)
 	// GetMergedRoleTree 获取融合的角色树
 	GetMergedRoleTree(ctx context.Context, req *ChildTenantScopeRequest, opts ...http.CallOption) (rsp *RolePortalTreeReply, err error)
-	// GetPasswordKey 员工口令信封，IAM 单独签发一次性挑战。
+	// GetPasswordKey [免鉴权] 员工口令信封，IAM 单独签发一次性挑战。
 	GetPasswordKey(ctx context.Context, req *v1.PasswordKeyRequest, opts ...http.CallOption) (rsp *v1.PasswordKeyReply, err error)
 	// GetPrivateRoleOperations 获取私有角色的操作项
 	GetPrivateRoleOperations(ctx context.Context, req *v12.Str, opts ...http.CallOption) (rsp *v12.StrArray, err error)
@@ -1105,7 +1128,7 @@ type BaseIamPortalPlusHTTPClient interface {
 	GetRolePolicies(ctx context.Context, req *v12.Str, opts ...http.CallOption) (rsp *v12.StrArray, err error)
 	// GetRoleStaffs 获取角色的员工
 	GetRoleStaffs(ctx context.Context, req *RoleRequest, opts ...http.CallOption) (rsp *StaffPortalMultiReply, err error)
-	// GetStaffInfo [免鉴权] 获取员工信息
+	// GetStaffInfo [免权限] 获取员工信息
 	GetStaffInfo(ctx context.Context, req *StaffInfoRequest, opts ...http.CallOption) (rsp *AuthReply, err error)
 	// GetStaffOperations 获取员工的权限操作项
 	GetStaffOperations(ctx context.Context, req *v12.Str, opts ...http.CallOption) (rsp *v12.StrArray, err error)
@@ -1119,7 +1142,7 @@ type BaseIamPortalPlusHTTPClient interface {
 	GetTenantPoliciesTree(ctx context.Context, req *ChildTenantScopeRequest, opts ...http.CallOption) (rsp *PoliciesTreeReply, err error)
 	// GetTimestamp [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v12.Str, err error)
-	// GetUploadCredential [免鉴权] 获取上传凭证
+	// GetUploadCredential [免权限] 获取上传凭证
 	GetUploadCredential(ctx context.Context, req *v13.GetUploadCredentialByMicroRequest, opts ...http.CallOption) (rsp *v13.GetUploadCredentialReply, err error)
 	// GetUserBindStaffs [免鉴权]
 	// 获取用户名下的租户员工及当前渠道个人版候选；未加入的候选只有租户信息，员工
@@ -1127,7 +1150,7 @@ type BaseIamPortalPlusHTTPClient interface {
 	GetUserBindStaffs(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *StaffRowsReply, err error)
 	// ListGroupStaff 获取组下的员工列表
 	ListGroupStaff(ctx context.Context, req *GroupRelPortalRequest, opts ...http.CallOption) (rsp *StaffPortalListReply, err error)
-	// ListMyStaffs [免鉴权] 获取当前租户的员工信息列表
+	// ListMyStaffs [免权限] 获取当前租户的员工信息列表
 	ListMyStaffs(ctx context.Context, req *ListStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalListReply, err error)
 	// ListStaffRecords 租户查询范围内的员工档案列表
 	ListStaffRecords(ctx context.Context, req *ListStaffPortalCrossTenantRequest, opts ...http.CallOption) (rsp *ListStaffRecordsReply, err error)
@@ -1137,16 +1160,18 @@ type BaseIamPortalPlusHTTPClient interface {
 	Login(ctx context.Context, req *LoginRequest, opts ...http.CallOption) (rsp *AuthReply, err error)
 	// LoginByUser [免鉴权] 通过用户登录员工
 	LoginByUser(ctx context.Context, req *TenantStaffRequest, opts ...http.CallOption) (rsp *AuthReply, err error)
-	// Logout [免鉴权] 退出登录
+	// Logout [免权限] 退出登录
 	Logout(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v12.Bool, err error)
-	// MyMenu [免鉴权] 获取我的菜单
+	// MyMenu [免权限] 获取我的菜单
 	MyMenu(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *MenusReply, err error)
 	// OAuthGetUserTenants [免鉴权] OAuth 通过 access token 获取用户绑定的租户员工信息 包含权限
 	OAuthGetUserTenants(ctx context.Context, req *OAuthAccessTokenParamsRequest, opts ...http.CallOption) (rsp *OAuthGetUserTenantsReply, err error)
-	// QueryAccessibleDepartments [免鉴权] 获取可访问租户的部门公开信息
+	// QueryAccessibleDepartments [免权限] 获取可访问租户的部门公开信息
 	QueryAccessibleDepartments(ctx context.Context, req *QueryDepartmentPortalCrossTenantRequest, opts ...http.CallOption) (rsp *DepartmentPublicMultiReply, err error)
-	// QueryAccessibleStaffs [免鉴权] 获取可访问租户的员工公开信息
+	// QueryAccessibleStaffs [免权限] 获取可访问租户的员工公开信息
 	QueryAccessibleStaffs(ctx context.Context, req *QueryStaffPortalCrossTenantRequest, opts ...http.CallOption) (rsp *StaffPublicMultiReply, err error)
+	// ResetStaffPassword 重置本级或受控下级单位员工密码（需管理员操作权限，使用单次 JWE 口令信封）
+	ResetStaffPassword(ctx context.Context, req *ResetStaffPasswordRequest, opts ...http.CallOption) (rsp *v12.Bool, err error)
 	// ThirdOAuthAccessToken [免鉴权] 第三方 OAuth 通过 code 获取 access token
 	ThirdOAuthAccessToken(ctx context.Context, req *ThirdOAuthAccessTokenRequest, opts ...http.CallOption) (rsp *ThirdOAuthTokenResponse, err error)
 	// ThirdOAuthProviderAccount [免鉴权] 第三方 OAuth 获取账号信息
@@ -1225,7 +1250,7 @@ func (c *BaseIamPortalPlusHTTPClientImpl) AutoCreateStaffForPlatformUser(ctx con
 	return &out, nil
 }
 
-// ChangePassword [免鉴权] 修改密码
+// ChangePassword [免权限] 修改密码
 func (c *BaseIamPortalPlusHTTPClientImpl) ChangePassword(ctx context.Context, in *ChangePasswordRequest, opts ...http.CallOption) (*v12.Bool, error) {
 	var out v12.Bool
 	pattern := "/api/base/iam/portal/password/change"
@@ -1401,7 +1426,7 @@ func (c *BaseIamPortalPlusHTTPClientImpl) GetMergedRoleTree(ctx context.Context,
 	return &out, nil
 }
 
-// GetPasswordKey 员工口令信封，IAM 单独签发一次性挑战。
+// GetPasswordKey [免鉴权] 员工口令信封，IAM 单独签发一次性挑战。
 func (c *BaseIamPortalPlusHTTPClientImpl) GetPasswordKey(ctx context.Context, in *v1.PasswordKeyRequest, opts ...http.CallOption) (*v1.PasswordKeyReply, error) {
 	var out v1.PasswordKeyReply
 	pattern := "/api/base/iam/portal/password/key"
@@ -1487,7 +1512,7 @@ func (c *BaseIamPortalPlusHTTPClientImpl) GetRoleStaffs(ctx context.Context, in 
 	return &out, nil
 }
 
-// GetStaffInfo [免鉴权] 获取员工信息
+// GetStaffInfo [免权限] 获取员工信息
 func (c *BaseIamPortalPlusHTTPClientImpl) GetStaffInfo(ctx context.Context, in *StaffInfoRequest, opts ...http.CallOption) (*AuthReply, error) {
 	var out AuthReply
 	pattern := "/api/base/iam/portal/staff/info"
@@ -1606,7 +1631,7 @@ func (c *BaseIamPortalPlusHTTPClientImpl) GetTimestamp(ctx context.Context, in *
 	return &out, nil
 }
 
-// GetUploadCredential [免鉴权] 获取上传凭证
+// GetUploadCredential [免权限] 获取上传凭证
 func (c *BaseIamPortalPlusHTTPClientImpl) GetUploadCredential(ctx context.Context, in *v13.GetUploadCredentialByMicroRequest, opts ...http.CallOption) (*v13.GetUploadCredentialReply, error) {
 	var out v13.GetUploadCredentialReply
 	pattern := "/api/base/iam/portal/getUploadCredential"
@@ -1660,7 +1685,7 @@ func (c *BaseIamPortalPlusHTTPClientImpl) ListGroupStaff(ctx context.Context, in
 	return &out, nil
 }
 
-// ListMyStaffs [免鉴权] 获取当前租户的员工信息列表
+// ListMyStaffs [免权限] 获取当前租户的员工信息列表
 func (c *BaseIamPortalPlusHTTPClientImpl) ListMyStaffs(ctx context.Context, in *ListStaffPortalRequest, opts ...http.CallOption) (*StaffPortalListReply, error) {
 	var out StaffPortalListReply
 	pattern := "/api/base/iam/portal/staff/my/list"
@@ -1749,7 +1774,7 @@ func (c *BaseIamPortalPlusHTTPClientImpl) LoginByUser(ctx context.Context, in *T
 	return &out, nil
 }
 
-// Logout [免鉴权] 退出登录
+// Logout [免权限] 退出登录
 func (c *BaseIamPortalPlusHTTPClientImpl) Logout(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v12.Bool, error) {
 	var out v12.Bool
 	pattern := "/api/base/iam/portal/logout"
@@ -1767,7 +1792,7 @@ func (c *BaseIamPortalPlusHTTPClientImpl) Logout(ctx context.Context, in *emptyp
 	return &out, nil
 }
 
-// MyMenu [免鉴权] 获取我的菜单
+// MyMenu [免权限] 获取我的菜单
 func (c *BaseIamPortalPlusHTTPClientImpl) MyMenu(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*MenusReply, error) {
 	var out MenusReply
 	pattern := "/api/base/iam/portal/my/menu"
@@ -1802,7 +1827,7 @@ func (c *BaseIamPortalPlusHTTPClientImpl) OAuthGetUserTenants(ctx context.Contex
 	return &out, nil
 }
 
-// QueryAccessibleDepartments [免鉴权] 获取可访问租户的部门公开信息
+// QueryAccessibleDepartments [免权限] 获取可访问租户的部门公开信息
 func (c *BaseIamPortalPlusHTTPClientImpl) QueryAccessibleDepartments(ctx context.Context, in *QueryDepartmentPortalCrossTenantRequest, opts ...http.CallOption) (*DepartmentPublicMultiReply, error) {
 	var out DepartmentPublicMultiReply
 	pattern := "/api/base/iam/portal/department/accessible/query"
@@ -1820,7 +1845,7 @@ func (c *BaseIamPortalPlusHTTPClientImpl) QueryAccessibleDepartments(ctx context
 	return &out, nil
 }
 
-// QueryAccessibleStaffs [免鉴权] 获取可访问租户的员工公开信息
+// QueryAccessibleStaffs [免权限] 获取可访问租户的员工公开信息
 func (c *BaseIamPortalPlusHTTPClientImpl) QueryAccessibleStaffs(ctx context.Context, in *QueryStaffPortalCrossTenantRequest, opts ...http.CallOption) (*StaffPublicMultiReply, error) {
 	var out StaffPublicMultiReply
 	pattern := "/api/base/iam/portal/staff/accessible/query"
@@ -1829,6 +1854,24 @@ func (c *BaseIamPortalPlusHTTPClientImpl) QueryAccessibleStaffs(ctx context.Cont
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamPortalPlusQueryAccessibleStaffs),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ResetStaffPassword 重置本级或受控下级单位员工密码（需管理员操作权限，使用单次 JWE 口令信封）
+func (c *BaseIamPortalPlusHTTPClientImpl) ResetStaffPassword(ctx context.Context, in *ResetStaffPasswordRequest, opts ...http.CallOption) (*v12.Bool, error) {
+	var out v12.Bool
+	pattern := "/api/base/iam/portal/staff/password/reset"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalPlusResetStaffPassword),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

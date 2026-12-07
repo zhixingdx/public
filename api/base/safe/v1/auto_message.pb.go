@@ -33,6 +33,7 @@ type MailCaptchaDetailReply struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 脱敏收件目标
 	Target string `protobuf:"bytes,5,opt,name=target,proto3" json:"target,omitempty"`
+	// 验证码挑战标识
 	ChallengeID string `protobuf:"bytes,6,opt,name=challengeID,proto3" json:"challengeID,omitempty"`
 	// 发起者类型：user、staff 或认证服务 service
 	ActorType string `protobuf:"bytes,10,opt,name=actorType,proto3" json:"actorType,omitempty"`
@@ -382,245 +383,11 @@ func (x *MultiMailCaptchaRequest) GetTenantID() string {
 	return ""
 }
 
-type QueryMailCaptchaRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// 脱敏收件目标
-	Target *string `protobuf:"bytes,5,opt,name=target,proto3,oneof" json:"target,omitempty"`
-	ChallengeID *string `protobuf:"bytes,6,opt,name=challengeID,proto3,oneof" json:"challengeID,omitempty"`
-	// 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
-	ActorType *string `protobuf:"bytes,10,opt,name=actorType,proto3,oneof" json:"actorType,omitempty"`
-	// 发起人员或认证服务的 ID
-	ActorID *string `protobuf:"bytes,11,opt,name=actorID,proto3,oneof" json:"actorID,omitempty"`
-	// 创建时间
-	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	// 服务
-	Service *string `protobuf:"bytes,227,opt,name=service,proto3,oneof" json:"service,omitempty"`
-	// 操作
-	Action *string `protobuf:"bytes,228,opt,name=action,proto3,oneof" json:"action,omitempty"`
-	// 业务 ID
-	BizID *string `protobuf:"bytes,229,opt,name=bizID,proto3,oneof" json:"bizID,omitempty"`
-	// ID 不等于
-	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
-	// ID 包含
-	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
-	// ID 不包含
-	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 创建时间 大于
-	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
-	// 创建时间 大于等于
-	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
-	// 创建时间 小于
-	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
-	// 创建时间 小于等于
-	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
-	// 业务 ID 包含
-	BizIDIn []string `protobuf:"bytes,5081,rep,name=bizIDIn,proto3" json:"bizIDIn,omitempty"`
-	// 业务 ID 不包含
-	BizIDNotIn []string `protobuf:"bytes,5082,rep,name=bizIDNotIn,proto3" json:"bizIDNotIn,omitempty"`
-	// 条数
-	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
-	// 偏移数
-	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
-	// 排序
-	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QueryMailCaptchaRequest) Reset() {
-	*x = QueryMailCaptchaRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QueryMailCaptchaRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QueryMailCaptchaRequest) ProtoMessage() {}
-
-func (x *QueryMailCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QueryMailCaptchaRequest.ProtoReflect.Descriptor instead.
-func (*QueryMailCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *QueryMailCaptchaRequest) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return ""
-}
-
-func (x *QueryMailCaptchaRequest) GetTarget() string {
-	if x != nil && x.Target != nil {
-		return *x.Target
-	}
-	return ""
-}
-
-func (x *QueryMailCaptchaRequest) GetChallengeID() string {
-	if x != nil && x.ChallengeID != nil {
-		return *x.ChallengeID
-	}
-	return ""
-}
-
-func (x *QueryMailCaptchaRequest) GetActorType() string {
-	if x != nil && x.ActorType != nil {
-		return *x.ActorType
-	}
-	return ""
-}
-
-func (x *QueryMailCaptchaRequest) GetActorID() string {
-	if x != nil && x.ActorID != nil {
-		return *x.ActorID
-	}
-	return ""
-}
-
-func (x *QueryMailCaptchaRequest) GetCreateTime() int64 {
-	if x != nil && x.CreateTime != nil {
-		return *x.CreateTime
-	}
-	return 0
-}
-
-func (x *QueryMailCaptchaRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
-func (x *QueryMailCaptchaRequest) GetService() string {
-	if x != nil && x.Service != nil {
-		return *x.Service
-	}
-	return ""
-}
-
-func (x *QueryMailCaptchaRequest) GetAction() string {
-	if x != nil && x.Action != nil {
-		return *x.Action
-	}
-	return ""
-}
-
-func (x *QueryMailCaptchaRequest) GetBizID() string {
-	if x != nil && x.BizID != nil {
-		return *x.BizID
-	}
-	return ""
-}
-
-func (x *QueryMailCaptchaRequest) GetIdNot() string {
-	if x != nil && x.IdNot != nil {
-		return *x.IdNot
-	}
-	return ""
-}
-
-func (x *QueryMailCaptchaRequest) GetIdIn() []string {
-	if x != nil {
-		return x.IdIn
-	}
-	return nil
-}
-
-func (x *QueryMailCaptchaRequest) GetIdNotIn() []string {
-	if x != nil {
-		return x.IdNotIn
-	}
-	return nil
-}
-
-func (x *QueryMailCaptchaRequest) GetCreateTimeGt() int64 {
-	if x != nil && x.CreateTimeGt != nil {
-		return *x.CreateTimeGt
-	}
-	return 0
-}
-
-func (x *QueryMailCaptchaRequest) GetCreateTimeGte() int64 {
-	if x != nil && x.CreateTimeGte != nil {
-		return *x.CreateTimeGte
-	}
-	return 0
-}
-
-func (x *QueryMailCaptchaRequest) GetCreateTimeLt() int64 {
-	if x != nil && x.CreateTimeLt != nil {
-		return *x.CreateTimeLt
-	}
-	return 0
-}
-
-func (x *QueryMailCaptchaRequest) GetCreateTimeLte() int64 {
-	if x != nil && x.CreateTimeLte != nil {
-		return *x.CreateTimeLte
-	}
-	return 0
-}
-
-func (x *QueryMailCaptchaRequest) GetBizIDIn() []string {
-	if x != nil {
-		return x.BizIDIn
-	}
-	return nil
-}
-
-func (x *QueryMailCaptchaRequest) GetBizIDNotIn() []string {
-	if x != nil {
-		return x.BizIDNotIn
-	}
-	return nil
-}
-
-func (x *QueryMailCaptchaRequest) GetLimit() int32 {
-	if x != nil && x.Limit != nil {
-		return *x.Limit
-	}
-	return 0
-}
-
-func (x *QueryMailCaptchaRequest) GetOffset() int64 {
-	if x != nil && x.Offset != nil {
-		return *x.Offset
-	}
-	return 0
-}
-
-func (x *QueryMailCaptchaRequest) GetSortOrder() []*v1.SortOrder {
-	if x != nil {
-		return x.SortOrder
-	}
-	return nil
-}
-
 type ListMailCaptchaRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// 脱敏收件目标
-	Target *string `protobuf:"bytes,5,opt,name=target,proto3,oneof" json:"target,omitempty"`
+	// 验证码挑战标识
 	ChallengeID *string `protobuf:"bytes,6,opt,name=challengeID,proto3,oneof" json:"challengeID,omitempty"`
 	// 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
 	ActorType *string `protobuf:"bytes,10,opt,name=actorType,proto3,oneof" json:"actorType,omitempty"`
@@ -666,7 +433,7 @@ type ListMailCaptchaRequest struct {
 
 func (x *ListMailCaptchaRequest) Reset() {
 	*x = ListMailCaptchaRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[6]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -678,7 +445,7 @@ func (x *ListMailCaptchaRequest) String() string {
 func (*ListMailCaptchaRequest) ProtoMessage() {}
 
 func (x *ListMailCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[6]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -691,19 +458,12 @@ func (x *ListMailCaptchaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMailCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*ListMailCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{6}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ListMailCaptchaRequest) GetId() string {
 	if x != nil && x.Id != nil {
 		return *x.Id
-	}
-	return ""
-}
-
-func (x *ListMailCaptchaRequest) GetTarget() string {
-	if x != nil && x.Target != nil {
-		return *x.Target
 	}
 	return ""
 }
@@ -854,6 +614,7 @@ type PhoneCaptchaDetailReply struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 脱敏收件目标
 	Target string `protobuf:"bytes,5,opt,name=target,proto3" json:"target,omitempty"`
+	// 验证码挑战标识
 	ChallengeID string `protobuf:"bytes,6,opt,name=challengeID,proto3" json:"challengeID,omitempty"`
 	// 发起者类型：user、staff 或认证服务 service
 	ActorType string `protobuf:"bytes,10,opt,name=actorType,proto3" json:"actorType,omitempty"`
@@ -875,7 +636,7 @@ type PhoneCaptchaDetailReply struct {
 
 func (x *PhoneCaptchaDetailReply) Reset() {
 	*x = PhoneCaptchaDetailReply{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[7]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -887,7 +648,7 @@ func (x *PhoneCaptchaDetailReply) String() string {
 func (*PhoneCaptchaDetailReply) ProtoMessage() {}
 
 func (x *PhoneCaptchaDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[7]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -900,7 +661,7 @@ func (x *PhoneCaptchaDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PhoneCaptchaDetailReply.ProtoReflect.Descriptor instead.
 func (*PhoneCaptchaDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{7}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *PhoneCaptchaDetailReply) GetId() string {
@@ -982,7 +743,7 @@ type PhoneCaptchaMultiReply struct {
 
 func (x *PhoneCaptchaMultiReply) Reset() {
 	*x = PhoneCaptchaMultiReply{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[8]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -994,7 +755,7 @@ func (x *PhoneCaptchaMultiReply) String() string {
 func (*PhoneCaptchaMultiReply) ProtoMessage() {}
 
 func (x *PhoneCaptchaMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[8]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1007,7 +768,7 @@ func (x *PhoneCaptchaMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PhoneCaptchaMultiReply.ProtoReflect.Descriptor instead.
 func (*PhoneCaptchaMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{8}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *PhoneCaptchaMultiReply) GetData() []*PhoneCaptchaDetailReply {
@@ -1035,7 +796,7 @@ type PhoneCaptchaListReply struct {
 
 func (x *PhoneCaptchaListReply) Reset() {
 	*x = PhoneCaptchaListReply{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[9]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1047,7 +808,7 @@ func (x *PhoneCaptchaListReply) String() string {
 func (*PhoneCaptchaListReply) ProtoMessage() {}
 
 func (x *PhoneCaptchaListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[9]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1060,7 +821,7 @@ func (x *PhoneCaptchaListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PhoneCaptchaListReply.ProtoReflect.Descriptor instead.
 func (*PhoneCaptchaListReply) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{9}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *PhoneCaptchaListReply) GetData() []*PhoneCaptchaDetailReply {
@@ -1109,7 +870,7 @@ type OnePhoneCaptchaRequest struct {
 
 func (x *OnePhoneCaptchaRequest) Reset() {
 	*x = OnePhoneCaptchaRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[10]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1121,7 +882,7 @@ func (x *OnePhoneCaptchaRequest) String() string {
 func (*OnePhoneCaptchaRequest) ProtoMessage() {}
 
 func (x *OnePhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[10]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1134,7 +895,7 @@ func (x *OnePhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnePhoneCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*OnePhoneCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{10}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *OnePhoneCaptchaRequest) GetId() string {
@@ -1161,7 +922,7 @@ type MultiPhoneCaptchaRequest struct {
 
 func (x *MultiPhoneCaptchaRequest) Reset() {
 	*x = MultiPhoneCaptchaRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[11]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1173,7 +934,7 @@ func (x *MultiPhoneCaptchaRequest) String() string {
 func (*MultiPhoneCaptchaRequest) ProtoMessage() {}
 
 func (x *MultiPhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[11]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1186,7 +947,7 @@ func (x *MultiPhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiPhoneCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*MultiPhoneCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{11}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *MultiPhoneCaptchaRequest) GetIds() []string {
@@ -1203,245 +964,11 @@ func (x *MultiPhoneCaptchaRequest) GetTenantID() string {
 	return ""
 }
 
-type QueryPhoneCaptchaRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// 脱敏收件目标
-	Target *string `protobuf:"bytes,5,opt,name=target,proto3,oneof" json:"target,omitempty"`
-	ChallengeID *string `protobuf:"bytes,6,opt,name=challengeID,proto3,oneof" json:"challengeID,omitempty"`
-	// 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
-	ActorType *string `protobuf:"bytes,10,opt,name=actorType,proto3,oneof" json:"actorType,omitempty"`
-	// 发起人员或认证服务的 ID
-	ActorID *string `protobuf:"bytes,11,opt,name=actorID,proto3,oneof" json:"actorID,omitempty"`
-	// 创建时间
-	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	// 服务
-	Service *string `protobuf:"bytes,227,opt,name=service,proto3,oneof" json:"service,omitempty"`
-	// 操作
-	Action *string `protobuf:"bytes,228,opt,name=action,proto3,oneof" json:"action,omitempty"`
-	// 业务 ID
-	BizID *string `protobuf:"bytes,229,opt,name=bizID,proto3,oneof" json:"bizID,omitempty"`
-	// ID 不等于
-	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
-	// ID 包含
-	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
-	// ID 不包含
-	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 创建时间 大于
-	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
-	// 创建时间 大于等于
-	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
-	// 创建时间 小于
-	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
-	// 创建时间 小于等于
-	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
-	// 业务 ID 包含
-	BizIDIn []string `protobuf:"bytes,5081,rep,name=bizIDIn,proto3" json:"bizIDIn,omitempty"`
-	// 业务 ID 不包含
-	BizIDNotIn []string `protobuf:"bytes,5082,rep,name=bizIDNotIn,proto3" json:"bizIDNotIn,omitempty"`
-	// 条数
-	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
-	// 偏移数
-	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
-	// 排序
-	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QueryPhoneCaptchaRequest) Reset() {
-	*x = QueryPhoneCaptchaRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[12]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QueryPhoneCaptchaRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QueryPhoneCaptchaRequest) ProtoMessage() {}
-
-func (x *QueryPhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[12]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QueryPhoneCaptchaRequest.ProtoReflect.Descriptor instead.
-func (*QueryPhoneCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *QueryPhoneCaptchaRequest) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return ""
-}
-
-func (x *QueryPhoneCaptchaRequest) GetTarget() string {
-	if x != nil && x.Target != nil {
-		return *x.Target
-	}
-	return ""
-}
-
-func (x *QueryPhoneCaptchaRequest) GetChallengeID() string {
-	if x != nil && x.ChallengeID != nil {
-		return *x.ChallengeID
-	}
-	return ""
-}
-
-func (x *QueryPhoneCaptchaRequest) GetActorType() string {
-	if x != nil && x.ActorType != nil {
-		return *x.ActorType
-	}
-	return ""
-}
-
-func (x *QueryPhoneCaptchaRequest) GetActorID() string {
-	if x != nil && x.ActorID != nil {
-		return *x.ActorID
-	}
-	return ""
-}
-
-func (x *QueryPhoneCaptchaRequest) GetCreateTime() int64 {
-	if x != nil && x.CreateTime != nil {
-		return *x.CreateTime
-	}
-	return 0
-}
-
-func (x *QueryPhoneCaptchaRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
-func (x *QueryPhoneCaptchaRequest) GetService() string {
-	if x != nil && x.Service != nil {
-		return *x.Service
-	}
-	return ""
-}
-
-func (x *QueryPhoneCaptchaRequest) GetAction() string {
-	if x != nil && x.Action != nil {
-		return *x.Action
-	}
-	return ""
-}
-
-func (x *QueryPhoneCaptchaRequest) GetBizID() string {
-	if x != nil && x.BizID != nil {
-		return *x.BizID
-	}
-	return ""
-}
-
-func (x *QueryPhoneCaptchaRequest) GetIdNot() string {
-	if x != nil && x.IdNot != nil {
-		return *x.IdNot
-	}
-	return ""
-}
-
-func (x *QueryPhoneCaptchaRequest) GetIdIn() []string {
-	if x != nil {
-		return x.IdIn
-	}
-	return nil
-}
-
-func (x *QueryPhoneCaptchaRequest) GetIdNotIn() []string {
-	if x != nil {
-		return x.IdNotIn
-	}
-	return nil
-}
-
-func (x *QueryPhoneCaptchaRequest) GetCreateTimeGt() int64 {
-	if x != nil && x.CreateTimeGt != nil {
-		return *x.CreateTimeGt
-	}
-	return 0
-}
-
-func (x *QueryPhoneCaptchaRequest) GetCreateTimeGte() int64 {
-	if x != nil && x.CreateTimeGte != nil {
-		return *x.CreateTimeGte
-	}
-	return 0
-}
-
-func (x *QueryPhoneCaptchaRequest) GetCreateTimeLt() int64 {
-	if x != nil && x.CreateTimeLt != nil {
-		return *x.CreateTimeLt
-	}
-	return 0
-}
-
-func (x *QueryPhoneCaptchaRequest) GetCreateTimeLte() int64 {
-	if x != nil && x.CreateTimeLte != nil {
-		return *x.CreateTimeLte
-	}
-	return 0
-}
-
-func (x *QueryPhoneCaptchaRequest) GetBizIDIn() []string {
-	if x != nil {
-		return x.BizIDIn
-	}
-	return nil
-}
-
-func (x *QueryPhoneCaptchaRequest) GetBizIDNotIn() []string {
-	if x != nil {
-		return x.BizIDNotIn
-	}
-	return nil
-}
-
-func (x *QueryPhoneCaptchaRequest) GetLimit() int32 {
-	if x != nil && x.Limit != nil {
-		return *x.Limit
-	}
-	return 0
-}
-
-func (x *QueryPhoneCaptchaRequest) GetOffset() int64 {
-	if x != nil && x.Offset != nil {
-		return *x.Offset
-	}
-	return 0
-}
-
-func (x *QueryPhoneCaptchaRequest) GetSortOrder() []*v1.SortOrder {
-	if x != nil {
-		return x.SortOrder
-	}
-	return nil
-}
-
 type ListPhoneCaptchaRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// 脱敏收件目标
-	Target *string `protobuf:"bytes,5,opt,name=target,proto3,oneof" json:"target,omitempty"`
+	// 验证码挑战标识
 	ChallengeID *string `protobuf:"bytes,6,opt,name=challengeID,proto3,oneof" json:"challengeID,omitempty"`
 	// 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
 	ActorType *string `protobuf:"bytes,10,opt,name=actorType,proto3,oneof" json:"actorType,omitempty"`
@@ -1487,7 +1014,7 @@ type ListPhoneCaptchaRequest struct {
 
 func (x *ListPhoneCaptchaRequest) Reset() {
 	*x = ListPhoneCaptchaRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[13]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1499,7 +1026,7 @@ func (x *ListPhoneCaptchaRequest) String() string {
 func (*ListPhoneCaptchaRequest) ProtoMessage() {}
 
 func (x *ListPhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[13]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1512,19 +1039,12 @@ func (x *ListPhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPhoneCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*ListPhoneCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{13}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListPhoneCaptchaRequest) GetId() string {
 	if x != nil && x.Id != nil {
 		return *x.Id
-	}
-	return ""
-}
-
-func (x *ListPhoneCaptchaRequest) GetTarget() string {
-	if x != nil && x.Target != nil {
-		return *x.Target
 	}
 	return ""
 }
@@ -1673,7 +1193,9 @@ type SensitiveWordDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,6,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,7,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -1693,7 +1215,7 @@ type SensitiveWordDetailReply struct {
 
 func (x *SensitiveWordDetailReply) Reset() {
 	*x = SensitiveWordDetailReply{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[14]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1705,7 +1227,7 @@ func (x *SensitiveWordDetailReply) String() string {
 func (*SensitiveWordDetailReply) ProtoMessage() {}
 
 func (x *SensitiveWordDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[14]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1718,7 +1240,7 @@ func (x *SensitiveWordDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SensitiveWordDetailReply.ProtoReflect.Descriptor instead.
 func (*SensitiveWordDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{14}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *SensitiveWordDetailReply) GetId() string {
@@ -1793,7 +1315,7 @@ type SensitiveWordMultiReply struct {
 
 func (x *SensitiveWordMultiReply) Reset() {
 	*x = SensitiveWordMultiReply{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[15]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1805,7 +1327,7 @@ func (x *SensitiveWordMultiReply) String() string {
 func (*SensitiveWordMultiReply) ProtoMessage() {}
 
 func (x *SensitiveWordMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[15]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1818,7 +1340,7 @@ func (x *SensitiveWordMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SensitiveWordMultiReply.ProtoReflect.Descriptor instead.
 func (*SensitiveWordMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{15}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *SensitiveWordMultiReply) GetData() []*SensitiveWordDetailReply {
@@ -1832,7 +1354,9 @@ type SensitiveWordRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,6,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,7,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -1852,7 +1376,7 @@ type SensitiveWordRowsItem struct {
 
 func (x *SensitiveWordRowsItem) Reset() {
 	*x = SensitiveWordRowsItem{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[16]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1864,7 +1388,7 @@ func (x *SensitiveWordRowsItem) String() string {
 func (*SensitiveWordRowsItem) ProtoMessage() {}
 
 func (x *SensitiveWordRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[16]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1877,7 +1401,7 @@ func (x *SensitiveWordRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SensitiveWordRowsItem.ProtoReflect.Descriptor instead.
 func (*SensitiveWordRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{16}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *SensitiveWordRowsItem) GetId() string {
@@ -1952,7 +1476,7 @@ type SensitiveWordRowsReply struct {
 
 func (x *SensitiveWordRowsReply) Reset() {
 	*x = SensitiveWordRowsReply{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[17]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1964,7 +1488,7 @@ func (x *SensitiveWordRowsReply) String() string {
 func (*SensitiveWordRowsReply) ProtoMessage() {}
 
 func (x *SensitiveWordRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[17]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1977,7 +1501,7 @@ func (x *SensitiveWordRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SensitiveWordRowsReply.ProtoReflect.Descriptor instead.
 func (*SensitiveWordRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{17}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *SensitiveWordRowsReply) GetData() []*SensitiveWordRowsItem {
@@ -2005,7 +1529,7 @@ type SensitiveWordListReply struct {
 
 func (x *SensitiveWordListReply) Reset() {
 	*x = SensitiveWordListReply{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[18]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2017,7 +1541,7 @@ func (x *SensitiveWordListReply) String() string {
 func (*SensitiveWordListReply) ProtoMessage() {}
 
 func (x *SensitiveWordListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[18]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2030,7 +1554,7 @@ func (x *SensitiveWordListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SensitiveWordListReply.ProtoReflect.Descriptor instead.
 func (*SensitiveWordListReply) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{18}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *SensitiveWordListReply) GetData() []*SensitiveWordRowsItem {
@@ -2078,7 +1602,7 @@ type OneSensitiveWordRequest struct {
 
 func (x *OneSensitiveWordRequest) Reset() {
 	*x = OneSensitiveWordRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[19]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2090,7 +1614,7 @@ func (x *OneSensitiveWordRequest) String() string {
 func (*OneSensitiveWordRequest) ProtoMessage() {}
 
 func (x *OneSensitiveWordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[19]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2103,7 +1627,7 @@ func (x *OneSensitiveWordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSensitiveWordRequest.ProtoReflect.Descriptor instead.
 func (*OneSensitiveWordRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{19}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *OneSensitiveWordRequest) GetId() string {
@@ -2122,7 +1646,7 @@ type MultiSensitiveWordRequest struct {
 
 func (x *MultiSensitiveWordRequest) Reset() {
 	*x = MultiSensitiveWordRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[20]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2134,7 +1658,7 @@ func (x *MultiSensitiveWordRequest) String() string {
 func (*MultiSensitiveWordRequest) ProtoMessage() {}
 
 func (x *MultiSensitiveWordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[20]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2147,566 +1671,12 @@ func (x *MultiSensitiveWordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSensitiveWordRequest.ProtoReflect.Descriptor instead.
 func (*MultiSensitiveWordRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *MultiSensitiveWordRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
-	}
-	return nil
-}
-
-type QuerySensitiveWordRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	DraftVersionID *string `protobuf:"bytes,6,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
-	PublishedVersionID *string `protobuf:"bytes,7,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
-	// 创建时间
-	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
-	// 更新时间
-	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	// ID 不等于
-	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
-	// ID 包含
-	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
-	// ID 不包含
-	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 创建时间 大于
-	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
-	// 创建时间 大于等于
-	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
-	// 创建时间 小于
-	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
-	// 创建时间 小于等于
-	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
-	// 更新时间 大于
-	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
-	// 更新时间 大于等于
-	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
-	// 更新时间 小于
-	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
-	// 更新时间 小于等于
-	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	// 创建人 不等于
-	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
-	// 创建人 包含
-	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
-	// 创建人 不包含
-	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
-	// 更新人 不等于
-	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
-	// 更新人 包含
-	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
-	// 更新人 不包含
-	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
-	// 条数
-	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
-	// 偏移数
-	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
-	// 排序
-	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuerySensitiveWordRequest) Reset() {
-	*x = QuerySensitiveWordRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[21]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuerySensitiveWordRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuerySensitiveWordRequest) ProtoMessage() {}
-
-func (x *QuerySensitiveWordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[21]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuerySensitiveWordRequest.ProtoReflect.Descriptor instead.
-func (*QuerySensitiveWordRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{21}
-}
-
-func (x *QuerySensitiveWordRequest) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordRequest) GetDraftVersionID() string {
-	if x != nil && x.DraftVersionID != nil {
-		return *x.DraftVersionID
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordRequest) GetPublishedVersionID() string {
-	if x != nil && x.PublishedVersionID != nil {
-		return *x.PublishedVersionID
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordRequest) GetCreateTime() int64 {
-	if x != nil && x.CreateTime != nil {
-		return *x.CreateTime
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordRequest) GetUpdateTime() int64 {
-	if x != nil && x.UpdateTime != nil {
-		return *x.UpdateTime
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordRequest) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordRequest) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordRequest) GetIdNot() string {
-	if x != nil && x.IdNot != nil {
-		return *x.IdNot
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordRequest) GetIdIn() []string {
-	if x != nil {
-		return x.IdIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordRequest) GetIdNotIn() []string {
-	if x != nil {
-		return x.IdNotIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordRequest) GetCreateTimeGt() int64 {
-	if x != nil && x.CreateTimeGt != nil {
-		return *x.CreateTimeGt
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordRequest) GetCreateTimeGte() int64 {
-	if x != nil && x.CreateTimeGte != nil {
-		return *x.CreateTimeGte
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordRequest) GetCreateTimeLt() int64 {
-	if x != nil && x.CreateTimeLt != nil {
-		return *x.CreateTimeLt
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordRequest) GetCreateTimeLte() int64 {
-	if x != nil && x.CreateTimeLte != nil {
-		return *x.CreateTimeLte
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordRequest) GetUpdateTimeGt() int64 {
-	if x != nil && x.UpdateTimeGt != nil {
-		return *x.UpdateTimeGt
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordRequest) GetUpdateTimeGte() int64 {
-	if x != nil && x.UpdateTimeGte != nil {
-		return *x.UpdateTimeGte
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordRequest) GetUpdateTimeLt() int64 {
-	if x != nil && x.UpdateTimeLt != nil {
-		return *x.UpdateTimeLt
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordRequest) GetUpdateTimeLte() int64 {
-	if x != nil && x.UpdateTimeLte != nil {
-		return *x.UpdateTimeLte
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordRequest) GetCreatorByStaffNot() string {
-	if x != nil && x.CreatorByStaffNot != nil {
-		return *x.CreatorByStaffNot
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordRequest) GetCreatorByStaffIn() []string {
-	if x != nil {
-		return x.CreatorByStaffIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordRequest) GetCreatorByStaffNotIn() []string {
-	if x != nil {
-		return x.CreatorByStaffNotIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordRequest) GetUpdaterByStaffNot() string {
-	if x != nil && x.UpdaterByStaffNot != nil {
-		return *x.UpdaterByStaffNot
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordRequest) GetUpdaterByStaffIn() []string {
-	if x != nil {
-		return x.UpdaterByStaffIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordRequest) GetUpdaterByStaffNotIn() []string {
-	if x != nil {
-		return x.UpdaterByStaffNotIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordRequest) GetLimit() int32 {
-	if x != nil && x.Limit != nil {
-		return *x.Limit
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordRequest) GetOffset() int64 {
-	if x != nil && x.Offset != nil {
-		return *x.Offset
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordRequest) GetSortOrder() []*v1.SortOrder {
-	if x != nil {
-		return x.SortOrder
-	}
-	return nil
-}
-
-type ListSensitiveWordRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	DraftVersionID *string `protobuf:"bytes,6,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
-	PublishedVersionID *string `protobuf:"bytes,7,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
-	// 创建时间
-	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
-	// 更新时间
-	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	// ID 不等于
-	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
-	// ID 包含
-	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
-	// ID 不包含
-	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 创建时间 大于
-	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
-	// 创建时间 大于等于
-	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
-	// 创建时间 小于
-	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
-	// 创建时间 小于等于
-	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
-	// 更新时间 大于
-	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
-	// 更新时间 大于等于
-	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
-	// 更新时间 小于
-	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
-	// 更新时间 小于等于
-	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	// 创建人 不等于
-	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
-	// 创建人 包含
-	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
-	// 创建人 不包含
-	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
-	// 更新人 不等于
-	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
-	// 更新人 包含
-	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
-	// 更新人 不包含
-	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
-	// 页码
-	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
-	// 每页条数
-	PageSize *int32 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
-	// 排序
-	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListSensitiveWordRequest) Reset() {
-	*x = ListSensitiveWordRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[22]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListSensitiveWordRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListSensitiveWordRequest) ProtoMessage() {}
-
-func (x *ListSensitiveWordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[22]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListSensitiveWordRequest.ProtoReflect.Descriptor instead.
-func (*ListSensitiveWordRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{22}
-}
-
-func (x *ListSensitiveWordRequest) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return ""
-}
-
-func (x *ListSensitiveWordRequest) GetDraftVersionID() string {
-	if x != nil && x.DraftVersionID != nil {
-		return *x.DraftVersionID
-	}
-	return ""
-}
-
-func (x *ListSensitiveWordRequest) GetPublishedVersionID() string {
-	if x != nil && x.PublishedVersionID != nil {
-		return *x.PublishedVersionID
-	}
-	return ""
-}
-
-func (x *ListSensitiveWordRequest) GetCreateTime() int64 {
-	if x != nil && x.CreateTime != nil {
-		return *x.CreateTime
-	}
-	return 0
-}
-
-func (x *ListSensitiveWordRequest) GetUpdateTime() int64 {
-	if x != nil && x.UpdateTime != nil {
-		return *x.UpdateTime
-	}
-	return 0
-}
-
-func (x *ListSensitiveWordRequest) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *ListSensitiveWordRequest) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *ListSensitiveWordRequest) GetIdNot() string {
-	if x != nil && x.IdNot != nil {
-		return *x.IdNot
-	}
-	return ""
-}
-
-func (x *ListSensitiveWordRequest) GetIdIn() []string {
-	if x != nil {
-		return x.IdIn
-	}
-	return nil
-}
-
-func (x *ListSensitiveWordRequest) GetIdNotIn() []string {
-	if x != nil {
-		return x.IdNotIn
-	}
-	return nil
-}
-
-func (x *ListSensitiveWordRequest) GetCreateTimeGt() int64 {
-	if x != nil && x.CreateTimeGt != nil {
-		return *x.CreateTimeGt
-	}
-	return 0
-}
-
-func (x *ListSensitiveWordRequest) GetCreateTimeGte() int64 {
-	if x != nil && x.CreateTimeGte != nil {
-		return *x.CreateTimeGte
-	}
-	return 0
-}
-
-func (x *ListSensitiveWordRequest) GetCreateTimeLt() int64 {
-	if x != nil && x.CreateTimeLt != nil {
-		return *x.CreateTimeLt
-	}
-	return 0
-}
-
-func (x *ListSensitiveWordRequest) GetCreateTimeLte() int64 {
-	if x != nil && x.CreateTimeLte != nil {
-		return *x.CreateTimeLte
-	}
-	return 0
-}
-
-func (x *ListSensitiveWordRequest) GetUpdateTimeGt() int64 {
-	if x != nil && x.UpdateTimeGt != nil {
-		return *x.UpdateTimeGt
-	}
-	return 0
-}
-
-func (x *ListSensitiveWordRequest) GetUpdateTimeGte() int64 {
-	if x != nil && x.UpdateTimeGte != nil {
-		return *x.UpdateTimeGte
-	}
-	return 0
-}
-
-func (x *ListSensitiveWordRequest) GetUpdateTimeLt() int64 {
-	if x != nil && x.UpdateTimeLt != nil {
-		return *x.UpdateTimeLt
-	}
-	return 0
-}
-
-func (x *ListSensitiveWordRequest) GetUpdateTimeLte() int64 {
-	if x != nil && x.UpdateTimeLte != nil {
-		return *x.UpdateTimeLte
-	}
-	return 0
-}
-
-func (x *ListSensitiveWordRequest) GetCreatorByStaffNot() string {
-	if x != nil && x.CreatorByStaffNot != nil {
-		return *x.CreatorByStaffNot
-	}
-	return ""
-}
-
-func (x *ListSensitiveWordRequest) GetCreatorByStaffIn() []string {
-	if x != nil {
-		return x.CreatorByStaffIn
-	}
-	return nil
-}
-
-func (x *ListSensitiveWordRequest) GetCreatorByStaffNotIn() []string {
-	if x != nil {
-		return x.CreatorByStaffNotIn
-	}
-	return nil
-}
-
-func (x *ListSensitiveWordRequest) GetUpdaterByStaffNot() string {
-	if x != nil && x.UpdaterByStaffNot != nil {
-		return *x.UpdaterByStaffNot
-	}
-	return ""
-}
-
-func (x *ListSensitiveWordRequest) GetUpdaterByStaffIn() []string {
-	if x != nil {
-		return x.UpdaterByStaffIn
-	}
-	return nil
-}
-
-func (x *ListSensitiveWordRequest) GetUpdaterByStaffNotIn() []string {
-	if x != nil {
-		return x.UpdaterByStaffNotIn
-	}
-	return nil
-}
-
-func (x *ListSensitiveWordRequest) GetPage() int32 {
-	if x != nil && x.Page != nil {
-		return *x.Page
-	}
-	return 0
-}
-
-func (x *ListSensitiveWordRequest) GetPageSize() int32 {
-	if x != nil && x.PageSize != nil {
-		return *x.PageSize
-	}
-	return 0
-}
-
-func (x *ListSensitiveWordRequest) GetSortOrder() []*v1.SortOrder {
-	if x != nil {
-		return x.SortOrder
 	}
 	return nil
 }
@@ -2721,7 +1691,7 @@ type SensitiveWordDraftInput struct {
 
 func (x *SensitiveWordDraftInput) Reset() {
 	*x = SensitiveWordDraftInput{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[23]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2733,7 +1703,7 @@ func (x *SensitiveWordDraftInput) String() string {
 func (*SensitiveWordDraftInput) ProtoMessage() {}
 
 func (x *SensitiveWordDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[23]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2746,7 +1716,7 @@ func (x *SensitiveWordDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SensitiveWordDraftInput.ProtoReflect.Descriptor instead.
 func (*SensitiveWordDraftInput) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *SensitiveWordDraftInput) GetEntries() []*structpb.Struct {
@@ -2767,7 +1737,7 @@ type AddSensitiveWordDraftRequest struct {
 
 func (x *AddSensitiveWordDraftRequest) Reset() {
 	*x = AddSensitiveWordDraftRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[24]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2779,7 +1749,7 @@ func (x *AddSensitiveWordDraftRequest) String() string {
 func (*AddSensitiveWordDraftRequest) ProtoMessage() {}
 
 func (x *AddSensitiveWordDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[24]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2792,7 +1762,7 @@ func (x *AddSensitiveWordDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddSensitiveWordDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddSensitiveWordDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *AddSensitiveWordDraftRequest) GetId() string {
@@ -2827,7 +1797,7 @@ type EditSensitiveWordDraftRequest struct {
 
 func (x *EditSensitiveWordDraftRequest) Reset() {
 	*x = EditSensitiveWordDraftRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[25]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2839,7 +1809,7 @@ func (x *EditSensitiveWordDraftRequest) String() string {
 func (*EditSensitiveWordDraftRequest) ProtoMessage() {}
 
 func (x *EditSensitiveWordDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[25]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2852,7 +1822,7 @@ func (x *EditSensitiveWordDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditSensitiveWordDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditSensitiveWordDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *EditSensitiveWordDraftRequest) GetId() string {
@@ -2886,7 +1856,7 @@ type PublishSensitiveWordDraftRequest struct {
 
 func (x *PublishSensitiveWordDraftRequest) Reset() {
 	*x = PublishSensitiveWordDraftRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2898,7 +1868,7 @@ func (x *PublishSensitiveWordDraftRequest) String() string {
 func (*PublishSensitiveWordDraftRequest) ProtoMessage() {}
 
 func (x *PublishSensitiveWordDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2911,7 +1881,7 @@ func (x *PublishSensitiveWordDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishSensitiveWordDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishSensitiveWordDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *PublishSensitiveWordDraftRequest) GetId() string {
@@ -2938,7 +1908,7 @@ type DelSensitiveWordDraftRequest struct {
 
 func (x *DelSensitiveWordDraftRequest) Reset() {
 	*x = DelSensitiveWordDraftRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2950,7 +1920,7 @@ func (x *DelSensitiveWordDraftRequest) String() string {
 func (*DelSensitiveWordDraftRequest) ProtoMessage() {}
 
 func (x *DelSensitiveWordDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2963,7 +1933,7 @@ func (x *DelSensitiveWordDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelSensitiveWordDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelSensitiveWordDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *DelSensitiveWordDraftRequest) GetId() string {
@@ -2992,7 +1962,7 @@ type ActivateSensitiveWordVersionRequest struct {
 
 func (x *ActivateSensitiveWordVersionRequest) Reset() {
 	*x = ActivateSensitiveWordVersionRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3004,7 +1974,7 @@ func (x *ActivateSensitiveWordVersionRequest) String() string {
 func (*ActivateSensitiveWordVersionRequest) ProtoMessage() {}
 
 func (x *ActivateSensitiveWordVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3017,7 +1987,7 @@ func (x *ActivateSensitiveWordVersionRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ActivateSensitiveWordVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateSensitiveWordVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ActivateSensitiveWordVersionRequest) GetId() string {
@@ -3038,6 +2008,7 @@ type SensitiveWordVersionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属词库标识
 	SensitiveWordID string `protobuf:"bytes,2,opt,name=sensitiveWordID,proto3" json:"sensitiveWordID,omitempty"`
 	// 完整词条列表，含 word、scene、enabled 及可选 remark
 	Entries []*structpb.Struct `protobuf:"bytes,3,rep,name=entries,proto3" json:"entries,omitempty"`
@@ -3065,7 +2036,7 @@ type SensitiveWordVersionDetailReply struct {
 
 func (x *SensitiveWordVersionDetailReply) Reset() {
 	*x = SensitiveWordVersionDetailReply{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3077,7 +2048,7 @@ func (x *SensitiveWordVersionDetailReply) String() string {
 func (*SensitiveWordVersionDetailReply) ProtoMessage() {}
 
 func (x *SensitiveWordVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3090,7 +2061,7 @@ func (x *SensitiveWordVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SensitiveWordVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*SensitiveWordVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *SensitiveWordVersionDetailReply) GetId() string {
@@ -3186,7 +2157,7 @@ type SensitiveWordVersionMultiReply struct {
 
 func (x *SensitiveWordVersionMultiReply) Reset() {
 	*x = SensitiveWordVersionMultiReply{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3198,7 +2169,7 @@ func (x *SensitiveWordVersionMultiReply) String() string {
 func (*SensitiveWordVersionMultiReply) ProtoMessage() {}
 
 func (x *SensitiveWordVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3211,7 +2182,7 @@ func (x *SensitiveWordVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SensitiveWordVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*SensitiveWordVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *SensitiveWordVersionMultiReply) GetData() []*SensitiveWordVersionDetailReply {
@@ -3225,6 +2196,7 @@ type SensitiveWordVersionRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属词库标识
 	SensitiveWordID string `protobuf:"bytes,2,opt,name=sensitiveWordID,proto3" json:"sensitiveWordID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -3250,7 +2222,7 @@ type SensitiveWordVersionRowsItem struct {
 
 func (x *SensitiveWordVersionRowsItem) Reset() {
 	*x = SensitiveWordVersionRowsItem{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3262,7 +2234,7 @@ func (x *SensitiveWordVersionRowsItem) String() string {
 func (*SensitiveWordVersionRowsItem) ProtoMessage() {}
 
 func (x *SensitiveWordVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3275,7 +2247,7 @@ func (x *SensitiveWordVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SensitiveWordVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*SensitiveWordVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *SensitiveWordVersionRowsItem) GetId() string {
@@ -3364,7 +2336,7 @@ type SensitiveWordVersionRowsReply struct {
 
 func (x *SensitiveWordVersionRowsReply) Reset() {
 	*x = SensitiveWordVersionRowsReply{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3376,7 +2348,7 @@ func (x *SensitiveWordVersionRowsReply) String() string {
 func (*SensitiveWordVersionRowsReply) ProtoMessage() {}
 
 func (x *SensitiveWordVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3389,7 +2361,7 @@ func (x *SensitiveWordVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SensitiveWordVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*SensitiveWordVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *SensitiveWordVersionRowsReply) GetData() []*SensitiveWordVersionRowsItem {
@@ -3417,7 +2389,7 @@ type SensitiveWordVersionListReply struct {
 
 func (x *SensitiveWordVersionListReply) Reset() {
 	*x = SensitiveWordVersionListReply{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3429,7 +2401,7 @@ func (x *SensitiveWordVersionListReply) String() string {
 func (*SensitiveWordVersionListReply) ProtoMessage() {}
 
 func (x *SensitiveWordVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3442,7 +2414,7 @@ func (x *SensitiveWordVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SensitiveWordVersionListReply.ProtoReflect.Descriptor instead.
 func (*SensitiveWordVersionListReply) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *SensitiveWordVersionListReply) GetData() []*SensitiveWordVersionRowsItem {
@@ -3490,7 +2462,7 @@ type OneSensitiveWordVersionRequest struct {
 
 func (x *OneSensitiveWordVersionRequest) Reset() {
 	*x = OneSensitiveWordVersionRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3502,7 +2474,7 @@ func (x *OneSensitiveWordVersionRequest) String() string {
 func (*OneSensitiveWordVersionRequest) ProtoMessage() {}
 
 func (x *OneSensitiveWordVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3515,7 +2487,7 @@ func (x *OneSensitiveWordVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSensitiveWordVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneSensitiveWordVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *OneSensitiveWordVersionRequest) GetId() string {
@@ -3534,7 +2506,7 @@ type MultiSensitiveWordVersionRequest struct {
 
 func (x *MultiSensitiveWordVersionRequest) Reset() {
 	*x = MultiSensitiveWordVersionRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3546,7 +2518,7 @@ func (x *MultiSensitiveWordVersionRequest) String() string {
 func (*MultiSensitiveWordVersionRequest) ProtoMessage() {}
 
 func (x *MultiSensitiveWordVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3559,7 +2531,7 @@ func (x *MultiSensitiveWordVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSensitiveWordVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiSensitiveWordVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *MultiSensitiveWordVersionRequest) GetIds() []string {
@@ -3569,450 +2541,11 @@ func (x *MultiSensitiveWordVersionRequest) GetIds() []string {
 	return nil
 }
 
-type QuerySensitiveWordVersionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	SensitiveWordID *string `protobuf:"bytes,2,opt,name=sensitiveWordID,proto3,oneof" json:"sensitiveWordID,omitempty"`
-	// 创建时间
-	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
-	// 更新时间
-	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 创建人
-	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
-	// 更新人
-	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	// 资源内单调递增修订号
-	Revision *int64 `protobuf:"varint,239,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
-	// 版本生命周期 取值:draft,published,deprecated
-	Status *string `protobuf:"bytes,240,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	// 完整 payload 规范化 SHA-256
-	ContentHash *string `protobuf:"bytes,241,opt,name=contentHash,proto3,oneof" json:"contentHash,omitempty"`
-	// 发布时间
-	PublishedTime *int64 `protobuf:"varint,242,opt,name=publishedTime,proto3,oneof" json:"publishedTime,omitempty"`
-	// 发布员工 ID
-	PublishedByStaff *string `protobuf:"bytes,243,opt,name=publishedByStaff,proto3,oneof" json:"publishedByStaff,omitempty"`
-	// ID 不等于
-	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
-	// ID 包含
-	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
-	// ID 不包含
-	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
-	SensitiveWordIDIn []string `protobuf:"bytes,541,rep,name=sensitiveWordIDIn,proto3" json:"sensitiveWordIDIn,omitempty"`
-	// 创建时间 大于
-	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
-	// 创建时间 大于等于
-	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
-	// 创建时间 小于
-	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
-	// 创建时间 小于等于
-	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
-	// 更新时间 大于
-	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
-	// 更新时间 大于等于
-	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
-	// 更新时间 小于
-	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
-	// 更新时间 小于等于
-	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	// 创建人 不等于
-	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
-	// 创建人 包含
-	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
-	// 创建人 不包含
-	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
-	// 更新人 不等于
-	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
-	// 更新人 包含
-	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
-	// 更新人 不包含
-	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
-	// 资源内单调递增修订号 包含
-	RevisionIn []int64 `protobuf:"varint,5281,rep,packed,name=revisionIn,proto3" json:"revisionIn,omitempty"`
-	// 资源内单调递增修订号 不包含
-	RevisionNotIn []int64 `protobuf:"varint,5282,rep,packed,name=revisionNotIn,proto3" json:"revisionNotIn,omitempty"`
-	// 资源内单调递增修订号 大于
-	RevisionGt *int64 `protobuf:"varint,5283,opt,name=revisionGt,proto3,oneof" json:"revisionGt,omitempty"`
-	// 资源内单调递增修订号 大于等于
-	RevisionGte *int64 `protobuf:"varint,5284,opt,name=revisionGte,proto3,oneof" json:"revisionGte,omitempty"`
-	// 资源内单调递增修订号 小于
-	RevisionLt *int64 `protobuf:"varint,5285,opt,name=revisionLt,proto3,oneof" json:"revisionLt,omitempty"`
-	// 资源内单调递增修订号 小于等于
-	RevisionLte *int64 `protobuf:"varint,5286,opt,name=revisionLte,proto3,oneof" json:"revisionLte,omitempty"`
-	// 版本生命周期 包含 单项取值:draft,published,deprecated
-	StatusIn []string `protobuf:"bytes,5301,rep,name=statusIn,proto3" json:"statusIn,omitempty"`
-	// 版本生命周期 不包含 单项取值:draft,published,deprecated
-	StatusNotIn []string `protobuf:"bytes,5302,rep,name=statusNotIn,proto3" json:"statusNotIn,omitempty"`
-	// 完整 payload 规范化 SHA-256 包含
-	ContentHashIn []string `protobuf:"bytes,5321,rep,name=contentHashIn,proto3" json:"contentHashIn,omitempty"`
-	// 发布时间 大于
-	PublishedTimeGt *int64 `protobuf:"varint,5343,opt,name=publishedTimeGt,proto3,oneof" json:"publishedTimeGt,omitempty"`
-	// 发布时间 大于等于
-	PublishedTimeGte *int64 `protobuf:"varint,5344,opt,name=publishedTimeGte,proto3,oneof" json:"publishedTimeGte,omitempty"`
-	// 发布时间 小于
-	PublishedTimeLt *int64 `protobuf:"varint,5345,opt,name=publishedTimeLt,proto3,oneof" json:"publishedTimeLt,omitempty"`
-	// 发布时间 小于等于
-	PublishedTimeLte *int64 `protobuf:"varint,5346,opt,name=publishedTimeLte,proto3,oneof" json:"publishedTimeLte,omitempty"`
-	// 条数
-	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
-	// 偏移数
-	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
-	// 排序
-	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QuerySensitiveWordVersionRequest) Reset() {
-	*x = QuerySensitiveWordVersionRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[36]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QuerySensitiveWordVersionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QuerySensitiveWordVersionRequest) ProtoMessage() {}
-
-func (x *QuerySensitiveWordVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[36]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QuerySensitiveWordVersionRequest.ProtoReflect.Descriptor instead.
-func (*QuerySensitiveWordVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{36}
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetSensitiveWordID() string {
-	if x != nil && x.SensitiveWordID != nil {
-		return *x.SensitiveWordID
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetCreateTime() int64 {
-	if x != nil && x.CreateTime != nil {
-		return *x.CreateTime
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetUpdateTime() int64 {
-	if x != nil && x.UpdateTime != nil {
-		return *x.UpdateTime
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetUpdaterByStaff() string {
-	if x != nil && x.UpdaterByStaff != nil {
-		return *x.UpdaterByStaff
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetRevision() int64 {
-	if x != nil && x.Revision != nil {
-		return *x.Revision
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetStatus() string {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetContentHash() string {
-	if x != nil && x.ContentHash != nil {
-		return *x.ContentHash
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetPublishedTime() int64 {
-	if x != nil && x.PublishedTime != nil {
-		return *x.PublishedTime
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetPublishedByStaff() string {
-	if x != nil && x.PublishedByStaff != nil {
-		return *x.PublishedByStaff
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetIdNot() string {
-	if x != nil && x.IdNot != nil {
-		return *x.IdNot
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetIdIn() []string {
-	if x != nil {
-		return x.IdIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetIdNotIn() []string {
-	if x != nil {
-		return x.IdNotIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetSensitiveWordIDIn() []string {
-	if x != nil {
-		return x.SensitiveWordIDIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetCreateTimeGt() int64 {
-	if x != nil && x.CreateTimeGt != nil {
-		return *x.CreateTimeGt
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetCreateTimeGte() int64 {
-	if x != nil && x.CreateTimeGte != nil {
-		return *x.CreateTimeGte
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetCreateTimeLt() int64 {
-	if x != nil && x.CreateTimeLt != nil {
-		return *x.CreateTimeLt
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetCreateTimeLte() int64 {
-	if x != nil && x.CreateTimeLte != nil {
-		return *x.CreateTimeLte
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetUpdateTimeGt() int64 {
-	if x != nil && x.UpdateTimeGt != nil {
-		return *x.UpdateTimeGt
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetUpdateTimeGte() int64 {
-	if x != nil && x.UpdateTimeGte != nil {
-		return *x.UpdateTimeGte
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetUpdateTimeLt() int64 {
-	if x != nil && x.UpdateTimeLt != nil {
-		return *x.UpdateTimeLt
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetUpdateTimeLte() int64 {
-	if x != nil && x.UpdateTimeLte != nil {
-		return *x.UpdateTimeLte
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetCreatorByStaffNot() string {
-	if x != nil && x.CreatorByStaffNot != nil {
-		return *x.CreatorByStaffNot
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetCreatorByStaffIn() []string {
-	if x != nil {
-		return x.CreatorByStaffIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetCreatorByStaffNotIn() []string {
-	if x != nil {
-		return x.CreatorByStaffNotIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetUpdaterByStaffNot() string {
-	if x != nil && x.UpdaterByStaffNot != nil {
-		return *x.UpdaterByStaffNot
-	}
-	return ""
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetUpdaterByStaffIn() []string {
-	if x != nil {
-		return x.UpdaterByStaffIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetUpdaterByStaffNotIn() []string {
-	if x != nil {
-		return x.UpdaterByStaffNotIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetRevisionIn() []int64 {
-	if x != nil {
-		return x.RevisionIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetRevisionNotIn() []int64 {
-	if x != nil {
-		return x.RevisionNotIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetRevisionGt() int64 {
-	if x != nil && x.RevisionGt != nil {
-		return *x.RevisionGt
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetRevisionGte() int64 {
-	if x != nil && x.RevisionGte != nil {
-		return *x.RevisionGte
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetRevisionLt() int64 {
-	if x != nil && x.RevisionLt != nil {
-		return *x.RevisionLt
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetRevisionLte() int64 {
-	if x != nil && x.RevisionLte != nil {
-		return *x.RevisionLte
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetStatusIn() []string {
-	if x != nil {
-		return x.StatusIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetStatusNotIn() []string {
-	if x != nil {
-		return x.StatusNotIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetContentHashIn() []string {
-	if x != nil {
-		return x.ContentHashIn
-	}
-	return nil
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetPublishedTimeGt() int64 {
-	if x != nil && x.PublishedTimeGt != nil {
-		return *x.PublishedTimeGt
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetPublishedTimeGte() int64 {
-	if x != nil && x.PublishedTimeGte != nil {
-		return *x.PublishedTimeGte
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetPublishedTimeLt() int64 {
-	if x != nil && x.PublishedTimeLt != nil {
-		return *x.PublishedTimeLt
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetPublishedTimeLte() int64 {
-	if x != nil && x.PublishedTimeLte != nil {
-		return *x.PublishedTimeLte
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetLimit() int32 {
-	if x != nil && x.Limit != nil {
-		return *x.Limit
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetOffset() int64 {
-	if x != nil && x.Offset != nil {
-		return *x.Offset
-	}
-	return 0
-}
-
-func (x *QuerySensitiveWordVersionRequest) GetSortOrder() []*v1.SortOrder {
-	if x != nil {
-		return x.SortOrder
-	}
-	return nil
-}
-
 type ListSensitiveWordVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 所属词库标识
 	SensitiveWordID *string `protobuf:"bytes,2,opt,name=sensitiveWordID,proto3,oneof" json:"sensitiveWordID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -4038,7 +2571,7 @@ type ListSensitiveWordVersionRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 所属词库标识 包含
 	SensitiveWordIDIn []string `protobuf:"bytes,541,rep,name=sensitiveWordIDIn,proto3" json:"sensitiveWordIDIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -4106,7 +2639,7 @@ type ListSensitiveWordVersionRequest struct {
 
 func (x *ListSensitiveWordVersionRequest) Reset() {
 	*x = ListSensitiveWordVersionRequest{}
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4118,7 +2651,7 @@ func (x *ListSensitiveWordVersionRequest) String() string {
 func (*ListSensitiveWordVersionRequest) ProtoMessage() {}
 
 func (x *ListSensitiveWordVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_safe_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_safe_v1_auto_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4131,7 +2664,7 @@ func (x *ListSensitiveWordVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSensitiveWordVersionRequest.ProtoReflect.Descriptor instead.
 func (*ListSensitiveWordVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_base_safe_v1_auto_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ListSensitiveWordVersionRequest) GetId() string {
@@ -4484,86 +3017,37 @@ const file_base_safe_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"[\n" +
 	"\x17MultiMailCaptchaRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xe3\a\n" +
-	"\x17QueryMailCaptchaRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
-	"\x06target\x18\x05 \x01(\tH\x01R\x06target\x88\x01\x01\x12%\n" +
-	"\vchallengeID\x18\x06 \x01(\tH\x02R\vchallengeID\x88\x01\x01\x12>\n" +
-	"\tactorType\x18\n" +
-	" \x01(\tB\x1b\xbaH\x18r\x16R\x04userR\x05staffR\aserviceH\x03R\tactorType\x88\x01\x01\x12\x1d\n" +
-	"\aactorID\x18\v \x01(\tH\x04R\aactorID\x88\x01\x01\x12$\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
-	"createTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1e\n" +
-	"\aservice\x18\xe3\x01 \x01(\tH\x06R\aservice\x88\x01\x01\x12\x1c\n" +
-	"\x06action\x18\xe4\x01 \x01(\tH\aR\x06action\x88\x01\x01\x12\x1a\n" +
-	"\x05bizID\x18\xe5\x01 \x01(\tH\bR\x05bizID\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
-	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
-	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
-	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
-	"\n" +
-	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x0eR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x0fR\x06offset\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
-	"\x03_idB\t\n" +
-	"\a_targetB\x0e\n" +
-	"\f_challengeIDB\f\n" +
-	"\n" +
-	"_actorTypeB\n" +
-	"\n" +
-	"\b_actorIDB\r\n" +
-	"\v_createTimeB\n" +
-	"\n" +
-	"\b_serviceB\t\n" +
-	"\a_actionB\b\n" +
-	"\x06_bizIDB\b\n" +
-	"\x06_idNotB\x0f\n" +
-	"\r_createTimeGtB\x10\n" +
-	"\x0e_createTimeGteB\x0f\n" +
-	"\r_createTimeLtB\x10\n" +
-	"\x0e_createTimeLteB\b\n" +
-	"\x06_limitB\t\n" +
-	"\a_offset\"\xe5\a\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xd2\a\n" +
 	"\x16ListMailCaptchaRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
-	"\x06target\x18\x05 \x01(\tH\x01R\x06target\x88\x01\x01\x12%\n" +
-	"\vchallengeID\x18\x06 \x01(\tH\x02R\vchallengeID\x88\x01\x01\x12>\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12%\n" +
+	"\vchallengeID\x18\x06 \x01(\tH\x01R\vchallengeID\x88\x01\x01\x12>\n" +
 	"\tactorType\x18\n" +
-	" \x01(\tB\x1b\xbaH\x18r\x16R\x04userR\x05staffR\aserviceH\x03R\tactorType\x88\x01\x01\x12\x1d\n" +
-	"\aactorID\x18\v \x01(\tH\x04R\aactorID\x88\x01\x01\x12$\n" +
+	" \x01(\tB\x1b\xbaH\x18r\x16R\x04userR\x05staffR\aserviceH\x02R\tactorType\x88\x01\x01\x12\x1d\n" +
+	"\aactorID\x18\v \x01(\tH\x03R\aactorID\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12\x1b\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1e\n" +
-	"\aservice\x18\xe3\x01 \x01(\tH\x06R\aservice\x88\x01\x01\x12\x1c\n" +
-	"\x06action\x18\xe4\x01 \x01(\tH\aR\x06action\x88\x01\x01\x12\x1a\n" +
-	"\x05bizID\x18\xe5\x01 \x01(\tH\bR\x05bizID\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\aservice\x18\xe3\x01 \x01(\tH\x05R\aservice\x88\x01\x01\x12\x1c\n" +
+	"\x06action\x18\xe4\x01 \x01(\tH\x06R\x06action\x88\x01\x01\x12\x1a\n" +
+	"\x05bizID\x18\xe5\x01 \x01(\tH\aR\x05bizID\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
-	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12\x19\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\tR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\n" +
+	"R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\vR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\fR\rcreateTimeLte\x88\x01\x01\x12\x19\n" +
 	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
 	"\n" +
 	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x0eR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x0fR\bpageSize\x88\x01\x01\x126\n" +
+	"bizIDNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\rR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x0eR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
-	"\x03_idB\t\n" +
-	"\a_targetB\x0e\n" +
+	"\x03_idB\x0e\n" +
 	"\f_challengeIDB\f\n" +
 	"\n" +
 	"_actorTypeB\n" +
@@ -4611,86 +3095,37 @@ const file_base_safe_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\\\n" +
 	"\x18MultiPhoneCaptchaRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xe4\a\n" +
-	"\x18QueryPhoneCaptchaRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
-	"\x06target\x18\x05 \x01(\tH\x01R\x06target\x88\x01\x01\x12%\n" +
-	"\vchallengeID\x18\x06 \x01(\tH\x02R\vchallengeID\x88\x01\x01\x12>\n" +
-	"\tactorType\x18\n" +
-	" \x01(\tB\x1b\xbaH\x18r\x16R\x04userR\x05staffR\aserviceH\x03R\tactorType\x88\x01\x01\x12\x1d\n" +
-	"\aactorID\x18\v \x01(\tH\x04R\aactorID\x88\x01\x01\x12$\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
-	"createTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1e\n" +
-	"\aservice\x18\xe3\x01 \x01(\tH\x06R\aservice\x88\x01\x01\x12\x1c\n" +
-	"\x06action\x18\xe4\x01 \x01(\tH\aR\x06action\x88\x01\x01\x12\x1a\n" +
-	"\x05bizID\x18\xe5\x01 \x01(\tH\bR\x05bizID\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
-	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
-	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
-	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
-	"\n" +
-	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x0eR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x0fR\x06offset\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
-	"\x03_idB\t\n" +
-	"\a_targetB\x0e\n" +
-	"\f_challengeIDB\f\n" +
-	"\n" +
-	"_actorTypeB\n" +
-	"\n" +
-	"\b_actorIDB\r\n" +
-	"\v_createTimeB\n" +
-	"\n" +
-	"\b_serviceB\t\n" +
-	"\a_actionB\b\n" +
-	"\x06_bizIDB\b\n" +
-	"\x06_idNotB\x0f\n" +
-	"\r_createTimeGtB\x10\n" +
-	"\x0e_createTimeGteB\x0f\n" +
-	"\r_createTimeLtB\x10\n" +
-	"\x0e_createTimeLteB\b\n" +
-	"\x06_limitB\t\n" +
-	"\a_offset\"\xe6\a\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xd3\a\n" +
 	"\x17ListPhoneCaptchaRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
-	"\x06target\x18\x05 \x01(\tH\x01R\x06target\x88\x01\x01\x12%\n" +
-	"\vchallengeID\x18\x06 \x01(\tH\x02R\vchallengeID\x88\x01\x01\x12>\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12%\n" +
+	"\vchallengeID\x18\x06 \x01(\tH\x01R\vchallengeID\x88\x01\x01\x12>\n" +
 	"\tactorType\x18\n" +
-	" \x01(\tB\x1b\xbaH\x18r\x16R\x04userR\x05staffR\aserviceH\x03R\tactorType\x88\x01\x01\x12\x1d\n" +
-	"\aactorID\x18\v \x01(\tH\x04R\aactorID\x88\x01\x01\x12$\n" +
+	" \x01(\tB\x1b\xbaH\x18r\x16R\x04userR\x05staffR\aserviceH\x02R\tactorType\x88\x01\x01\x12\x1d\n" +
+	"\aactorID\x18\v \x01(\tH\x03R\aactorID\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12\x1b\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1e\n" +
-	"\aservice\x18\xe3\x01 \x01(\tH\x06R\aservice\x88\x01\x01\x12\x1c\n" +
-	"\x06action\x18\xe4\x01 \x01(\tH\aR\x06action\x88\x01\x01\x12\x1a\n" +
-	"\x05bizID\x18\xe5\x01 \x01(\tH\bR\x05bizID\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\aservice\x18\xe3\x01 \x01(\tH\x05R\aservice\x88\x01\x01\x12\x1c\n" +
+	"\x06action\x18\xe4\x01 \x01(\tH\x06R\x06action\x88\x01\x01\x12\x1a\n" +
+	"\x05bizID\x18\xe5\x01 \x01(\tH\aR\x05bizID\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
-	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12\x19\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\tR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\n" +
+	"R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\vR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\fR\rcreateTimeLte\x88\x01\x01\x12\x19\n" +
 	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
 	"\n" +
 	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x0eR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x0fR\bpageSize\x88\x01\x01\x126\n" +
+	"bizIDNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\rR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x0eR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
-	"\x03_idB\t\n" +
-	"\a_targetB\x0e\n" +
+	"\x03_idB\x0e\n" +
 	"\f_challengeIDB\f\n" +
 	"\n" +
 	"_actorTypeB\n" +
@@ -4763,113 +3198,7 @@ const file_base_safe_v1_auto_message_proto_rawDesc = "" +
 	"\x17OneSensitiveWordRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
 	"\x19MultiSensitiveWordRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc2\v\n" +
-	"\x19QuerySensitiveWordRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
-	"\x0edraftVersionID\x18\x06 \x01(\tH\x01R\x0edraftVersionID\x88\x01\x01\x123\n" +
-	"\x12publishedVersionID\x18\a \x01(\tH\x02R\x12publishedVersionID\x88\x01\x01\x12$\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x03R\n" +
-	"createTime\x88\x01\x01\x12$\n" +
-	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x04R\n" +
-	"updateTime\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\aR\x05idNot\x88\x01\x01\x12\x13\n" +
-	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
-	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\bR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\tR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\n" +
-	"R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\vR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\fR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\rR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0eR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0fR\rupdateTimeLte\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x10R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
-	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
-	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x11R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
-	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x12R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x13R\x06offset\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
-	"\x03_idB\x11\n" +
-	"\x0f_draftVersionIDB\x15\n" +
-	"\x13_publishedVersionIDB\r\n" +
-	"\v_createTimeB\r\n" +
-	"\v_updateTimeB\x11\n" +
-	"\x0f_creatorByStaffB\x11\n" +
-	"\x0f_updaterByStaffB\b\n" +
-	"\x06_idNotB\x0f\n" +
-	"\r_createTimeGtB\x10\n" +
-	"\x0e_createTimeGteB\x0f\n" +
-	"\r_createTimeLtB\x10\n" +
-	"\x0e_createTimeLteB\x0f\n" +
-	"\r_updateTimeGtB\x10\n" +
-	"\x0e_updateTimeGteB\x0f\n" +
-	"\r_updateTimeLtB\x10\n" +
-	"\x0e_updateTimeLteB\x14\n" +
-	"\x12_creatorByStaffNotB\x14\n" +
-	"\x12_updaterByStaffNotB\b\n" +
-	"\x06_limitB\t\n" +
-	"\a_offset\"\xc4\v\n" +
-	"\x18ListSensitiveWordRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
-	"\x0edraftVersionID\x18\x06 \x01(\tH\x01R\x0edraftVersionID\x88\x01\x01\x123\n" +
-	"\x12publishedVersionID\x18\a \x01(\tH\x02R\x12publishedVersionID\x88\x01\x01\x12$\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x03R\n" +
-	"createTime\x88\x01\x01\x12$\n" +
-	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x04R\n" +
-	"updateTime\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\aR\x05idNot\x88\x01\x01\x12\x13\n" +
-	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
-	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\bR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\tR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\n" +
-	"R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\vR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\fR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\rR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0eR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0fR\rupdateTimeLte\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x10R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
-	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
-	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x11R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
-	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x12R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x13R\bpageSize\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
-	"\x03_idB\x11\n" +
-	"\x0f_draftVersionIDB\x15\n" +
-	"\x13_publishedVersionIDB\r\n" +
-	"\v_createTimeB\r\n" +
-	"\v_updateTimeB\x11\n" +
-	"\x0f_creatorByStaffB\x11\n" +
-	"\x0f_updaterByStaffB\b\n" +
-	"\x06_idNotB\x0f\n" +
-	"\r_createTimeGtB\x10\n" +
-	"\x0e_createTimeGteB\x0f\n" +
-	"\r_createTimeLtB\x10\n" +
-	"\x0e_createTimeLteB\x0f\n" +
-	"\r_updateTimeGtB\x10\n" +
-	"\x0e_updateTimeGteB\x0f\n" +
-	"\r_updateTimeLtB\x10\n" +
-	"\x0e_updateTimeLteB\x14\n" +
-	"\x12_creatorByStaffNotB\x14\n" +
-	"\x12_updaterByStaffNotB\a\n" +
-	"\x05_pageB\v\n" +
-	"\t_pageSize\"T\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"T\n" +
 	"\x17SensitiveWordDraftInput\x129\n" +
 	"\aentries\x18\x03 \x03(\v2\x17.google.protobuf.StructB\x06\xbaH\x03\xc8\x01\x01R\aentries\"\xc1\x01\n" +
 	"\x1cAddSensitiveWordDraftRequest\x12\x17\n" +
@@ -4946,97 +3275,7 @@ const file_base_safe_v1_auto_message_proto_rawDesc = "" +
 	"\x1eOneSensitiveWordVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\">\n" +
 	" MultiSensitiveWordVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x88\x13\n" +
-	" QuerySensitiveWordVersionRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12-\n" +
-	"\x0fsensitiveWordID\x18\x02 \x01(\tH\x01R\x0fsensitiveWordID\x88\x01\x01\x12$\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x02R\n" +
-	"createTime\x88\x01\x01\x12$\n" +
-	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
-	"updateTime\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x04R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x05R\x0eupdaterByStaff\x88\x01\x01\x12 \n" +
-	"\brevision\x18\xef\x01 \x01(\x03H\x06R\brevision\x88\x01\x01\x12A\n" +
-	"\x06status\x18\xf0\x01 \x01(\tB#\xbaH r\x1eR\x05draftR\tpublishedR\n" +
-	"deprecatedH\aR\x06status\x88\x01\x01\x12&\n" +
-	"\vcontentHash\x18\xf1\x01 \x01(\tH\bR\vcontentHash\x88\x01\x01\x12*\n" +
-	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\tR\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\n" +
-	"R\x10publishedByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\vR\x05idNot\x88\x01\x01\x12\x13\n" +
-	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
-	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12-\n" +
-	"\x11sensitiveWordIDIn\x18\x9d\x04 \x03(\tR\x11sensitiveWordIDIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x10R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x11R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x12R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x13R\rupdateTimeLte\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x14R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
-	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
-	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x15R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
-	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x1f\n" +
-	"\n" +
-	"revisionIn\x18\xa1) \x03(\x03R\n" +
-	"revisionIn\x12%\n" +
-	"\rrevisionNotIn\x18\xa2) \x03(\x03R\rrevisionNotIn\x12$\n" +
-	"\n" +
-	"revisionGt\x18\xa3) \x01(\x03H\x16R\n" +
-	"revisionGt\x88\x01\x01\x12&\n" +
-	"\vrevisionGte\x18\xa4) \x01(\x03H\x17R\vrevisionGte\x88\x01\x01\x12$\n" +
-	"\n" +
-	"revisionLt\x18\xa5) \x01(\x03H\x18R\n" +
-	"revisionLt\x88\x01\x01\x12&\n" +
-	"\vrevisionLte\x18\xa6) \x01(\x03H\x19R\vrevisionLte\x88\x01\x01\x12\x1b\n" +
-	"\bstatusIn\x18\xb5) \x03(\tR\bstatusIn\x12!\n" +
-	"\vstatusNotIn\x18\xb6) \x03(\tR\vstatusNotIn\x12%\n" +
-	"\rcontentHashIn\x18\xc9) \x03(\tR\rcontentHashIn\x12.\n" +
-	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1aR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeGte\x18\xe0) \x01(\x03H\x1bR\x10publishedTimeGte\x88\x01\x01\x12.\n" +
-	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H\x1cR\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\x1dR\x10publishedTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1eR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x1fR\x06offset\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
-	"\x03_idB\x12\n" +
-	"\x10_sensitiveWordIDB\r\n" +
-	"\v_createTimeB\r\n" +
-	"\v_updateTimeB\x11\n" +
-	"\x0f_creatorByStaffB\x11\n" +
-	"\x0f_updaterByStaffB\v\n" +
-	"\t_revisionB\t\n" +
-	"\a_statusB\x0e\n" +
-	"\f_contentHashB\x10\n" +
-	"\x0e_publishedTimeB\x13\n" +
-	"\x11_publishedByStaffB\b\n" +
-	"\x06_idNotB\x0f\n" +
-	"\r_createTimeGtB\x10\n" +
-	"\x0e_createTimeGteB\x0f\n" +
-	"\r_createTimeLtB\x10\n" +
-	"\x0e_createTimeLteB\x0f\n" +
-	"\r_updateTimeGtB\x10\n" +
-	"\x0e_updateTimeGteB\x0f\n" +
-	"\r_updateTimeLtB\x10\n" +
-	"\x0e_updateTimeLteB\x14\n" +
-	"\x12_creatorByStaffNotB\x14\n" +
-	"\x12_updaterByStaffNotB\r\n" +
-	"\v_revisionGtB\x0e\n" +
-	"\f_revisionGteB\r\n" +
-	"\v_revisionLtB\x0e\n" +
-	"\f_revisionLteB\x12\n" +
-	"\x10_publishedTimeGtB\x13\n" +
-	"\x11_publishedTimeGteB\x12\n" +
-	"\x10_publishedTimeLtB\x13\n" +
-	"\x11_publishedTimeLteB\b\n" +
-	"\x06_limitB\t\n" +
-	"\a_offset\"\x8a\x13\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x9f\x13\n" +
 	"\x1fListSensitiveWordVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12-\n" +
 	"\x0fsensitiveWordID\x18\x02 \x01(\tH\x01R\x0fsensitiveWordID\x88\x01\x01\x12$\n" +
@@ -5091,9 +3330,10 @@ const file_base_safe_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1aR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H\x1bR\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H\x1cR\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\x1dR\x10publishedTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1eR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x1fR\bpageSize\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\x1dR\x10publishedTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1eR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1fR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x12\n" +
 	"\x10_sensitiveWordIDB\r\n" +
@@ -5141,81 +3381,71 @@ func file_base_safe_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_base_safe_v1_auto_message_proto_rawDescData
 }
 
-var file_base_safe_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
+var file_base_safe_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
 var file_base_safe_v1_auto_message_proto_goTypes = []any{
 	(*MailCaptchaDetailReply)(nil),              // 0: api.base.safe.MailCaptchaDetailReply
 	(*MailCaptchaMultiReply)(nil),               // 1: api.base.safe.MailCaptchaMultiReply
 	(*MailCaptchaListReply)(nil),                // 2: api.base.safe.MailCaptchaListReply
 	(*OneMailCaptchaRequest)(nil),               // 3: api.base.safe.OneMailCaptchaRequest
 	(*MultiMailCaptchaRequest)(nil),             // 4: api.base.safe.MultiMailCaptchaRequest
-	(*QueryMailCaptchaRequest)(nil),             // 5: api.base.safe.QueryMailCaptchaRequest
-	(*ListMailCaptchaRequest)(nil),              // 6: api.base.safe.ListMailCaptchaRequest
-	(*PhoneCaptchaDetailReply)(nil),             // 7: api.base.safe.PhoneCaptchaDetailReply
-	(*PhoneCaptchaMultiReply)(nil),              // 8: api.base.safe.PhoneCaptchaMultiReply
-	(*PhoneCaptchaListReply)(nil),               // 9: api.base.safe.PhoneCaptchaListReply
-	(*OnePhoneCaptchaRequest)(nil),              // 10: api.base.safe.OnePhoneCaptchaRequest
-	(*MultiPhoneCaptchaRequest)(nil),            // 11: api.base.safe.MultiPhoneCaptchaRequest
-	(*QueryPhoneCaptchaRequest)(nil),            // 12: api.base.safe.QueryPhoneCaptchaRequest
-	(*ListPhoneCaptchaRequest)(nil),             // 13: api.base.safe.ListPhoneCaptchaRequest
-	(*SensitiveWordDetailReply)(nil),            // 14: api.base.safe.SensitiveWordDetailReply
-	(*SensitiveWordMultiReply)(nil),             // 15: api.base.safe.SensitiveWordMultiReply
-	(*SensitiveWordRowsItem)(nil),               // 16: api.base.safe.SensitiveWordRowsItem
-	(*SensitiveWordRowsReply)(nil),              // 17: api.base.safe.SensitiveWordRowsReply
-	(*SensitiveWordListReply)(nil),              // 18: api.base.safe.SensitiveWordListReply
-	(*OneSensitiveWordRequest)(nil),             // 19: api.base.safe.OneSensitiveWordRequest
-	(*MultiSensitiveWordRequest)(nil),           // 20: api.base.safe.MultiSensitiveWordRequest
-	(*QuerySensitiveWordRequest)(nil),           // 21: api.base.safe.QuerySensitiveWordRequest
-	(*ListSensitiveWordRequest)(nil),            // 22: api.base.safe.ListSensitiveWordRequest
-	(*SensitiveWordDraftInput)(nil),             // 23: api.base.safe.SensitiveWordDraftInput
-	(*AddSensitiveWordDraftRequest)(nil),        // 24: api.base.safe.AddSensitiveWordDraftRequest
-	(*EditSensitiveWordDraftRequest)(nil),       // 25: api.base.safe.EditSensitiveWordDraftRequest
-	(*PublishSensitiveWordDraftRequest)(nil),    // 26: api.base.safe.PublishSensitiveWordDraftRequest
-	(*DelSensitiveWordDraftRequest)(nil),        // 27: api.base.safe.DelSensitiveWordDraftRequest
-	(*ActivateSensitiveWordVersionRequest)(nil), // 28: api.base.safe.ActivateSensitiveWordVersionRequest
-	(*SensitiveWordVersionDetailReply)(nil),     // 29: api.base.safe.SensitiveWordVersionDetailReply
-	(*SensitiveWordVersionMultiReply)(nil),      // 30: api.base.safe.SensitiveWordVersionMultiReply
-	(*SensitiveWordVersionRowsItem)(nil),        // 31: api.base.safe.SensitiveWordVersionRowsItem
-	(*SensitiveWordVersionRowsReply)(nil),       // 32: api.base.safe.SensitiveWordVersionRowsReply
-	(*SensitiveWordVersionListReply)(nil),       // 33: api.base.safe.SensitiveWordVersionListReply
-	(*OneSensitiveWordVersionRequest)(nil),      // 34: api.base.safe.OneSensitiveWordVersionRequest
-	(*MultiSensitiveWordVersionRequest)(nil),    // 35: api.base.safe.MultiSensitiveWordVersionRequest
-	(*QuerySensitiveWordVersionRequest)(nil),    // 36: api.base.safe.QuerySensitiveWordVersionRequest
-	(*ListSensitiveWordVersionRequest)(nil),     // 37: api.base.safe.ListSensitiveWordVersionRequest
-	(*v1.SortOrder)(nil),                        // 38: api.apicommon.SortOrder
-	(*structpb.Struct)(nil),                     // 39: google.protobuf.Struct
+	(*ListMailCaptchaRequest)(nil),              // 5: api.base.safe.ListMailCaptchaRequest
+	(*PhoneCaptchaDetailReply)(nil),             // 6: api.base.safe.PhoneCaptchaDetailReply
+	(*PhoneCaptchaMultiReply)(nil),              // 7: api.base.safe.PhoneCaptchaMultiReply
+	(*PhoneCaptchaListReply)(nil),               // 8: api.base.safe.PhoneCaptchaListReply
+	(*OnePhoneCaptchaRequest)(nil),              // 9: api.base.safe.OnePhoneCaptchaRequest
+	(*MultiPhoneCaptchaRequest)(nil),            // 10: api.base.safe.MultiPhoneCaptchaRequest
+	(*ListPhoneCaptchaRequest)(nil),             // 11: api.base.safe.ListPhoneCaptchaRequest
+	(*SensitiveWordDetailReply)(nil),            // 12: api.base.safe.SensitiveWordDetailReply
+	(*SensitiveWordMultiReply)(nil),             // 13: api.base.safe.SensitiveWordMultiReply
+	(*SensitiveWordRowsItem)(nil),               // 14: api.base.safe.SensitiveWordRowsItem
+	(*SensitiveWordRowsReply)(nil),              // 15: api.base.safe.SensitiveWordRowsReply
+	(*SensitiveWordListReply)(nil),              // 16: api.base.safe.SensitiveWordListReply
+	(*OneSensitiveWordRequest)(nil),             // 17: api.base.safe.OneSensitiveWordRequest
+	(*MultiSensitiveWordRequest)(nil),           // 18: api.base.safe.MultiSensitiveWordRequest
+	(*SensitiveWordDraftInput)(nil),             // 19: api.base.safe.SensitiveWordDraftInput
+	(*AddSensitiveWordDraftRequest)(nil),        // 20: api.base.safe.AddSensitiveWordDraftRequest
+	(*EditSensitiveWordDraftRequest)(nil),       // 21: api.base.safe.EditSensitiveWordDraftRequest
+	(*PublishSensitiveWordDraftRequest)(nil),    // 22: api.base.safe.PublishSensitiveWordDraftRequest
+	(*DelSensitiveWordDraftRequest)(nil),        // 23: api.base.safe.DelSensitiveWordDraftRequest
+	(*ActivateSensitiveWordVersionRequest)(nil), // 24: api.base.safe.ActivateSensitiveWordVersionRequest
+	(*SensitiveWordVersionDetailReply)(nil),     // 25: api.base.safe.SensitiveWordVersionDetailReply
+	(*SensitiveWordVersionMultiReply)(nil),      // 26: api.base.safe.SensitiveWordVersionMultiReply
+	(*SensitiveWordVersionRowsItem)(nil),        // 27: api.base.safe.SensitiveWordVersionRowsItem
+	(*SensitiveWordVersionRowsReply)(nil),       // 28: api.base.safe.SensitiveWordVersionRowsReply
+	(*SensitiveWordVersionListReply)(nil),       // 29: api.base.safe.SensitiveWordVersionListReply
+	(*OneSensitiveWordVersionRequest)(nil),      // 30: api.base.safe.OneSensitiveWordVersionRequest
+	(*MultiSensitiveWordVersionRequest)(nil),    // 31: api.base.safe.MultiSensitiveWordVersionRequest
+	(*ListSensitiveWordVersionRequest)(nil),     // 32: api.base.safe.ListSensitiveWordVersionRequest
+	(*v1.SortOrder)(nil),                        // 33: api.apicommon.SortOrder
+	(*structpb.Struct)(nil),                     // 34: google.protobuf.Struct
 }
 var file_base_safe_v1_auto_message_proto_depIdxs = []int32{
 	0,  // 0: api.base.safe.MailCaptchaMultiReply.data:type_name -> api.base.safe.MailCaptchaDetailReply
 	0,  // 1: api.base.safe.MailCaptchaListReply.data:type_name -> api.base.safe.MailCaptchaDetailReply
-	38, // 2: api.base.safe.QueryMailCaptchaRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	38, // 3: api.base.safe.ListMailCaptchaRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	7,  // 4: api.base.safe.PhoneCaptchaMultiReply.data:type_name -> api.base.safe.PhoneCaptchaDetailReply
-	7,  // 5: api.base.safe.PhoneCaptchaListReply.data:type_name -> api.base.safe.PhoneCaptchaDetailReply
-	38, // 6: api.base.safe.QueryPhoneCaptchaRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	38, // 7: api.base.safe.ListPhoneCaptchaRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	29, // 8: api.base.safe.SensitiveWordDetailReply.draftVersion:type_name -> api.base.safe.SensitiveWordVersionDetailReply
-	29, // 9: api.base.safe.SensitiveWordDetailReply.publishedVersion:type_name -> api.base.safe.SensitiveWordVersionDetailReply
-	14, // 10: api.base.safe.SensitiveWordMultiReply.data:type_name -> api.base.safe.SensitiveWordDetailReply
-	31, // 11: api.base.safe.SensitiveWordRowsItem.draftVersion:type_name -> api.base.safe.SensitiveWordVersionRowsItem
-	31, // 12: api.base.safe.SensitiveWordRowsItem.publishedVersion:type_name -> api.base.safe.SensitiveWordVersionRowsItem
-	16, // 13: api.base.safe.SensitiveWordRowsReply.data:type_name -> api.base.safe.SensitiveWordRowsItem
-	16, // 14: api.base.safe.SensitiveWordListReply.data:type_name -> api.base.safe.SensitiveWordRowsItem
-	38, // 15: api.base.safe.QuerySensitiveWordRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	38, // 16: api.base.safe.ListSensitiveWordRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	39, // 17: api.base.safe.SensitiveWordDraftInput.entries:type_name -> google.protobuf.Struct
-	23, // 18: api.base.safe.AddSensitiveWordDraftRequest.draft:type_name -> api.base.safe.SensitiveWordDraftInput
-	23, // 19: api.base.safe.EditSensitiveWordDraftRequest.draft:type_name -> api.base.safe.SensitiveWordDraftInput
-	39, // 20: api.base.safe.SensitiveWordVersionDetailReply.entries:type_name -> google.protobuf.Struct
-	29, // 21: api.base.safe.SensitiveWordVersionMultiReply.data:type_name -> api.base.safe.SensitiveWordVersionDetailReply
-	31, // 22: api.base.safe.SensitiveWordVersionRowsReply.data:type_name -> api.base.safe.SensitiveWordVersionRowsItem
-	31, // 23: api.base.safe.SensitiveWordVersionListReply.data:type_name -> api.base.safe.SensitiveWordVersionRowsItem
-	38, // 24: api.base.safe.QuerySensitiveWordVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	38, // 25: api.base.safe.ListSensitiveWordVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	26, // [26:26] is the sub-list for method output_type
-	26, // [26:26] is the sub-list for method input_type
-	26, // [26:26] is the sub-list for extension type_name
-	26, // [26:26] is the sub-list for extension extendee
-	0,  // [0:26] is the sub-list for field type_name
+	33, // 2: api.base.safe.ListMailCaptchaRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	6,  // 3: api.base.safe.PhoneCaptchaMultiReply.data:type_name -> api.base.safe.PhoneCaptchaDetailReply
+	6,  // 4: api.base.safe.PhoneCaptchaListReply.data:type_name -> api.base.safe.PhoneCaptchaDetailReply
+	33, // 5: api.base.safe.ListPhoneCaptchaRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	25, // 6: api.base.safe.SensitiveWordDetailReply.draftVersion:type_name -> api.base.safe.SensitiveWordVersionDetailReply
+	25, // 7: api.base.safe.SensitiveWordDetailReply.publishedVersion:type_name -> api.base.safe.SensitiveWordVersionDetailReply
+	12, // 8: api.base.safe.SensitiveWordMultiReply.data:type_name -> api.base.safe.SensitiveWordDetailReply
+	27, // 9: api.base.safe.SensitiveWordRowsItem.draftVersion:type_name -> api.base.safe.SensitiveWordVersionRowsItem
+	27, // 10: api.base.safe.SensitiveWordRowsItem.publishedVersion:type_name -> api.base.safe.SensitiveWordVersionRowsItem
+	14, // 11: api.base.safe.SensitiveWordRowsReply.data:type_name -> api.base.safe.SensitiveWordRowsItem
+	14, // 12: api.base.safe.SensitiveWordListReply.data:type_name -> api.base.safe.SensitiveWordRowsItem
+	34, // 13: api.base.safe.SensitiveWordDraftInput.entries:type_name -> google.protobuf.Struct
+	19, // 14: api.base.safe.AddSensitiveWordDraftRequest.draft:type_name -> api.base.safe.SensitiveWordDraftInput
+	19, // 15: api.base.safe.EditSensitiveWordDraftRequest.draft:type_name -> api.base.safe.SensitiveWordDraftInput
+	34, // 16: api.base.safe.SensitiveWordVersionDetailReply.entries:type_name -> google.protobuf.Struct
+	25, // 17: api.base.safe.SensitiveWordVersionMultiReply.data:type_name -> api.base.safe.SensitiveWordVersionDetailReply
+	27, // 18: api.base.safe.SensitiveWordVersionRowsReply.data:type_name -> api.base.safe.SensitiveWordVersionRowsItem
+	27, // 19: api.base.safe.SensitiveWordVersionListReply.data:type_name -> api.base.safe.SensitiveWordVersionRowsItem
+	33, // 20: api.base.safe.ListSensitiveWordVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	21, // [21:21] is the sub-list for method output_type
+	21, // [21:21] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() { file_base_safe_v1_auto_message_proto_init() }
@@ -5226,25 +3456,20 @@ func file_base_safe_v1_auto_message_proto_init() {
 	file_base_safe_v1_auto_message_proto_msgTypes[0].OneofWrappers = []any{}
 	file_base_safe_v1_auto_message_proto_msgTypes[5].OneofWrappers = []any{}
 	file_base_safe_v1_auto_message_proto_msgTypes[6].OneofWrappers = []any{}
-	file_base_safe_v1_auto_message_proto_msgTypes[7].OneofWrappers = []any{}
+	file_base_safe_v1_auto_message_proto_msgTypes[11].OneofWrappers = []any{}
 	file_base_safe_v1_auto_message_proto_msgTypes[12].OneofWrappers = []any{}
-	file_base_safe_v1_auto_message_proto_msgTypes[13].OneofWrappers = []any{}
 	file_base_safe_v1_auto_message_proto_msgTypes[14].OneofWrappers = []any{}
-	file_base_safe_v1_auto_message_proto_msgTypes[16].OneofWrappers = []any{}
-	file_base_safe_v1_auto_message_proto_msgTypes[21].OneofWrappers = []any{}
-	file_base_safe_v1_auto_message_proto_msgTypes[22].OneofWrappers = []any{}
-	file_base_safe_v1_auto_message_proto_msgTypes[24].OneofWrappers = []any{}
-	file_base_safe_v1_auto_message_proto_msgTypes[29].OneofWrappers = []any{}
-	file_base_safe_v1_auto_message_proto_msgTypes[31].OneofWrappers = []any{}
-	file_base_safe_v1_auto_message_proto_msgTypes[36].OneofWrappers = []any{}
-	file_base_safe_v1_auto_message_proto_msgTypes[37].OneofWrappers = []any{}
+	file_base_safe_v1_auto_message_proto_msgTypes[20].OneofWrappers = []any{}
+	file_base_safe_v1_auto_message_proto_msgTypes[25].OneofWrappers = []any{}
+	file_base_safe_v1_auto_message_proto_msgTypes[27].OneofWrappers = []any{}
+	file_base_safe_v1_auto_message_proto_msgTypes[32].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_safe_v1_auto_message_proto_rawDesc), len(file_base_safe_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   38,
+			NumMessages:   33,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

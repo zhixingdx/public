@@ -61,39 +61,6 @@ service BaseStatManage {
     };
   }
 
-  // 通过键获取计数详情缓存
-  rpc GetCountsCacheByKey(OneCountsByKeyRequest) returns (CountsDetailReply) {
-    option (google.api.http) = {get: "/api/base/stat/manage/counts/getCacheByKey"};
-  }
-  // 通过键设置计数详情缓存
-  rpc SetCountsCacheByKey(OneCountsByKeyRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/stat/manage/counts/setCacheByKey"
-      body: "*"
-    };
-  }
-  // 通过键批量获取计数详情缓存
-  rpc MGetCountsCacheByKey(MultiCountsByKeyRequest) returns (CountsMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/stat/manage/counts/mGetCacheByKey"
-      body: "*"
-    };
-  }
-  // 通过键批量设置计数详情缓存
-  rpc MSetCountsCacheByKey(MultiCountsByKeyRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/stat/manage/counts/mSetCacheByKey"
-      body: "*"
-    };
-  }
-  // 通过键批量删除计数详情缓存
-  rpc DelCountsCacheByKey(MultiCountsByKeyRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/stat/manage/counts/delCacheByKey"
-      body: "*"
-    };
-  }
-
   // 获取计数 map详情
   rpc DetailCountsMap(OneCountsMapRequest) returns (CountsMapDetailReply) {
     option (google.api.http) = {get: "/api/base/stat/manage/countsMap/detail"};
@@ -136,22 +103,6 @@ service BaseStatManage {
     };
   }
 
-  // 添加投影配置
-  rpc AddProjection(AddProjectionRequest) returns (ProjectionDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/stat/manage/projection/add"
-      body: "*"
-    };
-  }
-
-  // 编辑投影配置
-  rpc EditProjection(EditProjectionRequest) returns (ProjectionDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/stat/manage/projection/edit"
-      body: "*"
-    };
-  }
-
   // 获取投影配置详情
   rpc DetailProjection(OneProjectionRequest) returns (ProjectionDetailReply) {
     option (google.api.http) = {get: "/api/base/stat/manage/projection/detail"};
@@ -160,14 +111,6 @@ service BaseStatManage {
   // 获取多个投影配置详情
   rpc MultiProjection(MultiProjectionRequest) returns (ProjectionMultiReply) {
     option (google.api.http) = {get: "/api/base/stat/manage/projection/multi"};
-  }
-
-  // 批量删除投影配置
-  rpc DelProjection(MultiProjectionRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/stat/manage/projection/del"
-      body: "*"
-    };
   }
 
   // 查询单个投影配置

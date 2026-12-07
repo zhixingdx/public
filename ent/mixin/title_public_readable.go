@@ -4,7 +4,6 @@ package mixin
 import (
 	"entgo.io/ent"
 	"entgo.io/ent/schema/field"
-	"entgo.io/ent/schema/index"
 	"entgo.io/ent/schema/mixin"
 	"github.com/zhixingdx/public/ent/ann"
 )
@@ -30,13 +29,6 @@ func (TitlePublicReadable) Fields() []ent.Field {
 				},
 				PublicReadable: true,
 			}),
-	}
-}
-
-// Index _
-func (TitlePublicReadable) Index() []ent.Index {
-	return []ent.Index{
-		index.Fields("title"),
 	}
 }
 

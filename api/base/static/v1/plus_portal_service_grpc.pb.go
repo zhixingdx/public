@@ -20,18 +20,16 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseStaticPortalPlus_GetPublicFileAccess_FullMethodName         = "/api.base.static.BaseStaticPortalPlus/GetPublicFileAccess"
-	BaseStaticPortalPlus_GetUploadCredential_FullMethodName         = "/api.base.static.BaseStaticPortalPlus/GetUploadCredential"
-	BaseStaticPortalPlus_GetTenantStorageUsage_FullMethodName       = "/api.base.static.BaseStaticPortalPlus/GetTenantStorageUsage"
-	BaseStaticPortalPlus_GetFileMetadata_FullMethodName             = "/api.base.static.BaseStaticPortalPlus/GetFileMetadata"
-	BaseStaticPortalPlus_ConfirmTemporaryUploads_FullMethodName     = "/api.base.static.BaseStaticPortalPlus/ConfirmTemporaryUploads"
-	BaseStaticPortalPlus_DeleteObjects_FullMethodName               = "/api.base.static.BaseStaticPortalPlus/DeleteObjects"
-	BaseStaticPortalPlus_GetPrivateFileAccess_FullMethodName        = "/api.base.static.BaseStaticPortalPlus/GetPrivateFileAccess"
-	BaseStaticPortalPlus_CleanPresignedURLsInContent_FullMethodName = "/api.base.static.BaseStaticPortalPlus/CleanPresignedURLsInContent"
-	BaseStaticPortalPlus_ReauthorizeURLsInContent_FullMethodName    = "/api.base.static.BaseStaticPortalPlus/ReauthorizeURLsInContent"
-	BaseStaticPortalPlus_UploadFromURL_FullMethodName               = "/api.base.static.BaseStaticPortalPlus/UploadFromURL"
-	BaseStaticPortalPlus_GetUploadTask_FullMethodName               = "/api.base.static.BaseStaticPortalPlus/GetUploadTask"
-	BaseStaticPortalPlus_CancelUploadTask_FullMethodName            = "/api.base.static.BaseStaticPortalPlus/CancelUploadTask"
+	BaseStaticPortalPlus_GetPublicFileAccess_FullMethodName     = "/api.base.static.BaseStaticPortalPlus/GetPublicFileAccess"
+	BaseStaticPortalPlus_GetUploadCredential_FullMethodName     = "/api.base.static.BaseStaticPortalPlus/GetUploadCredential"
+	BaseStaticPortalPlus_GetTenantStorageUsage_FullMethodName   = "/api.base.static.BaseStaticPortalPlus/GetTenantStorageUsage"
+	BaseStaticPortalPlus_GetFileMetadata_FullMethodName         = "/api.base.static.BaseStaticPortalPlus/GetFileMetadata"
+	BaseStaticPortalPlus_ConfirmTemporaryUploads_FullMethodName = "/api.base.static.BaseStaticPortalPlus/ConfirmTemporaryUploads"
+	BaseStaticPortalPlus_DeleteObjects_FullMethodName           = "/api.base.static.BaseStaticPortalPlus/DeleteObjects"
+	BaseStaticPortalPlus_GetPrivateFileAccess_FullMethodName    = "/api.base.static.BaseStaticPortalPlus/GetPrivateFileAccess"
+	BaseStaticPortalPlus_UploadFromURL_FullMethodName           = "/api.base.static.BaseStaticPortalPlus/UploadFromURL"
+	BaseStaticPortalPlus_GetUploadTask_FullMethodName           = "/api.base.static.BaseStaticPortalPlus/GetUploadTask"
+	BaseStaticPortalPlus_CancelUploadTask_FullMethodName        = "/api.base.static.BaseStaticPortalPlus/CancelUploadTask"
 )
 
 // BaseStaticPortalPlusClient is the client API for BaseStaticPortalPlus service.
@@ -52,10 +50,6 @@ type BaseStaticPortalPlusClient interface {
 	DeleteObjects(ctx context.Context, in *DeleteObjectsRequest, opts ...grpc.CallOption) (*DeleteObjectsReply, error)
 	// 获取私有文件访问权限（支持批量，返回预签名 URL）
 	GetPrivateFileAccess(ctx context.Context, in *GetPrivateFileAccessRequest, opts ...grpc.CallOption) (*GetPrivateFileAccessReply, error)
-	// 清理文档内容中的预签名 URL（移除授权参数）
-	CleanPresignedURLsInContent(ctx context.Context, in *CleanPresignedURLsInContentRequest, opts ...grpc.CallOption) (*v1.Str, error)
-	// 重新授权文档内容中的 URL（添加授权参数）
-	ReauthorizeURLsInContent(ctx context.Context, in *ReauthorizeURLsInContentRequest, opts ...grpc.CallOption) (*ReauthorizeURLsInContentReply, error)
 	// [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
 	UploadFromURL(ctx context.Context, in *UploadFromURLRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error)
 	// [免权限] 查询当前租户上传任务状态（仍需登录）。
@@ -142,26 +136,6 @@ func (c *baseStaticPortalPlusClient) GetPrivateFileAccess(ctx context.Context, i
 	return out, nil
 }
 
-func (c *baseStaticPortalPlusClient) CleanPresignedURLsInContent(ctx context.Context, in *CleanPresignedURLsInContentRequest, opts ...grpc.CallOption) (*v1.Str, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Str)
-	err := c.cc.Invoke(ctx, BaseStaticPortalPlus_CleanPresignedURLsInContent_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticPortalPlusClient) ReauthorizeURLsInContent(ctx context.Context, in *ReauthorizeURLsInContentRequest, opts ...grpc.CallOption) (*ReauthorizeURLsInContentReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ReauthorizeURLsInContentReply)
-	err := c.cc.Invoke(ctx, BaseStaticPortalPlus_ReauthorizeURLsInContent_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseStaticPortalPlusClient) UploadFromURL(ctx context.Context, in *UploadFromURLRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UploadTaskPortalDetailReply)
@@ -210,10 +184,6 @@ type BaseStaticPortalPlusServer interface {
 	DeleteObjects(context.Context, *DeleteObjectsRequest) (*DeleteObjectsReply, error)
 	// 获取私有文件访问权限（支持批量，返回预签名 URL）
 	GetPrivateFileAccess(context.Context, *GetPrivateFileAccessRequest) (*GetPrivateFileAccessReply, error)
-	// 清理文档内容中的预签名 URL（移除授权参数）
-	CleanPresignedURLsInContent(context.Context, *CleanPresignedURLsInContentRequest) (*v1.Str, error)
-	// 重新授权文档内容中的 URL（添加授权参数）
-	ReauthorizeURLsInContent(context.Context, *ReauthorizeURLsInContentRequest) (*ReauthorizeURLsInContentReply, error)
 	// [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
 	UploadFromURL(context.Context, *UploadFromURLRequest) (*UploadTaskPortalDetailReply, error)
 	// [免权限] 查询当前租户上传任务状态（仍需登录）。
@@ -250,12 +220,6 @@ func (UnimplementedBaseStaticPortalPlusServer) DeleteObjects(context.Context, *D
 }
 func (UnimplementedBaseStaticPortalPlusServer) GetPrivateFileAccess(context.Context, *GetPrivateFileAccessRequest) (*GetPrivateFileAccessReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPrivateFileAccess not implemented")
-}
-func (UnimplementedBaseStaticPortalPlusServer) CleanPresignedURLsInContent(context.Context, *CleanPresignedURLsInContentRequest) (*v1.Str, error) {
-	return nil, status.Error(codes.Unimplemented, "method CleanPresignedURLsInContent not implemented")
-}
-func (UnimplementedBaseStaticPortalPlusServer) ReauthorizeURLsInContent(context.Context, *ReauthorizeURLsInContentRequest) (*ReauthorizeURLsInContentReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ReauthorizeURLsInContent not implemented")
 }
 func (UnimplementedBaseStaticPortalPlusServer) UploadFromURL(context.Context, *UploadFromURLRequest) (*UploadTaskPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method UploadFromURL not implemented")
@@ -413,42 +377,6 @@ func _BaseStaticPortalPlus_GetPrivateFileAccess_Handler(srv interface{}, ctx con
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStaticPortalPlus_CleanPresignedURLsInContent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CleanPresignedURLsInContentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticPortalPlusServer).CleanPresignedURLsInContent(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticPortalPlus_CleanPresignedURLsInContent_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticPortalPlusServer).CleanPresignedURLsInContent(ctx, req.(*CleanPresignedURLsInContentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticPortalPlus_ReauthorizeURLsInContent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ReauthorizeURLsInContentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticPortalPlusServer).ReauthorizeURLsInContent(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticPortalPlus_ReauthorizeURLsInContent_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticPortalPlusServer).ReauthorizeURLsInContent(ctx, req.(*ReauthorizeURLsInContentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseStaticPortalPlus_UploadFromURL_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UploadFromURLRequest)
 	if err := dec(in); err != nil {
@@ -537,14 +465,6 @@ var BaseStaticPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetPrivateFileAccess",
 			Handler:    _BaseStaticPortalPlus_GetPrivateFileAccess_Handler,
-		},
-		{
-			MethodName: "CleanPresignedURLsInContent",
-			Handler:    _BaseStaticPortalPlus_CleanPresignedURLsInContent_Handler,
-		},
-		{
-			MethodName: "ReauthorizeURLsInContent",
-			Handler:    _BaseStaticPortalPlus_ReauthorizeURLsInContent_Handler,
 		},
 		{
 			MethodName: "UploadFromURL",

@@ -37,6 +37,7 @@ const (
 	BaseUserPortalPlus_GetUploadCredential_FullMethodName               = "/api.base.user.BaseUserPortalPlus/GetUploadCredential"
 	BaseUserPortalPlus_GetImageCaptcha_FullMethodName                   = "/api.base.user.BaseUserPortalPlus/GetImageCaptcha"
 	BaseUserPortalPlus_GetAuthConfig_FullMethodName                     = "/api.base.user.BaseUserPortalPlus/GetAuthConfig"
+	BaseUserPortalPlus_GetAuthCache_FullMethodName                      = "/api.base.user.BaseUserPortalPlus/GetAuthCache"
 	BaseUserPortalPlus_Login_FullMethodName                             = "/api.base.user.BaseUserPortalPlus/Login"
 	BaseUserPortalPlus_Join_FullMethodName                              = "/api.base.user.BaseUserPortalPlus/Join"
 	BaseUserPortalPlus_Logout_FullMethodName                            = "/api.base.user.BaseUserPortalPlus/Logout"
@@ -75,14 +76,17 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseUserPortalPlusClient interface {
-	// 以下查询仅供受信业务服务通过 gRPC 使用。
+	// 供受信业务服务通过内部 gRPC 读取未脱敏用户详情。
 	DetailUserWithoutMask(ctx context.Context, in *ResourceIDRequest, opts ...grpc.CallOption) (*UserDetailReply, error)
+	// 供受信业务服务通过内部 gRPC 查询未脱敏第三方账号绑定。
 	QueryThirdOAuthAccountWithoutMask(ctx context.Context, in *AccountLookupRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountMultiReply, error)
+	// 供受信业务服务通过内部 gRPC 按精确条件查询单个用户。
 	QueryOneUser(ctx context.Context, in *UserLookupRequest, opts ...grpc.CallOption) (*UserDetailReply, error)
 	// 内部租户选择器凭用户令牌取应用的供应商范围。
 	ResolveOAuthAccess(ctx context.Context, in *OAuthAccessTokenParamsRequest, opts ...grpc.CallOption) (*OAuthAccessReply, error)
+	// 读取全局应用允许的供应商范围缓存。
 	GetAppCache(ctx context.Context, in *ResourceIDRequest, opts ...grpc.CallOption) (*AppSupplierAccessReply, error)
-	// 登录页仅读应用展示字段。
+	// [免鉴权] 登录页仅读应用展示字段。
 	GetAppDisplay(ctx context.Context, in *ResourceIDRequest, opts ...grpc.CallOption) (*AppDisplayReply, error)
 	// [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Str, error)
@@ -94,8 +98,10 @@ type BaseUserPortalPlusClient interface {
 	GetUploadCredential(ctx context.Context, in *v11.GetUploadCredentialByMicroRequest, opts ...grpc.CallOption) (*v11.GetUploadCredentialReply, error)
 	// [免鉴权] 获取图片验证码
 	GetImageCaptcha(ctx context.Context, in *ImageRequest, opts ...grpc.CallOption) (*v12.ImageCaptchaReply, error)
-	// [免鉴权] 获取当前租户的认证公开配置
+	// [免鉴权] 获取全局认证公开配置
 	GetAuthConfig(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthConfigReply, error)
+	// [免权限] 获取全局认证配置详情缓存
+	GetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthPortalDetailReply, error)
 	// [免鉴权] 账号登录 基于安全考虑默认不开启
 	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*UserAuthReply, error)
 	// [免鉴权] 账号注册 基于安全考虑默认不开启
@@ -287,6 +293,16 @@ func (c *baseUserPortalPlusClient) GetAuthConfig(ctx context.Context, in *emptyp
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AuthConfigReply)
 	err := c.cc.Invoke(ctx, BaseUserPortalPlus_GetAuthConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserPortalPlusClient) GetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthPortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AuthPortalDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserPortalPlus_GetAuthCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -617,14 +633,17 @@ func (c *baseUserPortalPlusClient) OAuthGetUserInfo(ctx context.Context, in *OAu
 // All implementations must embed UnimplementedBaseUserPortalPlusServer
 // for forward compatibility.
 type BaseUserPortalPlusServer interface {
-	// 以下查询仅供受信业务服务通过 gRPC 使用。
+	// 供受信业务服务通过内部 gRPC 读取未脱敏用户详情。
 	DetailUserWithoutMask(context.Context, *ResourceIDRequest) (*UserDetailReply, error)
+	// 供受信业务服务通过内部 gRPC 查询未脱敏第三方账号绑定。
 	QueryThirdOAuthAccountWithoutMask(context.Context, *AccountLookupRequest) (*ThirdOAuthAccountMultiReply, error)
+	// 供受信业务服务通过内部 gRPC 按精确条件查询单个用户。
 	QueryOneUser(context.Context, *UserLookupRequest) (*UserDetailReply, error)
 	// 内部租户选择器凭用户令牌取应用的供应商范围。
 	ResolveOAuthAccess(context.Context, *OAuthAccessTokenParamsRequest) (*OAuthAccessReply, error)
+	// 读取全局应用允许的供应商范围缓存。
 	GetAppCache(context.Context, *ResourceIDRequest) (*AppSupplierAccessReply, error)
-	// 登录页仅读应用展示字段。
+	// [免鉴权] 登录页仅读应用展示字段。
 	GetAppDisplay(context.Context, *ResourceIDRequest) (*AppDisplayReply, error)
 	// [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(context.Context, *emptypb.Empty) (*v1.Str, error)
@@ -636,8 +655,10 @@ type BaseUserPortalPlusServer interface {
 	GetUploadCredential(context.Context, *v11.GetUploadCredentialByMicroRequest) (*v11.GetUploadCredentialReply, error)
 	// [免鉴权] 获取图片验证码
 	GetImageCaptcha(context.Context, *ImageRequest) (*v12.ImageCaptchaReply, error)
-	// [免鉴权] 获取当前租户的认证公开配置
+	// [免鉴权] 获取全局认证公开配置
 	GetAuthConfig(context.Context, *emptypb.Empty) (*AuthConfigReply, error)
+	// [免权限] 获取全局认证配置详情缓存
+	GetAuthCache(context.Context, *emptypb.Empty) (*AuthPortalDetailReply, error)
 	// [免鉴权] 账号登录 基于安全考虑默认不开启
 	Login(context.Context, *LoginRequest) (*UserAuthReply, error)
 	// [免鉴权] 账号注册 基于安全考虑默认不开启
@@ -750,6 +771,9 @@ func (UnimplementedBaseUserPortalPlusServer) GetImageCaptcha(context.Context, *I
 }
 func (UnimplementedBaseUserPortalPlusServer) GetAuthConfig(context.Context, *emptypb.Empty) (*AuthConfigReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAuthConfig not implemented")
+}
+func (UnimplementedBaseUserPortalPlusServer) GetAuthCache(context.Context, *emptypb.Empty) (*AuthPortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAuthCache not implemented")
 }
 func (UnimplementedBaseUserPortalPlusServer) Login(context.Context, *LoginRequest) (*UserAuthReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method Login not implemented")
@@ -1080,6 +1104,24 @@ func _BaseUserPortalPlus_GetAuthConfig_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseUserPortalPlusServer).GetAuthConfig(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserPortalPlus_GetAuthCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserPortalPlusServer).GetAuthCache(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserPortalPlus_GetAuthCache_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserPortalPlusServer).GetAuthCache(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1714,6 +1756,10 @@ var BaseUserPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAuthConfig",
 			Handler:    _BaseUserPortalPlus_GetAuthConfig_Handler,
+		},
+		{
+			MethodName: "GetAuthCache",
+			Handler:    _BaseUserPortalPlus_GetAuthCache_Handler,
 		},
 		{
 			MethodName: "Login",

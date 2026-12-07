@@ -11,17 +11,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/go-kratos/kratos/contrib/otel/v3/tracing"
 	kratosmetadata "github.com/go-kratos/kratos/v3/metadata"
-	"github.com/go-kratos/kratos/v3/middleware/metadata"
-	"github.com/go-kratos/kratos/v3/middleware/recovery"
 	"github.com/go-kratos/kratos/v3/transport"
-	k "github.com/go-kratos/kratos/v3/transport/grpc"
 	"github.com/samber/lo"
 	static "github.com/zhixingdx/public/api/base/static/v1"
+	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/rpcclient"
 	"github.com/zhixingdx/public/pkg/middleware/auth"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
-	"github.com/zhixingdx/public/pkg/utils"
 	"google.golang.org/grpc"
 )
 
@@ -89,6 +86,8 @@ func staticCallScope(ctx context.Context, requireWriteTenant bool) (useManage bo
 // StaticStore 通过 base-static 服务实现的 ObjectStore
 // 上传/下载通过预签名 URL + HTTP 直达 S3，gRPC 只交换凭证
 type StaticStore struct {
+	conn         *grpc.ClientConn
+	ownsConn     bool
 	manageClient static.BaseStaticManagePlusClient
 	plusClient   static.BaseStaticPortalPlusClient
 	httpClient   *http.Client
@@ -109,30 +108,37 @@ type StaticConfig struct {
 	Host string
 }
 
-// NewStaticStore 创建 StaticStore
-func NewStaticStore(cfg *StaticConfig) (*StaticStore, error) {
-	if cfg.Endpoint == "" {
-		return nil, fmt.Errorf("StaticStore 配置缺少 staticEndpoint")
+// NewStaticStoreWithConfig 基于全局配置创建连接至 base-static 的对象存储，自动启用 grpcClientTLS、注入服务身份并返回连接关闭函数。
+func NewStaticStoreWithConfig(cfg *StaticConfig, rootConf *config.Config) (*StaticStore, func(), error) {
+	if cfg == nil || strings.TrimSpace(cfg.Endpoint) == "" {
+		return nil, nil, fmt.Errorf("StaticStore 配置缺少 staticEndpoint")
 	}
 
-	conn, err := k.NewClient(
-		context.Background(),
-		k.WithEndpoint(cfg.Endpoint),
-		k.WithMiddleware(
-			recovery.Recovery(),
-			metadata.Client(),
-			tracing.Client(),
-		),
-		k.WithTimeout(30*time.Second),
-		k.WithOptions(utils.MergeGRPCOptions(
-			[]grpc.DialOption{grpc.WithStatsHandler(&tracing.ClientHandler{})},
-			utils.GRPCKeepaliveOptions(),
-		)...),
-	)
+	var opts []rpcclient.Option
+	if strings.TrimSpace(rootConf.GetServer().GetName()) == "" && strings.TrimSpace(cfg.Service) != "" {
+		opts = append(opts, rpcclient.WithCallerService(cfg.Service))
+	}
+	conn, err := rpcclient.ConnectWithConfig(cfg.Endpoint, rootConf, "base-static", opts...)
 	if err != nil {
-		return nil, fmt.Errorf("连接 base-static 失败: %w", err)
+		return nil, nil, fmt.Errorf("连接 base-static 失败: %w", err)
 	}
+	store, err := NewStaticStoreWithConn(cfg, conn)
+	if err != nil {
+		_ = conn.Close()
+		return nil, nil, err
+	}
+	store.ownsConn = true
+	return store, func() { _ = store.Close() }, nil
+}
 
+// NewStaticStoreWithConn 复用调用方托管的 base-static gRPC 连接创建对象存储客户端（连接生命周期由调用方负责释放）。
+func NewStaticStoreWithConn(cfg *StaticConfig, conn *grpc.ClientConn) (*StaticStore, error) {
+	if cfg == nil {
+		return nil, fmt.Errorf("StaticStore 配置不能为空")
+	}
+	if conn == nil {
+		return nil, fmt.Errorf("base-static 连接不能为空")
+	}
 	host := cfg.Host
 	if host != "" && !strings.HasPrefix(host, "http://") && !strings.HasPrefix(host, "https://") {
 		host = "https://" + host
@@ -140,6 +146,8 @@ func NewStaticStore(cfg *StaticConfig) (*StaticStore, error) {
 	host = strings.TrimSuffix(host, "/")
 
 	return &StaticStore{
+		conn:         conn,
+		ownsConn:     false,
 		manageClient: static.NewBaseStaticManagePlusClient(conn),
 		plusClient:   static.NewBaseStaticPortalPlusClient(conn),
 		httpClient:   &http.Client{Timeout: 5 * time.Minute},
@@ -147,6 +155,14 @@ func NewStaticStore(cfg *StaticConfig) (*StaticStore, error) {
 		service:      cfg.Service,
 		bucket:       cfg.Bucket,
 	}, nil
+}
+
+// Close 关闭由 StaticStore 独占创建的底层 base-static gRPC 连接。
+func (s *StaticStore) Close() error {
+	if s == nil || !s.ownsConn || s.conn == nil {
+		return nil
+	}
+	return s.conn.Close()
 }
 
 // Upload 通过 base-static 签发的私有凭证上传对象，并返回可持久化的访问引用。
@@ -335,26 +351,30 @@ func (s *StaticStore) PresignGet(ctx context.Context, rawURL string, expiry time
 	return presignedURL, nil
 }
 
-// PresignGetMany 一次 RPC 批量获取预签名 URL，避免逐条 PresignGet 造成的多次网络往返。
+// PresignGetMany 按受控分批调用 base-static 批量获取预签名 URL，避免逐条 PresignGet 往返并兼容单次大页列表。
 func (s *StaticStore) PresignGetMany(ctx context.Context, urls []string, expiry time.Duration) (map[string]string, error) {
 	if len(urls) == 0 {
 		return nil, nil
 	}
-	reply, err := s.privateFileAccess(ctx, &static.GetPrivateFileAccessRequest{
-		Bucket:     s.bucket,
-		Service:    s.service,
-		KeysOrURLs: urls,
-		Expires:    lo.ToPtr(int32(expiry.Seconds())),
-	})
-	if err != nil {
-		return nil, fmt.Errorf("获取预签名 URL 失败: %w", err)
+	var merged map[string]string
+	for batch := range slices.Chunk(urls, 200) {
+		reply, err := s.privateFileAccess(ctx, &static.GetPrivateFileAccessRequest{
+			Bucket:     s.bucket,
+			Service:    s.service,
+			KeysOrURLs: batch,
+			Expires:    lo.ToPtr(int32(expiry.Seconds())),
+		})
+		if err != nil {
+			return nil, fmt.Errorf("获取预签名 URL 失败: %w", err)
+		}
+		for raw, signed := range reply.GetUrls() {
+			if merged == nil {
+				merged = make(map[string]string, len(urls))
+			}
+			merged[raw] = signed
+		}
 	}
-	// reply.Urls 本身即为「原始 key/URL → 预签名」映射；base-static 只写入 KeysOrURLs 中成功的项，无额外 key，
-	// 与先前按 urls 切片回表再组 map 的结果一致，无需二次遍历请求列表。
-	if len(reply.Urls) == 0 {
-		return nil, nil
-	}
-	return reply.Urls, nil
+	return merged, nil
 }
 
 func (s *StaticStore) privateFileAccess(ctx context.Context, inner *static.GetPrivateFileAccessRequest) (*static.GetPrivateFileAccessReply, error) {

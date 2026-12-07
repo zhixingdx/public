@@ -18,16 +18,19 @@ import "base/user/v1/plus_message.proto";
 import "base/user/v1/auto_message.proto";
 
 service BaseUserPortalPlus {
-  // 以下查询仅供受信业务服务通过 gRPC 使用。
+  // 供受信业务服务通过内部 gRPC 读取未脱敏用户详情。
   rpc DetailUserWithoutMask(ResourceIDRequest) returns (UserDetailReply) {}
+  // 供受信业务服务通过内部 gRPC 查询未脱敏第三方账号绑定。
   rpc QueryThirdOAuthAccountWithoutMask(AccountLookupRequest) returns (ThirdOAuthAccountMultiReply) {}
+  // 供受信业务服务通过内部 gRPC 按精确条件查询单个用户。
   rpc QueryOneUser(UserLookupRequest) returns (UserDetailReply) {}
   // 内部租户选择器凭用户令牌取应用的供应商范围。
   rpc ResolveOAuthAccess(OAuthAccessTokenParamsRequest) returns (OAuthAccessReply) {}
 
+  // 读取全局应用允许的供应商范围缓存。
   rpc GetAppCache(ResourceIDRequest) returns (AppSupplierAccessReply) {}
 
-  // 登录页仅读应用展示字段。
+  // [免鉴权] 登录页仅读应用展示字段。
   rpc GetAppDisplay(ResourceIDRequest) returns (AppDisplayReply) {
     option (google.api.http) = {get: "/api/base/user/portal/app/getCache"};
   }
@@ -68,10 +71,17 @@ service BaseUserPortalPlus {
     };
   }
 
-  // [免鉴权] 获取当前租户的认证公开配置
+  // [免鉴权] 获取全局认证公开配置
   rpc GetAuthConfig(google.protobuf.Empty) returns (AuthConfigReply) {
     option (google.api.http) = {
       get : "/api/base/user/portal/auth/config",
+    };
+  }
+
+  // [免权限] 获取全局认证配置详情缓存
+  rpc GetAuthCache(google.protobuf.Empty) returns (AuthPortalDetailReply) {
+    option (google.api.http) = {
+      get : "/api/base/user/portal/auth/getCache",
     };
   }
 

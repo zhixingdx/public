@@ -8,22 +8,22 @@ import "google/api/annotations.proto";
 import "base/audit/v1/plus_message.proto";
 
 service BaseAuditPortalPlus {
-  // AppendRecords 仅内部RPC追加。
+  // 仅内部RPC追加。
   rpc AppendRecords(AppendRecordsRequest) returns (AppendRecordsReply);
-  // ConfirmSoftDelete 仅内部RPC确认已经提交的源库软删，不提供HTTP路由。
+  // 仅内部RPC确认已经提交的源库软删，不提供HTTP路由。
   rpc ConfirmSoftDelete(ConfirmSoftDeleteRequest) returns (AppendRecordsReply);
-  // ConfirmArchiveRestore 仅内部RPC确认已经提交的归档恢复，不提供HTTP路由。
+  // 仅内部RPC确认已经提交的归档恢复，不提供HTTP路由。
   rpc ConfirmArchiveRestore(ConfirmArchiveRestoreRequest) returns (AppendRecordsReply);
-  // GetPayload 仅内部RPC按租户读取并留存访问证据。
+  // 仅内部RPC按租户读取并留存访问证据。
   rpc GetPayload(GetPayloadRequest) returns (PayloadReply);
-  // QueryRecords 只允许租户HTTP索引查询。
+  // 只允许租户HTTP索引查询。
   rpc QueryRecords(PortalQueryRecordsRequest) returns (QueryRecordsReply) {
     option (google.api.http) = {
       post : "/api/base/audit/portal/plus/record/query"
       body : "*"
     };
   }
-  // ReadPayload 只允许租户HTTP授权回读。
+  // [免权限] 只允许租户HTTP授权回读。
   rpc ReadPayload(PortalReadPayloadRequest) returns (PayloadReply) {
     option (google.api.http) = {
       post : "/api/base/audit/portal/plus/record/readPayload"

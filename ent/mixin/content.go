@@ -35,8 +35,3 @@ func (m Content) Fields() []ent.Field {
 			}),
 	}
 }
-
-// Index _
-func (Content) Index() []ent.Index {
-	return []ent.Index{}
-}

@@ -68,11 +68,11 @@ type BaseTenantPortalPlusClient interface {
 	BatchCheckTenantAccess(ctx context.Context, in *BatchTenantAccessRequest, opts ...grpc.CallOption) (*BatchTenantAccessReply, error)
 	// 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
 	ListMyHierarchy(ctx context.Context, in *ListMyHierarchyRequest, opts ...grpc.CallOption) (*HierarchyReply, error)
-	// 获取租户类型
+	// [免权限] 获取租户类型
 	GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.StrMap, error)
-	// 已登录员工查询权限范围内的单位资料。
+	// [免权限] 已登录员工查询权限范围内的单位资料。
 	DetailTenantProfile(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*TenantProfileDetailReply, error)
-	// 登录前按名称查找允许发现的租户。
+	// [免鉴权] 登录前按名称查找允许发现的租户。
 	SearchTenants(ctx context.Context, in *SearchTenantsRequest, opts ...grpc.CallOption) (*SearchTenantsReply, error)
 	// [免鉴权] 添加租户注册信息
 	AddJoin(ctx context.Context, in *AddTenantPortalRequest, opts ...grpc.CallOption) (*JoinPortalDetailReply, error)
@@ -86,28 +86,28 @@ type BaseTenantPortalPlusClient interface {
 	DelJoin(ctx context.Context, in *MultiJoinRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 当前单位联系方式原值，单独授权并同步审计。
 	ReadTenantContact(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TenantContactReply, error)
-	// 获取当前租户的普通资料，联系方式只返回掩码。
+	// [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
 	GetTenantInfo(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TenantPortalDetailReply, error)
 	// 修改租户信息
 	EditTenantInfo(ctx context.Context, in *EditTenantPortalRequest, opts ...grpc.CallOption) (*TenantPortalDetailReply, error)
 	// 查询当前租户下的上级单位、协作单位、下级单位
 	QueryCoopRelationAndParent(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*RelationPortalMultiReply, error)
-	// 查询下级租户 （上级租户默认拥有所有租户的权限）
+	// [免权限] 查询下级租户 （上级租户默认拥有所有租户的权限）
 	GetChildrenTenants(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*QueryTenantRangeResponse, error)
 	// 查询协作租户 （可选参数 action 当 action 不为空时，进一步判断具体的权限)
 	GetPartnerTenants(ctx context.Context, in *QueryTenantRangeRequest, opts ...grpc.CallOption) (*QueryTenantRangeResponse, error)
 	// 查询当前+下级+协作租户（可选参数 action 当 action
 	// 不为空时，进一步判断具体的权限)
 	GetAllowTenants(ctx context.Context, in *QueryTenantRangeRequest, opts ...grpc.CallOption) (*QueryTenantRangeResponse, error)
-	// [免鉴权] 获取所有可访问的租户公开信息
+	// [免权限] 获取所有可访问的租户公开信息
 	GetAccessibleTenants(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AccessibleTenantsReply, error)
 	// 查询跨租户租户
-	QueryCrossTenant(ctx context.Context, in *QueryTenantRequest, opts ...grpc.CallOption) (*QueryTenantRangeResponse, error)
+	QueryCrossTenant(ctx context.Context, in *QueryCrossTenantPortalRequest, opts ...grpc.CallOption) (*QueryTenantRangeResponse, error)
 	// 获取跨租户租户列表
-	ListCrossTenant(ctx context.Context, in *ListTenantRequest, opts ...grpc.CallOption) (*TenantCrossListReply, error)
+	ListCrossTenant(ctx context.Context, in *ListCrossTenantPortalRequest, opts ...grpc.CallOption) (*TenantCrossListReply, error)
 	// 查询当前租户的所有上级租户
 	GetParentTenants(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*QueryTenantRangeResponse, error)
-	// 查询我的直接上级单位
+	// [免权限] 查询我的直接上级单位
 	GetMyDirectParentTenants(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TenantRelationBriefMultiReply, error)
 	// 查询当前租户可选择的协作单位
 	GetSelectableCoopTenants(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*SelectableCoopTenantMultiReply, error)
@@ -333,7 +333,7 @@ func (c *baseTenantPortalPlusClient) GetAccessibleTenants(ctx context.Context, i
 	return out, nil
 }
 
-func (c *baseTenantPortalPlusClient) QueryCrossTenant(ctx context.Context, in *QueryTenantRequest, opts ...grpc.CallOption) (*QueryTenantRangeResponse, error) {
+func (c *baseTenantPortalPlusClient) QueryCrossTenant(ctx context.Context, in *QueryCrossTenantPortalRequest, opts ...grpc.CallOption) (*QueryTenantRangeResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(QueryTenantRangeResponse)
 	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_QueryCrossTenant_FullMethodName, in, out, cOpts...)
@@ -343,7 +343,7 @@ func (c *baseTenantPortalPlusClient) QueryCrossTenant(ctx context.Context, in *Q
 	return out, nil
 }
 
-func (c *baseTenantPortalPlusClient) ListCrossTenant(ctx context.Context, in *ListTenantRequest, opts ...grpc.CallOption) (*TenantCrossListReply, error) {
+func (c *baseTenantPortalPlusClient) ListCrossTenant(ctx context.Context, in *ListCrossTenantPortalRequest, opts ...grpc.CallOption) (*TenantCrossListReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(TenantCrossListReply)
 	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_ListCrossTenant_FullMethodName, in, out, cOpts...)
@@ -503,11 +503,11 @@ type BaseTenantPortalPlusServer interface {
 	BatchCheckTenantAccess(context.Context, *BatchTenantAccessRequest) (*BatchTenantAccessReply, error)
 	// 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
 	ListMyHierarchy(context.Context, *ListMyHierarchyRequest) (*HierarchyReply, error)
-	// 获取租户类型
+	// [免权限] 获取租户类型
 	GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error)
-	// 已登录员工查询权限范围内的单位资料。
+	// [免权限] 已登录员工查询权限范围内的单位资料。
 	DetailTenantProfile(context.Context, *OneTenantRequest) (*TenantProfileDetailReply, error)
-	// 登录前按名称查找允许发现的租户。
+	// [免鉴权] 登录前按名称查找允许发现的租户。
 	SearchTenants(context.Context, *SearchTenantsRequest) (*SearchTenantsReply, error)
 	// [免鉴权] 添加租户注册信息
 	AddJoin(context.Context, *AddTenantPortalRequest) (*JoinPortalDetailReply, error)
@@ -521,28 +521,28 @@ type BaseTenantPortalPlusServer interface {
 	DelJoin(context.Context, *MultiJoinRequest) (*v1.BigNum, error)
 	// 当前单位联系方式原值，单独授权并同步审计。
 	ReadTenantContact(context.Context, *emptypb.Empty) (*TenantContactReply, error)
-	// 获取当前租户的普通资料，联系方式只返回掩码。
+	// [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
 	GetTenantInfo(context.Context, *emptypb.Empty) (*TenantPortalDetailReply, error)
 	// 修改租户信息
 	EditTenantInfo(context.Context, *EditTenantPortalRequest) (*TenantPortalDetailReply, error)
 	// 查询当前租户下的上级单位、协作单位、下级单位
 	QueryCoopRelationAndParent(context.Context, *emptypb.Empty) (*RelationPortalMultiReply, error)
-	// 查询下级租户 （上级租户默认拥有所有租户的权限）
+	// [免权限] 查询下级租户 （上级租户默认拥有所有租户的权限）
 	GetChildrenTenants(context.Context, *emptypb.Empty) (*QueryTenantRangeResponse, error)
 	// 查询协作租户 （可选参数 action 当 action 不为空时，进一步判断具体的权限)
 	GetPartnerTenants(context.Context, *QueryTenantRangeRequest) (*QueryTenantRangeResponse, error)
 	// 查询当前+下级+协作租户（可选参数 action 当 action
 	// 不为空时，进一步判断具体的权限)
 	GetAllowTenants(context.Context, *QueryTenantRangeRequest) (*QueryTenantRangeResponse, error)
-	// [免鉴权] 获取所有可访问的租户公开信息
+	// [免权限] 获取所有可访问的租户公开信息
 	GetAccessibleTenants(context.Context, *emptypb.Empty) (*AccessibleTenantsReply, error)
 	// 查询跨租户租户
-	QueryCrossTenant(context.Context, *QueryTenantRequest) (*QueryTenantRangeResponse, error)
+	QueryCrossTenant(context.Context, *QueryCrossTenantPortalRequest) (*QueryTenantRangeResponse, error)
 	// 获取跨租户租户列表
-	ListCrossTenant(context.Context, *ListTenantRequest) (*TenantCrossListReply, error)
+	ListCrossTenant(context.Context, *ListCrossTenantPortalRequest) (*TenantCrossListReply, error)
 	// 查询当前租户的所有上级租户
 	GetParentTenants(context.Context, *emptypb.Empty) (*QueryTenantRangeResponse, error)
-	// 查询我的直接上级单位
+	// [免权限] 查询我的直接上级单位
 	GetMyDirectParentTenants(context.Context, *emptypb.Empty) (*TenantRelationBriefMultiReply, error)
 	// 查询当前租户可选择的协作单位
 	GetSelectableCoopTenants(context.Context, *emptypb.Empty) (*SelectableCoopTenantMultiReply, error)
@@ -635,10 +635,10 @@ func (UnimplementedBaseTenantPortalPlusServer) GetAllowTenants(context.Context, 
 func (UnimplementedBaseTenantPortalPlusServer) GetAccessibleTenants(context.Context, *emptypb.Empty) (*AccessibleTenantsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAccessibleTenants not implemented")
 }
-func (UnimplementedBaseTenantPortalPlusServer) QueryCrossTenant(context.Context, *QueryTenantRequest) (*QueryTenantRangeResponse, error) {
+func (UnimplementedBaseTenantPortalPlusServer) QueryCrossTenant(context.Context, *QueryCrossTenantPortalRequest) (*QueryTenantRangeResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryCrossTenant not implemented")
 }
-func (UnimplementedBaseTenantPortalPlusServer) ListCrossTenant(context.Context, *ListTenantRequest) (*TenantCrossListReply, error) {
+func (UnimplementedBaseTenantPortalPlusServer) ListCrossTenant(context.Context, *ListCrossTenantPortalRequest) (*TenantCrossListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListCrossTenant not implemented")
 }
 func (UnimplementedBaseTenantPortalPlusServer) GetParentTenants(context.Context, *emptypb.Empty) (*QueryTenantRangeResponse, error) {
@@ -1047,7 +1047,7 @@ func _BaseTenantPortalPlus_GetAccessibleTenants_Handler(srv interface{}, ctx con
 }
 
 func _BaseTenantPortalPlus_QueryCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryTenantRequest)
+	in := new(QueryCrossTenantPortalRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -1059,13 +1059,13 @@ func _BaseTenantPortalPlus_QueryCrossTenant_Handler(srv interface{}, ctx context
 		FullMethod: BaseTenantPortalPlus_QueryCrossTenant_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantPortalPlusServer).QueryCrossTenant(ctx, req.(*QueryTenantRequest))
+		return srv.(BaseTenantPortalPlusServer).QueryCrossTenant(ctx, req.(*QueryCrossTenantPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseTenantPortalPlus_ListCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListTenantRequest)
+	in := new(ListCrossTenantPortalRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -1077,7 +1077,7 @@ func _BaseTenantPortalPlus_ListCrossTenant_Handler(srv interface{}, ctx context.
 		FullMethod: BaseTenantPortalPlus_ListCrossTenant_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantPortalPlusServer).ListCrossTenant(ctx, req.(*ListTenantRequest))
+		return srv.(BaseTenantPortalPlusServer).ListCrossTenant(ctx, req.(*ListCrossTenantPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

@@ -2355,19 +2355,21 @@ var File_base_workflow_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_workflow_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"#base/workflow/v1/plus_message.proto\x12\x11api.base.workflow\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"?\n" +
-	"\x15InstanceActionRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
-	"\x06reason\x18\x02 \x01(\tR\x06reason\"b\n" +
-	" ListInstanceRuntimeEventsRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
-	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\"\x95\x01\n" +
-	"%ListTemporalWorkflowExecutionsRequest\x12\x1a\n" +
-	"\bpageSize\x18\x01 \x01(\x05R\bpageSize\x12$\n" +
-	"\rnextPageToken\x18\x02 \x01(\fR\rnextPageToken\x12\x14\n" +
-	"\x05query\x18\x03 \x01(\tR\x05query\x12\x14\n" +
-	"\x05scope\x18\x04 \x01(\tR\x05scope\"\xb8\x06\n" +
+	"#base/workflow/v1/plus_message.proto\x12\x11api.base.workflow\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"T\n" +
+	"\x15InstanceActionRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x02id\x12 \n" +
+	"\x06reason\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x06reason\"\x82\x01\n" +
+	" ListInstanceRuntimeEventsRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x02id\x12\x1b\n" +
+	"\x04page\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x04page\x12&\n" +
+	"\bpageSize\x18\x03 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xf4\x03(\x00R\bpageSize\"\xbf\x01\n" +
+	"%ListTemporalWorkflowExecutionsRequest\x12&\n" +
+	"\bpageSize\x18\x01 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00R\bpageSize\x12/\n" +
+	"\rnextPageToken\x18\x02 \x01(\fB\t\xbaH\x06z\x04\x18\x80\x80\x01R\rnextPageToken\x12\x1e\n" +
+	"\x05query\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\x05query\x12\x1d\n" +
+	"\x05scope\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18 R\x05scope\"\xb8\x06\n" +
 	"\x1eTemporalWorkflowExecutionReply\x12\x1e\n" +
 	"\n" +
 	"workflowID\x18\x01 \x01(\tR\n" +
@@ -2394,14 +2396,15 @@ const file_base_workflow_v1_plus_message_proto_rawDesc = "" +
 	"\"TemporalWorkflowExecutionListReply\x12\x1c\n" +
 	"\tnamespace\x18\x01 \x01(\tR\tnamespace\x12E\n" +
 	"\x04data\x18\x02 \x03(\v21.api.base.workflow.TemporalWorkflowExecutionReplyR\x04data\x12$\n" +
-	"\rnextPageToken\x18\x03 \x01(\fR\rnextPageToken\"\x98\x01\n" +
-	"\x1eTemporalWorkflowHistoryRequest\x12\x1e\n" +
+	"\rnextPageToken\x18\x03 \x01(\fR\rnextPageToken\"\xc3\x01\n" +
+	"\x1eTemporalWorkflowHistoryRequest\x12(\n" +
 	"\n" +
-	"workflowID\x18\x01 \x01(\tR\n" +
-	"workflowID\x12\x14\n" +
-	"\x05runID\x18\x02 \x01(\tR\x05runID\x12\x1a\n" +
-	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12$\n" +
-	"\rnextPageToken\x18\x04 \x01(\fR\rnextPageToken\"\xa7\x04\n" +
+	"workflowID\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\n" +
+	"workflowID\x12\x1e\n" +
+	"\x05runID\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x05runID\x12&\n" +
+	"\bpageSize\x18\x03 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xf4\x03(\x00R\bpageSize\x12/\n" +
+	"\rnextPageToken\x18\x04 \x01(\fB\t\xbaH\x06z\x04\x18\x80\x80\x10R\rnextPageToken\"\xa7\x04\n" +
 	"!TemporalWorkflowHistoryEventReply\x12\x1a\n" +
 	"\bsequence\x18\x01 \x01(\x03R\bsequence\x12$\n" +
 	"\rsourceEventID\x18\x02 \x01(\tR\rsourceEventID\x12$\n" +
@@ -2427,38 +2430,41 @@ const file_base_workflow_v1_plus_message_proto_rawDesc = "" +
 	"\awarning\x18\x04 \x01(\tR\awarning\x12$\n" +
 	"\rnextPageToken\x18\x05 \x01(\fR\rnextPageToken\x12\x18\n" +
 	"\ahasMore\x18\x06 \x01(\bR\ahasMore\x12\"\n" +
-	"\fcurrentRunID\x18\a \x01(\tR\fcurrentRunID\"\xd2\x02\n" +
-	"\x14WorkflowScheduleSpec\x12(\n" +
-	"\x0fcronExpressions\x18\x01 \x03(\tR\x0fcronExpressions\x12(\n" +
-	"\x0fintervalSeconds\x18\x02 \x01(\x03R\x0fintervalSeconds\x124\n" +
-	"\x15intervalOffsetSeconds\x18\x03 \x01(\x03R\x15intervalOffsetSeconds\x12\"\n" +
-	"\ftimeZoneName\x18\x04 \x01(\tR\ftimeZoneName\x124\n" +
+	"\fcurrentRunID\x18\a \x01(\tR\fcurrentRunID\"\x8d\x03\n" +
+	"\x14WorkflowScheduleSpec\x12;\n" +
+	"\x0fcronExpressions\x18\x01 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10 \"\ar\x05\x10\x01\x18\xff\x01R\x0fcronExpressions\x121\n" +
+	"\x0fintervalSeconds\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x0fintervalSeconds\x12=\n" +
+	"\x15intervalOffsetSeconds\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15intervalOffsetSeconds\x12+\n" +
+	"\ftimeZoneName\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\ftimeZoneName\x124\n" +
 	"\astartAt\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\astartAt\x120\n" +
-	"\x05endAt\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\x05endAt\x12$\n" +
-	"\rjitterSeconds\x18\a \x01(\x03R\rjitterSeconds\"\xdf\x03\n" +
-	"\x1dUpsertWorkflowScheduleRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
-	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\x120\n" +
-	"\x13definitionVersionID\x18\x04 \x01(\tR\x13definitionVersionID\x12*\n" +
-	"\x10businessTenantID\x18\x05 \x01(\tR\x10businessTenantID\x12-\n" +
+	"\x05endAt\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\x05endAt\x121\n" +
+	"\rjitterSeconds\x18\a \x01(\x03B\v\xbaH\b\"\x06\x18\x80\x86\xb0\x96\x01R\rjitterSeconds\"\xb0\x04\n" +
+	"\x1dUpsertWorkflowScheduleRequest\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x02id\x12\x1e\n" +
+	"\x05title\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\x05title\x12*\n" +
+	"\vdescription\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\vdescription\x129\n" +
+	"\x13definitionVersionID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?R\x13definitionVersionID\x124\n" +
+	"\x10businessTenantID\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\x10businessTenantID\x12-\n" +
 	"\x05input\x18\x06 \x01(\v2\x17.google.protobuf.StructR\x05input\x12;\n" +
-	"\x04spec\x18\a \x01(\v2'.api.base.workflow.WorkflowScheduleSpecR\x04spec\x12$\n" +
-	"\roverlapPolicy\x18\b \x01(\tR\roverlapPolicy\x122\n" +
-	"\x14catchupWindowSeconds\x18\t \x01(\x03R\x14catchupWindowSeconds\x12&\n" +
+	"\x04spec\x18\a \x01(\v2'.api.base.workflow.WorkflowScheduleSpecR\x04spec\x12-\n" +
+	"\roverlapPolicy\x18\b \x01(\tB\a\xbaH\x04r\x02\x18?R\roverlapPolicy\x12?\n" +
+	"\x14catchupWindowSeconds\x18\t \x01(\x03B\v\xbaH\b\"\x06\x18\x80\x86\xb0\x96\x01R\x14catchupWindowSeconds\x12&\n" +
 	"\x0epauseOnFailure\x18\n" +
 	" \x01(\bR\x0epauseOnFailure\x12\x16\n" +
-	"\x06paused\x18\v \x01(\bR\x06paused\x12\x12\n" +
-	"\x04note\x18\f \x01(\tR\x04note\",\n" +
-	"\x1aOneWorkflowScheduleRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"F\n" +
-	" WorkflowScheduleOperationRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04note\x18\x02 \x01(\tR\x04note\"v\n" +
-	"\x1cListWorkflowSchedulesRequest\x12\x1a\n" +
-	"\bpageSize\x18\x01 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05query\x18\x02 \x01(\tR\x05query\x12$\n" +
-	"\rnextPageToken\x18\x03 \x01(\fR\rnextPageToken\"\xec\x01\n" +
+	"\x06paused\x18\v \x01(\bR\x06paused\x12\x1c\n" +
+	"\x04note\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x04note\"8\n" +
+	"\x1aOneWorkflowScheduleRequest\x12\x1a\n" +
+	"\x02id\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x02id\"\\\n" +
+	" WorkflowScheduleOperationRequest\x12\x1a\n" +
+	"\x02id\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x02id\x12\x1c\n" +
+	"\x04note\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x04note\"\x97\x01\n" +
+	"\x1cListWorkflowSchedulesRequest\x12&\n" +
+	"\bpageSize\x18\x01 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00R\bpageSize\x12\x1e\n" +
+	"\x05query\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\x05query\x12/\n" +
+	"\rnextPageToken\x18\x03 \x01(\fB\t\xbaH\x06z\x04\x18\x80\x80\x01R\rnextPageToken\"\xec\x01\n" +
 	"\x1cWorkflowScheduleRecentAction\x12>\n" +
 	"\fscheduleTime\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\fscheduleTime\x12:\n" +
 	"\n" +
@@ -2529,13 +2535,13 @@ const file_base_workflow_v1_plus_message_proto_rawDesc = "" +
 	"\awarning\x18\x06 \x01(\tR\awarning\x126\n" +
 	"\x16referencedByExecutions\x18\a \x01(\x03R\x16referencedByExecutions\x124\n" +
 	"\x15referencedBySchedules\x18\b \x03(\tR\x15referencedBySchedules\x12$\n" +
-	"\rworkflowTypes\x18\t \x03(\tR\rworkflowTypes\")\n" +
-	"\x13OneTaskQueueRequest\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\"K\n" +
+	"\rworkflowTypes\x18\t \x03(\tR\rworkflowTypes\"4\n" +
+	"\x13OneTaskQueueRequest\x12\x1d\n" +
+	"\x04name\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\x04name\"K\n" +
 	"\x12TaskQueueListReply\x125\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.base.workflow.TaskQueueReplyR\x04data\"<\n" +
-	"\"QueryInstancesByInputDocIDsRequest\x12\x16\n" +
-	"\x06docIDs\x18\x01 \x03(\tR\x06docIDs\"B\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.base.workflow.TaskQueueReplyR\x04data\"M\n" +
+	"\"QueryInstancesByInputDocIDsRequest\x12'\n" +
+	"\x06docIDs\x18\x01 \x03(\tB\x0f\xbaH\f\x92\x01\t\x10\xe8\a\"\x04r\x02\x18\x7fR\x06docIDs\"B\n" +
 	"\x1aInstanceInputDocIDRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05docID\x18\x02 \x01(\tR\x05docID\"`\n" +

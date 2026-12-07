@@ -36,37 +36,37 @@ const OperationBaseRagManagePlusRetryIndexedSource = "/api.base.rag.BaseRagManag
 const OperationBaseRagManagePlusSetModelDefault = "/api.base.rag.BaseRagManagePlus/SetModelDefault"
 
 type BaseRagManagePlusHTTPServer interface {
-	// CancelIndexJob CancelIndexJob 协作式取消运行中任务。
+	// CancelIndexJob 协作式取消运行中任务。
 	CancelIndexJob(context.Context, *CancelIndexJobRequest) (*IndexJobDetailReply, error)
-	// DebugDeleteIndexedSource DebugDeleteIndexedSource 供平台调试中心验证索引删除和幂等恢复。
+	// DebugDeleteIndexedSource 供平台调试中心验证索引删除和幂等恢复。
 	DebugDeleteIndexedSource(context.Context, *ManageDeleteIndexedSourceRequest) (*UpsertIndexedSourceReply, error)
-	// DebugRetrieveChunks DebugRetrieveChunks 供平台调试中心展示召回、重排、耗时和溯源信息。
+	// DebugRetrieveChunks 供平台调试中心展示召回、重排、耗时和溯源信息。
 	DebugRetrieveChunks(context.Context, *ManageRetrieveChunksRequest) (*RetrieveChunksReply, error)
-	// DebugUpsertIndexedSource DebugUpsertIndexedSource 供平台调试中心提交索引命令并查看完整链路。
+	// DebugUpsertIndexedSource 供平台调试中心提交索引命令并查看完整链路。
 	DebugUpsertIndexedSource(context.Context, *ManageUpsertIndexedSourceRequest) (*UpsertIndexedSourceReply, error)
-	// DeleteIndexCollection DeleteIndexCollection 在文档索引清空后删除知识库技术投影。
+	// DeleteIndexCollection 在文档索引清空后删除知识库技术投影。
 	DeleteIndexCollection(context.Context, *ManageDeleteIndexCollectionRequest) (*DeleteIndexCollectionReply, error)
-	// EnsureIndexCollection EnsureIndexCollection 幂等建立业务知识库的技术索引投影。
+	// EnsureIndexCollection 幂等建立业务知识库的技术索引投影。
 	EnsureIndexCollection(context.Context, *ManageEnsureIndexCollectionRequest) (*EnsureIndexCollectionReply, error)
-	// GetIndexCollectionRuntime GetIndexCollectionRuntime 按业务引用读取集合与当前任务状态。
+	// GetIndexCollectionRuntime 按业务引用读取集合与当前任务状态。
 	GetIndexCollectionRuntime(context.Context, *ManageGetIndexCollectionRuntimeRequest) (*IndexCollectionRuntimeReply, error)
-	// GetIndexJob GetIndexJob 查询任务和全部阶段时间线。
+	// GetIndexJob 查询任务和全部阶段时间线。
 	GetIndexJob(context.Context, *GetIndexJobRequest) (*IndexJobRuntimeReply, error)
-	// GetIndexedSourceRuntime GetIndexedSourceRuntime 按业务引用读取文档与当前任务状态。
+	// GetIndexedSourceRuntime 按业务引用读取文档与当前任务状态。
 	GetIndexedSourceRuntime(context.Context, *ManageGetIndexedSourceRuntimeRequest) (*IndexedSourceRuntimeReply, error)
-	// Readiness Readiness 验证数据库和全部生产向量后端是否可以接收流量。
+	// Readiness 验证数据库和全部生产向量后端是否可以接收流量。
 	Readiness(context.Context, *emptypb.Empty) (*ReadinessReply, error)
-	// ResolveConfigReferences ResolveConfigReferences 校验并解析 Library 使用的精确 RAG 配置版本。
+	// ResolveConfigReferences 校验并解析 Library 使用的精确 RAG 配置版本。
 	ResolveConfigReferences(context.Context, *ResolveConfigReferencesRequest) (*ResolveConfigReferencesReply, error)
-	// ResolveModel ResolveModel 按 Workflow 指定编码或类别默认值解析可调用模型。
+	// ResolveModel 按 Workflow 指定编码或类别默认值解析可调用模型。
 	ResolveModel(context.Context, *ResolveModelRequest) (*ResolvedModelReply, error)
-	// ResolvePipeline ResolvePipeline 解释业务场景将命中的精确 Pipeline 版本。
+	// ResolvePipeline 解释业务场景将命中的精确 Pipeline 版本。
 	ResolvePipeline(context.Context, *ResolvePipelineRequest) (*ResolvedPipelineReply, error)
-	// RetryIndexJob RetryIndexJob 对可重试终态创建新尝试。
+	// RetryIndexJob 对可重试终态创建新尝试。
 	RetryIndexJob(context.Context, *RetryIndexJobRequest) (*IndexJobDetailReply, error)
-	// RetryIndexedSource RetryIndexedSource 按业务引用重试当前文档任务。
+	// RetryIndexedSource 按业务引用重试当前文档任务。
 	RetryIndexedSource(context.Context, *ManageRetryIndexedSourceRequest) (*IndexedSourceRuntimeReply, error)
-	// SetModelDefault SetModelDefault 原子地设置一个模型类别的唯一默认配置。
+	// SetModelDefault 原子地设置一个模型类别的唯一默认配置。
 	SetModelDefault(context.Context, *SetModelDefaultRequest) (*ModelDefaultDetailReply, error)
 }
 
@@ -395,37 +395,37 @@ func _BaseRagManagePlus_DebugRetrieveChunks0_HTTP_Handler(srv BaseRagManagePlusH
 }
 
 type BaseRagManagePlusHTTPClient interface {
-	// CancelIndexJob CancelIndexJob 协作式取消运行中任务。
+	// CancelIndexJob 协作式取消运行中任务。
 	CancelIndexJob(ctx context.Context, req *CancelIndexJobRequest, opts ...http.CallOption) (rsp *IndexJobDetailReply, err error)
-	// DebugDeleteIndexedSource DebugDeleteIndexedSource 供平台调试中心验证索引删除和幂等恢复。
+	// DebugDeleteIndexedSource 供平台调试中心验证索引删除和幂等恢复。
 	DebugDeleteIndexedSource(ctx context.Context, req *ManageDeleteIndexedSourceRequest, opts ...http.CallOption) (rsp *UpsertIndexedSourceReply, err error)
-	// DebugRetrieveChunks DebugRetrieveChunks 供平台调试中心展示召回、重排、耗时和溯源信息。
+	// DebugRetrieveChunks 供平台调试中心展示召回、重排、耗时和溯源信息。
 	DebugRetrieveChunks(ctx context.Context, req *ManageRetrieveChunksRequest, opts ...http.CallOption) (rsp *RetrieveChunksReply, err error)
-	// DebugUpsertIndexedSource DebugUpsertIndexedSource 供平台调试中心提交索引命令并查看完整链路。
+	// DebugUpsertIndexedSource 供平台调试中心提交索引命令并查看完整链路。
 	DebugUpsertIndexedSource(ctx context.Context, req *ManageUpsertIndexedSourceRequest, opts ...http.CallOption) (rsp *UpsertIndexedSourceReply, err error)
-	// DeleteIndexCollection DeleteIndexCollection 在文档索引清空后删除知识库技术投影。
+	// DeleteIndexCollection 在文档索引清空后删除知识库技术投影。
 	DeleteIndexCollection(ctx context.Context, req *ManageDeleteIndexCollectionRequest, opts ...http.CallOption) (rsp *DeleteIndexCollectionReply, err error)
-	// EnsureIndexCollection EnsureIndexCollection 幂等建立业务知识库的技术索引投影。
+	// EnsureIndexCollection 幂等建立业务知识库的技术索引投影。
 	EnsureIndexCollection(ctx context.Context, req *ManageEnsureIndexCollectionRequest, opts ...http.CallOption) (rsp *EnsureIndexCollectionReply, err error)
-	// GetIndexCollectionRuntime GetIndexCollectionRuntime 按业务引用读取集合与当前任务状态。
+	// GetIndexCollectionRuntime 按业务引用读取集合与当前任务状态。
 	GetIndexCollectionRuntime(ctx context.Context, req *ManageGetIndexCollectionRuntimeRequest, opts ...http.CallOption) (rsp *IndexCollectionRuntimeReply, err error)
-	// GetIndexJob GetIndexJob 查询任务和全部阶段时间线。
+	// GetIndexJob 查询任务和全部阶段时间线。
 	GetIndexJob(ctx context.Context, req *GetIndexJobRequest, opts ...http.CallOption) (rsp *IndexJobRuntimeReply, err error)
-	// GetIndexedSourceRuntime GetIndexedSourceRuntime 按业务引用读取文档与当前任务状态。
+	// GetIndexedSourceRuntime 按业务引用读取文档与当前任务状态。
 	GetIndexedSourceRuntime(ctx context.Context, req *ManageGetIndexedSourceRuntimeRequest, opts ...http.CallOption) (rsp *IndexedSourceRuntimeReply, err error)
-	// Readiness Readiness 验证数据库和全部生产向量后端是否可以接收流量。
+	// Readiness 验证数据库和全部生产向量后端是否可以接收流量。
 	Readiness(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *ReadinessReply, err error)
-	// ResolveConfigReferences ResolveConfigReferences 校验并解析 Library 使用的精确 RAG 配置版本。
+	// ResolveConfigReferences 校验并解析 Library 使用的精确 RAG 配置版本。
 	ResolveConfigReferences(ctx context.Context, req *ResolveConfigReferencesRequest, opts ...http.CallOption) (rsp *ResolveConfigReferencesReply, err error)
-	// ResolveModel ResolveModel 按 Workflow 指定编码或类别默认值解析可调用模型。
+	// ResolveModel 按 Workflow 指定编码或类别默认值解析可调用模型。
 	ResolveModel(ctx context.Context, req *ResolveModelRequest, opts ...http.CallOption) (rsp *ResolvedModelReply, err error)
-	// ResolvePipeline ResolvePipeline 解释业务场景将命中的精确 Pipeline 版本。
+	// ResolvePipeline 解释业务场景将命中的精确 Pipeline 版本。
 	ResolvePipeline(ctx context.Context, req *ResolvePipelineRequest, opts ...http.CallOption) (rsp *ResolvedPipelineReply, err error)
-	// RetryIndexJob RetryIndexJob 对可重试终态创建新尝试。
+	// RetryIndexJob 对可重试终态创建新尝试。
 	RetryIndexJob(ctx context.Context, req *RetryIndexJobRequest, opts ...http.CallOption) (rsp *IndexJobDetailReply, err error)
-	// RetryIndexedSource RetryIndexedSource 按业务引用重试当前文档任务。
+	// RetryIndexedSource 按业务引用重试当前文档任务。
 	RetryIndexedSource(ctx context.Context, req *ManageRetryIndexedSourceRequest, opts ...http.CallOption) (rsp *IndexedSourceRuntimeReply, err error)
-	// SetModelDefault SetModelDefault 原子地设置一个模型类别的唯一默认配置。
+	// SetModelDefault 原子地设置一个模型类别的唯一默认配置。
 	SetModelDefault(ctx context.Context, req *SetModelDefaultRequest, opts ...http.CallOption) (rsp *ModelDefaultDetailReply, err error)
 }
 
@@ -437,7 +437,7 @@ func NewBaseRagManagePlusHTTPClient(client *http.Client) BaseRagManagePlusHTTPCl
 	return &BaseRagManagePlusHTTPClientImpl{client}
 }
 
-// CancelIndexJob CancelIndexJob 协作式取消运行中任务。
+// CancelIndexJob 协作式取消运行中任务。
 func (c *BaseRagManagePlusHTTPClientImpl) CancelIndexJob(ctx context.Context, in *CancelIndexJobRequest, opts ...http.CallOption) (*IndexJobDetailReply, error) {
 	var out IndexJobDetailReply
 	pattern := "/api/base/rag/manage/plus/indexJob/cancel"
@@ -455,7 +455,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) CancelIndexJob(ctx context.Context, in
 	return &out, nil
 }
 
-// DebugDeleteIndexedSource DebugDeleteIndexedSource 供平台调试中心验证索引删除和幂等恢复。
+// DebugDeleteIndexedSource 供平台调试中心验证索引删除和幂等恢复。
 func (c *BaseRagManagePlusHTTPClientImpl) DebugDeleteIndexedSource(ctx context.Context, in *ManageDeleteIndexedSourceRequest, opts ...http.CallOption) (*UpsertIndexedSourceReply, error) {
 	var out UpsertIndexedSourceReply
 	pattern := "/api/base/rag/manage/plus/debug/indexedSource/delete"
@@ -473,7 +473,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) DebugDeleteIndexedSource(ctx context.C
 	return &out, nil
 }
 
-// DebugRetrieveChunks DebugRetrieveChunks 供平台调试中心展示召回、重排、耗时和溯源信息。
+// DebugRetrieveChunks 供平台调试中心展示召回、重排、耗时和溯源信息。
 func (c *BaseRagManagePlusHTTPClientImpl) DebugRetrieveChunks(ctx context.Context, in *ManageRetrieveChunksRequest, opts ...http.CallOption) (*RetrieveChunksReply, error) {
 	var out RetrieveChunksReply
 	pattern := "/api/base/rag/manage/plus/debug/retrieve"
@@ -491,7 +491,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) DebugRetrieveChunks(ctx context.Contex
 	return &out, nil
 }
 
-// DebugUpsertIndexedSource DebugUpsertIndexedSource 供平台调试中心提交索引命令并查看完整链路。
+// DebugUpsertIndexedSource 供平台调试中心提交索引命令并查看完整链路。
 func (c *BaseRagManagePlusHTTPClientImpl) DebugUpsertIndexedSource(ctx context.Context, in *ManageUpsertIndexedSourceRequest, opts ...http.CallOption) (*UpsertIndexedSourceReply, error) {
 	var out UpsertIndexedSourceReply
 	pattern := "/api/base/rag/manage/plus/debug/indexedSource/upsert"
@@ -509,7 +509,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) DebugUpsertIndexedSource(ctx context.C
 	return &out, nil
 }
 
-// DeleteIndexCollection DeleteIndexCollection 在文档索引清空后删除知识库技术投影。
+// DeleteIndexCollection 在文档索引清空后删除知识库技术投影。
 func (c *BaseRagManagePlusHTTPClientImpl) DeleteIndexCollection(ctx context.Context, in *ManageDeleteIndexCollectionRequest, opts ...http.CallOption) (*DeleteIndexCollectionReply, error) {
 	var out DeleteIndexCollectionReply
 	pattern := "/api/base/rag/manage/plus/indexCollection/delete"
@@ -527,7 +527,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) DeleteIndexCollection(ctx context.Cont
 	return &out, nil
 }
 
-// EnsureIndexCollection EnsureIndexCollection 幂等建立业务知识库的技术索引投影。
+// EnsureIndexCollection 幂等建立业务知识库的技术索引投影。
 func (c *BaseRagManagePlusHTTPClientImpl) EnsureIndexCollection(ctx context.Context, in *ManageEnsureIndexCollectionRequest, opts ...http.CallOption) (*EnsureIndexCollectionReply, error) {
 	var out EnsureIndexCollectionReply
 	pattern := "/api/base/rag/manage/plus/indexCollection/ensure"
@@ -545,7 +545,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) EnsureIndexCollection(ctx context.Cont
 	return &out, nil
 }
 
-// GetIndexCollectionRuntime GetIndexCollectionRuntime 按业务引用读取集合与当前任务状态。
+// GetIndexCollectionRuntime 按业务引用读取集合与当前任务状态。
 func (c *BaseRagManagePlusHTTPClientImpl) GetIndexCollectionRuntime(ctx context.Context, in *ManageGetIndexCollectionRuntimeRequest, opts ...http.CallOption) (*IndexCollectionRuntimeReply, error) {
 	var out IndexCollectionRuntimeReply
 	pattern := "/api/base/rag/manage/plus/indexCollection/runtime"
@@ -562,7 +562,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) GetIndexCollectionRuntime(ctx context.
 	return &out, nil
 }
 
-// GetIndexJob GetIndexJob 查询任务和全部阶段时间线。
+// GetIndexJob 查询任务和全部阶段时间线。
 func (c *BaseRagManagePlusHTTPClientImpl) GetIndexJob(ctx context.Context, in *GetIndexJobRequest, opts ...http.CallOption) (*IndexJobRuntimeReply, error) {
 	var out IndexJobRuntimeReply
 	pattern := "/api/base/rag/manage/plus/indexJob/runtime"
@@ -579,7 +579,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) GetIndexJob(ctx context.Context, in *G
 	return &out, nil
 }
 
-// GetIndexedSourceRuntime GetIndexedSourceRuntime 按业务引用读取文档与当前任务状态。
+// GetIndexedSourceRuntime 按业务引用读取文档与当前任务状态。
 func (c *BaseRagManagePlusHTTPClientImpl) GetIndexedSourceRuntime(ctx context.Context, in *ManageGetIndexedSourceRuntimeRequest, opts ...http.CallOption) (*IndexedSourceRuntimeReply, error) {
 	var out IndexedSourceRuntimeReply
 	pattern := "/api/base/rag/manage/plus/indexedSource/runtime"
@@ -596,7 +596,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) GetIndexedSourceRuntime(ctx context.Co
 	return &out, nil
 }
 
-// Readiness Readiness 验证数据库和全部生产向量后端是否可以接收流量。
+// Readiness 验证数据库和全部生产向量后端是否可以接收流量。
 func (c *BaseRagManagePlusHTTPClientImpl) Readiness(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*ReadinessReply, error) {
 	var out ReadinessReply
 	pattern := "/api/base/rag/manage/readiness"
@@ -613,7 +613,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) Readiness(ctx context.Context, in *emp
 	return &out, nil
 }
 
-// ResolveConfigReferences ResolveConfigReferences 校验并解析 Library 使用的精确 RAG 配置版本。
+// ResolveConfigReferences 校验并解析 Library 使用的精确 RAG 配置版本。
 func (c *BaseRagManagePlusHTTPClientImpl) ResolveConfigReferences(ctx context.Context, in *ResolveConfigReferencesRequest, opts ...http.CallOption) (*ResolveConfigReferencesReply, error) {
 	var out ResolveConfigReferencesReply
 	pattern := "/api/base/rag/manage/plus/config/resolve"
@@ -631,7 +631,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) ResolveConfigReferences(ctx context.Co
 	return &out, nil
 }
 
-// ResolveModel ResolveModel 按 Workflow 指定编码或类别默认值解析可调用模型。
+// ResolveModel 按 Workflow 指定编码或类别默认值解析可调用模型。
 func (c *BaseRagManagePlusHTTPClientImpl) ResolveModel(ctx context.Context, in *ResolveModelRequest, opts ...http.CallOption) (*ResolvedModelReply, error) {
 	var out ResolvedModelReply
 	pattern := "/api/base/rag/manage/plus/modelConfig/resolve"
@@ -649,7 +649,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) ResolveModel(ctx context.Context, in *
 	return &out, nil
 }
 
-// ResolvePipeline ResolvePipeline 解释业务场景将命中的精确 Pipeline 版本。
+// ResolvePipeline 解释业务场景将命中的精确 Pipeline 版本。
 func (c *BaseRagManagePlusHTTPClientImpl) ResolvePipeline(ctx context.Context, in *ResolvePipelineRequest, opts ...http.CallOption) (*ResolvedPipelineReply, error) {
 	var out ResolvedPipelineReply
 	pattern := "/api/base/rag/manage/plus/pipeline/resolve"
@@ -667,7 +667,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) ResolvePipeline(ctx context.Context, i
 	return &out, nil
 }
 
-// RetryIndexJob RetryIndexJob 对可重试终态创建新尝试。
+// RetryIndexJob 对可重试终态创建新尝试。
 func (c *BaseRagManagePlusHTTPClientImpl) RetryIndexJob(ctx context.Context, in *RetryIndexJobRequest, opts ...http.CallOption) (*IndexJobDetailReply, error) {
 	var out IndexJobDetailReply
 	pattern := "/api/base/rag/manage/plus/indexJob/retry"
@@ -685,7 +685,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) RetryIndexJob(ctx context.Context, in 
 	return &out, nil
 }
 
-// RetryIndexedSource RetryIndexedSource 按业务引用重试当前文档任务。
+// RetryIndexedSource 按业务引用重试当前文档任务。
 func (c *BaseRagManagePlusHTTPClientImpl) RetryIndexedSource(ctx context.Context, in *ManageRetryIndexedSourceRequest, opts ...http.CallOption) (*IndexedSourceRuntimeReply, error) {
 	var out IndexedSourceRuntimeReply
 	pattern := "/api/base/rag/manage/plus/indexedSource/retry"
@@ -703,7 +703,7 @@ func (c *BaseRagManagePlusHTTPClientImpl) RetryIndexedSource(ctx context.Context
 	return &out, nil
 }
 
-// SetModelDefault SetModelDefault 原子地设置一个模型类别的唯一默认配置。
+// SetModelDefault 原子地设置一个模型类别的唯一默认配置。
 func (c *BaseRagManagePlusHTTPClientImpl) SetModelDefault(ctx context.Context, in *SetModelDefaultRequest, opts ...http.CallOption) (*ModelDefaultDetailReply, error) {
 	var out ModelDefaultDetailReply
 	pattern := "/api/base/rag/manage/plus/modelDefault/set"

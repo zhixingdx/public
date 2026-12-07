@@ -39,9 +39,9 @@ type PlanDetailReply struct {
 	// 功能键到默认配额的映射
 	FeatureQuotas map[string]int64 `protobuf:"bytes,5,rep,name=featureQuotas,proto3" json:"featureQuotas,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
 	// 订阅周期天数，用于开通时计算到期日
-	PeriodDays int32 `protobuf:"varint,6,opt,name=periodDays,proto3" json:"periodDays,omitempty"`
+	PeriodDays *int32 `protobuf:"varint,6,opt,name=periodDays,proto3,oneof" json:"periodDays,omitempty"`
 	// 是否上架
-	Enabled bool `protobuf:"varint,7,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Enabled *bool `protobuf:"varint,7,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -116,15 +116,15 @@ func (x *PlanDetailReply) GetFeatureQuotas() map[string]int64 {
 }
 
 func (x *PlanDetailReply) GetPeriodDays() int32 {
-	if x != nil {
-		return x.PeriodDays
+	if x != nil && x.PeriodDays != nil {
+		return *x.PeriodDays
 	}
 	return 0
 }
 
 func (x *PlanDetailReply) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
+	if x != nil && x.Enabled != nil {
+		return *x.Enabled
 	}
 	return false
 }
@@ -368,9 +368,9 @@ type AddPlanRequest struct {
 	// [必填] 功能键到默认配额的映射
 	FeatureQuotas map[string]int64 `protobuf:"bytes,5,rep,name=featureQuotas,proto3" json:"featureQuotas,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
 	// 订阅周期天数，用于开通时计算到期日
-	PeriodDays int32 `protobuf:"varint,6,opt,name=periodDays,proto3" json:"periodDays,omitempty"`
+	PeriodDays *int32 `protobuf:"varint,6,opt,name=periodDays,proto3,oneof" json:"periodDays,omitempty"`
 	// 是否上架
-	Enabled       bool `protobuf:"varint,7,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Enabled       *bool `protobuf:"varint,7,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -434,15 +434,15 @@ func (x *AddPlanRequest) GetFeatureQuotas() map[string]int64 {
 }
 
 func (x *AddPlanRequest) GetPeriodDays() int32 {
-	if x != nil {
-		return x.PeriodDays
+	if x != nil && x.PeriodDays != nil {
+		return *x.PeriodDays
 	}
 	return 0
 }
 
 func (x *AddPlanRequest) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
+	if x != nil && x.Enabled != nil {
+		return *x.Enabled
 	}
 	return false
 }
@@ -3803,17 +3803,17 @@ var File_base_subscription_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"'base/subscription/v1/auto_message.proto\x12\x15api.base.subscription\x1a\x19apicommon/v1/common.proto\x1a\x1bbuf/validate/validate.proto\"\x90\x03\n" +
+	"'base/subscription/v1/auto_message.proto\x12\x15api.base.subscription\x1a\x19apicommon/v1/common.proto\x1a\x1bbuf/validate/validate.proto\"\xb5\x03\n" +
 	"\x0fPlanDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x1b\n" +
 	"\x06remark\x18\x04 \x01(\tH\x00R\x06remark\x88\x01\x01\x12_\n" +
-	"\rfeatureQuotas\x18\x05 \x03(\v29.api.base.subscription.PlanDetailReply.FeatureQuotasEntryR\rfeatureQuotas\x12\x1e\n" +
+	"\rfeatureQuotas\x18\x05 \x03(\v29.api.base.subscription.PlanDetailReply.FeatureQuotasEntryR\rfeatureQuotas\x12#\n" +
 	"\n" +
-	"periodDays\x18\x06 \x01(\x05R\n" +
-	"periodDays\x12\x18\n" +
-	"\aenabled\x18\a \x01(\bR\aenabled\x12\x1f\n" +
+	"periodDays\x18\x06 \x01(\x05H\x01R\n" +
+	"periodDays\x88\x01\x01\x12\x1d\n" +
+	"\aenabled\x18\a \x01(\bH\x02R\aenabled\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -3823,7 +3823,10 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\x12FeatureQuotasEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01B\t\n" +
-	"\a_remark\"L\n" +
+	"\a_remarkB\r\n" +
+	"\v_periodDaysB\n" +
+	"\n" +
+	"\b_enabled\"L\n" +
 	"\x0ePlanMultiReply\x12:\n" +
 	"\x04data\x18\x01 \x03(\v2&.api.base.subscription.PlanDetailReplyR\x04data\"\xb1\x01\n" +
 	"\rPlanListReply\x12:\n" +
@@ -3837,33 +3840,36 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\x0eOnePlanRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\".\n" +
 	"\x10MultiPlanRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe6\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x98\x03\n" +
 	"\x0eAddPlanRequest\x12\x1e\n" +
 	"\x04code\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x18?R\x04code\x12\x1e\n" +
 	"\x04name\x18\x03 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\x04name\x12%\n" +
 	"\x06remark\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x00R\x06remark\x88\x01\x01\x12f\n" +
-	"\rfeatureQuotas\x18\x05 \x03(\v28.api.base.subscription.AddPlanRequest.FeatureQuotasEntryB\x06\xbaH\x03\xc8\x01\x01R\rfeatureQuotas\x12\x1e\n" +
+	"\rfeatureQuotas\x18\x05 \x03(\v28.api.base.subscription.AddPlanRequest.FeatureQuotasEntryB\x06\xbaH\x03\xc8\x01\x01R\rfeatureQuotas\x120\n" +
 	"\n" +
-	"periodDays\x18\x06 \x01(\x05R\n" +
-	"periodDays\x12\x18\n" +
-	"\aenabled\x18\a \x01(\bR\aenabled\x1a@\n" +
+	"periodDays\x18\x06 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x94\x9d\x02(\x01H\x01R\n" +
+	"periodDays\x88\x01\x01\x12\x1d\n" +
+	"\aenabled\x18\a \x01(\bH\x02R\aenabled\x88\x01\x01\x1a@\n" +
 	"\x12FeatureQuotasEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01B\t\n" +
-	"\a_remark\"Z\n" +
+	"\a_remarkB\r\n" +
+	"\v_periodDaysB\n" +
+	"\n" +
+	"\b_enabled\"Z\n" +
 	"\x13BatchAddPlanRequest\x12C\n" +
-	"\x04data\x18\x01 \x03(\v2%.api.base.subscription.AddPlanRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xf8\x03\n" +
+	"\x04data\x18\x01 \x03(\v2%.api.base.subscription.AddPlanRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x85\x04\n" +
 	"\x0fEditPlanRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\x04code\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x04code\x88\x01\x01\x12 \n" +
 	"\x04name\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x01R\x04name\x88\x01\x01\x12%\n" +
 	"\x06remark\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x02R\x06remark\x88\x01\x01\x12_\n" +
 	"\rfeatureQuotas\x18\x05 \x03(\v29.api.base.subscription.EditPlanRequest.FeatureQuotasEntryR\rfeatureQuotas\x12K\n" +
-	" featureQuotasIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR featureQuotasIgnoreUpdateIfEmpty\x12#\n" +
+	" featureQuotasIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR featureQuotasIgnoreUpdateIfEmpty\x120\n" +
 	"\n" +
-	"periodDays\x18\x06 \x01(\x05H\x03R\n" +
+	"periodDays\x18\x06 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x94\x9d\x02(\x01H\x03R\n" +
 	"periodDays\x88\x01\x01\x12\x1d\n" +
 	"\aenabled\x18\a \x01(\bH\x04R\aenabled\x88\x01\x01\x1a@\n" +
 	"\x12FeatureQuotasEntry\x12\x10\n" +
@@ -3876,7 +3882,8 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"\b_enabled\"\\\n" +
 	"\x14BatchEditPlanRequest\x12D\n" +
-	"\x04data\x18\x01 \x03(\v2&.api.base.subscription.EditPlanRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xf5\t\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.base.subscription.EditPlanRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x8a\n" +
+	"\n" +
 	"\x10QueryPlanRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x17\n" +
@@ -3905,9 +3912,10 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x12R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x13R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x13R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a@\n" +
 	"\x12FeatureQuotasEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -3932,7 +3940,8 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xf6\t\n" +
+	"\a_offset\"\x8b\n" +
+	"\n" +
 	"\x0fListPlanRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x17\n" +
@@ -3961,9 +3970,10 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x12R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x13R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x12R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x13R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a@\n" +
 	"\x12FeatureQuotasEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -4021,7 +4031,7 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"U\n" +
 	"\x11MultiQuotaRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xa0\t\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xb5\t\n" +
 	"\x11QueryQuotaRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
 	"\x0esubscriptionID\x18\x02 \x01(\tH\x01R\x0esubscriptionID\x88\x01\x01\x12#\n" +
@@ -4052,9 +4062,10 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\fR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\rR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0eR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0fR\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x10R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x11R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0fR\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x10R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x11R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x11\n" +
 	"\x0f_subscriptionIDB\r\n" +
@@ -4074,7 +4085,7 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xa2\t\n" +
+	"\a_offset\"\xb7\t\n" +
 	"\x10ListQuotaRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
 	"\x0esubscriptionID\x18\x02 \x01(\tH\x01R\x0esubscriptionID\x88\x01\x01\x12#\n" +
@@ -4105,9 +4116,10 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\fR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\rR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0eR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0fR\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x10R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x11R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0fR\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x10R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x11R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x11\n" +
 	"\x0f_subscriptionIDB\r\n" +
@@ -4158,7 +4170,7 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\\\n" +
 	"\x18MultiSubscriptionRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xc3\f\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xd8\f\n" +
 	"\x18QuerySubscriptionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06planID\x18\x02 \x01(\tH\x01R\x06planID\x88\x01\x01\x12!\n" +
@@ -4195,9 +4207,10 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x14R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x15R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x16R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x18R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x19R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x19R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_planIDB\f\n" +
@@ -4225,7 +4238,7 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xc5\f\n" +
+	"\a_offset\"\xda\f\n" +
 	"\x17ListSubscriptionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06planID\x18\x02 \x01(\tH\x01R\x06planID\x88\x01\x01\x12!\n" +
@@ -4262,9 +4275,10 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x14R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x15R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x16R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x18R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x19R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x18R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x19R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_planIDB\f\n" +
@@ -4323,7 +4337,7 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"[\n" +
 	"\x17MultiUsageRecordRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x9d\t\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xb2\t\n" +
 	"\x17QueryUsageRecordRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
 	"\x0esubscriptionID\x18\x02 \x01(\tH\x01R\x0esubscriptionID\x88\x01\x01\x12#\n" +
@@ -4351,9 +4365,10 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\rR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x11R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x12R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x11R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x12R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x11\n" +
 	"\x0f_subscriptionIDB\r\n" +
@@ -4373,7 +4388,7 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x9f\t\n" +
+	"\a_offset\"\xb4\t\n" +
 	"\x16ListUsageRecordRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
 	"\x0esubscriptionID\x18\x02 \x01(\tH\x01R\x0esubscriptionID\x88\x01\x01\x12#\n" +
@@ -4401,9 +4416,10 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\rR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x11R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x12R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x11R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x11\n" +
 	"\x0f_subscriptionIDB\r\n" +

@@ -4,7 +4,6 @@ package mixin
 import (
 	"entgo.io/ent"
 	"entgo.io/ent/schema/field"
-	"entgo.io/ent/schema/index"
 	"entgo.io/ent/schema/mixin"
 	"github.com/zhixingdx/public/ent/ann"
 )
@@ -25,12 +24,5 @@ func (Del) Fields() []ent.Field {
 				SoftDeleteField: true,
 				OnlyData:        true,
 			}),
-	}
-}
-
-// Index _
-func (Del) Index() []ent.Index {
-	return []ent.Index{
-		index.Fields("del"),
 	}
 }

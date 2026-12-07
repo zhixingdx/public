@@ -28,16 +28,9 @@ const OperationBaseArtifactManageCountArtifactPreset = "/api.base.artifact.BaseA
 const OperationBaseArtifactManageCountArtifactProcessorDefinition = "/api.base.artifact.BaseArtifactManage/CountArtifactProcessorDefinition"
 const OperationBaseArtifactManageCountArtifactStorageProfile = "/api.base.artifact.BaseArtifactManage/CountArtifactStorageProfile"
 const OperationBaseArtifactManageDelArtifactCallerPolicy = "/api.base.artifact.BaseArtifactManage/DelArtifactCallerPolicy"
-const OperationBaseArtifactManageDelArtifactCallerPolicyCache = "/api.base.artifact.BaseArtifactManage/DelArtifactCallerPolicyCache"
-const OperationBaseArtifactManageDelArtifactCallerPolicyCacheByCallerService = "/api.base.artifact.BaseArtifactManage/DelArtifactCallerPolicyCacheByCallerService"
 const OperationBaseArtifactManageDelArtifactPreset = "/api.base.artifact.BaseArtifactManage/DelArtifactPreset"
-const OperationBaseArtifactManageDelArtifactPresetCache = "/api.base.artifact.BaseArtifactManage/DelArtifactPresetCache"
-const OperationBaseArtifactManageDelArtifactPresetCacheByCode = "/api.base.artifact.BaseArtifactManage/DelArtifactPresetCacheByCode"
 const OperationBaseArtifactManageDelArtifactProcessorDefinition = "/api.base.artifact.BaseArtifactManage/DelArtifactProcessorDefinition"
-const OperationBaseArtifactManageDelArtifactProcessorDefinitionCache = "/api.base.artifact.BaseArtifactManage/DelArtifactProcessorDefinitionCache"
 const OperationBaseArtifactManageDelArtifactStorageProfile = "/api.base.artifact.BaseArtifactManage/DelArtifactStorageProfile"
-const OperationBaseArtifactManageDelArtifactStorageProfileCache = "/api.base.artifact.BaseArtifactManage/DelArtifactStorageProfileCache"
-const OperationBaseArtifactManageDelArtifactStorageProfileCacheByCode = "/api.base.artifact.BaseArtifactManage/DelArtifactStorageProfileCacheByCode"
 const OperationBaseArtifactManageDetailArtifactCallerPolicy = "/api.base.artifact.BaseArtifactManage/DetailArtifactCallerPolicy"
 const OperationBaseArtifactManageDetailArtifactPreset = "/api.base.artifact.BaseArtifactManage/DetailArtifactPreset"
 const OperationBaseArtifactManageDetailArtifactProcessorDefinition = "/api.base.artifact.BaseArtifactManage/DetailArtifactProcessorDefinition"
@@ -54,32 +47,11 @@ const OperationBaseArtifactManageEnableArtifactCallerPolicy = "/api.base.artifac
 const OperationBaseArtifactManageEnableArtifactPreset = "/api.base.artifact.BaseArtifactManage/EnableArtifactPreset"
 const OperationBaseArtifactManageEnableArtifactProcessorDefinition = "/api.base.artifact.BaseArtifactManage/EnableArtifactProcessorDefinition"
 const OperationBaseArtifactManageEnableArtifactStorageProfile = "/api.base.artifact.BaseArtifactManage/EnableArtifactStorageProfile"
-const OperationBaseArtifactManageGetArtifactCallerPolicyCache = "/api.base.artifact.BaseArtifactManage/GetArtifactCallerPolicyCache"
-const OperationBaseArtifactManageGetArtifactCallerPolicyCacheByCallerService = "/api.base.artifact.BaseArtifactManage/GetArtifactCallerPolicyCacheByCallerService"
-const OperationBaseArtifactManageGetArtifactPresetCache = "/api.base.artifact.BaseArtifactManage/GetArtifactPresetCache"
-const OperationBaseArtifactManageGetArtifactPresetCacheByCode = "/api.base.artifact.BaseArtifactManage/GetArtifactPresetCacheByCode"
-const OperationBaseArtifactManageGetArtifactProcessorDefinitionCache = "/api.base.artifact.BaseArtifactManage/GetArtifactProcessorDefinitionCache"
-const OperationBaseArtifactManageGetArtifactStorageProfileCache = "/api.base.artifact.BaseArtifactManage/GetArtifactStorageProfileCache"
-const OperationBaseArtifactManageGetArtifactStorageProfileCacheByCode = "/api.base.artifact.BaseArtifactManage/GetArtifactStorageProfileCacheByCode"
 const OperationBaseArtifactManageHealth = "/api.base.artifact.BaseArtifactManage/Health"
 const OperationBaseArtifactManageListArtifactCallerPolicy = "/api.base.artifact.BaseArtifactManage/ListArtifactCallerPolicy"
 const OperationBaseArtifactManageListArtifactPreset = "/api.base.artifact.BaseArtifactManage/ListArtifactPreset"
 const OperationBaseArtifactManageListArtifactProcessorDefinition = "/api.base.artifact.BaseArtifactManage/ListArtifactProcessorDefinition"
 const OperationBaseArtifactManageListArtifactStorageProfile = "/api.base.artifact.BaseArtifactManage/ListArtifactStorageProfile"
-const OperationBaseArtifactManageMGetArtifactCallerPolicyCache = "/api.base.artifact.BaseArtifactManage/MGetArtifactCallerPolicyCache"
-const OperationBaseArtifactManageMGetArtifactCallerPolicyCacheByCallerService = "/api.base.artifact.BaseArtifactManage/MGetArtifactCallerPolicyCacheByCallerService"
-const OperationBaseArtifactManageMGetArtifactPresetCache = "/api.base.artifact.BaseArtifactManage/MGetArtifactPresetCache"
-const OperationBaseArtifactManageMGetArtifactPresetCacheByCode = "/api.base.artifact.BaseArtifactManage/MGetArtifactPresetCacheByCode"
-const OperationBaseArtifactManageMGetArtifactProcessorDefinitionCache = "/api.base.artifact.BaseArtifactManage/MGetArtifactProcessorDefinitionCache"
-const OperationBaseArtifactManageMGetArtifactStorageProfileCache = "/api.base.artifact.BaseArtifactManage/MGetArtifactStorageProfileCache"
-const OperationBaseArtifactManageMGetArtifactStorageProfileCacheByCode = "/api.base.artifact.BaseArtifactManage/MGetArtifactStorageProfileCacheByCode"
-const OperationBaseArtifactManageMSetArtifactCallerPolicyCache = "/api.base.artifact.BaseArtifactManage/MSetArtifactCallerPolicyCache"
-const OperationBaseArtifactManageMSetArtifactCallerPolicyCacheByCallerService = "/api.base.artifact.BaseArtifactManage/MSetArtifactCallerPolicyCacheByCallerService"
-const OperationBaseArtifactManageMSetArtifactPresetCache = "/api.base.artifact.BaseArtifactManage/MSetArtifactPresetCache"
-const OperationBaseArtifactManageMSetArtifactPresetCacheByCode = "/api.base.artifact.BaseArtifactManage/MSetArtifactPresetCacheByCode"
-const OperationBaseArtifactManageMSetArtifactProcessorDefinitionCache = "/api.base.artifact.BaseArtifactManage/MSetArtifactProcessorDefinitionCache"
-const OperationBaseArtifactManageMSetArtifactStorageProfileCache = "/api.base.artifact.BaseArtifactManage/MSetArtifactStorageProfileCache"
-const OperationBaseArtifactManageMSetArtifactStorageProfileCacheByCode = "/api.base.artifact.BaseArtifactManage/MSetArtifactStorageProfileCacheByCode"
 const OperationBaseArtifactManageMultiArtifactCallerPolicy = "/api.base.artifact.BaseArtifactManage/MultiArtifactCallerPolicy"
 const OperationBaseArtifactManageMultiArtifactPreset = "/api.base.artifact.BaseArtifactManage/MultiArtifactPreset"
 const OperationBaseArtifactManageMultiArtifactProcessorDefinition = "/api.base.artifact.BaseArtifactManage/MultiArtifactProcessorDefinition"
@@ -92,13 +64,6 @@ const OperationBaseArtifactManageQueryOneArtifactCallerPolicy = "/api.base.artif
 const OperationBaseArtifactManageQueryOneArtifactPreset = "/api.base.artifact.BaseArtifactManage/QueryOneArtifactPreset"
 const OperationBaseArtifactManageQueryOneArtifactProcessorDefinition = "/api.base.artifact.BaseArtifactManage/QueryOneArtifactProcessorDefinition"
 const OperationBaseArtifactManageQueryOneArtifactStorageProfile = "/api.base.artifact.BaseArtifactManage/QueryOneArtifactStorageProfile"
-const OperationBaseArtifactManageSetArtifactCallerPolicyCache = "/api.base.artifact.BaseArtifactManage/SetArtifactCallerPolicyCache"
-const OperationBaseArtifactManageSetArtifactCallerPolicyCacheByCallerService = "/api.base.artifact.BaseArtifactManage/SetArtifactCallerPolicyCacheByCallerService"
-const OperationBaseArtifactManageSetArtifactPresetCache = "/api.base.artifact.BaseArtifactManage/SetArtifactPresetCache"
-const OperationBaseArtifactManageSetArtifactPresetCacheByCode = "/api.base.artifact.BaseArtifactManage/SetArtifactPresetCacheByCode"
-const OperationBaseArtifactManageSetArtifactProcessorDefinitionCache = "/api.base.artifact.BaseArtifactManage/SetArtifactProcessorDefinitionCache"
-const OperationBaseArtifactManageSetArtifactStorageProfileCache = "/api.base.artifact.BaseArtifactManage/SetArtifactStorageProfileCache"
-const OperationBaseArtifactManageSetArtifactStorageProfileCacheByCode = "/api.base.artifact.BaseArtifactManage/SetArtifactStorageProfileCacheByCode"
 
 type BaseArtifactManageHTTPServer interface {
 	// AddArtifactCallerPolicy 添加Artifact 调用方策略
@@ -119,26 +84,12 @@ type BaseArtifactManageHTTPServer interface {
 	CountArtifactStorageProfile(context.Context, *QueryArtifactStorageProfileRequest) (*v1.BigNum, error)
 	// DelArtifactCallerPolicy 批量删除Artifact 调用方策略
 	DelArtifactCallerPolicy(context.Context, *MultiArtifactCallerPolicyRequest) (*v1.BigNum, error)
-	// DelArtifactCallerPolicyCache 批量删除Artifact 调用方策略详情缓存
-	DelArtifactCallerPolicyCache(context.Context, *MultiArtifactCallerPolicyRequest) (*v1.Bool, error)
-	// DelArtifactCallerPolicyCacheByCallerService 通过可信调用服务名批量删除Artifact 调用方策略详情缓存
-	DelArtifactCallerPolicyCacheByCallerService(context.Context, *MultiArtifactCallerPolicyByCallerServiceRequest) (*v1.Bool, error)
 	// DelArtifactPreset 批量删除Artifact 处理预设
 	DelArtifactPreset(context.Context, *MultiArtifactPresetRequest) (*v1.BigNum, error)
-	// DelArtifactPresetCache 批量删除Artifact 处理预设详情缓存
-	DelArtifactPresetCache(context.Context, *MultiArtifactPresetRequest) (*v1.Bool, error)
-	// DelArtifactPresetCacheByCode 通过稳定预设编码批量删除Artifact 处理预设详情缓存
-	DelArtifactPresetCacheByCode(context.Context, *MultiArtifactPresetByCodeRequest) (*v1.Bool, error)
 	// DelArtifactProcessorDefinition 批量删除Artifact 处理器定义
 	DelArtifactProcessorDefinition(context.Context, *MultiArtifactProcessorDefinitionRequest) (*v1.BigNum, error)
-	// DelArtifactProcessorDefinitionCache 批量删除Artifact 处理器定义详情缓存
-	DelArtifactProcessorDefinitionCache(context.Context, *MultiArtifactProcessorDefinitionRequest) (*v1.Bool, error)
 	// DelArtifactStorageProfile 批量删除Artifact 存储配置
 	DelArtifactStorageProfile(context.Context, *MultiArtifactStorageProfileRequest) (*v1.BigNum, error)
-	// DelArtifactStorageProfileCache 批量删除Artifact 存储配置详情缓存
-	DelArtifactStorageProfileCache(context.Context, *MultiArtifactStorageProfileRequest) (*v1.Bool, error)
-	// DelArtifactStorageProfileCacheByCode 通过稳定配置编码批量删除Artifact 存储配置详情缓存
-	DelArtifactStorageProfileCacheByCode(context.Context, *MultiArtifactStorageProfileByCodeRequest) (*v1.Bool, error)
 	// DetailArtifactCallerPolicy 获取Artifact 调用方策略详情
 	DetailArtifactCallerPolicy(context.Context, *OneArtifactCallerPolicyRequest) (*ArtifactCallerPolicyDetailReply, error)
 	// DetailArtifactPreset 获取Artifact 处理预设详情
@@ -171,20 +122,6 @@ type BaseArtifactManageHTTPServer interface {
 	EnableArtifactProcessorDefinition(context.Context, *MultiArtifactProcessorDefinitionRequest) (*v1.BigNum, error)
 	// EnableArtifactStorageProfile 批量启用Artifact 存储配置
 	EnableArtifactStorageProfile(context.Context, *MultiArtifactStorageProfileRequest) (*v1.BigNum, error)
-	// GetArtifactCallerPolicyCache 获取Artifact 调用方策略详情缓存
-	GetArtifactCallerPolicyCache(context.Context, *OneArtifactCallerPolicyRequest) (*ArtifactCallerPolicyDetailReply, error)
-	// GetArtifactCallerPolicyCacheByCallerService 通过可信调用服务名获取Artifact 调用方策略详情缓存
-	GetArtifactCallerPolicyCacheByCallerService(context.Context, *OneArtifactCallerPolicyByCallerServiceRequest) (*ArtifactCallerPolicyDetailReply, error)
-	// GetArtifactPresetCache 获取Artifact 处理预设详情缓存
-	GetArtifactPresetCache(context.Context, *OneArtifactPresetRequest) (*ArtifactPresetDetailReply, error)
-	// GetArtifactPresetCacheByCode 通过稳定预设编码获取Artifact 处理预设详情缓存
-	GetArtifactPresetCacheByCode(context.Context, *OneArtifactPresetByCodeRequest) (*ArtifactPresetDetailReply, error)
-	// GetArtifactProcessorDefinitionCache 获取Artifact 处理器定义详情缓存
-	GetArtifactProcessorDefinitionCache(context.Context, *OneArtifactProcessorDefinitionRequest) (*ArtifactProcessorDefinitionDetailReply, error)
-	// GetArtifactStorageProfileCache 获取Artifact 存储配置详情缓存
-	GetArtifactStorageProfileCache(context.Context, *OneArtifactStorageProfileRequest) (*ArtifactStorageProfileDetailReply, error)
-	// GetArtifactStorageProfileCacheByCode 通过稳定配置编码获取Artifact 存储配置详情缓存
-	GetArtifactStorageProfileCacheByCode(context.Context, *OneArtifactStorageProfileByCodeRequest) (*ArtifactStorageProfileDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListArtifactCallerPolicy 获取Artifact 调用方策略列表
@@ -195,34 +132,6 @@ type BaseArtifactManageHTTPServer interface {
 	ListArtifactProcessorDefinition(context.Context, *ListArtifactProcessorDefinitionRequest) (*ArtifactProcessorDefinitionListReply, error)
 	// ListArtifactStorageProfile 获取Artifact 存储配置列表
 	ListArtifactStorageProfile(context.Context, *ListArtifactStorageProfileRequest) (*ArtifactStorageProfileListReply, error)
-	// MGetArtifactCallerPolicyCache 批量获取Artifact 调用方策略详情缓存
-	MGetArtifactCallerPolicyCache(context.Context, *MultiArtifactCallerPolicyRequest) (*ArtifactCallerPolicyMultiReply, error)
-	// MGetArtifactCallerPolicyCacheByCallerService 通过可信调用服务名批量获取Artifact 调用方策略详情缓存
-	MGetArtifactCallerPolicyCacheByCallerService(context.Context, *MultiArtifactCallerPolicyByCallerServiceRequest) (*ArtifactCallerPolicyMultiReply, error)
-	// MGetArtifactPresetCache 批量获取Artifact 处理预设详情缓存
-	MGetArtifactPresetCache(context.Context, *MultiArtifactPresetRequest) (*ArtifactPresetMultiReply, error)
-	// MGetArtifactPresetCacheByCode 通过稳定预设编码批量获取Artifact 处理预设详情缓存
-	MGetArtifactPresetCacheByCode(context.Context, *MultiArtifactPresetByCodeRequest) (*ArtifactPresetMultiReply, error)
-	// MGetArtifactProcessorDefinitionCache 批量获取Artifact 处理器定义详情缓存
-	MGetArtifactProcessorDefinitionCache(context.Context, *MultiArtifactProcessorDefinitionRequest) (*ArtifactProcessorDefinitionMultiReply, error)
-	// MGetArtifactStorageProfileCache 批量获取Artifact 存储配置详情缓存
-	MGetArtifactStorageProfileCache(context.Context, *MultiArtifactStorageProfileRequest) (*ArtifactStorageProfileMultiReply, error)
-	// MGetArtifactStorageProfileCacheByCode 通过稳定配置编码批量获取Artifact 存储配置详情缓存
-	MGetArtifactStorageProfileCacheByCode(context.Context, *MultiArtifactStorageProfileByCodeRequest) (*ArtifactStorageProfileMultiReply, error)
-	// MSetArtifactCallerPolicyCache 批量设置Artifact 调用方策略详情缓存
-	MSetArtifactCallerPolicyCache(context.Context, *MultiArtifactCallerPolicyRequest) (*v1.Bool, error)
-	// MSetArtifactCallerPolicyCacheByCallerService 通过可信调用服务名批量设置Artifact 调用方策略详情缓存
-	MSetArtifactCallerPolicyCacheByCallerService(context.Context, *MultiArtifactCallerPolicyByCallerServiceRequest) (*v1.Bool, error)
-	// MSetArtifactPresetCache 批量设置Artifact 处理预设详情缓存
-	MSetArtifactPresetCache(context.Context, *MultiArtifactPresetRequest) (*v1.Bool, error)
-	// MSetArtifactPresetCacheByCode 通过稳定预设编码批量设置Artifact 处理预设详情缓存
-	MSetArtifactPresetCacheByCode(context.Context, *MultiArtifactPresetByCodeRequest) (*v1.Bool, error)
-	// MSetArtifactProcessorDefinitionCache 批量设置Artifact 处理器定义详情缓存
-	MSetArtifactProcessorDefinitionCache(context.Context, *MultiArtifactProcessorDefinitionRequest) (*v1.Bool, error)
-	// MSetArtifactStorageProfileCache 批量设置Artifact 存储配置详情缓存
-	MSetArtifactStorageProfileCache(context.Context, *MultiArtifactStorageProfileRequest) (*v1.Bool, error)
-	// MSetArtifactStorageProfileCacheByCode 通过稳定配置编码批量设置Artifact 存储配置详情缓存
-	MSetArtifactStorageProfileCacheByCode(context.Context, *MultiArtifactStorageProfileByCodeRequest) (*v1.Bool, error)
 	// MultiArtifactCallerPolicy 获取多个Artifact 调用方策略详情
 	MultiArtifactCallerPolicy(context.Context, *MultiArtifactCallerPolicyRequest) (*ArtifactCallerPolicyMultiReply, error)
 	// MultiArtifactPreset 获取多个Artifact 处理预设详情
@@ -247,20 +156,6 @@ type BaseArtifactManageHTTPServer interface {
 	QueryOneArtifactProcessorDefinition(context.Context, *QueryArtifactProcessorDefinitionRequest) (*ArtifactProcessorDefinitionDetailReply, error)
 	// QueryOneArtifactStorageProfile 查询单个Artifact 存储配置
 	QueryOneArtifactStorageProfile(context.Context, *QueryArtifactStorageProfileRequest) (*ArtifactStorageProfileDetailReply, error)
-	// SetArtifactCallerPolicyCache 设置Artifact 调用方策略详情缓存
-	SetArtifactCallerPolicyCache(context.Context, *OneArtifactCallerPolicyRequest) (*v1.Bool, error)
-	// SetArtifactCallerPolicyCacheByCallerService 通过可信调用服务名设置Artifact 调用方策略详情缓存
-	SetArtifactCallerPolicyCacheByCallerService(context.Context, *OneArtifactCallerPolicyByCallerServiceRequest) (*v1.Bool, error)
-	// SetArtifactPresetCache 设置Artifact 处理预设详情缓存
-	SetArtifactPresetCache(context.Context, *OneArtifactPresetRequest) (*v1.Bool, error)
-	// SetArtifactPresetCacheByCode 通过稳定预设编码设置Artifact 处理预设详情缓存
-	SetArtifactPresetCacheByCode(context.Context, *OneArtifactPresetByCodeRequest) (*v1.Bool, error)
-	// SetArtifactProcessorDefinitionCache 设置Artifact 处理器定义详情缓存
-	SetArtifactProcessorDefinitionCache(context.Context, *OneArtifactProcessorDefinitionRequest) (*v1.Bool, error)
-	// SetArtifactStorageProfileCache 设置Artifact 存储配置详情缓存
-	SetArtifactStorageProfileCache(context.Context, *OneArtifactStorageProfileRequest) (*v1.Bool, error)
-	// SetArtifactStorageProfileCacheByCode 通过稳定配置编码设置Artifact 存储配置详情缓存
-	SetArtifactStorageProfileCacheByCode(context.Context, *OneArtifactStorageProfileByCodeRequest) (*v1.Bool, error)
 }
 
 func RegisterBaseArtifactManageHTTPServer(s *http.Server, srv BaseArtifactManageHTTPServer) {
@@ -277,16 +172,6 @@ func RegisterBaseArtifactManageHTTPServer(s *http.Server, srv BaseArtifactManage
 	r.Handle("POST", "/api/base/artifact/manage/callerPolicy/list", _BaseArtifactManage_ListArtifactCallerPolicy0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/callerPolicy/enable", _BaseArtifactManage_EnableArtifactCallerPolicy0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/callerPolicy/disable", _BaseArtifactManage_DisableArtifactCallerPolicy0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/artifact/manage/callerPolicy/getCache", _BaseArtifactManage_GetArtifactCallerPolicyCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/callerPolicy/setCache", _BaseArtifactManage_SetArtifactCallerPolicyCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/callerPolicy/mGetCache", _BaseArtifactManage_MGetArtifactCallerPolicyCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/callerPolicy/mSetCache", _BaseArtifactManage_MSetArtifactCallerPolicyCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/callerPolicy/delCache", _BaseArtifactManage_DelArtifactCallerPolicyCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/artifact/manage/callerPolicy/getCacheByCallerService", _BaseArtifactManage_GetArtifactCallerPolicyCacheByCallerService0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/callerPolicy/setCacheByCallerService", _BaseArtifactManage_SetArtifactCallerPolicyCacheByCallerService0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/callerPolicy/mGetCacheByCallerService", _BaseArtifactManage_MGetArtifactCallerPolicyCacheByCallerService0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/callerPolicy/mSetCacheByCallerService", _BaseArtifactManage_MSetArtifactCallerPolicyCacheByCallerService0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/callerPolicy/delCacheByCallerService", _BaseArtifactManage_DelArtifactCallerPolicyCacheByCallerService0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/preset/add", _BaseArtifactManage_AddArtifactPreset0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/preset/edit", _BaseArtifactManage_EditArtifactPreset0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/artifact/manage/preset/detail", _BaseArtifactManage_DetailArtifactPreset0_HTTP_Handler(srv))
@@ -298,16 +183,6 @@ func RegisterBaseArtifactManageHTTPServer(s *http.Server, srv BaseArtifactManage
 	r.Handle("POST", "/api/base/artifact/manage/preset/list", _BaseArtifactManage_ListArtifactPreset0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/preset/enable", _BaseArtifactManage_EnableArtifactPreset0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/preset/disable", _BaseArtifactManage_DisableArtifactPreset0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/artifact/manage/preset/getCache", _BaseArtifactManage_GetArtifactPresetCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/preset/setCache", _BaseArtifactManage_SetArtifactPresetCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/preset/mGetCache", _BaseArtifactManage_MGetArtifactPresetCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/preset/mSetCache", _BaseArtifactManage_MSetArtifactPresetCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/preset/delCache", _BaseArtifactManage_DelArtifactPresetCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/artifact/manage/preset/getCacheByCode", _BaseArtifactManage_GetArtifactPresetCacheByCode0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/preset/setCacheByCode", _BaseArtifactManage_SetArtifactPresetCacheByCode0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/preset/mGetCacheByCode", _BaseArtifactManage_MGetArtifactPresetCacheByCode0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/preset/mSetCacheByCode", _BaseArtifactManage_MSetArtifactPresetCacheByCode0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/preset/delCacheByCode", _BaseArtifactManage_DelArtifactPresetCacheByCode0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/processorDefinition/add", _BaseArtifactManage_AddArtifactProcessorDefinition0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/processorDefinition/edit", _BaseArtifactManage_EditArtifactProcessorDefinition0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/artifact/manage/processorDefinition/detail", _BaseArtifactManage_DetailArtifactProcessorDefinition0_HTTP_Handler(srv))
@@ -319,11 +194,6 @@ func RegisterBaseArtifactManageHTTPServer(s *http.Server, srv BaseArtifactManage
 	r.Handle("POST", "/api/base/artifact/manage/processorDefinition/list", _BaseArtifactManage_ListArtifactProcessorDefinition0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/processorDefinition/enable", _BaseArtifactManage_EnableArtifactProcessorDefinition0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/processorDefinition/disable", _BaseArtifactManage_DisableArtifactProcessorDefinition0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/artifact/manage/processorDefinition/getCache", _BaseArtifactManage_GetArtifactProcessorDefinitionCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/processorDefinition/setCache", _BaseArtifactManage_SetArtifactProcessorDefinitionCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/processorDefinition/mGetCache", _BaseArtifactManage_MGetArtifactProcessorDefinitionCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/processorDefinition/mSetCache", _BaseArtifactManage_MSetArtifactProcessorDefinitionCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/processorDefinition/delCache", _BaseArtifactManage_DelArtifactProcessorDefinitionCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/storageProfile/add", _BaseArtifactManage_AddArtifactStorageProfile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/storageProfile/edit", _BaseArtifactManage_EditArtifactStorageProfile0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/artifact/manage/storageProfile/detail", _BaseArtifactManage_DetailArtifactStorageProfile0_HTTP_Handler(srv))
@@ -335,16 +205,6 @@ func RegisterBaseArtifactManageHTTPServer(s *http.Server, srv BaseArtifactManage
 	r.Handle("POST", "/api/base/artifact/manage/storageProfile/list", _BaseArtifactManage_ListArtifactStorageProfile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/storageProfile/enable", _BaseArtifactManage_EnableArtifactStorageProfile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/storageProfile/disable", _BaseArtifactManage_DisableArtifactStorageProfile0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/artifact/manage/storageProfile/getCache", _BaseArtifactManage_GetArtifactStorageProfileCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/storageProfile/setCache", _BaseArtifactManage_SetArtifactStorageProfileCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/storageProfile/mGetCache", _BaseArtifactManage_MGetArtifactStorageProfileCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/storageProfile/mSetCache", _BaseArtifactManage_MSetArtifactStorageProfileCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/storageProfile/delCache", _BaseArtifactManage_DelArtifactStorageProfileCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/artifact/manage/storageProfile/getCacheByCode", _BaseArtifactManage_GetArtifactStorageProfileCacheByCode0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/storageProfile/setCacheByCode", _BaseArtifactManage_SetArtifactStorageProfileCacheByCode0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/storageProfile/mGetCacheByCode", _BaseArtifactManage_MGetArtifactStorageProfileCacheByCode0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/storageProfile/mSetCacheByCode", _BaseArtifactManage_MSetArtifactStorageProfileCacheByCode0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/storageProfile/delCacheByCode", _BaseArtifactManage_DelArtifactStorageProfileCacheByCode0_HTTP_Handler(srv))
 }
 
 func _BaseArtifactManage_Health0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
@@ -575,196 +435,6 @@ func _BaseArtifactManage_DisableArtifactCallerPolicy0_HTTP_Handler(srv BaseArtif
 	}
 }
 
-func _BaseArtifactManage_GetArtifactCallerPolicyCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactCallerPolicyRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageGetArtifactCallerPolicyCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetArtifactCallerPolicyCache(ctx, req.(*OneArtifactCallerPolicyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactCallerPolicyDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_SetArtifactCallerPolicyCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactCallerPolicyRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageSetArtifactCallerPolicyCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetArtifactCallerPolicyCache(ctx, req.(*OneArtifactCallerPolicyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MGetArtifactCallerPolicyCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactCallerPolicyRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMGetArtifactCallerPolicyCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetArtifactCallerPolicyCache(ctx, req.(*MultiArtifactCallerPolicyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactCallerPolicyMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MSetArtifactCallerPolicyCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactCallerPolicyRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMSetArtifactCallerPolicyCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetArtifactCallerPolicyCache(ctx, req.(*MultiArtifactCallerPolicyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_DelArtifactCallerPolicyCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactCallerPolicyRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageDelArtifactCallerPolicyCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelArtifactCallerPolicyCache(ctx, req.(*MultiArtifactCallerPolicyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_GetArtifactCallerPolicyCacheByCallerService0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactCallerPolicyByCallerServiceRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageGetArtifactCallerPolicyCacheByCallerService)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetArtifactCallerPolicyCacheByCallerService(ctx, req.(*OneArtifactCallerPolicyByCallerServiceRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactCallerPolicyDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_SetArtifactCallerPolicyCacheByCallerService0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactCallerPolicyByCallerServiceRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageSetArtifactCallerPolicyCacheByCallerService)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetArtifactCallerPolicyCacheByCallerService(ctx, req.(*OneArtifactCallerPolicyByCallerServiceRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MGetArtifactCallerPolicyCacheByCallerService0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactCallerPolicyByCallerServiceRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMGetArtifactCallerPolicyCacheByCallerService)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetArtifactCallerPolicyCacheByCallerService(ctx, req.(*MultiArtifactCallerPolicyByCallerServiceRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactCallerPolicyMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MSetArtifactCallerPolicyCacheByCallerService0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactCallerPolicyByCallerServiceRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMSetArtifactCallerPolicyCacheByCallerService)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetArtifactCallerPolicyCacheByCallerService(ctx, req.(*MultiArtifactCallerPolicyByCallerServiceRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_DelArtifactCallerPolicyCacheByCallerService0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactCallerPolicyByCallerServiceRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageDelArtifactCallerPolicyCacheByCallerService)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelArtifactCallerPolicyCacheByCallerService(ctx, req.(*MultiArtifactCallerPolicyByCallerServiceRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseArtifactManage_AddArtifactPreset0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddArtifactPresetRequest
@@ -970,196 +640,6 @@ func _BaseArtifactManage_DisableArtifactPreset0_HTTP_Handler(srv BaseArtifactMan
 			return err
 		}
 		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_GetArtifactPresetCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactPresetRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageGetArtifactPresetCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetArtifactPresetCache(ctx, req.(*OneArtifactPresetRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactPresetDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_SetArtifactPresetCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactPresetRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageSetArtifactPresetCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetArtifactPresetCache(ctx, req.(*OneArtifactPresetRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MGetArtifactPresetCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactPresetRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMGetArtifactPresetCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetArtifactPresetCache(ctx, req.(*MultiArtifactPresetRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactPresetMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MSetArtifactPresetCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactPresetRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMSetArtifactPresetCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetArtifactPresetCache(ctx, req.(*MultiArtifactPresetRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_DelArtifactPresetCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactPresetRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageDelArtifactPresetCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelArtifactPresetCache(ctx, req.(*MultiArtifactPresetRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_GetArtifactPresetCacheByCode0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactPresetByCodeRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageGetArtifactPresetCacheByCode)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetArtifactPresetCacheByCode(ctx, req.(*OneArtifactPresetByCodeRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactPresetDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_SetArtifactPresetCacheByCode0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactPresetByCodeRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageSetArtifactPresetCacheByCode)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetArtifactPresetCacheByCode(ctx, req.(*OneArtifactPresetByCodeRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MGetArtifactPresetCacheByCode0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactPresetByCodeRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMGetArtifactPresetCacheByCode)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetArtifactPresetCacheByCode(ctx, req.(*MultiArtifactPresetByCodeRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactPresetMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MSetArtifactPresetCacheByCode0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactPresetByCodeRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMSetArtifactPresetCacheByCode)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetArtifactPresetCacheByCode(ctx, req.(*MultiArtifactPresetByCodeRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_DelArtifactPresetCacheByCode0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactPresetByCodeRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageDelArtifactPresetCacheByCode)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelArtifactPresetCacheByCode(ctx, req.(*MultiArtifactPresetByCodeRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1373,101 +853,6 @@ func _BaseArtifactManage_DisableArtifactProcessorDefinition0_HTTP_Handler(srv Ba
 	}
 }
 
-func _BaseArtifactManage_GetArtifactProcessorDefinitionCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactProcessorDefinitionRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageGetArtifactProcessorDefinitionCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetArtifactProcessorDefinitionCache(ctx, req.(*OneArtifactProcessorDefinitionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactProcessorDefinitionDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_SetArtifactProcessorDefinitionCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactProcessorDefinitionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageSetArtifactProcessorDefinitionCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetArtifactProcessorDefinitionCache(ctx, req.(*OneArtifactProcessorDefinitionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MGetArtifactProcessorDefinitionCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactProcessorDefinitionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMGetArtifactProcessorDefinitionCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetArtifactProcessorDefinitionCache(ctx, req.(*MultiArtifactProcessorDefinitionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactProcessorDefinitionMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MSetArtifactProcessorDefinitionCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactProcessorDefinitionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMSetArtifactProcessorDefinitionCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetArtifactProcessorDefinitionCache(ctx, req.(*MultiArtifactProcessorDefinitionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_DelArtifactProcessorDefinitionCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactProcessorDefinitionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageDelArtifactProcessorDefinitionCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelArtifactProcessorDefinitionCache(ctx, req.(*MultiArtifactProcessorDefinitionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseArtifactManage_AddArtifactStorageProfile0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddArtifactStorageProfileRequest
@@ -1677,196 +1062,6 @@ func _BaseArtifactManage_DisableArtifactStorageProfile0_HTTP_Handler(srv BaseArt
 	}
 }
 
-func _BaseArtifactManage_GetArtifactStorageProfileCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactStorageProfileRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageGetArtifactStorageProfileCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetArtifactStorageProfileCache(ctx, req.(*OneArtifactStorageProfileRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactStorageProfileDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_SetArtifactStorageProfileCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactStorageProfileRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageSetArtifactStorageProfileCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetArtifactStorageProfileCache(ctx, req.(*OneArtifactStorageProfileRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MGetArtifactStorageProfileCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactStorageProfileRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMGetArtifactStorageProfileCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetArtifactStorageProfileCache(ctx, req.(*MultiArtifactStorageProfileRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactStorageProfileMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MSetArtifactStorageProfileCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactStorageProfileRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMSetArtifactStorageProfileCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetArtifactStorageProfileCache(ctx, req.(*MultiArtifactStorageProfileRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_DelArtifactStorageProfileCache0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactStorageProfileRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageDelArtifactStorageProfileCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelArtifactStorageProfileCache(ctx, req.(*MultiArtifactStorageProfileRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_GetArtifactStorageProfileCacheByCode0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactStorageProfileByCodeRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageGetArtifactStorageProfileCacheByCode)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetArtifactStorageProfileCacheByCode(ctx, req.(*OneArtifactStorageProfileByCodeRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactStorageProfileDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_SetArtifactStorageProfileCacheByCode0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArtifactStorageProfileByCodeRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageSetArtifactStorageProfileCacheByCode)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetArtifactStorageProfileCacheByCode(ctx, req.(*OneArtifactStorageProfileByCodeRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MGetArtifactStorageProfileCacheByCode0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactStorageProfileByCodeRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMGetArtifactStorageProfileCacheByCode)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetArtifactStorageProfileCacheByCode(ctx, req.(*MultiArtifactStorageProfileByCodeRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactStorageProfileMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_MSetArtifactStorageProfileCacheByCode0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactStorageProfileByCodeRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageMSetArtifactStorageProfileCacheByCode)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetArtifactStorageProfileCacheByCode(ctx, req.(*MultiArtifactStorageProfileByCodeRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManage_DelArtifactStorageProfileCacheByCode0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArtifactStorageProfileByCodeRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManageDelArtifactStorageProfileCacheByCode)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelArtifactStorageProfileCacheByCode(ctx, req.(*MultiArtifactStorageProfileByCodeRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
 type BaseArtifactManageHTTPClient interface {
 	// AddArtifactCallerPolicy 添加Artifact 调用方策略
 	AddArtifactCallerPolicy(ctx context.Context, req *AddArtifactCallerPolicyRequest, opts ...http.CallOption) (rsp *ArtifactCallerPolicyDetailReply, err error)
@@ -1886,26 +1081,12 @@ type BaseArtifactManageHTTPClient interface {
 	CountArtifactStorageProfile(ctx context.Context, req *QueryArtifactStorageProfileRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelArtifactCallerPolicy 批量删除Artifact 调用方策略
 	DelArtifactCallerPolicy(ctx context.Context, req *MultiArtifactCallerPolicyRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelArtifactCallerPolicyCache 批量删除Artifact 调用方策略详情缓存
-	DelArtifactCallerPolicyCache(ctx context.Context, req *MultiArtifactCallerPolicyRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelArtifactCallerPolicyCacheByCallerService 通过可信调用服务名批量删除Artifact 调用方策略详情缓存
-	DelArtifactCallerPolicyCacheByCallerService(ctx context.Context, req *MultiArtifactCallerPolicyByCallerServiceRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelArtifactPreset 批量删除Artifact 处理预设
 	DelArtifactPreset(ctx context.Context, req *MultiArtifactPresetRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelArtifactPresetCache 批量删除Artifact 处理预设详情缓存
-	DelArtifactPresetCache(ctx context.Context, req *MultiArtifactPresetRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelArtifactPresetCacheByCode 通过稳定预设编码批量删除Artifact 处理预设详情缓存
-	DelArtifactPresetCacheByCode(ctx context.Context, req *MultiArtifactPresetByCodeRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelArtifactProcessorDefinition 批量删除Artifact 处理器定义
 	DelArtifactProcessorDefinition(ctx context.Context, req *MultiArtifactProcessorDefinitionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelArtifactProcessorDefinitionCache 批量删除Artifact 处理器定义详情缓存
-	DelArtifactProcessorDefinitionCache(ctx context.Context, req *MultiArtifactProcessorDefinitionRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelArtifactStorageProfile 批量删除Artifact 存储配置
 	DelArtifactStorageProfile(ctx context.Context, req *MultiArtifactStorageProfileRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelArtifactStorageProfileCache 批量删除Artifact 存储配置详情缓存
-	DelArtifactStorageProfileCache(ctx context.Context, req *MultiArtifactStorageProfileRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelArtifactStorageProfileCacheByCode 通过稳定配置编码批量删除Artifact 存储配置详情缓存
-	DelArtifactStorageProfileCacheByCode(ctx context.Context, req *MultiArtifactStorageProfileByCodeRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DetailArtifactCallerPolicy 获取Artifact 调用方策略详情
 	DetailArtifactCallerPolicy(ctx context.Context, req *OneArtifactCallerPolicyRequest, opts ...http.CallOption) (rsp *ArtifactCallerPolicyDetailReply, err error)
 	// DetailArtifactPreset 获取Artifact 处理预设详情
@@ -1938,20 +1119,6 @@ type BaseArtifactManageHTTPClient interface {
 	EnableArtifactProcessorDefinition(ctx context.Context, req *MultiArtifactProcessorDefinitionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableArtifactStorageProfile 批量启用Artifact 存储配置
 	EnableArtifactStorageProfile(ctx context.Context, req *MultiArtifactStorageProfileRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// GetArtifactCallerPolicyCache 获取Artifact 调用方策略详情缓存
-	GetArtifactCallerPolicyCache(ctx context.Context, req *OneArtifactCallerPolicyRequest, opts ...http.CallOption) (rsp *ArtifactCallerPolicyDetailReply, err error)
-	// GetArtifactCallerPolicyCacheByCallerService 通过可信调用服务名获取Artifact 调用方策略详情缓存
-	GetArtifactCallerPolicyCacheByCallerService(ctx context.Context, req *OneArtifactCallerPolicyByCallerServiceRequest, opts ...http.CallOption) (rsp *ArtifactCallerPolicyDetailReply, err error)
-	// GetArtifactPresetCache 获取Artifact 处理预设详情缓存
-	GetArtifactPresetCache(ctx context.Context, req *OneArtifactPresetRequest, opts ...http.CallOption) (rsp *ArtifactPresetDetailReply, err error)
-	// GetArtifactPresetCacheByCode 通过稳定预设编码获取Artifact 处理预设详情缓存
-	GetArtifactPresetCacheByCode(ctx context.Context, req *OneArtifactPresetByCodeRequest, opts ...http.CallOption) (rsp *ArtifactPresetDetailReply, err error)
-	// GetArtifactProcessorDefinitionCache 获取Artifact 处理器定义详情缓存
-	GetArtifactProcessorDefinitionCache(ctx context.Context, req *OneArtifactProcessorDefinitionRequest, opts ...http.CallOption) (rsp *ArtifactProcessorDefinitionDetailReply, err error)
-	// GetArtifactStorageProfileCache 获取Artifact 存储配置详情缓存
-	GetArtifactStorageProfileCache(ctx context.Context, req *OneArtifactStorageProfileRequest, opts ...http.CallOption) (rsp *ArtifactStorageProfileDetailReply, err error)
-	// GetArtifactStorageProfileCacheByCode 通过稳定配置编码获取Artifact 存储配置详情缓存
-	GetArtifactStorageProfileCacheByCode(ctx context.Context, req *OneArtifactStorageProfileByCodeRequest, opts ...http.CallOption) (rsp *ArtifactStorageProfileDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListArtifactCallerPolicy 获取Artifact 调用方策略列表
@@ -1962,34 +1129,6 @@ type BaseArtifactManageHTTPClient interface {
 	ListArtifactProcessorDefinition(ctx context.Context, req *ListArtifactProcessorDefinitionRequest, opts ...http.CallOption) (rsp *ArtifactProcessorDefinitionListReply, err error)
 	// ListArtifactStorageProfile 获取Artifact 存储配置列表
 	ListArtifactStorageProfile(ctx context.Context, req *ListArtifactStorageProfileRequest, opts ...http.CallOption) (rsp *ArtifactStorageProfileListReply, err error)
-	// MGetArtifactCallerPolicyCache 批量获取Artifact 调用方策略详情缓存
-	MGetArtifactCallerPolicyCache(ctx context.Context, req *MultiArtifactCallerPolicyRequest, opts ...http.CallOption) (rsp *ArtifactCallerPolicyMultiReply, err error)
-	// MGetArtifactCallerPolicyCacheByCallerService 通过可信调用服务名批量获取Artifact 调用方策略详情缓存
-	MGetArtifactCallerPolicyCacheByCallerService(ctx context.Context, req *MultiArtifactCallerPolicyByCallerServiceRequest, opts ...http.CallOption) (rsp *ArtifactCallerPolicyMultiReply, err error)
-	// MGetArtifactPresetCache 批量获取Artifact 处理预设详情缓存
-	MGetArtifactPresetCache(ctx context.Context, req *MultiArtifactPresetRequest, opts ...http.CallOption) (rsp *ArtifactPresetMultiReply, err error)
-	// MGetArtifactPresetCacheByCode 通过稳定预设编码批量获取Artifact 处理预设详情缓存
-	MGetArtifactPresetCacheByCode(ctx context.Context, req *MultiArtifactPresetByCodeRequest, opts ...http.CallOption) (rsp *ArtifactPresetMultiReply, err error)
-	// MGetArtifactProcessorDefinitionCache 批量获取Artifact 处理器定义详情缓存
-	MGetArtifactProcessorDefinitionCache(ctx context.Context, req *MultiArtifactProcessorDefinitionRequest, opts ...http.CallOption) (rsp *ArtifactProcessorDefinitionMultiReply, err error)
-	// MGetArtifactStorageProfileCache 批量获取Artifact 存储配置详情缓存
-	MGetArtifactStorageProfileCache(ctx context.Context, req *MultiArtifactStorageProfileRequest, opts ...http.CallOption) (rsp *ArtifactStorageProfileMultiReply, err error)
-	// MGetArtifactStorageProfileCacheByCode 通过稳定配置编码批量获取Artifact 存储配置详情缓存
-	MGetArtifactStorageProfileCacheByCode(ctx context.Context, req *MultiArtifactStorageProfileByCodeRequest, opts ...http.CallOption) (rsp *ArtifactStorageProfileMultiReply, err error)
-	// MSetArtifactCallerPolicyCache 批量设置Artifact 调用方策略详情缓存
-	MSetArtifactCallerPolicyCache(ctx context.Context, req *MultiArtifactCallerPolicyRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetArtifactCallerPolicyCacheByCallerService 通过可信调用服务名批量设置Artifact 调用方策略详情缓存
-	MSetArtifactCallerPolicyCacheByCallerService(ctx context.Context, req *MultiArtifactCallerPolicyByCallerServiceRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetArtifactPresetCache 批量设置Artifact 处理预设详情缓存
-	MSetArtifactPresetCache(ctx context.Context, req *MultiArtifactPresetRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetArtifactPresetCacheByCode 通过稳定预设编码批量设置Artifact 处理预设详情缓存
-	MSetArtifactPresetCacheByCode(ctx context.Context, req *MultiArtifactPresetByCodeRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetArtifactProcessorDefinitionCache 批量设置Artifact 处理器定义详情缓存
-	MSetArtifactProcessorDefinitionCache(ctx context.Context, req *MultiArtifactProcessorDefinitionRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetArtifactStorageProfileCache 批量设置Artifact 存储配置详情缓存
-	MSetArtifactStorageProfileCache(ctx context.Context, req *MultiArtifactStorageProfileRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetArtifactStorageProfileCacheByCode 通过稳定配置编码批量设置Artifact 存储配置详情缓存
-	MSetArtifactStorageProfileCacheByCode(ctx context.Context, req *MultiArtifactStorageProfileByCodeRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MultiArtifactCallerPolicy 获取多个Artifact 调用方策略详情
 	MultiArtifactCallerPolicy(ctx context.Context, req *MultiArtifactCallerPolicyRequest, opts ...http.CallOption) (rsp *ArtifactCallerPolicyMultiReply, err error)
 	// MultiArtifactPreset 获取多个Artifact 处理预设详情
@@ -2014,20 +1153,6 @@ type BaseArtifactManageHTTPClient interface {
 	QueryOneArtifactProcessorDefinition(ctx context.Context, req *QueryArtifactProcessorDefinitionRequest, opts ...http.CallOption) (rsp *ArtifactProcessorDefinitionDetailReply, err error)
 	// QueryOneArtifactStorageProfile 查询单个Artifact 存储配置
 	QueryOneArtifactStorageProfile(ctx context.Context, req *QueryArtifactStorageProfileRequest, opts ...http.CallOption) (rsp *ArtifactStorageProfileDetailReply, err error)
-	// SetArtifactCallerPolicyCache 设置Artifact 调用方策略详情缓存
-	SetArtifactCallerPolicyCache(ctx context.Context, req *OneArtifactCallerPolicyRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetArtifactCallerPolicyCacheByCallerService 通过可信调用服务名设置Artifact 调用方策略详情缓存
-	SetArtifactCallerPolicyCacheByCallerService(ctx context.Context, req *OneArtifactCallerPolicyByCallerServiceRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetArtifactPresetCache 设置Artifact 处理预设详情缓存
-	SetArtifactPresetCache(ctx context.Context, req *OneArtifactPresetRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetArtifactPresetCacheByCode 通过稳定预设编码设置Artifact 处理预设详情缓存
-	SetArtifactPresetCacheByCode(ctx context.Context, req *OneArtifactPresetByCodeRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetArtifactProcessorDefinitionCache 设置Artifact 处理器定义详情缓存
-	SetArtifactProcessorDefinitionCache(ctx context.Context, req *OneArtifactProcessorDefinitionRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetArtifactStorageProfileCache 设置Artifact 存储配置详情缓存
-	SetArtifactStorageProfileCache(ctx context.Context, req *OneArtifactStorageProfileRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetArtifactStorageProfileCacheByCode 通过稳定配置编码设置Artifact 存储配置详情缓存
-	SetArtifactStorageProfileCacheByCode(ctx context.Context, req *OneArtifactStorageProfileByCodeRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
 type BaseArtifactManageHTTPClientImpl struct {
@@ -2200,42 +1325,6 @@ func (c *BaseArtifactManageHTTPClientImpl) DelArtifactCallerPolicy(ctx context.C
 	return &out, nil
 }
 
-// DelArtifactCallerPolicyCache 批量删除Artifact 调用方策略详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) DelArtifactCallerPolicyCache(ctx context.Context, in *MultiArtifactCallerPolicyRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/callerPolicy/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageDelArtifactCallerPolicyCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelArtifactCallerPolicyCacheByCallerService 通过可信调用服务名批量删除Artifact 调用方策略详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) DelArtifactCallerPolicyCacheByCallerService(ctx context.Context, in *MultiArtifactCallerPolicyByCallerServiceRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/callerPolicy/delCacheByCallerService"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageDelArtifactCallerPolicyCacheByCallerService),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DelArtifactPreset 批量删除Artifact 处理预设
 func (c *BaseArtifactManageHTTPClientImpl) DelArtifactPreset(ctx context.Context, in *MultiArtifactPresetRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -2245,42 +1334,6 @@ func (c *BaseArtifactManageHTTPClientImpl) DelArtifactPreset(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseArtifactManageDelArtifactPreset),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelArtifactPresetCache 批量删除Artifact 处理预设详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) DelArtifactPresetCache(ctx context.Context, in *MultiArtifactPresetRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/preset/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageDelArtifactPresetCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelArtifactPresetCacheByCode 通过稳定预设编码批量删除Artifact 处理预设详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) DelArtifactPresetCacheByCode(ctx context.Context, in *MultiArtifactPresetByCodeRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/preset/delCacheByCode"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageDelArtifactPresetCacheByCode),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2308,24 +1361,6 @@ func (c *BaseArtifactManageHTTPClientImpl) DelArtifactProcessorDefinition(ctx co
 	return &out, nil
 }
 
-// DelArtifactProcessorDefinitionCache 批量删除Artifact 处理器定义详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) DelArtifactProcessorDefinitionCache(ctx context.Context, in *MultiArtifactProcessorDefinitionRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/processorDefinition/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageDelArtifactProcessorDefinitionCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DelArtifactStorageProfile 批量删除Artifact 存储配置
 func (c *BaseArtifactManageHTTPClientImpl) DelArtifactStorageProfile(ctx context.Context, in *MultiArtifactStorageProfileRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -2335,42 +1370,6 @@ func (c *BaseArtifactManageHTTPClientImpl) DelArtifactStorageProfile(ctx context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseArtifactManageDelArtifactStorageProfile),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelArtifactStorageProfileCache 批量删除Artifact 存储配置详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) DelArtifactStorageProfileCache(ctx context.Context, in *MultiArtifactStorageProfileRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/storageProfile/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageDelArtifactStorageProfileCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelArtifactStorageProfileCacheByCode 通过稳定配置编码批量删除Artifact 存储配置详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) DelArtifactStorageProfileCacheByCode(ctx context.Context, in *MultiArtifactStorageProfileByCodeRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/storageProfile/delCacheByCode"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageDelArtifactStorageProfileCacheByCode),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2664,125 +1663,6 @@ func (c *BaseArtifactManageHTTPClientImpl) EnableArtifactStorageProfile(ctx cont
 	return &out, nil
 }
 
-// GetArtifactCallerPolicyCache 获取Artifact 调用方策略详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) GetArtifactCallerPolicyCache(ctx context.Context, in *OneArtifactCallerPolicyRequest, opts ...http.CallOption) (*ArtifactCallerPolicyDetailReply, error) {
-	var out ArtifactCallerPolicyDetailReply
-	pattern := "/api/base/artifact/manage/callerPolicy/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseArtifactManageGetArtifactCallerPolicyCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetArtifactCallerPolicyCacheByCallerService 通过可信调用服务名获取Artifact 调用方策略详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) GetArtifactCallerPolicyCacheByCallerService(ctx context.Context, in *OneArtifactCallerPolicyByCallerServiceRequest, opts ...http.CallOption) (*ArtifactCallerPolicyDetailReply, error) {
-	var out ArtifactCallerPolicyDetailReply
-	pattern := "/api/base/artifact/manage/callerPolicy/getCacheByCallerService"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseArtifactManageGetArtifactCallerPolicyCacheByCallerService),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetArtifactPresetCache 获取Artifact 处理预设详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) GetArtifactPresetCache(ctx context.Context, in *OneArtifactPresetRequest, opts ...http.CallOption) (*ArtifactPresetDetailReply, error) {
-	var out ArtifactPresetDetailReply
-	pattern := "/api/base/artifact/manage/preset/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseArtifactManageGetArtifactPresetCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetArtifactPresetCacheByCode 通过稳定预设编码获取Artifact 处理预设详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) GetArtifactPresetCacheByCode(ctx context.Context, in *OneArtifactPresetByCodeRequest, opts ...http.CallOption) (*ArtifactPresetDetailReply, error) {
-	var out ArtifactPresetDetailReply
-	pattern := "/api/base/artifact/manage/preset/getCacheByCode"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseArtifactManageGetArtifactPresetCacheByCode),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetArtifactProcessorDefinitionCache 获取Artifact 处理器定义详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) GetArtifactProcessorDefinitionCache(ctx context.Context, in *OneArtifactProcessorDefinitionRequest, opts ...http.CallOption) (*ArtifactProcessorDefinitionDetailReply, error) {
-	var out ArtifactProcessorDefinitionDetailReply
-	pattern := "/api/base/artifact/manage/processorDefinition/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseArtifactManageGetArtifactProcessorDefinitionCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetArtifactStorageProfileCache 获取Artifact 存储配置详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) GetArtifactStorageProfileCache(ctx context.Context, in *OneArtifactStorageProfileRequest, opts ...http.CallOption) (*ArtifactStorageProfileDetailReply, error) {
-	var out ArtifactStorageProfileDetailReply
-	pattern := "/api/base/artifact/manage/storageProfile/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseArtifactManageGetArtifactStorageProfileCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetArtifactStorageProfileCacheByCode 通过稳定配置编码获取Artifact 存储配置详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) GetArtifactStorageProfileCacheByCode(ctx context.Context, in *OneArtifactStorageProfileByCodeRequest, opts ...http.CallOption) (*ArtifactStorageProfileDetailReply, error) {
-	var out ArtifactStorageProfileDetailReply
-	pattern := "/api/base/artifact/manage/storageProfile/getCacheByCode"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseArtifactManageGetArtifactStorageProfileCacheByCode),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // Health 健康检查 Health
 func (c *BaseArtifactManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
@@ -2863,258 +1743,6 @@ func (c *BaseArtifactManageHTTPClientImpl) ListArtifactStorageProfile(ctx contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseArtifactManageListArtifactStorageProfile),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetArtifactCallerPolicyCache 批量获取Artifact 调用方策略详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MGetArtifactCallerPolicyCache(ctx context.Context, in *MultiArtifactCallerPolicyRequest, opts ...http.CallOption) (*ArtifactCallerPolicyMultiReply, error) {
-	var out ArtifactCallerPolicyMultiReply
-	pattern := "/api/base/artifact/manage/callerPolicy/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMGetArtifactCallerPolicyCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetArtifactCallerPolicyCacheByCallerService 通过可信调用服务名批量获取Artifact 调用方策略详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MGetArtifactCallerPolicyCacheByCallerService(ctx context.Context, in *MultiArtifactCallerPolicyByCallerServiceRequest, opts ...http.CallOption) (*ArtifactCallerPolicyMultiReply, error) {
-	var out ArtifactCallerPolicyMultiReply
-	pattern := "/api/base/artifact/manage/callerPolicy/mGetCacheByCallerService"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMGetArtifactCallerPolicyCacheByCallerService),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetArtifactPresetCache 批量获取Artifact 处理预设详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MGetArtifactPresetCache(ctx context.Context, in *MultiArtifactPresetRequest, opts ...http.CallOption) (*ArtifactPresetMultiReply, error) {
-	var out ArtifactPresetMultiReply
-	pattern := "/api/base/artifact/manage/preset/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMGetArtifactPresetCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetArtifactPresetCacheByCode 通过稳定预设编码批量获取Artifact 处理预设详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MGetArtifactPresetCacheByCode(ctx context.Context, in *MultiArtifactPresetByCodeRequest, opts ...http.CallOption) (*ArtifactPresetMultiReply, error) {
-	var out ArtifactPresetMultiReply
-	pattern := "/api/base/artifact/manage/preset/mGetCacheByCode"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMGetArtifactPresetCacheByCode),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetArtifactProcessorDefinitionCache 批量获取Artifact 处理器定义详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MGetArtifactProcessorDefinitionCache(ctx context.Context, in *MultiArtifactProcessorDefinitionRequest, opts ...http.CallOption) (*ArtifactProcessorDefinitionMultiReply, error) {
-	var out ArtifactProcessorDefinitionMultiReply
-	pattern := "/api/base/artifact/manage/processorDefinition/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMGetArtifactProcessorDefinitionCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetArtifactStorageProfileCache 批量获取Artifact 存储配置详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MGetArtifactStorageProfileCache(ctx context.Context, in *MultiArtifactStorageProfileRequest, opts ...http.CallOption) (*ArtifactStorageProfileMultiReply, error) {
-	var out ArtifactStorageProfileMultiReply
-	pattern := "/api/base/artifact/manage/storageProfile/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMGetArtifactStorageProfileCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetArtifactStorageProfileCacheByCode 通过稳定配置编码批量获取Artifact 存储配置详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MGetArtifactStorageProfileCacheByCode(ctx context.Context, in *MultiArtifactStorageProfileByCodeRequest, opts ...http.CallOption) (*ArtifactStorageProfileMultiReply, error) {
-	var out ArtifactStorageProfileMultiReply
-	pattern := "/api/base/artifact/manage/storageProfile/mGetCacheByCode"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMGetArtifactStorageProfileCacheByCode),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetArtifactCallerPolicyCache 批量设置Artifact 调用方策略详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MSetArtifactCallerPolicyCache(ctx context.Context, in *MultiArtifactCallerPolicyRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/callerPolicy/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMSetArtifactCallerPolicyCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetArtifactCallerPolicyCacheByCallerService 通过可信调用服务名批量设置Artifact 调用方策略详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MSetArtifactCallerPolicyCacheByCallerService(ctx context.Context, in *MultiArtifactCallerPolicyByCallerServiceRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/callerPolicy/mSetCacheByCallerService"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMSetArtifactCallerPolicyCacheByCallerService),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetArtifactPresetCache 批量设置Artifact 处理预设详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MSetArtifactPresetCache(ctx context.Context, in *MultiArtifactPresetRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/preset/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMSetArtifactPresetCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetArtifactPresetCacheByCode 通过稳定预设编码批量设置Artifact 处理预设详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MSetArtifactPresetCacheByCode(ctx context.Context, in *MultiArtifactPresetByCodeRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/preset/mSetCacheByCode"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMSetArtifactPresetCacheByCode),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetArtifactProcessorDefinitionCache 批量设置Artifact 处理器定义详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MSetArtifactProcessorDefinitionCache(ctx context.Context, in *MultiArtifactProcessorDefinitionRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/processorDefinition/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMSetArtifactProcessorDefinitionCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetArtifactStorageProfileCache 批量设置Artifact 存储配置详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MSetArtifactStorageProfileCache(ctx context.Context, in *MultiArtifactStorageProfileRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/storageProfile/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMSetArtifactStorageProfileCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetArtifactStorageProfileCacheByCode 通过稳定配置编码批量设置Artifact 存储配置详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) MSetArtifactStorageProfileCacheByCode(ctx context.Context, in *MultiArtifactStorageProfileByCodeRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/storageProfile/mSetCacheByCode"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageMSetArtifactStorageProfileCacheByCode),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3327,132 +1955,6 @@ func (c *BaseArtifactManageHTTPClientImpl) QueryOneArtifactStorageProfile(ctx co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseArtifactManageQueryOneArtifactStorageProfile),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetArtifactCallerPolicyCache 设置Artifact 调用方策略详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) SetArtifactCallerPolicyCache(ctx context.Context, in *OneArtifactCallerPolicyRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/callerPolicy/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageSetArtifactCallerPolicyCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetArtifactCallerPolicyCacheByCallerService 通过可信调用服务名设置Artifact 调用方策略详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) SetArtifactCallerPolicyCacheByCallerService(ctx context.Context, in *OneArtifactCallerPolicyByCallerServiceRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/callerPolicy/setCacheByCallerService"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageSetArtifactCallerPolicyCacheByCallerService),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetArtifactPresetCache 设置Artifact 处理预设详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) SetArtifactPresetCache(ctx context.Context, in *OneArtifactPresetRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/preset/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageSetArtifactPresetCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetArtifactPresetCacheByCode 通过稳定预设编码设置Artifact 处理预设详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) SetArtifactPresetCacheByCode(ctx context.Context, in *OneArtifactPresetByCodeRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/preset/setCacheByCode"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageSetArtifactPresetCacheByCode),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetArtifactProcessorDefinitionCache 设置Artifact 处理器定义详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) SetArtifactProcessorDefinitionCache(ctx context.Context, in *OneArtifactProcessorDefinitionRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/processorDefinition/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageSetArtifactProcessorDefinitionCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetArtifactStorageProfileCache 设置Artifact 存储配置详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) SetArtifactStorageProfileCache(ctx context.Context, in *OneArtifactStorageProfileRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/storageProfile/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageSetArtifactStorageProfileCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetArtifactStorageProfileCacheByCode 通过稳定配置编码设置Artifact 存储配置详情缓存
-func (c *BaseArtifactManageHTTPClientImpl) SetArtifactStorageProfileCacheByCode(ctx context.Context, in *OneArtifactStorageProfileByCodeRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/artifact/manage/storageProfile/setCacheByCode"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManageSetArtifactStorageProfileCacheByCode),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

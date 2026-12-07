@@ -141,7 +141,13 @@ func TestAuthMiddlePortalValidatesRequestTenantAndStaffConsistency(t *testing.T)
 			iamCalled = true
 			return &iam.AuthReply{Staff: &iam.StaffDetailReply{Id: "staff-a", TenantID: "tenant-a", Switch: true}}, nil
 		},
-		func(context.Context, *iam.CheckStaffPermissionRequest, ...grpc.CallOption) (*apicommon.Bool, error) {
+		func(permCtx context.Context, _ *iam.CheckStaffPermissionRequest, _ ...grpc.CallOption) (*apicommon.Bool, error) {
+			actor, actorErr := GetAuth(permCtx, commonLang)
+			require.Nil(t, actorErr)
+			require.Equal(t, "staff-a", actor.GetStaff().GetId())
+			staffID, staffErr := meta.GetStaffID(permCtx)
+			require.Nil(t, staffErr)
+			require.Equal(t, "staff-a", staffID)
 			return &apicommon.Bool{Value: true}, nil
 		},
 		nil,

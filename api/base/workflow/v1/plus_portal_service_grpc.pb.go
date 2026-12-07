@@ -33,14 +33,19 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseWorkflowPortalPlusClient interface {
+	// 启动业务工作流实例。
 	StartInstance(ctx context.Context, in *StartInstanceRequest, opts ...grpc.CallOption) (*InstanceDetailReply, error)
+	// 按编码解析当前生效的已发布工作流定义。
 	ResolveDefinition(ctx context.Context, in *ResolveDefinitionRequest, opts ...grpc.CallOption) (*PublishedDefinitionReply, error)
-	// DetailInstance 供评审读取指定实例的状态和输入。
+	// 供评审读取指定实例的状态和输入。
 	DetailInstance(ctx context.Context, in *OneInstanceRequest, opts ...grpc.CallOption) (*InstanceDetailReply, error)
-	// QueryInstancesByIDs 供网课按本次轮询中的实例 ID 读取状态。
+	// 供网课按本次轮询中的实例 ID 读取状态。
 	QueryInstancesByIDs(ctx context.Context, in *MultiInstanceRequest, opts ...grpc.CallOption) (*InstanceRowsReply, error)
+	// 按业务调用标识查询关联的工作流实例。
 	QueryInstanceByBizCall(ctx context.Context, in *v1.BizCallRequest, opts ...grpc.CallOption) (*InstanceRowsReply, error)
+	// 按输入文档 ID 集合查询关联的工作流实例。
 	QueryInstancesByInputDocIDs(ctx context.Context, in *QueryInstancesByInputDocIDsRequest, opts ...grpc.CallOption) (*InstanceInputDocIDRowsReply, error)
+	// 取消指定的业务工作流实例。
 	CancelInstance(ctx context.Context, in *OneInstanceRequest, opts ...grpc.CallOption) (*InstanceDetailReply, error)
 }
 
@@ -126,14 +131,19 @@ func (c *baseWorkflowPortalPlusClient) CancelInstance(ctx context.Context, in *O
 // All implementations must embed UnimplementedBaseWorkflowPortalPlusServer
 // for forward compatibility.
 type BaseWorkflowPortalPlusServer interface {
+	// 启动业务工作流实例。
 	StartInstance(context.Context, *StartInstanceRequest) (*InstanceDetailReply, error)
+	// 按编码解析当前生效的已发布工作流定义。
 	ResolveDefinition(context.Context, *ResolveDefinitionRequest) (*PublishedDefinitionReply, error)
-	// DetailInstance 供评审读取指定实例的状态和输入。
+	// 供评审读取指定实例的状态和输入。
 	DetailInstance(context.Context, *OneInstanceRequest) (*InstanceDetailReply, error)
-	// QueryInstancesByIDs 供网课按本次轮询中的实例 ID 读取状态。
+	// 供网课按本次轮询中的实例 ID 读取状态。
 	QueryInstancesByIDs(context.Context, *MultiInstanceRequest) (*InstanceRowsReply, error)
+	// 按业务调用标识查询关联的工作流实例。
 	QueryInstanceByBizCall(context.Context, *v1.BizCallRequest) (*InstanceRowsReply, error)
+	// 按输入文档 ID 集合查询关联的工作流实例。
 	QueryInstancesByInputDocIDs(context.Context, *QueryInstancesByInputDocIDsRequest) (*InstanceInputDocIDRowsReply, error)
+	// 取消指定的业务工作流实例。
 	CancelInstance(context.Context, *OneInstanceRequest) (*InstanceDetailReply, error)
 	mustEmbedUnimplementedBaseWorkflowPortalPlusServer()
 }

@@ -25,7 +25,6 @@ const (
 
 type RestoreUserRequest struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
-	TenantID string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	RecordID string                 `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
 	Purpose  string                 `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
 	// 管理员重新确认的登录名。
@@ -64,13 +63,6 @@ func (*RestoreUserRequest) Descriptor() ([]byte, []int) {
 	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *RestoreUserRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 func (x *RestoreUserRequest) GetRecordID() string {
 	if x != nil {
 		return x.RecordID
@@ -94,7 +86,6 @@ func (x *RestoreUserRequest) GetName() string {
 
 type RestoreAppRequest struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
-	TenantID string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	RecordID string                 `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
 	Purpose  string                 `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
 	// 管理员重新登记的授权码回调地址。
@@ -136,13 +127,6 @@ func (*RestoreAppRequest) Descriptor() ([]byte, []int) {
 	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *RestoreAppRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
 func (x *RestoreAppRequest) GetRecordID() string {
 	if x != nil {
 		return x.RecordID
@@ -178,6 +162,69 @@ func (x *RestoreAppRequest) GetClientSecret() string {
 	return ""
 }
 
+type EditAuthRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 注册配置
+	Join *JoinConfig `protobuf:"bytes,2,opt,name=join,proto3" json:"join,omitempty"`
+	// 登录配置
+	Login *LoginConfig `protobuf:"bytes,3,opt,name=login,proto3" json:"login,omitempty"`
+	// 备注
+	Remark        *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EditAuthRequest) Reset() {
+	*x = EditAuthRequest{}
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditAuthRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditAuthRequest) ProtoMessage() {}
+
+func (x *EditAuthRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditAuthRequest.ProtoReflect.Descriptor instead.
+func (*EditAuthRequest) Descriptor() ([]byte, []int) {
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *EditAuthRequest) GetJoin() *JoinConfig {
+	if x != nil {
+		return x.Join
+	}
+	return nil
+}
+
+func (x *EditAuthRequest) GetLogin() *LoginConfig {
+	if x != nil {
+		return x.Login
+	}
+	return nil
+}
+
+func (x *EditAuthRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
 type JoinConfig struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	IsAllow        bool                   `protobuf:"varint,1,opt,name=isAllow,proto3" json:"isAllow,omitempty"`
@@ -190,7 +237,7 @@ type JoinConfig struct {
 
 func (x *JoinConfig) Reset() {
 	*x = JoinConfig{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[2]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -202,7 +249,7 @@ func (x *JoinConfig) String() string {
 func (*JoinConfig) ProtoMessage() {}
 
 func (x *JoinConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[2]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -215,7 +262,7 @@ func (x *JoinConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinConfig.ProtoReflect.Descriptor instead.
 func (*JoinConfig) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{2}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *JoinConfig) GetIsAllow() bool {
@@ -263,7 +310,7 @@ type LoginConfig struct {
 
 func (x *LoginConfig) Reset() {
 	*x = LoginConfig{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[3]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -275,7 +322,7 @@ func (x *LoginConfig) String() string {
 func (*LoginConfig) ProtoMessage() {}
 
 func (x *LoginConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[3]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -288,7 +335,7 @@ func (x *LoginConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginConfig.ProtoReflect.Descriptor instead.
 func (*LoginConfig) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{3}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *LoginConfig) GetEnablePassword() bool {
@@ -347,7 +394,7 @@ type ThirdOAuthPaths struct {
 
 func (x *ThirdOAuthPaths) Reset() {
 	*x = ThirdOAuthPaths{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[4]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -359,7 +406,7 @@ func (x *ThirdOAuthPaths) String() string {
 func (*ThirdOAuthPaths) ProtoMessage() {}
 
 func (x *ThirdOAuthPaths) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[4]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -372,7 +419,7 @@ func (x *ThirdOAuthPaths) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdOAuthPaths.ProtoReflect.Descriptor instead.
 func (*ThirdOAuthPaths) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{4}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ThirdOAuthPaths) GetAuthorize() string {
@@ -430,7 +477,7 @@ type ThirdOAuthUserFields struct {
 
 func (x *ThirdOAuthUserFields) Reset() {
 	*x = ThirdOAuthUserFields{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[5]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -442,7 +489,7 @@ func (x *ThirdOAuthUserFields) String() string {
 func (*ThirdOAuthUserFields) ProtoMessage() {}
 
 func (x *ThirdOAuthUserFields) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[5]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -455,7 +502,7 @@ func (x *ThirdOAuthUserFields) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdOAuthUserFields.ProtoReflect.Descriptor instead.
 func (*ThirdOAuthUserFields) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{5}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ThirdOAuthUserFields) GetProviderUserID() string {
@@ -550,7 +597,7 @@ type ThirdOAuthProviderItem struct {
 
 func (x *ThirdOAuthProviderItem) Reset() {
 	*x = ThirdOAuthProviderItem{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[6]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -562,7 +609,7 @@ func (x *ThirdOAuthProviderItem) String() string {
 func (*ThirdOAuthProviderItem) ProtoMessage() {}
 
 func (x *ThirdOAuthProviderItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[6]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -575,7 +622,7 @@ func (x *ThirdOAuthProviderItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdOAuthProviderItem.ProtoReflect.Descriptor instead.
 func (*ThirdOAuthProviderItem) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{6}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ThirdOAuthProviderItem) GetProvider() string {
@@ -632,7 +679,7 @@ type AuthConfigReply struct {
 
 func (x *AuthConfigReply) Reset() {
 	*x = AuthConfigReply{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[7]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -644,7 +691,7 @@ func (x *AuthConfigReply) String() string {
 func (*AuthConfigReply) ProtoMessage() {}
 
 func (x *AuthConfigReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[7]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -657,7 +704,7 @@ func (x *AuthConfigReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthConfigReply.ProtoReflect.Descriptor instead.
 func (*AuthConfigReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{7}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *AuthConfigReply) GetJoin() *JoinConfig {
@@ -697,7 +744,7 @@ type LoginRequest struct {
 
 func (x *LoginRequest) Reset() {
 	*x = LoginRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[8]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -709,7 +756,7 @@ func (x *LoginRequest) String() string {
 func (*LoginRequest) ProtoMessage() {}
 
 func (x *LoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[8]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -722,7 +769,7 @@ func (x *LoginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginRequest.ProtoReflect.Descriptor instead.
 func (*LoginRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{8}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *LoginRequest) GetName() string {
@@ -772,7 +819,7 @@ type JoinRequest struct {
 
 func (x *JoinRequest) Reset() {
 	*x = JoinRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[9]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -784,7 +831,7 @@ func (x *JoinRequest) String() string {
 func (*JoinRequest) ProtoMessage() {}
 
 func (x *JoinRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[9]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -797,7 +844,7 @@ func (x *JoinRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinRequest.ProtoReflect.Descriptor instead.
 func (*JoinRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{9}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *JoinRequest) GetName() string {
@@ -841,7 +888,7 @@ type PhoneCaptchaRequest struct {
 
 func (x *PhoneCaptchaRequest) Reset() {
 	*x = PhoneCaptchaRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -853,7 +900,7 @@ func (x *PhoneCaptchaRequest) String() string {
 func (*PhoneCaptchaRequest) ProtoMessage() {}
 
 func (x *PhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -866,7 +913,7 @@ func (x *PhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PhoneCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*PhoneCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{10}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *PhoneCaptchaRequest) GetPurpose() string {
@@ -915,7 +962,7 @@ type MyPhoneCaptchaRequest struct {
 
 func (x *MyPhoneCaptchaRequest) Reset() {
 	*x = MyPhoneCaptchaRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -927,7 +974,7 @@ func (x *MyPhoneCaptchaRequest) String() string {
 func (*MyPhoneCaptchaRequest) ProtoMessage() {}
 
 func (x *MyPhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -940,7 +987,7 @@ func (x *MyPhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyPhoneCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*MyPhoneCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{11}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *MyPhoneCaptchaRequest) GetCaptchaID() string {
@@ -968,7 +1015,7 @@ type VerifyMyPhoneCaptchaRequest struct {
 
 func (x *VerifyMyPhoneCaptchaRequest) Reset() {
 	*x = VerifyMyPhoneCaptchaRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -980,7 +1027,7 @@ func (x *VerifyMyPhoneCaptchaRequest) String() string {
 func (*VerifyMyPhoneCaptchaRequest) ProtoMessage() {}
 
 func (x *VerifyMyPhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -993,7 +1040,7 @@ func (x *VerifyMyPhoneCaptchaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyMyPhoneCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*VerifyMyPhoneCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{12}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *VerifyMyPhoneCaptchaRequest) GetChallengeId() string {
@@ -1022,7 +1069,7 @@ type MailCaptchaRequest struct {
 
 func (x *MailCaptchaRequest) Reset() {
 	*x = MailCaptchaRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1034,7 +1081,7 @@ func (x *MailCaptchaRequest) String() string {
 func (*MailCaptchaRequest) ProtoMessage() {}
 
 func (x *MailCaptchaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1047,7 +1094,7 @@ func (x *MailCaptchaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MailCaptchaRequest.ProtoReflect.Descriptor instead.
 func (*MailCaptchaRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{13}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *MailCaptchaRequest) GetPurpose() string {
@@ -1090,7 +1137,7 @@ type MyInfoRequest struct {
 
 func (x *MyInfoRequest) Reset() {
 	*x = MyInfoRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[14]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1102,7 +1149,7 @@ func (x *MyInfoRequest) String() string {
 func (*MyInfoRequest) ProtoMessage() {}
 
 func (x *MyInfoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[14]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1115,7 +1162,7 @@ func (x *MyInfoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyInfoRequest.ProtoReflect.Descriptor instead.
 func (*MyInfoRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{14}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *MyInfoRequest) GetToken() string {
@@ -1147,7 +1194,7 @@ type PhoneRequest struct {
 
 func (x *PhoneRequest) Reset() {
 	*x = PhoneRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[15]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1159,7 +1206,7 @@ func (x *PhoneRequest) String() string {
 func (*PhoneRequest) ProtoMessage() {}
 
 func (x *PhoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[15]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1172,7 +1219,7 @@ func (x *PhoneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PhoneRequest.ProtoReflect.Descriptor instead.
 func (*PhoneRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{15}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *PhoneRequest) GetChallengeId() string {
@@ -1224,7 +1271,7 @@ type MailRequest struct {
 
 func (x *MailRequest) Reset() {
 	*x = MailRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[16]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1236,7 +1283,7 @@ func (x *MailRequest) String() string {
 func (*MailRequest) ProtoMessage() {}
 
 func (x *MailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[16]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1249,7 +1296,7 @@ func (x *MailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MailRequest.ProtoReflect.Descriptor instead.
 func (*MailRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{16}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *MailRequest) GetChallengeId() string {
@@ -1289,7 +1336,7 @@ type UpdateMyAvatarRequest struct {
 
 func (x *UpdateMyAvatarRequest) Reset() {
 	*x = UpdateMyAvatarRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[17]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1301,7 +1348,7 @@ func (x *UpdateMyAvatarRequest) String() string {
 func (*UpdateMyAvatarRequest) ProtoMessage() {}
 
 func (x *UpdateMyAvatarRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[17]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1314,7 +1361,7 @@ func (x *UpdateMyAvatarRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMyAvatarRequest.ProtoReflect.Descriptor instead.
 func (*UpdateMyAvatarRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{17}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *UpdateMyAvatarRequest) GetAvatar() string {
@@ -1335,7 +1382,7 @@ type UpdateMyInfoRequest struct {
 
 func (x *UpdateMyInfoRequest) Reset() {
 	*x = UpdateMyInfoRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[18]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1347,7 +1394,7 @@ func (x *UpdateMyInfoRequest) String() string {
 func (*UpdateMyInfoRequest) ProtoMessage() {}
 
 func (x *UpdateMyInfoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[18]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1360,7 +1407,7 @@ func (x *UpdateMyInfoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMyInfoRequest.ProtoReflect.Descriptor instead.
 func (*UpdateMyInfoRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{18}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *UpdateMyInfoRequest) GetName() string {
@@ -1393,7 +1440,7 @@ type InitPasswordRequest struct {
 
 func (x *InitPasswordRequest) Reset() {
 	*x = InitPasswordRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[19]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1405,7 +1452,7 @@ func (x *InitPasswordRequest) String() string {
 func (*InitPasswordRequest) ProtoMessage() {}
 
 func (x *InitPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[19]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1418,7 +1465,7 @@ func (x *InitPasswordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitPasswordRequest.ProtoReflect.Descriptor instead.
 func (*InitPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{19}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *InitPasswordRequest) GetPassword() string {
@@ -1443,7 +1490,7 @@ type UpdatePasswordRequest struct {
 
 func (x *UpdatePasswordRequest) Reset() {
 	*x = UpdatePasswordRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1455,7 +1502,7 @@ func (x *UpdatePasswordRequest) String() string {
 func (*UpdatePasswordRequest) ProtoMessage() {}
 
 func (x *UpdatePasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1468,7 +1515,7 @@ func (x *UpdatePasswordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePasswordRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePasswordRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{20}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *UpdatePasswordRequest) GetChallengeId() string {
@@ -1513,7 +1560,7 @@ type ResetPasswordRequest struct {
 
 func (x *ResetPasswordRequest) Reset() {
 	*x = ResetPasswordRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[21]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1525,7 +1572,7 @@ func (x *ResetPasswordRequest) String() string {
 func (*ResetPasswordRequest) ProtoMessage() {}
 
 func (x *ResetPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[21]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1538,7 +1585,7 @@ func (x *ResetPasswordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetPasswordRequest.ProtoReflect.Descriptor instead.
 func (*ResetPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{21}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ResetPasswordRequest) GetChallengeId() string {
@@ -1593,7 +1640,7 @@ type OAuthLoginRequest struct {
 
 func (x *OAuthLoginRequest) Reset() {
 	*x = OAuthLoginRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1605,7 +1652,7 @@ func (x *OAuthLoginRequest) String() string {
 func (*OAuthLoginRequest) ProtoMessage() {}
 
 func (x *OAuthLoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1618,7 +1665,7 @@ func (x *OAuthLoginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OAuthLoginRequest.ProtoReflect.Descriptor instead.
 func (*OAuthLoginRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{22}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *OAuthLoginRequest) GetChallenge() string {
@@ -1642,7 +1689,7 @@ type OAuthConsentRequest struct {
 
 func (x *OAuthConsentRequest) Reset() {
 	*x = OAuthConsentRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[23]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1654,7 +1701,7 @@ func (x *OAuthConsentRequest) String() string {
 func (*OAuthConsentRequest) ProtoMessage() {}
 
 func (x *OAuthConsentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[23]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1667,7 +1714,7 @@ func (x *OAuthConsentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OAuthConsentRequest.ProtoReflect.Descriptor instead.
 func (*OAuthConsentRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{23}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *OAuthConsentRequest) GetChallenge() string {
@@ -1701,7 +1748,7 @@ type OAuthLogoutRequest struct {
 
 func (x *OAuthLogoutRequest) Reset() {
 	*x = OAuthLogoutRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1713,7 +1760,7 @@ func (x *OAuthLogoutRequest) String() string {
 func (*OAuthLogoutRequest) ProtoMessage() {}
 
 func (x *OAuthLogoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1726,7 +1773,7 @@ func (x *OAuthLogoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OAuthLogoutRequest.ProtoReflect.Descriptor instead.
 func (*OAuthLogoutRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{24}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *OAuthLogoutRequest) GetChallenge() string {
@@ -1745,7 +1792,7 @@ type OAuthRedirectResponse struct {
 
 func (x *OAuthRedirectResponse) Reset() {
 	*x = OAuthRedirectResponse{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1757,7 +1804,7 @@ func (x *OAuthRedirectResponse) String() string {
 func (*OAuthRedirectResponse) ProtoMessage() {}
 
 func (x *OAuthRedirectResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1770,7 +1817,7 @@ func (x *OAuthRedirectResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OAuthRedirectResponse.ProtoReflect.Descriptor instead.
 func (*OAuthRedirectResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{25}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *OAuthRedirectResponse) GetRedirect() string {
@@ -1791,7 +1838,7 @@ type OAuth2TokenRequest struct {
 
 func (x *OAuth2TokenRequest) Reset() {
 	*x = OAuth2TokenRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[26]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1803,7 +1850,7 @@ func (x *OAuth2TokenRequest) String() string {
 func (*OAuth2TokenRequest) ProtoMessage() {}
 
 func (x *OAuth2TokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[26]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1816,7 +1863,7 @@ func (x *OAuth2TokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OAuth2TokenRequest.ProtoReflect.Descriptor instead.
 func (*OAuth2TokenRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{26}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *OAuth2TokenRequest) GetToken() string {
@@ -1844,7 +1891,7 @@ type OAuthCodeRequest struct {
 
 func (x *OAuthCodeRequest) Reset() {
 	*x = OAuthCodeRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[27]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1856,7 +1903,7 @@ func (x *OAuthCodeRequest) String() string {
 func (*OAuthCodeRequest) ProtoMessage() {}
 
 func (x *OAuthCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[27]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1869,7 +1916,7 @@ func (x *OAuthCodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OAuthCodeRequest.ProtoReflect.Descriptor instead.
 func (*OAuthCodeRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{27}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *OAuthCodeRequest) GetCode() string {
@@ -1911,7 +1958,7 @@ type ThirdOAuthAccessTokenRequest struct {
 
 func (x *ThirdOAuthAccessTokenRequest) Reset() {
 	*x = ThirdOAuthAccessTokenRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[28]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1923,7 +1970,7 @@ func (x *ThirdOAuthAccessTokenRequest) String() string {
 func (*ThirdOAuthAccessTokenRequest) ProtoMessage() {}
 
 func (x *ThirdOAuthAccessTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[28]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1936,7 +1983,7 @@ func (x *ThirdOAuthAccessTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdOAuthAccessTokenRequest.ProtoReflect.Descriptor instead.
 func (*ThirdOAuthAccessTokenRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{28}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ThirdOAuthAccessTokenRequest) GetProvider() string {
@@ -1993,7 +2040,7 @@ type ThirdOAuthTokenResponse struct {
 
 func (x *ThirdOAuthTokenResponse) Reset() {
 	*x = ThirdOAuthTokenResponse{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[29]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2005,7 +2052,7 @@ func (x *ThirdOAuthTokenResponse) String() string {
 func (*ThirdOAuthTokenResponse) ProtoMessage() {}
 
 func (x *ThirdOAuthTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[29]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2018,7 +2065,7 @@ func (x *ThirdOAuthTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdOAuthTokenResponse.ProtoReflect.Descriptor instead.
 func (*ThirdOAuthTokenResponse) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{29}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ThirdOAuthTokenResponse) GetAccessToken() string {
@@ -2072,7 +2119,7 @@ type ThirdOAuthRefreshTokenRequest struct {
 
 func (x *ThirdOAuthRefreshTokenRequest) Reset() {
 	*x = ThirdOAuthRefreshTokenRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[30]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2084,7 +2131,7 @@ func (x *ThirdOAuthRefreshTokenRequest) String() string {
 func (*ThirdOAuthRefreshTokenRequest) ProtoMessage() {}
 
 func (x *ThirdOAuthRefreshTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[30]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2097,7 +2144,7 @@ func (x *ThirdOAuthRefreshTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdOAuthRefreshTokenRequest.ProtoReflect.Descriptor instead.
 func (*ThirdOAuthRefreshTokenRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{30}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ThirdOAuthRefreshTokenRequest) GetProvider() string {
@@ -2142,7 +2189,7 @@ type ThirdOAuthUserRequest struct {
 
 func (x *ThirdOAuthUserRequest) Reset() {
 	*x = ThirdOAuthUserRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[31]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2154,7 +2201,7 @@ func (x *ThirdOAuthUserRequest) String() string {
 func (*ThirdOAuthUserRequest) ProtoMessage() {}
 
 func (x *ThirdOAuthUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[31]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2167,7 +2214,7 @@ func (x *ThirdOAuthUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdOAuthUserRequest.ProtoReflect.Descriptor instead.
 func (*ThirdOAuthUserRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{31}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ThirdOAuthUserRequest) GetProvider() string {
@@ -2203,7 +2250,7 @@ type OAuthTokenRequest struct {
 
 func (x *OAuthTokenRequest) Reset() {
 	*x = OAuthTokenRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[32]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2215,7 +2262,7 @@ func (x *OAuthTokenRequest) String() string {
 func (*OAuthTokenRequest) ProtoMessage() {}
 
 func (x *OAuthTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[32]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2228,7 +2275,7 @@ func (x *OAuthTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OAuthTokenRequest.ProtoReflect.Descriptor instead.
 func (*OAuthTokenRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{32}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *OAuthTokenRequest) GetCode() string {
@@ -2285,7 +2332,7 @@ type OAuthTokenReply struct {
 
 func (x *OAuthTokenReply) Reset() {
 	*x = OAuthTokenReply{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[33]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2297,7 +2344,7 @@ func (x *OAuthTokenReply) String() string {
 func (*OAuthTokenReply) ProtoMessage() {}
 
 func (x *OAuthTokenReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[33]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2310,7 +2357,7 @@ func (x *OAuthTokenReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OAuthTokenReply.ProtoReflect.Descriptor instead.
 func (*OAuthTokenReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{33}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *OAuthTokenReply) GetAccessToken() string {
@@ -2368,7 +2415,7 @@ type OAuthAccessTokenParamsRequest struct {
 
 func (x *OAuthAccessTokenParamsRequest) Reset() {
 	*x = OAuthAccessTokenParamsRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[34]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2380,7 +2427,7 @@ func (x *OAuthAccessTokenParamsRequest) String() string {
 func (*OAuthAccessTokenParamsRequest) ProtoMessage() {}
 
 func (x *OAuthAccessTokenParamsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[34]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2393,7 +2440,7 @@ func (x *OAuthAccessTokenParamsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OAuthAccessTokenParamsRequest.ProtoReflect.Descriptor instead.
 func (*OAuthAccessTokenParamsRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{34}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *OAuthAccessTokenParamsRequest) GetAccessToken() string {
@@ -2413,7 +2460,6 @@ func (x *OAuthAccessTokenParamsRequest) GetAppid() string {
 // 独立批处理命令，标准 User CRUD 无法表达渠道、一致性预检与运行报告。
 type StartProfileBackfillRequest struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
-	TenantID string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	Provider string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
 	ClientID string                 `protobuf:"bytes,2,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	Fields   []string               `protobuf:"bytes,3,rep,name=fields,proto3" json:"fields,omitempty"`
@@ -2427,7 +2473,7 @@ type StartProfileBackfillRequest struct {
 
 func (x *StartProfileBackfillRequest) Reset() {
 	*x = StartProfileBackfillRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[35]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2439,7 +2485,7 @@ func (x *StartProfileBackfillRequest) String() string {
 func (*StartProfileBackfillRequest) ProtoMessage() {}
 
 func (x *StartProfileBackfillRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[35]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2452,14 +2498,7 @@ func (x *StartProfileBackfillRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartProfileBackfillRequest.ProtoReflect.Descriptor instead.
 func (*StartProfileBackfillRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{35}
-}
-
-func (x *StartProfileBackfillRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *StartProfileBackfillRequest) GetProvider() string {
@@ -2524,7 +2563,7 @@ type ProfileBackfillReply struct {
 
 func (x *ProfileBackfillReply) Reset() {
 	*x = ProfileBackfillReply{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[36]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2536,7 +2575,7 @@ func (x *ProfileBackfillReply) String() string {
 func (*ProfileBackfillReply) ProtoMessage() {}
 
 func (x *ProfileBackfillReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[36]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2549,7 +2588,7 @@ func (x *ProfileBackfillReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProfileBackfillReply.ProtoReflect.Descriptor instead.
 func (*ProfileBackfillReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{36}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ProfileBackfillReply) GetProvider() string {
@@ -2678,10 +2717,9 @@ func (x *ProfileBackfillReply) GetProblemReasons() map[string]int64 {
 	return nil
 }
 
-// 批次命令跨多条暂存记录，生成单对象请求无法表达连接范围；租户和操作人只取可信上下文。
+// 批次命令跨多条暂存记录，生成单对象请求无法表达连接范围；操作人只取可信上下文。
 type ThirdAccountSyncRequest struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
-	TenantID string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	BatchID  string                 `protobuf:"bytes,1,opt,name=batchID,proto3" json:"batchID,omitempty"`
 	Provider string                 `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
 	ClientID string                 `protobuf:"bytes,3,opt,name=clientID,proto3" json:"clientID,omitempty"`
@@ -2694,7 +2732,7 @@ type ThirdAccountSyncRequest struct {
 
 func (x *ThirdAccountSyncRequest) Reset() {
 	*x = ThirdAccountSyncRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[37]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2706,7 +2744,7 @@ func (x *ThirdAccountSyncRequest) String() string {
 func (*ThirdAccountSyncRequest) ProtoMessage() {}
 
 func (x *ThirdAccountSyncRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[37]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2719,14 +2757,7 @@ func (x *ThirdAccountSyncRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAccountSyncRequest.ProtoReflect.Descriptor instead.
 func (*ThirdAccountSyncRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{37}
-}
-
-func (x *ThirdAccountSyncRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ThirdAccountSyncRequest) GetBatchID() string {
@@ -2772,7 +2803,7 @@ type ThirdAccountSyncReply struct {
 
 func (x *ThirdAccountSyncReply) Reset() {
 	*x = ThirdAccountSyncReply{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[38]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2784,7 +2815,7 @@ func (x *ThirdAccountSyncReply) String() string {
 func (*ThirdAccountSyncReply) ProtoMessage() {}
 
 func (x *ThirdAccountSyncReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[38]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2797,7 +2828,7 @@ func (x *ThirdAccountSyncReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThirdAccountSyncReply.ProtoReflect.Descriptor instead.
 func (*ThirdAccountSyncReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{38}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ThirdAccountSyncReply) GetProcessed() int64 {
@@ -2852,7 +2883,7 @@ type PasswordKeyRequest struct {
 
 func (x *PasswordKeyRequest) Reset() {
 	*x = PasswordKeyRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[39]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2864,7 +2895,7 @@ func (x *PasswordKeyRequest) String() string {
 func (*PasswordKeyRequest) ProtoMessage() {}
 
 func (x *PasswordKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[39]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2877,7 +2908,7 @@ func (x *PasswordKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PasswordKeyRequest.ProtoReflect.Descriptor instead.
 func (*PasswordKeyRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{39}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *PasswordKeyRequest) GetAction() string {
@@ -2899,7 +2930,7 @@ type PasswordKeyReply struct {
 
 func (x *PasswordKeyReply) Reset() {
 	*x = PasswordKeyReply{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[40]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2911,7 +2942,7 @@ func (x *PasswordKeyReply) String() string {
 func (*PasswordKeyReply) ProtoMessage() {}
 
 func (x *PasswordKeyReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[40]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2924,7 +2955,7 @@ func (x *PasswordKeyReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PasswordKeyReply.ProtoReflect.Descriptor instead.
 func (*PasswordKeyReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{40}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *PasswordKeyReply) GetKid() string {
@@ -2964,7 +2995,7 @@ type ImageRequest struct {
 
 func (x *ImageRequest) Reset() {
 	*x = ImageRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[41]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2976,7 +3007,7 @@ func (x *ImageRequest) String() string {
 func (*ImageRequest) ProtoMessage() {}
 
 func (x *ImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[41]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2989,7 +3020,7 @@ func (x *ImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImageRequest.ProtoReflect.Descriptor instead.
 func (*ImageRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{41}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ImageRequest) GetPurpose() string {
@@ -2999,52 +3030,7 @@ func (x *ImageRequest) GetPurpose() string {
 	return ""
 }
 
-// 平台管理调用显式选择资源租户。
-type TargetTenantRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TargetTenantRequest) Reset() {
-	*x = TargetTenantRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[42]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TargetTenantRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TargetTenantRequest) ProtoMessage() {}
-
-func (x *TargetTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[42]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TargetTenantRequest.ProtoReflect.Descriptor instead.
-func (*TargetTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{42}
-}
-
-func (x *TargetTenantRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
-// 内部读取从 metadata 取得租户。
+// 按资源主键读取全局对象。
 type ResourceIDRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -3149,75 +3135,6 @@ func (x *UserLookupRequest) GetPhonePrefix() string {
 	return ""
 }
 
-// 内部管理与后台流程显式传入目标租户读取用户。
-type ManageUserLookupRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	Phone         *string                `protobuf:"bytes,2,opt,name=phone,proto3,oneof" json:"phone,omitempty"`
-	PhonePrefix   *string                `protobuf:"bytes,3,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ManageUserLookupRequest) Reset() {
-	*x = ManageUserLookupRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[45]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ManageUserLookupRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ManageUserLookupRequest) ProtoMessage() {}
-
-func (x *ManageUserLookupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[45]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ManageUserLookupRequest.ProtoReflect.Descriptor instead.
-func (*ManageUserLookupRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{45}
-}
-
-func (x *ManageUserLookupRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
-func (x *ManageUserLookupRequest) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return ""
-}
-
-func (x *ManageUserLookupRequest) GetPhone() string {
-	if x != nil && x.Phone != nil {
-		return *x.Phone
-	}
-	return ""
-}
-
-func (x *ManageUserLookupRequest) GetPhonePrefix() string {
-	if x != nil && x.PhonePrefix != nil {
-		return *x.PhonePrefix
-	}
-	return ""
-}
-
 type AccountLookupRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Provider      string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
@@ -3232,7 +3149,7 @@ type AccountLookupRequest struct {
 
 func (x *AccountLookupRequest) Reset() {
 	*x = AccountLookupRequest{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[46]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3244,7 +3161,7 @@ func (x *AccountLookupRequest) String() string {
 func (*AccountLookupRequest) ProtoMessage() {}
 
 func (x *AccountLookupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[46]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3257,7 +3174,7 @@ func (x *AccountLookupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccountLookupRequest.ProtoReflect.Descriptor instead.
 func (*AccountLookupRequest) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{46}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *AccountLookupRequest) GetProvider() string {
@@ -3317,7 +3234,7 @@ type AppDisplayReply struct {
 
 func (x *AppDisplayReply) Reset() {
 	*x = AppDisplayReply{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[47]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3329,7 +3246,7 @@ func (x *AppDisplayReply) String() string {
 func (*AppDisplayReply) ProtoMessage() {}
 
 func (x *AppDisplayReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[47]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3342,7 +3259,7 @@ func (x *AppDisplayReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppDisplayReply.ProtoReflect.Descriptor instead.
 func (*AppDisplayReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{47}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *AppDisplayReply) GetId() string {
@@ -3404,7 +3321,7 @@ type OAuthAccessReply struct {
 
 func (x *OAuthAccessReply) Reset() {
 	*x = OAuthAccessReply{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[48]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3416,7 +3333,7 @@ func (x *OAuthAccessReply) String() string {
 func (*OAuthAccessReply) ProtoMessage() {}
 
 func (x *OAuthAccessReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[48]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3429,7 +3346,7 @@ func (x *OAuthAccessReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OAuthAccessReply.ProtoReflect.Descriptor instead.
 func (*OAuthAccessReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{48}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *OAuthAccessReply) GetUserID() string {
@@ -3455,7 +3372,7 @@ type AppSupplierAccessReply struct {
 
 func (x *AppSupplierAccessReply) Reset() {
 	*x = AppSupplierAccessReply{}
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[49]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3467,7 +3384,7 @@ func (x *AppSupplierAccessReply) String() string {
 func (*AppSupplierAccessReply) ProtoMessage() {}
 
 func (x *AppSupplierAccessReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_user_v1_plus_message_proto_msgTypes[49]
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3480,7 +3397,7 @@ func (x *AppSupplierAccessReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppSupplierAccessReply.ProtoReflect.Descriptor instead.
 func (*AppSupplierAccessReply) Descriptor() ([]byte, []int) {
-	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{49}
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *AppSupplierAccessReply) GetAllowedSupplierCodes() []string {
@@ -3494,22 +3411,25 @@ var File_base_user_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_user_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"\x1fbase/user/v1/plus_message.proto\x12\rapi.base.user\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xa8\x01\n" +
-	"\x12RestoreUserRequest\x12&\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\x12%\n" +
+	"\x1fbase/user/v1/plus_message.proto\x12\rapi.base.user\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\x80\x01\n" +
+	"\x12RestoreUserRequest\x12%\n" +
 	"\brecordID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\brecordID\x12$\n" +
 	"\apurpose\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\apurpose\x12\x1d\n" +
-	"\x04name\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x06\x18?R\x04name\"\xcc\x02\n" +
-	"\x11RestoreAppRequest\x12&\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\x12%\n" +
+	"\x04name\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x06\x18?R\x04name\"\xa4\x02\n" +
+	"\x11RestoreAppRequest\x12%\n" +
 	"\brecordID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\brecordID\x12$\n" +
 	"\apurpose\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\apurpose\x128\n" +
 	"\fredirectURIs\x18\x03 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10\x14\"\br\x06\x18\xff\a\x88\x01\x01R\fredirectURIs\x12D\n" +
 	"\x14allowedSupplierCodes\x18\x04 \x03(\tB\x10\xbaH\r\x92\x01\n" +
 	"\x10d\"\x06r\x04\x10\x01\x18?R\x14allowedSupplierCodes\x12B\n" +
-	"\fclientSecret\x18\x05 \x01(\tB\x1e\xbaH\x1br\x192\x17^[A-Za-z0-9_-]{32,128}$R\fclientSecret\"\x92\x01\n" +
+	"\fclientSecret\x18\x05 \x01(\tB\x1e\xbaH\x1br\x192\x17^[A-Za-z0-9_-]{32,128}$R\fclientSecret\"\xa5\x01\n" +
+	"\x0fEditAuthRequest\x12-\n" +
+	"\x04join\x18\x02 \x01(\v2\x19.api.base.user.JoinConfigR\x04join\x120\n" +
+	"\x05login\x18\x03 \x01(\v2\x1a.api.base.user.LoginConfigR\x05login\x12&\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01B\t\n" +
+	"\a_remark\"\x92\x01\n" +
 	"\n" +
 	"JoinConfig\x12\x18\n" +
 	"\aisAllow\x18\x01 \x01(\bR\aisAllow\x12&\n" +
@@ -3522,26 +3442,26 @@ const file_base_user_v1_plus_message_proto_rawDesc = "" +
 	"\venableEmail\x18\x03 \x01(\bR\venableEmail\x122\n" +
 	"\x14enableWechatMiniCode\x18\x04 \x01(\bR\x14enableWechatMiniCode\x12(\n" +
 	"\x0fenableWechatAPP\x18\x05 \x01(\bR\x0fenableWechatAPP\x12&\n" +
-	"\x0eenableWechatMP\x18\x06 \x01(\bR\x0eenableWechatMP\"\xa5\x01\n" +
-	"\x0fThirdOAuthPaths\x12\x1c\n" +
-	"\tauthorize\x18\x01 \x01(\tR\tauthorize\x12 \n" +
-	"\vaccessToken\x18\x02 \x01(\tR\vaccessToken\x12\"\n" +
-	"\frefreshToken\x18\x03 \x01(\tR\frefreshToken\x12\x12\n" +
-	"\x04user\x18\x04 \x01(\tR\x04user\x12\x1a\n" +
-	"\brealUser\x18\x05 \x01(\tR\brealUser\"\x9a\x03\n" +
-	"\x14ThirdOAuthUserFields\x12&\n" +
-	"\x0eproviderUserID\x18\x01 \x01(\tR\x0eproviderUserID\x12,\n" +
-	"\x11providerAccountID\x18\x02 \x01(\tR\x11providerAccountID\x12*\n" +
-	"\x10providerUserName\x18\x03 \x01(\tR\x10providerUserName\x12.\n" +
-	"\x12providerUserAvatar\x18\x04 \x01(\tR\x12providerUserAvatar\x12\x18\n" +
-	"\aunionID\x18\x05 \x01(\tR\aunionID\x12&\n" +
-	"\x0eorganizationID\x18\x06 \x01(\tR\x0eorganizationID\x12*\n" +
-	"\x10organizationName\x18\a \x01(\tR\x10organizationName\x12 \n" +
-	"\vphonePrefix\x18\b \x01(\tR\vphonePrefix\x12\x14\n" +
-	"\x05phone\x18\t \x01(\tR\x05phone\x12\x12\n" +
+	"\x0eenableWechatMP\x18\x06 \x01(\bR\x0eenableWechatMP\"\xd7\x01\n" +
+	"\x0fThirdOAuthPaths\x12&\n" +
+	"\tauthorize\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fR\tauthorize\x12*\n" +
+	"\vaccessToken\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fR\vaccessToken\x12,\n" +
+	"\frefreshToken\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fR\frefreshToken\x12\x1c\n" +
+	"\x04user\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fR\x04user\x12$\n" +
+	"\brealUser\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fR\brealUser\"\xfd\x03\n" +
+	"\x14ThirdOAuthUserFields\x12/\n" +
+	"\x0eproviderUserID\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x0eproviderUserID\x125\n" +
+	"\x11providerAccountID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x11providerAccountID\x123\n" +
+	"\x10providerUserName\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x10providerUserName\x127\n" +
+	"\x12providerUserAvatar\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x12providerUserAvatar\x12!\n" +
+	"\aunionID\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\aunionID\x12/\n" +
+	"\x0eorganizationID\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x0eorganizationID\x123\n" +
+	"\x10organizationName\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x10organizationName\x12)\n" +
+	"\vphonePrefix\x18\b \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\vphonePrefix\x12\x1d\n" +
+	"\x05phone\x18\t \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x05phone\x12\x1b\n" +
 	"\x04mail\x18\n" +
-	" \x01(\tR\x04mail\x12\x16\n" +
-	"\x06idCard\x18\v \x01(\tR\x06idCard\"\xe4\x01\n" +
+	" \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04mail\x12\x1f\n" +
+	"\x06idCard\x18\v \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x06idCard\"\xe4\x01\n" +
 	"\x16ThirdOAuthProviderItem\x12\x1a\n" +
 	"\bprovider\x18\x01 \x01(\tR\bprovider\x12\x1a\n" +
 	"\bclientID\x18\x02 \x01(\tR\bclientID\x12\"\n" +
@@ -3554,120 +3474,140 @@ const file_base_user_v1_plus_message_proto_rawDesc = "" +
 	"\x0fAuthConfigReply\x12-\n" +
 	"\x04join\x18\x01 \x01(\v2\x19.api.base.user.JoinConfigR\x04join\x120\n" +
 	"\x05login\x18\x02 \x01(\v2\x1a.api.base.user.LoginConfigR\x05login\x12=\n" +
-	"\x06oauth2\x18\x03 \x03(\v2%.api.base.user.ThirdOAuthProviderItemR\x06oauth2\"\x83\x02\n" +
-	"\fLoginRequest\x12\x1d\n" +
-	"\x04name\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x06\x18 R\x04name\x12#\n" +
-	"\bpassword\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\bR\bpassword\x12*\n" +
-	"\tcaptchaID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x04H\x00R\tcaptchaID\x88\x01\x01\x12.\n" +
-	"\vcaptchaCode\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x10\x04H\x01R\vcaptchaCode\x88\x01\x01\x12%\n" +
-	"\vphonePrefix\x18\x05 \x01(\tH\x02R\vphonePrefix\x88\x01\x01B\f\n" +
+	"\x06oauth2\x18\x03 \x03(\v2%.api.base.user.ThirdOAuthProviderItemR\x06oauth2\"\x95\x02\n" +
+	"\fLoginRequest\x12\x1e\n" +
+	"\x04name\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x06\x18\xc0\x02R\x04name\x12&\n" +
+	"\bpassword\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\b\x18\x80 R\bpassword\x12-\n" +
+	"\tcaptchaID\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x04\x18\x80\x01H\x00R\tcaptchaID\x88\x01\x01\x120\n" +
+	"\vcaptchaCode\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x04\x18 H\x01R\vcaptchaCode\x88\x01\x01\x12.\n" +
+	"\vphonePrefix\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\bH\x02R\vphonePrefix\x88\x01\x01B\f\n" +
 	"\n" +
 	"_captchaIDB\x0e\n" +
 	"\f_captchaCodeB\x0e\n" +
-	"\f_phonePrefix\"\xcb\x01\n" +
+	"\f_phonePrefix\"\xd3\x01\n" +
 	"\vJoinRequest\x12\x1d\n" +
-	"\x04name\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x06\x18 R\x04name\x12#\n" +
-	"\bpassword\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\bR\bpassword\x12*\n" +
-	"\tcaptchaID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x04H\x00R\tcaptchaID\x88\x01\x01\x12.\n" +
-	"\vcaptchaCode\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x10\x04H\x01R\vcaptchaCode\x88\x01\x01B\f\n" +
+	"\x04name\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x06\x18?R\x04name\x12&\n" +
+	"\bpassword\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\b\x18\x80 R\bpassword\x12-\n" +
+	"\tcaptchaID\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x04\x18\x80\x01H\x00R\tcaptchaID\x88\x01\x01\x120\n" +
+	"\vcaptchaCode\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x04\x18 H\x01R\vcaptchaCode\x88\x01\x01B\f\n" +
 	"\n" +
 	"_captchaIDB\x0e\n" +
-	"\f_captchaCode\"\xea\x01\n" +
-	"\x13PhoneCaptchaRequest\x12\x18\n" +
-	"\apurpose\x18\f \x01(\tR\apurpose\x12 \n" +
-	"\vphonePrefix\x18\x01 \x01(\tR\vphonePrefix\x12\x1d\n" +
-	"\x05phone\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\bR\x05phone\x12*\n" +
-	"\tcaptchaID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x04H\x00R\tcaptchaID\x88\x01\x01\x12.\n" +
-	"\vcaptchaCode\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x10\x04H\x01R\vcaptchaCode\x88\x01\x01B\f\n" +
+	"\f_captchaCode\"\x83\x02\n" +
+	"\x13PhoneCaptchaRequest\x12!\n" +
+	"\apurpose\x18\f \x01(\tB\a\xbaH\x04r\x02\x18 R\apurpose\x12)\n" +
+	"\vphonePrefix\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\bR\vphonePrefix\x12\x1f\n" +
+	"\x05phone\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\b\x18 R\x05phone\x12-\n" +
+	"\tcaptchaID\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x04\x18\x80\x01H\x00R\tcaptchaID\x88\x01\x01\x120\n" +
+	"\vcaptchaCode\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x04\x18 H\x01R\vcaptchaCode\x88\x01\x01B\f\n" +
 	"\n" +
 	"_captchaIDB\x0e\n" +
-	"\f_captchaCode\"\x91\x01\n" +
-	"\x15MyPhoneCaptchaRequest\x12*\n" +
-	"\tcaptchaID\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x04H\x00R\tcaptchaID\x88\x01\x01\x12.\n" +
-	"\vcaptchaCode\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x04H\x01R\vcaptchaCode\x88\x01\x01B\f\n" +
+	"\f_captchaCode\"\x96\x01\n" +
+	"\x15MyPhoneCaptchaRequest\x12-\n" +
+	"\tcaptchaID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x04\x18\x80\x01H\x00R\tcaptchaID\x88\x01\x01\x120\n" +
+	"\vcaptchaCode\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x04\x18 H\x01R\vcaptchaCode\x88\x01\x01B\f\n" +
 	"\n" +
 	"_captchaIDB\x0e\n" +
-	"\f_captchaCode\"]\n" +
-	"\x1bVerifyMyPhoneCaptchaRequest\x12!\n" +
-	"\fchallenge_id\x18\f \x01(\tR\vchallengeId\x12\x1b\n" +
-	"\x04code\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x04R\x04code\"\xc5\x01\n" +
-	"\x12MailCaptchaRequest\x12\x18\n" +
-	"\apurpose\x18\f \x01(\tR\apurpose\x12\x1b\n" +
-	"\x04mail\x18\x01 \x01(\tB\a\xbaH\x04r\x02`\x01R\x04mail\x12*\n" +
-	"\tcaptchaID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x04H\x00R\tcaptchaID\x88\x01\x01\x12.\n" +
-	"\vcaptchaCode\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x04H\x01R\vcaptchaCode\x88\x01\x01B\f\n" +
+	"\f_captchaCode\"i\n" +
+	"\x1bVerifyMyPhoneCaptchaRequest\x12+\n" +
+	"\fchallenge_id\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\vchallengeId\x12\x1d\n" +
+	"\x04code\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x04\x18 R\x04code\"\xd6\x01\n" +
+	"\x12MailCaptchaRequest\x12!\n" +
+	"\apurpose\x18\f \x01(\tB\a\xbaH\x04r\x02\x18 R\apurpose\x12\x1e\n" +
+	"\x04mail\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x18\xc0\x02`\x01R\x04mail\x12-\n" +
+	"\tcaptchaID\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x04\x18\x80\x01H\x00R\tcaptchaID\x88\x01\x01\x120\n" +
+	"\vcaptchaCode\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x04\x18 H\x01R\vcaptchaCode\x88\x01\x01B\f\n" +
 	"\n" +
 	"_captchaIDB\x0e\n" +
-	"\f_captchaCode\"C\n" +
-	"\rMyInfoRequest\x12\x14\n" +
-	"\x05token\x18\x01 \x01(\tR\x05token\x12\x1c\n" +
-	"\tuserAgent\x18\x02 \x01(\tR\tuserAgent\"\xbd\x01\n" +
-	"\fPhoneRequest\x12!\n" +
-	"\fchallenge_id\x18\f \x01(\tR\vchallengeId\x12 \n" +
-	"\vphonePrefix\x18\x01 \x01(\tR\vphonePrefix\x12\x1d\n" +
-	"\x05phone\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\bR\x05phone\x12\x1b\n" +
-	"\x04code\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x04R\x04code\x12\x1f\n" +
-	"\bbindCode\x18\x04 \x01(\tH\x00R\bbindCode\x88\x01\x01B\v\n" +
-	"\t_bindCode\"\x98\x01\n" +
-	"\vMailRequest\x12!\n" +
-	"\fchallenge_id\x18\f \x01(\tR\vchallengeId\x12\x1b\n" +
-	"\x04mail\x18\x01 \x01(\tB\a\xbaH\x04r\x02`\x01R\x04mail\x12\x1b\n" +
-	"\x04code\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x04R\x04code\x12\x1f\n" +
-	"\bbindCode\x18\x03 \x01(\tH\x00R\bbindCode\x88\x01\x01B\v\n" +
-	"\t_bindCode\"/\n" +
-	"\x15UpdateMyAvatarRequest\x12\x16\n" +
-	"\x06avatar\x18\x01 \x01(\tR\x06avatar\"\x9c\x01\n" +
-	"\x13UpdateMyInfoRequest\x12\x17\n" +
-	"\x04name\x18\x01 \x01(\tH\x00R\x04name\x88\x01\x01\x12#\n" +
+	"\f_captchaCode\"W\n" +
+	"\rMyInfoRequest\x12\x1e\n" +
+	"\x05token\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\x05token\x12&\n" +
+	"\tuserAgent\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\tuserAgent\"\xde\x01\n" +
+	"\fPhoneRequest\x12+\n" +
+	"\fchallenge_id\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\vchallengeId\x12)\n" +
+	"\vphonePrefix\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\bR\vphonePrefix\x12\x1f\n" +
+	"\x05phone\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\b\x18 R\x05phone\x12\x1d\n" +
+	"\x04code\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x04\x18 R\x04code\x12)\n" +
+	"\bbindCode\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02H\x00R\bbindCode\x88\x01\x01B\v\n" +
+	"\t_bindCode\"\xb1\x01\n" +
+	"\vMailRequest\x12+\n" +
+	"\fchallenge_id\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\vchallengeId\x12\x1e\n" +
+	"\x04mail\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x18\xc0\x02`\x01R\x04mail\x12\x1d\n" +
+	"\x04code\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x04\x18 R\x04code\x12)\n" +
+	"\bbindCode\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02H\x00R\bbindCode\x88\x01\x01B\v\n" +
+	"\t_bindCode\"9\n" +
+	"\x15UpdateMyAvatarRequest\x12 \n" +
+	"\x06avatar\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\x06avatar\"\xb0\x01\n" +
+	"\x13UpdateMyInfoRequest\x12\"\n" +
+	"\x04name\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x06\x18?H\x00R\x04name\x88\x01\x01\x12,\n" +
 	"\n" +
-	"actualName\x18\x02 \x01(\tH\x01R\n" +
+	"actualName\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x01R\n" +
 	"actualName\x88\x01\x01\x12!\n" +
 	"\tbirthDate\x18\x03 \x01(\x03H\x02R\tbirthDate\x88\x01\x01B\a\n" +
 	"\x05_nameB\r\n" +
 	"\v_actualNameB\f\n" +
 	"\n" +
-	"_birthDate\":\n" +
-	"\x13InitPasswordRequest\x12#\n" +
-	"\bpassword\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\bR\bpassword\"\xd0\x01\n" +
-	"\x15UpdatePasswordRequest\x12!\n" +
-	"\fchallenge_id\x18\f \x01(\tR\vchallengeId\x12.\n" +
-	"\voldPassword\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\bH\x00R\voldPassword\x88\x01\x01\x12)\n" +
-	"\vnewPassword\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\bR\vnewPassword\x12 \n" +
-	"\x04code\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x04H\x01R\x04code\x88\x01\x01B\x0e\n" +
+	"_birthDate\"=\n" +
+	"\x13InitPasswordRequest\x12&\n" +
+	"\bpassword\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\b\x18\x80 R\bpassword\"\xe2\x01\n" +
+	"\x15UpdatePasswordRequest\x12+\n" +
+	"\fchallenge_id\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\vchallengeId\x121\n" +
+	"\voldPassword\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\b\x18\x80 H\x00R\voldPassword\x88\x01\x01\x12,\n" +
+	"\vnewPassword\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\b\x18\x80 R\vnewPassword\x12\"\n" +
+	"\x04code\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x04\x18 H\x01R\x04code\x88\x01\x01B\x0e\n" +
 	"\f_oldPasswordB\a\n" +
-	"\x05_code\"\xd3\x01\n" +
-	"\x14ResetPasswordRequest\x12!\n" +
-	"\fchallenge_id\x18\f \x01(\tR\vchallengeId\x12 \n" +
-	"\vphonePrefix\x18\x01 \x01(\tR\vphonePrefix\x12\x14\n" +
-	"\x05phone\x18\x02 \x01(\tR\x05phone\x12\x1b\n" +
-	"\x04code\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x04R\x04code\x12#\n" +
-	"\bpassword\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x10\bR\bpassword\x12\x1e\n" +
-	"\x04mail\x18\x05 \x01(\tB\n" +
-	"\xbaH\a\xd8\x01\x01r\x02`\x01R\x04mail\":\n" +
-	"\x11OAuthLoginRequest\x12%\n" +
-	"\tchallenge\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x10R\tchallenge\"n\n" +
-	"\x13OAuthConsentRequest\x12%\n" +
-	"\tchallenge\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x10R\tchallenge\x12\x14\n" +
-	"\x05scope\x18\x02 \x03(\tR\x05scope\x12\x1a\n" +
-	"\bremember\x18\x03 \x01(\bR\bremember\";\n" +
-	"\x12OAuthLogoutRequest\x12%\n" +
-	"\tchallenge\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x10R\tchallenge\"3\n" +
+	"\x05_code\"\xf7\x01\n" +
+	"\x14ResetPasswordRequest\x12+\n" +
+	"\fchallenge_id\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\vchallengeId\x12)\n" +
+	"\vphonePrefix\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\bR\vphonePrefix\x12\x1d\n" +
+	"\x05phone\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18 R\x05phone\x12\x1d\n" +
+	"\x04code\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x04\x18 R\x04code\x12&\n" +
+	"\bpassword\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\b\x18\x80 R\bpassword\x12!\n" +
+	"\x04mail\x18\x05 \x01(\tB\r\xbaH\n" +
+	"\xd8\x01\x01r\x05\x18\xc0\x02`\x01R\x04mail\"=\n" +
+	"\x11OAuthLoginRequest\x12(\n" +
+	"\tchallenge\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x10\x18\x80\x10R\tchallenge\"\x84\x01\n" +
+	"\x13OAuthConsentRequest\x12(\n" +
+	"\tchallenge\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x10\x18\x80\x10R\tchallenge\x12'\n" +
+	"\x05scope\x18\x02 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10@\"\ar\x05\x10\x01\x18\x80\x01R\x05scope\x12\x1a\n" +
+	"\bremember\x18\x03 \x01(\bR\bremember\">\n" +
+	"\x12OAuthLogoutRequest\x12(\n" +
+	"\tchallenge\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x10\x18\x80\x10R\tchallenge\"3\n" +
 	"\x15OAuthRedirectResponse\x12\x1a\n" +
-	"\bredirect\x18\x01 \x01(\tR\bredirect\"O\n" +
-	"\x12OAuth2TokenRequest\x12\x14\n" +
-	"\x05token\x18\x01 \x01(\tR\x05token\x12\x19\n" +
-	"\x05scope\x18\x02 \x01(\tH\x00R\x05scope\x88\x01\x01B\b\n" +
-	"\x06_scope\"^\n" +
-	"\x10OAuthCodeRequest\x12\x12\n" +
-	"\x04code\x18\x01 \x01(\tR\x04code\x12\x14\n" +
-	"\x05appid\x18\x02 \x01(\tR\x05appid\x12 \n" +
-	"\vredirectURL\x18\x03 \x01(\tR\vredirectURL\"\xe1\x01\n" +
-	"\x1cThirdOAuthAccessTokenRequest\x12#\n" +
-	"\bprovider\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bprovider\x12#\n" +
-	"\bclientID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bclientID\x12\x1b\n" +
-	"\x04code\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x04code\x12%\n" +
-	"\vredirectURL\x18\x04 \x01(\tH\x00R\vredirectURL\x88\x01\x01\x12\x19\n" +
-	"\x05state\x18\x05 \x01(\tH\x01R\x05state\x88\x01\x01B\x0e\n" +
+	"\bredirect\x18\x01 \x01(\tR\bredirect\"e\n" +
+	"\x12OAuth2TokenRequest\x12 \n" +
+	"\x05token\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80 R\x05token\x12#\n" +
+	"\x05scope\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x05scope\x88\x01\x01B\b\n" +
+	"\x06_scope\"\x7f\n" +
+	"\x10OAuthCodeRequest\x12\x1e\n" +
+	"\x04code\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x10R\x04code\x12\x1f\n" +
+	"\x05appid\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x05appid\x12*\n" +
+	"\vredirectURL\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\vredirectURL\"\xfc\x01\n" +
+	"\x1cThirdOAuthAccessTokenRequest\x12%\n" +
+	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\bprovider\x12%\n" +
+	"\bclientID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\bclientID\x12\x1e\n" +
+	"\x04code\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x10R\x04code\x12/\n" +
+	"\vredirectURL\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\vredirectURL\x88\x01\x01\x12#\n" +
+	"\x05state\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x04H\x01R\x05state\x88\x01\x01B\x0e\n" +
 	"\f_redirectURLB\b\n" +
 	"\x06_state\"\xe9\x01\n" +
 	"\x17ThirdOAuthTokenResponse\x12 \n" +
@@ -3679,23 +3619,25 @@ const file_base_user_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"_expiresInB\x0f\n" +
 	"\r_refreshTokenB\b\n" +
-	"\x06_scope\"\xbb\x01\n" +
-	"\x1dThirdOAuthRefreshTokenRequest\x12#\n" +
-	"\bprovider\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bprovider\x12#\n" +
-	"\bclientID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bclientID\x12+\n" +
-	"\frefreshToken\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\frefreshToken\x12\x19\n" +
-	"\x05scope\x18\x04 \x01(\tH\x00R\x05scope\x88\x01\x01B\b\n" +
-	"\x06_scope\"\x86\x01\n" +
-	"\x15ThirdOAuthUserRequest\x12#\n" +
-	"\bprovider\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bprovider\x12#\n" +
-	"\bclientID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bclientID\x12\x19\n" +
-	"\x05token\x18\x03 \x01(\tH\x00R\x05token\x88\x01\x01B\b\n" +
-	"\x06_token\"}\n" +
-	"\x11OAuthTokenRequest\x12\x12\n" +
-	"\x04code\x18\x01 \x01(\tR\x04code\x12\x14\n" +
-	"\x05appid\x18\x02 \x01(\tR\x05appid\x12\x1c\n" +
-	"\tappSecret\x18\x03 \x01(\tR\tappSecret\x12 \n" +
-	"\vredirectURL\x18\x04 \x01(\tR\vredirectURL\"\x9b\x02\n" +
+	"\x06_scope\"\xcc\x01\n" +
+	"\x1dThirdOAuthRefreshTokenRequest\x12%\n" +
+	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\bprovider\x12%\n" +
+	"\bclientID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\bclientID\x12.\n" +
+	"\frefreshToken\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80 R\frefreshToken\x12#\n" +
+	"\x05scope\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x05scope\x88\x01\x01B\b\n" +
+	"\x06_scope\"\x94\x01\n" +
+	"\x15ThirdOAuthUserRequest\x12%\n" +
+	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\bprovider\x12%\n" +
+	"\bclientID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\bclientID\x12#\n" +
+	"\x05token\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80 H\x00R\x05token\x88\x01\x01B\b\n" +
+	"\x06_token\"\xa8\x01\n" +
+	"\x11OAuthTokenRequest\x12\x1e\n" +
+	"\x04code\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x10R\x04code\x12\x1f\n" +
+	"\x05appid\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x05appid\x12&\n" +
+	"\tappSecret\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\tappSecret\x12*\n" +
+	"\vredirectURL\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\vredirectURL\"\x9b\x02\n" +
 	"\x0fOAuthTokenReply\x12 \n" +
 	"\vaccessToken\x18\x01 \x01(\tR\vaccessToken\x12\x1c\n" +
 	"\ttokenType\x18\x02 \x01(\tR\ttokenType\x12'\n" +
@@ -3707,19 +3649,17 @@ const file_base_user_v1_plus_message_proto_rawDesc = "" +
 	"\a_expiryB\f\n" +
 	"\n" +
 	"_expiresInB\x0e\n" +
-	"\f_expiryDelta\"l\n" +
-	"\x1dOAuthAccessTokenParamsRequest\x12%\n" +
-	"\vaccessToken\x18\x01 \x01(\tH\x00R\vaccessToken\x88\x01\x01\x12\x14\n" +
-	"\x05appid\x18\x02 \x01(\tR\x05appidB\x0e\n" +
-	"\f_accessToken\"\x94\x02\n" +
-	"\x1bStartProfileBackfillRequest\x12&\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\x12%\n" +
+	"\f_expiryDelta\"\x7f\n" +
+	"\x1dOAuthAccessTokenParamsRequest\x12/\n" +
+	"\vaccessToken\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80 H\x00R\vaccessToken\x88\x01\x01\x12\x1d\n" +
+	"\x05appid\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?R\x05appidB\x0e\n" +
+	"\f_accessToken\"\xf8\x01\n" +
+	"\x1bStartProfileBackfillRequest\x12%\n" +
 	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\bprovider\x12%\n" +
-	"\bclientID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\bclientID\x12\"\n" +
-	"\x06fields\x18\x03 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10\x03R\x06fields\x12-\n" +
-	"\x04mode\x18\x04 \x01(\tB\x19\xbaH\x16r\x14R\x00R\aPREVIEWR\aEXECUTER\x04mode\x12\"\n" +
-	"\x05limit\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02 \x00H\x00R\x05limit\x88\x01\x01B\b\n" +
+	"\bclientID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\bclientID\x12*\n" +
+	"\x06fields\x18\x03 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\x03\"\x06r\x04\x10\x01\x18?R\x06fields\x12-\n" +
+	"\x04mode\x18\x04 \x01(\tB\x19\xbaH\x16r\x14R\x00R\aPREVIEWR\aEXECUTER\x04mode\x12&\n" +
+	"\x05limit\x18\x05 \x01(\x03B\v\xbaH\b\"\x06\x18\xc0\x84= \x00H\x00R\x05limit\x88\x01\x01B\b\n" +
 	"\x06_limit\"\xfa\x04\n" +
 	"\x14ProfileBackfillReply\x12\x1a\n" +
 	"\bprovider\x18\x01 \x01(\tR\bprovider\x12\x1a\n" +
@@ -3743,9 +3683,8 @@ const file_base_user_v1_plus_message_proto_rawDesc = "" +
 	"\x0eproblemReasons\x18\x12 \x03(\v27.api.base.user.ProfileBackfillReply.ProblemReasonsEntryR\x0eproblemReasons\x1aA\n" +
 	"\x13ProblemReasonsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01\"\xe3\x01\n" +
-	"\x17ThirdAccountSyncRequest\x12&\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\x12#\n" +
+	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01\"\xbb\x01\n" +
+	"\x17ThirdAccountSyncRequest\x12#\n" +
 	"\abatchID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\abatchID\x12%\n" +
 	"\bprovider\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\bprovider\x12%\n" +
 	"\bclientID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\bclientID\x12-\n" +
@@ -3756,42 +3695,33 @@ const file_base_user_v1_plus_message_proto_rawDesc = "" +
 	"\aupdated\x18\x03 \x01(\x03R\aupdated\x12\x1c\n" +
 	"\tunchanged\x18\x04 \x01(\x03R\tunchanged\x12\x1c\n" +
 	"\tconflicts\x18\x05 \x01(\x03R\tconflicts\x12\x18\n" +
-	"\ahasMore\x18\x06 \x01(\bR\ahasMore\",\n" +
-	"\x12PasswordKeyRequest\x12\x16\n" +
-	"\x06action\x18\x01 \x01(\tR\x06action\"^\n" +
+	"\ahasMore\x18\x06 \x01(\bR\ahasMore\"5\n" +
+	"\x12PasswordKeyRequest\x12\x1f\n" +
+	"\x06action\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18@R\x06action\"^\n" +
 	"\x10PasswordKeyReply\x12\x10\n" +
 	"\x03kid\x18\x01 \x01(\tR\x03kid\x12\f\n" +
 	"\x01x\x18\x02 \x01(\tR\x01x\x12\f\n" +
 	"\x01y\x18\x03 \x01(\tR\x01y\x12\x1c\n" +
-	"\tchallenge\x18\x04 \x01(\tR\tchallenge\"(\n" +
-	"\fImageRequest\x12\x18\n" +
-	"\apurpose\x18\x01 \x01(\tR\apurpose\"=\n" +
-	"\x13TargetTenantRequest\x12&\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\",\n" +
-	"\x11ResourceIDRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"\x8b\x01\n" +
-	"\x11UserLookupRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x19\n" +
-	"\x05phone\x18\x02 \x01(\tH\x01R\x05phone\x88\x01\x01\x12%\n" +
-	"\vphonePrefix\x18\x03 \x01(\tH\x02R\vphonePrefix\x88\x01\x01B\x05\n" +
+	"\tchallenge\x18\x04 \x01(\tR\tchallenge\"1\n" +
+	"\fImageRequest\x12!\n" +
+	"\apurpose\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18@R\apurpose\".\n" +
+	"\x11ResourceIDRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x02id\"\xa6\x01\n" +
+	"\x11UserLookupRequest\x12\x1c\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x02id\x88\x01\x01\x12\"\n" +
+	"\x05phone\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18 H\x01R\x05phone\x88\x01\x01\x12.\n" +
+	"\vphonePrefix\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\bH\x02R\vphonePrefix\x88\x01\x01B\x05\n" +
 	"\x03_idB\b\n" +
 	"\x06_phoneB\x0e\n" +
-	"\f_phonePrefix\"\xb9\x01\n" +
-	"\x17ManageUserLookupRequest\x12&\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x19\n" +
-	"\x05phone\x18\x02 \x01(\tH\x01R\x05phone\x88\x01\x01\x12%\n" +
-	"\vphonePrefix\x18\x03 \x01(\tH\x02R\vphonePrefix\x88\x01\x01B\x05\n" +
-	"\x03_idB\b\n" +
-	"\x06_phoneB\x0e\n" +
-	"\f_phonePrefix\"\xee\x01\n" +
-	"\x14AccountLookupRequest\x12#\n" +
-	"\bprovider\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bprovider\x12#\n" +
-	"\bclientID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bclientID\x12\x13\n" +
-	"\x02id\x18\x03 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
-	"\x06userID\x18\x04 \x01(\tH\x01R\x06userID\x88\x01\x01\x12\x1a\n" +
-	"\buserIDIn\x18\x05 \x03(\tR\buserIDIn\x12\"\n" +
-	"\x05limit\x18\x06 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x02R\x05limit\x88\x01\x01B\x05\n" +
+	"\f_phonePrefix\"\x9a\x02\n" +
+	"\x14AccountLookupRequest\x12%\n" +
+	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\bprovider\x12%\n" +
+	"\bclientID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\bclientID\x12\x1c\n" +
+	"\x02id\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x02id\x88\x01\x01\x12$\n" +
+	"\x06userID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x01R\x06userID\x88\x01\x01\x12-\n" +
+	"\buserIDIn\x18\x05 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18?R\buserIDIn\x12%\n" +
+	"\x05limit\x18\x06 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x02R\x05limit\x88\x01\x01B\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_userIDB\b\n" +
 	"\x06_limit\"\x86\x02\n" +
@@ -3829,72 +3759,73 @@ func file_base_user_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_user_v1_plus_message_proto_rawDescData
 }
 
-var file_base_user_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 51)
+var file_base_user_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
 var file_base_user_v1_plus_message_proto_goTypes = []any{
 	(*RestoreUserRequest)(nil),            // 0: api.base.user.RestoreUserRequest
 	(*RestoreAppRequest)(nil),             // 1: api.base.user.RestoreAppRequest
-	(*JoinConfig)(nil),                    // 2: api.base.user.JoinConfig
-	(*LoginConfig)(nil),                   // 3: api.base.user.LoginConfig
-	(*ThirdOAuthPaths)(nil),               // 4: api.base.user.ThirdOAuthPaths
-	(*ThirdOAuthUserFields)(nil),          // 5: api.base.user.ThirdOAuthUserFields
-	(*ThirdOAuthProviderItem)(nil),        // 6: api.base.user.ThirdOAuthProviderItem
-	(*AuthConfigReply)(nil),               // 7: api.base.user.AuthConfigReply
-	(*LoginRequest)(nil),                  // 8: api.base.user.LoginRequest
-	(*JoinRequest)(nil),                   // 9: api.base.user.JoinRequest
-	(*PhoneCaptchaRequest)(nil),           // 10: api.base.user.PhoneCaptchaRequest
-	(*MyPhoneCaptchaRequest)(nil),         // 11: api.base.user.MyPhoneCaptchaRequest
-	(*VerifyMyPhoneCaptchaRequest)(nil),   // 12: api.base.user.VerifyMyPhoneCaptchaRequest
-	(*MailCaptchaRequest)(nil),            // 13: api.base.user.MailCaptchaRequest
-	(*MyInfoRequest)(nil),                 // 14: api.base.user.MyInfoRequest
-	(*PhoneRequest)(nil),                  // 15: api.base.user.PhoneRequest
-	(*MailRequest)(nil),                   // 16: api.base.user.MailRequest
-	(*UpdateMyAvatarRequest)(nil),         // 17: api.base.user.UpdateMyAvatarRequest
-	(*UpdateMyInfoRequest)(nil),           // 18: api.base.user.UpdateMyInfoRequest
-	(*InitPasswordRequest)(nil),           // 19: api.base.user.InitPasswordRequest
-	(*UpdatePasswordRequest)(nil),         // 20: api.base.user.UpdatePasswordRequest
-	(*ResetPasswordRequest)(nil),          // 21: api.base.user.ResetPasswordRequest
-	(*OAuthLoginRequest)(nil),             // 22: api.base.user.OAuthLoginRequest
-	(*OAuthConsentRequest)(nil),           // 23: api.base.user.OAuthConsentRequest
-	(*OAuthLogoutRequest)(nil),            // 24: api.base.user.OAuthLogoutRequest
-	(*OAuthRedirectResponse)(nil),         // 25: api.base.user.OAuthRedirectResponse
-	(*OAuth2TokenRequest)(nil),            // 26: api.base.user.OAuth2TokenRequest
-	(*OAuthCodeRequest)(nil),              // 27: api.base.user.OAuthCodeRequest
-	(*ThirdOAuthAccessTokenRequest)(nil),  // 28: api.base.user.ThirdOAuthAccessTokenRequest
-	(*ThirdOAuthTokenResponse)(nil),       // 29: api.base.user.ThirdOAuthTokenResponse
-	(*ThirdOAuthRefreshTokenRequest)(nil), // 30: api.base.user.ThirdOAuthRefreshTokenRequest
-	(*ThirdOAuthUserRequest)(nil),         // 31: api.base.user.ThirdOAuthUserRequest
-	(*OAuthTokenRequest)(nil),             // 32: api.base.user.OAuthTokenRequest
-	(*OAuthTokenReply)(nil),               // 33: api.base.user.OAuthTokenReply
-	(*OAuthAccessTokenParamsRequest)(nil), // 34: api.base.user.OAuthAccessTokenParamsRequest
-	(*StartProfileBackfillRequest)(nil),   // 35: api.base.user.StartProfileBackfillRequest
-	(*ProfileBackfillReply)(nil),          // 36: api.base.user.ProfileBackfillReply
-	(*ThirdAccountSyncRequest)(nil),       // 37: api.base.user.ThirdAccountSyncRequest
-	(*ThirdAccountSyncReply)(nil),         // 38: api.base.user.ThirdAccountSyncReply
-	(*PasswordKeyRequest)(nil),            // 39: api.base.user.PasswordKeyRequest
-	(*PasswordKeyReply)(nil),              // 40: api.base.user.PasswordKeyReply
-	(*ImageRequest)(nil),                  // 41: api.base.user.ImageRequest
-	(*TargetTenantRequest)(nil),           // 42: api.base.user.TargetTenantRequest
+	(*EditAuthRequest)(nil),               // 2: api.base.user.EditAuthRequest
+	(*JoinConfig)(nil),                    // 3: api.base.user.JoinConfig
+	(*LoginConfig)(nil),                   // 4: api.base.user.LoginConfig
+	(*ThirdOAuthPaths)(nil),               // 5: api.base.user.ThirdOAuthPaths
+	(*ThirdOAuthUserFields)(nil),          // 6: api.base.user.ThirdOAuthUserFields
+	(*ThirdOAuthProviderItem)(nil),        // 7: api.base.user.ThirdOAuthProviderItem
+	(*AuthConfigReply)(nil),               // 8: api.base.user.AuthConfigReply
+	(*LoginRequest)(nil),                  // 9: api.base.user.LoginRequest
+	(*JoinRequest)(nil),                   // 10: api.base.user.JoinRequest
+	(*PhoneCaptchaRequest)(nil),           // 11: api.base.user.PhoneCaptchaRequest
+	(*MyPhoneCaptchaRequest)(nil),         // 12: api.base.user.MyPhoneCaptchaRequest
+	(*VerifyMyPhoneCaptchaRequest)(nil),   // 13: api.base.user.VerifyMyPhoneCaptchaRequest
+	(*MailCaptchaRequest)(nil),            // 14: api.base.user.MailCaptchaRequest
+	(*MyInfoRequest)(nil),                 // 15: api.base.user.MyInfoRequest
+	(*PhoneRequest)(nil),                  // 16: api.base.user.PhoneRequest
+	(*MailRequest)(nil),                   // 17: api.base.user.MailRequest
+	(*UpdateMyAvatarRequest)(nil),         // 18: api.base.user.UpdateMyAvatarRequest
+	(*UpdateMyInfoRequest)(nil),           // 19: api.base.user.UpdateMyInfoRequest
+	(*InitPasswordRequest)(nil),           // 20: api.base.user.InitPasswordRequest
+	(*UpdatePasswordRequest)(nil),         // 21: api.base.user.UpdatePasswordRequest
+	(*ResetPasswordRequest)(nil),          // 22: api.base.user.ResetPasswordRequest
+	(*OAuthLoginRequest)(nil),             // 23: api.base.user.OAuthLoginRequest
+	(*OAuthConsentRequest)(nil),           // 24: api.base.user.OAuthConsentRequest
+	(*OAuthLogoutRequest)(nil),            // 25: api.base.user.OAuthLogoutRequest
+	(*OAuthRedirectResponse)(nil),         // 26: api.base.user.OAuthRedirectResponse
+	(*OAuth2TokenRequest)(nil),            // 27: api.base.user.OAuth2TokenRequest
+	(*OAuthCodeRequest)(nil),              // 28: api.base.user.OAuthCodeRequest
+	(*ThirdOAuthAccessTokenRequest)(nil),  // 29: api.base.user.ThirdOAuthAccessTokenRequest
+	(*ThirdOAuthTokenResponse)(nil),       // 30: api.base.user.ThirdOAuthTokenResponse
+	(*ThirdOAuthRefreshTokenRequest)(nil), // 31: api.base.user.ThirdOAuthRefreshTokenRequest
+	(*ThirdOAuthUserRequest)(nil),         // 32: api.base.user.ThirdOAuthUserRequest
+	(*OAuthTokenRequest)(nil),             // 33: api.base.user.OAuthTokenRequest
+	(*OAuthTokenReply)(nil),               // 34: api.base.user.OAuthTokenReply
+	(*OAuthAccessTokenParamsRequest)(nil), // 35: api.base.user.OAuthAccessTokenParamsRequest
+	(*StartProfileBackfillRequest)(nil),   // 36: api.base.user.StartProfileBackfillRequest
+	(*ProfileBackfillReply)(nil),          // 37: api.base.user.ProfileBackfillReply
+	(*ThirdAccountSyncRequest)(nil),       // 38: api.base.user.ThirdAccountSyncRequest
+	(*ThirdAccountSyncReply)(nil),         // 39: api.base.user.ThirdAccountSyncReply
+	(*PasswordKeyRequest)(nil),            // 40: api.base.user.PasswordKeyRequest
+	(*PasswordKeyReply)(nil),              // 41: api.base.user.PasswordKeyReply
+	(*ImageRequest)(nil),                  // 42: api.base.user.ImageRequest
 	(*ResourceIDRequest)(nil),             // 43: api.base.user.ResourceIDRequest
 	(*UserLookupRequest)(nil),             // 44: api.base.user.UserLookupRequest
-	(*ManageUserLookupRequest)(nil),       // 45: api.base.user.ManageUserLookupRequest
-	(*AccountLookupRequest)(nil),          // 46: api.base.user.AccountLookupRequest
-	(*AppDisplayReply)(nil),               // 47: api.base.user.AppDisplayReply
-	(*OAuthAccessReply)(nil),              // 48: api.base.user.OAuthAccessReply
-	(*AppSupplierAccessReply)(nil),        // 49: api.base.user.AppSupplierAccessReply
-	nil,                                   // 50: api.base.user.ProfileBackfillReply.ProblemReasonsEntry
-	(*structpb.Struct)(nil),               // 51: google.protobuf.Struct
+	(*AccountLookupRequest)(nil),          // 45: api.base.user.AccountLookupRequest
+	(*AppDisplayReply)(nil),               // 46: api.base.user.AppDisplayReply
+	(*OAuthAccessReply)(nil),              // 47: api.base.user.OAuthAccessReply
+	(*AppSupplierAccessReply)(nil),        // 48: api.base.user.AppSupplierAccessReply
+	nil,                                   // 49: api.base.user.ProfileBackfillReply.ProblemReasonsEntry
+	(*structpb.Struct)(nil),               // 50: google.protobuf.Struct
 }
 var file_base_user_v1_plus_message_proto_depIdxs = []int32{
-	2,  // 0: api.base.user.AuthConfigReply.join:type_name -> api.base.user.JoinConfig
-	3,  // 1: api.base.user.AuthConfigReply.login:type_name -> api.base.user.LoginConfig
-	6,  // 2: api.base.user.AuthConfigReply.oauth2:type_name -> api.base.user.ThirdOAuthProviderItem
-	50, // 3: api.base.user.ProfileBackfillReply.problemReasons:type_name -> api.base.user.ProfileBackfillReply.ProblemReasonsEntry
-	51, // 4: api.base.user.AppDisplayReply.theme:type_name -> google.protobuf.Struct
-	5,  // [5:5] is the sub-list for method output_type
-	5,  // [5:5] is the sub-list for method input_type
-	5,  // [5:5] is the sub-list for extension type_name
-	5,  // [5:5] is the sub-list for extension extendee
-	0,  // [0:5] is the sub-list for field type_name
+	3,  // 0: api.base.user.EditAuthRequest.join:type_name -> api.base.user.JoinConfig
+	4,  // 1: api.base.user.EditAuthRequest.login:type_name -> api.base.user.LoginConfig
+	3,  // 2: api.base.user.AuthConfigReply.join:type_name -> api.base.user.JoinConfig
+	4,  // 3: api.base.user.AuthConfigReply.login:type_name -> api.base.user.LoginConfig
+	7,  // 4: api.base.user.AuthConfigReply.oauth2:type_name -> api.base.user.ThirdOAuthProviderItem
+	49, // 5: api.base.user.ProfileBackfillReply.problemReasons:type_name -> api.base.user.ProfileBackfillReply.ProblemReasonsEntry
+	50, // 6: api.base.user.AppDisplayReply.theme:type_name -> google.protobuf.Struct
+	7,  // [7:7] is the sub-list for method output_type
+	7,  // [7:7] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_base_user_v1_plus_message_proto_init() }
@@ -3902,35 +3833,35 @@ func file_base_user_v1_plus_message_proto_init() {
 	if File_base_user_v1_plus_message_proto != nil {
 		return
 	}
-	file_base_user_v1_plus_message_proto_msgTypes[6].OneofWrappers = []any{}
-	file_base_user_v1_plus_message_proto_msgTypes[8].OneofWrappers = []any{}
+	file_base_user_v1_plus_message_proto_msgTypes[2].OneofWrappers = []any{}
+	file_base_user_v1_plus_message_proto_msgTypes[7].OneofWrappers = []any{}
 	file_base_user_v1_plus_message_proto_msgTypes[9].OneofWrappers = []any{}
 	file_base_user_v1_plus_message_proto_msgTypes[10].OneofWrappers = []any{}
 	file_base_user_v1_plus_message_proto_msgTypes[11].OneofWrappers = []any{}
-	file_base_user_v1_plus_message_proto_msgTypes[13].OneofWrappers = []any{}
-	file_base_user_v1_plus_message_proto_msgTypes[15].OneofWrappers = []any{}
+	file_base_user_v1_plus_message_proto_msgTypes[12].OneofWrappers = []any{}
+	file_base_user_v1_plus_message_proto_msgTypes[14].OneofWrappers = []any{}
 	file_base_user_v1_plus_message_proto_msgTypes[16].OneofWrappers = []any{}
-	file_base_user_v1_plus_message_proto_msgTypes[18].OneofWrappers = []any{}
-	file_base_user_v1_plus_message_proto_msgTypes[20].OneofWrappers = []any{}
-	file_base_user_v1_plus_message_proto_msgTypes[26].OneofWrappers = []any{}
-	file_base_user_v1_plus_message_proto_msgTypes[28].OneofWrappers = []any{}
+	file_base_user_v1_plus_message_proto_msgTypes[17].OneofWrappers = []any{}
+	file_base_user_v1_plus_message_proto_msgTypes[19].OneofWrappers = []any{}
+	file_base_user_v1_plus_message_proto_msgTypes[21].OneofWrappers = []any{}
+	file_base_user_v1_plus_message_proto_msgTypes[27].OneofWrappers = []any{}
 	file_base_user_v1_plus_message_proto_msgTypes[29].OneofWrappers = []any{}
 	file_base_user_v1_plus_message_proto_msgTypes[30].OneofWrappers = []any{}
 	file_base_user_v1_plus_message_proto_msgTypes[31].OneofWrappers = []any{}
-	file_base_user_v1_plus_message_proto_msgTypes[33].OneofWrappers = []any{}
+	file_base_user_v1_plus_message_proto_msgTypes[32].OneofWrappers = []any{}
 	file_base_user_v1_plus_message_proto_msgTypes[34].OneofWrappers = []any{}
 	file_base_user_v1_plus_message_proto_msgTypes[35].OneofWrappers = []any{}
+	file_base_user_v1_plus_message_proto_msgTypes[36].OneofWrappers = []any{}
 	file_base_user_v1_plus_message_proto_msgTypes[44].OneofWrappers = []any{}
 	file_base_user_v1_plus_message_proto_msgTypes[45].OneofWrappers = []any{}
 	file_base_user_v1_plus_message_proto_msgTypes[46].OneofWrappers = []any{}
-	file_base_user_v1_plus_message_proto_msgTypes[47].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_user_v1_plus_message_proto_rawDesc), len(file_base_user_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   51,
+			NumMessages:   50,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

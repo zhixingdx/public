@@ -1,0 +1,75 @@
+syntax = "proto3";
+
+package api.shared.comment;
+
+option go_package = "github.com/zhixingdx/public/api/shared/comment/v1;comment";
+option java_multiple_files = true;
+option java_package = "api.shared.comment";
+
+import "shared/comment/v1/plus_message.proto";
+import "apicommon/v1/biz_call.proto";
+import "apicommon/v1/resource_metadata.proto";
+
+// SharedCommentManagePlus 承载生成契约无法表达的评论聚合、目标生命周期与受控检索命令；
+// 全部方法仅对已通过 caller/mTLS 身份验证的项目内业务 owner 暴露内网 gRPC，不直接注册 HTTP 路由。
+service SharedCommentManagePlus {
+  // 在调用方已验证的目标下创建顶层评论。
+  rpc CreateCommentByBizCall(CreateCommentRequest)
+      returns (CommentMutationReply);
+  // 回复同一目标下的活动评论。
+  rpc ReplyCommentByBizCall(ReplyCommentRequest) returns (CommentMutationReply);
+  // 按目标读取可见评论。
+  rpc GetCommentByBizCall(CommentIDRequest) returns (CommentReply);
+  // 分页读取目标顶层评论。
+  rpc ListCommentsByBizCall(CommentListRequest) returns (CommentPageReply);
+  // 分页读取目标内的直接回复。
+  rpc ListRepliesByBizCall(ReplyListRequest) returns (CommentPageReply);
+  // 供已验证目标公开可见性的业务代理匿名读取评论。
+  rpc PublicGetCommentByBizCall(CommentIDRequest) returns (CommentReply);
+  // 供已验证目标公开可见性的业务代理分页读取顶层评论。
+  rpc PublicListCommentsByBizCall(CommentListRequest)
+      returns (CommentPageReply);
+  // 供已验证目标公开可见性的业务代理分页读取直接回复。
+  rpc PublicListRepliesByBizCall(ReplyListRequest) returns (CommentPageReply);
+  // 修改当前身份创建的活动评论。
+  rpc EditMyCommentByBizCall(EditMyCommentRequest)
+      returns (CommentMutationReply);
+  // 擦除当前身份创建的评论正文。
+  rpc DeleteMyCommentByBizCall(DeleteMyCommentByBizCallRequest)
+      returns (CommentMutationReply);
+  // 获取目标状态及双策略。
+  rpc GetTargetCommentStateByBizCall(api.apicommon.BizCall)
+      returns (TargetCommentStateReply);
+  // 注册目标或变更双策略。
+  rpc UpsertTargetCommentPolicyByBizCall(UpsertTargetCommentPolicyRequest)
+      returns (VersionReply);
+  // 推进目标生命周期。
+  rpc ApplyTargetCommentLifecycleByBizCall(ApplyTargetCommentLifecycleRequest)
+      returns (VersionReply);
+  // 替换目标的受控元数据上下文。
+  rpc ReplaceTargetContextByBizCall(ReplaceTargetContextRequest)
+      returns (VersionReply);
+  // 按业务目标读取一个元数据空间。
+  rpc GetTargetContextByBizCall(GetTargetContextRequest)
+      returns (api.apicommon.ResourceMetadataSpace);
+  // 替换目标内评论的受控上下文。
+  rpc ReplaceCommentContextByBizCall(ReplaceCommentContextRequest)
+      returns (VersionReply);
+  // 在唯一目标内检索评论并回源裁剪。
+  rpc SearchCommentsByBizCall(SearchCommentsRequest) returns (CommentPageReply);
+  // 由业务方完成审核授权后读取管理视图。
+  rpc GetManageableCommentByBizCall(CommentIDRequest) returns (CommentReply);
+  // 由业务方完成审核授权后检索管理视图。
+  rpc ListManageableCommentsByBizCall(ManageableListCommentRequest)
+      returns (CommentPageReply);
+  // 由业务方完成审核授权后执行隐藏、恢复或终态删除。
+  rpc ModerateCommentByBizCall(ModerateCommentRequest)
+      returns (ModerateCommentReply);
+  // 业务 owner 授权后读取当前人员在该目标的活动评论。
+  rpc GetMyCommentByBizCall(CommentIDRequest) returns (CommentReply);
+  // 业务 owner 授权后按游标列出本人在此目标的根评论与回复。
+  rpc ListMyCommentsByBizCall(CommentListRequest) returns (CommentPageReply);
+  // 读取当前业务目标下指定评论的元数据空间。
+  rpc GetCommentContextByBizCall(GetCommentContextRequest)
+      returns (api.apicommon.ResourceMetadataSpace);
+}

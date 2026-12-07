@@ -55,23 +55,21 @@ type BaseStatPortalPlusClient interface {
 	GetProjection(ctx context.Context, in *GetProjectionRequest, opts ...grpc.CallOption) (*ProjectionReply, error)
 	// 执行统计查询
 	ExecStatQuery(ctx context.Context, in *ExecStatQueryRequest, opts ...grpc.CallOption) (*ExecStatQueryReply, error)
-	// 执行已发布的公开统计模板，仅查询登记的公开数据源。
+	// [免鉴权] 执行已发布的公开统计模板，仅查询登记的公开数据源。
 	PublicExecStatQuery(ctx context.Context, in *ExecStatQueryRequest, opts ...grpc.CallOption) (*ExecStatQueryReply, error)
-	// OpenEngagementSession 冻结身份、对象、策略和授权截止时间，仅供 gRPC 调用。
+	// 冻结身份、对象、策略和授权截止时间，仅供 gRPC 调用。
 	OpenEngagementSession(ctx context.Context, in *OpenEngagementSessionRequest, opts ...grpc.CallOption) (*OpenEngagementSessionReply, error)
-	// RefreshEngagementSession 在调用方重新授权后原子续租，仅供 gRPC 调用。
+	// 在调用方重新授权后原子续租，仅供 gRPC 调用。
 	RefreshEngagementSession(ctx context.Context, in *RefreshEngagementSessionRequest, opts ...grpc.CallOption) (*RefreshEngagementSessionReply, error)
-	// ReportEngagementSignal 提交有序状态证据并返回服务端判定，仅供 gRPC 调用。
+	// 提交有序状态证据并返回服务端判定，仅供 gRPC 调用。
 	ReportEngagementSignal(ctx context.Context, in *ReportEngagementSignalRequest, opts ...grpc.CallOption) (*ReportEngagementSignalReply, error)
-	// CloseEngagementSession 幂等关闭会话，仅供 gRPC 调用。
+	// 幂等关闭会话，仅供 gRPC 调用。
 	CloseEngagementSession(ctx context.Context, in *CloseEngagementSessionRequest, opts ...grpc.CallOption) (*CloseEngagementSessionReply, error)
-	// GetEngagementProgress 按精确归属键读取 MySQL 权威进度，仅供 gRPC 调用。
+	// 按精确归属键读取 MySQL 权威进度，仅供 gRPC 调用。
 	GetEngagementProgress(ctx context.Context, in *GetEngagementProgressRequest, opts ...grpc.CallOption) (*GetEngagementProgressReply, error)
-	// GetEngagementBizCallSummary 按 BizCall 不可变版本读取固定汇总，仅供 gRPC
-	// 调用。
+	// 按 BizCall 不可变版本读取固定汇总，仅供 gRPC 调用。
 	GetEngagementBizCallSummary(ctx context.Context, in *GetEngagementBizCallSummaryRequest, opts ...grpc.CallOption) (*GetEngagementBizCallSummaryReply, error)
-	// ListEngagementBizCallParticipants 分页读取产生过有效时长的身份，仅供 gRPC
-	// 调用。
+	// 分页读取产生过有效时长的身份，仅供 gRPC 调用。
 	ListEngagementBizCallParticipants(ctx context.Context, in *ListEngagementBizCallParticipantsRequest, opts ...grpc.CallOption) (*ListEngagementBizCallParticipantsReply, error)
 }
 
@@ -251,23 +249,21 @@ type BaseStatPortalPlusServer interface {
 	GetProjection(context.Context, *GetProjectionRequest) (*ProjectionReply, error)
 	// 执行统计查询
 	ExecStatQuery(context.Context, *ExecStatQueryRequest) (*ExecStatQueryReply, error)
-	// 执行已发布的公开统计模板，仅查询登记的公开数据源。
+	// [免鉴权] 执行已发布的公开统计模板，仅查询登记的公开数据源。
 	PublicExecStatQuery(context.Context, *ExecStatQueryRequest) (*ExecStatQueryReply, error)
-	// OpenEngagementSession 冻结身份、对象、策略和授权截止时间，仅供 gRPC 调用。
+	// 冻结身份、对象、策略和授权截止时间，仅供 gRPC 调用。
 	OpenEngagementSession(context.Context, *OpenEngagementSessionRequest) (*OpenEngagementSessionReply, error)
-	// RefreshEngagementSession 在调用方重新授权后原子续租，仅供 gRPC 调用。
+	// 在调用方重新授权后原子续租，仅供 gRPC 调用。
 	RefreshEngagementSession(context.Context, *RefreshEngagementSessionRequest) (*RefreshEngagementSessionReply, error)
-	// ReportEngagementSignal 提交有序状态证据并返回服务端判定，仅供 gRPC 调用。
+	// 提交有序状态证据并返回服务端判定，仅供 gRPC 调用。
 	ReportEngagementSignal(context.Context, *ReportEngagementSignalRequest) (*ReportEngagementSignalReply, error)
-	// CloseEngagementSession 幂等关闭会话，仅供 gRPC 调用。
+	// 幂等关闭会话，仅供 gRPC 调用。
 	CloseEngagementSession(context.Context, *CloseEngagementSessionRequest) (*CloseEngagementSessionReply, error)
-	// GetEngagementProgress 按精确归属键读取 MySQL 权威进度，仅供 gRPC 调用。
+	// 按精确归属键读取 MySQL 权威进度，仅供 gRPC 调用。
 	GetEngagementProgress(context.Context, *GetEngagementProgressRequest) (*GetEngagementProgressReply, error)
-	// GetEngagementBizCallSummary 按 BizCall 不可变版本读取固定汇总，仅供 gRPC
-	// 调用。
+	// 按 BizCall 不可变版本读取固定汇总，仅供 gRPC 调用。
 	GetEngagementBizCallSummary(context.Context, *GetEngagementBizCallSummaryRequest) (*GetEngagementBizCallSummaryReply, error)
-	// ListEngagementBizCallParticipants 分页读取产生过有效时长的身份，仅供 gRPC
-	// 调用。
+	// 分页读取产生过有效时长的身份，仅供 gRPC 调用。
 	ListEngagementBizCallParticipants(context.Context, *ListEngagementBizCallParticipantsRequest) (*ListEngagementBizCallParticipantsReply, error)
 	mustEmbedUnimplementedBaseStatPortalPlusServer()
 }

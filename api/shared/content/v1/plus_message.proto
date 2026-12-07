@@ -1,0 +1,112 @@
+syntax = "proto3";
+package api.shared.content;
+option go_package = "github.com/zhixingdx/public/api/shared/content/v1;content";
+option java_multiple_files = true;
+option java_package = "api.shared.content";
+
+import "buf/validate/validate.proto";
+
+// 附件
+message Attachment {
+  string name = 1 [(buf.validate.field).string = {max_len: 511}];
+  // 附件类型
+  string type = 2 [(buf.validate.field).string = {max_len: 127}];
+  // 附件大小
+  int64 size = 3 [(buf.validate.field).int64 = {gte: 0}];
+  // 附件地址
+  string url = 4 [(buf.validate.field).string = {max_len: 2047}];
+  // 附件描述
+  string desc = 5 [(buf.validate.field).string = {max_len: 2047}];
+  // 附件图标
+  string icon = 6 [(buf.validate.field).string = {max_len: 2047}];
+}
+
+message Video {
+  // 名字
+  string name = 1 [(buf.validate.field).string = {max_len: 511}];
+  // 视频地址
+  string url = 2 [(buf.validate.field).string = {max_len: 2047}];
+  // 视频封面
+  string cover = 3 [(buf.validate.field).string = {max_len: 2047}];
+  // 视频时长
+  int32 duration = 4 [(buf.validate.field).int32 = {gte: 0}];
+}
+
+// ContentCommentTarget 只接受内容类型与 ID；租户、作者和评论 BizCall
+// 均由服务端确定。
+message ContentCommentTarget {
+  string type = 1 [(buf.validate.field).string = {in: ["article", "page"]}];
+  string id = 2 [(buf.validate.field).string = {min_len: 1, max_len: 64}];
+}
+
+// ListContentCommentsRequest 查询文章或页面的顶层评论。
+message ListContentCommentsRequest {
+  ContentCommentTarget target = 1 [(buf.validate.field).required = true];
+  int32 limit = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string cursor = 3 [(buf.validate.field).string = {max_len: 2048}];
+}
+
+// ListContentRepliesRequest 查询同一目标内的直接回复。
+message ListContentRepliesRequest {
+  ContentCommentTarget target = 1 [(buf.validate.field).required = true];
+  string parentID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 128}];
+  int32 limit = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string cursor = 4 [(buf.validate.field).string = {max_len: 2048}];
+}
+
+// CreateContentCommentRequest 发表纯文本评论，幂等键由客户端为本次提交生成。
+message CreateContentCommentRequest {
+  ContentCommentTarget target = 1 [(buf.validate.field).required = true];
+  string content = 2 [(buf.validate.field).string = {min_len: 1, max_len: 10000, max_bytes: 16384}];
+  string idempotencyKey = 3 [(buf.validate.field).string = {min_len: 16, max_len: 128}];
+}
+
+// ReplyContentCommentRequest 回复指定目标内的活动评论。
+message ReplyContentCommentRequest {
+  ContentCommentTarget target = 1 [(buf.validate.field).required = true];
+  string parentID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 128}];
+  string content = 3 [(buf.validate.field).string = {min_len: 1, max_len: 10000, max_bytes: 16384}];
+  string idempotencyKey = 4 [(buf.validate.field).string = {min_len: 16, max_len: 128}];
+}
+
+// EditMyContentCommentRequest 用评论版本比较交换修改本人正文。
+message EditMyContentCommentRequest {
+  ContentCommentTarget target = 1 [(buf.validate.field).required = true];
+  string commentID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 128}];
+  int64 expectedVersion = 3 [(buf.validate.field).int64 = {gt: 0}];
+  string content = 4 [(buf.validate.field).string = {min_len: 1, max_len: 10000, max_bytes: 16384}];
+  string idempotencyKey = 5 [(buf.validate.field).string = {min_len: 16, max_len: 128}];
+}
+
+// DeleteMyContentCommentRequest 用评论版本比较交换擦除本人正文。
+message DeleteMyContentCommentRequest {
+  ContentCommentTarget target = 1 [(buf.validate.field).required = true];
+  string commentID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 128}];
+  int64 expectedVersion = 3 [(buf.validate.field).int64 = {gt: 0}];
+  string idempotencyKey = 4 [(buf.validate.field).string = {min_len: 16, max_len: 128}];
+}
+
+// ListManageableContentCommentsRequest 在当前租户的文章或页面内筛选审核队列。
+message ListManageableContentCommentsRequest {
+  ContentCommentTarget target = 1 [(buf.validate.field).required = true];
+  string status = 2 [(buf.validate.field).string = {in: ["", "active", "hidden", "deleted"]}];
+  string query = 3 [(buf.validate.field).string = {max_bytes: 256}];
+  int32 limit = 4 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string cursor = 5 [(buf.validate.field).string = {max_len: 2048}];
+}
+
+// ModerateContentCommentRequest
+// 用版本校验执行隐藏、恢复或删除，并记录审核原因。
+message ModerateContentCommentRequest {
+  ContentCommentTarget target = 1 [(buf.validate.field).required = true];
+  string commentID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 128}];
+  int64 expectedVersion = 3 [(buf.validate.field).int64 = {gt: 0}];
+  string action = 4 [(buf.validate.field).string = {in: ["hide", "restore", "delete"]}];
+  string reason = 5 [(buf.validate.field).string = {max_bytes: 4096}];
+  string idempotencyKey = 6 [(buf.validate.field).string = {min_len: 16, max_len: 128}];
+}
+
+// RestoreContentRequest 指定 base-audit 已确认的删除归档。
+message RestoreContentRequest {
+  string recordID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 128}];
+}

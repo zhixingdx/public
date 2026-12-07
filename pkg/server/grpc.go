@@ -19,6 +19,7 @@ import (
 	ymetrics "github.com/zhixingdx/public/pkg/middleware/metrics"
 	"github.com/zhixingdx/public/pkg/utils"
 	"go.opentelemetry.io/otel"
+	googlegrpc "google.golang.org/grpc"
 )
 
 // CreateGRPCServer 使用仓库统一中间件创建默认 gRPC Server。
@@ -111,4 +112,42 @@ func loadGRPCMutualTLS(files *config.MutualTLS) (*tls.Config, error) {
 		return nil, fmt.Errorf("无效的客户端 CA")
 	}
 	return &tls.Config{MinVersion: tls.VersionTLS13, Certificates: []tls.Certificate{cert}, ClientCAs: roots, ClientAuth: tls.RequireAndVerifyClientCert}, nil
+}
+
+// RegisterGRPCMethods 按显式方法名白名单裁剪 google.golang.org/grpc.ServiceDesc 并注册到内网 gRPC Server。
+// 未列入白名单的 HTTP 专属 RPC 在传输层直接返回 Unimplemented；若白名单包含描述符中不存在的方法名，启动期立即 panic 防止拼写漂移。
+func RegisterGRPCMethods(rpc *grpc.Server, desc *googlegrpc.ServiceDesc, srv any, allowedMethods ...string) {
+	if rpc == nil || desc == nil || srv == nil || len(allowedMethods) == 0 {
+		return
+	}
+	want := make(map[string]bool, len(allowedMethods))
+	for _, name := range allowedMethods {
+		if name == "" {
+			panic(fmt.Sprintf("%s: gRPC 白名单方法名不能为空", desc.ServiceName))
+		}
+		want[name] = false
+	}
+	filtered := googlegrpc.ServiceDesc{
+		ServiceName: desc.ServiceName,
+		HandlerType: desc.HandlerType,
+		Metadata:    desc.Metadata,
+	}
+	for _, method := range desc.Methods {
+		if _, ok := want[method.MethodName]; ok {
+			want[method.MethodName] = true
+			filtered.Methods = append(filtered.Methods, method)
+		}
+	}
+	for _, stream := range desc.Streams {
+		if _, ok := want[stream.StreamName]; ok {
+			want[stream.StreamName] = true
+			filtered.Streams = append(filtered.Streams, stream)
+		}
+	}
+	for name, matched := range want {
+		if !matched {
+			panic(fmt.Sprintf("%s: 未知的 gRPC 白名单方法 %q", desc.ServiceName, name))
+		}
+	}
+	rpc.RegisterService(&filtered, srv)
 }

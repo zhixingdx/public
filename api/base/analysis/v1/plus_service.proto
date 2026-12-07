@@ -9,8 +9,10 @@ option java_package = "api.base.analysis";
 import "google/api/annotations.proto";
 import "base/analysis/v1/auto_message.proto";
 import "base/analysis/v1/plus_message.proto";
+import "base/analysis/v1/plus_message_dag.proto";
 
 service BaseAnalysisManagePlus {
+  // 提交平台管理侧分析任务。
   rpc SubmitAnalysis(SubmitManagedAnalysisRequest)
       returns (AnalysisJobDetailReply) {
     option (google.api.http) = {
@@ -18,23 +20,27 @@ service BaseAnalysisManagePlus {
       body : "*"
     };
   }
+  // 查询分析任务详情与运行状态。
   rpc GetAnalysis(OneAnalysisJobRequest) returns (AnalysisJobRuntimeReply) {
     option (google.api.http) = {
       get : "/api/base/analysis/manage/job/detail"
     };
   }
+  // 取消运行中的分析任务。
   rpc CancelAnalysis(OneAnalysisJobRequest) returns (AnalysisJobRuntimeReply) {
     option (google.api.http) = {
       post : "/api/base/analysis/manage/job/cancel"
       body : "*"
     };
   }
+  // 重试失败或已取消的分析任务。
   rpc RetryAnalysis(RetryAnalysisRequest) returns (AnalysisJobDetailReply) {
     option (google.api.http) = {
       post : "/api/base/analysis/manage/job/retry"
       body : "*"
     };
   }
+  // 查询分析任务产物列表。
   rpc ListOutputs(ListAnalysisJobOutputsRequest)
       returns (AnalysisOutputMultiReply) {
     option (google.api.http) = {
@@ -42,12 +48,14 @@ service BaseAnalysisManagePlus {
       body : "*"
     };
   }
+  // 获取分析任务产物的短时访问凭证。
   rpc GetOutputAccess(GetAnalysisOutputAccessRequest)
       returns (AnalysisOutputAccessReply) {
     option (google.api.http) = {
       get : "/api/base/analysis/manage/output/access"
     };
   }
+  // 查询分析平台运行概览统计。
   rpc DashboardSummary(AnalysisDashboardSummaryRequest)
       returns (AnalysisDashboardSummaryReply) {
     option (google.api.http) = {
@@ -55,6 +63,7 @@ service BaseAnalysisManagePlus {
       body : "*"
     };
   }
+  // 创建分析模型配置。
   rpc CreateModelProfile(CreateAnalysisModelProfileRequest)
       returns (AnalysisModelProfileDetailReply) {
     option (google.api.http) = {
@@ -62,6 +71,7 @@ service BaseAnalysisManagePlus {
       body : "*"
     };
   }
+  // 连通性测试分析模型配置。
   rpc TestModelProfile(AnalysisModelProfileActionRequest)
       returns (AnalysisModelProfileTestReply) {
     option (google.api.http) = {
@@ -69,6 +79,7 @@ service BaseAnalysisManagePlus {
       body : "*"
     };
   }
+  // 启用指定分析模型配置。
   rpc ActivateModelProfile(AnalysisModelProfileActionRequest)
       returns (AnalysisModelProfileDetailReply) {
     option (google.api.http) = {
@@ -76,6 +87,7 @@ service BaseAnalysisManagePlus {
       body : "*"
     };
   }
+  // 废弃指定分析模型配置。
   rpc DeprecateModelProfile(AnalysisModelProfileActionRequest)
       returns (AnalysisModelProfileDetailReply) {
     option (google.api.http) = {

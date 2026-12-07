@@ -35,13 +35,21 @@ const (
 //
 // BaseArtifactManagePlus 提供平台任务及存储运维 HTTP API。
 type BaseArtifactManagePlusClient interface {
+	// 创建平台管理侧产物处理任务。
 	CreateTask(ctx context.Context, in *CreateManagedArtifactTaskRequest, opts ...grpc.CallOption) (*ArtifactTaskDetailReply, error)
+	// 分页查询产物处理任务列表。
 	ListTasks(ctx context.Context, in *ListArtifactTaskRequest, opts ...grpc.CallOption) (*ArtifactTaskListReply, error)
+	// 查询单个产物处理任务详情与运行状态。
 	GetTask(ctx context.Context, in *OneArtifactTaskRequest, opts ...grpc.CallOption) (*ArtifactTaskRuntimeReply, error)
+	// 取消运行中的产物处理任务。
 	CancelTask(ctx context.Context, in *OneArtifactTaskRequest, opts ...grpc.CallOption) (*ArtifactTaskRuntimeReply, error)
+	// 重试失败或已取消的产物处理任务。
 	RetryTask(ctx context.Context, in *RetryArtifactTaskRequest, opts ...grpc.CallOption) (*ArtifactTaskDetailReply, error)
+	// 签发管理侧产物的短时读取地址。
 	GetAccessURL(ctx context.Context, in *GetManagedArtifactAccessURLRequest, opts ...grpc.CallOption) (*ArtifactAccessURLReply, error)
+	// 签发管理侧源文件的短时上传地址。
 	CreateUploadURL(ctx context.Context, in *CreateManagedArtifactUploadURLRequest, opts ...grpc.CallOption) (*ArtifactUploadURLReply, error)
+	// 连通性测试对象存储配置。
 	TestStorageProfile(ctx context.Context, in *TestArtifactStorageProfileRequest, opts ...grpc.CallOption) (*ArtifactStorageProfileTestReply, error)
 }
 
@@ -139,13 +147,21 @@ func (c *baseArtifactManagePlusClient) TestStorageProfile(ctx context.Context, i
 //
 // BaseArtifactManagePlus 提供平台任务及存储运维 HTTP API。
 type BaseArtifactManagePlusServer interface {
+	// 创建平台管理侧产物处理任务。
 	CreateTask(context.Context, *CreateManagedArtifactTaskRequest) (*ArtifactTaskDetailReply, error)
+	// 分页查询产物处理任务列表。
 	ListTasks(context.Context, *ListArtifactTaskRequest) (*ArtifactTaskListReply, error)
+	// 查询单个产物处理任务详情与运行状态。
 	GetTask(context.Context, *OneArtifactTaskRequest) (*ArtifactTaskRuntimeReply, error)
+	// 取消运行中的产物处理任务。
 	CancelTask(context.Context, *OneArtifactTaskRequest) (*ArtifactTaskRuntimeReply, error)
+	// 重试失败或已取消的产物处理任务。
 	RetryTask(context.Context, *RetryArtifactTaskRequest) (*ArtifactTaskDetailReply, error)
+	// 签发管理侧产物的短时读取地址。
 	GetAccessURL(context.Context, *GetManagedArtifactAccessURLRequest) (*ArtifactAccessURLReply, error)
+	// 签发管理侧源文件的短时上传地址。
 	CreateUploadURL(context.Context, *CreateManagedArtifactUploadURLRequest) (*ArtifactUploadURLReply, error)
+	// 连通性测试对象存储配置。
 	TestStorageProfile(context.Context, *TestArtifactStorageProfileRequest) (*ArtifactStorageProfileTestReply, error)
 	mustEmbedUnimplementedBaseArtifactManagePlusServer()
 }

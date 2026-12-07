@@ -27,6 +27,7 @@ type BaseSubscriptionManagePlusHTTPServer interface {
 	Cancel(context.Context, *OneSubscriptionRequest) (*v1.Bool, error)
 	// Open 按上架套餐在一个事务内创建订阅和配额快照。
 	Open(context.Context, *OpenRequest) (*SubscriptionDetailReply, error)
+	// SetQuotaLimit 调整订阅配额上限。
 	SetQuotaLimit(context.Context, *SetQuotaLimitRequest) (*v1.Bool, error)
 }
 
@@ -99,6 +100,7 @@ type BaseSubscriptionManagePlusHTTPClient interface {
 	Cancel(ctx context.Context, req *OneSubscriptionRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// Open 按上架套餐在一个事务内创建订阅和配额快照。
 	Open(ctx context.Context, req *OpenRequest, opts ...http.CallOption) (rsp *SubscriptionDetailReply, err error)
+	// SetQuotaLimit 调整订阅配额上限。
 	SetQuotaLimit(ctx context.Context, req *SetQuotaLimitRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
@@ -146,6 +148,7 @@ func (c *BaseSubscriptionManagePlusHTTPClientImpl) Open(ctx context.Context, in 
 	return &out, nil
 }
 
+// SetQuotaLimit 调整订阅配额上限。
 func (c *BaseSubscriptionManagePlusHTTPClientImpl) SetQuotaLimit(ctx context.Context, in *SetQuotaLimitRequest, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/subscription/manage/quota/setLimit"

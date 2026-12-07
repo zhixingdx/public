@@ -221,8 +221,10 @@ func (x *AuthorizeDocumentReply) GetExpiresAt() *timestamppb.Timestamp {
 }
 
 type LoadDocumentRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Document      *DocumentKey           `protobuf:"bytes,1,opt,name=document,proto3" json:"document,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Document *DocumentKey           `protobuf:"bytes,1,opt,name=document,proto3" json:"document,omitempty"`
+	// 调用方已持有此版本时，宿主可仅返回 revision，省略 state。
+	KnownRevision *uint64 `protobuf:"varint,2,opt,name=knownRevision,proto3,oneof" json:"knownRevision,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -262,6 +264,13 @@ func (x *LoadDocumentRequest) GetDocument() *DocumentKey {
 		return x.Document
 	}
 	return nil
+}
+
+func (x *LoadDocumentRequest) GetKnownRevision() uint64 {
+	if x != nil && x.KnownRevision != nil {
+		return *x.KnownRevision
+	}
+	return 0
 }
 
 type LoadDocumentReply struct {
@@ -324,7 +333,10 @@ type SaveDocumentRequest struct {
 	// 与业务当前版本不一致时返回 Aborted。先检查幂等键，再做版本比较。
 	ExpectedRevision uint64 `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
 	// 同一文档、起始版本及状态内容的稳定键。
-	CommitID      string `protobuf:"bytes,4,opt,name=commitID,proto3" json:"commitID,omitempty"`
+	CommitID string `protobuf:"bytes,4,opt,name=commitID,proto3" json:"commitID,omitempty"`
+	// 两项身份均来自本次已验证的编辑会话，宿主在写入前核对业务授权。
+	ActorID       string `protobuf:"bytes,5,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	ActorType     string `protobuf:"bytes,6,opt,name=actorType,proto3" json:"actorType,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -383,6 +395,20 @@ func (x *SaveDocumentRequest) GetExpectedRevision() uint64 {
 func (x *SaveDocumentRequest) GetCommitID() string {
 	if x != nil {
 		return x.CommitID
+	}
+	return ""
+}
+
+func (x *SaveDocumentRequest) GetActorID() string {
+	if x != nil {
+		return x.ActorID
+	}
+	return ""
+}
+
+func (x *SaveDocumentRequest) GetActorType() string {
+	if x != nil {
+		return x.ActorType
 	}
 	return ""
 }
@@ -449,17 +475,21 @@ const file_base_crdt_v1_plus_message_proto_rawDesc = "" +
 	"\aactorID\x18\x02 \x01(\tR\aactorID\x12\x1c\n" +
 	"\tactorType\x18\x03 \x01(\tR\tactorType\x12\x1a\n" +
 	"\bcanWrite\x18\x04 \x01(\bR\bcanWrite\x128\n" +
-	"\texpiresAt\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"M\n" +
+	"\texpiresAt\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\x8a\x01\n" +
 	"\x13LoadDocumentRequest\x126\n" +
-	"\bdocument\x18\x01 \x01(\v2\x1a.api.base.crdt.DocumentKeyR\bdocument\"E\n" +
+	"\bdocument\x18\x01 \x01(\v2\x1a.api.base.crdt.DocumentKeyR\bdocument\x12)\n" +
+	"\rknownRevision\x18\x02 \x01(\x04H\x00R\rknownRevision\x88\x01\x01B\x10\n" +
+	"\x0e_knownRevision\"E\n" +
 	"\x11LoadDocumentReply\x12\x14\n" +
 	"\x05state\x18\x01 \x01(\fR\x05state\x12\x1a\n" +
-	"\brevision\x18\x02 \x01(\x04R\brevision\"\xab\x01\n" +
+	"\brevision\x18\x02 \x01(\x04R\brevision\"\xe3\x01\n" +
 	"\x13SaveDocumentRequest\x126\n" +
 	"\bdocument\x18\x01 \x01(\v2\x1a.api.base.crdt.DocumentKeyR\bdocument\x12\x14\n" +
 	"\x05state\x18\x02 \x01(\fR\x05state\x12*\n" +
 	"\x10expectedRevision\x18\x03 \x01(\x04R\x10expectedRevision\x12\x1a\n" +
-	"\bcommitID\x18\x04 \x01(\tR\bcommitID\"/\n" +
+	"\bcommitID\x18\x04 \x01(\tR\bcommitID\x12\x18\n" +
+	"\aactorID\x18\x05 \x01(\tR\aactorID\x12\x1c\n" +
+	"\tactorType\x18\x06 \x01(\tR\tactorType\"/\n" +
 	"\x11SaveDocumentReply\x12\x1a\n" +
 	"\brevision\x18\x01 \x01(\x04R\brevisionB3Z1github.com/zhixingdx/public/api/base/crdt/v1;crdtb\x06proto3"
 
@@ -504,6 +534,7 @@ func file_base_crdt_v1_plus_message_proto_init() {
 	if File_base_crdt_v1_plus_message_proto != nil {
 		return
 	}
+	file_base_crdt_v1_plus_message_proto_msgTypes[3].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

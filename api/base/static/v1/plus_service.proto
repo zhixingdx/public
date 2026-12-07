@@ -4,16 +4,16 @@ option go_package = "github.com/zhixingdx/public/api/base/static/v1;static";
 option java_multiple_files = true;
 option java_package = "api.base.static";
 
+import "apicommon/v1/common.proto";
 import "base/static/v1/auto_message.proto";
 import "base/static/v1/auto_portal_message.proto";
 import "base/static/v1/plus_message.proto";
-import "apicommon/v1/common.proto";
 
 service BaseStaticManagePlus {
   // 跨租户查询上传任务状态，仅供内部服务调用
   rpc GetUploadTaskCrossTenant(OneUploadTaskPortalRequest)
       returns (UploadTaskDetailReply) {};
-  // 取消上传任务
+  // 跨租户取消上传任务，仅供内部服务调用
   rpc CancelUploadTaskCrossTenant(OneUploadTaskPortalRequest)
       returns (api.apicommon.Bool) {};
   // 管理端获取上传凭证，仅供内部服务调用

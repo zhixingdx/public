@@ -1,0 +1,15 @@
+syntax = "proto3";
+package api.base.artifact;
+option go_package = "github.com/zhixingdx/public/api/base/artifact/v1;artifact";
+option java_multiple_files = true;
+option java_package = "api.base.artifact";
+
+import "base/artifact/v1/auto_message.proto";
+
+// ArtifactTaskRuntimeReply 聚合任务、阶段和产物，供平台详情与内部查询共享。
+// 独立于 plus_message.proto 以保持 auto_message.proto -> plus_message.proto 单向依赖无环。
+message ArtifactTaskRuntimeReply {
+  ArtifactTaskDetailReply task = 1;
+  repeated ArtifactTaskStageDetailReply stages = 2;
+  repeated ArtifactOutputDetailReply outputs = 3;
+}

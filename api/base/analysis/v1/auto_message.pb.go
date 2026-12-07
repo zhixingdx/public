@@ -4902,8 +4902,6 @@ type QueryAnalysisModelProfileRequest struct {
 	Provider *string `protobuf:"bytes,5,opt,name=provider,proto3,oneof" json:"provider,omitempty"`
 	// 调用协议 取值:openai,openai_async,http_json,grpc
 	Protocol *string `protobuf:"bytes,6,opt,name=protocol,proto3,oneof" json:"protocol,omitempty"`
-	// Endpoint 安全配置引用
-	EndpointRef *string `protobuf:"bytes,7,opt,name=endpointRef,proto3,oneof" json:"endpointRef,omitempty"`
 	// 模型标识
 	Model *string `protobuf:"bytes,8,opt,name=model,proto3,oneof" json:"model,omitempty"`
 	// 供应商模型版本
@@ -4944,8 +4942,6 @@ type QueryAnalysisModelProfileRequest struct {
 	ProviderIn []string `protobuf:"bytes,601,rep,name=providerIn,proto3" json:"providerIn,omitempty"`
 	// 调用协议 包含 单项取值:openai,openai_async,http_json,grpc
 	ProtocolIn []string `protobuf:"bytes,621,rep,name=protocolIn,proto3" json:"protocolIn,omitempty"`
-	// Endpoint 安全配置引用 包含
-	EndpointRefIn []string `protobuf:"bytes,641,rep,name=endpointRefIn,proto3" json:"endpointRefIn,omitempty"`
 	// 模型标识 包含
 	ModelIn []string `protobuf:"bytes,661,rep,name=modelIn,proto3" json:"modelIn,omitempty"`
 	// 供应商模型版本 包含
@@ -5064,13 +5060,6 @@ func (x *QueryAnalysisModelProfileRequest) GetProvider() string {
 func (x *QueryAnalysisModelProfileRequest) GetProtocol() string {
 	if x != nil && x.Protocol != nil {
 		return *x.Protocol
-	}
-	return ""
-}
-
-func (x *QueryAnalysisModelProfileRequest) GetEndpointRef() string {
-	if x != nil && x.EndpointRef != nil {
-		return *x.EndpointRef
 	}
 	return ""
 }
@@ -5211,13 +5200,6 @@ func (x *QueryAnalysisModelProfileRequest) GetProviderIn() []string {
 func (x *QueryAnalysisModelProfileRequest) GetProtocolIn() []string {
 	if x != nil {
 		return x.ProtocolIn
-	}
-	return nil
-}
-
-func (x *QueryAnalysisModelProfileRequest) GetEndpointRefIn() []string {
-	if x != nil {
-		return x.EndpointRefIn
 	}
 	return nil
 }
@@ -5397,8 +5379,6 @@ type ListAnalysisModelProfileRequest struct {
 	Provider *string `protobuf:"bytes,5,opt,name=provider,proto3,oneof" json:"provider,omitempty"`
 	// 调用协议 取值:openai,openai_async,http_json,grpc
 	Protocol *string `protobuf:"bytes,6,opt,name=protocol,proto3,oneof" json:"protocol,omitempty"`
-	// Endpoint 安全配置引用
-	EndpointRef *string `protobuf:"bytes,7,opt,name=endpointRef,proto3,oneof" json:"endpointRef,omitempty"`
 	// 模型标识
 	Model *string `protobuf:"bytes,8,opt,name=model,proto3,oneof" json:"model,omitempty"`
 	// 供应商模型版本
@@ -5439,8 +5419,6 @@ type ListAnalysisModelProfileRequest struct {
 	ProviderIn []string `protobuf:"bytes,601,rep,name=providerIn,proto3" json:"providerIn,omitempty"`
 	// 调用协议 包含 单项取值:openai,openai_async,http_json,grpc
 	ProtocolIn []string `protobuf:"bytes,621,rep,name=protocolIn,proto3" json:"protocolIn,omitempty"`
-	// Endpoint 安全配置引用 包含
-	EndpointRefIn []string `protobuf:"bytes,641,rep,name=endpointRefIn,proto3" json:"endpointRefIn,omitempty"`
 	// 模型标识 包含
 	ModelIn []string `protobuf:"bytes,661,rep,name=modelIn,proto3" json:"modelIn,omitempty"`
 	// 供应商模型版本 包含
@@ -5559,13 +5537,6 @@ func (x *ListAnalysisModelProfileRequest) GetProvider() string {
 func (x *ListAnalysisModelProfileRequest) GetProtocol() string {
 	if x != nil && x.Protocol != nil {
 		return *x.Protocol
-	}
-	return ""
-}
-
-func (x *ListAnalysisModelProfileRequest) GetEndpointRef() string {
-	if x != nil && x.EndpointRef != nil {
-		return *x.EndpointRef
 	}
 	return ""
 }
@@ -5706,13 +5677,6 @@ func (x *ListAnalysisModelProfileRequest) GetProviderIn() []string {
 func (x *ListAnalysisModelProfileRequest) GetProtocolIn() []string {
 	if x != nil {
 		return x.ProtocolIn
-	}
-	return nil
-}
-
-func (x *ListAnalysisModelProfileRequest) GetEndpointRefIn() []string {
-	if x != nil {
-		return x.EndpointRefIn
 	}
 	return nil
 }
@@ -12932,7 +12896,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x15OneAnalysisJobRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
 	"\x17MultiAnalysisJobRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x92\x1e\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa7\x1e\n" +
 	"\x17QueryAnalysisJobRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x12)\n" +
@@ -13021,9 +12985,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H*R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H+R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H,R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H-R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H.R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H/R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H-R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H.R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H/R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\x10\n" +
@@ -13075,7 +13040,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x94\x1e\n" +
+	"\a_offset\"\xa9\x1e\n" +
 	"\x16ListAnalysisJobRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\btenantID\x18\x02 \x01(\tH\x01R\btenantID\x88\x01\x01\x12)\n" +
@@ -13164,9 +13129,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H*R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H+R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H,R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H-R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H.R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H/R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H-R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H.R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H/R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_tenantIDB\x10\n" +
@@ -13267,7 +13233,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x1aOneAnalysisJobStageRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
 	"\x1cMultiAnalysisJobStageRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc0\x0e\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xd5\x0e\n" +
 	"\x1cQueryAnalysisJobStageRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x19\n" +
 	"\x05jobID\x18\x02 \x01(\tH\x01R\x05jobID\x88\x01\x01\x12!\n" +
@@ -13311,9 +13277,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x16R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x17R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x18R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1aR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x1bR\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1aR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1bR\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\b\n" +
 	"\x06_jobIDB\f\n" +
@@ -13347,7 +13314,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xc2\x0e\n" +
+	"\a_offset\"\xd7\x0e\n" +
 	"\x1bListAnalysisJobStageRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x19\n" +
 	"\x05jobID\x18\x02 \x01(\tH\x01R\x05jobID\x88\x01\x01\x12!\n" +
@@ -13391,9 +13358,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x16R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x17R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x18R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1aR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x1bR\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1aR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1bR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\b\n" +
 	"\x06_jobIDB\f\n" +
@@ -13485,7 +13453,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"!OneAnalysisModelInvocationRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"A\n" +
 	"#MultiAnalysisModelInvocationRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf1\x11\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x86\x12\n" +
 	"#QueryAnalysisModelInvocationRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x19\n" +
 	"\x05jobID\x18\x02 \x01(\tH\x01R\x05jobID\x88\x01\x01\x12\x1d\n" +
@@ -13546,9 +13514,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x1cR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1dR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1eR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1fR\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H!R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1fR\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H!R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\b\n" +
 	"\x06_jobIDB\n" +
@@ -13589,7 +13558,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xf3\x11\n" +
+	"\a_offset\"\x88\x12\n" +
 	"\"ListAnalysisModelInvocationRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x19\n" +
 	"\x05jobID\x18\x02 \x01(\tH\x01R\x05jobID\x88\x01\x01\x12\x1d\n" +
@@ -13650,9 +13619,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x1cR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1dR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1eR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1fR\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H!R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1fR\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H!R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\b\n" +
 	"\x06_jobIDB\n" +
@@ -13743,7 +13713,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x1eOneAnalysisModelProfileRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\">\n" +
 	" MultiAnalysisModelProfileRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa5\x14\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xdc\x13\n" +
 	" QueryAnalysisModelProfileRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x1d\n" +
@@ -13752,32 +13722,31 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"capability\x18\x04 \x01(\tB6\xbaH3r1R\x03asrR\x03vadR\vdiarizationR\talignmentR\x03ocrR\x03vlmR\x03llmH\x03R\n" +
 	"capability\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x05 \x01(\tH\x04R\bprovider\x88\x01\x01\x12M\n" +
-	"\bprotocol\x18\x06 \x01(\tB,\xbaH)r'R\x06openaiR\fopenai_asyncR\thttp_jsonR\x04grpcH\x05R\bprotocol\x88\x01\x01\x12%\n" +
-	"\vendpointRef\x18\a \x01(\tH\x06R\vendpointRef\x88\x01\x01\x12\x19\n" +
-	"\x05model\x18\b \x01(\tH\aR\x05model\x88\x01\x01\x12'\n" +
-	"\fmodelVersion\x18\t \x01(\tH\bR\fmodelVersion\x88\x01\x01\x12P\n" +
+	"\bprotocol\x18\x06 \x01(\tB,\xbaH)r'R\x06openaiR\fopenai_asyncR\thttp_jsonR\x04grpcH\x05R\bprotocol\x88\x01\x01\x12\x19\n" +
+	"\x05model\x18\b \x01(\tH\x06R\x05model\x88\x01\x01\x12'\n" +
+	"\fmodelVersion\x18\t \x01(\tH\aR\fmodelVersion\x88\x01\x01\x12P\n" +
 	"\x06status\x18\f \x01(\tB3\xbaH0r.R\x05draftR\x06activeR\binactiveR\ainvalidR\n" +
-	"deprecatedH\tR\x06status\x88\x01\x01\x121\n" +
-	"\x11lastTestErrorCode\x18\r \x01(\tH\n" +
-	"R\x11lastTestErrorCode\x88\x01\x01\x12#\n" +
+	"deprecatedH\bR\x06status\x88\x01\x01\x121\n" +
+	"\x11lastTestErrorCode\x18\r \x01(\tH\tR\x11lastTestErrorCode\x88\x01\x01\x12#\n" +
 	"\n" +
-	"lastTestAt\x18\x0e \x01(\x03H\vR\n" +
+	"lastTestAt\x18\x0e \x01(\x03H\n" +
+	"R\n" +
 	"lastTestAt\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\fR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\vR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\rR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\fR\n" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\x0eR\x06switch\x88\x01\x01\x12\x1a\n" +
-	"\x05title\x18\xdb\x01 \x01(\tH\x0fR\x05title\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x10R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x11R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x12R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\rR\x06switch\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\x0eR\x05title\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x0fR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x10R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x11R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x17\n" +
 	"\x06codeIn\x18\x9d\x04 \x03(\tR\x06codeIn\x12 \n" +
-	"\bcodeLike\x18\xa3\x04 \x01(\tH\x13R\bcodeLike\x88\x01\x01\x12\x1d\n" +
+	"\bcodeLike\x18\xa3\x04 \x01(\tH\x12R\bcodeLike\x88\x01\x01\x12\x1d\n" +
 	"\tversionIn\x18\xb1\x04 \x03(\tR\tversionIn\x12#\n" +
 	"\fcapabilityIn\x18\xc5\x04 \x03(\tR\fcapabilityIn\x12\x1f\n" +
 	"\n" +
@@ -13785,30 +13754,30 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"providerIn\x12\x1f\n" +
 	"\n" +
 	"protocolIn\x18\xed\x04 \x03(\tR\n" +
-	"protocolIn\x12%\n" +
-	"\rendpointRefIn\x18\x81\x05 \x03(\tR\rendpointRefIn\x12\x19\n" +
+	"protocolIn\x12\x19\n" +
 	"\amodelIn\x18\x95\x05 \x03(\tR\amodelIn\x12'\n" +
 	"\x0emodelVersionIn\x18\xa9\x05 \x03(\tR\x0emodelVersionIn\x12\x1b\n" +
 	"\bstatusIn\x18\xe5\x05 \x03(\tR\bstatusIn\x12!\n" +
 	"\vstatusNotIn\x18\xe6\x05 \x03(\tR\vstatusNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x14R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x15R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x16R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x17R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x18R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x19R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1aR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1bR\rupdateTimeLte\x88\x01\x01\x12\"\n" +
-	"\ttitleLike\x18\x97& \x01(\tH\x1cR\ttitleLike\x88\x01\x01\x12(\n" +
-	"\ftitleNotLike\x18\x98& \x01(\tH\x1dR\ftitleNotLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1eR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x13R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x14R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x15R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x16R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x17R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x18R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x19R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1aR\rupdateTimeLte\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH\x1bR\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH\x1cR\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1dR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1fR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1eR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H!R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1fR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\n" +
@@ -13816,8 +13785,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\b_versionB\r\n" +
 	"\v_capabilityB\v\n" +
 	"\t_providerB\v\n" +
-	"\t_protocolB\x0e\n" +
-	"\f_endpointRefB\b\n" +
+	"\t_protocolB\b\n" +
 	"\x06_modelB\x0f\n" +
 	"\r_modelVersionB\t\n" +
 	"\a_statusB\x14\n" +
@@ -13845,7 +13813,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xa7\x14\n" +
+	"\a_offset\"\xde\x13\n" +
 	"\x1fListAnalysisModelProfileRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x1d\n" +
@@ -13854,32 +13822,31 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"capability\x18\x04 \x01(\tB6\xbaH3r1R\x03asrR\x03vadR\vdiarizationR\talignmentR\x03ocrR\x03vlmR\x03llmH\x03R\n" +
 	"capability\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x05 \x01(\tH\x04R\bprovider\x88\x01\x01\x12M\n" +
-	"\bprotocol\x18\x06 \x01(\tB,\xbaH)r'R\x06openaiR\fopenai_asyncR\thttp_jsonR\x04grpcH\x05R\bprotocol\x88\x01\x01\x12%\n" +
-	"\vendpointRef\x18\a \x01(\tH\x06R\vendpointRef\x88\x01\x01\x12\x19\n" +
-	"\x05model\x18\b \x01(\tH\aR\x05model\x88\x01\x01\x12'\n" +
-	"\fmodelVersion\x18\t \x01(\tH\bR\fmodelVersion\x88\x01\x01\x12P\n" +
+	"\bprotocol\x18\x06 \x01(\tB,\xbaH)r'R\x06openaiR\fopenai_asyncR\thttp_jsonR\x04grpcH\x05R\bprotocol\x88\x01\x01\x12\x19\n" +
+	"\x05model\x18\b \x01(\tH\x06R\x05model\x88\x01\x01\x12'\n" +
+	"\fmodelVersion\x18\t \x01(\tH\aR\fmodelVersion\x88\x01\x01\x12P\n" +
 	"\x06status\x18\f \x01(\tB3\xbaH0r.R\x05draftR\x06activeR\binactiveR\ainvalidR\n" +
-	"deprecatedH\tR\x06status\x88\x01\x01\x121\n" +
-	"\x11lastTestErrorCode\x18\r \x01(\tH\n" +
-	"R\x11lastTestErrorCode\x88\x01\x01\x12#\n" +
+	"deprecatedH\bR\x06status\x88\x01\x01\x121\n" +
+	"\x11lastTestErrorCode\x18\r \x01(\tH\tR\x11lastTestErrorCode\x88\x01\x01\x12#\n" +
 	"\n" +
-	"lastTestAt\x18\x0e \x01(\x03H\vR\n" +
+	"lastTestAt\x18\x0e \x01(\x03H\n" +
+	"R\n" +
 	"lastTestAt\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\fR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\vR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\rR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\fR\n" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\x0eR\x06switch\x88\x01\x01\x12\x1a\n" +
-	"\x05title\x18\xdb\x01 \x01(\tH\x0fR\x05title\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x10R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x11R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x12R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\rR\x06switch\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\x0eR\x05title\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x0fR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x10R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x11R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x17\n" +
 	"\x06codeIn\x18\x9d\x04 \x03(\tR\x06codeIn\x12 \n" +
-	"\bcodeLike\x18\xa3\x04 \x01(\tH\x13R\bcodeLike\x88\x01\x01\x12\x1d\n" +
+	"\bcodeLike\x18\xa3\x04 \x01(\tH\x12R\bcodeLike\x88\x01\x01\x12\x1d\n" +
 	"\tversionIn\x18\xb1\x04 \x03(\tR\tversionIn\x12#\n" +
 	"\fcapabilityIn\x18\xc5\x04 \x03(\tR\fcapabilityIn\x12\x1f\n" +
 	"\n" +
@@ -13887,30 +13854,30 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"providerIn\x12\x1f\n" +
 	"\n" +
 	"protocolIn\x18\xed\x04 \x03(\tR\n" +
-	"protocolIn\x12%\n" +
-	"\rendpointRefIn\x18\x81\x05 \x03(\tR\rendpointRefIn\x12\x19\n" +
+	"protocolIn\x12\x19\n" +
 	"\amodelIn\x18\x95\x05 \x03(\tR\amodelIn\x12'\n" +
 	"\x0emodelVersionIn\x18\xa9\x05 \x03(\tR\x0emodelVersionIn\x12\x1b\n" +
 	"\bstatusIn\x18\xe5\x05 \x03(\tR\bstatusIn\x12!\n" +
 	"\vstatusNotIn\x18\xe6\x05 \x03(\tR\vstatusNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x14R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x15R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x16R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x17R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x18R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x19R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1aR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1bR\rupdateTimeLte\x88\x01\x01\x12\"\n" +
-	"\ttitleLike\x18\x97& \x01(\tH\x1cR\ttitleLike\x88\x01\x01\x12(\n" +
-	"\ftitleNotLike\x18\x98& \x01(\tH\x1dR\ftitleNotLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1eR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x13R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x14R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x15R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x16R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x17R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x18R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x19R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1aR\rupdateTimeLte\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH\x1bR\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH\x1cR\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1dR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1fR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1eR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H!R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1fR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\n" +
@@ -13918,8 +13885,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\b_versionB\r\n" +
 	"\v_capabilityB\v\n" +
 	"\t_providerB\v\n" +
-	"\t_protocolB\x0e\n" +
-	"\f_endpointRefB\b\n" +
+	"\t_protocolB\b\n" +
 	"\x06_modelB\x0f\n" +
 	"\r_modelVersionB\t\n" +
 	"\a_statusB\x14\n" +
@@ -14048,7 +14014,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x1aOneAnalysisPipelineRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
 	"\x1cMultiAnalysisPipelineRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xaf\f\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc4\f\n" +
 	"\x1cQueryAnalysisPipelineRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -14081,9 +14047,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x13R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x14R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x15R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x14R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x15R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\x11\n" +
@@ -14106,7 +14073,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xb1\f\n" +
+	"\a_offset\"\xc6\f\n" +
 	"\x1bListAnalysisPipelineRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -14139,9 +14106,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x13R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x14R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x15R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x14R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\x11\n" +
@@ -14309,7 +14277,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"!OneAnalysisPipelineVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"A\n" +
 	"#MultiAnalysisPipelineVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xce\x1b\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe3\x1b\n" +
 	"#QueryAnalysisPipelineVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x123\n" +
 	"\x12analysisPipelineID\x18\x02 \x01(\tH\x01R\x12analysisPipelineID\x88\x01\x01\x12\x1d\n" +
@@ -14381,9 +14349,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H$R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H%R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H&R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H'R\x10publishedTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H(R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H)R\x06offset\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H'R\x10publishedTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H(R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H)R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x15\n" +
 	"\x13_analysisPipelineIDB\n" +
@@ -14428,7 +14397,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd0\x1b\n" +
+	"\a_offset\"\xe5\x1b\n" +
 	"\"ListAnalysisPipelineVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x123\n" +
 	"\x12analysisPipelineID\x18\x02 \x01(\tH\x01R\x12analysisPipelineID\x88\x01\x01\x12\x1d\n" +
@@ -14500,9 +14469,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H$R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H%R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H&R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H'R\x10publishedTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H(R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H)R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H'R\x10publishedTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H(R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H)R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x15\n" +
 	"\x13_analysisPipelineIDB\n" +
@@ -14605,7 +14575,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x18OneAnalysisSchemaRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x1aMultiAnalysisSchemaRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xad\f\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc2\f\n" +
 	"\x1aQueryAnalysisSchemaRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -14638,9 +14608,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x13R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x14R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x15R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x14R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x15R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\x11\n" +
@@ -14663,7 +14634,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xaf\f\n" +
+	"\a_offset\"\xc4\f\n" +
 	"\x19ListAnalysisSchemaRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -14696,9 +14667,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x13R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x14R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x15R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x14R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\x11\n" +
@@ -14817,7 +14789,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x1fOneAnalysisSchemaVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"?\n" +
 	"!MultiAnalysisSchemaVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xeb\x14\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x80\x15\n" +
 	"!QueryAnalysisSchemaVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12/\n" +
 	"\x10analysisSchemaID\x18\x02 \x01(\tH\x01R\x10analysisSchemaID\x88\x01\x01\x12\x1d\n" +
@@ -14877,9 +14849,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1eR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H\x1fR\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H!R\x10publishedTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\"R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H#R\x06offset\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H!R\x10publishedTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\"R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H#R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x13\n" +
 	"\x11_analysisSchemaIDB\n" +
@@ -14918,7 +14891,7 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xed\x14\n" +
+	"\a_offset\"\x82\x15\n" +
 	" ListAnalysisSchemaVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12/\n" +
 	"\x10analysisSchemaID\x18\x02 \x01(\tH\x01R\x10analysisSchemaID\x88\x01\x01\x12\x1d\n" +
@@ -14978,9 +14951,10 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1eR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H\x1fR\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H!R\x10publishedTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\"R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H#R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H!R\x10publishedTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\"R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H#R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x13\n" +
 	"\x11_analysisSchemaIDB\n" +

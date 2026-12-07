@@ -1,0 +1,2 @@
+server:
+  httpManage: {addr: "0.0.0.0:11012", timeout: 15s}

@@ -1205,232 +1205,6 @@ func (x *GetPublicFileAccessReply) GetErrors() map[string]string {
 	return nil
 }
 
-// 清理文档内容中的预签名 URL 请求
-type CleanPresignedURLsInContentRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 配置 ID 如为空则使用默认配置
-	Bucket string `protobuf:"bytes,1,opt,name=bucket,proto3" json:"bucket,omitempty"`
-	// 服务
-	Service string `protobuf:"bytes,2,opt,name=service,proto3" json:"service,omitempty"`
-	// 文档内容（可能是 markdown、HTML 或其他格式）
-	Content       string `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CleanPresignedURLsInContentRequest) Reset() {
-	*x = CleanPresignedURLsInContentRequest{}
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CleanPresignedURLsInContentRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CleanPresignedURLsInContentRequest) ProtoMessage() {}
-
-func (x *CleanPresignedURLsInContentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CleanPresignedURLsInContentRequest.ProtoReflect.Descriptor instead.
-func (*CleanPresignedURLsInContentRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{15}
-}
-
-func (x *CleanPresignedURLsInContentRequest) GetBucket() string {
-	if x != nil {
-		return x.Bucket
-	}
-	return ""
-}
-
-func (x *CleanPresignedURLsInContentRequest) GetService() string {
-	if x != nil {
-		return x.Service
-	}
-	return ""
-}
-
-func (x *CleanPresignedURLsInContentRequest) GetContent() string {
-	if x != nil {
-		return x.Content
-	}
-	return ""
-}
-
-// 重新授权文档内容中的 URL 请求
-type ReauthorizeURLsInContentRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 配置 ID 如为空则使用默认配置
-	Bucket string `protobuf:"bytes,1,opt,name=bucket,proto3" json:"bucket,omitempty"`
-	// 服务
-	Service string `protobuf:"bytes,2,opt,name=service,proto3" json:"service,omitempty"`
-	// 文档内容（可能是 markdown、HTML 或其他格式）
-	Content string `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
-	// 预签名 URL 过期时间（秒），默认 3600（1小时），最大 604800（7天）
-	Expires       *int32 `protobuf:"varint,4,opt,name=expires,proto3,oneof" json:"expires,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ReauthorizeURLsInContentRequest) Reset() {
-	*x = ReauthorizeURLsInContentRequest{}
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[16]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ReauthorizeURLsInContentRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ReauthorizeURLsInContentRequest) ProtoMessage() {}
-
-func (x *ReauthorizeURLsInContentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[16]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ReauthorizeURLsInContentRequest.ProtoReflect.Descriptor instead.
-func (*ReauthorizeURLsInContentRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{16}
-}
-
-func (x *ReauthorizeURLsInContentRequest) GetBucket() string {
-	if x != nil {
-		return x.Bucket
-	}
-	return ""
-}
-
-func (x *ReauthorizeURLsInContentRequest) GetService() string {
-	if x != nil {
-		return x.Service
-	}
-	return ""
-}
-
-func (x *ReauthorizeURLsInContentRequest) GetContent() string {
-	if x != nil {
-		return x.Content
-	}
-	return ""
-}
-
-func (x *ReauthorizeURLsInContentRequest) GetExpires() int32 {
-	if x != nil && x.Expires != nil {
-		return *x.Expires
-	}
-	return 0
-}
-
-// 重新授权文档内容中的 URL 响应（统计字段与 GetPrivateFileAccessReply
-// 一致，便于调用方观测批量结果）
-type ReauthorizeURLsInContentReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 与 api.apicommon.Str 一致（原 RPC 返回 Str），便于
-	// JSON/只读主文案的客户端兼容
-	Value string `protobuf:"bytes,1,opt,name=value,proto3" json:"value,omitempty"`
-	// 整体状态（英文单词）：allSuccess | partialSuccess | allFailed
-	Status        string            `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
-	Total         int32             `protobuf:"varint,3,opt,name=total,proto3" json:"total,omitempty"`
-	Succeeded     int32             `protobuf:"varint,4,opt,name=succeeded,proto3" json:"succeeded,omitempty"`
-	Failed        int32             `protobuf:"varint,5,opt,name=failed,proto3" json:"failed,omitempty"`
-	Errors        map[string]string `protobuf:"bytes,6,rep,name=errors,proto3" json:"errors,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ReauthorizeURLsInContentReply) Reset() {
-	*x = ReauthorizeURLsInContentReply{}
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[17]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ReauthorizeURLsInContentReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ReauthorizeURLsInContentReply) ProtoMessage() {}
-
-func (x *ReauthorizeURLsInContentReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[17]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ReauthorizeURLsInContentReply.ProtoReflect.Descriptor instead.
-func (*ReauthorizeURLsInContentReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{17}
-}
-
-func (x *ReauthorizeURLsInContentReply) GetValue() string {
-	if x != nil {
-		return x.Value
-	}
-	return ""
-}
-
-func (x *ReauthorizeURLsInContentReply) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *ReauthorizeURLsInContentReply) GetTotal() int32 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *ReauthorizeURLsInContentReply) GetSucceeded() int32 {
-	if x != nil {
-		return x.Succeeded
-	}
-	return 0
-}
-
-func (x *ReauthorizeURLsInContentReply) GetFailed() int32 {
-	if x != nil {
-		return x.Failed
-	}
-	return 0
-}
-
-func (x *ReauthorizeURLsInContentReply) GetErrors() map[string]string {
-	if x != nil {
-		return x.Errors
-	}
-	return nil
-}
-
 // StorageSizeDisplay 字节大小与人类可读展示（服务端按数值自适应单位，如
 // B、KB、MB、GB、TB）
 type StorageSizeDisplay struct {
@@ -1445,7 +1219,7 @@ type StorageSizeDisplay struct {
 
 func (x *StorageSizeDisplay) Reset() {
 	*x = StorageSizeDisplay{}
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[18]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1457,7 +1231,7 @@ func (x *StorageSizeDisplay) String() string {
 func (*StorageSizeDisplay) ProtoMessage() {}
 
 func (x *StorageSizeDisplay) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[18]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1470,7 +1244,7 @@ func (x *StorageSizeDisplay) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StorageSizeDisplay.ProtoReflect.Descriptor instead.
 func (*StorageSizeDisplay) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{18}
+	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *StorageSizeDisplay) GetSizeBytes() int64 {
@@ -1500,7 +1274,7 @@ type TenantFirstLevelDirUsageItem struct {
 
 func (x *TenantFirstLevelDirUsageItem) Reset() {
 	*x = TenantFirstLevelDirUsageItem{}
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[19]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1512,7 +1286,7 @@ func (x *TenantFirstLevelDirUsageItem) String() string {
 func (*TenantFirstLevelDirUsageItem) ProtoMessage() {}
 
 func (x *TenantFirstLevelDirUsageItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[19]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1525,7 +1299,7 @@ func (x *TenantFirstLevelDirUsageItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantFirstLevelDirUsageItem.ProtoReflect.Descriptor instead.
 func (*TenantFirstLevelDirUsageItem) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{19}
+	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *TenantFirstLevelDirUsageItem) GetFirstLevelDir() string {
@@ -1555,7 +1329,7 @@ type GetTenantStorageUsageRequest struct {
 
 func (x *GetTenantStorageUsageRequest) Reset() {
 	*x = GetTenantStorageUsageRequest{}
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1567,7 +1341,7 @@ func (x *GetTenantStorageUsageRequest) String() string {
 func (*GetTenantStorageUsageRequest) ProtoMessage() {}
 
 func (x *GetTenantStorageUsageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1580,7 +1354,7 @@ func (x *GetTenantStorageUsageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTenantStorageUsageRequest.ProtoReflect.Descriptor instead.
 func (*GetTenantStorageUsageRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{20}
+	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetTenantStorageUsageRequest) GetBucket() string {
@@ -1613,7 +1387,7 @@ type GetTenantStorageUsageReply struct {
 
 func (x *GetTenantStorageUsageReply) Reset() {
 	*x = GetTenantStorageUsageReply{}
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[21]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1625,7 +1399,7 @@ func (x *GetTenantStorageUsageReply) String() string {
 func (*GetTenantStorageUsageReply) ProtoMessage() {}
 
 func (x *GetTenantStorageUsageReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[21]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1638,7 +1412,7 @@ func (x *GetTenantStorageUsageReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTenantStorageUsageReply.ProtoReflect.Descriptor instead.
 func (*GetTenantStorageUsageReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{21}
+	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetTenantStorageUsageReply) GetTotal() *StorageSizeDisplay {
@@ -1680,7 +1454,7 @@ type UploadFromURLRequest struct {
 
 func (x *UploadFromURLRequest) Reset() {
 	*x = UploadFromURLRequest{}
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1692,7 +1466,7 @@ func (x *UploadFromURLRequest) String() string {
 func (*UploadFromURLRequest) ProtoMessage() {}
 
 func (x *UploadFromURLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1705,7 +1479,7 @@ func (x *UploadFromURLRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadFromURLRequest.ProtoReflect.Descriptor instead.
 func (*UploadFromURLRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{22}
+	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *UploadFromURLRequest) GetSourceURL() string {
@@ -1775,7 +1549,7 @@ type ManageGetUploadCredentialRequest struct {
 
 func (x *ManageGetUploadCredentialRequest) Reset() {
 	*x = ManageGetUploadCredentialRequest{}
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[23]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1787,7 +1561,7 @@ func (x *ManageGetUploadCredentialRequest) String() string {
 func (*ManageGetUploadCredentialRequest) ProtoMessage() {}
 
 func (x *ManageGetUploadCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[23]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1800,7 +1574,7 @@ func (x *ManageGetUploadCredentialRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManageGetUploadCredentialRequest.ProtoReflect.Descriptor instead.
 func (*ManageGetUploadCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{23}
+	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ManageGetUploadCredentialRequest) GetTenantID() string {
@@ -1828,7 +1602,7 @@ type ManageConfirmTemporaryUploadsRequest struct {
 
 func (x *ManageConfirmTemporaryUploadsRequest) Reset() {
 	*x = ManageConfirmTemporaryUploadsRequest{}
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1840,7 +1614,7 @@ func (x *ManageConfirmTemporaryUploadsRequest) String() string {
 func (*ManageConfirmTemporaryUploadsRequest) ProtoMessage() {}
 
 func (x *ManageConfirmTemporaryUploadsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1853,7 +1627,7 @@ func (x *ManageConfirmTemporaryUploadsRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ManageConfirmTemporaryUploadsRequest.ProtoReflect.Descriptor instead.
 func (*ManageConfirmTemporaryUploadsRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{24}
+	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ManageConfirmTemporaryUploadsRequest) GetTenantID() string {
@@ -1881,7 +1655,7 @@ type ManageGetPrivateFileAccessRequest struct {
 
 func (x *ManageGetPrivateFileAccessRequest) Reset() {
 	*x = ManageGetPrivateFileAccessRequest{}
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1893,7 +1667,7 @@ func (x *ManageGetPrivateFileAccessRequest) String() string {
 func (*ManageGetPrivateFileAccessRequest) ProtoMessage() {}
 
 func (x *ManageGetPrivateFileAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1906,7 +1680,7 @@ func (x *ManageGetPrivateFileAccessRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ManageGetPrivateFileAccessRequest.ProtoReflect.Descriptor instead.
 func (*ManageGetPrivateFileAccessRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{25}
+	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ManageGetPrivateFileAccessRequest) GetTenantID() string {
@@ -1934,7 +1708,7 @@ type ManageGetFileMetadataRequest struct {
 
 func (x *ManageGetFileMetadataRequest) Reset() {
 	*x = ManageGetFileMetadataRequest{}
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[26]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1946,7 +1720,7 @@ func (x *ManageGetFileMetadataRequest) String() string {
 func (*ManageGetFileMetadataRequest) ProtoMessage() {}
 
 func (x *ManageGetFileMetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[26]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1959,7 +1733,7 @@ func (x *ManageGetFileMetadataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManageGetFileMetadataRequest.ProtoReflect.Descriptor instead.
 func (*ManageGetFileMetadataRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{26}
+	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ManageGetFileMetadataRequest) GetTenantID() string {
@@ -1987,7 +1761,7 @@ type ManageDeleteObjectsRequest struct {
 
 func (x *ManageDeleteObjectsRequest) Reset() {
 	*x = ManageDeleteObjectsRequest{}
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[27]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1999,7 +1773,7 @@ func (x *ManageDeleteObjectsRequest) String() string {
 func (*ManageDeleteObjectsRequest) ProtoMessage() {}
 
 func (x *ManageDeleteObjectsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_plus_message_proto_msgTypes[27]
+	mi := &file_base_static_v1_plus_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2012,7 +1786,7 @@ func (x *ManageDeleteObjectsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManageDeleteObjectsRequest.ProtoReflect.Descriptor instead.
 func (*ManageDeleteObjectsRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{27}
+	return file_base_static_v1_plus_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ManageDeleteObjectsRequest) GetTenantID() string {
@@ -2033,34 +1807,34 @@ var File_base_static_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_static_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"!base/static/v1/plus_message.proto\x12\x0fapi.base.static\x1a\x1bbuf/validate/validate.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"}\n" +
-	"\rCDNAuthConfig\x12\x1a\n" +
-	"\bauthType\x18\x01 \x01(\tR\bauthType\x12\x18\n" +
-	"\aauthKey\x18\x02 \x01(\tR\aauthKey\x12\x18\n" +
-	"\aexpires\x18\x03 \x01(\x05R\aexpires\x12\x1c\n" +
-	"\tauthParam\x18\x04 \x01(\tR\tauthParam\"\xdd\x03\n" +
-	"\fBucketConfig\x12\x18\n" +
-	"\aservice\x18\x01 \x01(\tR\aservice\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
-	"\x06region\x18\x03 \x01(\tR\x06region\x12\x16\n" +
-	"\x06bucket\x18\x04 \x01(\tR\x06bucket\x12\x1a\n" +
-	"\bendpoint\x18\x05 \x01(\tR\bendpoint\x12\x10\n" +
-	"\x03dir\x18\a \x01(\tR\x03dir\x12\x12\n" +
-	"\x04desc\x18\b \x01(\tR\x04desc\x12\x1c\n" +
-	"\tpublicDir\x18\t \x01(\tR\tpublicDir\x128\n" +
+	"!base/static/v1/plus_message.proto\x12\x0fapi.base.static\x1a\x1bbuf/validate/validate.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"\xa6\x01\n" +
+	"\rCDNAuthConfig\x12#\n" +
+	"\bauthType\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18 R\bauthType\x12\"\n" +
+	"\aauthKey\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\aauthKey\x12%\n" +
+	"\aexpires\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x80\xf5$(\x00R\aexpires\x12%\n" +
+	"\tauthParam\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18@R\tauthParam\"\xc7\x04\n" +
+	"\fBucketConfig\x12!\n" +
+	"\aservice\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\aservice\x12\x1c\n" +
+	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x04name\x12\x1f\n" +
+	"\x06region\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18?R\x06region\x12\x1f\n" +
+	"\x06bucket\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x06bucket\x12$\n" +
+	"\bendpoint\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\bendpoint\x12\x1a\n" +
+	"\x03dir\x18\a \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x03dir\x12\x1c\n" +
+	"\x04desc\x18\b \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\x04desc\x12%\n" +
+	"\tpublicDir\x18\t \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\tpublicDir\x128\n" +
 	"\acdnAuth\x18\n" +
-	" \x01(\v2\x1e.api.base.static.CDNAuthConfigR\acdnAuth\x12\x18\n" +
-	"\acdnHost\x18\v \x01(\tR\acdnHost\x12*\n" +
-	"\x10internalEndpoint\x18\f \x01(\tR\x10internalEndpoint\x12A\n" +
-	"\x19internalEndpointPathStyle\x18\r \x01(\bH\x00R\x19internalEndpointPathStyle\x88\x01\x01\x12(\n" +
-	"\x0fsigningEndpoint\x18\x0e \x01(\tR\x0fsigningEndpointB\x1c\n" +
-	"\x1a_internalEndpointPathStyleJ\x04\b\x06\x10\a\"\x97\x02\n" +
-	"\x1aGetUploadCredentialRequest\x12\x16\n" +
-	"\x06bucket\x18\x01 \x01(\tR\x06bucket\x12\x18\n" +
-	"\aservice\x18\x02 \x01(\tR\aservice\x12\x10\n" +
-	"\x03dir\x18\x03 \x01(\tR\x03dir\x12\x12\n" +
-	"\x04type\x18\x04 \x01(\tR\x04type\x12\x1a\n" +
-	"\bfilename\x18\x05 \x01(\tR\bfilename\x12\x1d\n" +
+	" \x01(\v2\x1e.api.base.static.CDNAuthConfigR\acdnAuth\x12\"\n" +
+	"\acdnHost\x18\v \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\acdnHost\x124\n" +
+	"\x10internalEndpoint\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\x10internalEndpoint\x12A\n" +
+	"\x19internalEndpointPathStyle\x18\r \x01(\bH\x00R\x19internalEndpointPathStyle\x88\x01\x01\x122\n" +
+	"\x0fsigningEndpoint\x18\x0e \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\x0fsigningEndpointB\x1c\n" +
+	"\x1a_internalEndpointPathStyleJ\x04\b\x06\x10\a\"\xc6\x02\n" +
+	"\x1aGetUploadCredentialRequest\x12\x1f\n" +
+	"\x06bucket\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x06bucket\x12!\n" +
+	"\aservice\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\aservice\x12\x1a\n" +
+	"\x03dir\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x03dir\x12\x1b\n" +
+	"\x04type\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04type\x12$\n" +
+	"\bfilename\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\bfilename\x12\x1d\n" +
 	"\aprivate\x18\x06 \x01(\bH\x00R\aprivate\x88\x01\x01\x12\x1d\n" +
 	"\aexpires\x18\a \x01(\x05H\x01R\aexpires\x88\x01\x01\x12!\n" +
 	"\ttemporary\x18\b \x01(\bH\x02R\ttemporary\x88\x01\x01B\n" +
@@ -2069,11 +1843,11 @@ const file_base_static_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"\b_expiresB\f\n" +
 	"\n" +
-	"_temporary\"\xdb\x01\n" +
-	"!GetUploadCredentialByMicroRequest\x12\x10\n" +
-	"\x03dir\x18\x01 \x01(\tR\x03dir\x12\x12\n" +
-	"\x04type\x18\x02 \x01(\tR\x04type\x12\x1a\n" +
-	"\bfilename\x18\x03 \x01(\tR\bfilename\x12\x18\n" +
+	"_temporary\"\xf8\x01\n" +
+	"!GetUploadCredentialByMicroRequest\x12\x1a\n" +
+	"\x03dir\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x03dir\x12\x1b\n" +
+	"\x04type\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04type\x12$\n" +
+	"\bfilename\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\bfilename\x12\x18\n" +
 	"\aprivate\x18\x04 \x01(\bR\aprivate\x12\x1d\n" +
 	"\aexpires\x18\x05 \x01(\x05H\x00R\aexpires\x88\x01\x01\x12!\n" +
 	"\ttemporary\x18\x06 \x01(\bH\x01R\ttemporary\x88\x01\x01B\n" +
@@ -2092,18 +1866,19 @@ const file_base_static_v1_plus_message_proto_rawDesc = "" +
 	"\x04urls\x18\x01 \x03(\v27.api.base.static.ConfirmTemporaryUploadsReply.UrlsEntryR\x04urls\x1a7\n" +
 	"\tUrlsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"h\n" +
-	"\x14DeleteObjectsRequest\x12\x16\n" +
-	"\x06bucket\x18\x01 \x01(\tR\x06bucket\x12\x18\n" +
-	"\aservice\x18\x02 \x01(\tR\aservice\x12\x1e\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x8c\x01\n" +
+	"\x14DeleteObjectsRequest\x12\x1f\n" +
+	"\x06bucket\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x06bucket\x12!\n" +
+	"\aservice\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\aservice\x120\n" +
 	"\n" +
-	"keysOrURLs\x18\x03 \x03(\tR\n" +
+	"keysOrURLs\x18\x03 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10\xc8\x01\"\x05r\x03\x18\x80@R\n" +
 	"keysOrURLs\"\x14\n" +
-	"\x12DeleteObjectsReply\"\x88\x01\n" +
-	"\x16GetFileMetadataRequest\x12\x16\n" +
-	"\x06bucket\x18\x01 \x01(\tR\x06bucket\x12\x18\n" +
-	"\aservice\x18\x02 \x01(\tR\aservice\x12\x1a\n" +
-	"\bkeyOrURL\x18\x03 \x01(\tR\bkeyOrURL\x12 \n" +
+	"\x12DeleteObjectsReply\"\xa4\x01\n" +
+	"\x16GetFileMetadataRequest\x12\x1f\n" +
+	"\x06bucket\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x06bucket\x12!\n" +
+	"\aservice\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\aservice\x12$\n" +
+	"\bkeyOrURL\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80@R\bkeyOrURL\x12 \n" +
 	"\vstorageOnly\x18\x04 \x01(\bR\vstorageOnly\"\xac\x03\n" +
 	"\x14GetFileMetadataReply\x12\x12\n" +
 	"\x04hash\x18\x01 \x01(\tR\x04hash\x12\x12\n" +
@@ -2117,12 +1892,13 @@ const file_base_static_v1_plus_message_proto_rawDesc = "" +
 	"\x11stableArtifactURI\x18\t \x01(\tR\x11stableArtifactURI\x1a;\n" +
 	"\rMetadataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x9a\x01\n" +
-	"\x1bGetPrivateFileAccessRequest\x12\x16\n" +
-	"\x06bucket\x18\x01 \x01(\tR\x06bucket\x12\x18\n" +
-	"\aservice\x18\x02 \x01(\tR\aservice\x12\x1e\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xbe\x01\n" +
+	"\x1bGetPrivateFileAccessRequest\x12\x1f\n" +
+	"\x06bucket\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x06bucket\x12!\n" +
+	"\aservice\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\aservice\x120\n" +
 	"\n" +
-	"keysOrURLs\x18\x03 \x03(\tR\n" +
+	"keysOrURLs\x18\x03 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10\xc8\x01\"\x05r\x03\x18\x80@R\n" +
 	"keysOrURLs\x12\x1d\n" +
 	"\aexpires\x18\x04 \x01(\x05H\x00R\aexpires\x88\x01\x01B\n" +
 	"\n" +
@@ -2139,9 +1915,9 @@ const file_base_static_v1_plus_message_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a9\n" +
 	"\vErrorsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"[\n" +
-	"\x1aGetPublicFileAccessRequest\x12\x12\n" +
-	"\x04urls\x18\x01 \x03(\tR\x04urls\x12\x1d\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"l\n" +
+	"\x1aGetPublicFileAccessRequest\x12#\n" +
+	"\x04urls\x18\x01 \x03(\tB\x0f\xbaH\f\x92\x01\t\x10d\"\x05r\x03\x18\x80@R\x04urls\x12\x1d\n" +
 	"\aexpires\x18\x02 \x01(\x05H\x00R\aexpires\x88\x01\x01B\n" +
 	"\n" +
 	"\b_expires\"\x8a\x03\n" +
@@ -2157,37 +1933,16 @@ const file_base_static_v1_plus_message_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a9\n" +
 	"\vErrorsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"p\n" +
-	"\"CleanPresignedURLsInContentRequest\x12\x16\n" +
-	"\x06bucket\x18\x01 \x01(\tR\x06bucket\x12\x18\n" +
-	"\aservice\x18\x02 \x01(\tR\aservice\x12\x18\n" +
-	"\acontent\x18\x03 \x01(\tR\acontent\"\x98\x01\n" +
-	"\x1fReauthorizeURLsInContentRequest\x12\x16\n" +
-	"\x06bucket\x18\x01 \x01(\tR\x06bucket\x12\x18\n" +
-	"\aservice\x18\x02 \x01(\tR\aservice\x12\x18\n" +
-	"\acontent\x18\x03 \x01(\tR\acontent\x12\x1d\n" +
-	"\aexpires\x18\x04 \x01(\x05H\x00R\aexpires\x88\x01\x01B\n" +
-	"\n" +
-	"\b_expires\"\xa8\x02\n" +
-	"\x1dReauthorizeURLsInContentReply\x12\x14\n" +
-	"\x05value\x18\x01 \x01(\tR\x05value\x12\x16\n" +
-	"\x06status\x18\x02 \x01(\tR\x06status\x12\x14\n" +
-	"\x05total\x18\x03 \x01(\x05R\x05total\x12\x1c\n" +
-	"\tsucceeded\x18\x04 \x01(\x05R\tsucceeded\x12\x16\n" +
-	"\x06failed\x18\x05 \x01(\x05R\x06failed\x12R\n" +
-	"\x06errors\x18\x06 \x03(\v2:.api.base.static.ReauthorizeURLsInContentReply.ErrorsEntryR\x06errors\x1a9\n" +
-	"\vErrorsEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"T\n" +
 	"\x12StorageSizeDisplay\x12\x1c\n" +
 	"\tsizeBytes\x18\x01 \x01(\x03R\tsizeBytes\x12 \n" +
 	"\vdisplayText\x18\x02 \x01(\tR\vdisplayText\"\x7f\n" +
 	"\x1cTenantFirstLevelDirUsageItem\x12$\n" +
 	"\rfirstLevelDir\x18\x01 \x01(\tR\rfirstLevelDir\x129\n" +
-	"\x05usage\x18\x02 \x01(\v2#.api.base.static.StorageSizeDisplayR\x05usage\"P\n" +
-	"\x1cGetTenantStorageUsageRequest\x12\x16\n" +
-	"\x06bucket\x18\x01 \x01(\tR\x06bucket\x12\x18\n" +
-	"\aservice\x18\x02 \x01(\tR\aservice\"\xf3\x01\n" +
+	"\x05usage\x18\x02 \x01(\v2#.api.base.static.StorageSizeDisplayR\x05usage\"b\n" +
+	"\x1cGetTenantStorageUsageRequest\x12\x1f\n" +
+	"\x06bucket\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x06bucket\x12!\n" +
+	"\aservice\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\aservice\"\xf3\x01\n" +
 	"\x1aGetTenantStorageUsageReply\x129\n" +
 	"\x05total\x18\x01 \x01(\v2#.api.base.static.StorageSizeDisplayR\x05total\x12U\n" +
 	"\x0efirstLevelDirs\x18\x02 \x03(\v2-.api.base.static.TenantFirstLevelDirUsageItemR\x0efirstLevelDirs\x12C\n" +
@@ -2196,7 +1951,7 @@ const file_base_static_v1_plus_message_proto_rawDesc = "" +
 	"quotaTotal\"\xb9\x03\n" +
 	"\x14UploadFromURLRequest\x12(\n" +
 	"\tsourceURL\x18\x03 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\aR\tsourceURL\x12$\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x1fR\tsourceURL\x12$\n" +
 	"\x06bucket\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\x06bucket\x88\x01\x01\x12#\n" +
 	"\aservice\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\aservice\x12\x1e\n" +
 	"\x03dir\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x01R\x03dir\x88\x01\x01\x12\x1d\n" +
@@ -2244,7 +1999,7 @@ func file_base_static_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_static_v1_plus_message_proto_rawDescData
 }
 
-var file_base_static_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
+var file_base_static_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
 var file_base_static_v1_plus_message_proto_goTypes = []any{
 	(*CDNAuthConfig)(nil),                        // 0: api.base.static.CDNAuthConfig
 	(*BucketConfig)(nil),                         // 1: api.base.static.BucketConfig
@@ -2261,52 +2016,47 @@ var file_base_static_v1_plus_message_proto_goTypes = []any{
 	(*GetPrivateFileAccessReply)(nil),            // 12: api.base.static.GetPrivateFileAccessReply
 	(*GetPublicFileAccessRequest)(nil),           // 13: api.base.static.GetPublicFileAccessRequest
 	(*GetPublicFileAccessReply)(nil),             // 14: api.base.static.GetPublicFileAccessReply
-	(*CleanPresignedURLsInContentRequest)(nil),   // 15: api.base.static.CleanPresignedURLsInContentRequest
-	(*ReauthorizeURLsInContentRequest)(nil),      // 16: api.base.static.ReauthorizeURLsInContentRequest
-	(*ReauthorizeURLsInContentReply)(nil),        // 17: api.base.static.ReauthorizeURLsInContentReply
-	(*StorageSizeDisplay)(nil),                   // 18: api.base.static.StorageSizeDisplay
-	(*TenantFirstLevelDirUsageItem)(nil),         // 19: api.base.static.TenantFirstLevelDirUsageItem
-	(*GetTenantStorageUsageRequest)(nil),         // 20: api.base.static.GetTenantStorageUsageRequest
-	(*GetTenantStorageUsageReply)(nil),           // 21: api.base.static.GetTenantStorageUsageReply
-	(*UploadFromURLRequest)(nil),                 // 22: api.base.static.UploadFromURLRequest
-	(*ManageGetUploadCredentialRequest)(nil),     // 23: api.base.static.ManageGetUploadCredentialRequest
-	(*ManageConfirmTemporaryUploadsRequest)(nil), // 24: api.base.static.ManageConfirmTemporaryUploadsRequest
-	(*ManageGetPrivateFileAccessRequest)(nil),    // 25: api.base.static.ManageGetPrivateFileAccessRequest
-	(*ManageGetFileMetadataRequest)(nil),         // 26: api.base.static.ManageGetFileMetadataRequest
-	(*ManageDeleteObjectsRequest)(nil),           // 27: api.base.static.ManageDeleteObjectsRequest
-	nil,                                          // 28: api.base.static.ConfirmTemporaryUploadsReply.UrlsEntry
-	nil,                                          // 29: api.base.static.GetFileMetadataReply.MetadataEntry
-	nil,                                          // 30: api.base.static.GetPrivateFileAccessReply.UrlsEntry
-	nil,                                          // 31: api.base.static.GetPrivateFileAccessReply.ErrorsEntry
-	nil,                                          // 32: api.base.static.GetPublicFileAccessReply.UrlsEntry
-	nil,                                          // 33: api.base.static.GetPublicFileAccessReply.ErrorsEntry
-	nil,                                          // 34: api.base.static.ReauthorizeURLsInContentReply.ErrorsEntry
-	(*v1.StartWorkflowExecutionRequest)(nil),     // 35: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	(*StorageSizeDisplay)(nil),                   // 15: api.base.static.StorageSizeDisplay
+	(*TenantFirstLevelDirUsageItem)(nil),         // 16: api.base.static.TenantFirstLevelDirUsageItem
+	(*GetTenantStorageUsageRequest)(nil),         // 17: api.base.static.GetTenantStorageUsageRequest
+	(*GetTenantStorageUsageReply)(nil),           // 18: api.base.static.GetTenantStorageUsageReply
+	(*UploadFromURLRequest)(nil),                 // 19: api.base.static.UploadFromURLRequest
+	(*ManageGetUploadCredentialRequest)(nil),     // 20: api.base.static.ManageGetUploadCredentialRequest
+	(*ManageConfirmTemporaryUploadsRequest)(nil), // 21: api.base.static.ManageConfirmTemporaryUploadsRequest
+	(*ManageGetPrivateFileAccessRequest)(nil),    // 22: api.base.static.ManageGetPrivateFileAccessRequest
+	(*ManageGetFileMetadataRequest)(nil),         // 23: api.base.static.ManageGetFileMetadataRequest
+	(*ManageDeleteObjectsRequest)(nil),           // 24: api.base.static.ManageDeleteObjectsRequest
+	nil,                                          // 25: api.base.static.ConfirmTemporaryUploadsReply.UrlsEntry
+	nil,                                          // 26: api.base.static.GetFileMetadataReply.MetadataEntry
+	nil,                                          // 27: api.base.static.GetPrivateFileAccessReply.UrlsEntry
+	nil,                                          // 28: api.base.static.GetPrivateFileAccessReply.ErrorsEntry
+	nil,                                          // 29: api.base.static.GetPublicFileAccessReply.UrlsEntry
+	nil,                                          // 30: api.base.static.GetPublicFileAccessReply.ErrorsEntry
+	(*v1.StartWorkflowExecutionRequest)(nil),     // 31: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
 }
 var file_base_static_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.base.static.BucketConfig.cdnAuth:type_name -> api.base.static.CDNAuthConfig
-	28, // 1: api.base.static.ConfirmTemporaryUploadsReply.urls:type_name -> api.base.static.ConfirmTemporaryUploadsReply.UrlsEntry
-	29, // 2: api.base.static.GetFileMetadataReply.metadata:type_name -> api.base.static.GetFileMetadataReply.MetadataEntry
-	30, // 3: api.base.static.GetPrivateFileAccessReply.urls:type_name -> api.base.static.GetPrivateFileAccessReply.UrlsEntry
-	31, // 4: api.base.static.GetPrivateFileAccessReply.errors:type_name -> api.base.static.GetPrivateFileAccessReply.ErrorsEntry
-	32, // 5: api.base.static.GetPublicFileAccessReply.urls:type_name -> api.base.static.GetPublicFileAccessReply.UrlsEntry
-	33, // 6: api.base.static.GetPublicFileAccessReply.errors:type_name -> api.base.static.GetPublicFileAccessReply.ErrorsEntry
-	34, // 7: api.base.static.ReauthorizeURLsInContentReply.errors:type_name -> api.base.static.ReauthorizeURLsInContentReply.ErrorsEntry
-	18, // 8: api.base.static.TenantFirstLevelDirUsageItem.usage:type_name -> api.base.static.StorageSizeDisplay
-	18, // 9: api.base.static.GetTenantStorageUsageReply.total:type_name -> api.base.static.StorageSizeDisplay
-	19, // 10: api.base.static.GetTenantStorageUsageReply.firstLevelDirs:type_name -> api.base.static.TenantFirstLevelDirUsageItem
-	18, // 11: api.base.static.GetTenantStorageUsageReply.quotaTotal:type_name -> api.base.static.StorageSizeDisplay
-	35, // 12: api.base.static.UploadFromURLRequest.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	2,  // 13: api.base.static.ManageGetUploadCredentialRequest.request:type_name -> api.base.static.GetUploadCredentialRequest
-	5,  // 14: api.base.static.ManageConfirmTemporaryUploadsRequest.request:type_name -> api.base.static.ConfirmTemporaryUploadsRequest
-	11, // 15: api.base.static.ManageGetPrivateFileAccessRequest.request:type_name -> api.base.static.GetPrivateFileAccessRequest
-	9,  // 16: api.base.static.ManageGetFileMetadataRequest.request:type_name -> api.base.static.GetFileMetadataRequest
-	7,  // 17: api.base.static.ManageDeleteObjectsRequest.request:type_name -> api.base.static.DeleteObjectsRequest
-	18, // [18:18] is the sub-list for method output_type
-	18, // [18:18] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	25, // 1: api.base.static.ConfirmTemporaryUploadsReply.urls:type_name -> api.base.static.ConfirmTemporaryUploadsReply.UrlsEntry
+	26, // 2: api.base.static.GetFileMetadataReply.metadata:type_name -> api.base.static.GetFileMetadataReply.MetadataEntry
+	27, // 3: api.base.static.GetPrivateFileAccessReply.urls:type_name -> api.base.static.GetPrivateFileAccessReply.UrlsEntry
+	28, // 4: api.base.static.GetPrivateFileAccessReply.errors:type_name -> api.base.static.GetPrivateFileAccessReply.ErrorsEntry
+	29, // 5: api.base.static.GetPublicFileAccessReply.urls:type_name -> api.base.static.GetPublicFileAccessReply.UrlsEntry
+	30, // 6: api.base.static.GetPublicFileAccessReply.errors:type_name -> api.base.static.GetPublicFileAccessReply.ErrorsEntry
+	15, // 7: api.base.static.TenantFirstLevelDirUsageItem.usage:type_name -> api.base.static.StorageSizeDisplay
+	15, // 8: api.base.static.GetTenantStorageUsageReply.total:type_name -> api.base.static.StorageSizeDisplay
+	16, // 9: api.base.static.GetTenantStorageUsageReply.firstLevelDirs:type_name -> api.base.static.TenantFirstLevelDirUsageItem
+	15, // 10: api.base.static.GetTenantStorageUsageReply.quotaTotal:type_name -> api.base.static.StorageSizeDisplay
+	31, // 11: api.base.static.UploadFromURLRequest.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	2,  // 12: api.base.static.ManageGetUploadCredentialRequest.request:type_name -> api.base.static.GetUploadCredentialRequest
+	5,  // 13: api.base.static.ManageConfirmTemporaryUploadsRequest.request:type_name -> api.base.static.ConfirmTemporaryUploadsRequest
+	11, // 14: api.base.static.ManageGetPrivateFileAccessRequest.request:type_name -> api.base.static.GetPrivateFileAccessRequest
+	9,  // 15: api.base.static.ManageGetFileMetadataRequest.request:type_name -> api.base.static.GetFileMetadataRequest
+	7,  // 16: api.base.static.ManageDeleteObjectsRequest.request:type_name -> api.base.static.DeleteObjectsRequest
+	17, // [17:17] is the sub-list for method output_type
+	17, // [17:17] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_base_static_v1_plus_message_proto_init() }
@@ -2319,18 +2069,17 @@ func file_base_static_v1_plus_message_proto_init() {
 	file_base_static_v1_plus_message_proto_msgTypes[3].OneofWrappers = []any{}
 	file_base_static_v1_plus_message_proto_msgTypes[11].OneofWrappers = []any{}
 	file_base_static_v1_plus_message_proto_msgTypes[13].OneofWrappers = []any{}
-	file_base_static_v1_plus_message_proto_msgTypes[16].OneofWrappers = []any{}
+	file_base_static_v1_plus_message_proto_msgTypes[19].OneofWrappers = []any{}
 	file_base_static_v1_plus_message_proto_msgTypes[22].OneofWrappers = []any{}
-	file_base_static_v1_plus_message_proto_msgTypes[25].OneofWrappers = []any{}
-	file_base_static_v1_plus_message_proto_msgTypes[26].OneofWrappers = []any{}
-	file_base_static_v1_plus_message_proto_msgTypes[27].OneofWrappers = []any{}
+	file_base_static_v1_plus_message_proto_msgTypes[23].OneofWrappers = []any{}
+	file_base_static_v1_plus_message_proto_msgTypes[24].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_static_v1_plus_message_proto_rawDesc), len(file_base_static_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   35,
+			NumMessages:   31,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

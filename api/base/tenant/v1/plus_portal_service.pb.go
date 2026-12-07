@@ -27,7 +27,7 @@ var File_base_tenant_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_tenant_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"(base/tenant/v1/plus_portal_service.proto\x12\x0fapi.base.tenant\x1a!base/tenant/v1/auto_message.proto\x1a(base/tenant/v1/auto_portal_message.proto\x1a!base/tenant/v1/plus_message.proto\x1a%base/tenant/v1/plus_message_dag.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x19apicommon/v1/common.proto2\x80%\n" +
+	"(base/tenant/v1/plus_portal_service.proto\x12\x0fapi.base.tenant\x1a!base/tenant/v1/auto_message.proto\x1a(base/tenant/v1/auto_portal_message.proto\x1a!base/tenant/v1/plus_message.proto\x1a%base/tenant/v1/plus_message_dag.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x19apicommon/v1/common.proto2\x96%\n" +
 	"\x14BaseTenantPortalPlus\x12`\n" +
 	"\x11CheckTenantAccess\x12$.api.base.tenant.TenantAccessRequest\x1a%.api.base.tenant.TenantAccessDecision\x12l\n" +
 	"\x16BatchCheckTenantAccess\x12).api.base.tenant.BatchTenantAccessRequest\x1a'.api.base.tenant.BatchTenantAccessReply\x12\x95\x01\n" +
@@ -48,9 +48,9 @@ const file_base_tenant_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x12GetChildrenTenants\x12\x16.google.protobuf.Empty\x1a).api.base.tenant.QueryTenantRangeResponse\"/\x82\xd3\xe4\x93\x02)\x12'/api/base/tenant/portal/tenant/children\x12\x98\x01\n" +
 	"\x11GetPartnerTenants\x12(.api.base.tenant.QueryTenantRangeRequest\x1a).api.base.tenant.QueryTenantRangeResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/base/tenant/portal/tenant/partner\x12\x94\x01\n" +
 	"\x0fGetAllowTenants\x12(.api.base.tenant.QueryTenantRangeRequest\x1a).api.base.tenant.QueryTenantRangeResponse\",\x82\xd3\xe4\x93\x02&\x12$/api/base/tenant/portal/tenant/allow\x12\x8e\x01\n" +
-	"\x14GetAccessibleTenants\x12\x16.google.protobuf.Empty\x1a'.api.base.tenant.AccessibleTenantsReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/base/tenant/portal/tenant/accessible/all\x12\x98\x01\n" +
-	"\x10QueryCrossTenant\x12#.api.base.tenant.QueryTenantRequest\x1a).api.base.tenant.QueryTenantRangeResponse\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/tenant/portal/crossTenant/query\x12\x91\x01\n" +
-	"\x0fListCrossTenant\x12\".api.base.tenant.ListTenantRequest\x1a%.api.base.tenant.TenantCrossListReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/tenant/portal/crossTenant/list\x12U\n" +
+	"\x14GetAccessibleTenants\x12\x16.google.protobuf.Empty\x1a'.api.base.tenant.AccessibleTenantsReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/base/tenant/portal/tenant/accessible/all\x12\xa3\x01\n" +
+	"\x10QueryCrossTenant\x12..api.base.tenant.QueryCrossTenantPortalRequest\x1a).api.base.tenant.QueryTenantRangeResponse\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/tenant/portal/crossTenant/query\x12\x9c\x01\n" +
+	"\x0fListCrossTenant\x12-.api.base.tenant.ListCrossTenantPortalRequest\x1a%.api.base.tenant.TenantCrossListReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/tenant/portal/crossTenant/list\x12U\n" +
 	"\x10GetParentTenants\x12\x16.google.protobuf.Empty\x1a).api.base.tenant.QueryTenantRangeResponse\x12\x9b\x01\n" +
 	"\x18GetMyDirectParentTenants\x12\x16.google.protobuf.Empty\x1a..api.base.tenant.TenantRelationBriefMultiReply\"7\x82\xd3\xe4\x93\x021\x12//api/base/tenant/portal/tenant/my/directParents\x12\xa4\x01\n" +
 	"\x18GetSelectableCoopTenants\x12\x16.google.protobuf.Empty\x1a/.api.base.tenant.SelectableCoopTenantMultiReply\"?\x82\xd3\xe4\x93\x029\x127/api/base/tenant/portal/coop/relation/selectableTenants\x12\x9b\x01\n" +
@@ -81,8 +81,8 @@ var file_base_tenant_v1_plus_portal_service_proto_goTypes = []any{
 	(*MultiJoinRequest)(nil),                   // 10: api.base.tenant.MultiJoinRequest
 	(*EditTenantPortalRequest)(nil),            // 11: api.base.tenant.EditTenantPortalRequest
 	(*QueryTenantRangeRequest)(nil),            // 12: api.base.tenant.QueryTenantRangeRequest
-	(*QueryTenantRequest)(nil),                 // 13: api.base.tenant.QueryTenantRequest
-	(*ListTenantRequest)(nil),                  // 14: api.base.tenant.ListTenantRequest
+	(*QueryCrossTenantPortalRequest)(nil),      // 13: api.base.tenant.QueryCrossTenantPortalRequest
+	(*ListCrossTenantPortalRequest)(nil),       // 14: api.base.tenant.ListCrossTenantPortalRequest
 	(*InitiateCoopRelationRequest)(nil),        // 15: api.base.tenant.InitiateCoopRelationRequest
 	(*ApproveCoopRelationRequest)(nil),         // 16: api.base.tenant.ApproveCoopRelationRequest
 	(*WithdrawCoopRelationRequest)(nil),        // 17: api.base.tenant.WithdrawCoopRelationRequest
@@ -135,8 +135,8 @@ var file_base_tenant_v1_plus_portal_service_proto_depIdxs = []int32{
 	12, // 16: api.base.tenant.BaseTenantPortalPlus.GetPartnerTenants:input_type -> api.base.tenant.QueryTenantRangeRequest
 	12, // 17: api.base.tenant.BaseTenantPortalPlus.GetAllowTenants:input_type -> api.base.tenant.QueryTenantRangeRequest
 	3,  // 18: api.base.tenant.BaseTenantPortalPlus.GetAccessibleTenants:input_type -> google.protobuf.Empty
-	13, // 19: api.base.tenant.BaseTenantPortalPlus.QueryCrossTenant:input_type -> api.base.tenant.QueryTenantRequest
-	14, // 20: api.base.tenant.BaseTenantPortalPlus.ListCrossTenant:input_type -> api.base.tenant.ListTenantRequest
+	13, // 19: api.base.tenant.BaseTenantPortalPlus.QueryCrossTenant:input_type -> api.base.tenant.QueryCrossTenantPortalRequest
+	14, // 20: api.base.tenant.BaseTenantPortalPlus.ListCrossTenant:input_type -> api.base.tenant.ListCrossTenantPortalRequest
 	3,  // 21: api.base.tenant.BaseTenantPortalPlus.GetParentTenants:input_type -> google.protobuf.Empty
 	3,  // 22: api.base.tenant.BaseTenantPortalPlus.GetMyDirectParentTenants:input_type -> google.protobuf.Empty
 	3,  // 23: api.base.tenant.BaseTenantPortalPlus.GetSelectableCoopTenants:input_type -> google.protobuf.Empty

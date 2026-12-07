@@ -78,11 +78,12 @@ func TestPlaintextAndSPIFFEMutualTLSWorkloadIdentity(t *testing.T) {
 	t.Cleanup(func() { _ = plainSrv.Stop(context.Background()) })
 	waitTCP(t, plainAddr)
 
-	plainConn := rpcclient.Connect(plainAddr)
+	plainConn, err := rpcclient.ConnectWithConfig(plainAddr, nil, "test-echo")
+	require.NoError(t, err)
 	t.Cleanup(func() { _ = plainConn.Close() })
 
 	out := new(apicommon.Bool)
-	err := plainConn.Invoke(context.Background(), "/test.Echo/Ping", &emptypb.Empty{}, out)
+	err = plainConn.Invoke(context.Background(), "/test.Echo/Ping", &emptypb.Empty{}, out)
 	require.Equal(t, codes.PermissionDenied, status.Code(err), "缺少 x-md-global-service-id 应拒绝")
 
 	deniedCtx := meta.SetClientServiceID(context.Background(), "unlisted-svc")

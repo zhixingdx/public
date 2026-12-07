@@ -29,7 +29,8 @@ const (
 
 type CountsDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	Id int32 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	// ID
+	Id int64 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 键
 	Key string `protobuf:"bytes,2,opt,name=key,proto3" json:"key,omitempty"`
 	// 值
@@ -74,7 +75,7 @@ func (*CountsDetailReply) Descriptor() ([]byte, []int) {
 	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *CountsDetailReply) GetId() int32 {
+func (x *CountsDetailReply) GetId() int64 {
 	if x != nil {
 		return x.Id
 	}
@@ -243,7 +244,8 @@ func (x *CountsListReply) GetTotalPages() int32 {
 
 type OneCountsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	Id            int32 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	// ID
+	Id            int64 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -278,7 +280,7 @@ func (*OneCountsRequest) Descriptor() ([]byte, []int) {
 	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *OneCountsRequest) GetId() int32 {
+func (x *OneCountsRequest) GetId() int64 {
 	if x != nil {
 		return x.Id
 	}
@@ -287,7 +289,7 @@ func (x *OneCountsRequest) GetId() int32 {
 
 type MultiCountsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []int32                `protobuf:"varint,1,rep,packed,name=ids,proto3" json:"ids,omitempty"`
+	Ids           []int64                `protobuf:"varint,1,rep,packed,name=ids,proto3" json:"ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -322,105 +324,17 @@ func (*MultiCountsRequest) Descriptor() ([]byte, []int) {
 	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *MultiCountsRequest) GetIds() []int32 {
+func (x *MultiCountsRequest) GetIds() []int64 {
 	if x != nil {
 		return x.Ids
 	}
 	return nil
 }
 
-type OneCountsByKeyRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 键
-	Key           string `protobuf:"bytes,2,opt,name=key,proto3" json:"key,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OneCountsByKeyRequest) Reset() {
-	*x = OneCountsByKeyRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneCountsByKeyRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneCountsByKeyRequest) ProtoMessage() {}
-
-func (x *OneCountsByKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OneCountsByKeyRequest.ProtoReflect.Descriptor instead.
-func (*OneCountsByKeyRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *OneCountsByKeyRequest) GetKey() string {
-	if x != nil {
-		return x.Key
-	}
-	return ""
-}
-
-type MultiCountsByKeyRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Keys          []string               `protobuf:"bytes,1,rep,name=keys,proto3" json:"keys,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiCountsByKeyRequest) Reset() {
-	*x = MultiCountsByKeyRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiCountsByKeyRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiCountsByKeyRequest) ProtoMessage() {}
-
-func (x *MultiCountsByKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiCountsByKeyRequest.ProtoReflect.Descriptor instead.
-func (*MultiCountsByKeyRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *MultiCountsByKeyRequest) GetKeys() []string {
-	if x != nil {
-		return x.Keys
-	}
-	return nil
-}
-
 type QueryCountsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	Id *int32 `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// ID
+	Id *int64 `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
 	// 键
 	Key *string `protobuf:"bytes,2,opt,name=key,proto3,oneof" json:"key,omitempty"`
 	// 值
@@ -463,7 +377,7 @@ type QueryCountsRequest struct {
 
 func (x *QueryCountsRequest) Reset() {
 	*x = QueryCountsRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[7]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -475,7 +389,7 @@ func (x *QueryCountsRequest) String() string {
 func (*QueryCountsRequest) ProtoMessage() {}
 
 func (x *QueryCountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[7]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -488,10 +402,10 @@ func (x *QueryCountsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryCountsRequest.ProtoReflect.Descriptor instead.
 func (*QueryCountsRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{7}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *QueryCountsRequest) GetId() int32 {
+func (x *QueryCountsRequest) GetId() int64 {
 	if x != nil && x.Id != nil {
 		return *x.Id
 	}
@@ -626,7 +540,8 @@ func (x *QueryCountsRequest) GetSortOrder() []*v1.SortOrder {
 
 type ListCountsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	Id *int32 `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// ID
+	Id *int64 `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
 	// 键
 	Key *string `protobuf:"bytes,2,opt,name=key,proto3,oneof" json:"key,omitempty"`
 	// 值
@@ -669,7 +584,7 @@ type ListCountsRequest struct {
 
 func (x *ListCountsRequest) Reset() {
 	*x = ListCountsRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[8]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -681,7 +596,7 @@ func (x *ListCountsRequest) String() string {
 func (*ListCountsRequest) ProtoMessage() {}
 
 func (x *ListCountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[8]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -694,10 +609,10 @@ func (x *ListCountsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCountsRequest.ProtoReflect.Descriptor instead.
 func (*ListCountsRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{8}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{6}
 }
 
-func (x *ListCountsRequest) GetId() int32 {
+func (x *ListCountsRequest) GetId() int64 {
 	if x != nil && x.Id != nil {
 		return *x.Id
 	}
@@ -832,7 +747,8 @@ func (x *ListCountsRequest) GetSortOrder() []*v1.SortOrder {
 
 type CountsMapDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	Id int32 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	// ID
+	Id int64 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 键
 	Key string `protobuf:"bytes,2,opt,name=key,proto3" json:"key,omitempty"`
 	// 值
@@ -849,7 +765,7 @@ type CountsMapDetailReply struct {
 
 func (x *CountsMapDetailReply) Reset() {
 	*x = CountsMapDetailReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[9]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -861,7 +777,7 @@ func (x *CountsMapDetailReply) String() string {
 func (*CountsMapDetailReply) ProtoMessage() {}
 
 func (x *CountsMapDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[9]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -874,10 +790,10 @@ func (x *CountsMapDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountsMapDetailReply.ProtoReflect.Descriptor instead.
 func (*CountsMapDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{9}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{7}
 }
 
-func (x *CountsMapDetailReply) GetId() int32 {
+func (x *CountsMapDetailReply) GetId() int64 {
 	if x != nil {
 		return x.Id
 	}
@@ -928,7 +844,7 @@ type CountsMapMultiReply struct {
 
 func (x *CountsMapMultiReply) Reset() {
 	*x = CountsMapMultiReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[10]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -940,7 +856,7 @@ func (x *CountsMapMultiReply) String() string {
 func (*CountsMapMultiReply) ProtoMessage() {}
 
 func (x *CountsMapMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[10]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -953,7 +869,7 @@ func (x *CountsMapMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountsMapMultiReply.ProtoReflect.Descriptor instead.
 func (*CountsMapMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{10}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *CountsMapMultiReply) GetData() []*CountsMapDetailReply {
@@ -981,7 +897,7 @@ type CountsMapListReply struct {
 
 func (x *CountsMapListReply) Reset() {
 	*x = CountsMapListReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[11]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -993,7 +909,7 @@ func (x *CountsMapListReply) String() string {
 func (*CountsMapListReply) ProtoMessage() {}
 
 func (x *CountsMapListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[11]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1006,7 +922,7 @@ func (x *CountsMapListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountsMapListReply.ProtoReflect.Descriptor instead.
 func (*CountsMapListReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{11}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *CountsMapListReply) GetData() []*CountsMapDetailReply {
@@ -1046,14 +962,15 @@ func (x *CountsMapListReply) GetTotalPages() int32 {
 
 type OneCountsMapRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	Id            int32 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	// ID
+	Id            int64 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneCountsMapRequest) Reset() {
 	*x = OneCountsMapRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[12]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1065,7 +982,7 @@ func (x *OneCountsMapRequest) String() string {
 func (*OneCountsMapRequest) ProtoMessage() {}
 
 func (x *OneCountsMapRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[12]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1078,10 +995,10 @@ func (x *OneCountsMapRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneCountsMapRequest.ProtoReflect.Descriptor instead.
 func (*OneCountsMapRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{12}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{10}
 }
 
-func (x *OneCountsMapRequest) GetId() int32 {
+func (x *OneCountsMapRequest) GetId() int64 {
 	if x != nil {
 		return x.Id
 	}
@@ -1090,14 +1007,14 @@ func (x *OneCountsMapRequest) GetId() int32 {
 
 type MultiCountsMapRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []int32                `protobuf:"varint,1,rep,packed,name=ids,proto3" json:"ids,omitempty"`
+	Ids           []int64                `protobuf:"varint,1,rep,packed,name=ids,proto3" json:"ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiCountsMapRequest) Reset() {
 	*x = MultiCountsMapRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[13]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1109,7 +1026,7 @@ func (x *MultiCountsMapRequest) String() string {
 func (*MultiCountsMapRequest) ProtoMessage() {}
 
 func (x *MultiCountsMapRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[13]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1122,10 +1039,10 @@ func (x *MultiCountsMapRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiCountsMapRequest.ProtoReflect.Descriptor instead.
 func (*MultiCountsMapRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{13}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{11}
 }
 
-func (x *MultiCountsMapRequest) GetIds() []int32 {
+func (x *MultiCountsMapRequest) GetIds() []int64 {
 	if x != nil {
 		return x.Ids
 	}
@@ -1134,7 +1051,8 @@ func (x *MultiCountsMapRequest) GetIds() []int32 {
 
 type QueryCountsMapRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	Id *int32 `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// ID
+	Id *int64 `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
 	// 键
 	Key *string `protobuf:"bytes,2,opt,name=key,proto3,oneof" json:"key,omitempty"`
 	// 值
@@ -1177,7 +1095,7 @@ type QueryCountsMapRequest struct {
 
 func (x *QueryCountsMapRequest) Reset() {
 	*x = QueryCountsMapRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[14]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1189,7 +1107,7 @@ func (x *QueryCountsMapRequest) String() string {
 func (*QueryCountsMapRequest) ProtoMessage() {}
 
 func (x *QueryCountsMapRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[14]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1202,10 +1120,10 @@ func (x *QueryCountsMapRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryCountsMapRequest.ProtoReflect.Descriptor instead.
 func (*QueryCountsMapRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{14}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{12}
 }
 
-func (x *QueryCountsMapRequest) GetId() int32 {
+func (x *QueryCountsMapRequest) GetId() int64 {
 	if x != nil && x.Id != nil {
 		return *x.Id
 	}
@@ -1340,7 +1258,8 @@ func (x *QueryCountsMapRequest) GetSortOrder() []*v1.SortOrder {
 
 type ListCountsMapRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	Id *int32 `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// ID
+	Id *int64 `protobuf:"varint,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
 	// 键
 	Key *string `protobuf:"bytes,2,opt,name=key,proto3,oneof" json:"key,omitempty"`
 	// 值
@@ -1383,7 +1302,7 @@ type ListCountsMapRequest struct {
 
 func (x *ListCountsMapRequest) Reset() {
 	*x = ListCountsMapRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[15]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1395,7 +1314,7 @@ func (x *ListCountsMapRequest) String() string {
 func (*ListCountsMapRequest) ProtoMessage() {}
 
 func (x *ListCountsMapRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[15]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1408,10 +1327,10 @@ func (x *ListCountsMapRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCountsMapRequest.ProtoReflect.Descriptor instead.
 func (*ListCountsMapRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{15}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{13}
 }
 
-func (x *ListCountsMapRequest) GetId() int32 {
+func (x *ListCountsMapRequest) GetId() int64 {
 	if x != nil && x.Id != nil {
 		return *x.Id
 	}
@@ -1548,36 +1467,6 @@ type EngagementActiveFenceDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// BizCall 服务
-	Service string `protobuf:"bytes,2,opt,name=service,proto3" json:"service,omitempty"`
-	// 归属键摘要
-	IdentityDigest string `protobuf:"bytes,3,opt,name=identityDigest,proto3" json:"identityDigest,omitempty"`
-	// BizCall 稳定动作
-	Action string `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
-	// 并发范围摘要
-	ScopeDigest string `protobuf:"bytes,5,opt,name=scopeDigest,proto3" json:"scopeDigest,omitempty"`
-	// 当前会话 ID
-	CurrentSessionID *string `protobuf:"bytes,6,opt,name=currentSessionID,proto3,oneof" json:"currentSessionID,omitempty"`
-	// 当前 fence generation
-	CurrentFenceGeneration *string `protobuf:"bytes,7,opt,name=currentFenceGeneration,proto3,oneof" json:"currentFenceGeneration,omitempty"`
-	// 当前热状态 epoch
-	CurrentHotStateEpoch uint64 `protobuf:"varint,8,opt,name=currentHotStateEpoch,proto3" json:"currentHotStateEpoch,omitempty"`
-	// 当前会话状态
-	CurrentStatus string `protobuf:"bytes,9,opt,name=currentStatus,proto3" json:"currentStatus,omitempty"`
-	// pending Open 或清理 operation
-	PendingOperationID *string `protobuf:"bytes,10,opt,name=pendingOperationID,proto3,oneof" json:"pendingOperationID,omitempty"`
-	// pending 会话 ID
-	PendingSessionID *string `protobuf:"bytes,11,opt,name=pendingSessionID,proto3,oneof" json:"pendingSessionID,omitempty"`
-	// 预期 predecessor 会话
-	ExpectedCurrentSessionID *string `protobuf:"bytes,12,opt,name=expectedCurrentSessionID,proto3,oneof" json:"expectedCurrentSessionID,omitempty"`
-	// 预期 predecessor fence
-	ExpectedCurrentFence *string `protobuf:"bytes,13,opt,name=expectedCurrentFence,proto3,oneof" json:"expectedCurrentFence,omitempty"`
-	// 预期 predecessor epoch
-	ExpectedCurrentEpoch *uint64 `protobuf:"varint,14,opt,name=expectedCurrentEpoch,proto3,oneof" json:"expectedCurrentEpoch,omitempty"`
-	// pending 阶段
-	PendingPhase string `protobuf:"bytes,15,opt,name=pendingPhase,proto3" json:"pendingPhase,omitempty"`
-	// pending 更新时间
-	PendingUpdatedAtUnixMS *int64 `protobuf:"varint,16,opt,name=pendingUpdatedAtUnixMS,proto3,oneof" json:"pendingUpdatedAtUnixMS,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -1590,7 +1479,7 @@ type EngagementActiveFenceDetailReply struct {
 
 func (x *EngagementActiveFenceDetailReply) Reset() {
 	*x = EngagementActiveFenceDetailReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[16]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1602,7 +1491,7 @@ func (x *EngagementActiveFenceDetailReply) String() string {
 func (*EngagementActiveFenceDetailReply) ProtoMessage() {}
 
 func (x *EngagementActiveFenceDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[16]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1615,7 +1504,7 @@ func (x *EngagementActiveFenceDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementActiveFenceDetailReply.ProtoReflect.Descriptor instead.
 func (*EngagementActiveFenceDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{16}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *EngagementActiveFenceDetailReply) GetId() string {
@@ -1623,111 +1512,6 @@ func (x *EngagementActiveFenceDetailReply) GetId() string {
 		return x.Id
 	}
 	return ""
-}
-
-func (x *EngagementActiveFenceDetailReply) GetService() string {
-	if x != nil {
-		return x.Service
-	}
-	return ""
-}
-
-func (x *EngagementActiveFenceDetailReply) GetIdentityDigest() string {
-	if x != nil {
-		return x.IdentityDigest
-	}
-	return ""
-}
-
-func (x *EngagementActiveFenceDetailReply) GetAction() string {
-	if x != nil {
-		return x.Action
-	}
-	return ""
-}
-
-func (x *EngagementActiveFenceDetailReply) GetScopeDigest() string {
-	if x != nil {
-		return x.ScopeDigest
-	}
-	return ""
-}
-
-func (x *EngagementActiveFenceDetailReply) GetCurrentSessionID() string {
-	if x != nil && x.CurrentSessionID != nil {
-		return *x.CurrentSessionID
-	}
-	return ""
-}
-
-func (x *EngagementActiveFenceDetailReply) GetCurrentFenceGeneration() string {
-	if x != nil && x.CurrentFenceGeneration != nil {
-		return *x.CurrentFenceGeneration
-	}
-	return ""
-}
-
-func (x *EngagementActiveFenceDetailReply) GetCurrentHotStateEpoch() uint64 {
-	if x != nil {
-		return x.CurrentHotStateEpoch
-	}
-	return 0
-}
-
-func (x *EngagementActiveFenceDetailReply) GetCurrentStatus() string {
-	if x != nil {
-		return x.CurrentStatus
-	}
-	return ""
-}
-
-func (x *EngagementActiveFenceDetailReply) GetPendingOperationID() string {
-	if x != nil && x.PendingOperationID != nil {
-		return *x.PendingOperationID
-	}
-	return ""
-}
-
-func (x *EngagementActiveFenceDetailReply) GetPendingSessionID() string {
-	if x != nil && x.PendingSessionID != nil {
-		return *x.PendingSessionID
-	}
-	return ""
-}
-
-func (x *EngagementActiveFenceDetailReply) GetExpectedCurrentSessionID() string {
-	if x != nil && x.ExpectedCurrentSessionID != nil {
-		return *x.ExpectedCurrentSessionID
-	}
-	return ""
-}
-
-func (x *EngagementActiveFenceDetailReply) GetExpectedCurrentFence() string {
-	if x != nil && x.ExpectedCurrentFence != nil {
-		return *x.ExpectedCurrentFence
-	}
-	return ""
-}
-
-func (x *EngagementActiveFenceDetailReply) GetExpectedCurrentEpoch() uint64 {
-	if x != nil && x.ExpectedCurrentEpoch != nil {
-		return *x.ExpectedCurrentEpoch
-	}
-	return 0
-}
-
-func (x *EngagementActiveFenceDetailReply) GetPendingPhase() string {
-	if x != nil {
-		return x.PendingPhase
-	}
-	return ""
-}
-
-func (x *EngagementActiveFenceDetailReply) GetPendingUpdatedAtUnixMS() int64 {
-	if x != nil && x.PendingUpdatedAtUnixMS != nil {
-		return *x.PendingUpdatedAtUnixMS
-	}
-	return 0
 }
 
 func (x *EngagementActiveFenceDetailReply) GetCreateTime() int64 {
@@ -1760,7 +1544,7 @@ type EngagementActiveFenceMultiReply struct {
 
 func (x *EngagementActiveFenceMultiReply) Reset() {
 	*x = EngagementActiveFenceMultiReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[17]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1772,7 +1556,7 @@ func (x *EngagementActiveFenceMultiReply) String() string {
 func (*EngagementActiveFenceMultiReply) ProtoMessage() {}
 
 func (x *EngagementActiveFenceMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[17]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1785,7 +1569,7 @@ func (x *EngagementActiveFenceMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementActiveFenceMultiReply.ProtoReflect.Descriptor instead.
 func (*EngagementActiveFenceMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{17}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *EngagementActiveFenceMultiReply) GetData() []*EngagementActiveFenceDetailReply {
@@ -1813,7 +1597,7 @@ type EngagementActiveFenceListReply struct {
 
 func (x *EngagementActiveFenceListReply) Reset() {
 	*x = EngagementActiveFenceListReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[18]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1825,7 +1609,7 @@ func (x *EngagementActiveFenceListReply) String() string {
 func (*EngagementActiveFenceListReply) ProtoMessage() {}
 
 func (x *EngagementActiveFenceListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[18]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1838,7 +1622,7 @@ func (x *EngagementActiveFenceListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementActiveFenceListReply.ProtoReflect.Descriptor instead.
 func (*EngagementActiveFenceListReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{18}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *EngagementActiveFenceListReply) GetData() []*EngagementActiveFenceDetailReply {
@@ -1887,7 +1671,7 @@ type OneEngagementActiveFenceRequest struct {
 
 func (x *OneEngagementActiveFenceRequest) Reset() {
 	*x = OneEngagementActiveFenceRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[19]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1899,7 +1683,7 @@ func (x *OneEngagementActiveFenceRequest) String() string {
 func (*OneEngagementActiveFenceRequest) ProtoMessage() {}
 
 func (x *OneEngagementActiveFenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[19]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1912,7 +1696,7 @@ func (x *OneEngagementActiveFenceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneEngagementActiveFenceRequest.ProtoReflect.Descriptor instead.
 func (*OneEngagementActiveFenceRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{19}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *OneEngagementActiveFenceRequest) GetId() string {
@@ -1939,7 +1723,7 @@ type MultiEngagementActiveFenceRequest struct {
 
 func (x *MultiEngagementActiveFenceRequest) Reset() {
 	*x = MultiEngagementActiveFenceRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[20]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1951,7 +1735,7 @@ func (x *MultiEngagementActiveFenceRequest) String() string {
 func (*MultiEngagementActiveFenceRequest) ProtoMessage() {}
 
 func (x *MultiEngagementActiveFenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[20]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1964,7 +1748,7 @@ func (x *MultiEngagementActiveFenceRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use MultiEngagementActiveFenceRequest.ProtoReflect.Descriptor instead.
 func (*MultiEngagementActiveFenceRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *MultiEngagementActiveFenceRequest) GetIds() []string {
@@ -1985,46 +1769,6 @@ type EngagementConsumerCheckpointDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 路由版本
-	RouteVersion string `protobuf:"bytes,2,opt,name=routeVersion,proto3" json:"routeVersion,omitempty"`
-	// 路由分片
-	RouteShard uint32 `protobuf:"varint,3,opt,name=routeShard,proto3" json:"routeShard,omitempty"`
-	// 当前协调者
-	OwnerID *string `protobuf:"bytes,4,opt,name=ownerID,proto3,oneof" json:"ownerID,omitempty"`
-	// 单调 lease fence
-	LeaseFence uint64 `protobuf:"varint,5,opt,name=leaseFence,proto3" json:"leaseFence,omitempty"`
-	// lease 截止时间
-	LeaseUntilUnixMS int64 `protobuf:"varint,6,opt,name=leaseUntilUnixMS,proto3" json:"leaseUntilUnixMS,omitempty"`
-	// 已投递水位
-	DeliveredStreamID string `protobuf:"bytes,7,opt,name=deliveredStreamID,proto3" json:"deliveredStreamID,omitempty"`
-	// 已投递毫秒段
-	DeliveredStreamMillis uint64 `protobuf:"varint,8,opt,name=deliveredStreamMillis,proto3" json:"deliveredStreamMillis,omitempty"`
-	// 已投递序列段
-	DeliveredStreamSequence uint64 `protobuf:"varint,9,opt,name=deliveredStreamSequence,proto3" json:"deliveredStreamSequence,omitempty"`
-	// 已建账水位
-	LedgeredThroughStreamID string `protobuf:"bytes,10,opt,name=ledgeredThroughStreamID,proto3" json:"ledgeredThroughStreamID,omitempty"`
-	// 已建账毫秒段
-	LedgeredThroughMillis uint64 `protobuf:"varint,11,opt,name=ledgeredThroughMillis,proto3" json:"ledgeredThroughMillis,omitempty"`
-	// 已建账序列段
-	LedgeredThroughSequence uint64 `protobuf:"varint,12,opt,name=ledgeredThroughSequence,proto3" json:"ledgeredThroughSequence,omitempty"`
-	// 安全提交水位
-	SafeCommittedStreamID string `protobuf:"bytes,13,opt,name=safeCommittedStreamID,proto3" json:"safeCommittedStreamID,omitempty"`
-	// 安全提交毫秒段
-	SafeCommittedMillis uint64 `protobuf:"varint,14,opt,name=safeCommittedMillis,proto3" json:"safeCommittedMillis,omitempty"`
-	// 安全提交序列段
-	SafeCommittedSequence uint64 `protobuf:"varint,15,opt,name=safeCommittedSequence,proto3" json:"safeCommittedSequence,omitempty"`
-	// 最早阻塞水位
-	EarliestHoleStreamID *string `protobuf:"bytes,16,opt,name=earliestHoleStreamID,proto3,oneof" json:"earliestHoleStreamID,omitempty"`
-	// 最早阻塞毫秒段
-	EarliestHoleMillis *uint64 `protobuf:"varint,17,opt,name=earliestHoleMillis,proto3,oneof" json:"earliestHoleMillis,omitempty"`
-	// 最早阻塞序列段
-	EarliestHoleSequence *uint64 `protobuf:"varint,18,opt,name=earliestHoleSequence,proto3,oneof" json:"earliestHoleSequence,omitempty"`
-	// 阻塞条目数量
-	HoleCount uint64 `protobuf:"varint,19,opt,name=holeCount,proto3" json:"holeCount,omitempty"`
-	// 未裁剪事件数
-	UntrimmedEventCount uint64 `protobuf:"varint,20,opt,name=untrimmedEventCount,proto3" json:"untrimmedEventCount,omitempty"`
-	// 协调者心跳时间
-	HeartbeatAtUnixMS int64 `protobuf:"varint,21,opt,name=heartbeatAtUnixMS,proto3" json:"heartbeatAtUnixMS,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -2035,7 +1779,7 @@ type EngagementConsumerCheckpointDetailReply struct {
 
 func (x *EngagementConsumerCheckpointDetailReply) Reset() {
 	*x = EngagementConsumerCheckpointDetailReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[21]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2047,7 +1791,7 @@ func (x *EngagementConsumerCheckpointDetailReply) String() string {
 func (*EngagementConsumerCheckpointDetailReply) ProtoMessage() {}
 
 func (x *EngagementConsumerCheckpointDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[21]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2060,7 +1804,7 @@ func (x *EngagementConsumerCheckpointDetailReply) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use EngagementConsumerCheckpointDetailReply.ProtoReflect.Descriptor instead.
 func (*EngagementConsumerCheckpointDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{21}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *EngagementConsumerCheckpointDetailReply) GetId() string {
@@ -2068,146 +1812,6 @@ func (x *EngagementConsumerCheckpointDetailReply) GetId() string {
 		return x.Id
 	}
 	return ""
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetRouteVersion() string {
-	if x != nil {
-		return x.RouteVersion
-	}
-	return ""
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetRouteShard() uint32 {
-	if x != nil {
-		return x.RouteShard
-	}
-	return 0
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetOwnerID() string {
-	if x != nil && x.OwnerID != nil {
-		return *x.OwnerID
-	}
-	return ""
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetLeaseFence() uint64 {
-	if x != nil {
-		return x.LeaseFence
-	}
-	return 0
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetLeaseUntilUnixMS() int64 {
-	if x != nil {
-		return x.LeaseUntilUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetDeliveredStreamID() string {
-	if x != nil {
-		return x.DeliveredStreamID
-	}
-	return ""
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetDeliveredStreamMillis() uint64 {
-	if x != nil {
-		return x.DeliveredStreamMillis
-	}
-	return 0
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetDeliveredStreamSequence() uint64 {
-	if x != nil {
-		return x.DeliveredStreamSequence
-	}
-	return 0
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetLedgeredThroughStreamID() string {
-	if x != nil {
-		return x.LedgeredThroughStreamID
-	}
-	return ""
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetLedgeredThroughMillis() uint64 {
-	if x != nil {
-		return x.LedgeredThroughMillis
-	}
-	return 0
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetLedgeredThroughSequence() uint64 {
-	if x != nil {
-		return x.LedgeredThroughSequence
-	}
-	return 0
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetSafeCommittedStreamID() string {
-	if x != nil {
-		return x.SafeCommittedStreamID
-	}
-	return ""
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetSafeCommittedMillis() uint64 {
-	if x != nil {
-		return x.SafeCommittedMillis
-	}
-	return 0
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetSafeCommittedSequence() uint64 {
-	if x != nil {
-		return x.SafeCommittedSequence
-	}
-	return 0
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetEarliestHoleStreamID() string {
-	if x != nil && x.EarliestHoleStreamID != nil {
-		return *x.EarliestHoleStreamID
-	}
-	return ""
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetEarliestHoleMillis() uint64 {
-	if x != nil && x.EarliestHoleMillis != nil {
-		return *x.EarliestHoleMillis
-	}
-	return 0
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetEarliestHoleSequence() uint64 {
-	if x != nil && x.EarliestHoleSequence != nil {
-		return *x.EarliestHoleSequence
-	}
-	return 0
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetHoleCount() uint64 {
-	if x != nil {
-		return x.HoleCount
-	}
-	return 0
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetUntrimmedEventCount() uint64 {
-	if x != nil {
-		return x.UntrimmedEventCount
-	}
-	return 0
-}
-
-func (x *EngagementConsumerCheckpointDetailReply) GetHeartbeatAtUnixMS() int64 {
-	if x != nil {
-		return x.HeartbeatAtUnixMS
-	}
-	return 0
 }
 
 func (x *EngagementConsumerCheckpointDetailReply) GetCreateTime() int64 {
@@ -2233,7 +1837,7 @@ type EngagementConsumerCheckpointMultiReply struct {
 
 func (x *EngagementConsumerCheckpointMultiReply) Reset() {
 	*x = EngagementConsumerCheckpointMultiReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[22]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2245,7 +1849,7 @@ func (x *EngagementConsumerCheckpointMultiReply) String() string {
 func (*EngagementConsumerCheckpointMultiReply) ProtoMessage() {}
 
 func (x *EngagementConsumerCheckpointMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[22]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2258,7 +1862,7 @@ func (x *EngagementConsumerCheckpointMultiReply) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use EngagementConsumerCheckpointMultiReply.ProtoReflect.Descriptor instead.
 func (*EngagementConsumerCheckpointMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *EngagementConsumerCheckpointMultiReply) GetData() []*EngagementConsumerCheckpointDetailReply {
@@ -2286,7 +1890,7 @@ type EngagementConsumerCheckpointListReply struct {
 
 func (x *EngagementConsumerCheckpointListReply) Reset() {
 	*x = EngagementConsumerCheckpointListReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[23]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2298,7 +1902,7 @@ func (x *EngagementConsumerCheckpointListReply) String() string {
 func (*EngagementConsumerCheckpointListReply) ProtoMessage() {}
 
 func (x *EngagementConsumerCheckpointListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[23]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2311,7 +1915,7 @@ func (x *EngagementConsumerCheckpointListReply) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use EngagementConsumerCheckpointListReply.ProtoReflect.Descriptor instead.
 func (*EngagementConsumerCheckpointListReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *EngagementConsumerCheckpointListReply) GetData() []*EngagementConsumerCheckpointDetailReply {
@@ -2359,7 +1963,7 @@ type OneEngagementConsumerCheckpointRequest struct {
 
 func (x *OneEngagementConsumerCheckpointRequest) Reset() {
 	*x = OneEngagementConsumerCheckpointRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[24]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2371,7 +1975,7 @@ func (x *OneEngagementConsumerCheckpointRequest) String() string {
 func (*OneEngagementConsumerCheckpointRequest) ProtoMessage() {}
 
 func (x *OneEngagementConsumerCheckpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[24]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2384,7 +1988,7 @@ func (x *OneEngagementConsumerCheckpointRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use OneEngagementConsumerCheckpointRequest.ProtoReflect.Descriptor instead.
 func (*OneEngagementConsumerCheckpointRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *OneEngagementConsumerCheckpointRequest) GetId() string {
@@ -2403,7 +2007,7 @@ type MultiEngagementConsumerCheckpointRequest struct {
 
 func (x *MultiEngagementConsumerCheckpointRequest) Reset() {
 	*x = MultiEngagementConsumerCheckpointRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[25]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2415,7 +2019,7 @@ func (x *MultiEngagementConsumerCheckpointRequest) String() string {
 func (*MultiEngagementConsumerCheckpointRequest) ProtoMessage() {}
 
 func (x *MultiEngagementConsumerCheckpointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[25]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2428,7 +2032,7 @@ func (x *MultiEngagementConsumerCheckpointRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MultiEngagementConsumerCheckpointRequest.ProtoReflect.Descriptor instead.
 func (*MultiEngagementConsumerCheckpointRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *MultiEngagementConsumerCheckpointRequest) GetIds() []string {
@@ -2442,54 +2046,6 @@ type EngagementControlAuditDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 控制操作 ID
-	OperationID string `protobuf:"bytes,2,opt,name=operationID,proto3" json:"operationID,omitempty"`
-	// 控制 manifest 摘要
-	ManifestDigest string `protobuf:"bytes,3,opt,name=manifestDigest,proto3" json:"manifestDigest,omitempty"`
-	// 控制动作
-	Action string `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
-	// 控制状态
-	Status string `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
-	// 操作员标识
-	Operator string `protobuf:"bytes,6,opt,name=operator,proto3" json:"operator,omitempty"`
-	// 审批或工单标识
-	Ticket string `protobuf:"bytes,7,opt,name=ticket,proto3" json:"ticket,omitempty"`
-	// 操作原因
-	Reason string `protobuf:"bytes,8,opt,name=reason,proto3" json:"reason,omitempty"`
-	// 路由版本
-	RouteVersion string `protobuf:"bytes,9,opt,name=routeVersion,proto3" json:"routeVersion,omitempty"`
-	// 预期 epoch
-	ExpectedEpoch uint64 `protobuf:"varint,10,opt,name=expectedEpoch,proto3" json:"expectedEpoch,omitempty"`
-	// 操作前 epoch
-	BeforeEpoch *uint64 `protobuf:"varint,11,opt,name=beforeEpoch,proto3,oneof" json:"beforeEpoch,omitempty"`
-	// 操作后 epoch
-	AfterEpoch *uint64 `protobuf:"varint,12,opt,name=afterEpoch,proto3,oneof" json:"afterEpoch,omitempty"`
-	// 操作前 registry 摘要
-	BeforeRegistryDigest *string `protobuf:"bytes,13,opt,name=beforeRegistryDigest,proto3,oneof" json:"beforeRegistryDigest,omitempty"`
-	// 操作后 registry 摘要
-	AfterRegistryDigest *string `protobuf:"bytes,14,opt,name=afterRegistryDigest,proto3,oneof" json:"afterRegistryDigest,omitempty"`
-	// 操作前 active-set 摘要
-	BeforeActiveSetDigest *string `protobuf:"bytes,15,opt,name=beforeActiveSetDigest,proto3,oneof" json:"beforeActiveSetDigest,omitempty"`
-	// 操作后 active-set 摘要
-	AfterActiveSetDigest *string `protobuf:"bytes,16,opt,name=afterActiveSetDigest,proto3,oneof" json:"afterActiveSetDigest,omitempty"`
-	// 操作前 gate 摘要
-	BeforeGateDigest *string `protobuf:"bytes,17,opt,name=beforeGateDigest,proto3,oneof" json:"beforeGateDigest,omitempty"`
-	// 操作后 gate 摘要
-	AfterGateDigest *string `protobuf:"bytes,18,opt,name=afterGateDigest,proto3,oneof" json:"afterGateDigest,omitempty"`
-	// 容量报告摘要
-	CapacityDigest string `protobuf:"bytes,19,opt,name=capacityDigest,proto3" json:"capacityDigest,omitempty"`
-	// 运行证据摘要
-	EvidenceDigest string `protobuf:"bytes,20,opt,name=evidenceDigest,proto3" json:"evidenceDigest,omitempty"`
-	// 持久化 provider 摘要
-	ProviderDigest string `protobuf:"bytes,21,opt,name=providerDigest,proto3" json:"providerDigest,omitempty"`
-	// 拓扑摘要
-	TopologyDigest string `protobuf:"bytes,22,opt,name=topologyDigest,proto3" json:"topologyDigest,omitempty"`
-	// 错误类别
-	ErrorClass *string `protobuf:"bytes,23,opt,name=errorClass,proto3,oneof" json:"errorClass,omitempty"`
-	// 请求时间
-	RequestedAtUnixMS int64 `protobuf:"varint,24,opt,name=requestedAtUnixMS,proto3" json:"requestedAtUnixMS,omitempty"`
-	// 完成时间
-	CompletedAtUnixMS *int64 `protobuf:"varint,25,opt,name=completedAtUnixMS,proto3,oneof" json:"completedAtUnixMS,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -2500,7 +2056,7 @@ type EngagementControlAuditDetailReply struct {
 
 func (x *EngagementControlAuditDetailReply) Reset() {
 	*x = EngagementControlAuditDetailReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2512,7 +2068,7 @@ func (x *EngagementControlAuditDetailReply) String() string {
 func (*EngagementControlAuditDetailReply) ProtoMessage() {}
 
 func (x *EngagementControlAuditDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2525,7 +2081,7 @@ func (x *EngagementControlAuditDetailReply) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use EngagementControlAuditDetailReply.ProtoReflect.Descriptor instead.
 func (*EngagementControlAuditDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *EngagementControlAuditDetailReply) GetId() string {
@@ -2533,174 +2089,6 @@ func (x *EngagementControlAuditDetailReply) GetId() string {
 		return x.Id
 	}
 	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetOperationID() string {
-	if x != nil {
-		return x.OperationID
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetManifestDigest() string {
-	if x != nil {
-		return x.ManifestDigest
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetAction() string {
-	if x != nil {
-		return x.Action
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetOperator() string {
-	if x != nil {
-		return x.Operator
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetTicket() string {
-	if x != nil {
-		return x.Ticket
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetReason() string {
-	if x != nil {
-		return x.Reason
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetRouteVersion() string {
-	if x != nil {
-		return x.RouteVersion
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetExpectedEpoch() uint64 {
-	if x != nil {
-		return x.ExpectedEpoch
-	}
-	return 0
-}
-
-func (x *EngagementControlAuditDetailReply) GetBeforeEpoch() uint64 {
-	if x != nil && x.BeforeEpoch != nil {
-		return *x.BeforeEpoch
-	}
-	return 0
-}
-
-func (x *EngagementControlAuditDetailReply) GetAfterEpoch() uint64 {
-	if x != nil && x.AfterEpoch != nil {
-		return *x.AfterEpoch
-	}
-	return 0
-}
-
-func (x *EngagementControlAuditDetailReply) GetBeforeRegistryDigest() string {
-	if x != nil && x.BeforeRegistryDigest != nil {
-		return *x.BeforeRegistryDigest
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetAfterRegistryDigest() string {
-	if x != nil && x.AfterRegistryDigest != nil {
-		return *x.AfterRegistryDigest
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetBeforeActiveSetDigest() string {
-	if x != nil && x.BeforeActiveSetDigest != nil {
-		return *x.BeforeActiveSetDigest
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetAfterActiveSetDigest() string {
-	if x != nil && x.AfterActiveSetDigest != nil {
-		return *x.AfterActiveSetDigest
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetBeforeGateDigest() string {
-	if x != nil && x.BeforeGateDigest != nil {
-		return *x.BeforeGateDigest
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetAfterGateDigest() string {
-	if x != nil && x.AfterGateDigest != nil {
-		return *x.AfterGateDigest
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetCapacityDigest() string {
-	if x != nil {
-		return x.CapacityDigest
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetEvidenceDigest() string {
-	if x != nil {
-		return x.EvidenceDigest
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetProviderDigest() string {
-	if x != nil {
-		return x.ProviderDigest
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetTopologyDigest() string {
-	if x != nil {
-		return x.TopologyDigest
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetErrorClass() string {
-	if x != nil && x.ErrorClass != nil {
-		return *x.ErrorClass
-	}
-	return ""
-}
-
-func (x *EngagementControlAuditDetailReply) GetRequestedAtUnixMS() int64 {
-	if x != nil {
-		return x.RequestedAtUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementControlAuditDetailReply) GetCompletedAtUnixMS() int64 {
-	if x != nil && x.CompletedAtUnixMS != nil {
-		return *x.CompletedAtUnixMS
-	}
-	return 0
 }
 
 func (x *EngagementControlAuditDetailReply) GetCreateTime() int64 {
@@ -2726,7 +2114,7 @@ type EngagementControlAuditMultiReply struct {
 
 func (x *EngagementControlAuditMultiReply) Reset() {
 	*x = EngagementControlAuditMultiReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2738,7 +2126,7 @@ func (x *EngagementControlAuditMultiReply) String() string {
 func (*EngagementControlAuditMultiReply) ProtoMessage() {}
 
 func (x *EngagementControlAuditMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2751,7 +2139,7 @@ func (x *EngagementControlAuditMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementControlAuditMultiReply.ProtoReflect.Descriptor instead.
 func (*EngagementControlAuditMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *EngagementControlAuditMultiReply) GetData() []*EngagementControlAuditDetailReply {
@@ -2779,7 +2167,7 @@ type EngagementControlAuditListReply struct {
 
 func (x *EngagementControlAuditListReply) Reset() {
 	*x = EngagementControlAuditListReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2791,7 +2179,7 @@ func (x *EngagementControlAuditListReply) String() string {
 func (*EngagementControlAuditListReply) ProtoMessage() {}
 
 func (x *EngagementControlAuditListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2804,7 +2192,7 @@ func (x *EngagementControlAuditListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementControlAuditListReply.ProtoReflect.Descriptor instead.
 func (*EngagementControlAuditListReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *EngagementControlAuditListReply) GetData() []*EngagementControlAuditDetailReply {
@@ -2852,7 +2240,7 @@ type OneEngagementControlAuditRequest struct {
 
 func (x *OneEngagementControlAuditRequest) Reset() {
 	*x = OneEngagementControlAuditRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2864,7 +2252,7 @@ func (x *OneEngagementControlAuditRequest) String() string {
 func (*OneEngagementControlAuditRequest) ProtoMessage() {}
 
 func (x *OneEngagementControlAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2877,7 +2265,7 @@ func (x *OneEngagementControlAuditRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneEngagementControlAuditRequest.ProtoReflect.Descriptor instead.
 func (*OneEngagementControlAuditRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *OneEngagementControlAuditRequest) GetId() string {
@@ -2896,7 +2284,7 @@ type MultiEngagementControlAuditRequest struct {
 
 func (x *MultiEngagementControlAuditRequest) Reset() {
 	*x = MultiEngagementControlAuditRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2908,7 +2296,7 @@ func (x *MultiEngagementControlAuditRequest) String() string {
 func (*MultiEngagementControlAuditRequest) ProtoMessage() {}
 
 func (x *MultiEngagementControlAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2921,7 +2309,7 @@ func (x *MultiEngagementControlAuditRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use MultiEngagementControlAuditRequest.ProtoReflect.Descriptor instead.
 func (*MultiEngagementControlAuditRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *MultiEngagementControlAuditRequest) GetIds() []string {
@@ -2935,16 +2323,6 @@ type EngagementCoverageBucketDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 归属键摘要
-	IdentityDigest string `protobuf:"bytes,2,opt,name=identityDigest,proto3" json:"identityDigest,omitempty"`
-	// 业务对象摘要
-	BizCallDigest string `protobuf:"bytes,3,opt,name=bizCallDigest,proto3" json:"bizCallDigest,omitempty"`
-	// 内容版本摘要
-	RevisionDigest string `protobuf:"bytes,4,opt,name=revisionDigest,proto3" json:"revisionDigest,omitempty"`
-	// 分钟桶起始毫秒
-	BucketStartUnixMS int64 `protobuf:"varint,5,opt,name=bucketStartUnixMS,proto3" json:"bucketStartUnixMS,omitempty"`
-	// 有序且不相交的半开毫秒区间 JSON
-	Intervals string `protobuf:"bytes,6,opt,name=intervals,proto3" json:"intervals,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -2957,7 +2335,7 @@ type EngagementCoverageBucketDetailReply struct {
 
 func (x *EngagementCoverageBucketDetailReply) Reset() {
 	*x = EngagementCoverageBucketDetailReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2969,7 +2347,7 @@ func (x *EngagementCoverageBucketDetailReply) String() string {
 func (*EngagementCoverageBucketDetailReply) ProtoMessage() {}
 
 func (x *EngagementCoverageBucketDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2982,47 +2360,12 @@ func (x *EngagementCoverageBucketDetailReply) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use EngagementCoverageBucketDetailReply.ProtoReflect.Descriptor instead.
 func (*EngagementCoverageBucketDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *EngagementCoverageBucketDetailReply) GetId() string {
 	if x != nil {
 		return x.Id
-	}
-	return ""
-}
-
-func (x *EngagementCoverageBucketDetailReply) GetIdentityDigest() string {
-	if x != nil {
-		return x.IdentityDigest
-	}
-	return ""
-}
-
-func (x *EngagementCoverageBucketDetailReply) GetBizCallDigest() string {
-	if x != nil {
-		return x.BizCallDigest
-	}
-	return ""
-}
-
-func (x *EngagementCoverageBucketDetailReply) GetRevisionDigest() string {
-	if x != nil {
-		return x.RevisionDigest
-	}
-	return ""
-}
-
-func (x *EngagementCoverageBucketDetailReply) GetBucketStartUnixMS() int64 {
-	if x != nil {
-		return x.BucketStartUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementCoverageBucketDetailReply) GetIntervals() string {
-	if x != nil {
-		return x.Intervals
 	}
 	return ""
 }
@@ -3057,7 +2400,7 @@ type EngagementCoverageBucketMultiReply struct {
 
 func (x *EngagementCoverageBucketMultiReply) Reset() {
 	*x = EngagementCoverageBucketMultiReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3069,7 +2412,7 @@ func (x *EngagementCoverageBucketMultiReply) String() string {
 func (*EngagementCoverageBucketMultiReply) ProtoMessage() {}
 
 func (x *EngagementCoverageBucketMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3082,7 +2425,7 @@ func (x *EngagementCoverageBucketMultiReply) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use EngagementCoverageBucketMultiReply.ProtoReflect.Descriptor instead.
 func (*EngagementCoverageBucketMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *EngagementCoverageBucketMultiReply) GetData() []*EngagementCoverageBucketDetailReply {
@@ -3110,7 +2453,7 @@ type EngagementCoverageBucketListReply struct {
 
 func (x *EngagementCoverageBucketListReply) Reset() {
 	*x = EngagementCoverageBucketListReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3122,7 +2465,7 @@ func (x *EngagementCoverageBucketListReply) String() string {
 func (*EngagementCoverageBucketListReply) ProtoMessage() {}
 
 func (x *EngagementCoverageBucketListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3135,7 +2478,7 @@ func (x *EngagementCoverageBucketListReply) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use EngagementCoverageBucketListReply.ProtoReflect.Descriptor instead.
 func (*EngagementCoverageBucketListReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *EngagementCoverageBucketListReply) GetData() []*EngagementCoverageBucketDetailReply {
@@ -3184,7 +2527,7 @@ type OneEngagementCoverageBucketRequest struct {
 
 func (x *OneEngagementCoverageBucketRequest) Reset() {
 	*x = OneEngagementCoverageBucketRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3196,7 +2539,7 @@ func (x *OneEngagementCoverageBucketRequest) String() string {
 func (*OneEngagementCoverageBucketRequest) ProtoMessage() {}
 
 func (x *OneEngagementCoverageBucketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3209,7 +2552,7 @@ func (x *OneEngagementCoverageBucketRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use OneEngagementCoverageBucketRequest.ProtoReflect.Descriptor instead.
 func (*OneEngagementCoverageBucketRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *OneEngagementCoverageBucketRequest) GetId() string {
@@ -3236,7 +2579,7 @@ type MultiEngagementCoverageBucketRequest struct {
 
 func (x *MultiEngagementCoverageBucketRequest) Reset() {
 	*x = MultiEngagementCoverageBucketRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3248,7 +2591,7 @@ func (x *MultiEngagementCoverageBucketRequest) String() string {
 func (*MultiEngagementCoverageBucketRequest) ProtoMessage() {}
 
 func (x *MultiEngagementCoverageBucketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3261,7 +2604,7 @@ func (x *MultiEngagementCoverageBucketRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use MultiEngagementCoverageBucketRequest.ProtoReflect.Descriptor instead.
 func (*MultiEngagementCoverageBucketRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *MultiEngagementCoverageBucketRequest) GetIds() []string {
@@ -3282,88 +2625,6 @@ type EngagementEventLedgerDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 路由版本
-	RouteVersion string `protobuf:"bytes,2,opt,name=routeVersion,proto3" json:"routeVersion,omitempty"`
-	// 路由分片
-	RouteShard uint32 `protobuf:"varint,3,opt,name=routeShard,proto3" json:"routeShard,omitempty"`
-	// Canonical Stream ID
-	StreamID string `protobuf:"bytes,4,opt,name=streamID,proto3" json:"streamID,omitempty"`
-	// Stream ID 毫秒段
-	StreamMillis uint64 `protobuf:"varint,5,opt,name=streamMillis,proto3" json:"streamMillis,omitempty"`
-	// Stream ID 序列段
-	StreamSequence uint64 `protobuf:"varint,6,opt,name=streamSequence,proto3" json:"streamSequence,omitempty"`
-	// 原始 payload 摘要
-	RawPayloadDigest string `protobuf:"bytes,7,opt,name=rawPayloadDigest,proto3" json:"rawPayloadDigest,omitempty"`
-	// 领域事件 ID
-	EventID *string `protobuf:"bytes,8,opt,name=eventID,proto3,oneof" json:"eventID,omitempty"`
-	// Canonical replacement Stream ID
-	CanonicalStreamID *string `protobuf:"bytes,9,opt,name=canonicalStreamID,proto3,oneof" json:"canonicalStreamID,omitempty"`
-	// 替换 Stream ID
-	ReplacementStreamID *string `protobuf:"bytes,10,opt,name=replacementStreamID,proto3,oneof" json:"replacementStreamID,omitempty"`
-	// 可解析租户 ID
-	TenantID *string `protobuf:"bytes,11,opt,name=tenantID,proto3,oneof" json:"tenantID,omitempty"`
-	// 可解析 BizCall 服务
-	Service *string `protobuf:"bytes,12,opt,name=service,proto3,oneof" json:"service,omitempty"`
-	// 可解析会话 ID
-	SessionID *string `protobuf:"bytes,13,opt,name=sessionID,proto3,oneof" json:"sessionID,omitempty"`
-	// 领域序列
-	Sequence *uint64 `protobuf:"varint,14,opt,name=sequence,proto3,oneof" json:"sequence,omitempty"`
-	// 缺口起点
-	GapFrom *uint64 `protobuf:"varint,15,opt,name=gapFrom,proto3,oneof" json:"gapFrom,omitempty"`
-	// 缺口终点
-	GapTo *uint64 `protobuf:"varint,16,opt,name=gapTo,proto3,oneof" json:"gapTo,omitempty"`
-	// 服务端判定
-	Decision *string `protobuf:"bytes,17,opt,name=decision,proto3,oneof" json:"decision,omitempty"`
-	// 安全原因码
-	Reason *string `protobuf:"bytes,18,opt,name=reason,proto3,oneof" json:"reason,omitempty"`
-	// 请求摘要
-	RequestDigest *string `protobuf:"bytes,19,opt,name=requestDigest,proto3,oneof" json:"requestDigest,omitempty"`
-	// 本事件接受毫秒
-	AcceptedMS int64 `protobuf:"varint,20,opt,name=acceptedMS,proto3" json:"acceptedMS,omitempty"`
-	// 服务端时间下界
-	ServerTimeLowerUnixMS *int64 `protobuf:"varint,21,opt,name=serverTimeLowerUnixMS,proto3,oneof" json:"serverTimeLowerUnixMS,omitempty"`
-	// 服务端时间上界
-	ServerTimeUpperUnixMS *int64 `protobuf:"varint,22,opt,name=serverTimeUpperUnixMS,proto3,oneof" json:"serverTimeUpperUnixMS,omitempty"`
-	// 消费状态
-	ConsumeStatus string `protobuf:"bytes,23,opt,name=consumeStatus,proto3" json:"consumeStatus,omitempty"`
-	// 追加耐久状态
-	AppendDurabilityState string `protobuf:"bytes,24,opt,name=appendDurabilityState,proto3" json:"appendDurabilityState,omitempty"`
-	// APPEND_DURABLE marker 摘要
-	AppendMarkerDigest *string `protobuf:"bytes,25,opt,name=appendMarkerDigest,proto3,oneof" json:"appendMarkerDigest,omitempty"`
-	// producer finalized 摘要
-	ProducerFinalizedDigest *string `protobuf:"bytes,26,opt,name=producerFinalizedDigest,proto3,oneof" json:"producerFinalizedDigest,omitempty"`
-	// append marker 清理状态
-	AppendMarkerCleanupStatus string `protobuf:"bytes,27,opt,name=appendMarkerCleanupStatus,proto3" json:"appendMarkerCleanupStatus,omitempty"`
-	// 解析错误类别
-	ParseErrorClass *string `protobuf:"bytes,28,opt,name=parseErrorClass,proto3,oneof" json:"parseErrorClass,omitempty"`
-	// 有限风险码
-	RiskCode *string `protobuf:"bytes,29,opt,name=riskCode,proto3,oneof" json:"riskCode,omitempty"`
-	// 最新修复 attempt
-	LatestRepairAttemptID *string `protobuf:"bytes,30,opt,name=latestRepairAttemptID,proto3,oneof" json:"latestRepairAttemptID,omitempty"`
-	// 最新修复动作
-	LatestRepairAction *string `protobuf:"bytes,31,opt,name=latestRepairAction,proto3,oneof" json:"latestRepairAction,omitempty"`
-	// 最新修复状态
-	LatestRepairStatus *string `protobuf:"bytes,32,opt,name=latestRepairStatus,proto3,oneof" json:"latestRepairStatus,omitempty"`
-	// 最新修复后摘要
-	LatestRepairAfterDigest *string `protobuf:"bytes,33,opt,name=latestRepairAfterDigest,proto3,oneof" json:"latestRepairAfterDigest,omitempty"`
-	// 事件配额 reservation
-	QuotaReservationID *string `protobuf:"bytes,34,opt,name=quotaReservationID,proto3,oneof" json:"quotaReservationID,omitempty"`
-	// 配额释放状态
-	ReleaseStatus string `protobuf:"bytes,35,opt,name=releaseStatus,proto3" json:"releaseStatus,omitempty"`
-	// 配额释放尝试次数
-	ReleaseAttempt uint32 `protobuf:"varint,36,opt,name=releaseAttempt,proto3" json:"releaseAttempt,omitempty"`
-	// 配额释放错误类别
-	ReleaseErrorClass *string `protobuf:"bytes,37,opt,name=releaseErrorClass,proto3,oneof" json:"releaseErrorClass,omitempty"`
-	// 配额释放时间
-	ReleasedAtUnixMS *int64 `protobuf:"varint,38,opt,name=releasedAtUnixMS,proto3,oneof" json:"releasedAtUnixMS,omitempty"`
-	// 配额 marker 清理状态
-	MarkerCleanupStatus string `protobuf:"bytes,39,opt,name=markerCleanupStatus,proto3" json:"markerCleanupStatus,omitempty"`
-	// 本事件区间的客户端坐标起点
-	ProgressOffsetBegin *int64 `protobuf:"varint,40,opt,name=progressOffsetBegin,proto3,oneof" json:"progressOffsetBegin,omitempty"`
-	// 本事件报告的客户端坐标终点
-	ProgressOffsetEnd *int64 `protobuf:"varint,41,opt,name=progressOffsetEnd,proto3,oneof" json:"progressOffsetEnd,omitempty"`
-	// 客户端自报发生时间，仅作风险证据
-	ClientOccurredAtUnixMS *int64 `protobuf:"varint,42,opt,name=clientOccurredAtUnixMS,proto3,oneof" json:"clientOccurredAtUnixMS,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -3374,7 +2635,7 @@ type EngagementEventLedgerDetailReply struct {
 
 func (x *EngagementEventLedgerDetailReply) Reset() {
 	*x = EngagementEventLedgerDetailReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3386,7 +2647,7 @@ func (x *EngagementEventLedgerDetailReply) String() string {
 func (*EngagementEventLedgerDetailReply) ProtoMessage() {}
 
 func (x *EngagementEventLedgerDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3399,7 +2660,7 @@ func (x *EngagementEventLedgerDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementEventLedgerDetailReply.ProtoReflect.Descriptor instead.
 func (*EngagementEventLedgerDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{36}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *EngagementEventLedgerDetailReply) GetId() string {
@@ -3407,293 +2668,6 @@ func (x *EngagementEventLedgerDetailReply) GetId() string {
 		return x.Id
 	}
 	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetRouteVersion() string {
-	if x != nil {
-		return x.RouteVersion
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetRouteShard() uint32 {
-	if x != nil {
-		return x.RouteShard
-	}
-	return 0
-}
-
-func (x *EngagementEventLedgerDetailReply) GetStreamID() string {
-	if x != nil {
-		return x.StreamID
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetStreamMillis() uint64 {
-	if x != nil {
-		return x.StreamMillis
-	}
-	return 0
-}
-
-func (x *EngagementEventLedgerDetailReply) GetStreamSequence() uint64 {
-	if x != nil {
-		return x.StreamSequence
-	}
-	return 0
-}
-
-func (x *EngagementEventLedgerDetailReply) GetRawPayloadDigest() string {
-	if x != nil {
-		return x.RawPayloadDigest
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetEventID() string {
-	if x != nil && x.EventID != nil {
-		return *x.EventID
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetCanonicalStreamID() string {
-	if x != nil && x.CanonicalStreamID != nil {
-		return *x.CanonicalStreamID
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetReplacementStreamID() string {
-	if x != nil && x.ReplacementStreamID != nil {
-		return *x.ReplacementStreamID
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetTenantID() string {
-	if x != nil && x.TenantID != nil {
-		return *x.TenantID
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetService() string {
-	if x != nil && x.Service != nil {
-		return *x.Service
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetSessionID() string {
-	if x != nil && x.SessionID != nil {
-		return *x.SessionID
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetSequence() uint64 {
-	if x != nil && x.Sequence != nil {
-		return *x.Sequence
-	}
-	return 0
-}
-
-func (x *EngagementEventLedgerDetailReply) GetGapFrom() uint64 {
-	if x != nil && x.GapFrom != nil {
-		return *x.GapFrom
-	}
-	return 0
-}
-
-func (x *EngagementEventLedgerDetailReply) GetGapTo() uint64 {
-	if x != nil && x.GapTo != nil {
-		return *x.GapTo
-	}
-	return 0
-}
-
-func (x *EngagementEventLedgerDetailReply) GetDecision() string {
-	if x != nil && x.Decision != nil {
-		return *x.Decision
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetReason() string {
-	if x != nil && x.Reason != nil {
-		return *x.Reason
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetRequestDigest() string {
-	if x != nil && x.RequestDigest != nil {
-		return *x.RequestDigest
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetAcceptedMS() int64 {
-	if x != nil {
-		return x.AcceptedMS
-	}
-	return 0
-}
-
-func (x *EngagementEventLedgerDetailReply) GetServerTimeLowerUnixMS() int64 {
-	if x != nil && x.ServerTimeLowerUnixMS != nil {
-		return *x.ServerTimeLowerUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementEventLedgerDetailReply) GetServerTimeUpperUnixMS() int64 {
-	if x != nil && x.ServerTimeUpperUnixMS != nil {
-		return *x.ServerTimeUpperUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementEventLedgerDetailReply) GetConsumeStatus() string {
-	if x != nil {
-		return x.ConsumeStatus
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetAppendDurabilityState() string {
-	if x != nil {
-		return x.AppendDurabilityState
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetAppendMarkerDigest() string {
-	if x != nil && x.AppendMarkerDigest != nil {
-		return *x.AppendMarkerDigest
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetProducerFinalizedDigest() string {
-	if x != nil && x.ProducerFinalizedDigest != nil {
-		return *x.ProducerFinalizedDigest
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetAppendMarkerCleanupStatus() string {
-	if x != nil {
-		return x.AppendMarkerCleanupStatus
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetParseErrorClass() string {
-	if x != nil && x.ParseErrorClass != nil {
-		return *x.ParseErrorClass
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetRiskCode() string {
-	if x != nil && x.RiskCode != nil {
-		return *x.RiskCode
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetLatestRepairAttemptID() string {
-	if x != nil && x.LatestRepairAttemptID != nil {
-		return *x.LatestRepairAttemptID
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetLatestRepairAction() string {
-	if x != nil && x.LatestRepairAction != nil {
-		return *x.LatestRepairAction
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetLatestRepairStatus() string {
-	if x != nil && x.LatestRepairStatus != nil {
-		return *x.LatestRepairStatus
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetLatestRepairAfterDigest() string {
-	if x != nil && x.LatestRepairAfterDigest != nil {
-		return *x.LatestRepairAfterDigest
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetQuotaReservationID() string {
-	if x != nil && x.QuotaReservationID != nil {
-		return *x.QuotaReservationID
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetReleaseStatus() string {
-	if x != nil {
-		return x.ReleaseStatus
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetReleaseAttempt() uint32 {
-	if x != nil {
-		return x.ReleaseAttempt
-	}
-	return 0
-}
-
-func (x *EngagementEventLedgerDetailReply) GetReleaseErrorClass() string {
-	if x != nil && x.ReleaseErrorClass != nil {
-		return *x.ReleaseErrorClass
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetReleasedAtUnixMS() int64 {
-	if x != nil && x.ReleasedAtUnixMS != nil {
-		return *x.ReleasedAtUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementEventLedgerDetailReply) GetMarkerCleanupStatus() string {
-	if x != nil {
-		return x.MarkerCleanupStatus
-	}
-	return ""
-}
-
-func (x *EngagementEventLedgerDetailReply) GetProgressOffsetBegin() int64 {
-	if x != nil && x.ProgressOffsetBegin != nil {
-		return *x.ProgressOffsetBegin
-	}
-	return 0
-}
-
-func (x *EngagementEventLedgerDetailReply) GetProgressOffsetEnd() int64 {
-	if x != nil && x.ProgressOffsetEnd != nil {
-		return *x.ProgressOffsetEnd
-	}
-	return 0
-}
-
-func (x *EngagementEventLedgerDetailReply) GetClientOccurredAtUnixMS() int64 {
-	if x != nil && x.ClientOccurredAtUnixMS != nil {
-		return *x.ClientOccurredAtUnixMS
-	}
-	return 0
 }
 
 func (x *EngagementEventLedgerDetailReply) GetCreateTime() int64 {
@@ -3719,7 +2693,7 @@ type EngagementEventLedgerMultiReply struct {
 
 func (x *EngagementEventLedgerMultiReply) Reset() {
 	*x = EngagementEventLedgerMultiReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3731,7 +2705,7 @@ func (x *EngagementEventLedgerMultiReply) String() string {
 func (*EngagementEventLedgerMultiReply) ProtoMessage() {}
 
 func (x *EngagementEventLedgerMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3744,7 +2718,7 @@ func (x *EngagementEventLedgerMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementEventLedgerMultiReply.ProtoReflect.Descriptor instead.
 func (*EngagementEventLedgerMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *EngagementEventLedgerMultiReply) GetData() []*EngagementEventLedgerDetailReply {
@@ -3772,7 +2746,7 @@ type EngagementEventLedgerListReply struct {
 
 func (x *EngagementEventLedgerListReply) Reset() {
 	*x = EngagementEventLedgerListReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3784,7 +2758,7 @@ func (x *EngagementEventLedgerListReply) String() string {
 func (*EngagementEventLedgerListReply) ProtoMessage() {}
 
 func (x *EngagementEventLedgerListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3797,7 +2771,7 @@ func (x *EngagementEventLedgerListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementEventLedgerListReply.ProtoReflect.Descriptor instead.
 func (*EngagementEventLedgerListReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{38}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *EngagementEventLedgerListReply) GetData() []*EngagementEventLedgerDetailReply {
@@ -3845,7 +2819,7 @@ type OneEngagementEventLedgerRequest struct {
 
 func (x *OneEngagementEventLedgerRequest) Reset() {
 	*x = OneEngagementEventLedgerRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[39]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3857,7 +2831,7 @@ func (x *OneEngagementEventLedgerRequest) String() string {
 func (*OneEngagementEventLedgerRequest) ProtoMessage() {}
 
 func (x *OneEngagementEventLedgerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[39]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3870,7 +2844,7 @@ func (x *OneEngagementEventLedgerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneEngagementEventLedgerRequest.ProtoReflect.Descriptor instead.
 func (*OneEngagementEventLedgerRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{39}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *OneEngagementEventLedgerRequest) GetId() string {
@@ -3889,7 +2863,7 @@ type MultiEngagementEventLedgerRequest struct {
 
 func (x *MultiEngagementEventLedgerRequest) Reset() {
 	*x = MultiEngagementEventLedgerRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[40]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3901,7 +2875,7 @@ func (x *MultiEngagementEventLedgerRequest) String() string {
 func (*MultiEngagementEventLedgerRequest) ProtoMessage() {}
 
 func (x *MultiEngagementEventLedgerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[40]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3914,7 +2888,7 @@ func (x *MultiEngagementEventLedgerRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use MultiEngagementEventLedgerRequest.ProtoReflect.Descriptor instead.
 func (*MultiEngagementEventLedgerRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{40}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *MultiEngagementEventLedgerRequest) GetIds() []string {
@@ -3928,44 +2902,6 @@ type EngagementProgressDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// BizCall 服务
-	Service string `protobuf:"bytes,2,opt,name=service,proto3" json:"service,omitempty"`
-	// 归属类型
-	IdentityKind string `protobuf:"bytes,3,opt,name=identityKind,proto3" json:"identityKind,omitempty"`
-	// 归属键摘要
-	IdentityDigest string `protobuf:"bytes,4,opt,name=identityDigest,proto3" json:"identityDigest,omitempty"`
-	// 匿名 Client ID 版本
-	ClientIDVersion *string `protobuf:"bytes,5,opt,name=clientIDVersion,proto3,oneof" json:"clientIDVersion,omitempty"`
-	// 匿名 Client ID
-	ClientID *string `protobuf:"bytes,6,opt,name=clientID,proto3,oneof" json:"clientID,omitempty"`
-	// 主体账号域
-	PrincipalAuthority *string `protobuf:"bytes,7,opt,name=principalAuthority,proto3,oneof" json:"principalAuthority,omitempty"`
-	// 主体不透明 ID
-	PrincipalID *string `protobuf:"bytes,8,opt,name=principalID,proto3,oneof" json:"principalID,omitempty"`
-	// BizCall 稳定动作
-	Action string `protobuf:"bytes,9,opt,name=action,proto3" json:"action,omitempty"`
-	// BizCall 业务对象 ID
-	BizID string `protobuf:"bytes,10,opt,name=bizID,proto3" json:"bizID,omitempty"`
-	// BizCall 引用摘要
-	BizCallDigest string `protobuf:"bytes,11,opt,name=bizCallDigest,proto3" json:"bizCallDigest,omitempty"`
-	// 业务不可变版本
-	BizRevision string `protobuf:"bytes,12,opt,name=bizRevision,proto3" json:"bizRevision,omitempty"`
-	// 业务版本摘要
-	RevisionDigest string `protobuf:"bytes,13,opt,name=revisionDigest,proto3" json:"revisionDigest,omitempty"`
-	// 权威累计毫秒
-	AcceptedMS int64 `protobuf:"varint,14,opt,name=acceptedMS,proto3" json:"acceptedMS,omitempty"`
-	// 产生过正增量的不同会话数
-	SessionCount uint64 `protobuf:"varint,15,opt,name=sessionCount,proto3" json:"sessionCount,omitempty"`
-	// 最后领域事件 ID
-	LastEventID *string `protobuf:"bytes,16,opt,name=lastEventID,proto3,oneof" json:"lastEventID,omitempty"`
-	// 权威聚合修订号
-	Revision uint64 `protobuf:"varint,17,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 权威结果时间水位
-	AsOfUnixMS int64 `protobuf:"varint,18,opt,name=asOfUnixMS,proto3" json:"asOfUnixMS,omitempty"`
-	// 跨会话有效时间区间并集毫秒
-	UniqueAcceptedMS int64 `protobuf:"varint,19,opt,name=uniqueAcceptedMS,proto3" json:"uniqueAcceptedMS,omitempty"`
-	// 已纳入并集投影的原始增量毫秒，与 acceptedMS 相等才完整
-	UniqueSourceMS int64 `protobuf:"varint,20,opt,name=uniqueSourceMS,proto3" json:"uniqueSourceMS,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -3978,7 +2914,7 @@ type EngagementProgressDetailReply struct {
 
 func (x *EngagementProgressDetailReply) Reset() {
 	*x = EngagementProgressDetailReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[41]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3990,7 +2926,7 @@ func (x *EngagementProgressDetailReply) String() string {
 func (*EngagementProgressDetailReply) ProtoMessage() {}
 
 func (x *EngagementProgressDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[41]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4003,7 +2939,7 @@ func (x *EngagementProgressDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementProgressDetailReply.ProtoReflect.Descriptor instead.
 func (*EngagementProgressDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{41}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *EngagementProgressDetailReply) GetId() string {
@@ -4011,139 +2947,6 @@ func (x *EngagementProgressDetailReply) GetId() string {
 		return x.Id
 	}
 	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetService() string {
-	if x != nil {
-		return x.Service
-	}
-	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetIdentityKind() string {
-	if x != nil {
-		return x.IdentityKind
-	}
-	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetIdentityDigest() string {
-	if x != nil {
-		return x.IdentityDigest
-	}
-	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetClientIDVersion() string {
-	if x != nil && x.ClientIDVersion != nil {
-		return *x.ClientIDVersion
-	}
-	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetClientID() string {
-	if x != nil && x.ClientID != nil {
-		return *x.ClientID
-	}
-	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetPrincipalAuthority() string {
-	if x != nil && x.PrincipalAuthority != nil {
-		return *x.PrincipalAuthority
-	}
-	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetPrincipalID() string {
-	if x != nil && x.PrincipalID != nil {
-		return *x.PrincipalID
-	}
-	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetAction() string {
-	if x != nil {
-		return x.Action
-	}
-	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetBizID() string {
-	if x != nil {
-		return x.BizID
-	}
-	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetBizCallDigest() string {
-	if x != nil {
-		return x.BizCallDigest
-	}
-	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetBizRevision() string {
-	if x != nil {
-		return x.BizRevision
-	}
-	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetRevisionDigest() string {
-	if x != nil {
-		return x.RevisionDigest
-	}
-	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetAcceptedMS() int64 {
-	if x != nil {
-		return x.AcceptedMS
-	}
-	return 0
-}
-
-func (x *EngagementProgressDetailReply) GetSessionCount() uint64 {
-	if x != nil {
-		return x.SessionCount
-	}
-	return 0
-}
-
-func (x *EngagementProgressDetailReply) GetLastEventID() string {
-	if x != nil && x.LastEventID != nil {
-		return *x.LastEventID
-	}
-	return ""
-}
-
-func (x *EngagementProgressDetailReply) GetRevision() uint64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *EngagementProgressDetailReply) GetAsOfUnixMS() int64 {
-	if x != nil {
-		return x.AsOfUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementProgressDetailReply) GetUniqueAcceptedMS() int64 {
-	if x != nil {
-		return x.UniqueAcceptedMS
-	}
-	return 0
-}
-
-func (x *EngagementProgressDetailReply) GetUniqueSourceMS() int64 {
-	if x != nil {
-		return x.UniqueSourceMS
-	}
-	return 0
 }
 
 func (x *EngagementProgressDetailReply) GetCreateTime() int64 {
@@ -4176,7 +2979,7 @@ type EngagementProgressMultiReply struct {
 
 func (x *EngagementProgressMultiReply) Reset() {
 	*x = EngagementProgressMultiReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[42]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4188,7 +2991,7 @@ func (x *EngagementProgressMultiReply) String() string {
 func (*EngagementProgressMultiReply) ProtoMessage() {}
 
 func (x *EngagementProgressMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[42]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4201,7 +3004,7 @@ func (x *EngagementProgressMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementProgressMultiReply.ProtoReflect.Descriptor instead.
 func (*EngagementProgressMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{42}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *EngagementProgressMultiReply) GetData() []*EngagementProgressDetailReply {
@@ -4229,7 +3032,7 @@ type EngagementProgressListReply struct {
 
 func (x *EngagementProgressListReply) Reset() {
 	*x = EngagementProgressListReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[43]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4241,7 +3044,7 @@ func (x *EngagementProgressListReply) String() string {
 func (*EngagementProgressListReply) ProtoMessage() {}
 
 func (x *EngagementProgressListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[43]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4254,7 +3057,7 @@ func (x *EngagementProgressListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementProgressListReply.ProtoReflect.Descriptor instead.
 func (*EngagementProgressListReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{43}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *EngagementProgressListReply) GetData() []*EngagementProgressDetailReply {
@@ -4303,7 +3106,7 @@ type OneEngagementProgressRequest struct {
 
 func (x *OneEngagementProgressRequest) Reset() {
 	*x = OneEngagementProgressRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[44]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4315,7 +3118,7 @@ func (x *OneEngagementProgressRequest) String() string {
 func (*OneEngagementProgressRequest) ProtoMessage() {}
 
 func (x *OneEngagementProgressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[44]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4328,7 +3131,7 @@ func (x *OneEngagementProgressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneEngagementProgressRequest.ProtoReflect.Descriptor instead.
 func (*OneEngagementProgressRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{44}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *OneEngagementProgressRequest) GetId() string {
@@ -4355,7 +3158,7 @@ type MultiEngagementProgressRequest struct {
 
 func (x *MultiEngagementProgressRequest) Reset() {
 	*x = MultiEngagementProgressRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[45]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4367,7 +3170,7 @@ func (x *MultiEngagementProgressRequest) String() string {
 func (*MultiEngagementProgressRequest) ProtoMessage() {}
 
 func (x *MultiEngagementProgressRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[45]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4380,7 +3183,7 @@ func (x *MultiEngagementProgressRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiEngagementProgressRequest.ProtoReflect.Descriptor instead.
 func (*MultiEngagementProgressRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{45}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *MultiEngagementProgressRequest) GetIds() []string {
@@ -4401,42 +3204,6 @@ type EngagementRepairAuditDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 修复尝试 ID
-	AttemptID string `protobuf:"bytes,2,opt,name=attemptID,proto3" json:"attemptID,omitempty"`
-	// 路由版本
-	RouteVersion string `protobuf:"bytes,3,opt,name=routeVersion,proto3" json:"routeVersion,omitempty"`
-	// 路由分片
-	RouteShard uint32 `protobuf:"varint,4,opt,name=routeShard,proto3" json:"routeShard,omitempty"`
-	// 目标 Stream ID
-	StreamID string `protobuf:"bytes,5,opt,name=streamID,proto3" json:"streamID,omitempty"`
-	// Stream 毫秒段
-	StreamMillis uint64 `protobuf:"varint,6,opt,name=streamMillis,proto3" json:"streamMillis,omitempty"`
-	// Stream 序列段
-	StreamSequence uint64 `protobuf:"varint,7,opt,name=streamSequence,proto3" json:"streamSequence,omitempty"`
-	// 修复动作
-	Action string `protobuf:"bytes,8,opt,name=action,proto3" json:"action,omitempty"`
-	// 尝试状态
-	Status string `protobuf:"bytes,9,opt,name=status,proto3" json:"status,omitempty"`
-	// 操作员标识
-	Operator string `protobuf:"bytes,10,opt,name=operator,proto3" json:"operator,omitempty"`
-	// 审批或工单标识
-	Ticket string `protobuf:"bytes,11,opt,name=ticket,proto3" json:"ticket,omitempty"`
-	// 操作原因
-	Reason string `protobuf:"bytes,12,opt,name=reason,proto3" json:"reason,omitempty"`
-	// 预期目标摘要
-	ExpectedDigest string `protobuf:"bytes,13,opt,name=expectedDigest,proto3" json:"expectedDigest,omitempty"`
-	// 修复前摘要
-	BeforeDigest *string `protobuf:"bytes,14,opt,name=beforeDigest,proto3,oneof" json:"beforeDigest,omitempty"`
-	// 修复后摘要
-	AfterDigest *string `protobuf:"bytes,15,opt,name=afterDigest,proto3,oneof" json:"afterDigest,omitempty"`
-	// 修复 manifest 摘要
-	ManifestDigest string `protobuf:"bytes,16,opt,name=manifestDigest,proto3" json:"manifestDigest,omitempty"`
-	// 错误类别
-	ErrorClass *string `protobuf:"bytes,17,opt,name=errorClass,proto3,oneof" json:"errorClass,omitempty"`
-	// 请求时间
-	RequestedAtUnixMS int64 `protobuf:"varint,18,opt,name=requestedAtUnixMS,proto3" json:"requestedAtUnixMS,omitempty"`
-	// 完成时间
-	CompletedAtUnixMS *int64 `protobuf:"varint,19,opt,name=completedAtUnixMS,proto3,oneof" json:"completedAtUnixMS,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -4447,7 +3214,7 @@ type EngagementRepairAuditDetailReply struct {
 
 func (x *EngagementRepairAuditDetailReply) Reset() {
 	*x = EngagementRepairAuditDetailReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[46]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4459,7 +3226,7 @@ func (x *EngagementRepairAuditDetailReply) String() string {
 func (*EngagementRepairAuditDetailReply) ProtoMessage() {}
 
 func (x *EngagementRepairAuditDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[46]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4472,7 +3239,7 @@ func (x *EngagementRepairAuditDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementRepairAuditDetailReply.ProtoReflect.Descriptor instead.
 func (*EngagementRepairAuditDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{46}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *EngagementRepairAuditDetailReply) GetId() string {
@@ -4480,132 +3247,6 @@ func (x *EngagementRepairAuditDetailReply) GetId() string {
 		return x.Id
 	}
 	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetAttemptID() string {
-	if x != nil {
-		return x.AttemptID
-	}
-	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetRouteVersion() string {
-	if x != nil {
-		return x.RouteVersion
-	}
-	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetRouteShard() uint32 {
-	if x != nil {
-		return x.RouteShard
-	}
-	return 0
-}
-
-func (x *EngagementRepairAuditDetailReply) GetStreamID() string {
-	if x != nil {
-		return x.StreamID
-	}
-	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetStreamMillis() uint64 {
-	if x != nil {
-		return x.StreamMillis
-	}
-	return 0
-}
-
-func (x *EngagementRepairAuditDetailReply) GetStreamSequence() uint64 {
-	if x != nil {
-		return x.StreamSequence
-	}
-	return 0
-}
-
-func (x *EngagementRepairAuditDetailReply) GetAction() string {
-	if x != nil {
-		return x.Action
-	}
-	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetOperator() string {
-	if x != nil {
-		return x.Operator
-	}
-	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetTicket() string {
-	if x != nil {
-		return x.Ticket
-	}
-	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetReason() string {
-	if x != nil {
-		return x.Reason
-	}
-	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetExpectedDigest() string {
-	if x != nil {
-		return x.ExpectedDigest
-	}
-	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetBeforeDigest() string {
-	if x != nil && x.BeforeDigest != nil {
-		return *x.BeforeDigest
-	}
-	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetAfterDigest() string {
-	if x != nil && x.AfterDigest != nil {
-		return *x.AfterDigest
-	}
-	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetManifestDigest() string {
-	if x != nil {
-		return x.ManifestDigest
-	}
-	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetErrorClass() string {
-	if x != nil && x.ErrorClass != nil {
-		return *x.ErrorClass
-	}
-	return ""
-}
-
-func (x *EngagementRepairAuditDetailReply) GetRequestedAtUnixMS() int64 {
-	if x != nil {
-		return x.RequestedAtUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementRepairAuditDetailReply) GetCompletedAtUnixMS() int64 {
-	if x != nil && x.CompletedAtUnixMS != nil {
-		return *x.CompletedAtUnixMS
-	}
-	return 0
 }
 
 func (x *EngagementRepairAuditDetailReply) GetCreateTime() int64 {
@@ -4631,7 +3272,7 @@ type EngagementRepairAuditMultiReply struct {
 
 func (x *EngagementRepairAuditMultiReply) Reset() {
 	*x = EngagementRepairAuditMultiReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[47]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4643,7 +3284,7 @@ func (x *EngagementRepairAuditMultiReply) String() string {
 func (*EngagementRepairAuditMultiReply) ProtoMessage() {}
 
 func (x *EngagementRepairAuditMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[47]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4656,7 +3297,7 @@ func (x *EngagementRepairAuditMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementRepairAuditMultiReply.ProtoReflect.Descriptor instead.
 func (*EngagementRepairAuditMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{47}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *EngagementRepairAuditMultiReply) GetData() []*EngagementRepairAuditDetailReply {
@@ -4684,7 +3325,7 @@ type EngagementRepairAuditListReply struct {
 
 func (x *EngagementRepairAuditListReply) Reset() {
 	*x = EngagementRepairAuditListReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[48]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4696,7 +3337,7 @@ func (x *EngagementRepairAuditListReply) String() string {
 func (*EngagementRepairAuditListReply) ProtoMessage() {}
 
 func (x *EngagementRepairAuditListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[48]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4709,7 +3350,7 @@ func (x *EngagementRepairAuditListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementRepairAuditListReply.ProtoReflect.Descriptor instead.
 func (*EngagementRepairAuditListReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{48}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *EngagementRepairAuditListReply) GetData() []*EngagementRepairAuditDetailReply {
@@ -4757,7 +3398,7 @@ type OneEngagementRepairAuditRequest struct {
 
 func (x *OneEngagementRepairAuditRequest) Reset() {
 	*x = OneEngagementRepairAuditRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[49]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4769,7 +3410,7 @@ func (x *OneEngagementRepairAuditRequest) String() string {
 func (*OneEngagementRepairAuditRequest) ProtoMessage() {}
 
 func (x *OneEngagementRepairAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[49]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4782,7 +3423,7 @@ func (x *OneEngagementRepairAuditRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneEngagementRepairAuditRequest.ProtoReflect.Descriptor instead.
 func (*OneEngagementRepairAuditRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{49}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *OneEngagementRepairAuditRequest) GetId() string {
@@ -4801,7 +3442,7 @@ type MultiEngagementRepairAuditRequest struct {
 
 func (x *MultiEngagementRepairAuditRequest) Reset() {
 	*x = MultiEngagementRepairAuditRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[50]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4813,7 +3454,7 @@ func (x *MultiEngagementRepairAuditRequest) String() string {
 func (*MultiEngagementRepairAuditRequest) ProtoMessage() {}
 
 func (x *MultiEngagementRepairAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[50]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4826,7 +3467,7 @@ func (x *MultiEngagementRepairAuditRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use MultiEngagementRepairAuditRequest.ProtoReflect.Descriptor instead.
 func (*MultiEngagementRepairAuditRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{50}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *MultiEngagementRepairAuditRequest) GetIds() []string {
@@ -4840,34 +3481,6 @@ type EngagementSegmentDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 区间 ID
-	SegmentID string `protobuf:"bytes,2,opt,name=segmentID,proto3" json:"segmentID,omitempty"`
-	// 会话 ID
-	SessionID string `protobuf:"bytes,3,opt,name=sessionID,proto3" json:"sessionID,omitempty"`
-	// 会话内区间序号
-	SegmentNo uint32 `protobuf:"varint,4,opt,name=segmentNo,proto3" json:"segmentNo,omitempty"`
-	// 首序列
-	FirstSequence uint64 `protobuf:"varint,5,opt,name=firstSequence,proto3" json:"firstSequence,omitempty"`
-	// 末序列
-	LastSequence uint64 `protobuf:"varint,6,opt,name=lastSequence,proto3" json:"lastSequence,omitempty"`
-	// 服务端开始下界
-	ServerStartLowerUnixMS int64 `protobuf:"varint,7,opt,name=serverStartLowerUnixMS,proto3" json:"serverStartLowerUnixMS,omitempty"`
-	// 服务端开始上界
-	ServerStartUpperUnixMS int64 `protobuf:"varint,8,opt,name=serverStartUpperUnixMS,proto3" json:"serverStartUpperUnixMS,omitempty"`
-	// 服务端结束下界
-	ServerEndLowerUnixMS int64 `protobuf:"varint,9,opt,name=serverEndLowerUnixMS,proto3" json:"serverEndLowerUnixMS,omitempty"`
-	// 服务端结束上界
-	ServerEndUpperUnixMS int64 `protobuf:"varint,10,opt,name=serverEndUpperUnixMS,proto3" json:"serverEndUpperUnixMS,omitempty"`
-	// 区间权威累计毫秒
-	AcceptedMS int64 `protobuf:"varint,11,opt,name=acceptedMS,proto3" json:"acceptedMS,omitempty"`
-	// 可选坐标起点
-	OffsetBegin *int64 `protobuf:"varint,12,opt,name=offsetBegin,proto3,oneof" json:"offsetBegin,omitempty"`
-	// 可选坐标终点
-	OffsetEnd *int64 `protobuf:"varint,13,opt,name=offsetEnd,proto3,oneof" json:"offsetEnd,omitempty"`
-	// 封段原因
-	CloseReason string `protobuf:"bytes,14,opt,name=closeReason,proto3" json:"closeReason,omitempty"`
-	// 策略版本
-	PolicyVersion string `protobuf:"bytes,15,opt,name=policyVersion,proto3" json:"policyVersion,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -4880,7 +3493,7 @@ type EngagementSegmentDetailReply struct {
 
 func (x *EngagementSegmentDetailReply) Reset() {
 	*x = EngagementSegmentDetailReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[51]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4892,7 +3505,7 @@ func (x *EngagementSegmentDetailReply) String() string {
 func (*EngagementSegmentDetailReply) ProtoMessage() {}
 
 func (x *EngagementSegmentDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[51]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4905,110 +3518,12 @@ func (x *EngagementSegmentDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementSegmentDetailReply.ProtoReflect.Descriptor instead.
 func (*EngagementSegmentDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{51}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *EngagementSegmentDetailReply) GetId() string {
 	if x != nil {
 		return x.Id
-	}
-	return ""
-}
-
-func (x *EngagementSegmentDetailReply) GetSegmentID() string {
-	if x != nil {
-		return x.SegmentID
-	}
-	return ""
-}
-
-func (x *EngagementSegmentDetailReply) GetSessionID() string {
-	if x != nil {
-		return x.SessionID
-	}
-	return ""
-}
-
-func (x *EngagementSegmentDetailReply) GetSegmentNo() uint32 {
-	if x != nil {
-		return x.SegmentNo
-	}
-	return 0
-}
-
-func (x *EngagementSegmentDetailReply) GetFirstSequence() uint64 {
-	if x != nil {
-		return x.FirstSequence
-	}
-	return 0
-}
-
-func (x *EngagementSegmentDetailReply) GetLastSequence() uint64 {
-	if x != nil {
-		return x.LastSequence
-	}
-	return 0
-}
-
-func (x *EngagementSegmentDetailReply) GetServerStartLowerUnixMS() int64 {
-	if x != nil {
-		return x.ServerStartLowerUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSegmentDetailReply) GetServerStartUpperUnixMS() int64 {
-	if x != nil {
-		return x.ServerStartUpperUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSegmentDetailReply) GetServerEndLowerUnixMS() int64 {
-	if x != nil {
-		return x.ServerEndLowerUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSegmentDetailReply) GetServerEndUpperUnixMS() int64 {
-	if x != nil {
-		return x.ServerEndUpperUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSegmentDetailReply) GetAcceptedMS() int64 {
-	if x != nil {
-		return x.AcceptedMS
-	}
-	return 0
-}
-
-func (x *EngagementSegmentDetailReply) GetOffsetBegin() int64 {
-	if x != nil && x.OffsetBegin != nil {
-		return *x.OffsetBegin
-	}
-	return 0
-}
-
-func (x *EngagementSegmentDetailReply) GetOffsetEnd() int64 {
-	if x != nil && x.OffsetEnd != nil {
-		return *x.OffsetEnd
-	}
-	return 0
-}
-
-func (x *EngagementSegmentDetailReply) GetCloseReason() string {
-	if x != nil {
-		return x.CloseReason
-	}
-	return ""
-}
-
-func (x *EngagementSegmentDetailReply) GetPolicyVersion() string {
-	if x != nil {
-		return x.PolicyVersion
 	}
 	return ""
 }
@@ -5043,7 +3558,7 @@ type EngagementSegmentMultiReply struct {
 
 func (x *EngagementSegmentMultiReply) Reset() {
 	*x = EngagementSegmentMultiReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[52]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5055,7 +3570,7 @@ func (x *EngagementSegmentMultiReply) String() string {
 func (*EngagementSegmentMultiReply) ProtoMessage() {}
 
 func (x *EngagementSegmentMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[52]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5068,7 +3583,7 @@ func (x *EngagementSegmentMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementSegmentMultiReply.ProtoReflect.Descriptor instead.
 func (*EngagementSegmentMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{52}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *EngagementSegmentMultiReply) GetData() []*EngagementSegmentDetailReply {
@@ -5096,7 +3611,7 @@ type EngagementSegmentListReply struct {
 
 func (x *EngagementSegmentListReply) Reset() {
 	*x = EngagementSegmentListReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[53]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5108,7 +3623,7 @@ func (x *EngagementSegmentListReply) String() string {
 func (*EngagementSegmentListReply) ProtoMessage() {}
 
 func (x *EngagementSegmentListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[53]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5121,7 +3636,7 @@ func (x *EngagementSegmentListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementSegmentListReply.ProtoReflect.Descriptor instead.
 func (*EngagementSegmentListReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{53}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *EngagementSegmentListReply) GetData() []*EngagementSegmentDetailReply {
@@ -5170,7 +3685,7 @@ type OneEngagementSegmentRequest struct {
 
 func (x *OneEngagementSegmentRequest) Reset() {
 	*x = OneEngagementSegmentRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[54]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5182,7 +3697,7 @@ func (x *OneEngagementSegmentRequest) String() string {
 func (*OneEngagementSegmentRequest) ProtoMessage() {}
 
 func (x *OneEngagementSegmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[54]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5195,7 +3710,7 @@ func (x *OneEngagementSegmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneEngagementSegmentRequest.ProtoReflect.Descriptor instead.
 func (*OneEngagementSegmentRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{54}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *OneEngagementSegmentRequest) GetId() string {
@@ -5222,7 +3737,7 @@ type MultiEngagementSegmentRequest struct {
 
 func (x *MultiEngagementSegmentRequest) Reset() {
 	*x = MultiEngagementSegmentRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[55]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5234,7 +3749,7 @@ func (x *MultiEngagementSegmentRequest) String() string {
 func (*MultiEngagementSegmentRequest) ProtoMessage() {}
 
 func (x *MultiEngagementSegmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[55]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5247,7 +3762,7 @@ func (x *MultiEngagementSegmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiEngagementSegmentRequest.ProtoReflect.Descriptor instead.
 func (*MultiEngagementSegmentRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{55}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *MultiEngagementSegmentRequest) GetIds() []string {
@@ -5268,142 +3783,6 @@ type EngagementSessionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 会话 UUID
-	SessionID string `protobuf:"bytes,2,opt,name=sessionID,proto3" json:"sessionID,omitempty"`
-	// BizCall 服务
-	Service string `protobuf:"bytes,3,opt,name=service,proto3" json:"service,omitempty"`
-	// BizCall 稳定动作
-	Action string `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
-	// Client ID 版本
-	ClientIDVersion string `protobuf:"bytes,5,opt,name=clientIDVersion,proto3" json:"clientIDVersion,omitempty"`
-	// 客户端实例 ID
-	ClientID string `protobuf:"bytes,6,opt,name=clientID,proto3" json:"clientID,omitempty"`
-	// 主体账号域
-	PrincipalAuthority *string `protobuf:"bytes,7,opt,name=principalAuthority,proto3,oneof" json:"principalAuthority,omitempty"`
-	// 主体不透明 ID
-	PrincipalID *string `protobuf:"bytes,8,opt,name=principalID,proto3,oneof" json:"principalID,omitempty"`
-	// 归属类型
-	IdentityKind string `protobuf:"bytes,9,opt,name=identityKind,proto3" json:"identityKind,omitempty"`
-	// 归属键摘要
-	IdentityDigest string `protobuf:"bytes,10,opt,name=identityDigest,proto3" json:"identityDigest,omitempty"`
-	// BizCall 业务对象 ID
-	BizID string `protobuf:"bytes,11,opt,name=bizID,proto3" json:"bizID,omitempty"`
-	// BizCall 引用摘要
-	BizCallDigest string `protobuf:"bytes,12,opt,name=bizCallDigest,proto3" json:"bizCallDigest,omitempty"`
-	// 业务不可变版本
-	BizRevision string `protobuf:"bytes,13,opt,name=bizRevision,proto3" json:"bizRevision,omitempty"`
-	// 业务版本摘要
-	RevisionDigest string `protobuf:"bytes,14,opt,name=revisionDigest,proto3" json:"revisionDigest,omitempty"`
-	// 上下文类型
-	ContextType *string `protobuf:"bytes,15,opt,name=contextType,proto3,oneof" json:"contextType,omitempty"`
-	// 上下文不透明 ID
-	ContextID *string `protobuf:"bytes,16,opt,name=contextID,proto3,oneof" json:"contextID,omitempty"`
-	// 冻结策略版本
-	PolicyVersion string `protobuf:"bytes,17,opt,name=policyVersion,proto3" json:"policyVersion,omitempty"`
-	// 冻结策略摘要
-	PolicySnapshotDigest string `protobuf:"bytes,18,opt,name=policySnapshotDigest,proto3" json:"policySnapshotDigest,omitempty"`
-	// 版本化策略快照
-	PolicySnapshot string `protobuf:"bytes,19,opt,name=policySnapshot,proto3" json:"policySnapshot,omitempty"`
-	// 路由版本
-	RouteVersion string `protobuf:"bytes,20,opt,name=routeVersion,proto3" json:"routeVersion,omitempty"`
-	// 路由分片
-	RouteShard uint32 `protobuf:"varint,21,opt,name=routeShard,proto3" json:"routeShard,omitempty"`
-	// Open 幂等键摘要
-	OpenKeyHash string `protobuf:"bytes,22,opt,name=openKeyHash,proto3" json:"openKeyHash,omitempty"`
-	// Open 调用输入摘要
-	OpenInputDigest string `protobuf:"bytes,23,opt,name=openInputDigest,proto3" json:"openInputDigest,omitempty"`
-	// Open 预准入 reservation
-	OpenReservationID string `protobuf:"bytes,24,opt,name=openReservationID,proto3" json:"openReservationID,omitempty"`
-	// Open 预准入状态
-	OpenPreAdmissionState string `protobuf:"bytes,25,opt,name=openPreAdmissionState,proto3" json:"openPreAdmissionState,omitempty"`
-	// Open saga 阶段
-	SagaPhase string `protobuf:"bytes,26,opt,name=sagaPhase,proto3" json:"sagaPhase,omitempty"`
-	// 打开时间下界
-	OpenedAtLowerUnixMS int64 `protobuf:"varint,27,opt,name=openedAtLowerUnixMS,proto3" json:"openedAtLowerUnixMS,omitempty"`
-	// 打开时间上界
-	OpenedAtUpperUnixMS int64 `protobuf:"varint,28,opt,name=openedAtUpperUnixMS,proto3" json:"openedAtUpperUnixMS,omitempty"`
-	// 对外打开时间
-	OpenedAtUnixMS int64 `protobuf:"varint,29,opt,name=openedAtUnixMS,proto3" json:"openedAtUnixMS,omitempty"`
-	// 授权截止时间
-	AuthorizationNotAfterUnixMS int64 `protobuf:"varint,30,opt,name=authorizationNotAfterUnixMS,proto3" json:"authorizationNotAfterUnixMS,omitempty"`
-	// 业务绝对截止时间
-	AbsoluteDeadlineUnixMS *int64 `protobuf:"varint,31,opt,name=absoluteDeadlineUnixMS,proto3,oneof" json:"absoluteDeadlineUnixMS,omitempty"`
-	// 会话硬截止时间
-	SessionHardDeadlineUnixMS int64 `protobuf:"varint,32,opt,name=sessionHardDeadlineUnixMS,proto3" json:"sessionHardDeadlineUnixMS,omitempty"`
-	// Open 最晚收敛时间
-	OpenSagaLatestFinalizeAtUnixMS int64 `protobuf:"varint,33,opt,name=openSagaLatestFinalizeAtUnixMS,proto3" json:"openSagaLatestFinalizeAtUnixMS,omitempty"`
-	// 下次终止候选时间
-	NextExpiryAtUnixMS *int64 `protobuf:"varint,34,opt,name=nextExpiryAtUnixMS,proto3,oneof" json:"nextExpiryAtUnixMS,omitempty"`
-	// 高熵 fence generation
-	FenceGeneration string `protobuf:"bytes,35,opt,name=fenceGeneration,proto3" json:"fenceGeneration,omitempty"`
-	// 热状态 epoch
-	HotStateEpoch uint64 `protobuf:"varint,36,opt,name=hotStateEpoch,proto3" json:"hotStateEpoch,omitempty"`
-	// 最后完成序列
-	LastFinalizedSequence uint64 `protobuf:"varint,37,opt,name=lastFinalizedSequence,proto3" json:"lastFinalizedSequence,omitempty"`
-	// 已持久化序列
-	PersistedSequence uint64 `protobuf:"varint,38,opt,name=persistedSequence,proto3" json:"persistedSequence,omitempty"`
-	// 阻塞序列
-	BlockedSequence *uint64 `protobuf:"varint,39,opt,name=blockedSequence,proto3,oneof" json:"blockedSequence,omitempty"`
-	// 最后事件 ID
-	LastEventID *string `protobuf:"bytes,40,opt,name=lastEventID,proto3,oneof" json:"lastEventID,omitempty"`
-	// 终态事件 ID
-	TerminalEventID *string `protobuf:"bytes,41,opt,name=terminalEventID,proto3,oneof" json:"terminalEventID,omitempty"`
-	// 终态截断序列
-	TerminalCutoffSequence *uint64 `protobuf:"varint,42,opt,name=terminalCutoffSequence,proto3,oneof" json:"terminalCutoffSequence,omitempty"`
-	// 终态 fence
-	TerminalFence *string `protobuf:"bytes,43,opt,name=terminalFence,proto3,oneof" json:"terminalFence,omitempty"`
-	// 终态 epoch
-	TerminalEpoch *uint64 `protobuf:"varint,44,opt,name=terminalEpoch,proto3,oneof" json:"terminalEpoch,omitempty"`
-	// 终态原因
-	TerminalReason *string `protobuf:"bytes,45,opt,name=terminalReason,proto3,oneof" json:"terminalReason,omitempty"`
-	// 终态时间
-	TerminalAtUnixMS *int64 `protobuf:"varint,46,opt,name=terminalAtUnixMS,proto3,oneof" json:"terminalAtUnixMS,omitempty"`
-	// 最后处理的 Stream ID
-	LastProcessedStreamID *string `protobuf:"bytes,47,opt,name=lastProcessedStreamID,proto3,oneof" json:"lastProcessedStreamID,omitempty"`
-	// 最后 Stream 毫秒段
-	LastProcessedStreamMillis *uint64 `protobuf:"varint,48,opt,name=lastProcessedStreamMillis,proto3,oneof" json:"lastProcessedStreamMillis,omitempty"`
-	// 最后 Stream 序列段
-	LastProcessedStreamSequence *uint64 `protobuf:"varint,49,opt,name=lastProcessedStreamSequence,proto3,oneof" json:"lastProcessedStreamSequence,omitempty"`
-	// 权威累计毫秒
-	AcceptedMS int64 `protobuf:"varint,50,opt,name=acceptedMS,proto3" json:"acceptedMS,omitempty"`
-	// 是否已计入 Session 数
-	ProgressCounted bool `protobuf:"varint,51,opt,name=progressCounted,proto3" json:"progressCounted,omitempty"`
-	// 会话状态
-	Status string `protobuf:"bytes,52,opt,name=status,proto3" json:"status,omitempty"`
-	// 有限风险码
-	RiskCode *string `protobuf:"bytes,53,opt,name=riskCode,proto3,oneof" json:"riskCode,omitempty"`
-	// Canonical Open Reply
-	OpenReplySnapshot *string `protobuf:"bytes,54,opt,name=openReplySnapshot,proto3,oneof" json:"openReplySnapshot,omitempty"`
-	// Canonical Open Reply 摘要
-	OpenReplyDigest *string `protobuf:"bytes,55,opt,name=openReplyDigest,proto3,oneof" json:"openReplyDigest,omitempty"`
-	// Open receipt 完成时间
-	OpenReceiptCompletedAtUnixMS *int64 `protobuf:"varint,56,opt,name=openReceiptCompletedAtUnixMS,proto3,oneof" json:"openReceiptCompletedAtUnixMS,omitempty"`
-	// Open 最短恢复窗口
-	OpenRetryUntilUnixMS *int64 `protobuf:"varint,57,opt,name=openRetryUntilUnixMS,proto3,oneof" json:"openRetryUntilUnixMS,omitempty"`
-	// Open 是否仍可恢复原响应
-	OpenIdempotencyQueryable bool `protobuf:"varint,58,opt,name=openIdempotencyQueryable,proto3" json:"openIdempotencyQueryable,omitempty"`
-	// Open receipt 清理状态
-	OpenReceiptCleanupStatus string `protobuf:"bytes,59,opt,name=openReceiptCleanupStatus,proto3" json:"openReceiptCleanupStatus,omitempty"`
-	// Open key tombstone 状态
-	OpenKeyTombstoneStatus string `protobuf:"bytes,60,opt,name=openKeyTombstoneStatus,proto3" json:"openKeyTombstoneStatus,omitempty"`
-	// Open key tombstone 摘要
-	OpenKeyTombstoneDigest *string `protobuf:"bytes,61,opt,name=openKeyTombstoneDigest,proto3,oneof" json:"openKeyTombstoneDigest,omitempty"`
-	// Open abort 状态
-	OpenAbortStatus string `protobuf:"bytes,62,opt,name=openAbortStatus,proto3" json:"openAbortStatus,omitempty"`
-	// Open abort 摘要
-	OpenAbortDigest *string `protobuf:"bytes,63,opt,name=openAbortDigest,proto3,oneof" json:"openAbortDigest,omitempty"`
-	// 热状态清理状态
-	HotCleanupStatus string `protobuf:"bytes,64,opt,name=hotCleanupStatus,proto3" json:"hotCleanupStatus,omitempty"`
-	// 回复 tombstone 状态
-	ReplyTombstoneStatus string `protobuf:"bytes,65,opt,name=replyTombstoneStatus,proto3" json:"replyTombstoneStatus,omitempty"`
-	// 回复 tombstone 截止时间
-	ReplyTombstoneUntilUnixMS *int64 `protobuf:"varint,66,opt,name=replyTombstoneUntilUnixMS,proto3,oneof" json:"replyTombstoneUntilUnixMS,omitempty"`
-	// 活跃会话配额 reservation
-	ActiveQuotaReservationID *string `protobuf:"bytes,67,opt,name=activeQuotaReservationID,proto3,oneof" json:"activeQuotaReservationID,omitempty"`
-	// 活跃配额状态
-	ActiveQuotaState string `protobuf:"bytes,68,opt,name=activeQuotaState,proto3" json:"activeQuotaState,omitempty"`
-	// 活跃配额 marker 清理状态
-	ActiveQuotaMarkerCleanupStatus string `protobuf:"bytes,69,opt,name=activeQuotaMarkerCleanupStatus,proto3" json:"activeQuotaMarkerCleanupStatus,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -5416,7 +3795,7 @@ type EngagementSessionDetailReply struct {
 
 func (x *EngagementSessionDetailReply) Reset() {
 	*x = EngagementSessionDetailReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[56]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5428,7 +3807,7 @@ func (x *EngagementSessionDetailReply) String() string {
 func (*EngagementSessionDetailReply) ProtoMessage() {}
 
 func (x *EngagementSessionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[56]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5441,488 +3820,12 @@ func (x *EngagementSessionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementSessionDetailReply.ProtoReflect.Descriptor instead.
 func (*EngagementSessionDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{56}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *EngagementSessionDetailReply) GetId() string {
 	if x != nil {
 		return x.Id
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetSessionID() string {
-	if x != nil {
-		return x.SessionID
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetService() string {
-	if x != nil {
-		return x.Service
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetAction() string {
-	if x != nil {
-		return x.Action
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetClientIDVersion() string {
-	if x != nil {
-		return x.ClientIDVersion
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetClientID() string {
-	if x != nil {
-		return x.ClientID
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetPrincipalAuthority() string {
-	if x != nil && x.PrincipalAuthority != nil {
-		return *x.PrincipalAuthority
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetPrincipalID() string {
-	if x != nil && x.PrincipalID != nil {
-		return *x.PrincipalID
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetIdentityKind() string {
-	if x != nil {
-		return x.IdentityKind
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetIdentityDigest() string {
-	if x != nil {
-		return x.IdentityDigest
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetBizID() string {
-	if x != nil {
-		return x.BizID
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetBizCallDigest() string {
-	if x != nil {
-		return x.BizCallDigest
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetBizRevision() string {
-	if x != nil {
-		return x.BizRevision
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetRevisionDigest() string {
-	if x != nil {
-		return x.RevisionDigest
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetContextType() string {
-	if x != nil && x.ContextType != nil {
-		return *x.ContextType
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetContextID() string {
-	if x != nil && x.ContextID != nil {
-		return *x.ContextID
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetPolicyVersion() string {
-	if x != nil {
-		return x.PolicyVersion
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetPolicySnapshotDigest() string {
-	if x != nil {
-		return x.PolicySnapshotDigest
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetPolicySnapshot() string {
-	if x != nil {
-		return x.PolicySnapshot
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetRouteVersion() string {
-	if x != nil {
-		return x.RouteVersion
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetRouteShard() uint32 {
-	if x != nil {
-		return x.RouteShard
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetOpenKeyHash() string {
-	if x != nil {
-		return x.OpenKeyHash
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetOpenInputDigest() string {
-	if x != nil {
-		return x.OpenInputDigest
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetOpenReservationID() string {
-	if x != nil {
-		return x.OpenReservationID
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetOpenPreAdmissionState() string {
-	if x != nil {
-		return x.OpenPreAdmissionState
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetSagaPhase() string {
-	if x != nil {
-		return x.SagaPhase
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetOpenedAtLowerUnixMS() int64 {
-	if x != nil {
-		return x.OpenedAtLowerUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetOpenedAtUpperUnixMS() int64 {
-	if x != nil {
-		return x.OpenedAtUpperUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetOpenedAtUnixMS() int64 {
-	if x != nil {
-		return x.OpenedAtUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetAuthorizationNotAfterUnixMS() int64 {
-	if x != nil {
-		return x.AuthorizationNotAfterUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetAbsoluteDeadlineUnixMS() int64 {
-	if x != nil && x.AbsoluteDeadlineUnixMS != nil {
-		return *x.AbsoluteDeadlineUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetSessionHardDeadlineUnixMS() int64 {
-	if x != nil {
-		return x.SessionHardDeadlineUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetOpenSagaLatestFinalizeAtUnixMS() int64 {
-	if x != nil {
-		return x.OpenSagaLatestFinalizeAtUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetNextExpiryAtUnixMS() int64 {
-	if x != nil && x.NextExpiryAtUnixMS != nil {
-		return *x.NextExpiryAtUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetFenceGeneration() string {
-	if x != nil {
-		return x.FenceGeneration
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetHotStateEpoch() uint64 {
-	if x != nil {
-		return x.HotStateEpoch
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetLastFinalizedSequence() uint64 {
-	if x != nil {
-		return x.LastFinalizedSequence
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetPersistedSequence() uint64 {
-	if x != nil {
-		return x.PersistedSequence
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetBlockedSequence() uint64 {
-	if x != nil && x.BlockedSequence != nil {
-		return *x.BlockedSequence
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetLastEventID() string {
-	if x != nil && x.LastEventID != nil {
-		return *x.LastEventID
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetTerminalEventID() string {
-	if x != nil && x.TerminalEventID != nil {
-		return *x.TerminalEventID
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetTerminalCutoffSequence() uint64 {
-	if x != nil && x.TerminalCutoffSequence != nil {
-		return *x.TerminalCutoffSequence
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetTerminalFence() string {
-	if x != nil && x.TerminalFence != nil {
-		return *x.TerminalFence
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetTerminalEpoch() uint64 {
-	if x != nil && x.TerminalEpoch != nil {
-		return *x.TerminalEpoch
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetTerminalReason() string {
-	if x != nil && x.TerminalReason != nil {
-		return *x.TerminalReason
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetTerminalAtUnixMS() int64 {
-	if x != nil && x.TerminalAtUnixMS != nil {
-		return *x.TerminalAtUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetLastProcessedStreamID() string {
-	if x != nil && x.LastProcessedStreamID != nil {
-		return *x.LastProcessedStreamID
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetLastProcessedStreamMillis() uint64 {
-	if x != nil && x.LastProcessedStreamMillis != nil {
-		return *x.LastProcessedStreamMillis
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetLastProcessedStreamSequence() uint64 {
-	if x != nil && x.LastProcessedStreamSequence != nil {
-		return *x.LastProcessedStreamSequence
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetAcceptedMS() int64 {
-	if x != nil {
-		return x.AcceptedMS
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetProgressCounted() bool {
-	if x != nil {
-		return x.ProgressCounted
-	}
-	return false
-}
-
-func (x *EngagementSessionDetailReply) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetRiskCode() string {
-	if x != nil && x.RiskCode != nil {
-		return *x.RiskCode
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetOpenReplySnapshot() string {
-	if x != nil && x.OpenReplySnapshot != nil {
-		return *x.OpenReplySnapshot
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetOpenReplyDigest() string {
-	if x != nil && x.OpenReplyDigest != nil {
-		return *x.OpenReplyDigest
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetOpenReceiptCompletedAtUnixMS() int64 {
-	if x != nil && x.OpenReceiptCompletedAtUnixMS != nil {
-		return *x.OpenReceiptCompletedAtUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetOpenRetryUntilUnixMS() int64 {
-	if x != nil && x.OpenRetryUntilUnixMS != nil {
-		return *x.OpenRetryUntilUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetOpenIdempotencyQueryable() bool {
-	if x != nil {
-		return x.OpenIdempotencyQueryable
-	}
-	return false
-}
-
-func (x *EngagementSessionDetailReply) GetOpenReceiptCleanupStatus() string {
-	if x != nil {
-		return x.OpenReceiptCleanupStatus
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetOpenKeyTombstoneStatus() string {
-	if x != nil {
-		return x.OpenKeyTombstoneStatus
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetOpenKeyTombstoneDigest() string {
-	if x != nil && x.OpenKeyTombstoneDigest != nil {
-		return *x.OpenKeyTombstoneDigest
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetOpenAbortStatus() string {
-	if x != nil {
-		return x.OpenAbortStatus
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetOpenAbortDigest() string {
-	if x != nil && x.OpenAbortDigest != nil {
-		return *x.OpenAbortDigest
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetHotCleanupStatus() string {
-	if x != nil {
-		return x.HotCleanupStatus
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetReplyTombstoneStatus() string {
-	if x != nil {
-		return x.ReplyTombstoneStatus
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetReplyTombstoneUntilUnixMS() int64 {
-	if x != nil && x.ReplyTombstoneUntilUnixMS != nil {
-		return *x.ReplyTombstoneUntilUnixMS
-	}
-	return 0
-}
-
-func (x *EngagementSessionDetailReply) GetActiveQuotaReservationID() string {
-	if x != nil && x.ActiveQuotaReservationID != nil {
-		return *x.ActiveQuotaReservationID
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetActiveQuotaState() string {
-	if x != nil {
-		return x.ActiveQuotaState
-	}
-	return ""
-}
-
-func (x *EngagementSessionDetailReply) GetActiveQuotaMarkerCleanupStatus() string {
-	if x != nil {
-		return x.ActiveQuotaMarkerCleanupStatus
 	}
 	return ""
 }
@@ -5957,7 +3860,7 @@ type EngagementSessionMultiReply struct {
 
 func (x *EngagementSessionMultiReply) Reset() {
 	*x = EngagementSessionMultiReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[57]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5969,7 +3872,7 @@ func (x *EngagementSessionMultiReply) String() string {
 func (*EngagementSessionMultiReply) ProtoMessage() {}
 
 func (x *EngagementSessionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[57]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5982,7 +3885,7 @@ func (x *EngagementSessionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementSessionMultiReply.ProtoReflect.Descriptor instead.
 func (*EngagementSessionMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{57}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *EngagementSessionMultiReply) GetData() []*EngagementSessionDetailReply {
@@ -6010,7 +3913,7 @@ type EngagementSessionListReply struct {
 
 func (x *EngagementSessionListReply) Reset() {
 	*x = EngagementSessionListReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[58]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6022,7 +3925,7 @@ func (x *EngagementSessionListReply) String() string {
 func (*EngagementSessionListReply) ProtoMessage() {}
 
 func (x *EngagementSessionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[58]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6035,7 +3938,7 @@ func (x *EngagementSessionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EngagementSessionListReply.ProtoReflect.Descriptor instead.
 func (*EngagementSessionListReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{58}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *EngagementSessionListReply) GetData() []*EngagementSessionDetailReply {
@@ -6084,7 +3987,7 @@ type OneEngagementSessionRequest struct {
 
 func (x *OneEngagementSessionRequest) Reset() {
 	*x = OneEngagementSessionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[59]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6096,7 +3999,7 @@ func (x *OneEngagementSessionRequest) String() string {
 func (*OneEngagementSessionRequest) ProtoMessage() {}
 
 func (x *OneEngagementSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[59]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6109,7 +4012,7 @@ func (x *OneEngagementSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneEngagementSessionRequest.ProtoReflect.Descriptor instead.
 func (*OneEngagementSessionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{59}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *OneEngagementSessionRequest) GetId() string {
@@ -6136,7 +4039,7 @@ type MultiEngagementSessionRequest struct {
 
 func (x *MultiEngagementSessionRequest) Reset() {
 	*x = MultiEngagementSessionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[60]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6148,7 +4051,7 @@ func (x *MultiEngagementSessionRequest) String() string {
 func (*MultiEngagementSessionRequest) ProtoMessage() {}
 
 func (x *MultiEngagementSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[60]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6161,7 +4064,7 @@ func (x *MultiEngagementSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiEngagementSessionRequest.ProtoReflect.Descriptor instead.
 func (*MultiEngagementSessionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{60}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *MultiEngagementSessionRequest) GetIds() []string {
@@ -6214,7 +4117,7 @@ type ProjectionDetailReply struct {
 
 func (x *ProjectionDetailReply) Reset() {
 	*x = ProjectionDetailReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6226,7 +4129,7 @@ func (x *ProjectionDetailReply) String() string {
 func (*ProjectionDetailReply) ProtoMessage() {}
 
 func (x *ProjectionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6239,7 +4142,7 @@ func (x *ProjectionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectionDetailReply.ProtoReflect.Descriptor instead.
 func (*ProjectionDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{61}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ProjectionDetailReply) GetId() string {
@@ -6349,7 +4252,7 @@ type ProjectionMultiReply struct {
 
 func (x *ProjectionMultiReply) Reset() {
 	*x = ProjectionMultiReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6361,7 +4264,7 @@ func (x *ProjectionMultiReply) String() string {
 func (*ProjectionMultiReply) ProtoMessage() {}
 
 func (x *ProjectionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6374,7 +4277,7 @@ func (x *ProjectionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectionMultiReply.ProtoReflect.Descriptor instead.
 func (*ProjectionMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{62}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ProjectionMultiReply) GetData() []*ProjectionDetailReply {
@@ -6402,7 +4305,7 @@ type ProjectionListReply struct {
 
 func (x *ProjectionListReply) Reset() {
 	*x = ProjectionListReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6414,7 +4317,7 @@ func (x *ProjectionListReply) String() string {
 func (*ProjectionListReply) ProtoMessage() {}
 
 func (x *ProjectionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6427,7 +4330,7 @@ func (x *ProjectionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectionListReply.ProtoReflect.Descriptor instead.
 func (*ProjectionListReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{63}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ProjectionListReply) GetData() []*ProjectionDetailReply {
@@ -6475,7 +4378,7 @@ type OneProjectionRequest struct {
 
 func (x *OneProjectionRequest) Reset() {
 	*x = OneProjectionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6487,7 +4390,7 @@ func (x *OneProjectionRequest) String() string {
 func (*OneProjectionRequest) ProtoMessage() {}
 
 func (x *OneProjectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6500,7 +4403,7 @@ func (x *OneProjectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneProjectionRequest.ProtoReflect.Descriptor instead.
 func (*OneProjectionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{64}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *OneProjectionRequest) GetId() string {
@@ -6519,7 +4422,7 @@ type MultiProjectionRequest struct {
 
 func (x *MultiProjectionRequest) Reset() {
 	*x = MultiProjectionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6531,7 +4434,7 @@ func (x *MultiProjectionRequest) String() string {
 func (*MultiProjectionRequest) ProtoMessage() {}
 
 func (x *MultiProjectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6544,397 +4447,12 @@ func (x *MultiProjectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiProjectionRequest.ProtoReflect.Descriptor instead.
 func (*MultiProjectionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{65}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *MultiProjectionRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
-	}
-	return nil
-}
-
-type AddProjectionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填] 调用方服务
-	Service string `protobuf:"bytes,2,opt,name=service,proto3" json:"service,omitempty"`
-	// [必填] 业务动作
-	Action string `protobuf:"bytes,3,opt,name=action,proto3" json:"action,omitempty"`
-	// 统计来源类型
-	SourceType string `protobuf:"bytes,4,opt,name=sourceType,proto3" json:"sourceType,omitempty"`
-	// 投影目标类型
-	TargetType string `protobuf:"bytes,5,opt,name=targetType,proto3" json:"targetType,omitempty"`
-	// [必填] 目标索引
-	TargetIndex string `protobuf:"bytes,6,opt,name=targetIndex,proto3" json:"targetIndex,omitempty"`
-	// 文档 ID 模式
-	DocIDMode string `protobuf:"bytes,7,opt,name=docIDMode,proto3" json:"docIDMode,omitempty"`
-	// 投影主字段
-	RootField string `protobuf:"bytes,8,opt,name=rootField,proto3" json:"rootField,omitempty"`
-	// 允许投影的子字段
-	SubFields []string `protobuf:"bytes,9,rep,name=subFields,proto3" json:"subFields,omitempty"`
-	// 字段映射
-	FieldMapping map[string]string `protobuf:"bytes,10,rep,name=fieldMapping,proto3" json:"fieldMapping,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	// 是否启用
-	Enabled bool `protobuf:"varint,11,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	// 备注
-	Remark        *string `protobuf:"bytes,12,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AddProjectionRequest) Reset() {
-	*x = AddProjectionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[66]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddProjectionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddProjectionRequest) ProtoMessage() {}
-
-func (x *AddProjectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[66]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddProjectionRequest.ProtoReflect.Descriptor instead.
-func (*AddProjectionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{66}
-}
-
-func (x *AddProjectionRequest) GetService() string {
-	if x != nil {
-		return x.Service
-	}
-	return ""
-}
-
-func (x *AddProjectionRequest) GetAction() string {
-	if x != nil {
-		return x.Action
-	}
-	return ""
-}
-
-func (x *AddProjectionRequest) GetSourceType() string {
-	if x != nil {
-		return x.SourceType
-	}
-	return ""
-}
-
-func (x *AddProjectionRequest) GetTargetType() string {
-	if x != nil {
-		return x.TargetType
-	}
-	return ""
-}
-
-func (x *AddProjectionRequest) GetTargetIndex() string {
-	if x != nil {
-		return x.TargetIndex
-	}
-	return ""
-}
-
-func (x *AddProjectionRequest) GetDocIDMode() string {
-	if x != nil {
-		return x.DocIDMode
-	}
-	return ""
-}
-
-func (x *AddProjectionRequest) GetRootField() string {
-	if x != nil {
-		return x.RootField
-	}
-	return ""
-}
-
-func (x *AddProjectionRequest) GetSubFields() []string {
-	if x != nil {
-		return x.SubFields
-	}
-	return nil
-}
-
-func (x *AddProjectionRequest) GetFieldMapping() map[string]string {
-	if x != nil {
-		return x.FieldMapping
-	}
-	return nil
-}
-
-func (x *AddProjectionRequest) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
-
-func (x *AddProjectionRequest) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
-}
-
-type BatchAddProjectionRequest struct {
-	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Data          []*AddProjectionRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BatchAddProjectionRequest) Reset() {
-	*x = BatchAddProjectionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[67]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BatchAddProjectionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BatchAddProjectionRequest) ProtoMessage() {}
-
-func (x *BatchAddProjectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[67]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BatchAddProjectionRequest.ProtoReflect.Descriptor instead.
-func (*BatchAddProjectionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{67}
-}
-
-func (x *BatchAddProjectionRequest) GetData() []*AddProjectionRequest {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type EditProjectionRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 调用方服务
-	Service *string `protobuf:"bytes,2,opt,name=service,proto3,oneof" json:"service,omitempty"`
-	// 业务动作
-	Action *string `protobuf:"bytes,3,opt,name=action,proto3,oneof" json:"action,omitempty"`
-	// 统计来源类型
-	SourceType *string `protobuf:"bytes,4,opt,name=sourceType,proto3,oneof" json:"sourceType,omitempty"`
-	// 投影目标类型
-	TargetType *string `protobuf:"bytes,5,opt,name=targetType,proto3,oneof" json:"targetType,omitempty"`
-	// 目标索引
-	TargetIndex *string `protobuf:"bytes,6,opt,name=targetIndex,proto3,oneof" json:"targetIndex,omitempty"`
-	// 文档 ID 模式
-	DocIDMode *string `protobuf:"bytes,7,opt,name=docIDMode,proto3,oneof" json:"docIDMode,omitempty"`
-	// 投影主字段
-	RootField *string `protobuf:"bytes,8,opt,name=rootField,proto3,oneof" json:"rootField,omitempty"`
-	// 允许投影的子字段
-	SubFields []string `protobuf:"bytes,9,rep,name=subFields,proto3" json:"subFields,omitempty"`
-	// 允许投影的子字段 为空时忽略更新
-	SubFieldsIgnoreUpdateIfEmpty bool `protobuf:"varint,681,opt,name=subFieldsIgnoreUpdateIfEmpty,proto3" json:"subFieldsIgnoreUpdateIfEmpty,omitempty"`
-	// 字段映射
-	FieldMapping map[string]string `protobuf:"bytes,10,rep,name=fieldMapping,proto3" json:"fieldMapping,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	// 字段映射 为空时忽略更新
-	FieldMappingIgnoreUpdateIfEmpty bool `protobuf:"varint,701,opt,name=fieldMappingIgnoreUpdateIfEmpty,proto3" json:"fieldMappingIgnoreUpdateIfEmpty,omitempty"`
-	// 是否启用
-	Enabled *bool `protobuf:"varint,11,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
-	// 备注
-	Remark        *string `protobuf:"bytes,12,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *EditProjectionRequest) Reset() {
-	*x = EditProjectionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[68]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EditProjectionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EditProjectionRequest) ProtoMessage() {}
-
-func (x *EditProjectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[68]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EditProjectionRequest.ProtoReflect.Descriptor instead.
-func (*EditProjectionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{68}
-}
-
-func (x *EditProjectionRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *EditProjectionRequest) GetService() string {
-	if x != nil && x.Service != nil {
-		return *x.Service
-	}
-	return ""
-}
-
-func (x *EditProjectionRequest) GetAction() string {
-	if x != nil && x.Action != nil {
-		return *x.Action
-	}
-	return ""
-}
-
-func (x *EditProjectionRequest) GetSourceType() string {
-	if x != nil && x.SourceType != nil {
-		return *x.SourceType
-	}
-	return ""
-}
-
-func (x *EditProjectionRequest) GetTargetType() string {
-	if x != nil && x.TargetType != nil {
-		return *x.TargetType
-	}
-	return ""
-}
-
-func (x *EditProjectionRequest) GetTargetIndex() string {
-	if x != nil && x.TargetIndex != nil {
-		return *x.TargetIndex
-	}
-	return ""
-}
-
-func (x *EditProjectionRequest) GetDocIDMode() string {
-	if x != nil && x.DocIDMode != nil {
-		return *x.DocIDMode
-	}
-	return ""
-}
-
-func (x *EditProjectionRequest) GetRootField() string {
-	if x != nil && x.RootField != nil {
-		return *x.RootField
-	}
-	return ""
-}
-
-func (x *EditProjectionRequest) GetSubFields() []string {
-	if x != nil {
-		return x.SubFields
-	}
-	return nil
-}
-
-func (x *EditProjectionRequest) GetSubFieldsIgnoreUpdateIfEmpty() bool {
-	if x != nil {
-		return x.SubFieldsIgnoreUpdateIfEmpty
-	}
-	return false
-}
-
-func (x *EditProjectionRequest) GetFieldMapping() map[string]string {
-	if x != nil {
-		return x.FieldMapping
-	}
-	return nil
-}
-
-func (x *EditProjectionRequest) GetFieldMappingIgnoreUpdateIfEmpty() bool {
-	if x != nil {
-		return x.FieldMappingIgnoreUpdateIfEmpty
-	}
-	return false
-}
-
-func (x *EditProjectionRequest) GetEnabled() bool {
-	if x != nil && x.Enabled != nil {
-		return *x.Enabled
-	}
-	return false
-}
-
-func (x *EditProjectionRequest) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
-}
-
-type BatchEditProjectionRequest struct {
-	state         protoimpl.MessageState   `protogen:"open.v1"`
-	Data          []*EditProjectionRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BatchEditProjectionRequest) Reset() {
-	*x = BatchEditProjectionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[69]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BatchEditProjectionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BatchEditProjectionRequest) ProtoMessage() {}
-
-func (x *BatchEditProjectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[69]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BatchEditProjectionRequest.ProtoReflect.Descriptor instead.
-func (*BatchEditProjectionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{69}
-}
-
-func (x *BatchEditProjectionRequest) GetData() []*EditProjectionRequest {
-	if x != nil {
-		return x.Data
 	}
 	return nil
 }
@@ -7013,7 +4531,7 @@ type QueryProjectionRequest struct {
 
 func (x *QueryProjectionRequest) Reset() {
 	*x = QueryProjectionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[70]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7025,7 +4543,7 @@ func (x *QueryProjectionRequest) String() string {
 func (*QueryProjectionRequest) ProtoMessage() {}
 
 func (x *QueryProjectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[70]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7038,7 +4556,7 @@ func (x *QueryProjectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryProjectionRequest.ProtoReflect.Descriptor instead.
 func (*QueryProjectionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{70}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *QueryProjectionRequest) GetId() string {
@@ -7346,7 +4864,7 @@ type ListProjectionRequest struct {
 
 func (x *ListProjectionRequest) Reset() {
 	*x = ListProjectionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[71]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7358,7 +4876,7 @@ func (x *ListProjectionRequest) String() string {
 func (*ListProjectionRequest) ProtoMessage() {}
 
 func (x *ListProjectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[71]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7371,7 +4889,7 @@ func (x *ListProjectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProjectionRequest.ProtoReflect.Descriptor instead.
 func (*ListProjectionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{71}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ListProjectionRequest) GetId() string {
@@ -7609,8 +5127,11 @@ type QueryTemplateDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 模板稳定编码
 	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -7636,7 +5157,7 @@ type QueryTemplateDetailReply struct {
 
 func (x *QueryTemplateDetailReply) Reset() {
 	*x = QueryTemplateDetailReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[72]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7648,7 +5169,7 @@ func (x *QueryTemplateDetailReply) String() string {
 func (*QueryTemplateDetailReply) ProtoMessage() {}
 
 func (x *QueryTemplateDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[72]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7661,7 +5182,7 @@ func (x *QueryTemplateDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTemplateDetailReply.ProtoReflect.Descriptor instead.
 func (*QueryTemplateDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{72}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *QueryTemplateDetailReply) GetId() string {
@@ -7764,7 +5285,7 @@ type QueryTemplateMultiReply struct {
 
 func (x *QueryTemplateMultiReply) Reset() {
 	*x = QueryTemplateMultiReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[73]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7776,7 +5297,7 @@ func (x *QueryTemplateMultiReply) String() string {
 func (*QueryTemplateMultiReply) ProtoMessage() {}
 
 func (x *QueryTemplateMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[73]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7789,7 +5310,7 @@ func (x *QueryTemplateMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTemplateMultiReply.ProtoReflect.Descriptor instead.
 func (*QueryTemplateMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{73}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *QueryTemplateMultiReply) GetData() []*QueryTemplateDetailReply {
@@ -7803,8 +5324,11 @@ type QueryTemplateRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 模板稳定编码
 	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -7830,7 +5354,7 @@ type QueryTemplateRowsItem struct {
 
 func (x *QueryTemplateRowsItem) Reset() {
 	*x = QueryTemplateRowsItem{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[74]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7842,7 +5366,7 @@ func (x *QueryTemplateRowsItem) String() string {
 func (*QueryTemplateRowsItem) ProtoMessage() {}
 
 func (x *QueryTemplateRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[74]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7855,7 +5379,7 @@ func (x *QueryTemplateRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTemplateRowsItem.ProtoReflect.Descriptor instead.
 func (*QueryTemplateRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{74}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *QueryTemplateRowsItem) GetId() string {
@@ -7958,7 +5482,7 @@ type QueryTemplateRowsReply struct {
 
 func (x *QueryTemplateRowsReply) Reset() {
 	*x = QueryTemplateRowsReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[75]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7970,7 +5494,7 @@ func (x *QueryTemplateRowsReply) String() string {
 func (*QueryTemplateRowsReply) ProtoMessage() {}
 
 func (x *QueryTemplateRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[75]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7983,7 +5507,7 @@ func (x *QueryTemplateRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTemplateRowsReply.ProtoReflect.Descriptor instead.
 func (*QueryTemplateRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{75}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *QueryTemplateRowsReply) GetData() []*QueryTemplateRowsItem {
@@ -8011,7 +5535,7 @@ type QueryTemplateListReply struct {
 
 func (x *QueryTemplateListReply) Reset() {
 	*x = QueryTemplateListReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[76]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8023,7 +5547,7 @@ func (x *QueryTemplateListReply) String() string {
 func (*QueryTemplateListReply) ProtoMessage() {}
 
 func (x *QueryTemplateListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[76]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8036,7 +5560,7 @@ func (x *QueryTemplateListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTemplateListReply.ProtoReflect.Descriptor instead.
 func (*QueryTemplateListReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{76}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *QueryTemplateListReply) GetData() []*QueryTemplateRowsItem {
@@ -8084,7 +5608,7 @@ type OneQueryTemplateRequest struct {
 
 func (x *OneQueryTemplateRequest) Reset() {
 	*x = OneQueryTemplateRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[77]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8096,7 +5620,7 @@ func (x *OneQueryTemplateRequest) String() string {
 func (*OneQueryTemplateRequest) ProtoMessage() {}
 
 func (x *OneQueryTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[77]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8109,7 +5633,7 @@ func (x *OneQueryTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneQueryTemplateRequest.ProtoReflect.Descriptor instead.
 func (*OneQueryTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{77}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *OneQueryTemplateRequest) GetId() string {
@@ -8128,7 +5652,7 @@ type MultiQueryTemplateRequest struct {
 
 func (x *MultiQueryTemplateRequest) Reset() {
 	*x = MultiQueryTemplateRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[78]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8140,7 +5664,7 @@ func (x *MultiQueryTemplateRequest) String() string {
 func (*MultiQueryTemplateRequest) ProtoMessage() {}
 
 func (x *MultiQueryTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[78]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8153,7 +5677,7 @@ func (x *MultiQueryTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiQueryTemplateRequest.ProtoReflect.Descriptor instead.
 func (*MultiQueryTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{78}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *MultiQueryTemplateRequest) GetIds() []string {
@@ -8167,8 +5691,11 @@ type QueryQueryTemplateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 模板稳定编码
 	Code *string `protobuf:"bytes,2,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -8190,7 +5717,7 @@ type QueryQueryTemplateRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 模板稳定编码 包含
 	CodeIn []string `protobuf:"bytes,541,rep,name=codeIn,proto3" json:"codeIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -8238,7 +5765,7 @@ type QueryQueryTemplateRequest struct {
 
 func (x *QueryQueryTemplateRequest) Reset() {
 	*x = QueryQueryTemplateRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[79]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8250,7 +5777,7 @@ func (x *QueryQueryTemplateRequest) String() string {
 func (*QueryQueryTemplateRequest) ProtoMessage() {}
 
 func (x *QueryQueryTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[79]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8263,7 +5790,7 @@ func (x *QueryQueryTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryQueryTemplateRequest.ProtoReflect.Descriptor instead.
 func (*QueryQueryTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{79}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *QueryQueryTemplateRequest) GetId() string {
@@ -8515,8 +6042,11 @@ type ListQueryTemplateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 模板稳定编码
 	Code *string `protobuf:"bytes,2,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,3,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,4,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -8538,7 +6068,7 @@ type ListQueryTemplateRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 模板稳定编码 包含
 	CodeIn []string `protobuf:"bytes,541,rep,name=codeIn,proto3" json:"codeIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -8586,7 +6116,7 @@ type ListQueryTemplateRequest struct {
 
 func (x *ListQueryTemplateRequest) Reset() {
 	*x = ListQueryTemplateRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[80]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8598,7 +6128,7 @@ func (x *ListQueryTemplateRequest) String() string {
 func (*ListQueryTemplateRequest) ProtoMessage() {}
 
 func (x *ListQueryTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[80]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8611,7 +6141,7 @@ func (x *ListQueryTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListQueryTemplateRequest.ProtoReflect.Descriptor instead.
 func (*ListQueryTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{80}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *ListQueryTemplateRequest) GetId() string {
@@ -8861,18 +6391,23 @@ func (x *ListQueryTemplateRequest) GetSortOrder() []*v1.SortOrder {
 
 type QueryTemplateDraftInput struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// 结果缓存秒数
 	CacheTTLSeconds int32 `protobuf:"varint,7,opt,name=cacheTTLSeconds,proto3" json:"cacheTTLSeconds,omitempty"`
+	// 查询租户数据范围
 	DataScope string `protobuf:"bytes,11,opt,name=dataScope,proto3" json:"dataScope,omitempty"`
-	// [必填]
+	// [必填] OpenSearch 数据源编码
 	DataSource string `protobuf:"bytes,5,opt,name=dataSource,proto3" json:"dataSource,omitempty"`
+	// 版本说明
 	Description *string `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	// 模板参数定义
 	Parameters *structpb.Struct `protobuf:"bytes,8,opt,name=parameters,proto3" json:"parameters,omitempty"`
-	// [必填]
+	// [必填] 受控 OpenSearch 查询 DSL
 	QueryDSL *structpb.Struct `protobuf:"bytes,9,opt,name=queryDSL,proto3" json:"queryDSL,omitempty"`
+	// 明细模式允许返回的字段列表
 	ResultFields []string `protobuf:"bytes,10,rep,name=resultFields,proto3" json:"resultFields,omitempty"`
-	// [必填]
+	// [必填] 查询结果模式
 	ResultMode string `protobuf:"bytes,6,opt,name=resultMode,proto3" json:"resultMode,omitempty"`
-	// [必填]
+	// [必填] 版本标题
 	Title         string `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -8880,7 +6415,7 @@ type QueryTemplateDraftInput struct {
 
 func (x *QueryTemplateDraftInput) Reset() {
 	*x = QueryTemplateDraftInput{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[81]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8892,7 +6427,7 @@ func (x *QueryTemplateDraftInput) String() string {
 func (*QueryTemplateDraftInput) ProtoMessage() {}
 
 func (x *QueryTemplateDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[81]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8905,7 +6440,7 @@ func (x *QueryTemplateDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTemplateDraftInput.ProtoReflect.Descriptor instead.
 func (*QueryTemplateDraftInput) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{81}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *QueryTemplateDraftInput) GetCacheTTLSeconds() int32 {
@@ -8973,7 +6508,7 @@ func (x *QueryTemplateDraftInput) GetTitle() string {
 
 type AddQueryTemplateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填]
+	// [必填] 模板稳定编码
 	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
@@ -8985,7 +6520,7 @@ type AddQueryTemplateRequest struct {
 
 func (x *AddQueryTemplateRequest) Reset() {
 	*x = AddQueryTemplateRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[82]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8997,7 +6532,7 @@ func (x *AddQueryTemplateRequest) String() string {
 func (*AddQueryTemplateRequest) ProtoMessage() {}
 
 func (x *AddQueryTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[82]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9010,7 +6545,7 @@ func (x *AddQueryTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddQueryTemplateRequest.ProtoReflect.Descriptor instead.
 func (*AddQueryTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{82}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *AddQueryTemplateRequest) GetCode() string {
@@ -9045,7 +6580,7 @@ type AddQueryTemplateDraftRequest struct {
 
 func (x *AddQueryTemplateDraftRequest) Reset() {
 	*x = AddQueryTemplateDraftRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[83]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9057,7 +6592,7 @@ func (x *AddQueryTemplateDraftRequest) String() string {
 func (*AddQueryTemplateDraftRequest) ProtoMessage() {}
 
 func (x *AddQueryTemplateDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[83]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9070,7 +6605,7 @@ func (x *AddQueryTemplateDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddQueryTemplateDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddQueryTemplateDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{83}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *AddQueryTemplateDraftRequest) GetId() string {
@@ -9105,7 +6640,7 @@ type EditQueryTemplateDraftRequest struct {
 
 func (x *EditQueryTemplateDraftRequest) Reset() {
 	*x = EditQueryTemplateDraftRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[84]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9117,7 +6652,7 @@ func (x *EditQueryTemplateDraftRequest) String() string {
 func (*EditQueryTemplateDraftRequest) ProtoMessage() {}
 
 func (x *EditQueryTemplateDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[84]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9130,7 +6665,7 @@ func (x *EditQueryTemplateDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditQueryTemplateDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditQueryTemplateDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{84}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *EditQueryTemplateDraftRequest) GetId() string {
@@ -9164,7 +6699,7 @@ type PublishQueryTemplateDraftRequest struct {
 
 func (x *PublishQueryTemplateDraftRequest) Reset() {
 	*x = PublishQueryTemplateDraftRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[85]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9176,7 +6711,7 @@ func (x *PublishQueryTemplateDraftRequest) String() string {
 func (*PublishQueryTemplateDraftRequest) ProtoMessage() {}
 
 func (x *PublishQueryTemplateDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[85]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9189,7 +6724,7 @@ func (x *PublishQueryTemplateDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishQueryTemplateDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishQueryTemplateDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{85}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *PublishQueryTemplateDraftRequest) GetId() string {
@@ -9216,7 +6751,7 @@ type DelQueryTemplateDraftRequest struct {
 
 func (x *DelQueryTemplateDraftRequest) Reset() {
 	*x = DelQueryTemplateDraftRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[86]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9228,7 +6763,7 @@ func (x *DelQueryTemplateDraftRequest) String() string {
 func (*DelQueryTemplateDraftRequest) ProtoMessage() {}
 
 func (x *DelQueryTemplateDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[86]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9241,7 +6776,7 @@ func (x *DelQueryTemplateDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelQueryTemplateDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelQueryTemplateDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{86}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *DelQueryTemplateDraftRequest) GetId() string {
@@ -9270,7 +6805,7 @@ type ActivateQueryTemplateVersionRequest struct {
 
 func (x *ActivateQueryTemplateVersionRequest) Reset() {
 	*x = ActivateQueryTemplateVersionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[87]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9282,7 +6817,7 @@ func (x *ActivateQueryTemplateVersionRequest) String() string {
 func (*ActivateQueryTemplateVersionRequest) ProtoMessage() {}
 
 func (x *ActivateQueryTemplateVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[87]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9295,7 +6830,7 @@ func (x *ActivateQueryTemplateVersionRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ActivateQueryTemplateVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateQueryTemplateVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{87}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *ActivateQueryTemplateVersionRequest) GetId() string {
@@ -9316,15 +6851,25 @@ type QueryTemplateVersionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属统计查询模板 ID
 	QueryTemplateID string `protobuf:"bytes,2,opt,name=queryTemplateID,proto3" json:"queryTemplateID,omitempty"`
+	// 版本标题
 	Title string `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	// 版本说明
 	Description *string `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	// OpenSearch 数据源编码
 	DataSource string `protobuf:"bytes,5,opt,name=dataSource,proto3" json:"dataSource,omitempty"`
+	// 查询结果模式
 	ResultMode string `protobuf:"bytes,6,opt,name=resultMode,proto3" json:"resultMode,omitempty"`
+	// 结果缓存秒数
 	CacheTTLSeconds int32 `protobuf:"varint,7,opt,name=cacheTTLSeconds,proto3" json:"cacheTTLSeconds,omitempty"`
+	// 模板参数定义
 	Parameters *structpb.Struct `protobuf:"bytes,8,opt,name=parameters,proto3" json:"parameters,omitempty"`
+	// 受控 OpenSearch 查询 DSL
 	QueryDSL *structpb.Struct `protobuf:"bytes,9,opt,name=queryDSL,proto3" json:"queryDSL,omitempty"`
+	// 明细模式允许返回的字段列表
 	ResultFields []string `protobuf:"bytes,10,rep,name=resultFields,proto3" json:"resultFields,omitempty"`
+	// 查询租户数据范围
 	DataScope string `protobuf:"bytes,11,opt,name=dataScope,proto3" json:"dataScope,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -9350,7 +6895,7 @@ type QueryTemplateVersionDetailReply struct {
 
 func (x *QueryTemplateVersionDetailReply) Reset() {
 	*x = QueryTemplateVersionDetailReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[88]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9362,7 +6907,7 @@ func (x *QueryTemplateVersionDetailReply) String() string {
 func (*QueryTemplateVersionDetailReply) ProtoMessage() {}
 
 func (x *QueryTemplateVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[88]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9375,7 +6920,7 @@ func (x *QueryTemplateVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTemplateVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*QueryTemplateVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{88}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *QueryTemplateVersionDetailReply) GetId() string {
@@ -9527,7 +7072,7 @@ type QueryTemplateVersionMultiReply struct {
 
 func (x *QueryTemplateVersionMultiReply) Reset() {
 	*x = QueryTemplateVersionMultiReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[89]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9539,7 +7084,7 @@ func (x *QueryTemplateVersionMultiReply) String() string {
 func (*QueryTemplateVersionMultiReply) ProtoMessage() {}
 
 func (x *QueryTemplateVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[89]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9552,7 +7097,7 @@ func (x *QueryTemplateVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTemplateVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*QueryTemplateVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{89}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *QueryTemplateVersionMultiReply) GetData() []*QueryTemplateVersionDetailReply {
@@ -9566,12 +7111,19 @@ type QueryTemplateVersionRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属统计查询模板 ID
 	QueryTemplateID string `protobuf:"bytes,2,opt,name=queryTemplateID,proto3" json:"queryTemplateID,omitempty"`
+	// 版本标题
 	Title string `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	// 版本说明
 	Description *string `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	// OpenSearch 数据源编码
 	DataSource string `protobuf:"bytes,5,opt,name=dataSource,proto3" json:"dataSource,omitempty"`
+	// 查询结果模式
 	ResultMode string `protobuf:"bytes,6,opt,name=resultMode,proto3" json:"resultMode,omitempty"`
+	// 结果缓存秒数
 	CacheTTLSeconds int32 `protobuf:"varint,7,opt,name=cacheTTLSeconds,proto3" json:"cacheTTLSeconds,omitempty"`
+	// 查询租户数据范围
 	DataScope string `protobuf:"bytes,11,opt,name=dataScope,proto3" json:"dataScope,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -9597,7 +7149,7 @@ type QueryTemplateVersionRowsItem struct {
 
 func (x *QueryTemplateVersionRowsItem) Reset() {
 	*x = QueryTemplateVersionRowsItem{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[90]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9609,7 +7161,7 @@ func (x *QueryTemplateVersionRowsItem) String() string {
 func (*QueryTemplateVersionRowsItem) ProtoMessage() {}
 
 func (x *QueryTemplateVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[90]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9622,7 +7174,7 @@ func (x *QueryTemplateVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTemplateVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*QueryTemplateVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{90}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *QueryTemplateVersionRowsItem) GetId() string {
@@ -9753,7 +7305,7 @@ type QueryTemplateVersionRowsReply struct {
 
 func (x *QueryTemplateVersionRowsReply) Reset() {
 	*x = QueryTemplateVersionRowsReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[91]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9765,7 +7317,7 @@ func (x *QueryTemplateVersionRowsReply) String() string {
 func (*QueryTemplateVersionRowsReply) ProtoMessage() {}
 
 func (x *QueryTemplateVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[91]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9778,7 +7330,7 @@ func (x *QueryTemplateVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTemplateVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*QueryTemplateVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{91}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *QueryTemplateVersionRowsReply) GetData() []*QueryTemplateVersionRowsItem {
@@ -9806,7 +7358,7 @@ type QueryTemplateVersionListReply struct {
 
 func (x *QueryTemplateVersionListReply) Reset() {
 	*x = QueryTemplateVersionListReply{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[92]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9818,7 +7370,7 @@ func (x *QueryTemplateVersionListReply) String() string {
 func (*QueryTemplateVersionListReply) ProtoMessage() {}
 
 func (x *QueryTemplateVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[92]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9831,7 +7383,7 @@ func (x *QueryTemplateVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTemplateVersionListReply.ProtoReflect.Descriptor instead.
 func (*QueryTemplateVersionListReply) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{92}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *QueryTemplateVersionListReply) GetData() []*QueryTemplateVersionRowsItem {
@@ -9879,7 +7431,7 @@ type OneQueryTemplateVersionRequest struct {
 
 func (x *OneQueryTemplateVersionRequest) Reset() {
 	*x = OneQueryTemplateVersionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[93]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9891,7 +7443,7 @@ func (x *OneQueryTemplateVersionRequest) String() string {
 func (*OneQueryTemplateVersionRequest) ProtoMessage() {}
 
 func (x *OneQueryTemplateVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[93]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9904,7 +7456,7 @@ func (x *OneQueryTemplateVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneQueryTemplateVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneQueryTemplateVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{93}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *OneQueryTemplateVersionRequest) GetId() string {
@@ -9923,7 +7475,7 @@ type MultiQueryTemplateVersionRequest struct {
 
 func (x *MultiQueryTemplateVersionRequest) Reset() {
 	*x = MultiQueryTemplateVersionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[94]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9935,7 +7487,7 @@ func (x *MultiQueryTemplateVersionRequest) String() string {
 func (*MultiQueryTemplateVersionRequest) ProtoMessage() {}
 
 func (x *MultiQueryTemplateVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[94]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9948,7 +7500,7 @@ func (x *MultiQueryTemplateVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiQueryTemplateVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiQueryTemplateVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{94}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *MultiQueryTemplateVersionRequest) GetIds() []string {
@@ -9962,14 +7514,19 @@ type QueryQueryTemplateVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 所属统计查询模板 ID
 	QueryTemplateID *string `protobuf:"bytes,2,opt,name=queryTemplateID,proto3,oneof" json:"queryTemplateID,omitempty"`
+	// 版本标题
 	Title *string `protobuf:"bytes,3,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// 版本说明
 	Description *string `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	// OpenSearch 数据源编码
 	DataSource *string `protobuf:"bytes,5,opt,name=dataSource,proto3,oneof" json:"dataSource,omitempty"`
-	// 取值:aggregation,hits,count
+	// 查询结果模式 取值:aggregation,hits,count
 	ResultMode *string `protobuf:"bytes,6,opt,name=resultMode,proto3,oneof" json:"resultMode,omitempty"`
+	// 结果缓存秒数
 	CacheTTLSeconds *int32 `protobuf:"varint,7,opt,name=cacheTTLSeconds,proto3,oneof" json:"cacheTTLSeconds,omitempty"`
-	// 取值:tenant,related,public
+	// 查询租户数据范围 取值:tenant,related,public
 	DataScope *string `protobuf:"bytes,11,opt,name=dataScope,proto3,oneof" json:"dataScope,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -9995,7 +7552,7 @@ type QueryQueryTemplateVersionRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 所属统计查询模板 ID 包含
 	QueryTemplateIDIn []string `protobuf:"bytes,541,rep,name=queryTemplateIDIn,proto3" json:"queryTemplateIDIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -10063,7 +7620,7 @@ type QueryQueryTemplateVersionRequest struct {
 
 func (x *QueryQueryTemplateVersionRequest) Reset() {
 	*x = QueryQueryTemplateVersionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[95]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10075,7 +7632,7 @@ func (x *QueryQueryTemplateVersionRequest) String() string {
 func (*QueryQueryTemplateVersionRequest) ProtoMessage() {}
 
 func (x *QueryQueryTemplateVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[95]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10088,7 +7645,7 @@ func (x *QueryQueryTemplateVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryQueryTemplateVersionRequest.ProtoReflect.Descriptor instead.
 func (*QueryQueryTemplateVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{95}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *QueryQueryTemplateVersionRequest) GetId() string {
@@ -10452,14 +8009,19 @@ type ListQueryTemplateVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 所属统计查询模板 ID
 	QueryTemplateID *string `protobuf:"bytes,2,opt,name=queryTemplateID,proto3,oneof" json:"queryTemplateID,omitempty"`
+	// 版本标题
 	Title *string `protobuf:"bytes,3,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// 版本说明
 	Description *string `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	// OpenSearch 数据源编码
 	DataSource *string `protobuf:"bytes,5,opt,name=dataSource,proto3,oneof" json:"dataSource,omitempty"`
-	// 取值:aggregation,hits,count
+	// 查询结果模式 取值:aggregation,hits,count
 	ResultMode *string `protobuf:"bytes,6,opt,name=resultMode,proto3,oneof" json:"resultMode,omitempty"`
+	// 结果缓存秒数
 	CacheTTLSeconds *int32 `protobuf:"varint,7,opt,name=cacheTTLSeconds,proto3,oneof" json:"cacheTTLSeconds,omitempty"`
-	// 取值:tenant,related,public
+	// 查询租户数据范围 取值:tenant,related,public
 	DataScope *string `protobuf:"bytes,11,opt,name=dataScope,proto3,oneof" json:"dataScope,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -10485,7 +8047,7 @@ type ListQueryTemplateVersionRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 所属统计查询模板 ID 包含
 	QueryTemplateIDIn []string `protobuf:"bytes,541,rep,name=queryTemplateIDIn,proto3" json:"queryTemplateIDIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -10553,7 +8115,7 @@ type ListQueryTemplateVersionRequest struct {
 
 func (x *ListQueryTemplateVersionRequest) Reset() {
 	*x = ListQueryTemplateVersionRequest{}
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[96]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10565,7 +8127,7 @@ func (x *ListQueryTemplateVersionRequest) String() string {
 func (*ListQueryTemplateVersionRequest) ProtoMessage() {}
 
 func (x *ListQueryTemplateVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_stat_v1_auto_message_proto_msgTypes[96]
+	mi := &file_base_stat_v1_auto_message_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10578,7 +8140,7 @@ func (x *ListQueryTemplateVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListQueryTemplateVersionRequest.ProtoReflect.Descriptor instead.
 func (*ListQueryTemplateVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{96}
+	return file_base_stat_v1_auto_message_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *ListQueryTemplateVersionRequest) GetId() string {
@@ -10944,7 +8506,7 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"\x1fbase/stat/v1/auto_message.proto\x12\rapi.base.stat\x1a\x19apicommon/v1/common.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xa4\x01\n" +
 	"\x11CountsDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x10\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x10\n" +
 	"\x03key\x18\x02 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x03 \x01(\x03R\x05value\x12\x1a\n" +
 	"\bhasCache\x18\x04 \x01(\bR\bhasCache\x12\x1a\n" +
@@ -10963,15 +8525,11 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"+\n" +
 	"\x10OneCountsRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x02id\"0\n" +
+	"\x02id\x18\x01 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x02id\"0\n" +
 	"\x12MultiCountsRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\x05B\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"2\n" +
-	"\x15OneCountsByKeyRequest\x12\x19\n" +
-	"\x03key\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x03key\"7\n" +
-	"\x17MultiCountsByKeyRequest\x12\x1c\n" +
-	"\x04keys\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x04keys\"\x8a\a\n" +
+	"\x03ids\x18\x01 \x03(\x03B\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x9f\a\n" +
 	"\x12QueryCountsRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\x05H\x00R\x02id\x88\x01\x01\x12\x15\n" +
+	"\x02id\x18\x01 \x01(\x03H\x00R\x02id\x88\x01\x01\x12\x15\n" +
 	"\x03key\x18\x02 \x01(\tH\x01R\x03key\x88\x01\x01\x12\x19\n" +
 	"\x05value\x18\x03 \x01(\x03H\x02R\x05value\x88\x01\x01\x12\x1f\n" +
 	"\bhasCache\x18\x04 \x01(\bH\x03R\bhasCache\x88\x01\x01\x12\x1f\n" +
@@ -10993,9 +8551,10 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\vR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\rR\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x0eR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x0fR\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\rR\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x0eR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x0fR\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x06\n" +
 	"\x04_keyB\b\n" +
@@ -11012,9 +8571,9 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x8c\a\n" +
+	"\a_offset\"\xa1\a\n" +
 	"\x11ListCountsRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\x05H\x00R\x02id\x88\x01\x01\x12\x15\n" +
+	"\x02id\x18\x01 \x01(\x03H\x00R\x02id\x88\x01\x01\x12\x15\n" +
 	"\x03key\x18\x02 \x01(\tH\x01R\x03key\x88\x01\x01\x12\x19\n" +
 	"\x05value\x18\x03 \x01(\x03H\x02R\x05value\x88\x01\x01\x12\x1f\n" +
 	"\bhasCache\x18\x04 \x01(\bH\x03R\bhasCache\x88\x01\x01\x12\x1f\n" +
@@ -11036,9 +8595,10 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\vR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\rR\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x0eR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x0fR\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\rR\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x0eR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x0fR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x06\n" +
 	"\x04_keyB\b\n" +
@@ -11057,7 +8617,7 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\x05_pageB\v\n" +
 	"\t_pageSize\"\x91\x02\n" +
 	"\x14CountsMapDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x10\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x10\n" +
 	"\x03key\x18\x02 \x01(\tR\x03key\x12D\n" +
 	"\x05value\x18\x03 \x03(\v2..api.base.stat.CountsMapDetailReply.ValueEntryR\x05value\x12\x1a\n" +
 	"\bhasCache\x18\x04 \x01(\bR\bhasCache\x12\x1a\n" +
@@ -11080,11 +8640,11 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\".\n" +
 	"\x13OneCountsMapRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02(\x01R\x02id\"3\n" +
+	"\x02id\x18\x01 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x02id\"3\n" +
 	"\x15MultiCountsMapRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\x05B\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe9\a\n" +
+	"\x03ids\x18\x01 \x03(\x03B\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xfe\a\n" +
 	"\x15QueryCountsMapRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\x05H\x00R\x02id\x88\x01\x01\x12\x15\n" +
+	"\x02id\x18\x01 \x01(\x03H\x00R\x02id\x88\x01\x01\x12\x15\n" +
 	"\x03key\x18\x02 \x01(\tH\x01R\x03key\x88\x01\x01\x12E\n" +
 	"\x05value\x18\x03 \x03(\v2/.api.base.stat.QueryCountsMapRequest.ValueEntryR\x05value\x12\x1f\n" +
 	"\bhasCache\x18\x04 \x01(\bH\x02R\bhasCache\x88\x01\x01\x12\x1f\n" +
@@ -11106,9 +8666,10 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\n" +
 	"R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\vR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\fR\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\rR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x0eR\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\fR\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\rR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x0eR\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a8\n" +
 	"\n" +
 	"ValueEntry\x12\x10\n" +
@@ -11128,9 +8689,9 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xea\a\n" +
+	"\a_offset\"\xff\a\n" +
 	"\x14ListCountsMapRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\x05H\x00R\x02id\x88\x01\x01\x12\x15\n" +
+	"\x02id\x18\x01 \x01(\x03H\x00R\x02id\x88\x01\x01\x12\x15\n" +
 	"\x03key\x18\x02 \x01(\tH\x01R\x03key\x88\x01\x01\x12D\n" +
 	"\x05value\x18\x03 \x03(\v2..api.base.stat.ListCountsMapRequest.ValueEntryR\x05value\x12\x1f\n" +
 	"\bhasCache\x18\x04 \x01(\bH\x02R\bhasCache\x88\x01\x01\x12\x1f\n" +
@@ -11152,9 +8713,10 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\n" +
 	"R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\vR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\fR\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\rR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x0eR\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\fR\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\rR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x0eR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a8\n" +
 	"\n" +
 	"ValueEntry\x12\x10\n" +
@@ -11174,40 +8736,16 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x95\b\n" +
+	"\t_pageSize\"\x91\x01\n" +
 	" EngagementActiveFenceDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
-	"\aservice\x18\x02 \x01(\tR\aservice\x12&\n" +
-	"\x0eidentityDigest\x18\x03 \x01(\tR\x0eidentityDigest\x12\x16\n" +
-	"\x06action\x18\x04 \x01(\tR\x06action\x12 \n" +
-	"\vscopeDigest\x18\x05 \x01(\tR\vscopeDigest\x12/\n" +
-	"\x10currentSessionID\x18\x06 \x01(\tH\x00R\x10currentSessionID\x88\x01\x01\x12;\n" +
-	"\x16currentFenceGeneration\x18\a \x01(\tH\x01R\x16currentFenceGeneration\x88\x01\x01\x122\n" +
-	"\x14currentHotStateEpoch\x18\b \x01(\x04R\x14currentHotStateEpoch\x12$\n" +
-	"\rcurrentStatus\x18\t \x01(\tR\rcurrentStatus\x123\n" +
-	"\x12pendingOperationID\x18\n" +
-	" \x01(\tH\x02R\x12pendingOperationID\x88\x01\x01\x12/\n" +
-	"\x10pendingSessionID\x18\v \x01(\tH\x03R\x10pendingSessionID\x88\x01\x01\x12?\n" +
-	"\x18expectedCurrentSessionID\x18\f \x01(\tH\x04R\x18expectedCurrentSessionID\x88\x01\x01\x127\n" +
-	"\x14expectedCurrentFence\x18\r \x01(\tH\x05R\x14expectedCurrentFence\x88\x01\x01\x127\n" +
-	"\x14expectedCurrentEpoch\x18\x0e \x01(\x04H\x06R\x14expectedCurrentEpoch\x88\x01\x01\x12\"\n" +
-	"\fpendingPhase\x18\x0f \x01(\tR\fpendingPhase\x12;\n" +
-	"\x16pendingUpdatedAtUnixMS\x18\x10 \x01(\x03H\aR\x16pendingUpdatedAtUnixMS\x88\x01\x01\x12\x1f\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantIDB\x13\n" +
-	"\x11_currentSessionIDB\x19\n" +
-	"\x17_currentFenceGenerationB\x15\n" +
-	"\x13_pendingOperationIDB\x13\n" +
-	"\x11_pendingSessionIDB\x1b\n" +
-	"\x19_expectedCurrentSessionIDB\x17\n" +
-	"\x15_expectedCurrentFenceB\x17\n" +
-	"\x15_expectedCurrentEpochB\x19\n" +
-	"\x17_pendingUpdatedAtUnixMS\"f\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\"f\n" +
 	"\x1fEngagementActiveFenceMultiReply\x12C\n" +
 	"\x04data\x18\x01 \x03(\v2/.api.base.stat.EngagementActiveFenceDetailReplyR\x04data\"\xcb\x01\n" +
 	"\x1eEngagementActiveFenceListReply\x12C\n" +
@@ -11223,45 +8761,15 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"e\n" +
 	"!MultiEngagementActiveFenceRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x8a\t\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"{\n" +
 	"'EngagementConsumerCheckpointDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
-	"\frouteVersion\x18\x02 \x01(\tR\frouteVersion\x12\x1e\n" +
-	"\n" +
-	"routeShard\x18\x03 \x01(\rR\n" +
-	"routeShard\x12\x1d\n" +
-	"\aownerID\x18\x04 \x01(\tH\x00R\aownerID\x88\x01\x01\x12\x1e\n" +
-	"\n" +
-	"leaseFence\x18\x05 \x01(\x04R\n" +
-	"leaseFence\x12*\n" +
-	"\x10leaseUntilUnixMS\x18\x06 \x01(\x03R\x10leaseUntilUnixMS\x12,\n" +
-	"\x11deliveredStreamID\x18\a \x01(\tR\x11deliveredStreamID\x124\n" +
-	"\x15deliveredStreamMillis\x18\b \x01(\x04R\x15deliveredStreamMillis\x128\n" +
-	"\x17deliveredStreamSequence\x18\t \x01(\x04R\x17deliveredStreamSequence\x128\n" +
-	"\x17ledgeredThroughStreamID\x18\n" +
-	" \x01(\tR\x17ledgeredThroughStreamID\x124\n" +
-	"\x15ledgeredThroughMillis\x18\v \x01(\x04R\x15ledgeredThroughMillis\x128\n" +
-	"\x17ledgeredThroughSequence\x18\f \x01(\x04R\x17ledgeredThroughSequence\x124\n" +
-	"\x15safeCommittedStreamID\x18\r \x01(\tR\x15safeCommittedStreamID\x120\n" +
-	"\x13safeCommittedMillis\x18\x0e \x01(\x04R\x13safeCommittedMillis\x124\n" +
-	"\x15safeCommittedSequence\x18\x0f \x01(\x04R\x15safeCommittedSequence\x127\n" +
-	"\x14earliestHoleStreamID\x18\x10 \x01(\tH\x01R\x14earliestHoleStreamID\x88\x01\x01\x123\n" +
-	"\x12earliestHoleMillis\x18\x11 \x01(\x04H\x02R\x12earliestHoleMillis\x88\x01\x01\x127\n" +
-	"\x14earliestHoleSequence\x18\x12 \x01(\x04H\x03R\x14earliestHoleSequence\x88\x01\x01\x12\x1c\n" +
-	"\tholeCount\x18\x13 \x01(\x04R\tholeCount\x120\n" +
-	"\x13untrimmedEventCount\x18\x14 \x01(\x04R\x13untrimmedEventCount\x12,\n" +
-	"\x11heartbeatAtUnixMS\x18\x15 \x01(\x03R\x11heartbeatAtUnixMS\x12\x1f\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTimeB\n" +
-	"\n" +
-	"\b_ownerIDB\x17\n" +
-	"\x15_earliestHoleStreamIDB\x15\n" +
-	"\x13_earliestHoleMillisB\x17\n" +
-	"\x15_earliestHoleSequence\"t\n" +
+	"updateTime\"t\n" +
 	"&EngagementConsumerCheckpointMultiReply\x12J\n" +
 	"\x04data\x18\x01 \x03(\v26.api.base.stat.EngagementConsumerCheckpointDetailReplyR\x04data\"\xd9\x01\n" +
 	"%EngagementConsumerCheckpointListReply\x12J\n" +
@@ -11275,55 +8783,15 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"&OneEngagementConsumerCheckpointRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"F\n" +
 	"(MultiEngagementConsumerCheckpointRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8c\n" +
-	"\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"u\n" +
 	"!EngagementControlAuditDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
-	"\voperationID\x18\x02 \x01(\tR\voperationID\x12&\n" +
-	"\x0emanifestDigest\x18\x03 \x01(\tR\x0emanifestDigest\x12\x16\n" +
-	"\x06action\x18\x04 \x01(\tR\x06action\x12\x16\n" +
-	"\x06status\x18\x05 \x01(\tR\x06status\x12\x1a\n" +
-	"\boperator\x18\x06 \x01(\tR\boperator\x12\x16\n" +
-	"\x06ticket\x18\a \x01(\tR\x06ticket\x12\x16\n" +
-	"\x06reason\x18\b \x01(\tR\x06reason\x12\"\n" +
-	"\frouteVersion\x18\t \x01(\tR\frouteVersion\x12$\n" +
-	"\rexpectedEpoch\x18\n" +
-	" \x01(\x04R\rexpectedEpoch\x12%\n" +
-	"\vbeforeEpoch\x18\v \x01(\x04H\x00R\vbeforeEpoch\x88\x01\x01\x12#\n" +
-	"\n" +
-	"afterEpoch\x18\f \x01(\x04H\x01R\n" +
-	"afterEpoch\x88\x01\x01\x127\n" +
-	"\x14beforeRegistryDigest\x18\r \x01(\tH\x02R\x14beforeRegistryDigest\x88\x01\x01\x125\n" +
-	"\x13afterRegistryDigest\x18\x0e \x01(\tH\x03R\x13afterRegistryDigest\x88\x01\x01\x129\n" +
-	"\x15beforeActiveSetDigest\x18\x0f \x01(\tH\x04R\x15beforeActiveSetDigest\x88\x01\x01\x127\n" +
-	"\x14afterActiveSetDigest\x18\x10 \x01(\tH\x05R\x14afterActiveSetDigest\x88\x01\x01\x12/\n" +
-	"\x10beforeGateDigest\x18\x11 \x01(\tH\x06R\x10beforeGateDigest\x88\x01\x01\x12-\n" +
-	"\x0fafterGateDigest\x18\x12 \x01(\tH\aR\x0fafterGateDigest\x88\x01\x01\x12&\n" +
-	"\x0ecapacityDigest\x18\x13 \x01(\tR\x0ecapacityDigest\x12&\n" +
-	"\x0eevidenceDigest\x18\x14 \x01(\tR\x0eevidenceDigest\x12&\n" +
-	"\x0eproviderDigest\x18\x15 \x01(\tR\x0eproviderDigest\x12&\n" +
-	"\x0etopologyDigest\x18\x16 \x01(\tR\x0etopologyDigest\x12#\n" +
-	"\n" +
-	"errorClass\x18\x17 \x01(\tH\bR\n" +
-	"errorClass\x88\x01\x01\x12,\n" +
-	"\x11requestedAtUnixMS\x18\x18 \x01(\x03R\x11requestedAtUnixMS\x121\n" +
-	"\x11completedAtUnixMS\x18\x19 \x01(\x03H\tR\x11completedAtUnixMS\x88\x01\x01\x12\x1f\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTimeB\x0e\n" +
-	"\f_beforeEpochB\r\n" +
-	"\v_afterEpochB\x17\n" +
-	"\x15_beforeRegistryDigestB\x16\n" +
-	"\x14_afterRegistryDigestB\x18\n" +
-	"\x16_beforeActiveSetDigestB\x17\n" +
-	"\x15_afterActiveSetDigestB\x13\n" +
-	"\x11_beforeGateDigestB\x12\n" +
-	"\x10_afterGateDigestB\r\n" +
-	"\v_errorClassB\x14\n" +
-	"\x12_completedAtUnixMS\"h\n" +
+	"updateTime\"h\n" +
 	" EngagementControlAuditMultiReply\x12D\n" +
 	"\x04data\x18\x01 \x03(\v20.api.base.stat.EngagementControlAuditDetailReplyR\x04data\"\xcd\x01\n" +
 	"\x1fEngagementControlAuditListReply\x12D\n" +
@@ -11337,14 +8805,9 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	" OneEngagementControlAuditRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"@\n" +
 	"\"MultiEngagementControlAuditRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xd6\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x94\x01\n" +
 	"#EngagementCoverageBucketDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12&\n" +
-	"\x0eidentityDigest\x18\x02 \x01(\tR\x0eidentityDigest\x12$\n" +
-	"\rbizCallDigest\x18\x03 \x01(\tR\rbizCallDigest\x12&\n" +
-	"\x0erevisionDigest\x18\x04 \x01(\tR\x0erevisionDigest\x12,\n" +
-	"\x11bucketStartUnixMS\x18\x05 \x01(\x03R\x11bucketStartUnixMS\x12\x1c\n" +
-	"\tintervals\x18\x06 \x01(\tR\tintervals\x12\x1f\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -11367,94 +8830,15 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"h\n" +
 	"$MultiEngagementCoverageBucketRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xb9\x13\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"t\n" +
 	" EngagementEventLedgerDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
-	"\frouteVersion\x18\x02 \x01(\tR\frouteVersion\x12\x1e\n" +
-	"\n" +
-	"routeShard\x18\x03 \x01(\rR\n" +
-	"routeShard\x12\x1a\n" +
-	"\bstreamID\x18\x04 \x01(\tR\bstreamID\x12\"\n" +
-	"\fstreamMillis\x18\x05 \x01(\x04R\fstreamMillis\x12&\n" +
-	"\x0estreamSequence\x18\x06 \x01(\x04R\x0estreamSequence\x12*\n" +
-	"\x10rawPayloadDigest\x18\a \x01(\tR\x10rawPayloadDigest\x12\x1d\n" +
-	"\aeventID\x18\b \x01(\tH\x00R\aeventID\x88\x01\x01\x121\n" +
-	"\x11canonicalStreamID\x18\t \x01(\tH\x01R\x11canonicalStreamID\x88\x01\x01\x125\n" +
-	"\x13replacementStreamID\x18\n" +
-	" \x01(\tH\x02R\x13replacementStreamID\x88\x01\x01\x12\x1f\n" +
-	"\btenantID\x18\v \x01(\tH\x03R\btenantID\x88\x01\x01\x12\x1d\n" +
-	"\aservice\x18\f \x01(\tH\x04R\aservice\x88\x01\x01\x12!\n" +
-	"\tsessionID\x18\r \x01(\tH\x05R\tsessionID\x88\x01\x01\x12\x1f\n" +
-	"\bsequence\x18\x0e \x01(\x04H\x06R\bsequence\x88\x01\x01\x12\x1d\n" +
-	"\agapFrom\x18\x0f \x01(\x04H\aR\agapFrom\x88\x01\x01\x12\x19\n" +
-	"\x05gapTo\x18\x10 \x01(\x04H\bR\x05gapTo\x88\x01\x01\x12\x1f\n" +
-	"\bdecision\x18\x11 \x01(\tH\tR\bdecision\x88\x01\x01\x12\x1b\n" +
-	"\x06reason\x18\x12 \x01(\tH\n" +
-	"R\x06reason\x88\x01\x01\x12)\n" +
-	"\rrequestDigest\x18\x13 \x01(\tH\vR\rrequestDigest\x88\x01\x01\x12\x1e\n" +
-	"\n" +
-	"acceptedMS\x18\x14 \x01(\x03R\n" +
-	"acceptedMS\x129\n" +
-	"\x15serverTimeLowerUnixMS\x18\x15 \x01(\x03H\fR\x15serverTimeLowerUnixMS\x88\x01\x01\x129\n" +
-	"\x15serverTimeUpperUnixMS\x18\x16 \x01(\x03H\rR\x15serverTimeUpperUnixMS\x88\x01\x01\x12$\n" +
-	"\rconsumeStatus\x18\x17 \x01(\tR\rconsumeStatus\x124\n" +
-	"\x15appendDurabilityState\x18\x18 \x01(\tR\x15appendDurabilityState\x123\n" +
-	"\x12appendMarkerDigest\x18\x19 \x01(\tH\x0eR\x12appendMarkerDigest\x88\x01\x01\x12=\n" +
-	"\x17producerFinalizedDigest\x18\x1a \x01(\tH\x0fR\x17producerFinalizedDigest\x88\x01\x01\x12<\n" +
-	"\x19appendMarkerCleanupStatus\x18\x1b \x01(\tR\x19appendMarkerCleanupStatus\x12-\n" +
-	"\x0fparseErrorClass\x18\x1c \x01(\tH\x10R\x0fparseErrorClass\x88\x01\x01\x12\x1f\n" +
-	"\briskCode\x18\x1d \x01(\tH\x11R\briskCode\x88\x01\x01\x129\n" +
-	"\x15latestRepairAttemptID\x18\x1e \x01(\tH\x12R\x15latestRepairAttemptID\x88\x01\x01\x123\n" +
-	"\x12latestRepairAction\x18\x1f \x01(\tH\x13R\x12latestRepairAction\x88\x01\x01\x123\n" +
-	"\x12latestRepairStatus\x18  \x01(\tH\x14R\x12latestRepairStatus\x88\x01\x01\x12=\n" +
-	"\x17latestRepairAfterDigest\x18! \x01(\tH\x15R\x17latestRepairAfterDigest\x88\x01\x01\x123\n" +
-	"\x12quotaReservationID\x18\" \x01(\tH\x16R\x12quotaReservationID\x88\x01\x01\x12$\n" +
-	"\rreleaseStatus\x18# \x01(\tR\rreleaseStatus\x12&\n" +
-	"\x0ereleaseAttempt\x18$ \x01(\rR\x0ereleaseAttempt\x121\n" +
-	"\x11releaseErrorClass\x18% \x01(\tH\x17R\x11releaseErrorClass\x88\x01\x01\x12/\n" +
-	"\x10releasedAtUnixMS\x18& \x01(\x03H\x18R\x10releasedAtUnixMS\x88\x01\x01\x120\n" +
-	"\x13markerCleanupStatus\x18' \x01(\tR\x13markerCleanupStatus\x125\n" +
-	"\x13progressOffsetBegin\x18( \x01(\x03H\x19R\x13progressOffsetBegin\x88\x01\x01\x121\n" +
-	"\x11progressOffsetEnd\x18) \x01(\x03H\x1aR\x11progressOffsetEnd\x88\x01\x01\x12;\n" +
-	"\x16clientOccurredAtUnixMS\x18* \x01(\x03H\x1bR\x16clientOccurredAtUnixMS\x88\x01\x01\x12\x1f\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTimeB\n" +
-	"\n" +
-	"\b_eventIDB\x14\n" +
-	"\x12_canonicalStreamIDB\x16\n" +
-	"\x14_replacementStreamIDB\v\n" +
-	"\t_tenantIDB\n" +
-	"\n" +
-	"\b_serviceB\f\n" +
-	"\n" +
-	"_sessionIDB\v\n" +
-	"\t_sequenceB\n" +
-	"\n" +
-	"\b_gapFromB\b\n" +
-	"\x06_gapToB\v\n" +
-	"\t_decisionB\t\n" +
-	"\a_reasonB\x10\n" +
-	"\x0e_requestDigestB\x18\n" +
-	"\x16_serverTimeLowerUnixMSB\x18\n" +
-	"\x16_serverTimeUpperUnixMSB\x15\n" +
-	"\x13_appendMarkerDigestB\x1a\n" +
-	"\x18_producerFinalizedDigestB\x12\n" +
-	"\x10_parseErrorClassB\v\n" +
-	"\t_riskCodeB\x18\n" +
-	"\x16_latestRepairAttemptIDB\x15\n" +
-	"\x13_latestRepairActionB\x15\n" +
-	"\x13_latestRepairStatusB\x1a\n" +
-	"\x18_latestRepairAfterDigestB\x15\n" +
-	"\x13_quotaReservationIDB\x14\n" +
-	"\x12_releaseErrorClassB\x13\n" +
-	"\x11_releasedAtUnixMSB\x16\n" +
-	"\x14_progressOffsetBeginB\x14\n" +
-	"\x12_progressOffsetEndB\x19\n" +
-	"\x17_clientOccurredAtUnixMS\"f\n" +
+	"updateTime\"f\n" +
 	"\x1fEngagementEventLedgerMultiReply\x12C\n" +
 	"\x04data\x18\x01 \x03(\v2/.api.base.stat.EngagementEventLedgerDetailReplyR\x04data\"\xcb\x01\n" +
 	"\x1eEngagementEventLedgerListReply\x12C\n" +
@@ -11468,45 +8852,16 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\x1fOneEngagementEventLedgerRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"?\n" +
 	"!MultiEngagementEventLedgerRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x91\a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8e\x01\n" +
 	"\x1dEngagementProgressDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
-	"\aservice\x18\x02 \x01(\tR\aservice\x12\"\n" +
-	"\fidentityKind\x18\x03 \x01(\tR\fidentityKind\x12&\n" +
-	"\x0eidentityDigest\x18\x04 \x01(\tR\x0eidentityDigest\x12-\n" +
-	"\x0fclientIDVersion\x18\x05 \x01(\tH\x00R\x0fclientIDVersion\x88\x01\x01\x12\x1f\n" +
-	"\bclientID\x18\x06 \x01(\tH\x01R\bclientID\x88\x01\x01\x123\n" +
-	"\x12principalAuthority\x18\a \x01(\tH\x02R\x12principalAuthority\x88\x01\x01\x12%\n" +
-	"\vprincipalID\x18\b \x01(\tH\x03R\vprincipalID\x88\x01\x01\x12\x16\n" +
-	"\x06action\x18\t \x01(\tR\x06action\x12\x14\n" +
-	"\x05bizID\x18\n" +
-	" \x01(\tR\x05bizID\x12$\n" +
-	"\rbizCallDigest\x18\v \x01(\tR\rbizCallDigest\x12 \n" +
-	"\vbizRevision\x18\f \x01(\tR\vbizRevision\x12&\n" +
-	"\x0erevisionDigest\x18\r \x01(\tR\x0erevisionDigest\x12\x1e\n" +
-	"\n" +
-	"acceptedMS\x18\x0e \x01(\x03R\n" +
-	"acceptedMS\x12\"\n" +
-	"\fsessionCount\x18\x0f \x01(\x04R\fsessionCount\x12%\n" +
-	"\vlastEventID\x18\x10 \x01(\tH\x04R\vlastEventID\x88\x01\x01\x12\x1a\n" +
-	"\brevision\x18\x11 \x01(\x04R\brevision\x12\x1e\n" +
-	"\n" +
-	"asOfUnixMS\x18\x12 \x01(\x03R\n" +
-	"asOfUnixMS\x12*\n" +
-	"\x10uniqueAcceptedMS\x18\x13 \x01(\x03R\x10uniqueAcceptedMS\x12&\n" +
-	"\x0euniqueSourceMS\x18\x14 \x01(\x03R\x0euniqueSourceMS\x12\x1f\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantIDB\x12\n" +
-	"\x10_clientIDVersionB\v\n" +
-	"\t_clientIDB\x15\n" +
-	"\x13_principalAuthorityB\x0e\n" +
-	"\f_principalIDB\x0e\n" +
-	"\f_lastEventID\"`\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\"`\n" +
 	"\x1cEngagementProgressMultiReply\x12@\n" +
 	"\x04data\x18\x01 \x03(\v2,.api.base.stat.EngagementProgressDetailReplyR\x04data\"\xc5\x01\n" +
 	"\x1bEngagementProgressListReply\x12@\n" +
@@ -11522,42 +8877,15 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"b\n" +
 	"\x1eMultiEngagementProgressRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xa6\x06\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"t\n" +
 	" EngagementRepairAuditDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
-	"\tattemptID\x18\x02 \x01(\tR\tattemptID\x12\"\n" +
-	"\frouteVersion\x18\x03 \x01(\tR\frouteVersion\x12\x1e\n" +
-	"\n" +
-	"routeShard\x18\x04 \x01(\rR\n" +
-	"routeShard\x12\x1a\n" +
-	"\bstreamID\x18\x05 \x01(\tR\bstreamID\x12\"\n" +
-	"\fstreamMillis\x18\x06 \x01(\x04R\fstreamMillis\x12&\n" +
-	"\x0estreamSequence\x18\a \x01(\x04R\x0estreamSequence\x12\x16\n" +
-	"\x06action\x18\b \x01(\tR\x06action\x12\x16\n" +
-	"\x06status\x18\t \x01(\tR\x06status\x12\x1a\n" +
-	"\boperator\x18\n" +
-	" \x01(\tR\boperator\x12\x16\n" +
-	"\x06ticket\x18\v \x01(\tR\x06ticket\x12\x16\n" +
-	"\x06reason\x18\f \x01(\tR\x06reason\x12&\n" +
-	"\x0eexpectedDigest\x18\r \x01(\tR\x0eexpectedDigest\x12'\n" +
-	"\fbeforeDigest\x18\x0e \x01(\tH\x00R\fbeforeDigest\x88\x01\x01\x12%\n" +
-	"\vafterDigest\x18\x0f \x01(\tH\x01R\vafterDigest\x88\x01\x01\x12&\n" +
-	"\x0emanifestDigest\x18\x10 \x01(\tR\x0emanifestDigest\x12#\n" +
-	"\n" +
-	"errorClass\x18\x11 \x01(\tH\x02R\n" +
-	"errorClass\x88\x01\x01\x12,\n" +
-	"\x11requestedAtUnixMS\x18\x12 \x01(\x03R\x11requestedAtUnixMS\x121\n" +
-	"\x11completedAtUnixMS\x18\x13 \x01(\x03H\x03R\x11completedAtUnixMS\x88\x01\x01\x12\x1f\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTimeB\x0f\n" +
-	"\r_beforeDigestB\x0e\n" +
-	"\f_afterDigestB\r\n" +
-	"\v_errorClassB\x14\n" +
-	"\x12_completedAtUnixMS\"f\n" +
+	"updateTime\"f\n" +
 	"\x1fEngagementRepairAuditMultiReply\x12C\n" +
 	"\x04data\x18\x01 \x03(\v2/.api.base.stat.EngagementRepairAuditDetailReplyR\x04data\"\xcb\x01\n" +
 	"\x1eEngagementRepairAuditListReply\x12C\n" +
@@ -11571,36 +8899,16 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\x1fOneEngagementRepairAuditRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"?\n" +
 	"!MultiEngagementRepairAuditRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xd9\x05\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8d\x01\n" +
 	"\x1cEngagementSegmentDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
-	"\tsegmentID\x18\x02 \x01(\tR\tsegmentID\x12\x1c\n" +
-	"\tsessionID\x18\x03 \x01(\tR\tsessionID\x12\x1c\n" +
-	"\tsegmentNo\x18\x04 \x01(\rR\tsegmentNo\x12$\n" +
-	"\rfirstSequence\x18\x05 \x01(\x04R\rfirstSequence\x12\"\n" +
-	"\flastSequence\x18\x06 \x01(\x04R\flastSequence\x126\n" +
-	"\x16serverStartLowerUnixMS\x18\a \x01(\x03R\x16serverStartLowerUnixMS\x126\n" +
-	"\x16serverStartUpperUnixMS\x18\b \x01(\x03R\x16serverStartUpperUnixMS\x122\n" +
-	"\x14serverEndLowerUnixMS\x18\t \x01(\x03R\x14serverEndLowerUnixMS\x122\n" +
-	"\x14serverEndUpperUnixMS\x18\n" +
-	" \x01(\x03R\x14serverEndUpperUnixMS\x12\x1e\n" +
-	"\n" +
-	"acceptedMS\x18\v \x01(\x03R\n" +
-	"acceptedMS\x12%\n" +
-	"\voffsetBegin\x18\f \x01(\x03H\x00R\voffsetBegin\x88\x01\x01\x12!\n" +
-	"\toffsetEnd\x18\r \x01(\x03H\x01R\toffsetEnd\x88\x01\x01\x12 \n" +
-	"\vcloseReason\x18\x0e \x01(\tR\vcloseReason\x12$\n" +
-	"\rpolicyVersion\x18\x0f \x01(\tR\rpolicyVersion\x12\x1f\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantIDB\x0e\n" +
-	"\f_offsetBeginB\f\n" +
-	"\n" +
-	"_offsetEnd\"^\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\"^\n" +
 	"\x1bEngagementSegmentMultiReply\x12?\n" +
 	"\x04data\x18\x01 \x03(\v2+.api.base.stat.EngagementSegmentDetailReplyR\x04data\"\xc3\x01\n" +
 	"\x1aEngagementSegmentListReply\x12?\n" +
@@ -11616,117 +8924,16 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"a\n" +
 	"\x1dMultiEngagementSegmentRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xb2\x1e\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x8d\x01\n" +
 	"\x1cEngagementSessionDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
-	"\tsessionID\x18\x02 \x01(\tR\tsessionID\x12\x18\n" +
-	"\aservice\x18\x03 \x01(\tR\aservice\x12\x16\n" +
-	"\x06action\x18\x04 \x01(\tR\x06action\x12(\n" +
-	"\x0fclientIDVersion\x18\x05 \x01(\tR\x0fclientIDVersion\x12\x1a\n" +
-	"\bclientID\x18\x06 \x01(\tR\bclientID\x123\n" +
-	"\x12principalAuthority\x18\a \x01(\tH\x00R\x12principalAuthority\x88\x01\x01\x12%\n" +
-	"\vprincipalID\x18\b \x01(\tH\x01R\vprincipalID\x88\x01\x01\x12\"\n" +
-	"\fidentityKind\x18\t \x01(\tR\fidentityKind\x12&\n" +
-	"\x0eidentityDigest\x18\n" +
-	" \x01(\tR\x0eidentityDigest\x12\x14\n" +
-	"\x05bizID\x18\v \x01(\tR\x05bizID\x12$\n" +
-	"\rbizCallDigest\x18\f \x01(\tR\rbizCallDigest\x12 \n" +
-	"\vbizRevision\x18\r \x01(\tR\vbizRevision\x12&\n" +
-	"\x0erevisionDigest\x18\x0e \x01(\tR\x0erevisionDigest\x12%\n" +
-	"\vcontextType\x18\x0f \x01(\tH\x02R\vcontextType\x88\x01\x01\x12!\n" +
-	"\tcontextID\x18\x10 \x01(\tH\x03R\tcontextID\x88\x01\x01\x12$\n" +
-	"\rpolicyVersion\x18\x11 \x01(\tR\rpolicyVersion\x122\n" +
-	"\x14policySnapshotDigest\x18\x12 \x01(\tR\x14policySnapshotDigest\x12&\n" +
-	"\x0epolicySnapshot\x18\x13 \x01(\tR\x0epolicySnapshot\x12\"\n" +
-	"\frouteVersion\x18\x14 \x01(\tR\frouteVersion\x12\x1e\n" +
-	"\n" +
-	"routeShard\x18\x15 \x01(\rR\n" +
-	"routeShard\x12 \n" +
-	"\vopenKeyHash\x18\x16 \x01(\tR\vopenKeyHash\x12(\n" +
-	"\x0fopenInputDigest\x18\x17 \x01(\tR\x0fopenInputDigest\x12,\n" +
-	"\x11openReservationID\x18\x18 \x01(\tR\x11openReservationID\x124\n" +
-	"\x15openPreAdmissionState\x18\x19 \x01(\tR\x15openPreAdmissionState\x12\x1c\n" +
-	"\tsagaPhase\x18\x1a \x01(\tR\tsagaPhase\x120\n" +
-	"\x13openedAtLowerUnixMS\x18\x1b \x01(\x03R\x13openedAtLowerUnixMS\x120\n" +
-	"\x13openedAtUpperUnixMS\x18\x1c \x01(\x03R\x13openedAtUpperUnixMS\x12&\n" +
-	"\x0eopenedAtUnixMS\x18\x1d \x01(\x03R\x0eopenedAtUnixMS\x12@\n" +
-	"\x1bauthorizationNotAfterUnixMS\x18\x1e \x01(\x03R\x1bauthorizationNotAfterUnixMS\x12;\n" +
-	"\x16absoluteDeadlineUnixMS\x18\x1f \x01(\x03H\x04R\x16absoluteDeadlineUnixMS\x88\x01\x01\x12<\n" +
-	"\x19sessionHardDeadlineUnixMS\x18  \x01(\x03R\x19sessionHardDeadlineUnixMS\x12F\n" +
-	"\x1eopenSagaLatestFinalizeAtUnixMS\x18! \x01(\x03R\x1eopenSagaLatestFinalizeAtUnixMS\x123\n" +
-	"\x12nextExpiryAtUnixMS\x18\" \x01(\x03H\x05R\x12nextExpiryAtUnixMS\x88\x01\x01\x12(\n" +
-	"\x0ffenceGeneration\x18# \x01(\tR\x0ffenceGeneration\x12$\n" +
-	"\rhotStateEpoch\x18$ \x01(\x04R\rhotStateEpoch\x124\n" +
-	"\x15lastFinalizedSequence\x18% \x01(\x04R\x15lastFinalizedSequence\x12,\n" +
-	"\x11persistedSequence\x18& \x01(\x04R\x11persistedSequence\x12-\n" +
-	"\x0fblockedSequence\x18' \x01(\x04H\x06R\x0fblockedSequence\x88\x01\x01\x12%\n" +
-	"\vlastEventID\x18( \x01(\tH\aR\vlastEventID\x88\x01\x01\x12-\n" +
-	"\x0fterminalEventID\x18) \x01(\tH\bR\x0fterminalEventID\x88\x01\x01\x12;\n" +
-	"\x16terminalCutoffSequence\x18* \x01(\x04H\tR\x16terminalCutoffSequence\x88\x01\x01\x12)\n" +
-	"\rterminalFence\x18+ \x01(\tH\n" +
-	"R\rterminalFence\x88\x01\x01\x12)\n" +
-	"\rterminalEpoch\x18, \x01(\x04H\vR\rterminalEpoch\x88\x01\x01\x12+\n" +
-	"\x0eterminalReason\x18- \x01(\tH\fR\x0eterminalReason\x88\x01\x01\x12/\n" +
-	"\x10terminalAtUnixMS\x18. \x01(\x03H\rR\x10terminalAtUnixMS\x88\x01\x01\x129\n" +
-	"\x15lastProcessedStreamID\x18/ \x01(\tH\x0eR\x15lastProcessedStreamID\x88\x01\x01\x12A\n" +
-	"\x19lastProcessedStreamMillis\x180 \x01(\x04H\x0fR\x19lastProcessedStreamMillis\x88\x01\x01\x12E\n" +
-	"\x1blastProcessedStreamSequence\x181 \x01(\x04H\x10R\x1blastProcessedStreamSequence\x88\x01\x01\x12\x1e\n" +
-	"\n" +
-	"acceptedMS\x182 \x01(\x03R\n" +
-	"acceptedMS\x12(\n" +
-	"\x0fprogressCounted\x183 \x01(\bR\x0fprogressCounted\x12\x16\n" +
-	"\x06status\x184 \x01(\tR\x06status\x12\x1f\n" +
-	"\briskCode\x185 \x01(\tH\x11R\briskCode\x88\x01\x01\x121\n" +
-	"\x11openReplySnapshot\x186 \x01(\tH\x12R\x11openReplySnapshot\x88\x01\x01\x12-\n" +
-	"\x0fopenReplyDigest\x187 \x01(\tH\x13R\x0fopenReplyDigest\x88\x01\x01\x12G\n" +
-	"\x1copenReceiptCompletedAtUnixMS\x188 \x01(\x03H\x14R\x1copenReceiptCompletedAtUnixMS\x88\x01\x01\x127\n" +
-	"\x14openRetryUntilUnixMS\x189 \x01(\x03H\x15R\x14openRetryUntilUnixMS\x88\x01\x01\x12:\n" +
-	"\x18openIdempotencyQueryable\x18: \x01(\bR\x18openIdempotencyQueryable\x12:\n" +
-	"\x18openReceiptCleanupStatus\x18; \x01(\tR\x18openReceiptCleanupStatus\x126\n" +
-	"\x16openKeyTombstoneStatus\x18< \x01(\tR\x16openKeyTombstoneStatus\x12;\n" +
-	"\x16openKeyTombstoneDigest\x18= \x01(\tH\x16R\x16openKeyTombstoneDigest\x88\x01\x01\x12(\n" +
-	"\x0fopenAbortStatus\x18> \x01(\tR\x0fopenAbortStatus\x12-\n" +
-	"\x0fopenAbortDigest\x18? \x01(\tH\x17R\x0fopenAbortDigest\x88\x01\x01\x12*\n" +
-	"\x10hotCleanupStatus\x18@ \x01(\tR\x10hotCleanupStatus\x122\n" +
-	"\x14replyTombstoneStatus\x18A \x01(\tR\x14replyTombstoneStatus\x12A\n" +
-	"\x19replyTombstoneUntilUnixMS\x18B \x01(\x03H\x18R\x19replyTombstoneUntilUnixMS\x88\x01\x01\x12?\n" +
-	"\x18activeQuotaReservationID\x18C \x01(\tH\x19R\x18activeQuotaReservationID\x88\x01\x01\x12*\n" +
-	"\x10activeQuotaState\x18D \x01(\tR\x10activeQuotaState\x12F\n" +
-	"\x1eactiveQuotaMarkerCleanupStatus\x18E \x01(\tR\x1eactiveQuotaMarkerCleanupStatus\x12\x1f\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantIDB\x15\n" +
-	"\x13_principalAuthorityB\x0e\n" +
-	"\f_principalIDB\x0e\n" +
-	"\f_contextTypeB\f\n" +
-	"\n" +
-	"_contextIDB\x19\n" +
-	"\x17_absoluteDeadlineUnixMSB\x15\n" +
-	"\x13_nextExpiryAtUnixMSB\x12\n" +
-	"\x10_blockedSequenceB\x0e\n" +
-	"\f_lastEventIDB\x12\n" +
-	"\x10_terminalEventIDB\x19\n" +
-	"\x17_terminalCutoffSequenceB\x10\n" +
-	"\x0e_terminalFenceB\x10\n" +
-	"\x0e_terminalEpochB\x11\n" +
-	"\x0f_terminalReasonB\x13\n" +
-	"\x11_terminalAtUnixMSB\x18\n" +
-	"\x16_lastProcessedStreamIDB\x1c\n" +
-	"\x1a_lastProcessedStreamMillisB\x1e\n" +
-	"\x1c_lastProcessedStreamSequenceB\v\n" +
-	"\t_riskCodeB\x14\n" +
-	"\x12_openReplySnapshotB\x12\n" +
-	"\x10_openReplyDigestB\x1f\n" +
-	"\x1d_openReceiptCompletedAtUnixMSB\x17\n" +
-	"\x15_openRetryUntilUnixMSB\x19\n" +
-	"\x17_openKeyTombstoneDigestB\x12\n" +
-	"\x10_openAbortDigestB\x1c\n" +
-	"\x1a_replyTombstoneUntilUnixMSB\x1b\n" +
-	"\x19_activeQuotaReservationID\"^\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\"^\n" +
 	"\x1bEngagementSessionMultiReply\x12?\n" +
 	"\x04data\x18\x01 \x03(\v2+.api.base.stat.EngagementSessionDetailReplyR\x04data\"\xc3\x01\n" +
 	"\x1aEngagementSessionListReply\x12?\n" +
@@ -11784,71 +8991,7 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\x14OneProjectionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x16MultiProjectionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb4\x04\n" +
-	"\x14AddProjectionRequest\x12$\n" +
-	"\aservice\x18\x02 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\aservice\x12\"\n" +
-	"\x06action\x18\x03 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\x06action\x12'\n" +
-	"\n" +
-	"sourceType\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\n" +
-	"sourceType\x12'\n" +
-	"\n" +
-	"targetType\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\n" +
-	"targetType\x12,\n" +
-	"\vtargetIndex\x18\x06 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\vtargetIndex\x12%\n" +
-	"\tdocIDMode\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\tdocIDMode\x12%\n" +
-	"\trootField\x18\b \x01(\tB\a\xbaH\x04r\x02\x18?R\trootField\x12\x1c\n" +
-	"\tsubFields\x18\t \x03(\tR\tsubFields\x12Y\n" +
-	"\ffieldMapping\x18\n" +
-	" \x03(\v25.api.base.stat.AddProjectionRequest.FieldMappingEntryR\ffieldMapping\x12\x18\n" +
-	"\aenabled\x18\v \x01(\bR\aenabled\x12%\n" +
-	"\x06remark\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x00R\x06remark\x88\x01\x01\x1a?\n" +
-	"\x11FieldMappingEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\t\n" +
-	"\a_remark\"^\n" +
-	"\x19BatchAddProjectionRequest\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2#.api.base.stat.AddProjectionRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xe2\x06\n" +
-	"\x15EditProjectionRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12&\n" +
-	"\aservice\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\aservice\x88\x01\x01\x12$\n" +
-	"\x06action\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18?H\x01R\x06action\x88\x01\x01\x12,\n" +
-	"\n" +
-	"sourceType\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x02R\n" +
-	"sourceType\x88\x01\x01\x12,\n" +
-	"\n" +
-	"targetType\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x03R\n" +
-	"targetType\x88\x01\x01\x12.\n" +
-	"\vtargetIndex\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x04R\vtargetIndex\x88\x01\x01\x12*\n" +
-	"\tdocIDMode\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x05R\tdocIDMode\x88\x01\x01\x12*\n" +
-	"\trootField\x18\b \x01(\tB\a\xbaH\x04r\x02\x18?H\x06R\trootField\x88\x01\x01\x12\x1c\n" +
-	"\tsubFields\x18\t \x03(\tR\tsubFields\x12C\n" +
-	"\x1csubFieldsIgnoreUpdateIfEmpty\x18\xa9\x05 \x01(\bR\x1csubFieldsIgnoreUpdateIfEmpty\x12Z\n" +
-	"\ffieldMapping\x18\n" +
-	" \x03(\v26.api.base.stat.EditProjectionRequest.FieldMappingEntryR\ffieldMapping\x12I\n" +
-	"\x1ffieldMappingIgnoreUpdateIfEmpty\x18\xbd\x05 \x01(\bR\x1ffieldMappingIgnoreUpdateIfEmpty\x12\x1d\n" +
-	"\aenabled\x18\v \x01(\bH\aR\aenabled\x88\x01\x01\x12%\n" +
-	"\x06remark\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\bR\x06remark\x88\x01\x01\x1a?\n" +
-	"\x11FieldMappingEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\n" +
-	"\n" +
-	"\b_serviceB\t\n" +
-	"\a_actionB\r\n" +
-	"\v_sourceTypeB\r\n" +
-	"\v_targetTypeB\x0e\n" +
-	"\f_targetIndexB\f\n" +
-	"\n" +
-	"_docIDModeB\f\n" +
-	"\n" +
-	"_rootFieldB\n" +
-	"\n" +
-	"\b_enabledB\t\n" +
-	"\a_remark\"`\n" +
-	"\x1aBatchEditProjectionRequest\x12B\n" +
-	"\x04data\x18\x01 \x03(\v2$.api.base.stat.EditProjectionRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xeb\f\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x80\r\n" +
 	"\x16QueryProjectionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1d\n" +
 	"\aservice\x18\x02 \x01(\tH\x01R\aservice\x88\x01\x01\x12\x1b\n" +
@@ -11889,9 +9032,10 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x11R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x12R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x13R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x14R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x14R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a?\n" +
 	"\x11FieldMappingEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -11922,7 +9066,7 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xec\f\n" +
+	"\a_offset\"\x81\r\n" +
 	"\x15ListProjectionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1d\n" +
 	"\aservice\x18\x02 \x01(\tH\x01R\aservice\x88\x01\x01\x12\x1b\n" +
@@ -11963,9 +9107,10 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x11R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x12R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x13R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x14R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x14R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a?\n" +
 	"\x11FieldMappingEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -12062,7 +9207,7 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\x17OneQueryTemplateRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
 	"\x19MultiQueryTemplateRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xcf\x0e\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe4\x0e\n" +
 	"\x19QueryQueryTemplateRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -12100,9 +9245,10 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
 	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
 	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
-	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\x11\n" +
@@ -12126,7 +9272,7 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd1\x0e\n" +
+	"\a_offset\"\xe6\x0e\n" +
 	"\x18ListQueryTemplateRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -12164,9 +9310,10 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
 	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
 	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
-	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\x11\n" +
@@ -12314,7 +9461,7 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\x1eOneQueryTemplateVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\">\n" +
 	" MultiQueryTemplateVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x81\x16\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x96\x16\n" +
 	" QueryQueryTemplateVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12-\n" +
 	"\x0fqueryTemplateID\x18\x02 \x01(\tH\x01R\x0fqueryTemplateID\x88\x01\x01\x12\x19\n" +
@@ -12379,9 +9526,10 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H!R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H\"R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H#R\x10publishedTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H$R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H%R\x06offset\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H#R\x10publishedTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H$R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H%R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x12\n" +
 	"\x10_queryTemplateIDB\b\n" +
@@ -12421,7 +9569,7 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x83\x16\n" +
+	"\a_offset\"\x98\x16\n" +
 	"\x1fListQueryTemplateVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12-\n" +
 	"\x0fqueryTemplateID\x18\x02 \x01(\tH\x01R\x0fqueryTemplateID\x88\x01\x01\x12\x19\n" +
@@ -12486,9 +9634,10 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H!R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H\"R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H#R\x10publishedTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H$R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H%R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H#R\x10publishedTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H$R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H%R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x12\n" +
 	"\x10_queryTemplateIDB\b\n" +
@@ -12543,183 +9692,171 @@ func file_base_stat_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_base_stat_v1_auto_message_proto_rawDescData
 }
 
-var file_base_stat_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 105)
+var file_base_stat_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 97)
 var file_base_stat_v1_auto_message_proto_goTypes = []any{
 	(*CountsDetailReply)(nil),                        // 0: api.base.stat.CountsDetailReply
 	(*CountsMultiReply)(nil),                         // 1: api.base.stat.CountsMultiReply
 	(*CountsListReply)(nil),                          // 2: api.base.stat.CountsListReply
 	(*OneCountsRequest)(nil),                         // 3: api.base.stat.OneCountsRequest
 	(*MultiCountsRequest)(nil),                       // 4: api.base.stat.MultiCountsRequest
-	(*OneCountsByKeyRequest)(nil),                    // 5: api.base.stat.OneCountsByKeyRequest
-	(*MultiCountsByKeyRequest)(nil),                  // 6: api.base.stat.MultiCountsByKeyRequest
-	(*QueryCountsRequest)(nil),                       // 7: api.base.stat.QueryCountsRequest
-	(*ListCountsRequest)(nil),                        // 8: api.base.stat.ListCountsRequest
-	(*CountsMapDetailReply)(nil),                     // 9: api.base.stat.CountsMapDetailReply
-	(*CountsMapMultiReply)(nil),                      // 10: api.base.stat.CountsMapMultiReply
-	(*CountsMapListReply)(nil),                       // 11: api.base.stat.CountsMapListReply
-	(*OneCountsMapRequest)(nil),                      // 12: api.base.stat.OneCountsMapRequest
-	(*MultiCountsMapRequest)(nil),                    // 13: api.base.stat.MultiCountsMapRequest
-	(*QueryCountsMapRequest)(nil),                    // 14: api.base.stat.QueryCountsMapRequest
-	(*ListCountsMapRequest)(nil),                     // 15: api.base.stat.ListCountsMapRequest
-	(*EngagementActiveFenceDetailReply)(nil),         // 16: api.base.stat.EngagementActiveFenceDetailReply
-	(*EngagementActiveFenceMultiReply)(nil),          // 17: api.base.stat.EngagementActiveFenceMultiReply
-	(*EngagementActiveFenceListReply)(nil),           // 18: api.base.stat.EngagementActiveFenceListReply
-	(*OneEngagementActiveFenceRequest)(nil),          // 19: api.base.stat.OneEngagementActiveFenceRequest
-	(*MultiEngagementActiveFenceRequest)(nil),        // 20: api.base.stat.MultiEngagementActiveFenceRequest
-	(*EngagementConsumerCheckpointDetailReply)(nil),  // 21: api.base.stat.EngagementConsumerCheckpointDetailReply
-	(*EngagementConsumerCheckpointMultiReply)(nil),   // 22: api.base.stat.EngagementConsumerCheckpointMultiReply
-	(*EngagementConsumerCheckpointListReply)(nil),    // 23: api.base.stat.EngagementConsumerCheckpointListReply
-	(*OneEngagementConsumerCheckpointRequest)(nil),   // 24: api.base.stat.OneEngagementConsumerCheckpointRequest
-	(*MultiEngagementConsumerCheckpointRequest)(nil), // 25: api.base.stat.MultiEngagementConsumerCheckpointRequest
-	(*EngagementControlAuditDetailReply)(nil),        // 26: api.base.stat.EngagementControlAuditDetailReply
-	(*EngagementControlAuditMultiReply)(nil),         // 27: api.base.stat.EngagementControlAuditMultiReply
-	(*EngagementControlAuditListReply)(nil),          // 28: api.base.stat.EngagementControlAuditListReply
-	(*OneEngagementControlAuditRequest)(nil),         // 29: api.base.stat.OneEngagementControlAuditRequest
-	(*MultiEngagementControlAuditRequest)(nil),       // 30: api.base.stat.MultiEngagementControlAuditRequest
-	(*EngagementCoverageBucketDetailReply)(nil),      // 31: api.base.stat.EngagementCoverageBucketDetailReply
-	(*EngagementCoverageBucketMultiReply)(nil),       // 32: api.base.stat.EngagementCoverageBucketMultiReply
-	(*EngagementCoverageBucketListReply)(nil),        // 33: api.base.stat.EngagementCoverageBucketListReply
-	(*OneEngagementCoverageBucketRequest)(nil),       // 34: api.base.stat.OneEngagementCoverageBucketRequest
-	(*MultiEngagementCoverageBucketRequest)(nil),     // 35: api.base.stat.MultiEngagementCoverageBucketRequest
-	(*EngagementEventLedgerDetailReply)(nil),         // 36: api.base.stat.EngagementEventLedgerDetailReply
-	(*EngagementEventLedgerMultiReply)(nil),          // 37: api.base.stat.EngagementEventLedgerMultiReply
-	(*EngagementEventLedgerListReply)(nil),           // 38: api.base.stat.EngagementEventLedgerListReply
-	(*OneEngagementEventLedgerRequest)(nil),          // 39: api.base.stat.OneEngagementEventLedgerRequest
-	(*MultiEngagementEventLedgerRequest)(nil),        // 40: api.base.stat.MultiEngagementEventLedgerRequest
-	(*EngagementProgressDetailReply)(nil),            // 41: api.base.stat.EngagementProgressDetailReply
-	(*EngagementProgressMultiReply)(nil),             // 42: api.base.stat.EngagementProgressMultiReply
-	(*EngagementProgressListReply)(nil),              // 43: api.base.stat.EngagementProgressListReply
-	(*OneEngagementProgressRequest)(nil),             // 44: api.base.stat.OneEngagementProgressRequest
-	(*MultiEngagementProgressRequest)(nil),           // 45: api.base.stat.MultiEngagementProgressRequest
-	(*EngagementRepairAuditDetailReply)(nil),         // 46: api.base.stat.EngagementRepairAuditDetailReply
-	(*EngagementRepairAuditMultiReply)(nil),          // 47: api.base.stat.EngagementRepairAuditMultiReply
-	(*EngagementRepairAuditListReply)(nil),           // 48: api.base.stat.EngagementRepairAuditListReply
-	(*OneEngagementRepairAuditRequest)(nil),          // 49: api.base.stat.OneEngagementRepairAuditRequest
-	(*MultiEngagementRepairAuditRequest)(nil),        // 50: api.base.stat.MultiEngagementRepairAuditRequest
-	(*EngagementSegmentDetailReply)(nil),             // 51: api.base.stat.EngagementSegmentDetailReply
-	(*EngagementSegmentMultiReply)(nil),              // 52: api.base.stat.EngagementSegmentMultiReply
-	(*EngagementSegmentListReply)(nil),               // 53: api.base.stat.EngagementSegmentListReply
-	(*OneEngagementSegmentRequest)(nil),              // 54: api.base.stat.OneEngagementSegmentRequest
-	(*MultiEngagementSegmentRequest)(nil),            // 55: api.base.stat.MultiEngagementSegmentRequest
-	(*EngagementSessionDetailReply)(nil),             // 56: api.base.stat.EngagementSessionDetailReply
-	(*EngagementSessionMultiReply)(nil),              // 57: api.base.stat.EngagementSessionMultiReply
-	(*EngagementSessionListReply)(nil),               // 58: api.base.stat.EngagementSessionListReply
-	(*OneEngagementSessionRequest)(nil),              // 59: api.base.stat.OneEngagementSessionRequest
-	(*MultiEngagementSessionRequest)(nil),            // 60: api.base.stat.MultiEngagementSessionRequest
-	(*ProjectionDetailReply)(nil),                    // 61: api.base.stat.ProjectionDetailReply
-	(*ProjectionMultiReply)(nil),                     // 62: api.base.stat.ProjectionMultiReply
-	(*ProjectionListReply)(nil),                      // 63: api.base.stat.ProjectionListReply
-	(*OneProjectionRequest)(nil),                     // 64: api.base.stat.OneProjectionRequest
-	(*MultiProjectionRequest)(nil),                   // 65: api.base.stat.MultiProjectionRequest
-	(*AddProjectionRequest)(nil),                     // 66: api.base.stat.AddProjectionRequest
-	(*BatchAddProjectionRequest)(nil),                // 67: api.base.stat.BatchAddProjectionRequest
-	(*EditProjectionRequest)(nil),                    // 68: api.base.stat.EditProjectionRequest
-	(*BatchEditProjectionRequest)(nil),               // 69: api.base.stat.BatchEditProjectionRequest
-	(*QueryProjectionRequest)(nil),                   // 70: api.base.stat.QueryProjectionRequest
-	(*ListProjectionRequest)(nil),                    // 71: api.base.stat.ListProjectionRequest
-	(*QueryTemplateDetailReply)(nil),                 // 72: api.base.stat.QueryTemplateDetailReply
-	(*QueryTemplateMultiReply)(nil),                  // 73: api.base.stat.QueryTemplateMultiReply
-	(*QueryTemplateRowsItem)(nil),                    // 74: api.base.stat.QueryTemplateRowsItem
-	(*QueryTemplateRowsReply)(nil),                   // 75: api.base.stat.QueryTemplateRowsReply
-	(*QueryTemplateListReply)(nil),                   // 76: api.base.stat.QueryTemplateListReply
-	(*OneQueryTemplateRequest)(nil),                  // 77: api.base.stat.OneQueryTemplateRequest
-	(*MultiQueryTemplateRequest)(nil),                // 78: api.base.stat.MultiQueryTemplateRequest
-	(*QueryQueryTemplateRequest)(nil),                // 79: api.base.stat.QueryQueryTemplateRequest
-	(*ListQueryTemplateRequest)(nil),                 // 80: api.base.stat.ListQueryTemplateRequest
-	(*QueryTemplateDraftInput)(nil),                  // 81: api.base.stat.QueryTemplateDraftInput
-	(*AddQueryTemplateRequest)(nil),                  // 82: api.base.stat.AddQueryTemplateRequest
-	(*AddQueryTemplateDraftRequest)(nil),             // 83: api.base.stat.AddQueryTemplateDraftRequest
-	(*EditQueryTemplateDraftRequest)(nil),            // 84: api.base.stat.EditQueryTemplateDraftRequest
-	(*PublishQueryTemplateDraftRequest)(nil),         // 85: api.base.stat.PublishQueryTemplateDraftRequest
-	(*DelQueryTemplateDraftRequest)(nil),             // 86: api.base.stat.DelQueryTemplateDraftRequest
-	(*ActivateQueryTemplateVersionRequest)(nil),      // 87: api.base.stat.ActivateQueryTemplateVersionRequest
-	(*QueryTemplateVersionDetailReply)(nil),          // 88: api.base.stat.QueryTemplateVersionDetailReply
-	(*QueryTemplateVersionMultiReply)(nil),           // 89: api.base.stat.QueryTemplateVersionMultiReply
-	(*QueryTemplateVersionRowsItem)(nil),             // 90: api.base.stat.QueryTemplateVersionRowsItem
-	(*QueryTemplateVersionRowsReply)(nil),            // 91: api.base.stat.QueryTemplateVersionRowsReply
-	(*QueryTemplateVersionListReply)(nil),            // 92: api.base.stat.QueryTemplateVersionListReply
-	(*OneQueryTemplateVersionRequest)(nil),           // 93: api.base.stat.OneQueryTemplateVersionRequest
-	(*MultiQueryTemplateVersionRequest)(nil),         // 94: api.base.stat.MultiQueryTemplateVersionRequest
-	(*QueryQueryTemplateVersionRequest)(nil),         // 95: api.base.stat.QueryQueryTemplateVersionRequest
-	(*ListQueryTemplateVersionRequest)(nil),          // 96: api.base.stat.ListQueryTemplateVersionRequest
-	nil,                                              // 97: api.base.stat.CountsMapDetailReply.ValueEntry
-	nil,                                              // 98: api.base.stat.QueryCountsMapRequest.ValueEntry
-	nil,                                              // 99: api.base.stat.ListCountsMapRequest.ValueEntry
-	nil,                                              // 100: api.base.stat.ProjectionDetailReply.FieldMappingEntry
-	nil,                                              // 101: api.base.stat.AddProjectionRequest.FieldMappingEntry
-	nil,                                              // 102: api.base.stat.EditProjectionRequest.FieldMappingEntry
-	nil,                                              // 103: api.base.stat.QueryProjectionRequest.FieldMappingEntry
-	nil,                                              // 104: api.base.stat.ListProjectionRequest.FieldMappingEntry
-	(*v1.SortOrder)(nil),                             // 105: api.apicommon.SortOrder
-	(*structpb.Struct)(nil),                          // 106: google.protobuf.Struct
+	(*QueryCountsRequest)(nil),                       // 5: api.base.stat.QueryCountsRequest
+	(*ListCountsRequest)(nil),                        // 6: api.base.stat.ListCountsRequest
+	(*CountsMapDetailReply)(nil),                     // 7: api.base.stat.CountsMapDetailReply
+	(*CountsMapMultiReply)(nil),                      // 8: api.base.stat.CountsMapMultiReply
+	(*CountsMapListReply)(nil),                       // 9: api.base.stat.CountsMapListReply
+	(*OneCountsMapRequest)(nil),                      // 10: api.base.stat.OneCountsMapRequest
+	(*MultiCountsMapRequest)(nil),                    // 11: api.base.stat.MultiCountsMapRequest
+	(*QueryCountsMapRequest)(nil),                    // 12: api.base.stat.QueryCountsMapRequest
+	(*ListCountsMapRequest)(nil),                     // 13: api.base.stat.ListCountsMapRequest
+	(*EngagementActiveFenceDetailReply)(nil),         // 14: api.base.stat.EngagementActiveFenceDetailReply
+	(*EngagementActiveFenceMultiReply)(nil),          // 15: api.base.stat.EngagementActiveFenceMultiReply
+	(*EngagementActiveFenceListReply)(nil),           // 16: api.base.stat.EngagementActiveFenceListReply
+	(*OneEngagementActiveFenceRequest)(nil),          // 17: api.base.stat.OneEngagementActiveFenceRequest
+	(*MultiEngagementActiveFenceRequest)(nil),        // 18: api.base.stat.MultiEngagementActiveFenceRequest
+	(*EngagementConsumerCheckpointDetailReply)(nil),  // 19: api.base.stat.EngagementConsumerCheckpointDetailReply
+	(*EngagementConsumerCheckpointMultiReply)(nil),   // 20: api.base.stat.EngagementConsumerCheckpointMultiReply
+	(*EngagementConsumerCheckpointListReply)(nil),    // 21: api.base.stat.EngagementConsumerCheckpointListReply
+	(*OneEngagementConsumerCheckpointRequest)(nil),   // 22: api.base.stat.OneEngagementConsumerCheckpointRequest
+	(*MultiEngagementConsumerCheckpointRequest)(nil), // 23: api.base.stat.MultiEngagementConsumerCheckpointRequest
+	(*EngagementControlAuditDetailReply)(nil),        // 24: api.base.stat.EngagementControlAuditDetailReply
+	(*EngagementControlAuditMultiReply)(nil),         // 25: api.base.stat.EngagementControlAuditMultiReply
+	(*EngagementControlAuditListReply)(nil),          // 26: api.base.stat.EngagementControlAuditListReply
+	(*OneEngagementControlAuditRequest)(nil),         // 27: api.base.stat.OneEngagementControlAuditRequest
+	(*MultiEngagementControlAuditRequest)(nil),       // 28: api.base.stat.MultiEngagementControlAuditRequest
+	(*EngagementCoverageBucketDetailReply)(nil),      // 29: api.base.stat.EngagementCoverageBucketDetailReply
+	(*EngagementCoverageBucketMultiReply)(nil),       // 30: api.base.stat.EngagementCoverageBucketMultiReply
+	(*EngagementCoverageBucketListReply)(nil),        // 31: api.base.stat.EngagementCoverageBucketListReply
+	(*OneEngagementCoverageBucketRequest)(nil),       // 32: api.base.stat.OneEngagementCoverageBucketRequest
+	(*MultiEngagementCoverageBucketRequest)(nil),     // 33: api.base.stat.MultiEngagementCoverageBucketRequest
+	(*EngagementEventLedgerDetailReply)(nil),         // 34: api.base.stat.EngagementEventLedgerDetailReply
+	(*EngagementEventLedgerMultiReply)(nil),          // 35: api.base.stat.EngagementEventLedgerMultiReply
+	(*EngagementEventLedgerListReply)(nil),           // 36: api.base.stat.EngagementEventLedgerListReply
+	(*OneEngagementEventLedgerRequest)(nil),          // 37: api.base.stat.OneEngagementEventLedgerRequest
+	(*MultiEngagementEventLedgerRequest)(nil),        // 38: api.base.stat.MultiEngagementEventLedgerRequest
+	(*EngagementProgressDetailReply)(nil),            // 39: api.base.stat.EngagementProgressDetailReply
+	(*EngagementProgressMultiReply)(nil),             // 40: api.base.stat.EngagementProgressMultiReply
+	(*EngagementProgressListReply)(nil),              // 41: api.base.stat.EngagementProgressListReply
+	(*OneEngagementProgressRequest)(nil),             // 42: api.base.stat.OneEngagementProgressRequest
+	(*MultiEngagementProgressRequest)(nil),           // 43: api.base.stat.MultiEngagementProgressRequest
+	(*EngagementRepairAuditDetailReply)(nil),         // 44: api.base.stat.EngagementRepairAuditDetailReply
+	(*EngagementRepairAuditMultiReply)(nil),          // 45: api.base.stat.EngagementRepairAuditMultiReply
+	(*EngagementRepairAuditListReply)(nil),           // 46: api.base.stat.EngagementRepairAuditListReply
+	(*OneEngagementRepairAuditRequest)(nil),          // 47: api.base.stat.OneEngagementRepairAuditRequest
+	(*MultiEngagementRepairAuditRequest)(nil),        // 48: api.base.stat.MultiEngagementRepairAuditRequest
+	(*EngagementSegmentDetailReply)(nil),             // 49: api.base.stat.EngagementSegmentDetailReply
+	(*EngagementSegmentMultiReply)(nil),              // 50: api.base.stat.EngagementSegmentMultiReply
+	(*EngagementSegmentListReply)(nil),               // 51: api.base.stat.EngagementSegmentListReply
+	(*OneEngagementSegmentRequest)(nil),              // 52: api.base.stat.OneEngagementSegmentRequest
+	(*MultiEngagementSegmentRequest)(nil),            // 53: api.base.stat.MultiEngagementSegmentRequest
+	(*EngagementSessionDetailReply)(nil),             // 54: api.base.stat.EngagementSessionDetailReply
+	(*EngagementSessionMultiReply)(nil),              // 55: api.base.stat.EngagementSessionMultiReply
+	(*EngagementSessionListReply)(nil),               // 56: api.base.stat.EngagementSessionListReply
+	(*OneEngagementSessionRequest)(nil),              // 57: api.base.stat.OneEngagementSessionRequest
+	(*MultiEngagementSessionRequest)(nil),            // 58: api.base.stat.MultiEngagementSessionRequest
+	(*ProjectionDetailReply)(nil),                    // 59: api.base.stat.ProjectionDetailReply
+	(*ProjectionMultiReply)(nil),                     // 60: api.base.stat.ProjectionMultiReply
+	(*ProjectionListReply)(nil),                      // 61: api.base.stat.ProjectionListReply
+	(*OneProjectionRequest)(nil),                     // 62: api.base.stat.OneProjectionRequest
+	(*MultiProjectionRequest)(nil),                   // 63: api.base.stat.MultiProjectionRequest
+	(*QueryProjectionRequest)(nil),                   // 64: api.base.stat.QueryProjectionRequest
+	(*ListProjectionRequest)(nil),                    // 65: api.base.stat.ListProjectionRequest
+	(*QueryTemplateDetailReply)(nil),                 // 66: api.base.stat.QueryTemplateDetailReply
+	(*QueryTemplateMultiReply)(nil),                  // 67: api.base.stat.QueryTemplateMultiReply
+	(*QueryTemplateRowsItem)(nil),                    // 68: api.base.stat.QueryTemplateRowsItem
+	(*QueryTemplateRowsReply)(nil),                   // 69: api.base.stat.QueryTemplateRowsReply
+	(*QueryTemplateListReply)(nil),                   // 70: api.base.stat.QueryTemplateListReply
+	(*OneQueryTemplateRequest)(nil),                  // 71: api.base.stat.OneQueryTemplateRequest
+	(*MultiQueryTemplateRequest)(nil),                // 72: api.base.stat.MultiQueryTemplateRequest
+	(*QueryQueryTemplateRequest)(nil),                // 73: api.base.stat.QueryQueryTemplateRequest
+	(*ListQueryTemplateRequest)(nil),                 // 74: api.base.stat.ListQueryTemplateRequest
+	(*QueryTemplateDraftInput)(nil),                  // 75: api.base.stat.QueryTemplateDraftInput
+	(*AddQueryTemplateRequest)(nil),                  // 76: api.base.stat.AddQueryTemplateRequest
+	(*AddQueryTemplateDraftRequest)(nil),             // 77: api.base.stat.AddQueryTemplateDraftRequest
+	(*EditQueryTemplateDraftRequest)(nil),            // 78: api.base.stat.EditQueryTemplateDraftRequest
+	(*PublishQueryTemplateDraftRequest)(nil),         // 79: api.base.stat.PublishQueryTemplateDraftRequest
+	(*DelQueryTemplateDraftRequest)(nil),             // 80: api.base.stat.DelQueryTemplateDraftRequest
+	(*ActivateQueryTemplateVersionRequest)(nil),      // 81: api.base.stat.ActivateQueryTemplateVersionRequest
+	(*QueryTemplateVersionDetailReply)(nil),          // 82: api.base.stat.QueryTemplateVersionDetailReply
+	(*QueryTemplateVersionMultiReply)(nil),           // 83: api.base.stat.QueryTemplateVersionMultiReply
+	(*QueryTemplateVersionRowsItem)(nil),             // 84: api.base.stat.QueryTemplateVersionRowsItem
+	(*QueryTemplateVersionRowsReply)(nil),            // 85: api.base.stat.QueryTemplateVersionRowsReply
+	(*QueryTemplateVersionListReply)(nil),            // 86: api.base.stat.QueryTemplateVersionListReply
+	(*OneQueryTemplateVersionRequest)(nil),           // 87: api.base.stat.OneQueryTemplateVersionRequest
+	(*MultiQueryTemplateVersionRequest)(nil),         // 88: api.base.stat.MultiQueryTemplateVersionRequest
+	(*QueryQueryTemplateVersionRequest)(nil),         // 89: api.base.stat.QueryQueryTemplateVersionRequest
+	(*ListQueryTemplateVersionRequest)(nil),          // 90: api.base.stat.ListQueryTemplateVersionRequest
+	nil,                                              // 91: api.base.stat.CountsMapDetailReply.ValueEntry
+	nil,                                              // 92: api.base.stat.QueryCountsMapRequest.ValueEntry
+	nil,                                              // 93: api.base.stat.ListCountsMapRequest.ValueEntry
+	nil,                                              // 94: api.base.stat.ProjectionDetailReply.FieldMappingEntry
+	nil,                                              // 95: api.base.stat.QueryProjectionRequest.FieldMappingEntry
+	nil,                                              // 96: api.base.stat.ListProjectionRequest.FieldMappingEntry
+	(*v1.SortOrder)(nil),                             // 97: api.apicommon.SortOrder
+	(*structpb.Struct)(nil),                          // 98: google.protobuf.Struct
 }
 var file_base_stat_v1_auto_message_proto_depIdxs = []int32{
-	0,   // 0: api.base.stat.CountsMultiReply.data:type_name -> api.base.stat.CountsDetailReply
-	0,   // 1: api.base.stat.CountsListReply.data:type_name -> api.base.stat.CountsDetailReply
-	105, // 2: api.base.stat.QueryCountsRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	105, // 3: api.base.stat.ListCountsRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	97,  // 4: api.base.stat.CountsMapDetailReply.value:type_name -> api.base.stat.CountsMapDetailReply.ValueEntry
-	9,   // 5: api.base.stat.CountsMapMultiReply.data:type_name -> api.base.stat.CountsMapDetailReply
-	9,   // 6: api.base.stat.CountsMapListReply.data:type_name -> api.base.stat.CountsMapDetailReply
-	98,  // 7: api.base.stat.QueryCountsMapRequest.value:type_name -> api.base.stat.QueryCountsMapRequest.ValueEntry
-	105, // 8: api.base.stat.QueryCountsMapRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	99,  // 9: api.base.stat.ListCountsMapRequest.value:type_name -> api.base.stat.ListCountsMapRequest.ValueEntry
-	105, // 10: api.base.stat.ListCountsMapRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	16,  // 11: api.base.stat.EngagementActiveFenceMultiReply.data:type_name -> api.base.stat.EngagementActiveFenceDetailReply
-	16,  // 12: api.base.stat.EngagementActiveFenceListReply.data:type_name -> api.base.stat.EngagementActiveFenceDetailReply
-	21,  // 13: api.base.stat.EngagementConsumerCheckpointMultiReply.data:type_name -> api.base.stat.EngagementConsumerCheckpointDetailReply
-	21,  // 14: api.base.stat.EngagementConsumerCheckpointListReply.data:type_name -> api.base.stat.EngagementConsumerCheckpointDetailReply
-	26,  // 15: api.base.stat.EngagementControlAuditMultiReply.data:type_name -> api.base.stat.EngagementControlAuditDetailReply
-	26,  // 16: api.base.stat.EngagementControlAuditListReply.data:type_name -> api.base.stat.EngagementControlAuditDetailReply
-	31,  // 17: api.base.stat.EngagementCoverageBucketMultiReply.data:type_name -> api.base.stat.EngagementCoverageBucketDetailReply
-	31,  // 18: api.base.stat.EngagementCoverageBucketListReply.data:type_name -> api.base.stat.EngagementCoverageBucketDetailReply
-	36,  // 19: api.base.stat.EngagementEventLedgerMultiReply.data:type_name -> api.base.stat.EngagementEventLedgerDetailReply
-	36,  // 20: api.base.stat.EngagementEventLedgerListReply.data:type_name -> api.base.stat.EngagementEventLedgerDetailReply
-	41,  // 21: api.base.stat.EngagementProgressMultiReply.data:type_name -> api.base.stat.EngagementProgressDetailReply
-	41,  // 22: api.base.stat.EngagementProgressListReply.data:type_name -> api.base.stat.EngagementProgressDetailReply
-	46,  // 23: api.base.stat.EngagementRepairAuditMultiReply.data:type_name -> api.base.stat.EngagementRepairAuditDetailReply
-	46,  // 24: api.base.stat.EngagementRepairAuditListReply.data:type_name -> api.base.stat.EngagementRepairAuditDetailReply
-	51,  // 25: api.base.stat.EngagementSegmentMultiReply.data:type_name -> api.base.stat.EngagementSegmentDetailReply
-	51,  // 26: api.base.stat.EngagementSegmentListReply.data:type_name -> api.base.stat.EngagementSegmentDetailReply
-	56,  // 27: api.base.stat.EngagementSessionMultiReply.data:type_name -> api.base.stat.EngagementSessionDetailReply
-	56,  // 28: api.base.stat.EngagementSessionListReply.data:type_name -> api.base.stat.EngagementSessionDetailReply
-	100, // 29: api.base.stat.ProjectionDetailReply.fieldMapping:type_name -> api.base.stat.ProjectionDetailReply.FieldMappingEntry
-	61,  // 30: api.base.stat.ProjectionMultiReply.data:type_name -> api.base.stat.ProjectionDetailReply
-	61,  // 31: api.base.stat.ProjectionListReply.data:type_name -> api.base.stat.ProjectionDetailReply
-	101, // 32: api.base.stat.AddProjectionRequest.fieldMapping:type_name -> api.base.stat.AddProjectionRequest.FieldMappingEntry
-	66,  // 33: api.base.stat.BatchAddProjectionRequest.data:type_name -> api.base.stat.AddProjectionRequest
-	102, // 34: api.base.stat.EditProjectionRequest.fieldMapping:type_name -> api.base.stat.EditProjectionRequest.FieldMappingEntry
-	68,  // 35: api.base.stat.BatchEditProjectionRequest.data:type_name -> api.base.stat.EditProjectionRequest
-	103, // 36: api.base.stat.QueryProjectionRequest.fieldMapping:type_name -> api.base.stat.QueryProjectionRequest.FieldMappingEntry
-	105, // 37: api.base.stat.QueryProjectionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	104, // 38: api.base.stat.ListProjectionRequest.fieldMapping:type_name -> api.base.stat.ListProjectionRequest.FieldMappingEntry
-	105, // 39: api.base.stat.ListProjectionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	88,  // 40: api.base.stat.QueryTemplateDetailReply.draftVersion:type_name -> api.base.stat.QueryTemplateVersionDetailReply
-	88,  // 41: api.base.stat.QueryTemplateDetailReply.publishedVersion:type_name -> api.base.stat.QueryTemplateVersionDetailReply
-	72,  // 42: api.base.stat.QueryTemplateMultiReply.data:type_name -> api.base.stat.QueryTemplateDetailReply
-	90,  // 43: api.base.stat.QueryTemplateRowsItem.draftVersion:type_name -> api.base.stat.QueryTemplateVersionRowsItem
-	90,  // 44: api.base.stat.QueryTemplateRowsItem.publishedVersion:type_name -> api.base.stat.QueryTemplateVersionRowsItem
-	74,  // 45: api.base.stat.QueryTemplateRowsReply.data:type_name -> api.base.stat.QueryTemplateRowsItem
-	74,  // 46: api.base.stat.QueryTemplateListReply.data:type_name -> api.base.stat.QueryTemplateRowsItem
-	105, // 47: api.base.stat.QueryQueryTemplateRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	105, // 48: api.base.stat.ListQueryTemplateRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	106, // 49: api.base.stat.QueryTemplateDraftInput.parameters:type_name -> google.protobuf.Struct
-	106, // 50: api.base.stat.QueryTemplateDraftInput.queryDSL:type_name -> google.protobuf.Struct
-	81,  // 51: api.base.stat.AddQueryTemplateRequest.draft:type_name -> api.base.stat.QueryTemplateDraftInput
-	81,  // 52: api.base.stat.AddQueryTemplateDraftRequest.draft:type_name -> api.base.stat.QueryTemplateDraftInput
-	81,  // 53: api.base.stat.EditQueryTemplateDraftRequest.draft:type_name -> api.base.stat.QueryTemplateDraftInput
-	106, // 54: api.base.stat.QueryTemplateVersionDetailReply.parameters:type_name -> google.protobuf.Struct
-	106, // 55: api.base.stat.QueryTemplateVersionDetailReply.queryDSL:type_name -> google.protobuf.Struct
-	88,  // 56: api.base.stat.QueryTemplateVersionMultiReply.data:type_name -> api.base.stat.QueryTemplateVersionDetailReply
-	90,  // 57: api.base.stat.QueryTemplateVersionRowsReply.data:type_name -> api.base.stat.QueryTemplateVersionRowsItem
-	90,  // 58: api.base.stat.QueryTemplateVersionListReply.data:type_name -> api.base.stat.QueryTemplateVersionRowsItem
-	105, // 59: api.base.stat.QueryQueryTemplateVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	105, // 60: api.base.stat.ListQueryTemplateVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	61,  // [61:61] is the sub-list for method output_type
-	61,  // [61:61] is the sub-list for method input_type
-	61,  // [61:61] is the sub-list for extension type_name
-	61,  // [61:61] is the sub-list for extension extendee
-	0,   // [0:61] is the sub-list for field type_name
+	0,  // 0: api.base.stat.CountsMultiReply.data:type_name -> api.base.stat.CountsDetailReply
+	0,  // 1: api.base.stat.CountsListReply.data:type_name -> api.base.stat.CountsDetailReply
+	97, // 2: api.base.stat.QueryCountsRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	97, // 3: api.base.stat.ListCountsRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	91, // 4: api.base.stat.CountsMapDetailReply.value:type_name -> api.base.stat.CountsMapDetailReply.ValueEntry
+	7,  // 5: api.base.stat.CountsMapMultiReply.data:type_name -> api.base.stat.CountsMapDetailReply
+	7,  // 6: api.base.stat.CountsMapListReply.data:type_name -> api.base.stat.CountsMapDetailReply
+	92, // 7: api.base.stat.QueryCountsMapRequest.value:type_name -> api.base.stat.QueryCountsMapRequest.ValueEntry
+	97, // 8: api.base.stat.QueryCountsMapRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	93, // 9: api.base.stat.ListCountsMapRequest.value:type_name -> api.base.stat.ListCountsMapRequest.ValueEntry
+	97, // 10: api.base.stat.ListCountsMapRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	14, // 11: api.base.stat.EngagementActiveFenceMultiReply.data:type_name -> api.base.stat.EngagementActiveFenceDetailReply
+	14, // 12: api.base.stat.EngagementActiveFenceListReply.data:type_name -> api.base.stat.EngagementActiveFenceDetailReply
+	19, // 13: api.base.stat.EngagementConsumerCheckpointMultiReply.data:type_name -> api.base.stat.EngagementConsumerCheckpointDetailReply
+	19, // 14: api.base.stat.EngagementConsumerCheckpointListReply.data:type_name -> api.base.stat.EngagementConsumerCheckpointDetailReply
+	24, // 15: api.base.stat.EngagementControlAuditMultiReply.data:type_name -> api.base.stat.EngagementControlAuditDetailReply
+	24, // 16: api.base.stat.EngagementControlAuditListReply.data:type_name -> api.base.stat.EngagementControlAuditDetailReply
+	29, // 17: api.base.stat.EngagementCoverageBucketMultiReply.data:type_name -> api.base.stat.EngagementCoverageBucketDetailReply
+	29, // 18: api.base.stat.EngagementCoverageBucketListReply.data:type_name -> api.base.stat.EngagementCoverageBucketDetailReply
+	34, // 19: api.base.stat.EngagementEventLedgerMultiReply.data:type_name -> api.base.stat.EngagementEventLedgerDetailReply
+	34, // 20: api.base.stat.EngagementEventLedgerListReply.data:type_name -> api.base.stat.EngagementEventLedgerDetailReply
+	39, // 21: api.base.stat.EngagementProgressMultiReply.data:type_name -> api.base.stat.EngagementProgressDetailReply
+	39, // 22: api.base.stat.EngagementProgressListReply.data:type_name -> api.base.stat.EngagementProgressDetailReply
+	44, // 23: api.base.stat.EngagementRepairAuditMultiReply.data:type_name -> api.base.stat.EngagementRepairAuditDetailReply
+	44, // 24: api.base.stat.EngagementRepairAuditListReply.data:type_name -> api.base.stat.EngagementRepairAuditDetailReply
+	49, // 25: api.base.stat.EngagementSegmentMultiReply.data:type_name -> api.base.stat.EngagementSegmentDetailReply
+	49, // 26: api.base.stat.EngagementSegmentListReply.data:type_name -> api.base.stat.EngagementSegmentDetailReply
+	54, // 27: api.base.stat.EngagementSessionMultiReply.data:type_name -> api.base.stat.EngagementSessionDetailReply
+	54, // 28: api.base.stat.EngagementSessionListReply.data:type_name -> api.base.stat.EngagementSessionDetailReply
+	94, // 29: api.base.stat.ProjectionDetailReply.fieldMapping:type_name -> api.base.stat.ProjectionDetailReply.FieldMappingEntry
+	59, // 30: api.base.stat.ProjectionMultiReply.data:type_name -> api.base.stat.ProjectionDetailReply
+	59, // 31: api.base.stat.ProjectionListReply.data:type_name -> api.base.stat.ProjectionDetailReply
+	95, // 32: api.base.stat.QueryProjectionRequest.fieldMapping:type_name -> api.base.stat.QueryProjectionRequest.FieldMappingEntry
+	97, // 33: api.base.stat.QueryProjectionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	96, // 34: api.base.stat.ListProjectionRequest.fieldMapping:type_name -> api.base.stat.ListProjectionRequest.FieldMappingEntry
+	97, // 35: api.base.stat.ListProjectionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	82, // 36: api.base.stat.QueryTemplateDetailReply.draftVersion:type_name -> api.base.stat.QueryTemplateVersionDetailReply
+	82, // 37: api.base.stat.QueryTemplateDetailReply.publishedVersion:type_name -> api.base.stat.QueryTemplateVersionDetailReply
+	66, // 38: api.base.stat.QueryTemplateMultiReply.data:type_name -> api.base.stat.QueryTemplateDetailReply
+	84, // 39: api.base.stat.QueryTemplateRowsItem.draftVersion:type_name -> api.base.stat.QueryTemplateVersionRowsItem
+	84, // 40: api.base.stat.QueryTemplateRowsItem.publishedVersion:type_name -> api.base.stat.QueryTemplateVersionRowsItem
+	68, // 41: api.base.stat.QueryTemplateRowsReply.data:type_name -> api.base.stat.QueryTemplateRowsItem
+	68, // 42: api.base.stat.QueryTemplateListReply.data:type_name -> api.base.stat.QueryTemplateRowsItem
+	97, // 43: api.base.stat.QueryQueryTemplateRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	97, // 44: api.base.stat.ListQueryTemplateRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	98, // 45: api.base.stat.QueryTemplateDraftInput.parameters:type_name -> google.protobuf.Struct
+	98, // 46: api.base.stat.QueryTemplateDraftInput.queryDSL:type_name -> google.protobuf.Struct
+	75, // 47: api.base.stat.AddQueryTemplateRequest.draft:type_name -> api.base.stat.QueryTemplateDraftInput
+	75, // 48: api.base.stat.AddQueryTemplateDraftRequest.draft:type_name -> api.base.stat.QueryTemplateDraftInput
+	75, // 49: api.base.stat.EditQueryTemplateDraftRequest.draft:type_name -> api.base.stat.QueryTemplateDraftInput
+	98, // 50: api.base.stat.QueryTemplateVersionDetailReply.parameters:type_name -> google.protobuf.Struct
+	98, // 51: api.base.stat.QueryTemplateVersionDetailReply.queryDSL:type_name -> google.protobuf.Struct
+	82, // 52: api.base.stat.QueryTemplateVersionMultiReply.data:type_name -> api.base.stat.QueryTemplateVersionDetailReply
+	84, // 53: api.base.stat.QueryTemplateVersionRowsReply.data:type_name -> api.base.stat.QueryTemplateVersionRowsItem
+	84, // 54: api.base.stat.QueryTemplateVersionListReply.data:type_name -> api.base.stat.QueryTemplateVersionRowsItem
+	97, // 55: api.base.stat.QueryQueryTemplateVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	97, // 56: api.base.stat.ListQueryTemplateVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	57, // [57:57] is the sub-list for method output_type
+	57, // [57:57] is the sub-list for method input_type
+	57, // [57:57] is the sub-list for extension type_name
+	57, // [57:57] is the sub-list for extension extendee
+	0,  // [0:57] is the sub-list for field type_name
 }
 
 func init() { file_base_stat_v1_auto_message_proto_init() }
@@ -12727,40 +9864,30 @@ func file_base_stat_v1_auto_message_proto_init() {
 	if File_base_stat_v1_auto_message_proto != nil {
 		return
 	}
-	file_base_stat_v1_auto_message_proto_msgTypes[7].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[8].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[14].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[15].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[16].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[21].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[26].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[36].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[41].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[46].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[51].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[56].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[61].OneofWrappers = []any{}
+	file_base_stat_v1_auto_message_proto_msgTypes[5].OneofWrappers = []any{}
+	file_base_stat_v1_auto_message_proto_msgTypes[6].OneofWrappers = []any{}
+	file_base_stat_v1_auto_message_proto_msgTypes[12].OneofWrappers = []any{}
+	file_base_stat_v1_auto_message_proto_msgTypes[13].OneofWrappers = []any{}
+	file_base_stat_v1_auto_message_proto_msgTypes[59].OneofWrappers = []any{}
+	file_base_stat_v1_auto_message_proto_msgTypes[64].OneofWrappers = []any{}
+	file_base_stat_v1_auto_message_proto_msgTypes[65].OneofWrappers = []any{}
 	file_base_stat_v1_auto_message_proto_msgTypes[66].OneofWrappers = []any{}
 	file_base_stat_v1_auto_message_proto_msgTypes[68].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[70].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[71].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[72].OneofWrappers = []any{}
+	file_base_stat_v1_auto_message_proto_msgTypes[73].OneofWrappers = []any{}
 	file_base_stat_v1_auto_message_proto_msgTypes[74].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[79].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[80].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[81].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[83].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[88].OneofWrappers = []any{}
+	file_base_stat_v1_auto_message_proto_msgTypes[75].OneofWrappers = []any{}
+	file_base_stat_v1_auto_message_proto_msgTypes[77].OneofWrappers = []any{}
+	file_base_stat_v1_auto_message_proto_msgTypes[82].OneofWrappers = []any{}
+	file_base_stat_v1_auto_message_proto_msgTypes[84].OneofWrappers = []any{}
+	file_base_stat_v1_auto_message_proto_msgTypes[89].OneofWrappers = []any{}
 	file_base_stat_v1_auto_message_proto_msgTypes[90].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[95].OneofWrappers = []any{}
-	file_base_stat_v1_auto_message_proto_msgTypes[96].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_stat_v1_auto_message_proto_rawDesc), len(file_base_stat_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   105,
+			NumMessages:   97,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

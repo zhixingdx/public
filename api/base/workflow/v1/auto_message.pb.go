@@ -32,9 +32,13 @@ type DefinitionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 工作流命名空间
 	Namespace string `protobuf:"bytes,2,opt,name=namespace,proto3" json:"namespace,omitempty"`
+	// 工作流稳定名称
 	Name string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,4,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,5,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -216,9 +220,13 @@ type DefinitionRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 工作流命名空间
 	Namespace string `protobuf:"bytes,2,opt,name=namespace,proto3" json:"namespace,omitempty"`
+	// 工作流稳定名称
 	Name string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,4,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,5,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -570,9 +578,13 @@ type QueryDefinitionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 工作流命名空间
 	Namespace *string `protobuf:"bytes,2,opt,name=namespace,proto3,oneof" json:"namespace,omitempty"`
+	// 工作流稳定名称
 	Name *string `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,4,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,5,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -872,9 +884,13 @@ type ListDefinitionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 工作流命名空间
 	Namespace *string `protobuf:"bytes,2,opt,name=namespace,proto3,oneof" json:"namespace,omitempty"`
+	// 工作流稳定名称
 	Name *string `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,4,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,5,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -1180,7 +1196,7 @@ type DefinitionDraftInput struct {
 	Description *string `protobuf:"bytes,35,opt,name=description,proto3,oneof" json:"description,omitempty"`
 	// 定义归属服务，仅用于治理展示
 	OwnerService *string `protobuf:"bytes,38,opt,name=ownerService,proto3,oneof" json:"ownerService,omitempty"`
-	// 默认 Temporal Task Queue
+	// 编排器 Temporal Task Queue
 	TaskQueue *string `protobuf:"bytes,39,opt,name=taskQueue,proto3,oneof" json:"taskQueue,omitempty"`
 	// [必填] 标题
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
@@ -1271,9 +1287,9 @@ func (x *DefinitionDraftInput) GetVisualGraph() *structpb.Struct {
 
 type AddDefinitionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填]
+	// [必填] 工作流命名空间
 	Namespace string `protobuf:"bytes,2,opt,name=namespace,proto3" json:"namespace,omitempty"`
-	// [必填]
+	// [必填] 工作流稳定名称
 	Name string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
@@ -1623,6 +1639,7 @@ type DefinitionVersionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属工作流定义 ID
 	DefinitionID string `protobuf:"bytes,2,opt,name=definitionID,proto3" json:"definitionID,omitempty"`
 	// 工作流说明
 	Description *string `protobuf:"bytes,35,opt,name=description,proto3,oneof" json:"description,omitempty"`
@@ -1630,7 +1647,7 @@ type DefinitionVersionDetailReply struct {
 	Content *structpb.Struct `protobuf:"bytes,36,opt,name=content,proto3" json:"content,omitempty"`
 	// 定义归属服务，仅用于治理展示
 	OwnerService *string `protobuf:"bytes,38,opt,name=ownerService,proto3,oneof" json:"ownerService,omitempty"`
-	// 默认 Temporal Task Queue
+	// 编排器 Temporal Task Queue
 	TaskQueue *string `protobuf:"bytes,39,opt,name=taskQueue,proto3,oneof" json:"taskQueue,omitempty"`
 	// 默认超时时间（秒），0 表示不限制
 	DefaultTimeout *int32 `protobuf:"varint,40,opt,name=defaultTimeout,proto3,oneof" json:"defaultTimeout,omitempty"`
@@ -1864,12 +1881,13 @@ type DefinitionVersionRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属工作流定义 ID
 	DefinitionID string `protobuf:"bytes,2,opt,name=definitionID,proto3" json:"definitionID,omitempty"`
 	// 工作流说明
 	Description *string `protobuf:"bytes,35,opt,name=description,proto3,oneof" json:"description,omitempty"`
 	// 定义归属服务，仅用于治理展示
 	OwnerService *string `protobuf:"bytes,38,opt,name=ownerService,proto3,oneof" json:"ownerService,omitempty"`
-	// 默认 Temporal Task Queue
+	// 编排器 Temporal Task Queue
 	TaskQueue *string `protobuf:"bytes,39,opt,name=taskQueue,proto3,oneof" json:"taskQueue,omitempty"`
 	// 默认超时时间（秒），0 表示不限制
 	DefaultTimeout *int32 `protobuf:"varint,40,opt,name=defaultTimeout,proto3,oneof" json:"defaultTimeout,omitempty"`
@@ -2257,12 +2275,13 @@ type QueryDefinitionVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 所属工作流定义 ID
 	DefinitionID *string `protobuf:"bytes,2,opt,name=definitionID,proto3,oneof" json:"definitionID,omitempty"`
 	// 工作流说明
 	Description *string `protobuf:"bytes,35,opt,name=description,proto3,oneof" json:"description,omitempty"`
 	// 定义归属服务，仅用于治理展示
 	OwnerService *string `protobuf:"bytes,38,opt,name=ownerService,proto3,oneof" json:"ownerService,omitempty"`
-	// 默认 Temporal Task Queue
+	// 编排器 Temporal Task Queue
 	TaskQueue *string `protobuf:"bytes,39,opt,name=taskQueue,proto3,oneof" json:"taskQueue,omitempty"`
 	// 默认超时时间（秒），0 表示不限制
 	DefaultTimeout *int32 `protobuf:"varint,40,opt,name=defaultTimeout,proto3,oneof" json:"defaultTimeout,omitempty"`
@@ -2292,7 +2311,7 @@ type QueryDefinitionVersionRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 所属工作流定义 ID 包含
 	DefinitionIDIn []string `protobuf:"bytes,541,rep,name=definitionIDIn,proto3" json:"definitionIDIn,omitempty"`
 	// 定义归属服务，仅用于治理展示 包含
 	OwnerServiceIn []string `protobuf:"bytes,1261,rep,name=ownerServiceIn,proto3" json:"ownerServiceIn,omitempty"`
@@ -2778,12 +2797,13 @@ type ListDefinitionVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 所属工作流定义 ID
 	DefinitionID *string `protobuf:"bytes,2,opt,name=definitionID,proto3,oneof" json:"definitionID,omitempty"`
 	// 工作流说明
 	Description *string `protobuf:"bytes,35,opt,name=description,proto3,oneof" json:"description,omitempty"`
 	// 定义归属服务，仅用于治理展示
 	OwnerService *string `protobuf:"bytes,38,opt,name=ownerService,proto3,oneof" json:"ownerService,omitempty"`
-	// 默认 Temporal Task Queue
+	// 编排器 Temporal Task Queue
 	TaskQueue *string `protobuf:"bytes,39,opt,name=taskQueue,proto3,oneof" json:"taskQueue,omitempty"`
 	// 默认超时时间（秒），0 表示不限制
 	DefaultTimeout *int32 `protobuf:"varint,40,opt,name=defaultTimeout,proto3,oneof" json:"defaultTimeout,omitempty"`
@@ -2813,7 +2833,7 @@ type ListDefinitionVersionRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 所属工作流定义 ID 包含
 	DefinitionIDIn []string `protobuf:"bytes,541,rep,name=definitionIDIn,proto3" json:"definitionIDIn,omitempty"`
 	// 定义归属服务，仅用于治理展示 包含
 	OwnerServiceIn []string `protobuf:"bytes,1261,rep,name=ownerServiceIn,proto3" json:"ownerServiceIn,omitempty"`
@@ -3700,14 +3720,6 @@ type InstanceRowsItem struct {
 	DefinitionRevision *int64 `protobuf:"varint,3,opt,name=definitionRevision,proto3,oneof" json:"definitionRevision,omitempty"`
 	// 执行状态
 	Status string `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
-	// 输入参数
-	Input *structpb.Struct `protobuf:"bytes,5,opt,name=input,proto3" json:"input,omitempty"`
-	// 输出结果
-	Output *structpb.Struct `protobuf:"bytes,6,opt,name=output,proto3" json:"output,omitempty"`
-	// 错误信息
-	Error *structpb.Struct `protobuf:"bytes,7,opt,name=error,proto3" json:"error,omitempty"`
-	// workflow 配置
-	Callback *v11.StartWorkflowExecutionRequest `protobuf:"bytes,9,opt,name=callback,proto3" json:"callback,omitempty"`
 	// 开始时间
 	StartTime *int64 `protobuf:"varint,10,opt,name=startTime,proto3,oneof" json:"startTime,omitempty"`
 	// 完成时间
@@ -3724,12 +3736,6 @@ type InstanceRowsItem struct {
 	DefinitionTitle *string `protobuf:"bytes,16,opt,name=definitionTitle,proto3,oneof" json:"definitionTitle,omitempty"`
 	// 执行绑定的 DSL 内容摘要
 	DefinitionContentHash *string `protobuf:"bytes,17,opt,name=definitionContentHash,proto3,oneof" json:"definitionContentHash,omitempty"`
-	// 不可变标准 DSL 执行快照
-	DefinitionSnapshot *structpb.Struct `protobuf:"bytes,18,opt,name=definitionSnapshot,proto3" json:"definitionSnapshot,omitempty"`
-	// 不可变可视图快照
-	VisualGraphSnapshot *structpb.Struct `protobuf:"bytes,19,opt,name=visualGraphSnapshot,proto3" json:"visualGraphSnapshot,omitempty"`
-	// 节点版本、标题和能力绑定快照
-	NodeSnapshots *structpb.Struct `protobuf:"bytes,20,opt,name=nodeSnapshots,proto3" json:"nodeSnapshots,omitempty"`
 	// 本次执行精确 Task Queue
 	TaskQueue *string `protobuf:"bytes,21,opt,name=taskQueue,proto3,oneof" json:"taskQueue,omitempty"`
 	// 实例触发来源
@@ -3750,10 +3756,6 @@ type InstanceRowsItem struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	// 扩展信息
-	Extra *structpb.Struct `protobuf:"bytes,215,opt,name=extra,proto3" json:"extra,omitempty"`
-	// workflow 配置
-	WorkflowOptions *v11.StartWorkflowExecutionRequest `protobuf:"bytes,224,opt,name=workflowOptions,proto3" json:"workflowOptions,omitempty"`
 	// 服务
 	Service *string `protobuf:"bytes,227,opt,name=service,proto3,oneof" json:"service,omitempty"`
 	// 操作
@@ -3822,34 +3824,6 @@ func (x *InstanceRowsItem) GetStatus() string {
 	return ""
 }
 
-func (x *InstanceRowsItem) GetInput() *structpb.Struct {
-	if x != nil {
-		return x.Input
-	}
-	return nil
-}
-
-func (x *InstanceRowsItem) GetOutput() *structpb.Struct {
-	if x != nil {
-		return x.Output
-	}
-	return nil
-}
-
-func (x *InstanceRowsItem) GetError() *structpb.Struct {
-	if x != nil {
-		return x.Error
-	}
-	return nil
-}
-
-func (x *InstanceRowsItem) GetCallback() *v11.StartWorkflowExecutionRequest {
-	if x != nil {
-		return x.Callback
-	}
-	return nil
-}
-
 func (x *InstanceRowsItem) GetStartTime() int64 {
 	if x != nil && x.StartTime != nil {
 		return *x.StartTime
@@ -3904,27 +3878,6 @@ func (x *InstanceRowsItem) GetDefinitionContentHash() string {
 		return *x.DefinitionContentHash
 	}
 	return ""
-}
-
-func (x *InstanceRowsItem) GetDefinitionSnapshot() *structpb.Struct {
-	if x != nil {
-		return x.DefinitionSnapshot
-	}
-	return nil
-}
-
-func (x *InstanceRowsItem) GetVisualGraphSnapshot() *structpb.Struct {
-	if x != nil {
-		return x.VisualGraphSnapshot
-	}
-	return nil
-}
-
-func (x *InstanceRowsItem) GetNodeSnapshots() *structpb.Struct {
-	if x != nil {
-		return x.NodeSnapshots
-	}
-	return nil
 }
 
 func (x *InstanceRowsItem) GetTaskQueue() string {
@@ -3995,20 +3948,6 @@ func (x *InstanceRowsItem) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
-}
-
-func (x *InstanceRowsItem) GetExtra() *structpb.Struct {
-	if x != nil {
-		return x.Extra
-	}
-	return nil
-}
-
-func (x *InstanceRowsItem) GetWorkflowOptions() *v11.StartWorkflowExecutionRequest {
-	if x != nil {
-		return x.WorkflowOptions
-	}
-	return nil
 }
 
 func (x *InstanceRowsItem) GetService() string {
@@ -7155,8 +7094,11 @@ type NodeDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 工作流节点稳定编码
 	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,4,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,5,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -7331,8 +7273,11 @@ type NodeRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 工作流节点稳定编码
 	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,4,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,5,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
@@ -7677,8 +7622,11 @@ type QueryNodeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 工作流节点稳定编码
 	Code *string `protobuf:"bytes,2,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,4,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,5,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -7971,8 +7919,11 @@ type ListNodeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 工作流节点稳定编码
 	Code *string `protobuf:"bytes,2,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	// 当前草稿版本 ID
 	DraftVersionID *string `protobuf:"bytes,4,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前生效发布版本 ID
 	PublishedVersionID *string `protobuf:"bytes,5,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
@@ -8470,7 +8421,7 @@ func (x *NodeDraftInput) GetUiSchema() *structpb.Struct {
 
 type AddNodeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填]
+	// [必填] 工作流节点稳定编码
 	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
@@ -10440,6 +10391,7 @@ type NodeVersionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属工作流节点 ID
 	NodeID string `protobuf:"bytes,2,opt,name=nodeID,proto3" json:"nodeID,omitempty"`
 	// 节点目录分类
 	Category string `protobuf:"bytes,34,opt,name=category,proto3" json:"category,omitempty"`
@@ -10789,6 +10741,7 @@ type NodeVersionRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属工作流节点 ID
 	NodeID string `protobuf:"bytes,2,opt,name=nodeID,proto3" json:"nodeID,omitempty"`
 	// 节点目录分类
 	Category string `protobuf:"bytes,34,opt,name=category,proto3" json:"category,omitempty"`
@@ -11254,6 +11207,7 @@ type QueryNodeVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 所属工作流节点 ID
 	NodeID *string `protobuf:"bytes,2,opt,name=nodeID,proto3,oneof" json:"nodeID,omitempty"`
 	// 节点目录分类 取值:service,business
 	Category *string `protobuf:"bytes,34,opt,name=category,proto3,oneof" json:"category,omitempty"`
@@ -11303,7 +11257,7 @@ type QueryNodeVersionRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 所属工作流节点 ID 包含
 	NodeIDIn []string `protobuf:"bytes,541,rep,name=nodeIDIn,proto3" json:"nodeIDIn,omitempty"`
 	// 节点目录分类 包含 单项取值:service,business
 	CategoryIn []string `protobuf:"bytes,1181,rep,name=categoryIn,proto3" json:"categoryIn,omitempty"`
@@ -11973,6 +11927,7 @@ type ListNodeVersionRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 所属工作流节点 ID
 	NodeID *string `protobuf:"bytes,2,opt,name=nodeID,proto3,oneof" json:"nodeID,omitempty"`
 	// 节点目录分类 取值:service,business
 	Category *string `protobuf:"bytes,34,opt,name=category,proto3,oneof" json:"category,omitempty"`
@@ -12022,7 +11977,7 @@ type ListNodeVersionRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 包含
+	// 所属工作流节点 ID 包含
 	NodeIDIn []string `protobuf:"bytes,541,rep,name=nodeIDIn,proto3" json:"nodeIDIn,omitempty"`
 	// 节点目录分类 包含 单项取值:service,business
 	CategoryIn []string `protobuf:"bytes,1181,rep,name=categoryIn,proto3" json:"categoryIn,omitempty"`
@@ -12752,9 +12707,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"/\n" +
 	"\x14OneDefinitionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
-	"\x16MultiDefinitionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xbb\f\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
+	"\x16MultiDefinitionRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xd0\f\n" +
 	"\x16QueryDefinitionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12!\n" +
 	"\tnamespace\x18\x02 \x01(\tH\x01R\tnamespace\x88\x01\x01\x12\x17\n" +
@@ -12787,9 +12743,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\f\n" +
 	"\n" +
@@ -12814,7 +12771,7 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xbd\f\n" +
+	"\a_offset\"\xd2\f\n" +
 	"\x15ListDefinitionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12!\n" +
 	"\tnamespace\x18\x02 \x01(\tH\x01R\tnamespace\x88\x01\x01\x12\x17\n" +
@@ -12847,9 +12804,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\f\n" +
 	"\n" +
@@ -12986,9 +12944,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"6\n" +
 	"\x1bOneDefinitionVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
-	"\x1dMultiDefinitionVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc3\x16\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"=\n" +
+	"\x1dMultiDefinitionVersionRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xd8\x16\n" +
 	"\x1dQueryDefinitionVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdefinitionID\x18\x02 \x01(\tH\x01R\fdefinitionID\x88\x01\x01\x12%\n" +
@@ -13052,9 +13011,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H!R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H\"R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H#R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H$R\x10publishedTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H%R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H&R\x06offset\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H$R\x10publishedTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H%R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H&R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x0f\n" +
 	"\r_definitionIDB\x0e\n" +
@@ -13096,7 +13056,7 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xc5\x16\n" +
+	"\a_offset\"\xda\x16\n" +
 	"\x1cListDefinitionVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdefinitionID\x18\x02 \x01(\tH\x01R\fdefinitionID\x88\x01\x01\x12%\n" +
@@ -13160,9 +13120,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H!R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H\"R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H#R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H$R\x10publishedTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H%R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H&R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H$R\x10publishedTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H%R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H&R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x0f\n" +
 	"\r_definitionIDB\x0e\n" +
@@ -13273,16 +13234,13 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\a_actionB\b\n" +
 	"\x06_bizID\"P\n" +
 	"\x12InstanceMultiReply\x12:\n" +
-	"\x04data\x18\x01 \x03(\v2&.api.base.workflow.InstanceDetailReplyR\x04data\"\xa0\x0f\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.base.workflow.InstanceDetailReplyR\x04data\"\xc7\n" +
+	"\n" +
 	"\x10InstanceRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12'\n" +
 	"\fdefinitionID\x18\x02 \x01(\tH\x00R\fdefinitionID\x88\x01\x01\x123\n" +
 	"\x12definitionRevision\x18\x03 \x01(\x03H\x01R\x12definitionRevision\x88\x01\x01\x12\x16\n" +
-	"\x06status\x18\x04 \x01(\tR\x06status\x12-\n" +
-	"\x05input\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x05input\x12/\n" +
-	"\x06output\x18\x06 \x01(\v2\x17.google.protobuf.StructR\x06output\x12-\n" +
-	"\x05error\x18\a \x01(\v2\x17.google.protobuf.StructR\x05error\x12Z\n" +
-	"\bcallback\x18\t \x01(\v2>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequestR\bcallback\x12!\n" +
+	"\x06status\x18\x04 \x01(\tR\x06status\x12!\n" +
 	"\tstartTime\x18\n" +
 	" \x01(\x03H\x02R\tstartTime\x88\x01\x01\x12'\n" +
 	"\fcompleteTime\x18\v \x01(\x03H\x03R\fcompleteTime\x88\x01\x01\x123\n" +
@@ -13291,10 +13249,7 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x13definitionVersionID\x18\x0e \x01(\tH\x06R\x13definitionVersionID\x88\x01\x01\x125\n" +
 	"\x13definitionNamespace\x18\x0f \x01(\tH\aR\x13definitionNamespace\x88\x01\x01\x12-\n" +
 	"\x0fdefinitionTitle\x18\x10 \x01(\tH\bR\x0fdefinitionTitle\x88\x01\x01\x129\n" +
-	"\x15definitionContentHash\x18\x11 \x01(\tH\tR\x15definitionContentHash\x88\x01\x01\x12G\n" +
-	"\x12definitionSnapshot\x18\x12 \x01(\v2\x17.google.protobuf.StructR\x12definitionSnapshot\x12I\n" +
-	"\x13visualGraphSnapshot\x18\x13 \x01(\v2\x17.google.protobuf.StructR\x13visualGraphSnapshot\x12=\n" +
-	"\rnodeSnapshots\x18\x14 \x01(\v2\x17.google.protobuf.StructR\rnodeSnapshots\x12!\n" +
+	"\x15definitionContentHash\x18\x11 \x01(\tH\tR\x15definitionContentHash\x88\x01\x01\x12!\n" +
 	"\ttaskQueue\x18\x15 \x01(\tH\n" +
 	"R\ttaskQueue\x88\x01\x01\x12 \n" +
 	"\vtriggerType\x18\x16 \x01(\tR\vtriggerType\x12!\n" +
@@ -13309,9 +13264,7 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12.\n" +
-	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12i\n" +
-	"\x0fworkflowOptions\x18\xe0\x01 \x01(\v2>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequestR\x0fworkflowOptions\x12\x1e\n" +
+	"updateTime\x12\x1e\n" +
 	"\aservice\x18\xe3\x01 \x01(\tH\x11R\aservice\x88\x01\x01\x12\x1c\n" +
 	"\x06action\x18\xe4\x01 \x01(\tH\x12R\x06action\x88\x01\x01\x12\x1a\n" +
 	"\x05bizID\x18\xe5\x01 \x01(\tH\x13R\x05bizID\x88\x01\x01B\x0f\n" +
@@ -13351,9 +13304,9 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"-\n" +
 	"\x12OneInstanceRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"2\n" +
-	"\x14MultiInstanceRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x84!\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
+	"\x14MultiInstanceRequest\x12\x1d\n" +
+	"\x03ids\x18\x01 \x03(\tB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x03ids\"\x99!\n" +
 	"\x14QueryInstanceRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdefinitionID\x18\x02 \x01(\tH\x01R\fdefinitionID\x88\x01\x01\x123\n" +
@@ -13436,9 +13389,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
 	"\n" +
 	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H.R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H/R\x06offset\x88\x01\x01\x126\n" +
+	"bizIDNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H.R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H/R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x0f\n" +
 	"\r_definitionIDB\x15\n" +
@@ -13492,7 +13446,7 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x86!\n" +
+	"\a_offset\"\x9b!\n" +
 	"\x13ListInstanceRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdefinitionID\x18\x02 \x01(\tH\x01R\fdefinitionID\x88\x01\x01\x123\n" +
@@ -13575,9 +13529,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
 	"\n" +
 	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H.R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H/R\bpageSize\x88\x01\x01\x126\n" +
+	"bizIDNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H.R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H/R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\x0f\n" +
 	"\r_definitionIDB\x15\n" +
@@ -13684,9 +13639,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"2\n" +
 	"\x17OneInstanceEventRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
-	"\x19MultiInstanceEventRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf2\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
+	"\x19MultiInstanceEventRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x87\x14\n" +
 	"\x19QueryInstanceEventRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12#\n" +
 	"\n" +
@@ -13753,9 +13709,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\x1aR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\x1bR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x1cR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x1dR\rcreateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1eR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x1fR\x06offset\x88\x01\x01\x126\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x1dR\rcreateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1eR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1fR\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\r\n" +
 	"\v_instanceIDB\v\n" +
@@ -13791,7 +13748,7 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\r_createTimeLtB\x10\n" +
 	"\x0e_createTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xf4\x13\n" +
+	"\a_offset\"\x89\x14\n" +
 	"\x18ListInstanceEventRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12#\n" +
 	"\n" +
@@ -13858,9 +13815,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\x1aR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\x1bR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x1cR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x1dR\rcreateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1eR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x1fR\bpageSize\x88\x01\x01\x126\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x1dR\rcreateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1eR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1fR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\r\n" +
 	"\v_instanceIDB\v\n" +
@@ -13954,9 +13912,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\")\n" +
 	"\x0eOneNodeRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\".\n" +
-	"\x10MultiNodeRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x84\f\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
+	"\x10MultiNodeRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x99\f\n" +
 	"\x10QueryNodeRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -13988,9 +13947,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x13R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x14R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x15R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x14R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x15R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\x11\n" +
@@ -14013,7 +13973,7 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x86\f\n" +
+	"\a_offset\"\x9b\f\n" +
 	"\x0fListNodeRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -14045,9 +14005,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x13R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x14R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x15R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x14R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\x11\n" +
@@ -14192,9 +14153,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"1\n" +
 	"\x16OneNodeInstanceRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
-	"\x18MultiNodeInstanceRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xd6\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
+	"\x18MultiNodeInstanceRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xeb\x17\n" +
 	"\x18QueryNodeInstanceRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12#\n" +
 	"\n" +
@@ -14264,9 +14226,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H$R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H%R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H&R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H'R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H(R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H)R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H'R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H(R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H)R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\r\n" +
 	"\v_instanceIDB\t\n" +
@@ -14312,7 +14275,7 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd8\x17\n" +
+	"\a_offset\"\xed\x17\n" +
 	"\x17ListNodeInstanceRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12#\n" +
 	"\n" +
@@ -14382,9 +14345,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H$R\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H%R\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H&R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H'R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H(R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H)R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H'R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H(R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H)R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\r\n" +
 	"\v_instanceIDB\t\n" +
@@ -14539,9 +14503,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"0\n" +
 	"\x15OneNodeVersionRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
-	"\x17MultiNodeVersionRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc0\x1e\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
+	"\x17MultiNodeVersionRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xd5\x1e\n" +
 	"\x17QueryNodeVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06nodeID\x18\x02 \x01(\tH\x01R\x06nodeID\x88\x01\x01\x129\n" +
@@ -14636,9 +14601,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H)R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H*R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H+R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H,R\x10publishedTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H-R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H.R\x06offset\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H,R\x10publishedTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H-R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H.R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_nodeIDB\v\n" +
@@ -14688,7 +14654,7 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xc2\x1e\n" +
+	"\a_offset\"\xd7\x1e\n" +
 	"\x16ListNodeVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06nodeID\x18\x02 \x01(\tH\x01R\x06nodeID\x88\x01\x01\x129\n" +
@@ -14783,9 +14749,10 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H)R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H*R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H+R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H,R\x10publishedTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H-R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H.R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H,R\x10publishedTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H-R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H.R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_nodeIDB\v\n" +
@@ -14962,67 +14929,58 @@ var file_base_workflow_v1_auto_message_proto_depIdxs = []int32{
 	75, // 29: api.base.workflow.InstanceDetailReply.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
 	57, // 30: api.base.workflow.InstanceDetailReply.nodes:type_name -> api.base.workflow.NodeInstanceDetailReply
 	25, // 31: api.base.workflow.InstanceMultiReply.data:type_name -> api.base.workflow.InstanceDetailReply
-	74, // 32: api.base.workflow.InstanceRowsItem.input:type_name -> google.protobuf.Struct
-	74, // 33: api.base.workflow.InstanceRowsItem.output:type_name -> google.protobuf.Struct
-	74, // 34: api.base.workflow.InstanceRowsItem.error:type_name -> google.protobuf.Struct
-	75, // 35: api.base.workflow.InstanceRowsItem.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	74, // 36: api.base.workflow.InstanceRowsItem.definitionSnapshot:type_name -> google.protobuf.Struct
-	74, // 37: api.base.workflow.InstanceRowsItem.visualGraphSnapshot:type_name -> google.protobuf.Struct
-	74, // 38: api.base.workflow.InstanceRowsItem.nodeSnapshots:type_name -> google.protobuf.Struct
-	74, // 39: api.base.workflow.InstanceRowsItem.extra:type_name -> google.protobuf.Struct
-	75, // 40: api.base.workflow.InstanceRowsItem.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	27, // 41: api.base.workflow.InstanceRowsReply.data:type_name -> api.base.workflow.InstanceRowsItem
-	27, // 42: api.base.workflow.InstanceListReply.data:type_name -> api.base.workflow.InstanceRowsItem
-	73, // 43: api.base.workflow.QueryInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	73, // 44: api.base.workflow.ListInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	74, // 45: api.base.workflow.InstanceEventDetailReply.payload:type_name -> google.protobuf.Struct
-	74, // 46: api.base.workflow.InstanceEventDetailReply.error:type_name -> google.protobuf.Struct
-	34, // 47: api.base.workflow.InstanceEventMultiReply.data:type_name -> api.base.workflow.InstanceEventDetailReply
-	34, // 48: api.base.workflow.InstanceEventListReply.data:type_name -> api.base.workflow.InstanceEventDetailReply
-	73, // 49: api.base.workflow.QueryInstanceEventRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	73, // 50: api.base.workflow.ListInstanceEventRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	64, // 51: api.base.workflow.NodeDetailReply.draftVersion:type_name -> api.base.workflow.NodeVersionDetailReply
-	64, // 52: api.base.workflow.NodeDetailReply.publishedVersion:type_name -> api.base.workflow.NodeVersionDetailReply
-	41, // 53: api.base.workflow.NodeMultiReply.data:type_name -> api.base.workflow.NodeDetailReply
-	66, // 54: api.base.workflow.NodeRowsItem.draftVersion:type_name -> api.base.workflow.NodeVersionRowsItem
-	66, // 55: api.base.workflow.NodeRowsItem.publishedVersion:type_name -> api.base.workflow.NodeVersionRowsItem
-	43, // 56: api.base.workflow.NodeRowsReply.data:type_name -> api.base.workflow.NodeRowsItem
-	43, // 57: api.base.workflow.NodeListReply.data:type_name -> api.base.workflow.NodeRowsItem
-	73, // 58: api.base.workflow.QueryNodeRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	73, // 59: api.base.workflow.ListNodeRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	74, // 60: api.base.workflow.NodeDraftInput.defaultInput:type_name -> google.protobuf.Struct
-	74, // 61: api.base.workflow.NodeDraftInput.fixedInput:type_name -> google.protobuf.Struct
-	74, // 62: api.base.workflow.NodeDraftInput.inputSchema:type_name -> google.protobuf.Struct
-	74, // 63: api.base.workflow.NodeDraftInput.outputSchema:type_name -> google.protobuf.Struct
-	74, // 64: api.base.workflow.NodeDraftInput.policy:type_name -> google.protobuf.Struct
-	74, // 65: api.base.workflow.NodeDraftInput.uiSchema:type_name -> google.protobuf.Struct
-	50, // 66: api.base.workflow.AddNodeRequest.draft:type_name -> api.base.workflow.NodeDraftInput
-	50, // 67: api.base.workflow.AddNodeDraftRequest.draft:type_name -> api.base.workflow.NodeDraftInput
-	50, // 68: api.base.workflow.EditNodeDraftRequest.draft:type_name -> api.base.workflow.NodeDraftInput
-	74, // 69: api.base.workflow.NodeInstanceDetailReply.input:type_name -> google.protobuf.Struct
-	74, // 70: api.base.workflow.NodeInstanceDetailReply.output:type_name -> google.protobuf.Struct
-	74, // 71: api.base.workflow.NodeInstanceDetailReply.error:type_name -> google.protobuf.Struct
-	75, // 72: api.base.workflow.NodeInstanceDetailReply.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	57, // 73: api.base.workflow.NodeInstanceMultiReply.data:type_name -> api.base.workflow.NodeInstanceDetailReply
-	57, // 74: api.base.workflow.NodeInstanceListReply.data:type_name -> api.base.workflow.NodeInstanceDetailReply
-	73, // 75: api.base.workflow.QueryNodeInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	73, // 76: api.base.workflow.ListNodeInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	74, // 77: api.base.workflow.NodeVersionDetailReply.inputSchema:type_name -> google.protobuf.Struct
-	74, // 78: api.base.workflow.NodeVersionDetailReply.uiSchema:type_name -> google.protobuf.Struct
-	74, // 79: api.base.workflow.NodeVersionDetailReply.defaultInput:type_name -> google.protobuf.Struct
-	74, // 80: api.base.workflow.NodeVersionDetailReply.outputSchema:type_name -> google.protobuf.Struct
-	74, // 81: api.base.workflow.NodeVersionDetailReply.fixedInput:type_name -> google.protobuf.Struct
-	74, // 82: api.base.workflow.NodeVersionDetailReply.policy:type_name -> google.protobuf.Struct
-	64, // 83: api.base.workflow.NodeVersionMultiReply.data:type_name -> api.base.workflow.NodeVersionDetailReply
-	66, // 84: api.base.workflow.NodeVersionRowsReply.data:type_name -> api.base.workflow.NodeVersionRowsItem
-	66, // 85: api.base.workflow.NodeVersionListReply.data:type_name -> api.base.workflow.NodeVersionRowsItem
-	73, // 86: api.base.workflow.QueryNodeVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	73, // 87: api.base.workflow.ListNodeVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	88, // [88:88] is the sub-list for method output_type
-	88, // [88:88] is the sub-list for method input_type
-	88, // [88:88] is the sub-list for extension type_name
-	88, // [88:88] is the sub-list for extension extendee
-	0,  // [0:88] is the sub-list for field type_name
+	27, // 32: api.base.workflow.InstanceRowsReply.data:type_name -> api.base.workflow.InstanceRowsItem
+	27, // 33: api.base.workflow.InstanceListReply.data:type_name -> api.base.workflow.InstanceRowsItem
+	73, // 34: api.base.workflow.QueryInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 35: api.base.workflow.ListInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	74, // 36: api.base.workflow.InstanceEventDetailReply.payload:type_name -> google.protobuf.Struct
+	74, // 37: api.base.workflow.InstanceEventDetailReply.error:type_name -> google.protobuf.Struct
+	34, // 38: api.base.workflow.InstanceEventMultiReply.data:type_name -> api.base.workflow.InstanceEventDetailReply
+	34, // 39: api.base.workflow.InstanceEventListReply.data:type_name -> api.base.workflow.InstanceEventDetailReply
+	73, // 40: api.base.workflow.QueryInstanceEventRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 41: api.base.workflow.ListInstanceEventRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	64, // 42: api.base.workflow.NodeDetailReply.draftVersion:type_name -> api.base.workflow.NodeVersionDetailReply
+	64, // 43: api.base.workflow.NodeDetailReply.publishedVersion:type_name -> api.base.workflow.NodeVersionDetailReply
+	41, // 44: api.base.workflow.NodeMultiReply.data:type_name -> api.base.workflow.NodeDetailReply
+	66, // 45: api.base.workflow.NodeRowsItem.draftVersion:type_name -> api.base.workflow.NodeVersionRowsItem
+	66, // 46: api.base.workflow.NodeRowsItem.publishedVersion:type_name -> api.base.workflow.NodeVersionRowsItem
+	43, // 47: api.base.workflow.NodeRowsReply.data:type_name -> api.base.workflow.NodeRowsItem
+	43, // 48: api.base.workflow.NodeListReply.data:type_name -> api.base.workflow.NodeRowsItem
+	73, // 49: api.base.workflow.QueryNodeRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 50: api.base.workflow.ListNodeRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	74, // 51: api.base.workflow.NodeDraftInput.defaultInput:type_name -> google.protobuf.Struct
+	74, // 52: api.base.workflow.NodeDraftInput.fixedInput:type_name -> google.protobuf.Struct
+	74, // 53: api.base.workflow.NodeDraftInput.inputSchema:type_name -> google.protobuf.Struct
+	74, // 54: api.base.workflow.NodeDraftInput.outputSchema:type_name -> google.protobuf.Struct
+	74, // 55: api.base.workflow.NodeDraftInput.policy:type_name -> google.protobuf.Struct
+	74, // 56: api.base.workflow.NodeDraftInput.uiSchema:type_name -> google.protobuf.Struct
+	50, // 57: api.base.workflow.AddNodeRequest.draft:type_name -> api.base.workflow.NodeDraftInput
+	50, // 58: api.base.workflow.AddNodeDraftRequest.draft:type_name -> api.base.workflow.NodeDraftInput
+	50, // 59: api.base.workflow.EditNodeDraftRequest.draft:type_name -> api.base.workflow.NodeDraftInput
+	74, // 60: api.base.workflow.NodeInstanceDetailReply.input:type_name -> google.protobuf.Struct
+	74, // 61: api.base.workflow.NodeInstanceDetailReply.output:type_name -> google.protobuf.Struct
+	74, // 62: api.base.workflow.NodeInstanceDetailReply.error:type_name -> google.protobuf.Struct
+	75, // 63: api.base.workflow.NodeInstanceDetailReply.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	57, // 64: api.base.workflow.NodeInstanceMultiReply.data:type_name -> api.base.workflow.NodeInstanceDetailReply
+	57, // 65: api.base.workflow.NodeInstanceListReply.data:type_name -> api.base.workflow.NodeInstanceDetailReply
+	73, // 66: api.base.workflow.QueryNodeInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 67: api.base.workflow.ListNodeInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	74, // 68: api.base.workflow.NodeVersionDetailReply.inputSchema:type_name -> google.protobuf.Struct
+	74, // 69: api.base.workflow.NodeVersionDetailReply.uiSchema:type_name -> google.protobuf.Struct
+	74, // 70: api.base.workflow.NodeVersionDetailReply.defaultInput:type_name -> google.protobuf.Struct
+	74, // 71: api.base.workflow.NodeVersionDetailReply.outputSchema:type_name -> google.protobuf.Struct
+	74, // 72: api.base.workflow.NodeVersionDetailReply.fixedInput:type_name -> google.protobuf.Struct
+	74, // 73: api.base.workflow.NodeVersionDetailReply.policy:type_name -> google.protobuf.Struct
+	64, // 74: api.base.workflow.NodeVersionMultiReply.data:type_name -> api.base.workflow.NodeVersionDetailReply
+	66, // 75: api.base.workflow.NodeVersionRowsReply.data:type_name -> api.base.workflow.NodeVersionRowsItem
+	66, // 76: api.base.workflow.NodeVersionListReply.data:type_name -> api.base.workflow.NodeVersionRowsItem
+	73, // 77: api.base.workflow.QueryNodeVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 78: api.base.workflow.ListNodeVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	79, // [79:79] is the sub-list for method output_type
+	79, // [79:79] is the sub-list for method input_type
+	79, // [79:79] is the sub-list for extension type_name
+	79, // [79:79] is the sub-list for extension extendee
+	0,  // [0:79] is the sub-list for field type_name
 }
 
 func init() { file_base_workflow_v1_auto_message_proto_init() }

@@ -25,7 +25,7 @@ var File_base_analysis_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_analysis_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"#base/analysis/v1/plus_service.proto\x12\x11api.base.analysis\x1a\x1cgoogle/api/annotations.proto\x1a#base/analysis/v1/auto_message.proto\x1a#base/analysis/v1/plus_message.proto2\xe6\x0e\n" +
+	"#base/analysis/v1/plus_service.proto\x12\x11api.base.analysis\x1a\x1cgoogle/api/annotations.proto\x1a#base/analysis/v1/auto_message.proto\x1a#base/analysis/v1/plus_message.proto\x1a'base/analysis/v1/plus_message_dag.proto2\xe6\x0e\n" +
 	"\x16BaseAnalysisManagePlus\x12\x9d\x01\n" +
 	"\x0eSubmitAnalysis\x12/.api.base.analysis.SubmitManagedAnalysisRequest\x1a).api.base.analysis.AnalysisJobDetailReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/analysis/manage/job/submit\x12\x91\x01\n" +
 	"\vGetAnalysis\x12(.api.base.analysis.OneAnalysisJobRequest\x1a*.api.base.analysis.AnalysisJobRuntimeReply\",\x82\xd3\xe4\x93\x02&\x12$/api/base/analysis/manage/job/detail\x12\x97\x01\n" +
@@ -94,6 +94,7 @@ func file_base_analysis_v1_plus_service_proto_init() {
 	}
 	file_base_analysis_v1_auto_message_proto_init()
 	file_base_analysis_v1_plus_message_proto_init()
+	file_base_analysis_v1_plus_message_dag_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

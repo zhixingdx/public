@@ -1156,17 +1156,17 @@ var File_base_im_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_im_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"\x1dbase/im/v1/plus_message.proto\x12\vapi.base.im\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xec\x01\n" +
-	"\x06Notice\x12\x14\n" +
-	"\x05title\x18\x01 \x01(\tR\x05title\x12\x18\n" +
-	"\acontent\x18\x02 \x01(\tR\acontent\x12\x1e\n" +
+	"\x1dbase/im/v1/plus_message.proto\x12\vapi.base.im\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\x9d\x02\n" +
+	"\x06Notice\x12\x1e\n" +
+	"\x05title\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x05title\x12#\n" +
+	"\acontent\x18\x02 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x01R\acontent\x12'\n" +
 	"\n" +
-	"noticeType\x18\x03 \x01(\tR\n" +
-	"noticeType\x12!\n" +
-	"\tnoticeURL\x18\x04 \x01(\tH\x00R\tnoticeURL\x88\x01\x01\x12-\n" +
-	"\x05extra\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12#\n" +
+	"noticeType\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\n" +
+	"noticeType\x12+\n" +
+	"\tnoticeURL\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x10H\x00R\tnoticeURL\x88\x01\x01\x12-\n" +
+	"\x05extra\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12,\n" +
 	"\n" +
-	"senderName\x18\x06 \x01(\tH\x01R\n" +
+	"senderName\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18?H\x01R\n" +
 	"senderName\x88\x01\x01B\f\n" +
 	"\n" +
 	"_noticeURLB\r\n" +
@@ -1190,15 +1190,15 @@ const file_base_im_v1_plus_message_proto_rawDesc = "" +
 	"\v_platformID\"A\n" +
 	"\x13MyStaffIMTokenReply\x12\x18\n" +
 	"\aimToken\x18\x01 \x01(\tR\aimToken\x12\x10\n" +
-	"\x03uid\x18\x02 \x01(\tR\x03uid\"\x96\x03\n" +
+	"\x03uid\x18\x02 \x01(\tR\x03uid\"\xb4\x03\n" +
 	"\"CreateGroupChatConversationRequest\x12#\n" +
 	"\astaffID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\astaffID\x12/\n" +
 	"\rstaffTenantID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\rstaffTenantID\x12\x1e\n" +
 	"\x04name\x18\x03 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04name\x12!\n" +
-	"\tavatarURL\x18\x04 \x01(\tH\x00R\tavatarURL\x88\x01\x01\x12%\n" +
-	"\vdescription\x18\x05 \x01(\tH\x01R\vdescription\x88\x01\x01\x12\x1b\n" +
-	"\x06notice\x18\x06 \x01(\tH\x02R\x06notice\x88\x01\x01\x12)\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04name\x12+\n" +
+	"\tavatarURL\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x10H\x00R\tavatarURL\x88\x01\x01\x12/\n" +
+	"\vdescription\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x10H\x01R\vdescription\x88\x01\x01\x12%\n" +
+	"\x06notice\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\x80 H\x02R\x06notice\x88\x01\x01\x12)\n" +
 	"\x03ext\x18\a \x01(\v2\x17.google.protobuf.StructR\x03ext\x12?\n" +
 	"\abizCall\x18\n" +
 	" \x01(\v2\x1d.api.apicommon.BizCallRequestB\x06\xbaH\x03\xc8\x01\x01R\abizCallB\f\n" +

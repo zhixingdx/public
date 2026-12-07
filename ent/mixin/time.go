@@ -6,7 +6,6 @@ import (
 
 	"entgo.io/ent"
 	"entgo.io/ent/schema/field"
-	"entgo.io/ent/schema/index"
 	"entgo.io/ent/schema/mixin"
 	"github.com/zhixingdx/public/ent/ann"
 )
@@ -35,13 +34,6 @@ func (CreateTime) Fields() []ent.Field {
 	}
 }
 
-// Index _
-func (CreateTime) Index() []ent.Index {
-	return []ent.Index{
-		index.Fields("createTime"),
-	}
-}
-
 // UpdateTime 更新时间 时间精度为秒,并且突破了 2038 年的限制
 type UpdateTime struct {
 	mixin.Schema
@@ -64,12 +56,5 @@ func (UpdateTime) Fields() []ent.Field {
 					Query:        ann.FieldQuery{Range: true},
 				},
 			),
-	}
-}
-
-// Index _
-func (UpdateTime) Index() []ent.Index {
-	return []ent.Index{
-		index.Fields("updateTime"),
 	}
 }

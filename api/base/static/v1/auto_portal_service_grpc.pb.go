@@ -24,118 +24,138 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseStaticPortal_Health_FullMethodName                = "/api.base.static.BaseStaticPortal/Health"
-	BaseStaticPortal_AddAudio_FullMethodName              = "/api.base.static.BaseStaticPortal/AddAudio"
-	BaseStaticPortal_EditAudio_FullMethodName             = "/api.base.static.BaseStaticPortal/EditAudio"
-	BaseStaticPortal_DetailAudio_FullMethodName           = "/api.base.static.BaseStaticPortal/DetailAudio"
-	BaseStaticPortal_MultiAudio_FullMethodName            = "/api.base.static.BaseStaticPortal/MultiAudio"
-	BaseStaticPortal_DelAudio_FullMethodName              = "/api.base.static.BaseStaticPortal/DelAudio"
-	BaseStaticPortal_QueryOneAudio_FullMethodName         = "/api.base.static.BaseStaticPortal/QueryOneAudio"
-	BaseStaticPortal_QueryAudio_FullMethodName            = "/api.base.static.BaseStaticPortal/QueryAudio"
-	BaseStaticPortal_CountAudio_FullMethodName            = "/api.base.static.BaseStaticPortal/CountAudio"
-	BaseStaticPortal_ListAudio_FullMethodName             = "/api.base.static.BaseStaticPortal/ListAudio"
-	BaseStaticPortal_RestoreAudio_FullMethodName          = "/api.base.static.BaseStaticPortal/RestoreAudio"
-	BaseStaticPortal_AddAudioCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/AddAudioCategory"
-	BaseStaticPortal_EditAudioCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/EditAudioCategory"
-	BaseStaticPortal_DetailAudioCategory_FullMethodName   = "/api.base.static.BaseStaticPortal/DetailAudioCategory"
-	BaseStaticPortal_MultiAudioCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/MultiAudioCategory"
-	BaseStaticPortal_DelAudioCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/DelAudioCategory"
-	BaseStaticPortal_QueryOneAudioCategory_FullMethodName = "/api.base.static.BaseStaticPortal/QueryOneAudioCategory"
-	BaseStaticPortal_QueryAudioCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/QueryAudioCategory"
-	BaseStaticPortal_CountAudioCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/CountAudioCategory"
-	BaseStaticPortal_ListAudioCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/ListAudioCategory"
-	BaseStaticPortal_AllAudioCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/AllAudioCategory"
-	BaseStaticPortal_RestoreAudioCategory_FullMethodName  = "/api.base.static.BaseStaticPortal/RestoreAudioCategory"
-	BaseStaticPortal_AddFile_FullMethodName               = "/api.base.static.BaseStaticPortal/AddFile"
-	BaseStaticPortal_EditFile_FullMethodName              = "/api.base.static.BaseStaticPortal/EditFile"
-	BaseStaticPortal_DetailFile_FullMethodName            = "/api.base.static.BaseStaticPortal/DetailFile"
-	BaseStaticPortal_MultiFile_FullMethodName             = "/api.base.static.BaseStaticPortal/MultiFile"
-	BaseStaticPortal_DelFile_FullMethodName               = "/api.base.static.BaseStaticPortal/DelFile"
-	BaseStaticPortal_QueryOneFile_FullMethodName          = "/api.base.static.BaseStaticPortal/QueryOneFile"
-	BaseStaticPortal_QueryFile_FullMethodName             = "/api.base.static.BaseStaticPortal/QueryFile"
-	BaseStaticPortal_CountFile_FullMethodName             = "/api.base.static.BaseStaticPortal/CountFile"
-	BaseStaticPortal_ListFile_FullMethodName              = "/api.base.static.BaseStaticPortal/ListFile"
-	BaseStaticPortal_RestoreFile_FullMethodName           = "/api.base.static.BaseStaticPortal/RestoreFile"
-	BaseStaticPortal_AddFileCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/AddFileCategory"
-	BaseStaticPortal_EditFileCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/EditFileCategory"
-	BaseStaticPortal_DetailFileCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/DetailFileCategory"
-	BaseStaticPortal_MultiFileCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/MultiFileCategory"
-	BaseStaticPortal_DelFileCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/DelFileCategory"
-	BaseStaticPortal_QueryOneFileCategory_FullMethodName  = "/api.base.static.BaseStaticPortal/QueryOneFileCategory"
-	BaseStaticPortal_QueryFileCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/QueryFileCategory"
-	BaseStaticPortal_CountFileCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/CountFileCategory"
-	BaseStaticPortal_ListFileCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/ListFileCategory"
-	BaseStaticPortal_AllFileCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/AllFileCategory"
-	BaseStaticPortal_RestoreFileCategory_FullMethodName   = "/api.base.static.BaseStaticPortal/RestoreFileCategory"
-	BaseStaticPortal_AddImage_FullMethodName              = "/api.base.static.BaseStaticPortal/AddImage"
-	BaseStaticPortal_EditImage_FullMethodName             = "/api.base.static.BaseStaticPortal/EditImage"
-	BaseStaticPortal_DetailImage_FullMethodName           = "/api.base.static.BaseStaticPortal/DetailImage"
-	BaseStaticPortal_MultiImage_FullMethodName            = "/api.base.static.BaseStaticPortal/MultiImage"
-	BaseStaticPortal_DelImage_FullMethodName              = "/api.base.static.BaseStaticPortal/DelImage"
-	BaseStaticPortal_QueryOneImage_FullMethodName         = "/api.base.static.BaseStaticPortal/QueryOneImage"
-	BaseStaticPortal_QueryImage_FullMethodName            = "/api.base.static.BaseStaticPortal/QueryImage"
-	BaseStaticPortal_CountImage_FullMethodName            = "/api.base.static.BaseStaticPortal/CountImage"
-	BaseStaticPortal_ListImage_FullMethodName             = "/api.base.static.BaseStaticPortal/ListImage"
-	BaseStaticPortal_RestoreImage_FullMethodName          = "/api.base.static.BaseStaticPortal/RestoreImage"
-	BaseStaticPortal_AddImageCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/AddImageCategory"
-	BaseStaticPortal_EditImageCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/EditImageCategory"
-	BaseStaticPortal_DetailImageCategory_FullMethodName   = "/api.base.static.BaseStaticPortal/DetailImageCategory"
-	BaseStaticPortal_MultiImageCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/MultiImageCategory"
-	BaseStaticPortal_DelImageCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/DelImageCategory"
-	BaseStaticPortal_QueryOneImageCategory_FullMethodName = "/api.base.static.BaseStaticPortal/QueryOneImageCategory"
-	BaseStaticPortal_QueryImageCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/QueryImageCategory"
-	BaseStaticPortal_CountImageCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/CountImageCategory"
-	BaseStaticPortal_ListImageCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/ListImageCategory"
-	BaseStaticPortal_AllImageCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/AllImageCategory"
-	BaseStaticPortal_RestoreImageCategory_FullMethodName  = "/api.base.static.BaseStaticPortal/RestoreImageCategory"
-	BaseStaticPortal_AddSecret_FullMethodName             = "/api.base.static.BaseStaticPortal/AddSecret"
-	BaseStaticPortal_EditSecret_FullMethodName            = "/api.base.static.BaseStaticPortal/EditSecret"
-	BaseStaticPortal_DetailSecret_FullMethodName          = "/api.base.static.BaseStaticPortal/DetailSecret"
-	BaseStaticPortal_MultiSecret_FullMethodName           = "/api.base.static.BaseStaticPortal/MultiSecret"
-	BaseStaticPortal_DelSecret_FullMethodName             = "/api.base.static.BaseStaticPortal/DelSecret"
-	BaseStaticPortal_QueryOneSecret_FullMethodName        = "/api.base.static.BaseStaticPortal/QueryOneSecret"
-	BaseStaticPortal_QuerySecret_FullMethodName           = "/api.base.static.BaseStaticPortal/QuerySecret"
-	BaseStaticPortal_CountSecret_FullMethodName           = "/api.base.static.BaseStaticPortal/CountSecret"
-	BaseStaticPortal_ListSecret_FullMethodName            = "/api.base.static.BaseStaticPortal/ListSecret"
-	BaseStaticPortal_AllSecret_FullMethodName             = "/api.base.static.BaseStaticPortal/AllSecret"
-	BaseStaticPortal_EnableSecret_FullMethodName          = "/api.base.static.BaseStaticPortal/EnableSecret"
-	BaseStaticPortal_DisableSecret_FullMethodName         = "/api.base.static.BaseStaticPortal/DisableSecret"
-	BaseStaticPortal_RestoreSecret_FullMethodName         = "/api.base.static.BaseStaticPortal/RestoreSecret"
-	BaseStaticPortal_AddTag_FullMethodName                = "/api.base.static.BaseStaticPortal/AddTag"
-	BaseStaticPortal_EditTag_FullMethodName               = "/api.base.static.BaseStaticPortal/EditTag"
-	BaseStaticPortal_DetailTag_FullMethodName             = "/api.base.static.BaseStaticPortal/DetailTag"
-	BaseStaticPortal_MultiTag_FullMethodName              = "/api.base.static.BaseStaticPortal/MultiTag"
-	BaseStaticPortal_DelTag_FullMethodName                = "/api.base.static.BaseStaticPortal/DelTag"
-	BaseStaticPortal_QueryOneTag_FullMethodName           = "/api.base.static.BaseStaticPortal/QueryOneTag"
-	BaseStaticPortal_QueryTag_FullMethodName              = "/api.base.static.BaseStaticPortal/QueryTag"
-	BaseStaticPortal_CountTag_FullMethodName              = "/api.base.static.BaseStaticPortal/CountTag"
-	BaseStaticPortal_ListTag_FullMethodName               = "/api.base.static.BaseStaticPortal/ListTag"
-	BaseStaticPortal_AllTag_FullMethodName                = "/api.base.static.BaseStaticPortal/AllTag"
-	BaseStaticPortal_RestoreTag_FullMethodName            = "/api.base.static.BaseStaticPortal/RestoreTag"
-	BaseStaticPortal_QueryUploadTask_FullMethodName       = "/api.base.static.BaseStaticPortal/QueryUploadTask"
-	BaseStaticPortal_CountUploadTask_FullMethodName       = "/api.base.static.BaseStaticPortal/CountUploadTask"
-	BaseStaticPortal_ListUploadTask_FullMethodName        = "/api.base.static.BaseStaticPortal/ListUploadTask"
-	BaseStaticPortal_AddVideo_FullMethodName              = "/api.base.static.BaseStaticPortal/AddVideo"
-	BaseStaticPortal_EditVideo_FullMethodName             = "/api.base.static.BaseStaticPortal/EditVideo"
-	BaseStaticPortal_DetailVideo_FullMethodName           = "/api.base.static.BaseStaticPortal/DetailVideo"
-	BaseStaticPortal_MultiVideo_FullMethodName            = "/api.base.static.BaseStaticPortal/MultiVideo"
-	BaseStaticPortal_DelVideo_FullMethodName              = "/api.base.static.BaseStaticPortal/DelVideo"
-	BaseStaticPortal_QueryOneVideo_FullMethodName         = "/api.base.static.BaseStaticPortal/QueryOneVideo"
-	BaseStaticPortal_QueryVideo_FullMethodName            = "/api.base.static.BaseStaticPortal/QueryVideo"
-	BaseStaticPortal_CountVideo_FullMethodName            = "/api.base.static.BaseStaticPortal/CountVideo"
-	BaseStaticPortal_ListVideo_FullMethodName             = "/api.base.static.BaseStaticPortal/ListVideo"
-	BaseStaticPortal_RestoreVideo_FullMethodName          = "/api.base.static.BaseStaticPortal/RestoreVideo"
-	BaseStaticPortal_AddVideoCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/AddVideoCategory"
-	BaseStaticPortal_EditVideoCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/EditVideoCategory"
-	BaseStaticPortal_DetailVideoCategory_FullMethodName   = "/api.base.static.BaseStaticPortal/DetailVideoCategory"
-	BaseStaticPortal_MultiVideoCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/MultiVideoCategory"
-	BaseStaticPortal_DelVideoCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/DelVideoCategory"
-	BaseStaticPortal_QueryOneVideoCategory_FullMethodName = "/api.base.static.BaseStaticPortal/QueryOneVideoCategory"
-	BaseStaticPortal_QueryVideoCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/QueryVideoCategory"
-	BaseStaticPortal_CountVideoCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/CountVideoCategory"
-	BaseStaticPortal_ListVideoCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/ListVideoCategory"
-	BaseStaticPortal_AllVideoCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/AllVideoCategory"
-	BaseStaticPortal_RestoreVideoCategory_FullMethodName  = "/api.base.static.BaseStaticPortal/RestoreVideoCategory"
+	BaseStaticPortal_Health_FullMethodName                 = "/api.base.static.BaseStaticPortal/Health"
+	BaseStaticPortal_AddAudio_FullMethodName               = "/api.base.static.BaseStaticPortal/AddAudio"
+	BaseStaticPortal_BatchAddAudio_FullMethodName          = "/api.base.static.BaseStaticPortal/BatchAddAudio"
+	BaseStaticPortal_EditAudio_FullMethodName              = "/api.base.static.BaseStaticPortal/EditAudio"
+	BaseStaticPortal_BatchEditAudio_FullMethodName         = "/api.base.static.BaseStaticPortal/BatchEditAudio"
+	BaseStaticPortal_DetailAudio_FullMethodName            = "/api.base.static.BaseStaticPortal/DetailAudio"
+	BaseStaticPortal_MultiAudio_FullMethodName             = "/api.base.static.BaseStaticPortal/MultiAudio"
+	BaseStaticPortal_DelAudio_FullMethodName               = "/api.base.static.BaseStaticPortal/DelAudio"
+	BaseStaticPortal_QueryOneAudio_FullMethodName          = "/api.base.static.BaseStaticPortal/QueryOneAudio"
+	BaseStaticPortal_QueryAudio_FullMethodName             = "/api.base.static.BaseStaticPortal/QueryAudio"
+	BaseStaticPortal_CountAudio_FullMethodName             = "/api.base.static.BaseStaticPortal/CountAudio"
+	BaseStaticPortal_ListAudio_FullMethodName              = "/api.base.static.BaseStaticPortal/ListAudio"
+	BaseStaticPortal_RestoreAudio_FullMethodName           = "/api.base.static.BaseStaticPortal/RestoreAudio"
+	BaseStaticPortal_AddAudioCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/AddAudioCategory"
+	BaseStaticPortal_BatchAddAudioCategory_FullMethodName  = "/api.base.static.BaseStaticPortal/BatchAddAudioCategory"
+	BaseStaticPortal_EditAudioCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/EditAudioCategory"
+	BaseStaticPortal_BatchEditAudioCategory_FullMethodName = "/api.base.static.BaseStaticPortal/BatchEditAudioCategory"
+	BaseStaticPortal_DetailAudioCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/DetailAudioCategory"
+	BaseStaticPortal_MultiAudioCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/MultiAudioCategory"
+	BaseStaticPortal_DelAudioCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/DelAudioCategory"
+	BaseStaticPortal_QueryOneAudioCategory_FullMethodName  = "/api.base.static.BaseStaticPortal/QueryOneAudioCategory"
+	BaseStaticPortal_QueryAudioCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/QueryAudioCategory"
+	BaseStaticPortal_CountAudioCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/CountAudioCategory"
+	BaseStaticPortal_ListAudioCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/ListAudioCategory"
+	BaseStaticPortal_AllAudioCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/AllAudioCategory"
+	BaseStaticPortal_RestoreAudioCategory_FullMethodName   = "/api.base.static.BaseStaticPortal/RestoreAudioCategory"
+	BaseStaticPortal_AddFile_FullMethodName                = "/api.base.static.BaseStaticPortal/AddFile"
+	BaseStaticPortal_BatchAddFile_FullMethodName           = "/api.base.static.BaseStaticPortal/BatchAddFile"
+	BaseStaticPortal_EditFile_FullMethodName               = "/api.base.static.BaseStaticPortal/EditFile"
+	BaseStaticPortal_BatchEditFile_FullMethodName          = "/api.base.static.BaseStaticPortal/BatchEditFile"
+	BaseStaticPortal_DetailFile_FullMethodName             = "/api.base.static.BaseStaticPortal/DetailFile"
+	BaseStaticPortal_MultiFile_FullMethodName              = "/api.base.static.BaseStaticPortal/MultiFile"
+	BaseStaticPortal_DelFile_FullMethodName                = "/api.base.static.BaseStaticPortal/DelFile"
+	BaseStaticPortal_QueryOneFile_FullMethodName           = "/api.base.static.BaseStaticPortal/QueryOneFile"
+	BaseStaticPortal_QueryFile_FullMethodName              = "/api.base.static.BaseStaticPortal/QueryFile"
+	BaseStaticPortal_CountFile_FullMethodName              = "/api.base.static.BaseStaticPortal/CountFile"
+	BaseStaticPortal_ListFile_FullMethodName               = "/api.base.static.BaseStaticPortal/ListFile"
+	BaseStaticPortal_RestoreFile_FullMethodName            = "/api.base.static.BaseStaticPortal/RestoreFile"
+	BaseStaticPortal_AddFileCategory_FullMethodName        = "/api.base.static.BaseStaticPortal/AddFileCategory"
+	BaseStaticPortal_BatchAddFileCategory_FullMethodName   = "/api.base.static.BaseStaticPortal/BatchAddFileCategory"
+	BaseStaticPortal_EditFileCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/EditFileCategory"
+	BaseStaticPortal_BatchEditFileCategory_FullMethodName  = "/api.base.static.BaseStaticPortal/BatchEditFileCategory"
+	BaseStaticPortal_DetailFileCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/DetailFileCategory"
+	BaseStaticPortal_MultiFileCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/MultiFileCategory"
+	BaseStaticPortal_DelFileCategory_FullMethodName        = "/api.base.static.BaseStaticPortal/DelFileCategory"
+	BaseStaticPortal_QueryOneFileCategory_FullMethodName   = "/api.base.static.BaseStaticPortal/QueryOneFileCategory"
+	BaseStaticPortal_QueryFileCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/QueryFileCategory"
+	BaseStaticPortal_CountFileCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/CountFileCategory"
+	BaseStaticPortal_ListFileCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/ListFileCategory"
+	BaseStaticPortal_AllFileCategory_FullMethodName        = "/api.base.static.BaseStaticPortal/AllFileCategory"
+	BaseStaticPortal_RestoreFileCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/RestoreFileCategory"
+	BaseStaticPortal_AddImage_FullMethodName               = "/api.base.static.BaseStaticPortal/AddImage"
+	BaseStaticPortal_BatchAddImage_FullMethodName          = "/api.base.static.BaseStaticPortal/BatchAddImage"
+	BaseStaticPortal_EditImage_FullMethodName              = "/api.base.static.BaseStaticPortal/EditImage"
+	BaseStaticPortal_BatchEditImage_FullMethodName         = "/api.base.static.BaseStaticPortal/BatchEditImage"
+	BaseStaticPortal_DetailImage_FullMethodName            = "/api.base.static.BaseStaticPortal/DetailImage"
+	BaseStaticPortal_MultiImage_FullMethodName             = "/api.base.static.BaseStaticPortal/MultiImage"
+	BaseStaticPortal_DelImage_FullMethodName               = "/api.base.static.BaseStaticPortal/DelImage"
+	BaseStaticPortal_QueryOneImage_FullMethodName          = "/api.base.static.BaseStaticPortal/QueryOneImage"
+	BaseStaticPortal_QueryImage_FullMethodName             = "/api.base.static.BaseStaticPortal/QueryImage"
+	BaseStaticPortal_CountImage_FullMethodName             = "/api.base.static.BaseStaticPortal/CountImage"
+	BaseStaticPortal_ListImage_FullMethodName              = "/api.base.static.BaseStaticPortal/ListImage"
+	BaseStaticPortal_RestoreImage_FullMethodName           = "/api.base.static.BaseStaticPortal/RestoreImage"
+	BaseStaticPortal_AddImageCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/AddImageCategory"
+	BaseStaticPortal_BatchAddImageCategory_FullMethodName  = "/api.base.static.BaseStaticPortal/BatchAddImageCategory"
+	BaseStaticPortal_EditImageCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/EditImageCategory"
+	BaseStaticPortal_BatchEditImageCategory_FullMethodName = "/api.base.static.BaseStaticPortal/BatchEditImageCategory"
+	BaseStaticPortal_DetailImageCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/DetailImageCategory"
+	BaseStaticPortal_MultiImageCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/MultiImageCategory"
+	BaseStaticPortal_DelImageCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/DelImageCategory"
+	BaseStaticPortal_QueryOneImageCategory_FullMethodName  = "/api.base.static.BaseStaticPortal/QueryOneImageCategory"
+	BaseStaticPortal_QueryImageCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/QueryImageCategory"
+	BaseStaticPortal_CountImageCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/CountImageCategory"
+	BaseStaticPortal_ListImageCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/ListImageCategory"
+	BaseStaticPortal_AllImageCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/AllImageCategory"
+	BaseStaticPortal_RestoreImageCategory_FullMethodName   = "/api.base.static.BaseStaticPortal/RestoreImageCategory"
+	BaseStaticPortal_AddSecret_FullMethodName              = "/api.base.static.BaseStaticPortal/AddSecret"
+	BaseStaticPortal_EditSecret_FullMethodName             = "/api.base.static.BaseStaticPortal/EditSecret"
+	BaseStaticPortal_DetailSecret_FullMethodName           = "/api.base.static.BaseStaticPortal/DetailSecret"
+	BaseStaticPortal_MultiSecret_FullMethodName            = "/api.base.static.BaseStaticPortal/MultiSecret"
+	BaseStaticPortal_DelSecret_FullMethodName              = "/api.base.static.BaseStaticPortal/DelSecret"
+	BaseStaticPortal_QueryOneSecret_FullMethodName         = "/api.base.static.BaseStaticPortal/QueryOneSecret"
+	BaseStaticPortal_QuerySecret_FullMethodName            = "/api.base.static.BaseStaticPortal/QuerySecret"
+	BaseStaticPortal_CountSecret_FullMethodName            = "/api.base.static.BaseStaticPortal/CountSecret"
+	BaseStaticPortal_ListSecret_FullMethodName             = "/api.base.static.BaseStaticPortal/ListSecret"
+	BaseStaticPortal_AllSecret_FullMethodName              = "/api.base.static.BaseStaticPortal/AllSecret"
+	BaseStaticPortal_EnableSecret_FullMethodName           = "/api.base.static.BaseStaticPortal/EnableSecret"
+	BaseStaticPortal_DisableSecret_FullMethodName          = "/api.base.static.BaseStaticPortal/DisableSecret"
+	BaseStaticPortal_RestoreSecret_FullMethodName          = "/api.base.static.BaseStaticPortal/RestoreSecret"
+	BaseStaticPortal_AddTag_FullMethodName                 = "/api.base.static.BaseStaticPortal/AddTag"
+	BaseStaticPortal_BatchAddTag_FullMethodName            = "/api.base.static.BaseStaticPortal/BatchAddTag"
+	BaseStaticPortal_EditTag_FullMethodName                = "/api.base.static.BaseStaticPortal/EditTag"
+	BaseStaticPortal_BatchEditTag_FullMethodName           = "/api.base.static.BaseStaticPortal/BatchEditTag"
+	BaseStaticPortal_DetailTag_FullMethodName              = "/api.base.static.BaseStaticPortal/DetailTag"
+	BaseStaticPortal_MultiTag_FullMethodName               = "/api.base.static.BaseStaticPortal/MultiTag"
+	BaseStaticPortal_DelTag_FullMethodName                 = "/api.base.static.BaseStaticPortal/DelTag"
+	BaseStaticPortal_QueryOneTag_FullMethodName            = "/api.base.static.BaseStaticPortal/QueryOneTag"
+	BaseStaticPortal_QueryTag_FullMethodName               = "/api.base.static.BaseStaticPortal/QueryTag"
+	BaseStaticPortal_CountTag_FullMethodName               = "/api.base.static.BaseStaticPortal/CountTag"
+	BaseStaticPortal_ListTag_FullMethodName                = "/api.base.static.BaseStaticPortal/ListTag"
+	BaseStaticPortal_AllTag_FullMethodName                 = "/api.base.static.BaseStaticPortal/AllTag"
+	BaseStaticPortal_RestoreTag_FullMethodName             = "/api.base.static.BaseStaticPortal/RestoreTag"
+	BaseStaticPortal_MultiUploadTask_FullMethodName        = "/api.base.static.BaseStaticPortal/MultiUploadTask"
+	BaseStaticPortal_QueryOneUploadTask_FullMethodName     = "/api.base.static.BaseStaticPortal/QueryOneUploadTask"
+	BaseStaticPortal_QueryUploadTask_FullMethodName        = "/api.base.static.BaseStaticPortal/QueryUploadTask"
+	BaseStaticPortal_CountUploadTask_FullMethodName        = "/api.base.static.BaseStaticPortal/CountUploadTask"
+	BaseStaticPortal_ListUploadTask_FullMethodName         = "/api.base.static.BaseStaticPortal/ListUploadTask"
+	BaseStaticPortal_AddVideo_FullMethodName               = "/api.base.static.BaseStaticPortal/AddVideo"
+	BaseStaticPortal_BatchAddVideo_FullMethodName          = "/api.base.static.BaseStaticPortal/BatchAddVideo"
+	BaseStaticPortal_EditVideo_FullMethodName              = "/api.base.static.BaseStaticPortal/EditVideo"
+	BaseStaticPortal_BatchEditVideo_FullMethodName         = "/api.base.static.BaseStaticPortal/BatchEditVideo"
+	BaseStaticPortal_DetailVideo_FullMethodName            = "/api.base.static.BaseStaticPortal/DetailVideo"
+	BaseStaticPortal_MultiVideo_FullMethodName             = "/api.base.static.BaseStaticPortal/MultiVideo"
+	BaseStaticPortal_DelVideo_FullMethodName               = "/api.base.static.BaseStaticPortal/DelVideo"
+	BaseStaticPortal_QueryOneVideo_FullMethodName          = "/api.base.static.BaseStaticPortal/QueryOneVideo"
+	BaseStaticPortal_QueryVideo_FullMethodName             = "/api.base.static.BaseStaticPortal/QueryVideo"
+	BaseStaticPortal_CountVideo_FullMethodName             = "/api.base.static.BaseStaticPortal/CountVideo"
+	BaseStaticPortal_ListVideo_FullMethodName              = "/api.base.static.BaseStaticPortal/ListVideo"
+	BaseStaticPortal_RestoreVideo_FullMethodName           = "/api.base.static.BaseStaticPortal/RestoreVideo"
+	BaseStaticPortal_AddVideoCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/AddVideoCategory"
+	BaseStaticPortal_BatchAddVideoCategory_FullMethodName  = "/api.base.static.BaseStaticPortal/BatchAddVideoCategory"
+	BaseStaticPortal_EditVideoCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/EditVideoCategory"
+	BaseStaticPortal_BatchEditVideoCategory_FullMethodName = "/api.base.static.BaseStaticPortal/BatchEditVideoCategory"
+	BaseStaticPortal_DetailVideoCategory_FullMethodName    = "/api.base.static.BaseStaticPortal/DetailVideoCategory"
+	BaseStaticPortal_MultiVideoCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/MultiVideoCategory"
+	BaseStaticPortal_DelVideoCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/DelVideoCategory"
+	BaseStaticPortal_QueryOneVideoCategory_FullMethodName  = "/api.base.static.BaseStaticPortal/QueryOneVideoCategory"
+	BaseStaticPortal_QueryVideoCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/QueryVideoCategory"
+	BaseStaticPortal_CountVideoCategory_FullMethodName     = "/api.base.static.BaseStaticPortal/CountVideoCategory"
+	BaseStaticPortal_ListVideoCategory_FullMethodName      = "/api.base.static.BaseStaticPortal/ListVideoCategory"
+	BaseStaticPortal_AllVideoCategory_FullMethodName       = "/api.base.static.BaseStaticPortal/AllVideoCategory"
+	BaseStaticPortal_RestoreVideoCategory_FullMethodName   = "/api.base.static.BaseStaticPortal/RestoreVideoCategory"
 )
 
 // BaseStaticPortalClient is the client API for BaseStaticPortal service.
@@ -146,8 +166,12 @@ type BaseStaticPortalClient interface {
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加音频
 	AddAudio(ctx context.Context, in *AddAudioPortalRequest, opts ...grpc.CallOption) (*AudioPortalDetailReply, error)
+	// 批量添加音频
+	BatchAddAudio(ctx context.Context, in *BatchAddAudioPortalRequest, opts ...grpc.CallOption) (*AudioPortalMultiReply, error)
 	// 编辑音频
 	EditAudio(ctx context.Context, in *EditAudioPortalRequest, opts ...grpc.CallOption) (*AudioPortalDetailReply, error)
+	// 批量编辑音频
+	BatchEditAudio(ctx context.Context, in *BatchEditAudioPortalRequest, opts ...grpc.CallOption) (*AudioPortalMultiReply, error)
 	// 获取音频详情
 	DetailAudio(ctx context.Context, in *OneAudioPortalRequest, opts ...grpc.CallOption) (*AudioPortalDetailReply, error)
 	// 批量获取音频详情
@@ -166,8 +190,12 @@ type BaseStaticPortalClient interface {
 	RestoreAudio(ctx context.Context, in *RestoreAudioPortalRequest, opts ...grpc.CallOption) (*AudioPortalDetailReply, error)
 	// 添加音频分类
 	AddAudioCategory(ctx context.Context, in *AddAudioCategoryPortalRequest, opts ...grpc.CallOption) (*AudioCategoryPortalDetailReply, error)
+	// 批量添加音频分类
+	BatchAddAudioCategory(ctx context.Context, in *BatchAddAudioCategoryPortalRequest, opts ...grpc.CallOption) (*AudioCategoryPortalMultiReply, error)
 	// 编辑音频分类
 	EditAudioCategory(ctx context.Context, in *EditAudioCategoryPortalRequest, opts ...grpc.CallOption) (*AudioCategoryPortalDetailReply, error)
+	// 批量编辑音频分类
+	BatchEditAudioCategory(ctx context.Context, in *BatchEditAudioCategoryPortalRequest, opts ...grpc.CallOption) (*AudioCategoryPortalMultiReply, error)
 	// 获取音频分类详情
 	DetailAudioCategory(ctx context.Context, in *OneAudioCategoryPortalRequest, opts ...grpc.CallOption) (*AudioCategoryPortalDetailReply, error)
 	// 批量获取音频分类详情
@@ -183,13 +211,17 @@ type BaseStaticPortalClient interface {
 	// 获取音频分类列表
 	ListAudioCategory(ctx context.Context, in *ListAudioCategoryPortalRequest, opts ...grpc.CallOption) (*AudioCategoryPortalListReply, error)
 	// 获取所有音频分类
-	AllAudioCategory(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AudioCategoryPortalMultiReply, error)
+	AllAudioCategory(ctx context.Context, in *AllAudioCategoryPortalRequest, opts ...grpc.CallOption) (*AudioCategoryPortalMultiReply, error)
 	// 恢复音频分类归档
 	RestoreAudioCategory(ctx context.Context, in *RestoreAudioCategoryPortalRequest, opts ...grpc.CallOption) (*AudioCategoryPortalDetailReply, error)
 	// 添加文件
 	AddFile(ctx context.Context, in *AddFilePortalRequest, opts ...grpc.CallOption) (*FilePortalDetailReply, error)
+	// 批量添加文件
+	BatchAddFile(ctx context.Context, in *BatchAddFilePortalRequest, opts ...grpc.CallOption) (*FilePortalMultiReply, error)
 	// 编辑文件
 	EditFile(ctx context.Context, in *EditFilePortalRequest, opts ...grpc.CallOption) (*FilePortalDetailReply, error)
+	// 批量编辑文件
+	BatchEditFile(ctx context.Context, in *BatchEditFilePortalRequest, opts ...grpc.CallOption) (*FilePortalMultiReply, error)
 	// 获取文件详情
 	DetailFile(ctx context.Context, in *OneFilePortalRequest, opts ...grpc.CallOption) (*FilePortalDetailReply, error)
 	// 批量获取文件详情
@@ -208,8 +240,12 @@ type BaseStaticPortalClient interface {
 	RestoreFile(ctx context.Context, in *RestoreFilePortalRequest, opts ...grpc.CallOption) (*FilePortalDetailReply, error)
 	// 添加文件分类
 	AddFileCategory(ctx context.Context, in *AddFileCategoryPortalRequest, opts ...grpc.CallOption) (*FileCategoryPortalDetailReply, error)
+	// 批量添加文件分类
+	BatchAddFileCategory(ctx context.Context, in *BatchAddFileCategoryPortalRequest, opts ...grpc.CallOption) (*FileCategoryPortalMultiReply, error)
 	// 编辑文件分类
 	EditFileCategory(ctx context.Context, in *EditFileCategoryPortalRequest, opts ...grpc.CallOption) (*FileCategoryPortalDetailReply, error)
+	// 批量编辑文件分类
+	BatchEditFileCategory(ctx context.Context, in *BatchEditFileCategoryPortalRequest, opts ...grpc.CallOption) (*FileCategoryPortalMultiReply, error)
 	// 获取文件分类详情
 	DetailFileCategory(ctx context.Context, in *OneFileCategoryPortalRequest, opts ...grpc.CallOption) (*FileCategoryPortalDetailReply, error)
 	// 批量获取文件分类详情
@@ -225,13 +261,17 @@ type BaseStaticPortalClient interface {
 	// 获取文件分类列表
 	ListFileCategory(ctx context.Context, in *ListFileCategoryPortalRequest, opts ...grpc.CallOption) (*FileCategoryPortalListReply, error)
 	// 获取所有文件分类
-	AllFileCategory(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*FileCategoryPortalMultiReply, error)
+	AllFileCategory(ctx context.Context, in *AllFileCategoryPortalRequest, opts ...grpc.CallOption) (*FileCategoryPortalMultiReply, error)
 	// 恢复文件分类归档
 	RestoreFileCategory(ctx context.Context, in *RestoreFileCategoryPortalRequest, opts ...grpc.CallOption) (*FileCategoryPortalDetailReply, error)
 	// 添加图片
 	AddImage(ctx context.Context, in *AddImagePortalRequest, opts ...grpc.CallOption) (*ImagePortalDetailReply, error)
+	// 批量添加图片
+	BatchAddImage(ctx context.Context, in *BatchAddImagePortalRequest, opts ...grpc.CallOption) (*ImagePortalMultiReply, error)
 	// 编辑图片
 	EditImage(ctx context.Context, in *EditImagePortalRequest, opts ...grpc.CallOption) (*ImagePortalDetailReply, error)
+	// 批量编辑图片
+	BatchEditImage(ctx context.Context, in *BatchEditImagePortalRequest, opts ...grpc.CallOption) (*ImagePortalMultiReply, error)
 	// 获取图片详情
 	DetailImage(ctx context.Context, in *OneImagePortalRequest, opts ...grpc.CallOption) (*ImagePortalDetailReply, error)
 	// 批量获取图片详情
@@ -250,8 +290,12 @@ type BaseStaticPortalClient interface {
 	RestoreImage(ctx context.Context, in *RestoreImagePortalRequest, opts ...grpc.CallOption) (*ImagePortalDetailReply, error)
 	// 添加图片分类
 	AddImageCategory(ctx context.Context, in *AddImageCategoryPortalRequest, opts ...grpc.CallOption) (*ImageCategoryPortalDetailReply, error)
+	// 批量添加图片分类
+	BatchAddImageCategory(ctx context.Context, in *BatchAddImageCategoryPortalRequest, opts ...grpc.CallOption) (*ImageCategoryPortalMultiReply, error)
 	// 编辑图片分类
 	EditImageCategory(ctx context.Context, in *EditImageCategoryPortalRequest, opts ...grpc.CallOption) (*ImageCategoryPortalDetailReply, error)
+	// 批量编辑图片分类
+	BatchEditImageCategory(ctx context.Context, in *BatchEditImageCategoryPortalRequest, opts ...grpc.CallOption) (*ImageCategoryPortalMultiReply, error)
 	// 获取图片分类详情
 	DetailImageCategory(ctx context.Context, in *OneImageCategoryPortalRequest, opts ...grpc.CallOption) (*ImageCategoryPortalDetailReply, error)
 	// 批量获取图片分类详情
@@ -267,7 +311,7 @@ type BaseStaticPortalClient interface {
 	// 获取图片分类列表
 	ListImageCategory(ctx context.Context, in *ListImageCategoryPortalRequest, opts ...grpc.CallOption) (*ImageCategoryPortalListReply, error)
 	// 获取所有图片分类
-	AllImageCategory(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ImageCategoryPortalMultiReply, error)
+	AllImageCategory(ctx context.Context, in *AllImageCategoryPortalRequest, opts ...grpc.CallOption) (*ImageCategoryPortalMultiReply, error)
 	// 恢复图片分类归档
 	RestoreImageCategory(ctx context.Context, in *RestoreImageCategoryPortalRequest, opts ...grpc.CallOption) (*ImageCategoryPortalDetailReply, error)
 	// 添加存储配置
@@ -289,7 +333,7 @@ type BaseStaticPortalClient interface {
 	// 获取存储配置列表
 	ListSecret(ctx context.Context, in *ListSecretPortalRequest, opts ...grpc.CallOption) (*SecretPortalListReply, error)
 	// 获取所有存储配置
-	AllSecret(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*SecretPortalMultiReply, error)
+	AllSecret(ctx context.Context, in *AllSecretPortalRequest, opts ...grpc.CallOption) (*SecretPortalMultiReply, error)
 	// 批量启用存储配置
 	EnableSecret(ctx context.Context, in *MultiSecretPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用存储配置
@@ -298,8 +342,12 @@ type BaseStaticPortalClient interface {
 	RestoreSecret(ctx context.Context, in *RestoreSecretPortalRequest, opts ...grpc.CallOption) (*SecretPortalDetailReply, error)
 	// 添加标签
 	AddTag(ctx context.Context, in *AddTagPortalRequest, opts ...grpc.CallOption) (*TagPortalDetailReply, error)
+	// 批量添加标签
+	BatchAddTag(ctx context.Context, in *BatchAddTagPortalRequest, opts ...grpc.CallOption) (*TagPortalMultiReply, error)
 	// 编辑标签
 	EditTag(ctx context.Context, in *EditTagPortalRequest, opts ...grpc.CallOption) (*TagPortalDetailReply, error)
+	// 批量编辑标签
+	BatchEditTag(ctx context.Context, in *BatchEditTagPortalRequest, opts ...grpc.CallOption) (*TagPortalMultiReply, error)
 	// 获取标签详情
 	DetailTag(ctx context.Context, in *OneTagPortalRequest, opts ...grpc.CallOption) (*TagPortalDetailReply, error)
 	// 批量获取标签详情
@@ -315,9 +363,13 @@ type BaseStaticPortalClient interface {
 	// 获取标签列表
 	ListTag(ctx context.Context, in *ListTagPortalRequest, opts ...grpc.CallOption) (*TagPortalListReply, error)
 	// 获取所有标签
-	AllTag(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TagPortalMultiReply, error)
+	AllTag(ctx context.Context, in *AllTagPortalRequest, opts ...grpc.CallOption) (*TagPortalMultiReply, error)
 	// 恢复标签归档
 	RestoreTag(ctx context.Context, in *RestoreTagPortalRequest, opts ...grpc.CallOption) (*TagPortalDetailReply, error)
+	// 批量获取上传任务详情
+	MultiUploadTask(ctx context.Context, in *MultiUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalMultiReply, error)
+	// 查询单个上传任务
+	QueryOneUploadTask(ctx context.Context, in *QueryUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error)
 	// 查询上传任务
 	QueryUploadTask(ctx context.Context, in *QueryUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalMultiReply, error)
 	// 查询上传任务数量
@@ -326,8 +378,12 @@ type BaseStaticPortalClient interface {
 	ListUploadTask(ctx context.Context, in *ListUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalListReply, error)
 	// 添加视频
 	AddVideo(ctx context.Context, in *AddVideoPortalRequest, opts ...grpc.CallOption) (*VideoPortalDetailReply, error)
+	// 批量添加视频
+	BatchAddVideo(ctx context.Context, in *BatchAddVideoPortalRequest, opts ...grpc.CallOption) (*VideoPortalMultiReply, error)
 	// 编辑视频
 	EditVideo(ctx context.Context, in *EditVideoPortalRequest, opts ...grpc.CallOption) (*VideoPortalDetailReply, error)
+	// 批量编辑视频
+	BatchEditVideo(ctx context.Context, in *BatchEditVideoPortalRequest, opts ...grpc.CallOption) (*VideoPortalMultiReply, error)
 	// 获取视频详情
 	DetailVideo(ctx context.Context, in *OneVideoPortalRequest, opts ...grpc.CallOption) (*VideoPortalDetailReply, error)
 	// 批量获取视频详情
@@ -346,8 +402,12 @@ type BaseStaticPortalClient interface {
 	RestoreVideo(ctx context.Context, in *RestoreVideoPortalRequest, opts ...grpc.CallOption) (*VideoPortalDetailReply, error)
 	// 添加视频分类
 	AddVideoCategory(ctx context.Context, in *AddVideoCategoryPortalRequest, opts ...grpc.CallOption) (*VideoCategoryPortalDetailReply, error)
+	// 批量添加视频分类
+	BatchAddVideoCategory(ctx context.Context, in *BatchAddVideoCategoryPortalRequest, opts ...grpc.CallOption) (*VideoCategoryPortalMultiReply, error)
 	// 编辑视频分类
 	EditVideoCategory(ctx context.Context, in *EditVideoCategoryPortalRequest, opts ...grpc.CallOption) (*VideoCategoryPortalDetailReply, error)
+	// 批量编辑视频分类
+	BatchEditVideoCategory(ctx context.Context, in *BatchEditVideoCategoryPortalRequest, opts ...grpc.CallOption) (*VideoCategoryPortalMultiReply, error)
 	// 获取视频分类详情
 	DetailVideoCategory(ctx context.Context, in *OneVideoCategoryPortalRequest, opts ...grpc.CallOption) (*VideoCategoryPortalDetailReply, error)
 	// 批量获取视频分类详情
@@ -363,7 +423,7 @@ type BaseStaticPortalClient interface {
 	// 获取视频分类列表
 	ListVideoCategory(ctx context.Context, in *ListVideoCategoryPortalRequest, opts ...grpc.CallOption) (*VideoCategoryPortalListReply, error)
 	// 获取所有视频分类
-	AllVideoCategory(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*VideoCategoryPortalMultiReply, error)
+	AllVideoCategory(ctx context.Context, in *AllVideoCategoryPortalRequest, opts ...grpc.CallOption) (*VideoCategoryPortalMultiReply, error)
 	// 恢复视频分类归档
 	RestoreVideoCategory(ctx context.Context, in *RestoreVideoCategoryPortalRequest, opts ...grpc.CallOption) (*VideoCategoryPortalDetailReply, error)
 }
@@ -396,10 +456,30 @@ func (c *baseStaticPortalClient) AddAudio(ctx context.Context, in *AddAudioPorta
 	return out, nil
 }
 
+func (c *baseStaticPortalClient) BatchAddAudio(ctx context.Context, in *BatchAddAudioPortalRequest, opts ...grpc.CallOption) (*AudioPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AudioPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchAddAudio_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseStaticPortalClient) EditAudio(ctx context.Context, in *EditAudioPortalRequest, opts ...grpc.CallOption) (*AudioPortalDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AudioPortalDetailReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_EditAudio_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalClient) BatchEditAudio(ctx context.Context, in *BatchEditAudioPortalRequest, opts ...grpc.CallOption) (*AudioPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AudioPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchEditAudio_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -496,10 +576,30 @@ func (c *baseStaticPortalClient) AddAudioCategory(ctx context.Context, in *AddAu
 	return out, nil
 }
 
+func (c *baseStaticPortalClient) BatchAddAudioCategory(ctx context.Context, in *BatchAddAudioCategoryPortalRequest, opts ...grpc.CallOption) (*AudioCategoryPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AudioCategoryPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchAddAudioCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseStaticPortalClient) EditAudioCategory(ctx context.Context, in *EditAudioCategoryPortalRequest, opts ...grpc.CallOption) (*AudioCategoryPortalDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AudioCategoryPortalDetailReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_EditAudioCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalClient) BatchEditAudioCategory(ctx context.Context, in *BatchEditAudioCategoryPortalRequest, opts ...grpc.CallOption) (*AudioCategoryPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AudioCategoryPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchEditAudioCategory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -576,7 +676,7 @@ func (c *baseStaticPortalClient) ListAudioCategory(ctx context.Context, in *List
 	return out, nil
 }
 
-func (c *baseStaticPortalClient) AllAudioCategory(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AudioCategoryPortalMultiReply, error) {
+func (c *baseStaticPortalClient) AllAudioCategory(ctx context.Context, in *AllAudioCategoryPortalRequest, opts ...grpc.CallOption) (*AudioCategoryPortalMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AudioCategoryPortalMultiReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_AllAudioCategory_FullMethodName, in, out, cOpts...)
@@ -606,10 +706,30 @@ func (c *baseStaticPortalClient) AddFile(ctx context.Context, in *AddFilePortalR
 	return out, nil
 }
 
+func (c *baseStaticPortalClient) BatchAddFile(ctx context.Context, in *BatchAddFilePortalRequest, opts ...grpc.CallOption) (*FilePortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FilePortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchAddFile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseStaticPortalClient) EditFile(ctx context.Context, in *EditFilePortalRequest, opts ...grpc.CallOption) (*FilePortalDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(FilePortalDetailReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_EditFile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalClient) BatchEditFile(ctx context.Context, in *BatchEditFilePortalRequest, opts ...grpc.CallOption) (*FilePortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FilePortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchEditFile_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -706,10 +826,30 @@ func (c *baseStaticPortalClient) AddFileCategory(ctx context.Context, in *AddFil
 	return out, nil
 }
 
+func (c *baseStaticPortalClient) BatchAddFileCategory(ctx context.Context, in *BatchAddFileCategoryPortalRequest, opts ...grpc.CallOption) (*FileCategoryPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FileCategoryPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchAddFileCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseStaticPortalClient) EditFileCategory(ctx context.Context, in *EditFileCategoryPortalRequest, opts ...grpc.CallOption) (*FileCategoryPortalDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(FileCategoryPortalDetailReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_EditFileCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalClient) BatchEditFileCategory(ctx context.Context, in *BatchEditFileCategoryPortalRequest, opts ...grpc.CallOption) (*FileCategoryPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FileCategoryPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchEditFileCategory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -786,7 +926,7 @@ func (c *baseStaticPortalClient) ListFileCategory(ctx context.Context, in *ListF
 	return out, nil
 }
 
-func (c *baseStaticPortalClient) AllFileCategory(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*FileCategoryPortalMultiReply, error) {
+func (c *baseStaticPortalClient) AllFileCategory(ctx context.Context, in *AllFileCategoryPortalRequest, opts ...grpc.CallOption) (*FileCategoryPortalMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(FileCategoryPortalMultiReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_AllFileCategory_FullMethodName, in, out, cOpts...)
@@ -816,10 +956,30 @@ func (c *baseStaticPortalClient) AddImage(ctx context.Context, in *AddImagePorta
 	return out, nil
 }
 
+func (c *baseStaticPortalClient) BatchAddImage(ctx context.Context, in *BatchAddImagePortalRequest, opts ...grpc.CallOption) (*ImagePortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ImagePortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchAddImage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseStaticPortalClient) EditImage(ctx context.Context, in *EditImagePortalRequest, opts ...grpc.CallOption) (*ImagePortalDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ImagePortalDetailReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_EditImage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalClient) BatchEditImage(ctx context.Context, in *BatchEditImagePortalRequest, opts ...grpc.CallOption) (*ImagePortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ImagePortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchEditImage_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -916,10 +1076,30 @@ func (c *baseStaticPortalClient) AddImageCategory(ctx context.Context, in *AddIm
 	return out, nil
 }
 
+func (c *baseStaticPortalClient) BatchAddImageCategory(ctx context.Context, in *BatchAddImageCategoryPortalRequest, opts ...grpc.CallOption) (*ImageCategoryPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ImageCategoryPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchAddImageCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseStaticPortalClient) EditImageCategory(ctx context.Context, in *EditImageCategoryPortalRequest, opts ...grpc.CallOption) (*ImageCategoryPortalDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ImageCategoryPortalDetailReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_EditImageCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalClient) BatchEditImageCategory(ctx context.Context, in *BatchEditImageCategoryPortalRequest, opts ...grpc.CallOption) (*ImageCategoryPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ImageCategoryPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchEditImageCategory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -996,7 +1176,7 @@ func (c *baseStaticPortalClient) ListImageCategory(ctx context.Context, in *List
 	return out, nil
 }
 
-func (c *baseStaticPortalClient) AllImageCategory(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ImageCategoryPortalMultiReply, error) {
+func (c *baseStaticPortalClient) AllImageCategory(ctx context.Context, in *AllImageCategoryPortalRequest, opts ...grpc.CallOption) (*ImageCategoryPortalMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ImageCategoryPortalMultiReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_AllImageCategory_FullMethodName, in, out, cOpts...)
@@ -1106,7 +1286,7 @@ func (c *baseStaticPortalClient) ListSecret(ctx context.Context, in *ListSecretP
 	return out, nil
 }
 
-func (c *baseStaticPortalClient) AllSecret(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*SecretPortalMultiReply, error) {
+func (c *baseStaticPortalClient) AllSecret(ctx context.Context, in *AllSecretPortalRequest, opts ...grpc.CallOption) (*SecretPortalMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SecretPortalMultiReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_AllSecret_FullMethodName, in, out, cOpts...)
@@ -1156,10 +1336,30 @@ func (c *baseStaticPortalClient) AddTag(ctx context.Context, in *AddTagPortalReq
 	return out, nil
 }
 
+func (c *baseStaticPortalClient) BatchAddTag(ctx context.Context, in *BatchAddTagPortalRequest, opts ...grpc.CallOption) (*TagPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TagPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchAddTag_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseStaticPortalClient) EditTag(ctx context.Context, in *EditTagPortalRequest, opts ...grpc.CallOption) (*TagPortalDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(TagPortalDetailReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_EditTag_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalClient) BatchEditTag(ctx context.Context, in *BatchEditTagPortalRequest, opts ...grpc.CallOption) (*TagPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TagPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchEditTag_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1236,7 +1436,7 @@ func (c *baseStaticPortalClient) ListTag(ctx context.Context, in *ListTagPortalR
 	return out, nil
 }
 
-func (c *baseStaticPortalClient) AllTag(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TagPortalMultiReply, error) {
+func (c *baseStaticPortalClient) AllTag(ctx context.Context, in *AllTagPortalRequest, opts ...grpc.CallOption) (*TagPortalMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(TagPortalMultiReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_AllTag_FullMethodName, in, out, cOpts...)
@@ -1250,6 +1450,26 @@ func (c *baseStaticPortalClient) RestoreTag(ctx context.Context, in *RestoreTagP
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(TagPortalDetailReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_RestoreTag_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalClient) MultiUploadTask(ctx context.Context, in *MultiUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UploadTaskPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_MultiUploadTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalClient) QueryOneUploadTask(ctx context.Context, in *QueryUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UploadTaskPortalDetailReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_QueryOneUploadTask_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1296,10 +1516,30 @@ func (c *baseStaticPortalClient) AddVideo(ctx context.Context, in *AddVideoPorta
 	return out, nil
 }
 
+func (c *baseStaticPortalClient) BatchAddVideo(ctx context.Context, in *BatchAddVideoPortalRequest, opts ...grpc.CallOption) (*VideoPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VideoPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchAddVideo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseStaticPortalClient) EditVideo(ctx context.Context, in *EditVideoPortalRequest, opts ...grpc.CallOption) (*VideoPortalDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(VideoPortalDetailReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_EditVideo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalClient) BatchEditVideo(ctx context.Context, in *BatchEditVideoPortalRequest, opts ...grpc.CallOption) (*VideoPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VideoPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchEditVideo_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1396,10 +1636,30 @@ func (c *baseStaticPortalClient) AddVideoCategory(ctx context.Context, in *AddVi
 	return out, nil
 }
 
+func (c *baseStaticPortalClient) BatchAddVideoCategory(ctx context.Context, in *BatchAddVideoCategoryPortalRequest, opts ...grpc.CallOption) (*VideoCategoryPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VideoCategoryPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchAddVideoCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseStaticPortalClient) EditVideoCategory(ctx context.Context, in *EditVideoCategoryPortalRequest, opts ...grpc.CallOption) (*VideoCategoryPortalDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(VideoCategoryPortalDetailReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_EditVideoCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalClient) BatchEditVideoCategory(ctx context.Context, in *BatchEditVideoCategoryPortalRequest, opts ...grpc.CallOption) (*VideoCategoryPortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VideoCategoryPortalMultiReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_BatchEditVideoCategory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1476,7 +1736,7 @@ func (c *baseStaticPortalClient) ListVideoCategory(ctx context.Context, in *List
 	return out, nil
 }
 
-func (c *baseStaticPortalClient) AllVideoCategory(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*VideoCategoryPortalMultiReply, error) {
+func (c *baseStaticPortalClient) AllVideoCategory(ctx context.Context, in *AllVideoCategoryPortalRequest, opts ...grpc.CallOption) (*VideoCategoryPortalMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(VideoCategoryPortalMultiReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_AllVideoCategory_FullMethodName, in, out, cOpts...)
@@ -1504,8 +1764,12 @@ type BaseStaticPortalServer interface {
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 添加音频
 	AddAudio(context.Context, *AddAudioPortalRequest) (*AudioPortalDetailReply, error)
+	// 批量添加音频
+	BatchAddAudio(context.Context, *BatchAddAudioPortalRequest) (*AudioPortalMultiReply, error)
 	// 编辑音频
 	EditAudio(context.Context, *EditAudioPortalRequest) (*AudioPortalDetailReply, error)
+	// 批量编辑音频
+	BatchEditAudio(context.Context, *BatchEditAudioPortalRequest) (*AudioPortalMultiReply, error)
 	// 获取音频详情
 	DetailAudio(context.Context, *OneAudioPortalRequest) (*AudioPortalDetailReply, error)
 	// 批量获取音频详情
@@ -1524,8 +1788,12 @@ type BaseStaticPortalServer interface {
 	RestoreAudio(context.Context, *RestoreAudioPortalRequest) (*AudioPortalDetailReply, error)
 	// 添加音频分类
 	AddAudioCategory(context.Context, *AddAudioCategoryPortalRequest) (*AudioCategoryPortalDetailReply, error)
+	// 批量添加音频分类
+	BatchAddAudioCategory(context.Context, *BatchAddAudioCategoryPortalRequest) (*AudioCategoryPortalMultiReply, error)
 	// 编辑音频分类
 	EditAudioCategory(context.Context, *EditAudioCategoryPortalRequest) (*AudioCategoryPortalDetailReply, error)
+	// 批量编辑音频分类
+	BatchEditAudioCategory(context.Context, *BatchEditAudioCategoryPortalRequest) (*AudioCategoryPortalMultiReply, error)
 	// 获取音频分类详情
 	DetailAudioCategory(context.Context, *OneAudioCategoryPortalRequest) (*AudioCategoryPortalDetailReply, error)
 	// 批量获取音频分类详情
@@ -1541,13 +1809,17 @@ type BaseStaticPortalServer interface {
 	// 获取音频分类列表
 	ListAudioCategory(context.Context, *ListAudioCategoryPortalRequest) (*AudioCategoryPortalListReply, error)
 	// 获取所有音频分类
-	AllAudioCategory(context.Context, *emptypb.Empty) (*AudioCategoryPortalMultiReply, error)
+	AllAudioCategory(context.Context, *AllAudioCategoryPortalRequest) (*AudioCategoryPortalMultiReply, error)
 	// 恢复音频分类归档
 	RestoreAudioCategory(context.Context, *RestoreAudioCategoryPortalRequest) (*AudioCategoryPortalDetailReply, error)
 	// 添加文件
 	AddFile(context.Context, *AddFilePortalRequest) (*FilePortalDetailReply, error)
+	// 批量添加文件
+	BatchAddFile(context.Context, *BatchAddFilePortalRequest) (*FilePortalMultiReply, error)
 	// 编辑文件
 	EditFile(context.Context, *EditFilePortalRequest) (*FilePortalDetailReply, error)
+	// 批量编辑文件
+	BatchEditFile(context.Context, *BatchEditFilePortalRequest) (*FilePortalMultiReply, error)
 	// 获取文件详情
 	DetailFile(context.Context, *OneFilePortalRequest) (*FilePortalDetailReply, error)
 	// 批量获取文件详情
@@ -1566,8 +1838,12 @@ type BaseStaticPortalServer interface {
 	RestoreFile(context.Context, *RestoreFilePortalRequest) (*FilePortalDetailReply, error)
 	// 添加文件分类
 	AddFileCategory(context.Context, *AddFileCategoryPortalRequest) (*FileCategoryPortalDetailReply, error)
+	// 批量添加文件分类
+	BatchAddFileCategory(context.Context, *BatchAddFileCategoryPortalRequest) (*FileCategoryPortalMultiReply, error)
 	// 编辑文件分类
 	EditFileCategory(context.Context, *EditFileCategoryPortalRequest) (*FileCategoryPortalDetailReply, error)
+	// 批量编辑文件分类
+	BatchEditFileCategory(context.Context, *BatchEditFileCategoryPortalRequest) (*FileCategoryPortalMultiReply, error)
 	// 获取文件分类详情
 	DetailFileCategory(context.Context, *OneFileCategoryPortalRequest) (*FileCategoryPortalDetailReply, error)
 	// 批量获取文件分类详情
@@ -1583,13 +1859,17 @@ type BaseStaticPortalServer interface {
 	// 获取文件分类列表
 	ListFileCategory(context.Context, *ListFileCategoryPortalRequest) (*FileCategoryPortalListReply, error)
 	// 获取所有文件分类
-	AllFileCategory(context.Context, *emptypb.Empty) (*FileCategoryPortalMultiReply, error)
+	AllFileCategory(context.Context, *AllFileCategoryPortalRequest) (*FileCategoryPortalMultiReply, error)
 	// 恢复文件分类归档
 	RestoreFileCategory(context.Context, *RestoreFileCategoryPortalRequest) (*FileCategoryPortalDetailReply, error)
 	// 添加图片
 	AddImage(context.Context, *AddImagePortalRequest) (*ImagePortalDetailReply, error)
+	// 批量添加图片
+	BatchAddImage(context.Context, *BatchAddImagePortalRequest) (*ImagePortalMultiReply, error)
 	// 编辑图片
 	EditImage(context.Context, *EditImagePortalRequest) (*ImagePortalDetailReply, error)
+	// 批量编辑图片
+	BatchEditImage(context.Context, *BatchEditImagePortalRequest) (*ImagePortalMultiReply, error)
 	// 获取图片详情
 	DetailImage(context.Context, *OneImagePortalRequest) (*ImagePortalDetailReply, error)
 	// 批量获取图片详情
@@ -1608,8 +1888,12 @@ type BaseStaticPortalServer interface {
 	RestoreImage(context.Context, *RestoreImagePortalRequest) (*ImagePortalDetailReply, error)
 	// 添加图片分类
 	AddImageCategory(context.Context, *AddImageCategoryPortalRequest) (*ImageCategoryPortalDetailReply, error)
+	// 批量添加图片分类
+	BatchAddImageCategory(context.Context, *BatchAddImageCategoryPortalRequest) (*ImageCategoryPortalMultiReply, error)
 	// 编辑图片分类
 	EditImageCategory(context.Context, *EditImageCategoryPortalRequest) (*ImageCategoryPortalDetailReply, error)
+	// 批量编辑图片分类
+	BatchEditImageCategory(context.Context, *BatchEditImageCategoryPortalRequest) (*ImageCategoryPortalMultiReply, error)
 	// 获取图片分类详情
 	DetailImageCategory(context.Context, *OneImageCategoryPortalRequest) (*ImageCategoryPortalDetailReply, error)
 	// 批量获取图片分类详情
@@ -1625,7 +1909,7 @@ type BaseStaticPortalServer interface {
 	// 获取图片分类列表
 	ListImageCategory(context.Context, *ListImageCategoryPortalRequest) (*ImageCategoryPortalListReply, error)
 	// 获取所有图片分类
-	AllImageCategory(context.Context, *emptypb.Empty) (*ImageCategoryPortalMultiReply, error)
+	AllImageCategory(context.Context, *AllImageCategoryPortalRequest) (*ImageCategoryPortalMultiReply, error)
 	// 恢复图片分类归档
 	RestoreImageCategory(context.Context, *RestoreImageCategoryPortalRequest) (*ImageCategoryPortalDetailReply, error)
 	// 添加存储配置
@@ -1647,7 +1931,7 @@ type BaseStaticPortalServer interface {
 	// 获取存储配置列表
 	ListSecret(context.Context, *ListSecretPortalRequest) (*SecretPortalListReply, error)
 	// 获取所有存储配置
-	AllSecret(context.Context, *emptypb.Empty) (*SecretPortalMultiReply, error)
+	AllSecret(context.Context, *AllSecretPortalRequest) (*SecretPortalMultiReply, error)
 	// 批量启用存储配置
 	EnableSecret(context.Context, *MultiSecretPortalRequest) (*v1.BigNum, error)
 	// 批量禁用存储配置
@@ -1656,8 +1940,12 @@ type BaseStaticPortalServer interface {
 	RestoreSecret(context.Context, *RestoreSecretPortalRequest) (*SecretPortalDetailReply, error)
 	// 添加标签
 	AddTag(context.Context, *AddTagPortalRequest) (*TagPortalDetailReply, error)
+	// 批量添加标签
+	BatchAddTag(context.Context, *BatchAddTagPortalRequest) (*TagPortalMultiReply, error)
 	// 编辑标签
 	EditTag(context.Context, *EditTagPortalRequest) (*TagPortalDetailReply, error)
+	// 批量编辑标签
+	BatchEditTag(context.Context, *BatchEditTagPortalRequest) (*TagPortalMultiReply, error)
 	// 获取标签详情
 	DetailTag(context.Context, *OneTagPortalRequest) (*TagPortalDetailReply, error)
 	// 批量获取标签详情
@@ -1673,9 +1961,13 @@ type BaseStaticPortalServer interface {
 	// 获取标签列表
 	ListTag(context.Context, *ListTagPortalRequest) (*TagPortalListReply, error)
 	// 获取所有标签
-	AllTag(context.Context, *emptypb.Empty) (*TagPortalMultiReply, error)
+	AllTag(context.Context, *AllTagPortalRequest) (*TagPortalMultiReply, error)
 	// 恢复标签归档
 	RestoreTag(context.Context, *RestoreTagPortalRequest) (*TagPortalDetailReply, error)
+	// 批量获取上传任务详情
+	MultiUploadTask(context.Context, *MultiUploadTaskPortalRequest) (*UploadTaskPortalMultiReply, error)
+	// 查询单个上传任务
+	QueryOneUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error)
 	// 查询上传任务
 	QueryUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*UploadTaskPortalMultiReply, error)
 	// 查询上传任务数量
@@ -1684,8 +1976,12 @@ type BaseStaticPortalServer interface {
 	ListUploadTask(context.Context, *ListUploadTaskPortalRequest) (*UploadTaskPortalListReply, error)
 	// 添加视频
 	AddVideo(context.Context, *AddVideoPortalRequest) (*VideoPortalDetailReply, error)
+	// 批量添加视频
+	BatchAddVideo(context.Context, *BatchAddVideoPortalRequest) (*VideoPortalMultiReply, error)
 	// 编辑视频
 	EditVideo(context.Context, *EditVideoPortalRequest) (*VideoPortalDetailReply, error)
+	// 批量编辑视频
+	BatchEditVideo(context.Context, *BatchEditVideoPortalRequest) (*VideoPortalMultiReply, error)
 	// 获取视频详情
 	DetailVideo(context.Context, *OneVideoPortalRequest) (*VideoPortalDetailReply, error)
 	// 批量获取视频详情
@@ -1704,8 +2000,12 @@ type BaseStaticPortalServer interface {
 	RestoreVideo(context.Context, *RestoreVideoPortalRequest) (*VideoPortalDetailReply, error)
 	// 添加视频分类
 	AddVideoCategory(context.Context, *AddVideoCategoryPortalRequest) (*VideoCategoryPortalDetailReply, error)
+	// 批量添加视频分类
+	BatchAddVideoCategory(context.Context, *BatchAddVideoCategoryPortalRequest) (*VideoCategoryPortalMultiReply, error)
 	// 编辑视频分类
 	EditVideoCategory(context.Context, *EditVideoCategoryPortalRequest) (*VideoCategoryPortalDetailReply, error)
+	// 批量编辑视频分类
+	BatchEditVideoCategory(context.Context, *BatchEditVideoCategoryPortalRequest) (*VideoCategoryPortalMultiReply, error)
 	// 获取视频分类详情
 	DetailVideoCategory(context.Context, *OneVideoCategoryPortalRequest) (*VideoCategoryPortalDetailReply, error)
 	// 批量获取视频分类详情
@@ -1721,7 +2021,7 @@ type BaseStaticPortalServer interface {
 	// 获取视频分类列表
 	ListVideoCategory(context.Context, *ListVideoCategoryPortalRequest) (*VideoCategoryPortalListReply, error)
 	// 获取所有视频分类
-	AllVideoCategory(context.Context, *emptypb.Empty) (*VideoCategoryPortalMultiReply, error)
+	AllVideoCategory(context.Context, *AllVideoCategoryPortalRequest) (*VideoCategoryPortalMultiReply, error)
 	// 恢复视频分类归档
 	RestoreVideoCategory(context.Context, *RestoreVideoCategoryPortalRequest) (*VideoCategoryPortalDetailReply, error)
 	mustEmbedUnimplementedBaseStaticPortalServer()
@@ -1740,8 +2040,14 @@ func (UnimplementedBaseStaticPortalServer) Health(context.Context, *emptypb.Empt
 func (UnimplementedBaseStaticPortalServer) AddAudio(context.Context, *AddAudioPortalRequest) (*AudioPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddAudio not implemented")
 }
+func (UnimplementedBaseStaticPortalServer) BatchAddAudio(context.Context, *BatchAddAudioPortalRequest) (*AudioPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchAddAudio not implemented")
+}
 func (UnimplementedBaseStaticPortalServer) EditAudio(context.Context, *EditAudioPortalRequest) (*AudioPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditAudio not implemented")
+}
+func (UnimplementedBaseStaticPortalServer) BatchEditAudio(context.Context, *BatchEditAudioPortalRequest) (*AudioPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchEditAudio not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) DetailAudio(context.Context, *OneAudioPortalRequest) (*AudioPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailAudio not implemented")
@@ -1770,8 +2076,14 @@ func (UnimplementedBaseStaticPortalServer) RestoreAudio(context.Context, *Restor
 func (UnimplementedBaseStaticPortalServer) AddAudioCategory(context.Context, *AddAudioCategoryPortalRequest) (*AudioCategoryPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddAudioCategory not implemented")
 }
+func (UnimplementedBaseStaticPortalServer) BatchAddAudioCategory(context.Context, *BatchAddAudioCategoryPortalRequest) (*AudioCategoryPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchAddAudioCategory not implemented")
+}
 func (UnimplementedBaseStaticPortalServer) EditAudioCategory(context.Context, *EditAudioCategoryPortalRequest) (*AudioCategoryPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditAudioCategory not implemented")
+}
+func (UnimplementedBaseStaticPortalServer) BatchEditAudioCategory(context.Context, *BatchEditAudioCategoryPortalRequest) (*AudioCategoryPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchEditAudioCategory not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) DetailAudioCategory(context.Context, *OneAudioCategoryPortalRequest) (*AudioCategoryPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailAudioCategory not implemented")
@@ -1794,7 +2106,7 @@ func (UnimplementedBaseStaticPortalServer) CountAudioCategory(context.Context, *
 func (UnimplementedBaseStaticPortalServer) ListAudioCategory(context.Context, *ListAudioCategoryPortalRequest) (*AudioCategoryPortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAudioCategory not implemented")
 }
-func (UnimplementedBaseStaticPortalServer) AllAudioCategory(context.Context, *emptypb.Empty) (*AudioCategoryPortalMultiReply, error) {
+func (UnimplementedBaseStaticPortalServer) AllAudioCategory(context.Context, *AllAudioCategoryPortalRequest) (*AudioCategoryPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllAudioCategory not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) RestoreAudioCategory(context.Context, *RestoreAudioCategoryPortalRequest) (*AudioCategoryPortalDetailReply, error) {
@@ -1803,8 +2115,14 @@ func (UnimplementedBaseStaticPortalServer) RestoreAudioCategory(context.Context,
 func (UnimplementedBaseStaticPortalServer) AddFile(context.Context, *AddFilePortalRequest) (*FilePortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddFile not implemented")
 }
+func (UnimplementedBaseStaticPortalServer) BatchAddFile(context.Context, *BatchAddFilePortalRequest) (*FilePortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchAddFile not implemented")
+}
 func (UnimplementedBaseStaticPortalServer) EditFile(context.Context, *EditFilePortalRequest) (*FilePortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditFile not implemented")
+}
+func (UnimplementedBaseStaticPortalServer) BatchEditFile(context.Context, *BatchEditFilePortalRequest) (*FilePortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchEditFile not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) DetailFile(context.Context, *OneFilePortalRequest) (*FilePortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailFile not implemented")
@@ -1833,8 +2151,14 @@ func (UnimplementedBaseStaticPortalServer) RestoreFile(context.Context, *Restore
 func (UnimplementedBaseStaticPortalServer) AddFileCategory(context.Context, *AddFileCategoryPortalRequest) (*FileCategoryPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddFileCategory not implemented")
 }
+func (UnimplementedBaseStaticPortalServer) BatchAddFileCategory(context.Context, *BatchAddFileCategoryPortalRequest) (*FileCategoryPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchAddFileCategory not implemented")
+}
 func (UnimplementedBaseStaticPortalServer) EditFileCategory(context.Context, *EditFileCategoryPortalRequest) (*FileCategoryPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditFileCategory not implemented")
+}
+func (UnimplementedBaseStaticPortalServer) BatchEditFileCategory(context.Context, *BatchEditFileCategoryPortalRequest) (*FileCategoryPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchEditFileCategory not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) DetailFileCategory(context.Context, *OneFileCategoryPortalRequest) (*FileCategoryPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailFileCategory not implemented")
@@ -1857,7 +2181,7 @@ func (UnimplementedBaseStaticPortalServer) CountFileCategory(context.Context, *Q
 func (UnimplementedBaseStaticPortalServer) ListFileCategory(context.Context, *ListFileCategoryPortalRequest) (*FileCategoryPortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListFileCategory not implemented")
 }
-func (UnimplementedBaseStaticPortalServer) AllFileCategory(context.Context, *emptypb.Empty) (*FileCategoryPortalMultiReply, error) {
+func (UnimplementedBaseStaticPortalServer) AllFileCategory(context.Context, *AllFileCategoryPortalRequest) (*FileCategoryPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllFileCategory not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) RestoreFileCategory(context.Context, *RestoreFileCategoryPortalRequest) (*FileCategoryPortalDetailReply, error) {
@@ -1866,8 +2190,14 @@ func (UnimplementedBaseStaticPortalServer) RestoreFileCategory(context.Context, 
 func (UnimplementedBaseStaticPortalServer) AddImage(context.Context, *AddImagePortalRequest) (*ImagePortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddImage not implemented")
 }
+func (UnimplementedBaseStaticPortalServer) BatchAddImage(context.Context, *BatchAddImagePortalRequest) (*ImagePortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchAddImage not implemented")
+}
 func (UnimplementedBaseStaticPortalServer) EditImage(context.Context, *EditImagePortalRequest) (*ImagePortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditImage not implemented")
+}
+func (UnimplementedBaseStaticPortalServer) BatchEditImage(context.Context, *BatchEditImagePortalRequest) (*ImagePortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchEditImage not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) DetailImage(context.Context, *OneImagePortalRequest) (*ImagePortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailImage not implemented")
@@ -1896,8 +2226,14 @@ func (UnimplementedBaseStaticPortalServer) RestoreImage(context.Context, *Restor
 func (UnimplementedBaseStaticPortalServer) AddImageCategory(context.Context, *AddImageCategoryPortalRequest) (*ImageCategoryPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddImageCategory not implemented")
 }
+func (UnimplementedBaseStaticPortalServer) BatchAddImageCategory(context.Context, *BatchAddImageCategoryPortalRequest) (*ImageCategoryPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchAddImageCategory not implemented")
+}
 func (UnimplementedBaseStaticPortalServer) EditImageCategory(context.Context, *EditImageCategoryPortalRequest) (*ImageCategoryPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditImageCategory not implemented")
+}
+func (UnimplementedBaseStaticPortalServer) BatchEditImageCategory(context.Context, *BatchEditImageCategoryPortalRequest) (*ImageCategoryPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchEditImageCategory not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) DetailImageCategory(context.Context, *OneImageCategoryPortalRequest) (*ImageCategoryPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailImageCategory not implemented")
@@ -1920,7 +2256,7 @@ func (UnimplementedBaseStaticPortalServer) CountImageCategory(context.Context, *
 func (UnimplementedBaseStaticPortalServer) ListImageCategory(context.Context, *ListImageCategoryPortalRequest) (*ImageCategoryPortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListImageCategory not implemented")
 }
-func (UnimplementedBaseStaticPortalServer) AllImageCategory(context.Context, *emptypb.Empty) (*ImageCategoryPortalMultiReply, error) {
+func (UnimplementedBaseStaticPortalServer) AllImageCategory(context.Context, *AllImageCategoryPortalRequest) (*ImageCategoryPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllImageCategory not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) RestoreImageCategory(context.Context, *RestoreImageCategoryPortalRequest) (*ImageCategoryPortalDetailReply, error) {
@@ -1953,7 +2289,7 @@ func (UnimplementedBaseStaticPortalServer) CountSecret(context.Context, *QuerySe
 func (UnimplementedBaseStaticPortalServer) ListSecret(context.Context, *ListSecretPortalRequest) (*SecretPortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSecret not implemented")
 }
-func (UnimplementedBaseStaticPortalServer) AllSecret(context.Context, *emptypb.Empty) (*SecretPortalMultiReply, error) {
+func (UnimplementedBaseStaticPortalServer) AllSecret(context.Context, *AllSecretPortalRequest) (*SecretPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllSecret not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) EnableSecret(context.Context, *MultiSecretPortalRequest) (*v1.BigNum, error) {
@@ -1968,8 +2304,14 @@ func (UnimplementedBaseStaticPortalServer) RestoreSecret(context.Context, *Resto
 func (UnimplementedBaseStaticPortalServer) AddTag(context.Context, *AddTagPortalRequest) (*TagPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddTag not implemented")
 }
+func (UnimplementedBaseStaticPortalServer) BatchAddTag(context.Context, *BatchAddTagPortalRequest) (*TagPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchAddTag not implemented")
+}
 func (UnimplementedBaseStaticPortalServer) EditTag(context.Context, *EditTagPortalRequest) (*TagPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditTag not implemented")
+}
+func (UnimplementedBaseStaticPortalServer) BatchEditTag(context.Context, *BatchEditTagPortalRequest) (*TagPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchEditTag not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) DetailTag(context.Context, *OneTagPortalRequest) (*TagPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailTag not implemented")
@@ -1992,11 +2334,17 @@ func (UnimplementedBaseStaticPortalServer) CountTag(context.Context, *QueryTagPo
 func (UnimplementedBaseStaticPortalServer) ListTag(context.Context, *ListTagPortalRequest) (*TagPortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListTag not implemented")
 }
-func (UnimplementedBaseStaticPortalServer) AllTag(context.Context, *emptypb.Empty) (*TagPortalMultiReply, error) {
+func (UnimplementedBaseStaticPortalServer) AllTag(context.Context, *AllTagPortalRequest) (*TagPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllTag not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) RestoreTag(context.Context, *RestoreTagPortalRequest) (*TagPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreTag not implemented")
+}
+func (UnimplementedBaseStaticPortalServer) MultiUploadTask(context.Context, *MultiUploadTaskPortalRequest) (*UploadTaskPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiUploadTask not implemented")
+}
+func (UnimplementedBaseStaticPortalServer) QueryOneUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneUploadTask not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) QueryUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*UploadTaskPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryUploadTask not implemented")
@@ -2010,8 +2358,14 @@ func (UnimplementedBaseStaticPortalServer) ListUploadTask(context.Context, *List
 func (UnimplementedBaseStaticPortalServer) AddVideo(context.Context, *AddVideoPortalRequest) (*VideoPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddVideo not implemented")
 }
+func (UnimplementedBaseStaticPortalServer) BatchAddVideo(context.Context, *BatchAddVideoPortalRequest) (*VideoPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchAddVideo not implemented")
+}
 func (UnimplementedBaseStaticPortalServer) EditVideo(context.Context, *EditVideoPortalRequest) (*VideoPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditVideo not implemented")
+}
+func (UnimplementedBaseStaticPortalServer) BatchEditVideo(context.Context, *BatchEditVideoPortalRequest) (*VideoPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchEditVideo not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) DetailVideo(context.Context, *OneVideoPortalRequest) (*VideoPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailVideo not implemented")
@@ -2040,8 +2394,14 @@ func (UnimplementedBaseStaticPortalServer) RestoreVideo(context.Context, *Restor
 func (UnimplementedBaseStaticPortalServer) AddVideoCategory(context.Context, *AddVideoCategoryPortalRequest) (*VideoCategoryPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddVideoCategory not implemented")
 }
+func (UnimplementedBaseStaticPortalServer) BatchAddVideoCategory(context.Context, *BatchAddVideoCategoryPortalRequest) (*VideoCategoryPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchAddVideoCategory not implemented")
+}
 func (UnimplementedBaseStaticPortalServer) EditVideoCategory(context.Context, *EditVideoCategoryPortalRequest) (*VideoCategoryPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditVideoCategory not implemented")
+}
+func (UnimplementedBaseStaticPortalServer) BatchEditVideoCategory(context.Context, *BatchEditVideoCategoryPortalRequest) (*VideoCategoryPortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchEditVideoCategory not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) DetailVideoCategory(context.Context, *OneVideoCategoryPortalRequest) (*VideoCategoryPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailVideoCategory not implemented")
@@ -2064,7 +2424,7 @@ func (UnimplementedBaseStaticPortalServer) CountVideoCategory(context.Context, *
 func (UnimplementedBaseStaticPortalServer) ListVideoCategory(context.Context, *ListVideoCategoryPortalRequest) (*VideoCategoryPortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListVideoCategory not implemented")
 }
-func (UnimplementedBaseStaticPortalServer) AllVideoCategory(context.Context, *emptypb.Empty) (*VideoCategoryPortalMultiReply, error) {
+func (UnimplementedBaseStaticPortalServer) AllVideoCategory(context.Context, *AllVideoCategoryPortalRequest) (*VideoCategoryPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllVideoCategory not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) RestoreVideoCategory(context.Context, *RestoreVideoCategoryPortalRequest) (*VideoCategoryPortalDetailReply, error) {
@@ -2127,6 +2487,24 @@ func _BaseStaticPortal_AddAudio_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseStaticPortal_BatchAddAudio_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchAddAudioPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchAddAudio(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchAddAudio_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchAddAudio(ctx, req.(*BatchAddAudioPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseStaticPortal_EditAudio_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditAudioPortalRequest)
 	if err := dec(in); err != nil {
@@ -2141,6 +2519,24 @@ func _BaseStaticPortal_EditAudio_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStaticPortalServer).EditAudio(ctx, req.(*EditAudioPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortal_BatchEditAudio_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchEditAudioPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchEditAudio(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchEditAudio_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchEditAudio(ctx, req.(*BatchEditAudioPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2307,6 +2703,24 @@ func _BaseStaticPortal_AddAudioCategory_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseStaticPortal_BatchAddAudioCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchAddAudioCategoryPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchAddAudioCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchAddAudioCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchAddAudioCategory(ctx, req.(*BatchAddAudioCategoryPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseStaticPortal_EditAudioCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditAudioCategoryPortalRequest)
 	if err := dec(in); err != nil {
@@ -2321,6 +2735,24 @@ func _BaseStaticPortal_EditAudioCategory_Handler(srv interface{}, ctx context.Co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStaticPortalServer).EditAudioCategory(ctx, req.(*EditAudioCategoryPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortal_BatchEditAudioCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchEditAudioCategoryPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchEditAudioCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchEditAudioCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchEditAudioCategory(ctx, req.(*BatchEditAudioCategoryPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2452,7 +2884,7 @@ func _BaseStaticPortal_ListAudioCategory_Handler(srv interface{}, ctx context.Co
 }
 
 func _BaseStaticPortal_AllAudioCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllAudioCategoryPortalRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -2464,7 +2896,7 @@ func _BaseStaticPortal_AllAudioCategory_Handler(srv interface{}, ctx context.Con
 		FullMethod: BaseStaticPortal_AllAudioCategory_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticPortalServer).AllAudioCategory(ctx, req.(*emptypb.Empty))
+		return srv.(BaseStaticPortalServer).AllAudioCategory(ctx, req.(*AllAudioCategoryPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2505,6 +2937,24 @@ func _BaseStaticPortal_AddFile_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseStaticPortal_BatchAddFile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchAddFilePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchAddFile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchAddFile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchAddFile(ctx, req.(*BatchAddFilePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseStaticPortal_EditFile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditFilePortalRequest)
 	if err := dec(in); err != nil {
@@ -2519,6 +2969,24 @@ func _BaseStaticPortal_EditFile_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStaticPortalServer).EditFile(ctx, req.(*EditFilePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortal_BatchEditFile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchEditFilePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchEditFile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchEditFile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchEditFile(ctx, req.(*BatchEditFilePortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2685,6 +3153,24 @@ func _BaseStaticPortal_AddFileCategory_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseStaticPortal_BatchAddFileCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchAddFileCategoryPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchAddFileCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchAddFileCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchAddFileCategory(ctx, req.(*BatchAddFileCategoryPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseStaticPortal_EditFileCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditFileCategoryPortalRequest)
 	if err := dec(in); err != nil {
@@ -2699,6 +3185,24 @@ func _BaseStaticPortal_EditFileCategory_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStaticPortalServer).EditFileCategory(ctx, req.(*EditFileCategoryPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortal_BatchEditFileCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchEditFileCategoryPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchEditFileCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchEditFileCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchEditFileCategory(ctx, req.(*BatchEditFileCategoryPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2830,7 +3334,7 @@ func _BaseStaticPortal_ListFileCategory_Handler(srv interface{}, ctx context.Con
 }
 
 func _BaseStaticPortal_AllFileCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllFileCategoryPortalRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -2842,7 +3346,7 @@ func _BaseStaticPortal_AllFileCategory_Handler(srv interface{}, ctx context.Cont
 		FullMethod: BaseStaticPortal_AllFileCategory_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticPortalServer).AllFileCategory(ctx, req.(*emptypb.Empty))
+		return srv.(BaseStaticPortalServer).AllFileCategory(ctx, req.(*AllFileCategoryPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2883,6 +3387,24 @@ func _BaseStaticPortal_AddImage_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseStaticPortal_BatchAddImage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchAddImagePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchAddImage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchAddImage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchAddImage(ctx, req.(*BatchAddImagePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseStaticPortal_EditImage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditImagePortalRequest)
 	if err := dec(in); err != nil {
@@ -2897,6 +3419,24 @@ func _BaseStaticPortal_EditImage_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStaticPortalServer).EditImage(ctx, req.(*EditImagePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortal_BatchEditImage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchEditImagePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchEditImage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchEditImage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchEditImage(ctx, req.(*BatchEditImagePortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3063,6 +3603,24 @@ func _BaseStaticPortal_AddImageCategory_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseStaticPortal_BatchAddImageCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchAddImageCategoryPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchAddImageCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchAddImageCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchAddImageCategory(ctx, req.(*BatchAddImageCategoryPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseStaticPortal_EditImageCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditImageCategoryPortalRequest)
 	if err := dec(in); err != nil {
@@ -3077,6 +3635,24 @@ func _BaseStaticPortal_EditImageCategory_Handler(srv interface{}, ctx context.Co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStaticPortalServer).EditImageCategory(ctx, req.(*EditImageCategoryPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortal_BatchEditImageCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchEditImageCategoryPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchEditImageCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchEditImageCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchEditImageCategory(ctx, req.(*BatchEditImageCategoryPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3208,7 +3784,7 @@ func _BaseStaticPortal_ListImageCategory_Handler(srv interface{}, ctx context.Co
 }
 
 func _BaseStaticPortal_AllImageCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllImageCategoryPortalRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -3220,7 +3796,7 @@ func _BaseStaticPortal_AllImageCategory_Handler(srv interface{}, ctx context.Con
 		FullMethod: BaseStaticPortal_AllImageCategory_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticPortalServer).AllImageCategory(ctx, req.(*emptypb.Empty))
+		return srv.(BaseStaticPortalServer).AllImageCategory(ctx, req.(*AllImageCategoryPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3406,7 +3982,7 @@ func _BaseStaticPortal_ListSecret_Handler(srv interface{}, ctx context.Context, 
 }
 
 func _BaseStaticPortal_AllSecret_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllSecretPortalRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -3418,7 +3994,7 @@ func _BaseStaticPortal_AllSecret_Handler(srv interface{}, ctx context.Context, d
 		FullMethod: BaseStaticPortal_AllSecret_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticPortalServer).AllSecret(ctx, req.(*emptypb.Empty))
+		return srv.(BaseStaticPortalServer).AllSecret(ctx, req.(*AllSecretPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3495,6 +4071,24 @@ func _BaseStaticPortal_AddTag_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseStaticPortal_BatchAddTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchAddTagPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchAddTag(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchAddTag_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchAddTag(ctx, req.(*BatchAddTagPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseStaticPortal_EditTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditTagPortalRequest)
 	if err := dec(in); err != nil {
@@ -3509,6 +4103,24 @@ func _BaseStaticPortal_EditTag_Handler(srv interface{}, ctx context.Context, dec
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStaticPortalServer).EditTag(ctx, req.(*EditTagPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortal_BatchEditTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchEditTagPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchEditTag(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchEditTag_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchEditTag(ctx, req.(*BatchEditTagPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3640,7 +4252,7 @@ func _BaseStaticPortal_ListTag_Handler(srv interface{}, ctx context.Context, dec
 }
 
 func _BaseStaticPortal_AllTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllTagPortalRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -3652,7 +4264,7 @@ func _BaseStaticPortal_AllTag_Handler(srv interface{}, ctx context.Context, dec 
 		FullMethod: BaseStaticPortal_AllTag_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticPortalServer).AllTag(ctx, req.(*emptypb.Empty))
+		return srv.(BaseStaticPortalServer).AllTag(ctx, req.(*AllTagPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3671,6 +4283,42 @@ func _BaseStaticPortal_RestoreTag_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStaticPortalServer).RestoreTag(ctx, req.(*RestoreTagPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortal_MultiUploadTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiUploadTaskPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).MultiUploadTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_MultiUploadTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).MultiUploadTask(ctx, req.(*MultiUploadTaskPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortal_QueryOneUploadTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryUploadTaskPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).QueryOneUploadTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_QueryOneUploadTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).QueryOneUploadTask(ctx, req.(*QueryUploadTaskPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3747,6 +4395,24 @@ func _BaseStaticPortal_AddVideo_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseStaticPortal_BatchAddVideo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchAddVideoPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchAddVideo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchAddVideo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchAddVideo(ctx, req.(*BatchAddVideoPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseStaticPortal_EditVideo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditVideoPortalRequest)
 	if err := dec(in); err != nil {
@@ -3761,6 +4427,24 @@ func _BaseStaticPortal_EditVideo_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStaticPortalServer).EditVideo(ctx, req.(*EditVideoPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortal_BatchEditVideo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchEditVideoPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchEditVideo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchEditVideo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchEditVideo(ctx, req.(*BatchEditVideoPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3927,6 +4611,24 @@ func _BaseStaticPortal_AddVideoCategory_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseStaticPortal_BatchAddVideoCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchAddVideoCategoryPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchAddVideoCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchAddVideoCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchAddVideoCategory(ctx, req.(*BatchAddVideoCategoryPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseStaticPortal_EditVideoCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditVideoCategoryPortalRequest)
 	if err := dec(in); err != nil {
@@ -3941,6 +4643,24 @@ func _BaseStaticPortal_EditVideoCategory_Handler(srv interface{}, ctx context.Co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStaticPortalServer).EditVideoCategory(ctx, req.(*EditVideoCategoryPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortal_BatchEditVideoCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchEditVideoCategoryPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).BatchEditVideoCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_BatchEditVideoCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).BatchEditVideoCategory(ctx, req.(*BatchEditVideoCategoryPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -4072,7 +4792,7 @@ func _BaseStaticPortal_ListVideoCategory_Handler(srv interface{}, ctx context.Co
 }
 
 func _BaseStaticPortal_AllVideoCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllVideoCategoryPortalRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -4084,7 +4804,7 @@ func _BaseStaticPortal_AllVideoCategory_Handler(srv interface{}, ctx context.Con
 		FullMethod: BaseStaticPortal_AllVideoCategory_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticPortalServer).AllVideoCategory(ctx, req.(*emptypb.Empty))
+		return srv.(BaseStaticPortalServer).AllVideoCategory(ctx, req.(*AllVideoCategoryPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -4123,8 +4843,16 @@ var BaseStaticPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticPortal_AddAudio_Handler,
 		},
 		{
+			MethodName: "BatchAddAudio",
+			Handler:    _BaseStaticPortal_BatchAddAudio_Handler,
+		},
+		{
 			MethodName: "EditAudio",
 			Handler:    _BaseStaticPortal_EditAudio_Handler,
+		},
+		{
+			MethodName: "BatchEditAudio",
+			Handler:    _BaseStaticPortal_BatchEditAudio_Handler,
 		},
 		{
 			MethodName: "DetailAudio",
@@ -4163,8 +4891,16 @@ var BaseStaticPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticPortal_AddAudioCategory_Handler,
 		},
 		{
+			MethodName: "BatchAddAudioCategory",
+			Handler:    _BaseStaticPortal_BatchAddAudioCategory_Handler,
+		},
+		{
 			MethodName: "EditAudioCategory",
 			Handler:    _BaseStaticPortal_EditAudioCategory_Handler,
+		},
+		{
+			MethodName: "BatchEditAudioCategory",
+			Handler:    _BaseStaticPortal_BatchEditAudioCategory_Handler,
 		},
 		{
 			MethodName: "DetailAudioCategory",
@@ -4207,8 +4943,16 @@ var BaseStaticPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticPortal_AddFile_Handler,
 		},
 		{
+			MethodName: "BatchAddFile",
+			Handler:    _BaseStaticPortal_BatchAddFile_Handler,
+		},
+		{
 			MethodName: "EditFile",
 			Handler:    _BaseStaticPortal_EditFile_Handler,
+		},
+		{
+			MethodName: "BatchEditFile",
+			Handler:    _BaseStaticPortal_BatchEditFile_Handler,
 		},
 		{
 			MethodName: "DetailFile",
@@ -4247,8 +4991,16 @@ var BaseStaticPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticPortal_AddFileCategory_Handler,
 		},
 		{
+			MethodName: "BatchAddFileCategory",
+			Handler:    _BaseStaticPortal_BatchAddFileCategory_Handler,
+		},
+		{
 			MethodName: "EditFileCategory",
 			Handler:    _BaseStaticPortal_EditFileCategory_Handler,
+		},
+		{
+			MethodName: "BatchEditFileCategory",
+			Handler:    _BaseStaticPortal_BatchEditFileCategory_Handler,
 		},
 		{
 			MethodName: "DetailFileCategory",
@@ -4291,8 +5043,16 @@ var BaseStaticPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticPortal_AddImage_Handler,
 		},
 		{
+			MethodName: "BatchAddImage",
+			Handler:    _BaseStaticPortal_BatchAddImage_Handler,
+		},
+		{
 			MethodName: "EditImage",
 			Handler:    _BaseStaticPortal_EditImage_Handler,
+		},
+		{
+			MethodName: "BatchEditImage",
+			Handler:    _BaseStaticPortal_BatchEditImage_Handler,
 		},
 		{
 			MethodName: "DetailImage",
@@ -4331,8 +5091,16 @@ var BaseStaticPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticPortal_AddImageCategory_Handler,
 		},
 		{
+			MethodName: "BatchAddImageCategory",
+			Handler:    _BaseStaticPortal_BatchAddImageCategory_Handler,
+		},
+		{
 			MethodName: "EditImageCategory",
 			Handler:    _BaseStaticPortal_EditImageCategory_Handler,
+		},
+		{
+			MethodName: "BatchEditImageCategory",
+			Handler:    _BaseStaticPortal_BatchEditImageCategory_Handler,
 		},
 		{
 			MethodName: "DetailImageCategory",
@@ -4427,8 +5195,16 @@ var BaseStaticPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticPortal_AddTag_Handler,
 		},
 		{
+			MethodName: "BatchAddTag",
+			Handler:    _BaseStaticPortal_BatchAddTag_Handler,
+		},
+		{
 			MethodName: "EditTag",
 			Handler:    _BaseStaticPortal_EditTag_Handler,
+		},
+		{
+			MethodName: "BatchEditTag",
+			Handler:    _BaseStaticPortal_BatchEditTag_Handler,
 		},
 		{
 			MethodName: "DetailTag",
@@ -4467,6 +5243,14 @@ var BaseStaticPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticPortal_RestoreTag_Handler,
 		},
 		{
+			MethodName: "MultiUploadTask",
+			Handler:    _BaseStaticPortal_MultiUploadTask_Handler,
+		},
+		{
+			MethodName: "QueryOneUploadTask",
+			Handler:    _BaseStaticPortal_QueryOneUploadTask_Handler,
+		},
+		{
 			MethodName: "QueryUploadTask",
 			Handler:    _BaseStaticPortal_QueryUploadTask_Handler,
 		},
@@ -4483,8 +5267,16 @@ var BaseStaticPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticPortal_AddVideo_Handler,
 		},
 		{
+			MethodName: "BatchAddVideo",
+			Handler:    _BaseStaticPortal_BatchAddVideo_Handler,
+		},
+		{
 			MethodName: "EditVideo",
 			Handler:    _BaseStaticPortal_EditVideo_Handler,
+		},
+		{
+			MethodName: "BatchEditVideo",
+			Handler:    _BaseStaticPortal_BatchEditVideo_Handler,
 		},
 		{
 			MethodName: "DetailVideo",
@@ -4523,8 +5315,16 @@ var BaseStaticPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticPortal_AddVideoCategory_Handler,
 		},
 		{
+			MethodName: "BatchAddVideoCategory",
+			Handler:    _BaseStaticPortal_BatchAddVideoCategory_Handler,
+		},
+		{
 			MethodName: "EditVideoCategory",
 			Handler:    _BaseStaticPortal_EditVideoCategory_Handler,
+		},
+		{
+			MethodName: "BatchEditVideoCategory",
+			Handler:    _BaseStaticPortal_BatchEditVideoCategory_Handler,
 		},
 		{
 			MethodName: "DetailVideoCategory",

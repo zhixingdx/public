@@ -7,9 +7,11 @@ option java_package = "api.base.artifact";
 import "google/api/annotations.proto";
 import "base/artifact/v1/auto_message.proto";
 import "base/artifact/v1/plus_message.proto";
+import "base/artifact/v1/plus_message_dag.proto";
 
 // BaseArtifactManagePlus 提供平台任务及存储运维 HTTP API。
 service BaseArtifactManagePlus {
+  // 创建平台管理侧产物处理任务。
   rpc CreateTask(CreateManagedArtifactTaskRequest)
       returns (ArtifactTaskDetailReply) {
     option (google.api.http) = {
@@ -17,35 +19,41 @@ service BaseArtifactManagePlus {
       body : "*"
     };
   }
+  // 分页查询产物处理任务列表。
   rpc ListTasks(ListArtifactTaskRequest) returns (ArtifactTaskListReply) {
     option (google.api.http) = {
       post : "/api/base/artifact/manage/task/list"
       body : "*"
     };
   }
+  // 查询单个产物处理任务详情与运行状态。
   rpc GetTask(OneArtifactTaskRequest) returns (ArtifactTaskRuntimeReply) {
     option (google.api.http) = {
       get : "/api/base/artifact/manage/task/detail"
     };
   }
+  // 取消运行中的产物处理任务。
   rpc CancelTask(OneArtifactTaskRequest) returns (ArtifactTaskRuntimeReply) {
     option (google.api.http) = {
       post : "/api/base/artifact/manage/task/cancel"
       body : "*"
     };
   }
+  // 重试失败或已取消的产物处理任务。
   rpc RetryTask(RetryArtifactTaskRequest) returns (ArtifactTaskDetailReply) {
     option (google.api.http) = {
       post : "/api/base/artifact/manage/task/retry"
       body : "*"
     };
   }
+  // 签发管理侧产物的短时读取地址。
   rpc GetAccessURL(GetManagedArtifactAccessURLRequest)
       returns (ArtifactAccessURLReply) {
     option (google.api.http) = {
       get : "/api/base/artifact/manage/output/accessURL"
     };
   }
+  // 签发管理侧源文件的短时上传地址。
   rpc CreateUploadURL(CreateManagedArtifactUploadURLRequest)
       returns (ArtifactUploadURLReply) {
     option (google.api.http) = {
@@ -53,6 +61,7 @@ service BaseArtifactManagePlus {
       body : "*"
     };
   }
+  // 连通性测试对象存储配置。
   rpc TestStorageProfile(TestArtifactStorageProfileRequest)
       returns (ArtifactStorageProfileTestReply) {
     option (google.api.http) = {

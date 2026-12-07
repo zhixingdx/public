@@ -208,7 +208,7 @@ type BaseWorkflowManageHTTPServer interface {
 
 func RegisterBaseWorkflowManageHTTPServer(s *http.Server, srv BaseWorkflowManageHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/base/workflow/manage/health", _BaseWorkflowManage_Health1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/workflow/manage/health", _BaseWorkflowManage_Health0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/workflow/manage/definition/detail", _BaseWorkflowManage_DetailDefinition0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/workflow/manage/definition/multi", _BaseWorkflowManage_MultiDefinition0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/workflow/manage/definition/queryOne", _BaseWorkflowManage_QueryOneDefinition0_HTTP_Handler(srv))
@@ -271,7 +271,7 @@ func RegisterBaseWorkflowManageHTTPServer(s *http.Server, srv BaseWorkflowManage
 	r.Handle("POST", "/api/base/workflow/manage/nodeVersion/list", _BaseWorkflowManage_ListNodeVersion0_HTTP_Handler(srv))
 }
 
-func _BaseWorkflowManage_Health1_HTTP_Handler(srv BaseWorkflowManageHTTPServer) func(ctx http.Context) error {
+func _BaseWorkflowManage_Health0_HTTP_Handler(srv BaseWorkflowManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in emptypb.Empty
 		if err := ctx.BindQuery(&in); err != nil {

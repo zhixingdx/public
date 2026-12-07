@@ -321,67 +321,6 @@ func (x *RetryAnalysisRequest) GetIdempotencyKey() string {
 	return ""
 }
 
-// AnalysisJobRuntimeReply 聚合任务、阶段和产物元数据，不加载产物正文。
-type AnalysisJobRuntimeReply struct {
-	state         protoimpl.MessageState         `protogen:"open.v1"`
-	Job           *AnalysisJobDetailReply        `protobuf:"bytes,1,opt,name=job,proto3" json:"job,omitempty"`
-	Stages        []*AnalysisJobStageDetailReply `protobuf:"bytes,2,rep,name=stages,proto3" json:"stages,omitempty"`
-	Outputs       []*AnalysisOutputDetailReply   `protobuf:"bytes,3,rep,name=outputs,proto3" json:"outputs,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AnalysisJobRuntimeReply) Reset() {
-	*x = AnalysisJobRuntimeReply{}
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AnalysisJobRuntimeReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AnalysisJobRuntimeReply) ProtoMessage() {}
-
-func (x *AnalysisJobRuntimeReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AnalysisJobRuntimeReply.ProtoReflect.Descriptor instead.
-func (*AnalysisJobRuntimeReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *AnalysisJobRuntimeReply) GetJob() *AnalysisJobDetailReply {
-	if x != nil {
-		return x.Job
-	}
-	return nil
-}
-
-func (x *AnalysisJobRuntimeReply) GetStages() []*AnalysisJobStageDetailReply {
-	if x != nil {
-		return x.Stages
-	}
-	return nil
-}
-
-func (x *AnalysisJobRuntimeReply) GetOutputs() []*AnalysisOutputDetailReply {
-	if x != nil {
-		return x.Outputs
-	}
-	return nil
-}
-
 // ListAnalysisJobOutputsRequest 查询一个任务的产物元数据。
 type ListAnalysisJobOutputsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -393,7 +332,7 @@ type ListAnalysisJobOutputsRequest struct {
 
 func (x *ListAnalysisJobOutputsRequest) Reset() {
 	*x = ListAnalysisJobOutputsRequest{}
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[6]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -405,7 +344,7 @@ func (x *ListAnalysisJobOutputsRequest) String() string {
 func (*ListAnalysisJobOutputsRequest) ProtoMessage() {}
 
 func (x *ListAnalysisJobOutputsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[6]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -418,7 +357,7 @@ func (x *ListAnalysisJobOutputsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAnalysisJobOutputsRequest.ProtoReflect.Descriptor instead.
 func (*ListAnalysisJobOutputsRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{6}
+	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ListAnalysisJobOutputsRequest) GetJobID() string {
@@ -446,7 +385,7 @@ type GetAnalysisOutputAccessRequest struct {
 
 func (x *GetAnalysisOutputAccessRequest) Reset() {
 	*x = GetAnalysisOutputAccessRequest{}
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[7]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -458,7 +397,7 @@ func (x *GetAnalysisOutputAccessRequest) String() string {
 func (*GetAnalysisOutputAccessRequest) ProtoMessage() {}
 
 func (x *GetAnalysisOutputAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[7]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -471,7 +410,7 @@ func (x *GetAnalysisOutputAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAnalysisOutputAccessRequest.ProtoReflect.Descriptor instead.
 func (*GetAnalysisOutputAccessRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{7}
+	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetAnalysisOutputAccessRequest) GetOutputID() string {
@@ -504,7 +443,7 @@ type AnalysisOutputAccessReply struct {
 
 func (x *AnalysisOutputAccessReply) Reset() {
 	*x = AnalysisOutputAccessReply{}
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[8]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -516,7 +455,7 @@ func (x *AnalysisOutputAccessReply) String() string {
 func (*AnalysisOutputAccessReply) ProtoMessage() {}
 
 func (x *AnalysisOutputAccessReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[8]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -529,7 +468,7 @@ func (x *AnalysisOutputAccessReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisOutputAccessReply.ProtoReflect.Descriptor instead.
 func (*AnalysisOutputAccessReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{8}
+	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *AnalysisOutputAccessReply) GetOutputID() string {
@@ -592,7 +531,7 @@ type AnalysisDashboardSummaryRequest struct {
 
 func (x *AnalysisDashboardSummaryRequest) Reset() {
 	*x = AnalysisDashboardSummaryRequest{}
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[9]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -604,7 +543,7 @@ func (x *AnalysisDashboardSummaryRequest) String() string {
 func (*AnalysisDashboardSummaryRequest) ProtoMessage() {}
 
 func (x *AnalysisDashboardSummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[9]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -617,7 +556,7 @@ func (x *AnalysisDashboardSummaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisDashboardSummaryRequest.ProtoReflect.Descriptor instead.
 func (*AnalysisDashboardSummaryRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{9}
+	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *AnalysisDashboardSummaryRequest) GetCreateTimeGte() int64 {
@@ -651,7 +590,7 @@ type AnalysisDashboardSummaryReply struct {
 
 func (x *AnalysisDashboardSummaryReply) Reset() {
 	*x = AnalysisDashboardSummaryReply{}
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -663,7 +602,7 @@ func (x *AnalysisDashboardSummaryReply) String() string {
 func (*AnalysisDashboardSummaryReply) ProtoMessage() {}
 
 func (x *AnalysisDashboardSummaryReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -676,7 +615,7 @@ func (x *AnalysisDashboardSummaryReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisDashboardSummaryReply.ProtoReflect.Descriptor instead.
 func (*AnalysisDashboardSummaryReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{10}
+	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *AnalysisDashboardSummaryReply) GetTotal() int64 {
@@ -746,7 +685,7 @@ type ResolveAnalysisReferencesRequest struct {
 
 func (x *ResolveAnalysisReferencesRequest) Reset() {
 	*x = ResolveAnalysisReferencesRequest{}
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -758,7 +697,7 @@ func (x *ResolveAnalysisReferencesRequest) String() string {
 func (*ResolveAnalysisReferencesRequest) ProtoMessage() {}
 
 func (x *ResolveAnalysisReferencesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -771,7 +710,7 @@ func (x *ResolveAnalysisReferencesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveAnalysisReferencesRequest.ProtoReflect.Descriptor instead.
 func (*ResolveAnalysisReferencesRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{11}
+	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ResolveAnalysisReferencesRequest) GetAnalysisPipeline() *v1.VersionedRef {
@@ -802,7 +741,7 @@ type ResolveAnalysisReferencesReply struct {
 
 func (x *ResolveAnalysisReferencesReply) Reset() {
 	*x = ResolveAnalysisReferencesReply{}
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -814,7 +753,7 @@ func (x *ResolveAnalysisReferencesReply) String() string {
 func (*ResolveAnalysisReferencesReply) ProtoMessage() {}
 
 func (x *ResolveAnalysisReferencesReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -827,7 +766,7 @@ func (x *ResolveAnalysisReferencesReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveAnalysisReferencesReply.ProtoReflect.Descriptor instead.
 func (*ResolveAnalysisReferencesReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{12}
+	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ResolveAnalysisReferencesReply) GetAnalysisPipeline() *v1.ResolvedVersionedRef {
@@ -879,7 +818,7 @@ type CreateAnalysisModelProfileRequest struct {
 
 func (x *CreateAnalysisModelProfileRequest) Reset() {
 	*x = CreateAnalysisModelProfileRequest{}
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -891,7 +830,7 @@ func (x *CreateAnalysisModelProfileRequest) String() string {
 func (*CreateAnalysisModelProfileRequest) ProtoMessage() {}
 
 func (x *CreateAnalysisModelProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -904,7 +843,7 @@ func (x *CreateAnalysisModelProfileRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CreateAnalysisModelProfileRequest.ProtoReflect.Descriptor instead.
 func (*CreateAnalysisModelProfileRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{13}
+	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *CreateAnalysisModelProfileRequest) GetCode() string {
@@ -1001,7 +940,7 @@ type AnalysisModelProfileActionRequest struct {
 
 func (x *AnalysisModelProfileActionRequest) Reset() {
 	*x = AnalysisModelProfileActionRequest{}
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[14]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1013,7 +952,7 @@ func (x *AnalysisModelProfileActionRequest) String() string {
 func (*AnalysisModelProfileActionRequest) ProtoMessage() {}
 
 func (x *AnalysisModelProfileActionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[14]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1026,7 +965,7 @@ func (x *AnalysisModelProfileActionRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use AnalysisModelProfileActionRequest.ProtoReflect.Descriptor instead.
 func (*AnalysisModelProfileActionRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{14}
+	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *AnalysisModelProfileActionRequest) GetId() string {
@@ -1049,7 +988,7 @@ type AnalysisModelProfileTestReply struct {
 
 func (x *AnalysisModelProfileTestReply) Reset() {
 	*x = AnalysisModelProfileTestReply{}
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[15]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1061,7 +1000,7 @@ func (x *AnalysisModelProfileTestReply) String() string {
 func (*AnalysisModelProfileTestReply) ProtoMessage() {}
 
 func (x *AnalysisModelProfileTestReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[15]
+	mi := &file_base_analysis_v1_plus_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1074,7 +1013,7 @@ func (x *AnalysisModelProfileTestReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisModelProfileTestReply.ProtoReflect.Descriptor instead.
 func (*AnalysisModelProfileTestReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{15}
+	return file_base_analysis_v1_plus_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *AnalysisModelProfileTestReply) GetReachable() bool {
@@ -1109,7 +1048,7 @@ var File_base_analysis_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_analysis_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"#base/analysis/v1/plus_message.proto\x12\x11api.base.analysis\x1a\x1bbuf/validate/validate.proto\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a#base/analysis/v1/auto_message.proto\"\xd3\x03\n" +
+	"#base/analysis/v1/plus_message.proto\x12\x11api.base.analysis\x1a\x1bbuf/validate/validate.proto\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xd3\x03\n" +
 	"\x15SubmitAnalysisRequest\x125\n" +
 	"\x0eidempotencyKey\x18\x02 \x01(\tB\r\xbaH\n" +
 	"\xc8\x01\x01r\x05\x10\x01\x18\xff\x01R\x0eidempotencyKey\x12,\n" +
@@ -1135,11 +1074,7 @@ const file_base_analysis_v1_plus_message_proto_rawDesc = "" +
 	"\x14RetryAnalysisRequest\x12\x1c\n" +
 	"\x02id\x18\x01 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x0fR\x02id\x125\n" +
 	"\x0eidempotencyKey\x18\x02 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x01\x18\xff\x01R\x0eidempotencyKeyJ\x04\b\x03\x10\x04\"\xe6\x01\n" +
-	"\x17AnalysisJobRuntimeReply\x12;\n" +
-	"\x03job\x18\x01 \x01(\v2).api.base.analysis.AnalysisJobDetailReplyR\x03job\x12F\n" +
-	"\x06stages\x18\x02 \x03(\v2..api.base.analysis.AnalysisJobStageDetailReplyR\x06stages\x12F\n" +
-	"\aoutputs\x18\x03 \x03(\v2,.api.base.analysis.AnalysisOutputDetailReplyR\aoutputs\"u\n" +
+	"\xc8\x01\x01r\x05\x10\x01\x18\xff\x01R\x0eidempotencyKeyJ\x04\b\x03\x10\x04\"u\n" +
 	"\x1dListAnalysisJobOutputsRequest\x12\"\n" +
 	"\x05jobID\x18\x01 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x0fR\x05jobID\x12*\n" +
 	"\voutputTypes\x18\x02 \x03(\tB\b\xbaH\x05\x92\x01\x02\x102R\voutputTypesJ\x04\b\x03\x10\x04\"\x84\x01\n" +
@@ -1218,50 +1153,43 @@ func file_base_analysis_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_analysis_v1_plus_message_proto_rawDescData
 }
 
-var file_base_analysis_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_base_analysis_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_base_analysis_v1_plus_message_proto_goTypes = []any{
 	(*SubmitAnalysisRequest)(nil),             // 0: api.base.analysis.SubmitAnalysisRequest
 	(*SubmitManagedAnalysisRequest)(nil),      // 1: api.base.analysis.SubmitManagedAnalysisRequest
 	(*GetAnalysisRequest)(nil),                // 2: api.base.analysis.GetAnalysisRequest
 	(*BatchGetAnalysisRequest)(nil),           // 3: api.base.analysis.BatchGetAnalysisRequest
 	(*RetryAnalysisRequest)(nil),              // 4: api.base.analysis.RetryAnalysisRequest
-	(*AnalysisJobRuntimeReply)(nil),           // 5: api.base.analysis.AnalysisJobRuntimeReply
-	(*ListAnalysisJobOutputsRequest)(nil),     // 6: api.base.analysis.ListAnalysisJobOutputsRequest
-	(*GetAnalysisOutputAccessRequest)(nil),    // 7: api.base.analysis.GetAnalysisOutputAccessRequest
-	(*AnalysisOutputAccessReply)(nil),         // 8: api.base.analysis.AnalysisOutputAccessReply
-	(*AnalysisDashboardSummaryRequest)(nil),   // 9: api.base.analysis.AnalysisDashboardSummaryRequest
-	(*AnalysisDashboardSummaryReply)(nil),     // 10: api.base.analysis.AnalysisDashboardSummaryReply
-	(*ResolveAnalysisReferencesRequest)(nil),  // 11: api.base.analysis.ResolveAnalysisReferencesRequest
-	(*ResolveAnalysisReferencesReply)(nil),    // 12: api.base.analysis.ResolveAnalysisReferencesReply
-	(*CreateAnalysisModelProfileRequest)(nil), // 13: api.base.analysis.CreateAnalysisModelProfileRequest
-	(*AnalysisModelProfileActionRequest)(nil), // 14: api.base.analysis.AnalysisModelProfileActionRequest
-	(*AnalysisModelProfileTestReply)(nil),     // 15: api.base.analysis.AnalysisModelProfileTestReply
-	(*structpb.Struct)(nil),                   // 16: google.protobuf.Struct
-	(*v1.VersionedRef)(nil),                   // 17: api.apicommon.VersionedRef
-	(*AnalysisJobDetailReply)(nil),            // 18: api.base.analysis.AnalysisJobDetailReply
-	(*AnalysisJobStageDetailReply)(nil),       // 19: api.base.analysis.AnalysisJobStageDetailReply
-	(*AnalysisOutputDetailReply)(nil),         // 20: api.base.analysis.AnalysisOutputDetailReply
-	(*v1.ResolvedVersionedRef)(nil),           // 21: api.apicommon.ResolvedVersionedRef
+	(*ListAnalysisJobOutputsRequest)(nil),     // 5: api.base.analysis.ListAnalysisJobOutputsRequest
+	(*GetAnalysisOutputAccessRequest)(nil),    // 6: api.base.analysis.GetAnalysisOutputAccessRequest
+	(*AnalysisOutputAccessReply)(nil),         // 7: api.base.analysis.AnalysisOutputAccessReply
+	(*AnalysisDashboardSummaryRequest)(nil),   // 8: api.base.analysis.AnalysisDashboardSummaryRequest
+	(*AnalysisDashboardSummaryReply)(nil),     // 9: api.base.analysis.AnalysisDashboardSummaryReply
+	(*ResolveAnalysisReferencesRequest)(nil),  // 10: api.base.analysis.ResolveAnalysisReferencesRequest
+	(*ResolveAnalysisReferencesReply)(nil),    // 11: api.base.analysis.ResolveAnalysisReferencesReply
+	(*CreateAnalysisModelProfileRequest)(nil), // 12: api.base.analysis.CreateAnalysisModelProfileRequest
+	(*AnalysisModelProfileActionRequest)(nil), // 13: api.base.analysis.AnalysisModelProfileActionRequest
+	(*AnalysisModelProfileTestReply)(nil),     // 14: api.base.analysis.AnalysisModelProfileTestReply
+	(*structpb.Struct)(nil),                   // 15: google.protobuf.Struct
+	(*v1.VersionedRef)(nil),                   // 16: api.apicommon.VersionedRef
+	(*v1.ResolvedVersionedRef)(nil),           // 17: api.apicommon.ResolvedVersionedRef
 }
 var file_base_analysis_v1_plus_message_proto_depIdxs = []int32{
-	16, // 0: api.base.analysis.SubmitAnalysisRequest.input:type_name -> google.protobuf.Struct
-	17, // 1: api.base.analysis.SubmitAnalysisRequest.analysisPipeline:type_name -> api.apicommon.VersionedRef
-	17, // 2: api.base.analysis.SubmitAnalysisRequest.analysisSchema:type_name -> api.apicommon.VersionedRef
+	15, // 0: api.base.analysis.SubmitAnalysisRequest.input:type_name -> google.protobuf.Struct
+	16, // 1: api.base.analysis.SubmitAnalysisRequest.analysisPipeline:type_name -> api.apicommon.VersionedRef
+	16, // 2: api.base.analysis.SubmitAnalysisRequest.analysisSchema:type_name -> api.apicommon.VersionedRef
 	0,  // 3: api.base.analysis.SubmitManagedAnalysisRequest.job:type_name -> api.base.analysis.SubmitAnalysisRequest
-	18, // 4: api.base.analysis.AnalysisJobRuntimeReply.job:type_name -> api.base.analysis.AnalysisJobDetailReply
-	19, // 5: api.base.analysis.AnalysisJobRuntimeReply.stages:type_name -> api.base.analysis.AnalysisJobStageDetailReply
-	20, // 6: api.base.analysis.AnalysisJobRuntimeReply.outputs:type_name -> api.base.analysis.AnalysisOutputDetailReply
-	17, // 7: api.base.analysis.ResolveAnalysisReferencesRequest.analysisPipeline:type_name -> api.apicommon.VersionedRef
-	17, // 8: api.base.analysis.ResolveAnalysisReferencesRequest.analysisSchema:type_name -> api.apicommon.VersionedRef
-	21, // 9: api.base.analysis.ResolveAnalysisReferencesReply.analysisPipeline:type_name -> api.apicommon.ResolvedVersionedRef
-	21, // 10: api.base.analysis.ResolveAnalysisReferencesReply.analysisSchema:type_name -> api.apicommon.ResolvedVersionedRef
-	21, // 11: api.base.analysis.ResolveAnalysisReferencesReply.workflowDefinition:type_name -> api.apicommon.ResolvedVersionedRef
-	16, // 12: api.base.analysis.CreateAnalysisModelProfileRequest.limits:type_name -> google.protobuf.Struct
-	13, // [13:13] is the sub-list for method output_type
-	13, // [13:13] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	16, // 4: api.base.analysis.ResolveAnalysisReferencesRequest.analysisPipeline:type_name -> api.apicommon.VersionedRef
+	16, // 5: api.base.analysis.ResolveAnalysisReferencesRequest.analysisSchema:type_name -> api.apicommon.VersionedRef
+	17, // 6: api.base.analysis.ResolveAnalysisReferencesReply.analysisPipeline:type_name -> api.apicommon.ResolvedVersionedRef
+	17, // 7: api.base.analysis.ResolveAnalysisReferencesReply.analysisSchema:type_name -> api.apicommon.ResolvedVersionedRef
+	17, // 8: api.base.analysis.ResolveAnalysisReferencesReply.workflowDefinition:type_name -> api.apicommon.ResolvedVersionedRef
+	15, // 9: api.base.analysis.CreateAnalysisModelProfileRequest.limits:type_name -> google.protobuf.Struct
+	10, // [10:10] is the sub-list for method output_type
+	10, // [10:10] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_base_analysis_v1_plus_message_proto_init() }
@@ -1269,15 +1197,14 @@ func file_base_analysis_v1_plus_message_proto_init() {
 	if File_base_analysis_v1_plus_message_proto != nil {
 		return
 	}
-	file_base_analysis_v1_auto_message_proto_init()
-	file_base_analysis_v1_plus_message_proto_msgTypes[9].OneofWrappers = []any{}
+	file_base_analysis_v1_plus_message_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_analysis_v1_plus_message_proto_rawDesc), len(file_base_analysis_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

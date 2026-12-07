@@ -51,7 +51,7 @@ type BaseTenantManagePlusClient interface {
 	ListActiveTenants(ctx context.Context, in *ActiveTenantPageRequest, opts ...grpc.CallOption) (*ActiveTenantPage, error)
 	// [仅内部 gRPC] 按租户 ID 解析权威 Realm，不依赖调用方 Realm metadata
 	ResolveTenantRealm(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*v1.Str, error)
-	// [免鉴权] 获取租户类型
+	// [免权限] 获取租户类型
 	GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.StrMap, error)
 	// 审批租户注册
 	ApproveJoin(ctx context.Context, in *ApproveJoinRequest, opts ...grpc.CallOption) (*v1.Bool, error)
@@ -209,7 +209,7 @@ type BaseTenantManagePlusServer interface {
 	ListActiveTenants(context.Context, *ActiveTenantPageRequest) (*ActiveTenantPage, error)
 	// [仅内部 gRPC] 按租户 ID 解析权威 Realm，不依赖调用方 Realm metadata
 	ResolveTenantRealm(context.Context, *OneTenantRequest) (*v1.Str, error)
-	// [免鉴权] 获取租户类型
+	// [免权限] 获取租户类型
 	GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error)
 	// 审批租户注册
 	ApproveJoin(context.Context, *ApproveJoinRequest) (*v1.Bool, error)

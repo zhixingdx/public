@@ -24,87 +24,68 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseUserManage_Health_FullMethodName                        = "/api.base.user.BaseUserManage/Health"
-	BaseUserManage_AddApp_FullMethodName                        = "/api.base.user.BaseUserManage/AddApp"
-	BaseUserManage_DetailApp_FullMethodName                     = "/api.base.user.BaseUserManage/DetailApp"
-	BaseUserManage_MultiApp_FullMethodName                      = "/api.base.user.BaseUserManage/MultiApp"
-	BaseUserManage_DelApp_FullMethodName                        = "/api.base.user.BaseUserManage/DelApp"
-	BaseUserManage_QueryOneApp_FullMethodName                   = "/api.base.user.BaseUserManage/QueryOneApp"
-	BaseUserManage_QueryApp_FullMethodName                      = "/api.base.user.BaseUserManage/QueryApp"
-	BaseUserManage_CountApp_FullMethodName                      = "/api.base.user.BaseUserManage/CountApp"
-	BaseUserManage_ListApp_FullMethodName                       = "/api.base.user.BaseUserManage/ListApp"
-	BaseUserManage_EnableApp_FullMethodName                     = "/api.base.user.BaseUserManage/EnableApp"
-	BaseUserManage_DisableApp_FullMethodName                    = "/api.base.user.BaseUserManage/DisableApp"
-	BaseUserManage_GetAppCache_FullMethodName                   = "/api.base.user.BaseUserManage/GetAppCache"
-	BaseUserManage_SetAppCache_FullMethodName                   = "/api.base.user.BaseUserManage/SetAppCache"
-	BaseUserManage_MGetAppCache_FullMethodName                  = "/api.base.user.BaseUserManage/MGetAppCache"
-	BaseUserManage_MSetAppCache_FullMethodName                  = "/api.base.user.BaseUserManage/MSetAppCache"
-	BaseUserManage_DelAppCache_FullMethodName                   = "/api.base.user.BaseUserManage/DelAppCache"
-	BaseUserManage_GetAppCacheByDomain_FullMethodName           = "/api.base.user.BaseUserManage/GetAppCacheByDomain"
-	BaseUserManage_SetAppCacheByDomain_FullMethodName           = "/api.base.user.BaseUserManage/SetAppCacheByDomain"
-	BaseUserManage_MGetAppCacheByDomain_FullMethodName          = "/api.base.user.BaseUserManage/MGetAppCacheByDomain"
-	BaseUserManage_MSetAppCacheByDomain_FullMethodName          = "/api.base.user.BaseUserManage/MSetAppCacheByDomain"
-	BaseUserManage_DelAppCacheByDomain_FullMethodName           = "/api.base.user.BaseUserManage/DelAppCacheByDomain"
-	BaseUserManage_EditAuth_FullMethodName                      = "/api.base.user.BaseUserManage/EditAuth"
-	BaseUserManage_DetailAuth_FullMethodName                    = "/api.base.user.BaseUserManage/DetailAuth"
-	BaseUserManage_GetAuthCache_FullMethodName                  = "/api.base.user.BaseUserManage/GetAuthCache"
-	BaseUserManage_SetAuthCache_FullMethodName                  = "/api.base.user.BaseUserManage/SetAuthCache"
-	BaseUserManage_DelAuthCache_FullMethodName                  = "/api.base.user.BaseUserManage/DelAuthCache"
-	BaseUserManage_AddAuthThirdOAuth_FullMethodName             = "/api.base.user.BaseUserManage/AddAuthThirdOAuth"
-	BaseUserManage_EditAuthThirdOAuth_FullMethodName            = "/api.base.user.BaseUserManage/EditAuthThirdOAuth"
-	BaseUserManage_DetailAuthThirdOAuth_FullMethodName          = "/api.base.user.BaseUserManage/DetailAuthThirdOAuth"
-	BaseUserManage_MultiAuthThirdOAuth_FullMethodName           = "/api.base.user.BaseUserManage/MultiAuthThirdOAuth"
-	BaseUserManage_DelAuthThirdOAuth_FullMethodName             = "/api.base.user.BaseUserManage/DelAuthThirdOAuth"
-	BaseUserManage_QueryOneAuthThirdOAuth_FullMethodName        = "/api.base.user.BaseUserManage/QueryOneAuthThirdOAuth"
-	BaseUserManage_QueryAuthThirdOAuth_FullMethodName           = "/api.base.user.BaseUserManage/QueryAuthThirdOAuth"
-	BaseUserManage_CountAuthThirdOAuth_FullMethodName           = "/api.base.user.BaseUserManage/CountAuthThirdOAuth"
-	BaseUserManage_ListAuthThirdOAuth_FullMethodName            = "/api.base.user.BaseUserManage/ListAuthThirdOAuth"
-	BaseUserManage_EnableAuthThirdOAuth_FullMethodName          = "/api.base.user.BaseUserManage/EnableAuthThirdOAuth"
-	BaseUserManage_DisableAuthThirdOAuth_FullMethodName         = "/api.base.user.BaseUserManage/DisableAuthThirdOAuth"
-	BaseUserManage_AddThirdAccountSyncItem_FullMethodName       = "/api.base.user.BaseUserManage/AddThirdAccountSyncItem"
-	BaseUserManage_BatchAddThirdAccountSyncItem_FullMethodName  = "/api.base.user.BaseUserManage/BatchAddThirdAccountSyncItem"
-	BaseUserManage_ListThirdAccountSyncItem_FullMethodName      = "/api.base.user.BaseUserManage/ListThirdAccountSyncItem"
-	BaseUserManage_AddThirdOAuthAccount_FullMethodName          = "/api.base.user.BaseUserManage/AddThirdOAuthAccount"
-	BaseUserManage_BatchAddThirdOAuthAccount_FullMethodName     = "/api.base.user.BaseUserManage/BatchAddThirdOAuthAccount"
-	BaseUserManage_EditThirdOAuthAccount_FullMethodName         = "/api.base.user.BaseUserManage/EditThirdOAuthAccount"
-	BaseUserManage_DetailThirdOAuthAccount_FullMethodName       = "/api.base.user.BaseUserManage/DetailThirdOAuthAccount"
-	BaseUserManage_QueryThirdOAuthAccount_FullMethodName        = "/api.base.user.BaseUserManage/QueryThirdOAuthAccount"
-	BaseUserManage_CountThirdOAuthAccount_FullMethodName        = "/api.base.user.BaseUserManage/CountThirdOAuthAccount"
-	BaseUserManage_ListThirdOAuthAccount_FullMethodName         = "/api.base.user.BaseUserManage/ListThirdOAuthAccount"
-	BaseUserManage_AddUser_FullMethodName                       = "/api.base.user.BaseUserManage/AddUser"
-	BaseUserManage_BatchAddUser_FullMethodName                  = "/api.base.user.BaseUserManage/BatchAddUser"
-	BaseUserManage_EditUser_FullMethodName                      = "/api.base.user.BaseUserManage/EditUser"
-	BaseUserManage_BatchEditUser_FullMethodName                 = "/api.base.user.BaseUserManage/BatchEditUser"
-	BaseUserManage_DetailUser_FullMethodName                    = "/api.base.user.BaseUserManage/DetailUser"
-	BaseUserManage_MultiUser_FullMethodName                     = "/api.base.user.BaseUserManage/MultiUser"
-	BaseUserManage_DelUser_FullMethodName                       = "/api.base.user.BaseUserManage/DelUser"
-	BaseUserManage_QueryOneUser_FullMethodName                  = "/api.base.user.BaseUserManage/QueryOneUser"
-	BaseUserManage_QueryUser_FullMethodName                     = "/api.base.user.BaseUserManage/QueryUser"
-	BaseUserManage_CountUser_FullMethodName                     = "/api.base.user.BaseUserManage/CountUser"
-	BaseUserManage_ListUser_FullMethodName                      = "/api.base.user.BaseUserManage/ListUser"
-	BaseUserManage_EnableUser_FullMethodName                    = "/api.base.user.BaseUserManage/EnableUser"
-	BaseUserManage_DisableUser_FullMethodName                   = "/api.base.user.BaseUserManage/DisableUser"
-	BaseUserManage_GetUserCache_FullMethodName                  = "/api.base.user.BaseUserManage/GetUserCache"
-	BaseUserManage_SetUserCache_FullMethodName                  = "/api.base.user.BaseUserManage/SetUserCache"
-	BaseUserManage_MGetUserCache_FullMethodName                 = "/api.base.user.BaseUserManage/MGetUserCache"
-	BaseUserManage_MSetUserCache_FullMethodName                 = "/api.base.user.BaseUserManage/MSetUserCache"
-	BaseUserManage_DelUserCache_FullMethodName                  = "/api.base.user.BaseUserManage/DelUserCache"
-	BaseUserManage_DetailWechat_FullMethodName                  = "/api.base.user.BaseUserManage/DetailWechat"
-	BaseUserManage_MultiWechat_FullMethodName                   = "/api.base.user.BaseUserManage/MultiWechat"
-	BaseUserManage_QueryOneWechat_FullMethodName                = "/api.base.user.BaseUserManage/QueryOneWechat"
-	BaseUserManage_QueryWechat_FullMethodName                   = "/api.base.user.BaseUserManage/QueryWechat"
-	BaseUserManage_CountWechat_FullMethodName                   = "/api.base.user.BaseUserManage/CountWechat"
-	BaseUserManage_ListWechat_FullMethodName                    = "/api.base.user.BaseUserManage/ListWechat"
-	BaseUserManage_GetWechatCacheByOpenID_FullMethodName        = "/api.base.user.BaseUserManage/GetWechatCacheByOpenID"
-	BaseUserManage_SetWechatCacheByOpenID_FullMethodName        = "/api.base.user.BaseUserManage/SetWechatCacheByOpenID"
-	BaseUserManage_MGetWechatCacheByOpenID_FullMethodName       = "/api.base.user.BaseUserManage/MGetWechatCacheByOpenID"
-	BaseUserManage_MSetWechatCacheByOpenID_FullMethodName       = "/api.base.user.BaseUserManage/MSetWechatCacheByOpenID"
-	BaseUserManage_DelWechatCacheByOpenID_FullMethodName        = "/api.base.user.BaseUserManage/DelWechatCacheByOpenID"
-	BaseUserManage_GetWechatQueryCacheByUnionID_FullMethodName  = "/api.base.user.BaseUserManage/GetWechatQueryCacheByUnionID"
-	BaseUserManage_SetWechatQueryCacheByUnionID_FullMethodName  = "/api.base.user.BaseUserManage/SetWechatQueryCacheByUnionID"
-	BaseUserManage_MGetWechatQueryCacheByUnionID_FullMethodName = "/api.base.user.BaseUserManage/MGetWechatQueryCacheByUnionID"
-	BaseUserManage_MSetWechatQueryCacheByUnionID_FullMethodName = "/api.base.user.BaseUserManage/MSetWechatQueryCacheByUnionID"
-	BaseUserManage_DelWechatQueryCacheByUnionID_FullMethodName  = "/api.base.user.BaseUserManage/DelWechatQueryCacheByUnionID"
+	BaseUserManage_Health_FullMethodName                       = "/api.base.user.BaseUserManage/Health"
+	BaseUserManage_AddApp_FullMethodName                       = "/api.base.user.BaseUserManage/AddApp"
+	BaseUserManage_EditApp_FullMethodName                      = "/api.base.user.BaseUserManage/EditApp"
+	BaseUserManage_DetailApp_FullMethodName                    = "/api.base.user.BaseUserManage/DetailApp"
+	BaseUserManage_MultiApp_FullMethodName                     = "/api.base.user.BaseUserManage/MultiApp"
+	BaseUserManage_DelApp_FullMethodName                       = "/api.base.user.BaseUserManage/DelApp"
+	BaseUserManage_QueryOneApp_FullMethodName                  = "/api.base.user.BaseUserManage/QueryOneApp"
+	BaseUserManage_QueryApp_FullMethodName                     = "/api.base.user.BaseUserManage/QueryApp"
+	BaseUserManage_CountApp_FullMethodName                     = "/api.base.user.BaseUserManage/CountApp"
+	BaseUserManage_ListApp_FullMethodName                      = "/api.base.user.BaseUserManage/ListApp"
+	BaseUserManage_EnableApp_FullMethodName                    = "/api.base.user.BaseUserManage/EnableApp"
+	BaseUserManage_DisableApp_FullMethodName                   = "/api.base.user.BaseUserManage/DisableApp"
+	BaseUserManage_GetAppCache_FullMethodName                  = "/api.base.user.BaseUserManage/GetAppCache"
+	BaseUserManage_SetAppCache_FullMethodName                  = "/api.base.user.BaseUserManage/SetAppCache"
+	BaseUserManage_MGetAppCache_FullMethodName                 = "/api.base.user.BaseUserManage/MGetAppCache"
+	BaseUserManage_MSetAppCache_FullMethodName                 = "/api.base.user.BaseUserManage/MSetAppCache"
+	BaseUserManage_DelAppCache_FullMethodName                  = "/api.base.user.BaseUserManage/DelAppCache"
+	BaseUserManage_GetAppCacheByDomain_FullMethodName          = "/api.base.user.BaseUserManage/GetAppCacheByDomain"
+	BaseUserManage_SetAppCacheByDomain_FullMethodName          = "/api.base.user.BaseUserManage/SetAppCacheByDomain"
+	BaseUserManage_MGetAppCacheByDomain_FullMethodName         = "/api.base.user.BaseUserManage/MGetAppCacheByDomain"
+	BaseUserManage_MSetAppCacheByDomain_FullMethodName         = "/api.base.user.BaseUserManage/MSetAppCacheByDomain"
+	BaseUserManage_DelAppCacheByDomain_FullMethodName          = "/api.base.user.BaseUserManage/DelAppCacheByDomain"
+	BaseUserManage_AddAuthThirdOAuth_FullMethodName            = "/api.base.user.BaseUserManage/AddAuthThirdOAuth"
+	BaseUserManage_EditAuthThirdOAuth_FullMethodName           = "/api.base.user.BaseUserManage/EditAuthThirdOAuth"
+	BaseUserManage_DetailAuthThirdOAuth_FullMethodName         = "/api.base.user.BaseUserManage/DetailAuthThirdOAuth"
+	BaseUserManage_MultiAuthThirdOAuth_FullMethodName          = "/api.base.user.BaseUserManage/MultiAuthThirdOAuth"
+	BaseUserManage_DelAuthThirdOAuth_FullMethodName            = "/api.base.user.BaseUserManage/DelAuthThirdOAuth"
+	BaseUserManage_QueryOneAuthThirdOAuth_FullMethodName       = "/api.base.user.BaseUserManage/QueryOneAuthThirdOAuth"
+	BaseUserManage_QueryAuthThirdOAuth_FullMethodName          = "/api.base.user.BaseUserManage/QueryAuthThirdOAuth"
+	BaseUserManage_CountAuthThirdOAuth_FullMethodName          = "/api.base.user.BaseUserManage/CountAuthThirdOAuth"
+	BaseUserManage_ListAuthThirdOAuth_FullMethodName           = "/api.base.user.BaseUserManage/ListAuthThirdOAuth"
+	BaseUserManage_EnableAuthThirdOAuth_FullMethodName         = "/api.base.user.BaseUserManage/EnableAuthThirdOAuth"
+	BaseUserManage_DisableAuthThirdOAuth_FullMethodName        = "/api.base.user.BaseUserManage/DisableAuthThirdOAuth"
+	BaseUserManage_AddThirdAccountSyncItem_FullMethodName      = "/api.base.user.BaseUserManage/AddThirdAccountSyncItem"
+	BaseUserManage_BatchAddThirdAccountSyncItem_FullMethodName = "/api.base.user.BaseUserManage/BatchAddThirdAccountSyncItem"
+	BaseUserManage_ListThirdAccountSyncItem_FullMethodName     = "/api.base.user.BaseUserManage/ListThirdAccountSyncItem"
+	BaseUserManage_AddThirdOAuthAccount_FullMethodName         = "/api.base.user.BaseUserManage/AddThirdOAuthAccount"
+	BaseUserManage_BatchAddThirdOAuthAccount_FullMethodName    = "/api.base.user.BaseUserManage/BatchAddThirdOAuthAccount"
+	BaseUserManage_EditThirdOAuthAccount_FullMethodName        = "/api.base.user.BaseUserManage/EditThirdOAuthAccount"
+	BaseUserManage_DetailThirdOAuthAccount_FullMethodName      = "/api.base.user.BaseUserManage/DetailThirdOAuthAccount"
+	BaseUserManage_QueryThirdOAuthAccount_FullMethodName       = "/api.base.user.BaseUserManage/QueryThirdOAuthAccount"
+	BaseUserManage_CountThirdOAuthAccount_FullMethodName       = "/api.base.user.BaseUserManage/CountThirdOAuthAccount"
+	BaseUserManage_ListThirdOAuthAccount_FullMethodName        = "/api.base.user.BaseUserManage/ListThirdOAuthAccount"
+	BaseUserManage_AddUser_FullMethodName                      = "/api.base.user.BaseUserManage/AddUser"
+	BaseUserManage_BatchAddUser_FullMethodName                 = "/api.base.user.BaseUserManage/BatchAddUser"
+	BaseUserManage_EditUser_FullMethodName                     = "/api.base.user.BaseUserManage/EditUser"
+	BaseUserManage_BatchEditUser_FullMethodName                = "/api.base.user.BaseUserManage/BatchEditUser"
+	BaseUserManage_DetailUser_FullMethodName                   = "/api.base.user.BaseUserManage/DetailUser"
+	BaseUserManage_MultiUser_FullMethodName                    = "/api.base.user.BaseUserManage/MultiUser"
+	BaseUserManage_DelUser_FullMethodName                      = "/api.base.user.BaseUserManage/DelUser"
+	BaseUserManage_QueryOneUser_FullMethodName                 = "/api.base.user.BaseUserManage/QueryOneUser"
+	BaseUserManage_QueryUser_FullMethodName                    = "/api.base.user.BaseUserManage/QueryUser"
+	BaseUserManage_CountUser_FullMethodName                    = "/api.base.user.BaseUserManage/CountUser"
+	BaseUserManage_ListUser_FullMethodName                     = "/api.base.user.BaseUserManage/ListUser"
+	BaseUserManage_EnableUser_FullMethodName                   = "/api.base.user.BaseUserManage/EnableUser"
+	BaseUserManage_DisableUser_FullMethodName                  = "/api.base.user.BaseUserManage/DisableUser"
+	BaseUserManage_DetailWechat_FullMethodName                 = "/api.base.user.BaseUserManage/DetailWechat"
+	BaseUserManage_MultiWechat_FullMethodName                  = "/api.base.user.BaseUserManage/MultiWechat"
+	BaseUserManage_QueryOneWechat_FullMethodName               = "/api.base.user.BaseUserManage/QueryOneWechat"
+	BaseUserManage_QueryWechat_FullMethodName                  = "/api.base.user.BaseUserManage/QueryWechat"
+	BaseUserManage_CountWechat_FullMethodName                  = "/api.base.user.BaseUserManage/CountWechat"
+	BaseUserManage_ListWechat_FullMethodName                   = "/api.base.user.BaseUserManage/ListWechat"
 )
 
 // BaseUserManageClient is the client API for BaseUserManage service.
@@ -115,6 +96,8 @@ type BaseUserManageClient interface {
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加应用
 	AddApp(ctx context.Context, in *AddAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error)
+	// 编辑应用
+	EditApp(ctx context.Context, in *EditAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error)
 	// 获取应用详情
 	DetailApp(ctx context.Context, in *OneAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error)
 	// 获取多个应用详情
@@ -153,16 +136,6 @@ type BaseUserManageClient interface {
 	MSetAppCacheByDomain(ctx context.Context, in *MultiAppByDomainRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 通过访问域名批量删除应用详情缓存
 	DelAppCacheByDomain(ctx context.Context, in *MultiAppByDomainRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 编辑认证配置
-	EditAuth(ctx context.Context, in *EditAuthRequest, opts ...grpc.CallOption) (*AuthDetailReply, error)
-	// 获取认证配置详情
-	DetailAuth(ctx context.Context, in *OneAuthRequest, opts ...grpc.CallOption) (*AuthDetailReply, error)
-	// 获取认证配置详情缓存
-	GetAuthCache(ctx context.Context, in *OneAuthRequest, opts ...grpc.CallOption) (*AuthDetailReply, error)
-	// 设置认证配置详情缓存
-	SetAuthCache(ctx context.Context, in *OneAuthRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除认证配置详情缓存
-	DelAuthCache(ctx context.Context, in *OneAuthRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加第三方 OAuth 认证配置
 	AddAuthThirdOAuth(ctx context.Context, in *AddAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthDetailReply, error)
 	// 编辑第三方 OAuth 认证配置
@@ -231,16 +204,6 @@ type BaseUserManageClient interface {
 	EnableUser(ctx context.Context, in *MultiUserRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用用户
 	DisableUser(ctx context.Context, in *MultiUserRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取用户详情缓存
-	GetUserCache(ctx context.Context, in *OneUserRequest, opts ...grpc.CallOption) (*UserDetailReply, error)
-	// 设置用户详情缓存
-	SetUserCache(ctx context.Context, in *OneUserRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取用户详情缓存
-	MGetUserCache(ctx context.Context, in *MultiUserRequest, opts ...grpc.CallOption) (*UserMultiReply, error)
-	// 批量设置用户详情缓存
-	MSetUserCache(ctx context.Context, in *MultiUserRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除用户详情缓存
-	DelUserCache(ctx context.Context, in *MultiUserRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取微信详情
 	DetailWechat(ctx context.Context, in *OneWechatRequest, opts ...grpc.CallOption) (*WechatDetailReply, error)
 	// 获取多个微信详情
@@ -253,26 +216,6 @@ type BaseUserManageClient interface {
 	CountWechat(ctx context.Context, in *QueryWechatRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取微信列表
 	ListWechat(ctx context.Context, in *ListWechatRequest, opts ...grpc.CallOption) (*WechatListReply, error)
-	// 通过openID获取微信详情缓存
-	GetWechatCacheByOpenID(ctx context.Context, in *OneWechatByOpenIDRequest, opts ...grpc.CallOption) (*WechatDetailReply, error)
-	// 通过openID设置微信详情缓存
-	SetWechatCacheByOpenID(ctx context.Context, in *OneWechatByOpenIDRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 通过openID批量获取微信详情缓存
-	MGetWechatCacheByOpenID(ctx context.Context, in *MultiWechatByOpenIDRequest, opts ...grpc.CallOption) (*WechatMultiReply, error)
-	// 通过openID批量设置微信详情缓存
-	MSetWechatCacheByOpenID(ctx context.Context, in *MultiWechatByOpenIDRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 通过openID批量删除微信详情缓存
-	DelWechatCacheByOpenID(ctx context.Context, in *MultiWechatByOpenIDRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 通过unionID获取微信查询缓存
-	GetWechatQueryCacheByUnionID(ctx context.Context, in *OneWechatByUnionIDRequest, opts ...grpc.CallOption) (*WechatMultiReply, error)
-	// 通过unionID设置微信查询缓存
-	SetWechatQueryCacheByUnionID(ctx context.Context, in *OneWechatByUnionIDRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 通过unionID批量获取微信查询缓存
-	MGetWechatQueryCacheByUnionID(ctx context.Context, in *MultiWechatByUnionIDRequest, opts ...grpc.CallOption) (*WechatMultiReply, error)
-	// 通过unionID批量设置微信查询缓存
-	MSetWechatQueryCacheByUnionID(ctx context.Context, in *MultiWechatByUnionIDRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 通过unionID批量删除微信查询缓存
-	DelWechatQueryCacheByUnionID(ctx context.Context, in *MultiWechatByUnionIDRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 }
 
 type baseUserManageClient struct {
@@ -297,6 +240,16 @@ func (c *baseUserManageClient) AddApp(ctx context.Context, in *AddAppRequest, op
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AppDetailReply)
 	err := c.cc.Invoke(ctx, BaseUserManage_AddApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManageClient) EditApp(ctx context.Context, in *EditAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_EditApp_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -487,56 +440,6 @@ func (c *baseUserManageClient) DelAppCacheByDomain(ctx context.Context, in *Mult
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, BaseUserManage_DelAppCacheByDomain_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) EditAuth(ctx context.Context, in *EditAuthRequest, opts ...grpc.CallOption) (*AuthDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AuthDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_EditAuth_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) DetailAuth(ctx context.Context, in *OneAuthRequest, opts ...grpc.CallOption) (*AuthDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AuthDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_DetailAuth_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) GetAuthCache(ctx context.Context, in *OneAuthRequest, opts ...grpc.CallOption) (*AuthDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AuthDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_GetAuthCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) SetAuthCache(ctx context.Context, in *OneAuthRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseUserManage_SetAuthCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) DelAuthCache(ctx context.Context, in *OneAuthRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseUserManage_DelAuthCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -883,56 +786,6 @@ func (c *baseUserManageClient) DisableUser(ctx context.Context, in *MultiUserReq
 	return out, nil
 }
 
-func (c *baseUserManageClient) GetUserCache(ctx context.Context, in *OneUserRequest, opts ...grpc.CallOption) (*UserDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UserDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_GetUserCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) SetUserCache(ctx context.Context, in *OneUserRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseUserManage_SetUserCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) MGetUserCache(ctx context.Context, in *MultiUserRequest, opts ...grpc.CallOption) (*UserMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UserMultiReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_MGetUserCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) MSetUserCache(ctx context.Context, in *MultiUserRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseUserManage_MSetUserCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) DelUserCache(ctx context.Context, in *MultiUserRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseUserManage_DelUserCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseUserManageClient) DetailWechat(ctx context.Context, in *OneWechatRequest, opts ...grpc.CallOption) (*WechatDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(WechatDetailReply)
@@ -993,106 +846,6 @@ func (c *baseUserManageClient) ListWechat(ctx context.Context, in *ListWechatReq
 	return out, nil
 }
 
-func (c *baseUserManageClient) GetWechatCacheByOpenID(ctx context.Context, in *OneWechatByOpenIDRequest, opts ...grpc.CallOption) (*WechatDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(WechatDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_GetWechatCacheByOpenID_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) SetWechatCacheByOpenID(ctx context.Context, in *OneWechatByOpenIDRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseUserManage_SetWechatCacheByOpenID_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) MGetWechatCacheByOpenID(ctx context.Context, in *MultiWechatByOpenIDRequest, opts ...grpc.CallOption) (*WechatMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(WechatMultiReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_MGetWechatCacheByOpenID_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) MSetWechatCacheByOpenID(ctx context.Context, in *MultiWechatByOpenIDRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseUserManage_MSetWechatCacheByOpenID_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) DelWechatCacheByOpenID(ctx context.Context, in *MultiWechatByOpenIDRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseUserManage_DelWechatCacheByOpenID_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) GetWechatQueryCacheByUnionID(ctx context.Context, in *OneWechatByUnionIDRequest, opts ...grpc.CallOption) (*WechatMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(WechatMultiReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_GetWechatQueryCacheByUnionID_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) SetWechatQueryCacheByUnionID(ctx context.Context, in *OneWechatByUnionIDRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseUserManage_SetWechatQueryCacheByUnionID_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) MGetWechatQueryCacheByUnionID(ctx context.Context, in *MultiWechatByUnionIDRequest, opts ...grpc.CallOption) (*WechatMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(WechatMultiReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_MGetWechatQueryCacheByUnionID_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) MSetWechatQueryCacheByUnionID(ctx context.Context, in *MultiWechatByUnionIDRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseUserManage_MSetWechatQueryCacheByUnionID_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) DelWechatQueryCacheByUnionID(ctx context.Context, in *MultiWechatByUnionIDRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseUserManage_DelWechatQueryCacheByUnionID_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // BaseUserManageServer is the server API for BaseUserManage service.
 // All implementations must embed UnimplementedBaseUserManageServer
 // for forward compatibility.
@@ -1101,6 +854,8 @@ type BaseUserManageServer interface {
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 添加应用
 	AddApp(context.Context, *AddAppRequest) (*AppDetailReply, error)
+	// 编辑应用
+	EditApp(context.Context, *EditAppRequest) (*AppDetailReply, error)
 	// 获取应用详情
 	DetailApp(context.Context, *OneAppRequest) (*AppDetailReply, error)
 	// 获取多个应用详情
@@ -1139,16 +894,6 @@ type BaseUserManageServer interface {
 	MSetAppCacheByDomain(context.Context, *MultiAppByDomainRequest) (*v1.Bool, error)
 	// 通过访问域名批量删除应用详情缓存
 	DelAppCacheByDomain(context.Context, *MultiAppByDomainRequest) (*v1.Bool, error)
-	// 编辑认证配置
-	EditAuth(context.Context, *EditAuthRequest) (*AuthDetailReply, error)
-	// 获取认证配置详情
-	DetailAuth(context.Context, *OneAuthRequest) (*AuthDetailReply, error)
-	// 获取认证配置详情缓存
-	GetAuthCache(context.Context, *OneAuthRequest) (*AuthDetailReply, error)
-	// 设置认证配置详情缓存
-	SetAuthCache(context.Context, *OneAuthRequest) (*v1.Bool, error)
-	// 批量删除认证配置详情缓存
-	DelAuthCache(context.Context, *OneAuthRequest) (*v1.Bool, error)
 	// 添加第三方 OAuth 认证配置
 	AddAuthThirdOAuth(context.Context, *AddAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error)
 	// 编辑第三方 OAuth 认证配置
@@ -1217,16 +962,6 @@ type BaseUserManageServer interface {
 	EnableUser(context.Context, *MultiUserRequest) (*v1.BigNum, error)
 	// 批量禁用用户
 	DisableUser(context.Context, *MultiUserRequest) (*v1.BigNum, error)
-	// 获取用户详情缓存
-	GetUserCache(context.Context, *OneUserRequest) (*UserDetailReply, error)
-	// 设置用户详情缓存
-	SetUserCache(context.Context, *OneUserRequest) (*v1.Bool, error)
-	// 批量获取用户详情缓存
-	MGetUserCache(context.Context, *MultiUserRequest) (*UserMultiReply, error)
-	// 批量设置用户详情缓存
-	MSetUserCache(context.Context, *MultiUserRequest) (*v1.Bool, error)
-	// 批量删除用户详情缓存
-	DelUserCache(context.Context, *MultiUserRequest) (*v1.Bool, error)
 	// 获取微信详情
 	DetailWechat(context.Context, *OneWechatRequest) (*WechatDetailReply, error)
 	// 获取多个微信详情
@@ -1239,26 +974,6 @@ type BaseUserManageServer interface {
 	CountWechat(context.Context, *QueryWechatRequest) (*v1.BigNum, error)
 	// 获取微信列表
 	ListWechat(context.Context, *ListWechatRequest) (*WechatListReply, error)
-	// 通过openID获取微信详情缓存
-	GetWechatCacheByOpenID(context.Context, *OneWechatByOpenIDRequest) (*WechatDetailReply, error)
-	// 通过openID设置微信详情缓存
-	SetWechatCacheByOpenID(context.Context, *OneWechatByOpenIDRequest) (*v1.Bool, error)
-	// 通过openID批量获取微信详情缓存
-	MGetWechatCacheByOpenID(context.Context, *MultiWechatByOpenIDRequest) (*WechatMultiReply, error)
-	// 通过openID批量设置微信详情缓存
-	MSetWechatCacheByOpenID(context.Context, *MultiWechatByOpenIDRequest) (*v1.Bool, error)
-	// 通过openID批量删除微信详情缓存
-	DelWechatCacheByOpenID(context.Context, *MultiWechatByOpenIDRequest) (*v1.Bool, error)
-	// 通过unionID获取微信查询缓存
-	GetWechatQueryCacheByUnionID(context.Context, *OneWechatByUnionIDRequest) (*WechatMultiReply, error)
-	// 通过unionID设置微信查询缓存
-	SetWechatQueryCacheByUnionID(context.Context, *OneWechatByUnionIDRequest) (*v1.Bool, error)
-	// 通过unionID批量获取微信查询缓存
-	MGetWechatQueryCacheByUnionID(context.Context, *MultiWechatByUnionIDRequest) (*WechatMultiReply, error)
-	// 通过unionID批量设置微信查询缓存
-	MSetWechatQueryCacheByUnionID(context.Context, *MultiWechatByUnionIDRequest) (*v1.Bool, error)
-	// 通过unionID批量删除微信查询缓存
-	DelWechatQueryCacheByUnionID(context.Context, *MultiWechatByUnionIDRequest) (*v1.Bool, error)
 	mustEmbedUnimplementedBaseUserManageServer()
 }
 
@@ -1274,6 +989,9 @@ func (UnimplementedBaseUserManageServer) Health(context.Context, *emptypb.Empty)
 }
 func (UnimplementedBaseUserManageServer) AddApp(context.Context, *AddAppRequest) (*AppDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddApp not implemented")
+}
+func (UnimplementedBaseUserManageServer) EditApp(context.Context, *EditAppRequest) (*AppDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditApp not implemented")
 }
 func (UnimplementedBaseUserManageServer) DetailApp(context.Context, *OneAppRequest) (*AppDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailApp not implemented")
@@ -1331,21 +1049,6 @@ func (UnimplementedBaseUserManageServer) MSetAppCacheByDomain(context.Context, *
 }
 func (UnimplementedBaseUserManageServer) DelAppCacheByDomain(context.Context, *MultiAppByDomainRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelAppCacheByDomain not implemented")
-}
-func (UnimplementedBaseUserManageServer) EditAuth(context.Context, *EditAuthRequest) (*AuthDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditAuth not implemented")
-}
-func (UnimplementedBaseUserManageServer) DetailAuth(context.Context, *OneAuthRequest) (*AuthDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailAuth not implemented")
-}
-func (UnimplementedBaseUserManageServer) GetAuthCache(context.Context, *OneAuthRequest) (*AuthDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetAuthCache not implemented")
-}
-func (UnimplementedBaseUserManageServer) SetAuthCache(context.Context, *OneAuthRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetAuthCache not implemented")
-}
-func (UnimplementedBaseUserManageServer) DelAuthCache(context.Context, *OneAuthRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelAuthCache not implemented")
 }
 func (UnimplementedBaseUserManageServer) AddAuthThirdOAuth(context.Context, *AddAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddAuthThirdOAuth not implemented")
@@ -1449,21 +1152,6 @@ func (UnimplementedBaseUserManageServer) EnableUser(context.Context, *MultiUserR
 func (UnimplementedBaseUserManageServer) DisableUser(context.Context, *MultiUserRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableUser not implemented")
 }
-func (UnimplementedBaseUserManageServer) GetUserCache(context.Context, *OneUserRequest) (*UserDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetUserCache not implemented")
-}
-func (UnimplementedBaseUserManageServer) SetUserCache(context.Context, *OneUserRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetUserCache not implemented")
-}
-func (UnimplementedBaseUserManageServer) MGetUserCache(context.Context, *MultiUserRequest) (*UserMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetUserCache not implemented")
-}
-func (UnimplementedBaseUserManageServer) MSetUserCache(context.Context, *MultiUserRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetUserCache not implemented")
-}
-func (UnimplementedBaseUserManageServer) DelUserCache(context.Context, *MultiUserRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelUserCache not implemented")
-}
 func (UnimplementedBaseUserManageServer) DetailWechat(context.Context, *OneWechatRequest) (*WechatDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailWechat not implemented")
 }
@@ -1481,36 +1169,6 @@ func (UnimplementedBaseUserManageServer) CountWechat(context.Context, *QueryWech
 }
 func (UnimplementedBaseUserManageServer) ListWechat(context.Context, *ListWechatRequest) (*WechatListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListWechat not implemented")
-}
-func (UnimplementedBaseUserManageServer) GetWechatCacheByOpenID(context.Context, *OneWechatByOpenIDRequest) (*WechatDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetWechatCacheByOpenID not implemented")
-}
-func (UnimplementedBaseUserManageServer) SetWechatCacheByOpenID(context.Context, *OneWechatByOpenIDRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetWechatCacheByOpenID not implemented")
-}
-func (UnimplementedBaseUserManageServer) MGetWechatCacheByOpenID(context.Context, *MultiWechatByOpenIDRequest) (*WechatMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetWechatCacheByOpenID not implemented")
-}
-func (UnimplementedBaseUserManageServer) MSetWechatCacheByOpenID(context.Context, *MultiWechatByOpenIDRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetWechatCacheByOpenID not implemented")
-}
-func (UnimplementedBaseUserManageServer) DelWechatCacheByOpenID(context.Context, *MultiWechatByOpenIDRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelWechatCacheByOpenID not implemented")
-}
-func (UnimplementedBaseUserManageServer) GetWechatQueryCacheByUnionID(context.Context, *OneWechatByUnionIDRequest) (*WechatMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetWechatQueryCacheByUnionID not implemented")
-}
-func (UnimplementedBaseUserManageServer) SetWechatQueryCacheByUnionID(context.Context, *OneWechatByUnionIDRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetWechatQueryCacheByUnionID not implemented")
-}
-func (UnimplementedBaseUserManageServer) MGetWechatQueryCacheByUnionID(context.Context, *MultiWechatByUnionIDRequest) (*WechatMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetWechatQueryCacheByUnionID not implemented")
-}
-func (UnimplementedBaseUserManageServer) MSetWechatQueryCacheByUnionID(context.Context, *MultiWechatByUnionIDRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetWechatQueryCacheByUnionID not implemented")
-}
-func (UnimplementedBaseUserManageServer) DelWechatQueryCacheByUnionID(context.Context, *MultiWechatByUnionIDRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelWechatQueryCacheByUnionID not implemented")
 }
 func (UnimplementedBaseUserManageServer) mustEmbedUnimplementedBaseUserManageServer() {}
 func (UnimplementedBaseUserManageServer) testEmbeddedByValue()                        {}
@@ -1565,6 +1223,24 @@ func _BaseUserManage_AddApp_Handler(srv interface{}, ctx context.Context, dec fu
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseUserManageServer).AddApp(ctx, req.(*AddAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserManage_EditApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManageServer).EditApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManage_EditApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManageServer).EditApp(ctx, req.(*EditAppRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1907,96 +1583,6 @@ func _BaseUserManage_DelAppCacheByDomain_Handler(srv interface{}, ctx context.Co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseUserManageServer).DelAppCacheByDomain(ctx, req.(*MultiAppByDomainRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_EditAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EditAuthRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).EditAuth(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_EditAuth_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).EditAuth(ctx, req.(*EditAuthRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_DetailAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneAuthRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).DetailAuth(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_DetailAuth_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).DetailAuth(ctx, req.(*OneAuthRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_GetAuthCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneAuthRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).GetAuthCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_GetAuthCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).GetAuthCache(ctx, req.(*OneAuthRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_SetAuthCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneAuthRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).SetAuthCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_SetAuthCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).SetAuthCache(ctx, req.(*OneAuthRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_DelAuthCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneAuthRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).DelAuthCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_DelAuthCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).DelAuthCache(ctx, req.(*OneAuthRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2613,96 +2199,6 @@ func _BaseUserManage_DisableUser_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_GetUserCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneUserRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).GetUserCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_GetUserCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).GetUserCache(ctx, req.(*OneUserRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_SetUserCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneUserRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).SetUserCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_SetUserCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).SetUserCache(ctx, req.(*OneUserRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_MGetUserCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiUserRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).MGetUserCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_MGetUserCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).MGetUserCache(ctx, req.(*MultiUserRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_MSetUserCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiUserRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).MSetUserCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_MSetUserCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).MSetUserCache(ctx, req.(*MultiUserRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_DelUserCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiUserRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).DelUserCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_DelUserCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).DelUserCache(ctx, req.(*MultiUserRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseUserManage_DetailWechat_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OneWechatRequest)
 	if err := dec(in); err != nil {
@@ -2811,186 +2307,6 @@ func _BaseUserManage_ListWechat_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_GetWechatCacheByOpenID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneWechatByOpenIDRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).GetWechatCacheByOpenID(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_GetWechatCacheByOpenID_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).GetWechatCacheByOpenID(ctx, req.(*OneWechatByOpenIDRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_SetWechatCacheByOpenID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneWechatByOpenIDRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).SetWechatCacheByOpenID(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_SetWechatCacheByOpenID_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).SetWechatCacheByOpenID(ctx, req.(*OneWechatByOpenIDRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_MGetWechatCacheByOpenID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiWechatByOpenIDRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).MGetWechatCacheByOpenID(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_MGetWechatCacheByOpenID_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).MGetWechatCacheByOpenID(ctx, req.(*MultiWechatByOpenIDRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_MSetWechatCacheByOpenID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiWechatByOpenIDRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).MSetWechatCacheByOpenID(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_MSetWechatCacheByOpenID_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).MSetWechatCacheByOpenID(ctx, req.(*MultiWechatByOpenIDRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_DelWechatCacheByOpenID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiWechatByOpenIDRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).DelWechatCacheByOpenID(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_DelWechatCacheByOpenID_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).DelWechatCacheByOpenID(ctx, req.(*MultiWechatByOpenIDRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_GetWechatQueryCacheByUnionID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneWechatByUnionIDRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).GetWechatQueryCacheByUnionID(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_GetWechatQueryCacheByUnionID_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).GetWechatQueryCacheByUnionID(ctx, req.(*OneWechatByUnionIDRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_SetWechatQueryCacheByUnionID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneWechatByUnionIDRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).SetWechatQueryCacheByUnionID(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_SetWechatQueryCacheByUnionID_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).SetWechatQueryCacheByUnionID(ctx, req.(*OneWechatByUnionIDRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_MGetWechatQueryCacheByUnionID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiWechatByUnionIDRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).MGetWechatQueryCacheByUnionID(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_MGetWechatQueryCacheByUnionID_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).MGetWechatQueryCacheByUnionID(ctx, req.(*MultiWechatByUnionIDRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_MSetWechatQueryCacheByUnionID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiWechatByUnionIDRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).MSetWechatQueryCacheByUnionID(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_MSetWechatQueryCacheByUnionID_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).MSetWechatQueryCacheByUnionID(ctx, req.(*MultiWechatByUnionIDRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_DelWechatQueryCacheByUnionID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiWechatByUnionIDRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).DelWechatQueryCacheByUnionID(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_DelWechatQueryCacheByUnionID_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).DelWechatQueryCacheByUnionID(ctx, req.(*MultiWechatByUnionIDRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // BaseUserManage_ServiceDesc is the grpc.ServiceDesc for BaseUserManage service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3005,6 +2321,10 @@ var BaseUserManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AddApp",
 			Handler:    _BaseUserManage_AddApp_Handler,
+		},
+		{
+			MethodName: "EditApp",
+			Handler:    _BaseUserManage_EditApp_Handler,
 		},
 		{
 			MethodName: "DetailApp",
@@ -3081,26 +2401,6 @@ var BaseUserManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DelAppCacheByDomain",
 			Handler:    _BaseUserManage_DelAppCacheByDomain_Handler,
-		},
-		{
-			MethodName: "EditAuth",
-			Handler:    _BaseUserManage_EditAuth_Handler,
-		},
-		{
-			MethodName: "DetailAuth",
-			Handler:    _BaseUserManage_DetailAuth_Handler,
-		},
-		{
-			MethodName: "GetAuthCache",
-			Handler:    _BaseUserManage_GetAuthCache_Handler,
-		},
-		{
-			MethodName: "SetAuthCache",
-			Handler:    _BaseUserManage_SetAuthCache_Handler,
-		},
-		{
-			MethodName: "DelAuthCache",
-			Handler:    _BaseUserManage_DelAuthCache_Handler,
 		},
 		{
 			MethodName: "AddAuthThirdOAuth",
@@ -3239,26 +2539,6 @@ var BaseUserManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseUserManage_DisableUser_Handler,
 		},
 		{
-			MethodName: "GetUserCache",
-			Handler:    _BaseUserManage_GetUserCache_Handler,
-		},
-		{
-			MethodName: "SetUserCache",
-			Handler:    _BaseUserManage_SetUserCache_Handler,
-		},
-		{
-			MethodName: "MGetUserCache",
-			Handler:    _BaseUserManage_MGetUserCache_Handler,
-		},
-		{
-			MethodName: "MSetUserCache",
-			Handler:    _BaseUserManage_MSetUserCache_Handler,
-		},
-		{
-			MethodName: "DelUserCache",
-			Handler:    _BaseUserManage_DelUserCache_Handler,
-		},
-		{
 			MethodName: "DetailWechat",
 			Handler:    _BaseUserManage_DetailWechat_Handler,
 		},
@@ -3281,46 +2561,6 @@ var BaseUserManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListWechat",
 			Handler:    _BaseUserManage_ListWechat_Handler,
-		},
-		{
-			MethodName: "GetWechatCacheByOpenID",
-			Handler:    _BaseUserManage_GetWechatCacheByOpenID_Handler,
-		},
-		{
-			MethodName: "SetWechatCacheByOpenID",
-			Handler:    _BaseUserManage_SetWechatCacheByOpenID_Handler,
-		},
-		{
-			MethodName: "MGetWechatCacheByOpenID",
-			Handler:    _BaseUserManage_MGetWechatCacheByOpenID_Handler,
-		},
-		{
-			MethodName: "MSetWechatCacheByOpenID",
-			Handler:    _BaseUserManage_MSetWechatCacheByOpenID_Handler,
-		},
-		{
-			MethodName: "DelWechatCacheByOpenID",
-			Handler:    _BaseUserManage_DelWechatCacheByOpenID_Handler,
-		},
-		{
-			MethodName: "GetWechatQueryCacheByUnionID",
-			Handler:    _BaseUserManage_GetWechatQueryCacheByUnionID_Handler,
-		},
-		{
-			MethodName: "SetWechatQueryCacheByUnionID",
-			Handler:    _BaseUserManage_SetWechatQueryCacheByUnionID_Handler,
-		},
-		{
-			MethodName: "MGetWechatQueryCacheByUnionID",
-			Handler:    _BaseUserManage_MGetWechatQueryCacheByUnionID_Handler,
-		},
-		{
-			MethodName: "MSetWechatQueryCacheByUnionID",
-			Handler:    _BaseUserManage_MSetWechatQueryCacheByUnionID_Handler,
-		},
-		{
-			MethodName: "DelWechatQueryCacheByUnionID",
-			Handler:    _BaseUserManage_DelWechatQueryCacheByUnionID_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

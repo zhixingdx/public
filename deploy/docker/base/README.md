@@ -2,7 +2,7 @@
 
 后端默认从广州 SWR 拉取 `linux/amd64` 的 `dev` 镜像。Apple Silicon 需要 Docker 的 amd64 模拟支持。每次启动检查所选后端的最新标签，已存在的镜像层由 Docker 复用。这里沿用 Qiyun `release/3.0.0@b3ceccc3` 的国内镜像和按需组合方式。本机密钥、数据库、平台 IAM 与租户 IAM 由 OIPivot 独立初始化。
 
-`deploy/docker/base` 编排后端和工作台，引用 `deploy/docker/paas` 的基础组件。两套 IAM 使用相同的 SWR 镜像。业务服务沿用 `manageAuth` 向 `platform-base-iam` 核验租户 `1000` 的员工，沿用 `portalAuth` 向 `base-iam` 核验请求租户的员工。二者使用各自的员工库和凭据密钥，共用一个按租户隔离会话、邀请和风控数据的 `base-safe`。租户前端仍可在 `base-user` 的用户目录登录，再选择业务单位。后续 `shared-*` 按服务部署一份，业务租户按授权读取官方租户发布的共享数据。
+`deploy/docker/base` 编排后端和工作台，引用 `deploy/docker/paas` 的基础组件。两套 IAM 使用相同的 SWR 镜像。业务服务沿用 `manageAuth` 向 `platform-base-iam` 核验租户 `1000` 的员工，沿用 `portalAuth` 向 `base-iam` 核验请求租户的员工。二者使用各自的员工库和凭据密钥，共用一个按租户隔离会话、邀请和风控数据的 `base-safe`。租户前端通过全局无租户的 `base-user` 完成自然人登录，再选择业务单位。后续 `shared-*` 按服务部署一份，业务租户按授权读取官方租户发布的共享数据。
 
 旧部署升级前，在旧目录使用原 Compose 项目执行 `docker compose --env-file .env.local down` 保留卷。首次初始化会把旧目录下的配置及密钥移到新目录，并在本机环境文件中保留旧项目名以复用命名卷。从旧版专用 safe 切换到共享 safe 时，普通租户的旧会话和邀请需要重新登录或签发。仅迁移部署目录时会沿用原有会话存储。新安装默认项目名为 `oipivot-base`。
 

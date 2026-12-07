@@ -21,6 +21,243 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// RelationPortalTenant 是门户关系接口允许返回的关联租户安全投影，剥离内部备注、审批规则、发现开关、扩展配置、操作人与联系方式。
+type RelationPortalTenant struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Realm          string                 `protobuf:"bytes,3,opt,name=realm,proto3" json:"realm,omitempty"`
+	Company        *string                `protobuf:"bytes,4,opt,name=company,proto3,oneof" json:"company,omitempty"`
+	Address        *string                `protobuf:"bytes,5,opt,name=address,proto3,oneof" json:"address,omitempty"`
+	Contact        *string                `protobuf:"bytes,6,opt,name=contact,proto3,oneof" json:"contact,omitempty"`
+	Kind           *string                `protobuf:"bytes,7,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
+	Country        *string                `protobuf:"bytes,8,opt,name=country,proto3,oneof" json:"country,omitempty"`
+	Province       *string                `protobuf:"bytes,9,opt,name=province,proto3,oneof" json:"province,omitempty"`
+	City           *string                `protobuf:"bytes,10,opt,name=city,proto3,oneof" json:"city,omitempty"`
+	IsVerified     bool                   `protobuf:"varint,12,opt,name=isVerified,proto3" json:"isVerified,omitempty"`
+	UnitTypeID     *string                `protobuf:"bytes,13,opt,name=unitTypeID,proto3,oneof" json:"unitTypeID,omitempty"`
+	RegionID       *string                `protobuf:"bytes,15,opt,name=regionID,proto3,oneof" json:"regionID,omitempty"`
+	NameI18N       map[string]string      `protobuf:"bytes,21,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	CompanyI18N    map[string]string      `protobuf:"bytes,22,rep,name=companyI18n,proto3" json:"companyI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	AddressI18N    map[string]string      `protobuf:"bytes,23,rep,name=addressI18n,proto3" json:"addressI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	ContactI18N    map[string]string      `protobuf:"bytes,24,rep,name=contactI18n,proto3" json:"contactI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	LanguageCodes  []string               `protobuf:"bytes,35,rep,name=languageCodes,proto3" json:"languageCodes,omitempty"`
+	DirectionCodes []string               `protobuf:"bytes,36,rep,name=directionCodes,proto3" json:"directionCodes,omitempty"`
+	Timezone       string                 `protobuf:"bytes,38,opt,name=timezone,proto3" json:"timezone,omitempty"`
+	CreateTime     int64                  `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	UpdateTime     int64                  `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	Summary        *string                `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
+	Logo           *string                `protobuf:"bytes,234,opt,name=logo,proto3,oneof" json:"logo,omitempty"`
+	SummaryI18N    map[string]string      `protobuf:"bytes,302,rep,name=summaryI18n,proto3" json:"summaryI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RelationPortalTenant) Reset() {
+	*x = RelationPortalTenant{}
+	mi := &file_base_tenant_v1_plus_message_dag_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RelationPortalTenant) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RelationPortalTenant) ProtoMessage() {}
+
+func (x *RelationPortalTenant) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_dag_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RelationPortalTenant.ProtoReflect.Descriptor instead.
+func (*RelationPortalTenant) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_dag_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *RelationPortalTenant) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetCompany() string {
+	if x != nil && x.Company != nil {
+		return *x.Company
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetAddress() string {
+	if x != nil && x.Address != nil {
+		return *x.Address
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetContact() string {
+	if x != nil && x.Contact != nil {
+		return *x.Contact
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetCountry() string {
+	if x != nil && x.Country != nil {
+		return *x.Country
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetProvince() string {
+	if x != nil && x.Province != nil {
+		return *x.Province
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetCity() string {
+	if x != nil && x.City != nil {
+		return *x.City
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetIsVerified() bool {
+	if x != nil {
+		return x.IsVerified
+	}
+	return false
+}
+
+func (x *RelationPortalTenant) GetUnitTypeID() string {
+	if x != nil && x.UnitTypeID != nil {
+		return *x.UnitTypeID
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetRegionID() string {
+	if x != nil && x.RegionID != nil {
+		return *x.RegionID
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *RelationPortalTenant) GetCompanyI18N() map[string]string {
+	if x != nil {
+		return x.CompanyI18N
+	}
+	return nil
+}
+
+func (x *RelationPortalTenant) GetAddressI18N() map[string]string {
+	if x != nil {
+		return x.AddressI18N
+	}
+	return nil
+}
+
+func (x *RelationPortalTenant) GetContactI18N() map[string]string {
+	if x != nil {
+		return x.ContactI18N
+	}
+	return nil
+}
+
+func (x *RelationPortalTenant) GetLanguageCodes() []string {
+	if x != nil {
+		return x.LanguageCodes
+	}
+	return nil
+}
+
+func (x *RelationPortalTenant) GetDirectionCodes() []string {
+	if x != nil {
+		return x.DirectionCodes
+	}
+	return nil
+}
+
+func (x *RelationPortalTenant) GetTimezone() string {
+	if x != nil {
+		return x.Timezone
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *RelationPortalTenant) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *RelationPortalTenant) GetSummary() string {
+	if x != nil && x.Summary != nil {
+		return *x.Summary
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetLogo() string {
+	if x != nil && x.Logo != nil {
+		return *x.Logo
+	}
+	return ""
+}
+
+func (x *RelationPortalTenant) GetSummaryI18N() map[string]string {
+	if x != nil {
+		return x.SummaryI18N
+	}
+	return nil
+}
+
 type RelationPortalMultiReply struct {
 	state         protoimpl.MessageState       `protogen:"open.v1"`
 	Data          []*RelationPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -30,7 +267,7 @@ type RelationPortalMultiReply struct {
 
 func (x *RelationPortalMultiReply) Reset() {
 	*x = RelationPortalMultiReply{}
-	mi := &file_base_tenant_v1_plus_message_dag_proto_msgTypes[0]
+	mi := &file_base_tenant_v1_plus_message_dag_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -42,7 +279,7 @@ func (x *RelationPortalMultiReply) String() string {
 func (*RelationPortalMultiReply) ProtoMessage() {}
 
 func (x *RelationPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_dag_proto_msgTypes[0]
+	mi := &file_base_tenant_v1_plus_message_dag_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -55,7 +292,7 @@ func (x *RelationPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RelationPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*RelationPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_dag_proto_rawDescGZIP(), []int{0}
+	return file_base_tenant_v1_plus_message_dag_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *RelationPortalMultiReply) GetData() []*RelationPortalDetailReply {
@@ -67,7 +304,7 @@ func (x *RelationPortalMultiReply) GetData() []*RelationPortalDetailReply {
 
 type RelationPortalDetailReply struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
-	RelationTenant *TenantDetailReply     `protobuf:"bytes,1,opt,name=relationTenant,proto3" json:"relationTenant,omitempty"`
+	RelationTenant *RelationPortalTenant  `protobuf:"bytes,1,opt,name=relationTenant,proto3" json:"relationTenant,omitempty"`
 	RelationType   string                 `protobuf:"bytes,2,opt,name=relationType,proto3" json:"relationType,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
@@ -75,7 +312,7 @@ type RelationPortalDetailReply struct {
 
 func (x *RelationPortalDetailReply) Reset() {
 	*x = RelationPortalDetailReply{}
-	mi := &file_base_tenant_v1_plus_message_dag_proto_msgTypes[1]
+	mi := &file_base_tenant_v1_plus_message_dag_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -87,7 +324,7 @@ func (x *RelationPortalDetailReply) String() string {
 func (*RelationPortalDetailReply) ProtoMessage() {}
 
 func (x *RelationPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_dag_proto_msgTypes[1]
+	mi := &file_base_tenant_v1_plus_message_dag_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -100,10 +337,10 @@ func (x *RelationPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RelationPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*RelationPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_dag_proto_rawDescGZIP(), []int{1}
+	return file_base_tenant_v1_plus_message_dag_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *RelationPortalDetailReply) GetRelationTenant() *TenantDetailReply {
+func (x *RelationPortalDetailReply) GetRelationTenant() *RelationPortalTenant {
 	if x != nil {
 		return x.RelationTenant
 	}
@@ -121,11 +358,78 @@ var File_base_tenant_v1_plus_message_dag_proto protoreflect.FileDescriptor
 
 const file_base_tenant_v1_plus_message_dag_proto_rawDesc = "" +
 	"\n" +
-	"%base/tenant/v1/plus_message_dag.proto\x12\x0fapi.base.tenant\x1a!base/tenant/v1/auto_message.proto\"Z\n" +
+	"%base/tenant/v1/plus_message_dag.proto\x12\x0fapi.base.tenant\"\xe2\v\n" +
+	"\x14RelationPortalTenant\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
+	"\x05realm\x18\x03 \x01(\tR\x05realm\x12\x1d\n" +
+	"\acompany\x18\x04 \x01(\tH\x00R\acompany\x88\x01\x01\x12\x1d\n" +
+	"\aaddress\x18\x05 \x01(\tH\x01R\aaddress\x88\x01\x01\x12\x1d\n" +
+	"\acontact\x18\x06 \x01(\tH\x02R\acontact\x88\x01\x01\x12\x17\n" +
+	"\x04kind\x18\a \x01(\tH\x03R\x04kind\x88\x01\x01\x12\x1d\n" +
+	"\acountry\x18\b \x01(\tH\x04R\acountry\x88\x01\x01\x12\x1f\n" +
+	"\bprovince\x18\t \x01(\tH\x05R\bprovince\x88\x01\x01\x12\x17\n" +
+	"\x04city\x18\n" +
+	" \x01(\tH\x06R\x04city\x88\x01\x01\x12\x1e\n" +
+	"\n" +
+	"isVerified\x18\f \x01(\bR\n" +
+	"isVerified\x12#\n" +
+	"\n" +
+	"unitTypeID\x18\r \x01(\tH\aR\n" +
+	"unitTypeID\x88\x01\x01\x12\x1f\n" +
+	"\bregionID\x18\x0f \x01(\tH\bR\bregionID\x88\x01\x01\x12O\n" +
+	"\bnameI18n\x18\x15 \x03(\v23.api.base.tenant.RelationPortalTenant.NameI18nEntryR\bnameI18n\x12X\n" +
+	"\vcompanyI18n\x18\x16 \x03(\v26.api.base.tenant.RelationPortalTenant.CompanyI18nEntryR\vcompanyI18n\x12X\n" +
+	"\vaddressI18n\x18\x17 \x03(\v26.api.base.tenant.RelationPortalTenant.AddressI18nEntryR\vaddressI18n\x12X\n" +
+	"\vcontactI18n\x18\x18 \x03(\v26.api.base.tenant.RelationPortalTenant.ContactI18nEntryR\vcontactI18n\x12$\n" +
+	"\rlanguageCodes\x18# \x03(\tR\rlanguageCodes\x12&\n" +
+	"\x0edirectionCodes\x18$ \x03(\tR\x0edirectionCodes\x12\x1a\n" +
+	"\btimezone\x18& \x01(\tR\btimezone\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12\x1e\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\tR\asummary\x88\x01\x01\x12\x18\n" +
+	"\x04logo\x18\xea\x01 \x01(\tH\n" +
+	"R\x04logo\x88\x01\x01\x12Y\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v26.api.base.tenant.RelationPortalTenant.SummaryI18nEntryR\vsummaryI18n\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a>\n" +
+	"\x10CompanyI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a>\n" +
+	"\x10AddressI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a>\n" +
+	"\x10ContactI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a>\n" +
+	"\x10SummaryI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\n" +
+	"\n" +
+	"\b_companyB\n" +
+	"\n" +
+	"\b_addressB\n" +
+	"\n" +
+	"\b_contactB\a\n" +
+	"\x05_kindB\n" +
+	"\n" +
+	"\b_countryB\v\n" +
+	"\t_provinceB\a\n" +
+	"\x05_cityB\r\n" +
+	"\v_unitTypeIDB\v\n" +
+	"\t_regionIDB\n" +
+	"\n" +
+	"\b_summaryB\a\n" +
+	"\x05_logo\"Z\n" +
 	"\x18RelationPortalMultiReply\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2*.api.base.tenant.RelationPortalDetailReplyR\x04data\"\x8b\x01\n" +
-	"\x19RelationPortalDetailReply\x12J\n" +
-	"\x0erelationTenant\x18\x01 \x01(\v2\".api.base.tenant.TenantDetailReplyR\x0erelationTenant\x12\"\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.base.tenant.RelationPortalDetailReplyR\x04data\"\x8e\x01\n" +
+	"\x19RelationPortalDetailReply\x12M\n" +
+	"\x0erelationTenant\x18\x01 \x01(\v2%.api.base.tenant.RelationPortalTenantR\x0erelationTenant\x12\"\n" +
 	"\frelationType\x18\x02 \x01(\tR\frelationTypeBJ\n" +
 	"\x0fapi.base.tenantP\x01Z5github.com/zhixingdx/public/api/base/tenant/v1;tenantb\x06proto3"
 
@@ -141,20 +445,30 @@ func file_base_tenant_v1_plus_message_dag_proto_rawDescGZIP() []byte {
 	return file_base_tenant_v1_plus_message_dag_proto_rawDescData
 }
 
-var file_base_tenant_v1_plus_message_dag_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_base_tenant_v1_plus_message_dag_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_base_tenant_v1_plus_message_dag_proto_goTypes = []any{
-	(*RelationPortalMultiReply)(nil),  // 0: api.base.tenant.RelationPortalMultiReply
-	(*RelationPortalDetailReply)(nil), // 1: api.base.tenant.RelationPortalDetailReply
-	(*TenantDetailReply)(nil),         // 2: api.base.tenant.TenantDetailReply
+	(*RelationPortalTenant)(nil),      // 0: api.base.tenant.RelationPortalTenant
+	(*RelationPortalMultiReply)(nil),  // 1: api.base.tenant.RelationPortalMultiReply
+	(*RelationPortalDetailReply)(nil), // 2: api.base.tenant.RelationPortalDetailReply
+	nil,                               // 3: api.base.tenant.RelationPortalTenant.NameI18nEntry
+	nil,                               // 4: api.base.tenant.RelationPortalTenant.CompanyI18nEntry
+	nil,                               // 5: api.base.tenant.RelationPortalTenant.AddressI18nEntry
+	nil,                               // 6: api.base.tenant.RelationPortalTenant.ContactI18nEntry
+	nil,                               // 7: api.base.tenant.RelationPortalTenant.SummaryI18nEntry
 }
 var file_base_tenant_v1_plus_message_dag_proto_depIdxs = []int32{
-	1, // 0: api.base.tenant.RelationPortalMultiReply.data:type_name -> api.base.tenant.RelationPortalDetailReply
-	2, // 1: api.base.tenant.RelationPortalDetailReply.relationTenant:type_name -> api.base.tenant.TenantDetailReply
-	2, // [2:2] is the sub-list for method output_type
-	2, // [2:2] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	3, // 0: api.base.tenant.RelationPortalTenant.nameI18n:type_name -> api.base.tenant.RelationPortalTenant.NameI18nEntry
+	4, // 1: api.base.tenant.RelationPortalTenant.companyI18n:type_name -> api.base.tenant.RelationPortalTenant.CompanyI18nEntry
+	5, // 2: api.base.tenant.RelationPortalTenant.addressI18n:type_name -> api.base.tenant.RelationPortalTenant.AddressI18nEntry
+	6, // 3: api.base.tenant.RelationPortalTenant.contactI18n:type_name -> api.base.tenant.RelationPortalTenant.ContactI18nEntry
+	7, // 4: api.base.tenant.RelationPortalTenant.summaryI18n:type_name -> api.base.tenant.RelationPortalTenant.SummaryI18nEntry
+	2, // 5: api.base.tenant.RelationPortalMultiReply.data:type_name -> api.base.tenant.RelationPortalDetailReply
+	0, // 6: api.base.tenant.RelationPortalDetailReply.relationTenant:type_name -> api.base.tenant.RelationPortalTenant
+	7, // [7:7] is the sub-list for method output_type
+	7, // [7:7] is the sub-list for method input_type
+	7, // [7:7] is the sub-list for extension type_name
+	7, // [7:7] is the sub-list for extension extendee
+	0, // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_base_tenant_v1_plus_message_dag_proto_init() }
@@ -162,14 +476,14 @@ func file_base_tenant_v1_plus_message_dag_proto_init() {
 	if File_base_tenant_v1_plus_message_dag_proto != nil {
 		return
 	}
-	file_base_tenant_v1_auto_message_proto_init()
+	file_base_tenant_v1_plus_message_dag_proto_msgTypes[0].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_tenant_v1_plus_message_dag_proto_rawDesc), len(file_base_tenant_v1_plus_message_dag_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

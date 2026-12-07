@@ -31,7 +31,7 @@ type BaseTenantManagePlusHTTPServer interface {
 	ApproveJoin(context.Context, *ApproveJoinRequest) (*v1.Bool, error)
 	// CancelJoinOpening 取消尚未授予管理员的开通，保留申请历史和停用租户。
 	CancelJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v1.Bool, error)
-	// GetKindsMap [免鉴权] 获取租户类型
+	// GetKindsMap [免权限] 获取租户类型
 	GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error)
 	// GetSelectableParentTenants 查询可选择的上级单位
 	GetSelectableParentTenants(context.Context, *SelectableParentTenantsRequest) (*TenantRelationBriefMultiReply, error)
@@ -170,7 +170,7 @@ type BaseTenantManagePlusHTTPClient interface {
 	ApproveJoin(ctx context.Context, req *ApproveJoinRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// CancelJoinOpening 取消尚未授予管理员的开通，保留申请历史和停用租户。
 	CancelJoinOpening(ctx context.Context, req *ChangeJoinOpeningRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// GetKindsMap [免鉴权] 获取租户类型
+	// GetKindsMap [免权限] 获取租户类型
 	GetKindsMap(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.StrMap, err error)
 	// GetSelectableParentTenants 查询可选择的上级单位
 	GetSelectableParentTenants(ctx context.Context, req *SelectableParentTenantsRequest, opts ...http.CallOption) (rsp *TenantRelationBriefMultiReply, err error)
@@ -224,7 +224,7 @@ func (c *BaseTenantManagePlusHTTPClientImpl) CancelJoinOpening(ctx context.Conte
 	return &out, nil
 }
 
-// GetKindsMap [免鉴权] 获取租户类型
+// GetKindsMap [免权限] 获取租户类型
 func (c *BaseTenantManagePlusHTTPClientImpl) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.StrMap, error) {
 	var out v1.StrMap
 	pattern := "/api/base/tenant/manage/kinds"

@@ -1,0 +1,910 @@
+syntax = "proto3";
+package api.shared.content;
+option go_package = "github.com/zhixingdx/public/api/shared/content/v1;content";
+option java_multiple_files = true;
+option java_package = "api.shared.content";
+
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+import "apicommon/v1/common.proto";
+import "apicommon/v1/file.proto";
+import "shared/content/v1/plus_message.proto";
+import "shared/content/v1/auto_portal_message.proto";
+
+message PublishedQueryArticlePortalRequest {
+  // ID
+  optional string id = 1 [(buf.validate.field).string = {max_len: 64}];
+  // 发布时间
+  optional int64 publishTime = 2;
+  // 允许评论
+  optional bool allowComments = 3;
+  // 分类
+  repeated string categoryIDs = 4 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 标签
+  repeated string tagIDs = 5 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 作者
+  repeated string authorIDs = 6 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 跳转链接
+  optional string jumpURL = 7 [(buf.validate.field).string = {max_len: 2047}];
+  // 是否置顶
+  optional bool isTop = 10;
+  // 置顶层级,越大越靠前
+  optional int32 topLevel = 11;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 标题
+  optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题
+  optional string titleLocal = 304 [(buf.validate.field).string = {max_len: 511}];
+
+  // ID 不等于
+  optional string idNot = 520 [(buf.validate.field).string = {max_len: 64}];
+  // ID 包含
+  repeated string idIn = 521 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // ID 不包含
+  repeated string idNotIn = 522 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 发布时间 大于
+  optional int64 publishTimeGt = 543;
+  // 发布时间 大于等于
+  optional int64 publishTimeGte = 544;
+  // 发布时间 小于
+  optional int64 publishTimeLt = 545;
+  // 发布时间 小于等于
+  optional int64 publishTimeLte = 546;
+  // 分类 包含且
+  repeated string categoryIDsAnd = 589 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 标签 包含且
+  repeated string tagIDsAnd = 609 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 作者 包含且
+  repeated string authorIDsAnd = 629 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 标题 模糊匹配
+  optional string titleLike = 4887 [(buf.validate.field).string = {max_len: 511}];
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题 模糊匹配
+  string titleLocalLike = 6587 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题 模糊不匹配
+  string titleLocalNotLike = 6588 [(buf.validate.field).string = {max_len: 511}];
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0, lte: 1000000}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105 [(buf.validate.field).repeated = {max_items: 16}];
+}
+
+message PublishedListArticlePortalRequest {
+  // ID
+  optional string id = 1 [(buf.validate.field).string = {max_len: 64}];
+  // 发布时间
+  optional int64 publishTime = 2;
+  // 允许评论
+  optional bool allowComments = 3;
+  // 分类
+  repeated string categoryIDs = 4 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 标签
+  repeated string tagIDs = 5 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 作者
+  repeated string authorIDs = 6 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 跳转链接
+  optional string jumpURL = 7 [(buf.validate.field).string = {max_len: 2047}];
+  // 是否置顶
+  optional bool isTop = 10;
+  // 置顶层级,越大越靠前
+  optional int32 topLevel = 11;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 标题
+  optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题
+  optional string titleLocal = 304 [(buf.validate.field).string = {max_len: 511}];
+
+  // ID 不等于
+  optional string idNot = 520 [(buf.validate.field).string = {max_len: 64}];
+  // ID 包含
+  repeated string idIn = 521 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // ID 不包含
+  repeated string idNotIn = 522 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 发布时间 大于
+  optional int64 publishTimeGt = 543;
+  // 发布时间 大于等于
+  optional int64 publishTimeGte = 544;
+  // 发布时间 小于
+  optional int64 publishTimeLt = 545;
+  // 发布时间 小于等于
+  optional int64 publishTimeLte = 546;
+  // 分类 包含且
+  repeated string categoryIDsAnd = 589 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 标签 包含且
+  repeated string tagIDsAnd = 609 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 作者 包含且
+  repeated string authorIDsAnd = 629 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 标题 模糊匹配
+  optional string titleLike = 4887 [(buf.validate.field).string = {max_len: 511}];
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题 模糊匹配
+  string titleLocalLike = 6587 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题 模糊不匹配
+  string titleLocalNotLike = 6588 [(buf.validate.field).string = {max_len: 511}];
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 0, lte: 100000}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105 [(buf.validate.field).repeated = {max_items: 16}];
+}
+
+message PublishedArticlePortalDetailReply {
+  // ID
+  string id = 1;
+  // 发布时间
+  optional int64 publishTime = 2;
+  // 允许评论
+  bool allowComments = 3;
+  // 分类
+  repeated string categoryIDs = 4;
+  // 标签
+  repeated string tagIDs = 5;
+  // 作者
+  repeated string authorIDs = 6;
+  // 跳转链接
+  optional string jumpURL = 7;
+  // 视频
+  repeated Video videos = 9;
+  // 是否置顶
+  bool isTop = 10;
+  // 置顶层级,越大越靠前
+  int32 topLevel = 11;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 内容
+  optional string content = 216;
+  // 简介
+  optional string summary = 217;
+  // 封面
+  optional string cover = 218;
+  // 标题
+  string title = 219;
+  // 副标题
+  optional string subTitle = 222;
+  // 附件
+  repeated api.apicommon.FileAttachment attachments = 223;
+  // 国际化扩展信息
+  google.protobuf.Struct extraLocal = 300;
+  // 国际化内容
+  optional string contentLocal = 301;
+  // 国际化简介
+  optional string summaryLocal = 302;
+  // 国际化封面
+  optional string coverLocal = 303;
+  // 国际化标题
+  string titleLocal = 304;
+  // 国际化副标题
+  optional string subTitleLocal = 305;
+  // 国际化附件
+  repeated api.apicommon.FileAttachment attachmentsLocal = 307;
+  // 统计信息
+  map<string, int64> count = 50;
+
+  // 边
+
+  // 分类数据
+  repeated ArticleCategoryPortalDetailReply articleCategories = 581;
+  // 作者数据
+  repeated AuthorPortalDetailReply authors = 621;
+  // 实际返回的发布版本。
+  string versionID = 38;
+  int64 revision = 239;
+}
+
+message PublishedArticlePortalRowsItem {
+  // ID
+  string id = 1;
+  // 发布时间
+  optional int64 publishTime = 2;
+  // 允许评论
+  bool allowComments = 3;
+  // 分类
+  repeated string categoryIDs = 4;
+  // 标签
+  repeated string tagIDs = 5;
+  // 作者
+  repeated string authorIDs = 6;
+  // 跳转链接
+  optional string jumpURL = 7;
+  // 视频
+  repeated Video videos = 9;
+  // 是否置顶
+  bool isTop = 10;
+  // 置顶层级,越大越靠前
+  int32 topLevel = 11;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 简介
+  optional string summary = 217;
+  // 封面
+  optional string cover = 218;
+  // 标题
+  string title = 219;
+  // 副标题
+  optional string subTitle = 222;
+  // 国际化扩展信息
+  google.protobuf.Struct extraLocal = 300;
+  // 国际化简介
+  optional string summaryLocal = 302;
+  // 国际化封面
+  optional string coverLocal = 303;
+  // 国际化标题
+  string titleLocal = 304;
+  // 国际化副标题
+  optional string subTitleLocal = 305;
+  // 统计信息
+  map<string, int64> count = 50;
+
+  // 边
+
+  // 分类数据
+  repeated ArticleCategoryPortalDetailReply articleCategories = 581;
+  // 作者数据
+  repeated AuthorPortalDetailReply authors = 621;
+  // 实际返回的发布版本。
+  string versionID = 38;
+  int64 revision = 239;
+}
+
+message PublishedArticlePortalRowsReply { repeated PublishedArticlePortalRowsItem data = 1; }
+
+message PublishedArticlePortalListReply {
+  repeated PublishedArticlePortalRowsItem data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message PublishedArticlePortalMultiReply { repeated PublishedArticlePortalDetailReply data = 1; }
+
+message PublishedQueryPagePortalRequest {
+  // ID
+  optional string id = 1 [(buf.validate.field).string = {max_len: 64}];
+  // 访问标识
+  optional string path = 2 [(buf.validate.field).string = {max_len: 255}];
+  // 跳转链接
+  optional string jumpURL = 3 [(buf.validate.field).string = {max_len: 2047}];
+  // 分类
+  repeated string categoryIDs = 4 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 标签
+  repeated string tagIDs = 5 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 作者
+  repeated string authorIDs = 6 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 允许评论
+  optional bool allowComments = 7;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 标题
+  optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题
+  optional string titleLocal = 304 [(buf.validate.field).string = {max_len: 511}];
+
+  // ID 不等于
+  optional string idNot = 520 [(buf.validate.field).string = {max_len: 64}];
+  // ID 包含
+  repeated string idIn = 521 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // ID 不包含
+  repeated string idNotIn = 522 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 分类 包含且
+  repeated string categoryIDsAnd = 589 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 标签 包含且
+  repeated string tagIDsAnd = 609 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 作者 包含且
+  repeated string authorIDsAnd = 629 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 标题 模糊匹配
+  optional string titleLike = 4887 [(buf.validate.field).string = {max_len: 511}];
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题 模糊匹配
+  string titleLocalLike = 6587 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题 模糊不匹配
+  string titleLocalNotLike = 6588 [(buf.validate.field).string = {max_len: 511}];
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0, lte: 1000000}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105 [(buf.validate.field).repeated = {max_items: 16}];
+}
+
+message PublishedListPagePortalRequest {
+  // ID
+  optional string id = 1 [(buf.validate.field).string = {max_len: 64}];
+  // 访问标识
+  optional string path = 2 [(buf.validate.field).string = {max_len: 255}];
+  // 跳转链接
+  optional string jumpURL = 3 [(buf.validate.field).string = {max_len: 2047}];
+  // 分类
+  repeated string categoryIDs = 4 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 标签
+  repeated string tagIDs = 5 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 作者
+  repeated string authorIDs = 6 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 允许评论
+  optional bool allowComments = 7;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 标题
+  optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题
+  optional string titleLocal = 304 [(buf.validate.field).string = {max_len: 511}];
+
+  // ID 不等于
+  optional string idNot = 520 [(buf.validate.field).string = {max_len: 64}];
+  // ID 包含
+  repeated string idIn = 521 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // ID 不包含
+  repeated string idNotIn = 522 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 分类 包含且
+  repeated string categoryIDsAnd = 589 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 标签 包含且
+  repeated string tagIDsAnd = 609 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 作者 包含且
+  repeated string authorIDsAnd = 629 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 标题 模糊匹配
+  optional string titleLike = 4887 [(buf.validate.field).string = {max_len: 511}];
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题 模糊匹配
+  string titleLocalLike = 6587 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题 模糊不匹配
+  string titleLocalNotLike = 6588 [(buf.validate.field).string = {max_len: 511}];
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 0, lte: 100000}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105 [(buf.validate.field).repeated = {max_items: 16}];
+}
+
+message PublishedPagePortalDetailReply {
+  // ID
+  string id = 1;
+  // 访问标识
+  optional string path = 2;
+  // 跳转链接
+  optional string jumpURL = 3;
+  // 分类
+  repeated string categoryIDs = 4;
+  // 标签
+  repeated string tagIDs = 5;
+  // 作者
+  repeated string authorIDs = 6;
+  // 允许评论
+  bool allowComments = 7;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 内容
+  optional string content = 216;
+  // 简介
+  optional string summary = 217;
+  // 封面
+  optional string cover = 218;
+  // 标题
+  string title = 219;
+  // 副标题
+  optional string subTitle = 222;
+  // 附件
+  repeated api.apicommon.FileAttachment attachments = 223;
+  // 国际化扩展信息
+  google.protobuf.Struct extraLocal = 300;
+  // 国际化内容
+  optional string contentLocal = 301;
+  // 国际化简介
+  optional string summaryLocal = 302;
+  // 国际化封面
+  optional string coverLocal = 303;
+  // 国际化标题
+  string titleLocal = 304;
+  // 国际化副标题
+  optional string subTitleLocal = 305;
+  // 国际化附件
+  repeated api.apicommon.FileAttachment attachmentsLocal = 307;
+
+  // 边
+
+  // 分类数据
+  repeated PageCategoryPortalDetailReply pageCategories = 581;
+  // 作者数据
+  repeated AuthorPortalDetailReply authors = 621;
+  // 实际返回的发布版本。
+  string versionID = 38;
+  int64 revision = 239;
+}
+
+message PublishedPagePortalRowsItem {
+  // ID
+  string id = 1;
+  // 访问标识
+  optional string path = 2;
+  // 跳转链接
+  optional string jumpURL = 3;
+  // 分类
+  repeated string categoryIDs = 4;
+  // 标签
+  repeated string tagIDs = 5;
+  // 作者
+  repeated string authorIDs = 6;
+  // 允许评论
+  bool allowComments = 7;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 简介
+  optional string summary = 217;
+  // 封面
+  optional string cover = 218;
+  // 标题
+  string title = 219;
+  // 副标题
+  optional string subTitle = 222;
+  // 国际化扩展信息
+  google.protobuf.Struct extraLocal = 300;
+  // 国际化简介
+  optional string summaryLocal = 302;
+  // 国际化封面
+  optional string coverLocal = 303;
+  // 国际化标题
+  string titleLocal = 304;
+  // 国际化副标题
+  optional string subTitleLocal = 305;
+
+  // 边
+
+  // 分类数据
+  repeated PageCategoryPortalDetailReply pageCategories = 581;
+  // 作者数据
+  repeated AuthorPortalDetailReply authors = 621;
+  // 实际返回的发布版本。
+  string versionID = 38;
+  int64 revision = 239;
+}
+
+message PublishedPagePortalRowsReply { repeated PublishedPagePortalRowsItem data = 1; }
+
+message PublishedPagePortalListReply {
+  repeated PublishedPagePortalRowsItem data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message PublishedPagePortalMultiReply { repeated PublishedPagePortalDetailReply data = 1; }
+
+message OnePageByPathRequest {
+  // 访问标识
+  string path = 2 [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+}
+
+// 管理搜索使用内容的生效版本。
+message SearchContentRequest {
+  // ID
+  optional string id = 1 [(buf.validate.field).string = {max_len: 64}];
+  // 发布时间
+  optional int64 publishTime = 2;
+  // 允许评论
+  optional bool allowComments = 3;
+  // 分类
+  repeated string categoryIDs = 4 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 标签
+  repeated string tagIDs = 5 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 作者
+  repeated string authorIDs = 6 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 跳转链接
+  optional string jumpURL = 7 [(buf.validate.field).string = {max_len: 2047}];
+  // 是否置顶
+  optional bool isTop = 10;
+  // 置顶层级,越大越靠前
+  optional int32 topLevel = 11;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  // 开关
+  optional bool switch = 213;
+  // 备注
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+  // 标题
+  optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
+  // 创建人
+  optional string creatorByStaff = 220 [(buf.validate.field).string = {max_len: 64}];
+  // 更新人
+  optional string updaterByStaff = 221 [(buf.validate.field).string = {max_len: 64}];
+  // 国际化标题
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {max_pairs: 64, keys: {string: {max_len: 16}}, values: {string: {max_len: 511}}}];
+
+  // ID 不等于
+  optional string idNot = 520 [(buf.validate.field).string = {max_len: 64}];
+  // ID 包含
+  repeated string idIn = 521 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // ID 不包含
+  repeated string idNotIn = 522 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 发布时间 大于
+  optional int64 publishTimeGt = 543;
+  // 发布时间 大于等于
+  optional int64 publishTimeGte = 544;
+  // 发布时间 小于
+  optional int64 publishTimeLt = 545;
+  // 发布时间 小于等于
+  optional int64 publishTimeLte = 546;
+  // 分类 包含且
+  repeated string categoryIDsAnd = 589 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 标签 包含且
+  repeated string tagIDsAnd = 609 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 作者 包含且
+  repeated string authorIDsAnd = 629 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787 [(buf.validate.field).string = {max_len: 1023}];
+  // 标题 模糊匹配
+  optional string titleLike = 4887 [(buf.validate.field).string = {max_len: 511}];
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888 [(buf.validate.field).string = {max_len: 511}];
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900 [(buf.validate.field).string = {max_len: 64}];
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920 [(buf.validate.field).string = {max_len: 64}];
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 国际化标题 模糊匹配
+  map<string, string> titleI18nLike = 6587 [(buf.validate.field).map = {max_pairs: 64, keys: {string: {max_len: 16}}, values: {string: {max_len: 511}}}];
+  // 国际化标题 模糊不匹配
+  map<string, string> titleI18nNotLike = 6588 [(buf.validate.field).map = {max_pairs: 64, keys: {string: {max_len: 16}}, values: {string: {max_len: 511}}}];
+
+  // 数据来源类型
+  optional string sourceType = 60 [(buf.validate.field).string = {max_len: 32}];
+  // 每页条数（默认 20）
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  // 搜索关键词
+  optional string keyword = 106 [(buf.validate.field).string = {max_len: 2048, max_bytes: 8192}];
+  // 游标分页（上一页最后一条记录的排序值）
+  repeated string searchAfter = 107 [(buf.validate.field).repeated = {max_items: 8, items: {string: {max_len: 128}}}];
+}
+
+message SearchContentReply {
+  int64 total = 1;
+  repeated ContentSearchItem data = 2;
+  repeated string searchAfter = 3;
+}
+
+// ContentSearchItem Content搜索结果项
+message ContentSearchItem {
+  // ID
+  string id = 1;
+  // 发布时间
+  optional int64 publishTime = 2;
+  // 允许评论
+  bool allowComments = 3;
+  // 分类
+  repeated string categoryIDs = 4;
+  // 标签
+  repeated string tagIDs = 5;
+  // 作者
+  repeated string authorIDs = 6;
+  // 跳转链接
+  optional string jumpURL = 7;
+  // 视频
+  repeated Video videos = 9;
+  // 是否置顶
+  bool isTop = 10;
+  // 置顶层级,越大越靠前
+  int32 topLevel = 11;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+  // 开关
+  bool switch = 213;
+  // 备注
+  optional string remark = 214;
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 内容
+  optional string content = 216;
+  // 简介
+  optional string summary = 217;
+  // 封面
+  optional string cover = 218;
+  // 标题
+  string title = 219;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 副标题
+  optional string subTitle = 222;
+  // 附件
+  repeated api.apicommon.FileAttachment attachments = 223;
+  // 隐藏语言
+  repeated string hiddenLanguages = 299;
+  // 国际化扩展信息
+  map<string, google.protobuf.Struct> extraI18n = 300;
+  // 国际化内容
+  map<string, string> contentI18n = 301;
+  // 国际化简介
+  map<string, string> summaryI18n = 302;
+  // 国际化封面
+  map<string, string> coverI18n = 303;
+  // 国际化标题
+  map<string, string> titleI18n = 304;
+  // 国际化副标题
+  map<string, string> subTitleI18n = 305;
+  // 国际化附件
+  google.protobuf.Struct attachmentsI18n = 307;
+  // 数据来源类型
+  string sourceType = 60;
+}
+
+// 门户复用已发布内容的公开筛选字段与语言约定。
+message PortalSearchContentRequest {
+  // ID
+  optional string id = 1 [(buf.validate.field).string = {max_len: 64}];
+  // 发布时间
+  optional int64 publishTime = 2;
+  // 允许评论
+  optional bool allowComments = 3;
+  // 分类
+  repeated string categoryIDs = 4 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 标签
+  repeated string tagIDs = 5 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 作者
+  repeated string authorIDs = 6 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 跳转链接
+  optional string jumpURL = 7 [(buf.validate.field).string = {max_len: 2047}];
+  // 是否置顶
+  optional bool isTop = 10;
+  // 置顶层级,越大越靠前
+  optional int32 topLevel = 11;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 标题
+  optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题
+  optional string titleLocal = 304 [(buf.validate.field).string = {max_len: 511}];
+
+  // ID 不等于
+  optional string idNot = 520 [(buf.validate.field).string = {max_len: 64}];
+  // ID 包含
+  repeated string idIn = 521 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // ID 不包含
+  repeated string idNotIn = 522 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 发布时间 大于
+  optional int64 publishTimeGt = 543;
+  // 发布时间 大于等于
+  optional int64 publishTimeGte = 544;
+  // 发布时间 小于
+  optional int64 publishTimeLt = 545;
+  // 发布时间 小于等于
+  optional int64 publishTimeLte = 546;
+  // 分类 包含且
+  repeated string categoryIDsAnd = 589 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 标签 包含且
+  repeated string tagIDsAnd = 609 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 作者 包含且
+  repeated string authorIDsAnd = 629 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 标题 模糊匹配
+  optional string titleLike = 4887 [(buf.validate.field).string = {max_len: 511}];
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题 模糊匹配
+  string titleLocalLike = 6587 [(buf.validate.field).string = {max_len: 511}];
+  // 国际化标题 模糊不匹配
+  string titleLocalNotLike = 6588 [(buf.validate.field).string = {max_len: 511}];
+
+  // 数据来源类型
+  optional string sourceType = 60 [(buf.validate.field).string = {max_len: 32}];
+  // 每页条数（默认 20）
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  // 搜索关键词
+  optional string keyword = 106 [(buf.validate.field).string = {max_len: 2048, max_bytes: 8192}];
+  // 游标分页（上一页最后一条记录的排序值）
+  repeated string searchAfter = 107 [(buf.validate.field).repeated = {max_items: 8, items: {string: {max_len: 128}}}];
+}
+
+message PortalContentSearchItem {
+  // ID
+  string id = 1;
+  // 发布时间
+  optional int64 publishTime = 2;
+  // 允许评论
+  bool allowComments = 3;
+  // 分类
+  repeated string categoryIDs = 4;
+  // 标签
+  repeated string tagIDs = 5;
+  // 作者
+  repeated string authorIDs = 6;
+  // 跳转链接
+  optional string jumpURL = 7;
+  // 视频
+  repeated Video videos = 9;
+  // 是否置顶
+  bool isTop = 10;
+  // 置顶层级,越大越靠前
+  int32 topLevel = 11;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 内容
+  optional string content = 216;
+  // 简介
+  optional string summary = 217;
+  // 封面
+  optional string cover = 218;
+  // 标题
+  string title = 219;
+  // 副标题
+  optional string subTitle = 222;
+  // 附件
+  repeated api.apicommon.FileAttachment attachments = 223;
+  // 国际化扩展信息
+  google.protobuf.Struct extraLocal = 300;
+  // 国际化内容
+  optional string contentLocal = 301;
+  // 国际化简介
+  optional string summaryLocal = 302;
+  // 国际化封面
+  optional string coverLocal = 303;
+  // 国际化标题
+  string titleLocal = 304;
+  // 国际化副标题
+  optional string subTitleLocal = 305;
+  // 国际化附件
+  repeated api.apicommon.FileAttachment attachmentsLocal = 307;
+  string sourceType = 60;
+  string versionID = 38;
+  int64 revision = 239;
+  optional string path = 8;
+}
+
+message PortalSearchContentReply {
+  int64 total = 1;
+  repeated PortalContentSearchItem data = 2;
+  repeated string searchAfter = 3;
+}

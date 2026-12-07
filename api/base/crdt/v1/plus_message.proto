@@ -30,6 +30,8 @@ message AuthorizeDocumentReply {
 
 message LoadDocumentRequest {
   DocumentKey document = 1;
+  // 调用方已持有此版本时，宿主可仅返回 revision，省略 state。
+  optional uint64 knownRevision = 2;
 }
 
 message LoadDocumentReply {
@@ -45,6 +47,9 @@ message SaveDocumentRequest {
   uint64 expectedRevision = 3;
   // 同一文档、起始版本及状态内容的稳定键。
   string commitID = 4;
+  // 两项身份均来自本次已验证的编辑会话，宿主在写入前核对业务授权。
+  string actorID = 5;
+  string actorType = 6;
 }
 
 message SaveDocumentReply {

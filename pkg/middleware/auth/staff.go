@@ -81,7 +81,7 @@ func AuthMiddleWithTenant(
 					if isGray {
 						return handler(ctx, req)
 					}
-					return nil, err
+					return nil, fault.ErrorBadRequest("%s", commonLang.GetMissingMetadataMsg(ctx, "tenantID"))
 				}
 				hasReqTenant = true
 			} else if tid, tErr := meta.GetTenantID(ctx); tErr == nil {
@@ -130,6 +130,8 @@ func AuthMiddleWithTenant(
 
 			ctx = setAuth(ctx, auth)
 			ctx = meta.SetStaffID(ctx, staff.Id)
+			authCtx = setAuth(authCtx, auth)
+			authCtx = meta.SetStaffID(authCtx, staff.Id)
 			if isGray {
 				// Gray 只负责可选认证和身份注入；业务授权由 Handler 自行完成，不能因附带有效员工 Token 反而触发 RBAC 拒绝。
 				return handler(ctx, req)

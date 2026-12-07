@@ -24,167 +24,117 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseStaticManage_Health_FullMethodName                 = "/api.base.static.BaseStaticManage/Health"
-	BaseStaticManage_RestoreAudio_FullMethodName           = "/api.base.static.BaseStaticManage/RestoreAudio"
-	BaseStaticManage_AddAudio_FullMethodName               = "/api.base.static.BaseStaticManage/AddAudio"
-	BaseStaticManage_EditAudio_FullMethodName              = "/api.base.static.BaseStaticManage/EditAudio"
-	BaseStaticManage_DetailAudio_FullMethodName            = "/api.base.static.BaseStaticManage/DetailAudio"
-	BaseStaticManage_MultiAudio_FullMethodName             = "/api.base.static.BaseStaticManage/MultiAudio"
-	BaseStaticManage_DelAudio_FullMethodName               = "/api.base.static.BaseStaticManage/DelAudio"
-	BaseStaticManage_QueryOneAudio_FullMethodName          = "/api.base.static.BaseStaticManage/QueryOneAudio"
-	BaseStaticManage_QueryAudio_FullMethodName             = "/api.base.static.BaseStaticManage/QueryAudio"
-	BaseStaticManage_CountAudio_FullMethodName             = "/api.base.static.BaseStaticManage/CountAudio"
-	BaseStaticManage_ListAudio_FullMethodName              = "/api.base.static.BaseStaticManage/ListAudio"
-	BaseStaticManage_GetAudioCache_FullMethodName          = "/api.base.static.BaseStaticManage/GetAudioCache"
-	BaseStaticManage_SetAudioCache_FullMethodName          = "/api.base.static.BaseStaticManage/SetAudioCache"
-	BaseStaticManage_MGetAudioCache_FullMethodName         = "/api.base.static.BaseStaticManage/MGetAudioCache"
-	BaseStaticManage_MSetAudioCache_FullMethodName         = "/api.base.static.BaseStaticManage/MSetAudioCache"
-	BaseStaticManage_DelAudioCache_FullMethodName          = "/api.base.static.BaseStaticManage/DelAudioCache"
-	BaseStaticManage_RestoreAudioCategory_FullMethodName   = "/api.base.static.BaseStaticManage/RestoreAudioCategory"
-	BaseStaticManage_AddAudioCategory_FullMethodName       = "/api.base.static.BaseStaticManage/AddAudioCategory"
-	BaseStaticManage_EditAudioCategory_FullMethodName      = "/api.base.static.BaseStaticManage/EditAudioCategory"
-	BaseStaticManage_DetailAudioCategory_FullMethodName    = "/api.base.static.BaseStaticManage/DetailAudioCategory"
-	BaseStaticManage_MultiAudioCategory_FullMethodName     = "/api.base.static.BaseStaticManage/MultiAudioCategory"
-	BaseStaticManage_DelAudioCategory_FullMethodName       = "/api.base.static.BaseStaticManage/DelAudioCategory"
-	BaseStaticManage_QueryOneAudioCategory_FullMethodName  = "/api.base.static.BaseStaticManage/QueryOneAudioCategory"
-	BaseStaticManage_QueryAudioCategory_FullMethodName     = "/api.base.static.BaseStaticManage/QueryAudioCategory"
-	BaseStaticManage_CountAudioCategory_FullMethodName     = "/api.base.static.BaseStaticManage/CountAudioCategory"
-	BaseStaticManage_ListAudioCategory_FullMethodName      = "/api.base.static.BaseStaticManage/ListAudioCategory"
-	BaseStaticManage_GetAudioCategoryCache_FullMethodName  = "/api.base.static.BaseStaticManage/GetAudioCategoryCache"
-	BaseStaticManage_SetAudioCategoryCache_FullMethodName  = "/api.base.static.BaseStaticManage/SetAudioCategoryCache"
-	BaseStaticManage_MGetAudioCategoryCache_FullMethodName = "/api.base.static.BaseStaticManage/MGetAudioCategoryCache"
-	BaseStaticManage_MSetAudioCategoryCache_FullMethodName = "/api.base.static.BaseStaticManage/MSetAudioCategoryCache"
-	BaseStaticManage_DelAudioCategoryCache_FullMethodName  = "/api.base.static.BaseStaticManage/DelAudioCategoryCache"
-	BaseStaticManage_RestoreFile_FullMethodName            = "/api.base.static.BaseStaticManage/RestoreFile"
-	BaseStaticManage_AddFile_FullMethodName                = "/api.base.static.BaseStaticManage/AddFile"
-	BaseStaticManage_EditFile_FullMethodName               = "/api.base.static.BaseStaticManage/EditFile"
-	BaseStaticManage_DetailFile_FullMethodName             = "/api.base.static.BaseStaticManage/DetailFile"
-	BaseStaticManage_MultiFile_FullMethodName              = "/api.base.static.BaseStaticManage/MultiFile"
-	BaseStaticManage_DelFile_FullMethodName                = "/api.base.static.BaseStaticManage/DelFile"
-	BaseStaticManage_QueryOneFile_FullMethodName           = "/api.base.static.BaseStaticManage/QueryOneFile"
-	BaseStaticManage_QueryFile_FullMethodName              = "/api.base.static.BaseStaticManage/QueryFile"
-	BaseStaticManage_CountFile_FullMethodName              = "/api.base.static.BaseStaticManage/CountFile"
-	BaseStaticManage_ListFile_FullMethodName               = "/api.base.static.BaseStaticManage/ListFile"
-	BaseStaticManage_GetFileCache_FullMethodName           = "/api.base.static.BaseStaticManage/GetFileCache"
-	BaseStaticManage_SetFileCache_FullMethodName           = "/api.base.static.BaseStaticManage/SetFileCache"
-	BaseStaticManage_MGetFileCache_FullMethodName          = "/api.base.static.BaseStaticManage/MGetFileCache"
-	BaseStaticManage_MSetFileCache_FullMethodName          = "/api.base.static.BaseStaticManage/MSetFileCache"
-	BaseStaticManage_DelFileCache_FullMethodName           = "/api.base.static.BaseStaticManage/DelFileCache"
-	BaseStaticManage_RestoreFileCategory_FullMethodName    = "/api.base.static.BaseStaticManage/RestoreFileCategory"
-	BaseStaticManage_AddFileCategory_FullMethodName        = "/api.base.static.BaseStaticManage/AddFileCategory"
-	BaseStaticManage_EditFileCategory_FullMethodName       = "/api.base.static.BaseStaticManage/EditFileCategory"
-	BaseStaticManage_DetailFileCategory_FullMethodName     = "/api.base.static.BaseStaticManage/DetailFileCategory"
-	BaseStaticManage_MultiFileCategory_FullMethodName      = "/api.base.static.BaseStaticManage/MultiFileCategory"
-	BaseStaticManage_DelFileCategory_FullMethodName        = "/api.base.static.BaseStaticManage/DelFileCategory"
-	BaseStaticManage_QueryOneFileCategory_FullMethodName   = "/api.base.static.BaseStaticManage/QueryOneFileCategory"
-	BaseStaticManage_QueryFileCategory_FullMethodName      = "/api.base.static.BaseStaticManage/QueryFileCategory"
-	BaseStaticManage_CountFileCategory_FullMethodName      = "/api.base.static.BaseStaticManage/CountFileCategory"
-	BaseStaticManage_ListFileCategory_FullMethodName       = "/api.base.static.BaseStaticManage/ListFileCategory"
-	BaseStaticManage_GetFileCategoryCache_FullMethodName   = "/api.base.static.BaseStaticManage/GetFileCategoryCache"
-	BaseStaticManage_SetFileCategoryCache_FullMethodName   = "/api.base.static.BaseStaticManage/SetFileCategoryCache"
-	BaseStaticManage_MGetFileCategoryCache_FullMethodName  = "/api.base.static.BaseStaticManage/MGetFileCategoryCache"
-	BaseStaticManage_MSetFileCategoryCache_FullMethodName  = "/api.base.static.BaseStaticManage/MSetFileCategoryCache"
-	BaseStaticManage_DelFileCategoryCache_FullMethodName   = "/api.base.static.BaseStaticManage/DelFileCategoryCache"
-	BaseStaticManage_RestoreImage_FullMethodName           = "/api.base.static.BaseStaticManage/RestoreImage"
-	BaseStaticManage_AddImage_FullMethodName               = "/api.base.static.BaseStaticManage/AddImage"
-	BaseStaticManage_EditImage_FullMethodName              = "/api.base.static.BaseStaticManage/EditImage"
-	BaseStaticManage_DetailImage_FullMethodName            = "/api.base.static.BaseStaticManage/DetailImage"
-	BaseStaticManage_MultiImage_FullMethodName             = "/api.base.static.BaseStaticManage/MultiImage"
-	BaseStaticManage_DelImage_FullMethodName               = "/api.base.static.BaseStaticManage/DelImage"
-	BaseStaticManage_QueryOneImage_FullMethodName          = "/api.base.static.BaseStaticManage/QueryOneImage"
-	BaseStaticManage_QueryImage_FullMethodName             = "/api.base.static.BaseStaticManage/QueryImage"
-	BaseStaticManage_CountImage_FullMethodName             = "/api.base.static.BaseStaticManage/CountImage"
-	BaseStaticManage_ListImage_FullMethodName              = "/api.base.static.BaseStaticManage/ListImage"
-	BaseStaticManage_GetImageCache_FullMethodName          = "/api.base.static.BaseStaticManage/GetImageCache"
-	BaseStaticManage_SetImageCache_FullMethodName          = "/api.base.static.BaseStaticManage/SetImageCache"
-	BaseStaticManage_MGetImageCache_FullMethodName         = "/api.base.static.BaseStaticManage/MGetImageCache"
-	BaseStaticManage_MSetImageCache_FullMethodName         = "/api.base.static.BaseStaticManage/MSetImageCache"
-	BaseStaticManage_DelImageCache_FullMethodName          = "/api.base.static.BaseStaticManage/DelImageCache"
-	BaseStaticManage_RestoreImageCategory_FullMethodName   = "/api.base.static.BaseStaticManage/RestoreImageCategory"
-	BaseStaticManage_AddImageCategory_FullMethodName       = "/api.base.static.BaseStaticManage/AddImageCategory"
-	BaseStaticManage_EditImageCategory_FullMethodName      = "/api.base.static.BaseStaticManage/EditImageCategory"
-	BaseStaticManage_DetailImageCategory_FullMethodName    = "/api.base.static.BaseStaticManage/DetailImageCategory"
-	BaseStaticManage_MultiImageCategory_FullMethodName     = "/api.base.static.BaseStaticManage/MultiImageCategory"
-	BaseStaticManage_DelImageCategory_FullMethodName       = "/api.base.static.BaseStaticManage/DelImageCategory"
-	BaseStaticManage_QueryOneImageCategory_FullMethodName  = "/api.base.static.BaseStaticManage/QueryOneImageCategory"
-	BaseStaticManage_QueryImageCategory_FullMethodName     = "/api.base.static.BaseStaticManage/QueryImageCategory"
-	BaseStaticManage_CountImageCategory_FullMethodName     = "/api.base.static.BaseStaticManage/CountImageCategory"
-	BaseStaticManage_ListImageCategory_FullMethodName      = "/api.base.static.BaseStaticManage/ListImageCategory"
-	BaseStaticManage_GetImageCategoryCache_FullMethodName  = "/api.base.static.BaseStaticManage/GetImageCategoryCache"
-	BaseStaticManage_SetImageCategoryCache_FullMethodName  = "/api.base.static.BaseStaticManage/SetImageCategoryCache"
-	BaseStaticManage_MGetImageCategoryCache_FullMethodName = "/api.base.static.BaseStaticManage/MGetImageCategoryCache"
-	BaseStaticManage_MSetImageCategoryCache_FullMethodName = "/api.base.static.BaseStaticManage/MSetImageCategoryCache"
-	BaseStaticManage_DelImageCategoryCache_FullMethodName  = "/api.base.static.BaseStaticManage/DelImageCategoryCache"
-	BaseStaticManage_RestoreSecret_FullMethodName          = "/api.base.static.BaseStaticManage/RestoreSecret"
-	BaseStaticManage_AddSecret_FullMethodName              = "/api.base.static.BaseStaticManage/AddSecret"
-	BaseStaticManage_EditSecret_FullMethodName             = "/api.base.static.BaseStaticManage/EditSecret"
-	BaseStaticManage_DetailSecret_FullMethodName           = "/api.base.static.BaseStaticManage/DetailSecret"
-	BaseStaticManage_MultiSecret_FullMethodName            = "/api.base.static.BaseStaticManage/MultiSecret"
-	BaseStaticManage_DelSecret_FullMethodName              = "/api.base.static.BaseStaticManage/DelSecret"
-	BaseStaticManage_QueryOneSecret_FullMethodName         = "/api.base.static.BaseStaticManage/QueryOneSecret"
-	BaseStaticManage_QuerySecret_FullMethodName            = "/api.base.static.BaseStaticManage/QuerySecret"
-	BaseStaticManage_CountSecret_FullMethodName            = "/api.base.static.BaseStaticManage/CountSecret"
-	BaseStaticManage_ListSecret_FullMethodName             = "/api.base.static.BaseStaticManage/ListSecret"
-	BaseStaticManage_GetSecretCache_FullMethodName         = "/api.base.static.BaseStaticManage/GetSecretCache"
-	BaseStaticManage_SetSecretCache_FullMethodName         = "/api.base.static.BaseStaticManage/SetSecretCache"
-	BaseStaticManage_MGetSecretCache_FullMethodName        = "/api.base.static.BaseStaticManage/MGetSecretCache"
-	BaseStaticManage_MSetSecretCache_FullMethodName        = "/api.base.static.BaseStaticManage/MSetSecretCache"
-	BaseStaticManage_DelSecretCache_FullMethodName         = "/api.base.static.BaseStaticManage/DelSecretCache"
-	BaseStaticManage_RestoreTag_FullMethodName             = "/api.base.static.BaseStaticManage/RestoreTag"
-	BaseStaticManage_AddTag_FullMethodName                 = "/api.base.static.BaseStaticManage/AddTag"
-	BaseStaticManage_EditTag_FullMethodName                = "/api.base.static.BaseStaticManage/EditTag"
-	BaseStaticManage_DetailTag_FullMethodName              = "/api.base.static.BaseStaticManage/DetailTag"
-	BaseStaticManage_MultiTag_FullMethodName               = "/api.base.static.BaseStaticManage/MultiTag"
-	BaseStaticManage_DelTag_FullMethodName                 = "/api.base.static.BaseStaticManage/DelTag"
-	BaseStaticManage_QueryOneTag_FullMethodName            = "/api.base.static.BaseStaticManage/QueryOneTag"
-	BaseStaticManage_QueryTag_FullMethodName               = "/api.base.static.BaseStaticManage/QueryTag"
-	BaseStaticManage_CountTag_FullMethodName               = "/api.base.static.BaseStaticManage/CountTag"
-	BaseStaticManage_ListTag_FullMethodName                = "/api.base.static.BaseStaticManage/ListTag"
-	BaseStaticManage_GetTagCache_FullMethodName            = "/api.base.static.BaseStaticManage/GetTagCache"
-	BaseStaticManage_SetTagCache_FullMethodName            = "/api.base.static.BaseStaticManage/SetTagCache"
-	BaseStaticManage_MGetTagCache_FullMethodName           = "/api.base.static.BaseStaticManage/MGetTagCache"
-	BaseStaticManage_MSetTagCache_FullMethodName           = "/api.base.static.BaseStaticManage/MSetTagCache"
-	BaseStaticManage_DelTagCache_FullMethodName            = "/api.base.static.BaseStaticManage/DelTagCache"
-	BaseStaticManage_MultiUploadTask_FullMethodName        = "/api.base.static.BaseStaticManage/MultiUploadTask"
-	BaseStaticManage_QueryOneUploadTask_FullMethodName     = "/api.base.static.BaseStaticManage/QueryOneUploadTask"
-	BaseStaticManage_QueryUploadTask_FullMethodName        = "/api.base.static.BaseStaticManage/QueryUploadTask"
-	BaseStaticManage_CountUploadTask_FullMethodName        = "/api.base.static.BaseStaticManage/CountUploadTask"
-	BaseStaticManage_ListUploadTask_FullMethodName         = "/api.base.static.BaseStaticManage/ListUploadTask"
-	BaseStaticManage_GetUploadTaskCache_FullMethodName     = "/api.base.static.BaseStaticManage/GetUploadTaskCache"
-	BaseStaticManage_SetUploadTaskCache_FullMethodName     = "/api.base.static.BaseStaticManage/SetUploadTaskCache"
-	BaseStaticManage_MGetUploadTaskCache_FullMethodName    = "/api.base.static.BaseStaticManage/MGetUploadTaskCache"
-	BaseStaticManage_MSetUploadTaskCache_FullMethodName    = "/api.base.static.BaseStaticManage/MSetUploadTaskCache"
-	BaseStaticManage_DelUploadTaskCache_FullMethodName     = "/api.base.static.BaseStaticManage/DelUploadTaskCache"
-	BaseStaticManage_RestoreVideo_FullMethodName           = "/api.base.static.BaseStaticManage/RestoreVideo"
-	BaseStaticManage_AddVideo_FullMethodName               = "/api.base.static.BaseStaticManage/AddVideo"
-	BaseStaticManage_EditVideo_FullMethodName              = "/api.base.static.BaseStaticManage/EditVideo"
-	BaseStaticManage_DetailVideo_FullMethodName            = "/api.base.static.BaseStaticManage/DetailVideo"
-	BaseStaticManage_MultiVideo_FullMethodName             = "/api.base.static.BaseStaticManage/MultiVideo"
-	BaseStaticManage_DelVideo_FullMethodName               = "/api.base.static.BaseStaticManage/DelVideo"
-	BaseStaticManage_QueryOneVideo_FullMethodName          = "/api.base.static.BaseStaticManage/QueryOneVideo"
-	BaseStaticManage_QueryVideo_FullMethodName             = "/api.base.static.BaseStaticManage/QueryVideo"
-	BaseStaticManage_CountVideo_FullMethodName             = "/api.base.static.BaseStaticManage/CountVideo"
-	BaseStaticManage_ListVideo_FullMethodName              = "/api.base.static.BaseStaticManage/ListVideo"
-	BaseStaticManage_GetVideoCache_FullMethodName          = "/api.base.static.BaseStaticManage/GetVideoCache"
-	BaseStaticManage_SetVideoCache_FullMethodName          = "/api.base.static.BaseStaticManage/SetVideoCache"
-	BaseStaticManage_MGetVideoCache_FullMethodName         = "/api.base.static.BaseStaticManage/MGetVideoCache"
-	BaseStaticManage_MSetVideoCache_FullMethodName         = "/api.base.static.BaseStaticManage/MSetVideoCache"
-	BaseStaticManage_DelVideoCache_FullMethodName          = "/api.base.static.BaseStaticManage/DelVideoCache"
-	BaseStaticManage_RestoreVideoCategory_FullMethodName   = "/api.base.static.BaseStaticManage/RestoreVideoCategory"
-	BaseStaticManage_AddVideoCategory_FullMethodName       = "/api.base.static.BaseStaticManage/AddVideoCategory"
-	BaseStaticManage_EditVideoCategory_FullMethodName      = "/api.base.static.BaseStaticManage/EditVideoCategory"
-	BaseStaticManage_DetailVideoCategory_FullMethodName    = "/api.base.static.BaseStaticManage/DetailVideoCategory"
-	BaseStaticManage_MultiVideoCategory_FullMethodName     = "/api.base.static.BaseStaticManage/MultiVideoCategory"
-	BaseStaticManage_DelVideoCategory_FullMethodName       = "/api.base.static.BaseStaticManage/DelVideoCategory"
-	BaseStaticManage_QueryOneVideoCategory_FullMethodName  = "/api.base.static.BaseStaticManage/QueryOneVideoCategory"
-	BaseStaticManage_QueryVideoCategory_FullMethodName     = "/api.base.static.BaseStaticManage/QueryVideoCategory"
-	BaseStaticManage_CountVideoCategory_FullMethodName     = "/api.base.static.BaseStaticManage/CountVideoCategory"
-	BaseStaticManage_ListVideoCategory_FullMethodName      = "/api.base.static.BaseStaticManage/ListVideoCategory"
-	BaseStaticManage_GetVideoCategoryCache_FullMethodName  = "/api.base.static.BaseStaticManage/GetVideoCategoryCache"
-	BaseStaticManage_SetVideoCategoryCache_FullMethodName  = "/api.base.static.BaseStaticManage/SetVideoCategoryCache"
-	BaseStaticManage_MGetVideoCategoryCache_FullMethodName = "/api.base.static.BaseStaticManage/MGetVideoCategoryCache"
-	BaseStaticManage_MSetVideoCategoryCache_FullMethodName = "/api.base.static.BaseStaticManage/MSetVideoCategoryCache"
-	BaseStaticManage_DelVideoCategoryCache_FullMethodName  = "/api.base.static.BaseStaticManage/DelVideoCategoryCache"
+	BaseStaticManage_Health_FullMethodName                = "/api.base.static.BaseStaticManage/Health"
+	BaseStaticManage_RestoreAudio_FullMethodName          = "/api.base.static.BaseStaticManage/RestoreAudio"
+	BaseStaticManage_AddAudio_FullMethodName              = "/api.base.static.BaseStaticManage/AddAudio"
+	BaseStaticManage_EditAudio_FullMethodName             = "/api.base.static.BaseStaticManage/EditAudio"
+	BaseStaticManage_DetailAudio_FullMethodName           = "/api.base.static.BaseStaticManage/DetailAudio"
+	BaseStaticManage_MultiAudio_FullMethodName            = "/api.base.static.BaseStaticManage/MultiAudio"
+	BaseStaticManage_DelAudio_FullMethodName              = "/api.base.static.BaseStaticManage/DelAudio"
+	BaseStaticManage_QueryOneAudio_FullMethodName         = "/api.base.static.BaseStaticManage/QueryOneAudio"
+	BaseStaticManage_QueryAudio_FullMethodName            = "/api.base.static.BaseStaticManage/QueryAudio"
+	BaseStaticManage_CountAudio_FullMethodName            = "/api.base.static.BaseStaticManage/CountAudio"
+	BaseStaticManage_ListAudio_FullMethodName             = "/api.base.static.BaseStaticManage/ListAudio"
+	BaseStaticManage_RestoreAudioCategory_FullMethodName  = "/api.base.static.BaseStaticManage/RestoreAudioCategory"
+	BaseStaticManage_AddAudioCategory_FullMethodName      = "/api.base.static.BaseStaticManage/AddAudioCategory"
+	BaseStaticManage_EditAudioCategory_FullMethodName     = "/api.base.static.BaseStaticManage/EditAudioCategory"
+	BaseStaticManage_DetailAudioCategory_FullMethodName   = "/api.base.static.BaseStaticManage/DetailAudioCategory"
+	BaseStaticManage_MultiAudioCategory_FullMethodName    = "/api.base.static.BaseStaticManage/MultiAudioCategory"
+	BaseStaticManage_DelAudioCategory_FullMethodName      = "/api.base.static.BaseStaticManage/DelAudioCategory"
+	BaseStaticManage_QueryOneAudioCategory_FullMethodName = "/api.base.static.BaseStaticManage/QueryOneAudioCategory"
+	BaseStaticManage_QueryAudioCategory_FullMethodName    = "/api.base.static.BaseStaticManage/QueryAudioCategory"
+	BaseStaticManage_CountAudioCategory_FullMethodName    = "/api.base.static.BaseStaticManage/CountAudioCategory"
+	BaseStaticManage_ListAudioCategory_FullMethodName     = "/api.base.static.BaseStaticManage/ListAudioCategory"
+	BaseStaticManage_AllAudioCategory_FullMethodName      = "/api.base.static.BaseStaticManage/AllAudioCategory"
+	BaseStaticManage_RestoreFile_FullMethodName           = "/api.base.static.BaseStaticManage/RestoreFile"
+	BaseStaticManage_AddFile_FullMethodName               = "/api.base.static.BaseStaticManage/AddFile"
+	BaseStaticManage_EditFile_FullMethodName              = "/api.base.static.BaseStaticManage/EditFile"
+	BaseStaticManage_DetailFile_FullMethodName            = "/api.base.static.BaseStaticManage/DetailFile"
+	BaseStaticManage_MultiFile_FullMethodName             = "/api.base.static.BaseStaticManage/MultiFile"
+	BaseStaticManage_DelFile_FullMethodName               = "/api.base.static.BaseStaticManage/DelFile"
+	BaseStaticManage_QueryOneFile_FullMethodName          = "/api.base.static.BaseStaticManage/QueryOneFile"
+	BaseStaticManage_QueryFile_FullMethodName             = "/api.base.static.BaseStaticManage/QueryFile"
+	BaseStaticManage_CountFile_FullMethodName             = "/api.base.static.BaseStaticManage/CountFile"
+	BaseStaticManage_ListFile_FullMethodName              = "/api.base.static.BaseStaticManage/ListFile"
+	BaseStaticManage_RestoreFileCategory_FullMethodName   = "/api.base.static.BaseStaticManage/RestoreFileCategory"
+	BaseStaticManage_AddFileCategory_FullMethodName       = "/api.base.static.BaseStaticManage/AddFileCategory"
+	BaseStaticManage_EditFileCategory_FullMethodName      = "/api.base.static.BaseStaticManage/EditFileCategory"
+	BaseStaticManage_DetailFileCategory_FullMethodName    = "/api.base.static.BaseStaticManage/DetailFileCategory"
+	BaseStaticManage_MultiFileCategory_FullMethodName     = "/api.base.static.BaseStaticManage/MultiFileCategory"
+	BaseStaticManage_DelFileCategory_FullMethodName       = "/api.base.static.BaseStaticManage/DelFileCategory"
+	BaseStaticManage_QueryOneFileCategory_FullMethodName  = "/api.base.static.BaseStaticManage/QueryOneFileCategory"
+	BaseStaticManage_QueryFileCategory_FullMethodName     = "/api.base.static.BaseStaticManage/QueryFileCategory"
+	BaseStaticManage_CountFileCategory_FullMethodName     = "/api.base.static.BaseStaticManage/CountFileCategory"
+	BaseStaticManage_ListFileCategory_FullMethodName      = "/api.base.static.BaseStaticManage/ListFileCategory"
+	BaseStaticManage_AllFileCategory_FullMethodName       = "/api.base.static.BaseStaticManage/AllFileCategory"
+	BaseStaticManage_RestoreImage_FullMethodName          = "/api.base.static.BaseStaticManage/RestoreImage"
+	BaseStaticManage_AddImage_FullMethodName              = "/api.base.static.BaseStaticManage/AddImage"
+	BaseStaticManage_EditImage_FullMethodName             = "/api.base.static.BaseStaticManage/EditImage"
+	BaseStaticManage_DetailImage_FullMethodName           = "/api.base.static.BaseStaticManage/DetailImage"
+	BaseStaticManage_MultiImage_FullMethodName            = "/api.base.static.BaseStaticManage/MultiImage"
+	BaseStaticManage_DelImage_FullMethodName              = "/api.base.static.BaseStaticManage/DelImage"
+	BaseStaticManage_QueryOneImage_FullMethodName         = "/api.base.static.BaseStaticManage/QueryOneImage"
+	BaseStaticManage_QueryImage_FullMethodName            = "/api.base.static.BaseStaticManage/QueryImage"
+	BaseStaticManage_CountImage_FullMethodName            = "/api.base.static.BaseStaticManage/CountImage"
+	BaseStaticManage_ListImage_FullMethodName             = "/api.base.static.BaseStaticManage/ListImage"
+	BaseStaticManage_RestoreImageCategory_FullMethodName  = "/api.base.static.BaseStaticManage/RestoreImageCategory"
+	BaseStaticManage_AddImageCategory_FullMethodName      = "/api.base.static.BaseStaticManage/AddImageCategory"
+	BaseStaticManage_EditImageCategory_FullMethodName     = "/api.base.static.BaseStaticManage/EditImageCategory"
+	BaseStaticManage_DetailImageCategory_FullMethodName   = "/api.base.static.BaseStaticManage/DetailImageCategory"
+	BaseStaticManage_MultiImageCategory_FullMethodName    = "/api.base.static.BaseStaticManage/MultiImageCategory"
+	BaseStaticManage_DelImageCategory_FullMethodName      = "/api.base.static.BaseStaticManage/DelImageCategory"
+	BaseStaticManage_QueryOneImageCategory_FullMethodName = "/api.base.static.BaseStaticManage/QueryOneImageCategory"
+	BaseStaticManage_QueryImageCategory_FullMethodName    = "/api.base.static.BaseStaticManage/QueryImageCategory"
+	BaseStaticManage_CountImageCategory_FullMethodName    = "/api.base.static.BaseStaticManage/CountImageCategory"
+	BaseStaticManage_ListImageCategory_FullMethodName     = "/api.base.static.BaseStaticManage/ListImageCategory"
+	BaseStaticManage_AllImageCategory_FullMethodName      = "/api.base.static.BaseStaticManage/AllImageCategory"
+	BaseStaticManage_DetailSecret_FullMethodName          = "/api.base.static.BaseStaticManage/DetailSecret"
+	BaseStaticManage_MultiSecret_FullMethodName           = "/api.base.static.BaseStaticManage/MultiSecret"
+	BaseStaticManage_DelSecret_FullMethodName             = "/api.base.static.BaseStaticManage/DelSecret"
+	BaseStaticManage_QueryOneSecret_FullMethodName        = "/api.base.static.BaseStaticManage/QueryOneSecret"
+	BaseStaticManage_QuerySecret_FullMethodName           = "/api.base.static.BaseStaticManage/QuerySecret"
+	BaseStaticManage_CountSecret_FullMethodName           = "/api.base.static.BaseStaticManage/CountSecret"
+	BaseStaticManage_ListSecret_FullMethodName            = "/api.base.static.BaseStaticManage/ListSecret"
+	BaseStaticManage_AllSecret_FullMethodName             = "/api.base.static.BaseStaticManage/AllSecret"
+	BaseStaticManage_RestoreTag_FullMethodName            = "/api.base.static.BaseStaticManage/RestoreTag"
+	BaseStaticManage_AddTag_FullMethodName                = "/api.base.static.BaseStaticManage/AddTag"
+	BaseStaticManage_EditTag_FullMethodName               = "/api.base.static.BaseStaticManage/EditTag"
+	BaseStaticManage_DetailTag_FullMethodName             = "/api.base.static.BaseStaticManage/DetailTag"
+	BaseStaticManage_MultiTag_FullMethodName              = "/api.base.static.BaseStaticManage/MultiTag"
+	BaseStaticManage_DelTag_FullMethodName                = "/api.base.static.BaseStaticManage/DelTag"
+	BaseStaticManage_QueryOneTag_FullMethodName           = "/api.base.static.BaseStaticManage/QueryOneTag"
+	BaseStaticManage_QueryTag_FullMethodName              = "/api.base.static.BaseStaticManage/QueryTag"
+	BaseStaticManage_CountTag_FullMethodName              = "/api.base.static.BaseStaticManage/CountTag"
+	BaseStaticManage_ListTag_FullMethodName               = "/api.base.static.BaseStaticManage/ListTag"
+	BaseStaticManage_AllTag_FullMethodName                = "/api.base.static.BaseStaticManage/AllTag"
+	BaseStaticManage_DetailUploadTask_FullMethodName      = "/api.base.static.BaseStaticManage/DetailUploadTask"
+	BaseStaticManage_MultiUploadTask_FullMethodName       = "/api.base.static.BaseStaticManage/MultiUploadTask"
+	BaseStaticManage_DelUploadTask_FullMethodName         = "/api.base.static.BaseStaticManage/DelUploadTask"
+	BaseStaticManage_QueryOneUploadTask_FullMethodName    = "/api.base.static.BaseStaticManage/QueryOneUploadTask"
+	BaseStaticManage_QueryUploadTask_FullMethodName       = "/api.base.static.BaseStaticManage/QueryUploadTask"
+	BaseStaticManage_CountUploadTask_FullMethodName       = "/api.base.static.BaseStaticManage/CountUploadTask"
+	BaseStaticManage_ListUploadTask_FullMethodName        = "/api.base.static.BaseStaticManage/ListUploadTask"
+	BaseStaticManage_RestoreVideo_FullMethodName          = "/api.base.static.BaseStaticManage/RestoreVideo"
+	BaseStaticManage_AddVideo_FullMethodName              = "/api.base.static.BaseStaticManage/AddVideo"
+	BaseStaticManage_EditVideo_FullMethodName             = "/api.base.static.BaseStaticManage/EditVideo"
+	BaseStaticManage_DetailVideo_FullMethodName           = "/api.base.static.BaseStaticManage/DetailVideo"
+	BaseStaticManage_MultiVideo_FullMethodName            = "/api.base.static.BaseStaticManage/MultiVideo"
+	BaseStaticManage_DelVideo_FullMethodName              = "/api.base.static.BaseStaticManage/DelVideo"
+	BaseStaticManage_QueryOneVideo_FullMethodName         = "/api.base.static.BaseStaticManage/QueryOneVideo"
+	BaseStaticManage_QueryVideo_FullMethodName            = "/api.base.static.BaseStaticManage/QueryVideo"
+	BaseStaticManage_CountVideo_FullMethodName            = "/api.base.static.BaseStaticManage/CountVideo"
+	BaseStaticManage_ListVideo_FullMethodName             = "/api.base.static.BaseStaticManage/ListVideo"
+	BaseStaticManage_RestoreVideoCategory_FullMethodName  = "/api.base.static.BaseStaticManage/RestoreVideoCategory"
+	BaseStaticManage_AddVideoCategory_FullMethodName      = "/api.base.static.BaseStaticManage/AddVideoCategory"
+	BaseStaticManage_EditVideoCategory_FullMethodName     = "/api.base.static.BaseStaticManage/EditVideoCategory"
+	BaseStaticManage_DetailVideoCategory_FullMethodName   = "/api.base.static.BaseStaticManage/DetailVideoCategory"
+	BaseStaticManage_MultiVideoCategory_FullMethodName    = "/api.base.static.BaseStaticManage/MultiVideoCategory"
+	BaseStaticManage_DelVideoCategory_FullMethodName      = "/api.base.static.BaseStaticManage/DelVideoCategory"
+	BaseStaticManage_QueryOneVideoCategory_FullMethodName = "/api.base.static.BaseStaticManage/QueryOneVideoCategory"
+	BaseStaticManage_QueryVideoCategory_FullMethodName    = "/api.base.static.BaseStaticManage/QueryVideoCategory"
+	BaseStaticManage_CountVideoCategory_FullMethodName    = "/api.base.static.BaseStaticManage/CountVideoCategory"
+	BaseStaticManage_ListVideoCategory_FullMethodName     = "/api.base.static.BaseStaticManage/ListVideoCategory"
+	BaseStaticManage_AllVideoCategory_FullMethodName      = "/api.base.static.BaseStaticManage/AllVideoCategory"
 )
 
 // BaseStaticManageClient is the client API for BaseStaticManage service.
@@ -213,16 +163,6 @@ type BaseStaticManageClient interface {
 	CountAudio(ctx context.Context, in *QueryAudioRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取音频列表
 	ListAudio(ctx context.Context, in *ListAudioRequest, opts ...grpc.CallOption) (*AudioListReply, error)
-	// 获取音频详情缓存
-	GetAudioCache(ctx context.Context, in *OneAudioRequest, opts ...grpc.CallOption) (*AudioDetailReply, error)
-	// 设置音频详情缓存
-	SetAudioCache(ctx context.Context, in *OneAudioRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取音频详情缓存
-	MGetAudioCache(ctx context.Context, in *MultiAudioRequest, opts ...grpc.CallOption) (*AudioMultiReply, error)
-	// 批量设置音频详情缓存
-	MSetAudioCache(ctx context.Context, in *MultiAudioRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除音频详情缓存
-	DelAudioCache(ctx context.Context, in *MultiAudioRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 恢复音频分类归档
 	RestoreAudioCategory(ctx context.Context, in *RestoreAudioCategoryRequest, opts ...grpc.CallOption) (*AudioCategoryDetailReply, error)
 	// 添加音频分类
@@ -243,16 +183,8 @@ type BaseStaticManageClient interface {
 	CountAudioCategory(ctx context.Context, in *QueryAudioCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取音频分类列表
 	ListAudioCategory(ctx context.Context, in *ListAudioCategoryRequest, opts ...grpc.CallOption) (*AudioCategoryListReply, error)
-	// 获取音频分类详情缓存
-	GetAudioCategoryCache(ctx context.Context, in *OneAudioCategoryRequest, opts ...grpc.CallOption) (*AudioCategoryDetailReply, error)
-	// 设置音频分类详情缓存
-	SetAudioCategoryCache(ctx context.Context, in *OneAudioCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取音频分类详情缓存
-	MGetAudioCategoryCache(ctx context.Context, in *MultiAudioCategoryRequest, opts ...grpc.CallOption) (*AudioCategoryMultiReply, error)
-	// 批量设置音频分类详情缓存
-	MSetAudioCategoryCache(ctx context.Context, in *MultiAudioCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除音频分类详情缓存
-	DelAudioCategoryCache(ctx context.Context, in *MultiAudioCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 获取所有音频分类
+	AllAudioCategory(ctx context.Context, in *AllAudioCategoryRequest, opts ...grpc.CallOption) (*AudioCategoryMultiReply, error)
 	// 恢复文件归档
 	RestoreFile(ctx context.Context, in *RestoreFileRequest, opts ...grpc.CallOption) (*FileDetailReply, error)
 	// 添加文件
@@ -273,16 +205,6 @@ type BaseStaticManageClient interface {
 	CountFile(ctx context.Context, in *QueryFileRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取文件列表
 	ListFile(ctx context.Context, in *ListFileRequest, opts ...grpc.CallOption) (*FileListReply, error)
-	// 获取文件详情缓存
-	GetFileCache(ctx context.Context, in *OneFileRequest, opts ...grpc.CallOption) (*FileDetailReply, error)
-	// 设置文件详情缓存
-	SetFileCache(ctx context.Context, in *OneFileRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取文件详情缓存
-	MGetFileCache(ctx context.Context, in *MultiFileRequest, opts ...grpc.CallOption) (*FileMultiReply, error)
-	// 批量设置文件详情缓存
-	MSetFileCache(ctx context.Context, in *MultiFileRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除文件详情缓存
-	DelFileCache(ctx context.Context, in *MultiFileRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 恢复文件分类归档
 	RestoreFileCategory(ctx context.Context, in *RestoreFileCategoryRequest, opts ...grpc.CallOption) (*FileCategoryDetailReply, error)
 	// 添加文件分类
@@ -303,16 +225,8 @@ type BaseStaticManageClient interface {
 	CountFileCategory(ctx context.Context, in *QueryFileCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取文件分类列表
 	ListFileCategory(ctx context.Context, in *ListFileCategoryRequest, opts ...grpc.CallOption) (*FileCategoryListReply, error)
-	// 获取文件分类详情缓存
-	GetFileCategoryCache(ctx context.Context, in *OneFileCategoryRequest, opts ...grpc.CallOption) (*FileCategoryDetailReply, error)
-	// 设置文件分类详情缓存
-	SetFileCategoryCache(ctx context.Context, in *OneFileCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取文件分类详情缓存
-	MGetFileCategoryCache(ctx context.Context, in *MultiFileCategoryRequest, opts ...grpc.CallOption) (*FileCategoryMultiReply, error)
-	// 批量设置文件分类详情缓存
-	MSetFileCategoryCache(ctx context.Context, in *MultiFileCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除文件分类详情缓存
-	DelFileCategoryCache(ctx context.Context, in *MultiFileCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 获取所有文件分类
+	AllFileCategory(ctx context.Context, in *AllFileCategoryRequest, opts ...grpc.CallOption) (*FileCategoryMultiReply, error)
 	// 恢复图片归档
 	RestoreImage(ctx context.Context, in *RestoreImageRequest, opts ...grpc.CallOption) (*ImageDetailReply, error)
 	// 添加图片
@@ -333,16 +247,6 @@ type BaseStaticManageClient interface {
 	CountImage(ctx context.Context, in *QueryImageRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取图片列表
 	ListImage(ctx context.Context, in *ListImageRequest, opts ...grpc.CallOption) (*ImageListReply, error)
-	// 获取图片详情缓存
-	GetImageCache(ctx context.Context, in *OneImageRequest, opts ...grpc.CallOption) (*ImageDetailReply, error)
-	// 设置图片详情缓存
-	SetImageCache(ctx context.Context, in *OneImageRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取图片详情缓存
-	MGetImageCache(ctx context.Context, in *MultiImageRequest, opts ...grpc.CallOption) (*ImageMultiReply, error)
-	// 批量设置图片详情缓存
-	MSetImageCache(ctx context.Context, in *MultiImageRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除图片详情缓存
-	DelImageCache(ctx context.Context, in *MultiImageRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 恢复图片分类归档
 	RestoreImageCategory(ctx context.Context, in *RestoreImageCategoryRequest, opts ...grpc.CallOption) (*ImageCategoryDetailReply, error)
 	// 添加图片分类
@@ -363,22 +267,8 @@ type BaseStaticManageClient interface {
 	CountImageCategory(ctx context.Context, in *QueryImageCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取图片分类列表
 	ListImageCategory(ctx context.Context, in *ListImageCategoryRequest, opts ...grpc.CallOption) (*ImageCategoryListReply, error)
-	// 获取图片分类详情缓存
-	GetImageCategoryCache(ctx context.Context, in *OneImageCategoryRequest, opts ...grpc.CallOption) (*ImageCategoryDetailReply, error)
-	// 设置图片分类详情缓存
-	SetImageCategoryCache(ctx context.Context, in *OneImageCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取图片分类详情缓存
-	MGetImageCategoryCache(ctx context.Context, in *MultiImageCategoryRequest, opts ...grpc.CallOption) (*ImageCategoryMultiReply, error)
-	// 批量设置图片分类详情缓存
-	MSetImageCategoryCache(ctx context.Context, in *MultiImageCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除图片分类详情缓存
-	DelImageCategoryCache(ctx context.Context, in *MultiImageCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 恢复存储配置归档
-	RestoreSecret(ctx context.Context, in *RestoreSecretRequest, opts ...grpc.CallOption) (*SecretDetailReply, error)
-	// 添加存储配置
-	AddSecret(ctx context.Context, in *AddSecretRequest, opts ...grpc.CallOption) (*SecretDetailReply, error)
-	// 编辑存储配置
-	EditSecret(ctx context.Context, in *EditSecretRequest, opts ...grpc.CallOption) (*SecretDetailReply, error)
+	// 获取所有图片分类
+	AllImageCategory(ctx context.Context, in *AllImageCategoryRequest, opts ...grpc.CallOption) (*ImageCategoryMultiReply, error)
 	// 获取存储配置详情
 	DetailSecret(ctx context.Context, in *OneSecretRequest, opts ...grpc.CallOption) (*SecretDetailReply, error)
 	// 获取多个存储配置详情
@@ -393,16 +283,8 @@ type BaseStaticManageClient interface {
 	CountSecret(ctx context.Context, in *QuerySecretRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取存储配置列表
 	ListSecret(ctx context.Context, in *ListSecretRequest, opts ...grpc.CallOption) (*SecretListReply, error)
-	// 获取存储配置详情缓存
-	GetSecretCache(ctx context.Context, in *OneSecretRequest, opts ...grpc.CallOption) (*SecretDetailReply, error)
-	// 设置存储配置详情缓存
-	SetSecretCache(ctx context.Context, in *OneSecretRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取存储配置详情缓存
-	MGetSecretCache(ctx context.Context, in *MultiSecretRequest, opts ...grpc.CallOption) (*SecretMultiReply, error)
-	// 批量设置存储配置详情缓存
-	MSetSecretCache(ctx context.Context, in *MultiSecretRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除存储配置详情缓存
-	DelSecretCache(ctx context.Context, in *MultiSecretRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 获取所有存储配置
+	AllSecret(ctx context.Context, in *AllSecretRequest, opts ...grpc.CallOption) (*SecretMultiReply, error)
 	// 恢复标签归档
 	RestoreTag(ctx context.Context, in *RestoreTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error)
 	// 添加标签
@@ -423,18 +305,14 @@ type BaseStaticManageClient interface {
 	CountTag(ctx context.Context, in *QueryTagRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取标签列表
 	ListTag(ctx context.Context, in *ListTagRequest, opts ...grpc.CallOption) (*TagListReply, error)
-	// 获取标签详情缓存
-	GetTagCache(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error)
-	// 设置标签详情缓存
-	SetTagCache(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取标签详情缓存
-	MGetTagCache(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*TagMultiReply, error)
-	// 批量设置标签详情缓存
-	MSetTagCache(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除标签详情缓存
-	DelTagCache(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 获取所有标签
+	AllTag(ctx context.Context, in *AllTagRequest, opts ...grpc.CallOption) (*TagMultiReply, error)
+	// 获取上传任务详情
+	DetailUploadTask(ctx context.Context, in *OneUploadTaskRequest, opts ...grpc.CallOption) (*UploadTaskDetailReply, error)
 	// 获取多个上传任务详情
 	MultiUploadTask(ctx context.Context, in *MultiUploadTaskRequest, opts ...grpc.CallOption) (*UploadTaskMultiReply, error)
+	// 批量删除上传任务
+	DelUploadTask(ctx context.Context, in *MultiUploadTaskRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 查询单个上传任务
 	QueryOneUploadTask(ctx context.Context, in *QueryUploadTaskRequest, opts ...grpc.CallOption) (*UploadTaskDetailReply, error)
 	// 查询上传任务
@@ -443,16 +321,6 @@ type BaseStaticManageClient interface {
 	CountUploadTask(ctx context.Context, in *QueryUploadTaskRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取上传任务列表
 	ListUploadTask(ctx context.Context, in *ListUploadTaskRequest, opts ...grpc.CallOption) (*UploadTaskListReply, error)
-	// 获取上传任务详情缓存
-	GetUploadTaskCache(ctx context.Context, in *OneUploadTaskRequest, opts ...grpc.CallOption) (*UploadTaskDetailReply, error)
-	// 设置上传任务详情缓存
-	SetUploadTaskCache(ctx context.Context, in *OneUploadTaskRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取上传任务详情缓存
-	MGetUploadTaskCache(ctx context.Context, in *MultiUploadTaskRequest, opts ...grpc.CallOption) (*UploadTaskMultiReply, error)
-	// 批量设置上传任务详情缓存
-	MSetUploadTaskCache(ctx context.Context, in *MultiUploadTaskRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除上传任务详情缓存
-	DelUploadTaskCache(ctx context.Context, in *MultiUploadTaskRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 恢复视频归档
 	RestoreVideo(ctx context.Context, in *RestoreVideoRequest, opts ...grpc.CallOption) (*VideoDetailReply, error)
 	// 添加视频
@@ -473,16 +341,6 @@ type BaseStaticManageClient interface {
 	CountVideo(ctx context.Context, in *QueryVideoRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取视频列表
 	ListVideo(ctx context.Context, in *ListVideoRequest, opts ...grpc.CallOption) (*VideoListReply, error)
-	// 获取视频详情缓存
-	GetVideoCache(ctx context.Context, in *OneVideoRequest, opts ...grpc.CallOption) (*VideoDetailReply, error)
-	// 设置视频详情缓存
-	SetVideoCache(ctx context.Context, in *OneVideoRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取视频详情缓存
-	MGetVideoCache(ctx context.Context, in *MultiVideoRequest, opts ...grpc.CallOption) (*VideoMultiReply, error)
-	// 批量设置视频详情缓存
-	MSetVideoCache(ctx context.Context, in *MultiVideoRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除视频详情缓存
-	DelVideoCache(ctx context.Context, in *MultiVideoRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 恢复视频分类归档
 	RestoreVideoCategory(ctx context.Context, in *RestoreVideoCategoryRequest, opts ...grpc.CallOption) (*VideoCategoryDetailReply, error)
 	// 添加视频分类
@@ -503,16 +361,8 @@ type BaseStaticManageClient interface {
 	CountVideoCategory(ctx context.Context, in *QueryVideoCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取视频分类列表
 	ListVideoCategory(ctx context.Context, in *ListVideoCategoryRequest, opts ...grpc.CallOption) (*VideoCategoryListReply, error)
-	// 获取视频分类详情缓存
-	GetVideoCategoryCache(ctx context.Context, in *OneVideoCategoryRequest, opts ...grpc.CallOption) (*VideoCategoryDetailReply, error)
-	// 设置视频分类详情缓存
-	SetVideoCategoryCache(ctx context.Context, in *OneVideoCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取视频分类详情缓存
-	MGetVideoCategoryCache(ctx context.Context, in *MultiVideoCategoryRequest, opts ...grpc.CallOption) (*VideoCategoryMultiReply, error)
-	// 批量设置视频分类详情缓存
-	MSetVideoCategoryCache(ctx context.Context, in *MultiVideoCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除视频分类详情缓存
-	DelVideoCategoryCache(ctx context.Context, in *MultiVideoCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 获取所有视频分类
+	AllVideoCategory(ctx context.Context, in *AllVideoCategoryRequest, opts ...grpc.CallOption) (*VideoCategoryMultiReply, error)
 }
 
 type baseStaticManageClient struct {
@@ -633,56 +483,6 @@ func (c *baseStaticManageClient) ListAudio(ctx context.Context, in *ListAudioReq
 	return out, nil
 }
 
-func (c *baseStaticManageClient) GetAudioCache(ctx context.Context, in *OneAudioRequest, opts ...grpc.CallOption) (*AudioDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AudioDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_GetAudioCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) SetAudioCache(ctx context.Context, in *OneAudioRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_SetAudioCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MGetAudioCache(ctx context.Context, in *MultiAudioRequest, opts ...grpc.CallOption) (*AudioMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AudioMultiReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MGetAudioCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MSetAudioCache(ctx context.Context, in *MultiAudioRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MSetAudioCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) DelAudioCache(ctx context.Context, in *MultiAudioRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_DelAudioCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseStaticManageClient) RestoreAudioCategory(ctx context.Context, in *RestoreAudioCategoryRequest, opts ...grpc.CallOption) (*AudioCategoryDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AudioCategoryDetailReply)
@@ -783,50 +583,10 @@ func (c *baseStaticManageClient) ListAudioCategory(ctx context.Context, in *List
 	return out, nil
 }
 
-func (c *baseStaticManageClient) GetAudioCategoryCache(ctx context.Context, in *OneAudioCategoryRequest, opts ...grpc.CallOption) (*AudioCategoryDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AudioCategoryDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_GetAudioCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) SetAudioCategoryCache(ctx context.Context, in *OneAudioCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_SetAudioCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MGetAudioCategoryCache(ctx context.Context, in *MultiAudioCategoryRequest, opts ...grpc.CallOption) (*AudioCategoryMultiReply, error) {
+func (c *baseStaticManageClient) AllAudioCategory(ctx context.Context, in *AllAudioCategoryRequest, opts ...grpc.CallOption) (*AudioCategoryMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AudioCategoryMultiReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MGetAudioCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MSetAudioCategoryCache(ctx context.Context, in *MultiAudioCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MSetAudioCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) DelAudioCategoryCache(ctx context.Context, in *MultiAudioCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_DelAudioCategoryCache_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BaseStaticManage_AllAudioCategory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -933,56 +693,6 @@ func (c *baseStaticManageClient) ListFile(ctx context.Context, in *ListFileReque
 	return out, nil
 }
 
-func (c *baseStaticManageClient) GetFileCache(ctx context.Context, in *OneFileRequest, opts ...grpc.CallOption) (*FileDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FileDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_GetFileCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) SetFileCache(ctx context.Context, in *OneFileRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_SetFileCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MGetFileCache(ctx context.Context, in *MultiFileRequest, opts ...grpc.CallOption) (*FileMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FileMultiReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MGetFileCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MSetFileCache(ctx context.Context, in *MultiFileRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MSetFileCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) DelFileCache(ctx context.Context, in *MultiFileRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_DelFileCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseStaticManageClient) RestoreFileCategory(ctx context.Context, in *RestoreFileCategoryRequest, opts ...grpc.CallOption) (*FileCategoryDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(FileCategoryDetailReply)
@@ -1083,50 +793,10 @@ func (c *baseStaticManageClient) ListFileCategory(ctx context.Context, in *ListF
 	return out, nil
 }
 
-func (c *baseStaticManageClient) GetFileCategoryCache(ctx context.Context, in *OneFileCategoryRequest, opts ...grpc.CallOption) (*FileCategoryDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FileCategoryDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_GetFileCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) SetFileCategoryCache(ctx context.Context, in *OneFileCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_SetFileCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MGetFileCategoryCache(ctx context.Context, in *MultiFileCategoryRequest, opts ...grpc.CallOption) (*FileCategoryMultiReply, error) {
+func (c *baseStaticManageClient) AllFileCategory(ctx context.Context, in *AllFileCategoryRequest, opts ...grpc.CallOption) (*FileCategoryMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(FileCategoryMultiReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MGetFileCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MSetFileCategoryCache(ctx context.Context, in *MultiFileCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MSetFileCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) DelFileCategoryCache(ctx context.Context, in *MultiFileCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_DelFileCategoryCache_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BaseStaticManage_AllFileCategory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1233,56 +903,6 @@ func (c *baseStaticManageClient) ListImage(ctx context.Context, in *ListImageReq
 	return out, nil
 }
 
-func (c *baseStaticManageClient) GetImageCache(ctx context.Context, in *OneImageRequest, opts ...grpc.CallOption) (*ImageDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ImageDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_GetImageCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) SetImageCache(ctx context.Context, in *OneImageRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_SetImageCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MGetImageCache(ctx context.Context, in *MultiImageRequest, opts ...grpc.CallOption) (*ImageMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ImageMultiReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MGetImageCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MSetImageCache(ctx context.Context, in *MultiImageRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MSetImageCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) DelImageCache(ctx context.Context, in *MultiImageRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_DelImageCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseStaticManageClient) RestoreImageCategory(ctx context.Context, in *RestoreImageCategoryRequest, opts ...grpc.CallOption) (*ImageCategoryDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ImageCategoryDetailReply)
@@ -1383,80 +1003,10 @@ func (c *baseStaticManageClient) ListImageCategory(ctx context.Context, in *List
 	return out, nil
 }
 
-func (c *baseStaticManageClient) GetImageCategoryCache(ctx context.Context, in *OneImageCategoryRequest, opts ...grpc.CallOption) (*ImageCategoryDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ImageCategoryDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_GetImageCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) SetImageCategoryCache(ctx context.Context, in *OneImageCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_SetImageCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MGetImageCategoryCache(ctx context.Context, in *MultiImageCategoryRequest, opts ...grpc.CallOption) (*ImageCategoryMultiReply, error) {
+func (c *baseStaticManageClient) AllImageCategory(ctx context.Context, in *AllImageCategoryRequest, opts ...grpc.CallOption) (*ImageCategoryMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ImageCategoryMultiReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MGetImageCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MSetImageCategoryCache(ctx context.Context, in *MultiImageCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MSetImageCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) DelImageCategoryCache(ctx context.Context, in *MultiImageCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_DelImageCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) RestoreSecret(ctx context.Context, in *RestoreSecretRequest, opts ...grpc.CallOption) (*SecretDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SecretDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_RestoreSecret_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) AddSecret(ctx context.Context, in *AddSecretRequest, opts ...grpc.CallOption) (*SecretDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SecretDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_AddSecret_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) EditSecret(ctx context.Context, in *EditSecretRequest, opts ...grpc.CallOption) (*SecretDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SecretDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_EditSecret_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BaseStaticManage_AllImageCategory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1533,50 +1083,10 @@ func (c *baseStaticManageClient) ListSecret(ctx context.Context, in *ListSecretR
 	return out, nil
 }
 
-func (c *baseStaticManageClient) GetSecretCache(ctx context.Context, in *OneSecretRequest, opts ...grpc.CallOption) (*SecretDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SecretDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_GetSecretCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) SetSecretCache(ctx context.Context, in *OneSecretRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_SetSecretCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MGetSecretCache(ctx context.Context, in *MultiSecretRequest, opts ...grpc.CallOption) (*SecretMultiReply, error) {
+func (c *baseStaticManageClient) AllSecret(ctx context.Context, in *AllSecretRequest, opts ...grpc.CallOption) (*SecretMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SecretMultiReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MGetSecretCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MSetSecretCache(ctx context.Context, in *MultiSecretRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MSetSecretCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) DelSecretCache(ctx context.Context, in *MultiSecretRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_DelSecretCache_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BaseStaticManage_AllSecret_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1683,50 +1193,20 @@ func (c *baseStaticManageClient) ListTag(ctx context.Context, in *ListTagRequest
 	return out, nil
 }
 
-func (c *baseStaticManageClient) GetTagCache(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TagDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_GetTagCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) SetTagCache(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_SetTagCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MGetTagCache(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*TagMultiReply, error) {
+func (c *baseStaticManageClient) AllTag(ctx context.Context, in *AllTagRequest, opts ...grpc.CallOption) (*TagMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(TagMultiReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MGetTagCache_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BaseStaticManage_AllTag_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseStaticManageClient) MSetTagCache(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseStaticManageClient) DetailUploadTask(ctx context.Context, in *OneUploadTaskRequest, opts ...grpc.CallOption) (*UploadTaskDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MSetTagCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) DelTagCache(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_DelTagCache_FullMethodName, in, out, cOpts...)
+	out := new(UploadTaskDetailReply)
+	err := c.cc.Invoke(ctx, BaseStaticManage_DetailUploadTask_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1737,6 +1217,16 @@ func (c *baseStaticManageClient) MultiUploadTask(ctx context.Context, in *MultiU
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UploadTaskMultiReply)
 	err := c.cc.Invoke(ctx, BaseStaticManage_MultiUploadTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticManageClient) DelUploadTask(ctx context.Context, in *MultiUploadTaskRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, BaseStaticManage_DelUploadTask_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1777,56 +1267,6 @@ func (c *baseStaticManageClient) ListUploadTask(ctx context.Context, in *ListUpl
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UploadTaskListReply)
 	err := c.cc.Invoke(ctx, BaseStaticManage_ListUploadTask_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) GetUploadTaskCache(ctx context.Context, in *OneUploadTaskRequest, opts ...grpc.CallOption) (*UploadTaskDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UploadTaskDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_GetUploadTaskCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) SetUploadTaskCache(ctx context.Context, in *OneUploadTaskRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_SetUploadTaskCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MGetUploadTaskCache(ctx context.Context, in *MultiUploadTaskRequest, opts ...grpc.CallOption) (*UploadTaskMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UploadTaskMultiReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MGetUploadTaskCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MSetUploadTaskCache(ctx context.Context, in *MultiUploadTaskRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MSetUploadTaskCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) DelUploadTaskCache(ctx context.Context, in *MultiUploadTaskRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_DelUploadTaskCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1933,56 +1373,6 @@ func (c *baseStaticManageClient) ListVideo(ctx context.Context, in *ListVideoReq
 	return out, nil
 }
 
-func (c *baseStaticManageClient) GetVideoCache(ctx context.Context, in *OneVideoRequest, opts ...grpc.CallOption) (*VideoDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(VideoDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_GetVideoCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) SetVideoCache(ctx context.Context, in *OneVideoRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_SetVideoCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MGetVideoCache(ctx context.Context, in *MultiVideoRequest, opts ...grpc.CallOption) (*VideoMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(VideoMultiReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MGetVideoCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MSetVideoCache(ctx context.Context, in *MultiVideoRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MSetVideoCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) DelVideoCache(ctx context.Context, in *MultiVideoRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_DelVideoCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseStaticManageClient) RestoreVideoCategory(ctx context.Context, in *RestoreVideoCategoryRequest, opts ...grpc.CallOption) (*VideoCategoryDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(VideoCategoryDetailReply)
@@ -2083,50 +1473,10 @@ func (c *baseStaticManageClient) ListVideoCategory(ctx context.Context, in *List
 	return out, nil
 }
 
-func (c *baseStaticManageClient) GetVideoCategoryCache(ctx context.Context, in *OneVideoCategoryRequest, opts ...grpc.CallOption) (*VideoCategoryDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(VideoCategoryDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_GetVideoCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) SetVideoCategoryCache(ctx context.Context, in *OneVideoCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_SetVideoCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MGetVideoCategoryCache(ctx context.Context, in *MultiVideoCategoryRequest, opts ...grpc.CallOption) (*VideoCategoryMultiReply, error) {
+func (c *baseStaticManageClient) AllVideoCategory(ctx context.Context, in *AllVideoCategoryRequest, opts ...grpc.CallOption) (*VideoCategoryMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(VideoCategoryMultiReply)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MGetVideoCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) MSetVideoCategoryCache(ctx context.Context, in *MultiVideoCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_MSetVideoCategoryCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseStaticManageClient) DelVideoCategoryCache(ctx context.Context, in *MultiVideoCategoryRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseStaticManage_DelVideoCategoryCache_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BaseStaticManage_AllVideoCategory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2159,16 +1509,6 @@ type BaseStaticManageServer interface {
 	CountAudio(context.Context, *QueryAudioRequest) (*v1.BigNum, error)
 	// 获取音频列表
 	ListAudio(context.Context, *ListAudioRequest) (*AudioListReply, error)
-	// 获取音频详情缓存
-	GetAudioCache(context.Context, *OneAudioRequest) (*AudioDetailReply, error)
-	// 设置音频详情缓存
-	SetAudioCache(context.Context, *OneAudioRequest) (*v1.Bool, error)
-	// 批量获取音频详情缓存
-	MGetAudioCache(context.Context, *MultiAudioRequest) (*AudioMultiReply, error)
-	// 批量设置音频详情缓存
-	MSetAudioCache(context.Context, *MultiAudioRequest) (*v1.Bool, error)
-	// 批量删除音频详情缓存
-	DelAudioCache(context.Context, *MultiAudioRequest) (*v1.Bool, error)
 	// 恢复音频分类归档
 	RestoreAudioCategory(context.Context, *RestoreAudioCategoryRequest) (*AudioCategoryDetailReply, error)
 	// 添加音频分类
@@ -2189,16 +1529,8 @@ type BaseStaticManageServer interface {
 	CountAudioCategory(context.Context, *QueryAudioCategoryRequest) (*v1.BigNum, error)
 	// 获取音频分类列表
 	ListAudioCategory(context.Context, *ListAudioCategoryRequest) (*AudioCategoryListReply, error)
-	// 获取音频分类详情缓存
-	GetAudioCategoryCache(context.Context, *OneAudioCategoryRequest) (*AudioCategoryDetailReply, error)
-	// 设置音频分类详情缓存
-	SetAudioCategoryCache(context.Context, *OneAudioCategoryRequest) (*v1.Bool, error)
-	// 批量获取音频分类详情缓存
-	MGetAudioCategoryCache(context.Context, *MultiAudioCategoryRequest) (*AudioCategoryMultiReply, error)
-	// 批量设置音频分类详情缓存
-	MSetAudioCategoryCache(context.Context, *MultiAudioCategoryRequest) (*v1.Bool, error)
-	// 批量删除音频分类详情缓存
-	DelAudioCategoryCache(context.Context, *MultiAudioCategoryRequest) (*v1.Bool, error)
+	// 获取所有音频分类
+	AllAudioCategory(context.Context, *AllAudioCategoryRequest) (*AudioCategoryMultiReply, error)
 	// 恢复文件归档
 	RestoreFile(context.Context, *RestoreFileRequest) (*FileDetailReply, error)
 	// 添加文件
@@ -2219,16 +1551,6 @@ type BaseStaticManageServer interface {
 	CountFile(context.Context, *QueryFileRequest) (*v1.BigNum, error)
 	// 获取文件列表
 	ListFile(context.Context, *ListFileRequest) (*FileListReply, error)
-	// 获取文件详情缓存
-	GetFileCache(context.Context, *OneFileRequest) (*FileDetailReply, error)
-	// 设置文件详情缓存
-	SetFileCache(context.Context, *OneFileRequest) (*v1.Bool, error)
-	// 批量获取文件详情缓存
-	MGetFileCache(context.Context, *MultiFileRequest) (*FileMultiReply, error)
-	// 批量设置文件详情缓存
-	MSetFileCache(context.Context, *MultiFileRequest) (*v1.Bool, error)
-	// 批量删除文件详情缓存
-	DelFileCache(context.Context, *MultiFileRequest) (*v1.Bool, error)
 	// 恢复文件分类归档
 	RestoreFileCategory(context.Context, *RestoreFileCategoryRequest) (*FileCategoryDetailReply, error)
 	// 添加文件分类
@@ -2249,16 +1571,8 @@ type BaseStaticManageServer interface {
 	CountFileCategory(context.Context, *QueryFileCategoryRequest) (*v1.BigNum, error)
 	// 获取文件分类列表
 	ListFileCategory(context.Context, *ListFileCategoryRequest) (*FileCategoryListReply, error)
-	// 获取文件分类详情缓存
-	GetFileCategoryCache(context.Context, *OneFileCategoryRequest) (*FileCategoryDetailReply, error)
-	// 设置文件分类详情缓存
-	SetFileCategoryCache(context.Context, *OneFileCategoryRequest) (*v1.Bool, error)
-	// 批量获取文件分类详情缓存
-	MGetFileCategoryCache(context.Context, *MultiFileCategoryRequest) (*FileCategoryMultiReply, error)
-	// 批量设置文件分类详情缓存
-	MSetFileCategoryCache(context.Context, *MultiFileCategoryRequest) (*v1.Bool, error)
-	// 批量删除文件分类详情缓存
-	DelFileCategoryCache(context.Context, *MultiFileCategoryRequest) (*v1.Bool, error)
+	// 获取所有文件分类
+	AllFileCategory(context.Context, *AllFileCategoryRequest) (*FileCategoryMultiReply, error)
 	// 恢复图片归档
 	RestoreImage(context.Context, *RestoreImageRequest) (*ImageDetailReply, error)
 	// 添加图片
@@ -2279,16 +1593,6 @@ type BaseStaticManageServer interface {
 	CountImage(context.Context, *QueryImageRequest) (*v1.BigNum, error)
 	// 获取图片列表
 	ListImage(context.Context, *ListImageRequest) (*ImageListReply, error)
-	// 获取图片详情缓存
-	GetImageCache(context.Context, *OneImageRequest) (*ImageDetailReply, error)
-	// 设置图片详情缓存
-	SetImageCache(context.Context, *OneImageRequest) (*v1.Bool, error)
-	// 批量获取图片详情缓存
-	MGetImageCache(context.Context, *MultiImageRequest) (*ImageMultiReply, error)
-	// 批量设置图片详情缓存
-	MSetImageCache(context.Context, *MultiImageRequest) (*v1.Bool, error)
-	// 批量删除图片详情缓存
-	DelImageCache(context.Context, *MultiImageRequest) (*v1.Bool, error)
 	// 恢复图片分类归档
 	RestoreImageCategory(context.Context, *RestoreImageCategoryRequest) (*ImageCategoryDetailReply, error)
 	// 添加图片分类
@@ -2309,22 +1613,8 @@ type BaseStaticManageServer interface {
 	CountImageCategory(context.Context, *QueryImageCategoryRequest) (*v1.BigNum, error)
 	// 获取图片分类列表
 	ListImageCategory(context.Context, *ListImageCategoryRequest) (*ImageCategoryListReply, error)
-	// 获取图片分类详情缓存
-	GetImageCategoryCache(context.Context, *OneImageCategoryRequest) (*ImageCategoryDetailReply, error)
-	// 设置图片分类详情缓存
-	SetImageCategoryCache(context.Context, *OneImageCategoryRequest) (*v1.Bool, error)
-	// 批量获取图片分类详情缓存
-	MGetImageCategoryCache(context.Context, *MultiImageCategoryRequest) (*ImageCategoryMultiReply, error)
-	// 批量设置图片分类详情缓存
-	MSetImageCategoryCache(context.Context, *MultiImageCategoryRequest) (*v1.Bool, error)
-	// 批量删除图片分类详情缓存
-	DelImageCategoryCache(context.Context, *MultiImageCategoryRequest) (*v1.Bool, error)
-	// 恢复存储配置归档
-	RestoreSecret(context.Context, *RestoreSecretRequest) (*SecretDetailReply, error)
-	// 添加存储配置
-	AddSecret(context.Context, *AddSecretRequest) (*SecretDetailReply, error)
-	// 编辑存储配置
-	EditSecret(context.Context, *EditSecretRequest) (*SecretDetailReply, error)
+	// 获取所有图片分类
+	AllImageCategory(context.Context, *AllImageCategoryRequest) (*ImageCategoryMultiReply, error)
 	// 获取存储配置详情
 	DetailSecret(context.Context, *OneSecretRequest) (*SecretDetailReply, error)
 	// 获取多个存储配置详情
@@ -2339,16 +1629,8 @@ type BaseStaticManageServer interface {
 	CountSecret(context.Context, *QuerySecretRequest) (*v1.BigNum, error)
 	// 获取存储配置列表
 	ListSecret(context.Context, *ListSecretRequest) (*SecretListReply, error)
-	// 获取存储配置详情缓存
-	GetSecretCache(context.Context, *OneSecretRequest) (*SecretDetailReply, error)
-	// 设置存储配置详情缓存
-	SetSecretCache(context.Context, *OneSecretRequest) (*v1.Bool, error)
-	// 批量获取存储配置详情缓存
-	MGetSecretCache(context.Context, *MultiSecretRequest) (*SecretMultiReply, error)
-	// 批量设置存储配置详情缓存
-	MSetSecretCache(context.Context, *MultiSecretRequest) (*v1.Bool, error)
-	// 批量删除存储配置详情缓存
-	DelSecretCache(context.Context, *MultiSecretRequest) (*v1.Bool, error)
+	// 获取所有存储配置
+	AllSecret(context.Context, *AllSecretRequest) (*SecretMultiReply, error)
 	// 恢复标签归档
 	RestoreTag(context.Context, *RestoreTagRequest) (*TagDetailReply, error)
 	// 添加标签
@@ -2369,18 +1651,14 @@ type BaseStaticManageServer interface {
 	CountTag(context.Context, *QueryTagRequest) (*v1.BigNum, error)
 	// 获取标签列表
 	ListTag(context.Context, *ListTagRequest) (*TagListReply, error)
-	// 获取标签详情缓存
-	GetTagCache(context.Context, *OneTagRequest) (*TagDetailReply, error)
-	// 设置标签详情缓存
-	SetTagCache(context.Context, *OneTagRequest) (*v1.Bool, error)
-	// 批量获取标签详情缓存
-	MGetTagCache(context.Context, *MultiTagRequest) (*TagMultiReply, error)
-	// 批量设置标签详情缓存
-	MSetTagCache(context.Context, *MultiTagRequest) (*v1.Bool, error)
-	// 批量删除标签详情缓存
-	DelTagCache(context.Context, *MultiTagRequest) (*v1.Bool, error)
+	// 获取所有标签
+	AllTag(context.Context, *AllTagRequest) (*TagMultiReply, error)
+	// 获取上传任务详情
+	DetailUploadTask(context.Context, *OneUploadTaskRequest) (*UploadTaskDetailReply, error)
 	// 获取多个上传任务详情
 	MultiUploadTask(context.Context, *MultiUploadTaskRequest) (*UploadTaskMultiReply, error)
+	// 批量删除上传任务
+	DelUploadTask(context.Context, *MultiUploadTaskRequest) (*v1.BigNum, error)
 	// 查询单个上传任务
 	QueryOneUploadTask(context.Context, *QueryUploadTaskRequest) (*UploadTaskDetailReply, error)
 	// 查询上传任务
@@ -2389,16 +1667,6 @@ type BaseStaticManageServer interface {
 	CountUploadTask(context.Context, *QueryUploadTaskRequest) (*v1.BigNum, error)
 	// 获取上传任务列表
 	ListUploadTask(context.Context, *ListUploadTaskRequest) (*UploadTaskListReply, error)
-	// 获取上传任务详情缓存
-	GetUploadTaskCache(context.Context, *OneUploadTaskRequest) (*UploadTaskDetailReply, error)
-	// 设置上传任务详情缓存
-	SetUploadTaskCache(context.Context, *OneUploadTaskRequest) (*v1.Bool, error)
-	// 批量获取上传任务详情缓存
-	MGetUploadTaskCache(context.Context, *MultiUploadTaskRequest) (*UploadTaskMultiReply, error)
-	// 批量设置上传任务详情缓存
-	MSetUploadTaskCache(context.Context, *MultiUploadTaskRequest) (*v1.Bool, error)
-	// 批量删除上传任务详情缓存
-	DelUploadTaskCache(context.Context, *MultiUploadTaskRequest) (*v1.Bool, error)
 	// 恢复视频归档
 	RestoreVideo(context.Context, *RestoreVideoRequest) (*VideoDetailReply, error)
 	// 添加视频
@@ -2419,16 +1687,6 @@ type BaseStaticManageServer interface {
 	CountVideo(context.Context, *QueryVideoRequest) (*v1.BigNum, error)
 	// 获取视频列表
 	ListVideo(context.Context, *ListVideoRequest) (*VideoListReply, error)
-	// 获取视频详情缓存
-	GetVideoCache(context.Context, *OneVideoRequest) (*VideoDetailReply, error)
-	// 设置视频详情缓存
-	SetVideoCache(context.Context, *OneVideoRequest) (*v1.Bool, error)
-	// 批量获取视频详情缓存
-	MGetVideoCache(context.Context, *MultiVideoRequest) (*VideoMultiReply, error)
-	// 批量设置视频详情缓存
-	MSetVideoCache(context.Context, *MultiVideoRequest) (*v1.Bool, error)
-	// 批量删除视频详情缓存
-	DelVideoCache(context.Context, *MultiVideoRequest) (*v1.Bool, error)
 	// 恢复视频分类归档
 	RestoreVideoCategory(context.Context, *RestoreVideoCategoryRequest) (*VideoCategoryDetailReply, error)
 	// 添加视频分类
@@ -2449,16 +1707,8 @@ type BaseStaticManageServer interface {
 	CountVideoCategory(context.Context, *QueryVideoCategoryRequest) (*v1.BigNum, error)
 	// 获取视频分类列表
 	ListVideoCategory(context.Context, *ListVideoCategoryRequest) (*VideoCategoryListReply, error)
-	// 获取视频分类详情缓存
-	GetVideoCategoryCache(context.Context, *OneVideoCategoryRequest) (*VideoCategoryDetailReply, error)
-	// 设置视频分类详情缓存
-	SetVideoCategoryCache(context.Context, *OneVideoCategoryRequest) (*v1.Bool, error)
-	// 批量获取视频分类详情缓存
-	MGetVideoCategoryCache(context.Context, *MultiVideoCategoryRequest) (*VideoCategoryMultiReply, error)
-	// 批量设置视频分类详情缓存
-	MSetVideoCategoryCache(context.Context, *MultiVideoCategoryRequest) (*v1.Bool, error)
-	// 批量删除视频分类详情缓存
-	DelVideoCategoryCache(context.Context, *MultiVideoCategoryRequest) (*v1.Bool, error)
+	// 获取所有视频分类
+	AllVideoCategory(context.Context, *AllVideoCategoryRequest) (*VideoCategoryMultiReply, error)
 	mustEmbedUnimplementedBaseStaticManageServer()
 }
 
@@ -2502,21 +1752,6 @@ func (UnimplementedBaseStaticManageServer) CountAudio(context.Context, *QueryAud
 func (UnimplementedBaseStaticManageServer) ListAudio(context.Context, *ListAudioRequest) (*AudioListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAudio not implemented")
 }
-func (UnimplementedBaseStaticManageServer) GetAudioCache(context.Context, *OneAudioRequest) (*AudioDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetAudioCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) SetAudioCache(context.Context, *OneAudioRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetAudioCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MGetAudioCache(context.Context, *MultiAudioRequest) (*AudioMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetAudioCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MSetAudioCache(context.Context, *MultiAudioRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetAudioCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) DelAudioCache(context.Context, *MultiAudioRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelAudioCache not implemented")
-}
 func (UnimplementedBaseStaticManageServer) RestoreAudioCategory(context.Context, *RestoreAudioCategoryRequest) (*AudioCategoryDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreAudioCategory not implemented")
 }
@@ -2547,20 +1782,8 @@ func (UnimplementedBaseStaticManageServer) CountAudioCategory(context.Context, *
 func (UnimplementedBaseStaticManageServer) ListAudioCategory(context.Context, *ListAudioCategoryRequest) (*AudioCategoryListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAudioCategory not implemented")
 }
-func (UnimplementedBaseStaticManageServer) GetAudioCategoryCache(context.Context, *OneAudioCategoryRequest) (*AudioCategoryDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetAudioCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) SetAudioCategoryCache(context.Context, *OneAudioCategoryRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetAudioCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MGetAudioCategoryCache(context.Context, *MultiAudioCategoryRequest) (*AudioCategoryMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetAudioCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MSetAudioCategoryCache(context.Context, *MultiAudioCategoryRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetAudioCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) DelAudioCategoryCache(context.Context, *MultiAudioCategoryRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelAudioCategoryCache not implemented")
+func (UnimplementedBaseStaticManageServer) AllAudioCategory(context.Context, *AllAudioCategoryRequest) (*AudioCategoryMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllAudioCategory not implemented")
 }
 func (UnimplementedBaseStaticManageServer) RestoreFile(context.Context, *RestoreFileRequest) (*FileDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreFile not implemented")
@@ -2592,21 +1815,6 @@ func (UnimplementedBaseStaticManageServer) CountFile(context.Context, *QueryFile
 func (UnimplementedBaseStaticManageServer) ListFile(context.Context, *ListFileRequest) (*FileListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListFile not implemented")
 }
-func (UnimplementedBaseStaticManageServer) GetFileCache(context.Context, *OneFileRequest) (*FileDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetFileCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) SetFileCache(context.Context, *OneFileRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetFileCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MGetFileCache(context.Context, *MultiFileRequest) (*FileMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetFileCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MSetFileCache(context.Context, *MultiFileRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetFileCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) DelFileCache(context.Context, *MultiFileRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelFileCache not implemented")
-}
 func (UnimplementedBaseStaticManageServer) RestoreFileCategory(context.Context, *RestoreFileCategoryRequest) (*FileCategoryDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreFileCategory not implemented")
 }
@@ -2637,20 +1845,8 @@ func (UnimplementedBaseStaticManageServer) CountFileCategory(context.Context, *Q
 func (UnimplementedBaseStaticManageServer) ListFileCategory(context.Context, *ListFileCategoryRequest) (*FileCategoryListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListFileCategory not implemented")
 }
-func (UnimplementedBaseStaticManageServer) GetFileCategoryCache(context.Context, *OneFileCategoryRequest) (*FileCategoryDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetFileCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) SetFileCategoryCache(context.Context, *OneFileCategoryRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetFileCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MGetFileCategoryCache(context.Context, *MultiFileCategoryRequest) (*FileCategoryMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetFileCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MSetFileCategoryCache(context.Context, *MultiFileCategoryRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetFileCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) DelFileCategoryCache(context.Context, *MultiFileCategoryRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelFileCategoryCache not implemented")
+func (UnimplementedBaseStaticManageServer) AllFileCategory(context.Context, *AllFileCategoryRequest) (*FileCategoryMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllFileCategory not implemented")
 }
 func (UnimplementedBaseStaticManageServer) RestoreImage(context.Context, *RestoreImageRequest) (*ImageDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreImage not implemented")
@@ -2682,21 +1878,6 @@ func (UnimplementedBaseStaticManageServer) CountImage(context.Context, *QueryIma
 func (UnimplementedBaseStaticManageServer) ListImage(context.Context, *ListImageRequest) (*ImageListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListImage not implemented")
 }
-func (UnimplementedBaseStaticManageServer) GetImageCache(context.Context, *OneImageRequest) (*ImageDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetImageCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) SetImageCache(context.Context, *OneImageRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetImageCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MGetImageCache(context.Context, *MultiImageRequest) (*ImageMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetImageCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MSetImageCache(context.Context, *MultiImageRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetImageCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) DelImageCache(context.Context, *MultiImageRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelImageCache not implemented")
-}
 func (UnimplementedBaseStaticManageServer) RestoreImageCategory(context.Context, *RestoreImageCategoryRequest) (*ImageCategoryDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreImageCategory not implemented")
 }
@@ -2727,29 +1908,8 @@ func (UnimplementedBaseStaticManageServer) CountImageCategory(context.Context, *
 func (UnimplementedBaseStaticManageServer) ListImageCategory(context.Context, *ListImageCategoryRequest) (*ImageCategoryListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListImageCategory not implemented")
 }
-func (UnimplementedBaseStaticManageServer) GetImageCategoryCache(context.Context, *OneImageCategoryRequest) (*ImageCategoryDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetImageCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) SetImageCategoryCache(context.Context, *OneImageCategoryRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetImageCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MGetImageCategoryCache(context.Context, *MultiImageCategoryRequest) (*ImageCategoryMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetImageCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MSetImageCategoryCache(context.Context, *MultiImageCategoryRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetImageCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) DelImageCategoryCache(context.Context, *MultiImageCategoryRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelImageCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) RestoreSecret(context.Context, *RestoreSecretRequest) (*SecretDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method RestoreSecret not implemented")
-}
-func (UnimplementedBaseStaticManageServer) AddSecret(context.Context, *AddSecretRequest) (*SecretDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddSecret not implemented")
-}
-func (UnimplementedBaseStaticManageServer) EditSecret(context.Context, *EditSecretRequest) (*SecretDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditSecret not implemented")
+func (UnimplementedBaseStaticManageServer) AllImageCategory(context.Context, *AllImageCategoryRequest) (*ImageCategoryMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllImageCategory not implemented")
 }
 func (UnimplementedBaseStaticManageServer) DetailSecret(context.Context, *OneSecretRequest) (*SecretDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailSecret not implemented")
@@ -2772,20 +1932,8 @@ func (UnimplementedBaseStaticManageServer) CountSecret(context.Context, *QuerySe
 func (UnimplementedBaseStaticManageServer) ListSecret(context.Context, *ListSecretRequest) (*SecretListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSecret not implemented")
 }
-func (UnimplementedBaseStaticManageServer) GetSecretCache(context.Context, *OneSecretRequest) (*SecretDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetSecretCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) SetSecretCache(context.Context, *OneSecretRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetSecretCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MGetSecretCache(context.Context, *MultiSecretRequest) (*SecretMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetSecretCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MSetSecretCache(context.Context, *MultiSecretRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetSecretCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) DelSecretCache(context.Context, *MultiSecretRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelSecretCache not implemented")
+func (UnimplementedBaseStaticManageServer) AllSecret(context.Context, *AllSecretRequest) (*SecretMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllSecret not implemented")
 }
 func (UnimplementedBaseStaticManageServer) RestoreTag(context.Context, *RestoreTagRequest) (*TagDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreTag not implemented")
@@ -2817,23 +1965,17 @@ func (UnimplementedBaseStaticManageServer) CountTag(context.Context, *QueryTagRe
 func (UnimplementedBaseStaticManageServer) ListTag(context.Context, *ListTagRequest) (*TagListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListTag not implemented")
 }
-func (UnimplementedBaseStaticManageServer) GetTagCache(context.Context, *OneTagRequest) (*TagDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetTagCache not implemented")
+func (UnimplementedBaseStaticManageServer) AllTag(context.Context, *AllTagRequest) (*TagMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllTag not implemented")
 }
-func (UnimplementedBaseStaticManageServer) SetTagCache(context.Context, *OneTagRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetTagCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MGetTagCache(context.Context, *MultiTagRequest) (*TagMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetTagCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MSetTagCache(context.Context, *MultiTagRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetTagCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) DelTagCache(context.Context, *MultiTagRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelTagCache not implemented")
+func (UnimplementedBaseStaticManageServer) DetailUploadTask(context.Context, *OneUploadTaskRequest) (*UploadTaskDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailUploadTask not implemented")
 }
 func (UnimplementedBaseStaticManageServer) MultiUploadTask(context.Context, *MultiUploadTaskRequest) (*UploadTaskMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiUploadTask not implemented")
+}
+func (UnimplementedBaseStaticManageServer) DelUploadTask(context.Context, *MultiUploadTaskRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelUploadTask not implemented")
 }
 func (UnimplementedBaseStaticManageServer) QueryOneUploadTask(context.Context, *QueryUploadTaskRequest) (*UploadTaskDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryOneUploadTask not implemented")
@@ -2846,21 +1988,6 @@ func (UnimplementedBaseStaticManageServer) CountUploadTask(context.Context, *Que
 }
 func (UnimplementedBaseStaticManageServer) ListUploadTask(context.Context, *ListUploadTaskRequest) (*UploadTaskListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListUploadTask not implemented")
-}
-func (UnimplementedBaseStaticManageServer) GetUploadTaskCache(context.Context, *OneUploadTaskRequest) (*UploadTaskDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetUploadTaskCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) SetUploadTaskCache(context.Context, *OneUploadTaskRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetUploadTaskCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MGetUploadTaskCache(context.Context, *MultiUploadTaskRequest) (*UploadTaskMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetUploadTaskCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MSetUploadTaskCache(context.Context, *MultiUploadTaskRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetUploadTaskCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) DelUploadTaskCache(context.Context, *MultiUploadTaskRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelUploadTaskCache not implemented")
 }
 func (UnimplementedBaseStaticManageServer) RestoreVideo(context.Context, *RestoreVideoRequest) (*VideoDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreVideo not implemented")
@@ -2892,21 +2019,6 @@ func (UnimplementedBaseStaticManageServer) CountVideo(context.Context, *QueryVid
 func (UnimplementedBaseStaticManageServer) ListVideo(context.Context, *ListVideoRequest) (*VideoListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListVideo not implemented")
 }
-func (UnimplementedBaseStaticManageServer) GetVideoCache(context.Context, *OneVideoRequest) (*VideoDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetVideoCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) SetVideoCache(context.Context, *OneVideoRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetVideoCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MGetVideoCache(context.Context, *MultiVideoRequest) (*VideoMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetVideoCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MSetVideoCache(context.Context, *MultiVideoRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetVideoCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) DelVideoCache(context.Context, *MultiVideoRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelVideoCache not implemented")
-}
 func (UnimplementedBaseStaticManageServer) RestoreVideoCategory(context.Context, *RestoreVideoCategoryRequest) (*VideoCategoryDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreVideoCategory not implemented")
 }
@@ -2937,20 +2049,8 @@ func (UnimplementedBaseStaticManageServer) CountVideoCategory(context.Context, *
 func (UnimplementedBaseStaticManageServer) ListVideoCategory(context.Context, *ListVideoCategoryRequest) (*VideoCategoryListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListVideoCategory not implemented")
 }
-func (UnimplementedBaseStaticManageServer) GetVideoCategoryCache(context.Context, *OneVideoCategoryRequest) (*VideoCategoryDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetVideoCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) SetVideoCategoryCache(context.Context, *OneVideoCategoryRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetVideoCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MGetVideoCategoryCache(context.Context, *MultiVideoCategoryRequest) (*VideoCategoryMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetVideoCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) MSetVideoCategoryCache(context.Context, *MultiVideoCategoryRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetVideoCategoryCache not implemented")
-}
-func (UnimplementedBaseStaticManageServer) DelVideoCategoryCache(context.Context, *MultiVideoCategoryRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelVideoCategoryCache not implemented")
+func (UnimplementedBaseStaticManageServer) AllVideoCategory(context.Context, *AllVideoCategoryRequest) (*VideoCategoryMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllVideoCategory not implemented")
 }
 func (UnimplementedBaseStaticManageServer) mustEmbedUnimplementedBaseStaticManageServer() {}
 func (UnimplementedBaseStaticManageServer) testEmbeddedByValue()                          {}
@@ -3171,96 +2271,6 @@ func _BaseStaticManage_ListAudio_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStaticManage_GetAudioCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneAudioRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).GetAudioCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_GetAudioCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).GetAudioCache(ctx, req.(*OneAudioRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_SetAudioCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneAudioRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).SetAudioCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_SetAudioCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).SetAudioCache(ctx, req.(*OneAudioRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MGetAudioCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiAudioRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MGetAudioCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MGetAudioCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MGetAudioCache(ctx, req.(*MultiAudioRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MSetAudioCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiAudioRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MSetAudioCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MSetAudioCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MSetAudioCache(ctx, req.(*MultiAudioRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_DelAudioCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiAudioRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).DelAudioCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_DelAudioCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).DelAudioCache(ctx, req.(*MultiAudioRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseStaticManage_RestoreAudioCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RestoreAudioCategoryRequest)
 	if err := dec(in); err != nil {
@@ -3441,92 +2451,20 @@ func _BaseStaticManage_ListAudioCategory_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStaticManage_GetAudioCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneAudioCategoryRequest)
+func _BaseStaticManage_AllAudioCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllAudioCategoryRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseStaticManageServer).GetAudioCategoryCache(ctx, in)
+		return srv.(BaseStaticManageServer).AllAudioCategory(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseStaticManage_GetAudioCategoryCache_FullMethodName,
+		FullMethod: BaseStaticManage_AllAudioCategory_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).GetAudioCategoryCache(ctx, req.(*OneAudioCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_SetAudioCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneAudioCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).SetAudioCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_SetAudioCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).SetAudioCategoryCache(ctx, req.(*OneAudioCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MGetAudioCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiAudioCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MGetAudioCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MGetAudioCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MGetAudioCategoryCache(ctx, req.(*MultiAudioCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MSetAudioCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiAudioCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MSetAudioCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MSetAudioCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MSetAudioCategoryCache(ctx, req.(*MultiAudioCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_DelAudioCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiAudioCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).DelAudioCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_DelAudioCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).DelAudioCategoryCache(ctx, req.(*MultiAudioCategoryRequest))
+		return srv.(BaseStaticManageServer).AllAudioCategory(ctx, req.(*AllAudioCategoryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3711,96 +2649,6 @@ func _BaseStaticManage_ListFile_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStaticManage_GetFileCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneFileRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).GetFileCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_GetFileCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).GetFileCache(ctx, req.(*OneFileRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_SetFileCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneFileRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).SetFileCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_SetFileCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).SetFileCache(ctx, req.(*OneFileRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MGetFileCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiFileRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MGetFileCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MGetFileCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MGetFileCache(ctx, req.(*MultiFileRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MSetFileCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiFileRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MSetFileCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MSetFileCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MSetFileCache(ctx, req.(*MultiFileRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_DelFileCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiFileRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).DelFileCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_DelFileCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).DelFileCache(ctx, req.(*MultiFileRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseStaticManage_RestoreFileCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RestoreFileCategoryRequest)
 	if err := dec(in); err != nil {
@@ -3981,92 +2829,20 @@ func _BaseStaticManage_ListFileCategory_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStaticManage_GetFileCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneFileCategoryRequest)
+func _BaseStaticManage_AllFileCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllFileCategoryRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseStaticManageServer).GetFileCategoryCache(ctx, in)
+		return srv.(BaseStaticManageServer).AllFileCategory(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseStaticManage_GetFileCategoryCache_FullMethodName,
+		FullMethod: BaseStaticManage_AllFileCategory_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).GetFileCategoryCache(ctx, req.(*OneFileCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_SetFileCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneFileCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).SetFileCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_SetFileCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).SetFileCategoryCache(ctx, req.(*OneFileCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MGetFileCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiFileCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MGetFileCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MGetFileCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MGetFileCategoryCache(ctx, req.(*MultiFileCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MSetFileCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiFileCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MSetFileCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MSetFileCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MSetFileCategoryCache(ctx, req.(*MultiFileCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_DelFileCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiFileCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).DelFileCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_DelFileCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).DelFileCategoryCache(ctx, req.(*MultiFileCategoryRequest))
+		return srv.(BaseStaticManageServer).AllFileCategory(ctx, req.(*AllFileCategoryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -4251,96 +3027,6 @@ func _BaseStaticManage_ListImage_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStaticManage_GetImageCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneImageRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).GetImageCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_GetImageCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).GetImageCache(ctx, req.(*OneImageRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_SetImageCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneImageRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).SetImageCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_SetImageCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).SetImageCache(ctx, req.(*OneImageRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MGetImageCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiImageRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MGetImageCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MGetImageCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MGetImageCache(ctx, req.(*MultiImageRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MSetImageCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiImageRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MSetImageCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MSetImageCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MSetImageCache(ctx, req.(*MultiImageRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_DelImageCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiImageRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).DelImageCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_DelImageCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).DelImageCache(ctx, req.(*MultiImageRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseStaticManage_RestoreImageCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RestoreImageCategoryRequest)
 	if err := dec(in); err != nil {
@@ -4521,146 +3207,20 @@ func _BaseStaticManage_ListImageCategory_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStaticManage_GetImageCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneImageCategoryRequest)
+func _BaseStaticManage_AllImageCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllImageCategoryRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseStaticManageServer).GetImageCategoryCache(ctx, in)
+		return srv.(BaseStaticManageServer).AllImageCategory(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseStaticManage_GetImageCategoryCache_FullMethodName,
+		FullMethod: BaseStaticManage_AllImageCategory_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).GetImageCategoryCache(ctx, req.(*OneImageCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_SetImageCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneImageCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).SetImageCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_SetImageCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).SetImageCategoryCache(ctx, req.(*OneImageCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MGetImageCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiImageCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MGetImageCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MGetImageCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MGetImageCategoryCache(ctx, req.(*MultiImageCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MSetImageCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiImageCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MSetImageCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MSetImageCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MSetImageCategoryCache(ctx, req.(*MultiImageCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_DelImageCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiImageCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).DelImageCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_DelImageCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).DelImageCategoryCache(ctx, req.(*MultiImageCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_RestoreSecret_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RestoreSecretRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).RestoreSecret(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_RestoreSecret_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).RestoreSecret(ctx, req.(*RestoreSecretRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_AddSecret_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddSecretRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).AddSecret(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_AddSecret_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).AddSecret(ctx, req.(*AddSecretRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_EditSecret_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EditSecretRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).EditSecret(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_EditSecret_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).EditSecret(ctx, req.(*EditSecretRequest))
+		return srv.(BaseStaticManageServer).AllImageCategory(ctx, req.(*AllImageCategoryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -4791,92 +3351,20 @@ func _BaseStaticManage_ListSecret_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStaticManage_GetSecretCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneSecretRequest)
+func _BaseStaticManage_AllSecret_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllSecretRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseStaticManageServer).GetSecretCache(ctx, in)
+		return srv.(BaseStaticManageServer).AllSecret(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseStaticManage_GetSecretCache_FullMethodName,
+		FullMethod: BaseStaticManage_AllSecret_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).GetSecretCache(ctx, req.(*OneSecretRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_SetSecretCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneSecretRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).SetSecretCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_SetSecretCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).SetSecretCache(ctx, req.(*OneSecretRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MGetSecretCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiSecretRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MGetSecretCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MGetSecretCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MGetSecretCache(ctx, req.(*MultiSecretRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MSetSecretCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiSecretRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MSetSecretCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MSetSecretCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MSetSecretCache(ctx, req.(*MultiSecretRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_DelSecretCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiSecretRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).DelSecretCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_DelSecretCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).DelSecretCache(ctx, req.(*MultiSecretRequest))
+		return srv.(BaseStaticManageServer).AllSecret(ctx, req.(*AllSecretRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -5061,92 +3549,38 @@ func _BaseStaticManage_ListTag_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStaticManage_GetTagCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTagRequest)
+func _BaseStaticManage_AllTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllTagRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseStaticManageServer).GetTagCache(ctx, in)
+		return srv.(BaseStaticManageServer).AllTag(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseStaticManage_GetTagCache_FullMethodName,
+		FullMethod: BaseStaticManage_AllTag_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).GetTagCache(ctx, req.(*OneTagRequest))
+		return srv.(BaseStaticManageServer).AllTag(ctx, req.(*AllTagRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStaticManage_SetTagCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTagRequest)
+func _BaseStaticManage_DetailUploadTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneUploadTaskRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseStaticManageServer).SetTagCache(ctx, in)
+		return srv.(BaseStaticManageServer).DetailUploadTask(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseStaticManage_SetTagCache_FullMethodName,
+		FullMethod: BaseStaticManage_DetailUploadTask_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).SetTagCache(ctx, req.(*OneTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MGetTagCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MGetTagCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MGetTagCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MGetTagCache(ctx, req.(*MultiTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MSetTagCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MSetTagCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MSetTagCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MSetTagCache(ctx, req.(*MultiTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_DelTagCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).DelTagCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_DelTagCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).DelTagCache(ctx, req.(*MultiTagRequest))
+		return srv.(BaseStaticManageServer).DetailUploadTask(ctx, req.(*OneUploadTaskRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -5165,6 +3599,24 @@ func _BaseStaticManage_MultiUploadTask_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStaticManageServer).MultiUploadTask(ctx, req.(*MultiUploadTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticManage_DelUploadTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiUploadTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticManageServer).DelUploadTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticManage_DelUploadTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticManageServer).DelUploadTask(ctx, req.(*MultiUploadTaskRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -5237,96 +3689,6 @@ func _BaseStaticManage_ListUploadTask_Handler(srv interface{}, ctx context.Conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStaticManageServer).ListUploadTask(ctx, req.(*ListUploadTaskRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_GetUploadTaskCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneUploadTaskRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).GetUploadTaskCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_GetUploadTaskCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).GetUploadTaskCache(ctx, req.(*OneUploadTaskRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_SetUploadTaskCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneUploadTaskRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).SetUploadTaskCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_SetUploadTaskCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).SetUploadTaskCache(ctx, req.(*OneUploadTaskRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MGetUploadTaskCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiUploadTaskRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MGetUploadTaskCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MGetUploadTaskCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MGetUploadTaskCache(ctx, req.(*MultiUploadTaskRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MSetUploadTaskCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiUploadTaskRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MSetUploadTaskCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MSetUploadTaskCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MSetUploadTaskCache(ctx, req.(*MultiUploadTaskRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_DelUploadTaskCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiUploadTaskRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).DelUploadTaskCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_DelUploadTaskCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).DelUploadTaskCache(ctx, req.(*MultiUploadTaskRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -5511,96 +3873,6 @@ func _BaseStaticManage_ListVideo_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStaticManage_GetVideoCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneVideoRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).GetVideoCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_GetVideoCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).GetVideoCache(ctx, req.(*OneVideoRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_SetVideoCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneVideoRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).SetVideoCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_SetVideoCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).SetVideoCache(ctx, req.(*OneVideoRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MGetVideoCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiVideoRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MGetVideoCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MGetVideoCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MGetVideoCache(ctx, req.(*MultiVideoRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MSetVideoCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiVideoRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MSetVideoCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MSetVideoCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MSetVideoCache(ctx, req.(*MultiVideoRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_DelVideoCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiVideoRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).DelVideoCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_DelVideoCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).DelVideoCache(ctx, req.(*MultiVideoRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseStaticManage_RestoreVideoCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RestoreVideoCategoryRequest)
 	if err := dec(in); err != nil {
@@ -5781,92 +4053,20 @@ func _BaseStaticManage_ListVideoCategory_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStaticManage_GetVideoCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneVideoCategoryRequest)
+func _BaseStaticManage_AllVideoCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllVideoCategoryRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseStaticManageServer).GetVideoCategoryCache(ctx, in)
+		return srv.(BaseStaticManageServer).AllVideoCategory(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseStaticManage_GetVideoCategoryCache_FullMethodName,
+		FullMethod: BaseStaticManage_AllVideoCategory_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).GetVideoCategoryCache(ctx, req.(*OneVideoCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_SetVideoCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneVideoCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).SetVideoCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_SetVideoCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).SetVideoCategoryCache(ctx, req.(*OneVideoCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MGetVideoCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiVideoCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MGetVideoCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MGetVideoCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MGetVideoCategoryCache(ctx, req.(*MultiVideoCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_MSetVideoCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiVideoCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).MSetVideoCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_MSetVideoCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).MSetVideoCategoryCache(ctx, req.(*MultiVideoCategoryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseStaticManage_DelVideoCategoryCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiVideoCategoryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticManageServer).DelVideoCategoryCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticManage_DelVideoCategoryCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticManageServer).DelVideoCategoryCache(ctx, req.(*MultiVideoCategoryRequest))
+		return srv.(BaseStaticManageServer).AllVideoCategory(ctx, req.(*AllVideoCategoryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -5923,26 +4123,6 @@ var BaseStaticManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticManage_ListAudio_Handler,
 		},
 		{
-			MethodName: "GetAudioCache",
-			Handler:    _BaseStaticManage_GetAudioCache_Handler,
-		},
-		{
-			MethodName: "SetAudioCache",
-			Handler:    _BaseStaticManage_SetAudioCache_Handler,
-		},
-		{
-			MethodName: "MGetAudioCache",
-			Handler:    _BaseStaticManage_MGetAudioCache_Handler,
-		},
-		{
-			MethodName: "MSetAudioCache",
-			Handler:    _BaseStaticManage_MSetAudioCache_Handler,
-		},
-		{
-			MethodName: "DelAudioCache",
-			Handler:    _BaseStaticManage_DelAudioCache_Handler,
-		},
-		{
 			MethodName: "RestoreAudioCategory",
 			Handler:    _BaseStaticManage_RestoreAudioCategory_Handler,
 		},
@@ -5983,24 +4163,8 @@ var BaseStaticManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticManage_ListAudioCategory_Handler,
 		},
 		{
-			MethodName: "GetAudioCategoryCache",
-			Handler:    _BaseStaticManage_GetAudioCategoryCache_Handler,
-		},
-		{
-			MethodName: "SetAudioCategoryCache",
-			Handler:    _BaseStaticManage_SetAudioCategoryCache_Handler,
-		},
-		{
-			MethodName: "MGetAudioCategoryCache",
-			Handler:    _BaseStaticManage_MGetAudioCategoryCache_Handler,
-		},
-		{
-			MethodName: "MSetAudioCategoryCache",
-			Handler:    _BaseStaticManage_MSetAudioCategoryCache_Handler,
-		},
-		{
-			MethodName: "DelAudioCategoryCache",
-			Handler:    _BaseStaticManage_DelAudioCategoryCache_Handler,
+			MethodName: "AllAudioCategory",
+			Handler:    _BaseStaticManage_AllAudioCategory_Handler,
 		},
 		{
 			MethodName: "RestoreFile",
@@ -6043,26 +4207,6 @@ var BaseStaticManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticManage_ListFile_Handler,
 		},
 		{
-			MethodName: "GetFileCache",
-			Handler:    _BaseStaticManage_GetFileCache_Handler,
-		},
-		{
-			MethodName: "SetFileCache",
-			Handler:    _BaseStaticManage_SetFileCache_Handler,
-		},
-		{
-			MethodName: "MGetFileCache",
-			Handler:    _BaseStaticManage_MGetFileCache_Handler,
-		},
-		{
-			MethodName: "MSetFileCache",
-			Handler:    _BaseStaticManage_MSetFileCache_Handler,
-		},
-		{
-			MethodName: "DelFileCache",
-			Handler:    _BaseStaticManage_DelFileCache_Handler,
-		},
-		{
 			MethodName: "RestoreFileCategory",
 			Handler:    _BaseStaticManage_RestoreFileCategory_Handler,
 		},
@@ -6103,24 +4247,8 @@ var BaseStaticManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticManage_ListFileCategory_Handler,
 		},
 		{
-			MethodName: "GetFileCategoryCache",
-			Handler:    _BaseStaticManage_GetFileCategoryCache_Handler,
-		},
-		{
-			MethodName: "SetFileCategoryCache",
-			Handler:    _BaseStaticManage_SetFileCategoryCache_Handler,
-		},
-		{
-			MethodName: "MGetFileCategoryCache",
-			Handler:    _BaseStaticManage_MGetFileCategoryCache_Handler,
-		},
-		{
-			MethodName: "MSetFileCategoryCache",
-			Handler:    _BaseStaticManage_MSetFileCategoryCache_Handler,
-		},
-		{
-			MethodName: "DelFileCategoryCache",
-			Handler:    _BaseStaticManage_DelFileCategoryCache_Handler,
+			MethodName: "AllFileCategory",
+			Handler:    _BaseStaticManage_AllFileCategory_Handler,
 		},
 		{
 			MethodName: "RestoreImage",
@@ -6163,26 +4291,6 @@ var BaseStaticManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticManage_ListImage_Handler,
 		},
 		{
-			MethodName: "GetImageCache",
-			Handler:    _BaseStaticManage_GetImageCache_Handler,
-		},
-		{
-			MethodName: "SetImageCache",
-			Handler:    _BaseStaticManage_SetImageCache_Handler,
-		},
-		{
-			MethodName: "MGetImageCache",
-			Handler:    _BaseStaticManage_MGetImageCache_Handler,
-		},
-		{
-			MethodName: "MSetImageCache",
-			Handler:    _BaseStaticManage_MSetImageCache_Handler,
-		},
-		{
-			MethodName: "DelImageCache",
-			Handler:    _BaseStaticManage_DelImageCache_Handler,
-		},
-		{
 			MethodName: "RestoreImageCategory",
 			Handler:    _BaseStaticManage_RestoreImageCategory_Handler,
 		},
@@ -6223,36 +4331,8 @@ var BaseStaticManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticManage_ListImageCategory_Handler,
 		},
 		{
-			MethodName: "GetImageCategoryCache",
-			Handler:    _BaseStaticManage_GetImageCategoryCache_Handler,
-		},
-		{
-			MethodName: "SetImageCategoryCache",
-			Handler:    _BaseStaticManage_SetImageCategoryCache_Handler,
-		},
-		{
-			MethodName: "MGetImageCategoryCache",
-			Handler:    _BaseStaticManage_MGetImageCategoryCache_Handler,
-		},
-		{
-			MethodName: "MSetImageCategoryCache",
-			Handler:    _BaseStaticManage_MSetImageCategoryCache_Handler,
-		},
-		{
-			MethodName: "DelImageCategoryCache",
-			Handler:    _BaseStaticManage_DelImageCategoryCache_Handler,
-		},
-		{
-			MethodName: "RestoreSecret",
-			Handler:    _BaseStaticManage_RestoreSecret_Handler,
-		},
-		{
-			MethodName: "AddSecret",
-			Handler:    _BaseStaticManage_AddSecret_Handler,
-		},
-		{
-			MethodName: "EditSecret",
-			Handler:    _BaseStaticManage_EditSecret_Handler,
+			MethodName: "AllImageCategory",
+			Handler:    _BaseStaticManage_AllImageCategory_Handler,
 		},
 		{
 			MethodName: "DetailSecret",
@@ -6283,24 +4363,8 @@ var BaseStaticManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticManage_ListSecret_Handler,
 		},
 		{
-			MethodName: "GetSecretCache",
-			Handler:    _BaseStaticManage_GetSecretCache_Handler,
-		},
-		{
-			MethodName: "SetSecretCache",
-			Handler:    _BaseStaticManage_SetSecretCache_Handler,
-		},
-		{
-			MethodName: "MGetSecretCache",
-			Handler:    _BaseStaticManage_MGetSecretCache_Handler,
-		},
-		{
-			MethodName: "MSetSecretCache",
-			Handler:    _BaseStaticManage_MSetSecretCache_Handler,
-		},
-		{
-			MethodName: "DelSecretCache",
-			Handler:    _BaseStaticManage_DelSecretCache_Handler,
+			MethodName: "AllSecret",
+			Handler:    _BaseStaticManage_AllSecret_Handler,
 		},
 		{
 			MethodName: "RestoreTag",
@@ -6343,28 +4407,20 @@ var BaseStaticManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticManage_ListTag_Handler,
 		},
 		{
-			MethodName: "GetTagCache",
-			Handler:    _BaseStaticManage_GetTagCache_Handler,
+			MethodName: "AllTag",
+			Handler:    _BaseStaticManage_AllTag_Handler,
 		},
 		{
-			MethodName: "SetTagCache",
-			Handler:    _BaseStaticManage_SetTagCache_Handler,
-		},
-		{
-			MethodName: "MGetTagCache",
-			Handler:    _BaseStaticManage_MGetTagCache_Handler,
-		},
-		{
-			MethodName: "MSetTagCache",
-			Handler:    _BaseStaticManage_MSetTagCache_Handler,
-		},
-		{
-			MethodName: "DelTagCache",
-			Handler:    _BaseStaticManage_DelTagCache_Handler,
+			MethodName: "DetailUploadTask",
+			Handler:    _BaseStaticManage_DetailUploadTask_Handler,
 		},
 		{
 			MethodName: "MultiUploadTask",
 			Handler:    _BaseStaticManage_MultiUploadTask_Handler,
+		},
+		{
+			MethodName: "DelUploadTask",
+			Handler:    _BaseStaticManage_DelUploadTask_Handler,
 		},
 		{
 			MethodName: "QueryOneUploadTask",
@@ -6381,26 +4437,6 @@ var BaseStaticManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListUploadTask",
 			Handler:    _BaseStaticManage_ListUploadTask_Handler,
-		},
-		{
-			MethodName: "GetUploadTaskCache",
-			Handler:    _BaseStaticManage_GetUploadTaskCache_Handler,
-		},
-		{
-			MethodName: "SetUploadTaskCache",
-			Handler:    _BaseStaticManage_SetUploadTaskCache_Handler,
-		},
-		{
-			MethodName: "MGetUploadTaskCache",
-			Handler:    _BaseStaticManage_MGetUploadTaskCache_Handler,
-		},
-		{
-			MethodName: "MSetUploadTaskCache",
-			Handler:    _BaseStaticManage_MSetUploadTaskCache_Handler,
-		},
-		{
-			MethodName: "DelUploadTaskCache",
-			Handler:    _BaseStaticManage_DelUploadTaskCache_Handler,
 		},
 		{
 			MethodName: "RestoreVideo",
@@ -6443,26 +4479,6 @@ var BaseStaticManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticManage_ListVideo_Handler,
 		},
 		{
-			MethodName: "GetVideoCache",
-			Handler:    _BaseStaticManage_GetVideoCache_Handler,
-		},
-		{
-			MethodName: "SetVideoCache",
-			Handler:    _BaseStaticManage_SetVideoCache_Handler,
-		},
-		{
-			MethodName: "MGetVideoCache",
-			Handler:    _BaseStaticManage_MGetVideoCache_Handler,
-		},
-		{
-			MethodName: "MSetVideoCache",
-			Handler:    _BaseStaticManage_MSetVideoCache_Handler,
-		},
-		{
-			MethodName: "DelVideoCache",
-			Handler:    _BaseStaticManage_DelVideoCache_Handler,
-		},
-		{
 			MethodName: "RestoreVideoCategory",
 			Handler:    _BaseStaticManage_RestoreVideoCategory_Handler,
 		},
@@ -6503,24 +4519,8 @@ var BaseStaticManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticManage_ListVideoCategory_Handler,
 		},
 		{
-			MethodName: "GetVideoCategoryCache",
-			Handler:    _BaseStaticManage_GetVideoCategoryCache_Handler,
-		},
-		{
-			MethodName: "SetVideoCategoryCache",
-			Handler:    _BaseStaticManage_SetVideoCategoryCache_Handler,
-		},
-		{
-			MethodName: "MGetVideoCategoryCache",
-			Handler:    _BaseStaticManage_MGetVideoCategoryCache_Handler,
-		},
-		{
-			MethodName: "MSetVideoCategoryCache",
-			Handler:    _BaseStaticManage_MSetVideoCategoryCache_Handler,
-		},
-		{
-			MethodName: "DelVideoCategoryCache",
-			Handler:    _BaseStaticManage_DelVideoCategoryCache_Handler,
+			MethodName: "AllVideoCategory",
+			Handler:    _BaseStaticManage_AllVideoCategory_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

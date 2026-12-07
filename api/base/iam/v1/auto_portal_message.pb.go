@@ -1079,6 +1079,267 @@ func (x *ListDepartmentPortalRequest) GetIncludeChildTenants() bool {
 	return false
 }
 
+type AllDepartmentPortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 部门名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 上级部门编码
+	ParentID *string `protobuf:"bytes,3,opt,name=parentID,proto3,oneof" json:"parentID,omitempty"`
+	// 主负责人员工编码
+	PrimaryManager *string `protobuf:"bytes,4,opt,name=primaryManager,proto3,oneof" json:"primaryManager,omitempty"`
+	// 其他负责人
+	AssistantManagers []string `protobuf:"bytes,5,rep,name=assistantManagers,proto3" json:"assistantManagers,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 开关
+	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 部门名称 模糊匹配
+	NameLike *string `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 部门名称 模糊不匹配
+	NameNotLike *string `protobuf:"bytes,548,opt,name=nameNotLike,proto3,oneof" json:"nameNotLike,omitempty"`
+	// 其他负责人 包含且
+	AssistantManagersAnd []string `protobuf:"bytes,609,rep,name=assistantManagersAnd,proto3" json:"assistantManagersAnd,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 排序
+	SortOrder []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	// 显式限定读取的本级或受控下级集合；空数组不增加限制，始终受当前授权范围约束。
+	ChildTenantIDs []string `protobuf:"bytes,109,rep,name=childTenantIDs,proto3" json:"childTenantIDs,omitempty"`
+	// 扩展至受控下级；若同时指定集合则取交集，不会形成全局租户读取。
+	IncludeChildTenants bool `protobuf:"varint,110,opt,name=includeChildTenants,proto3" json:"includeChildTenants,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *AllDepartmentPortalRequest) Reset() {
+	*x = AllDepartmentPortalRequest{}
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllDepartmentPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllDepartmentPortalRequest) ProtoMessage() {}
+
+func (x *AllDepartmentPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllDepartmentPortalRequest.ProtoReflect.Descriptor instead.
+func (*AllDepartmentPortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *AllDepartmentPortalRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AllDepartmentPortalRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *AllDepartmentPortalRequest) GetParentID() string {
+	if x != nil && x.ParentID != nil {
+		return *x.ParentID
+	}
+	return ""
+}
+
+func (x *AllDepartmentPortalRequest) GetPrimaryManager() string {
+	if x != nil && x.PrimaryManager != nil {
+		return *x.PrimaryManager
+	}
+	return ""
+}
+
+func (x *AllDepartmentPortalRequest) GetAssistantManagers() []string {
+	if x != nil {
+		return x.AssistantManagers
+	}
+	return nil
+}
+
+func (x *AllDepartmentPortalRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *AllDepartmentPortalRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AllDepartmentPortalRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *AllDepartmentPortalRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *AllDepartmentPortalRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *AllDepartmentPortalRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *AllDepartmentPortalRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *AllDepartmentPortalRequest) GetNameNotLike() string {
+	if x != nil && x.NameNotLike != nil {
+		return *x.NameNotLike
+	}
+	return ""
+}
+
+func (x *AllDepartmentPortalRequest) GetAssistantManagersAnd() []string {
+	if x != nil {
+		return x.AssistantManagersAnd
+	}
+	return nil
+}
+
+func (x *AllDepartmentPortalRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *AllDepartmentPortalRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *AllDepartmentPortalRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *AllDepartmentPortalRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *AllDepartmentPortalRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *AllDepartmentPortalRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *AllDepartmentPortalRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *AllDepartmentPortalRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *AllDepartmentPortalRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+func (x *AllDepartmentPortalRequest) GetChildTenantIDs() []string {
+	if x != nil {
+		return x.ChildTenantIDs
+	}
+	return nil
+}
+
+func (x *AllDepartmentPortalRequest) GetIncludeChildTenants() bool {
+	if x != nil {
+		return x.IncludeChildTenants
+	}
+	return false
+}
+
 type QueryDepartmentPortalCrossTenantRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	TenantIDs []string               `protobuf:"bytes,205,rep,name=tenantIDs,proto3" json:"tenantIDs,omitempty"`
@@ -1138,7 +1399,7 @@ type QueryDepartmentPortalCrossTenantRequest struct {
 
 func (x *QueryDepartmentPortalCrossTenantRequest) Reset() {
 	*x = QueryDepartmentPortalCrossTenantRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[9]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1150,7 +1411,7 @@ func (x *QueryDepartmentPortalCrossTenantRequest) String() string {
 func (*QueryDepartmentPortalCrossTenantRequest) ProtoMessage() {}
 
 func (x *QueryDepartmentPortalCrossTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[9]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1163,7 +1424,7 @@ func (x *QueryDepartmentPortalCrossTenantRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use QueryDepartmentPortalCrossTenantRequest.ProtoReflect.Descriptor instead.
 func (*QueryDepartmentPortalCrossTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{9}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *QueryDepartmentPortalCrossTenantRequest) GetTenantIDs() []string {
@@ -1407,7 +1668,7 @@ type ListDepartmentPortalCrossTenantRequest struct {
 
 func (x *ListDepartmentPortalCrossTenantRequest) Reset() {
 	*x = ListDepartmentPortalCrossTenantRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[10]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1419,7 +1680,7 @@ func (x *ListDepartmentPortalCrossTenantRequest) String() string {
 func (*ListDepartmentPortalCrossTenantRequest) ProtoMessage() {}
 
 func (x *ListDepartmentPortalCrossTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[10]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1432,7 +1693,7 @@ func (x *ListDepartmentPortalCrossTenantRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ListDepartmentPortalCrossTenantRequest.ProtoReflect.Descriptor instead.
 func (*ListDepartmentPortalCrossTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{10}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListDepartmentPortalCrossTenantRequest) GetTenantIDs() []string {
@@ -1643,7 +1904,7 @@ type DepartmentPortalDetailReply struct {
 
 func (x *DepartmentPortalDetailReply) Reset() {
 	*x = DepartmentPortalDetailReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[11]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1655,7 +1916,7 @@ func (x *DepartmentPortalDetailReply) String() string {
 func (*DepartmentPortalDetailReply) ProtoMessage() {}
 
 func (x *DepartmentPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[11]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1668,7 +1929,7 @@ func (x *DepartmentPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DepartmentPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*DepartmentPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{11}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *DepartmentPortalDetailReply) GetId() string {
@@ -1743,7 +2004,7 @@ type DepartmentPortalMultiReply struct {
 
 func (x *DepartmentPortalMultiReply) Reset() {
 	*x = DepartmentPortalMultiReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[12]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1755,7 +2016,7 @@ func (x *DepartmentPortalMultiReply) String() string {
 func (*DepartmentPortalMultiReply) ProtoMessage() {}
 
 func (x *DepartmentPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[12]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1768,7 +2029,7 @@ func (x *DepartmentPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DepartmentPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*DepartmentPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{12}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *DepartmentPortalMultiReply) GetData() []*DepartmentPortalDetailReply {
@@ -1791,7 +2052,7 @@ type DepartmentPortalListReply struct {
 
 func (x *DepartmentPortalListReply) Reset() {
 	*x = DepartmentPortalListReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[13]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1803,7 +2064,7 @@ func (x *DepartmentPortalListReply) String() string {
 func (*DepartmentPortalListReply) ProtoMessage() {}
 
 func (x *DepartmentPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[13]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1816,7 +2077,7 @@ func (x *DepartmentPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DepartmentPortalListReply.ProtoReflect.Descriptor instead.
 func (*DepartmentPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{13}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *DepartmentPortalListReply) GetData() []*DepartmentPortalDetailReply {
@@ -1866,7 +2127,7 @@ type DepartmentPortalPublicDetailReply struct {
 
 func (x *DepartmentPortalPublicDetailReply) Reset() {
 	*x = DepartmentPortalPublicDetailReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[14]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1878,7 +2139,7 @@ func (x *DepartmentPortalPublicDetailReply) String() string {
 func (*DepartmentPortalPublicDetailReply) ProtoMessage() {}
 
 func (x *DepartmentPortalPublicDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[14]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1891,7 +2152,7 @@ func (x *DepartmentPortalPublicDetailReply) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DepartmentPortalPublicDetailReply.ProtoReflect.Descriptor instead.
 func (*DepartmentPortalPublicDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{14}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *DepartmentPortalPublicDetailReply) GetName() string {
@@ -1917,7 +2178,7 @@ type DepartmentPortalPublicMultiReply struct {
 
 func (x *DepartmentPortalPublicMultiReply) Reset() {
 	*x = DepartmentPortalPublicMultiReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[15]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1929,7 +2190,7 @@ func (x *DepartmentPortalPublicMultiReply) String() string {
 func (*DepartmentPortalPublicMultiReply) ProtoMessage() {}
 
 func (x *DepartmentPortalPublicMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[15]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1942,7 +2203,7 @@ func (x *DepartmentPortalPublicMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DepartmentPortalPublicMultiReply.ProtoReflect.Descriptor instead.
 func (*DepartmentPortalPublicMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{15}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *DepartmentPortalPublicMultiReply) GetData() []*DepartmentPortalPublicDetailReply {
@@ -1965,7 +2226,7 @@ type DepartmentPortalPublicListReply struct {
 
 func (x *DepartmentPortalPublicListReply) Reset() {
 	*x = DepartmentPortalPublicListReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[16]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1977,7 +2238,7 @@ func (x *DepartmentPortalPublicListReply) String() string {
 func (*DepartmentPortalPublicListReply) ProtoMessage() {}
 
 func (x *DepartmentPortalPublicListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[16]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1990,7 +2251,7 @@ func (x *DepartmentPortalPublicListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DepartmentPortalPublicListReply.ProtoReflect.Descriptor instead.
 func (*DepartmentPortalPublicListReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{16}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *DepartmentPortalPublicListReply) GetData() []*DepartmentPortalPublicDetailReply {
@@ -2041,7 +2302,7 @@ type RestoreGroupPortalRequest struct {
 
 func (x *RestoreGroupPortalRequest) Reset() {
 	*x = RestoreGroupPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[17]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2053,7 +2314,7 @@ func (x *RestoreGroupPortalRequest) String() string {
 func (*RestoreGroupPortalRequest) ProtoMessage() {}
 
 func (x *RestoreGroupPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[17]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2066,7 +2327,7 @@ func (x *RestoreGroupPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreGroupPortalRequest.ProtoReflect.Descriptor instead.
 func (*RestoreGroupPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{17}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *RestoreGroupPortalRequest) GetRecordID() string {
@@ -2093,7 +2354,7 @@ type OneGroupPortalRequest struct {
 
 func (x *OneGroupPortalRequest) Reset() {
 	*x = OneGroupPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[18]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2105,7 +2366,7 @@ func (x *OneGroupPortalRequest) String() string {
 func (*OneGroupPortalRequest) ProtoMessage() {}
 
 func (x *OneGroupPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[18]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2118,7 +2379,7 @@ func (x *OneGroupPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneGroupPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneGroupPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{18}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *OneGroupPortalRequest) GetId() string {
@@ -2137,7 +2398,7 @@ type MultiGroupPortalRequest struct {
 
 func (x *MultiGroupPortalRequest) Reset() {
 	*x = MultiGroupPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[19]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2149,7 +2410,7 @@ func (x *MultiGroupPortalRequest) String() string {
 func (*MultiGroupPortalRequest) ProtoMessage() {}
 
 func (x *MultiGroupPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[19]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2162,7 +2423,7 @@ func (x *MultiGroupPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiGroupPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiGroupPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{19}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *MultiGroupPortalRequest) GetIds() []string {
@@ -2186,7 +2447,7 @@ type AddGroupPortalRequest struct {
 
 func (x *AddGroupPortalRequest) Reset() {
 	*x = AddGroupPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[20]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2198,7 +2459,7 @@ func (x *AddGroupPortalRequest) String() string {
 func (*AddGroupPortalRequest) ProtoMessage() {}
 
 func (x *AddGroupPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[20]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2211,7 +2472,7 @@ func (x *AddGroupPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddGroupPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddGroupPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{20}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *AddGroupPortalRequest) GetName() string {
@@ -2244,7 +2505,7 @@ type BatchAddGroupPortalRequest struct {
 
 func (x *BatchAddGroupPortalRequest) Reset() {
 	*x = BatchAddGroupPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[21]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2256,7 +2517,7 @@ func (x *BatchAddGroupPortalRequest) String() string {
 func (*BatchAddGroupPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddGroupPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[21]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2269,7 +2530,7 @@ func (x *BatchAddGroupPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddGroupPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddGroupPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{21}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *BatchAddGroupPortalRequest) GetData() []*AddGroupPortalRequest {
@@ -2297,7 +2558,7 @@ type EditGroupPortalRequest struct {
 
 func (x *EditGroupPortalRequest) Reset() {
 	*x = EditGroupPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[22]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2309,7 +2570,7 @@ func (x *EditGroupPortalRequest) String() string {
 func (*EditGroupPortalRequest) ProtoMessage() {}
 
 func (x *EditGroupPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[22]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2322,7 +2583,7 @@ func (x *EditGroupPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditGroupPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditGroupPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{22}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *EditGroupPortalRequest) GetId() string {
@@ -2369,7 +2630,7 @@ type BatchEditGroupPortalRequest struct {
 
 func (x *BatchEditGroupPortalRequest) Reset() {
 	*x = BatchEditGroupPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[23]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2381,7 +2642,7 @@ func (x *BatchEditGroupPortalRequest) String() string {
 func (*BatchEditGroupPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditGroupPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[23]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2394,7 +2655,7 @@ func (x *BatchEditGroupPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditGroupPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditGroupPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{23}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *BatchEditGroupPortalRequest) GetData() []*EditGroupPortalRequest {
@@ -2458,7 +2719,7 @@ type QueryGroupPortalRequest struct {
 
 func (x *QueryGroupPortalRequest) Reset() {
 	*x = QueryGroupPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[24]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2470,7 +2731,7 @@ func (x *QueryGroupPortalRequest) String() string {
 func (*QueryGroupPortalRequest) ProtoMessage() {}
 
 func (x *QueryGroupPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[24]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2483,7 +2744,7 @@ func (x *QueryGroupPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryGroupPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryGroupPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{24}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *QueryGroupPortalRequest) GetId() string {
@@ -2701,7 +2962,7 @@ type ListGroupPortalRequest struct {
 
 func (x *ListGroupPortalRequest) Reset() {
 	*x = ListGroupPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[25]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2713,7 +2974,7 @@ func (x *ListGroupPortalRequest) String() string {
 func (*ListGroupPortalRequest) ProtoMessage() {}
 
 func (x *ListGroupPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[25]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2726,7 +2987,7 @@ func (x *ListGroupPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGroupPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListGroupPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{25}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ListGroupPortalRequest) GetId() string {
@@ -2890,6 +3151,231 @@ func (x *ListGroupPortalRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+type AllGroupPortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 员工组名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 开关
+	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	// 标签
+	TagIDs []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 员工组名称 模糊匹配
+	NameLike *string `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 员工组名称 模糊不匹配
+	NameNotLike *string `protobuf:"bytes,548,opt,name=nameNotLike,proto3,oneof" json:"nameNotLike,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 标签 包含且
+	TagIDsAnd []string `protobuf:"bytes,5509,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllGroupPortalRequest) Reset() {
+	*x = AllGroupPortalRequest{}
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllGroupPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllGroupPortalRequest) ProtoMessage() {}
+
+func (x *AllGroupPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllGroupPortalRequest.ProtoReflect.Descriptor instead.
+func (*AllGroupPortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *AllGroupPortalRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AllGroupPortalRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *AllGroupPortalRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *AllGroupPortalRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AllGroupPortalRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *AllGroupPortalRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
+}
+
+func (x *AllGroupPortalRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *AllGroupPortalRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *AllGroupPortalRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *AllGroupPortalRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *AllGroupPortalRequest) GetNameNotLike() string {
+	if x != nil && x.NameNotLike != nil {
+		return *x.NameNotLike
+	}
+	return ""
+}
+
+func (x *AllGroupPortalRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *AllGroupPortalRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *AllGroupPortalRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *AllGroupPortalRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *AllGroupPortalRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *AllGroupPortalRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *AllGroupPortalRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *AllGroupPortalRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *AllGroupPortalRequest) GetTagIDsAnd() []string {
+	if x != nil {
+		return x.TagIDsAnd
+	}
+	return nil
+}
+
+func (x *AllGroupPortalRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
 type GroupPortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -2910,7 +3396,7 @@ type GroupPortalDetailReply struct {
 
 func (x *GroupPortalDetailReply) Reset() {
 	*x = GroupPortalDetailReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[26]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2922,7 +3408,7 @@ func (x *GroupPortalDetailReply) String() string {
 func (*GroupPortalDetailReply) ProtoMessage() {}
 
 func (x *GroupPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[26]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2935,7 +3421,7 @@ func (x *GroupPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*GroupPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{26}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *GroupPortalDetailReply) GetId() string {
@@ -2989,7 +3475,7 @@ type GroupPortalMultiReply struct {
 
 func (x *GroupPortalMultiReply) Reset() {
 	*x = GroupPortalMultiReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[27]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3001,7 +3487,7 @@ func (x *GroupPortalMultiReply) String() string {
 func (*GroupPortalMultiReply) ProtoMessage() {}
 
 func (x *GroupPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[27]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3014,7 +3500,7 @@ func (x *GroupPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*GroupPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{27}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *GroupPortalMultiReply) GetData() []*GroupPortalDetailReply {
@@ -3037,7 +3523,7 @@ type GroupPortalListReply struct {
 
 func (x *GroupPortalListReply) Reset() {
 	*x = GroupPortalListReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[28]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3049,7 +3535,7 @@ func (x *GroupPortalListReply) String() string {
 func (*GroupPortalListReply) ProtoMessage() {}
 
 func (x *GroupPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[28]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3062,7 +3548,7 @@ func (x *GroupPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupPortalListReply.ProtoReflect.Descriptor instead.
 func (*GroupPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{28}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *GroupPortalListReply) GetData() []*GroupPortalDetailReply {
@@ -3110,7 +3596,7 @@ type OneGroupRelPortalRequest struct {
 
 func (x *OneGroupRelPortalRequest) Reset() {
 	*x = OneGroupRelPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[29]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3122,7 +3608,7 @@ func (x *OneGroupRelPortalRequest) String() string {
 func (*OneGroupRelPortalRequest) ProtoMessage() {}
 
 func (x *OneGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[29]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3135,7 +3621,7 @@ func (x *OneGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneGroupRelPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneGroupRelPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{29}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *OneGroupRelPortalRequest) GetId() string {
@@ -3154,7 +3640,7 @@ type MultiGroupRelPortalRequest struct {
 
 func (x *MultiGroupRelPortalRequest) Reset() {
 	*x = MultiGroupRelPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[30]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3166,7 +3652,7 @@ func (x *MultiGroupRelPortalRequest) String() string {
 func (*MultiGroupRelPortalRequest) ProtoMessage() {}
 
 func (x *MultiGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[30]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3179,7 +3665,7 @@ func (x *MultiGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiGroupRelPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiGroupRelPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{30}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *MultiGroupRelPortalRequest) GetIds() []string {
@@ -3203,7 +3689,7 @@ type AddGroupRelPortalRequest struct {
 
 func (x *AddGroupRelPortalRequest) Reset() {
 	*x = AddGroupRelPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[31]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3215,7 +3701,7 @@ func (x *AddGroupRelPortalRequest) String() string {
 func (*AddGroupRelPortalRequest) ProtoMessage() {}
 
 func (x *AddGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[31]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3228,7 +3714,7 @@ func (x *AddGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddGroupRelPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddGroupRelPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{31}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *AddGroupRelPortalRequest) GetGroupID() string {
@@ -3261,7 +3747,7 @@ type BatchAddGroupRelPortalRequest struct {
 
 func (x *BatchAddGroupRelPortalRequest) Reset() {
 	*x = BatchAddGroupRelPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[32]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3273,7 +3759,7 @@ func (x *BatchAddGroupRelPortalRequest) String() string {
 func (*BatchAddGroupRelPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[32]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3286,7 +3772,7 @@ func (x *BatchAddGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddGroupRelPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddGroupRelPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{32}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *BatchAddGroupRelPortalRequest) GetData() []*AddGroupRelPortalRequest {
@@ -3312,7 +3798,7 @@ type EditGroupRelPortalRequest struct {
 
 func (x *EditGroupRelPortalRequest) Reset() {
 	*x = EditGroupRelPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[33]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3324,7 +3810,7 @@ func (x *EditGroupRelPortalRequest) String() string {
 func (*EditGroupRelPortalRequest) ProtoMessage() {}
 
 func (x *EditGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[33]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3337,7 +3823,7 @@ func (x *EditGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditGroupRelPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditGroupRelPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{33}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *EditGroupRelPortalRequest) GetId() string {
@@ -3377,7 +3863,7 @@ type BatchEditGroupRelPortalRequest struct {
 
 func (x *BatchEditGroupRelPortalRequest) Reset() {
 	*x = BatchEditGroupRelPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[34]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3389,7 +3875,7 @@ func (x *BatchEditGroupRelPortalRequest) String() string {
 func (*BatchEditGroupRelPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[34]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3402,7 +3888,7 @@ func (x *BatchEditGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditGroupRelPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditGroupRelPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{34}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *BatchEditGroupRelPortalRequest) GetData() []*EditGroupRelPortalRequest {
@@ -3468,7 +3954,7 @@ type QueryGroupRelPortalRequest struct {
 
 func (x *QueryGroupRelPortalRequest) Reset() {
 	*x = QueryGroupRelPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[35]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3480,7 +3966,7 @@ func (x *QueryGroupRelPortalRequest) String() string {
 func (*QueryGroupRelPortalRequest) ProtoMessage() {}
 
 func (x *QueryGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[35]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3493,7 +3979,7 @@ func (x *QueryGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryGroupRelPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryGroupRelPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{35}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *QueryGroupRelPortalRequest) GetId() string {
@@ -3720,7 +4206,7 @@ type ListGroupRelPortalRequest struct {
 
 func (x *ListGroupRelPortalRequest) Reset() {
 	*x = ListGroupRelPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[36]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3732,7 +4218,7 @@ func (x *ListGroupRelPortalRequest) String() string {
 func (*ListGroupRelPortalRequest) ProtoMessage() {}
 
 func (x *ListGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[36]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3745,7 +4231,7 @@ func (x *ListGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGroupRelPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListGroupRelPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{36}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ListGroupRelPortalRequest) GetId() string {
@@ -3916,6 +4402,240 @@ func (x *ListGroupRelPortalRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+type AllGroupRelPortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 员工组编码
+	GroupID *string `protobuf:"bytes,2,opt,name=groupID,proto3,oneof" json:"groupID,omitempty"`
+	// 员工编码
+	StaffID *string `protobuf:"bytes,3,opt,name=staffID,proto3,oneof" json:"staffID,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 开关
+	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 员工组编码 包含
+	GroupIDIn []string `protobuf:"bytes,541,rep,name=groupIDIn,proto3" json:"groupIDIn,omitempty"`
+	// 员工组编码 不包含
+	GroupIDNotIn []string `protobuf:"bytes,542,rep,name=groupIDNotIn,proto3" json:"groupIDNotIn,omitempty"`
+	// 员工编码 包含
+	StaffIDIn []string `protobuf:"bytes,561,rep,name=staffIDIn,proto3" json:"staffIDIn,omitempty"`
+	// 员工编码 不包含
+	StaffIDNotIn []string `protobuf:"bytes,562,rep,name=staffIDNotIn,proto3" json:"staffIDNotIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllGroupRelPortalRequest) Reset() {
+	*x = AllGroupRelPortalRequest{}
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllGroupRelPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllGroupRelPortalRequest) ProtoMessage() {}
+
+func (x *AllGroupRelPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllGroupRelPortalRequest.ProtoReflect.Descriptor instead.
+func (*AllGroupRelPortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *AllGroupRelPortalRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AllGroupRelPortalRequest) GetGroupID() string {
+	if x != nil && x.GroupID != nil {
+		return *x.GroupID
+	}
+	return ""
+}
+
+func (x *AllGroupRelPortalRequest) GetStaffID() string {
+	if x != nil && x.StaffID != nil {
+		return *x.StaffID
+	}
+	return ""
+}
+
+func (x *AllGroupRelPortalRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *AllGroupRelPortalRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AllGroupRelPortalRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *AllGroupRelPortalRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *AllGroupRelPortalRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *AllGroupRelPortalRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *AllGroupRelPortalRequest) GetGroupIDIn() []string {
+	if x != nil {
+		return x.GroupIDIn
+	}
+	return nil
+}
+
+func (x *AllGroupRelPortalRequest) GetGroupIDNotIn() []string {
+	if x != nil {
+		return x.GroupIDNotIn
+	}
+	return nil
+}
+
+func (x *AllGroupRelPortalRequest) GetStaffIDIn() []string {
+	if x != nil {
+		return x.StaffIDIn
+	}
+	return nil
+}
+
+func (x *AllGroupRelPortalRequest) GetStaffIDNotIn() []string {
+	if x != nil {
+		return x.StaffIDNotIn
+	}
+	return nil
+}
+
+func (x *AllGroupRelPortalRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *AllGroupRelPortalRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *AllGroupRelPortalRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *AllGroupRelPortalRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *AllGroupRelPortalRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *AllGroupRelPortalRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *AllGroupRelPortalRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *AllGroupRelPortalRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *AllGroupRelPortalRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
 type GroupRelPortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -3936,7 +4656,7 @@ type GroupRelPortalDetailReply struct {
 
 func (x *GroupRelPortalDetailReply) Reset() {
 	*x = GroupRelPortalDetailReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[37]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3948,7 +4668,7 @@ func (x *GroupRelPortalDetailReply) String() string {
 func (*GroupRelPortalDetailReply) ProtoMessage() {}
 
 func (x *GroupRelPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[37]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3961,7 +4681,7 @@ func (x *GroupRelPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupRelPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*GroupRelPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{37}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *GroupRelPortalDetailReply) GetId() string {
@@ -4015,7 +4735,7 @@ type GroupRelPortalMultiReply struct {
 
 func (x *GroupRelPortalMultiReply) Reset() {
 	*x = GroupRelPortalMultiReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[38]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4027,7 +4747,7 @@ func (x *GroupRelPortalMultiReply) String() string {
 func (*GroupRelPortalMultiReply) ProtoMessage() {}
 
 func (x *GroupRelPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[38]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4040,7 +4760,7 @@ func (x *GroupRelPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupRelPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*GroupRelPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{38}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *GroupRelPortalMultiReply) GetData() []*GroupRelPortalDetailReply {
@@ -4063,7 +4783,7 @@ type GroupRelPortalListReply struct {
 
 func (x *GroupRelPortalListReply) Reset() {
 	*x = GroupRelPortalListReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[39]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4075,7 +4795,7 @@ func (x *GroupRelPortalListReply) String() string {
 func (*GroupRelPortalListReply) ProtoMessage() {}
 
 func (x *GroupRelPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[39]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4088,7 +4808,7 @@ func (x *GroupRelPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupRelPortalListReply.ProtoReflect.Descriptor instead.
 func (*GroupRelPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{39}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *GroupRelPortalListReply) GetData() []*GroupRelPortalDetailReply {
@@ -4142,7 +4862,7 @@ type AddOperationPortalRequest struct {
 
 func (x *AddOperationPortalRequest) Reset() {
 	*x = AddOperationPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[40]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4154,7 +4874,7 @@ func (x *AddOperationPortalRequest) String() string {
 func (*AddOperationPortalRequest) ProtoMessage() {}
 
 func (x *AddOperationPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[40]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4167,7 +4887,7 @@ func (x *AddOperationPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddOperationPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddOperationPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{40}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *AddOperationPortalRequest) GetName() string {
@@ -4207,7 +4927,7 @@ type BatchAddOperationPortalRequest struct {
 
 func (x *BatchAddOperationPortalRequest) Reset() {
 	*x = BatchAddOperationPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[41]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4219,7 +4939,7 @@ func (x *BatchAddOperationPortalRequest) String() string {
 func (*BatchAddOperationPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddOperationPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[41]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4232,7 +4952,7 @@ func (x *BatchAddOperationPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddOperationPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddOperationPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{41}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *BatchAddOperationPortalRequest) GetData() []*AddOperationPortalRequest {
@@ -4260,7 +4980,7 @@ type EditOperationPortalRequest struct {
 
 func (x *EditOperationPortalRequest) Reset() {
 	*x = EditOperationPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[42]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4272,7 +4992,7 @@ func (x *EditOperationPortalRequest) String() string {
 func (*EditOperationPortalRequest) ProtoMessage() {}
 
 func (x *EditOperationPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[42]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4285,7 +5005,7 @@ func (x *EditOperationPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditOperationPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditOperationPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{42}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *EditOperationPortalRequest) GetId() string {
@@ -4332,7 +5052,7 @@ type BatchEditOperationPortalRequest struct {
 
 func (x *BatchEditOperationPortalRequest) Reset() {
 	*x = BatchEditOperationPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[43]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4344,7 +5064,7 @@ func (x *BatchEditOperationPortalRequest) String() string {
 func (*BatchEditOperationPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditOperationPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[43]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4357,7 +5077,7 @@ func (x *BatchEditOperationPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditOperationPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditOperationPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{43}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *BatchEditOperationPortalRequest) GetData() []*EditOperationPortalRequest {
@@ -4437,7 +5157,7 @@ type QueryOperationPortalRequest struct {
 
 func (x *QueryOperationPortalRequest) Reset() {
 	*x = QueryOperationPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[44]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4449,7 +5169,7 @@ func (x *QueryOperationPortalRequest) String() string {
 func (*QueryOperationPortalRequest) ProtoMessage() {}
 
 func (x *QueryOperationPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[44]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4462,7 +5182,7 @@ func (x *QueryOperationPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryOperationPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryOperationPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{44}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *QueryOperationPortalRequest) GetId() string {
@@ -4752,7 +5472,7 @@ type ListOperationPortalRequest struct {
 
 func (x *ListOperationPortalRequest) Reset() {
 	*x = ListOperationPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[45]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4764,7 +5484,7 @@ func (x *ListOperationPortalRequest) String() string {
 func (*ListOperationPortalRequest) ProtoMessage() {}
 
 func (x *ListOperationPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[45]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4777,7 +5497,7 @@ func (x *ListOperationPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOperationPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListOperationPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{45}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ListOperationPortalRequest) GetId() string {
@@ -5021,7 +5741,7 @@ type OperationPortalDetailReply struct {
 
 func (x *OperationPortalDetailReply) Reset() {
 	*x = OperationPortalDetailReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[46]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5033,7 +5753,7 @@ func (x *OperationPortalDetailReply) String() string {
 func (*OperationPortalDetailReply) ProtoMessage() {}
 
 func (x *OperationPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[46]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5046,7 +5766,7 @@ func (x *OperationPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OperationPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*OperationPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{46}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *OperationPortalDetailReply) GetId() string {
@@ -5114,7 +5834,7 @@ type OperationPortalMultiReply struct {
 
 func (x *OperationPortalMultiReply) Reset() {
 	*x = OperationPortalMultiReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[47]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5126,7 +5846,7 @@ func (x *OperationPortalMultiReply) String() string {
 func (*OperationPortalMultiReply) ProtoMessage() {}
 
 func (x *OperationPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[47]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5139,7 +5859,7 @@ func (x *OperationPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OperationPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*OperationPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{47}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *OperationPortalMultiReply) GetData() []*OperationPortalDetailReply {
@@ -5162,7 +5882,7 @@ type OperationPortalListReply struct {
 
 func (x *OperationPortalListReply) Reset() {
 	*x = OperationPortalListReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[48]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5174,7 +5894,7 @@ func (x *OperationPortalListReply) String() string {
 func (*OperationPortalListReply) ProtoMessage() {}
 
 func (x *OperationPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[48]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5187,7 +5907,7 @@ func (x *OperationPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OperationPortalListReply.ProtoReflect.Descriptor instead.
 func (*OperationPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{48}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *OperationPortalListReply) GetData() []*OperationPortalDetailReply {
@@ -5251,7 +5971,7 @@ type AddPoliciesPortalRequest struct {
 
 func (x *AddPoliciesPortalRequest) Reset() {
 	*x = AddPoliciesPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[49]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5263,7 +5983,7 @@ func (x *AddPoliciesPortalRequest) String() string {
 func (*AddPoliciesPortalRequest) ProtoMessage() {}
 
 func (x *AddPoliciesPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[49]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5276,7 +5996,7 @@ func (x *AddPoliciesPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddPoliciesPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddPoliciesPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{49}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *AddPoliciesPortalRequest) GetName() string {
@@ -5351,7 +6071,7 @@ type BatchAddPoliciesPortalRequest struct {
 
 func (x *BatchAddPoliciesPortalRequest) Reset() {
 	*x = BatchAddPoliciesPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[50]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5363,7 +6083,7 @@ func (x *BatchAddPoliciesPortalRequest) String() string {
 func (*BatchAddPoliciesPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddPoliciesPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[50]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5376,7 +6096,7 @@ func (x *BatchAddPoliciesPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddPoliciesPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddPoliciesPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{50}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *BatchAddPoliciesPortalRequest) GetData() []*AddPoliciesPortalRequest {
@@ -5414,7 +6134,7 @@ type EditPoliciesPortalRequest struct {
 
 func (x *EditPoliciesPortalRequest) Reset() {
 	*x = EditPoliciesPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[51]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5426,7 +6146,7 @@ func (x *EditPoliciesPortalRequest) String() string {
 func (*EditPoliciesPortalRequest) ProtoMessage() {}
 
 func (x *EditPoliciesPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[51]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5439,7 +6159,7 @@ func (x *EditPoliciesPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditPoliciesPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditPoliciesPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{51}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *EditPoliciesPortalRequest) GetId() string {
@@ -5521,7 +6241,7 @@ type BatchEditPoliciesPortalRequest struct {
 
 func (x *BatchEditPoliciesPortalRequest) Reset() {
 	*x = BatchEditPoliciesPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[52]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5533,7 +6253,7 @@ func (x *BatchEditPoliciesPortalRequest) String() string {
 func (*BatchEditPoliciesPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditPoliciesPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[52]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5546,7 +6266,7 @@ func (x *BatchEditPoliciesPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditPoliciesPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditPoliciesPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{52}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *BatchEditPoliciesPortalRequest) GetData() []*EditPoliciesPortalRequest {
@@ -5638,7 +6358,7 @@ type QueryPoliciesPortalRequest struct {
 
 func (x *QueryPoliciesPortalRequest) Reset() {
 	*x = QueryPoliciesPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[53]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5650,7 +6370,7 @@ func (x *QueryPoliciesPortalRequest) String() string {
 func (*QueryPoliciesPortalRequest) ProtoMessage() {}
 
 func (x *QueryPoliciesPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[53]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5663,7 +6383,7 @@ func (x *QueryPoliciesPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryPoliciesPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryPoliciesPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{53}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *QueryPoliciesPortalRequest) GetId() string {
@@ -6007,7 +6727,7 @@ type ListPoliciesPortalRequest struct {
 
 func (x *ListPoliciesPortalRequest) Reset() {
 	*x = ListPoliciesPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[54]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6019,7 +6739,7 @@ func (x *ListPoliciesPortalRequest) String() string {
 func (*ListPoliciesPortalRequest) ProtoMessage() {}
 
 func (x *ListPoliciesPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[54]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6032,7 +6752,7 @@ func (x *ListPoliciesPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPoliciesPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListPoliciesPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{54}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ListPoliciesPortalRequest) GetId() string {
@@ -6330,7 +7050,7 @@ type PoliciesPortalDetailReply struct {
 
 func (x *PoliciesPortalDetailReply) Reset() {
 	*x = PoliciesPortalDetailReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[55]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6342,7 +7062,7 @@ func (x *PoliciesPortalDetailReply) String() string {
 func (*PoliciesPortalDetailReply) ProtoMessage() {}
 
 func (x *PoliciesPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[55]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6355,7 +7075,7 @@ func (x *PoliciesPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PoliciesPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*PoliciesPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{55}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *PoliciesPortalDetailReply) GetId() string {
@@ -6465,7 +7185,7 @@ type PoliciesPortalMultiReply struct {
 
 func (x *PoliciesPortalMultiReply) Reset() {
 	*x = PoliciesPortalMultiReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[56]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6477,7 +7197,7 @@ func (x *PoliciesPortalMultiReply) String() string {
 func (*PoliciesPortalMultiReply) ProtoMessage() {}
 
 func (x *PoliciesPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[56]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6490,7 +7210,7 @@ func (x *PoliciesPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PoliciesPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*PoliciesPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{56}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *PoliciesPortalMultiReply) GetData() []*PoliciesPortalDetailReply {
@@ -6513,7 +7233,7 @@ type PoliciesPortalListReply struct {
 
 func (x *PoliciesPortalListReply) Reset() {
 	*x = PoliciesPortalListReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[57]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6525,7 +7245,7 @@ func (x *PoliciesPortalListReply) String() string {
 func (*PoliciesPortalListReply) ProtoMessage() {}
 
 func (x *PoliciesPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[57]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6538,7 +7258,7 @@ func (x *PoliciesPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PoliciesPortalListReply.ProtoReflect.Descriptor instead.
 func (*PoliciesPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{57}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *PoliciesPortalListReply) GetData() []*PoliciesPortalDetailReply {
@@ -6614,7 +7334,7 @@ type PoliciesPortalTreeItem struct {
 
 func (x *PoliciesPortalTreeItem) Reset() {
 	*x = PoliciesPortalTreeItem{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[58]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6626,7 +7346,7 @@ func (x *PoliciesPortalTreeItem) String() string {
 func (*PoliciesPortalTreeItem) ProtoMessage() {}
 
 func (x *PoliciesPortalTreeItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[58]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6639,7 +7359,7 @@ func (x *PoliciesPortalTreeItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PoliciesPortalTreeItem.ProtoReflect.Descriptor instead.
 func (*PoliciesPortalTreeItem) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{58}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *PoliciesPortalTreeItem) GetId() string {
@@ -6757,7 +7477,7 @@ type PoliciesPortalTreeReply struct {
 
 func (x *PoliciesPortalTreeReply) Reset() {
 	*x = PoliciesPortalTreeReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[59]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6769,7 +7489,7 @@ func (x *PoliciesPortalTreeReply) String() string {
 func (*PoliciesPortalTreeReply) ProtoMessage() {}
 
 func (x *PoliciesPortalTreeReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[59]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6782,7 +7502,7 @@ func (x *PoliciesPortalTreeReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PoliciesPortalTreeReply.ProtoReflect.Descriptor instead.
 func (*PoliciesPortalTreeReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{59}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *PoliciesPortalTreeReply) GetData() []*PoliciesPortalTreeItem {
@@ -6802,7 +7522,7 @@ type OnePrivateRolePortalRequest struct {
 
 func (x *OnePrivateRolePortalRequest) Reset() {
 	*x = OnePrivateRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[60]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6814,7 +7534,7 @@ func (x *OnePrivateRolePortalRequest) String() string {
 func (*OnePrivateRolePortalRequest) ProtoMessage() {}
 
 func (x *OnePrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[60]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6827,7 +7547,7 @@ func (x *OnePrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnePrivateRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*OnePrivateRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{60}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *OnePrivateRolePortalRequest) GetId() string {
@@ -6846,7 +7566,7 @@ type MultiPrivateRolePortalRequest struct {
 
 func (x *MultiPrivateRolePortalRequest) Reset() {
 	*x = MultiPrivateRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[61]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6858,7 +7578,7 @@ func (x *MultiPrivateRolePortalRequest) String() string {
 func (*MultiPrivateRolePortalRequest) ProtoMessage() {}
 
 func (x *MultiPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[61]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6871,7 +7591,7 @@ func (x *MultiPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiPrivateRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiPrivateRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{61}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *MultiPrivateRolePortalRequest) GetIds() []string {
@@ -6891,7 +7611,7 @@ type AddPrivateRolePortalRequest struct {
 
 func (x *AddPrivateRolePortalRequest) Reset() {
 	*x = AddPrivateRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[62]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6903,7 +7623,7 @@ func (x *AddPrivateRolePortalRequest) String() string {
 func (*AddPrivateRolePortalRequest) ProtoMessage() {}
 
 func (x *AddPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[62]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6916,7 +7636,7 @@ func (x *AddPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddPrivateRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*AddPrivateRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{62}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *AddPrivateRolePortalRequest) GetTitle() string {
@@ -6935,7 +7655,7 @@ type BatchAddPrivateRolePortalRequest struct {
 
 func (x *BatchAddPrivateRolePortalRequest) Reset() {
 	*x = BatchAddPrivateRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[63]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6947,7 +7667,7 @@ func (x *BatchAddPrivateRolePortalRequest) String() string {
 func (*BatchAddPrivateRolePortalRequest) ProtoMessage() {}
 
 func (x *BatchAddPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[63]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6960,7 +7680,7 @@ func (x *BatchAddPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddPrivateRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddPrivateRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{63}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *BatchAddPrivateRolePortalRequest) GetData() []*AddPrivateRolePortalRequest {
@@ -6982,7 +7702,7 @@ type EditPrivateRolePortalRequest struct {
 
 func (x *EditPrivateRolePortalRequest) Reset() {
 	*x = EditPrivateRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[64]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6994,7 +7714,7 @@ func (x *EditPrivateRolePortalRequest) String() string {
 func (*EditPrivateRolePortalRequest) ProtoMessage() {}
 
 func (x *EditPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[64]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7007,7 +7727,7 @@ func (x *EditPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditPrivateRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*EditPrivateRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{64}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *EditPrivateRolePortalRequest) GetId() string {
@@ -7033,7 +7753,7 @@ type BatchEditPrivateRolePortalRequest struct {
 
 func (x *BatchEditPrivateRolePortalRequest) Reset() {
 	*x = BatchEditPrivateRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[65]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7045,7 +7765,7 @@ func (x *BatchEditPrivateRolePortalRequest) String() string {
 func (*BatchEditPrivateRolePortalRequest) ProtoMessage() {}
 
 func (x *BatchEditPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[65]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7058,7 +7778,7 @@ func (x *BatchEditPrivateRolePortalRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use BatchEditPrivateRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditPrivateRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{65}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *BatchEditPrivateRolePortalRequest) GetData() []*EditPrivateRolePortalRequest {
@@ -7122,7 +7842,7 @@ type QueryPrivateRolePortalRequest struct {
 
 func (x *QueryPrivateRolePortalRequest) Reset() {
 	*x = QueryPrivateRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[66]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7134,7 +7854,7 @@ func (x *QueryPrivateRolePortalRequest) String() string {
 func (*QueryPrivateRolePortalRequest) ProtoMessage() {}
 
 func (x *QueryPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[66]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7147,7 +7867,7 @@ func (x *QueryPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryPrivateRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryPrivateRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{66}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *QueryPrivateRolePortalRequest) GetId() string {
@@ -7365,7 +8085,7 @@ type ListPrivateRolePortalRequest struct {
 
 func (x *ListPrivateRolePortalRequest) Reset() {
 	*x = ListPrivateRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[67]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7377,7 +8097,7 @@ func (x *ListPrivateRolePortalRequest) String() string {
 func (*ListPrivateRolePortalRequest) ProtoMessage() {}
 
 func (x *ListPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[67]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7390,7 +8110,7 @@ func (x *ListPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPrivateRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*ListPrivateRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{67}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *ListPrivateRolePortalRequest) GetId() string {
@@ -7554,6 +8274,231 @@ func (x *ListPrivateRolePortalRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+type AllPrivateRolePortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 标题
+	Title *string `protobuf:"bytes,219,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// 国际化标题
+	TitleLocal *string `protobuf:"bytes,304,opt,name=titleLocal,proto3,oneof" json:"titleLocal,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 标题 模糊匹配
+	TitleLike *string `protobuf:"bytes,4887,opt,name=titleLike,proto3,oneof" json:"titleLike,omitempty"`
+	// 标题 模糊不匹配
+	TitleNotLike *string `protobuf:"bytes,4888,opt,name=titleNotLike,proto3,oneof" json:"titleNotLike,omitempty"`
+	// 国际化标题 模糊匹配
+	TitleLocalLike string `protobuf:"bytes,6587,opt,name=titleLocalLike,proto3" json:"titleLocalLike,omitempty"`
+	// 国际化标题 模糊不匹配
+	TitleLocalNotLike string `protobuf:"bytes,6588,opt,name=titleLocalNotLike,proto3" json:"titleLocalNotLike,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllPrivateRolePortalRequest) Reset() {
+	*x = AllPrivateRolePortalRequest{}
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllPrivateRolePortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllPrivateRolePortalRequest) ProtoMessage() {}
+
+func (x *AllPrivateRolePortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllPrivateRolePortalRequest.ProtoReflect.Descriptor instead.
+func (*AllPrivateRolePortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *AllPrivateRolePortalRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AllPrivateRolePortalRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *AllPrivateRolePortalRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AllPrivateRolePortalRequest) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *AllPrivateRolePortalRequest) GetTitleLocal() string {
+	if x != nil && x.TitleLocal != nil {
+		return *x.TitleLocal
+	}
+	return ""
+}
+
+func (x *AllPrivateRolePortalRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *AllPrivateRolePortalRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *AllPrivateRolePortalRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *AllPrivateRolePortalRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *AllPrivateRolePortalRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *AllPrivateRolePortalRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *AllPrivateRolePortalRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *AllPrivateRolePortalRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *AllPrivateRolePortalRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *AllPrivateRolePortalRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *AllPrivateRolePortalRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *AllPrivateRolePortalRequest) GetTitleLike() string {
+	if x != nil && x.TitleLike != nil {
+		return *x.TitleLike
+	}
+	return ""
+}
+
+func (x *AllPrivateRolePortalRequest) GetTitleNotLike() string {
+	if x != nil && x.TitleNotLike != nil {
+		return *x.TitleNotLike
+	}
+	return ""
+}
+
+func (x *AllPrivateRolePortalRequest) GetTitleLocalLike() string {
+	if x != nil {
+		return x.TitleLocalLike
+	}
+	return ""
+}
+
+func (x *AllPrivateRolePortalRequest) GetTitleLocalNotLike() string {
+	if x != nil {
+		return x.TitleLocalNotLike
+	}
+	return ""
+}
+
+func (x *AllPrivateRolePortalRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
 type PrivateRolePortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -7574,7 +8519,7 @@ type PrivateRolePortalDetailReply struct {
 
 func (x *PrivateRolePortalDetailReply) Reset() {
 	*x = PrivateRolePortalDetailReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[68]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7586,7 +8531,7 @@ func (x *PrivateRolePortalDetailReply) String() string {
 func (*PrivateRolePortalDetailReply) ProtoMessage() {}
 
 func (x *PrivateRolePortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[68]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7599,7 +8544,7 @@ func (x *PrivateRolePortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrivateRolePortalDetailReply.ProtoReflect.Descriptor instead.
 func (*PrivateRolePortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{68}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *PrivateRolePortalDetailReply) GetId() string {
@@ -7653,7 +8598,7 @@ type PrivateRolePortalMultiReply struct {
 
 func (x *PrivateRolePortalMultiReply) Reset() {
 	*x = PrivateRolePortalMultiReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[69]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7665,7 +8610,7 @@ func (x *PrivateRolePortalMultiReply) String() string {
 func (*PrivateRolePortalMultiReply) ProtoMessage() {}
 
 func (x *PrivateRolePortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[69]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7678,7 +8623,7 @@ func (x *PrivateRolePortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrivateRolePortalMultiReply.ProtoReflect.Descriptor instead.
 func (*PrivateRolePortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{69}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *PrivateRolePortalMultiReply) GetData() []*PrivateRolePortalDetailReply {
@@ -7701,7 +8646,7 @@ type PrivateRolePortalListReply struct {
 
 func (x *PrivateRolePortalListReply) Reset() {
 	*x = PrivateRolePortalListReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[70]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7713,7 +8658,7 @@ func (x *PrivateRolePortalListReply) String() string {
 func (*PrivateRolePortalListReply) ProtoMessage() {}
 
 func (x *PrivateRolePortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[70]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7726,7 +8671,7 @@ func (x *PrivateRolePortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrivateRolePortalListReply.ProtoReflect.Descriptor instead.
 func (*PrivateRolePortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{70}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *PrivateRolePortalListReply) GetData() []*PrivateRolePortalDetailReply {
@@ -7782,7 +8727,7 @@ type AddRolePortalRequest struct {
 
 func (x *AddRolePortalRequest) Reset() {
 	*x = AddRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[71]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7794,7 +8739,7 @@ func (x *AddRolePortalRequest) String() string {
 func (*AddRolePortalRequest) ProtoMessage() {}
 
 func (x *AddRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[71]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7807,7 +8752,7 @@ func (x *AddRolePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*AddRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{71}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *AddRolePortalRequest) GetName() string {
@@ -7854,7 +8799,7 @@ type BatchAddRolePortalRequest struct {
 
 func (x *BatchAddRolePortalRequest) Reset() {
 	*x = BatchAddRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[72]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7866,7 +8811,7 @@ func (x *BatchAddRolePortalRequest) String() string {
 func (*BatchAddRolePortalRequest) ProtoMessage() {}
 
 func (x *BatchAddRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[72]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7879,7 +8824,7 @@ func (x *BatchAddRolePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{72}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *BatchAddRolePortalRequest) GetData() []*AddRolePortalRequest {
@@ -7907,7 +8852,7 @@ type EditRolePortalRequest struct {
 
 func (x *EditRolePortalRequest) Reset() {
 	*x = EditRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[73]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7919,7 +8864,7 @@ func (x *EditRolePortalRequest) String() string {
 func (*EditRolePortalRequest) ProtoMessage() {}
 
 func (x *EditRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[73]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7932,7 +8877,7 @@ func (x *EditRolePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*EditRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{73}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *EditRolePortalRequest) GetId() string {
@@ -7979,7 +8924,7 @@ type BatchEditRolePortalRequest struct {
 
 func (x *BatchEditRolePortalRequest) Reset() {
 	*x = BatchEditRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[74]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7991,7 +8936,7 @@ func (x *BatchEditRolePortalRequest) String() string {
 func (*BatchEditRolePortalRequest) ProtoMessage() {}
 
 func (x *BatchEditRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[74]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8004,7 +8949,7 @@ func (x *BatchEditRolePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{74}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *BatchEditRolePortalRequest) GetData() []*EditRolePortalRequest {
@@ -8084,7 +9029,7 @@ type QueryRolePortalRequest struct {
 
 func (x *QueryRolePortalRequest) Reset() {
 	*x = QueryRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[75]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8096,7 +9041,7 @@ func (x *QueryRolePortalRequest) String() string {
 func (*QueryRolePortalRequest) ProtoMessage() {}
 
 func (x *QueryRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[75]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8109,7 +9054,7 @@ func (x *QueryRolePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{75}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *QueryRolePortalRequest) GetId() string {
@@ -8399,7 +9344,7 @@ type ListRolePortalRequest struct {
 
 func (x *ListRolePortalRequest) Reset() {
 	*x = ListRolePortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[76]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8411,7 +9356,7 @@ func (x *ListRolePortalRequest) String() string {
 func (*ListRolePortalRequest) ProtoMessage() {}
 
 func (x *ListRolePortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[76]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8424,7 +9369,7 @@ func (x *ListRolePortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolePortalRequest.ProtoReflect.Descriptor instead.
 func (*ListRolePortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{76}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *ListRolePortalRequest) GetId() string {
@@ -8670,7 +9615,7 @@ type RolePortalDetailReply struct {
 
 func (x *RolePortalDetailReply) Reset() {
 	*x = RolePortalDetailReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[77]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8682,7 +9627,7 @@ func (x *RolePortalDetailReply) String() string {
 func (*RolePortalDetailReply) ProtoMessage() {}
 
 func (x *RolePortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[77]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8695,7 +9640,7 @@ func (x *RolePortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RolePortalDetailReply.ProtoReflect.Descriptor instead.
 func (*RolePortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{77}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *RolePortalDetailReply) GetId() string {
@@ -8770,7 +9715,7 @@ type RolePortalMultiReply struct {
 
 func (x *RolePortalMultiReply) Reset() {
 	*x = RolePortalMultiReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[78]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8782,7 +9727,7 @@ func (x *RolePortalMultiReply) String() string {
 func (*RolePortalMultiReply) ProtoMessage() {}
 
 func (x *RolePortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[78]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8795,7 +9740,7 @@ func (x *RolePortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RolePortalMultiReply.ProtoReflect.Descriptor instead.
 func (*RolePortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{78}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *RolePortalMultiReply) GetData() []*RolePortalDetailReply {
@@ -8818,7 +9763,7 @@ type RolePortalListReply struct {
 
 func (x *RolePortalListReply) Reset() {
 	*x = RolePortalListReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[79]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8830,7 +9775,7 @@ func (x *RolePortalListReply) String() string {
 func (*RolePortalListReply) ProtoMessage() {}
 
 func (x *RolePortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[79]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8843,7 +9788,7 @@ func (x *RolePortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RolePortalListReply.ProtoReflect.Descriptor instead.
 func (*RolePortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{79}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *RolePortalListReply) GetData() []*RolePortalDetailReply {
@@ -8909,7 +9854,7 @@ type RolePortalTreeItem struct {
 
 func (x *RolePortalTreeItem) Reset() {
 	*x = RolePortalTreeItem{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[80]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8921,7 +9866,7 @@ func (x *RolePortalTreeItem) String() string {
 func (*RolePortalTreeItem) ProtoMessage() {}
 
 func (x *RolePortalTreeItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[80]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8934,7 +9879,7 @@ func (x *RolePortalTreeItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RolePortalTreeItem.ProtoReflect.Descriptor instead.
 func (*RolePortalTreeItem) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{80}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *RolePortalTreeItem) GetId() string {
@@ -9017,7 +9962,7 @@ type RolePortalTreeReply struct {
 
 func (x *RolePortalTreeReply) Reset() {
 	*x = RolePortalTreeReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[81]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9029,7 +9974,7 @@ func (x *RolePortalTreeReply) String() string {
 func (*RolePortalTreeReply) ProtoMessage() {}
 
 func (x *RolePortalTreeReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[81]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9042,7 +9987,7 @@ func (x *RolePortalTreeReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RolePortalTreeReply.ProtoReflect.Descriptor instead.
 func (*RolePortalTreeReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{81}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *RolePortalTreeReply) GetData() []*RolePortalTreeItem {
@@ -9065,7 +10010,7 @@ type RestoreStaffPortalRequest struct {
 
 func (x *RestoreStaffPortalRequest) Reset() {
 	*x = RestoreStaffPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[82]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9077,7 +10022,7 @@ func (x *RestoreStaffPortalRequest) String() string {
 func (*RestoreStaffPortalRequest) ProtoMessage() {}
 
 func (x *RestoreStaffPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[82]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9090,7 +10035,7 @@ func (x *RestoreStaffPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreStaffPortalRequest.ProtoReflect.Descriptor instead.
 func (*RestoreStaffPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{82}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *RestoreStaffPortalRequest) GetRecordID() string {
@@ -9121,7 +10066,7 @@ type OneStaffPortalRequest struct {
 
 func (x *OneStaffPortalRequest) Reset() {
 	*x = OneStaffPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[83]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9133,7 +10078,7 @@ func (x *OneStaffPortalRequest) String() string {
 func (*OneStaffPortalRequest) ProtoMessage() {}
 
 func (x *OneStaffPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[83]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9146,7 +10091,7 @@ func (x *OneStaffPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneStaffPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneStaffPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{83}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *OneStaffPortalRequest) GetId() string {
@@ -9185,7 +10130,7 @@ type MultiStaffPortalRequest struct {
 
 func (x *MultiStaffPortalRequest) Reset() {
 	*x = MultiStaffPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[84]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9197,7 +10142,7 @@ func (x *MultiStaffPortalRequest) String() string {
 func (*MultiStaffPortalRequest) ProtoMessage() {}
 
 func (x *MultiStaffPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[84]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9210,7 +10155,7 @@ func (x *MultiStaffPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiStaffPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiStaffPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{84}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *MultiStaffPortalRequest) GetIds() []string {
@@ -9249,8 +10194,6 @@ type AddStaffPortalRequest struct {
 	RealName *string `protobuf:"bytes,3,opt,name=realName,proto3,oneof" json:"realName,omitempty"`
 	// 是否需要修改密码
 	IsChangePassword *bool `protobuf:"varint,5,opt,name=isChangePassword,proto3,oneof" json:"isChangePassword,omitempty"`
-	// 用户 ID
-	UserID *string `protobuf:"bytes,6,opt,name=userID,proto3,oneof" json:"userID,omitempty"`
 	// 工号
 	EmployeeNo *string `protobuf:"bytes,8,opt,name=employeeNo,proto3,oneof" json:"employeeNo,omitempty"`
 	// 所属部门编码列表
@@ -9265,8 +10208,6 @@ type AddStaffPortalRequest struct {
 	Phone *string `protobuf:"bytes,208,opt,name=phone,proto3,oneof" json:"phone,omitempty"`
 	// 邮箱
 	Mail *string `protobuf:"bytes,209,opt,name=mail,proto3,oneof" json:"mail,omitempty"`
-	// 密码
-	Password *string `protobuf:"bytes,210,opt,name=password,proto3,oneof" json:"password,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 头像
@@ -9281,7 +10222,7 @@ type AddStaffPortalRequest struct {
 
 func (x *AddStaffPortalRequest) Reset() {
 	*x = AddStaffPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[85]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9293,7 +10234,7 @@ func (x *AddStaffPortalRequest) String() string {
 func (*AddStaffPortalRequest) ProtoMessage() {}
 
 func (x *AddStaffPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[85]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9306,7 +10247,7 @@ func (x *AddStaffPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddStaffPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddStaffPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{85}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *AddStaffPortalRequest) GetName() string {
@@ -9328,13 +10269,6 @@ func (x *AddStaffPortalRequest) GetIsChangePassword() bool {
 		return *x.IsChangePassword
 	}
 	return false
-}
-
-func (x *AddStaffPortalRequest) GetUserID() string {
-	if x != nil && x.UserID != nil {
-		return *x.UserID
-	}
-	return ""
 }
 
 func (x *AddStaffPortalRequest) GetEmployeeNo() string {
@@ -9386,13 +10320,6 @@ func (x *AddStaffPortalRequest) GetMail() string {
 	return ""
 }
 
-func (x *AddStaffPortalRequest) GetPassword() string {
-	if x != nil && x.Password != nil {
-		return *x.Password
-	}
-	return ""
-}
-
 func (x *AddStaffPortalRequest) GetSwitch() bool {
 	if x != nil {
 		return x.Switch
@@ -9432,7 +10359,7 @@ type BatchAddStaffPortalRequest struct {
 
 func (x *BatchAddStaffPortalRequest) Reset() {
 	*x = BatchAddStaffPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[86]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9444,7 +10371,7 @@ func (x *BatchAddStaffPortalRequest) String() string {
 func (*BatchAddStaffPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddStaffPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[86]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9457,7 +10384,7 @@ func (x *BatchAddStaffPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddStaffPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddStaffPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{86}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *BatchAddStaffPortalRequest) GetData() []*AddStaffPortalRequest {
@@ -9484,8 +10411,6 @@ type EditStaffPortalRequest struct {
 	RealName *string `protobuf:"bytes,3,opt,name=realName,proto3,oneof" json:"realName,omitempty"`
 	// 是否需要修改密码
 	IsChangePassword *bool `protobuf:"varint,5,opt,name=isChangePassword,proto3,oneof" json:"isChangePassword,omitempty"`
-	// 用户 ID
-	UserID *string `protobuf:"bytes,6,opt,name=userID,proto3,oneof" json:"userID,omitempty"`
 	// 工号
 	EmployeeNo *string `protobuf:"bytes,8,opt,name=employeeNo,proto3,oneof" json:"employeeNo,omitempty"`
 	// 所属部门编码列表
@@ -9502,8 +10427,6 @@ type EditStaffPortalRequest struct {
 	Phone *string `protobuf:"bytes,208,opt,name=phone,proto3,oneof" json:"phone,omitempty"`
 	// 邮箱
 	Mail *string `protobuf:"bytes,209,opt,name=mail,proto3,oneof" json:"mail,omitempty"`
-	// 密码
-	Password *string `protobuf:"bytes,210,opt,name=password,proto3,oneof" json:"password,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 头像
@@ -9518,7 +10441,7 @@ type EditStaffPortalRequest struct {
 
 func (x *EditStaffPortalRequest) Reset() {
 	*x = EditStaffPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[87]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9530,7 +10453,7 @@ func (x *EditStaffPortalRequest) String() string {
 func (*EditStaffPortalRequest) ProtoMessage() {}
 
 func (x *EditStaffPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[87]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9543,7 +10466,7 @@ func (x *EditStaffPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditStaffPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditStaffPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{87}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *EditStaffPortalRequest) GetId() string {
@@ -9572,13 +10495,6 @@ func (x *EditStaffPortalRequest) GetIsChangePassword() bool {
 		return *x.IsChangePassword
 	}
 	return false
-}
-
-func (x *EditStaffPortalRequest) GetUserID() string {
-	if x != nil && x.UserID != nil {
-		return *x.UserID
-	}
-	return ""
 }
 
 func (x *EditStaffPortalRequest) GetEmployeeNo() string {
@@ -9637,13 +10553,6 @@ func (x *EditStaffPortalRequest) GetMail() string {
 	return ""
 }
 
-func (x *EditStaffPortalRequest) GetPassword() string {
-	if x != nil && x.Password != nil {
-		return *x.Password
-	}
-	return ""
-}
-
 func (x *EditStaffPortalRequest) GetSwitch() bool {
 	if x != nil && x.Switch != nil {
 		return *x.Switch
@@ -9683,7 +10592,7 @@ type BatchEditStaffPortalRequest struct {
 
 func (x *BatchEditStaffPortalRequest) Reset() {
 	*x = BatchEditStaffPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[88]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9695,7 +10604,7 @@ func (x *BatchEditStaffPortalRequest) String() string {
 func (*BatchEditStaffPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditStaffPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[88]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9708,7 +10617,7 @@ func (x *BatchEditStaffPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditStaffPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditStaffPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{88}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *BatchEditStaffPortalRequest) GetData() []*EditStaffPortalRequest {
@@ -9833,7 +10742,7 @@ type QueryStaffPortalRequest struct {
 
 func (x *QueryStaffPortalRequest) Reset() {
 	*x = QueryStaffPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[89]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9845,7 +10754,7 @@ func (x *QueryStaffPortalRequest) String() string {
 func (*QueryStaffPortalRequest) ProtoMessage() {}
 
 func (x *QueryStaffPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[89]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9858,7 +10767,7 @@ func (x *QueryStaffPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryStaffPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryStaffPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{89}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *QueryStaffPortalRequest) GetId() string {
@@ -10319,7 +11228,7 @@ type ListStaffPortalRequest struct {
 
 func (x *ListStaffPortalRequest) Reset() {
 	*x = ListStaffPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[90]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10331,7 +11240,7 @@ func (x *ListStaffPortalRequest) String() string {
 func (*ListStaffPortalRequest) ProtoMessage() {}
 
 func (x *ListStaffPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[90]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10344,7 +11253,7 @@ func (x *ListStaffPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStaffPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListStaffPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{90}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *ListStaffPortalRequest) GetId() string {
@@ -10697,6 +11606,474 @@ func (x *ListStaffPortalRequest) GetIncludeChildTenants() bool {
 	return false
 }
 
+type AllStaffPortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 用户名
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 真实姓名
+	RealName *string `protobuf:"bytes,3,opt,name=realName,proto3,oneof" json:"realName,omitempty"`
+	// 是否需要修改密码
+	IsChangePassword *bool `protobuf:"varint,5,opt,name=isChangePassword,proto3,oneof" json:"isChangePassword,omitempty"`
+	// 用户 ID
+	UserID *string `protobuf:"bytes,6,opt,name=userID,proto3,oneof" json:"userID,omitempty"`
+	// 工号
+	EmployeeNo *string `protobuf:"bytes,8,opt,name=employeeNo,proto3,oneof" json:"employeeNo,omitempty"`
+	// 所属部门编码列表
+	DepartmentIDs []string `protobuf:"bytes,9,rep,name=departmentIDs,proto3" json:"departmentIDs,omitempty"`
+	// 是否自动绑定用户
+	IsBind *bool `protobuf:"varint,10,opt,name=isBind,proto3,oneof" json:"isBind,omitempty"`
+	// 员工状态 取值:active,terminated,onLeave,pending
+	EmployeeStatus *string `protobuf:"bytes,11,opt,name=employeeStatus,proto3,oneof" json:"employeeStatus,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 区号
+	PhonePrefix *string `protobuf:"bytes,207,opt,name=phonePrefix,proto3,oneof" json:"phonePrefix,omitempty"`
+	// 手机号码
+	Phone *string `protobuf:"bytes,208,opt,name=phone,proto3,oneof" json:"phone,omitempty"`
+	// 邮箱
+	Mail *string `protobuf:"bytes,209,opt,name=mail,proto3,oneof" json:"mail,omitempty"`
+	// 开关
+	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	// 身份证号
+	IdCard *string `protobuf:"bytes,249,opt,name=idCard,proto3,oneof" json:"idCard,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 用户名 模糊匹配
+	NameLike *string `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 用户名 模糊不匹配
+	NameNotLike *string `protobuf:"bytes,548,opt,name=nameNotLike,proto3,oneof" json:"nameNotLike,omitempty"`
+	// 真实姓名 模糊匹配
+	RealNameLike *string `protobuf:"bytes,567,opt,name=realNameLike,proto3,oneof" json:"realNameLike,omitempty"`
+	// 所属部门编码列表 包含且
+	DepartmentIDsAnd []string `protobuf:"bytes,689,rep,name=departmentIDsAnd,proto3" json:"departmentIDsAnd,omitempty"`
+	// 员工状态 包含 单项取值:active,terminated,onLeave,pending
+	EmployeeStatusIn []string `protobuf:"bytes,721,rep,name=employeeStatusIn,proto3" json:"employeeStatusIn,omitempty"`
+	// 员工状态 不包含 单项取值:active,terminated,onLeave,pending
+	EmployeeStatusNotIn []string `protobuf:"bytes,722,rep,name=employeeStatusNotIn,proto3" json:"employeeStatusNotIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 区号 不等于
+	PhonePrefixNot *string `protobuf:"bytes,4640,opt,name=phonePrefixNot,proto3,oneof" json:"phonePrefixNot,omitempty"`
+	// 区号 包含
+	PhonePrefixIn []string `protobuf:"bytes,4641,rep,name=phonePrefixIn,proto3" json:"phonePrefixIn,omitempty"`
+	// 区号 不包含
+	PhonePrefixNotIn []string `protobuf:"bytes,4642,rep,name=phonePrefixNotIn,proto3" json:"phonePrefixNotIn,omitempty"`
+	// 手机号码 不等于
+	PhoneNot *string `protobuf:"bytes,4660,opt,name=phoneNot,proto3,oneof" json:"phoneNot,omitempty"`
+	// 手机号码 包含
+	PhoneIn []string `protobuf:"bytes,4661,rep,name=phoneIn,proto3" json:"phoneIn,omitempty"`
+	// 手机号码 不包含
+	PhoneNotIn []string `protobuf:"bytes,4662,rep,name=phoneNotIn,proto3" json:"phoneNotIn,omitempty"`
+	// 邮箱 不等于
+	MailNot *string `protobuf:"bytes,4680,opt,name=mailNot,proto3,oneof" json:"mailNot,omitempty"`
+	// 邮箱 包含
+	MailIn []string `protobuf:"bytes,4681,rep,name=mailIn,proto3" json:"mailIn,omitempty"`
+	// 邮箱 不包含
+	MailNotIn []string `protobuf:"bytes,4682,rep,name=mailNotIn,proto3" json:"mailNotIn,omitempty"`
+	// 身份证号 不等于
+	IdCardNot *string `protobuf:"bytes,5480,opt,name=idCardNot,proto3,oneof" json:"idCardNot,omitempty"`
+	// 身份证号 包含
+	IdCardIn []string `protobuf:"bytes,5481,rep,name=idCardIn,proto3" json:"idCardIn,omitempty"`
+	// 身份证号 不包含
+	IdCardNotIn []string `protobuf:"bytes,5482,rep,name=idCardNotIn,proto3" json:"idCardNotIn,omitempty"`
+	// 排序
+	SortOrder []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	// 显式限定读取的本级或受控下级集合；空数组不增加限制，始终受当前授权范围约束。
+	ChildTenantIDs []string `protobuf:"bytes,109,rep,name=childTenantIDs,proto3" json:"childTenantIDs,omitempty"`
+	// 扩展至受控下级；若同时指定集合则取交集，不会形成全局租户读取。
+	IncludeChildTenants bool `protobuf:"varint,110,opt,name=includeChildTenants,proto3" json:"includeChildTenants,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *AllStaffPortalRequest) Reset() {
+	*x = AllStaffPortalRequest{}
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[95]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllStaffPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllStaffPortalRequest) ProtoMessage() {}
+
+func (x *AllStaffPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[95]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllStaffPortalRequest.ProtoReflect.Descriptor instead.
+func (*AllStaffPortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{95}
+}
+
+func (x *AllStaffPortalRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetRealName() string {
+	if x != nil && x.RealName != nil {
+		return *x.RealName
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetIsChangePassword() bool {
+	if x != nil && x.IsChangePassword != nil {
+		return *x.IsChangePassword
+	}
+	return false
+}
+
+func (x *AllStaffPortalRequest) GetUserID() string {
+	if x != nil && x.UserID != nil {
+		return *x.UserID
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetEmployeeNo() string {
+	if x != nil && x.EmployeeNo != nil {
+		return *x.EmployeeNo
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetDepartmentIDs() []string {
+	if x != nil {
+		return x.DepartmentIDs
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetIsBind() bool {
+	if x != nil && x.IsBind != nil {
+		return *x.IsBind
+	}
+	return false
+}
+
+func (x *AllStaffPortalRequest) GetEmployeeStatus() string {
+	if x != nil && x.EmployeeStatus != nil {
+		return *x.EmployeeStatus
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *AllStaffPortalRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AllStaffPortalRequest) GetPhonePrefix() string {
+	if x != nil && x.PhonePrefix != nil {
+		return *x.PhonePrefix
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetPhone() string {
+	if x != nil && x.Phone != nil {
+		return *x.Phone
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetMail() string {
+	if x != nil && x.Mail != nil {
+		return *x.Mail
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *AllStaffPortalRequest) GetIdCard() string {
+	if x != nil && x.IdCard != nil {
+		return *x.IdCard
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetNameNotLike() string {
+	if x != nil && x.NameNotLike != nil {
+		return *x.NameNotLike
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetRealNameLike() string {
+	if x != nil && x.RealNameLike != nil {
+		return *x.RealNameLike
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetDepartmentIDsAnd() []string {
+	if x != nil {
+		return x.DepartmentIDsAnd
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetEmployeeStatusIn() []string {
+	if x != nil {
+		return x.EmployeeStatusIn
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetEmployeeStatusNotIn() []string {
+	if x != nil {
+		return x.EmployeeStatusNotIn
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *AllStaffPortalRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *AllStaffPortalRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *AllStaffPortalRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *AllStaffPortalRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *AllStaffPortalRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *AllStaffPortalRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *AllStaffPortalRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *AllStaffPortalRequest) GetPhonePrefixNot() string {
+	if x != nil && x.PhonePrefixNot != nil {
+		return *x.PhonePrefixNot
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetPhonePrefixIn() []string {
+	if x != nil {
+		return x.PhonePrefixIn
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetPhonePrefixNotIn() []string {
+	if x != nil {
+		return x.PhonePrefixNotIn
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetPhoneNot() string {
+	if x != nil && x.PhoneNot != nil {
+		return *x.PhoneNot
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetPhoneIn() []string {
+	if x != nil {
+		return x.PhoneIn
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetPhoneNotIn() []string {
+	if x != nil {
+		return x.PhoneNotIn
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetMailNot() string {
+	if x != nil && x.MailNot != nil {
+		return *x.MailNot
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetMailIn() []string {
+	if x != nil {
+		return x.MailIn
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetMailNotIn() []string {
+	if x != nil {
+		return x.MailNotIn
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetIdCardNot() string {
+	if x != nil && x.IdCardNot != nil {
+		return *x.IdCardNot
+	}
+	return ""
+}
+
+func (x *AllStaffPortalRequest) GetIdCardIn() []string {
+	if x != nil {
+		return x.IdCardIn
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetIdCardNotIn() []string {
+	if x != nil {
+		return x.IdCardNotIn
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetChildTenantIDs() []string {
+	if x != nil {
+		return x.ChildTenantIDs
+	}
+	return nil
+}
+
+func (x *AllStaffPortalRequest) GetIncludeChildTenants() bool {
+	if x != nil {
+		return x.IncludeChildTenants
+	}
+	return false
+}
+
 type QueryStaffPortalCrossTenantRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	TenantIDs []string               `protobuf:"bytes,205,rep,name=tenantIDs,proto3" json:"tenantIDs,omitempty"`
@@ -10802,7 +12179,7 @@ type QueryStaffPortalCrossTenantRequest struct {
 
 func (x *QueryStaffPortalCrossTenantRequest) Reset() {
 	*x = QueryStaffPortalCrossTenantRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[91]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10814,7 +12191,7 @@ func (x *QueryStaffPortalCrossTenantRequest) String() string {
 func (*QueryStaffPortalCrossTenantRequest) ProtoMessage() {}
 
 func (x *QueryStaffPortalCrossTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[91]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10827,7 +12204,7 @@ func (x *QueryStaffPortalCrossTenantRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use QueryStaffPortalCrossTenantRequest.ProtoReflect.Descriptor instead.
 func (*QueryStaffPortalCrossTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{91}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *QueryStaffPortalCrossTenantRequest) GetTenantIDs() []string {
@@ -11278,7 +12655,7 @@ type ListStaffPortalCrossTenantRequest struct {
 
 func (x *ListStaffPortalCrossTenantRequest) Reset() {
 	*x = ListStaffPortalCrossTenantRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[92]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11290,7 +12667,7 @@ func (x *ListStaffPortalCrossTenantRequest) String() string {
 func (*ListStaffPortalCrossTenantRequest) ProtoMessage() {}
 
 func (x *ListStaffPortalCrossTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[92]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11303,7 +12680,7 @@ func (x *ListStaffPortalCrossTenantRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListStaffPortalCrossTenantRequest.ProtoReflect.Descriptor instead.
 func (*ListStaffPortalCrossTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{92}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *ListStaffPortalCrossTenantRequest) GetTenantIDs() []string {
@@ -11693,7 +13070,7 @@ type StaffPortalDetailReply struct {
 
 func (x *StaffPortalDetailReply) Reset() {
 	*x = StaffPortalDetailReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[93]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11705,7 +13082,7 @@ func (x *StaffPortalDetailReply) String() string {
 func (*StaffPortalDetailReply) ProtoMessage() {}
 
 func (x *StaffPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[93]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11718,7 +13095,7 @@ func (x *StaffPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*StaffPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{93}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *StaffPortalDetailReply) GetId() string {
@@ -11856,7 +13233,7 @@ type StaffPortalMultiReply struct {
 
 func (x *StaffPortalMultiReply) Reset() {
 	*x = StaffPortalMultiReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[94]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11868,7 +13245,7 @@ func (x *StaffPortalMultiReply) String() string {
 func (*StaffPortalMultiReply) ProtoMessage() {}
 
 func (x *StaffPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[94]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11881,7 +13258,7 @@ func (x *StaffPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*StaffPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{94}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *StaffPortalMultiReply) GetData() []*StaffPortalDetailReply {
@@ -11937,7 +13314,7 @@ type StaffPortalRowsItem struct {
 
 func (x *StaffPortalRowsItem) Reset() {
 	*x = StaffPortalRowsItem{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[95]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11949,7 +13326,7 @@ func (x *StaffPortalRowsItem) String() string {
 func (*StaffPortalRowsItem) ProtoMessage() {}
 
 func (x *StaffPortalRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[95]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11962,7 +13339,7 @@ func (x *StaffPortalRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffPortalRowsItem.ProtoReflect.Descriptor instead.
 func (*StaffPortalRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{95}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *StaffPortalRowsItem) GetId() string {
@@ -12107,7 +13484,7 @@ type StaffPortalRowsReply struct {
 
 func (x *StaffPortalRowsReply) Reset() {
 	*x = StaffPortalRowsReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[96]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12119,7 +13496,7 @@ func (x *StaffPortalRowsReply) String() string {
 func (*StaffPortalRowsReply) ProtoMessage() {}
 
 func (x *StaffPortalRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[96]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12132,7 +13509,7 @@ func (x *StaffPortalRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffPortalRowsReply.ProtoReflect.Descriptor instead.
 func (*StaffPortalRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{96}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *StaffPortalRowsReply) GetData() []*StaffPortalRowsItem {
@@ -12155,7 +13532,7 @@ type StaffPortalListReply struct {
 
 func (x *StaffPortalListReply) Reset() {
 	*x = StaffPortalListReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[97]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12167,7 +13544,7 @@ func (x *StaffPortalListReply) String() string {
 func (*StaffPortalListReply) ProtoMessage() {}
 
 func (x *StaffPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[97]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12180,7 +13557,7 @@ func (x *StaffPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffPortalListReply.ProtoReflect.Descriptor instead.
 func (*StaffPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{97}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *StaffPortalListReply) GetData() []*StaffPortalRowsItem {
@@ -12232,7 +13609,7 @@ type StaffPortalPublicDetailReply struct {
 
 func (x *StaffPortalPublicDetailReply) Reset() {
 	*x = StaffPortalPublicDetailReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[98]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12244,7 +13621,7 @@ func (x *StaffPortalPublicDetailReply) String() string {
 func (*StaffPortalPublicDetailReply) ProtoMessage() {}
 
 func (x *StaffPortalPublicDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[98]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12257,7 +13634,7 @@ func (x *StaffPortalPublicDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffPortalPublicDetailReply.ProtoReflect.Descriptor instead.
 func (*StaffPortalPublicDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{98}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *StaffPortalPublicDetailReply) GetName() string {
@@ -12290,7 +13667,7 @@ type StaffPortalPublicMultiReply struct {
 
 func (x *StaffPortalPublicMultiReply) Reset() {
 	*x = StaffPortalPublicMultiReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[99]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12302,7 +13679,7 @@ func (x *StaffPortalPublicMultiReply) String() string {
 func (*StaffPortalPublicMultiReply) ProtoMessage() {}
 
 func (x *StaffPortalPublicMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[99]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12315,7 +13692,7 @@ func (x *StaffPortalPublicMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffPortalPublicMultiReply.ProtoReflect.Descriptor instead.
 func (*StaffPortalPublicMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{99}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *StaffPortalPublicMultiReply) GetData() []*StaffPortalPublicDetailReply {
@@ -12338,7 +13715,7 @@ type StaffPortalPublicListReply struct {
 
 func (x *StaffPortalPublicListReply) Reset() {
 	*x = StaffPortalPublicListReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[100]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12350,7 +13727,7 @@ func (x *StaffPortalPublicListReply) String() string {
 func (*StaffPortalPublicListReply) ProtoMessage() {}
 
 func (x *StaffPortalPublicListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[100]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12363,7 +13740,7 @@ func (x *StaffPortalPublicListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffPortalPublicListReply.ProtoReflect.Descriptor instead.
 func (*StaffPortalPublicListReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{100}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *StaffPortalPublicListReply) GetData() []*StaffPortalPublicDetailReply {
@@ -12411,7 +13788,7 @@ type OneThirdOAuthStaffAccountPortalRequest struct {
 
 func (x *OneThirdOAuthStaffAccountPortalRequest) Reset() {
 	*x = OneThirdOAuthStaffAccountPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[101]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12423,7 +13800,7 @@ func (x *OneThirdOAuthStaffAccountPortalRequest) String() string {
 func (*OneThirdOAuthStaffAccountPortalRequest) ProtoMessage() {}
 
 func (x *OneThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[101]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12436,7 +13813,7 @@ func (x *OneThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use OneThirdOAuthStaffAccountPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneThirdOAuthStaffAccountPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{101}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *OneThirdOAuthStaffAccountPortalRequest) GetId() string {
@@ -12455,7 +13832,7 @@ type MultiThirdOAuthStaffAccountPortalRequest struct {
 
 func (x *MultiThirdOAuthStaffAccountPortalRequest) Reset() {
 	*x = MultiThirdOAuthStaffAccountPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[102]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12467,7 +13844,7 @@ func (x *MultiThirdOAuthStaffAccountPortalRequest) String() string {
 func (*MultiThirdOAuthStaffAccountPortalRequest) ProtoMessage() {}
 
 func (x *MultiThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[102]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12480,7 +13857,7 @@ func (x *MultiThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use MultiThirdOAuthStaffAccountPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiThirdOAuthStaffAccountPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{102}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *MultiThirdOAuthStaffAccountPortalRequest) GetIds() []string {
@@ -12620,7 +13997,7 @@ type QueryThirdOAuthStaffAccountPortalRequest struct {
 
 func (x *QueryThirdOAuthStaffAccountPortalRequest) Reset() {
 	*x = QueryThirdOAuthStaffAccountPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[103]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12632,7 +14009,7 @@ func (x *QueryThirdOAuthStaffAccountPortalRequest) String() string {
 func (*QueryThirdOAuthStaffAccountPortalRequest) ProtoMessage() {}
 
 func (x *QueryThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[103]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12645,7 +14022,7 @@ func (x *QueryThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use QueryThirdOAuthStaffAccountPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryThirdOAuthStaffAccountPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{103}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *QueryThirdOAuthStaffAccountPortalRequest) GetId() string {
@@ -13205,7 +14582,7 @@ type ListThirdOAuthStaffAccountPortalRequest struct {
 
 func (x *ListThirdOAuthStaffAccountPortalRequest) Reset() {
 	*x = ListThirdOAuthStaffAccountPortalRequest{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[104]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13217,7 +14594,7 @@ func (x *ListThirdOAuthStaffAccountPortalRequest) String() string {
 func (*ListThirdOAuthStaffAccountPortalRequest) ProtoMessage() {}
 
 func (x *ListThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[104]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13230,7 +14607,7 @@ func (x *ListThirdOAuthStaffAccountPortalRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ListThirdOAuthStaffAccountPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListThirdOAuthStaffAccountPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{104}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *ListThirdOAuthStaffAccountPortalRequest) GetId() string {
@@ -13708,7 +15085,7 @@ type ThirdOAuthStaffAccountPortalDetailReply struct {
 
 func (x *ThirdOAuthStaffAccountPortalDetailReply) Reset() {
 	*x = ThirdOAuthStaffAccountPortalDetailReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[105]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13720,7 +15097,7 @@ func (x *ThirdOAuthStaffAccountPortalDetailReply) String() string {
 func (*ThirdOAuthStaffAccountPortalDetailReply) ProtoMessage() {}
 
 func (x *ThirdOAuthStaffAccountPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[105]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13733,7 +15110,7 @@ func (x *ThirdOAuthStaffAccountPortalDetailReply) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ThirdOAuthStaffAccountPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*ThirdOAuthStaffAccountPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{105}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *ThirdOAuthStaffAccountPortalDetailReply) GetId() string {
@@ -13885,7 +15262,7 @@ type ThirdOAuthStaffAccountPortalMultiReply struct {
 
 func (x *ThirdOAuthStaffAccountPortalMultiReply) Reset() {
 	*x = ThirdOAuthStaffAccountPortalMultiReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[106]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13897,7 +15274,7 @@ func (x *ThirdOAuthStaffAccountPortalMultiReply) String() string {
 func (*ThirdOAuthStaffAccountPortalMultiReply) ProtoMessage() {}
 
 func (x *ThirdOAuthStaffAccountPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[106]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13910,7 +15287,7 @@ func (x *ThirdOAuthStaffAccountPortalMultiReply) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ThirdOAuthStaffAccountPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*ThirdOAuthStaffAccountPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{106}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *ThirdOAuthStaffAccountPortalMultiReply) GetData() []*ThirdOAuthStaffAccountPortalDetailReply {
@@ -13933,7 +15310,7 @@ type ThirdOAuthStaffAccountPortalListReply struct {
 
 func (x *ThirdOAuthStaffAccountPortalListReply) Reset() {
 	*x = ThirdOAuthStaffAccountPortalListReply{}
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[107]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13945,7 +15322,7 @@ func (x *ThirdOAuthStaffAccountPortalListReply) String() string {
 func (*ThirdOAuthStaffAccountPortalListReply) ProtoMessage() {}
 
 func (x *ThirdOAuthStaffAccountPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[107]
+	mi := &file_base_iam_v1_auto_portal_message_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13958,7 +15335,7 @@ func (x *ThirdOAuthStaffAccountPortalListReply) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ThirdOAuthStaffAccountPortalListReply.ProtoReflect.Descriptor instead.
 func (*ThirdOAuthStaffAccountPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{107}
+	return file_base_iam_v1_auto_portal_message_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *ThirdOAuthStaffAccountPortalListReply) GetData() []*ThirdOAuthStaffAccountPortalDetailReply {
@@ -14047,7 +15424,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	" BatchEditDepartmentPortalRequest\x12G\n" +
 	"\x04data\x18\x01 \x03(\v2).api.base.iam.EditDepartmentPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x124\n" +
 	"\rchildTenantID\x18l \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fH\x00R\rchildTenantID\x88\x01\x01B\x10\n" +
-	"\x0e_childTenantID\"\xd3\n" +
+	"\x0e_childTenantID\"\xe8\n" +
 	"\n" +
 	"\x1cQueryDepartmentPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
@@ -14076,9 +15453,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x12R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x13R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x13R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x129\n" +
 	"\x0echildTenantIDs\x18m \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18\x0fR\x0echildTenantIDs\x120\n" +
 	"\x13includeChildTenants\x18n \x01(\bR\x13includeChildTenantsB\x05\n" +
@@ -14101,7 +15479,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd5\n" +
+	"\a_offset\"\xea\n" +
 	"\n" +
 	"\x1bListDepartmentPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
@@ -14130,9 +15508,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x12R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x13R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x12R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x13R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x129\n" +
 	"\x0echildTenantIDs\x18m \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18\x0fR\x0echildTenantIDs\x120\n" +
 	"\x13includeChildTenants\x18n \x01(\bR\x13includeChildTenantsB\x05\n" +
@@ -14155,7 +15534,57 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x90\n" +
+	"\t_pageSize\"\x84\n" +
+	"\n" +
+	"\x1aAllDepartmentPortalRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
+	"\bparentID\x18\x03 \x01(\tH\x02R\bparentID\x88\x01\x01\x12+\n" +
+	"\x0eprimaryManager\x18\x04 \x01(\tH\x03R\x0eprimaryManager\x88\x01\x01\x12,\n" +
+	"\x11assistantManagers\x18\x05 \x03(\tR\x11assistantManagers\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\aR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\bR\bnameLike\x88\x01\x01\x12&\n" +
+	"\vnameNotLike\x18\xa4\x04 \x01(\tH\tR\vnameNotLike\x88\x01\x01\x123\n" +
+	"\x14assistantManagersAnd\x18\xe1\x04 \x03(\tR\x14assistantManagersAnd\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
+	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x129\n" +
+	"\x0echildTenantIDs\x18m \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18\x0fR\x0echildTenantIDs\x120\n" +
+	"\x13includeChildTenants\x18n \x01(\bR\x13includeChildTenantsB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\v\n" +
+	"\t_parentIDB\x11\n" +
+	"\x0f_primaryManagerB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_switchB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0e\n" +
+	"\f_nameNotLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLte\"\xa5\n" +
 	"\n" +
 	"'QueryDepartmentPortalCrossTenantRequest\x12\x1d\n" +
 	"\ttenantIDs\x18\xcd\x01 \x03(\tR\ttenantIDs\x12\x13\n" +
@@ -14185,9 +15614,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x12R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x13R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x13R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +
@@ -14208,7 +15638,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x92\n" +
+	"\a_offset\"\xa7\n" +
 	"\n" +
 	"&ListDepartmentPortalCrossTenantRequest\x12\x1d\n" +
 	"\ttenantIDs\x18\xcd\x01 \x03(\tR\ttenantIDs\x12\x13\n" +
@@ -14238,9 +15668,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x12R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x13R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x12R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x13R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +
@@ -14324,7 +15755,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x05_nameB\t\n" +
 	"\a_switch\"a\n" +
 	"\x1bBatchEditGroupPortalRequest\x12B\n" +
-	"\x04data\x18\x01 \x03(\v2$.api.base.iam.EditGroupPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xc8\b\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.base.iam.EditGroupPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xdd\b\n" +
 	"\x17QueryGroupPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
@@ -14350,9 +15781,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\rR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0eR\fupdateTimeLt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0fR\rupdateTimeLte\x88\x01\x01\x12\x1d\n" +
-	"\ttagIDsAnd\x18\x85+ \x03(\tR\ttagIDsAnd\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x10R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x11R\x06offset\x88\x01\x01\x126\n" +
+	"\ttagIDsAnd\x18\x85+ \x03(\tR\ttagIDsAnd\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x10R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x11R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -14371,7 +15803,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xca\b\n" +
+	"\a_offset\"\xdf\b\n" +
 	"\x16ListGroupPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
@@ -14397,9 +15829,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\rR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0eR\fupdateTimeLt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0fR\rupdateTimeLte\x88\x01\x01\x12\x1d\n" +
-	"\ttagIDsAnd\x18\x85+ \x03(\tR\ttagIDsAnd\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x10R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x11R\bpageSize\x88\x01\x01\x126\n" +
+	"\ttagIDsAnd\x18\x85+ \x03(\tR\ttagIDsAnd\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x10R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x11R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -14418,7 +15851,50 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xb0\x01\n" +
+	"\t_pageSize\"\xf9\a\n" +
+	"\x15AllGroupPortalRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x02R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x04R\x06switch\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDs\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x05R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\x06R\bnameLike\x88\x01\x01\x12&\n" +
+	"\vnameNotLike\x18\xa4\x04 \x01(\tH\aR\vnameNotLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\bR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\tR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\n" +
+	"R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\vR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\fR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\rR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0eR\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0fR\rupdateTimeLte\x88\x01\x01\x12\x1d\n" +
+	"\ttagIDsAnd\x18\x85+ \x03(\tR\ttagIDsAnd\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_switchB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0e\n" +
+	"\f_nameNotLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLte\"\xb0\x01\n" +
 	"\x16GroupPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
@@ -14463,7 +15939,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\b_staffIDB\t\n" +
 	"\a_switch\"g\n" +
 	"\x1eBatchEditGroupRelPortalRequest\x12E\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.base.iam.EditGroupRelPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xe8\b\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.base.iam.EditGroupRelPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xfd\b\n" +
 	"\x1aQueryGroupRelPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1d\n" +
 	"\agroupID\x18\x02 \x01(\tH\x01R\agroupID\x88\x01\x01\x12\x1d\n" +
@@ -14490,9 +15966,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\vR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\rR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0eR\rupdateTimeLte\x88\x01\x01\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x0fR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x10R\x06offset\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0eR\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x0fR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x10R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\n" +
 	"\n" +
@@ -14512,7 +15989,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xea\b\n" +
+	"\a_offset\"\xff\b\n" +
 	"\x19ListGroupRelPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1d\n" +
 	"\agroupID\x18\x02 \x01(\tH\x01R\agroupID\x88\x01\x01\x12\x1d\n" +
@@ -14539,9 +16016,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\fupdateTimeGt\x18\xbf# \x01(\x03H\vR\fupdateTimeGt\x88\x01\x01\x12*\n" +
 	"\rupdateTimeGte\x18\xc0# \x01(\x03H\fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
 	"\fupdateTimeLt\x18\xc1# \x01(\x03H\rR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0eR\rupdateTimeLte\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x0fR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x10R\bpageSize\x88\x01\x01\x126\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0eR\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x0fR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x10R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\n" +
 	"\n" +
@@ -14561,7 +16039,52 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xba\x01\n" +
+	"\t_pageSize\"\x99\b\n" +
+	"\x18AllGroupRelPortalRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1d\n" +
+	"\agroupID\x18\x02 \x01(\tH\x01R\agroupID\x88\x01\x01\x12\x1d\n" +
+	"\astaffID\x18\x03 \x01(\tH\x02R\astaffID\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x03R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x04R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x05R\x06switch\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x06R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1d\n" +
+	"\tgroupIDIn\x18\x9d\x04 \x03(\tR\tgroupIDIn\x12#\n" +
+	"\fgroupIDNotIn\x18\x9e\x04 \x03(\tR\fgroupIDNotIn\x12\x1d\n" +
+	"\tstaffIDIn\x18\xb1\x04 \x03(\tR\tstaffIDIn\x12#\n" +
+	"\fstaffIDNotIn\x18\xb2\x04 \x03(\tR\fstaffIDNotIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\aR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\bR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\tR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\n" +
+	"R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\vR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\rR\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0eR\rupdateTimeLte\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\n" +
+	"\n" +
+	"\b_groupIDB\n" +
+	"\n" +
+	"\b_staffIDB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_switchB\b\n" +
+	"\x06_idNotB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLte\"\xba\x01\n" +
 	"\x19GroupRelPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\agroupID\x18\x02 \x01(\tR\agroupID\x12\x18\n" +
@@ -14607,7 +16130,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\b_serviceB\b\n" +
 	"\x06_title\"i\n" +
 	"\x1fBatchEditOperationPortalRequest\x12F\n" +
-	"\x04data\x18\x01 \x03(\v2(.api.base.iam.EditOperationPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xb1\v\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.base.iam.EditOperationPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xc6\v\n" +
 	"\x1bQueryOperationPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1d\n" +
@@ -14643,9 +16166,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\ttitleLike\x18\x97& \x01(\tH\x12R\ttitleLike\x88\x01\x01\x12(\n" +
 	"\ftitleNotLike\x18\x98& \x01(\tH\x13R\ftitleNotLike\x88\x01\x01\x12'\n" +
 	"\x0etitleLocalLike\x18\xbb3 \x01(\tR\x0etitleLocalLike\x12-\n" +
-	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x14R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x15R\x06offset\x88\x01\x01\x126\n" +
+	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x14R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x15R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\n" +
@@ -14671,7 +16195,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"_titleLikeB\x0f\n" +
 	"\r_titleNotLikeB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xb3\v\n" +
+	"\a_offset\"\xc8\v\n" +
 	"\x1aListOperationPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1d\n" +
@@ -14707,9 +16231,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\ttitleLike\x18\x97& \x01(\tH\x12R\ttitleLike\x88\x01\x01\x12(\n" +
 	"\ftitleNotLike\x18\x98& \x01(\tH\x13R\ftitleNotLike\x88\x01\x01\x12'\n" +
 	"\x0etitleLocalLike\x18\xbb3 \x01(\tR\x0etitleLocalLike\x12-\n" +
-	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x14R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x15R\bpageSize\x88\x01\x01\x126\n" +
+	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x14R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\n" +
@@ -14802,7 +16327,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x06_titleB\a\n" +
 	"\x05_sort\"g\n" +
 	"\x1eBatchEditPoliciesPortalRequest\x12E\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.base.iam.EditPoliciesPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x97\r\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.base.iam.EditPoliciesPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xac\r\n" +
 	"\x1aQueryPoliciesPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x19\n" +
@@ -14846,9 +16371,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\brootIDIn\x18\xf9( \x03(\tR\brootIDIn\x12!\n" +
 	"\vrootIDNotIn\x18\xfa( \x03(\tR\vrootIDNotIn\x12'\n" +
 	"\x0etitleLocalLike\x18\xbb3 \x01(\tR\x0etitleLocalLike\x12-\n" +
-	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1aR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x1bR\x06offset\x88\x01\x01\x126\n" +
+	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1aR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1bR\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\b\n" +
@@ -14879,7 +16405,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"_titleLikeB\x0f\n" +
 	"\r_titleNotLikeB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x99\r\n" +
+	"\a_offset\"\xae\r\n" +
 	"\x19ListPoliciesPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x19\n" +
@@ -14923,9 +16449,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\brootIDIn\x18\xf9( \x03(\tR\brootIDIn\x12!\n" +
 	"\vrootIDNotIn\x18\xfa( \x03(\tR\vrootIDNotIn\x12'\n" +
 	"\x0etitleLocalLike\x18\xbb3 \x01(\tR\x0etitleLocalLike\x12-\n" +
-	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1aR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x1bR\bpageSize\x88\x01\x01\x126\n" +
+	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1aR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1bR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\b\n" +
@@ -15035,7 +16562,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x05title\x18\xdb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x00R\x05title\x88\x01\x01B\b\n" +
 	"\x06_title\"m\n" +
 	"!BatchEditPrivateRolePortalRequest\x12H\n" +
-	"\x04data\x18\x01 \x03(\v2*.api.base.iam.EditPrivateRolePortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x84\t\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.base.iam.EditPrivateRolePortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x99\t\n" +
 	"\x1dQueryPrivateRolePortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12$\n" +
 	"\n" +
@@ -15063,9 +16590,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\ttitleLike\x18\x97& \x01(\tH\x0eR\ttitleLike\x88\x01\x01\x12(\n" +
 	"\ftitleNotLike\x18\x98& \x01(\tH\x0fR\ftitleNotLike\x88\x01\x01\x12'\n" +
 	"\x0etitleLocalLike\x18\xbb3 \x01(\tR\x0etitleLocalLike\x12-\n" +
-	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x10R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x11R\x06offset\x88\x01\x01\x126\n" +
+	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x10R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x11R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\r\n" +
 	"\v_createTimeB\r\n" +
@@ -15085,7 +16613,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"_titleLikeB\x0f\n" +
 	"\r_titleNotLikeB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x86\t\n" +
+	"\a_offset\"\x9b\t\n" +
 	"\x1cListPrivateRolePortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12$\n" +
 	"\n" +
@@ -15113,9 +16641,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\ttitleLike\x18\x97& \x01(\tH\x0eR\ttitleLike\x88\x01\x01\x12(\n" +
 	"\ftitleNotLike\x18\x98& \x01(\tH\x0fR\ftitleNotLike\x88\x01\x01\x12'\n" +
 	"\x0etitleLocalLike\x18\xbb3 \x01(\tR\x0etitleLocalLike\x12-\n" +
-	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x10R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x11R\bpageSize\x88\x01\x01\x126\n" +
+	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x10R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x11R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\r\n" +
 	"\v_createTimeB\r\n" +
@@ -15135,7 +16664,53 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"_titleLikeB\x0f\n" +
 	"\r_titleNotLikeB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xbc\x01\n" +
+	"\t_pageSize\"\xb5\b\n" +
+	"\x1bAllPrivateRolePortalRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x01R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x02R\n" +
+	"updateTime\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\x03R\x05title\x88\x01\x01\x12$\n" +
+	"\n" +
+	"titleLocal\x18\xb0\x02 \x01(\tH\x04R\n" +
+	"titleLocal\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x05R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x06R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\aR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\bR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\tR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\n" +
+	"R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\vR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\rR\rupdateTimeLte\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH\x0eR\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH\x0fR\ftitleNotLike\x88\x01\x01\x12'\n" +
+	"\x0etitleLocalLike\x18\xbb3 \x01(\tR\x0etitleLocalLike\x12-\n" +
+	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\b\n" +
+	"\x06_titleB\r\n" +
+	"\v_titleLocalB\b\n" +
+	"\x06_idNotB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\f\n" +
+	"\n" +
+	"_titleLikeB\x0f\n" +
+	"\r_titleNotLike\"\xbc\x01\n" +
 	"\x1cPrivateRolePortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
@@ -15182,7 +16757,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x06_scopeB\b\n" +
 	"\x06_title\"_\n" +
 	"\x1aBatchEditRolePortalRequest\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2#.api.base.iam.EditRolePortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xae\v\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.base.iam.EditRolePortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xc3\v\n" +
 	"\x16QueryRolePortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
@@ -15220,9 +16795,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\ttitleLike\x18\x97& \x01(\tH\x14R\ttitleLike\x88\x01\x01\x12(\n" +
 	"\ftitleNotLike\x18\x98& \x01(\tH\x15R\ftitleNotLike\x88\x01\x01\x12'\n" +
 	"\x0etitleLocalLike\x18\xbb3 \x01(\tR\x0etitleLocalLike\x12-\n" +
-	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x16R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x17R\x06offset\x88\x01\x01\x126\n" +
+	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x17R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +
@@ -15248,7 +16824,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"_titleLikeB\x0f\n" +
 	"\r_titleNotLikeB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xb0\v\n" +
+	"\a_offset\"\xc5\v\n" +
 	"\x15ListRolePortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
@@ -15286,9 +16862,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\ttitleLike\x18\x97& \x01(\tH\x14R\ttitleLike\x88\x01\x01\x12(\n" +
 	"\ftitleNotLike\x18\x98& \x01(\tH\x15R\ftitleNotLike\x88\x01\x01\x12'\n" +
 	"\x0etitleLocalLike\x18\xbb3 \x01(\tR\x0etitleLocalLike\x12-\n" +
-	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x16R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x17R\bpageSize\x88\x01\x01\x126\n" +
+	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x16R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x17R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +
@@ -15380,80 +16957,71 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\rchildTenantID\x18l \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fH\x00R\rchildTenantID\x88\x01\x01\x129\n" +
 	"\x0echildTenantIDs\x18m \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18\x0fR\x0echildTenantIDs\x120\n" +
 	"\x13includeChildTenants\x18n \x01(\bR\x13includeChildTenantsB\x10\n" +
-	"\x0e_childTenantID\"\xec\x06\n" +
+	"\x0e_childTenantID\"\x82\x06\n" +
 	"\x15AddStaffPortalRequest\x12 \n" +
 	"\x04name\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x02\x18?R\x04name\x12(\n" +
 	"\brealName\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x00R\brealName\x88\x01\x01\x12/\n" +
-	"\x10isChangePassword\x18\x05 \x01(\bH\x01R\x10isChangePassword\x88\x01\x01\x12$\n" +
-	"\x06userID\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x02R\x06userID\x88\x01\x01\x12,\n" +
+	"\x10isChangePassword\x18\x05 \x01(\bH\x01R\x10isChangePassword\x88\x01\x01\x12,\n" +
 	"\n" +
-	"employeeNo\x18\b \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x03R\n" +
+	"employeeNo\x18\b \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x02R\n" +
 	"employeeNo\x88\x01\x01\x12$\n" +
 	"\rdepartmentIDs\x18\t \x03(\tR\rdepartmentIDs\x12\x16\n" +
 	"\x06isBind\x18\n" +
 	" \x01(\bR\x06isBind\x12X\n" +
 	"\x0eemployeeStatus\x18\v \x01(\tB+\xbaH(r&R\x06activeR\n" +
-	"terminatedR\aonLeaveR\apendingH\x04R\x0eemployeeStatus\x88\x01\x01\x12/\n" +
-	"\vphonePrefix\x18\xcf\x01 \x01(\tB\a\xbaH\x04r\x02\x18\aH\x05R\vphonePrefix\x88\x01\x01\x12#\n" +
-	"\x05phone\x18\xd0\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x06R\x05phone\x88\x01\x01\x12#\n" +
-	"\x04mail\x18\xd1\x01 \x01(\tB\t\xbaH\x06r\x04\x18?`\x01H\aR\x04mail\x88\x01\x01\x12*\n" +
-	"\bpassword\x18\xd2\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\bR\bpassword\x88\x01\x01\x12\x17\n" +
+	"terminatedR\aonLeaveR\apendingH\x03R\x0eemployeeStatus\x88\x01\x01\x12/\n" +
+	"\vphonePrefix\x18\xcf\x01 \x01(\tB\a\xbaH\x04r\x02\x18\aH\x04R\vphonePrefix\x88\x01\x01\x12#\n" +
+	"\x05phone\x18\xd0\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x05R\x05phone\x88\x01\x01\x12#\n" +
+	"\x04mail\x18\xd1\x01 \x01(\tB\t\xbaH\x06r\x04\x18?`\x01H\x06R\x04mail\x88\x01\x01\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
-	"\x06avatar\x18\xe9\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\tR\x06avatar\x88\x01\x01\x12%\n" +
-	"\x06idCard\x18\xf9\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x12H\n" +
-	"R\x06idCard\x88\x01\x01\x124\n" +
-	"\rchildTenantID\x18l \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fH\vR\rchildTenantID\x88\x01\x01B\v\n" +
+	"\x06avatar\x18\xe9\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\aR\x06avatar\x88\x01\x01\x12%\n" +
+	"\x06idCard\x18\xf9\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x12H\bR\x06idCard\x88\x01\x01\x124\n" +
+	"\rchildTenantID\x18l \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fH\tR\rchildTenantID\x88\x01\x01B\v\n" +
 	"\t_realNameB\x13\n" +
-	"\x11_isChangePasswordB\t\n" +
-	"\a_userIDB\r\n" +
+	"\x11_isChangePasswordB\r\n" +
 	"\v_employeeNoB\x11\n" +
 	"\x0f_employeeStatusB\x0e\n" +
 	"\f_phonePrefixB\b\n" +
 	"\x06_phoneB\a\n" +
-	"\x05_mailB\v\n" +
-	"\t_passwordB\t\n" +
+	"\x05_mailB\t\n" +
 	"\a_avatarB\t\n" +
 	"\a_idCardB\x10\n" +
 	"\x0e_childTenantID\"\xa7\x01\n" +
 	"\x1aBatchAddStaffPortalRequest\x12A\n" +
 	"\x04data\x18\x01 \x03(\v2#.api.base.iam.AddStaffPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x124\n" +
 	"\rchildTenantID\x18l \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fH\x00R\rchildTenantID\x88\x01\x01B\x10\n" +
-	"\x0e_childTenantID\"\xf5\a\n" +
+	"\x0e_childTenantID\"\x8b\a\n" +
 	"\x16EditStaffPortalRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
 	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x02\x18?H\x00R\x04name\x88\x01\x01\x12(\n" +
 	"\brealName\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x01R\brealName\x88\x01\x01\x12/\n" +
-	"\x10isChangePassword\x18\x05 \x01(\bH\x02R\x10isChangePassword\x88\x01\x01\x12$\n" +
-	"\x06userID\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x03R\x06userID\x88\x01\x01\x12,\n" +
+	"\x10isChangePassword\x18\x05 \x01(\bH\x02R\x10isChangePassword\x88\x01\x01\x12,\n" +
 	"\n" +
-	"employeeNo\x18\b \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x04R\n" +
+	"employeeNo\x18\b \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x03R\n" +
 	"employeeNo\x88\x01\x01\x12$\n" +
 	"\rdepartmentIDs\x18\t \x03(\tR\rdepartmentIDs\x12K\n" +
 	" departmentIDsIgnoreUpdateIfEmpty\x18\xa9\x05 \x01(\bR departmentIDsIgnoreUpdateIfEmpty\x12\x1b\n" +
 	"\x06isBind\x18\n" +
-	" \x01(\bH\x05R\x06isBind\x88\x01\x01\x12X\n" +
+	" \x01(\bH\x04R\x06isBind\x88\x01\x01\x12X\n" +
 	"\x0eemployeeStatus\x18\v \x01(\tB+\xbaH(r&R\x06activeR\n" +
-	"terminatedR\aonLeaveR\apendingH\x06R\x0eemployeeStatus\x88\x01\x01\x12/\n" +
-	"\vphonePrefix\x18\xcf\x01 \x01(\tB\a\xbaH\x04r\x02\x18\aH\aR\vphonePrefix\x88\x01\x01\x12#\n" +
-	"\x05phone\x18\xd0\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\bR\x05phone\x88\x01\x01\x12#\n" +
-	"\x04mail\x18\xd1\x01 \x01(\tB\t\xbaH\x06r\x04\x18?`\x01H\tR\x04mail\x88\x01\x01\x12*\n" +
-	"\bpassword\x18\xd2\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\n" +
-	"R\bpassword\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\vR\x06switch\x88\x01\x01\x12&\n" +
-	"\x06avatar\x18\xe9\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\fR\x06avatar\x88\x01\x01\x12%\n" +
-	"\x06idCard\x18\xf9\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x12H\rR\x06idCard\x88\x01\x01\x124\n" +
-	"\rchildTenantID\x18l \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fH\x0eR\rchildTenantID\x88\x01\x01B\a\n" +
+	"terminatedR\aonLeaveR\apendingH\x05R\x0eemployeeStatus\x88\x01\x01\x12/\n" +
+	"\vphonePrefix\x18\xcf\x01 \x01(\tB\a\xbaH\x04r\x02\x18\aH\x06R\vphonePrefix\x88\x01\x01\x12#\n" +
+	"\x05phone\x18\xd0\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\aR\x05phone\x88\x01\x01\x12#\n" +
+	"\x04mail\x18\xd1\x01 \x01(\tB\t\xbaH\x06r\x04\x18?`\x01H\bR\x04mail\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\tR\x06switch\x88\x01\x01\x12&\n" +
+	"\x06avatar\x18\xe9\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\n" +
+	"R\x06avatar\x88\x01\x01\x12%\n" +
+	"\x06idCard\x18\xf9\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x12H\vR\x06idCard\x88\x01\x01\x124\n" +
+	"\rchildTenantID\x18l \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fH\fR\rchildTenantID\x88\x01\x01B\a\n" +
 	"\x05_nameB\v\n" +
 	"\t_realNameB\x13\n" +
-	"\x11_isChangePasswordB\t\n" +
-	"\a_userIDB\r\n" +
+	"\x11_isChangePasswordB\r\n" +
 	"\v_employeeNoB\t\n" +
 	"\a_isBindB\x11\n" +
 	"\x0f_employeeStatusB\x0e\n" +
 	"\f_phonePrefixB\b\n" +
 	"\x06_phoneB\a\n" +
-	"\x05_mailB\v\n" +
-	"\t_passwordB\t\n" +
+	"\x05_mailB\t\n" +
 	"\a_switchB\t\n" +
 	"\a_avatarB\t\n" +
 	"\a_idCardB\x10\n" +
@@ -15461,7 +17029,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x1bBatchEditStaffPortalRequest\x12B\n" +
 	"\x04data\x18\x01 \x03(\v2$.api.base.iam.EditStaffPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x124\n" +
 	"\rchildTenantID\x18l \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fH\x00R\rchildTenantID\x88\x01\x01B\x10\n" +
-	"\x0e_childTenantID\"\xd0\x12\n" +
+	"\x0e_childTenantID\"\xe5\x12\n" +
 	"\x17QueryStaffPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
@@ -15518,9 +17086,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
 	"\tidCardNot\x18\xe8* \x01(\tH\x1eR\tidCardNot\x88\x01\x01\x12\x1b\n" +
 	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
-	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1fR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H R\x06offset\x88\x01\x01\x126\n" +
+	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1fR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x129\n" +
 	"\x0echildTenantIDs\x18m \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18\x0fR\x0echildTenantIDs\x120\n" +
 	"\x13includeChildTenants\x18n \x01(\bR\x13includeChildTenantsB\x05\n" +
@@ -15558,7 +17127,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"_idCardNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd2\x12\n" +
+	"\a_offset\"\xe7\x12\n" +
 	"\x16ListStaffPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
@@ -15615,9 +17184,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
 	"\tidCardNot\x18\xe8* \x01(\tH\x1eR\tidCardNot\x88\x01\x01\x12\x1b\n" +
 	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
-	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1fR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H R\bpageSize\x88\x01\x01\x126\n" +
+	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1fR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x129\n" +
 	"\x0echildTenantIDs\x18m \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18\x0fR\x0echildTenantIDs\x120\n" +
 	"\x13includeChildTenants\x18n \x01(\bR\x13includeChildTenantsB\x05\n" +
@@ -15655,7 +17225,100 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"_idCardNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x8d\x12\n" +
+	"\t_pageSize\"\x81\x12\n" +
+	"\x15AllStaffPortalRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
+	"\brealName\x18\x03 \x01(\tH\x02R\brealName\x88\x01\x01\x12/\n" +
+	"\x10isChangePassword\x18\x05 \x01(\bH\x03R\x10isChangePassword\x88\x01\x01\x12\x1b\n" +
+	"\x06userID\x18\x06 \x01(\tH\x04R\x06userID\x88\x01\x01\x12#\n" +
+	"\n" +
+	"employeeNo\x18\b \x01(\tH\x05R\n" +
+	"employeeNo\x88\x01\x01\x12$\n" +
+	"\rdepartmentIDs\x18\t \x03(\tR\rdepartmentIDs\x12\x1b\n" +
+	"\x06isBind\x18\n" +
+	" \x01(\bH\x06R\x06isBind\x88\x01\x01\x12X\n" +
+	"\x0eemployeeStatus\x18\v \x01(\tB+\xbaH(r&R\x06activeR\n" +
+	"terminatedR\aonLeaveR\apendingH\aR\x0eemployeeStatus\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\bR\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\tR\n" +
+	"updateTime\x88\x01\x01\x12&\n" +
+	"\vphonePrefix\x18\xcf\x01 \x01(\tH\n" +
+	"R\vphonePrefix\x88\x01\x01\x12\x1a\n" +
+	"\x05phone\x18\xd0\x01 \x01(\tH\vR\x05phone\x88\x01\x01\x12\x18\n" +
+	"\x04mail\x18\xd1\x01 \x01(\tH\fR\x04mail\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\rR\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06idCard\x18\xf9\x01 \x01(\tH\x0eR\x06idCard\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x0fR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\x10R\bnameLike\x88\x01\x01\x12&\n" +
+	"\vnameNotLike\x18\xa4\x04 \x01(\tH\x11R\vnameNotLike\x88\x01\x01\x12(\n" +
+	"\frealNameLike\x18\xb7\x04 \x01(\tH\x12R\frealNameLike\x88\x01\x01\x12+\n" +
+	"\x10departmentIDsAnd\x18\xb1\x05 \x03(\tR\x10departmentIDsAnd\x12+\n" +
+	"\x10employeeStatusIn\x18\xd1\x05 \x03(\tR\x10employeeStatusIn\x121\n" +
+	"\x13employeeStatusNotIn\x18\xd2\x05 \x03(\tR\x13employeeStatusNotIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x13R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x14R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x15R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x16R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x17R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x18R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x19R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1aR\rupdateTimeLte\x88\x01\x01\x12,\n" +
+	"\x0ephonePrefixNot\x18\xa0$ \x01(\tH\x1bR\x0ephonePrefixNot\x88\x01\x01\x12%\n" +
+	"\rphonePrefixIn\x18\xa1$ \x03(\tR\rphonePrefixIn\x12+\n" +
+	"\x10phonePrefixNotIn\x18\xa2$ \x03(\tR\x10phonePrefixNotIn\x12 \n" +
+	"\bphoneNot\x18\xb4$ \x01(\tH\x1cR\bphoneNot\x88\x01\x01\x12\x19\n" +
+	"\aphoneIn\x18\xb5$ \x03(\tR\aphoneIn\x12\x1f\n" +
+	"\n" +
+	"phoneNotIn\x18\xb6$ \x03(\tR\n" +
+	"phoneNotIn\x12\x1e\n" +
+	"\amailNot\x18\xc8$ \x01(\tH\x1dR\amailNot\x88\x01\x01\x12\x17\n" +
+	"\x06mailIn\x18\xc9$ \x03(\tR\x06mailIn\x12\x1d\n" +
+	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
+	"\tidCardNot\x18\xe8* \x01(\tH\x1eR\tidCardNot\x88\x01\x01\x12\x1b\n" +
+	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
+	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x129\n" +
+	"\x0echildTenantIDs\x18m \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18\x0fR\x0echildTenantIDs\x120\n" +
+	"\x13includeChildTenants\x18n \x01(\bR\x13includeChildTenantsB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\v\n" +
+	"\t_realNameB\x13\n" +
+	"\x11_isChangePasswordB\t\n" +
+	"\a_userIDB\r\n" +
+	"\v_employeeNoB\t\n" +
+	"\a_isBindB\x11\n" +
+	"\x0f_employeeStatusB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\x0e\n" +
+	"\f_phonePrefixB\b\n" +
+	"\x06_phoneB\a\n" +
+	"\x05_mailB\t\n" +
+	"\a_switchB\t\n" +
+	"\a_idCardB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0e\n" +
+	"\f_nameNotLikeB\x0f\n" +
+	"\r_realNameLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\x11\n" +
+	"\x0f_phonePrefixNotB\v\n" +
+	"\t_phoneNotB\n" +
+	"\n" +
+	"\b_mailNotB\f\n" +
+	"\n" +
+	"_idCardNot\"\xa2\x12\n" +
 	"\"QueryStaffPortalCrossTenantRequest\x12\x1d\n" +
 	"\ttenantIDs\x18\xcd\x01 \x03(\tR\ttenantIDs\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
@@ -15713,9 +17376,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
 	"\tidCardNot\x18\xe8* \x01(\tH\x1eR\tidCardNot\x88\x01\x01\x12\x1b\n" +
 	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
-	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1fR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H R\x06offset\x88\x01\x01\x126\n" +
+	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1fR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +
@@ -15751,7 +17415,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"_idCardNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x8f\x12\n" +
+	"\a_offset\"\xa4\x12\n" +
 	"!ListStaffPortalCrossTenantRequest\x12\x1d\n" +
 	"\ttenantIDs\x18\xcd\x01 \x03(\tR\ttenantIDs\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
@@ -15809,9 +17473,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
 	"\tidCardNot\x18\xe8* \x01(\tH\x1eR\tidCardNot\x88\x01\x01\x12\x1b\n" +
 	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
-	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1fR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H R\bpageSize\x88\x01\x01\x126\n" +
+	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1fR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +
@@ -15951,7 +17616,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"&OneThirdOAuthStaffAccountPortalRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"F\n" +
 	"(MultiThirdOAuthStaffAccountPortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xca\x18\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xdf\x18\n" +
 	"(QueryThirdOAuthStaffAccountPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x02 \x01(\tH\x01R\bprovider\x88\x01\x01\x12\x1f\n" +
@@ -16020,9 +17685,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
 	"\tidCardNot\x18\xe8* \x01(\tH)R\tidCardNot\x88\x01\x01\x12\x1b\n" +
 	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
-	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H*R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H+R\x06offset\x88\x01\x01\x126\n" +
+	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H*R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H+R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_providerB\v\n" +
@@ -16072,7 +17738,7 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"_idCardNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xcc\x18\n" +
+	"\a_offset\"\xe1\x18\n" +
 	"'ListThirdOAuthStaffAccountPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x02 \x01(\tH\x01R\bprovider\x88\x01\x01\x12\x1f\n" +
@@ -16141,9 +17807,10 @@ const file_base_iam_v1_auto_portal_message_proto_rawDesc = "" +
 	"\tmailNotIn\x18\xca$ \x03(\tR\tmailNotIn\x12\"\n" +
 	"\tidCardNot\x18\xe8* \x01(\tH)R\tidCardNot\x88\x01\x01\x12\x1b\n" +
 	"\bidCardIn\x18\xe9* \x03(\tR\bidCardIn\x12!\n" +
-	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H*R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H+R\bpageSize\x88\x01\x01\x126\n" +
+	"\vidCardNotIn\x18\xea* \x03(\tR\vidCardNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H*R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H+R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_providerB\v\n" +
@@ -16260,7 +17927,7 @@ func file_base_iam_v1_auto_portal_message_proto_rawDescGZIP() []byte {
 	return file_base_iam_v1_auto_portal_message_proto_rawDescData
 }
 
-var file_base_iam_v1_auto_portal_message_proto_msgTypes = make([]protoimpl.MessageInfo, 108)
+var file_base_iam_v1_auto_portal_message_proto_msgTypes = make([]protoimpl.MessageInfo, 113)
 var file_base_iam_v1_auto_portal_message_proto_goTypes = []any{
 	(*RestoreDepartmentPortalRequest)(nil),           // 0: api.base.iam.RestoreDepartmentPortalRequest
 	(*OneDepartmentPortalRequest)(nil),               // 1: api.base.iam.OneDepartmentPortalRequest
@@ -16271,186 +17938,196 @@ var file_base_iam_v1_auto_portal_message_proto_goTypes = []any{
 	(*BatchEditDepartmentPortalRequest)(nil),         // 6: api.base.iam.BatchEditDepartmentPortalRequest
 	(*QueryDepartmentPortalRequest)(nil),             // 7: api.base.iam.QueryDepartmentPortalRequest
 	(*ListDepartmentPortalRequest)(nil),              // 8: api.base.iam.ListDepartmentPortalRequest
-	(*QueryDepartmentPortalCrossTenantRequest)(nil),  // 9: api.base.iam.QueryDepartmentPortalCrossTenantRequest
-	(*ListDepartmentPortalCrossTenantRequest)(nil),   // 10: api.base.iam.ListDepartmentPortalCrossTenantRequest
-	(*DepartmentPortalDetailReply)(nil),              // 11: api.base.iam.DepartmentPortalDetailReply
-	(*DepartmentPortalMultiReply)(nil),               // 12: api.base.iam.DepartmentPortalMultiReply
-	(*DepartmentPortalListReply)(nil),                // 13: api.base.iam.DepartmentPortalListReply
-	(*DepartmentPortalPublicDetailReply)(nil),        // 14: api.base.iam.DepartmentPortalPublicDetailReply
-	(*DepartmentPortalPublicMultiReply)(nil),         // 15: api.base.iam.DepartmentPortalPublicMultiReply
-	(*DepartmentPortalPublicListReply)(nil),          // 16: api.base.iam.DepartmentPortalPublicListReply
-	(*RestoreGroupPortalRequest)(nil),                // 17: api.base.iam.RestoreGroupPortalRequest
-	(*OneGroupPortalRequest)(nil),                    // 18: api.base.iam.OneGroupPortalRequest
-	(*MultiGroupPortalRequest)(nil),                  // 19: api.base.iam.MultiGroupPortalRequest
-	(*AddGroupPortalRequest)(nil),                    // 20: api.base.iam.AddGroupPortalRequest
-	(*BatchAddGroupPortalRequest)(nil),               // 21: api.base.iam.BatchAddGroupPortalRequest
-	(*EditGroupPortalRequest)(nil),                   // 22: api.base.iam.EditGroupPortalRequest
-	(*BatchEditGroupPortalRequest)(nil),              // 23: api.base.iam.BatchEditGroupPortalRequest
-	(*QueryGroupPortalRequest)(nil),                  // 24: api.base.iam.QueryGroupPortalRequest
-	(*ListGroupPortalRequest)(nil),                   // 25: api.base.iam.ListGroupPortalRequest
-	(*GroupPortalDetailReply)(nil),                   // 26: api.base.iam.GroupPortalDetailReply
-	(*GroupPortalMultiReply)(nil),                    // 27: api.base.iam.GroupPortalMultiReply
-	(*GroupPortalListReply)(nil),                     // 28: api.base.iam.GroupPortalListReply
-	(*OneGroupRelPortalRequest)(nil),                 // 29: api.base.iam.OneGroupRelPortalRequest
-	(*MultiGroupRelPortalRequest)(nil),               // 30: api.base.iam.MultiGroupRelPortalRequest
-	(*AddGroupRelPortalRequest)(nil),                 // 31: api.base.iam.AddGroupRelPortalRequest
-	(*BatchAddGroupRelPortalRequest)(nil),            // 32: api.base.iam.BatchAddGroupRelPortalRequest
-	(*EditGroupRelPortalRequest)(nil),                // 33: api.base.iam.EditGroupRelPortalRequest
-	(*BatchEditGroupRelPortalRequest)(nil),           // 34: api.base.iam.BatchEditGroupRelPortalRequest
-	(*QueryGroupRelPortalRequest)(nil),               // 35: api.base.iam.QueryGroupRelPortalRequest
-	(*ListGroupRelPortalRequest)(nil),                // 36: api.base.iam.ListGroupRelPortalRequest
-	(*GroupRelPortalDetailReply)(nil),                // 37: api.base.iam.GroupRelPortalDetailReply
-	(*GroupRelPortalMultiReply)(nil),                 // 38: api.base.iam.GroupRelPortalMultiReply
-	(*GroupRelPortalListReply)(nil),                  // 39: api.base.iam.GroupRelPortalListReply
-	(*AddOperationPortalRequest)(nil),                // 40: api.base.iam.AddOperationPortalRequest
-	(*BatchAddOperationPortalRequest)(nil),           // 41: api.base.iam.BatchAddOperationPortalRequest
-	(*EditOperationPortalRequest)(nil),               // 42: api.base.iam.EditOperationPortalRequest
-	(*BatchEditOperationPortalRequest)(nil),          // 43: api.base.iam.BatchEditOperationPortalRequest
-	(*QueryOperationPortalRequest)(nil),              // 44: api.base.iam.QueryOperationPortalRequest
-	(*ListOperationPortalRequest)(nil),               // 45: api.base.iam.ListOperationPortalRequest
-	(*OperationPortalDetailReply)(nil),               // 46: api.base.iam.OperationPortalDetailReply
-	(*OperationPortalMultiReply)(nil),                // 47: api.base.iam.OperationPortalMultiReply
-	(*OperationPortalListReply)(nil),                 // 48: api.base.iam.OperationPortalListReply
-	(*AddPoliciesPortalRequest)(nil),                 // 49: api.base.iam.AddPoliciesPortalRequest
-	(*BatchAddPoliciesPortalRequest)(nil),            // 50: api.base.iam.BatchAddPoliciesPortalRequest
-	(*EditPoliciesPortalRequest)(nil),                // 51: api.base.iam.EditPoliciesPortalRequest
-	(*BatchEditPoliciesPortalRequest)(nil),           // 52: api.base.iam.BatchEditPoliciesPortalRequest
-	(*QueryPoliciesPortalRequest)(nil),               // 53: api.base.iam.QueryPoliciesPortalRequest
-	(*ListPoliciesPortalRequest)(nil),                // 54: api.base.iam.ListPoliciesPortalRequest
-	(*PoliciesPortalDetailReply)(nil),                // 55: api.base.iam.PoliciesPortalDetailReply
-	(*PoliciesPortalMultiReply)(nil),                 // 56: api.base.iam.PoliciesPortalMultiReply
-	(*PoliciesPortalListReply)(nil),                  // 57: api.base.iam.PoliciesPortalListReply
-	(*PoliciesPortalTreeItem)(nil),                   // 58: api.base.iam.PoliciesPortalTreeItem
-	(*PoliciesPortalTreeReply)(nil),                  // 59: api.base.iam.PoliciesPortalTreeReply
-	(*OnePrivateRolePortalRequest)(nil),              // 60: api.base.iam.OnePrivateRolePortalRequest
-	(*MultiPrivateRolePortalRequest)(nil),            // 61: api.base.iam.MultiPrivateRolePortalRequest
-	(*AddPrivateRolePortalRequest)(nil),              // 62: api.base.iam.AddPrivateRolePortalRequest
-	(*BatchAddPrivateRolePortalRequest)(nil),         // 63: api.base.iam.BatchAddPrivateRolePortalRequest
-	(*EditPrivateRolePortalRequest)(nil),             // 64: api.base.iam.EditPrivateRolePortalRequest
-	(*BatchEditPrivateRolePortalRequest)(nil),        // 65: api.base.iam.BatchEditPrivateRolePortalRequest
-	(*QueryPrivateRolePortalRequest)(nil),            // 66: api.base.iam.QueryPrivateRolePortalRequest
-	(*ListPrivateRolePortalRequest)(nil),             // 67: api.base.iam.ListPrivateRolePortalRequest
-	(*PrivateRolePortalDetailReply)(nil),             // 68: api.base.iam.PrivateRolePortalDetailReply
-	(*PrivateRolePortalMultiReply)(nil),              // 69: api.base.iam.PrivateRolePortalMultiReply
-	(*PrivateRolePortalListReply)(nil),               // 70: api.base.iam.PrivateRolePortalListReply
-	(*AddRolePortalRequest)(nil),                     // 71: api.base.iam.AddRolePortalRequest
-	(*BatchAddRolePortalRequest)(nil),                // 72: api.base.iam.BatchAddRolePortalRequest
-	(*EditRolePortalRequest)(nil),                    // 73: api.base.iam.EditRolePortalRequest
-	(*BatchEditRolePortalRequest)(nil),               // 74: api.base.iam.BatchEditRolePortalRequest
-	(*QueryRolePortalRequest)(nil),                   // 75: api.base.iam.QueryRolePortalRequest
-	(*ListRolePortalRequest)(nil),                    // 76: api.base.iam.ListRolePortalRequest
-	(*RolePortalDetailReply)(nil),                    // 77: api.base.iam.RolePortalDetailReply
-	(*RolePortalMultiReply)(nil),                     // 78: api.base.iam.RolePortalMultiReply
-	(*RolePortalListReply)(nil),                      // 79: api.base.iam.RolePortalListReply
-	(*RolePortalTreeItem)(nil),                       // 80: api.base.iam.RolePortalTreeItem
-	(*RolePortalTreeReply)(nil),                      // 81: api.base.iam.RolePortalTreeReply
-	(*RestoreStaffPortalRequest)(nil),                // 82: api.base.iam.RestoreStaffPortalRequest
-	(*OneStaffPortalRequest)(nil),                    // 83: api.base.iam.OneStaffPortalRequest
-	(*MultiStaffPortalRequest)(nil),                  // 84: api.base.iam.MultiStaffPortalRequest
-	(*AddStaffPortalRequest)(nil),                    // 85: api.base.iam.AddStaffPortalRequest
-	(*BatchAddStaffPortalRequest)(nil),               // 86: api.base.iam.BatchAddStaffPortalRequest
-	(*EditStaffPortalRequest)(nil),                   // 87: api.base.iam.EditStaffPortalRequest
-	(*BatchEditStaffPortalRequest)(nil),              // 88: api.base.iam.BatchEditStaffPortalRequest
-	(*QueryStaffPortalRequest)(nil),                  // 89: api.base.iam.QueryStaffPortalRequest
-	(*ListStaffPortalRequest)(nil),                   // 90: api.base.iam.ListStaffPortalRequest
-	(*QueryStaffPortalCrossTenantRequest)(nil),       // 91: api.base.iam.QueryStaffPortalCrossTenantRequest
-	(*ListStaffPortalCrossTenantRequest)(nil),        // 92: api.base.iam.ListStaffPortalCrossTenantRequest
-	(*StaffPortalDetailReply)(nil),                   // 93: api.base.iam.StaffPortalDetailReply
-	(*StaffPortalMultiReply)(nil),                    // 94: api.base.iam.StaffPortalMultiReply
-	(*StaffPortalRowsItem)(nil),                      // 95: api.base.iam.StaffPortalRowsItem
-	(*StaffPortalRowsReply)(nil),                     // 96: api.base.iam.StaffPortalRowsReply
-	(*StaffPortalListReply)(nil),                     // 97: api.base.iam.StaffPortalListReply
-	(*StaffPortalPublicDetailReply)(nil),             // 98: api.base.iam.StaffPortalPublicDetailReply
-	(*StaffPortalPublicMultiReply)(nil),              // 99: api.base.iam.StaffPortalPublicMultiReply
-	(*StaffPortalPublicListReply)(nil),               // 100: api.base.iam.StaffPortalPublicListReply
-	(*OneThirdOAuthStaffAccountPortalRequest)(nil),   // 101: api.base.iam.OneThirdOAuthStaffAccountPortalRequest
-	(*MultiThirdOAuthStaffAccountPortalRequest)(nil), // 102: api.base.iam.MultiThirdOAuthStaffAccountPortalRequest
-	(*QueryThirdOAuthStaffAccountPortalRequest)(nil), // 103: api.base.iam.QueryThirdOAuthStaffAccountPortalRequest
-	(*ListThirdOAuthStaffAccountPortalRequest)(nil),  // 104: api.base.iam.ListThirdOAuthStaffAccountPortalRequest
-	(*ThirdOAuthStaffAccountPortalDetailReply)(nil),  // 105: api.base.iam.ThirdOAuthStaffAccountPortalDetailReply
-	(*ThirdOAuthStaffAccountPortalMultiReply)(nil),   // 106: api.base.iam.ThirdOAuthStaffAccountPortalMultiReply
-	(*ThirdOAuthStaffAccountPortalListReply)(nil),    // 107: api.base.iam.ThirdOAuthStaffAccountPortalListReply
-	(*v1.SortOrder)(nil),                             // 108: api.apicommon.SortOrder
-	(*structpb.Struct)(nil),                          // 109: google.protobuf.Struct
-	(*v11.ActiveTenant)(nil),                         // 110: api.base.tenant.ActiveTenant
+	(*AllDepartmentPortalRequest)(nil),               // 9: api.base.iam.AllDepartmentPortalRequest
+	(*QueryDepartmentPortalCrossTenantRequest)(nil),  // 10: api.base.iam.QueryDepartmentPortalCrossTenantRequest
+	(*ListDepartmentPortalCrossTenantRequest)(nil),   // 11: api.base.iam.ListDepartmentPortalCrossTenantRequest
+	(*DepartmentPortalDetailReply)(nil),              // 12: api.base.iam.DepartmentPortalDetailReply
+	(*DepartmentPortalMultiReply)(nil),               // 13: api.base.iam.DepartmentPortalMultiReply
+	(*DepartmentPortalListReply)(nil),                // 14: api.base.iam.DepartmentPortalListReply
+	(*DepartmentPortalPublicDetailReply)(nil),        // 15: api.base.iam.DepartmentPortalPublicDetailReply
+	(*DepartmentPortalPublicMultiReply)(nil),         // 16: api.base.iam.DepartmentPortalPublicMultiReply
+	(*DepartmentPortalPublicListReply)(nil),          // 17: api.base.iam.DepartmentPortalPublicListReply
+	(*RestoreGroupPortalRequest)(nil),                // 18: api.base.iam.RestoreGroupPortalRequest
+	(*OneGroupPortalRequest)(nil),                    // 19: api.base.iam.OneGroupPortalRequest
+	(*MultiGroupPortalRequest)(nil),                  // 20: api.base.iam.MultiGroupPortalRequest
+	(*AddGroupPortalRequest)(nil),                    // 21: api.base.iam.AddGroupPortalRequest
+	(*BatchAddGroupPortalRequest)(nil),               // 22: api.base.iam.BatchAddGroupPortalRequest
+	(*EditGroupPortalRequest)(nil),                   // 23: api.base.iam.EditGroupPortalRequest
+	(*BatchEditGroupPortalRequest)(nil),              // 24: api.base.iam.BatchEditGroupPortalRequest
+	(*QueryGroupPortalRequest)(nil),                  // 25: api.base.iam.QueryGroupPortalRequest
+	(*ListGroupPortalRequest)(nil),                   // 26: api.base.iam.ListGroupPortalRequest
+	(*AllGroupPortalRequest)(nil),                    // 27: api.base.iam.AllGroupPortalRequest
+	(*GroupPortalDetailReply)(nil),                   // 28: api.base.iam.GroupPortalDetailReply
+	(*GroupPortalMultiReply)(nil),                    // 29: api.base.iam.GroupPortalMultiReply
+	(*GroupPortalListReply)(nil),                     // 30: api.base.iam.GroupPortalListReply
+	(*OneGroupRelPortalRequest)(nil),                 // 31: api.base.iam.OneGroupRelPortalRequest
+	(*MultiGroupRelPortalRequest)(nil),               // 32: api.base.iam.MultiGroupRelPortalRequest
+	(*AddGroupRelPortalRequest)(nil),                 // 33: api.base.iam.AddGroupRelPortalRequest
+	(*BatchAddGroupRelPortalRequest)(nil),            // 34: api.base.iam.BatchAddGroupRelPortalRequest
+	(*EditGroupRelPortalRequest)(nil),                // 35: api.base.iam.EditGroupRelPortalRequest
+	(*BatchEditGroupRelPortalRequest)(nil),           // 36: api.base.iam.BatchEditGroupRelPortalRequest
+	(*QueryGroupRelPortalRequest)(nil),               // 37: api.base.iam.QueryGroupRelPortalRequest
+	(*ListGroupRelPortalRequest)(nil),                // 38: api.base.iam.ListGroupRelPortalRequest
+	(*AllGroupRelPortalRequest)(nil),                 // 39: api.base.iam.AllGroupRelPortalRequest
+	(*GroupRelPortalDetailReply)(nil),                // 40: api.base.iam.GroupRelPortalDetailReply
+	(*GroupRelPortalMultiReply)(nil),                 // 41: api.base.iam.GroupRelPortalMultiReply
+	(*GroupRelPortalListReply)(nil),                  // 42: api.base.iam.GroupRelPortalListReply
+	(*AddOperationPortalRequest)(nil),                // 43: api.base.iam.AddOperationPortalRequest
+	(*BatchAddOperationPortalRequest)(nil),           // 44: api.base.iam.BatchAddOperationPortalRequest
+	(*EditOperationPortalRequest)(nil),               // 45: api.base.iam.EditOperationPortalRequest
+	(*BatchEditOperationPortalRequest)(nil),          // 46: api.base.iam.BatchEditOperationPortalRequest
+	(*QueryOperationPortalRequest)(nil),              // 47: api.base.iam.QueryOperationPortalRequest
+	(*ListOperationPortalRequest)(nil),               // 48: api.base.iam.ListOperationPortalRequest
+	(*OperationPortalDetailReply)(nil),               // 49: api.base.iam.OperationPortalDetailReply
+	(*OperationPortalMultiReply)(nil),                // 50: api.base.iam.OperationPortalMultiReply
+	(*OperationPortalListReply)(nil),                 // 51: api.base.iam.OperationPortalListReply
+	(*AddPoliciesPortalRequest)(nil),                 // 52: api.base.iam.AddPoliciesPortalRequest
+	(*BatchAddPoliciesPortalRequest)(nil),            // 53: api.base.iam.BatchAddPoliciesPortalRequest
+	(*EditPoliciesPortalRequest)(nil),                // 54: api.base.iam.EditPoliciesPortalRequest
+	(*BatchEditPoliciesPortalRequest)(nil),           // 55: api.base.iam.BatchEditPoliciesPortalRequest
+	(*QueryPoliciesPortalRequest)(nil),               // 56: api.base.iam.QueryPoliciesPortalRequest
+	(*ListPoliciesPortalRequest)(nil),                // 57: api.base.iam.ListPoliciesPortalRequest
+	(*PoliciesPortalDetailReply)(nil),                // 58: api.base.iam.PoliciesPortalDetailReply
+	(*PoliciesPortalMultiReply)(nil),                 // 59: api.base.iam.PoliciesPortalMultiReply
+	(*PoliciesPortalListReply)(nil),                  // 60: api.base.iam.PoliciesPortalListReply
+	(*PoliciesPortalTreeItem)(nil),                   // 61: api.base.iam.PoliciesPortalTreeItem
+	(*PoliciesPortalTreeReply)(nil),                  // 62: api.base.iam.PoliciesPortalTreeReply
+	(*OnePrivateRolePortalRequest)(nil),              // 63: api.base.iam.OnePrivateRolePortalRequest
+	(*MultiPrivateRolePortalRequest)(nil),            // 64: api.base.iam.MultiPrivateRolePortalRequest
+	(*AddPrivateRolePortalRequest)(nil),              // 65: api.base.iam.AddPrivateRolePortalRequest
+	(*BatchAddPrivateRolePortalRequest)(nil),         // 66: api.base.iam.BatchAddPrivateRolePortalRequest
+	(*EditPrivateRolePortalRequest)(nil),             // 67: api.base.iam.EditPrivateRolePortalRequest
+	(*BatchEditPrivateRolePortalRequest)(nil),        // 68: api.base.iam.BatchEditPrivateRolePortalRequest
+	(*QueryPrivateRolePortalRequest)(nil),            // 69: api.base.iam.QueryPrivateRolePortalRequest
+	(*ListPrivateRolePortalRequest)(nil),             // 70: api.base.iam.ListPrivateRolePortalRequest
+	(*AllPrivateRolePortalRequest)(nil),              // 71: api.base.iam.AllPrivateRolePortalRequest
+	(*PrivateRolePortalDetailReply)(nil),             // 72: api.base.iam.PrivateRolePortalDetailReply
+	(*PrivateRolePortalMultiReply)(nil),              // 73: api.base.iam.PrivateRolePortalMultiReply
+	(*PrivateRolePortalListReply)(nil),               // 74: api.base.iam.PrivateRolePortalListReply
+	(*AddRolePortalRequest)(nil),                     // 75: api.base.iam.AddRolePortalRequest
+	(*BatchAddRolePortalRequest)(nil),                // 76: api.base.iam.BatchAddRolePortalRequest
+	(*EditRolePortalRequest)(nil),                    // 77: api.base.iam.EditRolePortalRequest
+	(*BatchEditRolePortalRequest)(nil),               // 78: api.base.iam.BatchEditRolePortalRequest
+	(*QueryRolePortalRequest)(nil),                   // 79: api.base.iam.QueryRolePortalRequest
+	(*ListRolePortalRequest)(nil),                    // 80: api.base.iam.ListRolePortalRequest
+	(*RolePortalDetailReply)(nil),                    // 81: api.base.iam.RolePortalDetailReply
+	(*RolePortalMultiReply)(nil),                     // 82: api.base.iam.RolePortalMultiReply
+	(*RolePortalListReply)(nil),                      // 83: api.base.iam.RolePortalListReply
+	(*RolePortalTreeItem)(nil),                       // 84: api.base.iam.RolePortalTreeItem
+	(*RolePortalTreeReply)(nil),                      // 85: api.base.iam.RolePortalTreeReply
+	(*RestoreStaffPortalRequest)(nil),                // 86: api.base.iam.RestoreStaffPortalRequest
+	(*OneStaffPortalRequest)(nil),                    // 87: api.base.iam.OneStaffPortalRequest
+	(*MultiStaffPortalRequest)(nil),                  // 88: api.base.iam.MultiStaffPortalRequest
+	(*AddStaffPortalRequest)(nil),                    // 89: api.base.iam.AddStaffPortalRequest
+	(*BatchAddStaffPortalRequest)(nil),               // 90: api.base.iam.BatchAddStaffPortalRequest
+	(*EditStaffPortalRequest)(nil),                   // 91: api.base.iam.EditStaffPortalRequest
+	(*BatchEditStaffPortalRequest)(nil),              // 92: api.base.iam.BatchEditStaffPortalRequest
+	(*QueryStaffPortalRequest)(nil),                  // 93: api.base.iam.QueryStaffPortalRequest
+	(*ListStaffPortalRequest)(nil),                   // 94: api.base.iam.ListStaffPortalRequest
+	(*AllStaffPortalRequest)(nil),                    // 95: api.base.iam.AllStaffPortalRequest
+	(*QueryStaffPortalCrossTenantRequest)(nil),       // 96: api.base.iam.QueryStaffPortalCrossTenantRequest
+	(*ListStaffPortalCrossTenantRequest)(nil),        // 97: api.base.iam.ListStaffPortalCrossTenantRequest
+	(*StaffPortalDetailReply)(nil),                   // 98: api.base.iam.StaffPortalDetailReply
+	(*StaffPortalMultiReply)(nil),                    // 99: api.base.iam.StaffPortalMultiReply
+	(*StaffPortalRowsItem)(nil),                      // 100: api.base.iam.StaffPortalRowsItem
+	(*StaffPortalRowsReply)(nil),                     // 101: api.base.iam.StaffPortalRowsReply
+	(*StaffPortalListReply)(nil),                     // 102: api.base.iam.StaffPortalListReply
+	(*StaffPortalPublicDetailReply)(nil),             // 103: api.base.iam.StaffPortalPublicDetailReply
+	(*StaffPortalPublicMultiReply)(nil),              // 104: api.base.iam.StaffPortalPublicMultiReply
+	(*StaffPortalPublicListReply)(nil),               // 105: api.base.iam.StaffPortalPublicListReply
+	(*OneThirdOAuthStaffAccountPortalRequest)(nil),   // 106: api.base.iam.OneThirdOAuthStaffAccountPortalRequest
+	(*MultiThirdOAuthStaffAccountPortalRequest)(nil), // 107: api.base.iam.MultiThirdOAuthStaffAccountPortalRequest
+	(*QueryThirdOAuthStaffAccountPortalRequest)(nil), // 108: api.base.iam.QueryThirdOAuthStaffAccountPortalRequest
+	(*ListThirdOAuthStaffAccountPortalRequest)(nil),  // 109: api.base.iam.ListThirdOAuthStaffAccountPortalRequest
+	(*ThirdOAuthStaffAccountPortalDetailReply)(nil),  // 110: api.base.iam.ThirdOAuthStaffAccountPortalDetailReply
+	(*ThirdOAuthStaffAccountPortalMultiReply)(nil),   // 111: api.base.iam.ThirdOAuthStaffAccountPortalMultiReply
+	(*ThirdOAuthStaffAccountPortalListReply)(nil),    // 112: api.base.iam.ThirdOAuthStaffAccountPortalListReply
+	(*v1.SortOrder)(nil),                             // 113: api.apicommon.SortOrder
+	(*structpb.Struct)(nil),                          // 114: google.protobuf.Struct
+	(*v11.ActiveTenant)(nil),                         // 115: api.base.tenant.ActiveTenant
 }
 var file_base_iam_v1_auto_portal_message_proto_depIdxs = []int32{
 	3,   // 0: api.base.iam.BatchAddDepartmentPortalRequest.data:type_name -> api.base.iam.AddDepartmentPortalRequest
 	5,   // 1: api.base.iam.BatchEditDepartmentPortalRequest.data:type_name -> api.base.iam.EditDepartmentPortalRequest
-	108, // 2: api.base.iam.QueryDepartmentPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	108, // 3: api.base.iam.ListDepartmentPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	108, // 4: api.base.iam.QueryDepartmentPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	108, // 5: api.base.iam.ListDepartmentPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	11,  // 6: api.base.iam.DepartmentPortalMultiReply.data:type_name -> api.base.iam.DepartmentPortalDetailReply
-	11,  // 7: api.base.iam.DepartmentPortalListReply.data:type_name -> api.base.iam.DepartmentPortalDetailReply
-	14,  // 8: api.base.iam.DepartmentPortalPublicMultiReply.data:type_name -> api.base.iam.DepartmentPortalPublicDetailReply
-	14,  // 9: api.base.iam.DepartmentPortalPublicListReply.data:type_name -> api.base.iam.DepartmentPortalPublicDetailReply
-	20,  // 10: api.base.iam.BatchAddGroupPortalRequest.data:type_name -> api.base.iam.AddGroupPortalRequest
-	22,  // 11: api.base.iam.BatchEditGroupPortalRequest.data:type_name -> api.base.iam.EditGroupPortalRequest
-	108, // 12: api.base.iam.QueryGroupPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	108, // 13: api.base.iam.ListGroupPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	26,  // 14: api.base.iam.GroupPortalMultiReply.data:type_name -> api.base.iam.GroupPortalDetailReply
-	26,  // 15: api.base.iam.GroupPortalListReply.data:type_name -> api.base.iam.GroupPortalDetailReply
-	31,  // 16: api.base.iam.BatchAddGroupRelPortalRequest.data:type_name -> api.base.iam.AddGroupRelPortalRequest
-	33,  // 17: api.base.iam.BatchEditGroupRelPortalRequest.data:type_name -> api.base.iam.EditGroupRelPortalRequest
-	108, // 18: api.base.iam.QueryGroupRelPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	108, // 19: api.base.iam.ListGroupRelPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	37,  // 20: api.base.iam.GroupRelPortalMultiReply.data:type_name -> api.base.iam.GroupRelPortalDetailReply
-	37,  // 21: api.base.iam.GroupRelPortalListReply.data:type_name -> api.base.iam.GroupRelPortalDetailReply
-	40,  // 22: api.base.iam.BatchAddOperationPortalRequest.data:type_name -> api.base.iam.AddOperationPortalRequest
-	42,  // 23: api.base.iam.BatchEditOperationPortalRequest.data:type_name -> api.base.iam.EditOperationPortalRequest
-	108, // 24: api.base.iam.QueryOperationPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	108, // 25: api.base.iam.ListOperationPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	46,  // 26: api.base.iam.OperationPortalMultiReply.data:type_name -> api.base.iam.OperationPortalDetailReply
-	46,  // 27: api.base.iam.OperationPortalListReply.data:type_name -> api.base.iam.OperationPortalDetailReply
-	109, // 28: api.base.iam.AddPoliciesPortalRequest.extra:type_name -> google.protobuf.Struct
-	49,  // 29: api.base.iam.BatchAddPoliciesPortalRequest.data:type_name -> api.base.iam.AddPoliciesPortalRequest
-	109, // 30: api.base.iam.EditPoliciesPortalRequest.extra:type_name -> google.protobuf.Struct
-	51,  // 31: api.base.iam.BatchEditPoliciesPortalRequest.data:type_name -> api.base.iam.EditPoliciesPortalRequest
-	108, // 32: api.base.iam.QueryPoliciesPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	108, // 33: api.base.iam.ListPoliciesPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	109, // 34: api.base.iam.PoliciesPortalDetailReply.extra:type_name -> google.protobuf.Struct
-	55,  // 35: api.base.iam.PoliciesPortalMultiReply.data:type_name -> api.base.iam.PoliciesPortalDetailReply
-	55,  // 36: api.base.iam.PoliciesPortalListReply.data:type_name -> api.base.iam.PoliciesPortalDetailReply
-	109, // 37: api.base.iam.PoliciesPortalTreeItem.extra:type_name -> google.protobuf.Struct
-	58,  // 38: api.base.iam.PoliciesPortalTreeItem.children:type_name -> api.base.iam.PoliciesPortalTreeItem
-	58,  // 39: api.base.iam.PoliciesPortalTreeReply.data:type_name -> api.base.iam.PoliciesPortalTreeItem
-	62,  // 40: api.base.iam.BatchAddPrivateRolePortalRequest.data:type_name -> api.base.iam.AddPrivateRolePortalRequest
-	64,  // 41: api.base.iam.BatchEditPrivateRolePortalRequest.data:type_name -> api.base.iam.EditPrivateRolePortalRequest
-	108, // 42: api.base.iam.QueryPrivateRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	108, // 43: api.base.iam.ListPrivateRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	68,  // 44: api.base.iam.PrivateRolePortalMultiReply.data:type_name -> api.base.iam.PrivateRolePortalDetailReply
-	68,  // 45: api.base.iam.PrivateRolePortalListReply.data:type_name -> api.base.iam.PrivateRolePortalDetailReply
-	71,  // 46: api.base.iam.BatchAddRolePortalRequest.data:type_name -> api.base.iam.AddRolePortalRequest
-	73,  // 47: api.base.iam.BatchEditRolePortalRequest.data:type_name -> api.base.iam.EditRolePortalRequest
-	108, // 48: api.base.iam.QueryRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	108, // 49: api.base.iam.ListRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	77,  // 50: api.base.iam.RolePortalMultiReply.data:type_name -> api.base.iam.RolePortalDetailReply
-	77,  // 51: api.base.iam.RolePortalListReply.data:type_name -> api.base.iam.RolePortalDetailReply
-	80,  // 52: api.base.iam.RolePortalTreeItem.children:type_name -> api.base.iam.RolePortalTreeItem
-	80,  // 53: api.base.iam.RolePortalTreeReply.data:type_name -> api.base.iam.RolePortalTreeItem
-	85,  // 54: api.base.iam.BatchAddStaffPortalRequest.data:type_name -> api.base.iam.AddStaffPortalRequest
-	87,  // 55: api.base.iam.BatchEditStaffPortalRequest.data:type_name -> api.base.iam.EditStaffPortalRequest
-	108, // 56: api.base.iam.QueryStaffPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	108, // 57: api.base.iam.ListStaffPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	108, // 58: api.base.iam.QueryStaffPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	108, // 59: api.base.iam.ListStaffPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	93,  // 60: api.base.iam.StaffPortalMultiReply.data:type_name -> api.base.iam.StaffPortalDetailReply
-	110, // 61: api.base.iam.StaffPortalRowsItem.tenant:type_name -> api.base.tenant.ActiveTenant
-	95,  // 62: api.base.iam.StaffPortalRowsReply.data:type_name -> api.base.iam.StaffPortalRowsItem
-	95,  // 63: api.base.iam.StaffPortalListReply.data:type_name -> api.base.iam.StaffPortalRowsItem
-	98,  // 64: api.base.iam.StaffPortalPublicMultiReply.data:type_name -> api.base.iam.StaffPortalPublicDetailReply
-	98,  // 65: api.base.iam.StaffPortalPublicListReply.data:type_name -> api.base.iam.StaffPortalPublicDetailReply
-	108, // 66: api.base.iam.QueryThirdOAuthStaffAccountPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	108, // 67: api.base.iam.ListThirdOAuthStaffAccountPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	109, // 68: api.base.iam.ThirdOAuthStaffAccountPortalDetailReply.extra:type_name -> google.protobuf.Struct
-	105, // 69: api.base.iam.ThirdOAuthStaffAccountPortalMultiReply.data:type_name -> api.base.iam.ThirdOAuthStaffAccountPortalDetailReply
-	105, // 70: api.base.iam.ThirdOAuthStaffAccountPortalListReply.data:type_name -> api.base.iam.ThirdOAuthStaffAccountPortalDetailReply
-	71,  // [71:71] is the sub-list for method output_type
-	71,  // [71:71] is the sub-list for method input_type
-	71,  // [71:71] is the sub-list for extension type_name
-	71,  // [71:71] is the sub-list for extension extendee
-	0,   // [0:71] is the sub-list for field type_name
+	113, // 2: api.base.iam.QueryDepartmentPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 3: api.base.iam.ListDepartmentPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 4: api.base.iam.AllDepartmentPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 5: api.base.iam.QueryDepartmentPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 6: api.base.iam.ListDepartmentPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	12,  // 7: api.base.iam.DepartmentPortalMultiReply.data:type_name -> api.base.iam.DepartmentPortalDetailReply
+	12,  // 8: api.base.iam.DepartmentPortalListReply.data:type_name -> api.base.iam.DepartmentPortalDetailReply
+	15,  // 9: api.base.iam.DepartmentPortalPublicMultiReply.data:type_name -> api.base.iam.DepartmentPortalPublicDetailReply
+	15,  // 10: api.base.iam.DepartmentPortalPublicListReply.data:type_name -> api.base.iam.DepartmentPortalPublicDetailReply
+	21,  // 11: api.base.iam.BatchAddGroupPortalRequest.data:type_name -> api.base.iam.AddGroupPortalRequest
+	23,  // 12: api.base.iam.BatchEditGroupPortalRequest.data:type_name -> api.base.iam.EditGroupPortalRequest
+	113, // 13: api.base.iam.QueryGroupPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 14: api.base.iam.ListGroupPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 15: api.base.iam.AllGroupPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	28,  // 16: api.base.iam.GroupPortalMultiReply.data:type_name -> api.base.iam.GroupPortalDetailReply
+	28,  // 17: api.base.iam.GroupPortalListReply.data:type_name -> api.base.iam.GroupPortalDetailReply
+	33,  // 18: api.base.iam.BatchAddGroupRelPortalRequest.data:type_name -> api.base.iam.AddGroupRelPortalRequest
+	35,  // 19: api.base.iam.BatchEditGroupRelPortalRequest.data:type_name -> api.base.iam.EditGroupRelPortalRequest
+	113, // 20: api.base.iam.QueryGroupRelPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 21: api.base.iam.ListGroupRelPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 22: api.base.iam.AllGroupRelPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	40,  // 23: api.base.iam.GroupRelPortalMultiReply.data:type_name -> api.base.iam.GroupRelPortalDetailReply
+	40,  // 24: api.base.iam.GroupRelPortalListReply.data:type_name -> api.base.iam.GroupRelPortalDetailReply
+	43,  // 25: api.base.iam.BatchAddOperationPortalRequest.data:type_name -> api.base.iam.AddOperationPortalRequest
+	45,  // 26: api.base.iam.BatchEditOperationPortalRequest.data:type_name -> api.base.iam.EditOperationPortalRequest
+	113, // 27: api.base.iam.QueryOperationPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 28: api.base.iam.ListOperationPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	49,  // 29: api.base.iam.OperationPortalMultiReply.data:type_name -> api.base.iam.OperationPortalDetailReply
+	49,  // 30: api.base.iam.OperationPortalListReply.data:type_name -> api.base.iam.OperationPortalDetailReply
+	114, // 31: api.base.iam.AddPoliciesPortalRequest.extra:type_name -> google.protobuf.Struct
+	52,  // 32: api.base.iam.BatchAddPoliciesPortalRequest.data:type_name -> api.base.iam.AddPoliciesPortalRequest
+	114, // 33: api.base.iam.EditPoliciesPortalRequest.extra:type_name -> google.protobuf.Struct
+	54,  // 34: api.base.iam.BatchEditPoliciesPortalRequest.data:type_name -> api.base.iam.EditPoliciesPortalRequest
+	113, // 35: api.base.iam.QueryPoliciesPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 36: api.base.iam.ListPoliciesPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	114, // 37: api.base.iam.PoliciesPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	58,  // 38: api.base.iam.PoliciesPortalMultiReply.data:type_name -> api.base.iam.PoliciesPortalDetailReply
+	58,  // 39: api.base.iam.PoliciesPortalListReply.data:type_name -> api.base.iam.PoliciesPortalDetailReply
+	114, // 40: api.base.iam.PoliciesPortalTreeItem.extra:type_name -> google.protobuf.Struct
+	61,  // 41: api.base.iam.PoliciesPortalTreeItem.children:type_name -> api.base.iam.PoliciesPortalTreeItem
+	61,  // 42: api.base.iam.PoliciesPortalTreeReply.data:type_name -> api.base.iam.PoliciesPortalTreeItem
+	65,  // 43: api.base.iam.BatchAddPrivateRolePortalRequest.data:type_name -> api.base.iam.AddPrivateRolePortalRequest
+	67,  // 44: api.base.iam.BatchEditPrivateRolePortalRequest.data:type_name -> api.base.iam.EditPrivateRolePortalRequest
+	113, // 45: api.base.iam.QueryPrivateRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 46: api.base.iam.ListPrivateRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 47: api.base.iam.AllPrivateRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	72,  // 48: api.base.iam.PrivateRolePortalMultiReply.data:type_name -> api.base.iam.PrivateRolePortalDetailReply
+	72,  // 49: api.base.iam.PrivateRolePortalListReply.data:type_name -> api.base.iam.PrivateRolePortalDetailReply
+	75,  // 50: api.base.iam.BatchAddRolePortalRequest.data:type_name -> api.base.iam.AddRolePortalRequest
+	77,  // 51: api.base.iam.BatchEditRolePortalRequest.data:type_name -> api.base.iam.EditRolePortalRequest
+	113, // 52: api.base.iam.QueryRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 53: api.base.iam.ListRolePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	81,  // 54: api.base.iam.RolePortalMultiReply.data:type_name -> api.base.iam.RolePortalDetailReply
+	81,  // 55: api.base.iam.RolePortalListReply.data:type_name -> api.base.iam.RolePortalDetailReply
+	84,  // 56: api.base.iam.RolePortalTreeItem.children:type_name -> api.base.iam.RolePortalTreeItem
+	84,  // 57: api.base.iam.RolePortalTreeReply.data:type_name -> api.base.iam.RolePortalTreeItem
+	89,  // 58: api.base.iam.BatchAddStaffPortalRequest.data:type_name -> api.base.iam.AddStaffPortalRequest
+	91,  // 59: api.base.iam.BatchEditStaffPortalRequest.data:type_name -> api.base.iam.EditStaffPortalRequest
+	113, // 60: api.base.iam.QueryStaffPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 61: api.base.iam.ListStaffPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 62: api.base.iam.AllStaffPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 63: api.base.iam.QueryStaffPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 64: api.base.iam.ListStaffPortalCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	98,  // 65: api.base.iam.StaffPortalMultiReply.data:type_name -> api.base.iam.StaffPortalDetailReply
+	115, // 66: api.base.iam.StaffPortalRowsItem.tenant:type_name -> api.base.tenant.ActiveTenant
+	100, // 67: api.base.iam.StaffPortalRowsReply.data:type_name -> api.base.iam.StaffPortalRowsItem
+	100, // 68: api.base.iam.StaffPortalListReply.data:type_name -> api.base.iam.StaffPortalRowsItem
+	103, // 69: api.base.iam.StaffPortalPublicMultiReply.data:type_name -> api.base.iam.StaffPortalPublicDetailReply
+	103, // 70: api.base.iam.StaffPortalPublicListReply.data:type_name -> api.base.iam.StaffPortalPublicDetailReply
+	113, // 71: api.base.iam.QueryThirdOAuthStaffAccountPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	113, // 72: api.base.iam.ListThirdOAuthStaffAccountPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	114, // 73: api.base.iam.ThirdOAuthStaffAccountPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	110, // 74: api.base.iam.ThirdOAuthStaffAccountPortalMultiReply.data:type_name -> api.base.iam.ThirdOAuthStaffAccountPortalDetailReply
+	110, // 75: api.base.iam.ThirdOAuthStaffAccountPortalListReply.data:type_name -> api.base.iam.ThirdOAuthStaffAccountPortalDetailReply
+	76,  // [76:76] is the sub-list for method output_type
+	76,  // [76:76] is the sub-list for method input_type
+	76,  // [76:76] is the sub-list for extension type_name
+	76,  // [76:76] is the sub-list for extension extendee
+	0,   // [0:76] is the sub-list for field type_name
 }
 
 func init() { file_base_iam_v1_auto_portal_message_proto_init() }
@@ -16468,52 +18145,57 @@ func file_base_iam_v1_auto_portal_message_proto_init() {
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[9].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[10].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[11].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[22].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[24].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[12].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[23].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[25].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[33].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[26].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[27].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[35].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[36].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[42].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[44].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[37].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[38].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[39].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[45].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[49].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[51].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[53].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[47].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[48].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[52].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[54].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[55].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[56].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[57].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[58].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[64].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[66].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[61].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[67].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[69].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[70].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[71].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[73].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[75].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[76].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[77].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[79].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[80].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[81].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[84].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[85].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[86].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[87].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[88].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[89].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[90].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[91].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[92].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[93].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[94].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[95].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[96].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[97].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[98].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[100].OneofWrappers = []any{}
 	file_base_iam_v1_auto_portal_message_proto_msgTypes[103].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[104].OneofWrappers = []any{}
-	file_base_iam_v1_auto_portal_message_proto_msgTypes[105].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[108].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[109].OneofWrappers = []any{}
+	file_base_iam_v1_auto_portal_message_proto_msgTypes[110].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_iam_v1_auto_portal_message_proto_rawDesc), len(file_base_iam_v1_auto_portal_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   108,
+			NumMessages:   113,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

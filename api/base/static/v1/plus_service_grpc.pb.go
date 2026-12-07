@@ -35,7 +35,7 @@ const (
 type BaseStaticManagePlusClient interface {
 	// 跨租户查询上传任务状态，仅供内部服务调用
 	GetUploadTaskCrossTenant(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskDetailReply, error)
-	// 取消上传任务
+	// 跨租户取消上传任务，仅供内部服务调用
 	CancelUploadTaskCrossTenant(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 管理端获取上传凭证，仅供内部服务调用
 	GetUploadCredential(ctx context.Context, in *ManageGetUploadCredentialRequest, opts ...grpc.CallOption) (*GetUploadCredentialReply, error)
@@ -133,7 +133,7 @@ func (c *baseStaticManagePlusClient) DeleteObjects(ctx context.Context, in *Mana
 type BaseStaticManagePlusServer interface {
 	// 跨租户查询上传任务状态，仅供内部服务调用
 	GetUploadTaskCrossTenant(context.Context, *OneUploadTaskPortalRequest) (*UploadTaskDetailReply, error)
-	// 取消上传任务
+	// 跨租户取消上传任务，仅供内部服务调用
 	CancelUploadTaskCrossTenant(context.Context, *OneUploadTaskPortalRequest) (*v1.Bool, error)
 	// 管理端获取上传凭证，仅供内部服务调用
 	GetUploadCredential(context.Context, *ManageGetUploadCredentialRequest) (*GetUploadCredentialReply, error)

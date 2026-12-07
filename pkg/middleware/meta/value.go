@@ -24,9 +24,10 @@ func GetValue(ctx context.Context, key string) (string, *errors.Error) {
 func SetValue(ctx context.Context, kv ...string) context.Context {
 	md, ok := metadata.FromServerContext(ctx)
 	if !ok {
-		return ctx
+		md = metadata.New()
+	} else {
+		md = md.Clone()
 	}
-	md = md.Clone()
 	for i, v := range kv {
 		if i%2 != 0 {
 			md.Set(globalPrefix+kv[i-1], v)

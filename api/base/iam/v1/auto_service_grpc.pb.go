@@ -35,11 +35,6 @@ const (
 	BaseIamManage_QueryDepartment_FullMethodName              = "/api.base.iam.BaseIamManage/QueryDepartment"
 	BaseIamManage_CountDepartment_FullMethodName              = "/api.base.iam.BaseIamManage/CountDepartment"
 	BaseIamManage_ListDepartment_FullMethodName               = "/api.base.iam.BaseIamManage/ListDepartment"
-	BaseIamManage_GetDepartmentCache_FullMethodName           = "/api.base.iam.BaseIamManage/GetDepartmentCache"
-	BaseIamManage_SetDepartmentCache_FullMethodName           = "/api.base.iam.BaseIamManage/SetDepartmentCache"
-	BaseIamManage_MGetDepartmentCache_FullMethodName          = "/api.base.iam.BaseIamManage/MGetDepartmentCache"
-	BaseIamManage_MSetDepartmentCache_FullMethodName          = "/api.base.iam.BaseIamManage/MSetDepartmentCache"
-	BaseIamManage_DelDepartmentCache_FullMethodName           = "/api.base.iam.BaseIamManage/DelDepartmentCache"
 	BaseIamManage_PublicQueryDepartment_FullMethodName        = "/api.base.iam.BaseIamManage/PublicQueryDepartment"
 	BaseIamManage_PublicListDepartment_FullMethodName         = "/api.base.iam.BaseIamManage/PublicListDepartment"
 	BaseIamManage_RestoreGroup_FullMethodName                 = "/api.base.iam.BaseIamManage/RestoreGroup"
@@ -52,11 +47,6 @@ const (
 	BaseIamManage_QueryGroup_FullMethodName                   = "/api.base.iam.BaseIamManage/QueryGroup"
 	BaseIamManage_CountGroup_FullMethodName                   = "/api.base.iam.BaseIamManage/CountGroup"
 	BaseIamManage_ListGroup_FullMethodName                    = "/api.base.iam.BaseIamManage/ListGroup"
-	BaseIamManage_GetGroupCache_FullMethodName                = "/api.base.iam.BaseIamManage/GetGroupCache"
-	BaseIamManage_SetGroupCache_FullMethodName                = "/api.base.iam.BaseIamManage/SetGroupCache"
-	BaseIamManage_MGetGroupCache_FullMethodName               = "/api.base.iam.BaseIamManage/MGetGroupCache"
-	BaseIamManage_MSetGroupCache_FullMethodName               = "/api.base.iam.BaseIamManage/MSetGroupCache"
-	BaseIamManage_DelGroupCache_FullMethodName                = "/api.base.iam.BaseIamManage/DelGroupCache"
 	BaseIamManage_AddGroupRel_FullMethodName                  = "/api.base.iam.BaseIamManage/AddGroupRel"
 	BaseIamManage_EditGroupRel_FullMethodName                 = "/api.base.iam.BaseIamManage/EditGroupRel"
 	BaseIamManage_DetailGroupRel_FullMethodName               = "/api.base.iam.BaseIamManage/DetailGroupRel"
@@ -66,11 +56,6 @@ const (
 	BaseIamManage_QueryGroupRel_FullMethodName                = "/api.base.iam.BaseIamManage/QueryGroupRel"
 	BaseIamManage_CountGroupRel_FullMethodName                = "/api.base.iam.BaseIamManage/CountGroupRel"
 	BaseIamManage_ListGroupRel_FullMethodName                 = "/api.base.iam.BaseIamManage/ListGroupRel"
-	BaseIamManage_GetGroupRelCache_FullMethodName             = "/api.base.iam.BaseIamManage/GetGroupRelCache"
-	BaseIamManage_SetGroupRelCache_FullMethodName             = "/api.base.iam.BaseIamManage/SetGroupRelCache"
-	BaseIamManage_MGetGroupRelCache_FullMethodName            = "/api.base.iam.BaseIamManage/MGetGroupRelCache"
-	BaseIamManage_MSetGroupRelCache_FullMethodName            = "/api.base.iam.BaseIamManage/MSetGroupRelCache"
-	BaseIamManage_DelGroupRelCache_FullMethodName             = "/api.base.iam.BaseIamManage/DelGroupRelCache"
 	BaseIamManage_AddOperation_FullMethodName                 = "/api.base.iam.BaseIamManage/AddOperation"
 	BaseIamManage_EditOperation_FullMethodName                = "/api.base.iam.BaseIamManage/EditOperation"
 	BaseIamManage_BatchEditOperation_FullMethodName           = "/api.base.iam.BaseIamManage/BatchEditOperation"
@@ -113,11 +98,6 @@ const (
 	BaseIamManage_QueryPrivateRole_FullMethodName             = "/api.base.iam.BaseIamManage/QueryPrivateRole"
 	BaseIamManage_CountPrivateRole_FullMethodName             = "/api.base.iam.BaseIamManage/CountPrivateRole"
 	BaseIamManage_ListPrivateRole_FullMethodName              = "/api.base.iam.BaseIamManage/ListPrivateRole"
-	BaseIamManage_GetPrivateRoleCache_FullMethodName          = "/api.base.iam.BaseIamManage/GetPrivateRoleCache"
-	BaseIamManage_SetPrivateRoleCache_FullMethodName          = "/api.base.iam.BaseIamManage/SetPrivateRoleCache"
-	BaseIamManage_MGetPrivateRoleCache_FullMethodName         = "/api.base.iam.BaseIamManage/MGetPrivateRoleCache"
-	BaseIamManage_MSetPrivateRoleCache_FullMethodName         = "/api.base.iam.BaseIamManage/MSetPrivateRoleCache"
-	BaseIamManage_DelPrivateRoleCache_FullMethodName          = "/api.base.iam.BaseIamManage/DelPrivateRoleCache"
 	BaseIamManage_AddRole_FullMethodName                      = "/api.base.iam.BaseIamManage/AddRole"
 	BaseIamManage_BatchAddRole_FullMethodName                 = "/api.base.iam.BaseIamManage/BatchAddRole"
 	BaseIamManage_EditRole_FullMethodName                     = "/api.base.iam.BaseIamManage/EditRole"
@@ -142,6 +122,7 @@ const (
 	BaseIamManage_DelRoleAllCache_FullMethodName              = "/api.base.iam.BaseIamManage/DelRoleAllCache"
 	BaseIamManage_RestoreStaff_FullMethodName                 = "/api.base.iam.BaseIamManage/RestoreStaff"
 	BaseIamManage_AddStaff_FullMethodName                     = "/api.base.iam.BaseIamManage/AddStaff"
+	BaseIamManage_BatchAddStaff_FullMethodName                = "/api.base.iam.BaseIamManage/BatchAddStaff"
 	BaseIamManage_EditStaff_FullMethodName                    = "/api.base.iam.BaseIamManage/EditStaff"
 	BaseIamManage_DetailStaff_FullMethodName                  = "/api.base.iam.BaseIamManage/DetailStaff"
 	BaseIamManage_MultiStaff_FullMethodName                   = "/api.base.iam.BaseIamManage/MultiStaff"
@@ -151,10 +132,6 @@ const (
 	BaseIamManage_CountStaff_FullMethodName                   = "/api.base.iam.BaseIamManage/CountStaff"
 	BaseIamManage_ListStaff_FullMethodName                    = "/api.base.iam.BaseIamManage/ListStaff"
 	BaseIamManage_GetStaffCache_FullMethodName                = "/api.base.iam.BaseIamManage/GetStaffCache"
-	BaseIamManage_SetStaffCache_FullMethodName                = "/api.base.iam.BaseIamManage/SetStaffCache"
-	BaseIamManage_MGetStaffCache_FullMethodName               = "/api.base.iam.BaseIamManage/MGetStaffCache"
-	BaseIamManage_MSetStaffCache_FullMethodName               = "/api.base.iam.BaseIamManage/MSetStaffCache"
-	BaseIamManage_DelStaffCache_FullMethodName                = "/api.base.iam.BaseIamManage/DelStaffCache"
 	BaseIamManage_PublicDetailStaff_FullMethodName            = "/api.base.iam.BaseIamManage/PublicDetailStaff"
 	BaseIamManage_PublicMultiStaff_FullMethodName             = "/api.base.iam.BaseIamManage/PublicMultiStaff"
 	BaseIamManage_SearchStaff_FullMethodName                  = "/api.base.iam.BaseIamManage/SearchStaff"
@@ -190,19 +167,9 @@ type BaseIamManageClient interface {
 	CountDepartment(ctx context.Context, in *QueryDepartmentRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取部门列表
 	ListDepartment(ctx context.Context, in *ListDepartmentRequest, opts ...grpc.CallOption) (*DepartmentListReply, error)
-	// 获取部门详情缓存
-	GetDepartmentCache(ctx context.Context, in *OneDepartmentRequest, opts ...grpc.CallOption) (*DepartmentDetailReply, error)
-	// 设置部门详情缓存
-	SetDepartmentCache(ctx context.Context, in *OneDepartmentRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取部门详情缓存
-	MGetDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*DepartmentMultiReply, error)
-	// 批量设置部门详情缓存
-	MSetDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除部门详情缓存
-	DelDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// [免鉴权] 查询部门公开
+	// [免权限] 查询部门公开
 	PublicQueryDepartment(ctx context.Context, in *QueryDepartmentRequest, opts ...grpc.CallOption) (*DepartmentPublicMultiReply, error)
-	// [免鉴权] 获取部门公开列表
+	// [免权限] 获取部门公开列表
 	PublicListDepartment(ctx context.Context, in *ListDepartmentRequest, opts ...grpc.CallOption) (*DepartmentPublicListReply, error)
 	// 恢复员工组归档
 	RestoreGroup(ctx context.Context, in *RestoreGroupRequest, opts ...grpc.CallOption) (*GroupDetailReply, error)
@@ -224,16 +191,6 @@ type BaseIamManageClient interface {
 	CountGroup(ctx context.Context, in *QueryGroupRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取员工组列表
 	ListGroup(ctx context.Context, in *ListGroupRequest, opts ...grpc.CallOption) (*GroupListReply, error)
-	// 获取员工组详情缓存
-	GetGroupCache(ctx context.Context, in *OneGroupRequest, opts ...grpc.CallOption) (*GroupDetailReply, error)
-	// 设置员工组详情缓存
-	SetGroupCache(ctx context.Context, in *OneGroupRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取员工组详情缓存
-	MGetGroupCache(ctx context.Context, in *MultiGroupRequest, opts ...grpc.CallOption) (*GroupMultiReply, error)
-	// 批量设置员工组详情缓存
-	MSetGroupCache(ctx context.Context, in *MultiGroupRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除员工组详情缓存
-	DelGroupCache(ctx context.Context, in *MultiGroupRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加员工组成员关系
 	AddGroupRel(ctx context.Context, in *AddGroupRelRequest, opts ...grpc.CallOption) (*GroupRelDetailReply, error)
 	// 编辑员工组成员关系
@@ -252,16 +209,6 @@ type BaseIamManageClient interface {
 	CountGroupRel(ctx context.Context, in *QueryGroupRelRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取员工组成员关系列表
 	ListGroupRel(ctx context.Context, in *ListGroupRelRequest, opts ...grpc.CallOption) (*GroupRelListReply, error)
-	// 获取员工组成员关系详情缓存
-	GetGroupRelCache(ctx context.Context, in *OneGroupRelRequest, opts ...grpc.CallOption) (*GroupRelDetailReply, error)
-	// 设置员工组成员关系详情缓存
-	SetGroupRelCache(ctx context.Context, in *OneGroupRelRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取员工组成员关系详情缓存
-	MGetGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*GroupRelMultiReply, error)
-	// 批量设置员工组成员关系详情缓存
-	MSetGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除员工组成员关系详情缓存
-	DelGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加操作项
 	AddOperation(ctx context.Context, in *AddOperationRequest, opts ...grpc.CallOption) (*OperationDetailReply, error)
 	// 编辑操作项
@@ -283,8 +230,8 @@ type BaseIamManageClient interface {
 	// 获取操作项列表
 	ListOperation(ctx context.Context, in *ListOperationRequest, opts ...grpc.CallOption) (*OperationListReply, error)
 	// 获取所有操作项
-	AllOperation(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*OperationMultiReply, error)
-	// 获取操作项所有缓存
+	AllOperation(ctx context.Context, in *AllOperationRequest, opts ...grpc.CallOption) (*OperationMultiReply, error)
+	// [免权限] 获取操作项所有缓存
 	GetOperationAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*OperationMultiReply, error)
 	// 设置操作项所有缓存
 	SetOperationAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
@@ -309,7 +256,7 @@ type BaseIamManageClient interface {
 	// 获取策略列表
 	ListPolicies(ctx context.Context, in *ListPoliciesRequest, opts ...grpc.CallOption) (*PoliciesListReply, error)
 	// 获取所有策略
-	AllPolicies(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PoliciesMultiReply, error)
+	AllPolicies(ctx context.Context, in *AllPoliciesRequest, opts ...grpc.CallOption) (*PoliciesMultiReply, error)
 	// 获取树结构策略
 	TreePolicies(ctx context.Context, in *TreePoliciesRequest, opts ...grpc.CallOption) (*PoliciesTreeReply, error)
 	// 获取树结构缓存策略
@@ -322,7 +269,7 @@ type BaseIamManageClient interface {
 	EnablePolicies(ctx context.Context, in *MultiPoliciesRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用策略
 	DisablePolicies(ctx context.Context, in *MultiPoliciesRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取策略所有缓存
+	// [免权限] 获取策略所有缓存
 	GetPoliciesAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PoliciesMultiReply, error)
 	// 设置策略所有缓存
 	SetPoliciesAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
@@ -346,16 +293,6 @@ type BaseIamManageClient interface {
 	CountPrivateRole(ctx context.Context, in *QueryPrivateRoleRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取私有角色列表
 	ListPrivateRole(ctx context.Context, in *ListPrivateRoleRequest, opts ...grpc.CallOption) (*PrivateRoleListReply, error)
-	// 获取私有角色详情缓存
-	GetPrivateRoleCache(ctx context.Context, in *OnePrivateRoleRequest, opts ...grpc.CallOption) (*PrivateRoleDetailReply, error)
-	// 设置私有角色详情缓存
-	SetPrivateRoleCache(ctx context.Context, in *OnePrivateRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取私有角色详情缓存
-	MGetPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*PrivateRoleMultiReply, error)
-	// 批量设置私有角色详情缓存
-	MSetPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除私有角色详情缓存
-	DelPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加系统角色
 	AddRole(ctx context.Context, in *AddRoleRequest, opts ...grpc.CallOption) (*RoleDetailReply, error)
 	// 批量添加系统角色
@@ -379,7 +316,7 @@ type BaseIamManageClient interface {
 	// 获取系统角色列表
 	ListRole(ctx context.Context, in *ListRoleRequest, opts ...grpc.CallOption) (*RoleListReply, error)
 	// 获取所有系统角色
-	AllRole(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*RoleMultiReply, error)
+	AllRole(ctx context.Context, in *AllRoleRequest, opts ...grpc.CallOption) (*RoleMultiReply, error)
 	// 获取树结构系统角色
 	TreeRole(ctx context.Context, in *TreeRoleRequest, opts ...grpc.CallOption) (*RoleTreeReply, error)
 	// 获取树结构缓存系统角色
@@ -404,6 +341,8 @@ type BaseIamManageClient interface {
 	RestoreStaff(ctx context.Context, in *RestoreStaffRequest, opts ...grpc.CallOption) (*StaffDetailReply, error)
 	// 添加人员
 	AddStaff(ctx context.Context, in *AddStaffRequest, opts ...grpc.CallOption) (*StaffDetailReply, error)
+	// 批量添加人员
+	BatchAddStaff(ctx context.Context, in *BatchAddStaffRequest, opts ...grpc.CallOption) (*StaffMultiReply, error)
 	// 编辑人员
 	EditStaff(ctx context.Context, in *EditStaffRequest, opts ...grpc.CallOption) (*StaffDetailReply, error)
 	// 获取人员详情
@@ -422,17 +361,9 @@ type BaseIamManageClient interface {
 	ListStaff(ctx context.Context, in *ListStaffRequest, opts ...grpc.CallOption) (*StaffListReply, error)
 	// 获取人员详情缓存
 	GetStaffCache(ctx context.Context, in *OneStaffRequest, opts ...grpc.CallOption) (*StaffDetailReply, error)
-	// 设置人员详情缓存
-	SetStaffCache(ctx context.Context, in *OneStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取人员详情缓存
-	MGetStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*StaffMultiReply, error)
-	// 批量设置人员详情缓存
-	MSetStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除人员详情缓存
-	DelStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// [免鉴权] 获取人员公开详情
+	// [免权限] 获取人员公开详情
 	PublicDetailStaff(ctx context.Context, in *OneStaffRequest, opts ...grpc.CallOption) (*StaffPublicDetailReply, error)
-	// [免鉴权] 批量获取人员公开详情
+	// [免权限] 批量获取人员公开详情
 	PublicMultiStaff(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*StaffPublicMultiReply, error)
 	// 搜索Staff
 	SearchStaff(ctx context.Context, in *SearchStaffRequest, opts ...grpc.CallOption) (*SearchStaffReply, error)
@@ -564,56 +495,6 @@ func (c *baseIamManageClient) ListDepartment(ctx context.Context, in *ListDepart
 	return out, nil
 }
 
-func (c *baseIamManageClient) GetDepartmentCache(ctx context.Context, in *OneDepartmentRequest, opts ...grpc.CallOption) (*DepartmentDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DepartmentDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetDepartmentCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetDepartmentCache(ctx context.Context, in *OneDepartmentRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetDepartmentCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*DepartmentMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DepartmentMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetDepartmentCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetDepartmentCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelDepartmentCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseIamManageClient) PublicQueryDepartment(ctx context.Context, in *QueryDepartmentRequest, opts ...grpc.CallOption) (*DepartmentPublicMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DepartmentPublicMultiReply)
@@ -734,56 +615,6 @@ func (c *baseIamManageClient) ListGroup(ctx context.Context, in *ListGroupReques
 	return out, nil
 }
 
-func (c *baseIamManageClient) GetGroupCache(ctx context.Context, in *OneGroupRequest, opts ...grpc.CallOption) (*GroupDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GroupDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetGroupCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetGroupCache(ctx context.Context, in *OneGroupRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetGroupCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetGroupCache(ctx context.Context, in *MultiGroupRequest, opts ...grpc.CallOption) (*GroupMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GroupMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetGroupCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetGroupCache(ctx context.Context, in *MultiGroupRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetGroupCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelGroupCache(ctx context.Context, in *MultiGroupRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelGroupCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseIamManageClient) AddGroupRel(ctx context.Context, in *AddGroupRelRequest, opts ...grpc.CallOption) (*GroupRelDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GroupRelDetailReply)
@@ -868,56 +699,6 @@ func (c *baseIamManageClient) ListGroupRel(ctx context.Context, in *ListGroupRel
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GroupRelListReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_ListGroupRel_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) GetGroupRelCache(ctx context.Context, in *OneGroupRelRequest, opts ...grpc.CallOption) (*GroupRelDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GroupRelDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetGroupRelCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetGroupRelCache(ctx context.Context, in *OneGroupRelRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetGroupRelCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*GroupRelMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GroupRelMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetGroupRelCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetGroupRelCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelGroupRelCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1024,7 +805,7 @@ func (c *baseIamManageClient) ListOperation(ctx context.Context, in *ListOperati
 	return out, nil
 }
 
-func (c *baseIamManageClient) AllOperation(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*OperationMultiReply, error) {
+func (c *baseIamManageClient) AllOperation(ctx context.Context, in *AllOperationRequest, opts ...grpc.CallOption) (*OperationMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OperationMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_AllOperation_FullMethodName, in, out, cOpts...)
@@ -1154,7 +935,7 @@ func (c *baseIamManageClient) ListPolicies(ctx context.Context, in *ListPolicies
 	return out, nil
 }
 
-func (c *baseIamManageClient) AllPolicies(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PoliciesMultiReply, error) {
+func (c *baseIamManageClient) AllPolicies(ctx context.Context, in *AllPoliciesRequest, opts ...grpc.CallOption) (*PoliciesMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PoliciesMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_AllPolicies_FullMethodName, in, out, cOpts...)
@@ -1344,56 +1125,6 @@ func (c *baseIamManageClient) ListPrivateRole(ctx context.Context, in *ListPriva
 	return out, nil
 }
 
-func (c *baseIamManageClient) GetPrivateRoleCache(ctx context.Context, in *OnePrivateRoleRequest, opts ...grpc.CallOption) (*PrivateRoleDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PrivateRoleDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetPrivateRoleCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetPrivateRoleCache(ctx context.Context, in *OnePrivateRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetPrivateRoleCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*PrivateRoleMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PrivateRoleMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetPrivateRoleCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetPrivateRoleCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelPrivateRoleCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseIamManageClient) AddRole(ctx context.Context, in *AddRoleRequest, opts ...grpc.CallOption) (*RoleDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RoleDetailReply)
@@ -1504,7 +1235,7 @@ func (c *baseIamManageClient) ListRole(ctx context.Context, in *ListRoleRequest,
 	return out, nil
 }
 
-func (c *baseIamManageClient) AllRole(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*RoleMultiReply, error) {
+func (c *baseIamManageClient) AllRole(ctx context.Context, in *AllRoleRequest, opts ...grpc.CallOption) (*RoleMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RoleMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_AllRole_FullMethodName, in, out, cOpts...)
@@ -1634,6 +1365,16 @@ func (c *baseIamManageClient) AddStaff(ctx context.Context, in *AddStaffRequest,
 	return out, nil
 }
 
+func (c *baseIamManageClient) BatchAddStaff(ctx context.Context, in *BatchAddStaffRequest, opts ...grpc.CallOption) (*StaffMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StaffMultiReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_BatchAddStaff_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseIamManageClient) EditStaff(ctx context.Context, in *EditStaffRequest, opts ...grpc.CallOption) (*StaffDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(StaffDetailReply)
@@ -1718,46 +1459,6 @@ func (c *baseIamManageClient) GetStaffCache(ctx context.Context, in *OneStaffReq
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(StaffDetailReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_GetStaffCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetStaffCache(ctx context.Context, in *OneStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetStaffCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*StaffMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StaffMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetStaffCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetStaffCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelStaffCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1860,19 +1561,9 @@ type BaseIamManageServer interface {
 	CountDepartment(context.Context, *QueryDepartmentRequest) (*v1.BigNum, error)
 	// 获取部门列表
 	ListDepartment(context.Context, *ListDepartmentRequest) (*DepartmentListReply, error)
-	// 获取部门详情缓存
-	GetDepartmentCache(context.Context, *OneDepartmentRequest) (*DepartmentDetailReply, error)
-	// 设置部门详情缓存
-	SetDepartmentCache(context.Context, *OneDepartmentRequest) (*v1.Bool, error)
-	// 批量获取部门详情缓存
-	MGetDepartmentCache(context.Context, *MultiDepartmentRequest) (*DepartmentMultiReply, error)
-	// 批量设置部门详情缓存
-	MSetDepartmentCache(context.Context, *MultiDepartmentRequest) (*v1.Bool, error)
-	// 批量删除部门详情缓存
-	DelDepartmentCache(context.Context, *MultiDepartmentRequest) (*v1.Bool, error)
-	// [免鉴权] 查询部门公开
+	// [免权限] 查询部门公开
 	PublicQueryDepartment(context.Context, *QueryDepartmentRequest) (*DepartmentPublicMultiReply, error)
-	// [免鉴权] 获取部门公开列表
+	// [免权限] 获取部门公开列表
 	PublicListDepartment(context.Context, *ListDepartmentRequest) (*DepartmentPublicListReply, error)
 	// 恢复员工组归档
 	RestoreGroup(context.Context, *RestoreGroupRequest) (*GroupDetailReply, error)
@@ -1894,16 +1585,6 @@ type BaseIamManageServer interface {
 	CountGroup(context.Context, *QueryGroupRequest) (*v1.BigNum, error)
 	// 获取员工组列表
 	ListGroup(context.Context, *ListGroupRequest) (*GroupListReply, error)
-	// 获取员工组详情缓存
-	GetGroupCache(context.Context, *OneGroupRequest) (*GroupDetailReply, error)
-	// 设置员工组详情缓存
-	SetGroupCache(context.Context, *OneGroupRequest) (*v1.Bool, error)
-	// 批量获取员工组详情缓存
-	MGetGroupCache(context.Context, *MultiGroupRequest) (*GroupMultiReply, error)
-	// 批量设置员工组详情缓存
-	MSetGroupCache(context.Context, *MultiGroupRequest) (*v1.Bool, error)
-	// 批量删除员工组详情缓存
-	DelGroupCache(context.Context, *MultiGroupRequest) (*v1.Bool, error)
 	// 添加员工组成员关系
 	AddGroupRel(context.Context, *AddGroupRelRequest) (*GroupRelDetailReply, error)
 	// 编辑员工组成员关系
@@ -1922,16 +1603,6 @@ type BaseIamManageServer interface {
 	CountGroupRel(context.Context, *QueryGroupRelRequest) (*v1.BigNum, error)
 	// 获取员工组成员关系列表
 	ListGroupRel(context.Context, *ListGroupRelRequest) (*GroupRelListReply, error)
-	// 获取员工组成员关系详情缓存
-	GetGroupRelCache(context.Context, *OneGroupRelRequest) (*GroupRelDetailReply, error)
-	// 设置员工组成员关系详情缓存
-	SetGroupRelCache(context.Context, *OneGroupRelRequest) (*v1.Bool, error)
-	// 批量获取员工组成员关系详情缓存
-	MGetGroupRelCache(context.Context, *MultiGroupRelRequest) (*GroupRelMultiReply, error)
-	// 批量设置员工组成员关系详情缓存
-	MSetGroupRelCache(context.Context, *MultiGroupRelRequest) (*v1.Bool, error)
-	// 批量删除员工组成员关系详情缓存
-	DelGroupRelCache(context.Context, *MultiGroupRelRequest) (*v1.Bool, error)
 	// 添加操作项
 	AddOperation(context.Context, *AddOperationRequest) (*OperationDetailReply, error)
 	// 编辑操作项
@@ -1953,8 +1624,8 @@ type BaseIamManageServer interface {
 	// 获取操作项列表
 	ListOperation(context.Context, *ListOperationRequest) (*OperationListReply, error)
 	// 获取所有操作项
-	AllOperation(context.Context, *emptypb.Empty) (*OperationMultiReply, error)
-	// 获取操作项所有缓存
+	AllOperation(context.Context, *AllOperationRequest) (*OperationMultiReply, error)
+	// [免权限] 获取操作项所有缓存
 	GetOperationAllCache(context.Context, *emptypb.Empty) (*OperationMultiReply, error)
 	// 设置操作项所有缓存
 	SetOperationAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
@@ -1979,7 +1650,7 @@ type BaseIamManageServer interface {
 	// 获取策略列表
 	ListPolicies(context.Context, *ListPoliciesRequest) (*PoliciesListReply, error)
 	// 获取所有策略
-	AllPolicies(context.Context, *emptypb.Empty) (*PoliciesMultiReply, error)
+	AllPolicies(context.Context, *AllPoliciesRequest) (*PoliciesMultiReply, error)
 	// 获取树结构策略
 	TreePolicies(context.Context, *TreePoliciesRequest) (*PoliciesTreeReply, error)
 	// 获取树结构缓存策略
@@ -1992,7 +1663,7 @@ type BaseIamManageServer interface {
 	EnablePolicies(context.Context, *MultiPoliciesRequest) (*v1.BigNum, error)
 	// 批量禁用策略
 	DisablePolicies(context.Context, *MultiPoliciesRequest) (*v1.BigNum, error)
-	// 获取策略所有缓存
+	// [免权限] 获取策略所有缓存
 	GetPoliciesAllCache(context.Context, *emptypb.Empty) (*PoliciesMultiReply, error)
 	// 设置策略所有缓存
 	SetPoliciesAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
@@ -2016,16 +1687,6 @@ type BaseIamManageServer interface {
 	CountPrivateRole(context.Context, *QueryPrivateRoleRequest) (*v1.BigNum, error)
 	// 获取私有角色列表
 	ListPrivateRole(context.Context, *ListPrivateRoleRequest) (*PrivateRoleListReply, error)
-	// 获取私有角色详情缓存
-	GetPrivateRoleCache(context.Context, *OnePrivateRoleRequest) (*PrivateRoleDetailReply, error)
-	// 设置私有角色详情缓存
-	SetPrivateRoleCache(context.Context, *OnePrivateRoleRequest) (*v1.Bool, error)
-	// 批量获取私有角色详情缓存
-	MGetPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*PrivateRoleMultiReply, error)
-	// 批量设置私有角色详情缓存
-	MSetPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*v1.Bool, error)
-	// 批量删除私有角色详情缓存
-	DelPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*v1.Bool, error)
 	// 添加系统角色
 	AddRole(context.Context, *AddRoleRequest) (*RoleDetailReply, error)
 	// 批量添加系统角色
@@ -2049,7 +1710,7 @@ type BaseIamManageServer interface {
 	// 获取系统角色列表
 	ListRole(context.Context, *ListRoleRequest) (*RoleListReply, error)
 	// 获取所有系统角色
-	AllRole(context.Context, *emptypb.Empty) (*RoleMultiReply, error)
+	AllRole(context.Context, *AllRoleRequest) (*RoleMultiReply, error)
 	// 获取树结构系统角色
 	TreeRole(context.Context, *TreeRoleRequest) (*RoleTreeReply, error)
 	// 获取树结构缓存系统角色
@@ -2074,6 +1735,8 @@ type BaseIamManageServer interface {
 	RestoreStaff(context.Context, *RestoreStaffRequest) (*StaffDetailReply, error)
 	// 添加人员
 	AddStaff(context.Context, *AddStaffRequest) (*StaffDetailReply, error)
+	// 批量添加人员
+	BatchAddStaff(context.Context, *BatchAddStaffRequest) (*StaffMultiReply, error)
 	// 编辑人员
 	EditStaff(context.Context, *EditStaffRequest) (*StaffDetailReply, error)
 	// 获取人员详情
@@ -2092,17 +1755,9 @@ type BaseIamManageServer interface {
 	ListStaff(context.Context, *ListStaffRequest) (*StaffListReply, error)
 	// 获取人员详情缓存
 	GetStaffCache(context.Context, *OneStaffRequest) (*StaffDetailReply, error)
-	// 设置人员详情缓存
-	SetStaffCache(context.Context, *OneStaffRequest) (*v1.Bool, error)
-	// 批量获取人员详情缓存
-	MGetStaffCache(context.Context, *MultiStaffRequest) (*StaffMultiReply, error)
-	// 批量设置人员详情缓存
-	MSetStaffCache(context.Context, *MultiStaffRequest) (*v1.Bool, error)
-	// 批量删除人员详情缓存
-	DelStaffCache(context.Context, *MultiStaffRequest) (*v1.Bool, error)
-	// [免鉴权] 获取人员公开详情
+	// [免权限] 获取人员公开详情
 	PublicDetailStaff(context.Context, *OneStaffRequest) (*StaffPublicDetailReply, error)
-	// [免鉴权] 批量获取人员公开详情
+	// [免权限] 批量获取人员公开详情
 	PublicMultiStaff(context.Context, *MultiStaffRequest) (*StaffPublicMultiReply, error)
 	// 搜索Staff
 	SearchStaff(context.Context, *SearchStaffRequest) (*SearchStaffReply, error)
@@ -2157,21 +1812,6 @@ func (UnimplementedBaseIamManageServer) CountDepartment(context.Context, *QueryD
 func (UnimplementedBaseIamManageServer) ListDepartment(context.Context, *ListDepartmentRequest) (*DepartmentListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListDepartment not implemented")
 }
-func (UnimplementedBaseIamManageServer) GetDepartmentCache(context.Context, *OneDepartmentRequest) (*DepartmentDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDepartmentCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetDepartmentCache(context.Context, *OneDepartmentRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetDepartmentCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetDepartmentCache(context.Context, *MultiDepartmentRequest) (*DepartmentMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetDepartmentCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetDepartmentCache(context.Context, *MultiDepartmentRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetDepartmentCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelDepartmentCache(context.Context, *MultiDepartmentRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelDepartmentCache not implemented")
-}
 func (UnimplementedBaseIamManageServer) PublicQueryDepartment(context.Context, *QueryDepartmentRequest) (*DepartmentPublicMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method PublicQueryDepartment not implemented")
 }
@@ -2208,21 +1848,6 @@ func (UnimplementedBaseIamManageServer) CountGroup(context.Context, *QueryGroupR
 func (UnimplementedBaseIamManageServer) ListGroup(context.Context, *ListGroupRequest) (*GroupListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListGroup not implemented")
 }
-func (UnimplementedBaseIamManageServer) GetGroupCache(context.Context, *OneGroupRequest) (*GroupDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetGroupCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetGroupCache(context.Context, *OneGroupRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetGroupCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetGroupCache(context.Context, *MultiGroupRequest) (*GroupMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetGroupCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetGroupCache(context.Context, *MultiGroupRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetGroupCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelGroupCache(context.Context, *MultiGroupRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelGroupCache not implemented")
-}
 func (UnimplementedBaseIamManageServer) AddGroupRel(context.Context, *AddGroupRelRequest) (*GroupRelDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddGroupRel not implemented")
 }
@@ -2249,21 +1874,6 @@ func (UnimplementedBaseIamManageServer) CountGroupRel(context.Context, *QueryGro
 }
 func (UnimplementedBaseIamManageServer) ListGroupRel(context.Context, *ListGroupRelRequest) (*GroupRelListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListGroupRel not implemented")
-}
-func (UnimplementedBaseIamManageServer) GetGroupRelCache(context.Context, *OneGroupRelRequest) (*GroupRelDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetGroupRelCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetGroupRelCache(context.Context, *OneGroupRelRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetGroupRelCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetGroupRelCache(context.Context, *MultiGroupRelRequest) (*GroupRelMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetGroupRelCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetGroupRelCache(context.Context, *MultiGroupRelRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetGroupRelCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelGroupRelCache(context.Context, *MultiGroupRelRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelGroupRelCache not implemented")
 }
 func (UnimplementedBaseIamManageServer) AddOperation(context.Context, *AddOperationRequest) (*OperationDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddOperation not implemented")
@@ -2295,7 +1905,7 @@ func (UnimplementedBaseIamManageServer) CountOperation(context.Context, *QueryOp
 func (UnimplementedBaseIamManageServer) ListOperation(context.Context, *ListOperationRequest) (*OperationListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListOperation not implemented")
 }
-func (UnimplementedBaseIamManageServer) AllOperation(context.Context, *emptypb.Empty) (*OperationMultiReply, error) {
+func (UnimplementedBaseIamManageServer) AllOperation(context.Context, *AllOperationRequest) (*OperationMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllOperation not implemented")
 }
 func (UnimplementedBaseIamManageServer) GetOperationAllCache(context.Context, *emptypb.Empty) (*OperationMultiReply, error) {
@@ -2334,7 +1944,7 @@ func (UnimplementedBaseIamManageServer) CountPolicies(context.Context, *QueryPol
 func (UnimplementedBaseIamManageServer) ListPolicies(context.Context, *ListPoliciesRequest) (*PoliciesListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPolicies not implemented")
 }
-func (UnimplementedBaseIamManageServer) AllPolicies(context.Context, *emptypb.Empty) (*PoliciesMultiReply, error) {
+func (UnimplementedBaseIamManageServer) AllPolicies(context.Context, *AllPoliciesRequest) (*PoliciesMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllPolicies not implemented")
 }
 func (UnimplementedBaseIamManageServer) TreePolicies(context.Context, *TreePoliciesRequest) (*PoliciesTreeReply, error) {
@@ -2391,21 +2001,6 @@ func (UnimplementedBaseIamManageServer) CountPrivateRole(context.Context, *Query
 func (UnimplementedBaseIamManageServer) ListPrivateRole(context.Context, *ListPrivateRoleRequest) (*PrivateRoleListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPrivateRole not implemented")
 }
-func (UnimplementedBaseIamManageServer) GetPrivateRoleCache(context.Context, *OnePrivateRoleRequest) (*PrivateRoleDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetPrivateRoleCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetPrivateRoleCache(context.Context, *OnePrivateRoleRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetPrivateRoleCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*PrivateRoleMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetPrivateRoleCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetPrivateRoleCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelPrivateRoleCache not implemented")
-}
 func (UnimplementedBaseIamManageServer) AddRole(context.Context, *AddRoleRequest) (*RoleDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddRole not implemented")
 }
@@ -2439,7 +2034,7 @@ func (UnimplementedBaseIamManageServer) CountRole(context.Context, *QueryRoleReq
 func (UnimplementedBaseIamManageServer) ListRole(context.Context, *ListRoleRequest) (*RoleListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListRole not implemented")
 }
-func (UnimplementedBaseIamManageServer) AllRole(context.Context, *emptypb.Empty) (*RoleMultiReply, error) {
+func (UnimplementedBaseIamManageServer) AllRole(context.Context, *AllRoleRequest) (*RoleMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllRole not implemented")
 }
 func (UnimplementedBaseIamManageServer) TreeRole(context.Context, *TreeRoleRequest) (*RoleTreeReply, error) {
@@ -2478,6 +2073,9 @@ func (UnimplementedBaseIamManageServer) RestoreStaff(context.Context, *RestoreSt
 func (UnimplementedBaseIamManageServer) AddStaff(context.Context, *AddStaffRequest) (*StaffDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddStaff not implemented")
 }
+func (UnimplementedBaseIamManageServer) BatchAddStaff(context.Context, *BatchAddStaffRequest) (*StaffMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchAddStaff not implemented")
+}
 func (UnimplementedBaseIamManageServer) EditStaff(context.Context, *EditStaffRequest) (*StaffDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditStaff not implemented")
 }
@@ -2504,18 +2102,6 @@ func (UnimplementedBaseIamManageServer) ListStaff(context.Context, *ListStaffReq
 }
 func (UnimplementedBaseIamManageServer) GetStaffCache(context.Context, *OneStaffRequest) (*StaffDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetStaffCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetStaffCache(context.Context, *OneStaffRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetStaffCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetStaffCache(context.Context, *MultiStaffRequest) (*StaffMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetStaffCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetStaffCache(context.Context, *MultiStaffRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetStaffCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelStaffCache(context.Context, *MultiStaffRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelStaffCache not implemented")
 }
 func (UnimplementedBaseIamManageServer) PublicDetailStaff(context.Context, *OneStaffRequest) (*StaffPublicDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method PublicDetailStaff not implemented")
@@ -2757,96 +2343,6 @@ func _BaseIamManage_ListDepartment_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_GetDepartmentCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneDepartmentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetDepartmentCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetDepartmentCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetDepartmentCache(ctx, req.(*OneDepartmentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetDepartmentCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneDepartmentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetDepartmentCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetDepartmentCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetDepartmentCache(ctx, req.(*OneDepartmentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetDepartmentCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDepartmentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetDepartmentCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetDepartmentCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetDepartmentCache(ctx, req.(*MultiDepartmentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetDepartmentCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDepartmentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetDepartmentCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetDepartmentCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetDepartmentCache(ctx, req.(*MultiDepartmentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelDepartmentCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDepartmentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelDepartmentCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelDepartmentCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelDepartmentCache(ctx, req.(*MultiDepartmentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseIamManage_PublicQueryDepartment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(QueryDepartmentRequest)
 	if err := dec(in); err != nil {
@@ -3063,96 +2559,6 @@ func _BaseIamManage_ListGroup_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_GetGroupCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetGroupCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetGroupCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetGroupCache(ctx, req.(*OneGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetGroupCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetGroupCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetGroupCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetGroupCache(ctx, req.(*OneGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetGroupCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetGroupCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetGroupCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetGroupCache(ctx, req.(*MultiGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetGroupCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetGroupCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetGroupCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetGroupCache(ctx, req.(*MultiGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelGroupCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelGroupCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelGroupCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelGroupCache(ctx, req.(*MultiGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseIamManage_AddGroupRel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AddGroupRelRequest)
 	if err := dec(in); err != nil {
@@ -3311,96 +2717,6 @@ func _BaseIamManage_ListGroupRel_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamManageServer).ListGroupRel(ctx, req.(*ListGroupRelRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_GetGroupRelCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneGroupRelRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetGroupRelCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetGroupRelCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetGroupRelCache(ctx, req.(*OneGroupRelRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetGroupRelCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneGroupRelRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetGroupRelCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetGroupRelCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetGroupRelCache(ctx, req.(*OneGroupRelRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetGroupRelCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiGroupRelRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetGroupRelCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetGroupRelCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetGroupRelCache(ctx, req.(*MultiGroupRelRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetGroupRelCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiGroupRelRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetGroupRelCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetGroupRelCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetGroupRelCache(ctx, req.(*MultiGroupRelRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelGroupRelCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiGroupRelRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelGroupRelCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelGroupRelCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelGroupRelCache(ctx, req.(*MultiGroupRelRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3586,7 +2902,7 @@ func _BaseIamManage_ListOperation_Handler(srv interface{}, ctx context.Context, 
 }
 
 func _BaseIamManage_AllOperation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllOperationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -3598,7 +2914,7 @@ func _BaseIamManage_AllOperation_Handler(srv interface{}, ctx context.Context, d
 		FullMethod: BaseIamManage_AllOperation_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).AllOperation(ctx, req.(*emptypb.Empty))
+		return srv.(BaseIamManageServer).AllOperation(ctx, req.(*AllOperationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3820,7 +3136,7 @@ func _BaseIamManage_ListPolicies_Handler(srv interface{}, ctx context.Context, d
 }
 
 func _BaseIamManage_AllPolicies_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllPoliciesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -3832,7 +3148,7 @@ func _BaseIamManage_AllPolicies_Handler(srv interface{}, ctx context.Context, de
 		FullMethod: BaseIamManage_AllPolicies_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).AllPolicies(ctx, req.(*emptypb.Empty))
+		return srv.(BaseIamManageServer).AllPolicies(ctx, req.(*AllPoliciesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -4161,96 +3477,6 @@ func _BaseIamManage_ListPrivateRole_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_GetPrivateRoleCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OnePrivateRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetPrivateRoleCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetPrivateRoleCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetPrivateRoleCache(ctx, req.(*OnePrivateRoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetPrivateRoleCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OnePrivateRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetPrivateRoleCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetPrivateRoleCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetPrivateRoleCache(ctx, req.(*OnePrivateRoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetPrivateRoleCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiPrivateRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetPrivateRoleCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetPrivateRoleCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetPrivateRoleCache(ctx, req.(*MultiPrivateRoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetPrivateRoleCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiPrivateRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetPrivateRoleCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetPrivateRoleCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetPrivateRoleCache(ctx, req.(*MultiPrivateRoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelPrivateRoleCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiPrivateRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelPrivateRoleCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelPrivateRoleCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelPrivateRoleCache(ctx, req.(*MultiPrivateRoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseIamManage_AddRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AddRoleRequest)
 	if err := dec(in); err != nil {
@@ -4450,7 +3676,7 @@ func _BaseIamManage_ListRole_Handler(srv interface{}, ctx context.Context, dec f
 }
 
 func _BaseIamManage_AllRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllRoleRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -4462,7 +3688,7 @@ func _BaseIamManage_AllRole_Handler(srv interface{}, ctx context.Context, dec fu
 		FullMethod: BaseIamManage_AllRole_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).AllRole(ctx, req.(*emptypb.Empty))
+		return srv.(BaseIamManageServer).AllRole(ctx, req.(*AllRoleRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -4683,6 +3909,24 @@ func _BaseIamManage_AddStaff_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseIamManage_BatchAddStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchAddStaffRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseIamManageServer).BatchAddStaff(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseIamManage_BatchAddStaff_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseIamManageServer).BatchAddStaff(ctx, req.(*BatchAddStaffRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseIamManage_EditStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditStaffRequest)
 	if err := dec(in); err != nil {
@@ -4841,78 +4085,6 @@ func _BaseIamManage_GetStaffCache_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamManageServer).GetStaffCache(ctx, req.(*OneStaffRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetStaffCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneStaffRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetStaffCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetStaffCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetStaffCache(ctx, req.(*OneStaffRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetStaffCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiStaffRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetStaffCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetStaffCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetStaffCache(ctx, req.(*MultiStaffRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetStaffCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiStaffRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetStaffCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetStaffCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetStaffCache(ctx, req.(*MultiStaffRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelStaffCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiStaffRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelStaffCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelStaffCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelStaffCache(ctx, req.(*MultiStaffRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -5095,26 +4267,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_ListDepartment_Handler,
 		},
 		{
-			MethodName: "GetDepartmentCache",
-			Handler:    _BaseIamManage_GetDepartmentCache_Handler,
-		},
-		{
-			MethodName: "SetDepartmentCache",
-			Handler:    _BaseIamManage_SetDepartmentCache_Handler,
-		},
-		{
-			MethodName: "MGetDepartmentCache",
-			Handler:    _BaseIamManage_MGetDepartmentCache_Handler,
-		},
-		{
-			MethodName: "MSetDepartmentCache",
-			Handler:    _BaseIamManage_MSetDepartmentCache_Handler,
-		},
-		{
-			MethodName: "DelDepartmentCache",
-			Handler:    _BaseIamManage_DelDepartmentCache_Handler,
-		},
-		{
 			MethodName: "PublicQueryDepartment",
 			Handler:    _BaseIamManage_PublicQueryDepartment_Handler,
 		},
@@ -5163,26 +4315,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_ListGroup_Handler,
 		},
 		{
-			MethodName: "GetGroupCache",
-			Handler:    _BaseIamManage_GetGroupCache_Handler,
-		},
-		{
-			MethodName: "SetGroupCache",
-			Handler:    _BaseIamManage_SetGroupCache_Handler,
-		},
-		{
-			MethodName: "MGetGroupCache",
-			Handler:    _BaseIamManage_MGetGroupCache_Handler,
-		},
-		{
-			MethodName: "MSetGroupCache",
-			Handler:    _BaseIamManage_MSetGroupCache_Handler,
-		},
-		{
-			MethodName: "DelGroupCache",
-			Handler:    _BaseIamManage_DelGroupCache_Handler,
-		},
-		{
 			MethodName: "AddGroupRel",
 			Handler:    _BaseIamManage_AddGroupRel_Handler,
 		},
@@ -5217,26 +4349,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListGroupRel",
 			Handler:    _BaseIamManage_ListGroupRel_Handler,
-		},
-		{
-			MethodName: "GetGroupRelCache",
-			Handler:    _BaseIamManage_GetGroupRelCache_Handler,
-		},
-		{
-			MethodName: "SetGroupRelCache",
-			Handler:    _BaseIamManage_SetGroupRelCache_Handler,
-		},
-		{
-			MethodName: "MGetGroupRelCache",
-			Handler:    _BaseIamManage_MGetGroupRelCache_Handler,
-		},
-		{
-			MethodName: "MSetGroupRelCache",
-			Handler:    _BaseIamManage_MSetGroupRelCache_Handler,
-		},
-		{
-			MethodName: "DelGroupRelCache",
-			Handler:    _BaseIamManage_DelGroupRelCache_Handler,
 		},
 		{
 			MethodName: "AddOperation",
@@ -5407,26 +4519,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_ListPrivateRole_Handler,
 		},
 		{
-			MethodName: "GetPrivateRoleCache",
-			Handler:    _BaseIamManage_GetPrivateRoleCache_Handler,
-		},
-		{
-			MethodName: "SetPrivateRoleCache",
-			Handler:    _BaseIamManage_SetPrivateRoleCache_Handler,
-		},
-		{
-			MethodName: "MGetPrivateRoleCache",
-			Handler:    _BaseIamManage_MGetPrivateRoleCache_Handler,
-		},
-		{
-			MethodName: "MSetPrivateRoleCache",
-			Handler:    _BaseIamManage_MSetPrivateRoleCache_Handler,
-		},
-		{
-			MethodName: "DelPrivateRoleCache",
-			Handler:    _BaseIamManage_DelPrivateRoleCache_Handler,
-		},
-		{
 			MethodName: "AddRole",
 			Handler:    _BaseIamManage_AddRole_Handler,
 		},
@@ -5523,6 +4615,10 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_AddStaff_Handler,
 		},
 		{
+			MethodName: "BatchAddStaff",
+			Handler:    _BaseIamManage_BatchAddStaff_Handler,
+		},
+		{
 			MethodName: "EditStaff",
 			Handler:    _BaseIamManage_EditStaff_Handler,
 		},
@@ -5557,22 +4653,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetStaffCache",
 			Handler:    _BaseIamManage_GetStaffCache_Handler,
-		},
-		{
-			MethodName: "SetStaffCache",
-			Handler:    _BaseIamManage_SetStaffCache_Handler,
-		},
-		{
-			MethodName: "MGetStaffCache",
-			Handler:    _BaseIamManage_MGetStaffCache_Handler,
-		},
-		{
-			MethodName: "MSetStaffCache",
-			Handler:    _BaseIamManage_MSetStaffCache_Handler,
-		},
-		{
-			MethodName: "DelStaffCache",
-			Handler:    _BaseIamManage_DelStaffCache_Handler,
 		},
 		{
 			MethodName: "PublicDetailStaff",

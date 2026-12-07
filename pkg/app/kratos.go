@@ -13,6 +13,7 @@ import (
 	"github.com/go-kratos/kratos/v3/transport/http"
 	conf "github.com/zhixingdx/public/api/config"
 	"github.com/zhixingdx/public/pkg/logger/kratoslog"
+	"github.com/zhixingdx/public/pkg/secret/credentialref"
 	"google.golang.org/protobuf/encoding/protojson"
 )
 
@@ -45,45 +46,45 @@ func NewApp(logger log.Logger, conf *conf.Config, _ *DepsInit, gs *grpc.Server, 
 	)
 }
 
-// UpdateDefaultConfig 根据启动参数更新配置文件
-func UpdateDefaultConfig(conf *conf.Config, id string, name string, version string) *conf.Config {
-	serverName := name
-	if conf.Server != nil {
-		if conf.Server.Id == "" {
-			conf.Server.Id = id
-		}
-		if conf.Server.Name == "" {
-			conf.Server.Name = name
-		}
-		serverName = conf.Server.Name
-		if conf.Server.Version == "" {
-			conf.Server.Version = version
-		}
+// UpdateDefaultConfig 根据启动参数更新配置文件，确保未显式声明 server 节点时仍具备稳定的服务身份供出站调用与可观测信号复用。
+func UpdateDefaultConfig(c *conf.Config, id string, name string, version string) *conf.Config {
+	if c == nil {
+		c = new(conf.Config)
+	}
+	if c.Server == nil {
+		c.Server = new(conf.Server)
+	}
+	if c.Server.Id == "" {
+		c.Server.Id = id
+	}
+	if c.Server.Name == "" {
+		c.Server.Name = name
+	}
+	serverName := c.Server.Name
+	if c.Server.Version == "" {
+		c.Server.Version = version
 	}
 	// 将 server.env 作为可观测性信号环境标识的唯一来源
-	serverEnv := ""
-	if conf.Server != nil {
-		serverEnv = conf.Server.Env
-	}
+	serverEnv := c.Server.Env
 
-	if conf.Trace != nil {
-		if conf.Trace.Service == "" {
-			conf.Trace.Service = serverName
+	if c.Trace != nil {
+		if c.Trace.Service == "" {
+			c.Trace.Service = serverName
 		}
-		if conf.Trace.Env == "" && serverEnv != "" {
-			conf.Trace.Env = serverEnv
+		if c.Trace.Env == "" && serverEnv != "" {
+			c.Trace.Env = serverEnv
 		}
 	}
-	if conf.Metrics != nil {
-		if conf.Metrics.Service == "" {
-			conf.Metrics.Service = serverName
+	if c.Metrics != nil {
+		if c.Metrics.Service == "" {
+			c.Metrics.Service = serverName
 		}
-		if conf.Metrics.Env == "" && serverEnv != "" {
-			conf.Metrics.Env = serverEnv
+		if c.Metrics.Env == "" && serverEnv != "" {
+			c.Metrics.Env = serverEnv
 		}
 	}
 
-	return conf
+	return c
 }
 
 // LoadFileConf 加载文件配置
@@ -129,6 +130,10 @@ func LoadFileConf(flagconf string) (config.Config, *conf.Config) {
 			panic("grpcClientTLS 须同时配置 certFile、keyFile 和 caFile")
 		}
 		bc.GrpcClientTLS = clientTLS
+	}
+	if err := credentialref.ExpandConfig(&bc); err != nil {
+		_ = c.Close()
+		panic(fmt.Errorf("解析部署凭据失败: %w", err))
 	}
 	return c, &bc
 }

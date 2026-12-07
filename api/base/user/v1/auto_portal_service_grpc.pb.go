@@ -26,7 +26,6 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	BaseUserPortal_Health_FullMethodName              = "/api.base.user.BaseUserPortal/Health"
 	BaseUserPortal_GetAppCacheByDomain_FullMethodName = "/api.base.user.BaseUserPortal/GetAppCacheByDomain"
-	BaseUserPortal_GetAuthCache_FullMethodName        = "/api.base.user.BaseUserPortal/GetAuthCache"
 )
 
 // BaseUserPortalClient is the client API for BaseUserPortal service.
@@ -36,9 +35,7 @@ type BaseUserPortalClient interface {
 	// 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// [免权限] 通过访问域名获取应用详情缓存
-	GetAppCacheByDomain(ctx context.Context, in *OneAppByDomainPortalRequest, opts ...grpc.CallOption) (*AppPortalDetailReply, error)
-	// [免权限] 获取认证配置详情缓存
-	GetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthPortalDetailReply, error)
+	GetAppCacheByDomain(ctx context.Context, in *OneAppByDomainRequest, opts ...grpc.CallOption) (*AppPortalDetailReply, error)
 }
 
 type baseUserPortalClient struct {
@@ -59,20 +56,10 @@ func (c *baseUserPortalClient) Health(ctx context.Context, in *emptypb.Empty, op
 	return out, nil
 }
 
-func (c *baseUserPortalClient) GetAppCacheByDomain(ctx context.Context, in *OneAppByDomainPortalRequest, opts ...grpc.CallOption) (*AppPortalDetailReply, error) {
+func (c *baseUserPortalClient) GetAppCacheByDomain(ctx context.Context, in *OneAppByDomainRequest, opts ...grpc.CallOption) (*AppPortalDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AppPortalDetailReply)
 	err := c.cc.Invoke(ctx, BaseUserPortal_GetAppCacheByDomain_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserPortalClient) GetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthPortalDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AuthPortalDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserPortal_GetAuthCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -86,9 +73,7 @@ type BaseUserPortalServer interface {
 	// 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// [免权限] 通过访问域名获取应用详情缓存
-	GetAppCacheByDomain(context.Context, *OneAppByDomainPortalRequest) (*AppPortalDetailReply, error)
-	// [免权限] 获取认证配置详情缓存
-	GetAuthCache(context.Context, *emptypb.Empty) (*AuthPortalDetailReply, error)
+	GetAppCacheByDomain(context.Context, *OneAppByDomainRequest) (*AppPortalDetailReply, error)
 	mustEmbedUnimplementedBaseUserPortalServer()
 }
 
@@ -102,11 +87,8 @@ type UnimplementedBaseUserPortalServer struct{}
 func (UnimplementedBaseUserPortalServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
 }
-func (UnimplementedBaseUserPortalServer) GetAppCacheByDomain(context.Context, *OneAppByDomainPortalRequest) (*AppPortalDetailReply, error) {
+func (UnimplementedBaseUserPortalServer) GetAppCacheByDomain(context.Context, *OneAppByDomainRequest) (*AppPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAppCacheByDomain not implemented")
-}
-func (UnimplementedBaseUserPortalServer) GetAuthCache(context.Context, *emptypb.Empty) (*AuthPortalDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetAuthCache not implemented")
 }
 func (UnimplementedBaseUserPortalServer) mustEmbedUnimplementedBaseUserPortalServer() {}
 func (UnimplementedBaseUserPortalServer) testEmbeddedByValue()                        {}
@@ -148,7 +130,7 @@ func _BaseUserPortal_Health_Handler(srv interface{}, ctx context.Context, dec fu
 }
 
 func _BaseUserPortal_GetAppCacheByDomain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneAppByDomainPortalRequest)
+	in := new(OneAppByDomainRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -160,25 +142,7 @@ func _BaseUserPortal_GetAppCacheByDomain_Handler(srv interface{}, ctx context.Co
 		FullMethod: BaseUserPortal_GetAppCacheByDomain_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserPortalServer).GetAppCacheByDomain(ctx, req.(*OneAppByDomainPortalRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserPortal_GetAuthCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserPortalServer).GetAuthCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserPortal_GetAuthCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserPortalServer).GetAuthCache(ctx, req.(*emptypb.Empty))
+		return srv.(BaseUserPortalServer).GetAppCacheByDomain(ctx, req.(*OneAppByDomainRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -197,10 +161,6 @@ var BaseUserPortal_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAppCacheByDomain",
 			Handler:    _BaseUserPortal_GetAppCacheByDomain_Handler,
-		},
-		{
-			MethodName: "GetAuthCache",
-			Handler:    _BaseUserPortal_GetAuthCache_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

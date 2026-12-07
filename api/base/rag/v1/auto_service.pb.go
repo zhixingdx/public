@@ -30,7 +30,7 @@ var File_base_rag_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_base_rag_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1ebase/rag/v1/auto_service.proto\x12\fapi.base.rag\x1a\x19apicommon/v1/common.proto\x1a\x1ebase/rag/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xef\x9a\x01\n" +
+	"\x1ebase/rag/v1/auto_service.proto\x12\fapi.base.rag\x1a\x19apicommon/v1/common.proto\x1a\x1ebase/rag/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xbe\x8f\x01\n" +
 	"\rBaseRagManage\x12Z\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/base/rag/manage/health\x12\x93\x01\n" +
 	"\x12DetailIndexBinding\x12$.api.base.rag.OneIndexBindingRequest\x1a%.api.base.rag.IndexBindingDetailReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/rag/manage/indexBinding/detail\x12\x92\x01\n" +
@@ -59,14 +59,14 @@ const file_base_rag_v1_auto_service_proto_rawDesc = "" +
 	"\x11ListIndexJobStage\x12&.api.base.rag.ListIndexJobStageRequest\x1a$.api.base.rag.IndexJobStageListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/rag/manage/indexJobStage/list\x12\x97\x01\n" +
 	"\x13DetailIndexedSource\x12%.api.base.rag.OneIndexedSourceRequest\x1a&.api.base.rag.IndexedSourceDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/rag/manage/indexedSource/detail\x12\x96\x01\n" +
 	"\x12MultiIndexedSource\x12'.api.base.rag.MultiIndexedSourceRequest\x1a%.api.base.rag.IndexedSourceMultiReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/rag/manage/indexedSource/multi\x12\xa0\x01\n" +
-	"\x15QueryOneIndexedSource\x12'.api.base.rag.QueryIndexedSourceRequest\x1a&.api.base.rag.IndexedSourceDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/rag/manage/indexedSource/queryOne\x12\x98\x01\n" +
-	"\x12QueryIndexedSource\x12'.api.base.rag.QueryIndexedSourceRequest\x1a$.api.base.rag.IndexedSourceRowsReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/rag/manage/indexedSource/query\x12\x89\x01\n" +
+	"\x15QueryOneIndexedSource\x12'.api.base.rag.QueryIndexedSourceRequest\x1a&.api.base.rag.IndexedSourceDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/rag/manage/indexedSource/queryOne\x12\x99\x01\n" +
+	"\x12QueryIndexedSource\x12'.api.base.rag.QueryIndexedSourceRequest\x1a%.api.base.rag.IndexedSourceMultiReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/rag/manage/indexedSource/query\x12\x89\x01\n" +
 	"\x12CountIndexedSource\x12'.api.base.rag.QueryIndexedSourceRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/rag/manage/indexedSource/count\x12\x95\x01\n" +
 	"\x11ListIndexedSource\x12&.api.base.rag.ListIndexedSourceRequest\x1a$.api.base.rag.IndexedSourceListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/rag/manage/indexedSource/list\x12\x9b\x01\n" +
 	"\x14DetailKnowledgeChunk\x12&.api.base.rag.OneKnowledgeChunkRequest\x1a'.api.base.rag.KnowledgeChunkDetailReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/rag/manage/knowledgeChunk/detail\x12\x9a\x01\n" +
 	"\x13MultiKnowledgeChunk\x12(.api.base.rag.MultiKnowledgeChunkRequest\x1a&.api.base.rag.KnowledgeChunkMultiReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/rag/manage/knowledgeChunk/multi\x12\xa4\x01\n" +
-	"\x16QueryOneKnowledgeChunk\x12(.api.base.rag.QueryKnowledgeChunkRequest\x1a'.api.base.rag.KnowledgeChunkDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/rag/manage/knowledgeChunk/queryOne\x12\x9d\x01\n" +
-	"\x13QueryKnowledgeChunk\x12(.api.base.rag.QueryKnowledgeChunkRequest\x1a&.api.base.rag.KnowledgeChunkMultiReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/rag/manage/knowledgeChunk/query\x12\x8c\x01\n" +
+	"\x16QueryOneKnowledgeChunk\x12(.api.base.rag.QueryKnowledgeChunkRequest\x1a'.api.base.rag.KnowledgeChunkDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/rag/manage/knowledgeChunk/queryOne\x12\x9c\x01\n" +
+	"\x13QueryKnowledgeChunk\x12(.api.base.rag.QueryKnowledgeChunkRequest\x1a%.api.base.rag.KnowledgeChunkRowsReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/rag/manage/knowledgeChunk/query\x12\x8c\x01\n" +
 	"\x13CountKnowledgeChunk\x12(.api.base.rag.QueryKnowledgeChunkRequest\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/rag/manage/knowledgeChunk/count\x12\x99\x01\n" +
 	"\x12ListKnowledgeChunk\x12'.api.base.rag.ListKnowledgeChunkRequest\x1a%.api.base.rag.KnowledgeChunkListReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/rag/manage/knowledgeChunk/list\x12\x8c\x01\n" +
 	"\x0eAddModelConfig\x12#.api.base.rag.AddModelConfigRequest\x1a$.api.base.rag.ModelConfigDetailReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/rag/manage/modelConfig/add\x12\x8f\x01\n" +
@@ -79,12 +79,7 @@ const file_base_rag_v1_auto_service_proto_rawDesc = "" +
 	"\x10CountModelConfig\x12%.api.base.rag.QueryModelConfigRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/rag/manage/modelConfig/count\x12\x8d\x01\n" +
 	"\x0fListModelConfig\x12$.api.base.rag.ListModelConfigRequest\x1a\".api.base.rag.ModelConfigListReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/rag/manage/modelConfig/list\x12\x85\x01\n" +
 	"\x11EnableModelConfig\x12%.api.base.rag.MultiModelConfigRequest\x1a\x15.api.apicommon.BigNum\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/rag/manage/modelConfig/enable\x12\x87\x01\n" +
-	"\x12DisableModelConfig\x12%.api.base.rag.MultiModelConfigRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/rag/manage/modelConfig/disable\x12\x93\x01\n" +
-	"\x13GetModelConfigCache\x12#.api.base.rag.OneModelConfigRequest\x1a$.api.base.rag.ModelConfigDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/rag/manage/modelConfig/getCache\x12\x85\x01\n" +
-	"\x13SetModelConfigCache\x12#.api.base.rag.OneModelConfigRequest\x1a\x13.api.apicommon.Bool\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/rag/manage/modelConfig/setCache\x12\x99\x01\n" +
-	"\x14MGetModelConfigCache\x12%.api.base.rag.MultiModelConfigRequest\x1a#.api.base.rag.ModelConfigMultiReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/rag/manage/modelConfig/mGetCache\x12\x89\x01\n" +
-	"\x14MSetModelConfigCache\x12%.api.base.rag.MultiModelConfigRequest\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/rag/manage/modelConfig/mSetCache\x12\x87\x01\n" +
-	"\x13DelModelConfigCache\x12%.api.base.rag.MultiModelConfigRequest\x1a\x13.api.apicommon.Bool\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/rag/manage/modelConfig/delCache\x12\x90\x01\n" +
+	"\x12DisableModelConfig\x12%.api.base.rag.MultiModelConfigRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/rag/manage/modelConfig/disable\x12\x90\x01\n" +
 	"\x0fAddModelDefault\x12$.api.base.rag.AddModelDefaultRequest\x1a%.api.base.rag.ModelDefaultDetailReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/rag/manage/modelDefault/add\x12\x93\x01\n" +
 	"\x10EditModelDefault\x12%.api.base.rag.EditModelDefaultRequest\x1a%.api.base.rag.ModelDefaultDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/rag/manage/modelDefault/edit\x12\x93\x01\n" +
 	"\x12DetailModelDefault\x12$.api.base.rag.OneModelDefaultRequest\x1a%.api.base.rag.ModelDefaultDetailReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/rag/manage/modelDefault/detail\x12\x92\x01\n" +
@@ -93,12 +88,7 @@ const file_base_rag_v1_auto_service_proto_rawDesc = "" +
 	"\x14QueryOneModelDefault\x12&.api.base.rag.QueryModelDefaultRequest\x1a%.api.base.rag.ModelDefaultDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/rag/manage/modelDefault/queryOne\x12\x95\x01\n" +
 	"\x11QueryModelDefault\x12&.api.base.rag.QueryModelDefaultRequest\x1a$.api.base.rag.ModelDefaultMultiReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/rag/manage/modelDefault/query\x12\x86\x01\n" +
 	"\x11CountModelDefault\x12&.api.base.rag.QueryModelDefaultRequest\x1a\x15.api.apicommon.BigNum\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/rag/manage/modelDefault/count\x12\x91\x01\n" +
-	"\x10ListModelDefault\x12%.api.base.rag.ListModelDefaultRequest\x1a#.api.base.rag.ModelDefaultListReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/rag/manage/modelDefault/list\x12\x97\x01\n" +
-	"\x14GetModelDefaultCache\x12$.api.base.rag.OneModelDefaultRequest\x1a%.api.base.rag.ModelDefaultDetailReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/rag/manage/modelDefault/getCache\x12\x88\x01\n" +
-	"\x14SetModelDefaultCache\x12$.api.base.rag.OneModelDefaultRequest\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/rag/manage/modelDefault/setCache\x12\x9d\x01\n" +
-	"\x15MGetModelDefaultCache\x12&.api.base.rag.MultiModelDefaultRequest\x1a$.api.base.rag.ModelDefaultMultiReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/rag/manage/modelDefault/mGetCache\x12\x8c\x01\n" +
-	"\x15MSetModelDefaultCache\x12&.api.base.rag.MultiModelDefaultRequest\x1a\x13.api.apicommon.Bool\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/rag/manage/modelDefault/mSetCache\x12\x8a\x01\n" +
-	"\x14DelModelDefaultCache\x12&.api.base.rag.MultiModelDefaultRequest\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/rag/manage/modelDefault/delCache\x12\x83\x01\n" +
+	"\x10ListModelDefault\x12%.api.base.rag.ListModelDefaultRequest\x1a#.api.base.rag.ModelDefaultListReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/rag/manage/modelDefault/list\x12\x83\x01\n" +
 	"\x0eDetailPipeline\x12 .api.base.rag.OnePipelineRequest\x1a!.api.base.rag.PipelineDetailReply\",\x82\xd3\xe4\x93\x02&\x12$/api/base/rag/manage/pipeline/detail\x12\x82\x01\n" +
 	"\rMultiPipeline\x12\".api.base.rag.MultiPipelineRequest\x1a .api.base.rag.PipelineMultiReply\"+\x82\xd3\xe4\x93\x02%\x12#/api/base/rag/manage/pipeline/multi\x12\x8c\x01\n" +
 	"\x10QueryOnePipeline\x12\".api.base.rag.QueryPipelineRequest\x1a!.api.base.rag.PipelineDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/rag/manage/pipeline/queryOne\x12\x84\x01\n" +
@@ -255,10 +245,10 @@ var file_base_rag_v1_auto_service_proto_goTypes = []any{
 	(*IndexJobStageListReply)(nil),                 // 90: api.base.rag.IndexJobStageListReply
 	(*IndexedSourceDetailReply)(nil),               // 91: api.base.rag.IndexedSourceDetailReply
 	(*IndexedSourceMultiReply)(nil),                // 92: api.base.rag.IndexedSourceMultiReply
-	(*IndexedSourceRowsReply)(nil),                 // 93: api.base.rag.IndexedSourceRowsReply
-	(*IndexedSourceListReply)(nil),                 // 94: api.base.rag.IndexedSourceListReply
-	(*KnowledgeChunkDetailReply)(nil),              // 95: api.base.rag.KnowledgeChunkDetailReply
-	(*KnowledgeChunkMultiReply)(nil),               // 96: api.base.rag.KnowledgeChunkMultiReply
+	(*IndexedSourceListReply)(nil),                 // 93: api.base.rag.IndexedSourceListReply
+	(*KnowledgeChunkDetailReply)(nil),              // 94: api.base.rag.KnowledgeChunkDetailReply
+	(*KnowledgeChunkMultiReply)(nil),               // 95: api.base.rag.KnowledgeChunkMultiReply
+	(*KnowledgeChunkRowsReply)(nil),                // 96: api.base.rag.KnowledgeChunkRowsReply
 	(*KnowledgeChunkListReply)(nil),                // 97: api.base.rag.KnowledgeChunkListReply
 	(*ModelConfigDetailReply)(nil),                 // 98: api.base.rag.ModelConfigDetailReply
 	(*ModelConfigMultiReply)(nil),                  // 99: api.base.rag.ModelConfigMultiReply
@@ -338,214 +328,194 @@ var file_base_rag_v1_auto_service_proto_depIdxs = []int32{
 	30,  // 45: api.base.rag.BaseRagManage.ListModelConfig:input_type -> api.base.rag.ListModelConfigRequest
 	28,  // 46: api.base.rag.BaseRagManage.EnableModelConfig:input_type -> api.base.rag.MultiModelConfigRequest
 	28,  // 47: api.base.rag.BaseRagManage.DisableModelConfig:input_type -> api.base.rag.MultiModelConfigRequest
-	27,  // 48: api.base.rag.BaseRagManage.GetModelConfigCache:input_type -> api.base.rag.OneModelConfigRequest
-	27,  // 49: api.base.rag.BaseRagManage.SetModelConfigCache:input_type -> api.base.rag.OneModelConfigRequest
-	28,  // 50: api.base.rag.BaseRagManage.MGetModelConfigCache:input_type -> api.base.rag.MultiModelConfigRequest
-	28,  // 51: api.base.rag.BaseRagManage.MSetModelConfigCache:input_type -> api.base.rag.MultiModelConfigRequest
-	28,  // 52: api.base.rag.BaseRagManage.DelModelConfigCache:input_type -> api.base.rag.MultiModelConfigRequest
-	31,  // 53: api.base.rag.BaseRagManage.AddModelDefault:input_type -> api.base.rag.AddModelDefaultRequest
-	32,  // 54: api.base.rag.BaseRagManage.EditModelDefault:input_type -> api.base.rag.EditModelDefaultRequest
-	33,  // 55: api.base.rag.BaseRagManage.DetailModelDefault:input_type -> api.base.rag.OneModelDefaultRequest
-	34,  // 56: api.base.rag.BaseRagManage.MultiModelDefault:input_type -> api.base.rag.MultiModelDefaultRequest
-	34,  // 57: api.base.rag.BaseRagManage.DelModelDefault:input_type -> api.base.rag.MultiModelDefaultRequest
-	35,  // 58: api.base.rag.BaseRagManage.QueryOneModelDefault:input_type -> api.base.rag.QueryModelDefaultRequest
-	35,  // 59: api.base.rag.BaseRagManage.QueryModelDefault:input_type -> api.base.rag.QueryModelDefaultRequest
-	35,  // 60: api.base.rag.BaseRagManage.CountModelDefault:input_type -> api.base.rag.QueryModelDefaultRequest
-	36,  // 61: api.base.rag.BaseRagManage.ListModelDefault:input_type -> api.base.rag.ListModelDefaultRequest
-	33,  // 62: api.base.rag.BaseRagManage.GetModelDefaultCache:input_type -> api.base.rag.OneModelDefaultRequest
-	33,  // 63: api.base.rag.BaseRagManage.SetModelDefaultCache:input_type -> api.base.rag.OneModelDefaultRequest
-	34,  // 64: api.base.rag.BaseRagManage.MGetModelDefaultCache:input_type -> api.base.rag.MultiModelDefaultRequest
-	34,  // 65: api.base.rag.BaseRagManage.MSetModelDefaultCache:input_type -> api.base.rag.MultiModelDefaultRequest
-	34,  // 66: api.base.rag.BaseRagManage.DelModelDefaultCache:input_type -> api.base.rag.MultiModelDefaultRequest
-	37,  // 67: api.base.rag.BaseRagManage.DetailPipeline:input_type -> api.base.rag.OnePipelineRequest
-	38,  // 68: api.base.rag.BaseRagManage.MultiPipeline:input_type -> api.base.rag.MultiPipelineRequest
-	39,  // 69: api.base.rag.BaseRagManage.QueryOnePipeline:input_type -> api.base.rag.QueryPipelineRequest
-	39,  // 70: api.base.rag.BaseRagManage.QueryPipeline:input_type -> api.base.rag.QueryPipelineRequest
-	39,  // 71: api.base.rag.BaseRagManage.CountPipeline:input_type -> api.base.rag.QueryPipelineRequest
-	40,  // 72: api.base.rag.BaseRagManage.ListPipeline:input_type -> api.base.rag.ListPipelineRequest
-	41,  // 73: api.base.rag.BaseRagManage.AddPipeline:input_type -> api.base.rag.AddPipelineRequest
-	42,  // 74: api.base.rag.BaseRagManage.AddPipelineDraft:input_type -> api.base.rag.AddPipelineDraftRequest
-	43,  // 75: api.base.rag.BaseRagManage.EditPipelineDraft:input_type -> api.base.rag.EditPipelineDraftRequest
-	44,  // 76: api.base.rag.BaseRagManage.PublishPipelineDraft:input_type -> api.base.rag.PublishPipelineDraftRequest
-	45,  // 77: api.base.rag.BaseRagManage.DelPipelineDraft:input_type -> api.base.rag.DelPipelineDraftRequest
-	46,  // 78: api.base.rag.BaseRagManage.DeprecatePipelineVersion:input_type -> api.base.rag.OnePipelineVersionRequest
-	47,  // 79: api.base.rag.BaseRagManage.ActivatePipelineVersion:input_type -> api.base.rag.ActivatePipelineVersionRequest
-	48,  // 80: api.base.rag.BaseRagManage.AddPipelineMatchRule:input_type -> api.base.rag.AddPipelineMatchRuleRequest
-	49,  // 81: api.base.rag.BaseRagManage.EditPipelineMatchRule:input_type -> api.base.rag.EditPipelineMatchRuleRequest
-	50,  // 82: api.base.rag.BaseRagManage.DetailPipelineMatchRule:input_type -> api.base.rag.OnePipelineMatchRuleRequest
-	51,  // 83: api.base.rag.BaseRagManage.MultiPipelineMatchRule:input_type -> api.base.rag.MultiPipelineMatchRuleRequest
-	51,  // 84: api.base.rag.BaseRagManage.DelPipelineMatchRule:input_type -> api.base.rag.MultiPipelineMatchRuleRequest
-	52,  // 85: api.base.rag.BaseRagManage.QueryOnePipelineMatchRule:input_type -> api.base.rag.QueryPipelineMatchRuleRequest
-	52,  // 86: api.base.rag.BaseRagManage.QueryPipelineMatchRule:input_type -> api.base.rag.QueryPipelineMatchRuleRequest
-	52,  // 87: api.base.rag.BaseRagManage.CountPipelineMatchRule:input_type -> api.base.rag.QueryPipelineMatchRuleRequest
-	53,  // 88: api.base.rag.BaseRagManage.ListPipelineMatchRule:input_type -> api.base.rag.ListPipelineMatchRuleRequest
-	51,  // 89: api.base.rag.BaseRagManage.EnablePipelineMatchRule:input_type -> api.base.rag.MultiPipelineMatchRuleRequest
-	51,  // 90: api.base.rag.BaseRagManage.DisablePipelineMatchRule:input_type -> api.base.rag.MultiPipelineMatchRuleRequest
-	46,  // 91: api.base.rag.BaseRagManage.DetailPipelineVersion:input_type -> api.base.rag.OnePipelineVersionRequest
-	54,  // 92: api.base.rag.BaseRagManage.MultiPipelineVersion:input_type -> api.base.rag.MultiPipelineVersionRequest
-	55,  // 93: api.base.rag.BaseRagManage.QueryOnePipelineVersion:input_type -> api.base.rag.QueryPipelineVersionRequest
-	55,  // 94: api.base.rag.BaseRagManage.QueryPipelineVersion:input_type -> api.base.rag.QueryPipelineVersionRequest
-	55,  // 95: api.base.rag.BaseRagManage.CountPipelineVersion:input_type -> api.base.rag.QueryPipelineVersionRequest
-	56,  // 96: api.base.rag.BaseRagManage.ListPipelineVersion:input_type -> api.base.rag.ListPipelineVersionRequest
-	57,  // 97: api.base.rag.BaseRagManage.AddProcessorDefinition:input_type -> api.base.rag.AddProcessorDefinitionRequest
-	58,  // 98: api.base.rag.BaseRagManage.EditProcessorDefinition:input_type -> api.base.rag.EditProcessorDefinitionRequest
-	59,  // 99: api.base.rag.BaseRagManage.DetailProcessorDefinition:input_type -> api.base.rag.OneProcessorDefinitionRequest
-	60,  // 100: api.base.rag.BaseRagManage.MultiProcessorDefinition:input_type -> api.base.rag.MultiProcessorDefinitionRequest
-	60,  // 101: api.base.rag.BaseRagManage.DelProcessorDefinition:input_type -> api.base.rag.MultiProcessorDefinitionRequest
-	61,  // 102: api.base.rag.BaseRagManage.QueryOneProcessorDefinition:input_type -> api.base.rag.QueryProcessorDefinitionRequest
-	61,  // 103: api.base.rag.BaseRagManage.QueryProcessorDefinition:input_type -> api.base.rag.QueryProcessorDefinitionRequest
-	61,  // 104: api.base.rag.BaseRagManage.CountProcessorDefinition:input_type -> api.base.rag.QueryProcessorDefinitionRequest
-	62,  // 105: api.base.rag.BaseRagManage.ListProcessorDefinition:input_type -> api.base.rag.ListProcessorDefinitionRequest
-	60,  // 106: api.base.rag.BaseRagManage.EnableProcessorDefinition:input_type -> api.base.rag.MultiProcessorDefinitionRequest
-	60,  // 107: api.base.rag.BaseRagManage.DisableProcessorDefinition:input_type -> api.base.rag.MultiProcessorDefinitionRequest
-	63,  // 108: api.base.rag.BaseRagManage.DetailRetrievalProfile:input_type -> api.base.rag.OneRetrievalProfileRequest
-	64,  // 109: api.base.rag.BaseRagManage.MultiRetrievalProfile:input_type -> api.base.rag.MultiRetrievalProfileRequest
-	65,  // 110: api.base.rag.BaseRagManage.QueryOneRetrievalProfile:input_type -> api.base.rag.QueryRetrievalProfileRequest
-	65,  // 111: api.base.rag.BaseRagManage.QueryRetrievalProfile:input_type -> api.base.rag.QueryRetrievalProfileRequest
-	65,  // 112: api.base.rag.BaseRagManage.CountRetrievalProfile:input_type -> api.base.rag.QueryRetrievalProfileRequest
-	66,  // 113: api.base.rag.BaseRagManage.ListRetrievalProfile:input_type -> api.base.rag.ListRetrievalProfileRequest
-	67,  // 114: api.base.rag.BaseRagManage.AddRetrievalProfile:input_type -> api.base.rag.AddRetrievalProfileRequest
-	68,  // 115: api.base.rag.BaseRagManage.AddRetrievalProfileDraft:input_type -> api.base.rag.AddRetrievalProfileDraftRequest
-	69,  // 116: api.base.rag.BaseRagManage.EditRetrievalProfileDraft:input_type -> api.base.rag.EditRetrievalProfileDraftRequest
-	70,  // 117: api.base.rag.BaseRagManage.PublishRetrievalProfileDraft:input_type -> api.base.rag.PublishRetrievalProfileDraftRequest
-	71,  // 118: api.base.rag.BaseRagManage.DelRetrievalProfileDraft:input_type -> api.base.rag.DelRetrievalProfileDraftRequest
-	72,  // 119: api.base.rag.BaseRagManage.DeprecateRetrievalProfileVersion:input_type -> api.base.rag.OneRetrievalProfileVersionRequest
-	73,  // 120: api.base.rag.BaseRagManage.ActivateRetrievalProfileVersion:input_type -> api.base.rag.ActivateRetrievalProfileVersionRequest
-	72,  // 121: api.base.rag.BaseRagManage.DetailRetrievalProfileVersion:input_type -> api.base.rag.OneRetrievalProfileVersionRequest
-	74,  // 122: api.base.rag.BaseRagManage.MultiRetrievalProfileVersion:input_type -> api.base.rag.MultiRetrievalProfileVersionRequest
-	75,  // 123: api.base.rag.BaseRagManage.QueryOneRetrievalProfileVersion:input_type -> api.base.rag.QueryRetrievalProfileVersionRequest
-	75,  // 124: api.base.rag.BaseRagManage.QueryRetrievalProfileVersion:input_type -> api.base.rag.QueryRetrievalProfileVersionRequest
-	75,  // 125: api.base.rag.BaseRagManage.CountRetrievalProfileVersion:input_type -> api.base.rag.QueryRetrievalProfileVersionRequest
-	76,  // 126: api.base.rag.BaseRagManage.ListRetrievalProfileVersion:input_type -> api.base.rag.ListRetrievalProfileVersionRequest
-	77,  // 127: api.base.rag.BaseRagManage.Health:output_type -> api.apicommon.Bool
-	78,  // 128: api.base.rag.BaseRagManage.DetailIndexBinding:output_type -> api.base.rag.IndexBindingDetailReply
-	79,  // 129: api.base.rag.BaseRagManage.MultiIndexBinding:output_type -> api.base.rag.IndexBindingMultiReply
-	78,  // 130: api.base.rag.BaseRagManage.QueryOneIndexBinding:output_type -> api.base.rag.IndexBindingDetailReply
-	79,  // 131: api.base.rag.BaseRagManage.QueryIndexBinding:output_type -> api.base.rag.IndexBindingMultiReply
-	80,  // 132: api.base.rag.BaseRagManage.CountIndexBinding:output_type -> api.apicommon.BigNum
-	81,  // 133: api.base.rag.BaseRagManage.ListIndexBinding:output_type -> api.base.rag.IndexBindingListReply
-	82,  // 134: api.base.rag.BaseRagManage.DetailIndexCollection:output_type -> api.base.rag.IndexCollectionDetailReply
-	83,  // 135: api.base.rag.BaseRagManage.MultiIndexCollection:output_type -> api.base.rag.IndexCollectionMultiReply
-	82,  // 136: api.base.rag.BaseRagManage.QueryOneIndexCollection:output_type -> api.base.rag.IndexCollectionDetailReply
-	83,  // 137: api.base.rag.BaseRagManage.QueryIndexCollection:output_type -> api.base.rag.IndexCollectionMultiReply
-	80,  // 138: api.base.rag.BaseRagManage.CountIndexCollection:output_type -> api.apicommon.BigNum
-	84,  // 139: api.base.rag.BaseRagManage.ListIndexCollection:output_type -> api.base.rag.IndexCollectionListReply
-	85,  // 140: api.base.rag.BaseRagManage.DetailIndexJob:output_type -> api.base.rag.IndexJobDetailReply
-	86,  // 141: api.base.rag.BaseRagManage.MultiIndexJob:output_type -> api.base.rag.IndexJobMultiReply
-	85,  // 142: api.base.rag.BaseRagManage.QueryOneIndexJob:output_type -> api.base.rag.IndexJobDetailReply
-	86,  // 143: api.base.rag.BaseRagManage.QueryIndexJob:output_type -> api.base.rag.IndexJobMultiReply
-	80,  // 144: api.base.rag.BaseRagManage.CountIndexJob:output_type -> api.apicommon.BigNum
-	87,  // 145: api.base.rag.BaseRagManage.ListIndexJob:output_type -> api.base.rag.IndexJobListReply
-	88,  // 146: api.base.rag.BaseRagManage.DetailIndexJobStage:output_type -> api.base.rag.IndexJobStageDetailReply
-	89,  // 147: api.base.rag.BaseRagManage.MultiIndexJobStage:output_type -> api.base.rag.IndexJobStageMultiReply
-	88,  // 148: api.base.rag.BaseRagManage.QueryOneIndexJobStage:output_type -> api.base.rag.IndexJobStageDetailReply
-	89,  // 149: api.base.rag.BaseRagManage.QueryIndexJobStage:output_type -> api.base.rag.IndexJobStageMultiReply
-	80,  // 150: api.base.rag.BaseRagManage.CountIndexJobStage:output_type -> api.apicommon.BigNum
-	90,  // 151: api.base.rag.BaseRagManage.ListIndexJobStage:output_type -> api.base.rag.IndexJobStageListReply
-	91,  // 152: api.base.rag.BaseRagManage.DetailIndexedSource:output_type -> api.base.rag.IndexedSourceDetailReply
-	92,  // 153: api.base.rag.BaseRagManage.MultiIndexedSource:output_type -> api.base.rag.IndexedSourceMultiReply
-	91,  // 154: api.base.rag.BaseRagManage.QueryOneIndexedSource:output_type -> api.base.rag.IndexedSourceDetailReply
-	93,  // 155: api.base.rag.BaseRagManage.QueryIndexedSource:output_type -> api.base.rag.IndexedSourceRowsReply
-	80,  // 156: api.base.rag.BaseRagManage.CountIndexedSource:output_type -> api.apicommon.BigNum
-	94,  // 157: api.base.rag.BaseRagManage.ListIndexedSource:output_type -> api.base.rag.IndexedSourceListReply
-	95,  // 158: api.base.rag.BaseRagManage.DetailKnowledgeChunk:output_type -> api.base.rag.KnowledgeChunkDetailReply
-	96,  // 159: api.base.rag.BaseRagManage.MultiKnowledgeChunk:output_type -> api.base.rag.KnowledgeChunkMultiReply
-	95,  // 160: api.base.rag.BaseRagManage.QueryOneKnowledgeChunk:output_type -> api.base.rag.KnowledgeChunkDetailReply
-	96,  // 161: api.base.rag.BaseRagManage.QueryKnowledgeChunk:output_type -> api.base.rag.KnowledgeChunkMultiReply
-	80,  // 162: api.base.rag.BaseRagManage.CountKnowledgeChunk:output_type -> api.apicommon.BigNum
-	97,  // 163: api.base.rag.BaseRagManage.ListKnowledgeChunk:output_type -> api.base.rag.KnowledgeChunkListReply
-	98,  // 164: api.base.rag.BaseRagManage.AddModelConfig:output_type -> api.base.rag.ModelConfigDetailReply
-	98,  // 165: api.base.rag.BaseRagManage.EditModelConfig:output_type -> api.base.rag.ModelConfigDetailReply
-	98,  // 166: api.base.rag.BaseRagManage.DetailModelConfig:output_type -> api.base.rag.ModelConfigDetailReply
-	99,  // 167: api.base.rag.BaseRagManage.MultiModelConfig:output_type -> api.base.rag.ModelConfigMultiReply
-	80,  // 168: api.base.rag.BaseRagManage.DelModelConfig:output_type -> api.apicommon.BigNum
-	98,  // 169: api.base.rag.BaseRagManage.QueryOneModelConfig:output_type -> api.base.rag.ModelConfigDetailReply
-	99,  // 170: api.base.rag.BaseRagManage.QueryModelConfig:output_type -> api.base.rag.ModelConfigMultiReply
-	80,  // 171: api.base.rag.BaseRagManage.CountModelConfig:output_type -> api.apicommon.BigNum
-	100, // 172: api.base.rag.BaseRagManage.ListModelConfig:output_type -> api.base.rag.ModelConfigListReply
-	80,  // 173: api.base.rag.BaseRagManage.EnableModelConfig:output_type -> api.apicommon.BigNum
-	80,  // 174: api.base.rag.BaseRagManage.DisableModelConfig:output_type -> api.apicommon.BigNum
-	98,  // 175: api.base.rag.BaseRagManage.GetModelConfigCache:output_type -> api.base.rag.ModelConfigDetailReply
-	77,  // 176: api.base.rag.BaseRagManage.SetModelConfigCache:output_type -> api.apicommon.Bool
-	99,  // 177: api.base.rag.BaseRagManage.MGetModelConfigCache:output_type -> api.base.rag.ModelConfigMultiReply
-	77,  // 178: api.base.rag.BaseRagManage.MSetModelConfigCache:output_type -> api.apicommon.Bool
-	77,  // 179: api.base.rag.BaseRagManage.DelModelConfigCache:output_type -> api.apicommon.Bool
-	101, // 180: api.base.rag.BaseRagManage.AddModelDefault:output_type -> api.base.rag.ModelDefaultDetailReply
-	101, // 181: api.base.rag.BaseRagManage.EditModelDefault:output_type -> api.base.rag.ModelDefaultDetailReply
-	101, // 182: api.base.rag.BaseRagManage.DetailModelDefault:output_type -> api.base.rag.ModelDefaultDetailReply
-	102, // 183: api.base.rag.BaseRagManage.MultiModelDefault:output_type -> api.base.rag.ModelDefaultMultiReply
-	80,  // 184: api.base.rag.BaseRagManage.DelModelDefault:output_type -> api.apicommon.BigNum
-	101, // 185: api.base.rag.BaseRagManage.QueryOneModelDefault:output_type -> api.base.rag.ModelDefaultDetailReply
-	102, // 186: api.base.rag.BaseRagManage.QueryModelDefault:output_type -> api.base.rag.ModelDefaultMultiReply
-	80,  // 187: api.base.rag.BaseRagManage.CountModelDefault:output_type -> api.apicommon.BigNum
-	103, // 188: api.base.rag.BaseRagManage.ListModelDefault:output_type -> api.base.rag.ModelDefaultListReply
-	101, // 189: api.base.rag.BaseRagManage.GetModelDefaultCache:output_type -> api.base.rag.ModelDefaultDetailReply
-	77,  // 190: api.base.rag.BaseRagManage.SetModelDefaultCache:output_type -> api.apicommon.Bool
-	102, // 191: api.base.rag.BaseRagManage.MGetModelDefaultCache:output_type -> api.base.rag.ModelDefaultMultiReply
-	77,  // 192: api.base.rag.BaseRagManage.MSetModelDefaultCache:output_type -> api.apicommon.Bool
-	77,  // 193: api.base.rag.BaseRagManage.DelModelDefaultCache:output_type -> api.apicommon.Bool
-	104, // 194: api.base.rag.BaseRagManage.DetailPipeline:output_type -> api.base.rag.PipelineDetailReply
-	105, // 195: api.base.rag.BaseRagManage.MultiPipeline:output_type -> api.base.rag.PipelineMultiReply
-	104, // 196: api.base.rag.BaseRagManage.QueryOnePipeline:output_type -> api.base.rag.PipelineDetailReply
-	106, // 197: api.base.rag.BaseRagManage.QueryPipeline:output_type -> api.base.rag.PipelineRowsReply
-	80,  // 198: api.base.rag.BaseRagManage.CountPipeline:output_type -> api.apicommon.BigNum
-	107, // 199: api.base.rag.BaseRagManage.ListPipeline:output_type -> api.base.rag.PipelineListReply
-	104, // 200: api.base.rag.BaseRagManage.AddPipeline:output_type -> api.base.rag.PipelineDetailReply
-	104, // 201: api.base.rag.BaseRagManage.AddPipelineDraft:output_type -> api.base.rag.PipelineDetailReply
-	104, // 202: api.base.rag.BaseRagManage.EditPipelineDraft:output_type -> api.base.rag.PipelineDetailReply
-	104, // 203: api.base.rag.BaseRagManage.PublishPipelineDraft:output_type -> api.base.rag.PipelineDetailReply
-	104, // 204: api.base.rag.BaseRagManage.DelPipelineDraft:output_type -> api.base.rag.PipelineDetailReply
-	104, // 205: api.base.rag.BaseRagManage.DeprecatePipelineVersion:output_type -> api.base.rag.PipelineDetailReply
-	104, // 206: api.base.rag.BaseRagManage.ActivatePipelineVersion:output_type -> api.base.rag.PipelineDetailReply
-	108, // 207: api.base.rag.BaseRagManage.AddPipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleDetailReply
-	108, // 208: api.base.rag.BaseRagManage.EditPipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleDetailReply
-	108, // 209: api.base.rag.BaseRagManage.DetailPipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleDetailReply
-	109, // 210: api.base.rag.BaseRagManage.MultiPipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleMultiReply
-	80,  // 211: api.base.rag.BaseRagManage.DelPipelineMatchRule:output_type -> api.apicommon.BigNum
-	108, // 212: api.base.rag.BaseRagManage.QueryOnePipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleDetailReply
-	109, // 213: api.base.rag.BaseRagManage.QueryPipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleMultiReply
-	80,  // 214: api.base.rag.BaseRagManage.CountPipelineMatchRule:output_type -> api.apicommon.BigNum
-	110, // 215: api.base.rag.BaseRagManage.ListPipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleListReply
-	80,  // 216: api.base.rag.BaseRagManage.EnablePipelineMatchRule:output_type -> api.apicommon.BigNum
-	80,  // 217: api.base.rag.BaseRagManage.DisablePipelineMatchRule:output_type -> api.apicommon.BigNum
-	111, // 218: api.base.rag.BaseRagManage.DetailPipelineVersion:output_type -> api.base.rag.PipelineVersionDetailReply
-	112, // 219: api.base.rag.BaseRagManage.MultiPipelineVersion:output_type -> api.base.rag.PipelineVersionMultiReply
-	111, // 220: api.base.rag.BaseRagManage.QueryOnePipelineVersion:output_type -> api.base.rag.PipelineVersionDetailReply
-	113, // 221: api.base.rag.BaseRagManage.QueryPipelineVersion:output_type -> api.base.rag.PipelineVersionRowsReply
-	80,  // 222: api.base.rag.BaseRagManage.CountPipelineVersion:output_type -> api.apicommon.BigNum
-	114, // 223: api.base.rag.BaseRagManage.ListPipelineVersion:output_type -> api.base.rag.PipelineVersionListReply
-	115, // 224: api.base.rag.BaseRagManage.AddProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionDetailReply
-	115, // 225: api.base.rag.BaseRagManage.EditProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionDetailReply
-	115, // 226: api.base.rag.BaseRagManage.DetailProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionDetailReply
-	116, // 227: api.base.rag.BaseRagManage.MultiProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionMultiReply
-	80,  // 228: api.base.rag.BaseRagManage.DelProcessorDefinition:output_type -> api.apicommon.BigNum
-	115, // 229: api.base.rag.BaseRagManage.QueryOneProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionDetailReply
-	116, // 230: api.base.rag.BaseRagManage.QueryProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionMultiReply
-	80,  // 231: api.base.rag.BaseRagManage.CountProcessorDefinition:output_type -> api.apicommon.BigNum
-	117, // 232: api.base.rag.BaseRagManage.ListProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionListReply
-	80,  // 233: api.base.rag.BaseRagManage.EnableProcessorDefinition:output_type -> api.apicommon.BigNum
-	80,  // 234: api.base.rag.BaseRagManage.DisableProcessorDefinition:output_type -> api.apicommon.BigNum
-	118, // 235: api.base.rag.BaseRagManage.DetailRetrievalProfile:output_type -> api.base.rag.RetrievalProfileDetailReply
-	119, // 236: api.base.rag.BaseRagManage.MultiRetrievalProfile:output_type -> api.base.rag.RetrievalProfileMultiReply
-	118, // 237: api.base.rag.BaseRagManage.QueryOneRetrievalProfile:output_type -> api.base.rag.RetrievalProfileDetailReply
-	120, // 238: api.base.rag.BaseRagManage.QueryRetrievalProfile:output_type -> api.base.rag.RetrievalProfileRowsReply
-	80,  // 239: api.base.rag.BaseRagManage.CountRetrievalProfile:output_type -> api.apicommon.BigNum
-	121, // 240: api.base.rag.BaseRagManage.ListRetrievalProfile:output_type -> api.base.rag.RetrievalProfileListReply
-	118, // 241: api.base.rag.BaseRagManage.AddRetrievalProfile:output_type -> api.base.rag.RetrievalProfileDetailReply
-	118, // 242: api.base.rag.BaseRagManage.AddRetrievalProfileDraft:output_type -> api.base.rag.RetrievalProfileDetailReply
-	118, // 243: api.base.rag.BaseRagManage.EditRetrievalProfileDraft:output_type -> api.base.rag.RetrievalProfileDetailReply
-	118, // 244: api.base.rag.BaseRagManage.PublishRetrievalProfileDraft:output_type -> api.base.rag.RetrievalProfileDetailReply
-	118, // 245: api.base.rag.BaseRagManage.DelRetrievalProfileDraft:output_type -> api.base.rag.RetrievalProfileDetailReply
-	118, // 246: api.base.rag.BaseRagManage.DeprecateRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileDetailReply
-	118, // 247: api.base.rag.BaseRagManage.ActivateRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileDetailReply
-	122, // 248: api.base.rag.BaseRagManage.DetailRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileVersionDetailReply
-	123, // 249: api.base.rag.BaseRagManage.MultiRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileVersionMultiReply
-	122, // 250: api.base.rag.BaseRagManage.QueryOneRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileVersionDetailReply
-	124, // 251: api.base.rag.BaseRagManage.QueryRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileVersionRowsReply
-	80,  // 252: api.base.rag.BaseRagManage.CountRetrievalProfileVersion:output_type -> api.apicommon.BigNum
-	125, // 253: api.base.rag.BaseRagManage.ListRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileVersionListReply
-	127, // [127:254] is the sub-list for method output_type
-	0,   // [0:127] is the sub-list for method input_type
+	31,  // 48: api.base.rag.BaseRagManage.AddModelDefault:input_type -> api.base.rag.AddModelDefaultRequest
+	32,  // 49: api.base.rag.BaseRagManage.EditModelDefault:input_type -> api.base.rag.EditModelDefaultRequest
+	33,  // 50: api.base.rag.BaseRagManage.DetailModelDefault:input_type -> api.base.rag.OneModelDefaultRequest
+	34,  // 51: api.base.rag.BaseRagManage.MultiModelDefault:input_type -> api.base.rag.MultiModelDefaultRequest
+	34,  // 52: api.base.rag.BaseRagManage.DelModelDefault:input_type -> api.base.rag.MultiModelDefaultRequest
+	35,  // 53: api.base.rag.BaseRagManage.QueryOneModelDefault:input_type -> api.base.rag.QueryModelDefaultRequest
+	35,  // 54: api.base.rag.BaseRagManage.QueryModelDefault:input_type -> api.base.rag.QueryModelDefaultRequest
+	35,  // 55: api.base.rag.BaseRagManage.CountModelDefault:input_type -> api.base.rag.QueryModelDefaultRequest
+	36,  // 56: api.base.rag.BaseRagManage.ListModelDefault:input_type -> api.base.rag.ListModelDefaultRequest
+	37,  // 57: api.base.rag.BaseRagManage.DetailPipeline:input_type -> api.base.rag.OnePipelineRequest
+	38,  // 58: api.base.rag.BaseRagManage.MultiPipeline:input_type -> api.base.rag.MultiPipelineRequest
+	39,  // 59: api.base.rag.BaseRagManage.QueryOnePipeline:input_type -> api.base.rag.QueryPipelineRequest
+	39,  // 60: api.base.rag.BaseRagManage.QueryPipeline:input_type -> api.base.rag.QueryPipelineRequest
+	39,  // 61: api.base.rag.BaseRagManage.CountPipeline:input_type -> api.base.rag.QueryPipelineRequest
+	40,  // 62: api.base.rag.BaseRagManage.ListPipeline:input_type -> api.base.rag.ListPipelineRequest
+	41,  // 63: api.base.rag.BaseRagManage.AddPipeline:input_type -> api.base.rag.AddPipelineRequest
+	42,  // 64: api.base.rag.BaseRagManage.AddPipelineDraft:input_type -> api.base.rag.AddPipelineDraftRequest
+	43,  // 65: api.base.rag.BaseRagManage.EditPipelineDraft:input_type -> api.base.rag.EditPipelineDraftRequest
+	44,  // 66: api.base.rag.BaseRagManage.PublishPipelineDraft:input_type -> api.base.rag.PublishPipelineDraftRequest
+	45,  // 67: api.base.rag.BaseRagManage.DelPipelineDraft:input_type -> api.base.rag.DelPipelineDraftRequest
+	46,  // 68: api.base.rag.BaseRagManage.DeprecatePipelineVersion:input_type -> api.base.rag.OnePipelineVersionRequest
+	47,  // 69: api.base.rag.BaseRagManage.ActivatePipelineVersion:input_type -> api.base.rag.ActivatePipelineVersionRequest
+	48,  // 70: api.base.rag.BaseRagManage.AddPipelineMatchRule:input_type -> api.base.rag.AddPipelineMatchRuleRequest
+	49,  // 71: api.base.rag.BaseRagManage.EditPipelineMatchRule:input_type -> api.base.rag.EditPipelineMatchRuleRequest
+	50,  // 72: api.base.rag.BaseRagManage.DetailPipelineMatchRule:input_type -> api.base.rag.OnePipelineMatchRuleRequest
+	51,  // 73: api.base.rag.BaseRagManage.MultiPipelineMatchRule:input_type -> api.base.rag.MultiPipelineMatchRuleRequest
+	51,  // 74: api.base.rag.BaseRagManage.DelPipelineMatchRule:input_type -> api.base.rag.MultiPipelineMatchRuleRequest
+	52,  // 75: api.base.rag.BaseRagManage.QueryOnePipelineMatchRule:input_type -> api.base.rag.QueryPipelineMatchRuleRequest
+	52,  // 76: api.base.rag.BaseRagManage.QueryPipelineMatchRule:input_type -> api.base.rag.QueryPipelineMatchRuleRequest
+	52,  // 77: api.base.rag.BaseRagManage.CountPipelineMatchRule:input_type -> api.base.rag.QueryPipelineMatchRuleRequest
+	53,  // 78: api.base.rag.BaseRagManage.ListPipelineMatchRule:input_type -> api.base.rag.ListPipelineMatchRuleRequest
+	51,  // 79: api.base.rag.BaseRagManage.EnablePipelineMatchRule:input_type -> api.base.rag.MultiPipelineMatchRuleRequest
+	51,  // 80: api.base.rag.BaseRagManage.DisablePipelineMatchRule:input_type -> api.base.rag.MultiPipelineMatchRuleRequest
+	46,  // 81: api.base.rag.BaseRagManage.DetailPipelineVersion:input_type -> api.base.rag.OnePipelineVersionRequest
+	54,  // 82: api.base.rag.BaseRagManage.MultiPipelineVersion:input_type -> api.base.rag.MultiPipelineVersionRequest
+	55,  // 83: api.base.rag.BaseRagManage.QueryOnePipelineVersion:input_type -> api.base.rag.QueryPipelineVersionRequest
+	55,  // 84: api.base.rag.BaseRagManage.QueryPipelineVersion:input_type -> api.base.rag.QueryPipelineVersionRequest
+	55,  // 85: api.base.rag.BaseRagManage.CountPipelineVersion:input_type -> api.base.rag.QueryPipelineVersionRequest
+	56,  // 86: api.base.rag.BaseRagManage.ListPipelineVersion:input_type -> api.base.rag.ListPipelineVersionRequest
+	57,  // 87: api.base.rag.BaseRagManage.AddProcessorDefinition:input_type -> api.base.rag.AddProcessorDefinitionRequest
+	58,  // 88: api.base.rag.BaseRagManage.EditProcessorDefinition:input_type -> api.base.rag.EditProcessorDefinitionRequest
+	59,  // 89: api.base.rag.BaseRagManage.DetailProcessorDefinition:input_type -> api.base.rag.OneProcessorDefinitionRequest
+	60,  // 90: api.base.rag.BaseRagManage.MultiProcessorDefinition:input_type -> api.base.rag.MultiProcessorDefinitionRequest
+	60,  // 91: api.base.rag.BaseRagManage.DelProcessorDefinition:input_type -> api.base.rag.MultiProcessorDefinitionRequest
+	61,  // 92: api.base.rag.BaseRagManage.QueryOneProcessorDefinition:input_type -> api.base.rag.QueryProcessorDefinitionRequest
+	61,  // 93: api.base.rag.BaseRagManage.QueryProcessorDefinition:input_type -> api.base.rag.QueryProcessorDefinitionRequest
+	61,  // 94: api.base.rag.BaseRagManage.CountProcessorDefinition:input_type -> api.base.rag.QueryProcessorDefinitionRequest
+	62,  // 95: api.base.rag.BaseRagManage.ListProcessorDefinition:input_type -> api.base.rag.ListProcessorDefinitionRequest
+	60,  // 96: api.base.rag.BaseRagManage.EnableProcessorDefinition:input_type -> api.base.rag.MultiProcessorDefinitionRequest
+	60,  // 97: api.base.rag.BaseRagManage.DisableProcessorDefinition:input_type -> api.base.rag.MultiProcessorDefinitionRequest
+	63,  // 98: api.base.rag.BaseRagManage.DetailRetrievalProfile:input_type -> api.base.rag.OneRetrievalProfileRequest
+	64,  // 99: api.base.rag.BaseRagManage.MultiRetrievalProfile:input_type -> api.base.rag.MultiRetrievalProfileRequest
+	65,  // 100: api.base.rag.BaseRagManage.QueryOneRetrievalProfile:input_type -> api.base.rag.QueryRetrievalProfileRequest
+	65,  // 101: api.base.rag.BaseRagManage.QueryRetrievalProfile:input_type -> api.base.rag.QueryRetrievalProfileRequest
+	65,  // 102: api.base.rag.BaseRagManage.CountRetrievalProfile:input_type -> api.base.rag.QueryRetrievalProfileRequest
+	66,  // 103: api.base.rag.BaseRagManage.ListRetrievalProfile:input_type -> api.base.rag.ListRetrievalProfileRequest
+	67,  // 104: api.base.rag.BaseRagManage.AddRetrievalProfile:input_type -> api.base.rag.AddRetrievalProfileRequest
+	68,  // 105: api.base.rag.BaseRagManage.AddRetrievalProfileDraft:input_type -> api.base.rag.AddRetrievalProfileDraftRequest
+	69,  // 106: api.base.rag.BaseRagManage.EditRetrievalProfileDraft:input_type -> api.base.rag.EditRetrievalProfileDraftRequest
+	70,  // 107: api.base.rag.BaseRagManage.PublishRetrievalProfileDraft:input_type -> api.base.rag.PublishRetrievalProfileDraftRequest
+	71,  // 108: api.base.rag.BaseRagManage.DelRetrievalProfileDraft:input_type -> api.base.rag.DelRetrievalProfileDraftRequest
+	72,  // 109: api.base.rag.BaseRagManage.DeprecateRetrievalProfileVersion:input_type -> api.base.rag.OneRetrievalProfileVersionRequest
+	73,  // 110: api.base.rag.BaseRagManage.ActivateRetrievalProfileVersion:input_type -> api.base.rag.ActivateRetrievalProfileVersionRequest
+	72,  // 111: api.base.rag.BaseRagManage.DetailRetrievalProfileVersion:input_type -> api.base.rag.OneRetrievalProfileVersionRequest
+	74,  // 112: api.base.rag.BaseRagManage.MultiRetrievalProfileVersion:input_type -> api.base.rag.MultiRetrievalProfileVersionRequest
+	75,  // 113: api.base.rag.BaseRagManage.QueryOneRetrievalProfileVersion:input_type -> api.base.rag.QueryRetrievalProfileVersionRequest
+	75,  // 114: api.base.rag.BaseRagManage.QueryRetrievalProfileVersion:input_type -> api.base.rag.QueryRetrievalProfileVersionRequest
+	75,  // 115: api.base.rag.BaseRagManage.CountRetrievalProfileVersion:input_type -> api.base.rag.QueryRetrievalProfileVersionRequest
+	76,  // 116: api.base.rag.BaseRagManage.ListRetrievalProfileVersion:input_type -> api.base.rag.ListRetrievalProfileVersionRequest
+	77,  // 117: api.base.rag.BaseRagManage.Health:output_type -> api.apicommon.Bool
+	78,  // 118: api.base.rag.BaseRagManage.DetailIndexBinding:output_type -> api.base.rag.IndexBindingDetailReply
+	79,  // 119: api.base.rag.BaseRagManage.MultiIndexBinding:output_type -> api.base.rag.IndexBindingMultiReply
+	78,  // 120: api.base.rag.BaseRagManage.QueryOneIndexBinding:output_type -> api.base.rag.IndexBindingDetailReply
+	79,  // 121: api.base.rag.BaseRagManage.QueryIndexBinding:output_type -> api.base.rag.IndexBindingMultiReply
+	80,  // 122: api.base.rag.BaseRagManage.CountIndexBinding:output_type -> api.apicommon.BigNum
+	81,  // 123: api.base.rag.BaseRagManage.ListIndexBinding:output_type -> api.base.rag.IndexBindingListReply
+	82,  // 124: api.base.rag.BaseRagManage.DetailIndexCollection:output_type -> api.base.rag.IndexCollectionDetailReply
+	83,  // 125: api.base.rag.BaseRagManage.MultiIndexCollection:output_type -> api.base.rag.IndexCollectionMultiReply
+	82,  // 126: api.base.rag.BaseRagManage.QueryOneIndexCollection:output_type -> api.base.rag.IndexCollectionDetailReply
+	83,  // 127: api.base.rag.BaseRagManage.QueryIndexCollection:output_type -> api.base.rag.IndexCollectionMultiReply
+	80,  // 128: api.base.rag.BaseRagManage.CountIndexCollection:output_type -> api.apicommon.BigNum
+	84,  // 129: api.base.rag.BaseRagManage.ListIndexCollection:output_type -> api.base.rag.IndexCollectionListReply
+	85,  // 130: api.base.rag.BaseRagManage.DetailIndexJob:output_type -> api.base.rag.IndexJobDetailReply
+	86,  // 131: api.base.rag.BaseRagManage.MultiIndexJob:output_type -> api.base.rag.IndexJobMultiReply
+	85,  // 132: api.base.rag.BaseRagManage.QueryOneIndexJob:output_type -> api.base.rag.IndexJobDetailReply
+	86,  // 133: api.base.rag.BaseRagManage.QueryIndexJob:output_type -> api.base.rag.IndexJobMultiReply
+	80,  // 134: api.base.rag.BaseRagManage.CountIndexJob:output_type -> api.apicommon.BigNum
+	87,  // 135: api.base.rag.BaseRagManage.ListIndexJob:output_type -> api.base.rag.IndexJobListReply
+	88,  // 136: api.base.rag.BaseRagManage.DetailIndexJobStage:output_type -> api.base.rag.IndexJobStageDetailReply
+	89,  // 137: api.base.rag.BaseRagManage.MultiIndexJobStage:output_type -> api.base.rag.IndexJobStageMultiReply
+	88,  // 138: api.base.rag.BaseRagManage.QueryOneIndexJobStage:output_type -> api.base.rag.IndexJobStageDetailReply
+	89,  // 139: api.base.rag.BaseRagManage.QueryIndexJobStage:output_type -> api.base.rag.IndexJobStageMultiReply
+	80,  // 140: api.base.rag.BaseRagManage.CountIndexJobStage:output_type -> api.apicommon.BigNum
+	90,  // 141: api.base.rag.BaseRagManage.ListIndexJobStage:output_type -> api.base.rag.IndexJobStageListReply
+	91,  // 142: api.base.rag.BaseRagManage.DetailIndexedSource:output_type -> api.base.rag.IndexedSourceDetailReply
+	92,  // 143: api.base.rag.BaseRagManage.MultiIndexedSource:output_type -> api.base.rag.IndexedSourceMultiReply
+	91,  // 144: api.base.rag.BaseRagManage.QueryOneIndexedSource:output_type -> api.base.rag.IndexedSourceDetailReply
+	92,  // 145: api.base.rag.BaseRagManage.QueryIndexedSource:output_type -> api.base.rag.IndexedSourceMultiReply
+	80,  // 146: api.base.rag.BaseRagManage.CountIndexedSource:output_type -> api.apicommon.BigNum
+	93,  // 147: api.base.rag.BaseRagManage.ListIndexedSource:output_type -> api.base.rag.IndexedSourceListReply
+	94,  // 148: api.base.rag.BaseRagManage.DetailKnowledgeChunk:output_type -> api.base.rag.KnowledgeChunkDetailReply
+	95,  // 149: api.base.rag.BaseRagManage.MultiKnowledgeChunk:output_type -> api.base.rag.KnowledgeChunkMultiReply
+	94,  // 150: api.base.rag.BaseRagManage.QueryOneKnowledgeChunk:output_type -> api.base.rag.KnowledgeChunkDetailReply
+	96,  // 151: api.base.rag.BaseRagManage.QueryKnowledgeChunk:output_type -> api.base.rag.KnowledgeChunkRowsReply
+	80,  // 152: api.base.rag.BaseRagManage.CountKnowledgeChunk:output_type -> api.apicommon.BigNum
+	97,  // 153: api.base.rag.BaseRagManage.ListKnowledgeChunk:output_type -> api.base.rag.KnowledgeChunkListReply
+	98,  // 154: api.base.rag.BaseRagManage.AddModelConfig:output_type -> api.base.rag.ModelConfigDetailReply
+	98,  // 155: api.base.rag.BaseRagManage.EditModelConfig:output_type -> api.base.rag.ModelConfigDetailReply
+	98,  // 156: api.base.rag.BaseRagManage.DetailModelConfig:output_type -> api.base.rag.ModelConfigDetailReply
+	99,  // 157: api.base.rag.BaseRagManage.MultiModelConfig:output_type -> api.base.rag.ModelConfigMultiReply
+	80,  // 158: api.base.rag.BaseRagManage.DelModelConfig:output_type -> api.apicommon.BigNum
+	98,  // 159: api.base.rag.BaseRagManage.QueryOneModelConfig:output_type -> api.base.rag.ModelConfigDetailReply
+	99,  // 160: api.base.rag.BaseRagManage.QueryModelConfig:output_type -> api.base.rag.ModelConfigMultiReply
+	80,  // 161: api.base.rag.BaseRagManage.CountModelConfig:output_type -> api.apicommon.BigNum
+	100, // 162: api.base.rag.BaseRagManage.ListModelConfig:output_type -> api.base.rag.ModelConfigListReply
+	80,  // 163: api.base.rag.BaseRagManage.EnableModelConfig:output_type -> api.apicommon.BigNum
+	80,  // 164: api.base.rag.BaseRagManage.DisableModelConfig:output_type -> api.apicommon.BigNum
+	101, // 165: api.base.rag.BaseRagManage.AddModelDefault:output_type -> api.base.rag.ModelDefaultDetailReply
+	101, // 166: api.base.rag.BaseRagManage.EditModelDefault:output_type -> api.base.rag.ModelDefaultDetailReply
+	101, // 167: api.base.rag.BaseRagManage.DetailModelDefault:output_type -> api.base.rag.ModelDefaultDetailReply
+	102, // 168: api.base.rag.BaseRagManage.MultiModelDefault:output_type -> api.base.rag.ModelDefaultMultiReply
+	80,  // 169: api.base.rag.BaseRagManage.DelModelDefault:output_type -> api.apicommon.BigNum
+	101, // 170: api.base.rag.BaseRagManage.QueryOneModelDefault:output_type -> api.base.rag.ModelDefaultDetailReply
+	102, // 171: api.base.rag.BaseRagManage.QueryModelDefault:output_type -> api.base.rag.ModelDefaultMultiReply
+	80,  // 172: api.base.rag.BaseRagManage.CountModelDefault:output_type -> api.apicommon.BigNum
+	103, // 173: api.base.rag.BaseRagManage.ListModelDefault:output_type -> api.base.rag.ModelDefaultListReply
+	104, // 174: api.base.rag.BaseRagManage.DetailPipeline:output_type -> api.base.rag.PipelineDetailReply
+	105, // 175: api.base.rag.BaseRagManage.MultiPipeline:output_type -> api.base.rag.PipelineMultiReply
+	104, // 176: api.base.rag.BaseRagManage.QueryOnePipeline:output_type -> api.base.rag.PipelineDetailReply
+	106, // 177: api.base.rag.BaseRagManage.QueryPipeline:output_type -> api.base.rag.PipelineRowsReply
+	80,  // 178: api.base.rag.BaseRagManage.CountPipeline:output_type -> api.apicommon.BigNum
+	107, // 179: api.base.rag.BaseRagManage.ListPipeline:output_type -> api.base.rag.PipelineListReply
+	104, // 180: api.base.rag.BaseRagManage.AddPipeline:output_type -> api.base.rag.PipelineDetailReply
+	104, // 181: api.base.rag.BaseRagManage.AddPipelineDraft:output_type -> api.base.rag.PipelineDetailReply
+	104, // 182: api.base.rag.BaseRagManage.EditPipelineDraft:output_type -> api.base.rag.PipelineDetailReply
+	104, // 183: api.base.rag.BaseRagManage.PublishPipelineDraft:output_type -> api.base.rag.PipelineDetailReply
+	104, // 184: api.base.rag.BaseRagManage.DelPipelineDraft:output_type -> api.base.rag.PipelineDetailReply
+	104, // 185: api.base.rag.BaseRagManage.DeprecatePipelineVersion:output_type -> api.base.rag.PipelineDetailReply
+	104, // 186: api.base.rag.BaseRagManage.ActivatePipelineVersion:output_type -> api.base.rag.PipelineDetailReply
+	108, // 187: api.base.rag.BaseRagManage.AddPipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleDetailReply
+	108, // 188: api.base.rag.BaseRagManage.EditPipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleDetailReply
+	108, // 189: api.base.rag.BaseRagManage.DetailPipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleDetailReply
+	109, // 190: api.base.rag.BaseRagManage.MultiPipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleMultiReply
+	80,  // 191: api.base.rag.BaseRagManage.DelPipelineMatchRule:output_type -> api.apicommon.BigNum
+	108, // 192: api.base.rag.BaseRagManage.QueryOnePipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleDetailReply
+	109, // 193: api.base.rag.BaseRagManage.QueryPipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleMultiReply
+	80,  // 194: api.base.rag.BaseRagManage.CountPipelineMatchRule:output_type -> api.apicommon.BigNum
+	110, // 195: api.base.rag.BaseRagManage.ListPipelineMatchRule:output_type -> api.base.rag.PipelineMatchRuleListReply
+	80,  // 196: api.base.rag.BaseRagManage.EnablePipelineMatchRule:output_type -> api.apicommon.BigNum
+	80,  // 197: api.base.rag.BaseRagManage.DisablePipelineMatchRule:output_type -> api.apicommon.BigNum
+	111, // 198: api.base.rag.BaseRagManage.DetailPipelineVersion:output_type -> api.base.rag.PipelineVersionDetailReply
+	112, // 199: api.base.rag.BaseRagManage.MultiPipelineVersion:output_type -> api.base.rag.PipelineVersionMultiReply
+	111, // 200: api.base.rag.BaseRagManage.QueryOnePipelineVersion:output_type -> api.base.rag.PipelineVersionDetailReply
+	113, // 201: api.base.rag.BaseRagManage.QueryPipelineVersion:output_type -> api.base.rag.PipelineVersionRowsReply
+	80,  // 202: api.base.rag.BaseRagManage.CountPipelineVersion:output_type -> api.apicommon.BigNum
+	114, // 203: api.base.rag.BaseRagManage.ListPipelineVersion:output_type -> api.base.rag.PipelineVersionListReply
+	115, // 204: api.base.rag.BaseRagManage.AddProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionDetailReply
+	115, // 205: api.base.rag.BaseRagManage.EditProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionDetailReply
+	115, // 206: api.base.rag.BaseRagManage.DetailProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionDetailReply
+	116, // 207: api.base.rag.BaseRagManage.MultiProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionMultiReply
+	80,  // 208: api.base.rag.BaseRagManage.DelProcessorDefinition:output_type -> api.apicommon.BigNum
+	115, // 209: api.base.rag.BaseRagManage.QueryOneProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionDetailReply
+	116, // 210: api.base.rag.BaseRagManage.QueryProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionMultiReply
+	80,  // 211: api.base.rag.BaseRagManage.CountProcessorDefinition:output_type -> api.apicommon.BigNum
+	117, // 212: api.base.rag.BaseRagManage.ListProcessorDefinition:output_type -> api.base.rag.ProcessorDefinitionListReply
+	80,  // 213: api.base.rag.BaseRagManage.EnableProcessorDefinition:output_type -> api.apicommon.BigNum
+	80,  // 214: api.base.rag.BaseRagManage.DisableProcessorDefinition:output_type -> api.apicommon.BigNum
+	118, // 215: api.base.rag.BaseRagManage.DetailRetrievalProfile:output_type -> api.base.rag.RetrievalProfileDetailReply
+	119, // 216: api.base.rag.BaseRagManage.MultiRetrievalProfile:output_type -> api.base.rag.RetrievalProfileMultiReply
+	118, // 217: api.base.rag.BaseRagManage.QueryOneRetrievalProfile:output_type -> api.base.rag.RetrievalProfileDetailReply
+	120, // 218: api.base.rag.BaseRagManage.QueryRetrievalProfile:output_type -> api.base.rag.RetrievalProfileRowsReply
+	80,  // 219: api.base.rag.BaseRagManage.CountRetrievalProfile:output_type -> api.apicommon.BigNum
+	121, // 220: api.base.rag.BaseRagManage.ListRetrievalProfile:output_type -> api.base.rag.RetrievalProfileListReply
+	118, // 221: api.base.rag.BaseRagManage.AddRetrievalProfile:output_type -> api.base.rag.RetrievalProfileDetailReply
+	118, // 222: api.base.rag.BaseRagManage.AddRetrievalProfileDraft:output_type -> api.base.rag.RetrievalProfileDetailReply
+	118, // 223: api.base.rag.BaseRagManage.EditRetrievalProfileDraft:output_type -> api.base.rag.RetrievalProfileDetailReply
+	118, // 224: api.base.rag.BaseRagManage.PublishRetrievalProfileDraft:output_type -> api.base.rag.RetrievalProfileDetailReply
+	118, // 225: api.base.rag.BaseRagManage.DelRetrievalProfileDraft:output_type -> api.base.rag.RetrievalProfileDetailReply
+	118, // 226: api.base.rag.BaseRagManage.DeprecateRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileDetailReply
+	118, // 227: api.base.rag.BaseRagManage.ActivateRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileDetailReply
+	122, // 228: api.base.rag.BaseRagManage.DetailRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileVersionDetailReply
+	123, // 229: api.base.rag.BaseRagManage.MultiRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileVersionMultiReply
+	122, // 230: api.base.rag.BaseRagManage.QueryOneRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileVersionDetailReply
+	124, // 231: api.base.rag.BaseRagManage.QueryRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileVersionRowsReply
+	80,  // 232: api.base.rag.BaseRagManage.CountRetrievalProfileVersion:output_type -> api.apicommon.BigNum
+	125, // 233: api.base.rag.BaseRagManage.ListRetrievalProfileVersion:output_type -> api.base.rag.RetrievalProfileVersionListReply
+	117, // [117:234] is the sub-list for method output_type
+	0,   // [0:117] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

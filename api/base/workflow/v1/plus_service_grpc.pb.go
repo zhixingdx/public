@@ -46,41 +46,42 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseWorkflowManagePlusClient interface {
+	// 启动平台管理侧工作流实例。
 	StartManagedInstance(ctx context.Context, in *StartManagedInstanceRequest, opts ...grpc.CallOption) (*InstanceDetailReply, error)
-	// CancelInstance 请求 Temporal 协作式取消实例。
+	// 请求 Temporal 协作式取消实例。
 	CancelInstance(ctx context.Context, in *InstanceActionRequest, opts ...grpc.CallOption) (*InstanceDetailReply, error)
-	// TerminateInstance 强制终止 Temporal 实例。
+	// 强制终止 Temporal 实例。
 	TerminateInstance(ctx context.Context, in *InstanceActionRequest, opts ...grpc.CallOption) (*InstanceDetailReply, error)
-	// RefreshInstance 从 Temporal History 刷新实例投影。
+	// 从 Temporal History 刷新实例投影。
 	RefreshInstance(ctx context.Context, in *InstanceActionRequest, opts ...grpc.CallOption) (*InstanceDetailReply, error)
-	// DetailInstanceRuntime 查询实例快照、节点状态与脱敏 Temporal 时间线。
+	// 查询实例快照、节点状态与脱敏 Temporal 时间线。
 	DetailInstanceRuntime(ctx context.Context, in *InstanceActionRequest, opts ...grpc.CallOption) (*InstanceRuntimeReply, error)
-	// ListInstanceRuntimeEvents 分页查询本地追加式运行事件投影。
+	// 分页查询本地追加式运行事件投影。
 	ListInstanceRuntimeEvents(ctx context.Context, in *ListInstanceRuntimeEventsRequest, opts ...grpc.CallOption) (*InstanceRuntimeEventListReply, error)
-	// ListTemporalWorkflowExecutions 查询 namespace 内全量 Temporal Workflow
+	// 查询 namespace 内全量 Temporal Workflow
 	// Visibility。
 	ListTemporalWorkflowExecutions(ctx context.Context, in *ListTemporalWorkflowExecutionsRequest, opts ...grpc.CallOption) (*TemporalWorkflowExecutionListReply, error)
-	// DetailTemporalWorkflowHistory 查询任意 Workflow Run 的脱敏 History。
+	// 查询任意 Workflow Run 的脱敏 History。
 	DetailTemporalWorkflowHistory(ctx context.Context, in *TemporalWorkflowHistoryRequest, opts ...grpc.CallOption) (*TemporalWorkflowHistoryReply, error)
-	// CreateWorkflowSchedule 直接创建 Temporal Schedule。
+	// 直接创建 Temporal Schedule。
 	CreateWorkflowSchedule(ctx context.Context, in *UpsertWorkflowScheduleRequest, opts ...grpc.CallOption) (*WorkflowScheduleReply, error)
-	// UpdateWorkflowSchedule 直接更新 Temporal Schedule。
+	// 直接更新 Temporal Schedule。
 	UpdateWorkflowSchedule(ctx context.Context, in *UpsertWorkflowScheduleRequest, opts ...grpc.CallOption) (*WorkflowScheduleReply, error)
-	// DetailWorkflowSchedule 直接查询 Temporal Schedule。
+	// 直接查询 Temporal Schedule。
 	DetailWorkflowSchedule(ctx context.Context, in *OneWorkflowScheduleRequest, opts ...grpc.CallOption) (*WorkflowScheduleReply, error)
-	// ListWorkflowSchedules 直接查询 Temporal Schedule Visibility。
+	// 直接查询 Temporal Schedule Visibility。
 	ListWorkflowSchedules(ctx context.Context, in *ListWorkflowSchedulesRequest, opts ...grpc.CallOption) (*WorkflowScheduleListReply, error)
-	// DeleteWorkflowSchedule 直接删除 Temporal Schedule。
+	// 直接删除 Temporal Schedule。
 	DeleteWorkflowSchedule(ctx context.Context, in *OneWorkflowScheduleRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// PauseWorkflowSchedule 暂停 Temporal Schedule。
+	// 暂停 Temporal Schedule。
 	PauseWorkflowSchedule(ctx context.Context, in *WorkflowScheduleOperationRequest, opts ...grpc.CallOption) (*WorkflowScheduleReply, error)
-	// UnpauseWorkflowSchedule 恢复 Temporal Schedule。
+	// 恢复 Temporal Schedule。
 	UnpauseWorkflowSchedule(ctx context.Context, in *WorkflowScheduleOperationRequest, opts ...grpc.CallOption) (*WorkflowScheduleReply, error)
-	// TriggerWorkflowSchedule 立即触发一次 Temporal Schedule。
+	// 立即触发一次 Temporal Schedule。
 	TriggerWorkflowSchedule(ctx context.Context, in *WorkflowScheduleOperationRequest, opts ...grpc.CallOption) (*WorkflowScheduleReply, error)
-	// ListTaskQueues 查询节点和定义引用到的 Temporal Task Queue 实时状态。
+	// 查询节点和定义引用到的 Temporal Task Queue 实时状态。
 	ListTaskQueues(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TaskQueueListReply, error)
-	// DetailTaskQueue 查询一个 Temporal Task Queue 实时状态。
+	// 查询一个 Temporal Task Queue 实时状态。
 	DetailTaskQueue(ctx context.Context, in *OneTaskQueueRequest, opts ...grpc.CallOption) (*TaskQueueReply, error)
 	// [仅内部 gRPC] 解析已发布的平台工作流定义快照，供兄弟服务在管理端绑定校验时调用。
 	ResolveDefinition(ctx context.Context, in *ResolveDefinitionRequest, opts ...grpc.CallOption) (*PublishedDefinitionReply, error)
@@ -288,41 +289,42 @@ func (c *baseWorkflowManagePlusClient) ResolveDefinition(ctx context.Context, in
 // All implementations must embed UnimplementedBaseWorkflowManagePlusServer
 // for forward compatibility.
 type BaseWorkflowManagePlusServer interface {
+	// 启动平台管理侧工作流实例。
 	StartManagedInstance(context.Context, *StartManagedInstanceRequest) (*InstanceDetailReply, error)
-	// CancelInstance 请求 Temporal 协作式取消实例。
+	// 请求 Temporal 协作式取消实例。
 	CancelInstance(context.Context, *InstanceActionRequest) (*InstanceDetailReply, error)
-	// TerminateInstance 强制终止 Temporal 实例。
+	// 强制终止 Temporal 实例。
 	TerminateInstance(context.Context, *InstanceActionRequest) (*InstanceDetailReply, error)
-	// RefreshInstance 从 Temporal History 刷新实例投影。
+	// 从 Temporal History 刷新实例投影。
 	RefreshInstance(context.Context, *InstanceActionRequest) (*InstanceDetailReply, error)
-	// DetailInstanceRuntime 查询实例快照、节点状态与脱敏 Temporal 时间线。
+	// 查询实例快照、节点状态与脱敏 Temporal 时间线。
 	DetailInstanceRuntime(context.Context, *InstanceActionRequest) (*InstanceRuntimeReply, error)
-	// ListInstanceRuntimeEvents 分页查询本地追加式运行事件投影。
+	// 分页查询本地追加式运行事件投影。
 	ListInstanceRuntimeEvents(context.Context, *ListInstanceRuntimeEventsRequest) (*InstanceRuntimeEventListReply, error)
-	// ListTemporalWorkflowExecutions 查询 namespace 内全量 Temporal Workflow
+	// 查询 namespace 内全量 Temporal Workflow
 	// Visibility。
 	ListTemporalWorkflowExecutions(context.Context, *ListTemporalWorkflowExecutionsRequest) (*TemporalWorkflowExecutionListReply, error)
-	// DetailTemporalWorkflowHistory 查询任意 Workflow Run 的脱敏 History。
+	// 查询任意 Workflow Run 的脱敏 History。
 	DetailTemporalWorkflowHistory(context.Context, *TemporalWorkflowHistoryRequest) (*TemporalWorkflowHistoryReply, error)
-	// CreateWorkflowSchedule 直接创建 Temporal Schedule。
+	// 直接创建 Temporal Schedule。
 	CreateWorkflowSchedule(context.Context, *UpsertWorkflowScheduleRequest) (*WorkflowScheduleReply, error)
-	// UpdateWorkflowSchedule 直接更新 Temporal Schedule。
+	// 直接更新 Temporal Schedule。
 	UpdateWorkflowSchedule(context.Context, *UpsertWorkflowScheduleRequest) (*WorkflowScheduleReply, error)
-	// DetailWorkflowSchedule 直接查询 Temporal Schedule。
+	// 直接查询 Temporal Schedule。
 	DetailWorkflowSchedule(context.Context, *OneWorkflowScheduleRequest) (*WorkflowScheduleReply, error)
-	// ListWorkflowSchedules 直接查询 Temporal Schedule Visibility。
+	// 直接查询 Temporal Schedule Visibility。
 	ListWorkflowSchedules(context.Context, *ListWorkflowSchedulesRequest) (*WorkflowScheduleListReply, error)
-	// DeleteWorkflowSchedule 直接删除 Temporal Schedule。
+	// 直接删除 Temporal Schedule。
 	DeleteWorkflowSchedule(context.Context, *OneWorkflowScheduleRequest) (*v1.Bool, error)
-	// PauseWorkflowSchedule 暂停 Temporal Schedule。
+	// 暂停 Temporal Schedule。
 	PauseWorkflowSchedule(context.Context, *WorkflowScheduleOperationRequest) (*WorkflowScheduleReply, error)
-	// UnpauseWorkflowSchedule 恢复 Temporal Schedule。
+	// 恢复 Temporal Schedule。
 	UnpauseWorkflowSchedule(context.Context, *WorkflowScheduleOperationRequest) (*WorkflowScheduleReply, error)
-	// TriggerWorkflowSchedule 立即触发一次 Temporal Schedule。
+	// 立即触发一次 Temporal Schedule。
 	TriggerWorkflowSchedule(context.Context, *WorkflowScheduleOperationRequest) (*WorkflowScheduleReply, error)
-	// ListTaskQueues 查询节点和定义引用到的 Temporal Task Queue 实时状态。
+	// 查询节点和定义引用到的 Temporal Task Queue 实时状态。
 	ListTaskQueues(context.Context, *emptypb.Empty) (*TaskQueueListReply, error)
-	// DetailTaskQueue 查询一个 Temporal Task Queue 实时状态。
+	// 查询一个 Temporal Task Queue 实时状态。
 	DetailTaskQueue(context.Context, *OneTaskQueueRequest) (*TaskQueueReply, error)
 	// [仅内部 gRPC] 解析已发布的平台工作流定义快照，供兄弟服务在管理端绑定校验时调用。
 	ResolveDefinition(context.Context, *ResolveDefinitionRequest) (*PublishedDefinitionReply, error)

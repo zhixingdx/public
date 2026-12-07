@@ -13,24 +13,24 @@ option java_package = "api.base.workflow";
 
 // InstanceActionRequest 对平台实例执行运行时动作。
 message InstanceActionRequest {
-  string id = 1;
-  string reason = 2;
+  string id = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string reason = 2 [(buf.validate.field).string.max_len = 1024];
 }
 
 // ListInstanceRuntimeEventsRequest 分页读取一个平台实例的追加式事件投影。
 message ListInstanceRuntimeEventsRequest {
-  string id = 1;
-  int32 page = 2;
-  int32 pageSize = 3;
+  string id = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  int32 page = 2 [(buf.validate.field).int32.gte = 0];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 500}];
 }
 
 // ListTemporalWorkflowExecutionsRequest 查询 namespace 全量 Workflow
 // Visibility。
 message ListTemporalWorkflowExecutionsRequest {
-  int32 pageSize = 1;
-  bytes nextPageToken = 2;
-  string query = 3;
-  string scope = 4;
+  int32 pageSize = 1 [(buf.validate.field).int32 = {gte: 0, lte: 200}];
+  bytes nextPageToken = 2 [(buf.validate.field).bytes.max_len = 16384];
+  string query = 3 [(buf.validate.field).string.max_len = 4096];
+  string scope = 4 [(buf.validate.field).string.max_len = 32];
 }
 
 // TemporalWorkflowExecutionReply 是任意 Temporal Execution 的实时只读投影。
@@ -65,10 +65,10 @@ message TemporalWorkflowExecutionListReply {
 
 // TemporalWorkflowHistoryRequest 定位一个 Workflow Run。
 message TemporalWorkflowHistoryRequest {
-  string workflowID = 1;
-  string runID = 2;
-  int32 pageSize = 3;
-  bytes nextPageToken = 4;
+  string workflowID = 1 [(buf.validate.field).string.max_len = 255];
+  string runID = 2 [(buf.validate.field).string.max_len = 255];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 500}];
+  bytes nextPageToken = 4 [(buf.validate.field).bytes.max_len = 262144];
 }
 
 // TemporalWorkflowHistoryEventReply 是不含原始业务载荷与堆栈的 History 事件。
@@ -102,47 +102,50 @@ message TemporalWorkflowHistoryReply {
 
 // WorkflowScheduleSpec 是平台支持的 Temporal Schedule 时间规范子集。
 message WorkflowScheduleSpec {
-  repeated string cronExpressions = 1;
-  int64 intervalSeconds = 2;
-  int64 intervalOffsetSeconds = 3;
-  string timeZoneName = 4;
+  repeated string cronExpressions = 1 [(buf.validate.field).repeated = {
+    max_items: 32,
+    items: {string: {min_len: 1, max_len: 255}}
+  }];
+  int64 intervalSeconds = 2 [(buf.validate.field).int64.gte = 0];
+  int64 intervalOffsetSeconds = 3 [(buf.validate.field).int64.gte = 0];
+  string timeZoneName = 4 [(buf.validate.field).string.max_len = 127];
   google.protobuf.Timestamp startAt = 5;
   google.protobuf.Timestamp endAt = 6;
-  int64 jitterSeconds = 7;
+  int64 jitterSeconds = 7 [(buf.validate.field).int64.lte = 315360000];
 }
 
 // UpsertWorkflowScheduleRequest 创建或完整更新 Temporal Schedule。
 message UpsertWorkflowScheduleRequest {
-  string id = 1;
-  string title = 2;
-  string description = 3;
-  string definitionVersionID = 4;
-  string businessTenantID = 5;
+  string id = 1 [(buf.validate.field).string.max_len = 255];
+  string title = 2 [(buf.validate.field).string.max_len = 511];
+  string description = 3 [(buf.validate.field).string.max_len = 4096];
+  string definitionVersionID = 4 [(buf.validate.field).string.max_len = 63];
+  string businessTenantID = 5 [(buf.validate.field).string.max_len = 4096];
   google.protobuf.Struct input = 6;
   WorkflowScheduleSpec spec = 7;
-  string overlapPolicy = 8;
-  int64 catchupWindowSeconds = 9;
+  string overlapPolicy = 8 [(buf.validate.field).string.max_len = 63];
+  int64 catchupWindowSeconds = 9 [(buf.validate.field).int64.lte = 315360000];
   bool pauseOnFailure = 10;
   bool paused = 11;
-  string note = 12;
+  string note = 12 [(buf.validate.field).string.max_len = 1024];
 }
 
 // OneWorkflowScheduleRequest 定位一个 Temporal Schedule。
 message OneWorkflowScheduleRequest {
-  string id = 1;
+  string id = 1 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
 }
 
 // WorkflowScheduleOperationRequest 执行暂停、恢复或立即触发动作。
 message WorkflowScheduleOperationRequest {
-  string id = 1;
-  string note = 2;
+  string id = 1 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+  string note = 2 [(buf.validate.field).string.max_len = 1024];
 }
 
 // ListWorkflowSchedulesRequest 直接查询 Temporal Schedule Visibility。
 message ListWorkflowSchedulesRequest {
-  int32 pageSize = 1;
-  string query = 2;
-  bytes nextPageToken = 3;
+  int32 pageSize = 1 [(buf.validate.field).int32 = {gte: 0, lte: 200}];
+  string query = 2 [(buf.validate.field).string.max_len = 4096];
+  bytes nextPageToken = 3 [(buf.validate.field).bytes.max_len = 16384];
 }
 
 // WorkflowScheduleRecentAction 展示 Schedule 最近一次动作和对应执行。
@@ -226,7 +229,7 @@ message TaskQueueReply {
 
 // OneTaskQueueRequest 定位一个 Temporal Task Queue。
 message OneTaskQueueRequest {
-  string name = 1;
+  string name = 1 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
 }
 
 // TaskQueueListReply 返回节点和定义引用到的 Temporal Task Queue 实时状态。
@@ -235,7 +238,10 @@ message TaskQueueListReply {
 }
 
 message QueryInstancesByInputDocIDsRequest {
-  repeated string docIDs = 1;
+  repeated string docIDs = 1 [(buf.validate.field).repeated = {
+    max_items: 1000,
+    items: {string: {max_len: 127}}
+  }];
 }
 
 message InstanceInputDocIDRowsItem {

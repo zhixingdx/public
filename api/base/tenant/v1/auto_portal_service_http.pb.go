@@ -39,7 +39,7 @@ type BaseTenantPortalHTTPServer interface {
 	CountCoopRelationApproval(context.Context, *QueryCoopRelationApprovalPortalRequest) (*v1.BigNum, error)
 	// CountCoopRelationRequest 查询协作关系申请数量
 	CountCoopRelationRequest(context.Context, *QueryCoopRelationRequestPortalRequest) (*v1.BigNum, error)
-	// CurrentRealm 获取渠道表当前发布版本
+	// CurrentRealm [免鉴权] 获取渠道表当前发布版本
 	CurrentRealm(context.Context, *OneRealmRequest) (*RealmVersionPortalDetailReply, error)
 	// DetailCoopRelationApproval 获取协作关系审批节点详情
 	DetailCoopRelationApproval(context.Context, *OneCoopRelationApprovalRequest) (*CoopRelationApprovalPortalDetailReply, error)
@@ -354,7 +354,7 @@ type BaseTenantPortalHTTPClient interface {
 	CountCoopRelationApproval(ctx context.Context, req *QueryCoopRelationApprovalPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountCoopRelationRequest 查询协作关系申请数量
 	CountCoopRelationRequest(ctx context.Context, req *QueryCoopRelationRequestPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CurrentRealm 获取渠道表当前发布版本
+	// CurrentRealm [免鉴权] 获取渠道表当前发布版本
 	CurrentRealm(ctx context.Context, req *OneRealmRequest, opts ...http.CallOption) (rsp *RealmVersionPortalDetailReply, err error)
 	// DetailCoopRelationApproval 获取协作关系审批节点详情
 	DetailCoopRelationApproval(ctx context.Context, req *OneCoopRelationApprovalRequest, opts ...http.CallOption) (rsp *CoopRelationApprovalPortalDetailReply, err error)
@@ -424,7 +424,7 @@ func (c *BaseTenantPortalHTTPClientImpl) CountCoopRelationRequest(ctx context.Co
 	return &out, nil
 }
 
-// CurrentRealm 获取渠道表当前发布版本
+// CurrentRealm [免鉴权] 获取渠道表当前发布版本
 func (c *BaseTenantPortalHTTPClientImpl) CurrentRealm(ctx context.Context, in *OneRealmRequest, opts ...http.CallOption) (*RealmVersionPortalDetailReply, error) {
 	var out RealmVersionPortalDetailReply
 	pattern := "/api/base/tenant/portal/realm/current"

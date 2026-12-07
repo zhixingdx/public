@@ -5,7 +5,6 @@ syntax = "proto3";
 package api.base.iam;
 
 import "apicommon/v1/common.proto";
-import "base/iam/v1/auto_message.proto";
 import "base/iam/v1/auto_portal_message.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
@@ -97,6 +96,14 @@ service BaseIamPortal {
     };
   }
 
+  // 获取所有部门
+  rpc AllDepartment(AllDepartmentPortalRequest) returns (DepartmentPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/department/all"
+      body: "*"
+    };
+  }
+
   // 批量启用部门
   rpc EnableDepartment(MultiDepartmentPortalRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
@@ -121,7 +128,7 @@ service BaseIamPortal {
     };
   }
 
-  // [免鉴权] 获取部门所有缓存
+  // [免权限] 获取部门所有缓存
   rpc GetDepartmentAllCache(google.protobuf.Empty) returns (DepartmentPortalMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/portal/department/getAllCache"};
   }
@@ -246,8 +253,11 @@ service BaseIamPortal {
   }
 
   // 获取所有员工组
-  rpc AllGroup(google.protobuf.Empty) returns (GroupPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/group/all"};
+  rpc AllGroup(AllGroupPortalRequest) returns (GroupPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/all"
+      body: "*"
+    };
   }
 
   // 批量启用员工组
@@ -357,8 +367,11 @@ service BaseIamPortal {
   }
 
   // 获取所有员工组成员关系
-  rpc AllGroupRel(google.protobuf.Empty) returns (GroupRelPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/groupRel/all"};
+  rpc AllGroupRel(AllGroupRelPortalRequest) returns (GroupRelPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/groupRel/all"
+      body: "*"
+    };
   }
 
   // 批量启用员工组成员关系
@@ -380,11 +393,6 @@ service BaseIamPortal {
   // 获取员工组成员关系所有缓存
   rpc GetGroupRelAllCache(google.protobuf.Empty) returns (GroupRelPortalMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/portal/groupRel/getAllCache"};
-  }
-
-  // 获取策略所有缓存
-  rpc GetPoliciesAllCache(google.protobuf.Empty) returns (PoliciesPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/policies/getAllCache"};
   }
 
   // 添加私有角色
@@ -465,18 +473,11 @@ service BaseIamPortal {
   }
 
   // 获取所有私有角色
-  rpc AllPrivateRole(google.protobuf.Empty) returns (PrivateRolePortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/privateRole/all"};
-  }
-
-  // 获取树结构系统角色
-  rpc TreeRole(TreeRoleRequest) returns (RolePortalTreeReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/role/tree"};
-  }
-
-  // 获取树结构缓存系统角色
-  rpc TreeCacheRole(TreeRoleRequest) returns (RolePortalTreeReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/role/treeCache"};
+  rpc AllPrivateRole(AllPrivateRolePortalRequest) returns (PrivateRolePortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/privateRole/all"
+      body: "*"
+    };
   }
 
   // 添加人员
@@ -564,6 +565,14 @@ service BaseIamPortal {
     };
   }
 
+  // 获取所有人员
+  rpc AllStaff(AllStaffPortalRequest) returns (StaffPortalRowsReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/staff/all"
+      body: "*"
+    };
+  }
+
   // 批量启用人员
   rpc EnableStaff(MultiStaffPortalRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
@@ -647,17 +656,17 @@ service BaseIamPortal {
     };
   }
 
-  // [免鉴权] 获取人员公开详情
+  // [免权限] 获取人员公开详情
   rpc PublicDetailStaff(OneStaffPortalRequest) returns (StaffPortalPublicDetailReply) {
     option (google.api.http) = {get: "/api/base/iam/portal/staff/public/detail"};
   }
 
-  // [免鉴权] 批量获取人员公开详情
+  // [免权限] 批量获取人员公开详情
   rpc PublicMultiStaff(MultiStaffPortalRequest) returns (StaffPortalPublicMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/portal/staff/public/multi"};
   }
 
-  // [免鉴权] 查询人员公开
+  // [免权限] 查询人员公开
   rpc PublicQueryStaff(QueryStaffPortalRequest) returns (StaffPortalPublicMultiReply) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/staff/public/query"
@@ -665,7 +674,7 @@ service BaseIamPortal {
     };
   }
 
-  // [免鉴权] 获取人员公开列表
+  // [免权限] 获取人员公开列表
   rpc PublicListStaff(ListStaffPortalRequest) returns (StaffPortalPublicListReply) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/staff/public/list"
@@ -673,7 +682,7 @@ service BaseIamPortal {
     };
   }
 
-  // [免鉴权] 获取所有人员公开
+  // [免权限] 获取所有人员公开
   rpc PublicAllStaff(google.protobuf.Empty) returns (StaffPortalPublicMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/portal/staff/public/all"};
   }

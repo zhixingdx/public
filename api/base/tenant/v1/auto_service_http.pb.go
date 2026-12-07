@@ -24,8 +24,13 @@ const OperationBaseTenantManageAddRealm = "/api.base.tenant.BaseTenantManage/Add
 const OperationBaseTenantManageAddRealmDraft = "/api.base.tenant.BaseTenantManage/AddRealmDraft"
 const OperationBaseTenantManageAddSupplier = "/api.base.tenant.BaseTenantManage/AddSupplier"
 const OperationBaseTenantManageAddTenant = "/api.base.tenant.BaseTenantManage/AddTenant"
+const OperationBaseTenantManageAllHierarchy = "/api.base.tenant.BaseTenantManage/AllHierarchy"
+const OperationBaseTenantManageAllRealm = "/api.base.tenant.BaseTenantManage/AllRealm"
+const OperationBaseTenantManageAllSupplier = "/api.base.tenant.BaseTenantManage/AllSupplier"
 const OperationBaseTenantManageBatchAddTenant = "/api.base.tenant.BaseTenantManage/BatchAddTenant"
 const OperationBaseTenantManageBatchEditTenant = "/api.base.tenant.BaseTenantManage/BatchEditTenant"
+const OperationBaseTenantManageCountCoopRelationApproval = "/api.base.tenant.BaseTenantManage/CountCoopRelationApproval"
+const OperationBaseTenantManageCountCoopRelationRequest = "/api.base.tenant.BaseTenantManage/CountCoopRelationRequest"
 const OperationBaseTenantManageCountHierarchy = "/api.base.tenant.BaseTenantManage/CountHierarchy"
 const OperationBaseTenantManageCountJoin = "/api.base.tenant.BaseTenantManage/CountJoin"
 const OperationBaseTenantManageCountRealm = "/api.base.tenant.BaseTenantManage/CountRealm"
@@ -34,13 +39,13 @@ const OperationBaseTenantManageCountSupplier = "/api.base.tenant.BaseTenantManag
 const OperationBaseTenantManageCountTenant = "/api.base.tenant.BaseTenantManage/CountTenant"
 const OperationBaseTenantManageDelHierarchy = "/api.base.tenant.BaseTenantManage/DelHierarchy"
 const OperationBaseTenantManageDelJoin = "/api.base.tenant.BaseTenantManage/DelJoin"
-const OperationBaseTenantManageDelRealmCache = "/api.base.tenant.BaseTenantManage/DelRealmCache"
 const OperationBaseTenantManageDelRealmDraft = "/api.base.tenant.BaseTenantManage/DelRealmDraft"
-const OperationBaseTenantManageDelRealmVersionCache = "/api.base.tenant.BaseTenantManage/DelRealmVersionCache"
 const OperationBaseTenantManageDelSupplier = "/api.base.tenant.BaseTenantManage/DelSupplier"
 const OperationBaseTenantManageDelTenant = "/api.base.tenant.BaseTenantManage/DelTenant"
 const OperationBaseTenantManageDelTenantCache = "/api.base.tenant.BaseTenantManage/DelTenantCache"
 const OperationBaseTenantManageDeprecateRealmVersion = "/api.base.tenant.BaseTenantManage/DeprecateRealmVersion"
+const OperationBaseTenantManageDetailCoopRelationApproval = "/api.base.tenant.BaseTenantManage/DetailCoopRelationApproval"
+const OperationBaseTenantManageDetailCoopRelationRequest = "/api.base.tenant.BaseTenantManage/DetailCoopRelationRequest"
 const OperationBaseTenantManageDetailHierarchy = "/api.base.tenant.BaseTenantManage/DetailHierarchy"
 const OperationBaseTenantManageDetailJoin = "/api.base.tenant.BaseTenantManage/DetailJoin"
 const OperationBaseTenantManageDetailRealm = "/api.base.tenant.BaseTenantManage/DetailRealm"
@@ -56,22 +61,20 @@ const OperationBaseTenantManageEditSupplier = "/api.base.tenant.BaseTenantManage
 const OperationBaseTenantManageEditTenant = "/api.base.tenant.BaseTenantManage/EditTenant"
 const OperationBaseTenantManageEnableRealm = "/api.base.tenant.BaseTenantManage/EnableRealm"
 const OperationBaseTenantManageEnableTenant = "/api.base.tenant.BaseTenantManage/EnableTenant"
-const OperationBaseTenantManageGetRealmCache = "/api.base.tenant.BaseTenantManage/GetRealmCache"
-const OperationBaseTenantManageGetRealmVersionCache = "/api.base.tenant.BaseTenantManage/GetRealmVersionCache"
 const OperationBaseTenantManageGetTenantCache = "/api.base.tenant.BaseTenantManage/GetTenantCache"
 const OperationBaseTenantManageHealth = "/api.base.tenant.BaseTenantManage/Health"
+const OperationBaseTenantManageListCoopRelationApproval = "/api.base.tenant.BaseTenantManage/ListCoopRelationApproval"
+const OperationBaseTenantManageListCoopRelationRequest = "/api.base.tenant.BaseTenantManage/ListCoopRelationRequest"
 const OperationBaseTenantManageListHierarchy = "/api.base.tenant.BaseTenantManage/ListHierarchy"
 const OperationBaseTenantManageListJoin = "/api.base.tenant.BaseTenantManage/ListJoin"
 const OperationBaseTenantManageListRealm = "/api.base.tenant.BaseTenantManage/ListRealm"
 const OperationBaseTenantManageListRealmVersion = "/api.base.tenant.BaseTenantManage/ListRealmVersion"
 const OperationBaseTenantManageListSupplier = "/api.base.tenant.BaseTenantManage/ListSupplier"
 const OperationBaseTenantManageListTenant = "/api.base.tenant.BaseTenantManage/ListTenant"
-const OperationBaseTenantManageMGetRealmCache = "/api.base.tenant.BaseTenantManage/MGetRealmCache"
-const OperationBaseTenantManageMGetRealmVersionCache = "/api.base.tenant.BaseTenantManage/MGetRealmVersionCache"
 const OperationBaseTenantManageMGetTenantCache = "/api.base.tenant.BaseTenantManage/MGetTenantCache"
-const OperationBaseTenantManageMSetRealmCache = "/api.base.tenant.BaseTenantManage/MSetRealmCache"
-const OperationBaseTenantManageMSetRealmVersionCache = "/api.base.tenant.BaseTenantManage/MSetRealmVersionCache"
 const OperationBaseTenantManageMSetTenantCache = "/api.base.tenant.BaseTenantManage/MSetTenantCache"
+const OperationBaseTenantManageMultiCoopRelationApproval = "/api.base.tenant.BaseTenantManage/MultiCoopRelationApproval"
+const OperationBaseTenantManageMultiCoopRelationRequest = "/api.base.tenant.BaseTenantManage/MultiCoopRelationRequest"
 const OperationBaseTenantManageMultiHierarchy = "/api.base.tenant.BaseTenantManage/MultiHierarchy"
 const OperationBaseTenantManageMultiJoin = "/api.base.tenant.BaseTenantManage/MultiJoin"
 const OperationBaseTenantManageMultiRealm = "/api.base.tenant.BaseTenantManage/MultiRealm"
@@ -79,8 +82,12 @@ const OperationBaseTenantManageMultiRealmVersion = "/api.base.tenant.BaseTenantM
 const OperationBaseTenantManageMultiSupplier = "/api.base.tenant.BaseTenantManage/MultiSupplier"
 const OperationBaseTenantManageMultiTenant = "/api.base.tenant.BaseTenantManage/MultiTenant"
 const OperationBaseTenantManagePublishRealmDraft = "/api.base.tenant.BaseTenantManage/PublishRealmDraft"
+const OperationBaseTenantManageQueryCoopRelationApproval = "/api.base.tenant.BaseTenantManage/QueryCoopRelationApproval"
+const OperationBaseTenantManageQueryCoopRelationRequest = "/api.base.tenant.BaseTenantManage/QueryCoopRelationRequest"
 const OperationBaseTenantManageQueryHierarchy = "/api.base.tenant.BaseTenantManage/QueryHierarchy"
 const OperationBaseTenantManageQueryJoin = "/api.base.tenant.BaseTenantManage/QueryJoin"
+const OperationBaseTenantManageQueryOneCoopRelationApproval = "/api.base.tenant.BaseTenantManage/QueryOneCoopRelationApproval"
+const OperationBaseTenantManageQueryOneCoopRelationRequest = "/api.base.tenant.BaseTenantManage/QueryOneCoopRelationRequest"
 const OperationBaseTenantManageQueryOneHierarchy = "/api.base.tenant.BaseTenantManage/QueryOneHierarchy"
 const OperationBaseTenantManageQueryOneJoin = "/api.base.tenant.BaseTenantManage/QueryOneJoin"
 const OperationBaseTenantManageQueryOneRealm = "/api.base.tenant.BaseTenantManage/QueryOneRealm"
@@ -94,8 +101,6 @@ const OperationBaseTenantManageQueryTenant = "/api.base.tenant.BaseTenantManage/
 const OperationBaseTenantManageRestoreJoin = "/api.base.tenant.BaseTenantManage/RestoreJoin"
 const OperationBaseTenantManageRestoreTenant = "/api.base.tenant.BaseTenantManage/RestoreTenant"
 const OperationBaseTenantManageSearchTenant = "/api.base.tenant.BaseTenantManage/SearchTenant"
-const OperationBaseTenantManageSetRealmCache = "/api.base.tenant.BaseTenantManage/SetRealmCache"
-const OperationBaseTenantManageSetRealmVersionCache = "/api.base.tenant.BaseTenantManage/SetRealmVersionCache"
 const OperationBaseTenantManageSetTenantCache = "/api.base.tenant.BaseTenantManage/SetTenantCache"
 
 type BaseTenantManageHTTPServer interface {
@@ -109,10 +114,20 @@ type BaseTenantManageHTTPServer interface {
 	AddSupplier(context.Context, *AddSupplierRequest) (*SupplierDetailReply, error)
 	// AddTenant 添加租户
 	AddTenant(context.Context, *AddTenantRequest) (*TenantDetailReply, error)
+	// AllHierarchy 获取所有租户直接上下级关系
+	AllHierarchy(context.Context, *AllHierarchyRequest) (*HierarchyMultiReply, error)
+	// AllRealm 获取所有渠道表
+	AllRealm(context.Context, *AllRealmRequest) (*RealmRowsReply, error)
+	// AllSupplier 获取所有租户供应商关系
+	AllSupplier(context.Context, *AllSupplierRequest) (*SupplierMultiReply, error)
 	// BatchAddTenant 批量添加租户
 	BatchAddTenant(context.Context, *BatchAddTenantRequest) (*TenantMultiReply, error)
 	// BatchEditTenant 批量编辑租户
 	BatchEditTenant(context.Context, *BatchEditTenantRequest) (*TenantMultiReply, error)
+	// CountCoopRelationApproval 查询协作关系审批节点数量
+	CountCoopRelationApproval(context.Context, *QueryCoopRelationApprovalRequest) (*v1.BigNum, error)
+	// CountCoopRelationRequest 查询协作关系申请数量
+	CountCoopRelationRequest(context.Context, *QueryCoopRelationRequestRequest) (*v1.BigNum, error)
 	// CountHierarchy 查询租户直接上下级关系数量
 	CountHierarchy(context.Context, *QueryHierarchyRequest) (*v1.BigNum, error)
 	// CountJoin 查询租户注册数量
@@ -129,12 +144,8 @@ type BaseTenantManageHTTPServer interface {
 	DelHierarchy(context.Context, *MultiHierarchyRequest) (*v1.BigNum, error)
 	// DelJoin 批量删除租户注册
 	DelJoin(context.Context, *MultiJoinRequest) (*v1.BigNum, error)
-	// DelRealmCache 批量删除渠道表详情缓存
-	DelRealmCache(context.Context, *MultiRealmRequest) (*v1.Bool, error)
 	// DelRealmDraft 删除当前草稿
 	DelRealmDraft(context.Context, *DelRealmDraftRequest) (*RealmDetailReply, error)
-	// DelRealmVersionCache 批量删除渠道品牌版本详情缓存
-	DelRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*v1.Bool, error)
 	// DelSupplier 批量删除租户供应商关系
 	DelSupplier(context.Context, *MultiSupplierRequest) (*v1.BigNum, error)
 	// DelTenant 批量删除租户
@@ -143,6 +154,10 @@ type BaseTenantManageHTTPServer interface {
 	DelTenantCache(context.Context, *MultiTenantRequest) (*v1.Bool, error)
 	// DeprecateRealmVersion 废弃历史发布版本
 	DeprecateRealmVersion(context.Context, *OneRealmVersionRequest) (*RealmDetailReply, error)
+	// DetailCoopRelationApproval 获取协作关系审批节点详情
+	DetailCoopRelationApproval(context.Context, *OneCoopRelationApprovalRequest) (*CoopRelationApprovalDetailReply, error)
+	// DetailCoopRelationRequest 获取协作关系申请详情
+	DetailCoopRelationRequest(context.Context, *OneCoopRelationRequestRequest) (*CoopRelationRequestDetailReply, error)
 	// DetailHierarchy 获取租户直接上下级关系详情
 	DetailHierarchy(context.Context, *OneHierarchyRequest) (*HierarchyDetailReply, error)
 	// DetailJoin 获取租户注册详情
@@ -173,14 +188,14 @@ type BaseTenantManageHTTPServer interface {
 	EnableRealm(context.Context, *MultiRealmRequest) (*v1.BigNum, error)
 	// EnableTenant 批量启用租户
 	EnableTenant(context.Context, *MultiTenantRequest) (*v1.BigNum, error)
-	// GetRealmCache 获取渠道表详情缓存
-	GetRealmCache(context.Context, *OneRealmRequest) (*RealmDetailReply, error)
-	// GetRealmVersionCache 获取渠道品牌版本详情缓存
-	GetRealmVersionCache(context.Context, *OneRealmVersionRequest) (*RealmVersionDetailReply, error)
 	// GetTenantCache 获取租户详情缓存
 	GetTenantCache(context.Context, *OneTenantRequest) (*TenantDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// ListCoopRelationApproval 获取协作关系审批节点列表
+	ListCoopRelationApproval(context.Context, *ListCoopRelationApprovalRequest) (*CoopRelationApprovalListReply, error)
+	// ListCoopRelationRequest 获取协作关系申请列表
+	ListCoopRelationRequest(context.Context, *ListCoopRelationRequestRequest) (*CoopRelationRequestListReply, error)
 	// ListHierarchy 获取租户直接上下级关系列表
 	ListHierarchy(context.Context, *ListHierarchyRequest) (*HierarchyListReply, error)
 	// ListJoin 获取租户注册列表
@@ -193,18 +208,14 @@ type BaseTenantManageHTTPServer interface {
 	ListSupplier(context.Context, *ListSupplierRequest) (*SupplierListReply, error)
 	// ListTenant 获取租户列表
 	ListTenant(context.Context, *ListTenantRequest) (*TenantListReply, error)
-	// MGetRealmCache 批量获取渠道表详情缓存
-	MGetRealmCache(context.Context, *MultiRealmRequest) (*RealmMultiReply, error)
-	// MGetRealmVersionCache 批量获取渠道品牌版本详情缓存
-	MGetRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*RealmVersionMultiReply, error)
 	// MGetTenantCache 批量获取租户详情缓存
 	MGetTenantCache(context.Context, *MultiTenantRequest) (*TenantMultiReply, error)
-	// MSetRealmCache 批量设置渠道表详情缓存
-	MSetRealmCache(context.Context, *MultiRealmRequest) (*v1.Bool, error)
-	// MSetRealmVersionCache 批量设置渠道品牌版本详情缓存
-	MSetRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*v1.Bool, error)
 	// MSetTenantCache 批量设置租户详情缓存
 	MSetTenantCache(context.Context, *MultiTenantRequest) (*v1.Bool, error)
+	// MultiCoopRelationApproval 获取多个协作关系审批节点详情
+	MultiCoopRelationApproval(context.Context, *MultiCoopRelationApprovalRequest) (*CoopRelationApprovalMultiReply, error)
+	// MultiCoopRelationRequest 获取多个协作关系申请详情
+	MultiCoopRelationRequest(context.Context, *MultiCoopRelationRequestRequest) (*CoopRelationRequestMultiReply, error)
 	// MultiHierarchy 获取多个租户直接上下级关系详情
 	MultiHierarchy(context.Context, *MultiHierarchyRequest) (*HierarchyMultiReply, error)
 	// MultiJoin 获取多个租户注册详情
@@ -219,10 +230,18 @@ type BaseTenantManageHTTPServer interface {
 	MultiTenant(context.Context, *MultiTenantRequest) (*TenantMultiReply, error)
 	// PublishRealmDraft 发布当前草稿
 	PublishRealmDraft(context.Context, *PublishRealmDraftRequest) (*RealmDetailReply, error)
+	// QueryCoopRelationApproval 查询协作关系审批节点
+	QueryCoopRelationApproval(context.Context, *QueryCoopRelationApprovalRequest) (*CoopRelationApprovalMultiReply, error)
+	// QueryCoopRelationRequest 查询协作关系申请
+	QueryCoopRelationRequest(context.Context, *QueryCoopRelationRequestRequest) (*CoopRelationRequestMultiReply, error)
 	// QueryHierarchy 查询租户直接上下级关系
 	QueryHierarchy(context.Context, *QueryHierarchyRequest) (*HierarchyMultiReply, error)
 	// QueryJoin 查询租户注册
 	QueryJoin(context.Context, *QueryJoinRequest) (*JoinMultiReply, error)
+	// QueryOneCoopRelationApproval 查询单个协作关系审批节点
+	QueryOneCoopRelationApproval(context.Context, *QueryCoopRelationApprovalRequest) (*CoopRelationApprovalDetailReply, error)
+	// QueryOneCoopRelationRequest 查询单个协作关系申请
+	QueryOneCoopRelationRequest(context.Context, *QueryCoopRelationRequestRequest) (*CoopRelationRequestDetailReply, error)
 	// QueryOneHierarchy 查询单个租户直接上下级关系
 	QueryOneHierarchy(context.Context, *QueryHierarchyRequest) (*HierarchyDetailReply, error)
 	// QueryOneJoin 查询单个租户注册
@@ -249,10 +268,6 @@ type BaseTenantManageHTTPServer interface {
 	RestoreTenant(context.Context, *RestoreTenantRequest) (*TenantDetailReply, error)
 	// SearchTenant 搜索Tenant
 	SearchTenant(context.Context, *SearchTenantRequest) (*SearchTenantReply, error)
-	// SetRealmCache 设置渠道表详情缓存
-	SetRealmCache(context.Context, *OneRealmRequest) (*v1.Bool, error)
-	// SetRealmVersionCache 设置渠道品牌版本详情缓存
-	SetRealmVersionCache(context.Context, *OneRealmVersionRequest) (*v1.Bool, error)
 	// SetTenantCache 设置租户详情缓存
 	SetTenantCache(context.Context, *OneTenantRequest) (*v1.Bool, error)
 }
@@ -260,6 +275,18 @@ type BaseTenantManageHTTPServer interface {
 func RegisterBaseTenantManageHTTPServer(s *http.Server, srv BaseTenantManageHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/base/tenant/manage/health", _BaseTenantManage_Health1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/tenant/manage/coopRelationApproval/detail", _BaseTenantManage_DetailCoopRelationApproval1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/tenant/manage/coopRelationApproval/multi", _BaseTenantManage_MultiCoopRelationApproval1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/coopRelationApproval/queryOne", _BaseTenantManage_QueryOneCoopRelationApproval1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/coopRelationApproval/query", _BaseTenantManage_QueryCoopRelationApproval1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/coopRelationApproval/count", _BaseTenantManage_CountCoopRelationApproval1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/coopRelationApproval/list", _BaseTenantManage_ListCoopRelationApproval1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/tenant/manage/coopRelationRequest/detail", _BaseTenantManage_DetailCoopRelationRequest1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/tenant/manage/coopRelationRequest/multi", _BaseTenantManage_MultiCoopRelationRequest1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/coopRelationRequest/queryOne", _BaseTenantManage_QueryOneCoopRelationRequest1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/coopRelationRequest/query", _BaseTenantManage_QueryCoopRelationRequest1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/coopRelationRequest/count", _BaseTenantManage_CountCoopRelationRequest1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/coopRelationRequest/list", _BaseTenantManage_ListCoopRelationRequest1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/hierarchy/add", _BaseTenantManage_AddHierarchy0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/manage/hierarchy/detail", _BaseTenantManage_DetailHierarchy0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/manage/hierarchy/multi", _BaseTenantManage_MultiHierarchy0_HTTP_Handler(srv))
@@ -268,6 +295,7 @@ func RegisterBaseTenantManageHTTPServer(s *http.Server, srv BaseTenantManageHTTP
 	r.Handle("POST", "/api/base/tenant/manage/hierarchy/query", _BaseTenantManage_QueryHierarchy0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/hierarchy/count", _BaseTenantManage_CountHierarchy0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/hierarchy/list", _BaseTenantManage_ListHierarchy0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/hierarchy/all", _BaseTenantManage_AllHierarchy0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/join/restore", _BaseTenantManage_RestoreJoin0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/join/edit", _BaseTenantManage_EditJoin0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/manage/join/detail", _BaseTenantManage_DetailJoin0_HTTP_Handler(srv))
@@ -283,13 +311,9 @@ func RegisterBaseTenantManageHTTPServer(s *http.Server, srv BaseTenantManageHTTP
 	r.Handle("POST", "/api/base/tenant/manage/realm/query", _BaseTenantManage_QueryRealm0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/realm/count", _BaseTenantManage_CountRealm0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/realm/list", _BaseTenantManage_ListRealm0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/realm/all", _BaseTenantManage_AllRealm0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/realm/enable", _BaseTenantManage_EnableRealm0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/realm/disable", _BaseTenantManage_DisableRealm0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/tenant/manage/realm/getCache", _BaseTenantManage_GetRealmCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/tenant/manage/realm/setCache", _BaseTenantManage_SetRealmCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/tenant/manage/realm/mGetCache", _BaseTenantManage_MGetRealmCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/tenant/manage/realm/mSetCache", _BaseTenantManage_MSetRealmCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/tenant/manage/realm/delCache", _BaseTenantManage_DelRealmCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/realm/add", _BaseTenantManage_AddRealm0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/realm/addDraft", _BaseTenantManage_AddRealmDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/realm/editDraft", _BaseTenantManage_EditRealmDraft0_HTTP_Handler(srv))
@@ -302,11 +326,6 @@ func RegisterBaseTenantManageHTTPServer(s *http.Server, srv BaseTenantManageHTTP
 	r.Handle("POST", "/api/base/tenant/manage/realmVersion/query", _BaseTenantManage_QueryRealmVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/realmVersion/count", _BaseTenantManage_CountRealmVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/realmVersion/list", _BaseTenantManage_ListRealmVersion0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/tenant/manage/realmVersion/getCache", _BaseTenantManage_GetRealmVersionCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/tenant/manage/realmVersion/setCache", _BaseTenantManage_SetRealmVersionCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/tenant/manage/realmVersion/mGetCache", _BaseTenantManage_MGetRealmVersionCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/tenant/manage/realmVersion/mSetCache", _BaseTenantManage_MSetRealmVersionCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/tenant/manage/realmVersion/delCache", _BaseTenantManage_DelRealmVersionCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/realmVersion/editMetadata", _BaseTenantManage_EditRealmVersionMetadata0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/supplier/add", _BaseTenantManage_AddSupplier0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/supplier/edit", _BaseTenantManage_EditSupplier0_HTTP_Handler(srv))
@@ -317,6 +336,7 @@ func RegisterBaseTenantManageHTTPServer(s *http.Server, srv BaseTenantManageHTTP
 	r.Handle("POST", "/api/base/tenant/manage/supplier/query", _BaseTenantManage_QuerySupplier0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/supplier/count", _BaseTenantManage_CountSupplier0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/supplier/list", _BaseTenantManage_ListSupplier0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/supplier/all", _BaseTenantManage_AllSupplier0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/tenant/restore", _BaseTenantManage_RestoreTenant0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/tenant/add", _BaseTenantManage_AddTenant0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/tenant/batchAdd", _BaseTenantManage_BatchAddTenant0_HTTP_Handler(srv))
@@ -354,6 +374,234 @@ func _BaseTenantManage_Health1_HTTP_Handler(srv BaseTenantManageHTTPServer) func
 			return err
 		}
 		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_DetailCoopRelationApproval1_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneCoopRelationApprovalRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageDetailCoopRelationApproval)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailCoopRelationApproval(ctx, req.(*OneCoopRelationApprovalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CoopRelationApprovalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_MultiCoopRelationApproval1_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiCoopRelationApprovalRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageMultiCoopRelationApproval)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiCoopRelationApproval(ctx, req.(*MultiCoopRelationApprovalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CoopRelationApprovalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_QueryOneCoopRelationApproval1_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryCoopRelationApprovalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageQueryOneCoopRelationApproval)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneCoopRelationApproval(ctx, req.(*QueryCoopRelationApprovalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CoopRelationApprovalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_QueryCoopRelationApproval1_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryCoopRelationApprovalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageQueryCoopRelationApproval)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryCoopRelationApproval(ctx, req.(*QueryCoopRelationApprovalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CoopRelationApprovalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_CountCoopRelationApproval1_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryCoopRelationApprovalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageCountCoopRelationApproval)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountCoopRelationApproval(ctx, req.(*QueryCoopRelationApprovalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_ListCoopRelationApproval1_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListCoopRelationApprovalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageListCoopRelationApproval)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListCoopRelationApproval(ctx, req.(*ListCoopRelationApprovalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CoopRelationApprovalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_DetailCoopRelationRequest1_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneCoopRelationRequestRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageDetailCoopRelationRequest)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailCoopRelationRequest(ctx, req.(*OneCoopRelationRequestRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CoopRelationRequestDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_MultiCoopRelationRequest1_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiCoopRelationRequestRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageMultiCoopRelationRequest)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiCoopRelationRequest(ctx, req.(*MultiCoopRelationRequestRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CoopRelationRequestMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_QueryOneCoopRelationRequest1_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryCoopRelationRequestRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageQueryOneCoopRelationRequest)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneCoopRelationRequest(ctx, req.(*QueryCoopRelationRequestRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CoopRelationRequestDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_QueryCoopRelationRequest1_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryCoopRelationRequestRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageQueryCoopRelationRequest)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryCoopRelationRequest(ctx, req.(*QueryCoopRelationRequestRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CoopRelationRequestMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_CountCoopRelationRequest1_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryCoopRelationRequestRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageCountCoopRelationRequest)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountCoopRelationRequest(ctx, req.(*QueryCoopRelationRequestRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_ListCoopRelationRequest1_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListCoopRelationRequestRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageListCoopRelationRequest)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListCoopRelationRequest(ctx, req.(*ListCoopRelationRequestRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CoopRelationRequestListReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -506,6 +754,25 @@ func _BaseTenantManage_ListHierarchy0_HTTP_Handler(srv BaseTenantManageHTTPServe
 			return err
 		}
 		reply := out.(*HierarchyListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_AllHierarchy0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AllHierarchyRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageAllHierarchy)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AllHierarchy(ctx, req.(*AllHierarchyRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*HierarchyMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -795,6 +1062,25 @@ func _BaseTenantManage_ListRealm0_HTTP_Handler(srv BaseTenantManageHTTPServer) f
 	}
 }
 
+func _BaseTenantManage_AllRealm0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AllRealmRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageAllRealm)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AllRealm(ctx, req.(*AllRealmRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RealmRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseTenantManage_EnableRealm0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiRealmRequest
@@ -829,101 +1115,6 @@ func _BaseTenantManage_DisableRealm0_HTTP_Handler(srv BaseTenantManageHTTPServer
 			return err
 		}
 		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseTenantManage_GetRealmCache0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneRealmRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantManageGetRealmCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetRealmCache(ctx, req.(*OneRealmRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*RealmDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseTenantManage_SetRealmCache0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneRealmRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantManageSetRealmCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetRealmCache(ctx, req.(*OneRealmRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseTenantManage_MGetRealmCache0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiRealmRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantManageMGetRealmCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetRealmCache(ctx, req.(*MultiRealmRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*RealmMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseTenantManage_MSetRealmCache0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiRealmRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantManageMSetRealmCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetRealmCache(ctx, req.(*MultiRealmRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseTenantManage_DelRealmCache0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiRealmRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantManageDelRealmCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelRealmCache(ctx, req.(*MultiRealmRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1156,101 +1347,6 @@ func _BaseTenantManage_ListRealmVersion0_HTTP_Handler(srv BaseTenantManageHTTPSe
 	}
 }
 
-func _BaseTenantManage_GetRealmVersionCache0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneRealmVersionRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantManageGetRealmVersionCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetRealmVersionCache(ctx, req.(*OneRealmVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*RealmVersionDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseTenantManage_SetRealmVersionCache0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneRealmVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantManageSetRealmVersionCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetRealmVersionCache(ctx, req.(*OneRealmVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseTenantManage_MGetRealmVersionCache0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiRealmVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantManageMGetRealmVersionCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetRealmVersionCache(ctx, req.(*MultiRealmVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*RealmVersionMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseTenantManage_MSetRealmVersionCache0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiRealmVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantManageMSetRealmVersionCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetRealmVersionCache(ctx, req.(*MultiRealmVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseTenantManage_DelRealmVersionCache0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiRealmVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantManageDelRealmVersionCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelRealmVersionCache(ctx, req.(*MultiRealmVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseTenantManage_EditRealmVersionMetadata0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditRealmVersionMetadataRequest
@@ -1437,6 +1533,25 @@ func _BaseTenantManage_ListSupplier0_HTTP_Handler(srv BaseTenantManageHTTPServer
 			return err
 		}
 		reply := out.(*SupplierListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManage_AllSupplier0_HTTP_Handler(srv BaseTenantManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AllSupplierRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManageAllSupplier)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AllSupplier(ctx, req.(*AllSupplierRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SupplierMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1832,10 +1947,20 @@ type BaseTenantManageHTTPClient interface {
 	AddSupplier(ctx context.Context, req *AddSupplierRequest, opts ...http.CallOption) (rsp *SupplierDetailReply, err error)
 	// AddTenant 添加租户
 	AddTenant(ctx context.Context, req *AddTenantRequest, opts ...http.CallOption) (rsp *TenantDetailReply, err error)
+	// AllHierarchy 获取所有租户直接上下级关系
+	AllHierarchy(ctx context.Context, req *AllHierarchyRequest, opts ...http.CallOption) (rsp *HierarchyMultiReply, err error)
+	// AllRealm 获取所有渠道表
+	AllRealm(ctx context.Context, req *AllRealmRequest, opts ...http.CallOption) (rsp *RealmRowsReply, err error)
+	// AllSupplier 获取所有租户供应商关系
+	AllSupplier(ctx context.Context, req *AllSupplierRequest, opts ...http.CallOption) (rsp *SupplierMultiReply, err error)
 	// BatchAddTenant 批量添加租户
 	BatchAddTenant(ctx context.Context, req *BatchAddTenantRequest, opts ...http.CallOption) (rsp *TenantMultiReply, err error)
 	// BatchEditTenant 批量编辑租户
 	BatchEditTenant(ctx context.Context, req *BatchEditTenantRequest, opts ...http.CallOption) (rsp *TenantMultiReply, err error)
+	// CountCoopRelationApproval 查询协作关系审批节点数量
+	CountCoopRelationApproval(ctx context.Context, req *QueryCoopRelationApprovalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountCoopRelationRequest 查询协作关系申请数量
+	CountCoopRelationRequest(ctx context.Context, req *QueryCoopRelationRequestRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountHierarchy 查询租户直接上下级关系数量
 	CountHierarchy(ctx context.Context, req *QueryHierarchyRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountJoin 查询租户注册数量
@@ -1852,12 +1977,8 @@ type BaseTenantManageHTTPClient interface {
 	DelHierarchy(ctx context.Context, req *MultiHierarchyRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelJoin 批量删除租户注册
 	DelJoin(ctx context.Context, req *MultiJoinRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelRealmCache 批量删除渠道表详情缓存
-	DelRealmCache(ctx context.Context, req *MultiRealmRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelRealmDraft 删除当前草稿
 	DelRealmDraft(ctx context.Context, req *DelRealmDraftRequest, opts ...http.CallOption) (rsp *RealmDetailReply, err error)
-	// DelRealmVersionCache 批量删除渠道品牌版本详情缓存
-	DelRealmVersionCache(ctx context.Context, req *MultiRealmVersionRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelSupplier 批量删除租户供应商关系
 	DelSupplier(ctx context.Context, req *MultiSupplierRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelTenant 批量删除租户
@@ -1866,6 +1987,10 @@ type BaseTenantManageHTTPClient interface {
 	DelTenantCache(ctx context.Context, req *MultiTenantRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DeprecateRealmVersion 废弃历史发布版本
 	DeprecateRealmVersion(ctx context.Context, req *OneRealmVersionRequest, opts ...http.CallOption) (rsp *RealmDetailReply, err error)
+	// DetailCoopRelationApproval 获取协作关系审批节点详情
+	DetailCoopRelationApproval(ctx context.Context, req *OneCoopRelationApprovalRequest, opts ...http.CallOption) (rsp *CoopRelationApprovalDetailReply, err error)
+	// DetailCoopRelationRequest 获取协作关系申请详情
+	DetailCoopRelationRequest(ctx context.Context, req *OneCoopRelationRequestRequest, opts ...http.CallOption) (rsp *CoopRelationRequestDetailReply, err error)
 	// DetailHierarchy 获取租户直接上下级关系详情
 	DetailHierarchy(ctx context.Context, req *OneHierarchyRequest, opts ...http.CallOption) (rsp *HierarchyDetailReply, err error)
 	// DetailJoin 获取租户注册详情
@@ -1896,14 +2021,14 @@ type BaseTenantManageHTTPClient interface {
 	EnableRealm(ctx context.Context, req *MultiRealmRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableTenant 批量启用租户
 	EnableTenant(ctx context.Context, req *MultiTenantRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// GetRealmCache 获取渠道表详情缓存
-	GetRealmCache(ctx context.Context, req *OneRealmRequest, opts ...http.CallOption) (rsp *RealmDetailReply, err error)
-	// GetRealmVersionCache 获取渠道品牌版本详情缓存
-	GetRealmVersionCache(ctx context.Context, req *OneRealmVersionRequest, opts ...http.CallOption) (rsp *RealmVersionDetailReply, err error)
 	// GetTenantCache 获取租户详情缓存
 	GetTenantCache(ctx context.Context, req *OneTenantRequest, opts ...http.CallOption) (rsp *TenantDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// ListCoopRelationApproval 获取协作关系审批节点列表
+	ListCoopRelationApproval(ctx context.Context, req *ListCoopRelationApprovalRequest, opts ...http.CallOption) (rsp *CoopRelationApprovalListReply, err error)
+	// ListCoopRelationRequest 获取协作关系申请列表
+	ListCoopRelationRequest(ctx context.Context, req *ListCoopRelationRequestRequest, opts ...http.CallOption) (rsp *CoopRelationRequestListReply, err error)
 	// ListHierarchy 获取租户直接上下级关系列表
 	ListHierarchy(ctx context.Context, req *ListHierarchyRequest, opts ...http.CallOption) (rsp *HierarchyListReply, err error)
 	// ListJoin 获取租户注册列表
@@ -1916,18 +2041,14 @@ type BaseTenantManageHTTPClient interface {
 	ListSupplier(ctx context.Context, req *ListSupplierRequest, opts ...http.CallOption) (rsp *SupplierListReply, err error)
 	// ListTenant 获取租户列表
 	ListTenant(ctx context.Context, req *ListTenantRequest, opts ...http.CallOption) (rsp *TenantListReply, err error)
-	// MGetRealmCache 批量获取渠道表详情缓存
-	MGetRealmCache(ctx context.Context, req *MultiRealmRequest, opts ...http.CallOption) (rsp *RealmMultiReply, err error)
-	// MGetRealmVersionCache 批量获取渠道品牌版本详情缓存
-	MGetRealmVersionCache(ctx context.Context, req *MultiRealmVersionRequest, opts ...http.CallOption) (rsp *RealmVersionMultiReply, err error)
 	// MGetTenantCache 批量获取租户详情缓存
 	MGetTenantCache(ctx context.Context, req *MultiTenantRequest, opts ...http.CallOption) (rsp *TenantMultiReply, err error)
-	// MSetRealmCache 批量设置渠道表详情缓存
-	MSetRealmCache(ctx context.Context, req *MultiRealmRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetRealmVersionCache 批量设置渠道品牌版本详情缓存
-	MSetRealmVersionCache(ctx context.Context, req *MultiRealmVersionRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MSetTenantCache 批量设置租户详情缓存
 	MSetTenantCache(ctx context.Context, req *MultiTenantRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// MultiCoopRelationApproval 获取多个协作关系审批节点详情
+	MultiCoopRelationApproval(ctx context.Context, req *MultiCoopRelationApprovalRequest, opts ...http.CallOption) (rsp *CoopRelationApprovalMultiReply, err error)
+	// MultiCoopRelationRequest 获取多个协作关系申请详情
+	MultiCoopRelationRequest(ctx context.Context, req *MultiCoopRelationRequestRequest, opts ...http.CallOption) (rsp *CoopRelationRequestMultiReply, err error)
 	// MultiHierarchy 获取多个租户直接上下级关系详情
 	MultiHierarchy(ctx context.Context, req *MultiHierarchyRequest, opts ...http.CallOption) (rsp *HierarchyMultiReply, err error)
 	// MultiJoin 获取多个租户注册详情
@@ -1942,10 +2063,18 @@ type BaseTenantManageHTTPClient interface {
 	MultiTenant(ctx context.Context, req *MultiTenantRequest, opts ...http.CallOption) (rsp *TenantMultiReply, err error)
 	// PublishRealmDraft 发布当前草稿
 	PublishRealmDraft(ctx context.Context, req *PublishRealmDraftRequest, opts ...http.CallOption) (rsp *RealmDetailReply, err error)
+	// QueryCoopRelationApproval 查询协作关系审批节点
+	QueryCoopRelationApproval(ctx context.Context, req *QueryCoopRelationApprovalRequest, opts ...http.CallOption) (rsp *CoopRelationApprovalMultiReply, err error)
+	// QueryCoopRelationRequest 查询协作关系申请
+	QueryCoopRelationRequest(ctx context.Context, req *QueryCoopRelationRequestRequest, opts ...http.CallOption) (rsp *CoopRelationRequestMultiReply, err error)
 	// QueryHierarchy 查询租户直接上下级关系
 	QueryHierarchy(ctx context.Context, req *QueryHierarchyRequest, opts ...http.CallOption) (rsp *HierarchyMultiReply, err error)
 	// QueryJoin 查询租户注册
 	QueryJoin(ctx context.Context, req *QueryJoinRequest, opts ...http.CallOption) (rsp *JoinMultiReply, err error)
+	// QueryOneCoopRelationApproval 查询单个协作关系审批节点
+	QueryOneCoopRelationApproval(ctx context.Context, req *QueryCoopRelationApprovalRequest, opts ...http.CallOption) (rsp *CoopRelationApprovalDetailReply, err error)
+	// QueryOneCoopRelationRequest 查询单个协作关系申请
+	QueryOneCoopRelationRequest(ctx context.Context, req *QueryCoopRelationRequestRequest, opts ...http.CallOption) (rsp *CoopRelationRequestDetailReply, err error)
 	// QueryOneHierarchy 查询单个租户直接上下级关系
 	QueryOneHierarchy(ctx context.Context, req *QueryHierarchyRequest, opts ...http.CallOption) (rsp *HierarchyDetailReply, err error)
 	// QueryOneJoin 查询单个租户注册
@@ -1972,10 +2101,6 @@ type BaseTenantManageHTTPClient interface {
 	RestoreTenant(ctx context.Context, req *RestoreTenantRequest, opts ...http.CallOption) (rsp *TenantDetailReply, err error)
 	// SearchTenant 搜索Tenant
 	SearchTenant(ctx context.Context, req *SearchTenantRequest, opts ...http.CallOption) (rsp *SearchTenantReply, err error)
-	// SetRealmCache 设置渠道表详情缓存
-	SetRealmCache(ctx context.Context, req *OneRealmRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetRealmVersionCache 设置渠道品牌版本详情缓存
-	SetRealmVersionCache(ctx context.Context, req *OneRealmVersionRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// SetTenantCache 设置租户详情缓存
 	SetTenantCache(ctx context.Context, req *OneTenantRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
@@ -2078,6 +2203,60 @@ func (c *BaseTenantManageHTTPClientImpl) AddTenant(ctx context.Context, in *AddT
 	return &out, nil
 }
 
+// AllHierarchy 获取所有租户直接上下级关系
+func (c *BaseTenantManageHTTPClientImpl) AllHierarchy(ctx context.Context, in *AllHierarchyRequest, opts ...http.CallOption) (*HierarchyMultiReply, error) {
+	var out HierarchyMultiReply
+	pattern := "/api/base/tenant/manage/hierarchy/all"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManageAllHierarchy),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AllRealm 获取所有渠道表
+func (c *BaseTenantManageHTTPClientImpl) AllRealm(ctx context.Context, in *AllRealmRequest, opts ...http.CallOption) (*RealmRowsReply, error) {
+	var out RealmRowsReply
+	pattern := "/api/base/tenant/manage/realm/all"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManageAllRealm),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AllSupplier 获取所有租户供应商关系
+func (c *BaseTenantManageHTTPClientImpl) AllSupplier(ctx context.Context, in *AllSupplierRequest, opts ...http.CallOption) (*SupplierMultiReply, error) {
+	var out SupplierMultiReply
+	pattern := "/api/base/tenant/manage/supplier/all"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManageAllSupplier),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // BatchAddTenant 批量添加租户
 func (c *BaseTenantManageHTTPClientImpl) BatchAddTenant(ctx context.Context, in *BatchAddTenantRequest, opts ...http.CallOption) (*TenantMultiReply, error) {
 	var out TenantMultiReply
@@ -2105,6 +2284,42 @@ func (c *BaseTenantManageHTTPClientImpl) BatchEditTenant(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseTenantManageBatchEditTenant),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountCoopRelationApproval 查询协作关系审批节点数量
+func (c *BaseTenantManageHTTPClientImpl) CountCoopRelationApproval(ctx context.Context, in *QueryCoopRelationApprovalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/base/tenant/manage/coopRelationApproval/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManageCountCoopRelationApproval),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountCoopRelationRequest 查询协作关系申请数量
+func (c *BaseTenantManageHTTPClientImpl) CountCoopRelationRequest(ctx context.Context, in *QueryCoopRelationRequestRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/base/tenant/manage/coopRelationRequest/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManageCountCoopRelationRequest),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2258,24 +2473,6 @@ func (c *BaseTenantManageHTTPClientImpl) DelJoin(ctx context.Context, in *MultiJ
 	return &out, nil
 }
 
-// DelRealmCache 批量删除渠道表详情缓存
-func (c *BaseTenantManageHTTPClientImpl) DelRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/tenant/manage/realm/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseTenantManageDelRealmCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DelRealmDraft 删除当前草稿
 func (c *BaseTenantManageHTTPClientImpl) DelRealmDraft(ctx context.Context, in *DelRealmDraftRequest, opts ...http.CallOption) (*RealmDetailReply, error) {
 	var out RealmDetailReply
@@ -2285,24 +2482,6 @@ func (c *BaseTenantManageHTTPClientImpl) DelRealmDraft(ctx context.Context, in *
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseTenantManageDelRealmDraft),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelRealmVersionCache 批量删除渠道品牌版本详情缓存
-func (c *BaseTenantManageHTTPClientImpl) DelRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/tenant/manage/realmVersion/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseTenantManageDelRealmVersionCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2378,6 +2557,40 @@ func (c *BaseTenantManageHTTPClientImpl) DeprecateRealmVersion(ctx context.Conte
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailCoopRelationApproval 获取协作关系审批节点详情
+func (c *BaseTenantManageHTTPClientImpl) DetailCoopRelationApproval(ctx context.Context, in *OneCoopRelationApprovalRequest, opts ...http.CallOption) (*CoopRelationApprovalDetailReply, error) {
+	var out CoopRelationApprovalDetailReply
+	pattern := "/api/base/tenant/manage/coopRelationApproval/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseTenantManageDetailCoopRelationApproval),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailCoopRelationRequest 获取协作关系申请详情
+func (c *BaseTenantManageHTTPClientImpl) DetailCoopRelationRequest(ctx context.Context, in *OneCoopRelationRequestRequest, opts ...http.CallOption) (*CoopRelationRequestDetailReply, error) {
+	var out CoopRelationRequestDetailReply
+	pattern := "/api/base/tenant/manage/coopRelationRequest/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseTenantManageDetailCoopRelationRequest),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2648,40 +2861,6 @@ func (c *BaseTenantManageHTTPClientImpl) EnableTenant(ctx context.Context, in *M
 	return &out, nil
 }
 
-// GetRealmCache 获取渠道表详情缓存
-func (c *BaseTenantManageHTTPClientImpl) GetRealmCache(ctx context.Context, in *OneRealmRequest, opts ...http.CallOption) (*RealmDetailReply, error) {
-	var out RealmDetailReply
-	pattern := "/api/base/tenant/manage/realm/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseTenantManageGetRealmCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetRealmVersionCache 获取渠道品牌版本详情缓存
-func (c *BaseTenantManageHTTPClientImpl) GetRealmVersionCache(ctx context.Context, in *OneRealmVersionRequest, opts ...http.CallOption) (*RealmVersionDetailReply, error) {
-	var out RealmVersionDetailReply
-	pattern := "/api/base/tenant/manage/realmVersion/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseTenantManageGetRealmVersionCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // GetTenantCache 获取租户详情缓存
 func (c *BaseTenantManageHTTPClientImpl) GetTenantCache(ctx context.Context, in *OneTenantRequest, opts ...http.CallOption) (*TenantDetailReply, error) {
 	var out TenantDetailReply
@@ -2710,6 +2889,42 @@ func (c *BaseTenantManageHTTPClientImpl) Health(ctx context.Context, in *emptypb
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListCoopRelationApproval 获取协作关系审批节点列表
+func (c *BaseTenantManageHTTPClientImpl) ListCoopRelationApproval(ctx context.Context, in *ListCoopRelationApprovalRequest, opts ...http.CallOption) (*CoopRelationApprovalListReply, error) {
+	var out CoopRelationApprovalListReply
+	pattern := "/api/base/tenant/manage/coopRelationApproval/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManageListCoopRelationApproval),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListCoopRelationRequest 获取协作关系申请列表
+func (c *BaseTenantManageHTTPClientImpl) ListCoopRelationRequest(ctx context.Context, in *ListCoopRelationRequestRequest, opts ...http.CallOption) (*CoopRelationRequestListReply, error) {
+	var out CoopRelationRequestListReply
+	pattern := "/api/base/tenant/manage/coopRelationRequest/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManageListCoopRelationRequest),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2824,42 +3039,6 @@ func (c *BaseTenantManageHTTPClientImpl) ListTenant(ctx context.Context, in *Lis
 	return &out, nil
 }
 
-// MGetRealmCache 批量获取渠道表详情缓存
-func (c *BaseTenantManageHTTPClientImpl) MGetRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...http.CallOption) (*RealmMultiReply, error) {
-	var out RealmMultiReply
-	pattern := "/api/base/tenant/manage/realm/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseTenantManageMGetRealmCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetRealmVersionCache 批量获取渠道品牌版本详情缓存
-func (c *BaseTenantManageHTTPClientImpl) MGetRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...http.CallOption) (*RealmVersionMultiReply, error) {
-	var out RealmVersionMultiReply
-	pattern := "/api/base/tenant/manage/realmVersion/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseTenantManageMGetRealmVersionCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // MGetTenantCache 批量获取租户详情缓存
 func (c *BaseTenantManageHTTPClientImpl) MGetTenantCache(ctx context.Context, in *MultiTenantRequest, opts ...http.CallOption) (*TenantMultiReply, error) {
 	var out TenantMultiReply
@@ -2869,42 +3048,6 @@ func (c *BaseTenantManageHTTPClientImpl) MGetTenantCache(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseTenantManageMGetTenantCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetRealmCache 批量设置渠道表详情缓存
-func (c *BaseTenantManageHTTPClientImpl) MSetRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/tenant/manage/realm/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseTenantManageMSetRealmCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetRealmVersionCache 批量设置渠道品牌版本详情缓存
-func (c *BaseTenantManageHTTPClientImpl) MSetRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/tenant/manage/realmVersion/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseTenantManageMSetRealmVersionCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2926,6 +3069,40 @@ func (c *BaseTenantManageHTTPClientImpl) MSetTenantCache(ctx context.Context, in
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiCoopRelationApproval 获取多个协作关系审批节点详情
+func (c *BaseTenantManageHTTPClientImpl) MultiCoopRelationApproval(ctx context.Context, in *MultiCoopRelationApprovalRequest, opts ...http.CallOption) (*CoopRelationApprovalMultiReply, error) {
+	var out CoopRelationApprovalMultiReply
+	pattern := "/api/base/tenant/manage/coopRelationApproval/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseTenantManageMultiCoopRelationApproval),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiCoopRelationRequest 获取多个协作关系申请详情
+func (c *BaseTenantManageHTTPClientImpl) MultiCoopRelationRequest(ctx context.Context, in *MultiCoopRelationRequestRequest, opts ...http.CallOption) (*CoopRelationRequestMultiReply, error) {
+	var out CoopRelationRequestMultiReply
+	pattern := "/api/base/tenant/manage/coopRelationRequest/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseTenantManageMultiCoopRelationRequest),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3052,6 +3229,42 @@ func (c *BaseTenantManageHTTPClientImpl) PublishRealmDraft(ctx context.Context, 
 	return &out, nil
 }
 
+// QueryCoopRelationApproval 查询协作关系审批节点
+func (c *BaseTenantManageHTTPClientImpl) QueryCoopRelationApproval(ctx context.Context, in *QueryCoopRelationApprovalRequest, opts ...http.CallOption) (*CoopRelationApprovalMultiReply, error) {
+	var out CoopRelationApprovalMultiReply
+	pattern := "/api/base/tenant/manage/coopRelationApproval/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManageQueryCoopRelationApproval),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryCoopRelationRequest 查询协作关系申请
+func (c *BaseTenantManageHTTPClientImpl) QueryCoopRelationRequest(ctx context.Context, in *QueryCoopRelationRequestRequest, opts ...http.CallOption) (*CoopRelationRequestMultiReply, error) {
+	var out CoopRelationRequestMultiReply
+	pattern := "/api/base/tenant/manage/coopRelationRequest/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManageQueryCoopRelationRequest),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // QueryHierarchy 查询租户直接上下级关系
 func (c *BaseTenantManageHTTPClientImpl) QueryHierarchy(ctx context.Context, in *QueryHierarchyRequest, opts ...http.CallOption) (*HierarchyMultiReply, error) {
 	var out HierarchyMultiReply
@@ -3079,6 +3292,42 @@ func (c *BaseTenantManageHTTPClientImpl) QueryJoin(ctx context.Context, in *Quer
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseTenantManageQueryJoin),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneCoopRelationApproval 查询单个协作关系审批节点
+func (c *BaseTenantManageHTTPClientImpl) QueryOneCoopRelationApproval(ctx context.Context, in *QueryCoopRelationApprovalRequest, opts ...http.CallOption) (*CoopRelationApprovalDetailReply, error) {
+	var out CoopRelationApprovalDetailReply
+	pattern := "/api/base/tenant/manage/coopRelationApproval/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManageQueryOneCoopRelationApproval),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneCoopRelationRequest 查询单个协作关系申请
+func (c *BaseTenantManageHTTPClientImpl) QueryOneCoopRelationRequest(ctx context.Context, in *QueryCoopRelationRequestRequest, opts ...http.CallOption) (*CoopRelationRequestDetailReply, error) {
+	var out CoopRelationRequestDetailReply
+	pattern := "/api/base/tenant/manage/coopRelationRequest/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManageQueryOneCoopRelationRequest),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3313,42 +3562,6 @@ func (c *BaseTenantManageHTTPClientImpl) SearchTenant(ctx context.Context, in *S
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseTenantManageSearchTenant),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetRealmCache 设置渠道表详情缓存
-func (c *BaseTenantManageHTTPClientImpl) SetRealmCache(ctx context.Context, in *OneRealmRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/tenant/manage/realm/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseTenantManageSetRealmCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetRealmVersionCache 设置渠道品牌版本详情缓存
-func (c *BaseTenantManageHTTPClientImpl) SetRealmVersionCache(ctx context.Context, in *OneRealmVersionRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/tenant/manage/realmVersion/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseTenantManageSetRealmVersionCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

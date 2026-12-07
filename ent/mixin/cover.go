@@ -31,8 +31,3 @@ func (Cover) Fields() []ent.Field {
 			}),
 	}
 }
-
-// Index _
-func (Cover) Index() []ent.Index {
-	return []ent.Index{}
-}

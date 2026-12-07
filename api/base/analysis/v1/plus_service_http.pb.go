@@ -30,16 +30,27 @@ const OperationBaseAnalysisManagePlusSubmitAnalysis = "/api.base.analysis.BaseAn
 const OperationBaseAnalysisManagePlusTestModelProfile = "/api.base.analysis.BaseAnalysisManagePlus/TestModelProfile"
 
 type BaseAnalysisManagePlusHTTPServer interface {
+	// ActivateModelProfile 启用指定分析模型配置。
 	ActivateModelProfile(context.Context, *AnalysisModelProfileActionRequest) (*AnalysisModelProfileDetailReply, error)
+	// CancelAnalysis 取消运行中的分析任务。
 	CancelAnalysis(context.Context, *OneAnalysisJobRequest) (*AnalysisJobRuntimeReply, error)
+	// CreateModelProfile 创建分析模型配置。
 	CreateModelProfile(context.Context, *CreateAnalysisModelProfileRequest) (*AnalysisModelProfileDetailReply, error)
+	// DashboardSummary 查询分析平台运行概览统计。
 	DashboardSummary(context.Context, *AnalysisDashboardSummaryRequest) (*AnalysisDashboardSummaryReply, error)
+	// DeprecateModelProfile 废弃指定分析模型配置。
 	DeprecateModelProfile(context.Context, *AnalysisModelProfileActionRequest) (*AnalysisModelProfileDetailReply, error)
+	// GetAnalysis 查询分析任务详情与运行状态。
 	GetAnalysis(context.Context, *OneAnalysisJobRequest) (*AnalysisJobRuntimeReply, error)
+	// GetOutputAccess 获取分析任务产物的短时访问凭证。
 	GetOutputAccess(context.Context, *GetAnalysisOutputAccessRequest) (*AnalysisOutputAccessReply, error)
+	// ListOutputs 查询分析任务产物列表。
 	ListOutputs(context.Context, *ListAnalysisJobOutputsRequest) (*AnalysisOutputMultiReply, error)
+	// RetryAnalysis 重试失败或已取消的分析任务。
 	RetryAnalysis(context.Context, *RetryAnalysisRequest) (*AnalysisJobDetailReply, error)
+	// SubmitAnalysis 提交平台管理侧分析任务。
 	SubmitAnalysis(context.Context, *SubmitManagedAnalysisRequest) (*AnalysisJobDetailReply, error)
+	// TestModelProfile 连通性测试分析模型配置。
 	TestModelProfile(context.Context, *AnalysisModelProfileActionRequest) (*AnalysisModelProfileTestReply, error)
 }
 
@@ -268,16 +279,27 @@ func _BaseAnalysisManagePlus_DeprecateModelProfile0_HTTP_Handler(srv BaseAnalysi
 }
 
 type BaseAnalysisManagePlusHTTPClient interface {
+	// ActivateModelProfile 启用指定分析模型配置。
 	ActivateModelProfile(ctx context.Context, req *AnalysisModelProfileActionRequest, opts ...http.CallOption) (rsp *AnalysisModelProfileDetailReply, err error)
+	// CancelAnalysis 取消运行中的分析任务。
 	CancelAnalysis(ctx context.Context, req *OneAnalysisJobRequest, opts ...http.CallOption) (rsp *AnalysisJobRuntimeReply, err error)
+	// CreateModelProfile 创建分析模型配置。
 	CreateModelProfile(ctx context.Context, req *CreateAnalysisModelProfileRequest, opts ...http.CallOption) (rsp *AnalysisModelProfileDetailReply, err error)
+	// DashboardSummary 查询分析平台运行概览统计。
 	DashboardSummary(ctx context.Context, req *AnalysisDashboardSummaryRequest, opts ...http.CallOption) (rsp *AnalysisDashboardSummaryReply, err error)
+	// DeprecateModelProfile 废弃指定分析模型配置。
 	DeprecateModelProfile(ctx context.Context, req *AnalysisModelProfileActionRequest, opts ...http.CallOption) (rsp *AnalysisModelProfileDetailReply, err error)
+	// GetAnalysis 查询分析任务详情与运行状态。
 	GetAnalysis(ctx context.Context, req *OneAnalysisJobRequest, opts ...http.CallOption) (rsp *AnalysisJobRuntimeReply, err error)
+	// GetOutputAccess 获取分析任务产物的短时访问凭证。
 	GetOutputAccess(ctx context.Context, req *GetAnalysisOutputAccessRequest, opts ...http.CallOption) (rsp *AnalysisOutputAccessReply, err error)
+	// ListOutputs 查询分析任务产物列表。
 	ListOutputs(ctx context.Context, req *ListAnalysisJobOutputsRequest, opts ...http.CallOption) (rsp *AnalysisOutputMultiReply, err error)
+	// RetryAnalysis 重试失败或已取消的分析任务。
 	RetryAnalysis(ctx context.Context, req *RetryAnalysisRequest, opts ...http.CallOption) (rsp *AnalysisJobDetailReply, err error)
+	// SubmitAnalysis 提交平台管理侧分析任务。
 	SubmitAnalysis(ctx context.Context, req *SubmitManagedAnalysisRequest, opts ...http.CallOption) (rsp *AnalysisJobDetailReply, err error)
+	// TestModelProfile 连通性测试分析模型配置。
 	TestModelProfile(ctx context.Context, req *AnalysisModelProfileActionRequest, opts ...http.CallOption) (rsp *AnalysisModelProfileTestReply, err error)
 }
 
@@ -289,6 +311,7 @@ func NewBaseAnalysisManagePlusHTTPClient(client *http.Client) BaseAnalysisManage
 	return &BaseAnalysisManagePlusHTTPClientImpl{client}
 }
 
+// ActivateModelProfile 启用指定分析模型配置。
 func (c *BaseAnalysisManagePlusHTTPClientImpl) ActivateModelProfile(ctx context.Context, in *AnalysisModelProfileActionRequest, opts ...http.CallOption) (*AnalysisModelProfileDetailReply, error) {
 	var out AnalysisModelProfileDetailReply
 	pattern := "/api/base/analysis/manage/modelProfile/activate"
@@ -306,6 +329,7 @@ func (c *BaseAnalysisManagePlusHTTPClientImpl) ActivateModelProfile(ctx context.
 	return &out, nil
 }
 
+// CancelAnalysis 取消运行中的分析任务。
 func (c *BaseAnalysisManagePlusHTTPClientImpl) CancelAnalysis(ctx context.Context, in *OneAnalysisJobRequest, opts ...http.CallOption) (*AnalysisJobRuntimeReply, error) {
 	var out AnalysisJobRuntimeReply
 	pattern := "/api/base/analysis/manage/job/cancel"
@@ -323,6 +347,7 @@ func (c *BaseAnalysisManagePlusHTTPClientImpl) CancelAnalysis(ctx context.Contex
 	return &out, nil
 }
 
+// CreateModelProfile 创建分析模型配置。
 func (c *BaseAnalysisManagePlusHTTPClientImpl) CreateModelProfile(ctx context.Context, in *CreateAnalysisModelProfileRequest, opts ...http.CallOption) (*AnalysisModelProfileDetailReply, error) {
 	var out AnalysisModelProfileDetailReply
 	pattern := "/api/base/analysis/manage/modelProfile/create"
@@ -340,6 +365,7 @@ func (c *BaseAnalysisManagePlusHTTPClientImpl) CreateModelProfile(ctx context.Co
 	return &out, nil
 }
 
+// DashboardSummary 查询分析平台运行概览统计。
 func (c *BaseAnalysisManagePlusHTTPClientImpl) DashboardSummary(ctx context.Context, in *AnalysisDashboardSummaryRequest, opts ...http.CallOption) (*AnalysisDashboardSummaryReply, error) {
 	var out AnalysisDashboardSummaryReply
 	pattern := "/api/base/analysis/manage/dashboard/summary"
@@ -357,6 +383,7 @@ func (c *BaseAnalysisManagePlusHTTPClientImpl) DashboardSummary(ctx context.Cont
 	return &out, nil
 }
 
+// DeprecateModelProfile 废弃指定分析模型配置。
 func (c *BaseAnalysisManagePlusHTTPClientImpl) DeprecateModelProfile(ctx context.Context, in *AnalysisModelProfileActionRequest, opts ...http.CallOption) (*AnalysisModelProfileDetailReply, error) {
 	var out AnalysisModelProfileDetailReply
 	pattern := "/api/base/analysis/manage/modelProfile/deprecate"
@@ -374,6 +401,7 @@ func (c *BaseAnalysisManagePlusHTTPClientImpl) DeprecateModelProfile(ctx context
 	return &out, nil
 }
 
+// GetAnalysis 查询分析任务详情与运行状态。
 func (c *BaseAnalysisManagePlusHTTPClientImpl) GetAnalysis(ctx context.Context, in *OneAnalysisJobRequest, opts ...http.CallOption) (*AnalysisJobRuntimeReply, error) {
 	var out AnalysisJobRuntimeReply
 	pattern := "/api/base/analysis/manage/job/detail"
@@ -390,6 +418,7 @@ func (c *BaseAnalysisManagePlusHTTPClientImpl) GetAnalysis(ctx context.Context, 
 	return &out, nil
 }
 
+// GetOutputAccess 获取分析任务产物的短时访问凭证。
 func (c *BaseAnalysisManagePlusHTTPClientImpl) GetOutputAccess(ctx context.Context, in *GetAnalysisOutputAccessRequest, opts ...http.CallOption) (*AnalysisOutputAccessReply, error) {
 	var out AnalysisOutputAccessReply
 	pattern := "/api/base/analysis/manage/output/access"
@@ -406,6 +435,7 @@ func (c *BaseAnalysisManagePlusHTTPClientImpl) GetOutputAccess(ctx context.Conte
 	return &out, nil
 }
 
+// ListOutputs 查询分析任务产物列表。
 func (c *BaseAnalysisManagePlusHTTPClientImpl) ListOutputs(ctx context.Context, in *ListAnalysisJobOutputsRequest, opts ...http.CallOption) (*AnalysisOutputMultiReply, error) {
 	var out AnalysisOutputMultiReply
 	pattern := "/api/base/analysis/manage/output/list"
@@ -423,6 +453,7 @@ func (c *BaseAnalysisManagePlusHTTPClientImpl) ListOutputs(ctx context.Context, 
 	return &out, nil
 }
 
+// RetryAnalysis 重试失败或已取消的分析任务。
 func (c *BaseAnalysisManagePlusHTTPClientImpl) RetryAnalysis(ctx context.Context, in *RetryAnalysisRequest, opts ...http.CallOption) (*AnalysisJobDetailReply, error) {
 	var out AnalysisJobDetailReply
 	pattern := "/api/base/analysis/manage/job/retry"
@@ -440,6 +471,7 @@ func (c *BaseAnalysisManagePlusHTTPClientImpl) RetryAnalysis(ctx context.Context
 	return &out, nil
 }
 
+// SubmitAnalysis 提交平台管理侧分析任务。
 func (c *BaseAnalysisManagePlusHTTPClientImpl) SubmitAnalysis(ctx context.Context, in *SubmitManagedAnalysisRequest, opts ...http.CallOption) (*AnalysisJobDetailReply, error) {
 	var out AnalysisJobDetailReply
 	pattern := "/api/base/analysis/manage/job/submit"
@@ -457,6 +489,7 @@ func (c *BaseAnalysisManagePlusHTTPClientImpl) SubmitAnalysis(ctx context.Contex
 	return &out, nil
 }
 
+// TestModelProfile 连通性测试分析模型配置。
 func (c *BaseAnalysisManagePlusHTTPClientImpl) TestModelProfile(ctx context.Context, in *AnalysisModelProfileActionRequest, opts ...http.CallOption) (*AnalysisModelProfileTestReply, error) {
 	var out AnalysisModelProfileTestReply
 	pattern := "/api/base/analysis/manage/modelProfile/test"

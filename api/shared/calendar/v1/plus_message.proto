@@ -1,0 +1,990 @@
+syntax = "proto3";
+
+package api.shared.calendar;
+
+option go_package = "github.com/zhixingdx/public/api/shared/calendar/v1;calendar";
+option java_multiple_files = true;
+option java_package = "api.shared.calendar";
+
+import "apicommon/v1/resource_metadata.proto";
+import "buf/validate/validate.proto";
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+// Subject 是不预注册业务类型的开放主体引用。
+message Subject {
+  string type = 1 [ (buf.validate.field).string = {
+    min_len : 1,
+    max_len : 63,
+    pattern : "^[a-z][a-z0-9_.-]{0,62}$"
+  } ];
+  string id = 2 [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+}
+
+// BizCall 是调用服务内稳定的业务对象键；Portal 入口省略 service 时由受信中间件补齐。
+message BizCall {
+  string service = 1 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {max_len : 63, pattern : "^[a-z][a-z0-9_.-]{0,62}$"}
+  } ];
+  string action = 2 [ (buf.validate.field).string = {
+    min_len : 1,
+    max_len : 63,
+    pattern : "^[a-z][a-z0-9_.-]{0,62}$"
+  } ];
+  string bizID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+}
+
+// Date 是不经过 UTC 转换的公历日期。
+message Date {
+  int32 year = 1 [ (buf.validate.field).int32 = {gte : 1, lte : 9999} ];
+  int32 month = 2 [ (buf.validate.field).int32 = {gte : 1, lte : 12} ];
+  int32 day = 3 [ (buf.validate.field).int32 = {gte : 1, lte : 31} ];
+}
+
+// TimedRange 是绝对时刻半开区间。
+message TimedRange {
+  google.protobuf.Timestamp start = 1 [ (buf.validate.field).required = true ];
+  google.protobuf.Timestamp end = 2 [ (buf.validate.field).required = true ];
+}
+
+// AllDayRange 是本地日期半开区间。
+message AllDayRange {
+  Date start = 1 [ (buf.validate.field).required = true ];
+  Date end = 2 [ (buf.validate.field).required = true ];
+}
+
+// EventTime 明确定时与全天二选一。
+message EventTime {
+  oneof value {
+    option (buf.validate.oneof).required = true;
+    TimedRange timed = 1;
+    AllDayRange allDay = 2;
+  }
+}
+
+// RecurrenceDate 是强类型 RDATE/EXDATE。
+message RecurrenceDate {
+  string kind = 1
+      [ (buf.validate.field).string = {in : [ "rdate", "exdate" ]} ];
+  oneof value {
+    option (buf.validate.oneof).required = true;
+    google.protobuf.Timestamp dateTime = 2;
+    Date date = 3;
+  }
+  string sourceType = 4 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {max_len : 63, pattern : "^[a-z][a-z0-9_.-]{0,62}$"}
+  } ];
+  string sourceID = 5 [ (buf.validate.field).string.max_len = 128 ];
+  string sourceVersion = 6 [ (buf.validate.field).string.max_len = 128 ];
+}
+
+// Recurrence 是有界循环排程事实。
+message Recurrence {
+  string rrule = 1 [ (buf.validate.field).string.max_len = 2047 ];
+  repeated RecurrenceDate dates = 2
+      [ (buf.validate.field).repeated.max_items = 1000 ];
+  int64 occurrenceCount = 3
+      [ (buf.validate.field).int64 = {gte : 0, lte : 10000} ];
+}
+
+// EventSchedule 是完整排程输入；结构字段只允许出现在创建或 Preview/Commit。
+message EventSchedule {
+  EventTime time = 1 [ (buf.validate.field).required = true ];
+  string timezone = 2 [ (buf.validate.field).string.max_len = 63 ];
+  string timezoneVersion = 3 [ (buf.validate.field).string.max_len = 63 ];
+  Recurrence recurrence = 4;
+  string transparency = 5 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {in : [ "opaque", "transparent" ]}
+  } ];
+}
+
+// EventSchedulePhase 表达结构变化后一个身份命名空间的真实排程阶段。
+message EventSchedulePhase {
+  string firstOccurrenceID = 1 [ (buf.validate.field).string.max_len = 72 ];
+  int64 occurrenceCount = 2
+      [ (buf.validate.field).int64 = {gte : 0, lte : 10000} ];
+  EventSchedule schedule = 3;
+}
+
+// NonStructuralSchedule 是不会改变 occurrence identity 的排程更新。
+message NonStructuralSchedule {
+  EventTime time = 1;
+  string transparency = 2 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {in : [ "opaque", "transparent" ]}
+  } ];
+}
+
+// Attendee 是当前物理排程上的开放主体语义。
+message Attendee {
+  Subject subject = 1 [ (buf.validate.field).required = true ];
+  string role = 2 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {in : [ "organizer", "required", "optional" ]}
+  } ];
+  string scheduleEffect = 3 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {in : [ "busy", "transparent" ]}
+  } ];
+  string responseStatus = 4 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {
+      in : [
+        "not_required",
+        "needs_action",
+        "accepted",
+        "declined",
+        "tentative"
+      ]
+    }
+  } ];
+  string visibility = 5 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {in : [ "details", "free_busy_only", "hidden" ]}
+  } ];
+}
+
+// Reminder 是 Event 的投递规则。
+message Reminder {
+  string channel = 1 [ (buf.validate.field).string = {
+    min_len : 1,
+    max_len : 63,
+    pattern : "^[a-z][a-z0-9_.-]{0,62}$"
+  } ];
+  int32 minutesBefore = 2
+      [ (buf.validate.field).int32 = {gte : 0, lte : 525600} ];
+  Subject recipient = 3 [ (buf.validate.field).required = true ];
+}
+
+// FileAttachment 是受控对象定位描述，不保存文件正文。
+message FileAttachment {
+  string title = 1 [ (buf.validate.field).string.max_len = 511 ];
+  string summary = 2 [ (buf.validate.field).string.max_bytes = 65535 ];
+  string icon = 3 [ (buf.validate.field).string.max_len = 1023 ];
+  string mimeType = 4 [ (buf.validate.field).string.max_len = 255 ];
+  int64 size = 5 [ (buf.validate.field).int64.gte = 0 ];
+  string storageType = 6 [ (buf.validate.field).string = {
+    min_len : 1,
+    max_len : 63,
+    pattern : "^[a-z][a-z0-9_.-]{0,62}$"
+  } ];
+  string path = 7
+      [ (buf.validate.field).string = {min_len : 1, max_len : 1023} ];
+  string hash = 8 [ (buf.validate.field).string.max_len = 255 ];
+  int32 sort = 9 [ (buf.validate.field).int32.gte = 0 ];
+}
+
+// EmbeddedAttachment 是有版本和容量限制的小型 JSON 资料卡。
+message EmbeddedAttachment {
+  string title = 1 [ (buf.validate.field).string.max_len = 511 ];
+  string summary = 2 [ (buf.validate.field).string.max_bytes = 65535 ];
+  string icon = 3 [ (buf.validate.field).string.max_len = 1023 ];
+  string embeddedType = 4 [ (buf.validate.field).string = {
+    min_len : 1,
+    max_len : 63,
+    pattern : "^[a-z][a-z0-9_.-]{0,62}$"
+  } ];
+  string payloadVersion = 5
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  google.protobuf.Struct payload = 6 [ (buf.validate.field).required = true ];
+  int32 sort = 7 [ (buf.validate.field).int32.gte = 0 ];
+}
+
+// ReferenceAttachment 是其他业务对象引用及可陈旧安全快照。
+message ReferenceAttachment {
+  string title = 1 [ (buf.validate.field).string.max_len = 511 ];
+  string summary = 2 [ (buf.validate.field).string.max_bytes = 65535 ];
+  string icon = 3 [ (buf.validate.field).string.max_len = 1023 ];
+  string referenceType = 4 [ (buf.validate.field).string = {
+    min_len : 1,
+    max_len : 63,
+    pattern : "^[a-z][a-z0-9_.-]{0,62}$"
+  } ];
+  string referenceID = 5
+      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+  string payloadVersion = 6 [ (buf.validate.field).string.max_len = 63 ];
+  google.protobuf.Struct snapshot = 7;
+  int32 sort = 8 [ (buf.validate.field).int32.gte = 0 ];
+}
+
+// Attachment 使用强类型联合，调用方不能组合 kind 与任意字段。
+message Attachment {
+  string id = 1 [ (buf.validate.field).string.max_len = 15 ];
+  string eventID = 2 [ (buf.validate.field).string.max_len = 15 ];
+  string occurrenceID = 3 [ (buf.validate.field).string.max_len = 72 ];
+  oneof attachment {
+    option (buf.validate.oneof).required = true;
+    FileAttachment file = 10;
+    EmbeddedAttachment embedded = 11;
+    ReferenceAttachment reference = 12;
+  }
+}
+
+// Calendar 是公开的聚合容器视图。
+message Calendar {
+  string id = 1;
+  Subject owner = 2;
+  string timezone = 3;
+  string color = 4;
+  string visibility = 5;
+  string status = 6;
+  string title = 7;
+  string summary = 8;
+  int64 version = 9;
+  BizCall bizCall = 10;
+}
+
+// Event 是 family 根视图，不暴露物理分段 ID。
+message Event {
+  string id = 1;
+  string calendarID = 2;
+  string title = 3;
+  string content = 4;
+  string location = 5;
+  string visibility = 6;
+  string familyStatus = 7;
+  int64 version = 8;
+  EventSchedule schedule = 9;
+  repeated Attendee attendees = 10;
+  repeated Reminder reminders = 11;
+  repeated api.apicommon.ResourceMetadataSpace metadata = 12;
+  BizCall bizCall = 13;
+  repeated EventSchedulePhase schedulePhases = 14;
+}
+
+// Occurrence 是稳定 occurrenceID 对应的当前投影视图。
+message Occurrence {
+  string id = 1;
+  string eventID = 2;
+  string calendarID = 3;
+  string title = 4;
+  string content = 5;
+  string location = 6;
+  string visibility = 7;
+  string status = 8;
+  string cancelKind = 9;
+  EventTime time = 10;
+  repeated api.apicommon.ResourceMetadataSpace metadata = 11;
+  // 仅 Manageable 视图返回当前物理 Event 的参与者；My/Accessible
+  // 不暴露他人主体。
+  repeated Attendee attendees = 12;
+}
+
+// Page 使用密封 keyset cursor，不公开 offset；limit=0 时由服务端归一默认 50。
+message Page {
+  int32 limit = 1 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    int32 : {gte : 1, lte : 200}
+  } ];
+  string cursor = 2 [ (buf.validate.field).string.max_bytes = 4096 ];
+}
+
+// PageResult 返回下一页密封 cursor。
+message PageResult { string nextCursor = 1; }
+
+// Window 是全部列表、忙闲和冲突查询的有限绝对窗口。
+message Window {
+  google.protobuf.Timestamp start = 1 [ (buf.validate.field).required = true ];
+  google.protobuf.Timestamp end = 2 [ (buf.validate.field).required = true ];
+}
+
+// FreeBusyCondition 是受控表达式叶子。
+message FreeBusyCondition {
+  oneof condition {
+    option (buf.validate.oneof).required = true;
+    string calendarID = 1
+        [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+    Subject subject = 2;
+    string eventID = 3
+        [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+    string occurrenceID = 4
+        [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+    api.apicommon.ResourceMetadataPredicate metadata = 5;
+  }
+}
+
+// FreeBusyExpression 对同一 Occurrence 执行 AND/OR。
+message FreeBusyExpression {
+  oneof expression {
+    option (buf.validate.oneof).required = true;
+    FreeBusyExpressions allOf = 1;
+    FreeBusyExpressions anyOf = 2;
+    FreeBusyCondition condition = 3;
+  }
+}
+
+// FreeBusyExpressions 保存受深度和叶子数限制的子表达式。
+message FreeBusyExpressions {
+  repeated FreeBusyExpression expressions = 1
+      [ (buf.validate.field).repeated = {min_items : 1, max_items : 64} ];
+}
+
+// BusyInterval 是隐私裁剪后的绝对半开区间。
+message BusyInterval {
+  google.protobuf.Timestamp start = 1;
+  google.protobuf.Timestamp end = 2;
+}
+
+// WriteImpact 是 Preview 与 Commit 共用的同步成本合同。
+message WriteImpact {
+  int64 eventRows = 1;
+  int64 childRows = 2;
+  int64 totalRows = 3;
+}
+
+// IdentityPolicy 冻结结构变化的身份映射策略。
+enum IdentityPolicy {
+  IDENTITY_POLICY_UNSPECIFIED = 0;
+  IDENTITY_POLICY_PRESERVE_BY_ORDER = 1;
+  IDENTITY_POLICY_REPLACE_FROM_BOUNDARY = 2;
+  IDENTITY_POLICY_PRESERVE_SELECTED = 3;
+}
+
+// ExceptionPolicy 冻结 following 结构变化的显式异常策略。
+enum ExceptionPolicy {
+  EXCEPTION_POLICY_UNSPECIFIED = 0;
+  EXCEPTION_POLICY_PRESERVE_EXPLICIT_OCCURRENCES = 1;
+  EXCEPTION_POLICY_REPLACE_EXPLICIT_OCCURRENCES = 2;
+}
+
+// CalendarWrite 是 Calendar 可写事实；My 创建与部分更新不强制 owner。
+message CalendarWrite {
+  Subject owner = 1;
+  string timezone = 2 [ (buf.validate.field).string.max_len = 63 ];
+  string color = 3 [ (buf.validate.field).string.max_len = 31 ];
+  string visibility = 4 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {in : [ "private", "attendees", "tenant", "free_busy_only" ]}
+  } ];
+  string title = 5 [ (buf.validate.field).string.max_len = 511 ];
+  string summary = 6 [ (buf.validate.field).string.max_bytes = 65535 ];
+  BizCall bizCall = 7;
+}
+
+// EventWrite 是创建或显式结构提交的完整 family 输入。
+message EventWrite {
+  string id = 1 [ (buf.validate.field).string.max_len = 15 ];
+  string calendarID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string title = 3 [ (buf.validate.field).string.max_len = 511 ];
+  string content = 4 [ (buf.validate.field).string.max_bytes = 65535 ];
+  string location = 5 [ (buf.validate.field).string.max_len = 511 ];
+  string visibility = 6 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {
+      in : [ "inherit", "private", "attendees", "tenant", "free_busy_only" ]
+    }
+  } ];
+  EventSchedule schedule = 7;
+  repeated Attendee attendees = 8
+      [ (buf.validate.field).repeated.max_items = 500 ];
+  repeated Reminder reminders = 9
+      [ (buf.validate.field).repeated.max_items = 20 ];
+  repeated api.apicommon.ResourceMetadataSpace metadata = 10
+      [ (buf.validate.field).repeated.max_items = 16 ];
+  BizCall bizCall = 11;
+}
+
+// EventDraftOperation 表示发布时施加到正式 Event 的单一动作。
+enum EventDraftOperation {
+  EVENT_DRAFT_OPERATION_UNSPECIFIED = 0;
+  EVENT_DRAFT_OPERATION_CREATE = 1;
+  EVENT_DRAFT_OPERATION_REPLACE = 2;
+  EVENT_DRAFT_OPERATION_CANCEL = 3;
+  EVENT_DRAFT_OPERATION_FAMILY = 4;
+}
+
+// EventDraft 是独立于正式排程的完整待发布修订。
+message EventDraft {
+  string id = 1;
+  BizCall bizCall = 2;
+  string calendarID = 3;
+  EventDraftOperation operation = 4;
+  EventWrite event = 5;
+  string baseEventID = 6;
+  int64 baseEventVersion = 7;
+  int64 version = 8;
+}
+
+message EventDraftReply { EventDraft draft = 1; }
+
+// ReplayEventDraftReply 只在原请求已经成功完成时携带首次草稿响应。
+message ReplayEventDraftReply {
+  bool found = 1;
+  EventDraft draft = 2;
+}
+
+message EventDraftPageReply {
+  repeated EventDraft data = 1;
+  PageResult page = 2;
+}
+
+// DraftOccurrence 标记候选日程所属修订；它从不进入正式忙闲和提醒。
+message DraftOccurrence {
+  BizCall bizCall = 1;
+  int64 draftVersion = 2;
+  EventDraftOperation operation = 3;
+  Occurrence occurrence = 4;
+}
+
+message DraftOccurrenceListReply {
+  repeated DraftOccurrence data = 1;
+  PageResult page = 2;
+}
+
+message WriteReply {
+  string id = 1;
+  int64 version = 2;
+  bool replayed = 3;
+}
+
+message CalendarReply { Calendar calendar = 1; }
+
+message CalendarPageReply {
+  repeated Calendar calendars = 1;
+  PageResult page = 2;
+}
+
+message EventReply { Event event = 1; }
+
+message EventPageReply {
+  repeated Event events = 1;
+  PageResult page = 2;
+}
+
+message OccurrenceReply {
+  Occurrence occurrence = 1;
+  // 有权查看详情时提供 family CAS 版本，供单次改时和邀请答复复核。
+  int64 eventVersion = 2;
+}
+
+message OccurrenceListReply {
+  repeated Occurrence occurrences = 1;
+  PageResult page = 2;
+}
+
+// BatchItemError 是 BatchGet 单项稳定错误，不承载内部依赖或存在性细节。
+message BatchItemError {
+  string code = 1;
+  string message = 2;
+}
+
+// BatchGetEventResult 保留一个 Event 输入位置及其 value/error 二选一结果。
+message BatchGetEventResult {
+  string eventID = 1;
+  oneof result {
+    Event value = 2;
+    BatchItemError error = 3;
+  }
+}
+
+// BatchGetEventsReply 按输入顺序返回每个 Event 的独立结果。
+message BatchGetEventsReply { repeated BatchGetEventResult data = 1; }
+
+// BatchGetOccurrenceResult 保留一个 Occurrence 输入位置及其 value/error
+// 二选一结果。
+message BatchGetOccurrenceResult {
+  string occurrenceID = 1;
+  oneof result {
+    Occurrence value = 2;
+    BatchItemError error = 3;
+  }
+}
+
+// BatchGetOccurrencesReply 按输入顺序返回每个 Occurrence 的独立结果。
+message BatchGetOccurrencesReply { repeated BatchGetOccurrenceResult data = 1; }
+
+message AttachmentListReply { repeated Attachment attachments = 1; }
+
+message FreeBusyReply { repeated BusyInterval busy = 1; }
+
+message FreeSlotsReply { repeated BusyInterval slots = 1; }
+
+message ConflictReply {
+  bool conflict = 1;
+  repeated BusyInterval overlaps = 2;
+}
+
+message PreviewReply {
+  string previewVersion = 1;
+  IdentityPolicy identityPolicy = 2;
+  ExceptionPolicy exceptionPolicy = 3;
+  repeated string retainedOccurrenceIDs = 4;
+  repeated string removedOccurrenceIDs = 5;
+  int64 newOccurrenceCount = 6;
+  repeated string explicitExceptionOccurrenceIDs = 7;
+  WriteImpact impact = 8;
+  ConflictReply conflict = 9;
+}
+
+message CreateCalendarRequest {
+  CalendarWrite calendar = 1 [ (buf.validate.field).required = true ];
+}
+
+message CreateMyCalendarRequest {
+  CalendarWrite calendar = 1 [ (buf.validate.field).required = true ];
+}
+
+message UpdateCalendarRequest {
+  string calendarID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
+  CalendarWrite calendar = 3 [ (buf.validate.field).required = true ];
+  google.protobuf.FieldMask updateMask = 4
+      [ (buf.validate.field).required = true ];
+}
+
+message CalendarIDRequest {
+  string calendarID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 0 ];
+}
+
+message ListCalendarsRequest { Page page = 1; }
+
+message CreateEventRequest {
+  EventWrite event = 1 [ (buf.validate.field).required = true ];
+}
+
+message SaveEventDraftRequest {
+  BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  EventDraftOperation operation = 2 [ (buf.validate.field).enum = {
+    defined_only : true,
+    not_in : [ 0 ]
+  } ];
+  EventWrite event = 3 [ (buf.validate.field).required = true ];
+  // 新草稿为 0；修改现有草稿时必须提供当前草稿版本。
+  int64 expectedDraftVersion = 4 [ (buf.validate.field).int64.gte = 0 ];
+  // CREATE 为 0；REPLACE/CANCEL 必须固定正式 Event 的版本。
+  int64 expectedEventVersion = 5 [ (buf.validate.field).int64.gte = 0 ];
+}
+
+// StageOccurrenceDraftRequest 在同一草稿 family 中暂存单次课次变化。
+message StageOccurrenceDraftRequest {
+  BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string calendarID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string eventID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string occurrenceID = 4
+      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+  int64 expectedEventVersion = 5 [ (buf.validate.field).int64.gte = 1 ];
+  int64 expectedDraftVersion = 6 [ (buf.validate.field).int64.gte = 0 ];
+  // 当前支持 reschedule 与 cancel；后续类型必须有明确的类型化输入。
+  string changeKind = 7
+      [ (buf.validate.field).string = {in : [ "reschedule", "cancel" ]} ];
+  EventTime time = 8;
+}
+
+// StageFollowingDraftRequest 在 family 草稿中暂存本次及以后结构变化。
+message StageFollowingDraftRequest {
+  BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string calendarID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string eventID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string fromOccurrenceID = 4
+      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+  int64 expectedEventVersion = 5 [ (buf.validate.field).int64.gte = 1 ];
+  int64 expectedDraftVersion = 6 [ (buf.validate.field).int64.gte = 0 ];
+  EventSchedule schedule = 7 [ (buf.validate.field).required = true ];
+  IdentityPolicy identityPolicy = 8 [ (buf.validate.field).enum = {
+    defined_only : true,
+    not_in : [ 0 ]
+  } ];
+  ExceptionPolicy exceptionPolicy = 9 [ (buf.validate.field).enum = {
+    defined_only : true,
+    not_in : [ 0 ]
+  } ];
+}
+
+// StageCancelFutureDraftRequest 仅暂存服务端处理时尚未开始的定时发生项取消。
+message StageCancelFutureDraftRequest {
+  BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string calendarID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string eventID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  int64 expectedEventVersion = 4 [ (buf.validate.field).int64.gte = 1 ];
+  int64 expectedDraftVersion = 5 [ (buf.validate.field).int64.gte = 0 ];
+}
+
+message ListEventDraftsRequest {
+  string calendarID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  Page page = 2;
+}
+
+message ListDraftOccurrencesRequest {
+  string calendarID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  Window window = 2 [ (buf.validate.field).required = true ];
+  Page page = 3;
+  api.apicommon.ResourceMetadataExpression metadata = 4;
+  Subject subject = 5;
+}
+
+message PublishEventDraftRequest {
+  BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  int64 expectedDraftVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
+}
+
+message EventDraftPublishItem {
+  BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  int64 expectedDraftVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
+}
+
+// BatchPublishEventDraftsRequest 固定同一日历内全部待发布修订与版本。
+message BatchPublishEventDraftsRequest {
+  string calendarID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  repeated EventDraftPublishItem data = 2
+      [ (buf.validate.field).repeated = {min_items : 1, max_items : 2000} ];
+}
+
+// PublishAllEventDraftsRequest 由 Calendar 读取并原子发布日历中的完整草稿集合。
+message PublishAllEventDraftsRequest {
+  string calendarID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string bizCallService = 2 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {max_len : 63, pattern : "^[a-z][a-z0-9_.-]{0,62}$"}
+  } ];
+  string bizCallAction = 3 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {max_len : 63, pattern : "^[a-z][a-z0-9_.-]{0,62}$"}
+  } ];
+  string bizIDPrefix = 4 [ (buf.validate.field).string.max_len = 255 ];
+}
+
+message DiscardEventDraftRequest {
+  BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  int64 expectedDraftVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
+}
+
+message EventIDRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 0 ];
+}
+
+message ListEventsRequest {
+  string calendarID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  Page page = 2;
+}
+
+message BatchGetEventsRequest {
+  repeated string eventIDs = 1 [ (buf.validate.field).repeated = {
+    min_items : 1,
+    max_items : 200,
+    items : {string : {max_len : 128}}
+  } ];
+}
+
+message UpdateEventContentRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
+  string title = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 511} ];
+  string content = 4 [ (buf.validate.field).string.max_bytes = 65535 ];
+  string location = 5 [ (buf.validate.field).string.max_len = 511 ];
+  string visibility = 6 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {
+      in : [ "inherit", "private", "attendees", "tenant", "free_busy_only" ]
+    }
+  } ];
+}
+
+message UpdateEventScheduleRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
+  NonStructuralSchedule schedule = 3 [ (buf.validate.field).required = true ];
+}
+
+message MoveEventToCalendarRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
+  string calendarID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+}
+
+message PreviewConvertEventRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
+  EventSchedule schedule = 3 [ (buf.validate.field).required = true ];
+  IdentityPolicy identityPolicy = 4 [ (buf.validate.field).enum = {
+    defined_only : true,
+    not_in : [ 0 ]
+  } ];
+  string effectiveFromOccurrenceID = 5
+      [ (buf.validate.field).string.max_len = 72 ];
+  string keepOccurrenceID = 6 [ (buf.validate.field).string.max_len = 72 ];
+}
+
+message CommitConvertEventRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
+  EventSchedule schedule = 3 [ (buf.validate.field).required = true ];
+  IdentityPolicy identityPolicy = 4 [ (buf.validate.field).enum = {
+    defined_only : true,
+    not_in : [ 0 ]
+  } ];
+  string effectiveFromOccurrenceID = 5
+      [ (buf.validate.field).string.max_len = 72 ];
+  string keepOccurrenceID = 6 [ (buf.validate.field).string.max_len = 72 ];
+  string previewVersion = 7
+      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+}
+
+message PreviewFollowingRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
+  string fromOccurrenceID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+  EventSchedule schedule = 4 [ (buf.validate.field).required = true ];
+  IdentityPolicy identityPolicy = 5 [ (buf.validate.field).enum = {
+    defined_only : true,
+    not_in : [ 0 ]
+  } ];
+  ExceptionPolicy exceptionPolicy = 6 [ (buf.validate.field).enum = {
+    defined_only : true,
+    not_in : [ 0 ]
+  } ];
+}
+
+message CommitFollowingRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
+  string fromOccurrenceID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+  EventSchedule schedule = 4 [ (buf.validate.field).required = true ];
+  IdentityPolicy identityPolicy = 5 [ (buf.validate.field).enum = {
+    defined_only : true,
+    not_in : [ 0 ]
+  } ];
+  ExceptionPolicy exceptionPolicy = 6 [ (buf.validate.field).enum = {
+    defined_only : true,
+    not_in : [ 0 ]
+  } ];
+  string previewVersion = 7
+      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+}
+
+message ReplaceAttendeesRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string occurrenceID = 2 [ (buf.validate.field).string.max_len = 72 ];
+  int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 1 ];
+  repeated Attendee attendees = 4
+      [ (buf.validate.field).repeated.max_items = 500 ];
+}
+
+message ReplaceRemindersRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string occurrenceID = 2 [ (buf.validate.field).string.max_len = 72 ];
+  int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 1 ];
+  repeated Reminder reminders = 4
+      [ (buf.validate.field).repeated.max_items = 20 ];
+}
+
+message OccurrenceIDRequest {
+  string occurrenceID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+  string eventID = 2 [ (buf.validate.field).string.max_len = 15 ];
+  int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 0 ];
+}
+
+// OccurrenceSession 只记录实际开始的发生项执行事实，不随循环投影预建。
+message OccurrenceSession {
+  string id = 1;
+  string occurrenceID = 2;
+  string status = 3;
+  google.protobuf.Timestamp startedAt = 4;
+  google.protobuf.Timestamp endedAt = 5;
+  Subject startedBy = 6;
+}
+
+// OccurrenceSessionRequest 以稳定发生项身份定位唯一执行会话。
+message OccurrenceSessionRequest {
+  string occurrenceID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+}
+
+// OccurrenceSessionReply 的 session 缺失表示该发生项尚未开始。
+message OccurrenceSessionReply { OccurrenceSession session = 1; }
+
+// BatchGetOccurrenceSessionsRequest 限定最多 200 个发生项身份。
+message BatchGetOccurrenceSessionsRequest {
+  repeated string occurrenceIDs = 1 [ (buf.validate.field).repeated = {
+    min_items : 1,
+    max_items : 200,
+    items : {string : {min_len : 1, max_len : 72}}
+  } ];
+}
+
+// BatchGetOccurrenceSessionsReply 只返回已经开始的会话，由 occurrence_id
+// 对应输入。
+message BatchGetOccurrenceSessionsReply { repeated OccurrenceSession data = 1; }
+
+message BatchGetOccurrencesRequest {
+  repeated string occurrenceIDs = 1 [ (buf.validate.field).repeated = {
+    min_items : 1,
+    max_items : 200,
+    items : {string : {max_len : 128}}
+  } ];
+}
+
+message ListOccurrencesRequest {
+  Window window = 1 [ (buf.validate.field).required = true ];
+  Page page = 2;
+  api.apicommon.ResourceMetadataExpression metadata = 3;
+  bool includeCancelled = 4;
+  string calendarID = 5 [ (buf.validate.field).string.max_len = 15 ];
+  // 仅裁剪返回的可检索元数据；空列表保留全部 space，不改变 metadata 筛选。
+  repeated string metadataSpaces = 6 [ (buf.validate.field).repeated = {
+    max_items : 64,
+    items : {string : {min_len : 1, max_len : 63}}
+  } ];
+}
+
+message ListOccurrencesByAttendeeRequest {
+  Subject subject = 1 [ (buf.validate.field).required = true ];
+  Window window = 2 [ (buf.validate.field).required = true ];
+  Page page = 3;
+  bool includeCancelled = 4;
+  // 仅 Manageable 查询支持元数据筛选；Accessible 的忙闲裁剪不暴露该条件。
+  api.apicommon.ResourceMetadataExpression metadata = 5;
+  string calendarID = 6 [ (buf.validate.field).string.max_len = 15 ];
+  // 仅裁剪返回的可检索元数据；空列表保留全部 space，不改变 metadata 筛选。
+  repeated string metadataSpaces = 7 [ (buf.validate.field).repeated = {
+    max_items : 64,
+    items : {string : {min_len : 1, max_len : 63}}
+  } ];
+}
+
+message FreeBusyRequest {
+  Window window = 1 [ (buf.validate.field).required = true ];
+  string calendarID = 2 [ (buf.validate.field).string.max_len = 15 ];
+  Subject subject = 3;
+}
+
+message ManageableFreeBusyRequest {
+  Window window = 1 [ (buf.validate.field).required = true ];
+  FreeBusyExpression expression = 2 [ (buf.validate.field).required = true ];
+}
+
+message FindFreeSlotsRequest {
+  Window window = 1 [ (buf.validate.field).required = true ];
+  FreeBusyExpression expression = 2 [ (buf.validate.field).required = true ];
+  int64 minimumDurationSeconds = 3
+      [ (buf.validate.field).int64 = {gte : 1, lte : 10368000} ];
+}
+
+message RescheduleOccurrenceRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string occurrenceID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+  int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 1 ];
+  EventTime time = 4 [ (buf.validate.field).required = true ];
+}
+
+message UpdateOccurrenceContentRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string occurrenceID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+  int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 1 ];
+  string title = 4
+      [ (buf.validate.field).string = {min_len : 1, max_len : 511} ];
+  string content = 5 [ (buf.validate.field).string.max_bytes = 65535 ];
+  string location = 6 [ (buf.validate.field).string.max_len = 511 ];
+  string visibility = 7 [ (buf.validate.field) = {
+    ignore : IGNORE_IF_ZERO_VALUE,
+    string : {
+      in : [ "inherit", "private", "attendees", "tenant", "free_busy_only" ]
+    }
+  } ];
+}
+
+message RespondInvitationRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string occurrenceID = 2 [ (buf.validate.field).string.max_len = 72 ];
+  int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 1 ];
+  string responseStatus = 4 [ (buf.validate.field).string = {
+    in : [ "accepted", "declined", "tentative" ]
+  } ];
+}
+
+message BizCallRequest {
+  BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+}
+
+message UpsertCalendarByBizCallRequest {
+  BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string writeCondition = 2 [ (buf.validate.field).string = {
+    in : [ "create_if_absent", "expected_version" ]
+  } ];
+  int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 0 ];
+  CalendarWrite calendar = 4 [ (buf.validate.field).required = true ];
+}
+
+message UpsertEventByBizCallRequest {
+  BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string writeCondition = 2 [ (buf.validate.field).string = {
+    in : [ "create_if_absent", "expected_version" ]
+  } ];
+  int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 0 ];
+  EventWrite event = 4 [ (buf.validate.field).required = true ];
+}
+
+message AddEventAttachmentRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
+  Attachment attachment = 3 [ (buf.validate.field).required = true ];
+}
+
+message AddOccurrenceAttachmentRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string occurrenceID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+  int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 1 ];
+  Attachment attachment = 4 [ (buf.validate.field).required = true ];
+}
+
+message RemoveAttachmentRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string occurrenceID = 2 [ (buf.validate.field).string.max_len = 72 ];
+  string attachmentID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  int64 expectedVersion = 4 [ (buf.validate.field).int64.gte = 1 ];
+}
+
+message ListEventAttachmentsRequest {
+  string eventID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+}
+
+message ListOccurrenceAttachmentsRequest {
+  string occurrenceID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+}

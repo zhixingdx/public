@@ -1352,9 +1352,10 @@ const file_base_wechat_v1_auto_message_proto_rawDesc = "" +
 	"totalPages\"V\n" +
 	"\x15OneMiniprogramRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"[\n" +
-	"\x17MultiMiniprogramRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"]\n" +
+	"\x17MultiMiniprogramRequest\x12\x1c\n" +
+	"\x03ids\x18\x01 \x03(\tB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\x12$\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xef\x01\n" +
 	"\x15AddMiniprogramRequest\x12 \n" +
 	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x04name\x88\x01\x01\x12 \n" +
@@ -1365,9 +1366,10 @@ const file_base_wechat_v1_auto_message_proto_rawDesc = "" +
 	"\tsecretKey\x18\xd4\x01 \x01(\tB\r\xbaH\n" +
 	"\xc8\x01\x01r\x05\x10\x01\x18\xff\x01R\tsecretKeyB\a\n" +
 	"\x05_nameB\a\n" +
-	"\x05_type\"\x8b\x01\n" +
-	"\x1aBatchAddMiniprogramRequest\x12D\n" +
-	"\x04data\x18\x01 \x03(\v2&.api.base.wechat.AddMiniprogramRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\x05_type\"\x8d\x01\n" +
+	"\x1aBatchAddMiniprogramRequest\x12F\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.base.wechat.AddMiniprogramRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\x12'\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xc5\x02\n" +
 	"\x16EditMiniprogramRequest\x12\x0e\n" +
@@ -1384,11 +1386,12 @@ const file_base_wechat_v1_auto_message_proto_rawDesc = "" +
 	"\t_secretIDB\f\n" +
 	"\n" +
 	"_secretKeyB\t\n" +
-	"\a_switch\"\x8d\x01\n" +
-	"\x1bBatchEditMiniprogramRequest\x12E\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.base.wechat.EditMiniprogramRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\a_switch\"\x8f\x01\n" +
+	"\x1bBatchEditMiniprogramRequest\x12G\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.base.wechat.EditMiniprogramRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\x12'\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xb5\f\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xca\f\n" +
 	"\x17QueryMiniprogramRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x17\n" +
@@ -1423,9 +1426,10 @@ const file_base_wechat_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\a\n" +
@@ -1449,7 +1453,7 @@ const file_base_wechat_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xb7\f\n" +
+	"\a_offset\"\xcc\f\n" +
 	"\x16ListMiniprogramRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x17\n" +
@@ -1484,9 +1488,10 @@ const file_base_wechat_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\a\n" +

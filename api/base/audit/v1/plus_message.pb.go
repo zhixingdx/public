@@ -7,6 +7,7 @@
 package audit
 
 import (
+	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -1888,48 +1889,49 @@ var File_base_audit_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_audit_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	" base/audit/v1/plus_message.proto\x12\x0eapi.base.audit\x1a\x1bapicommon/v1/biz_call.proto\"\xb3\x01\n" +
-	"\x06Change\x12\x12\n" +
-	"\x04path\x18\x01 \x01(\tR\x04path\x12$\n" +
-	"\rbeforePresent\x18\x02 \x01(\bR\rbeforePresent\x12\x1b\n" +
-	"\x06before\x18\x03 \x01(\tH\x00R\x06before\x88\x01\x01\x12\"\n" +
-	"\fafterPresent\x18\x04 \x01(\bR\fafterPresent\x12\x19\n" +
-	"\x05after\x18\x05 \x01(\tH\x01R\x05after\x88\x01\x01B\t\n" +
+	" base/audit/v1/plus_message.proto\x12\x0eapi.base.audit\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\"\xd3\x01\n" +
+	"\x06Change\x12\x1c\n" +
+	"\x04path\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x04path\x12$\n" +
+	"\rbeforePresent\x18\x02 \x01(\bR\rbeforePresent\x12&\n" +
+	"\x06before\x18\x03 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x04H\x00R\x06before\x88\x01\x01\x12\"\n" +
+	"\fafterPresent\x18\x04 \x01(\bR\fafterPresent\x12$\n" +
+	"\x05after\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x04H\x01R\x05after\x88\x01\x01B\t\n" +
 	"\a_beforeB\b\n" +
-	"\x06_after\"\x9c\b\n" +
-	"\x0eRecordEnvelope\x12\x18\n" +
-	"\aeventID\x18\x01 \x01(\tR\aeventID\x12 \n" +
-	"\voperationID\x18\x02 \x01(\tR\voperationID\x12.\n" +
-	"\x12sourceDeploymentID\x18\x03 \x01(\tR\x12sourceDeploymentID\x120\n" +
-	"\abizCall\x18\x04 \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12\x18\n" +
-	"\aactorID\x18\x05 \x01(\tR\aactorID\x12\x1c\n" +
-	"\tactorType\x18\x06 \x01(\tR\tactorType\x12\x18\n" +
-	"\aoutcome\x18\a \x01(\tR\aoutcome\x12\x1e\n" +
+	"\x06_after\"\xf0\t\n" +
+	"\x0eRecordEnvelope\x12!\n" +
+	"\aeventID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x7fR\aeventID\x12)\n" +
+	"\voperationID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\voperationID\x127\n" +
+	"\x12sourceDeploymentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x12sourceDeploymentID\x120\n" +
+	"\abizCall\x18\x04 \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12!\n" +
+	"\aactorID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\aactorID\x12%\n" +
+	"\tactorType\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\tactorType\x12!\n" +
+	"\aoutcome\x18\a \x01(\tB\a\xbaH\x04r\x02(?R\aoutcome\x12\x1e\n" +
 	"\n" +
 	"occurredAt\x18\b \x01(\x03R\n" +
-	"occurredAt\x12\x18\n" +
-	"\atraceID\x18\t \x01(\tR\atraceID\x12\x16\n" +
+	"occurredAt\x12!\n" +
+	"\atraceID\x18\t \x01(\tB\a\xbaH\x04r\x02( R\atraceID\x12\x1f\n" +
 	"\x06spanID\x18\n" +
-	" \x01(\tR\x06spanID\x12$\n" +
+	" \x01(\tB\a\xbaH\x04r\x02(\x10R\x06spanID\x12$\n" +
 	"\rpolicyVersion\x18\v \x01(\x05R\rpolicyVersion\x12$\n" +
-	"\rschemaVersion\x18\f \x01(\x05R\rschemaVersion\x12\x1a\n" +
-	"\bcategory\x18\r \x01(\tR\bcategory\x12 \n" +
-	"\vcaptureMode\x18\x0e \x01(\tR\vcaptureMode\x12\x1e\n" +
+	"\rschemaVersion\x18\f \x01(\x05R\rschemaVersion\x12#\n" +
+	"\bcategory\x18\r \x01(\tB\a\xbaH\x04r\x02(?R\bcategory\x12)\n" +
+	"\vcaptureMode\x18\x0e \x01(\tB\a\xbaH\x04r\x02(?R\vcaptureMode\x12'\n" +
 	"\n" +
-	"deleteMode\x18\x0f \x01(\tR\n" +
-	"deleteMode\x12\x16\n" +
-	"\x06detail\x18\x10 \x01(\tR\x06detail\x120\n" +
-	"\achanges\x18\x11 \x03(\v2\x16.api.base.audit.ChangeR\achanges\x12\x1a\n" +
-	"\bsnapshot\x18\x12 \x01(\tR\bsnapshot\x12$\n" +
-	"\romittedFields\x18\x13 \x03(\tR\romittedFields\x12\x1f\n" +
-	"\bclientIP\x18\x14 \x01(\tH\x00R\bclientIP\x88\x01\x01\x12!\n" +
-	"\tuserAgent\x18\x15 \x01(\tH\x01R\tuserAgent\x88\x01\x01\x12\x1f\n" +
-	"\bclientID\x18\x16 \x01(\tH\x02R\bclientID\x88\x01\x01\x12\x19\n" +
-	"\x05realm\x18\x17 \x01(\tH\x03R\x05realm\x88\x01\x01\x12\x1d\n" +
-	"\achannel\x18\x18 \x01(\tH\x04R\achannel\x88\x01\x01\x12\x1f\n" +
-	"\bplatform\x18\x19 \x01(\tH\x05R\bplatform\x88\x01\x01\x121\n" +
-	"\x11sourceEnvironment\x18\x1a \x01(\tH\x06R\x11sourceEnvironment\x88\x01\x01\x12+\n" +
-	"\x0eserviceVersion\x18\x1b \x01(\tH\aR\x0eserviceVersion\x88\x01\x01B\v\n" +
+	"deleteMode\x18\x0f \x01(\tB\a\xbaH\x04r\x02(?R\n" +
+	"deleteMode\x12!\n" +
+	"\x06detail\x18\x10 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x01R\x06detail\x12;\n" +
+	"\achanges\x18\x11 \x03(\v2\x16.api.base.audit.ChangeB\t\xbaH\x06\x92\x01\x03\x10\xc8\x01R\achanges\x12\x1a\n" +
+	"\bsnapshot\x18\x12 \x01(\tR\bsnapshot\x126\n" +
+	"\romittedFields\x18\x13 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10\xc8\x01\"\x05r\x03(\x80\x04R\romittedFields\x12(\n" +
+	"\bclientIP\x18\x14 \x01(\tB\a\xbaH\x04r\x02(@H\x00R\bclientIP\x88\x01\x01\x12+\n" +
+	"\tuserAgent\x18\x15 \x01(\tB\b\xbaH\x05r\x03(\x80\bH\x01R\tuserAgent\x88\x01\x01\x12(\n" +
+	"\bclientID\x18\x16 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x02R\bclientID\x88\x01\x01\x12\"\n" +
+	"\x05realm\x18\x17 \x01(\tB\a\xbaH\x04r\x02(?H\x03R\x05realm\x88\x01\x01\x12&\n" +
+	"\achannel\x18\x18 \x01(\tB\a\xbaH\x04r\x02(?H\x04R\achannel\x88\x01\x01\x12(\n" +
+	"\bplatform\x18\x19 \x01(\tB\a\xbaH\x04r\x02(?H\x05R\bplatform\x88\x01\x01\x12:\n" +
+	"\x11sourceEnvironment\x18\x1a \x01(\tB\a\xbaH\x04r\x02(?H\x06R\x11sourceEnvironment\x88\x01\x01\x124\n" +
+	"\x0eserviceVersion\x18\x1b \x01(\tB\a\xbaH\x04r\x02(\x7fH\aR\x0eserviceVersion\x88\x01\x01B\v\n" +
 	"\t_clientIPB\f\n" +
 	"\n" +
 	"_userAgentB\v\n" +
@@ -1939,12 +1941,14 @@ const file_base_audit_v1_plus_message_proto_rawDesc = "" +
 	"\b_channelB\v\n" +
 	"\t_platformB\x14\n" +
 	"\x12_sourceEnvironmentB\x11\n" +
-	"\x0f_serviceVersion\"L\n" +
-	"\x14AppendRecordsRequest\x124\n" +
-	"\x05items\x18\x01 \x03(\v2\x1e.api.base.audit.RecordEnvelopeR\x05items\"n\n" +
-	"\x1aManageAppendRecordsRequest\x12\x1a\n" +
-	"\btenantID\x18\x01 \x01(\tR\btenantID\x124\n" +
-	"\x05items\x18\x02 \x03(\v2\x1e.api.base.audit.RecordEnvelopeR\x05items\"\xb3\x01\n" +
+	"\x0f_serviceVersion\"X\n" +
+	"\x14AppendRecordsRequest\x12@\n" +
+	"\x05items\x18\x01 \x03(\v2\x1e.api.base.audit.RecordEnvelopeB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x05items\"\x83\x01\n" +
+	"\x1aManageAppendRecordsRequest\x12#\n" +
+	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\x12@\n" +
+	"\x05items\x18\x02 \x03(\v2\x1e.api.base.audit.RecordEnvelopeB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x05items\"\xb3\x01\n" +
 	"\rRecordReceipt\x12.\n" +
 	"\x12sourceDeploymentID\x18\x01 \x01(\tR\x12sourceDeploymentID\x12\x18\n" +
 	"\aeventID\x18\x02 \x01(\tR\aeventID\x12\x1a\n" +
@@ -1952,51 +1956,55 @@ const file_base_audit_v1_plus_message_proto_rawDesc = "" +
 	"\x06status\x18\x04 \x01(\tR\x06status\x12$\n" +
 	"\rstorageTarget\x18\x05 \x01(\tR\rstorageTarget\"G\n" +
 	"\x12AppendRecordsReply\x121\n" +
-	"\x04data\x18\x01 \x03(\v2\x1d.api.base.audit.RecordReceiptR\x04data\"\x8e\x01\n" +
-	"\x18ConfirmSoftDeleteRequest\x12$\n" +
-	"\rsourceService\x18\x01 \x01(\tR\rsourceService\x12.\n" +
-	"\x12sourceDeploymentID\x18\x02 \x01(\tR\x12sourceDeploymentID\x12\x1c\n" +
-	"\trecordIDs\x18\x03 \x03(\tR\trecordIDs\"\xb0\x01\n" +
-	"\x1eManageConfirmSoftDeleteRequest\x12\x1a\n" +
-	"\btenantID\x18\x01 \x01(\tR\btenantID\x12$\n" +
-	"\rsourceService\x18\x02 \x01(\tR\rsourceService\x12.\n" +
-	"\x12sourceDeploymentID\x18\x03 \x01(\tR\x12sourceDeploymentID\x12\x1c\n" +
-	"\trecordIDs\x18\x04 \x03(\tR\trecordIDs\"\x8e\x01\n" +
-	"\x12ArchiveRestoreItem\x12\x1a\n" +
-	"\brecordID\x18\x01 \x01(\tR\brecordID\x12$\n" +
-	"\rrestoredBizID\x18\x02 \x01(\tR\rrestoredBizID\x12\x18\n" +
-	"\aactorID\x18\x03 \x01(\tR\aactorID\x12\x1c\n" +
-	"\tactorType\x18\x04 \x01(\tR\tactorType\"\xae\x01\n" +
-	"\x1cConfirmArchiveRestoreRequest\x12$\n" +
-	"\rsourceService\x18\x01 \x01(\tR\rsourceService\x12.\n" +
-	"\x12sourceDeploymentID\x18\x02 \x01(\tR\x12sourceDeploymentID\x128\n" +
-	"\x05items\x18\x03 \x03(\v2\".api.base.audit.ArchiveRestoreItemR\x05items\"\xd0\x01\n" +
-	"\"ManageConfirmArchiveRestoreRequest\x12\x1a\n" +
-	"\btenantID\x18\x01 \x01(\tR\btenantID\x12$\n" +
-	"\rsourceService\x18\x02 \x01(\tR\rsourceService\x12.\n" +
-	"\x12sourceDeploymentID\x18\x03 \x01(\tR\x12sourceDeploymentID\x128\n" +
-	"\x05items\x18\x04 \x03(\v2\".api.base.audit.ArchiveRestoreItemR\x05items\"\x8a\x04\n" +
-	"\fRecordFilter\x12\x18\n" +
-	"\aservice\x18\x01 \x01(\tR\aservice\x12\x16\n" +
-	"\x06action\x18\x02 \x01(\tR\x06action\x12\x14\n" +
-	"\x05bizID\x18\x03 \x01(\tR\x05bizID\x12\x18\n" +
-	"\aactorID\x18\x04 \x01(\tR\aactorID\x12\x1a\n" +
-	"\bcategory\x18\x05 \x01(\tR\bcategory\x12 \n" +
-	"\vcaptureMode\x18\x06 \x01(\tR\vcaptureMode\x12\x18\n" +
-	"\atraceID\x18\a \x01(\tR\atraceID\x12$\n" +
-	"\roccurredAtGte\x18\b \x01(\x03R\roccurredAtGte\x12$\n" +
-	"\roccurredAtLte\x18\t \x01(\x03R\roccurredAtLte\x12\x14\n" +
+	"\x04data\x18\x01 \x03(\v2\x1d.api.base.audit.RecordReceiptR\x04data\"\xb2\x01\n" +
+	"\x18ConfirmSoftDeleteRequest\x12-\n" +
+	"\rsourceService\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rsourceService\x127\n" +
+	"\x12sourceDeploymentID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x12sourceDeploymentID\x12.\n" +
+	"\trecordIDs\x18\x03 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\b\x01\x10d\"\x04r\x02(\x7fR\trecordIDs\"\xdd\x01\n" +
+	"\x1eManageConfirmSoftDeleteRequest\x12#\n" +
+	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\x12-\n" +
+	"\rsourceService\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rsourceService\x127\n" +
+	"\x12sourceDeploymentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x12sourceDeploymentID\x12.\n" +
+	"\trecordIDs\x18\x04 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\b\x01\x10d\"\x04r\x02(\x7fR\trecordIDs\"\xb2\x01\n" +
+	"\x12ArchiveRestoreItem\x12#\n" +
+	"\brecordID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x7fR\brecordID\x12-\n" +
+	"\rrestoredBizID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rrestoredBizID\x12!\n" +
+	"\aactorID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fR\aactorID\x12%\n" +
+	"\tactorType\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\tactorType\"\xcc\x01\n" +
+	"\x1cConfirmArchiveRestoreRequest\x12-\n" +
+	"\rsourceService\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rsourceService\x127\n" +
+	"\x12sourceDeploymentID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x12sourceDeploymentID\x12D\n" +
+	"\x05items\x18\x03 \x03(\v2\".api.base.audit.ArchiveRestoreItemB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x05items\"\xf7\x01\n" +
+	"\"ManageConfirmArchiveRestoreRequest\x12#\n" +
+	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\x12-\n" +
+	"\rsourceService\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rsourceService\x127\n" +
+	"\x12sourceDeploymentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x12sourceDeploymentID\x12D\n" +
+	"\x05items\x18\x04 \x03(\v2\".api.base.audit.ArchiveRestoreItemB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x05items\"\xab\x05\n" +
+	"\fRecordFilter\x12\"\n" +
+	"\aservice\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\aservice\x12 \n" +
+	"\x06action\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x06action\x12\x1e\n" +
+	"\x05bizID\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05bizID\x12\"\n" +
+	"\aactorID\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\aactorID\x12#\n" +
+	"\bcategory\x18\x05 \x01(\tB\a\xbaH\x04r\x02(?R\bcategory\x12)\n" +
+	"\vcaptureMode\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\vcaptureMode\x12!\n" +
+	"\atraceID\x18\a \x01(\tB\a\xbaH\x04r\x02(@R\atraceID\x12-\n" +
+	"\roccurredAtGte\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\roccurredAtGte\x12-\n" +
+	"\roccurredAtLte\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\roccurredAtLte\x12\x1f\n" +
 	"\x05limit\x18\n" +
-	" \x01(\x05R\x05limit\x12\x16\n" +
-	"\x06cursor\x18\v \x01(\tR\x06cursor\x12\x1a\n" +
-	"\bclientID\x18\f \x01(\tR\bclientID\x12\x14\n" +
-	"\x05realm\x18\r \x01(\tR\x05realm\x12\x18\n" +
-	"\achannel\x18\x0e \x01(\tR\achannel\x12,\n" +
-	"\x11sourceEnvironment\x18\x0f \x01(\tR\x11sourceEnvironment\x12 \n" +
-	"\vcloudTarget\x18\x10 \x01(\tR\vcloudTarget\x12*\n" +
-	"\x10softDeleteStatus\x18\x11 \x01(\tR\x10softDeleteStatus\"\x7f\n" +
-	"\x19ManageQueryRecordsRequest\x12\x1f\n" +
-	"\btenantID\x18\x01 \x01(\tH\x00R\btenantID\x88\x01\x01\x124\n" +
+	" \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\x12 \n" +
+	"\x06cursor\x18\v \x01(\tB\b\xbaH\x05r\x03(\x80 R\x06cursor\x12$\n" +
+	"\bclientID\x18\f \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\bclientID\x12\x1d\n" +
+	"\x05realm\x18\r \x01(\tB\a\xbaH\x04r\x02(?R\x05realm\x12!\n" +
+	"\achannel\x18\x0e \x01(\tB\a\xbaH\x04r\x02(?R\achannel\x125\n" +
+	"\x11sourceEnvironment\x18\x0f \x01(\tB\a\xbaH\x04r\x02(?R\x11sourceEnvironment\x12)\n" +
+	"\vcloudTarget\x18\x10 \x01(\tB\a\xbaH\x04r\x02(?R\vcloudTarget\x123\n" +
+	"\x10softDeleteStatus\x18\x11 \x01(\tB\a\xbaH\x04r\x02(?R\x10softDeleteStatus\"\x88\x01\n" +
+	"\x19ManageQueryRecordsRequest\x12(\n" +
+	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?H\x00R\btenantID\x88\x01\x01\x124\n" +
 	"\x06filter\x18\x02 \x01(\v2\x1c.api.base.audit.RecordFilterR\x06filterB\v\n" +
 	"\t_tenantID\"Q\n" +
 	"\x19PortalQueryRecordsRequest\x124\n" +
@@ -2055,25 +2063,25 @@ const file_base_audit_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
 	"nextCursor\x12\x14\n" +
-	"\x05scope\x18\x03 \x01(\tR\x05scope\"\x9f\x01\n" +
-	"\x11GetPayloadRequest\x12\x1a\n" +
-	"\brecordID\x18\x01 \x01(\tR\brecordID\x12\x18\n" +
-	"\apurpose\x18\x02 \x01(\tR\apurpose\x12$\n" +
-	"\rsourceService\x18\x03 \x01(\tR\rsourceService\x12.\n" +
-	"\x12sourceDeploymentID\x18\x04 \x01(\tR\x12sourceDeploymentID\"\xc1\x01\n" +
-	"\x17ManageGetPayloadRequest\x12\x1a\n" +
-	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x1a\n" +
-	"\brecordID\x18\x02 \x01(\tR\brecordID\x12\x18\n" +
-	"\apurpose\x18\x03 \x01(\tR\apurpose\x12$\n" +
-	"\rsourceService\x18\x04 \x01(\tR\rsourceService\x12.\n" +
-	"\x12sourceDeploymentID\x18\x05 \x01(\tR\x12sourceDeploymentID\"l\n" +
-	"\x18ManageReadPayloadRequest\x12\x1a\n" +
-	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x1a\n" +
-	"\brecordID\x18\x02 \x01(\tR\brecordID\x12\x18\n" +
-	"\apurpose\x18\x03 \x01(\tR\apurpose\"P\n" +
-	"\x18PortalReadPayloadRequest\x12\x1a\n" +
-	"\brecordID\x18\x01 \x01(\tR\brecordID\x12\x18\n" +
-	"\apurpose\x18\x02 \x01(\tR\apurpose\"\x85\x02\n" +
+	"\x05scope\x18\x03 \x01(\tR\x05scope\"\xc7\x01\n" +
+	"\x11GetPayloadRequest\x12$\n" +
+	"\brecordID\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80 R\brecordID\x12\"\n" +
+	"\apurpose\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80 R\apurpose\x12.\n" +
+	"\rsourceService\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80 R\rsourceService\x128\n" +
+	"\x12sourceDeploymentID\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80 R\x12sourceDeploymentID\"\xf3\x01\n" +
+	"\x17ManageGetPayloadRequest\x12$\n" +
+	"\btenantID\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80 R\btenantID\x12$\n" +
+	"\brecordID\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80 R\brecordID\x12\"\n" +
+	"\apurpose\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80 R\apurpose\x12.\n" +
+	"\rsourceService\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80 R\rsourceService\x128\n" +
+	"\x12sourceDeploymentID\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\x80 R\x12sourceDeploymentID\"\x8a\x01\n" +
+	"\x18ManageReadPayloadRequest\x12$\n" +
+	"\btenantID\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80 R\btenantID\x12$\n" +
+	"\brecordID\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80 R\brecordID\x12\"\n" +
+	"\apurpose\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80 R\apurpose\"d\n" +
+	"\x18PortalReadPayloadRequest\x12$\n" +
+	"\brecordID\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80 R\brecordID\x12\"\n" +
+	"\apurpose\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80 R\apurpose\"\x85\x02\n" +
 	"\fPayloadReply\x129\n" +
 	"\bmetadata\x18\x01 \x01(\v2\x1d.api.base.audit.RecordSummaryR\bmetadata\x12\x12\n" +
 	"\x04kind\x18\x02 \x01(\tR\x04kind\x120\n" +

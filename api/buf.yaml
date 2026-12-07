@@ -34,7 +34,6 @@ lint:
       - apicommon/v1/cross_tenant.proto
       - apicommon/v1/file.proto
       - apicommon/v1/resource_metadata.proto
-      - apicommon/v1/trusted_runtime.proto
       - config/config.proto
       - fault/fault.proto
       - base
@@ -46,7 +45,6 @@ lint:
       - apicommon/v1/cross_tenant.proto
       - apicommon/v1/file.proto
       - apicommon/v1/resource_metadata.proto
-      - apicommon/v1/trusted_runtime.proto
     PACKAGE_SAME_JAVA_PACKAGE:
       - apicommon/v1/biz_call.proto
       - apicommon/v1/common.proto
@@ -54,7 +52,6 @@ lint:
       - apicommon/v1/cross_tenant.proto
       - apicommon/v1/file.proto
       - apicommon/v1/resource_metadata.proto
-      - apicommon/v1/trusted_runtime.proto
     PACKAGE_VERSION_SUFFIX:
       - apicommon/v1/biz_call.proto
       - apicommon/v1/common.proto
@@ -62,7 +59,6 @@ lint:
       - apicommon/v1/cross_tenant.proto
       - apicommon/v1/file.proto
       - apicommon/v1/resource_metadata.proto
-      - apicommon/v1/trusted_runtime.proto
       - config/config.proto
       - fault/fault.proto
       - base
@@ -73,15 +69,12 @@ lint:
       - base
       - shared
     RPC_REQUEST_STANDARD_NAME:
-      - apicommon/v1/trusted_runtime.proto
       - base
       - shared
     RPC_RESPONSE_STANDARD_NAME:
-      - apicommon/v1/trusted_runtime.proto
       - base
       - shared
     SERVICE_SUFFIX:
-      - apicommon/v1/trusted_runtime.proto
       - base
       - shared
   disallow_comment_ignores: true
@@ -95,7 +88,15 @@ breaking:
       - oipivot/audit/v1/audit.proto
       - base/audit/v1/message.proto
       - base/audit/v1/service.proto
+      - apicommon/v1/trusted_runtime.proto
     PACKAGE_NO_DELETE:
       - oipivot/audit/v1/audit.proto
       - base/audit/v1/message.proto
       - base/audit/v1/service.proto
+    # 同包内将复合 Runtime Reply 拆分到 plus_message_dag.proto，消除 auto_message <-> plus_message 伪循环，Wire/JSON/Go 类型保持不变。
+    MESSAGE_NO_DELETE:
+      - base/analysis/v1/plus_message.proto
+      - base/artifact/v1/plus_message.proto
+      - base/rag/v1/plus_message.proto
+    FIELD_NO_DELETE:
+      - config/config.proto

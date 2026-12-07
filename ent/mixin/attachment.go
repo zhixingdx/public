@@ -34,11 +34,6 @@ func (Attachment) Fields() []ent.Field {
 	}
 }
 
-// Index 返回附件字段使用的索引定义。
-func (Attachment) Index() []ent.Index {
-	return []ent.Index{}
-}
-
 // AttachmentI18n mixin 通常用于表示 国际化附件
 type AttachmentI18n struct {
 	mixin.Schema
@@ -88,11 +83,6 @@ func (AttachmentNotQueryReply) Fields() []ent.Field {
 				},
 			}),
 	}
-}
-
-// Index 返回不进入查询响应的附件字段所使用的索引定义。
-func (AttachmentNotQueryReply) Index() []ent.Index {
-	return []ent.Index{}
 }
 
 // AttachmentI18n mixin 通常用于表示 国际化附件

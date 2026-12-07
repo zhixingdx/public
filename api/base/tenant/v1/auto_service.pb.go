@@ -30,21 +30,21 @@ var File_base_tenant_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_base_tenant_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"!base/tenant/v1/auto_service.proto\x12\x0fapi.base.tenant\x1a\x19apicommon/v1/common.proto\x1a!base/tenant/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xa2`\n" +
+	"!base/tenant/v1/auto_service.proto\x12\x0fapi.base.tenant\x1a\x19apicommon/v1/common.proto\x1a!base/tenant/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x80^\n" +
 	"\x10BaseTenantManage\x12]\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/base/tenant/manage/health\x12\x81\x01\n" +
-	"\x1aDetailCoopRelationApproval\x12/.api.base.tenant.OneCoopRelationApprovalRequest\x1a0.api.base.tenant.CoopRelationApprovalDetailReply\"\x00\x12\x81\x01\n" +
-	"\x19MultiCoopRelationApproval\x121.api.base.tenant.MultiCoopRelationApprovalRequest\x1a/.api.base.tenant.CoopRelationApprovalMultiReply\"\x00\x12\x85\x01\n" +
-	"\x1cQueryOneCoopRelationApproval\x121.api.base.tenant.QueryCoopRelationApprovalRequest\x1a0.api.base.tenant.CoopRelationApprovalDetailReply\"\x00\x12\x81\x01\n" +
-	"\x19QueryCoopRelationApproval\x121.api.base.tenant.QueryCoopRelationApprovalRequest\x1a/.api.base.tenant.CoopRelationApprovalMultiReply\"\x00\x12g\n" +
-	"\x19CountCoopRelationApproval\x121.api.base.tenant.QueryCoopRelationApprovalRequest\x1a\x15.api.apicommon.BigNum\"\x00\x12~\n" +
-	"\x18ListCoopRelationApproval\x120.api.base.tenant.ListCoopRelationApprovalRequest\x1a..api.base.tenant.CoopRelationApprovalListReply\"\x00\x12~\n" +
-	"\x19DetailCoopRelationRequest\x12..api.base.tenant.OneCoopRelationRequestRequest\x1a/.api.base.tenant.CoopRelationRequestDetailReply\"\x00\x12~\n" +
-	"\x18MultiCoopRelationRequest\x120.api.base.tenant.MultiCoopRelationRequestRequest\x1a..api.base.tenant.CoopRelationRequestMultiReply\"\x00\x12\x82\x01\n" +
-	"\x1bQueryOneCoopRelationRequest\x120.api.base.tenant.QueryCoopRelationRequestRequest\x1a/.api.base.tenant.CoopRelationRequestDetailReply\"\x00\x12~\n" +
-	"\x18QueryCoopRelationRequest\x120.api.base.tenant.QueryCoopRelationRequestRequest\x1a..api.base.tenant.CoopRelationRequestMultiReply\"\x00\x12e\n" +
-	"\x18CountCoopRelationRequest\x120.api.base.tenant.QueryCoopRelationRequestRequest\x1a\x15.api.apicommon.BigNum\"\x00\x12{\n" +
-	"\x17ListCoopRelationRequest\x12/.api.base.tenant.ListCoopRelationRequestRequest\x1a-.api.base.tenant.CoopRelationRequestListReply\"\x00\x12\x8d\x01\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/base/tenant/manage/health\x12\xbc\x01\n" +
+	"\x1aDetailCoopRelationApproval\x12/.api.base.tenant.OneCoopRelationApprovalRequest\x1a0.api.base.tenant.CoopRelationApprovalDetailReply\";\x82\xd3\xe4\x93\x025\x123/api/base/tenant/manage/coopRelationApproval/detail\x12\xbb\x01\n" +
+	"\x19MultiCoopRelationApproval\x121.api.base.tenant.MultiCoopRelationApprovalRequest\x1a/.api.base.tenant.CoopRelationApprovalMultiReply\":\x82\xd3\xe4\x93\x024\x122/api/base/tenant/manage/coopRelationApproval/multi\x12\xc5\x01\n" +
+	"\x1cQueryOneCoopRelationApproval\x121.api.base.tenant.QueryCoopRelationApprovalRequest\x1a0.api.base.tenant.CoopRelationApprovalDetailReply\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/base/tenant/manage/coopRelationApproval/queryOne\x12\xbe\x01\n" +
+	"\x19QueryCoopRelationApproval\x121.api.base.tenant.QueryCoopRelationApprovalRequest\x1a/.api.base.tenant.CoopRelationApprovalMultiReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/base/tenant/manage/coopRelationApproval/query\x12\xa4\x01\n" +
+	"\x19CountCoopRelationApproval\x121.api.base.tenant.QueryCoopRelationApprovalRequest\x1a\x15.api.apicommon.BigNum\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/base/tenant/manage/coopRelationApproval/count\x12\xba\x01\n" +
+	"\x18ListCoopRelationApproval\x120.api.base.tenant.ListCoopRelationApprovalRequest\x1a..api.base.tenant.CoopRelationApprovalListReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/base/tenant/manage/coopRelationApproval/list\x12\xb8\x01\n" +
+	"\x19DetailCoopRelationRequest\x12..api.base.tenant.OneCoopRelationRequestRequest\x1a/.api.base.tenant.CoopRelationRequestDetailReply\":\x82\xd3\xe4\x93\x024\x122/api/base/tenant/manage/coopRelationRequest/detail\x12\xb7\x01\n" +
+	"\x18MultiCoopRelationRequest\x120.api.base.tenant.MultiCoopRelationRequestRequest\x1a..api.base.tenant.CoopRelationRequestMultiReply\"9\x82\xd3\xe4\x93\x023\x121/api/base/tenant/manage/coopRelationRequest/multi\x12\xc1\x01\n" +
+	"\x1bQueryOneCoopRelationRequest\x120.api.base.tenant.QueryCoopRelationRequestRequest\x1a/.api.base.tenant.CoopRelationRequestDetailReply\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/base/tenant/manage/coopRelationRequest/queryOne\x12\xba\x01\n" +
+	"\x18QueryCoopRelationRequest\x120.api.base.tenant.QueryCoopRelationRequestRequest\x1a..api.base.tenant.CoopRelationRequestMultiReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/base/tenant/manage/coopRelationRequest/query\x12\xa1\x01\n" +
+	"\x18CountCoopRelationRequest\x120.api.base.tenant.QueryCoopRelationRequestRequest\x1a\x15.api.apicommon.BigNum\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/base/tenant/manage/coopRelationRequest/count\x12\xb6\x01\n" +
+	"\x17ListCoopRelationRequest\x12/.api.base.tenant.ListCoopRelationRequestRequest\x1a-.api.base.tenant.CoopRelationRequestListReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/tenant/manage/coopRelationRequest/list\x12\x8d\x01\n" +
 	"\fAddHierarchy\x12$.api.base.tenant.AddHierarchyRequest\x1a%.api.base.tenant.HierarchyDetailReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/tenant/manage/hierarchy/add\x12\x90\x01\n" +
 	"\x0fDetailHierarchy\x12$.api.base.tenant.OneHierarchyRequest\x1a%.api.base.tenant.HierarchyDetailReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/tenant/manage/hierarchy/detail\x12\x8f\x01\n" +
 	"\x0eMultiHierarchy\x12&.api.base.tenant.MultiHierarchyRequest\x1a$.api.base.tenant.HierarchyMultiReply\"/\x82\xd3\xe4\x93\x02)\x12'/api/base/tenant/manage/hierarchy/multi\x12\x7f\n" +
@@ -52,7 +52,8 @@ const file_base_tenant_v1_auto_service_proto_rawDesc = "" +
 	"\x11QueryOneHierarchy\x12&.api.base.tenant.QueryHierarchyRequest\x1a%.api.base.tenant.HierarchyDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/tenant/manage/hierarchy/queryOne\x12\x92\x01\n" +
 	"\x0eQueryHierarchy\x12&.api.base.tenant.QueryHierarchyRequest\x1a$.api.base.tenant.HierarchyMultiReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/tenant/manage/hierarchy/query\x12\x83\x01\n" +
 	"\x0eCountHierarchy\x12&.api.base.tenant.QueryHierarchyRequest\x1a\x15.api.apicommon.BigNum\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/tenant/manage/hierarchy/count\x12\x8e\x01\n" +
-	"\rListHierarchy\x12%.api.base.tenant.ListHierarchyRequest\x1a#.api.base.tenant.HierarchyListReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/tenant/manage/hierarchy/list\x12\x85\x01\n" +
+	"\rListHierarchy\x12%.api.base.tenant.ListHierarchyRequest\x1a#.api.base.tenant.HierarchyListReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/tenant/manage/hierarchy/list\x12\x8c\x01\n" +
+	"\fAllHierarchy\x12$.api.base.tenant.AllHierarchyRequest\x1a$.api.base.tenant.HierarchyMultiReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/tenant/manage/hierarchy/all\x12\x85\x01\n" +
 	"\vRestoreJoin\x12#.api.base.tenant.RestoreJoinRequest\x1a .api.base.tenant.JoinDetailReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/tenant/manage/join/restore\x12|\n" +
 	"\bEditJoin\x12 .api.base.tenant.EditJoinRequest\x1a .api.base.tenant.JoinDetailReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/tenant/manage/join/edit\x12|\n" +
 	"\n" +
@@ -71,14 +72,10 @@ const file_base_tenant_v1_auto_service_proto_rawDesc = "" +
 	"QueryRealm\x12\".api.base.tenant.QueryRealmRequest\x1a\x1f.api.base.tenant.RealmRowsReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/tenant/manage/realm/query\x12w\n" +
 	"\n" +
 	"CountRealm\x12\".api.base.tenant.QueryRealmRequest\x1a\x15.api.apicommon.BigNum\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/tenant/manage/realm/count\x12~\n" +
-	"\tListRealm\x12!.api.base.tenant.ListRealmRequest\x1a\x1f.api.base.tenant.RealmListReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/tenant/manage/realm/list\x12y\n" +
+	"\tListRealm\x12!.api.base.tenant.ListRealmRequest\x1a\x1f.api.base.tenant.RealmListReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/tenant/manage/realm/list\x12{\n" +
+	"\bAllRealm\x12 .api.base.tenant.AllRealmRequest\x1a\x1f.api.base.tenant.RealmRowsReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/tenant/manage/realm/all\x12y\n" +
 	"\vEnableRealm\x12\".api.base.tenant.MultiRealmRequest\x1a\x15.api.apicommon.BigNum\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/tenant/manage/realm/enable\x12{\n" +
-	"\fDisableRealm\x12\".api.base.tenant.MultiRealmRequest\x1a\x15.api.apicommon.BigNum\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/tenant/manage/realm/disable\x12\x84\x01\n" +
-	"\rGetRealmCache\x12 .api.base.tenant.OneRealmRequest\x1a!.api.base.tenant.RealmDetailReply\".\x82\xd3\xe4\x93\x02(\x12&/api/base/tenant/manage/realm/getCache\x12y\n" +
-	"\rSetRealmCache\x12 .api.base.tenant.OneRealmRequest\x1a\x13.api.apicommon.Bool\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/tenant/manage/realm/setCache\x12\x8a\x01\n" +
-	"\x0eMGetRealmCache\x12\".api.base.tenant.MultiRealmRequest\x1a .api.base.tenant.RealmMultiReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/tenant/manage/realm/mGetCache\x12}\n" +
-	"\x0eMSetRealmCache\x12\".api.base.tenant.MultiRealmRequest\x1a\x13.api.apicommon.Bool\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/tenant/manage/realm/mSetCache\x12{\n" +
-	"\rDelRealmCache\x12\".api.base.tenant.MultiRealmRequest\x1a\x13.api.apicommon.Bool\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/tenant/manage/realm/delCache\x12}\n" +
+	"\fDisableRealm\x12\".api.base.tenant.MultiRealmRequest\x1a\x15.api.apicommon.BigNum\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/tenant/manage/realm/disable\x12}\n" +
 	"\bAddRealm\x12 .api.base.tenant.AddRealmRequest\x1a!.api.base.tenant.RealmDetailReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/tenant/manage/realm/add\x12\x8c\x01\n" +
 	"\rAddRealmDraft\x12%.api.base.tenant.AddRealmDraftRequest\x1a!.api.base.tenant.RealmDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/tenant/manage/realm/addDraft\x12\x8f\x01\n" +
 	"\x0eEditRealmDraft\x12&.api.base.tenant.EditRealmDraftRequest\x1a!.api.base.tenant.RealmDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/tenant/manage/realm/editDraft\x12\x98\x01\n" +
@@ -90,12 +87,7 @@ const file_base_tenant_v1_auto_service_proto_rawDesc = "" +
 	"\x14QueryOneRealmVersion\x12).api.base.tenant.QueryRealmVersionRequest\x1a(.api.base.tenant.RealmVersionDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/tenant/manage/realmVersion/queryOne\x12\x9d\x01\n" +
 	"\x11QueryRealmVersion\x12).api.base.tenant.QueryRealmVersionRequest\x1a&.api.base.tenant.RealmVersionRowsReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/tenant/manage/realmVersion/query\x12\x8c\x01\n" +
 	"\x11CountRealmVersion\x12).api.base.tenant.QueryRealmVersionRequest\x1a\x15.api.apicommon.BigNum\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/tenant/manage/realmVersion/count\x12\x9a\x01\n" +
-	"\x10ListRealmVersion\x12(.api.base.tenant.ListRealmVersionRequest\x1a&.api.base.tenant.RealmVersionListReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/tenant/manage/realmVersion/list\x12\xa0\x01\n" +
-	"\x14GetRealmVersionCache\x12'.api.base.tenant.OneRealmVersionRequest\x1a(.api.base.tenant.RealmVersionDetailReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/base/tenant/manage/realmVersion/getCache\x12\x8e\x01\n" +
-	"\x14SetRealmVersionCache\x12'.api.base.tenant.OneRealmVersionRequest\x1a\x13.api.apicommon.Bool\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/tenant/manage/realmVersion/setCache\x12\xa6\x01\n" +
-	"\x15MGetRealmVersionCache\x12).api.base.tenant.MultiRealmVersionRequest\x1a'.api.base.tenant.RealmVersionMultiReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/tenant/manage/realmVersion/mGetCache\x12\x92\x01\n" +
-	"\x15MSetRealmVersionCache\x12).api.base.tenant.MultiRealmVersionRequest\x1a\x13.api.apicommon.Bool\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/tenant/manage/realmVersion/mSetCache\x12\x90\x01\n" +
-	"\x14DelRealmVersionCache\x12).api.base.tenant.MultiRealmVersionRequest\x1a\x13.api.apicommon.Bool\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/tenant/manage/realmVersion/delCache\x12\xb4\x01\n" +
+	"\x10ListRealmVersion\x12(.api.base.tenant.ListRealmVersionRequest\x1a&.api.base.tenant.RealmVersionListReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/tenant/manage/realmVersion/list\x12\xb4\x01\n" +
 	"\x18EditRealmVersionMetadata\x120.api.base.tenant.EditRealmVersionMetadataRequest\x1a(.api.base.tenant.RealmVersionDetailReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/base/tenant/manage/realmVersion/editMetadata\x12\x89\x01\n" +
 	"\vAddSupplier\x12#.api.base.tenant.AddSupplierRequest\x1a$.api.base.tenant.SupplierDetailReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/tenant/manage/supplier/add\x12\x8c\x01\n" +
 	"\fEditSupplier\x12$.api.base.tenant.EditSupplierRequest\x1a$.api.base.tenant.SupplierDetailReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/tenant/manage/supplier/edit\x12\x8c\x01\n" +
@@ -105,7 +97,8 @@ const file_base_tenant_v1_auto_service_proto_rawDesc = "" +
 	"\x10QueryOneSupplier\x12%.api.base.tenant.QuerySupplierRequest\x1a$.api.base.tenant.SupplierDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/tenant/manage/supplier/queryOne\x12\x8e\x01\n" +
 	"\rQuerySupplier\x12%.api.base.tenant.QuerySupplierRequest\x1a#.api.base.tenant.SupplierMultiReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/tenant/manage/supplier/query\x12\x80\x01\n" +
 	"\rCountSupplier\x12%.api.base.tenant.QuerySupplierRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/tenant/manage/supplier/count\x12\x8a\x01\n" +
-	"\fListSupplier\x12$.api.base.tenant.ListSupplierRequest\x1a\".api.base.tenant.SupplierListReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/tenant/manage/supplier/list\x12\x8d\x01\n" +
+	"\fListSupplier\x12$.api.base.tenant.ListSupplierRequest\x1a\".api.base.tenant.SupplierListReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/tenant/manage/supplier/list\x12\x88\x01\n" +
+	"\vAllSupplier\x12#.api.base.tenant.AllSupplierRequest\x1a#.api.base.tenant.SupplierMultiReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/tenant/manage/supplier/all\x12\x8d\x01\n" +
 	"\rRestoreTenant\x12%.api.base.tenant.RestoreTenantRequest\x1a\".api.base.tenant.TenantDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/tenant/manage/tenant/restore\x12\x81\x01\n" +
 	"\tAddTenant\x12!.api.base.tenant.AddTenantRequest\x1a\".api.base.tenant.TenantDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/tenant/manage/tenant/add\x12\x8f\x01\n" +
 	"\x0eBatchAddTenant\x12&.api.base.tenant.BatchAddTenantRequest\x1a!.api.base.tenant.TenantMultiReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/tenant/manage/tenant/batchAdd\x12\x84\x01\n" +
@@ -145,71 +138,74 @@ var file_base_tenant_v1_auto_service_proto_goTypes = []any{
 	(*MultiHierarchyRequest)(nil),            // 11: api.base.tenant.MultiHierarchyRequest
 	(*QueryHierarchyRequest)(nil),            // 12: api.base.tenant.QueryHierarchyRequest
 	(*ListHierarchyRequest)(nil),             // 13: api.base.tenant.ListHierarchyRequest
-	(*RestoreJoinRequest)(nil),               // 14: api.base.tenant.RestoreJoinRequest
-	(*EditJoinRequest)(nil),                  // 15: api.base.tenant.EditJoinRequest
-	(*OneJoinRequest)(nil),                   // 16: api.base.tenant.OneJoinRequest
-	(*MultiJoinRequest)(nil),                 // 17: api.base.tenant.MultiJoinRequest
-	(*QueryJoinRequest)(nil),                 // 18: api.base.tenant.QueryJoinRequest
-	(*ListJoinRequest)(nil),                  // 19: api.base.tenant.ListJoinRequest
-	(*OneRealmRequest)(nil),                  // 20: api.base.tenant.OneRealmRequest
-	(*MultiRealmRequest)(nil),                // 21: api.base.tenant.MultiRealmRequest
-	(*QueryRealmRequest)(nil),                // 22: api.base.tenant.QueryRealmRequest
-	(*ListRealmRequest)(nil),                 // 23: api.base.tenant.ListRealmRequest
-	(*AddRealmRequest)(nil),                  // 24: api.base.tenant.AddRealmRequest
-	(*AddRealmDraftRequest)(nil),             // 25: api.base.tenant.AddRealmDraftRequest
-	(*EditRealmDraftRequest)(nil),            // 26: api.base.tenant.EditRealmDraftRequest
-	(*PublishRealmDraftRequest)(nil),         // 27: api.base.tenant.PublishRealmDraftRequest
-	(*DelRealmDraftRequest)(nil),             // 28: api.base.tenant.DelRealmDraftRequest
-	(*OneRealmVersionRequest)(nil),           // 29: api.base.tenant.OneRealmVersionRequest
-	(*MultiRealmVersionRequest)(nil),         // 30: api.base.tenant.MultiRealmVersionRequest
-	(*QueryRealmVersionRequest)(nil),         // 31: api.base.tenant.QueryRealmVersionRequest
-	(*ListRealmVersionRequest)(nil),          // 32: api.base.tenant.ListRealmVersionRequest
-	(*EditRealmVersionMetadataRequest)(nil),  // 33: api.base.tenant.EditRealmVersionMetadataRequest
-	(*AddSupplierRequest)(nil),               // 34: api.base.tenant.AddSupplierRequest
-	(*EditSupplierRequest)(nil),              // 35: api.base.tenant.EditSupplierRequest
-	(*OneSupplierRequest)(nil),               // 36: api.base.tenant.OneSupplierRequest
-	(*MultiSupplierRequest)(nil),             // 37: api.base.tenant.MultiSupplierRequest
-	(*QuerySupplierRequest)(nil),             // 38: api.base.tenant.QuerySupplierRequest
-	(*ListSupplierRequest)(nil),              // 39: api.base.tenant.ListSupplierRequest
-	(*RestoreTenantRequest)(nil),             // 40: api.base.tenant.RestoreTenantRequest
-	(*AddTenantRequest)(nil),                 // 41: api.base.tenant.AddTenantRequest
-	(*BatchAddTenantRequest)(nil),            // 42: api.base.tenant.BatchAddTenantRequest
-	(*EditTenantRequest)(nil),                // 43: api.base.tenant.EditTenantRequest
-	(*BatchEditTenantRequest)(nil),           // 44: api.base.tenant.BatchEditTenantRequest
-	(*OneTenantRequest)(nil),                 // 45: api.base.tenant.OneTenantRequest
-	(*MultiTenantRequest)(nil),               // 46: api.base.tenant.MultiTenantRequest
-	(*QueryTenantRequest)(nil),               // 47: api.base.tenant.QueryTenantRequest
-	(*ListTenantRequest)(nil),                // 48: api.base.tenant.ListTenantRequest
-	(*SearchTenantRequest)(nil),              // 49: api.base.tenant.SearchTenantRequest
-	(*v1.Bool)(nil),                          // 50: api.apicommon.Bool
-	(*CoopRelationApprovalDetailReply)(nil),  // 51: api.base.tenant.CoopRelationApprovalDetailReply
-	(*CoopRelationApprovalMultiReply)(nil),   // 52: api.base.tenant.CoopRelationApprovalMultiReply
-	(*v1.BigNum)(nil),                        // 53: api.apicommon.BigNum
-	(*CoopRelationApprovalListReply)(nil),    // 54: api.base.tenant.CoopRelationApprovalListReply
-	(*CoopRelationRequestDetailReply)(nil),   // 55: api.base.tenant.CoopRelationRequestDetailReply
-	(*CoopRelationRequestMultiReply)(nil),    // 56: api.base.tenant.CoopRelationRequestMultiReply
-	(*CoopRelationRequestListReply)(nil),     // 57: api.base.tenant.CoopRelationRequestListReply
-	(*HierarchyDetailReply)(nil),             // 58: api.base.tenant.HierarchyDetailReply
-	(*HierarchyMultiReply)(nil),              // 59: api.base.tenant.HierarchyMultiReply
-	(*HierarchyListReply)(nil),               // 60: api.base.tenant.HierarchyListReply
-	(*JoinDetailReply)(nil),                  // 61: api.base.tenant.JoinDetailReply
-	(*JoinMultiReply)(nil),                   // 62: api.base.tenant.JoinMultiReply
-	(*JoinListReply)(nil),                    // 63: api.base.tenant.JoinListReply
-	(*RealmDetailReply)(nil),                 // 64: api.base.tenant.RealmDetailReply
-	(*RealmMultiReply)(nil),                  // 65: api.base.tenant.RealmMultiReply
-	(*RealmRowsReply)(nil),                   // 66: api.base.tenant.RealmRowsReply
-	(*RealmListReply)(nil),                   // 67: api.base.tenant.RealmListReply
-	(*RealmVersionDetailReply)(nil),          // 68: api.base.tenant.RealmVersionDetailReply
-	(*RealmVersionMultiReply)(nil),           // 69: api.base.tenant.RealmVersionMultiReply
-	(*RealmVersionRowsReply)(nil),            // 70: api.base.tenant.RealmVersionRowsReply
-	(*RealmVersionListReply)(nil),            // 71: api.base.tenant.RealmVersionListReply
-	(*SupplierDetailReply)(nil),              // 72: api.base.tenant.SupplierDetailReply
-	(*SupplierMultiReply)(nil),               // 73: api.base.tenant.SupplierMultiReply
-	(*SupplierListReply)(nil),                // 74: api.base.tenant.SupplierListReply
-	(*TenantDetailReply)(nil),                // 75: api.base.tenant.TenantDetailReply
-	(*TenantMultiReply)(nil),                 // 76: api.base.tenant.TenantMultiReply
-	(*TenantListReply)(nil),                  // 77: api.base.tenant.TenantListReply
-	(*SearchTenantReply)(nil),                // 78: api.base.tenant.SearchTenantReply
+	(*AllHierarchyRequest)(nil),              // 14: api.base.tenant.AllHierarchyRequest
+	(*RestoreJoinRequest)(nil),               // 15: api.base.tenant.RestoreJoinRequest
+	(*EditJoinRequest)(nil),                  // 16: api.base.tenant.EditJoinRequest
+	(*OneJoinRequest)(nil),                   // 17: api.base.tenant.OneJoinRequest
+	(*MultiJoinRequest)(nil),                 // 18: api.base.tenant.MultiJoinRequest
+	(*QueryJoinRequest)(nil),                 // 19: api.base.tenant.QueryJoinRequest
+	(*ListJoinRequest)(nil),                  // 20: api.base.tenant.ListJoinRequest
+	(*OneRealmRequest)(nil),                  // 21: api.base.tenant.OneRealmRequest
+	(*MultiRealmRequest)(nil),                // 22: api.base.tenant.MultiRealmRequest
+	(*QueryRealmRequest)(nil),                // 23: api.base.tenant.QueryRealmRequest
+	(*ListRealmRequest)(nil),                 // 24: api.base.tenant.ListRealmRequest
+	(*AllRealmRequest)(nil),                  // 25: api.base.tenant.AllRealmRequest
+	(*AddRealmRequest)(nil),                  // 26: api.base.tenant.AddRealmRequest
+	(*AddRealmDraftRequest)(nil),             // 27: api.base.tenant.AddRealmDraftRequest
+	(*EditRealmDraftRequest)(nil),            // 28: api.base.tenant.EditRealmDraftRequest
+	(*PublishRealmDraftRequest)(nil),         // 29: api.base.tenant.PublishRealmDraftRequest
+	(*DelRealmDraftRequest)(nil),             // 30: api.base.tenant.DelRealmDraftRequest
+	(*OneRealmVersionRequest)(nil),           // 31: api.base.tenant.OneRealmVersionRequest
+	(*MultiRealmVersionRequest)(nil),         // 32: api.base.tenant.MultiRealmVersionRequest
+	(*QueryRealmVersionRequest)(nil),         // 33: api.base.tenant.QueryRealmVersionRequest
+	(*ListRealmVersionRequest)(nil),          // 34: api.base.tenant.ListRealmVersionRequest
+	(*EditRealmVersionMetadataRequest)(nil),  // 35: api.base.tenant.EditRealmVersionMetadataRequest
+	(*AddSupplierRequest)(nil),               // 36: api.base.tenant.AddSupplierRequest
+	(*EditSupplierRequest)(nil),              // 37: api.base.tenant.EditSupplierRequest
+	(*OneSupplierRequest)(nil),               // 38: api.base.tenant.OneSupplierRequest
+	(*MultiSupplierRequest)(nil),             // 39: api.base.tenant.MultiSupplierRequest
+	(*QuerySupplierRequest)(nil),             // 40: api.base.tenant.QuerySupplierRequest
+	(*ListSupplierRequest)(nil),              // 41: api.base.tenant.ListSupplierRequest
+	(*AllSupplierRequest)(nil),               // 42: api.base.tenant.AllSupplierRequest
+	(*RestoreTenantRequest)(nil),             // 43: api.base.tenant.RestoreTenantRequest
+	(*AddTenantRequest)(nil),                 // 44: api.base.tenant.AddTenantRequest
+	(*BatchAddTenantRequest)(nil),            // 45: api.base.tenant.BatchAddTenantRequest
+	(*EditTenantRequest)(nil),                // 46: api.base.tenant.EditTenantRequest
+	(*BatchEditTenantRequest)(nil),           // 47: api.base.tenant.BatchEditTenantRequest
+	(*OneTenantRequest)(nil),                 // 48: api.base.tenant.OneTenantRequest
+	(*MultiTenantRequest)(nil),               // 49: api.base.tenant.MultiTenantRequest
+	(*QueryTenantRequest)(nil),               // 50: api.base.tenant.QueryTenantRequest
+	(*ListTenantRequest)(nil),                // 51: api.base.tenant.ListTenantRequest
+	(*SearchTenantRequest)(nil),              // 52: api.base.tenant.SearchTenantRequest
+	(*v1.Bool)(nil),                          // 53: api.apicommon.Bool
+	(*CoopRelationApprovalDetailReply)(nil),  // 54: api.base.tenant.CoopRelationApprovalDetailReply
+	(*CoopRelationApprovalMultiReply)(nil),   // 55: api.base.tenant.CoopRelationApprovalMultiReply
+	(*v1.BigNum)(nil),                        // 56: api.apicommon.BigNum
+	(*CoopRelationApprovalListReply)(nil),    // 57: api.base.tenant.CoopRelationApprovalListReply
+	(*CoopRelationRequestDetailReply)(nil),   // 58: api.base.tenant.CoopRelationRequestDetailReply
+	(*CoopRelationRequestMultiReply)(nil),    // 59: api.base.tenant.CoopRelationRequestMultiReply
+	(*CoopRelationRequestListReply)(nil),     // 60: api.base.tenant.CoopRelationRequestListReply
+	(*HierarchyDetailReply)(nil),             // 61: api.base.tenant.HierarchyDetailReply
+	(*HierarchyMultiReply)(nil),              // 62: api.base.tenant.HierarchyMultiReply
+	(*HierarchyListReply)(nil),               // 63: api.base.tenant.HierarchyListReply
+	(*JoinDetailReply)(nil),                  // 64: api.base.tenant.JoinDetailReply
+	(*JoinMultiReply)(nil),                   // 65: api.base.tenant.JoinMultiReply
+	(*JoinListReply)(nil),                    // 66: api.base.tenant.JoinListReply
+	(*RealmDetailReply)(nil),                 // 67: api.base.tenant.RealmDetailReply
+	(*RealmMultiReply)(nil),                  // 68: api.base.tenant.RealmMultiReply
+	(*RealmRowsReply)(nil),                   // 69: api.base.tenant.RealmRowsReply
+	(*RealmListReply)(nil),                   // 70: api.base.tenant.RealmListReply
+	(*RealmVersionDetailReply)(nil),          // 71: api.base.tenant.RealmVersionDetailReply
+	(*RealmVersionMultiReply)(nil),           // 72: api.base.tenant.RealmVersionMultiReply
+	(*RealmVersionRowsReply)(nil),            // 73: api.base.tenant.RealmVersionRowsReply
+	(*RealmVersionListReply)(nil),            // 74: api.base.tenant.RealmVersionListReply
+	(*SupplierDetailReply)(nil),              // 75: api.base.tenant.SupplierDetailReply
+	(*SupplierMultiReply)(nil),               // 76: api.base.tenant.SupplierMultiReply
+	(*SupplierListReply)(nil),                // 77: api.base.tenant.SupplierListReply
+	(*TenantDetailReply)(nil),                // 78: api.base.tenant.TenantDetailReply
+	(*TenantMultiReply)(nil),                 // 79: api.base.tenant.TenantMultiReply
+	(*TenantListReply)(nil),                  // 80: api.base.tenant.TenantListReply
+	(*SearchTenantReply)(nil),                // 81: api.base.tenant.SearchTenantReply
 }
 var file_base_tenant_v1_auto_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.tenant.BaseTenantManage.Health:input_type -> google.protobuf.Empty
@@ -233,167 +229,153 @@ var file_base_tenant_v1_auto_service_proto_depIdxs = []int32{
 	12, // 18: api.base.tenant.BaseTenantManage.QueryHierarchy:input_type -> api.base.tenant.QueryHierarchyRequest
 	12, // 19: api.base.tenant.BaseTenantManage.CountHierarchy:input_type -> api.base.tenant.QueryHierarchyRequest
 	13, // 20: api.base.tenant.BaseTenantManage.ListHierarchy:input_type -> api.base.tenant.ListHierarchyRequest
-	14, // 21: api.base.tenant.BaseTenantManage.RestoreJoin:input_type -> api.base.tenant.RestoreJoinRequest
-	15, // 22: api.base.tenant.BaseTenantManage.EditJoin:input_type -> api.base.tenant.EditJoinRequest
-	16, // 23: api.base.tenant.BaseTenantManage.DetailJoin:input_type -> api.base.tenant.OneJoinRequest
-	17, // 24: api.base.tenant.BaseTenantManage.MultiJoin:input_type -> api.base.tenant.MultiJoinRequest
-	17, // 25: api.base.tenant.BaseTenantManage.DelJoin:input_type -> api.base.tenant.MultiJoinRequest
-	18, // 26: api.base.tenant.BaseTenantManage.QueryOneJoin:input_type -> api.base.tenant.QueryJoinRequest
-	18, // 27: api.base.tenant.BaseTenantManage.QueryJoin:input_type -> api.base.tenant.QueryJoinRequest
-	18, // 28: api.base.tenant.BaseTenantManage.CountJoin:input_type -> api.base.tenant.QueryJoinRequest
-	19, // 29: api.base.tenant.BaseTenantManage.ListJoin:input_type -> api.base.tenant.ListJoinRequest
-	20, // 30: api.base.tenant.BaseTenantManage.DetailRealm:input_type -> api.base.tenant.OneRealmRequest
-	21, // 31: api.base.tenant.BaseTenantManage.MultiRealm:input_type -> api.base.tenant.MultiRealmRequest
-	22, // 32: api.base.tenant.BaseTenantManage.QueryOneRealm:input_type -> api.base.tenant.QueryRealmRequest
-	22, // 33: api.base.tenant.BaseTenantManage.QueryRealm:input_type -> api.base.tenant.QueryRealmRequest
-	22, // 34: api.base.tenant.BaseTenantManage.CountRealm:input_type -> api.base.tenant.QueryRealmRequest
-	23, // 35: api.base.tenant.BaseTenantManage.ListRealm:input_type -> api.base.tenant.ListRealmRequest
-	21, // 36: api.base.tenant.BaseTenantManage.EnableRealm:input_type -> api.base.tenant.MultiRealmRequest
-	21, // 37: api.base.tenant.BaseTenantManage.DisableRealm:input_type -> api.base.tenant.MultiRealmRequest
-	20, // 38: api.base.tenant.BaseTenantManage.GetRealmCache:input_type -> api.base.tenant.OneRealmRequest
-	20, // 39: api.base.tenant.BaseTenantManage.SetRealmCache:input_type -> api.base.tenant.OneRealmRequest
-	21, // 40: api.base.tenant.BaseTenantManage.MGetRealmCache:input_type -> api.base.tenant.MultiRealmRequest
-	21, // 41: api.base.tenant.BaseTenantManage.MSetRealmCache:input_type -> api.base.tenant.MultiRealmRequest
-	21, // 42: api.base.tenant.BaseTenantManage.DelRealmCache:input_type -> api.base.tenant.MultiRealmRequest
-	24, // 43: api.base.tenant.BaseTenantManage.AddRealm:input_type -> api.base.tenant.AddRealmRequest
-	25, // 44: api.base.tenant.BaseTenantManage.AddRealmDraft:input_type -> api.base.tenant.AddRealmDraftRequest
-	26, // 45: api.base.tenant.BaseTenantManage.EditRealmDraft:input_type -> api.base.tenant.EditRealmDraftRequest
-	27, // 46: api.base.tenant.BaseTenantManage.PublishRealmDraft:input_type -> api.base.tenant.PublishRealmDraftRequest
-	28, // 47: api.base.tenant.BaseTenantManage.DelRealmDraft:input_type -> api.base.tenant.DelRealmDraftRequest
-	29, // 48: api.base.tenant.BaseTenantManage.DeprecateRealmVersion:input_type -> api.base.tenant.OneRealmVersionRequest
-	29, // 49: api.base.tenant.BaseTenantManage.DetailRealmVersion:input_type -> api.base.tenant.OneRealmVersionRequest
-	30, // 50: api.base.tenant.BaseTenantManage.MultiRealmVersion:input_type -> api.base.tenant.MultiRealmVersionRequest
-	31, // 51: api.base.tenant.BaseTenantManage.QueryOneRealmVersion:input_type -> api.base.tenant.QueryRealmVersionRequest
-	31, // 52: api.base.tenant.BaseTenantManage.QueryRealmVersion:input_type -> api.base.tenant.QueryRealmVersionRequest
-	31, // 53: api.base.tenant.BaseTenantManage.CountRealmVersion:input_type -> api.base.tenant.QueryRealmVersionRequest
-	32, // 54: api.base.tenant.BaseTenantManage.ListRealmVersion:input_type -> api.base.tenant.ListRealmVersionRequest
-	29, // 55: api.base.tenant.BaseTenantManage.GetRealmVersionCache:input_type -> api.base.tenant.OneRealmVersionRequest
-	29, // 56: api.base.tenant.BaseTenantManage.SetRealmVersionCache:input_type -> api.base.tenant.OneRealmVersionRequest
-	30, // 57: api.base.tenant.BaseTenantManage.MGetRealmVersionCache:input_type -> api.base.tenant.MultiRealmVersionRequest
-	30, // 58: api.base.tenant.BaseTenantManage.MSetRealmVersionCache:input_type -> api.base.tenant.MultiRealmVersionRequest
-	30, // 59: api.base.tenant.BaseTenantManage.DelRealmVersionCache:input_type -> api.base.tenant.MultiRealmVersionRequest
-	33, // 60: api.base.tenant.BaseTenantManage.EditRealmVersionMetadata:input_type -> api.base.tenant.EditRealmVersionMetadataRequest
-	34, // 61: api.base.tenant.BaseTenantManage.AddSupplier:input_type -> api.base.tenant.AddSupplierRequest
-	35, // 62: api.base.tenant.BaseTenantManage.EditSupplier:input_type -> api.base.tenant.EditSupplierRequest
-	36, // 63: api.base.tenant.BaseTenantManage.DetailSupplier:input_type -> api.base.tenant.OneSupplierRequest
-	37, // 64: api.base.tenant.BaseTenantManage.MultiSupplier:input_type -> api.base.tenant.MultiSupplierRequest
-	37, // 65: api.base.tenant.BaseTenantManage.DelSupplier:input_type -> api.base.tenant.MultiSupplierRequest
-	38, // 66: api.base.tenant.BaseTenantManage.QueryOneSupplier:input_type -> api.base.tenant.QuerySupplierRequest
-	38, // 67: api.base.tenant.BaseTenantManage.QuerySupplier:input_type -> api.base.tenant.QuerySupplierRequest
-	38, // 68: api.base.tenant.BaseTenantManage.CountSupplier:input_type -> api.base.tenant.QuerySupplierRequest
-	39, // 69: api.base.tenant.BaseTenantManage.ListSupplier:input_type -> api.base.tenant.ListSupplierRequest
-	40, // 70: api.base.tenant.BaseTenantManage.RestoreTenant:input_type -> api.base.tenant.RestoreTenantRequest
-	41, // 71: api.base.tenant.BaseTenantManage.AddTenant:input_type -> api.base.tenant.AddTenantRequest
-	42, // 72: api.base.tenant.BaseTenantManage.BatchAddTenant:input_type -> api.base.tenant.BatchAddTenantRequest
-	43, // 73: api.base.tenant.BaseTenantManage.EditTenant:input_type -> api.base.tenant.EditTenantRequest
-	44, // 74: api.base.tenant.BaseTenantManage.BatchEditTenant:input_type -> api.base.tenant.BatchEditTenantRequest
-	45, // 75: api.base.tenant.BaseTenantManage.DetailTenant:input_type -> api.base.tenant.OneTenantRequest
-	46, // 76: api.base.tenant.BaseTenantManage.MultiTenant:input_type -> api.base.tenant.MultiTenantRequest
-	46, // 77: api.base.tenant.BaseTenantManage.DelTenant:input_type -> api.base.tenant.MultiTenantRequest
-	47, // 78: api.base.tenant.BaseTenantManage.QueryOneTenant:input_type -> api.base.tenant.QueryTenantRequest
-	47, // 79: api.base.tenant.BaseTenantManage.QueryTenant:input_type -> api.base.tenant.QueryTenantRequest
-	47, // 80: api.base.tenant.BaseTenantManage.CountTenant:input_type -> api.base.tenant.QueryTenantRequest
-	48, // 81: api.base.tenant.BaseTenantManage.ListTenant:input_type -> api.base.tenant.ListTenantRequest
-	46, // 82: api.base.tenant.BaseTenantManage.EnableTenant:input_type -> api.base.tenant.MultiTenantRequest
-	46, // 83: api.base.tenant.BaseTenantManage.DisableTenant:input_type -> api.base.tenant.MultiTenantRequest
-	45, // 84: api.base.tenant.BaseTenantManage.GetTenantCache:input_type -> api.base.tenant.OneTenantRequest
-	45, // 85: api.base.tenant.BaseTenantManage.SetTenantCache:input_type -> api.base.tenant.OneTenantRequest
-	46, // 86: api.base.tenant.BaseTenantManage.MGetTenantCache:input_type -> api.base.tenant.MultiTenantRequest
-	46, // 87: api.base.tenant.BaseTenantManage.MSetTenantCache:input_type -> api.base.tenant.MultiTenantRequest
-	46, // 88: api.base.tenant.BaseTenantManage.DelTenantCache:input_type -> api.base.tenant.MultiTenantRequest
-	49, // 89: api.base.tenant.BaseTenantManage.SearchTenant:input_type -> api.base.tenant.SearchTenantRequest
-	50, // 90: api.base.tenant.BaseTenantManage.Health:output_type -> api.apicommon.Bool
-	51, // 91: api.base.tenant.BaseTenantManage.DetailCoopRelationApproval:output_type -> api.base.tenant.CoopRelationApprovalDetailReply
-	52, // 92: api.base.tenant.BaseTenantManage.MultiCoopRelationApproval:output_type -> api.base.tenant.CoopRelationApprovalMultiReply
-	51, // 93: api.base.tenant.BaseTenantManage.QueryOneCoopRelationApproval:output_type -> api.base.tenant.CoopRelationApprovalDetailReply
-	52, // 94: api.base.tenant.BaseTenantManage.QueryCoopRelationApproval:output_type -> api.base.tenant.CoopRelationApprovalMultiReply
-	53, // 95: api.base.tenant.BaseTenantManage.CountCoopRelationApproval:output_type -> api.apicommon.BigNum
-	54, // 96: api.base.tenant.BaseTenantManage.ListCoopRelationApproval:output_type -> api.base.tenant.CoopRelationApprovalListReply
-	55, // 97: api.base.tenant.BaseTenantManage.DetailCoopRelationRequest:output_type -> api.base.tenant.CoopRelationRequestDetailReply
-	56, // 98: api.base.tenant.BaseTenantManage.MultiCoopRelationRequest:output_type -> api.base.tenant.CoopRelationRequestMultiReply
-	55, // 99: api.base.tenant.BaseTenantManage.QueryOneCoopRelationRequest:output_type -> api.base.tenant.CoopRelationRequestDetailReply
-	56, // 100: api.base.tenant.BaseTenantManage.QueryCoopRelationRequest:output_type -> api.base.tenant.CoopRelationRequestMultiReply
-	53, // 101: api.base.tenant.BaseTenantManage.CountCoopRelationRequest:output_type -> api.apicommon.BigNum
-	57, // 102: api.base.tenant.BaseTenantManage.ListCoopRelationRequest:output_type -> api.base.tenant.CoopRelationRequestListReply
-	58, // 103: api.base.tenant.BaseTenantManage.AddHierarchy:output_type -> api.base.tenant.HierarchyDetailReply
-	58, // 104: api.base.tenant.BaseTenantManage.DetailHierarchy:output_type -> api.base.tenant.HierarchyDetailReply
-	59, // 105: api.base.tenant.BaseTenantManage.MultiHierarchy:output_type -> api.base.tenant.HierarchyMultiReply
-	53, // 106: api.base.tenant.BaseTenantManage.DelHierarchy:output_type -> api.apicommon.BigNum
-	58, // 107: api.base.tenant.BaseTenantManage.QueryOneHierarchy:output_type -> api.base.tenant.HierarchyDetailReply
-	59, // 108: api.base.tenant.BaseTenantManage.QueryHierarchy:output_type -> api.base.tenant.HierarchyMultiReply
-	53, // 109: api.base.tenant.BaseTenantManage.CountHierarchy:output_type -> api.apicommon.BigNum
-	60, // 110: api.base.tenant.BaseTenantManage.ListHierarchy:output_type -> api.base.tenant.HierarchyListReply
-	61, // 111: api.base.tenant.BaseTenantManage.RestoreJoin:output_type -> api.base.tenant.JoinDetailReply
-	61, // 112: api.base.tenant.BaseTenantManage.EditJoin:output_type -> api.base.tenant.JoinDetailReply
-	61, // 113: api.base.tenant.BaseTenantManage.DetailJoin:output_type -> api.base.tenant.JoinDetailReply
-	62, // 114: api.base.tenant.BaseTenantManage.MultiJoin:output_type -> api.base.tenant.JoinMultiReply
-	53, // 115: api.base.tenant.BaseTenantManage.DelJoin:output_type -> api.apicommon.BigNum
-	61, // 116: api.base.tenant.BaseTenantManage.QueryOneJoin:output_type -> api.base.tenant.JoinDetailReply
-	62, // 117: api.base.tenant.BaseTenantManage.QueryJoin:output_type -> api.base.tenant.JoinMultiReply
-	53, // 118: api.base.tenant.BaseTenantManage.CountJoin:output_type -> api.apicommon.BigNum
-	63, // 119: api.base.tenant.BaseTenantManage.ListJoin:output_type -> api.base.tenant.JoinListReply
-	64, // 120: api.base.tenant.BaseTenantManage.DetailRealm:output_type -> api.base.tenant.RealmDetailReply
-	65, // 121: api.base.tenant.BaseTenantManage.MultiRealm:output_type -> api.base.tenant.RealmMultiReply
-	64, // 122: api.base.tenant.BaseTenantManage.QueryOneRealm:output_type -> api.base.tenant.RealmDetailReply
-	66, // 123: api.base.tenant.BaseTenantManage.QueryRealm:output_type -> api.base.tenant.RealmRowsReply
-	53, // 124: api.base.tenant.BaseTenantManage.CountRealm:output_type -> api.apicommon.BigNum
-	67, // 125: api.base.tenant.BaseTenantManage.ListRealm:output_type -> api.base.tenant.RealmListReply
-	53, // 126: api.base.tenant.BaseTenantManage.EnableRealm:output_type -> api.apicommon.BigNum
-	53, // 127: api.base.tenant.BaseTenantManage.DisableRealm:output_type -> api.apicommon.BigNum
-	64, // 128: api.base.tenant.BaseTenantManage.GetRealmCache:output_type -> api.base.tenant.RealmDetailReply
-	50, // 129: api.base.tenant.BaseTenantManage.SetRealmCache:output_type -> api.apicommon.Bool
-	65, // 130: api.base.tenant.BaseTenantManage.MGetRealmCache:output_type -> api.base.tenant.RealmMultiReply
-	50, // 131: api.base.tenant.BaseTenantManage.MSetRealmCache:output_type -> api.apicommon.Bool
-	50, // 132: api.base.tenant.BaseTenantManage.DelRealmCache:output_type -> api.apicommon.Bool
-	64, // 133: api.base.tenant.BaseTenantManage.AddRealm:output_type -> api.base.tenant.RealmDetailReply
-	64, // 134: api.base.tenant.BaseTenantManage.AddRealmDraft:output_type -> api.base.tenant.RealmDetailReply
-	64, // 135: api.base.tenant.BaseTenantManage.EditRealmDraft:output_type -> api.base.tenant.RealmDetailReply
-	64, // 136: api.base.tenant.BaseTenantManage.PublishRealmDraft:output_type -> api.base.tenant.RealmDetailReply
-	64, // 137: api.base.tenant.BaseTenantManage.DelRealmDraft:output_type -> api.base.tenant.RealmDetailReply
-	64, // 138: api.base.tenant.BaseTenantManage.DeprecateRealmVersion:output_type -> api.base.tenant.RealmDetailReply
-	68, // 139: api.base.tenant.BaseTenantManage.DetailRealmVersion:output_type -> api.base.tenant.RealmVersionDetailReply
-	69, // 140: api.base.tenant.BaseTenantManage.MultiRealmVersion:output_type -> api.base.tenant.RealmVersionMultiReply
-	68, // 141: api.base.tenant.BaseTenantManage.QueryOneRealmVersion:output_type -> api.base.tenant.RealmVersionDetailReply
-	70, // 142: api.base.tenant.BaseTenantManage.QueryRealmVersion:output_type -> api.base.tenant.RealmVersionRowsReply
-	53, // 143: api.base.tenant.BaseTenantManage.CountRealmVersion:output_type -> api.apicommon.BigNum
-	71, // 144: api.base.tenant.BaseTenantManage.ListRealmVersion:output_type -> api.base.tenant.RealmVersionListReply
-	68, // 145: api.base.tenant.BaseTenantManage.GetRealmVersionCache:output_type -> api.base.tenant.RealmVersionDetailReply
-	50, // 146: api.base.tenant.BaseTenantManage.SetRealmVersionCache:output_type -> api.apicommon.Bool
-	69, // 147: api.base.tenant.BaseTenantManage.MGetRealmVersionCache:output_type -> api.base.tenant.RealmVersionMultiReply
-	50, // 148: api.base.tenant.BaseTenantManage.MSetRealmVersionCache:output_type -> api.apicommon.Bool
-	50, // 149: api.base.tenant.BaseTenantManage.DelRealmVersionCache:output_type -> api.apicommon.Bool
-	68, // 150: api.base.tenant.BaseTenantManage.EditRealmVersionMetadata:output_type -> api.base.tenant.RealmVersionDetailReply
-	72, // 151: api.base.tenant.BaseTenantManage.AddSupplier:output_type -> api.base.tenant.SupplierDetailReply
-	72, // 152: api.base.tenant.BaseTenantManage.EditSupplier:output_type -> api.base.tenant.SupplierDetailReply
-	72, // 153: api.base.tenant.BaseTenantManage.DetailSupplier:output_type -> api.base.tenant.SupplierDetailReply
-	73, // 154: api.base.tenant.BaseTenantManage.MultiSupplier:output_type -> api.base.tenant.SupplierMultiReply
-	53, // 155: api.base.tenant.BaseTenantManage.DelSupplier:output_type -> api.apicommon.BigNum
-	72, // 156: api.base.tenant.BaseTenantManage.QueryOneSupplier:output_type -> api.base.tenant.SupplierDetailReply
-	73, // 157: api.base.tenant.BaseTenantManage.QuerySupplier:output_type -> api.base.tenant.SupplierMultiReply
-	53, // 158: api.base.tenant.BaseTenantManage.CountSupplier:output_type -> api.apicommon.BigNum
-	74, // 159: api.base.tenant.BaseTenantManage.ListSupplier:output_type -> api.base.tenant.SupplierListReply
-	75, // 160: api.base.tenant.BaseTenantManage.RestoreTenant:output_type -> api.base.tenant.TenantDetailReply
-	75, // 161: api.base.tenant.BaseTenantManage.AddTenant:output_type -> api.base.tenant.TenantDetailReply
-	76, // 162: api.base.tenant.BaseTenantManage.BatchAddTenant:output_type -> api.base.tenant.TenantMultiReply
-	75, // 163: api.base.tenant.BaseTenantManage.EditTenant:output_type -> api.base.tenant.TenantDetailReply
-	76, // 164: api.base.tenant.BaseTenantManage.BatchEditTenant:output_type -> api.base.tenant.TenantMultiReply
-	75, // 165: api.base.tenant.BaseTenantManage.DetailTenant:output_type -> api.base.tenant.TenantDetailReply
-	76, // 166: api.base.tenant.BaseTenantManage.MultiTenant:output_type -> api.base.tenant.TenantMultiReply
-	53, // 167: api.base.tenant.BaseTenantManage.DelTenant:output_type -> api.apicommon.BigNum
-	75, // 168: api.base.tenant.BaseTenantManage.QueryOneTenant:output_type -> api.base.tenant.TenantDetailReply
-	76, // 169: api.base.tenant.BaseTenantManage.QueryTenant:output_type -> api.base.tenant.TenantMultiReply
-	53, // 170: api.base.tenant.BaseTenantManage.CountTenant:output_type -> api.apicommon.BigNum
-	77, // 171: api.base.tenant.BaseTenantManage.ListTenant:output_type -> api.base.tenant.TenantListReply
-	53, // 172: api.base.tenant.BaseTenantManage.EnableTenant:output_type -> api.apicommon.BigNum
-	53, // 173: api.base.tenant.BaseTenantManage.DisableTenant:output_type -> api.apicommon.BigNum
-	75, // 174: api.base.tenant.BaseTenantManage.GetTenantCache:output_type -> api.base.tenant.TenantDetailReply
-	50, // 175: api.base.tenant.BaseTenantManage.SetTenantCache:output_type -> api.apicommon.Bool
-	76, // 176: api.base.tenant.BaseTenantManage.MGetTenantCache:output_type -> api.base.tenant.TenantMultiReply
-	50, // 177: api.base.tenant.BaseTenantManage.MSetTenantCache:output_type -> api.apicommon.Bool
-	50, // 178: api.base.tenant.BaseTenantManage.DelTenantCache:output_type -> api.apicommon.Bool
-	78, // 179: api.base.tenant.BaseTenantManage.SearchTenant:output_type -> api.base.tenant.SearchTenantReply
-	90, // [90:180] is the sub-list for method output_type
-	0,  // [0:90] is the sub-list for method input_type
+	14, // 21: api.base.tenant.BaseTenantManage.AllHierarchy:input_type -> api.base.tenant.AllHierarchyRequest
+	15, // 22: api.base.tenant.BaseTenantManage.RestoreJoin:input_type -> api.base.tenant.RestoreJoinRequest
+	16, // 23: api.base.tenant.BaseTenantManage.EditJoin:input_type -> api.base.tenant.EditJoinRequest
+	17, // 24: api.base.tenant.BaseTenantManage.DetailJoin:input_type -> api.base.tenant.OneJoinRequest
+	18, // 25: api.base.tenant.BaseTenantManage.MultiJoin:input_type -> api.base.tenant.MultiJoinRequest
+	18, // 26: api.base.tenant.BaseTenantManage.DelJoin:input_type -> api.base.tenant.MultiJoinRequest
+	19, // 27: api.base.tenant.BaseTenantManage.QueryOneJoin:input_type -> api.base.tenant.QueryJoinRequest
+	19, // 28: api.base.tenant.BaseTenantManage.QueryJoin:input_type -> api.base.tenant.QueryJoinRequest
+	19, // 29: api.base.tenant.BaseTenantManage.CountJoin:input_type -> api.base.tenant.QueryJoinRequest
+	20, // 30: api.base.tenant.BaseTenantManage.ListJoin:input_type -> api.base.tenant.ListJoinRequest
+	21, // 31: api.base.tenant.BaseTenantManage.DetailRealm:input_type -> api.base.tenant.OneRealmRequest
+	22, // 32: api.base.tenant.BaseTenantManage.MultiRealm:input_type -> api.base.tenant.MultiRealmRequest
+	23, // 33: api.base.tenant.BaseTenantManage.QueryOneRealm:input_type -> api.base.tenant.QueryRealmRequest
+	23, // 34: api.base.tenant.BaseTenantManage.QueryRealm:input_type -> api.base.tenant.QueryRealmRequest
+	23, // 35: api.base.tenant.BaseTenantManage.CountRealm:input_type -> api.base.tenant.QueryRealmRequest
+	24, // 36: api.base.tenant.BaseTenantManage.ListRealm:input_type -> api.base.tenant.ListRealmRequest
+	25, // 37: api.base.tenant.BaseTenantManage.AllRealm:input_type -> api.base.tenant.AllRealmRequest
+	22, // 38: api.base.tenant.BaseTenantManage.EnableRealm:input_type -> api.base.tenant.MultiRealmRequest
+	22, // 39: api.base.tenant.BaseTenantManage.DisableRealm:input_type -> api.base.tenant.MultiRealmRequest
+	26, // 40: api.base.tenant.BaseTenantManage.AddRealm:input_type -> api.base.tenant.AddRealmRequest
+	27, // 41: api.base.tenant.BaseTenantManage.AddRealmDraft:input_type -> api.base.tenant.AddRealmDraftRequest
+	28, // 42: api.base.tenant.BaseTenantManage.EditRealmDraft:input_type -> api.base.tenant.EditRealmDraftRequest
+	29, // 43: api.base.tenant.BaseTenantManage.PublishRealmDraft:input_type -> api.base.tenant.PublishRealmDraftRequest
+	30, // 44: api.base.tenant.BaseTenantManage.DelRealmDraft:input_type -> api.base.tenant.DelRealmDraftRequest
+	31, // 45: api.base.tenant.BaseTenantManage.DeprecateRealmVersion:input_type -> api.base.tenant.OneRealmVersionRequest
+	31, // 46: api.base.tenant.BaseTenantManage.DetailRealmVersion:input_type -> api.base.tenant.OneRealmVersionRequest
+	32, // 47: api.base.tenant.BaseTenantManage.MultiRealmVersion:input_type -> api.base.tenant.MultiRealmVersionRequest
+	33, // 48: api.base.tenant.BaseTenantManage.QueryOneRealmVersion:input_type -> api.base.tenant.QueryRealmVersionRequest
+	33, // 49: api.base.tenant.BaseTenantManage.QueryRealmVersion:input_type -> api.base.tenant.QueryRealmVersionRequest
+	33, // 50: api.base.tenant.BaseTenantManage.CountRealmVersion:input_type -> api.base.tenant.QueryRealmVersionRequest
+	34, // 51: api.base.tenant.BaseTenantManage.ListRealmVersion:input_type -> api.base.tenant.ListRealmVersionRequest
+	35, // 52: api.base.tenant.BaseTenantManage.EditRealmVersionMetadata:input_type -> api.base.tenant.EditRealmVersionMetadataRequest
+	36, // 53: api.base.tenant.BaseTenantManage.AddSupplier:input_type -> api.base.tenant.AddSupplierRequest
+	37, // 54: api.base.tenant.BaseTenantManage.EditSupplier:input_type -> api.base.tenant.EditSupplierRequest
+	38, // 55: api.base.tenant.BaseTenantManage.DetailSupplier:input_type -> api.base.tenant.OneSupplierRequest
+	39, // 56: api.base.tenant.BaseTenantManage.MultiSupplier:input_type -> api.base.tenant.MultiSupplierRequest
+	39, // 57: api.base.tenant.BaseTenantManage.DelSupplier:input_type -> api.base.tenant.MultiSupplierRequest
+	40, // 58: api.base.tenant.BaseTenantManage.QueryOneSupplier:input_type -> api.base.tenant.QuerySupplierRequest
+	40, // 59: api.base.tenant.BaseTenantManage.QuerySupplier:input_type -> api.base.tenant.QuerySupplierRequest
+	40, // 60: api.base.tenant.BaseTenantManage.CountSupplier:input_type -> api.base.tenant.QuerySupplierRequest
+	41, // 61: api.base.tenant.BaseTenantManage.ListSupplier:input_type -> api.base.tenant.ListSupplierRequest
+	42, // 62: api.base.tenant.BaseTenantManage.AllSupplier:input_type -> api.base.tenant.AllSupplierRequest
+	43, // 63: api.base.tenant.BaseTenantManage.RestoreTenant:input_type -> api.base.tenant.RestoreTenantRequest
+	44, // 64: api.base.tenant.BaseTenantManage.AddTenant:input_type -> api.base.tenant.AddTenantRequest
+	45, // 65: api.base.tenant.BaseTenantManage.BatchAddTenant:input_type -> api.base.tenant.BatchAddTenantRequest
+	46, // 66: api.base.tenant.BaseTenantManage.EditTenant:input_type -> api.base.tenant.EditTenantRequest
+	47, // 67: api.base.tenant.BaseTenantManage.BatchEditTenant:input_type -> api.base.tenant.BatchEditTenantRequest
+	48, // 68: api.base.tenant.BaseTenantManage.DetailTenant:input_type -> api.base.tenant.OneTenantRequest
+	49, // 69: api.base.tenant.BaseTenantManage.MultiTenant:input_type -> api.base.tenant.MultiTenantRequest
+	49, // 70: api.base.tenant.BaseTenantManage.DelTenant:input_type -> api.base.tenant.MultiTenantRequest
+	50, // 71: api.base.tenant.BaseTenantManage.QueryOneTenant:input_type -> api.base.tenant.QueryTenantRequest
+	50, // 72: api.base.tenant.BaseTenantManage.QueryTenant:input_type -> api.base.tenant.QueryTenantRequest
+	50, // 73: api.base.tenant.BaseTenantManage.CountTenant:input_type -> api.base.tenant.QueryTenantRequest
+	51, // 74: api.base.tenant.BaseTenantManage.ListTenant:input_type -> api.base.tenant.ListTenantRequest
+	49, // 75: api.base.tenant.BaseTenantManage.EnableTenant:input_type -> api.base.tenant.MultiTenantRequest
+	49, // 76: api.base.tenant.BaseTenantManage.DisableTenant:input_type -> api.base.tenant.MultiTenantRequest
+	48, // 77: api.base.tenant.BaseTenantManage.GetTenantCache:input_type -> api.base.tenant.OneTenantRequest
+	48, // 78: api.base.tenant.BaseTenantManage.SetTenantCache:input_type -> api.base.tenant.OneTenantRequest
+	49, // 79: api.base.tenant.BaseTenantManage.MGetTenantCache:input_type -> api.base.tenant.MultiTenantRequest
+	49, // 80: api.base.tenant.BaseTenantManage.MSetTenantCache:input_type -> api.base.tenant.MultiTenantRequest
+	49, // 81: api.base.tenant.BaseTenantManage.DelTenantCache:input_type -> api.base.tenant.MultiTenantRequest
+	52, // 82: api.base.tenant.BaseTenantManage.SearchTenant:input_type -> api.base.tenant.SearchTenantRequest
+	53, // 83: api.base.tenant.BaseTenantManage.Health:output_type -> api.apicommon.Bool
+	54, // 84: api.base.tenant.BaseTenantManage.DetailCoopRelationApproval:output_type -> api.base.tenant.CoopRelationApprovalDetailReply
+	55, // 85: api.base.tenant.BaseTenantManage.MultiCoopRelationApproval:output_type -> api.base.tenant.CoopRelationApprovalMultiReply
+	54, // 86: api.base.tenant.BaseTenantManage.QueryOneCoopRelationApproval:output_type -> api.base.tenant.CoopRelationApprovalDetailReply
+	55, // 87: api.base.tenant.BaseTenantManage.QueryCoopRelationApproval:output_type -> api.base.tenant.CoopRelationApprovalMultiReply
+	56, // 88: api.base.tenant.BaseTenantManage.CountCoopRelationApproval:output_type -> api.apicommon.BigNum
+	57, // 89: api.base.tenant.BaseTenantManage.ListCoopRelationApproval:output_type -> api.base.tenant.CoopRelationApprovalListReply
+	58, // 90: api.base.tenant.BaseTenantManage.DetailCoopRelationRequest:output_type -> api.base.tenant.CoopRelationRequestDetailReply
+	59, // 91: api.base.tenant.BaseTenantManage.MultiCoopRelationRequest:output_type -> api.base.tenant.CoopRelationRequestMultiReply
+	58, // 92: api.base.tenant.BaseTenantManage.QueryOneCoopRelationRequest:output_type -> api.base.tenant.CoopRelationRequestDetailReply
+	59, // 93: api.base.tenant.BaseTenantManage.QueryCoopRelationRequest:output_type -> api.base.tenant.CoopRelationRequestMultiReply
+	56, // 94: api.base.tenant.BaseTenantManage.CountCoopRelationRequest:output_type -> api.apicommon.BigNum
+	60, // 95: api.base.tenant.BaseTenantManage.ListCoopRelationRequest:output_type -> api.base.tenant.CoopRelationRequestListReply
+	61, // 96: api.base.tenant.BaseTenantManage.AddHierarchy:output_type -> api.base.tenant.HierarchyDetailReply
+	61, // 97: api.base.tenant.BaseTenantManage.DetailHierarchy:output_type -> api.base.tenant.HierarchyDetailReply
+	62, // 98: api.base.tenant.BaseTenantManage.MultiHierarchy:output_type -> api.base.tenant.HierarchyMultiReply
+	56, // 99: api.base.tenant.BaseTenantManage.DelHierarchy:output_type -> api.apicommon.BigNum
+	61, // 100: api.base.tenant.BaseTenantManage.QueryOneHierarchy:output_type -> api.base.tenant.HierarchyDetailReply
+	62, // 101: api.base.tenant.BaseTenantManage.QueryHierarchy:output_type -> api.base.tenant.HierarchyMultiReply
+	56, // 102: api.base.tenant.BaseTenantManage.CountHierarchy:output_type -> api.apicommon.BigNum
+	63, // 103: api.base.tenant.BaseTenantManage.ListHierarchy:output_type -> api.base.tenant.HierarchyListReply
+	62, // 104: api.base.tenant.BaseTenantManage.AllHierarchy:output_type -> api.base.tenant.HierarchyMultiReply
+	64, // 105: api.base.tenant.BaseTenantManage.RestoreJoin:output_type -> api.base.tenant.JoinDetailReply
+	64, // 106: api.base.tenant.BaseTenantManage.EditJoin:output_type -> api.base.tenant.JoinDetailReply
+	64, // 107: api.base.tenant.BaseTenantManage.DetailJoin:output_type -> api.base.tenant.JoinDetailReply
+	65, // 108: api.base.tenant.BaseTenantManage.MultiJoin:output_type -> api.base.tenant.JoinMultiReply
+	56, // 109: api.base.tenant.BaseTenantManage.DelJoin:output_type -> api.apicommon.BigNum
+	64, // 110: api.base.tenant.BaseTenantManage.QueryOneJoin:output_type -> api.base.tenant.JoinDetailReply
+	65, // 111: api.base.tenant.BaseTenantManage.QueryJoin:output_type -> api.base.tenant.JoinMultiReply
+	56, // 112: api.base.tenant.BaseTenantManage.CountJoin:output_type -> api.apicommon.BigNum
+	66, // 113: api.base.tenant.BaseTenantManage.ListJoin:output_type -> api.base.tenant.JoinListReply
+	67, // 114: api.base.tenant.BaseTenantManage.DetailRealm:output_type -> api.base.tenant.RealmDetailReply
+	68, // 115: api.base.tenant.BaseTenantManage.MultiRealm:output_type -> api.base.tenant.RealmMultiReply
+	67, // 116: api.base.tenant.BaseTenantManage.QueryOneRealm:output_type -> api.base.tenant.RealmDetailReply
+	69, // 117: api.base.tenant.BaseTenantManage.QueryRealm:output_type -> api.base.tenant.RealmRowsReply
+	56, // 118: api.base.tenant.BaseTenantManage.CountRealm:output_type -> api.apicommon.BigNum
+	70, // 119: api.base.tenant.BaseTenantManage.ListRealm:output_type -> api.base.tenant.RealmListReply
+	69, // 120: api.base.tenant.BaseTenantManage.AllRealm:output_type -> api.base.tenant.RealmRowsReply
+	56, // 121: api.base.tenant.BaseTenantManage.EnableRealm:output_type -> api.apicommon.BigNum
+	56, // 122: api.base.tenant.BaseTenantManage.DisableRealm:output_type -> api.apicommon.BigNum
+	67, // 123: api.base.tenant.BaseTenantManage.AddRealm:output_type -> api.base.tenant.RealmDetailReply
+	67, // 124: api.base.tenant.BaseTenantManage.AddRealmDraft:output_type -> api.base.tenant.RealmDetailReply
+	67, // 125: api.base.tenant.BaseTenantManage.EditRealmDraft:output_type -> api.base.tenant.RealmDetailReply
+	67, // 126: api.base.tenant.BaseTenantManage.PublishRealmDraft:output_type -> api.base.tenant.RealmDetailReply
+	67, // 127: api.base.tenant.BaseTenantManage.DelRealmDraft:output_type -> api.base.tenant.RealmDetailReply
+	67, // 128: api.base.tenant.BaseTenantManage.DeprecateRealmVersion:output_type -> api.base.tenant.RealmDetailReply
+	71, // 129: api.base.tenant.BaseTenantManage.DetailRealmVersion:output_type -> api.base.tenant.RealmVersionDetailReply
+	72, // 130: api.base.tenant.BaseTenantManage.MultiRealmVersion:output_type -> api.base.tenant.RealmVersionMultiReply
+	71, // 131: api.base.tenant.BaseTenantManage.QueryOneRealmVersion:output_type -> api.base.tenant.RealmVersionDetailReply
+	73, // 132: api.base.tenant.BaseTenantManage.QueryRealmVersion:output_type -> api.base.tenant.RealmVersionRowsReply
+	56, // 133: api.base.tenant.BaseTenantManage.CountRealmVersion:output_type -> api.apicommon.BigNum
+	74, // 134: api.base.tenant.BaseTenantManage.ListRealmVersion:output_type -> api.base.tenant.RealmVersionListReply
+	71, // 135: api.base.tenant.BaseTenantManage.EditRealmVersionMetadata:output_type -> api.base.tenant.RealmVersionDetailReply
+	75, // 136: api.base.tenant.BaseTenantManage.AddSupplier:output_type -> api.base.tenant.SupplierDetailReply
+	75, // 137: api.base.tenant.BaseTenantManage.EditSupplier:output_type -> api.base.tenant.SupplierDetailReply
+	75, // 138: api.base.tenant.BaseTenantManage.DetailSupplier:output_type -> api.base.tenant.SupplierDetailReply
+	76, // 139: api.base.tenant.BaseTenantManage.MultiSupplier:output_type -> api.base.tenant.SupplierMultiReply
+	56, // 140: api.base.tenant.BaseTenantManage.DelSupplier:output_type -> api.apicommon.BigNum
+	75, // 141: api.base.tenant.BaseTenantManage.QueryOneSupplier:output_type -> api.base.tenant.SupplierDetailReply
+	76, // 142: api.base.tenant.BaseTenantManage.QuerySupplier:output_type -> api.base.tenant.SupplierMultiReply
+	56, // 143: api.base.tenant.BaseTenantManage.CountSupplier:output_type -> api.apicommon.BigNum
+	77, // 144: api.base.tenant.BaseTenantManage.ListSupplier:output_type -> api.base.tenant.SupplierListReply
+	76, // 145: api.base.tenant.BaseTenantManage.AllSupplier:output_type -> api.base.tenant.SupplierMultiReply
+	78, // 146: api.base.tenant.BaseTenantManage.RestoreTenant:output_type -> api.base.tenant.TenantDetailReply
+	78, // 147: api.base.tenant.BaseTenantManage.AddTenant:output_type -> api.base.tenant.TenantDetailReply
+	79, // 148: api.base.tenant.BaseTenantManage.BatchAddTenant:output_type -> api.base.tenant.TenantMultiReply
+	78, // 149: api.base.tenant.BaseTenantManage.EditTenant:output_type -> api.base.tenant.TenantDetailReply
+	79, // 150: api.base.tenant.BaseTenantManage.BatchEditTenant:output_type -> api.base.tenant.TenantMultiReply
+	78, // 151: api.base.tenant.BaseTenantManage.DetailTenant:output_type -> api.base.tenant.TenantDetailReply
+	79, // 152: api.base.tenant.BaseTenantManage.MultiTenant:output_type -> api.base.tenant.TenantMultiReply
+	56, // 153: api.base.tenant.BaseTenantManage.DelTenant:output_type -> api.apicommon.BigNum
+	78, // 154: api.base.tenant.BaseTenantManage.QueryOneTenant:output_type -> api.base.tenant.TenantDetailReply
+	79, // 155: api.base.tenant.BaseTenantManage.QueryTenant:output_type -> api.base.tenant.TenantMultiReply
+	56, // 156: api.base.tenant.BaseTenantManage.CountTenant:output_type -> api.apicommon.BigNum
+	80, // 157: api.base.tenant.BaseTenantManage.ListTenant:output_type -> api.base.tenant.TenantListReply
+	56, // 158: api.base.tenant.BaseTenantManage.EnableTenant:output_type -> api.apicommon.BigNum
+	56, // 159: api.base.tenant.BaseTenantManage.DisableTenant:output_type -> api.apicommon.BigNum
+	78, // 160: api.base.tenant.BaseTenantManage.GetTenantCache:output_type -> api.base.tenant.TenantDetailReply
+	53, // 161: api.base.tenant.BaseTenantManage.SetTenantCache:output_type -> api.apicommon.Bool
+	79, // 162: api.base.tenant.BaseTenantManage.MGetTenantCache:output_type -> api.base.tenant.TenantMultiReply
+	53, // 163: api.base.tenant.BaseTenantManage.MSetTenantCache:output_type -> api.apicommon.Bool
+	53, // 164: api.base.tenant.BaseTenantManage.DelTenantCache:output_type -> api.apicommon.Bool
+	81, // 165: api.base.tenant.BaseTenantManage.SearchTenant:output_type -> api.base.tenant.SearchTenantReply
+	83, // [83:166] is the sub-list for method output_type
+	0,  // [0:83] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

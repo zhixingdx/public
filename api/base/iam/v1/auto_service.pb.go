@@ -30,7 +30,7 @@ var File_base_iam_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_base_iam_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1ebase/iam/v1/auto_service.proto\x12\fapi.base.iam\x1a\x19apicommon/v1/common.proto\x1a\x1ebase/iam/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xe5\x8d\x01\n" +
+	"\x1ebase/iam/v1/auto_service.proto\x12\fapi.base.iam\x1a\x19apicommon/v1/common.proto\x1a\x1ebase/iam/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x96v\n" +
 	"\rBaseIamManage\x12Z\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/base/iam/manage/health\x12\x94\x01\n" +
 	"\x11RestoreDepartment\x12&.api.base.iam.RestoreDepartmentRequest\x1a#.api.base.iam.DepartmentDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/iam/manage/department/restore\x12\x88\x01\n" +
@@ -42,12 +42,7 @@ const file_base_iam_v1_auto_service_proto_rawDesc = "" +
 	"\x12QueryOneDepartment\x12$.api.base.iam.QueryDepartmentRequest\x1a#.api.base.iam.DepartmentDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/iam/manage/department/queryOne\x12\x8d\x01\n" +
 	"\x0fQueryDepartment\x12$.api.base.iam.QueryDepartmentRequest\x1a\".api.base.iam.DepartmentMultiReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/iam/manage/department/query\x12\x80\x01\n" +
 	"\x0fCountDepartment\x12$.api.base.iam.QueryDepartmentRequest\x1a\x15.api.apicommon.BigNum\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/iam/manage/department/count\x12\x89\x01\n" +
-	"\x0eListDepartment\x12#.api.base.iam.ListDepartmentRequest\x1a!.api.base.iam.DepartmentListReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/manage/department/list\x12\x8f\x01\n" +
-	"\x12GetDepartmentCache\x12\".api.base.iam.OneDepartmentRequest\x1a#.api.base.iam.DepartmentDetailReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/iam/manage/department/getCache\x12\x82\x01\n" +
-	"\x12SetDepartmentCache\x12\".api.base.iam.OneDepartmentRequest\x1a\x13.api.apicommon.Bool\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/iam/manage/department/setCache\x12\x95\x01\n" +
-	"\x13MGetDepartmentCache\x12$.api.base.iam.MultiDepartmentRequest\x1a\".api.base.iam.DepartmentMultiReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/iam/manage/department/mGetCache\x12\x86\x01\n" +
-	"\x13MSetDepartmentCache\x12$.api.base.iam.MultiDepartmentRequest\x1a\x13.api.apicommon.Bool\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/iam/manage/department/mSetCache\x12\x84\x01\n" +
-	"\x12DelDepartmentCache\x12$.api.base.iam.MultiDepartmentRequest\x1a\x13.api.apicommon.Bool\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/iam/manage/department/delCache\x12\xa0\x01\n" +
+	"\x0eListDepartment\x12#.api.base.iam.ListDepartmentRequest\x1a!.api.base.iam.DepartmentListReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/manage/department/list\x12\xa0\x01\n" +
 	"\x15PublicQueryDepartment\x12$.api.base.iam.QueryDepartmentRequest\x1a(.api.base.iam.DepartmentPublicMultiReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/iam/manage/department/public/query\x12\x9c\x01\n" +
 	"\x14PublicListDepartment\x12#.api.base.iam.ListDepartmentRequest\x1a'.api.base.iam.DepartmentPublicListReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/iam/manage/department/public/list\x12\x80\x01\n" +
 	"\fRestoreGroup\x12!.api.base.iam.RestoreGroupRequest\x1a\x1e.api.base.iam.GroupDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/manage/group/restore\x12t\n" +
@@ -62,12 +57,7 @@ const file_base_iam_v1_auto_service_proto_rawDesc = "" +
 	"QueryGroup\x12\x1f.api.base.iam.QueryGroupRequest\x1a\x1d.api.base.iam.GroupMultiReply\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/iam/manage/group/query\x12q\n" +
 	"\n" +
 	"CountGroup\x12\x1f.api.base.iam.QueryGroupRequest\x1a\x15.api.apicommon.BigNum\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/iam/manage/group/count\x12u\n" +
-	"\tListGroup\x12\x1e.api.base.iam.ListGroupRequest\x1a\x1c.api.base.iam.GroupListReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/iam/manage/group/list\x12{\n" +
-	"\rGetGroupCache\x12\x1d.api.base.iam.OneGroupRequest\x1a\x1e.api.base.iam.GroupDetailReply\"+\x82\xd3\xe4\x93\x02%\x12#/api/base/iam/manage/group/getCache\x12s\n" +
-	"\rSetGroupCache\x12\x1d.api.base.iam.OneGroupRequest\x1a\x13.api.apicommon.Bool\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/manage/group/setCache\x12\x81\x01\n" +
-	"\x0eMGetGroupCache\x12\x1f.api.base.iam.MultiGroupRequest\x1a\x1d.api.base.iam.GroupMultiReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/manage/group/mGetCache\x12w\n" +
-	"\x0eMSetGroupCache\x12\x1f.api.base.iam.MultiGroupRequest\x1a\x13.api.apicommon.Bool\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/manage/group/mSetCache\x12u\n" +
-	"\rDelGroupCache\x12\x1f.api.base.iam.MultiGroupRequest\x1a\x13.api.apicommon.Bool\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/manage/group/delCache\x12\x80\x01\n" +
+	"\tListGroup\x12\x1e.api.base.iam.ListGroupRequest\x1a\x1c.api.base.iam.GroupListReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/iam/manage/group/list\x12\x80\x01\n" +
 	"\vAddGroupRel\x12 .api.base.iam.AddGroupRelRequest\x1a!.api.base.iam.GroupRelDetailReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/iam/manage/groupRel/add\x12\x83\x01\n" +
 	"\fEditGroupRel\x12!.api.base.iam.EditGroupRelRequest\x1a!.api.base.iam.GroupRelDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/manage/groupRel/edit\x12\x83\x01\n" +
 	"\x0eDetailGroupRel\x12 .api.base.iam.OneGroupRelRequest\x1a!.api.base.iam.GroupRelDetailReply\",\x82\xd3\xe4\x93\x02&\x12$/api/base/iam/manage/groupRel/detail\x12\x82\x01\n" +
@@ -76,12 +66,7 @@ const file_base_iam_v1_auto_service_proto_rawDesc = "" +
 	"\x10QueryOneGroupRel\x12\".api.base.iam.QueryGroupRelRequest\x1a!.api.base.iam.GroupRelDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/iam/manage/groupRel/queryOne\x12\x85\x01\n" +
 	"\rQueryGroupRel\x12\".api.base.iam.QueryGroupRelRequest\x1a .api.base.iam.GroupRelMultiReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/manage/groupRel/query\x12z\n" +
 	"\rCountGroupRel\x12\".api.base.iam.QueryGroupRelRequest\x1a\x15.api.apicommon.BigNum\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/manage/groupRel/count\x12\x81\x01\n" +
-	"\fListGroupRel\x12!.api.base.iam.ListGroupRelRequest\x1a\x1f.api.base.iam.GroupRelListReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/manage/groupRel/list\x12\x87\x01\n" +
-	"\x10GetGroupRelCache\x12 .api.base.iam.OneGroupRelRequest\x1a!.api.base.iam.GroupRelDetailReply\".\x82\xd3\xe4\x93\x02(\x12&/api/base/iam/manage/groupRel/getCache\x12|\n" +
-	"\x10SetGroupRelCache\x12 .api.base.iam.OneGroupRelRequest\x1a\x13.api.apicommon.Bool\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/iam/manage/groupRel/setCache\x12\x8d\x01\n" +
-	"\x11MGetGroupRelCache\x12\".api.base.iam.MultiGroupRelRequest\x1a .api.base.iam.GroupRelMultiReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/iam/manage/groupRel/mGetCache\x12\x80\x01\n" +
-	"\x11MSetGroupRelCache\x12\".api.base.iam.MultiGroupRelRequest\x1a\x13.api.apicommon.Bool\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/iam/manage/groupRel/mSetCache\x12~\n" +
-	"\x10DelGroupRelCache\x12\".api.base.iam.MultiGroupRelRequest\x1a\x13.api.apicommon.Bool\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/iam/manage/groupRel/delCache\x12\x84\x01\n" +
+	"\fListGroupRel\x12!.api.base.iam.ListGroupRelRequest\x1a\x1f.api.base.iam.GroupRelListReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/manage/groupRel/list\x12\x84\x01\n" +
 	"\fAddOperation\x12!.api.base.iam.AddOperationRequest\x1a\".api.base.iam.OperationDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/manage/operation/add\x12\x87\x01\n" +
 	"\rEditOperation\x12\".api.base.iam.EditOperationRequest\x1a\".api.base.iam.OperationDetailReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/manage/operation/edit\x12\x95\x01\n" +
 	"\x12BatchEditOperation\x12'.api.base.iam.BatchEditOperationRequest\x1a!.api.base.iam.OperationMultiReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/iam/manage/operation/batchEdit\x12\x87\x01\n" +
@@ -91,8 +76,8 @@ const file_base_iam_v1_auto_service_proto_rawDesc = "" +
 	"\x11QueryOneOperation\x12#.api.base.iam.QueryOperationRequest\x1a\".api.base.iam.OperationDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/iam/manage/operation/queryOne\x12\x89\x01\n" +
 	"\x0eQueryOperation\x12#.api.base.iam.QueryOperationRequest\x1a!.api.base.iam.OperationMultiReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/manage/operation/query\x12}\n" +
 	"\x0eCountOperation\x12#.api.base.iam.QueryOperationRequest\x1a\x15.api.apicommon.BigNum\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/manage/operation/count\x12\x85\x01\n" +
-	"\rListOperation\x12\".api.base.iam.ListOperationRequest\x1a .api.base.iam.OperationListReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/manage/operation/list\x12u\n" +
-	"\fAllOperation\x12\x16.google.protobuf.Empty\x1a!.api.base.iam.OperationMultiReply\"*\x82\xd3\xe4\x93\x02$\x12\"/api/base/iam/manage/operation/all\x12\x85\x01\n" +
+	"\rListOperation\x12\".api.base.iam.ListOperationRequest\x1a .api.base.iam.OperationListReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/manage/operation/list\x12\x83\x01\n" +
+	"\fAllOperation\x12!.api.base.iam.AllOperationRequest\x1a!.api.base.iam.OperationMultiReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/manage/operation/all\x12\x85\x01\n" +
 	"\x14GetOperationAllCache\x12\x16.google.protobuf.Empty\x1a!.api.base.iam.OperationMultiReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/iam/manage/operation/getAllCache\x12z\n" +
 	"\x14SetOperationAllCache\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/iam/manage/operation/setAllCache\x12z\n" +
 	"\x14DelOperationAllCache\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/iam/manage/operation/delAllCache\x12\x80\x01\n" +
@@ -104,8 +89,8 @@ const file_base_iam_v1_auto_service_proto_rawDesc = "" +
 	"\x10QueryOnePolicies\x12\".api.base.iam.QueryPoliciesRequest\x1a!.api.base.iam.PoliciesDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/iam/manage/policies/queryOne\x12\x85\x01\n" +
 	"\rQueryPolicies\x12\".api.base.iam.QueryPoliciesRequest\x1a .api.base.iam.PoliciesMultiReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/manage/policies/query\x12z\n" +
 	"\rCountPolicies\x12\".api.base.iam.QueryPoliciesRequest\x1a\x15.api.apicommon.BigNum\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/manage/policies/count\x12\x81\x01\n" +
-	"\fListPolicies\x12!.api.base.iam.ListPoliciesRequest\x1a\x1f.api.base.iam.PoliciesListReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/manage/policies/list\x12r\n" +
-	"\vAllPolicies\x12\x16.google.protobuf.Empty\x1a .api.base.iam.PoliciesMultiReply\")\x82\xd3\xe4\x93\x02#\x12!/api/base/iam/manage/policies/all\x12~\n" +
+	"\fListPolicies\x12!.api.base.iam.ListPoliciesRequest\x1a\x1f.api.base.iam.PoliciesListReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/manage/policies/list\x12\x7f\n" +
+	"\vAllPolicies\x12 .api.base.iam.AllPoliciesRequest\x1a .api.base.iam.PoliciesMultiReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/iam/manage/policies/all\x12~\n" +
 	"\fTreePolicies\x12!.api.base.iam.TreePoliciesRequest\x1a\x1f.api.base.iam.PoliciesTreeReply\"*\x82\xd3\xe4\x93\x02$\x12\"/api/base/iam/manage/policies/tree\x12\x88\x01\n" +
 	"\x11TreeCachePolicies\x12!.api.base.iam.TreePoliciesRequest\x1a\x1f.api.base.iam.PoliciesTreeReply\"/\x82\xd3\xe4\x93\x02)\x12'/api/base/iam/manage/policies/treeCache\x12\x98\x01\n" +
 	"\x14MovePoliciesTreeNode\x12).api.base.iam.MovePoliciesTreeNodeRequest\x1a!.api.base.iam.PoliciesDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/iam/manage/policies/tree/move\x12\x85\x01\n" +
@@ -123,12 +108,7 @@ const file_base_iam_v1_auto_service_proto_rawDesc = "" +
 	"\x13QueryOnePrivateRole\x12%.api.base.iam.QueryPrivateRoleRequest\x1a$.api.base.iam.PrivateRoleDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/iam/manage/privateRole/queryOne\x12\x91\x01\n" +
 	"\x10QueryPrivateRole\x12%.api.base.iam.QueryPrivateRoleRequest\x1a#.api.base.iam.PrivateRoleMultiReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/iam/manage/privateRole/query\x12\x83\x01\n" +
 	"\x10CountPrivateRole\x12%.api.base.iam.QueryPrivateRoleRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/iam/manage/privateRole/count\x12\x8d\x01\n" +
-	"\x0fListPrivateRole\x12$.api.base.iam.ListPrivateRoleRequest\x1a\".api.base.iam.PrivateRoleListReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/iam/manage/privateRole/list\x12\x93\x01\n" +
-	"\x13GetPrivateRoleCache\x12#.api.base.iam.OnePrivateRoleRequest\x1a$.api.base.iam.PrivateRoleDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/iam/manage/privateRole/getCache\x12\x85\x01\n" +
-	"\x13SetPrivateRoleCache\x12#.api.base.iam.OnePrivateRoleRequest\x1a\x13.api.apicommon.Bool\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/iam/manage/privateRole/setCache\x12\x99\x01\n" +
-	"\x14MGetPrivateRoleCache\x12%.api.base.iam.MultiPrivateRoleRequest\x1a#.api.base.iam.PrivateRoleMultiReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/iam/manage/privateRole/mGetCache\x12\x89\x01\n" +
-	"\x14MSetPrivateRoleCache\x12%.api.base.iam.MultiPrivateRoleRequest\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/iam/manage/privateRole/mSetCache\x12\x87\x01\n" +
-	"\x13DelPrivateRoleCache\x12%.api.base.iam.MultiPrivateRoleRequest\x1a\x13.api.apicommon.Bool\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/iam/manage/privateRole/delCache\x12p\n" +
+	"\x0fListPrivateRole\x12$.api.base.iam.ListPrivateRoleRequest\x1a\".api.base.iam.PrivateRoleListReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/iam/manage/privateRole/list\x12p\n" +
 	"\aAddRole\x12\x1c.api.base.iam.AddRoleRequest\x1a\x1d.api.base.iam.RoleDetailReply\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/base/iam/manage/role/add\x12~\n" +
 	"\fBatchAddRole\x12!.api.base.iam.BatchAddRoleRequest\x1a\x1c.api.base.iam.RoleMultiReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/manage/role/batchAdd\x12s\n" +
 	"\bEditRole\x12\x1d.api.base.iam.EditRoleRequest\x1a\x1d.api.base.iam.RoleDetailReply\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/base/iam/manage/role/edit\x12\x81\x01\n" +
@@ -140,8 +120,8 @@ const file_base_iam_v1_auto_service_proto_rawDesc = "" +
 	"\fQueryOneRole\x12\x1e.api.base.iam.QueryRoleRequest\x1a\x1d.api.base.iam.RoleDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/manage/role/queryOne\x12u\n" +
 	"\tQueryRole\x12\x1e.api.base.iam.QueryRoleRequest\x1a\x1c.api.base.iam.RoleMultiReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/iam/manage/role/query\x12n\n" +
 	"\tCountRole\x12\x1e.api.base.iam.QueryRoleRequest\x1a\x15.api.apicommon.BigNum\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/iam/manage/role/count\x12q\n" +
-	"\bListRole\x12\x1d.api.base.iam.ListRoleRequest\x1a\x1b.api.base.iam.RoleListReply\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/base/iam/manage/role/list\x12f\n" +
-	"\aAllRole\x12\x16.google.protobuf.Empty\x1a\x1c.api.base.iam.RoleMultiReply\"%\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/base/iam/manage/role/all\x12n\n" +
+	"\bListRole\x12\x1d.api.base.iam.ListRoleRequest\x1a\x1b.api.base.iam.RoleListReply\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/base/iam/manage/role/list\x12o\n" +
+	"\aAllRole\x12\x1c.api.base.iam.AllRoleRequest\x1a\x1c.api.base.iam.RoleMultiReply\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/base/iam/manage/role/all\x12n\n" +
 	"\bTreeRole\x12\x1d.api.base.iam.TreeRoleRequest\x1a\x1b.api.base.iam.RoleTreeReply\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/base/iam/manage/role/tree\x12x\n" +
 	"\rTreeCacheRole\x12\x1d.api.base.iam.TreeRoleRequest\x1a\x1b.api.base.iam.RoleTreeReply\"+\x82\xd3\xe4\x93\x02%\x12#/api/base/iam/manage/role/treeCache\x12w\n" +
 	"\fGetRoleCache\x12\x1c.api.base.iam.OneRoleRequest\x1a\x1d.api.base.iam.RoleDetailReply\"*\x82\xd3\xe4\x93\x02$\x12\"/api/base/iam/manage/role/getCache\x12p\n" +
@@ -153,7 +133,8 @@ const file_base_iam_v1_auto_service_proto_rawDesc = "" +
 	"\x0fSetRoleAllCache\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/iam/manage/role/setAllCache\x12p\n" +
 	"\x0fDelRoleAllCache\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/iam/manage/role/delAllCache\x12\x80\x01\n" +
 	"\fRestoreStaff\x12!.api.base.iam.RestoreStaffRequest\x1a\x1e.api.base.iam.StaffDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/manage/staff/restore\x12t\n" +
-	"\bAddStaff\x12\x1d.api.base.iam.AddStaffRequest\x1a\x1e.api.base.iam.StaffDetailReply\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/base/iam/manage/staff/add\x12w\n" +
+	"\bAddStaff\x12\x1d.api.base.iam.AddStaffRequest\x1a\x1e.api.base.iam.StaffDetailReply\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/base/iam/manage/staff/add\x12\x82\x01\n" +
+	"\rBatchAddStaff\x12\".api.base.iam.BatchAddStaffRequest\x1a\x1d.api.base.iam.StaffMultiReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/manage/staff/batchAdd\x12w\n" +
 	"\tEditStaff\x12\x1e.api.base.iam.EditStaffRequest\x1a\x1e.api.base.iam.StaffDetailReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/iam/manage/staff/edit\x12w\n" +
 	"\vDetailStaff\x12\x1d.api.base.iam.OneStaffRequest\x1a\x1e.api.base.iam.StaffDetailReply\")\x82\xd3\xe4\x93\x02#\x12!/api/base/iam/manage/staff/detail\x12v\n" +
 	"\n" +
@@ -165,11 +146,7 @@ const file_base_iam_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
 	"CountStaff\x12\x1f.api.base.iam.QueryStaffRequest\x1a\x15.api.apicommon.BigNum\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/base/iam/manage/staff/count\x12u\n" +
 	"\tListStaff\x12\x1e.api.base.iam.ListStaffRequest\x1a\x1c.api.base.iam.StaffListReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/iam/manage/staff/list\x12{\n" +
-	"\rGetStaffCache\x12\x1d.api.base.iam.OneStaffRequest\x1a\x1e.api.base.iam.StaffDetailReply\"+\x82\xd3\xe4\x93\x02%\x12#/api/base/iam/manage/staff/getCache\x12s\n" +
-	"\rSetStaffCache\x12\x1d.api.base.iam.OneStaffRequest\x1a\x13.api.apicommon.Bool\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/manage/staff/setCache\x12\x81\x01\n" +
-	"\x0eMGetStaffCache\x12\x1f.api.base.iam.MultiStaffRequest\x1a\x1d.api.base.iam.StaffMultiReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/manage/staff/mGetCache\x12w\n" +
-	"\x0eMSetStaffCache\x12\x1f.api.base.iam.MultiStaffRequest\x1a\x13.api.apicommon.Bool\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/iam/manage/staff/mSetCache\x12u\n" +
-	"\rDelStaffCache\x12\x1f.api.base.iam.MultiStaffRequest\x1a\x13.api.apicommon.Bool\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/iam/manage/staff/delCache\x12\x8a\x01\n" +
+	"\rGetStaffCache\x12\x1d.api.base.iam.OneStaffRequest\x1a\x1e.api.base.iam.StaffDetailReply\"+\x82\xd3\xe4\x93\x02%\x12#/api/base/iam/manage/staff/getCache\x12\x8a\x01\n" +
 	"\x11PublicDetailStaff\x12\x1d.api.base.iam.OneStaffRequest\x1a$.api.base.iam.StaffPublicDetailReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/iam/manage/staff/public/detail\x12\x89\x01\n" +
 	"\x10PublicMultiStaff\x12\x1f.api.base.iam.MultiStaffRequest\x1a#.api.base.iam.StaffPublicMultiReply\"/\x82\xd3\xe4\x93\x02)\x12'/api/base/iam/manage/staff/public/multi\x12}\n" +
 	"\vSearchStaff\x12 .api.base.iam.SearchStaffRequest\x1a\x1e.api.base.iam.SearchStaffReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/iam/manage/staff/search\x12\xbb\x01\n" +
@@ -208,77 +185,81 @@ var file_base_iam_v1_auto_service_proto_goTypes = []any{
 	(*MultiOperationRequest)(nil),              // 25: api.base.iam.MultiOperationRequest
 	(*QueryOperationRequest)(nil),              // 26: api.base.iam.QueryOperationRequest
 	(*ListOperationRequest)(nil),               // 27: api.base.iam.ListOperationRequest
-	(*AddPoliciesRequest)(nil),                 // 28: api.base.iam.AddPoliciesRequest
-	(*EditPoliciesRequest)(nil),                // 29: api.base.iam.EditPoliciesRequest
-	(*OnePoliciesRequest)(nil),                 // 30: api.base.iam.OnePoliciesRequest
-	(*MultiPoliciesRequest)(nil),               // 31: api.base.iam.MultiPoliciesRequest
-	(*QueryPoliciesRequest)(nil),               // 32: api.base.iam.QueryPoliciesRequest
-	(*ListPoliciesRequest)(nil),                // 33: api.base.iam.ListPoliciesRequest
-	(*TreePoliciesRequest)(nil),                // 34: api.base.iam.TreePoliciesRequest
-	(*MovePoliciesTreeNodeRequest)(nil),        // 35: api.base.iam.MovePoliciesTreeNodeRequest
-	(*AddPrivateRoleRequest)(nil),              // 36: api.base.iam.AddPrivateRoleRequest
-	(*EditPrivateRoleRequest)(nil),             // 37: api.base.iam.EditPrivateRoleRequest
-	(*OnePrivateRoleRequest)(nil),              // 38: api.base.iam.OnePrivateRoleRequest
-	(*MultiPrivateRoleRequest)(nil),            // 39: api.base.iam.MultiPrivateRoleRequest
-	(*QueryPrivateRoleRequest)(nil),            // 40: api.base.iam.QueryPrivateRoleRequest
-	(*ListPrivateRoleRequest)(nil),             // 41: api.base.iam.ListPrivateRoleRequest
-	(*AddRoleRequest)(nil),                     // 42: api.base.iam.AddRoleRequest
-	(*BatchAddRoleRequest)(nil),                // 43: api.base.iam.BatchAddRoleRequest
-	(*EditRoleRequest)(nil),                    // 44: api.base.iam.EditRoleRequest
-	(*BatchEditRoleRequest)(nil),               // 45: api.base.iam.BatchEditRoleRequest
-	(*OneRoleRequest)(nil),                     // 46: api.base.iam.OneRoleRequest
-	(*MultiRoleRequest)(nil),                   // 47: api.base.iam.MultiRoleRequest
-	(*QueryRoleRequest)(nil),                   // 48: api.base.iam.QueryRoleRequest
-	(*ListRoleRequest)(nil),                    // 49: api.base.iam.ListRoleRequest
-	(*TreeRoleRequest)(nil),                    // 50: api.base.iam.TreeRoleRequest
-	(*RestoreStaffRequest)(nil),                // 51: api.base.iam.RestoreStaffRequest
-	(*AddStaffRequest)(nil),                    // 52: api.base.iam.AddStaffRequest
-	(*EditStaffRequest)(nil),                   // 53: api.base.iam.EditStaffRequest
-	(*OneStaffRequest)(nil),                    // 54: api.base.iam.OneStaffRequest
-	(*MultiStaffRequest)(nil),                  // 55: api.base.iam.MultiStaffRequest
-	(*QueryStaffRequest)(nil),                  // 56: api.base.iam.QueryStaffRequest
-	(*ListStaffRequest)(nil),                   // 57: api.base.iam.ListStaffRequest
-	(*SearchStaffRequest)(nil),                 // 58: api.base.iam.SearchStaffRequest
-	(*OneThirdOAuthStaffAccountRequest)(nil),   // 59: api.base.iam.OneThirdOAuthStaffAccountRequest
-	(*QueryThirdOAuthStaffAccountRequest)(nil), // 60: api.base.iam.QueryThirdOAuthStaffAccountRequest
-	(*ListThirdOAuthStaffAccountRequest)(nil),  // 61: api.base.iam.ListThirdOAuthStaffAccountRequest
-	(*v1.Bool)(nil),                            // 62: api.apicommon.Bool
-	(*DepartmentDetailReply)(nil),              // 63: api.base.iam.DepartmentDetailReply
-	(*DepartmentMultiReply)(nil),               // 64: api.base.iam.DepartmentMultiReply
-	(*v1.BigNum)(nil),                          // 65: api.apicommon.BigNum
-	(*DepartmentListReply)(nil),                // 66: api.base.iam.DepartmentListReply
-	(*DepartmentPublicMultiReply)(nil),         // 67: api.base.iam.DepartmentPublicMultiReply
-	(*DepartmentPublicListReply)(nil),          // 68: api.base.iam.DepartmentPublicListReply
-	(*GroupDetailReply)(nil),                   // 69: api.base.iam.GroupDetailReply
-	(*GroupMultiReply)(nil),                    // 70: api.base.iam.GroupMultiReply
-	(*GroupListReply)(nil),                     // 71: api.base.iam.GroupListReply
-	(*GroupRelDetailReply)(nil),                // 72: api.base.iam.GroupRelDetailReply
-	(*GroupRelMultiReply)(nil),                 // 73: api.base.iam.GroupRelMultiReply
-	(*GroupRelListReply)(nil),                  // 74: api.base.iam.GroupRelListReply
-	(*OperationDetailReply)(nil),               // 75: api.base.iam.OperationDetailReply
-	(*OperationMultiReply)(nil),                // 76: api.base.iam.OperationMultiReply
-	(*OperationListReply)(nil),                 // 77: api.base.iam.OperationListReply
-	(*PoliciesDetailReply)(nil),                // 78: api.base.iam.PoliciesDetailReply
-	(*PoliciesMultiReply)(nil),                 // 79: api.base.iam.PoliciesMultiReply
-	(*PoliciesListReply)(nil),                  // 80: api.base.iam.PoliciesListReply
-	(*PoliciesTreeReply)(nil),                  // 81: api.base.iam.PoliciesTreeReply
-	(*PrivateRoleDetailReply)(nil),             // 82: api.base.iam.PrivateRoleDetailReply
-	(*PrivateRoleMultiReply)(nil),              // 83: api.base.iam.PrivateRoleMultiReply
-	(*PrivateRoleListReply)(nil),               // 84: api.base.iam.PrivateRoleListReply
-	(*RoleDetailReply)(nil),                    // 85: api.base.iam.RoleDetailReply
-	(*RoleMultiReply)(nil),                     // 86: api.base.iam.RoleMultiReply
-	(*RoleListReply)(nil),                      // 87: api.base.iam.RoleListReply
-	(*RoleTreeReply)(nil),                      // 88: api.base.iam.RoleTreeReply
-	(*StaffDetailReply)(nil),                   // 89: api.base.iam.StaffDetailReply
-	(*StaffMultiReply)(nil),                    // 90: api.base.iam.StaffMultiReply
-	(*StaffRowsReply)(nil),                     // 91: api.base.iam.StaffRowsReply
-	(*StaffListReply)(nil),                     // 92: api.base.iam.StaffListReply
-	(*StaffPublicDetailReply)(nil),             // 93: api.base.iam.StaffPublicDetailReply
-	(*StaffPublicMultiReply)(nil),              // 94: api.base.iam.StaffPublicMultiReply
-	(*SearchStaffReply)(nil),                   // 95: api.base.iam.SearchStaffReply
-	(*ThirdOAuthStaffAccountDetailReply)(nil),  // 96: api.base.iam.ThirdOAuthStaffAccountDetailReply
-	(*ThirdOAuthStaffAccountMultiReply)(nil),   // 97: api.base.iam.ThirdOAuthStaffAccountMultiReply
-	(*ThirdOAuthStaffAccountListReply)(nil),    // 98: api.base.iam.ThirdOAuthStaffAccountListReply
+	(*AllOperationRequest)(nil),                // 28: api.base.iam.AllOperationRequest
+	(*AddPoliciesRequest)(nil),                 // 29: api.base.iam.AddPoliciesRequest
+	(*EditPoliciesRequest)(nil),                // 30: api.base.iam.EditPoliciesRequest
+	(*OnePoliciesRequest)(nil),                 // 31: api.base.iam.OnePoliciesRequest
+	(*MultiPoliciesRequest)(nil),               // 32: api.base.iam.MultiPoliciesRequest
+	(*QueryPoliciesRequest)(nil),               // 33: api.base.iam.QueryPoliciesRequest
+	(*ListPoliciesRequest)(nil),                // 34: api.base.iam.ListPoliciesRequest
+	(*AllPoliciesRequest)(nil),                 // 35: api.base.iam.AllPoliciesRequest
+	(*TreePoliciesRequest)(nil),                // 36: api.base.iam.TreePoliciesRequest
+	(*MovePoliciesTreeNodeRequest)(nil),        // 37: api.base.iam.MovePoliciesTreeNodeRequest
+	(*AddPrivateRoleRequest)(nil),              // 38: api.base.iam.AddPrivateRoleRequest
+	(*EditPrivateRoleRequest)(nil),             // 39: api.base.iam.EditPrivateRoleRequest
+	(*OnePrivateRoleRequest)(nil),              // 40: api.base.iam.OnePrivateRoleRequest
+	(*MultiPrivateRoleRequest)(nil),            // 41: api.base.iam.MultiPrivateRoleRequest
+	(*QueryPrivateRoleRequest)(nil),            // 42: api.base.iam.QueryPrivateRoleRequest
+	(*ListPrivateRoleRequest)(nil),             // 43: api.base.iam.ListPrivateRoleRequest
+	(*AddRoleRequest)(nil),                     // 44: api.base.iam.AddRoleRequest
+	(*BatchAddRoleRequest)(nil),                // 45: api.base.iam.BatchAddRoleRequest
+	(*EditRoleRequest)(nil),                    // 46: api.base.iam.EditRoleRequest
+	(*BatchEditRoleRequest)(nil),               // 47: api.base.iam.BatchEditRoleRequest
+	(*OneRoleRequest)(nil),                     // 48: api.base.iam.OneRoleRequest
+	(*MultiRoleRequest)(nil),                   // 49: api.base.iam.MultiRoleRequest
+	(*QueryRoleRequest)(nil),                   // 50: api.base.iam.QueryRoleRequest
+	(*ListRoleRequest)(nil),                    // 51: api.base.iam.ListRoleRequest
+	(*AllRoleRequest)(nil),                     // 52: api.base.iam.AllRoleRequest
+	(*TreeRoleRequest)(nil),                    // 53: api.base.iam.TreeRoleRequest
+	(*RestoreStaffRequest)(nil),                // 54: api.base.iam.RestoreStaffRequest
+	(*AddStaffRequest)(nil),                    // 55: api.base.iam.AddStaffRequest
+	(*BatchAddStaffRequest)(nil),               // 56: api.base.iam.BatchAddStaffRequest
+	(*EditStaffRequest)(nil),                   // 57: api.base.iam.EditStaffRequest
+	(*OneStaffRequest)(nil),                    // 58: api.base.iam.OneStaffRequest
+	(*MultiStaffRequest)(nil),                  // 59: api.base.iam.MultiStaffRequest
+	(*QueryStaffRequest)(nil),                  // 60: api.base.iam.QueryStaffRequest
+	(*ListStaffRequest)(nil),                   // 61: api.base.iam.ListStaffRequest
+	(*SearchStaffRequest)(nil),                 // 62: api.base.iam.SearchStaffRequest
+	(*OneThirdOAuthStaffAccountRequest)(nil),   // 63: api.base.iam.OneThirdOAuthStaffAccountRequest
+	(*QueryThirdOAuthStaffAccountRequest)(nil), // 64: api.base.iam.QueryThirdOAuthStaffAccountRequest
+	(*ListThirdOAuthStaffAccountRequest)(nil),  // 65: api.base.iam.ListThirdOAuthStaffAccountRequest
+	(*v1.Bool)(nil),                            // 66: api.apicommon.Bool
+	(*DepartmentDetailReply)(nil),              // 67: api.base.iam.DepartmentDetailReply
+	(*DepartmentMultiReply)(nil),               // 68: api.base.iam.DepartmentMultiReply
+	(*v1.BigNum)(nil),                          // 69: api.apicommon.BigNum
+	(*DepartmentListReply)(nil),                // 70: api.base.iam.DepartmentListReply
+	(*DepartmentPublicMultiReply)(nil),         // 71: api.base.iam.DepartmentPublicMultiReply
+	(*DepartmentPublicListReply)(nil),          // 72: api.base.iam.DepartmentPublicListReply
+	(*GroupDetailReply)(nil),                   // 73: api.base.iam.GroupDetailReply
+	(*GroupMultiReply)(nil),                    // 74: api.base.iam.GroupMultiReply
+	(*GroupListReply)(nil),                     // 75: api.base.iam.GroupListReply
+	(*GroupRelDetailReply)(nil),                // 76: api.base.iam.GroupRelDetailReply
+	(*GroupRelMultiReply)(nil),                 // 77: api.base.iam.GroupRelMultiReply
+	(*GroupRelListReply)(nil),                  // 78: api.base.iam.GroupRelListReply
+	(*OperationDetailReply)(nil),               // 79: api.base.iam.OperationDetailReply
+	(*OperationMultiReply)(nil),                // 80: api.base.iam.OperationMultiReply
+	(*OperationListReply)(nil),                 // 81: api.base.iam.OperationListReply
+	(*PoliciesDetailReply)(nil),                // 82: api.base.iam.PoliciesDetailReply
+	(*PoliciesMultiReply)(nil),                 // 83: api.base.iam.PoliciesMultiReply
+	(*PoliciesListReply)(nil),                  // 84: api.base.iam.PoliciesListReply
+	(*PoliciesTreeReply)(nil),                  // 85: api.base.iam.PoliciesTreeReply
+	(*PrivateRoleDetailReply)(nil),             // 86: api.base.iam.PrivateRoleDetailReply
+	(*PrivateRoleMultiReply)(nil),              // 87: api.base.iam.PrivateRoleMultiReply
+	(*PrivateRoleListReply)(nil),               // 88: api.base.iam.PrivateRoleListReply
+	(*RoleDetailReply)(nil),                    // 89: api.base.iam.RoleDetailReply
+	(*RoleMultiReply)(nil),                     // 90: api.base.iam.RoleMultiReply
+	(*RoleListReply)(nil),                      // 91: api.base.iam.RoleListReply
+	(*RoleTreeReply)(nil),                      // 92: api.base.iam.RoleTreeReply
+	(*StaffDetailReply)(nil),                   // 93: api.base.iam.StaffDetailReply
+	(*StaffMultiReply)(nil),                    // 94: api.base.iam.StaffMultiReply
+	(*StaffRowsReply)(nil),                     // 95: api.base.iam.StaffRowsReply
+	(*StaffListReply)(nil),                     // 96: api.base.iam.StaffListReply
+	(*StaffPublicDetailReply)(nil),             // 97: api.base.iam.StaffPublicDetailReply
+	(*StaffPublicMultiReply)(nil),              // 98: api.base.iam.StaffPublicMultiReply
+	(*SearchStaffReply)(nil),                   // 99: api.base.iam.SearchStaffReply
+	(*ThirdOAuthStaffAccountDetailReply)(nil),  // 100: api.base.iam.ThirdOAuthStaffAccountDetailReply
+	(*ThirdOAuthStaffAccountMultiReply)(nil),   // 101: api.base.iam.ThirdOAuthStaffAccountMultiReply
+	(*ThirdOAuthStaffAccountListReply)(nil),    // 102: api.base.iam.ThirdOAuthStaffAccountListReply
 }
 var file_base_iam_v1_auto_service_proto_depIdxs = []int32{
 	0,   // 0: api.base.iam.BaseIamManage.Health:input_type -> google.protobuf.Empty
@@ -292,273 +273,227 @@ var file_base_iam_v1_auto_service_proto_depIdxs = []int32{
 	6,   // 8: api.base.iam.BaseIamManage.QueryDepartment:input_type -> api.base.iam.QueryDepartmentRequest
 	6,   // 9: api.base.iam.BaseIamManage.CountDepartment:input_type -> api.base.iam.QueryDepartmentRequest
 	7,   // 10: api.base.iam.BaseIamManage.ListDepartment:input_type -> api.base.iam.ListDepartmentRequest
-	4,   // 11: api.base.iam.BaseIamManage.GetDepartmentCache:input_type -> api.base.iam.OneDepartmentRequest
-	4,   // 12: api.base.iam.BaseIamManage.SetDepartmentCache:input_type -> api.base.iam.OneDepartmentRequest
-	5,   // 13: api.base.iam.BaseIamManage.MGetDepartmentCache:input_type -> api.base.iam.MultiDepartmentRequest
-	5,   // 14: api.base.iam.BaseIamManage.MSetDepartmentCache:input_type -> api.base.iam.MultiDepartmentRequest
-	5,   // 15: api.base.iam.BaseIamManage.DelDepartmentCache:input_type -> api.base.iam.MultiDepartmentRequest
-	6,   // 16: api.base.iam.BaseIamManage.PublicQueryDepartment:input_type -> api.base.iam.QueryDepartmentRequest
-	7,   // 17: api.base.iam.BaseIamManage.PublicListDepartment:input_type -> api.base.iam.ListDepartmentRequest
-	8,   // 18: api.base.iam.BaseIamManage.RestoreGroup:input_type -> api.base.iam.RestoreGroupRequest
-	9,   // 19: api.base.iam.BaseIamManage.AddGroup:input_type -> api.base.iam.AddGroupRequest
-	10,  // 20: api.base.iam.BaseIamManage.EditGroup:input_type -> api.base.iam.EditGroupRequest
-	11,  // 21: api.base.iam.BaseIamManage.DetailGroup:input_type -> api.base.iam.OneGroupRequest
-	12,  // 22: api.base.iam.BaseIamManage.MultiGroup:input_type -> api.base.iam.MultiGroupRequest
-	12,  // 23: api.base.iam.BaseIamManage.DelGroup:input_type -> api.base.iam.MultiGroupRequest
-	13,  // 24: api.base.iam.BaseIamManage.QueryOneGroup:input_type -> api.base.iam.QueryGroupRequest
-	13,  // 25: api.base.iam.BaseIamManage.QueryGroup:input_type -> api.base.iam.QueryGroupRequest
-	13,  // 26: api.base.iam.BaseIamManage.CountGroup:input_type -> api.base.iam.QueryGroupRequest
-	14,  // 27: api.base.iam.BaseIamManage.ListGroup:input_type -> api.base.iam.ListGroupRequest
-	11,  // 28: api.base.iam.BaseIamManage.GetGroupCache:input_type -> api.base.iam.OneGroupRequest
-	11,  // 29: api.base.iam.BaseIamManage.SetGroupCache:input_type -> api.base.iam.OneGroupRequest
-	12,  // 30: api.base.iam.BaseIamManage.MGetGroupCache:input_type -> api.base.iam.MultiGroupRequest
-	12,  // 31: api.base.iam.BaseIamManage.MSetGroupCache:input_type -> api.base.iam.MultiGroupRequest
-	12,  // 32: api.base.iam.BaseIamManage.DelGroupCache:input_type -> api.base.iam.MultiGroupRequest
-	15,  // 33: api.base.iam.BaseIamManage.AddGroupRel:input_type -> api.base.iam.AddGroupRelRequest
-	16,  // 34: api.base.iam.BaseIamManage.EditGroupRel:input_type -> api.base.iam.EditGroupRelRequest
-	17,  // 35: api.base.iam.BaseIamManage.DetailGroupRel:input_type -> api.base.iam.OneGroupRelRequest
-	18,  // 36: api.base.iam.BaseIamManage.MultiGroupRel:input_type -> api.base.iam.MultiGroupRelRequest
-	18,  // 37: api.base.iam.BaseIamManage.DelGroupRel:input_type -> api.base.iam.MultiGroupRelRequest
-	19,  // 38: api.base.iam.BaseIamManage.QueryOneGroupRel:input_type -> api.base.iam.QueryGroupRelRequest
-	19,  // 39: api.base.iam.BaseIamManage.QueryGroupRel:input_type -> api.base.iam.QueryGroupRelRequest
-	19,  // 40: api.base.iam.BaseIamManage.CountGroupRel:input_type -> api.base.iam.QueryGroupRelRequest
-	20,  // 41: api.base.iam.BaseIamManage.ListGroupRel:input_type -> api.base.iam.ListGroupRelRequest
-	17,  // 42: api.base.iam.BaseIamManage.GetGroupRelCache:input_type -> api.base.iam.OneGroupRelRequest
-	17,  // 43: api.base.iam.BaseIamManage.SetGroupRelCache:input_type -> api.base.iam.OneGroupRelRequest
-	18,  // 44: api.base.iam.BaseIamManage.MGetGroupRelCache:input_type -> api.base.iam.MultiGroupRelRequest
-	18,  // 45: api.base.iam.BaseIamManage.MSetGroupRelCache:input_type -> api.base.iam.MultiGroupRelRequest
-	18,  // 46: api.base.iam.BaseIamManage.DelGroupRelCache:input_type -> api.base.iam.MultiGroupRelRequest
-	21,  // 47: api.base.iam.BaseIamManage.AddOperation:input_type -> api.base.iam.AddOperationRequest
-	22,  // 48: api.base.iam.BaseIamManage.EditOperation:input_type -> api.base.iam.EditOperationRequest
-	23,  // 49: api.base.iam.BaseIamManage.BatchEditOperation:input_type -> api.base.iam.BatchEditOperationRequest
-	24,  // 50: api.base.iam.BaseIamManage.DetailOperation:input_type -> api.base.iam.OneOperationRequest
-	25,  // 51: api.base.iam.BaseIamManage.MultiOperation:input_type -> api.base.iam.MultiOperationRequest
-	25,  // 52: api.base.iam.BaseIamManage.DelOperation:input_type -> api.base.iam.MultiOperationRequest
-	26,  // 53: api.base.iam.BaseIamManage.QueryOneOperation:input_type -> api.base.iam.QueryOperationRequest
-	26,  // 54: api.base.iam.BaseIamManage.QueryOperation:input_type -> api.base.iam.QueryOperationRequest
-	26,  // 55: api.base.iam.BaseIamManage.CountOperation:input_type -> api.base.iam.QueryOperationRequest
-	27,  // 56: api.base.iam.BaseIamManage.ListOperation:input_type -> api.base.iam.ListOperationRequest
-	0,   // 57: api.base.iam.BaseIamManage.AllOperation:input_type -> google.protobuf.Empty
-	0,   // 58: api.base.iam.BaseIamManage.GetOperationAllCache:input_type -> google.protobuf.Empty
-	0,   // 59: api.base.iam.BaseIamManage.SetOperationAllCache:input_type -> google.protobuf.Empty
-	0,   // 60: api.base.iam.BaseIamManage.DelOperationAllCache:input_type -> google.protobuf.Empty
-	28,  // 61: api.base.iam.BaseIamManage.AddPolicies:input_type -> api.base.iam.AddPoliciesRequest
-	29,  // 62: api.base.iam.BaseIamManage.EditPolicies:input_type -> api.base.iam.EditPoliciesRequest
-	30,  // 63: api.base.iam.BaseIamManage.DetailPolicies:input_type -> api.base.iam.OnePoliciesRequest
-	31,  // 64: api.base.iam.BaseIamManage.MultiPolicies:input_type -> api.base.iam.MultiPoliciesRequest
-	31,  // 65: api.base.iam.BaseIamManage.DelPolicies:input_type -> api.base.iam.MultiPoliciesRequest
-	32,  // 66: api.base.iam.BaseIamManage.QueryOnePolicies:input_type -> api.base.iam.QueryPoliciesRequest
-	32,  // 67: api.base.iam.BaseIamManage.QueryPolicies:input_type -> api.base.iam.QueryPoliciesRequest
-	32,  // 68: api.base.iam.BaseIamManage.CountPolicies:input_type -> api.base.iam.QueryPoliciesRequest
-	33,  // 69: api.base.iam.BaseIamManage.ListPolicies:input_type -> api.base.iam.ListPoliciesRequest
-	0,   // 70: api.base.iam.BaseIamManage.AllPolicies:input_type -> google.protobuf.Empty
-	34,  // 71: api.base.iam.BaseIamManage.TreePolicies:input_type -> api.base.iam.TreePoliciesRequest
-	34,  // 72: api.base.iam.BaseIamManage.TreeCachePolicies:input_type -> api.base.iam.TreePoliciesRequest
-	35,  // 73: api.base.iam.BaseIamManage.MovePoliciesTreeNode:input_type -> api.base.iam.MovePoliciesTreeNodeRequest
-	0,   // 74: api.base.iam.BaseIamManage.RepairPoliciesTreeRootID:input_type -> google.protobuf.Empty
-	31,  // 75: api.base.iam.BaseIamManage.EnablePolicies:input_type -> api.base.iam.MultiPoliciesRequest
-	31,  // 76: api.base.iam.BaseIamManage.DisablePolicies:input_type -> api.base.iam.MultiPoliciesRequest
-	0,   // 77: api.base.iam.BaseIamManage.GetPoliciesAllCache:input_type -> google.protobuf.Empty
-	0,   // 78: api.base.iam.BaseIamManage.SetPoliciesAllCache:input_type -> google.protobuf.Empty
-	0,   // 79: api.base.iam.BaseIamManage.DelPoliciesAllCache:input_type -> google.protobuf.Empty
-	36,  // 80: api.base.iam.BaseIamManage.AddPrivateRole:input_type -> api.base.iam.AddPrivateRoleRequest
-	37,  // 81: api.base.iam.BaseIamManage.EditPrivateRole:input_type -> api.base.iam.EditPrivateRoleRequest
-	38,  // 82: api.base.iam.BaseIamManage.DetailPrivateRole:input_type -> api.base.iam.OnePrivateRoleRequest
-	39,  // 83: api.base.iam.BaseIamManage.MultiPrivateRole:input_type -> api.base.iam.MultiPrivateRoleRequest
-	39,  // 84: api.base.iam.BaseIamManage.DelPrivateRole:input_type -> api.base.iam.MultiPrivateRoleRequest
-	40,  // 85: api.base.iam.BaseIamManage.QueryOnePrivateRole:input_type -> api.base.iam.QueryPrivateRoleRequest
-	40,  // 86: api.base.iam.BaseIamManage.QueryPrivateRole:input_type -> api.base.iam.QueryPrivateRoleRequest
-	40,  // 87: api.base.iam.BaseIamManage.CountPrivateRole:input_type -> api.base.iam.QueryPrivateRoleRequest
-	41,  // 88: api.base.iam.BaseIamManage.ListPrivateRole:input_type -> api.base.iam.ListPrivateRoleRequest
-	38,  // 89: api.base.iam.BaseIamManage.GetPrivateRoleCache:input_type -> api.base.iam.OnePrivateRoleRequest
-	38,  // 90: api.base.iam.BaseIamManage.SetPrivateRoleCache:input_type -> api.base.iam.OnePrivateRoleRequest
-	39,  // 91: api.base.iam.BaseIamManage.MGetPrivateRoleCache:input_type -> api.base.iam.MultiPrivateRoleRequest
-	39,  // 92: api.base.iam.BaseIamManage.MSetPrivateRoleCache:input_type -> api.base.iam.MultiPrivateRoleRequest
-	39,  // 93: api.base.iam.BaseIamManage.DelPrivateRoleCache:input_type -> api.base.iam.MultiPrivateRoleRequest
-	42,  // 94: api.base.iam.BaseIamManage.AddRole:input_type -> api.base.iam.AddRoleRequest
-	43,  // 95: api.base.iam.BaseIamManage.BatchAddRole:input_type -> api.base.iam.BatchAddRoleRequest
-	44,  // 96: api.base.iam.BaseIamManage.EditRole:input_type -> api.base.iam.EditRoleRequest
-	45,  // 97: api.base.iam.BaseIamManage.BatchEditRole:input_type -> api.base.iam.BatchEditRoleRequest
-	46,  // 98: api.base.iam.BaseIamManage.DetailRole:input_type -> api.base.iam.OneRoleRequest
-	47,  // 99: api.base.iam.BaseIamManage.MultiRole:input_type -> api.base.iam.MultiRoleRequest
-	47,  // 100: api.base.iam.BaseIamManage.DelRole:input_type -> api.base.iam.MultiRoleRequest
-	48,  // 101: api.base.iam.BaseIamManage.QueryOneRole:input_type -> api.base.iam.QueryRoleRequest
-	48,  // 102: api.base.iam.BaseIamManage.QueryRole:input_type -> api.base.iam.QueryRoleRequest
-	48,  // 103: api.base.iam.BaseIamManage.CountRole:input_type -> api.base.iam.QueryRoleRequest
-	49,  // 104: api.base.iam.BaseIamManage.ListRole:input_type -> api.base.iam.ListRoleRequest
-	0,   // 105: api.base.iam.BaseIamManage.AllRole:input_type -> google.protobuf.Empty
-	50,  // 106: api.base.iam.BaseIamManage.TreeRole:input_type -> api.base.iam.TreeRoleRequest
-	50,  // 107: api.base.iam.BaseIamManage.TreeCacheRole:input_type -> api.base.iam.TreeRoleRequest
-	46,  // 108: api.base.iam.BaseIamManage.GetRoleCache:input_type -> api.base.iam.OneRoleRequest
-	46,  // 109: api.base.iam.BaseIamManage.SetRoleCache:input_type -> api.base.iam.OneRoleRequest
-	47,  // 110: api.base.iam.BaseIamManage.MGetRoleCache:input_type -> api.base.iam.MultiRoleRequest
-	47,  // 111: api.base.iam.BaseIamManage.MSetRoleCache:input_type -> api.base.iam.MultiRoleRequest
-	47,  // 112: api.base.iam.BaseIamManage.DelRoleCache:input_type -> api.base.iam.MultiRoleRequest
-	0,   // 113: api.base.iam.BaseIamManage.GetRoleAllCache:input_type -> google.protobuf.Empty
-	0,   // 114: api.base.iam.BaseIamManage.SetRoleAllCache:input_type -> google.protobuf.Empty
-	0,   // 115: api.base.iam.BaseIamManage.DelRoleAllCache:input_type -> google.protobuf.Empty
-	51,  // 116: api.base.iam.BaseIamManage.RestoreStaff:input_type -> api.base.iam.RestoreStaffRequest
-	52,  // 117: api.base.iam.BaseIamManage.AddStaff:input_type -> api.base.iam.AddStaffRequest
-	53,  // 118: api.base.iam.BaseIamManage.EditStaff:input_type -> api.base.iam.EditStaffRequest
-	54,  // 119: api.base.iam.BaseIamManage.DetailStaff:input_type -> api.base.iam.OneStaffRequest
-	55,  // 120: api.base.iam.BaseIamManage.MultiStaff:input_type -> api.base.iam.MultiStaffRequest
-	55,  // 121: api.base.iam.BaseIamManage.DelStaff:input_type -> api.base.iam.MultiStaffRequest
-	56,  // 122: api.base.iam.BaseIamManage.QueryOneStaff:input_type -> api.base.iam.QueryStaffRequest
-	56,  // 123: api.base.iam.BaseIamManage.QueryStaff:input_type -> api.base.iam.QueryStaffRequest
-	56,  // 124: api.base.iam.BaseIamManage.CountStaff:input_type -> api.base.iam.QueryStaffRequest
-	57,  // 125: api.base.iam.BaseIamManage.ListStaff:input_type -> api.base.iam.ListStaffRequest
-	54,  // 126: api.base.iam.BaseIamManage.GetStaffCache:input_type -> api.base.iam.OneStaffRequest
-	54,  // 127: api.base.iam.BaseIamManage.SetStaffCache:input_type -> api.base.iam.OneStaffRequest
-	55,  // 128: api.base.iam.BaseIamManage.MGetStaffCache:input_type -> api.base.iam.MultiStaffRequest
-	55,  // 129: api.base.iam.BaseIamManage.MSetStaffCache:input_type -> api.base.iam.MultiStaffRequest
-	55,  // 130: api.base.iam.BaseIamManage.DelStaffCache:input_type -> api.base.iam.MultiStaffRequest
-	54,  // 131: api.base.iam.BaseIamManage.PublicDetailStaff:input_type -> api.base.iam.OneStaffRequest
-	55,  // 132: api.base.iam.BaseIamManage.PublicMultiStaff:input_type -> api.base.iam.MultiStaffRequest
-	58,  // 133: api.base.iam.BaseIamManage.SearchStaff:input_type -> api.base.iam.SearchStaffRequest
-	59,  // 134: api.base.iam.BaseIamManage.DetailThirdOAuthStaffAccount:input_type -> api.base.iam.OneThirdOAuthStaffAccountRequest
-	60,  // 135: api.base.iam.BaseIamManage.QueryThirdOAuthStaffAccount:input_type -> api.base.iam.QueryThirdOAuthStaffAccountRequest
-	60,  // 136: api.base.iam.BaseIamManage.CountThirdOAuthStaffAccount:input_type -> api.base.iam.QueryThirdOAuthStaffAccountRequest
-	61,  // 137: api.base.iam.BaseIamManage.ListThirdOAuthStaffAccount:input_type -> api.base.iam.ListThirdOAuthStaffAccountRequest
-	62,  // 138: api.base.iam.BaseIamManage.Health:output_type -> api.apicommon.Bool
-	63,  // 139: api.base.iam.BaseIamManage.RestoreDepartment:output_type -> api.base.iam.DepartmentDetailReply
-	63,  // 140: api.base.iam.BaseIamManage.AddDepartment:output_type -> api.base.iam.DepartmentDetailReply
-	63,  // 141: api.base.iam.BaseIamManage.EditDepartment:output_type -> api.base.iam.DepartmentDetailReply
-	63,  // 142: api.base.iam.BaseIamManage.DetailDepartment:output_type -> api.base.iam.DepartmentDetailReply
-	64,  // 143: api.base.iam.BaseIamManage.MultiDepartment:output_type -> api.base.iam.DepartmentMultiReply
-	65,  // 144: api.base.iam.BaseIamManage.DelDepartment:output_type -> api.apicommon.BigNum
-	63,  // 145: api.base.iam.BaseIamManage.QueryOneDepartment:output_type -> api.base.iam.DepartmentDetailReply
-	64,  // 146: api.base.iam.BaseIamManage.QueryDepartment:output_type -> api.base.iam.DepartmentMultiReply
-	65,  // 147: api.base.iam.BaseIamManage.CountDepartment:output_type -> api.apicommon.BigNum
-	66,  // 148: api.base.iam.BaseIamManage.ListDepartment:output_type -> api.base.iam.DepartmentListReply
-	63,  // 149: api.base.iam.BaseIamManage.GetDepartmentCache:output_type -> api.base.iam.DepartmentDetailReply
-	62,  // 150: api.base.iam.BaseIamManage.SetDepartmentCache:output_type -> api.apicommon.Bool
-	64,  // 151: api.base.iam.BaseIamManage.MGetDepartmentCache:output_type -> api.base.iam.DepartmentMultiReply
-	62,  // 152: api.base.iam.BaseIamManage.MSetDepartmentCache:output_type -> api.apicommon.Bool
-	62,  // 153: api.base.iam.BaseIamManage.DelDepartmentCache:output_type -> api.apicommon.Bool
-	67,  // 154: api.base.iam.BaseIamManage.PublicQueryDepartment:output_type -> api.base.iam.DepartmentPublicMultiReply
-	68,  // 155: api.base.iam.BaseIamManage.PublicListDepartment:output_type -> api.base.iam.DepartmentPublicListReply
-	69,  // 156: api.base.iam.BaseIamManage.RestoreGroup:output_type -> api.base.iam.GroupDetailReply
-	69,  // 157: api.base.iam.BaseIamManage.AddGroup:output_type -> api.base.iam.GroupDetailReply
-	69,  // 158: api.base.iam.BaseIamManage.EditGroup:output_type -> api.base.iam.GroupDetailReply
-	69,  // 159: api.base.iam.BaseIamManage.DetailGroup:output_type -> api.base.iam.GroupDetailReply
-	70,  // 160: api.base.iam.BaseIamManage.MultiGroup:output_type -> api.base.iam.GroupMultiReply
-	65,  // 161: api.base.iam.BaseIamManage.DelGroup:output_type -> api.apicommon.BigNum
-	69,  // 162: api.base.iam.BaseIamManage.QueryOneGroup:output_type -> api.base.iam.GroupDetailReply
-	70,  // 163: api.base.iam.BaseIamManage.QueryGroup:output_type -> api.base.iam.GroupMultiReply
-	65,  // 164: api.base.iam.BaseIamManage.CountGroup:output_type -> api.apicommon.BigNum
-	71,  // 165: api.base.iam.BaseIamManage.ListGroup:output_type -> api.base.iam.GroupListReply
-	69,  // 166: api.base.iam.BaseIamManage.GetGroupCache:output_type -> api.base.iam.GroupDetailReply
-	62,  // 167: api.base.iam.BaseIamManage.SetGroupCache:output_type -> api.apicommon.Bool
-	70,  // 168: api.base.iam.BaseIamManage.MGetGroupCache:output_type -> api.base.iam.GroupMultiReply
-	62,  // 169: api.base.iam.BaseIamManage.MSetGroupCache:output_type -> api.apicommon.Bool
-	62,  // 170: api.base.iam.BaseIamManage.DelGroupCache:output_type -> api.apicommon.Bool
-	72,  // 171: api.base.iam.BaseIamManage.AddGroupRel:output_type -> api.base.iam.GroupRelDetailReply
-	72,  // 172: api.base.iam.BaseIamManage.EditGroupRel:output_type -> api.base.iam.GroupRelDetailReply
-	72,  // 173: api.base.iam.BaseIamManage.DetailGroupRel:output_type -> api.base.iam.GroupRelDetailReply
-	73,  // 174: api.base.iam.BaseIamManage.MultiGroupRel:output_type -> api.base.iam.GroupRelMultiReply
-	65,  // 175: api.base.iam.BaseIamManage.DelGroupRel:output_type -> api.apicommon.BigNum
-	72,  // 176: api.base.iam.BaseIamManage.QueryOneGroupRel:output_type -> api.base.iam.GroupRelDetailReply
-	73,  // 177: api.base.iam.BaseIamManage.QueryGroupRel:output_type -> api.base.iam.GroupRelMultiReply
-	65,  // 178: api.base.iam.BaseIamManage.CountGroupRel:output_type -> api.apicommon.BigNum
-	74,  // 179: api.base.iam.BaseIamManage.ListGroupRel:output_type -> api.base.iam.GroupRelListReply
-	72,  // 180: api.base.iam.BaseIamManage.GetGroupRelCache:output_type -> api.base.iam.GroupRelDetailReply
-	62,  // 181: api.base.iam.BaseIamManage.SetGroupRelCache:output_type -> api.apicommon.Bool
-	73,  // 182: api.base.iam.BaseIamManage.MGetGroupRelCache:output_type -> api.base.iam.GroupRelMultiReply
-	62,  // 183: api.base.iam.BaseIamManage.MSetGroupRelCache:output_type -> api.apicommon.Bool
-	62,  // 184: api.base.iam.BaseIamManage.DelGroupRelCache:output_type -> api.apicommon.Bool
-	75,  // 185: api.base.iam.BaseIamManage.AddOperation:output_type -> api.base.iam.OperationDetailReply
-	75,  // 186: api.base.iam.BaseIamManage.EditOperation:output_type -> api.base.iam.OperationDetailReply
-	76,  // 187: api.base.iam.BaseIamManage.BatchEditOperation:output_type -> api.base.iam.OperationMultiReply
-	75,  // 188: api.base.iam.BaseIamManage.DetailOperation:output_type -> api.base.iam.OperationDetailReply
-	76,  // 189: api.base.iam.BaseIamManage.MultiOperation:output_type -> api.base.iam.OperationMultiReply
-	65,  // 190: api.base.iam.BaseIamManage.DelOperation:output_type -> api.apicommon.BigNum
-	75,  // 191: api.base.iam.BaseIamManage.QueryOneOperation:output_type -> api.base.iam.OperationDetailReply
-	76,  // 192: api.base.iam.BaseIamManage.QueryOperation:output_type -> api.base.iam.OperationMultiReply
-	65,  // 193: api.base.iam.BaseIamManage.CountOperation:output_type -> api.apicommon.BigNum
-	77,  // 194: api.base.iam.BaseIamManage.ListOperation:output_type -> api.base.iam.OperationListReply
-	76,  // 195: api.base.iam.BaseIamManage.AllOperation:output_type -> api.base.iam.OperationMultiReply
-	76,  // 196: api.base.iam.BaseIamManage.GetOperationAllCache:output_type -> api.base.iam.OperationMultiReply
-	62,  // 197: api.base.iam.BaseIamManage.SetOperationAllCache:output_type -> api.apicommon.Bool
-	62,  // 198: api.base.iam.BaseIamManage.DelOperationAllCache:output_type -> api.apicommon.Bool
-	78,  // 199: api.base.iam.BaseIamManage.AddPolicies:output_type -> api.base.iam.PoliciesDetailReply
-	78,  // 200: api.base.iam.BaseIamManage.EditPolicies:output_type -> api.base.iam.PoliciesDetailReply
-	78,  // 201: api.base.iam.BaseIamManage.DetailPolicies:output_type -> api.base.iam.PoliciesDetailReply
-	79,  // 202: api.base.iam.BaseIamManage.MultiPolicies:output_type -> api.base.iam.PoliciesMultiReply
-	65,  // 203: api.base.iam.BaseIamManage.DelPolicies:output_type -> api.apicommon.BigNum
-	78,  // 204: api.base.iam.BaseIamManage.QueryOnePolicies:output_type -> api.base.iam.PoliciesDetailReply
-	79,  // 205: api.base.iam.BaseIamManage.QueryPolicies:output_type -> api.base.iam.PoliciesMultiReply
-	65,  // 206: api.base.iam.BaseIamManage.CountPolicies:output_type -> api.apicommon.BigNum
-	80,  // 207: api.base.iam.BaseIamManage.ListPolicies:output_type -> api.base.iam.PoliciesListReply
-	79,  // 208: api.base.iam.BaseIamManage.AllPolicies:output_type -> api.base.iam.PoliciesMultiReply
-	81,  // 209: api.base.iam.BaseIamManage.TreePolicies:output_type -> api.base.iam.PoliciesTreeReply
-	81,  // 210: api.base.iam.BaseIamManage.TreeCachePolicies:output_type -> api.base.iam.PoliciesTreeReply
-	78,  // 211: api.base.iam.BaseIamManage.MovePoliciesTreeNode:output_type -> api.base.iam.PoliciesDetailReply
-	65,  // 212: api.base.iam.BaseIamManage.RepairPoliciesTreeRootID:output_type -> api.apicommon.BigNum
-	65,  // 213: api.base.iam.BaseIamManage.EnablePolicies:output_type -> api.apicommon.BigNum
-	65,  // 214: api.base.iam.BaseIamManage.DisablePolicies:output_type -> api.apicommon.BigNum
-	79,  // 215: api.base.iam.BaseIamManage.GetPoliciesAllCache:output_type -> api.base.iam.PoliciesMultiReply
-	62,  // 216: api.base.iam.BaseIamManage.SetPoliciesAllCache:output_type -> api.apicommon.Bool
-	62,  // 217: api.base.iam.BaseIamManage.DelPoliciesAllCache:output_type -> api.apicommon.Bool
-	82,  // 218: api.base.iam.BaseIamManage.AddPrivateRole:output_type -> api.base.iam.PrivateRoleDetailReply
-	82,  // 219: api.base.iam.BaseIamManage.EditPrivateRole:output_type -> api.base.iam.PrivateRoleDetailReply
-	82,  // 220: api.base.iam.BaseIamManage.DetailPrivateRole:output_type -> api.base.iam.PrivateRoleDetailReply
-	83,  // 221: api.base.iam.BaseIamManage.MultiPrivateRole:output_type -> api.base.iam.PrivateRoleMultiReply
-	65,  // 222: api.base.iam.BaseIamManage.DelPrivateRole:output_type -> api.apicommon.BigNum
-	82,  // 223: api.base.iam.BaseIamManage.QueryOnePrivateRole:output_type -> api.base.iam.PrivateRoleDetailReply
-	83,  // 224: api.base.iam.BaseIamManage.QueryPrivateRole:output_type -> api.base.iam.PrivateRoleMultiReply
-	65,  // 225: api.base.iam.BaseIamManage.CountPrivateRole:output_type -> api.apicommon.BigNum
-	84,  // 226: api.base.iam.BaseIamManage.ListPrivateRole:output_type -> api.base.iam.PrivateRoleListReply
-	82,  // 227: api.base.iam.BaseIamManage.GetPrivateRoleCache:output_type -> api.base.iam.PrivateRoleDetailReply
-	62,  // 228: api.base.iam.BaseIamManage.SetPrivateRoleCache:output_type -> api.apicommon.Bool
-	83,  // 229: api.base.iam.BaseIamManage.MGetPrivateRoleCache:output_type -> api.base.iam.PrivateRoleMultiReply
-	62,  // 230: api.base.iam.BaseIamManage.MSetPrivateRoleCache:output_type -> api.apicommon.Bool
-	62,  // 231: api.base.iam.BaseIamManage.DelPrivateRoleCache:output_type -> api.apicommon.Bool
-	85,  // 232: api.base.iam.BaseIamManage.AddRole:output_type -> api.base.iam.RoleDetailReply
-	86,  // 233: api.base.iam.BaseIamManage.BatchAddRole:output_type -> api.base.iam.RoleMultiReply
-	85,  // 234: api.base.iam.BaseIamManage.EditRole:output_type -> api.base.iam.RoleDetailReply
-	86,  // 235: api.base.iam.BaseIamManage.BatchEditRole:output_type -> api.base.iam.RoleMultiReply
-	85,  // 236: api.base.iam.BaseIamManage.DetailRole:output_type -> api.base.iam.RoleDetailReply
-	86,  // 237: api.base.iam.BaseIamManage.MultiRole:output_type -> api.base.iam.RoleMultiReply
-	65,  // 238: api.base.iam.BaseIamManage.DelRole:output_type -> api.apicommon.BigNum
-	85,  // 239: api.base.iam.BaseIamManage.QueryOneRole:output_type -> api.base.iam.RoleDetailReply
-	86,  // 240: api.base.iam.BaseIamManage.QueryRole:output_type -> api.base.iam.RoleMultiReply
-	65,  // 241: api.base.iam.BaseIamManage.CountRole:output_type -> api.apicommon.BigNum
-	87,  // 242: api.base.iam.BaseIamManage.ListRole:output_type -> api.base.iam.RoleListReply
-	86,  // 243: api.base.iam.BaseIamManage.AllRole:output_type -> api.base.iam.RoleMultiReply
-	88,  // 244: api.base.iam.BaseIamManage.TreeRole:output_type -> api.base.iam.RoleTreeReply
-	88,  // 245: api.base.iam.BaseIamManage.TreeCacheRole:output_type -> api.base.iam.RoleTreeReply
-	85,  // 246: api.base.iam.BaseIamManage.GetRoleCache:output_type -> api.base.iam.RoleDetailReply
-	62,  // 247: api.base.iam.BaseIamManage.SetRoleCache:output_type -> api.apicommon.Bool
-	86,  // 248: api.base.iam.BaseIamManage.MGetRoleCache:output_type -> api.base.iam.RoleMultiReply
-	62,  // 249: api.base.iam.BaseIamManage.MSetRoleCache:output_type -> api.apicommon.Bool
-	62,  // 250: api.base.iam.BaseIamManage.DelRoleCache:output_type -> api.apicommon.Bool
-	86,  // 251: api.base.iam.BaseIamManage.GetRoleAllCache:output_type -> api.base.iam.RoleMultiReply
-	62,  // 252: api.base.iam.BaseIamManage.SetRoleAllCache:output_type -> api.apicommon.Bool
-	62,  // 253: api.base.iam.BaseIamManage.DelRoleAllCache:output_type -> api.apicommon.Bool
-	89,  // 254: api.base.iam.BaseIamManage.RestoreStaff:output_type -> api.base.iam.StaffDetailReply
-	89,  // 255: api.base.iam.BaseIamManage.AddStaff:output_type -> api.base.iam.StaffDetailReply
-	89,  // 256: api.base.iam.BaseIamManage.EditStaff:output_type -> api.base.iam.StaffDetailReply
-	89,  // 257: api.base.iam.BaseIamManage.DetailStaff:output_type -> api.base.iam.StaffDetailReply
-	90,  // 258: api.base.iam.BaseIamManage.MultiStaff:output_type -> api.base.iam.StaffMultiReply
-	65,  // 259: api.base.iam.BaseIamManage.DelStaff:output_type -> api.apicommon.BigNum
-	89,  // 260: api.base.iam.BaseIamManage.QueryOneStaff:output_type -> api.base.iam.StaffDetailReply
-	91,  // 261: api.base.iam.BaseIamManage.QueryStaff:output_type -> api.base.iam.StaffRowsReply
-	65,  // 262: api.base.iam.BaseIamManage.CountStaff:output_type -> api.apicommon.BigNum
-	92,  // 263: api.base.iam.BaseIamManage.ListStaff:output_type -> api.base.iam.StaffListReply
-	89,  // 264: api.base.iam.BaseIamManage.GetStaffCache:output_type -> api.base.iam.StaffDetailReply
-	62,  // 265: api.base.iam.BaseIamManage.SetStaffCache:output_type -> api.apicommon.Bool
-	90,  // 266: api.base.iam.BaseIamManage.MGetStaffCache:output_type -> api.base.iam.StaffMultiReply
-	62,  // 267: api.base.iam.BaseIamManage.MSetStaffCache:output_type -> api.apicommon.Bool
-	62,  // 268: api.base.iam.BaseIamManage.DelStaffCache:output_type -> api.apicommon.Bool
-	93,  // 269: api.base.iam.BaseIamManage.PublicDetailStaff:output_type -> api.base.iam.StaffPublicDetailReply
-	94,  // 270: api.base.iam.BaseIamManage.PublicMultiStaff:output_type -> api.base.iam.StaffPublicMultiReply
-	95,  // 271: api.base.iam.BaseIamManage.SearchStaff:output_type -> api.base.iam.SearchStaffReply
-	96,  // 272: api.base.iam.BaseIamManage.DetailThirdOAuthStaffAccount:output_type -> api.base.iam.ThirdOAuthStaffAccountDetailReply
-	97,  // 273: api.base.iam.BaseIamManage.QueryThirdOAuthStaffAccount:output_type -> api.base.iam.ThirdOAuthStaffAccountMultiReply
-	65,  // 274: api.base.iam.BaseIamManage.CountThirdOAuthStaffAccount:output_type -> api.apicommon.BigNum
-	98,  // 275: api.base.iam.BaseIamManage.ListThirdOAuthStaffAccount:output_type -> api.base.iam.ThirdOAuthStaffAccountListReply
-	138, // [138:276] is the sub-list for method output_type
-	0,   // [0:138] is the sub-list for method input_type
+	6,   // 11: api.base.iam.BaseIamManage.PublicQueryDepartment:input_type -> api.base.iam.QueryDepartmentRequest
+	7,   // 12: api.base.iam.BaseIamManage.PublicListDepartment:input_type -> api.base.iam.ListDepartmentRequest
+	8,   // 13: api.base.iam.BaseIamManage.RestoreGroup:input_type -> api.base.iam.RestoreGroupRequest
+	9,   // 14: api.base.iam.BaseIamManage.AddGroup:input_type -> api.base.iam.AddGroupRequest
+	10,  // 15: api.base.iam.BaseIamManage.EditGroup:input_type -> api.base.iam.EditGroupRequest
+	11,  // 16: api.base.iam.BaseIamManage.DetailGroup:input_type -> api.base.iam.OneGroupRequest
+	12,  // 17: api.base.iam.BaseIamManage.MultiGroup:input_type -> api.base.iam.MultiGroupRequest
+	12,  // 18: api.base.iam.BaseIamManage.DelGroup:input_type -> api.base.iam.MultiGroupRequest
+	13,  // 19: api.base.iam.BaseIamManage.QueryOneGroup:input_type -> api.base.iam.QueryGroupRequest
+	13,  // 20: api.base.iam.BaseIamManage.QueryGroup:input_type -> api.base.iam.QueryGroupRequest
+	13,  // 21: api.base.iam.BaseIamManage.CountGroup:input_type -> api.base.iam.QueryGroupRequest
+	14,  // 22: api.base.iam.BaseIamManage.ListGroup:input_type -> api.base.iam.ListGroupRequest
+	15,  // 23: api.base.iam.BaseIamManage.AddGroupRel:input_type -> api.base.iam.AddGroupRelRequest
+	16,  // 24: api.base.iam.BaseIamManage.EditGroupRel:input_type -> api.base.iam.EditGroupRelRequest
+	17,  // 25: api.base.iam.BaseIamManage.DetailGroupRel:input_type -> api.base.iam.OneGroupRelRequest
+	18,  // 26: api.base.iam.BaseIamManage.MultiGroupRel:input_type -> api.base.iam.MultiGroupRelRequest
+	18,  // 27: api.base.iam.BaseIamManage.DelGroupRel:input_type -> api.base.iam.MultiGroupRelRequest
+	19,  // 28: api.base.iam.BaseIamManage.QueryOneGroupRel:input_type -> api.base.iam.QueryGroupRelRequest
+	19,  // 29: api.base.iam.BaseIamManage.QueryGroupRel:input_type -> api.base.iam.QueryGroupRelRequest
+	19,  // 30: api.base.iam.BaseIamManage.CountGroupRel:input_type -> api.base.iam.QueryGroupRelRequest
+	20,  // 31: api.base.iam.BaseIamManage.ListGroupRel:input_type -> api.base.iam.ListGroupRelRequest
+	21,  // 32: api.base.iam.BaseIamManage.AddOperation:input_type -> api.base.iam.AddOperationRequest
+	22,  // 33: api.base.iam.BaseIamManage.EditOperation:input_type -> api.base.iam.EditOperationRequest
+	23,  // 34: api.base.iam.BaseIamManage.BatchEditOperation:input_type -> api.base.iam.BatchEditOperationRequest
+	24,  // 35: api.base.iam.BaseIamManage.DetailOperation:input_type -> api.base.iam.OneOperationRequest
+	25,  // 36: api.base.iam.BaseIamManage.MultiOperation:input_type -> api.base.iam.MultiOperationRequest
+	25,  // 37: api.base.iam.BaseIamManage.DelOperation:input_type -> api.base.iam.MultiOperationRequest
+	26,  // 38: api.base.iam.BaseIamManage.QueryOneOperation:input_type -> api.base.iam.QueryOperationRequest
+	26,  // 39: api.base.iam.BaseIamManage.QueryOperation:input_type -> api.base.iam.QueryOperationRequest
+	26,  // 40: api.base.iam.BaseIamManage.CountOperation:input_type -> api.base.iam.QueryOperationRequest
+	27,  // 41: api.base.iam.BaseIamManage.ListOperation:input_type -> api.base.iam.ListOperationRequest
+	28,  // 42: api.base.iam.BaseIamManage.AllOperation:input_type -> api.base.iam.AllOperationRequest
+	0,   // 43: api.base.iam.BaseIamManage.GetOperationAllCache:input_type -> google.protobuf.Empty
+	0,   // 44: api.base.iam.BaseIamManage.SetOperationAllCache:input_type -> google.protobuf.Empty
+	0,   // 45: api.base.iam.BaseIamManage.DelOperationAllCache:input_type -> google.protobuf.Empty
+	29,  // 46: api.base.iam.BaseIamManage.AddPolicies:input_type -> api.base.iam.AddPoliciesRequest
+	30,  // 47: api.base.iam.BaseIamManage.EditPolicies:input_type -> api.base.iam.EditPoliciesRequest
+	31,  // 48: api.base.iam.BaseIamManage.DetailPolicies:input_type -> api.base.iam.OnePoliciesRequest
+	32,  // 49: api.base.iam.BaseIamManage.MultiPolicies:input_type -> api.base.iam.MultiPoliciesRequest
+	32,  // 50: api.base.iam.BaseIamManage.DelPolicies:input_type -> api.base.iam.MultiPoliciesRequest
+	33,  // 51: api.base.iam.BaseIamManage.QueryOnePolicies:input_type -> api.base.iam.QueryPoliciesRequest
+	33,  // 52: api.base.iam.BaseIamManage.QueryPolicies:input_type -> api.base.iam.QueryPoliciesRequest
+	33,  // 53: api.base.iam.BaseIamManage.CountPolicies:input_type -> api.base.iam.QueryPoliciesRequest
+	34,  // 54: api.base.iam.BaseIamManage.ListPolicies:input_type -> api.base.iam.ListPoliciesRequest
+	35,  // 55: api.base.iam.BaseIamManage.AllPolicies:input_type -> api.base.iam.AllPoliciesRequest
+	36,  // 56: api.base.iam.BaseIamManage.TreePolicies:input_type -> api.base.iam.TreePoliciesRequest
+	36,  // 57: api.base.iam.BaseIamManage.TreeCachePolicies:input_type -> api.base.iam.TreePoliciesRequest
+	37,  // 58: api.base.iam.BaseIamManage.MovePoliciesTreeNode:input_type -> api.base.iam.MovePoliciesTreeNodeRequest
+	0,   // 59: api.base.iam.BaseIamManage.RepairPoliciesTreeRootID:input_type -> google.protobuf.Empty
+	32,  // 60: api.base.iam.BaseIamManage.EnablePolicies:input_type -> api.base.iam.MultiPoliciesRequest
+	32,  // 61: api.base.iam.BaseIamManage.DisablePolicies:input_type -> api.base.iam.MultiPoliciesRequest
+	0,   // 62: api.base.iam.BaseIamManage.GetPoliciesAllCache:input_type -> google.protobuf.Empty
+	0,   // 63: api.base.iam.BaseIamManage.SetPoliciesAllCache:input_type -> google.protobuf.Empty
+	0,   // 64: api.base.iam.BaseIamManage.DelPoliciesAllCache:input_type -> google.protobuf.Empty
+	38,  // 65: api.base.iam.BaseIamManage.AddPrivateRole:input_type -> api.base.iam.AddPrivateRoleRequest
+	39,  // 66: api.base.iam.BaseIamManage.EditPrivateRole:input_type -> api.base.iam.EditPrivateRoleRequest
+	40,  // 67: api.base.iam.BaseIamManage.DetailPrivateRole:input_type -> api.base.iam.OnePrivateRoleRequest
+	41,  // 68: api.base.iam.BaseIamManage.MultiPrivateRole:input_type -> api.base.iam.MultiPrivateRoleRequest
+	41,  // 69: api.base.iam.BaseIamManage.DelPrivateRole:input_type -> api.base.iam.MultiPrivateRoleRequest
+	42,  // 70: api.base.iam.BaseIamManage.QueryOnePrivateRole:input_type -> api.base.iam.QueryPrivateRoleRequest
+	42,  // 71: api.base.iam.BaseIamManage.QueryPrivateRole:input_type -> api.base.iam.QueryPrivateRoleRequest
+	42,  // 72: api.base.iam.BaseIamManage.CountPrivateRole:input_type -> api.base.iam.QueryPrivateRoleRequest
+	43,  // 73: api.base.iam.BaseIamManage.ListPrivateRole:input_type -> api.base.iam.ListPrivateRoleRequest
+	44,  // 74: api.base.iam.BaseIamManage.AddRole:input_type -> api.base.iam.AddRoleRequest
+	45,  // 75: api.base.iam.BaseIamManage.BatchAddRole:input_type -> api.base.iam.BatchAddRoleRequest
+	46,  // 76: api.base.iam.BaseIamManage.EditRole:input_type -> api.base.iam.EditRoleRequest
+	47,  // 77: api.base.iam.BaseIamManage.BatchEditRole:input_type -> api.base.iam.BatchEditRoleRequest
+	48,  // 78: api.base.iam.BaseIamManage.DetailRole:input_type -> api.base.iam.OneRoleRequest
+	49,  // 79: api.base.iam.BaseIamManage.MultiRole:input_type -> api.base.iam.MultiRoleRequest
+	49,  // 80: api.base.iam.BaseIamManage.DelRole:input_type -> api.base.iam.MultiRoleRequest
+	50,  // 81: api.base.iam.BaseIamManage.QueryOneRole:input_type -> api.base.iam.QueryRoleRequest
+	50,  // 82: api.base.iam.BaseIamManage.QueryRole:input_type -> api.base.iam.QueryRoleRequest
+	50,  // 83: api.base.iam.BaseIamManage.CountRole:input_type -> api.base.iam.QueryRoleRequest
+	51,  // 84: api.base.iam.BaseIamManage.ListRole:input_type -> api.base.iam.ListRoleRequest
+	52,  // 85: api.base.iam.BaseIamManage.AllRole:input_type -> api.base.iam.AllRoleRequest
+	53,  // 86: api.base.iam.BaseIamManage.TreeRole:input_type -> api.base.iam.TreeRoleRequest
+	53,  // 87: api.base.iam.BaseIamManage.TreeCacheRole:input_type -> api.base.iam.TreeRoleRequest
+	48,  // 88: api.base.iam.BaseIamManage.GetRoleCache:input_type -> api.base.iam.OneRoleRequest
+	48,  // 89: api.base.iam.BaseIamManage.SetRoleCache:input_type -> api.base.iam.OneRoleRequest
+	49,  // 90: api.base.iam.BaseIamManage.MGetRoleCache:input_type -> api.base.iam.MultiRoleRequest
+	49,  // 91: api.base.iam.BaseIamManage.MSetRoleCache:input_type -> api.base.iam.MultiRoleRequest
+	49,  // 92: api.base.iam.BaseIamManage.DelRoleCache:input_type -> api.base.iam.MultiRoleRequest
+	0,   // 93: api.base.iam.BaseIamManage.GetRoleAllCache:input_type -> google.protobuf.Empty
+	0,   // 94: api.base.iam.BaseIamManage.SetRoleAllCache:input_type -> google.protobuf.Empty
+	0,   // 95: api.base.iam.BaseIamManage.DelRoleAllCache:input_type -> google.protobuf.Empty
+	54,  // 96: api.base.iam.BaseIamManage.RestoreStaff:input_type -> api.base.iam.RestoreStaffRequest
+	55,  // 97: api.base.iam.BaseIamManage.AddStaff:input_type -> api.base.iam.AddStaffRequest
+	56,  // 98: api.base.iam.BaseIamManage.BatchAddStaff:input_type -> api.base.iam.BatchAddStaffRequest
+	57,  // 99: api.base.iam.BaseIamManage.EditStaff:input_type -> api.base.iam.EditStaffRequest
+	58,  // 100: api.base.iam.BaseIamManage.DetailStaff:input_type -> api.base.iam.OneStaffRequest
+	59,  // 101: api.base.iam.BaseIamManage.MultiStaff:input_type -> api.base.iam.MultiStaffRequest
+	59,  // 102: api.base.iam.BaseIamManage.DelStaff:input_type -> api.base.iam.MultiStaffRequest
+	60,  // 103: api.base.iam.BaseIamManage.QueryOneStaff:input_type -> api.base.iam.QueryStaffRequest
+	60,  // 104: api.base.iam.BaseIamManage.QueryStaff:input_type -> api.base.iam.QueryStaffRequest
+	60,  // 105: api.base.iam.BaseIamManage.CountStaff:input_type -> api.base.iam.QueryStaffRequest
+	61,  // 106: api.base.iam.BaseIamManage.ListStaff:input_type -> api.base.iam.ListStaffRequest
+	58,  // 107: api.base.iam.BaseIamManage.GetStaffCache:input_type -> api.base.iam.OneStaffRequest
+	58,  // 108: api.base.iam.BaseIamManage.PublicDetailStaff:input_type -> api.base.iam.OneStaffRequest
+	59,  // 109: api.base.iam.BaseIamManage.PublicMultiStaff:input_type -> api.base.iam.MultiStaffRequest
+	62,  // 110: api.base.iam.BaseIamManage.SearchStaff:input_type -> api.base.iam.SearchStaffRequest
+	63,  // 111: api.base.iam.BaseIamManage.DetailThirdOAuthStaffAccount:input_type -> api.base.iam.OneThirdOAuthStaffAccountRequest
+	64,  // 112: api.base.iam.BaseIamManage.QueryThirdOAuthStaffAccount:input_type -> api.base.iam.QueryThirdOAuthStaffAccountRequest
+	64,  // 113: api.base.iam.BaseIamManage.CountThirdOAuthStaffAccount:input_type -> api.base.iam.QueryThirdOAuthStaffAccountRequest
+	65,  // 114: api.base.iam.BaseIamManage.ListThirdOAuthStaffAccount:input_type -> api.base.iam.ListThirdOAuthStaffAccountRequest
+	66,  // 115: api.base.iam.BaseIamManage.Health:output_type -> api.apicommon.Bool
+	67,  // 116: api.base.iam.BaseIamManage.RestoreDepartment:output_type -> api.base.iam.DepartmentDetailReply
+	67,  // 117: api.base.iam.BaseIamManage.AddDepartment:output_type -> api.base.iam.DepartmentDetailReply
+	67,  // 118: api.base.iam.BaseIamManage.EditDepartment:output_type -> api.base.iam.DepartmentDetailReply
+	67,  // 119: api.base.iam.BaseIamManage.DetailDepartment:output_type -> api.base.iam.DepartmentDetailReply
+	68,  // 120: api.base.iam.BaseIamManage.MultiDepartment:output_type -> api.base.iam.DepartmentMultiReply
+	69,  // 121: api.base.iam.BaseIamManage.DelDepartment:output_type -> api.apicommon.BigNum
+	67,  // 122: api.base.iam.BaseIamManage.QueryOneDepartment:output_type -> api.base.iam.DepartmentDetailReply
+	68,  // 123: api.base.iam.BaseIamManage.QueryDepartment:output_type -> api.base.iam.DepartmentMultiReply
+	69,  // 124: api.base.iam.BaseIamManage.CountDepartment:output_type -> api.apicommon.BigNum
+	70,  // 125: api.base.iam.BaseIamManage.ListDepartment:output_type -> api.base.iam.DepartmentListReply
+	71,  // 126: api.base.iam.BaseIamManage.PublicQueryDepartment:output_type -> api.base.iam.DepartmentPublicMultiReply
+	72,  // 127: api.base.iam.BaseIamManage.PublicListDepartment:output_type -> api.base.iam.DepartmentPublicListReply
+	73,  // 128: api.base.iam.BaseIamManage.RestoreGroup:output_type -> api.base.iam.GroupDetailReply
+	73,  // 129: api.base.iam.BaseIamManage.AddGroup:output_type -> api.base.iam.GroupDetailReply
+	73,  // 130: api.base.iam.BaseIamManage.EditGroup:output_type -> api.base.iam.GroupDetailReply
+	73,  // 131: api.base.iam.BaseIamManage.DetailGroup:output_type -> api.base.iam.GroupDetailReply
+	74,  // 132: api.base.iam.BaseIamManage.MultiGroup:output_type -> api.base.iam.GroupMultiReply
+	69,  // 133: api.base.iam.BaseIamManage.DelGroup:output_type -> api.apicommon.BigNum
+	73,  // 134: api.base.iam.BaseIamManage.QueryOneGroup:output_type -> api.base.iam.GroupDetailReply
+	74,  // 135: api.base.iam.BaseIamManage.QueryGroup:output_type -> api.base.iam.GroupMultiReply
+	69,  // 136: api.base.iam.BaseIamManage.CountGroup:output_type -> api.apicommon.BigNum
+	75,  // 137: api.base.iam.BaseIamManage.ListGroup:output_type -> api.base.iam.GroupListReply
+	76,  // 138: api.base.iam.BaseIamManage.AddGroupRel:output_type -> api.base.iam.GroupRelDetailReply
+	76,  // 139: api.base.iam.BaseIamManage.EditGroupRel:output_type -> api.base.iam.GroupRelDetailReply
+	76,  // 140: api.base.iam.BaseIamManage.DetailGroupRel:output_type -> api.base.iam.GroupRelDetailReply
+	77,  // 141: api.base.iam.BaseIamManage.MultiGroupRel:output_type -> api.base.iam.GroupRelMultiReply
+	69,  // 142: api.base.iam.BaseIamManage.DelGroupRel:output_type -> api.apicommon.BigNum
+	76,  // 143: api.base.iam.BaseIamManage.QueryOneGroupRel:output_type -> api.base.iam.GroupRelDetailReply
+	77,  // 144: api.base.iam.BaseIamManage.QueryGroupRel:output_type -> api.base.iam.GroupRelMultiReply
+	69,  // 145: api.base.iam.BaseIamManage.CountGroupRel:output_type -> api.apicommon.BigNum
+	78,  // 146: api.base.iam.BaseIamManage.ListGroupRel:output_type -> api.base.iam.GroupRelListReply
+	79,  // 147: api.base.iam.BaseIamManage.AddOperation:output_type -> api.base.iam.OperationDetailReply
+	79,  // 148: api.base.iam.BaseIamManage.EditOperation:output_type -> api.base.iam.OperationDetailReply
+	80,  // 149: api.base.iam.BaseIamManage.BatchEditOperation:output_type -> api.base.iam.OperationMultiReply
+	79,  // 150: api.base.iam.BaseIamManage.DetailOperation:output_type -> api.base.iam.OperationDetailReply
+	80,  // 151: api.base.iam.BaseIamManage.MultiOperation:output_type -> api.base.iam.OperationMultiReply
+	69,  // 152: api.base.iam.BaseIamManage.DelOperation:output_type -> api.apicommon.BigNum
+	79,  // 153: api.base.iam.BaseIamManage.QueryOneOperation:output_type -> api.base.iam.OperationDetailReply
+	80,  // 154: api.base.iam.BaseIamManage.QueryOperation:output_type -> api.base.iam.OperationMultiReply
+	69,  // 155: api.base.iam.BaseIamManage.CountOperation:output_type -> api.apicommon.BigNum
+	81,  // 156: api.base.iam.BaseIamManage.ListOperation:output_type -> api.base.iam.OperationListReply
+	80,  // 157: api.base.iam.BaseIamManage.AllOperation:output_type -> api.base.iam.OperationMultiReply
+	80,  // 158: api.base.iam.BaseIamManage.GetOperationAllCache:output_type -> api.base.iam.OperationMultiReply
+	66,  // 159: api.base.iam.BaseIamManage.SetOperationAllCache:output_type -> api.apicommon.Bool
+	66,  // 160: api.base.iam.BaseIamManage.DelOperationAllCache:output_type -> api.apicommon.Bool
+	82,  // 161: api.base.iam.BaseIamManage.AddPolicies:output_type -> api.base.iam.PoliciesDetailReply
+	82,  // 162: api.base.iam.BaseIamManage.EditPolicies:output_type -> api.base.iam.PoliciesDetailReply
+	82,  // 163: api.base.iam.BaseIamManage.DetailPolicies:output_type -> api.base.iam.PoliciesDetailReply
+	83,  // 164: api.base.iam.BaseIamManage.MultiPolicies:output_type -> api.base.iam.PoliciesMultiReply
+	69,  // 165: api.base.iam.BaseIamManage.DelPolicies:output_type -> api.apicommon.BigNum
+	82,  // 166: api.base.iam.BaseIamManage.QueryOnePolicies:output_type -> api.base.iam.PoliciesDetailReply
+	83,  // 167: api.base.iam.BaseIamManage.QueryPolicies:output_type -> api.base.iam.PoliciesMultiReply
+	69,  // 168: api.base.iam.BaseIamManage.CountPolicies:output_type -> api.apicommon.BigNum
+	84,  // 169: api.base.iam.BaseIamManage.ListPolicies:output_type -> api.base.iam.PoliciesListReply
+	83,  // 170: api.base.iam.BaseIamManage.AllPolicies:output_type -> api.base.iam.PoliciesMultiReply
+	85,  // 171: api.base.iam.BaseIamManage.TreePolicies:output_type -> api.base.iam.PoliciesTreeReply
+	85,  // 172: api.base.iam.BaseIamManage.TreeCachePolicies:output_type -> api.base.iam.PoliciesTreeReply
+	82,  // 173: api.base.iam.BaseIamManage.MovePoliciesTreeNode:output_type -> api.base.iam.PoliciesDetailReply
+	69,  // 174: api.base.iam.BaseIamManage.RepairPoliciesTreeRootID:output_type -> api.apicommon.BigNum
+	69,  // 175: api.base.iam.BaseIamManage.EnablePolicies:output_type -> api.apicommon.BigNum
+	69,  // 176: api.base.iam.BaseIamManage.DisablePolicies:output_type -> api.apicommon.BigNum
+	83,  // 177: api.base.iam.BaseIamManage.GetPoliciesAllCache:output_type -> api.base.iam.PoliciesMultiReply
+	66,  // 178: api.base.iam.BaseIamManage.SetPoliciesAllCache:output_type -> api.apicommon.Bool
+	66,  // 179: api.base.iam.BaseIamManage.DelPoliciesAllCache:output_type -> api.apicommon.Bool
+	86,  // 180: api.base.iam.BaseIamManage.AddPrivateRole:output_type -> api.base.iam.PrivateRoleDetailReply
+	86,  // 181: api.base.iam.BaseIamManage.EditPrivateRole:output_type -> api.base.iam.PrivateRoleDetailReply
+	86,  // 182: api.base.iam.BaseIamManage.DetailPrivateRole:output_type -> api.base.iam.PrivateRoleDetailReply
+	87,  // 183: api.base.iam.BaseIamManage.MultiPrivateRole:output_type -> api.base.iam.PrivateRoleMultiReply
+	69,  // 184: api.base.iam.BaseIamManage.DelPrivateRole:output_type -> api.apicommon.BigNum
+	86,  // 185: api.base.iam.BaseIamManage.QueryOnePrivateRole:output_type -> api.base.iam.PrivateRoleDetailReply
+	87,  // 186: api.base.iam.BaseIamManage.QueryPrivateRole:output_type -> api.base.iam.PrivateRoleMultiReply
+	69,  // 187: api.base.iam.BaseIamManage.CountPrivateRole:output_type -> api.apicommon.BigNum
+	88,  // 188: api.base.iam.BaseIamManage.ListPrivateRole:output_type -> api.base.iam.PrivateRoleListReply
+	89,  // 189: api.base.iam.BaseIamManage.AddRole:output_type -> api.base.iam.RoleDetailReply
+	90,  // 190: api.base.iam.BaseIamManage.BatchAddRole:output_type -> api.base.iam.RoleMultiReply
+	89,  // 191: api.base.iam.BaseIamManage.EditRole:output_type -> api.base.iam.RoleDetailReply
+	90,  // 192: api.base.iam.BaseIamManage.BatchEditRole:output_type -> api.base.iam.RoleMultiReply
+	89,  // 193: api.base.iam.BaseIamManage.DetailRole:output_type -> api.base.iam.RoleDetailReply
+	90,  // 194: api.base.iam.BaseIamManage.MultiRole:output_type -> api.base.iam.RoleMultiReply
+	69,  // 195: api.base.iam.BaseIamManage.DelRole:output_type -> api.apicommon.BigNum
+	89,  // 196: api.base.iam.BaseIamManage.QueryOneRole:output_type -> api.base.iam.RoleDetailReply
+	90,  // 197: api.base.iam.BaseIamManage.QueryRole:output_type -> api.base.iam.RoleMultiReply
+	69,  // 198: api.base.iam.BaseIamManage.CountRole:output_type -> api.apicommon.BigNum
+	91,  // 199: api.base.iam.BaseIamManage.ListRole:output_type -> api.base.iam.RoleListReply
+	90,  // 200: api.base.iam.BaseIamManage.AllRole:output_type -> api.base.iam.RoleMultiReply
+	92,  // 201: api.base.iam.BaseIamManage.TreeRole:output_type -> api.base.iam.RoleTreeReply
+	92,  // 202: api.base.iam.BaseIamManage.TreeCacheRole:output_type -> api.base.iam.RoleTreeReply
+	89,  // 203: api.base.iam.BaseIamManage.GetRoleCache:output_type -> api.base.iam.RoleDetailReply
+	66,  // 204: api.base.iam.BaseIamManage.SetRoleCache:output_type -> api.apicommon.Bool
+	90,  // 205: api.base.iam.BaseIamManage.MGetRoleCache:output_type -> api.base.iam.RoleMultiReply
+	66,  // 206: api.base.iam.BaseIamManage.MSetRoleCache:output_type -> api.apicommon.Bool
+	66,  // 207: api.base.iam.BaseIamManage.DelRoleCache:output_type -> api.apicommon.Bool
+	90,  // 208: api.base.iam.BaseIamManage.GetRoleAllCache:output_type -> api.base.iam.RoleMultiReply
+	66,  // 209: api.base.iam.BaseIamManage.SetRoleAllCache:output_type -> api.apicommon.Bool
+	66,  // 210: api.base.iam.BaseIamManage.DelRoleAllCache:output_type -> api.apicommon.Bool
+	93,  // 211: api.base.iam.BaseIamManage.RestoreStaff:output_type -> api.base.iam.StaffDetailReply
+	93,  // 212: api.base.iam.BaseIamManage.AddStaff:output_type -> api.base.iam.StaffDetailReply
+	94,  // 213: api.base.iam.BaseIamManage.BatchAddStaff:output_type -> api.base.iam.StaffMultiReply
+	93,  // 214: api.base.iam.BaseIamManage.EditStaff:output_type -> api.base.iam.StaffDetailReply
+	93,  // 215: api.base.iam.BaseIamManage.DetailStaff:output_type -> api.base.iam.StaffDetailReply
+	94,  // 216: api.base.iam.BaseIamManage.MultiStaff:output_type -> api.base.iam.StaffMultiReply
+	69,  // 217: api.base.iam.BaseIamManage.DelStaff:output_type -> api.apicommon.BigNum
+	93,  // 218: api.base.iam.BaseIamManage.QueryOneStaff:output_type -> api.base.iam.StaffDetailReply
+	95,  // 219: api.base.iam.BaseIamManage.QueryStaff:output_type -> api.base.iam.StaffRowsReply
+	69,  // 220: api.base.iam.BaseIamManage.CountStaff:output_type -> api.apicommon.BigNum
+	96,  // 221: api.base.iam.BaseIamManage.ListStaff:output_type -> api.base.iam.StaffListReply
+	93,  // 222: api.base.iam.BaseIamManage.GetStaffCache:output_type -> api.base.iam.StaffDetailReply
+	97,  // 223: api.base.iam.BaseIamManage.PublicDetailStaff:output_type -> api.base.iam.StaffPublicDetailReply
+	98,  // 224: api.base.iam.BaseIamManage.PublicMultiStaff:output_type -> api.base.iam.StaffPublicMultiReply
+	99,  // 225: api.base.iam.BaseIamManage.SearchStaff:output_type -> api.base.iam.SearchStaffReply
+	100, // 226: api.base.iam.BaseIamManage.DetailThirdOAuthStaffAccount:output_type -> api.base.iam.ThirdOAuthStaffAccountDetailReply
+	101, // 227: api.base.iam.BaseIamManage.QueryThirdOAuthStaffAccount:output_type -> api.base.iam.ThirdOAuthStaffAccountMultiReply
+	69,  // 228: api.base.iam.BaseIamManage.CountThirdOAuthStaffAccount:output_type -> api.apicommon.BigNum
+	102, // 229: api.base.iam.BaseIamManage.ListThirdOAuthStaffAccount:output_type -> api.base.iam.ThirdOAuthStaffAccountListReply
+	115, // [115:230] is the sub-list for method output_type
+	0,   // [0:115] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

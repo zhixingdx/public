@@ -26,7 +26,7 @@ var File_base_rag_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_rag_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1ebase/rag/v1/plus_service.proto\x12\fapi.base.rag\x1a\x1cgoogle/api/annotations.proto\x1a\x1ebase/rag/v1/auto_message.proto\x1a\x1ebase/rag/v1/plus_message.proto\x1a\x1bgoogle/protobuf/empty.proto2\x92\x14\n" +
+	"\x1ebase/rag/v1/plus_service.proto\x12\fapi.base.rag\x1a\x1cgoogle/api/annotations.proto\x1a\x1ebase/rag/v1/auto_message.proto\x1a\x1ebase/rag/v1/plus_message.proto\x1a\"base/rag/v1/plus_message_dag.proto\x1a\x1bgoogle/protobuf/empty.proto2\x92\x14\n" +
 	"\x11BaseRagManagePlus\x12i\n" +
 	"\tReadiness\x12\x16.google.protobuf.Empty\x1a\x1c.api.base.rag.ReadinessReply\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/base/rag/manage/readiness\x12\x95\x01\n" +
 	"\x0fSetModelDefault\x12$.api.base.rag.SetModelDefaultRequest\x1a%.api.base.rag.ModelDefaultDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/rag/manage/plus/modelDefault/set\x12\x8d\x01\n" +
@@ -124,6 +124,7 @@ func file_base_rag_v1_plus_service_proto_init() {
 	}
 	file_base_rag_v1_auto_message_proto_init()
 	file_base_rag_v1_plus_message_proto_init()
+	file_base_rag_v1_plus_message_dag_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

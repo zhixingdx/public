@@ -20,6 +20,7 @@ services:
       collector: {condition: service_started}
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-audit:${OIPIVOT_TAG:-dev}
     volumes:
+      - ./manage-audit.yaml:/etc/oipivot/audit/zzz-manage.yaml:ro
       - ./manage-auth.yaml:/etc/oipivot/audit/zzz-auth.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/audit/config.local.yaml:/etc/oipivot/audit/zz.local.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/audit-tls:/tls:ro
@@ -130,6 +131,7 @@ services:
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-crdt:${OIPIVOT_TAG:-dev}
     depends_on:
+      redis: {condition: service_started}
       base-audit: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/crdt/config.yaml:/etc/oipivot/crdt/zz.local.yaml:ro
@@ -150,6 +152,7 @@ services:
     depends_on:
       base-audit: {condition: service_started}
     volumes:
+      - ./manage-notify.yaml:/etc/oipivot/notify/zzz-manage.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/notify/config.yaml:/etc/oipivot/notify/zz.local.yaml:ro
   base-ontology:
     <<: *service
@@ -227,4 +230,5 @@ services:
     ports: ["127.0.0.1:${PLATFORM_PORT:-8002}:443"]
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/web-tls:/tls:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/platform-web:/etc/oipivot:ro
       - ./nginx.conf:/etc/nginx/templates/default.conf.template:ro

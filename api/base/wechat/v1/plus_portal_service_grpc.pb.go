@@ -33,10 +33,15 @@ const (
 //
 // 微信用户凭据只经受信内网调用。
 type BaseWechatPortalPlusClient interface {
+	// 通过微信小程序临时登录凭证换取会话标识。
 	MiniCode2Session(ctx context.Context, in *MiniCode2SessionRequest, opts ...grpc.CallOption) (*MiniCode2SessionReply, error)
+	// 通过微信小程序手机号凭证换取绑定手机号。
 	MiniGetPhoneNumber(ctx context.Context, in *MiniGetPhoneNumberRequest, opts ...grpc.CallOption) (*MiniGetPhoneNumberReply, error)
+	// 获取微信小程序用户最近加密密钥列表。
 	MiniGetUserEncryptKey(ctx context.Context, in *MiniGetUserEncryptKeyRequest, opts ...grpc.CallOption) (*MiniGetUserEncryptKeyReply, error)
+	// 使用微信小程序会话密钥解密敏感数据。
 	MiniDecrypt(ctx context.Context, in *MiniDecryptRequest, opts ...grpc.CallOption) (*v1.Str, error)
+	// 校验微信小程序服务端数据签名。
 	MiniVerifySignature(ctx context.Context, in *MiniVerifySignatureRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 }
 
@@ -104,10 +109,15 @@ func (c *baseWechatPortalPlusClient) MiniVerifySignature(ctx context.Context, in
 //
 // 微信用户凭据只经受信内网调用。
 type BaseWechatPortalPlusServer interface {
+	// 通过微信小程序临时登录凭证换取会话标识。
 	MiniCode2Session(context.Context, *MiniCode2SessionRequest) (*MiniCode2SessionReply, error)
+	// 通过微信小程序手机号凭证换取绑定手机号。
 	MiniGetPhoneNumber(context.Context, *MiniGetPhoneNumberRequest) (*MiniGetPhoneNumberReply, error)
+	// 获取微信小程序用户最近加密密钥列表。
 	MiniGetUserEncryptKey(context.Context, *MiniGetUserEncryptKeyRequest) (*MiniGetUserEncryptKeyReply, error)
+	// 使用微信小程序会话密钥解密敏感数据。
 	MiniDecrypt(context.Context, *MiniDecryptRequest) (*v1.Str, error)
+	// 校验微信小程序服务端数据签名。
 	MiniVerifySignature(context.Context, *MiniVerifySignatureRequest) (*v1.Bool, error)
 	mustEmbedUnimplementedBaseWechatPortalPlusServer()
 }

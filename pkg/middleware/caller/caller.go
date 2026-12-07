@@ -83,13 +83,62 @@ func BaseService(callerID string) string {
 	return base
 }
 
-// BindPeerTLS 仅在配置 server.grpc.mtls 时启用 SPIFFE 对端工作负载证书校验与 x-md-global-service-id 绑定；
-// 未启用 mTLS 时直接透传，保留各服务原有的多语言调用方校验与错误分类。
-func BindPeerTLS(listener *config.ServerItem, opts ...Option) middleware.Middleware {
-	if listener.GetMtls() == nil {
-		return func(next middleware.Handler) middleware.Handler { return next }
+var defaultSkipHealthOps = []string{
+	"/grpc.health.v1.Health/Check",
+	"/grpc.health.v1.Health/Watch",
+}
+
+func shouldSkipOperation(ctx context.Context, skipOps []string) bool {
+	tr, ok := transport.FromServerContext(ctx)
+	if !ok {
+		return false
 	}
-	return Server(listener, opts...)
+	op := tr.Operation()
+	return slices.Contains(defaultSkipHealthOps, op) || slices.Contains(skipOps, op)
+}
+
+// BindPeerTLS 在配置 server.grpc.mtls 时强制启用 SPIFFE 对端工作负载证书校验与 x-md-global-service-id 强绑定；
+// 未启用 mTLS 的受信内网模式下，若请求携带 x-md-global-service-id 则同样执行唯一性、合法性与白名单校验并绑定审计服务主体，
+// 未携带时放行以保留公开 SDK 直连消费者的受信内网兼容行为。
+func BindPeerTLS(listener *config.ServerItem, opts ...Option) middleware.Middleware {
+	if listener.GetMtls() != nil {
+		return Server(listener, opts...)
+	}
+	cfg := &Options{}
+	for _, opt := range opts {
+		if opt != nil {
+			opt(cfg)
+		}
+	}
+	return func(next middleware.Handler) middleware.Handler {
+		return func(ctx context.Context, req any) (any, error) {
+			if shouldSkipOperation(ctx, cfg.skipOps) {
+				return next(ctx, req)
+			}
+			md, hasMD := metadata.FromServerContext(ctx)
+			if !hasMD {
+				return next(ctx, req)
+			}
+			vals := md.Values(meta.ServiceIDHeader)
+			if len(vals) == 0 {
+				return next(ctx, req)
+			}
+			if len(vals) > 1 {
+				return nil, fault.ErrorForbidden("multiple caller service headers are not allowed")
+			}
+			callerID := vals[0]
+			baseSvc := BaseService(callerID)
+			if !meta.ValidTenantID(callerID) || baseSvc == "" {
+				return nil, fault.ErrorForbidden("invalid caller service header")
+			}
+			if len(cfg.allowed) > 0 && !slices.Contains(cfg.allowed, callerID) && !slices.Contains(cfg.allowed, baseSvc) {
+				return nil, fault.ErrorForbidden("caller service is not permitted")
+			}
+			nextCtx := context.WithValue(ctx, callerKey{}, callerID)
+			nextCtx = audit.WithServiceActor(nextCtx, baseSvc)
+			return next(nextCtx, req)
+		}
+	}
 }
 
 // Server 创建内部 gRPC 调用方身份校验中间件：
@@ -106,7 +155,7 @@ func Server(listener *config.ServerItem, opts ...Option) middleware.Middleware {
 	requireMTLS := listener.GetMtls() != nil
 	return func(next middleware.Handler) middleware.Handler {
 		return func(ctx context.Context, req any) (any, error) {
-			if tr, ok := transport.FromServerContext(ctx); ok && slices.Contains(cfg.skipOps, tr.Operation()) {
+			if shouldSkipOperation(ctx, cfg.skipOps) {
 				return next(ctx, req)
 			}
 			nextCtx, callerID, err := resolveCaller(ctx, requireMTLS, cfg.identities)

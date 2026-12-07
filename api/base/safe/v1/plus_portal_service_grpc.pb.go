@@ -49,23 +49,35 @@ type BaseSafePortalPlusClient interface {
 	VerifyChallenge(ctx context.Context, in *VerifyChallengeRequest, opts ...grpc.CallOption) (*VerifyChallengeResponse, error)
 	// 供受信业务服务执行滑动窗口限流与有界操作锁。
 	TakeQuota(ctx context.Context, in *TakeQuotaRequest, opts ...grpc.CallOption) (*TakeQuotaResponse, error)
+	// 重置指定业务动作的滑动窗口限流计数。
 	ResetQuota(ctx context.Context, in *ResetQuotaRequest, opts ...grpc.CallOption) (*ResetQuotaResponse, error)
+	// 设置带过期时间的有界操作锁。
 	SetLock(ctx context.Context, in *SetLockRequest, opts ...grpc.CallOption) (*SetLockResponse, error)
+	// 读取指定业务键的操作锁状态。
 	GetLock(ctx context.Context, in *GetLockRequest, opts ...grpc.CallOption) (*GetLockResponse, error)
+	// 清除指定业务键的操作锁。
 	ClearLock(ctx context.Context, in *ClearLockRequest, opts ...grpc.CallOption) (*ClearLockResponse, error)
 	// IAM 或业务服务完成身份认证后签发，可独立撤销每个会话。
 	IssueSession(ctx context.Context, in *IssueSessionRequest, opts ...grpc.CallOption) (*IssueSessionResponse, error)
+	// 读取并校验会话令牌绑定的身份上下文。
 	ReadSession(ctx context.Context, in *ReadSessionRequest, opts ...grpc.CallOption) (*ReadSessionResponse, error)
+	// 撤销指定会话令牌或主体会话。
 	RevokeSession(ctx context.Context, in *RevokeSessionRequest, opts ...grpc.CallOption) (*RevokeSessionResponse, error)
 	// 服务端创建匿名客户端上下文、图片挑战和单次密封载荷。
 	RegisterClient(ctx context.Context, in *RegisterClientRequest, opts ...grpc.CallOption) (*RegisterClientResponse, error)
+	// 读取已登记匿名客户端的绑定上下文。
 	ReadClient(ctx context.Context, in *ReadClientRequest, opts ...grpc.CallOption) (*ReadClientResponse, error)
+	// 签发图形验证码挑战。
 	IssueImage(ctx context.Context, in *IssueImageRequest, opts ...grpc.CallOption) (*IssueImageResponse, error)
+	// 校验并消费图形验证码挑战。
 	VerifyImage(ctx context.Context, in *VerifyImageRequest, opts ...grpc.CallOption) (*VerifyImageResponse, error)
+	// 签发绑定客户端与用途的单次密封载荷。
 	SealValue(ctx context.Context, in *SealValueRequest, opts ...grpc.CallOption) (*SealValueResponse, error)
+	// 解密并单次消费密封载荷。
 	OpenValue(ctx context.Context, in *OpenValueRequest, opts ...grpc.CallOption) (*OpenValueResponse, error)
 	// 每批最多 1000 项，正文最多 1 MiB，单项最多 16 KiB。整批使用同一项目词库修订。
 	CheckTextBatch(ctx context.Context, in *CheckTextBatchRequest, opts ...grpc.CallOption) (*CheckTextBatchResponse, error)
+	// 按项目当前生效词库批量脱敏文本。
 	MaskTextBatch(ctx context.Context, in *MaskTextBatchRequest, opts ...grpc.CallOption) (*MaskTextBatchResponse, error)
 }
 
@@ -267,23 +279,35 @@ type BaseSafePortalPlusServer interface {
 	VerifyChallenge(context.Context, *VerifyChallengeRequest) (*VerifyChallengeResponse, error)
 	// 供受信业务服务执行滑动窗口限流与有界操作锁。
 	TakeQuota(context.Context, *TakeQuotaRequest) (*TakeQuotaResponse, error)
+	// 重置指定业务动作的滑动窗口限流计数。
 	ResetQuota(context.Context, *ResetQuotaRequest) (*ResetQuotaResponse, error)
+	// 设置带过期时间的有界操作锁。
 	SetLock(context.Context, *SetLockRequest) (*SetLockResponse, error)
+	// 读取指定业务键的操作锁状态。
 	GetLock(context.Context, *GetLockRequest) (*GetLockResponse, error)
+	// 清除指定业务键的操作锁。
 	ClearLock(context.Context, *ClearLockRequest) (*ClearLockResponse, error)
 	// IAM 或业务服务完成身份认证后签发，可独立撤销每个会话。
 	IssueSession(context.Context, *IssueSessionRequest) (*IssueSessionResponse, error)
+	// 读取并校验会话令牌绑定的身份上下文。
 	ReadSession(context.Context, *ReadSessionRequest) (*ReadSessionResponse, error)
+	// 撤销指定会话令牌或主体会话。
 	RevokeSession(context.Context, *RevokeSessionRequest) (*RevokeSessionResponse, error)
 	// 服务端创建匿名客户端上下文、图片挑战和单次密封载荷。
 	RegisterClient(context.Context, *RegisterClientRequest) (*RegisterClientResponse, error)
+	// 读取已登记匿名客户端的绑定上下文。
 	ReadClient(context.Context, *ReadClientRequest) (*ReadClientResponse, error)
+	// 签发图形验证码挑战。
 	IssueImage(context.Context, *IssueImageRequest) (*IssueImageResponse, error)
+	// 校验并消费图形验证码挑战。
 	VerifyImage(context.Context, *VerifyImageRequest) (*VerifyImageResponse, error)
+	// 签发绑定客户端与用途的单次密封载荷。
 	SealValue(context.Context, *SealValueRequest) (*SealValueResponse, error)
+	// 解密并单次消费密封载荷。
 	OpenValue(context.Context, *OpenValueRequest) (*OpenValueResponse, error)
 	// 每批最多 1000 项，正文最多 1 MiB，单项最多 16 KiB。整批使用同一项目词库修订。
 	CheckTextBatch(context.Context, *CheckTextBatchRequest) (*CheckTextBatchResponse, error)
+	// 按项目当前生效词库批量脱敏文本。
 	MaskTextBatch(context.Context, *MaskTextBatchRequest) (*MaskTextBatchResponse, error)
 	mustEmbedUnimplementedBaseSafePortalPlusServer()
 }

@@ -1,0 +1,231 @@
+syntax = "proto3";
+package api.shared.approval;
+option go_package = "github.com/zhixingdx/public/api/shared/approval/v1;approval";
+option java_multiple_files = true;
+option java_package = "api.shared.approval";
+
+import "apicommon/v1/biz_call.proto";
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+import "temporal/api/workflowservice/v1/request_response.proto";
+
+message SubmitApprovalRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  string processID = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+  api.apicommon.BizCallRequest bizCall = 3 [(buf.validate.field).required = true];
+  string title = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 511
+  }];
+  google.protobuf.Struct material = 5 [(buf.validate.field).required = true];
+  int64 expiresAt = 6 [(buf.validate.field).int64 = {gte: 0}];
+  // 支持来源自己的 taskQueue、工作流超时与 retryPolicy。工作流类型、参数及幂等 ID 由审批服务产生。
+  temporal.api.workflowservice.v1.StartWorkflowExecutionRequest callback = 7;
+  // 再提交须绑定原申请与调用方所见的动作序号。
+  string previousInstanceID = 8 [(buf.validate.field).string = {max_len: 63}];
+  int64 expectedSequence = 9 [(buf.validate.field).int64 = {gte: 0}];
+}
+
+message ApprovalCommand {
+  string instanceID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+  string commandID = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  int64 expectedSequence = 3 [(buf.validate.field).int64 = {gte: 1}];
+  string action = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 31
+  }];
+  string opinion = 5 [(buf.validate.field).string = {max_len: 2048}];
+}
+
+message ApprovalReceipt {
+  string instanceID = 1;
+  string recordID = 2;
+  string state = 3;
+  int64 sequence = 4;
+  int64 round = 5;
+}
+
+message ApprovalListRequest {
+  string tab = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 31
+  }];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string processID = 4 [(buf.validate.field).string = {max_len: 63}];
+  string state = 5 [(buf.validate.field).string = {max_len: 31}];
+}
+
+message ApprovalDetailRequest {
+  string instanceID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+}
+
+message ApprovalView {
+  string id = 1;
+  string title = 2;
+  string state = 3;
+  string processID = 4;
+  string processVersionID = 5;
+  string applicantID = 6;
+  int64 round = 7;
+  int64 sequence = 8;
+  int64 createdAt = 9;
+  repeated string allowedActions = 10;
+  google.protobuf.Struct values = 11;
+}
+
+message ApprovalListReply {
+  repeated ApprovalView data = 1;
+  map<string, google.protobuf.Struct> schemas = 2;
+  bool hasMore = 3;
+}
+
+message ApprovalRecordView {
+  string recordID = 1;
+  string actorID = 2;
+  string operation = 3;
+  string fromState = 4;
+  string toState = 5;
+  string opinion = 6;
+  int64 occurredAt = 7;
+  int64 round = 8;
+  int64 sequence = 9;
+}
+
+message ApprovalDetailView {
+  ApprovalView approval = 1;
+  google.protobuf.Struct schema = 2;
+  repeated ApprovalRecordView records = 3;
+}
+
+message SourceApprovalRequest {
+  api.apicommon.BizCallRequest bizCall = 1;
+  string instanceID = 2 [(buf.validate.field).string = {max_len: 63}];
+  int32 page = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message SourceApproval {
+  ApprovalReceipt receipt = 1;
+  api.apicommon.BizCall bizCall = 2;
+  string applicantID = 3;
+  repeated ApprovalRecordView records = 4;
+}
+
+message SourceApprovalsReply {
+  repeated SourceApproval data = 1;
+  bool hasMore = 2;
+}
+
+message ProcessCatalogRequest {
+  int32 page = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string ownerTenantID = 3 [(buf.validate.field).string = {max_len: 63}];
+  string code = 4 [(buf.validate.field).string = {max_len: 127}];
+}
+
+message PublishedProcess {
+  string id = 1;
+  string code = 2;
+  string title = 3;
+  string versionID = 4;
+  int64 revision = 5;
+  google.protobuf.Struct materialSchema = 6;
+  google.protobuf.Struct listSchema = 7;
+  google.protobuf.Struct detailSchema = 8;
+  string ownerTenantID = 9;
+}
+
+message ProcessCatalogReply {
+  repeated PublishedProcess data = 1;
+  bool hasMore = 2;
+}
+
+message ProcessVisibilityRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+  string visibilityScope = 2 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public"
+    ]
+  }];
+  repeated string visibleTenants = 3 [(buf.validate.field).repeated = {
+    max_items: 200
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+}
+
+message RestoreApprovalProcessRequest {
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 64
+  }];
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 512
+  }];
+}
+
+message ApprovalAttachmentRequest {
+  string instanceID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+  string processVersionID = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+  int64 round = 3 [(buf.validate.field).int64 = {gte: 1}];
+  string attachmentID = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+}
+
+message ApprovalAttachmentPreview {
+  string url = 1;
+  // 服务端签发的 HTTPS 地址，毫秒时间戳，最多五分钟。
+  int64 expiresAt = 2;
+}

@@ -36,16 +36,27 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseAnalysisManagePlusClient interface {
+	// 提交平台管理侧分析任务。
 	SubmitAnalysis(ctx context.Context, in *SubmitManagedAnalysisRequest, opts ...grpc.CallOption) (*AnalysisJobDetailReply, error)
+	// 查询分析任务详情与运行状态。
 	GetAnalysis(ctx context.Context, in *OneAnalysisJobRequest, opts ...grpc.CallOption) (*AnalysisJobRuntimeReply, error)
+	// 取消运行中的分析任务。
 	CancelAnalysis(ctx context.Context, in *OneAnalysisJobRequest, opts ...grpc.CallOption) (*AnalysisJobRuntimeReply, error)
+	// 重试失败或已取消的分析任务。
 	RetryAnalysis(ctx context.Context, in *RetryAnalysisRequest, opts ...grpc.CallOption) (*AnalysisJobDetailReply, error)
+	// 查询分析任务产物列表。
 	ListOutputs(ctx context.Context, in *ListAnalysisJobOutputsRequest, opts ...grpc.CallOption) (*AnalysisOutputMultiReply, error)
+	// 获取分析任务产物的短时访问凭证。
 	GetOutputAccess(ctx context.Context, in *GetAnalysisOutputAccessRequest, opts ...grpc.CallOption) (*AnalysisOutputAccessReply, error)
+	// 查询分析平台运行概览统计。
 	DashboardSummary(ctx context.Context, in *AnalysisDashboardSummaryRequest, opts ...grpc.CallOption) (*AnalysisDashboardSummaryReply, error)
+	// 创建分析模型配置。
 	CreateModelProfile(ctx context.Context, in *CreateAnalysisModelProfileRequest, opts ...grpc.CallOption) (*AnalysisModelProfileDetailReply, error)
+	// 连通性测试分析模型配置。
 	TestModelProfile(ctx context.Context, in *AnalysisModelProfileActionRequest, opts ...grpc.CallOption) (*AnalysisModelProfileTestReply, error)
+	// 启用指定分析模型配置。
 	ActivateModelProfile(ctx context.Context, in *AnalysisModelProfileActionRequest, opts ...grpc.CallOption) (*AnalysisModelProfileDetailReply, error)
+	// 废弃指定分析模型配置。
 	DeprecateModelProfile(ctx context.Context, in *AnalysisModelProfileActionRequest, opts ...grpc.CallOption) (*AnalysisModelProfileDetailReply, error)
 }
 
@@ -171,16 +182,27 @@ func (c *baseAnalysisManagePlusClient) DeprecateModelProfile(ctx context.Context
 // All implementations must embed UnimplementedBaseAnalysisManagePlusServer
 // for forward compatibility.
 type BaseAnalysisManagePlusServer interface {
+	// 提交平台管理侧分析任务。
 	SubmitAnalysis(context.Context, *SubmitManagedAnalysisRequest) (*AnalysisJobDetailReply, error)
+	// 查询分析任务详情与运行状态。
 	GetAnalysis(context.Context, *OneAnalysisJobRequest) (*AnalysisJobRuntimeReply, error)
+	// 取消运行中的分析任务。
 	CancelAnalysis(context.Context, *OneAnalysisJobRequest) (*AnalysisJobRuntimeReply, error)
+	// 重试失败或已取消的分析任务。
 	RetryAnalysis(context.Context, *RetryAnalysisRequest) (*AnalysisJobDetailReply, error)
+	// 查询分析任务产物列表。
 	ListOutputs(context.Context, *ListAnalysisJobOutputsRequest) (*AnalysisOutputMultiReply, error)
+	// 获取分析任务产物的短时访问凭证。
 	GetOutputAccess(context.Context, *GetAnalysisOutputAccessRequest) (*AnalysisOutputAccessReply, error)
+	// 查询分析平台运行概览统计。
 	DashboardSummary(context.Context, *AnalysisDashboardSummaryRequest) (*AnalysisDashboardSummaryReply, error)
+	// 创建分析模型配置。
 	CreateModelProfile(context.Context, *CreateAnalysisModelProfileRequest) (*AnalysisModelProfileDetailReply, error)
+	// 连通性测试分析模型配置。
 	TestModelProfile(context.Context, *AnalysisModelProfileActionRequest) (*AnalysisModelProfileTestReply, error)
+	// 启用指定分析模型配置。
 	ActivateModelProfile(context.Context, *AnalysisModelProfileActionRequest) (*AnalysisModelProfileDetailReply, error)
+	// 废弃指定分析模型配置。
 	DeprecateModelProfile(context.Context, *AnalysisModelProfileActionRequest) (*AnalysisModelProfileDetailReply, error)
 	mustEmbedUnimplementedBaseAnalysisManagePlusServer()
 }

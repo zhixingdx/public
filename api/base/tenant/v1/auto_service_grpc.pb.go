@@ -45,6 +45,7 @@ const (
 	BaseTenantManage_QueryHierarchy_FullMethodName               = "/api.base.tenant.BaseTenantManage/QueryHierarchy"
 	BaseTenantManage_CountHierarchy_FullMethodName               = "/api.base.tenant.BaseTenantManage/CountHierarchy"
 	BaseTenantManage_ListHierarchy_FullMethodName                = "/api.base.tenant.BaseTenantManage/ListHierarchy"
+	BaseTenantManage_AllHierarchy_FullMethodName                 = "/api.base.tenant.BaseTenantManage/AllHierarchy"
 	BaseTenantManage_RestoreJoin_FullMethodName                  = "/api.base.tenant.BaseTenantManage/RestoreJoin"
 	BaseTenantManage_EditJoin_FullMethodName                     = "/api.base.tenant.BaseTenantManage/EditJoin"
 	BaseTenantManage_DetailJoin_FullMethodName                   = "/api.base.tenant.BaseTenantManage/DetailJoin"
@@ -60,13 +61,9 @@ const (
 	BaseTenantManage_QueryRealm_FullMethodName                   = "/api.base.tenant.BaseTenantManage/QueryRealm"
 	BaseTenantManage_CountRealm_FullMethodName                   = "/api.base.tenant.BaseTenantManage/CountRealm"
 	BaseTenantManage_ListRealm_FullMethodName                    = "/api.base.tenant.BaseTenantManage/ListRealm"
+	BaseTenantManage_AllRealm_FullMethodName                     = "/api.base.tenant.BaseTenantManage/AllRealm"
 	BaseTenantManage_EnableRealm_FullMethodName                  = "/api.base.tenant.BaseTenantManage/EnableRealm"
 	BaseTenantManage_DisableRealm_FullMethodName                 = "/api.base.tenant.BaseTenantManage/DisableRealm"
-	BaseTenantManage_GetRealmCache_FullMethodName                = "/api.base.tenant.BaseTenantManage/GetRealmCache"
-	BaseTenantManage_SetRealmCache_FullMethodName                = "/api.base.tenant.BaseTenantManage/SetRealmCache"
-	BaseTenantManage_MGetRealmCache_FullMethodName               = "/api.base.tenant.BaseTenantManage/MGetRealmCache"
-	BaseTenantManage_MSetRealmCache_FullMethodName               = "/api.base.tenant.BaseTenantManage/MSetRealmCache"
-	BaseTenantManage_DelRealmCache_FullMethodName                = "/api.base.tenant.BaseTenantManage/DelRealmCache"
 	BaseTenantManage_AddRealm_FullMethodName                     = "/api.base.tenant.BaseTenantManage/AddRealm"
 	BaseTenantManage_AddRealmDraft_FullMethodName                = "/api.base.tenant.BaseTenantManage/AddRealmDraft"
 	BaseTenantManage_EditRealmDraft_FullMethodName               = "/api.base.tenant.BaseTenantManage/EditRealmDraft"
@@ -79,11 +76,6 @@ const (
 	BaseTenantManage_QueryRealmVersion_FullMethodName            = "/api.base.tenant.BaseTenantManage/QueryRealmVersion"
 	BaseTenantManage_CountRealmVersion_FullMethodName            = "/api.base.tenant.BaseTenantManage/CountRealmVersion"
 	BaseTenantManage_ListRealmVersion_FullMethodName             = "/api.base.tenant.BaseTenantManage/ListRealmVersion"
-	BaseTenantManage_GetRealmVersionCache_FullMethodName         = "/api.base.tenant.BaseTenantManage/GetRealmVersionCache"
-	BaseTenantManage_SetRealmVersionCache_FullMethodName         = "/api.base.tenant.BaseTenantManage/SetRealmVersionCache"
-	BaseTenantManage_MGetRealmVersionCache_FullMethodName        = "/api.base.tenant.BaseTenantManage/MGetRealmVersionCache"
-	BaseTenantManage_MSetRealmVersionCache_FullMethodName        = "/api.base.tenant.BaseTenantManage/MSetRealmVersionCache"
-	BaseTenantManage_DelRealmVersionCache_FullMethodName         = "/api.base.tenant.BaseTenantManage/DelRealmVersionCache"
 	BaseTenantManage_EditRealmVersionMetadata_FullMethodName     = "/api.base.tenant.BaseTenantManage/EditRealmVersionMetadata"
 	BaseTenantManage_AddSupplier_FullMethodName                  = "/api.base.tenant.BaseTenantManage/AddSupplier"
 	BaseTenantManage_EditSupplier_FullMethodName                 = "/api.base.tenant.BaseTenantManage/EditSupplier"
@@ -94,6 +86,7 @@ const (
 	BaseTenantManage_QuerySupplier_FullMethodName                = "/api.base.tenant.BaseTenantManage/QuerySupplier"
 	BaseTenantManage_CountSupplier_FullMethodName                = "/api.base.tenant.BaseTenantManage/CountSupplier"
 	BaseTenantManage_ListSupplier_FullMethodName                 = "/api.base.tenant.BaseTenantManage/ListSupplier"
+	BaseTenantManage_AllSupplier_FullMethodName                  = "/api.base.tenant.BaseTenantManage/AllSupplier"
 	BaseTenantManage_RestoreTenant_FullMethodName                = "/api.base.tenant.BaseTenantManage/RestoreTenant"
 	BaseTenantManage_AddTenant_FullMethodName                    = "/api.base.tenant.BaseTenantManage/AddTenant"
 	BaseTenantManage_BatchAddTenant_FullMethodName               = "/api.base.tenant.BaseTenantManage/BatchAddTenant"
@@ -162,6 +155,8 @@ type BaseTenantManageClient interface {
 	CountHierarchy(ctx context.Context, in *QueryHierarchyRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取租户直接上下级关系列表
 	ListHierarchy(ctx context.Context, in *ListHierarchyRequest, opts ...grpc.CallOption) (*HierarchyListReply, error)
+	// 获取所有租户直接上下级关系
+	AllHierarchy(ctx context.Context, in *AllHierarchyRequest, opts ...grpc.CallOption) (*HierarchyMultiReply, error)
 	// 恢复租户注册归档
 	RestoreJoin(ctx context.Context, in *RestoreJoinRequest, opts ...grpc.CallOption) (*JoinDetailReply, error)
 	// 编辑租户注册
@@ -192,20 +187,12 @@ type BaseTenantManageClient interface {
 	CountRealm(ctx context.Context, in *QueryRealmRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取渠道表列表
 	ListRealm(ctx context.Context, in *ListRealmRequest, opts ...grpc.CallOption) (*RealmListReply, error)
+	// 获取所有渠道表
+	AllRealm(ctx context.Context, in *AllRealmRequest, opts ...grpc.CallOption) (*RealmRowsReply, error)
 	// 批量启用渠道表
 	EnableRealm(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用渠道表
 	DisableRealm(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取渠道表详情缓存
-	GetRealmCache(ctx context.Context, in *OneRealmRequest, opts ...grpc.CallOption) (*RealmDetailReply, error)
-	// 设置渠道表详情缓存
-	SetRealmCache(ctx context.Context, in *OneRealmRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取渠道表详情缓存
-	MGetRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*RealmMultiReply, error)
-	// 批量设置渠道表详情缓存
-	MSetRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除渠道表详情缓存
-	DelRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 创建资源及首个草稿
 	AddRealm(ctx context.Context, in *AddRealmRequest, opts ...grpc.CallOption) (*RealmDetailReply, error)
 	// 创建或克隆新草稿
@@ -230,16 +217,6 @@ type BaseTenantManageClient interface {
 	CountRealmVersion(ctx context.Context, in *QueryRealmVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取渠道品牌版本列表
 	ListRealmVersion(ctx context.Context, in *ListRealmVersionRequest, opts ...grpc.CallOption) (*RealmVersionListReply, error)
-	// 获取渠道品牌版本详情缓存
-	GetRealmVersionCache(ctx context.Context, in *OneRealmVersionRequest, opts ...grpc.CallOption) (*RealmVersionDetailReply, error)
-	// 设置渠道品牌版本详情缓存
-	SetRealmVersionCache(ctx context.Context, in *OneRealmVersionRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取渠道品牌版本详情缓存
-	MGetRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...grpc.CallOption) (*RealmVersionMultiReply, error)
-	// 批量设置渠道品牌版本详情缓存
-	MSetRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除渠道品牌版本详情缓存
-	DelRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 编辑版本控制元数据
 	EditRealmVersionMetadata(ctx context.Context, in *EditRealmVersionMetadataRequest, opts ...grpc.CallOption) (*RealmVersionDetailReply, error)
 	// 添加租户供应商关系
@@ -260,6 +237,8 @@ type BaseTenantManageClient interface {
 	CountSupplier(ctx context.Context, in *QuerySupplierRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取租户供应商关系列表
 	ListSupplier(ctx context.Context, in *ListSupplierRequest, opts ...grpc.CallOption) (*SupplierListReply, error)
+	// 获取所有租户供应商关系
+	AllSupplier(ctx context.Context, in *AllSupplierRequest, opts ...grpc.CallOption) (*SupplierMultiReply, error)
 	// 恢复租户归档
 	RestoreTenant(ctx context.Context, in *RestoreTenantRequest, opts ...grpc.CallOption) (*TenantDetailReply, error)
 	// 添加租户
@@ -520,6 +499,16 @@ func (c *baseTenantManageClient) ListHierarchy(ctx context.Context, in *ListHier
 	return out, nil
 }
 
+func (c *baseTenantManageClient) AllHierarchy(ctx context.Context, in *AllHierarchyRequest, opts ...grpc.CallOption) (*HierarchyMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(HierarchyMultiReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_AllHierarchy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseTenantManageClient) RestoreJoin(ctx context.Context, in *RestoreJoinRequest, opts ...grpc.CallOption) (*JoinDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(JoinDetailReply)
@@ -670,6 +659,16 @@ func (c *baseTenantManageClient) ListRealm(ctx context.Context, in *ListRealmReq
 	return out, nil
 }
 
+func (c *baseTenantManageClient) AllRealm(ctx context.Context, in *AllRealmRequest, opts ...grpc.CallOption) (*RealmRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RealmRowsReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_AllRealm_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseTenantManageClient) EnableRealm(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
@@ -684,56 +683,6 @@ func (c *baseTenantManageClient) DisableRealm(ctx context.Context, in *MultiReal
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
 	err := c.cc.Invoke(ctx, BaseTenantManage_DisableRealm_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) GetRealmCache(ctx context.Context, in *OneRealmRequest, opts ...grpc.CallOption) (*RealmDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RealmDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_GetRealmCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) SetRealmCache(ctx context.Context, in *OneRealmRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseTenantManage_SetRealmCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) MGetRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*RealmMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RealmMultiReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_MGetRealmCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) MSetRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseTenantManage_MSetRealmCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) DelRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DelRealmCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -860,56 +809,6 @@ func (c *baseTenantManageClient) ListRealmVersion(ctx context.Context, in *ListR
 	return out, nil
 }
 
-func (c *baseTenantManageClient) GetRealmVersionCache(ctx context.Context, in *OneRealmVersionRequest, opts ...grpc.CallOption) (*RealmVersionDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RealmVersionDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_GetRealmVersionCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) SetRealmVersionCache(ctx context.Context, in *OneRealmVersionRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseTenantManage_SetRealmVersionCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) MGetRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...grpc.CallOption) (*RealmVersionMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RealmVersionMultiReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_MGetRealmVersionCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) MSetRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseTenantManage_MSetRealmVersionCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) DelRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DelRealmVersionCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseTenantManageClient) EditRealmVersionMetadata(ctx context.Context, in *EditRealmVersionMetadataRequest, opts ...grpc.CallOption) (*RealmVersionDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RealmVersionDetailReply)
@@ -1004,6 +903,16 @@ func (c *baseTenantManageClient) ListSupplier(ctx context.Context, in *ListSuppl
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SupplierListReply)
 	err := c.cc.Invoke(ctx, BaseTenantManage_ListSupplier_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) AllSupplier(ctx context.Context, in *AllSupplierRequest, opts ...grpc.CallOption) (*SupplierMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SupplierMultiReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_AllSupplier_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1256,6 +1165,8 @@ type BaseTenantManageServer interface {
 	CountHierarchy(context.Context, *QueryHierarchyRequest) (*v1.BigNum, error)
 	// 获取租户直接上下级关系列表
 	ListHierarchy(context.Context, *ListHierarchyRequest) (*HierarchyListReply, error)
+	// 获取所有租户直接上下级关系
+	AllHierarchy(context.Context, *AllHierarchyRequest) (*HierarchyMultiReply, error)
 	// 恢复租户注册归档
 	RestoreJoin(context.Context, *RestoreJoinRequest) (*JoinDetailReply, error)
 	// 编辑租户注册
@@ -1286,20 +1197,12 @@ type BaseTenantManageServer interface {
 	CountRealm(context.Context, *QueryRealmRequest) (*v1.BigNum, error)
 	// 获取渠道表列表
 	ListRealm(context.Context, *ListRealmRequest) (*RealmListReply, error)
+	// 获取所有渠道表
+	AllRealm(context.Context, *AllRealmRequest) (*RealmRowsReply, error)
 	// 批量启用渠道表
 	EnableRealm(context.Context, *MultiRealmRequest) (*v1.BigNum, error)
 	// 批量禁用渠道表
 	DisableRealm(context.Context, *MultiRealmRequest) (*v1.BigNum, error)
-	// 获取渠道表详情缓存
-	GetRealmCache(context.Context, *OneRealmRequest) (*RealmDetailReply, error)
-	// 设置渠道表详情缓存
-	SetRealmCache(context.Context, *OneRealmRequest) (*v1.Bool, error)
-	// 批量获取渠道表详情缓存
-	MGetRealmCache(context.Context, *MultiRealmRequest) (*RealmMultiReply, error)
-	// 批量设置渠道表详情缓存
-	MSetRealmCache(context.Context, *MultiRealmRequest) (*v1.Bool, error)
-	// 批量删除渠道表详情缓存
-	DelRealmCache(context.Context, *MultiRealmRequest) (*v1.Bool, error)
 	// 创建资源及首个草稿
 	AddRealm(context.Context, *AddRealmRequest) (*RealmDetailReply, error)
 	// 创建或克隆新草稿
@@ -1324,16 +1227,6 @@ type BaseTenantManageServer interface {
 	CountRealmVersion(context.Context, *QueryRealmVersionRequest) (*v1.BigNum, error)
 	// 获取渠道品牌版本列表
 	ListRealmVersion(context.Context, *ListRealmVersionRequest) (*RealmVersionListReply, error)
-	// 获取渠道品牌版本详情缓存
-	GetRealmVersionCache(context.Context, *OneRealmVersionRequest) (*RealmVersionDetailReply, error)
-	// 设置渠道品牌版本详情缓存
-	SetRealmVersionCache(context.Context, *OneRealmVersionRequest) (*v1.Bool, error)
-	// 批量获取渠道品牌版本详情缓存
-	MGetRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*RealmVersionMultiReply, error)
-	// 批量设置渠道品牌版本详情缓存
-	MSetRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*v1.Bool, error)
-	// 批量删除渠道品牌版本详情缓存
-	DelRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*v1.Bool, error)
 	// 编辑版本控制元数据
 	EditRealmVersionMetadata(context.Context, *EditRealmVersionMetadataRequest) (*RealmVersionDetailReply, error)
 	// 添加租户供应商关系
@@ -1354,6 +1247,8 @@ type BaseTenantManageServer interface {
 	CountSupplier(context.Context, *QuerySupplierRequest) (*v1.BigNum, error)
 	// 获取租户供应商关系列表
 	ListSupplier(context.Context, *ListSupplierRequest) (*SupplierListReply, error)
+	// 获取所有租户供应商关系
+	AllSupplier(context.Context, *AllSupplierRequest) (*SupplierMultiReply, error)
 	// 恢复租户归档
 	RestoreTenant(context.Context, *RestoreTenantRequest) (*TenantDetailReply, error)
 	// 添加租户
@@ -1467,6 +1362,9 @@ func (UnimplementedBaseTenantManageServer) CountHierarchy(context.Context, *Quer
 func (UnimplementedBaseTenantManageServer) ListHierarchy(context.Context, *ListHierarchyRequest) (*HierarchyListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListHierarchy not implemented")
 }
+func (UnimplementedBaseTenantManageServer) AllHierarchy(context.Context, *AllHierarchyRequest) (*HierarchyMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllHierarchy not implemented")
+}
 func (UnimplementedBaseTenantManageServer) RestoreJoin(context.Context, *RestoreJoinRequest) (*JoinDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreJoin not implemented")
 }
@@ -1512,26 +1410,14 @@ func (UnimplementedBaseTenantManageServer) CountRealm(context.Context, *QueryRea
 func (UnimplementedBaseTenantManageServer) ListRealm(context.Context, *ListRealmRequest) (*RealmListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListRealm not implemented")
 }
+func (UnimplementedBaseTenantManageServer) AllRealm(context.Context, *AllRealmRequest) (*RealmRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllRealm not implemented")
+}
 func (UnimplementedBaseTenantManageServer) EnableRealm(context.Context, *MultiRealmRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnableRealm not implemented")
 }
 func (UnimplementedBaseTenantManageServer) DisableRealm(context.Context, *MultiRealmRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableRealm not implemented")
-}
-func (UnimplementedBaseTenantManageServer) GetRealmCache(context.Context, *OneRealmRequest) (*RealmDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetRealmCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) SetRealmCache(context.Context, *OneRealmRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetRealmCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) MGetRealmCache(context.Context, *MultiRealmRequest) (*RealmMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetRealmCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) MSetRealmCache(context.Context, *MultiRealmRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetRealmCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) DelRealmCache(context.Context, *MultiRealmRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelRealmCache not implemented")
 }
 func (UnimplementedBaseTenantManageServer) AddRealm(context.Context, *AddRealmRequest) (*RealmDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddRealm not implemented")
@@ -1569,21 +1455,6 @@ func (UnimplementedBaseTenantManageServer) CountRealmVersion(context.Context, *Q
 func (UnimplementedBaseTenantManageServer) ListRealmVersion(context.Context, *ListRealmVersionRequest) (*RealmVersionListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListRealmVersion not implemented")
 }
-func (UnimplementedBaseTenantManageServer) GetRealmVersionCache(context.Context, *OneRealmVersionRequest) (*RealmVersionDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetRealmVersionCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) SetRealmVersionCache(context.Context, *OneRealmVersionRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetRealmVersionCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) MGetRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*RealmVersionMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetRealmVersionCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) MSetRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetRealmVersionCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) DelRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelRealmVersionCache not implemented")
-}
 func (UnimplementedBaseTenantManageServer) EditRealmVersionMetadata(context.Context, *EditRealmVersionMetadataRequest) (*RealmVersionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditRealmVersionMetadata not implemented")
 }
@@ -1613,6 +1484,9 @@ func (UnimplementedBaseTenantManageServer) CountSupplier(context.Context, *Query
 }
 func (UnimplementedBaseTenantManageServer) ListSupplier(context.Context, *ListSupplierRequest) (*SupplierListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSupplier not implemented")
+}
+func (UnimplementedBaseTenantManageServer) AllSupplier(context.Context, *AllSupplierRequest) (*SupplierMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllSupplier not implemented")
 }
 func (UnimplementedBaseTenantManageServer) RestoreTenant(context.Context, *RestoreTenantRequest) (*TenantDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreTenant not implemented")
@@ -2073,6 +1947,24 @@ func _BaseTenantManage_ListHierarchy_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseTenantManage_AllHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllHierarchyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).AllHierarchy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_AllHierarchy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).AllHierarchy(ctx, req.(*AllHierarchyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseTenantManage_RestoreJoin_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RestoreJoinRequest)
 	if err := dec(in); err != nil {
@@ -2343,6 +2235,24 @@ func _BaseTenantManage_ListRealm_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseTenantManage_AllRealm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllRealmRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).AllRealm(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_AllRealm_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).AllRealm(ctx, req.(*AllRealmRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseTenantManage_EnableRealm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(MultiRealmRequest)
 	if err := dec(in); err != nil {
@@ -2375,96 +2285,6 @@ func _BaseTenantManage_DisableRealm_Handler(srv interface{}, ctx context.Context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseTenantManageServer).DisableRealm(ctx, req.(*MultiRealmRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_GetRealmCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneRealmRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).GetRealmCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_GetRealmCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).GetRealmCache(ctx, req.(*OneRealmRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_SetRealmCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneRealmRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).SetRealmCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_SetRealmCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).SetRealmCache(ctx, req.(*OneRealmRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_MGetRealmCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiRealmRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).MGetRealmCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_MGetRealmCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).MGetRealmCache(ctx, req.(*MultiRealmRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_MSetRealmCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiRealmRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).MSetRealmCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_MSetRealmCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).MSetRealmCache(ctx, req.(*MultiRealmRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_DelRealmCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiRealmRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DelRealmCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DelRealmCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DelRealmCache(ctx, req.(*MultiRealmRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2685,96 +2505,6 @@ func _BaseTenantManage_ListRealmVersion_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseTenantManage_GetRealmVersionCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneRealmVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).GetRealmVersionCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_GetRealmVersionCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).GetRealmVersionCache(ctx, req.(*OneRealmVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_SetRealmVersionCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneRealmVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).SetRealmVersionCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_SetRealmVersionCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).SetRealmVersionCache(ctx, req.(*OneRealmVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_MGetRealmVersionCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiRealmVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).MGetRealmVersionCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_MGetRealmVersionCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).MGetRealmVersionCache(ctx, req.(*MultiRealmVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_MSetRealmVersionCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiRealmVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).MSetRealmVersionCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_MSetRealmVersionCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).MSetRealmVersionCache(ctx, req.(*MultiRealmVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_DelRealmVersionCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiRealmVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DelRealmVersionCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DelRealmVersionCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DelRealmVersionCache(ctx, req.(*MultiRealmVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseTenantManage_EditRealmVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditRealmVersionMetadataRequest)
 	if err := dec(in); err != nil {
@@ -2951,6 +2681,24 @@ func _BaseTenantManage_ListSupplier_Handler(srv interface{}, ctx context.Context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseTenantManageServer).ListSupplier(ctx, req.(*ListSupplierRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_AllSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllSupplierRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).AllSupplier(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_AllSupplier_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).AllSupplier(ctx, req.(*AllSupplierRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3407,6 +3155,10 @@ var BaseTenantManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseTenantManage_ListHierarchy_Handler,
 		},
 		{
+			MethodName: "AllHierarchy",
+			Handler:    _BaseTenantManage_AllHierarchy_Handler,
+		},
+		{
 			MethodName: "RestoreJoin",
 			Handler:    _BaseTenantManage_RestoreJoin_Handler,
 		},
@@ -3467,32 +3219,16 @@ var BaseTenantManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseTenantManage_ListRealm_Handler,
 		},
 		{
+			MethodName: "AllRealm",
+			Handler:    _BaseTenantManage_AllRealm_Handler,
+		},
+		{
 			MethodName: "EnableRealm",
 			Handler:    _BaseTenantManage_EnableRealm_Handler,
 		},
 		{
 			MethodName: "DisableRealm",
 			Handler:    _BaseTenantManage_DisableRealm_Handler,
-		},
-		{
-			MethodName: "GetRealmCache",
-			Handler:    _BaseTenantManage_GetRealmCache_Handler,
-		},
-		{
-			MethodName: "SetRealmCache",
-			Handler:    _BaseTenantManage_SetRealmCache_Handler,
-		},
-		{
-			MethodName: "MGetRealmCache",
-			Handler:    _BaseTenantManage_MGetRealmCache_Handler,
-		},
-		{
-			MethodName: "MSetRealmCache",
-			Handler:    _BaseTenantManage_MSetRealmCache_Handler,
-		},
-		{
-			MethodName: "DelRealmCache",
-			Handler:    _BaseTenantManage_DelRealmCache_Handler,
 		},
 		{
 			MethodName: "AddRealm",
@@ -3543,26 +3279,6 @@ var BaseTenantManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseTenantManage_ListRealmVersion_Handler,
 		},
 		{
-			MethodName: "GetRealmVersionCache",
-			Handler:    _BaseTenantManage_GetRealmVersionCache_Handler,
-		},
-		{
-			MethodName: "SetRealmVersionCache",
-			Handler:    _BaseTenantManage_SetRealmVersionCache_Handler,
-		},
-		{
-			MethodName: "MGetRealmVersionCache",
-			Handler:    _BaseTenantManage_MGetRealmVersionCache_Handler,
-		},
-		{
-			MethodName: "MSetRealmVersionCache",
-			Handler:    _BaseTenantManage_MSetRealmVersionCache_Handler,
-		},
-		{
-			MethodName: "DelRealmVersionCache",
-			Handler:    _BaseTenantManage_DelRealmVersionCache_Handler,
-		},
-		{
 			MethodName: "EditRealmVersionMetadata",
 			Handler:    _BaseTenantManage_EditRealmVersionMetadata_Handler,
 		},
@@ -3601,6 +3317,10 @@ var BaseTenantManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListSupplier",
 			Handler:    _BaseTenantManage_ListSupplier_Handler,
+		},
+		{
+			MethodName: "AllSupplier",
+			Handler:    _BaseTenantManage_AllSupplier_Handler,
 		},
 		{
 			MethodName: "RestoreTenant",

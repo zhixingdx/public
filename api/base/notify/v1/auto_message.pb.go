@@ -1065,16 +1065,8 @@ type QueryMailConfigRequest struct {
 	Host *string `protobuf:"bytes,7,opt,name=host,proto3,oneof" json:"host,omitempty"`
 	// 端口
 	Port *int32 `protobuf:"varint,8,opt,name=port,proto3,oneof" json:"port,omitempty"`
-	// 用户名
-	User *string `protobuf:"bytes,9,opt,name=user,proto3,oneof" json:"user,omitempty"`
-	// 密码
-	Password *string `protobuf:"bytes,10,opt,name=password,proto3,oneof" json:"password,omitempty"`
 	// 发件人
 	Sender *string `protobuf:"bytes,11,opt,name=sender,proto3,oneof" json:"sender,omitempty"`
-	// 默认模板
-	Template map[string]string `protobuf:"bytes,12,rep,name=template,proto3" json:"template,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	// 模板内容
-	TemplateContent map[string]string `protobuf:"bytes,13,rep,name=templateContent,proto3" json:"templateContent,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -1083,8 +1075,6 @@ type QueryMailConfigRequest struct {
 	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 密钥ID
 	SecretID *string `protobuf:"bytes,211,opt,name=secretID,proto3,oneof" json:"secretID,omitempty"`
-	// 密钥Key
-	SecretKey *string `protobuf:"bytes,212,opt,name=secretKey,proto3,oneof" json:"secretKey,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -1233,39 +1223,11 @@ func (x *QueryMailConfigRequest) GetPort() int32 {
 	return 0
 }
 
-func (x *QueryMailConfigRequest) GetUser() string {
-	if x != nil && x.User != nil {
-		return *x.User
-	}
-	return ""
-}
-
-func (x *QueryMailConfigRequest) GetPassword() string {
-	if x != nil && x.Password != nil {
-		return *x.Password
-	}
-	return ""
-}
-
 func (x *QueryMailConfigRequest) GetSender() string {
 	if x != nil && x.Sender != nil {
 		return *x.Sender
 	}
 	return ""
-}
-
-func (x *QueryMailConfigRequest) GetTemplate() map[string]string {
-	if x != nil {
-		return x.Template
-	}
-	return nil
-}
-
-func (x *QueryMailConfigRequest) GetTemplateContent() map[string]string {
-	if x != nil {
-		return x.TemplateContent
-	}
-	return nil
 }
 
 func (x *QueryMailConfigRequest) GetCreateTime() int64 {
@@ -1292,13 +1254,6 @@ func (x *QueryMailConfigRequest) GetTenantID() string {
 func (x *QueryMailConfigRequest) GetSecretID() string {
 	if x != nil && x.SecretID != nil {
 		return *x.SecretID
-	}
-	return ""
-}
-
-func (x *QueryMailConfigRequest) GetSecretKey() string {
-	if x != nil && x.SecretKey != nil {
-		return *x.SecretKey
 	}
 	return ""
 }
@@ -1524,16 +1479,8 @@ type ListMailConfigRequest struct {
 	Host *string `protobuf:"bytes,7,opt,name=host,proto3,oneof" json:"host,omitempty"`
 	// 端口
 	Port *int32 `protobuf:"varint,8,opt,name=port,proto3,oneof" json:"port,omitempty"`
-	// 用户名
-	User *string `protobuf:"bytes,9,opt,name=user,proto3,oneof" json:"user,omitempty"`
-	// 密码
-	Password *string `protobuf:"bytes,10,opt,name=password,proto3,oneof" json:"password,omitempty"`
 	// 发件人
 	Sender *string `protobuf:"bytes,11,opt,name=sender,proto3,oneof" json:"sender,omitempty"`
-	// 默认模板
-	Template map[string]string `protobuf:"bytes,12,rep,name=template,proto3" json:"template,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	// 模板内容
-	TemplateContent map[string]string `protobuf:"bytes,13,rep,name=templateContent,proto3" json:"templateContent,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -1542,8 +1489,6 @@ type ListMailConfigRequest struct {
 	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 密钥ID
 	SecretID *string `protobuf:"bytes,211,opt,name=secretID,proto3,oneof" json:"secretID,omitempty"`
-	// 密钥Key
-	SecretKey *string `protobuf:"bytes,212,opt,name=secretKey,proto3,oneof" json:"secretKey,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -1692,39 +1637,11 @@ func (x *ListMailConfigRequest) GetPort() int32 {
 	return 0
 }
 
-func (x *ListMailConfigRequest) GetUser() string {
-	if x != nil && x.User != nil {
-		return *x.User
-	}
-	return ""
-}
-
-func (x *ListMailConfigRequest) GetPassword() string {
-	if x != nil && x.Password != nil {
-		return *x.Password
-	}
-	return ""
-}
-
 func (x *ListMailConfigRequest) GetSender() string {
 	if x != nil && x.Sender != nil {
 		return *x.Sender
 	}
 	return ""
-}
-
-func (x *ListMailConfigRequest) GetTemplate() map[string]string {
-	if x != nil {
-		return x.Template
-	}
-	return nil
-}
-
-func (x *ListMailConfigRequest) GetTemplateContent() map[string]string {
-	if x != nil {
-		return x.TemplateContent
-	}
-	return nil
 }
 
 func (x *ListMailConfigRequest) GetCreateTime() int64 {
@@ -1751,13 +1668,6 @@ func (x *ListMailConfigRequest) GetTenantID() string {
 func (x *ListMailConfigRequest) GetSecretID() string {
 	if x != nil && x.SecretID != nil {
 		return *x.SecretID
-	}
-	return ""
-}
-
-func (x *ListMailConfigRequest) GetSecretKey() string {
-	if x != nil && x.SecretKey != nil {
-		return *x.SecretKey
 	}
 	return ""
 }
@@ -3741,8 +3651,6 @@ type QuerySmsConfigRequest struct {
 	Endpoint *string `protobuf:"bytes,4,opt,name=endpoint,proto3,oneof" json:"endpoint,omitempty"`
 	// 地域
 	Region *string `protobuf:"bytes,5,opt,name=region,proto3,oneof" json:"region,omitempty"`
-	// 配置信息
-	Configs []*SmsConfig `protobuf:"bytes,6,rep,name=configs,proto3" json:"configs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -3751,8 +3659,6 @@ type QuerySmsConfigRequest struct {
 	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 密钥ID
 	SecretID *string `protobuf:"bytes,211,opt,name=secretID,proto3,oneof" json:"secretID,omitempty"`
-	// 密钥Key
-	SecretKey *string `protobuf:"bytes,212,opt,name=secretKey,proto3,oneof" json:"secretKey,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -3880,13 +3786,6 @@ func (x *QuerySmsConfigRequest) GetRegion() string {
 	return ""
 }
 
-func (x *QuerySmsConfigRequest) GetConfigs() []*SmsConfig {
-	if x != nil {
-		return x.Configs
-	}
-	return nil
-}
-
 func (x *QuerySmsConfigRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -3911,13 +3810,6 @@ func (x *QuerySmsConfigRequest) GetTenantID() string {
 func (x *QuerySmsConfigRequest) GetSecretID() string {
 	if x != nil && x.SecretID != nil {
 		return *x.SecretID
-	}
-	return ""
-}
-
-func (x *QuerySmsConfigRequest) GetSecretKey() string {
-	if x != nil && x.SecretKey != nil {
-		return *x.SecretKey
 	}
 	return ""
 }
@@ -4137,8 +4029,6 @@ type ListSmsConfigRequest struct {
 	Endpoint *string `protobuf:"bytes,4,opt,name=endpoint,proto3,oneof" json:"endpoint,omitempty"`
 	// 地域
 	Region *string `protobuf:"bytes,5,opt,name=region,proto3,oneof" json:"region,omitempty"`
-	// 配置信息
-	Configs []*SmsConfig `protobuf:"bytes,6,rep,name=configs,proto3" json:"configs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -4147,8 +4037,6 @@ type ListSmsConfigRequest struct {
 	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 密钥ID
 	SecretID *string `protobuf:"bytes,211,opt,name=secretID,proto3,oneof" json:"secretID,omitempty"`
-	// 密钥Key
-	SecretKey *string `protobuf:"bytes,212,opt,name=secretKey,proto3,oneof" json:"secretKey,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -4276,13 +4164,6 @@ func (x *ListSmsConfigRequest) GetRegion() string {
 	return ""
 }
 
-func (x *ListSmsConfigRequest) GetConfigs() []*SmsConfig {
-	if x != nil {
-		return x.Configs
-	}
-	return nil
-}
-
 func (x *ListSmsConfigRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -4307,13 +4188,6 @@ func (x *ListSmsConfigRequest) GetTenantID() string {
 func (x *ListSmsConfigRequest) GetSecretID() string {
 	if x != nil && x.SecretID != nil {
 		return *x.SecretID
-	}
-	return ""
-}
-
-func (x *ListSmsConfigRequest) GetSecretKey() string {
-	if x != nil && x.SecretKey != nil {
-		return *x.SecretKey
 	}
 	return ""
 }
@@ -5621,7 +5495,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"Z\n" +
 	"\x16MultiMailConfigRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x81\b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x83\b\n" +
 	"\x14AddMailConfigRequest\x12\x1e\n" +
 	"\x04name\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x18?R\x04name\x12\x1e\n" +
@@ -5630,8 +5504,8 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\bprovider\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\bprovider\x88\x01\x01\x12(\n" +
 	"\bendpoint\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x01R\bendpoint\x88\x01\x01\x12$\n" +
 	"\x06region\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x02R\x06region\x88\x01\x01\x12 \n" +
-	"\x04host\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x03R\x04host\x88\x01\x01\x12\"\n" +
-	"\x04port\x18\b \x01(\x05B\t\xbaH\x06\x1a\x04\x18\xff\xff\x03H\x04R\x04port\x88\x01\x01\x12 \n" +
+	"\x04host\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x03R\x04host\x88\x01\x01\x12$\n" +
+	"\x04port\x18\b \x01(\x05B\v\xbaH\b\x1a\x06\x18\xff\xff\x03(\x01H\x04R\x04port\x88\x01\x01\x12 \n" +
 	"\x04user\x18\t \x01(\tB\a\xbaH\x04r\x02\x18?H\x05R\x04user\x88\x01\x01\x12(\n" +
 	"\bpassword\x18\n" +
 	" \x01(\tB\a\xbaH\x04r\x02\x18?H\x06R\bpassword\x88\x01\x01\x12$\n" +
@@ -5666,7 +5540,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\x19BatchAddMailConfigRequest\x12C\n" +
 	"\x04data\x18\x01 \x03(\v2%.api.base.notify.AddMailConfigRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xcb\t\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xcd\t\n" +
 	"\x15EditMailConfigRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x04name\x88\x01\x01\x12 \n" +
@@ -5674,8 +5548,8 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\bprovider\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x02R\bprovider\x88\x01\x01\x12(\n" +
 	"\bendpoint\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x03R\bendpoint\x88\x01\x01\x12$\n" +
 	"\x06region\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x04R\x06region\x88\x01\x01\x12 \n" +
-	"\x04host\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x05R\x04host\x88\x01\x01\x12\"\n" +
-	"\x04port\x18\b \x01(\x05B\t\xbaH\x06\x1a\x04\x18\xff\xff\x03H\x06R\x04port\x88\x01\x01\x12 \n" +
+	"\x04host\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x05R\x04host\x88\x01\x01\x12$\n" +
+	"\x04port\x18\b \x01(\x05B\v\xbaH\b\x1a\x06\x18\xff\xff\x03(\x01H\x06R\x04port\x88\x01\x01\x12 \n" +
 	"\x04user\x18\t \x01(\tB\a\xbaH\x04r\x02\x18?H\aR\x04user\x88\x01\x01\x12(\n" +
 	"\bpassword\x18\n" +
 	" \x01(\tB\a\xbaH\x04r\x02\x18?H\bR\bpassword\x88\x01\x01\x12$\n" +
@@ -5714,7 +5588,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\x1aBatchEditMailConfigRequest\x12D\n" +
 	"\x04data\x18\x01 \x03(\v2&.api.base.notify.EditMailConfigRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xa7\x13\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xfe\x0f\n" +
 	"\x16QueryMailConfigRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x17\n" +
@@ -5723,62 +5597,51 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\bendpoint\x18\x05 \x01(\tH\x04R\bendpoint\x88\x01\x01\x12\x1b\n" +
 	"\x06region\x18\x06 \x01(\tH\x05R\x06region\x88\x01\x01\x12\x17\n" +
 	"\x04host\x18\a \x01(\tH\x06R\x04host\x88\x01\x01\x12\x17\n" +
-	"\x04port\x18\b \x01(\x05H\aR\x04port\x88\x01\x01\x12\x17\n" +
-	"\x04user\x18\t \x01(\tH\bR\x04user\x88\x01\x01\x12\x1f\n" +
-	"\bpassword\x18\n" +
-	" \x01(\tH\tR\bpassword\x88\x01\x01\x12\x1b\n" +
-	"\x06sender\x18\v \x01(\tH\n" +
-	"R\x06sender\x88\x01\x01\x12Q\n" +
-	"\btemplate\x18\f \x03(\v25.api.base.notify.QueryMailConfigRequest.TemplateEntryR\btemplate\x12f\n" +
-	"\x0ftemplateContent\x18\r \x03(\v2<.api.base.notify.QueryMailConfigRequest.TemplateContentEntryR\x0ftemplateContent\x12$\n" +
+	"\x04port\x18\b \x01(\x05H\aR\x04port\x88\x01\x01\x12\x1b\n" +
+	"\x06sender\x18\v \x01(\tH\bR\x06sender\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\vR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\tR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\fR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\n" +
+	"R\n" +
 	"updateTime\x88\x01\x01\x12\x1b\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12 \n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tH\rR\bsecretID\x88\x01\x01\x12\"\n" +
-	"\tsecretKey\x18\xd4\x01 \x01(\tH\x0eR\tsecretKey\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\x0fR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\x10R\x06remark\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x11R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x12R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x13R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\bsecretID\x18\xd3\x01 \x01(\tH\vR\bsecretID\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\fR\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\rR\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x0eR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0fR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x10R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\x14R\bnameLike\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x15R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x16R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x17R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x18R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x19R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1aR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1bR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1cR\rupdateTimeLte\x88\x01\x01\x12&\n" +
-	"\vsecretIDNot\x18\xf0$ \x01(\tH\x1dR\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\x11R\bnameLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x12R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x13R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x14R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x15R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x16R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x17R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x18R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x12&\n" +
+	"\vsecretIDNot\x18\xf0$ \x01(\tH\x1aR\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"secretIDIn\x18\xf1$ \x03(\tR\n" +
 	"secretIDIn\x12%\n" +
 	"\rsecretIDNotIn\x18\xf2$ \x03(\tR\rsecretIDNotIn\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x1eR\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x1bR\n" +
 	"remarkLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1fR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1cR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1dR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H!R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\"R\x06offset\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a;\n" +
-	"\rTemplateEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aB\n" +
-	"\x14TemplateContentEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1eR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1fR\x06offset\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\a\n" +
 	"\x05_kindB\v\n" +
@@ -5786,15 +5649,11 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\t_endpointB\t\n" +
 	"\a_regionB\a\n" +
 	"\x05_hostB\a\n" +
-	"\x05_portB\a\n" +
-	"\x05_userB\v\n" +
-	"\t_passwordB\t\n" +
+	"\x05_portB\t\n" +
 	"\a_senderB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\v\n" +
-	"\t_secretIDB\f\n" +
-	"\n" +
-	"_secretKeyB\t\n" +
+	"\t_secretIDB\t\n" +
 	"\a_switchB\t\n" +
 	"\a_remarkB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
@@ -5814,7 +5673,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xa7\x13\n" +
+	"\a_offset\"\x80\x10\n" +
 	"\x15ListMailConfigRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x17\n" +
@@ -5823,62 +5682,51 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\bendpoint\x18\x05 \x01(\tH\x04R\bendpoint\x88\x01\x01\x12\x1b\n" +
 	"\x06region\x18\x06 \x01(\tH\x05R\x06region\x88\x01\x01\x12\x17\n" +
 	"\x04host\x18\a \x01(\tH\x06R\x04host\x88\x01\x01\x12\x17\n" +
-	"\x04port\x18\b \x01(\x05H\aR\x04port\x88\x01\x01\x12\x17\n" +
-	"\x04user\x18\t \x01(\tH\bR\x04user\x88\x01\x01\x12\x1f\n" +
-	"\bpassword\x18\n" +
-	" \x01(\tH\tR\bpassword\x88\x01\x01\x12\x1b\n" +
-	"\x06sender\x18\v \x01(\tH\n" +
-	"R\x06sender\x88\x01\x01\x12P\n" +
-	"\btemplate\x18\f \x03(\v24.api.base.notify.ListMailConfigRequest.TemplateEntryR\btemplate\x12e\n" +
-	"\x0ftemplateContent\x18\r \x03(\v2;.api.base.notify.ListMailConfigRequest.TemplateContentEntryR\x0ftemplateContent\x12$\n" +
+	"\x04port\x18\b \x01(\x05H\aR\x04port\x88\x01\x01\x12\x1b\n" +
+	"\x06sender\x18\v \x01(\tH\bR\x06sender\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\vR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\tR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\fR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\n" +
+	"R\n" +
 	"updateTime\x88\x01\x01\x12\x1b\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12 \n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tH\rR\bsecretID\x88\x01\x01\x12\"\n" +
-	"\tsecretKey\x18\xd4\x01 \x01(\tH\x0eR\tsecretKey\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\x0fR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\x10R\x06remark\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x11R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x12R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x13R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\bsecretID\x18\xd3\x01 \x01(\tH\vR\bsecretID\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\fR\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\rR\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x0eR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0fR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x10R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\x14R\bnameLike\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x15R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x16R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x17R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x18R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x19R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1aR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1bR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1cR\rupdateTimeLte\x88\x01\x01\x12&\n" +
-	"\vsecretIDNot\x18\xf0$ \x01(\tH\x1dR\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\x11R\bnameLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x12R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x13R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x14R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x15R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x16R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x17R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x18R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x12&\n" +
+	"\vsecretIDNot\x18\xf0$ \x01(\tH\x1aR\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"secretIDIn\x18\xf1$ \x03(\tR\n" +
 	"secretIDIn\x12%\n" +
 	"\rsecretIDNotIn\x18\xf2$ \x03(\tR\rsecretIDNotIn\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x1eR\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x1bR\n" +
 	"remarkLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1fR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1cR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1dR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H!R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\"R\bpageSize\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a;\n" +
-	"\rTemplateEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aB\n" +
-	"\x14TemplateContentEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1eR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1fR\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\a\n" +
 	"\x05_kindB\v\n" +
@@ -5886,15 +5734,11 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\t_endpointB\t\n" +
 	"\a_regionB\a\n" +
 	"\x05_hostB\a\n" +
-	"\x05_portB\a\n" +
-	"\x05_userB\v\n" +
-	"\t_passwordB\t\n" +
+	"\x05_portB\t\n" +
 	"\a_senderB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\v\n" +
-	"\t_secretIDB\f\n" +
-	"\n" +
-	"_secretKeyB\t\n" +
+	"\t_secretIDB\t\n" +
 	"\a_switchB\t\n" +
 	"\a_remarkB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
@@ -5950,7 +5794,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"Z\n" +
 	"\x16MultiMailRecordRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xa4\t\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xb9\t\n" +
 	"\x16QueryMailRecordRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06config\x18\x02 \x01(\tH\x01R\x06config\x88\x01\x01\x12\x1f\n" +
@@ -5983,9 +5827,10 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
 	"\n" +
 	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x10R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x11R\x06offset\x88\x01\x01\x126\n" +
+	"bizIDNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x10R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x11R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_configB\v\n" +
@@ -6007,7 +5852,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\r_createTimeLtB\x10\n" +
 	"\x0e_createTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xa6\t\n" +
+	"\a_offset\"\xbb\t\n" +
 	"\x15ListMailRecordRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06config\x18\x02 \x01(\tH\x01R\x06config\x88\x01\x01\x12\x1f\n" +
@@ -6040,9 +5885,10 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
 	"\n" +
 	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x10R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x11R\bpageSize\x88\x01\x01\x126\n" +
+	"bizIDNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x10R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x11R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_configB\v\n" +
@@ -6160,14 +6006,13 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\x19BatchEditSmsConfigRequest\x12C\n" +
 	"\x04data\x18\x01 \x03(\v2%.api.base.notify.EditSmsConfigRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xc2\x0f\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xef\x0e\n" +
 	"\x15QuerySmsConfigRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x03 \x01(\tH\x02R\bprovider\x88\x01\x01\x12\x1f\n" +
 	"\bendpoint\x18\x04 \x01(\tH\x03R\bendpoint\x88\x01\x01\x12\x1b\n" +
-	"\x06region\x18\x05 \x01(\tH\x04R\x06region\x88\x01\x01\x124\n" +
-	"\aconfigs\x18\x06 \x03(\v2\x1a.api.base.notify.SmsConfigR\aconfigs\x12$\n" +
+	"\x06region\x18\x05 \x01(\tH\x04R\x06region\x88\x01\x01\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
@@ -6175,41 +6020,41 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x06R\n" +
 	"updateTime\x88\x01\x01\x12\x1b\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12 \n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tH\aR\bsecretID\x88\x01\x01\x12\"\n" +
-	"\tsecretKey\x18\xd4\x01 \x01(\tH\bR\tsecretKey\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\tR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\n" +
-	"R\x06remark\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\vR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\fR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\bsecretID\x18\xd3\x01 \x01(\tH\aR\bsecretID\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\bR\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\tR\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\n" +
+	"R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\vR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\x0eR\bnameLike\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x10R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x11R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x12R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x13R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x14R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x15R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x16R\rupdateTimeLte\x88\x01\x01\x12&\n" +
-	"\vsecretIDNot\x18\xf0$ \x01(\tH\x17R\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\rR\bnameLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x11R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12&\n" +
+	"\vsecretIDNot\x18\xf0$ \x01(\tH\x16R\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"secretIDIn\x18\xf1$ \x03(\tR\n" +
 	"secretIDIn\x12%\n" +
 	"\rsecretIDNotIn\x18\xf2$ \x03(\tR\rsecretIDNotIn\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x18R\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x17R\n" +
 	"remarkLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x19R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x18R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1aR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x19R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1bR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x1cR\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1aR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1bR\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +
@@ -6218,9 +6063,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\a_regionB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\v\n" +
-	"\t_secretIDB\f\n" +
-	"\n" +
-	"_secretKeyB\t\n" +
+	"\t_secretIDB\t\n" +
 	"\a_switchB\t\n" +
 	"\a_remarkB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
@@ -6240,14 +6083,13 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xc4\x0f\n" +
+	"\a_offset\"\xf1\x0e\n" +
 	"\x14ListSmsConfigRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x03 \x01(\tH\x02R\bprovider\x88\x01\x01\x12\x1f\n" +
 	"\bendpoint\x18\x04 \x01(\tH\x03R\bendpoint\x88\x01\x01\x12\x1b\n" +
-	"\x06region\x18\x05 \x01(\tH\x04R\x06region\x88\x01\x01\x124\n" +
-	"\aconfigs\x18\x06 \x03(\v2\x1a.api.base.notify.SmsConfigR\aconfigs\x12$\n" +
+	"\x06region\x18\x05 \x01(\tH\x04R\x06region\x88\x01\x01\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
@@ -6255,41 +6097,41 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x06R\n" +
 	"updateTime\x88\x01\x01\x12\x1b\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12 \n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tH\aR\bsecretID\x88\x01\x01\x12\"\n" +
-	"\tsecretKey\x18\xd4\x01 \x01(\tH\bR\tsecretKey\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\tR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\n" +
-	"R\x06remark\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\vR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\fR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\bsecretID\x18\xd3\x01 \x01(\tH\aR\bsecretID\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\bR\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\tR\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\n" +
+	"R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\vR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\x0eR\bnameLike\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x10R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x11R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x12R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x13R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x14R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x15R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x16R\rupdateTimeLte\x88\x01\x01\x12&\n" +
-	"\vsecretIDNot\x18\xf0$ \x01(\tH\x17R\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\rR\bnameLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x11R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12&\n" +
+	"\vsecretIDNot\x18\xf0$ \x01(\tH\x16R\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"secretIDIn\x18\xf1$ \x03(\tR\n" +
 	"secretIDIn\x12%\n" +
 	"\rsecretIDNotIn\x18\xf2$ \x03(\tR\rsecretIDNotIn\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x18R\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x17R\n" +
 	"remarkLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x19R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x18R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1aR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x19R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1bR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x1cR\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1aR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1bR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +
@@ -6298,9 +6140,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\a_regionB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\v\n" +
-	"\t_secretIDB\f\n" +
-	"\n" +
-	"_secretKeyB\t\n" +
+	"\t_secretIDB\t\n" +
 	"\a_switchB\t\n" +
 	"\a_remarkB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
@@ -6357,7 +6197,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"Y\n" +
 	"\x15MultiSmsRecordRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xc8\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xdd\n" +
 	"\n" +
 	"\x15QuerySmsRecordRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
@@ -6393,9 +6233,10 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
 	"\n" +
 	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"bizIDNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\n" +
@@ -6423,7 +6264,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\r_createTimeLtB\x10\n" +
 	"\x0e_createTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xca\n" +
+	"\a_offset\"\xdf\n" +
 	"\n" +
 	"\x14ListSmsRecordRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
@@ -6459,9 +6300,10 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
 	"\n" +
 	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"bizIDNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\n" +
@@ -6504,7 +6346,7 @@ func file_base_notify_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_base_notify_v1_auto_message_proto_rawDescData
 }
 
-var file_base_notify_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 48)
+var file_base_notify_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 44)
 var file_base_notify_v1_auto_message_proto_goTypes = []any{
 	(*RestoreMailConfigRequest)(nil),   // 0: api.base.notify.RestoreMailConfigRequest
 	(*MailConfigDetailReply)(nil),      // 1: api.base.notify.MailConfigDetailReply
@@ -6550,12 +6392,8 @@ var file_base_notify_v1_auto_message_proto_goTypes = []any{
 	nil,                                // 41: api.base.notify.AddMailConfigRequest.TemplateContentEntry
 	nil,                                // 42: api.base.notify.EditMailConfigRequest.TemplateEntry
 	nil,                                // 43: api.base.notify.EditMailConfigRequest.TemplateContentEntry
-	nil,                                // 44: api.base.notify.QueryMailConfigRequest.TemplateEntry
-	nil,                                // 45: api.base.notify.QueryMailConfigRequest.TemplateContentEntry
-	nil,                                // 46: api.base.notify.ListMailConfigRequest.TemplateEntry
-	nil,                                // 47: api.base.notify.ListMailConfigRequest.TemplateContentEntry
-	(*v1.SortOrder)(nil),               // 48: api.apicommon.SortOrder
-	(*SmsConfig)(nil),                  // 49: api.base.notify.SmsConfig
+	(*v1.SortOrder)(nil),               // 44: api.apicommon.SortOrder
+	(*SmsConfig)(nil),                  // 45: api.base.notify.SmsConfig
 }
 var file_base_notify_v1_auto_message_proto_depIdxs = []int32{
 	38, // 0: api.base.notify.MailConfigDetailReply.template:type_name -> api.base.notify.MailConfigDetailReply.TemplateEntry
@@ -6568,36 +6406,30 @@ var file_base_notify_v1_auto_message_proto_depIdxs = []int32{
 	42, // 7: api.base.notify.EditMailConfigRequest.template:type_name -> api.base.notify.EditMailConfigRequest.TemplateEntry
 	43, // 8: api.base.notify.EditMailConfigRequest.templateContent:type_name -> api.base.notify.EditMailConfigRequest.TemplateContentEntry
 	8,  // 9: api.base.notify.BatchEditMailConfigRequest.data:type_name -> api.base.notify.EditMailConfigRequest
-	44, // 10: api.base.notify.QueryMailConfigRequest.template:type_name -> api.base.notify.QueryMailConfigRequest.TemplateEntry
-	45, // 11: api.base.notify.QueryMailConfigRequest.templateContent:type_name -> api.base.notify.QueryMailConfigRequest.TemplateContentEntry
-	48, // 12: api.base.notify.QueryMailConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	46, // 13: api.base.notify.ListMailConfigRequest.template:type_name -> api.base.notify.ListMailConfigRequest.TemplateEntry
-	47, // 14: api.base.notify.ListMailConfigRequest.templateContent:type_name -> api.base.notify.ListMailConfigRequest.TemplateContentEntry
-	48, // 15: api.base.notify.ListMailConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	12, // 16: api.base.notify.MailRecordMultiReply.data:type_name -> api.base.notify.MailRecordDetailReply
-	12, // 17: api.base.notify.MailRecordListReply.data:type_name -> api.base.notify.MailRecordDetailReply
-	48, // 18: api.base.notify.QueryMailRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	48, // 19: api.base.notify.ListMailRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	49, // 20: api.base.notify.SmsConfigDetailReply.configs:type_name -> api.base.notify.SmsConfig
-	20, // 21: api.base.notify.SmsConfigMultiReply.data:type_name -> api.base.notify.SmsConfigDetailReply
-	20, // 22: api.base.notify.SmsConfigListReply.data:type_name -> api.base.notify.SmsConfigDetailReply
-	49, // 23: api.base.notify.AddSmsConfigRequest.configs:type_name -> api.base.notify.SmsConfig
-	25, // 24: api.base.notify.BatchAddSmsConfigRequest.data:type_name -> api.base.notify.AddSmsConfigRequest
-	49, // 25: api.base.notify.EditSmsConfigRequest.configs:type_name -> api.base.notify.SmsConfig
-	27, // 26: api.base.notify.BatchEditSmsConfigRequest.data:type_name -> api.base.notify.EditSmsConfigRequest
-	49, // 27: api.base.notify.QuerySmsConfigRequest.configs:type_name -> api.base.notify.SmsConfig
-	48, // 28: api.base.notify.QuerySmsConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	49, // 29: api.base.notify.ListSmsConfigRequest.configs:type_name -> api.base.notify.SmsConfig
-	48, // 30: api.base.notify.ListSmsConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	31, // 31: api.base.notify.SmsRecordMultiReply.data:type_name -> api.base.notify.SmsRecordDetailReply
-	31, // 32: api.base.notify.SmsRecordListReply.data:type_name -> api.base.notify.SmsRecordDetailReply
-	48, // 33: api.base.notify.QuerySmsRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	48, // 34: api.base.notify.ListSmsRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	35, // [35:35] is the sub-list for method output_type
-	35, // [35:35] is the sub-list for method input_type
-	35, // [35:35] is the sub-list for extension type_name
-	35, // [35:35] is the sub-list for extension extendee
-	0,  // [0:35] is the sub-list for field type_name
+	44, // 10: api.base.notify.QueryMailConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	44, // 11: api.base.notify.ListMailConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	12, // 12: api.base.notify.MailRecordMultiReply.data:type_name -> api.base.notify.MailRecordDetailReply
+	12, // 13: api.base.notify.MailRecordListReply.data:type_name -> api.base.notify.MailRecordDetailReply
+	44, // 14: api.base.notify.QueryMailRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	44, // 15: api.base.notify.ListMailRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	45, // 16: api.base.notify.SmsConfigDetailReply.configs:type_name -> api.base.notify.SmsConfig
+	20, // 17: api.base.notify.SmsConfigMultiReply.data:type_name -> api.base.notify.SmsConfigDetailReply
+	20, // 18: api.base.notify.SmsConfigListReply.data:type_name -> api.base.notify.SmsConfigDetailReply
+	45, // 19: api.base.notify.AddSmsConfigRequest.configs:type_name -> api.base.notify.SmsConfig
+	25, // 20: api.base.notify.BatchAddSmsConfigRequest.data:type_name -> api.base.notify.AddSmsConfigRequest
+	45, // 21: api.base.notify.EditSmsConfigRequest.configs:type_name -> api.base.notify.SmsConfig
+	27, // 22: api.base.notify.BatchEditSmsConfigRequest.data:type_name -> api.base.notify.EditSmsConfigRequest
+	44, // 23: api.base.notify.QuerySmsConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	44, // 24: api.base.notify.ListSmsConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	31, // 25: api.base.notify.SmsRecordMultiReply.data:type_name -> api.base.notify.SmsRecordDetailReply
+	31, // 26: api.base.notify.SmsRecordListReply.data:type_name -> api.base.notify.SmsRecordDetailReply
+	44, // 27: api.base.notify.QuerySmsRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	44, // 28: api.base.notify.ListSmsRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	29, // [29:29] is the sub-list for method output_type
+	29, // [29:29] is the sub-list for method input_type
+	29, // [29:29] is the sub-list for extension type_name
+	29, // [29:29] is the sub-list for extension extendee
+	0,  // [0:29] is the sub-list for field type_name
 }
 
 func init() { file_base_notify_v1_auto_message_proto_init() }
@@ -6628,7 +6460,7 @@ func file_base_notify_v1_auto_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_notify_v1_auto_message_proto_rawDesc), len(file_base_notify_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   48,
+			NumMessages:   44,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -29,21 +29,21 @@ service BaseTenantPortalPlus {
     };
   }
 
-  // 获取租户类型
+  // [免权限] 获取租户类型
   rpc GetKindsMap(google.protobuf.Empty) returns (api.apicommon.StrMap) {
     option (google.api.http) = {
       get : "/api/base/tenant/portal/kinds",
     };
   }
 
-  // 已登录员工查询权限范围内的单位资料。
+  // [免权限] 已登录员工查询权限范围内的单位资料。
   rpc DetailTenantProfile(OneTenantRequest) returns (TenantProfileDetailReply) {
     option (google.api.http) = {
       get : "/api/base/tenant/portal/tenant/profile/detail",
     };
   }
 
-  // 登录前按名称查找允许发现的租户。
+  // [免鉴权] 登录前按名称查找允许发现的租户。
   rpc SearchTenants(SearchTenantsRequest) returns (SearchTenantsReply) {
     option (google.api.http) = {
       post : "/api/base/tenant/portal/tenant/search",
@@ -95,7 +95,7 @@ service BaseTenantPortalPlus {
     option (google.api.http) = { get: "/api/base/tenant/portal/tenant/contact" };
   }
 
-  // 获取当前租户的普通资料，联系方式只返回掩码。
+  // [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
   rpc GetTenantInfo(google.protobuf.Empty) returns (TenantPortalDetailReply) {
     option (google.api.http) = {
       get : "/api/base/tenant/portal/tenant/info",
@@ -119,7 +119,7 @@ service BaseTenantPortalPlus {
     };
   }
 
-  // 查询下级租户 （上级租户默认拥有所有租户的权限）
+  // [免权限] 查询下级租户 （上级租户默认拥有所有租户的权限）
   rpc GetChildrenTenants(google.protobuf.Empty)
       returns (QueryTenantRangeResponse) {
     option (google.api.http) = {
@@ -144,7 +144,7 @@ service BaseTenantPortalPlus {
     };
   }
 
-  // [免鉴权] 获取所有可访问的租户公开信息
+  // [免权限] 获取所有可访问的租户公开信息
   rpc GetAccessibleTenants(google.protobuf.Empty)
       returns (AccessibleTenantsReply) {
     option (google.api.http) = {
@@ -153,7 +153,7 @@ service BaseTenantPortalPlus {
   }
 
   // 查询跨租户租户
-  rpc QueryCrossTenant(QueryTenantRequest) returns (QueryTenantRangeResponse) {
+  rpc QueryCrossTenant(QueryCrossTenantPortalRequest) returns (QueryTenantRangeResponse) {
     option (google.api.http) = {
       post : "/api/base/tenant/portal/crossTenant/query",
       body : "*",
@@ -161,7 +161,7 @@ service BaseTenantPortalPlus {
   }
 
   // 获取跨租户租户列表
-  rpc ListCrossTenant(ListTenantRequest) returns (TenantCrossListReply) {
+  rpc ListCrossTenant(ListCrossTenantPortalRequest) returns (TenantCrossListReply) {
     option (google.api.http) = {
       post : "/api/base/tenant/portal/crossTenant/list",
       body : "*",
@@ -172,7 +172,7 @@ service BaseTenantPortalPlus {
   rpc GetParentTenants(google.protobuf.Empty)
       returns (QueryTenantRangeResponse);
 
-  // 查询我的直接上级单位
+  // [免权限] 查询我的直接上级单位
   rpc GetMyDirectParentTenants(google.protobuf.Empty)
       returns (TenantRelationBriefMultiReply) {
     option (google.api.http) = {

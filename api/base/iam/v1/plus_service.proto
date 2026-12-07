@@ -15,6 +15,8 @@ import "base/iam/v1/auto_portal_message.proto";
 import "apicommon/v1/common.proto";
 
 service BaseIamManagePlus {
+  // [仅内部 gRPC] 任务服务核验同渠道内已明确指定的有效员工。
+  rpc ValidateTaskRecipients(TaskRecipientsRequest) returns (api.apicommon.Bool);
   // 平台员工为已有租户按手机号匹配或建立员工，并授予管理员角色。
   rpc AssignTenantAdmin(AssignTenantAdminRequest) returns (AssignedTenantAdmin) {
     option (google.api.http) = { post: "/api/base/iam/manage/tenant/admin/assign" body: "*" };

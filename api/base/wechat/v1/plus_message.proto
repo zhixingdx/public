@@ -1,5 +1,3 @@
-
-
 syntax = "proto3";
 package api.base.wechat;
 option go_package = "github.com/zhixingdx/public/api/base/wechat/v1;wechat";
@@ -10,7 +8,7 @@ import "buf/validate/validate.proto";
 
 // 小程序 Miniprogram
 message MiniCode2SessionRequest {
-  string js_code = 1 [ (buf.validate.field).string = {min_len : 6} ];
+  string js_code = 1 [(buf.validate.field).string = {min_len: 6, max_len: 512}];
 }
 
 message MiniCode2SessionReply {
@@ -22,8 +20,11 @@ message MiniCode2SessionReply {
 }
 
 message MiniGetPhoneNumberRequest {
-  string code = 1 [ (buf.validate.field).required = true ];
-  optional string openid = 2;
+  string code = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len: 1, max_len: 512}
+  ];
+  optional string openid = 2 [(buf.validate.field).string = {min_len: 1, max_len: 128}];
 }
 
 message MiniGetPhoneNumberReply {
@@ -44,14 +45,17 @@ message MiniGetPhoneNumberReply {
 
 // 获取用户 encryptKey
 message MiniGetUserEncryptKeyRequest {
-  string openid = 1 [ (buf.validate.field).required = true ];
+  string openid = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {min_len: 1, max_len: 128}
+  ];
   // 不传则必须传 session_key
-  optional string signature = 2;
-  optional string session_key = 3;
+  optional string signature = 2 [(buf.validate.field).string = {max_len: 256}];
+  optional string session_key = 3 [(buf.validate.field).string = {max_len: 256}];
   // 如果 session_key 为空 可通过 js_code 获取
-  optional string js_code = 4;
+  optional string js_code = 4 [(buf.validate.field).string = {max_len: 512}];
   // 签名方法，只支持 hmac_sha256 不传则自动填上，留参待后续扩展
-  optional string sig_method = 5;
+  optional string sig_method = 5 [(buf.validate.field).string = {max_len: 32}];
 }
 
 message MiniGetUserEncryptKeyReply {
@@ -70,22 +74,22 @@ message MiniDecryptRequest {
   // 版本号
   int32 version = 1;
   // 加密的数据
-  string value = 2;
-  // 对称加密的方式 默认 aes-256-cbc 支持 aes-256-cbc ecb 后续扩展
-  optional string method = 3;
-  MiniGetUserEncryptKeyRequest encrypt = 4;
+  string value = 2 [(buf.validate.field).string = {min_len: 1, max_bytes: 1048576}];
+  // 解密方式，默认 aes-256-cbc，也支持 ecb。
+  optional string method = 3 [(buf.validate.field).string = {max_len: 32, in: ["", "aes-256-cbc", "ecb"]}];
+  MiniGetUserEncryptKeyRequest encrypt = 4 [(buf.validate.field).required = true];
 }
 
 message MiniVerifySignatureRequest {
   // 版本号
   int32 version = 1;
   // 原文
-  string original = 2;
+  string original = 2 [(buf.validate.field).string = {min_len: 1, max_bytes: 1048576}];
   // 签名
-  string signature = 3;
+  string signature = 3 [(buf.validate.field).string = {min_len: 1, max_len: 256}];
   // nonce
-  string nonce = 4;
-  // 非对称加密的方式 默认 sha256 (待后续扩展)
-  optional string method = 5;
-  MiniGetUserEncryptKeyRequest encrypt = 6;
+  string nonce = 4 [(buf.validate.field).string = {min_len: 1, max_len: 256}];
+  // 验签使用的摘要算法，默认为 sha256。
+  optional string method = 5 [(buf.validate.field).string = {max_len: 32, in: ["", "sha256"]}];
+  MiniGetUserEncryptKeyRequest encrypt = 6 [(buf.validate.field).required = true];
 }

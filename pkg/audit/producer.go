@@ -8,12 +8,12 @@ import (
 	"os"
 	"strings"
 
+	kratosmetadata "github.com/go-kratos/kratos/v3/metadata"
 	public "github.com/zhixingdx/public/api/base/audit/v1"
 	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/api/rpcclient"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
 	"google.golang.org/grpc"
-	"google.golang.org/grpc/credentials"
-	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/structpb"
 )
@@ -127,7 +127,12 @@ func NewProducerClient(c *config.Config, service string) (*ProducerClient, error
 		SourceEnvironment: c.GetServer().GetEnv(), ServiceVersion: c.GetServer().GetVersion(),
 	}
 	if !hasTLS {
-		conn, err := grpc.NewClient(endpoint, grpc.WithTransportCredentials(insecure.NewCredentials()))
+		conn, err := rpcclient.Dial(
+			endpoint,
+			rpcclient.WithCallerService(service),
+			rpcclient.WithTargetService("base-audit"),
+			rpcclient.WithTimeout(0),
+		)
 		if err != nil {
 			return nil, err
 		}
@@ -156,7 +161,7 @@ func NewProducerClient(c *config.Config, service string) (*ProducerClient, error
 	client.clients = make(map[string]public.BaseAuditPortalPlusClient, len(settings.Tenants))
 	seen := make(map[string]bool)
 	for tenant, credential := range settings.Tenants {
-		conn, err := dialTenant(endpoint, tenant, settings.ServerName, roots, credential, seen)
+		conn, err := dialTenant(endpoint, service, tenant, settings.ServerName, roots, credential, seen)
 		if err != nil {
 			client.Close()
 			return nil, fmt.Errorf("初始化租户 %q 的审计身份: %w", tenant, err)
@@ -168,8 +173,8 @@ func NewProducerClient(c *config.Config, service string) (*ProducerClient, error
 	return client, nil
 }
 
-// dialTenant 校验工作负载证书，再创建仅使用该身份的连接池。
-func dialTenant(endpoint, tenant, serverName string, roots *x509.CertPool, credential TenantCredential, seen map[string]bool) (*grpc.ClientConn, error) {
+// dialTenant 校验工作负载证书，再通过统一的 rpcclient.Dial 创建仅使用该身份的连接池。
+func dialTenant(endpoint, service, tenant, serverName string, roots *x509.CertPool, credential TenantCredential, seen map[string]bool) (*grpc.ClientConn, error) {
 	if !meta.ValidTenantID(tenant) {
 		return nil, fmt.Errorf("%w: 无效的租户标识", ErrUnavailable)
 	}
@@ -189,11 +194,17 @@ func dialTenant(endpoint, tenant, serverName string, roots *x509.CertPool, crede
 		return nil, fmt.Errorf("%w: 两个租户使用了相同的证书身份", ErrUnavailable)
 	}
 	seen[uri] = true
-	transport := credentials.NewTLS(&tls.Config{
+	tlsConf := &tls.Config{
 		MinVersion: tls.VersionTLS13, RootCAs: roots, ServerName: serverName,
 		Certificates: []tls.Certificate{certificate},
-	})
-	return grpc.NewClient(endpoint, grpc.WithTransportCredentials(transport))
+	}
+	return rpcclient.Dial(
+		endpoint,
+		rpcclient.WithCallerService(service),
+		rpcclient.WithTargetService("base-audit"),
+		rpcclient.WithTLSConfig(tlsConf),
+		rpcclient.WithTimeout(0),
+	)
 }
 
 // route 按已冻结的实体归属选择门户连接，证书模式中未登记的租户不可发送。
@@ -222,13 +233,20 @@ func (c *ProducerClient) useManage(tenant string, managePlane bool) bool {
 }
 
 func withoutOutgoingTenantMetadata(ctx context.Context) context.Context {
-	md, ok := metadata.FromOutgoingContext(ctx)
+	clean := kratosmetadata.NewServerContext(ctx, kratosmetadata.Metadata{})
+	if clientMD, ok := kratosmetadata.FromClientContext(clean); ok {
+		clonedClient := clientMD.Clone()
+		delete(clonedClient, meta.TenantIDHeader)
+		delete(clonedClient, strings.ToLower(meta.TenantIDHeader))
+		clean = kratosmetadata.NewClientContext(clean, clonedClient)
+	}
+	md, ok := metadata.FromOutgoingContext(clean)
 	if !ok {
-		return ctx
+		return clean
 	}
 	cloned := md.Copy()
 	delete(cloned, meta.TenantIDHeader)
-	return metadata.NewOutgoingContext(ctx, cloned)
+	return metadata.NewOutgoingContext(clean, cloned)
 }
 
 // tenantClient 只为门户调用发送本次事件的资源租户，覆盖调用链中已有的租户声明。
@@ -237,8 +255,11 @@ func (c *ProducerClient) tenantClient(ctx context.Context, tenant string) (publi
 	if client == nil {
 		return nil, ctx, ErrUnavailable
 	}
-	md := metadata.Pairs(meta.TenantIDHeader, tenant)
-	return client, metadata.NewOutgoingContext(ctx, md), nil
+	clean := metadata.NewOutgoingContext(kratosmetadata.NewServerContext(ctx, kratosmetadata.Metadata{}), nil)
+	callCtx := kratosmetadata.NewClientContext(clean, kratosmetadata.New(map[string][]string{
+		meta.TenantIDHeader: {tenant},
+	}))
+	return client, callCtx, nil
 }
 
 // manageClient 为管理面与无租户归属调用返回 BaseAuditManagePlusClient，并剥离出站租户头。

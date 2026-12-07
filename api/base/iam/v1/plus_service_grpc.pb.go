@@ -8,8 +8,8 @@ package iam
 
 import (
 	context "context"
-	v11 "github.com/zhixingdx/public/api/apicommon/v1"
-	v1 "github.com/zhixingdx/public/api/base/tenant/v1"
+	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	v11 "github.com/zhixingdx/public/api/base/tenant/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -22,6 +22,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	BaseIamManagePlus_ValidateTaskRecipients_FullMethodName       = "/api.base.iam.BaseIamManagePlus/ValidateTaskRecipients"
 	BaseIamManagePlus_AssignTenantAdmin_FullMethodName            = "/api.base.iam.BaseIamManagePlus/AssignTenantAdmin"
 	BaseIamManagePlus_ResolveTenantRealm_FullMethodName           = "/api.base.iam.BaseIamManagePlus/ResolveTenantRealm"
 	BaseIamManagePlus_GetPoliciesOperations_FullMethodName        = "/api.base.iam.BaseIamManagePlus/GetPoliciesOperations"
@@ -52,44 +53,46 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseIamManagePlusClient interface {
+	// [仅内部 gRPC] 任务服务核验同渠道内已明确指定的有效员工。
+	ValidateTaskRecipients(ctx context.Context, in *TaskRecipientsRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 平台员工为已有租户按手机号匹配或建立员工，并授予管理员角色。
 	AssignTenantAdmin(ctx context.Context, in *AssignTenantAdminRequest, opts ...grpc.CallOption) (*AssignedTenantAdmin, error)
 	// [仅内部 gRPC] 按租户 ID 解析权威 Realm，不依赖调用方 Realm metadata
-	ResolveTenantRealm(ctx context.Context, in *v1.OneTenantRequest, opts ...grpc.CallOption) (*v11.Str, error)
+	ResolveTenantRealm(ctx context.Context, in *v11.OneTenantRequest, opts ...grpc.CallOption) (*v1.Str, error)
 	// 获取策略的操作项
-	GetPoliciesOperations(ctx context.Context, in *v11.Str, opts ...grpc.CallOption) (*v11.StrArray, error)
+	GetPoliciesOperations(ctx context.Context, in *v1.Str, opts ...grpc.CallOption) (*v1.StrArray, error)
 	// 新增策略操作项
-	AddPoliciesOperations(ctx context.Context, in *PoliciesOperationsRequest, opts ...grpc.CallOption) (*v11.Bool, error)
+	AddPoliciesOperations(ctx context.Context, in *PoliciesOperationsRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 删除策略操作项
-	DelPoliciesOperations(ctx context.Context, in *PoliciesOperationsRequest, opts ...grpc.CallOption) (*v11.Bool, error)
+	DelPoliciesOperations(ctx context.Context, in *PoliciesOperationsRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取角色策略
-	GetRolePolicies(ctx context.Context, in *v11.Str, opts ...grpc.CallOption) (*v11.StrArray, error)
+	GetRolePolicies(ctx context.Context, in *v1.Str, opts ...grpc.CallOption) (*v1.StrArray, error)
 	// 给角色添加策略
-	AddRolePolicies(ctx context.Context, in *RolePoliciesRequest, opts ...grpc.CallOption) (*v11.Bool, error)
+	AddRolePolicies(ctx context.Context, in *RolePoliciesRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 给角色删除策略
-	DelRolePolicies(ctx context.Context, in *RolePoliciesRequest, opts ...grpc.CallOption) (*v11.Bool, error)
+	DelRolePolicies(ctx context.Context, in *RolePoliciesRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取角色的操作项
-	GetRoleOperations(ctx context.Context, in *v11.Str, opts ...grpc.CallOption) (*v11.StrArray, error)
+	GetRoleOperations(ctx context.Context, in *v1.Str, opts ...grpc.CallOption) (*v1.StrArray, error)
 	// 获取租户的角色树
 	GetTenantRoleTree(ctx context.Context, in *TenantRequest, opts ...grpc.CallOption) (*RolePortalTreeReply, error)
 	// 获取租户员工的角色
 	GetTenantStaffRole(ctx context.Context, in *TenantStaffRequest, opts ...grpc.CallOption) (*RolesReply, error)
 	// 更新租户员工的角色
-	UpdateTenantStaffRole(ctx context.Context, in *UpdateTenantStaffRoleRequest, opts ...grpc.CallOption) (*v11.Bool, error)
+	UpdateTenantStaffRole(ctx context.Context, in *UpdateTenantStaffRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取租户角色的员工
 	GetTenantRoleStaffs(ctx context.Context, in *TenantRoleRequest, opts ...grpc.CallOption) (*StaffPortalMultiReply, error)
 	// 更新租户角色的员工
-	UpdateTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...grpc.CallOption) (*v11.Bool, error)
+	UpdateTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 删除租户角色的员工
-	DelTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...grpc.CallOption) (*v11.Bool, error)
+	DelTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加租户角色的员工
-	AddTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...grpc.CallOption) (*v11.Bool, error)
+	AddTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取功能模块数据（租户用）
 	GetModules(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*RoleMultiReply, error)
 	// 获取租户的功能模块
-	GetTenantModules(ctx context.Context, in *v1.OneTenantRequest, opts ...grpc.CallOption) (*v11.StrArray, error)
+	GetTenantModules(ctx context.Context, in *v11.OneTenantRequest, opts ...grpc.CallOption) (*v1.StrArray, error)
 	// 更新租户的功能模块
-	UpdateTenantModules(ctx context.Context, in *UpdateTenantModuleRequest, opts ...grpc.CallOption) (*v11.Bool, error)
+	UpdateTenantModules(ctx context.Context, in *UpdateTenantModuleRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 按 name 批量 upsert 操作项（无相同 name 则新增，有则更新）
 	BatchUpsertOperationByName(ctx context.Context, in *BatchUpsertOperationByNameRequest, opts ...grpc.CallOption) (*OperationMultiReply, error)
 	// 从云端同步 RBAC 种子数据（operations → policies → casbin p 策略）
@@ -110,6 +113,16 @@ func NewBaseIamManagePlusClient(cc grpc.ClientConnInterface) BaseIamManagePlusCl
 	return &baseIamManagePlusClient{cc}
 }
 
+func (c *baseIamManagePlusClient) ValidateTaskRecipients(ctx context.Context, in *TaskRecipientsRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, BaseIamManagePlus_ValidateTaskRecipients_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseIamManagePlusClient) AssignTenantAdmin(ctx context.Context, in *AssignTenantAdminRequest, opts ...grpc.CallOption) (*AssignedTenantAdmin, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AssignedTenantAdmin)
@@ -120,9 +133,9 @@ func (c *baseIamManagePlusClient) AssignTenantAdmin(ctx context.Context, in *Ass
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) ResolveTenantRealm(ctx context.Context, in *v1.OneTenantRequest, opts ...grpc.CallOption) (*v11.Str, error) {
+func (c *baseIamManagePlusClient) ResolveTenantRealm(ctx context.Context, in *v11.OneTenantRequest, opts ...grpc.CallOption) (*v1.Str, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Str)
+	out := new(v1.Str)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_ResolveTenantRealm_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -130,9 +143,9 @@ func (c *baseIamManagePlusClient) ResolveTenantRealm(ctx context.Context, in *v1
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) GetPoliciesOperations(ctx context.Context, in *v11.Str, opts ...grpc.CallOption) (*v11.StrArray, error) {
+func (c *baseIamManagePlusClient) GetPoliciesOperations(ctx context.Context, in *v1.Str, opts ...grpc.CallOption) (*v1.StrArray, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.StrArray)
+	out := new(v1.StrArray)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_GetPoliciesOperations_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -140,9 +153,9 @@ func (c *baseIamManagePlusClient) GetPoliciesOperations(ctx context.Context, in 
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) AddPoliciesOperations(ctx context.Context, in *PoliciesOperationsRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
+func (c *baseIamManagePlusClient) AddPoliciesOperations(ctx context.Context, in *PoliciesOperationsRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
+	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_AddPoliciesOperations_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -150,9 +163,9 @@ func (c *baseIamManagePlusClient) AddPoliciesOperations(ctx context.Context, in 
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) DelPoliciesOperations(ctx context.Context, in *PoliciesOperationsRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
+func (c *baseIamManagePlusClient) DelPoliciesOperations(ctx context.Context, in *PoliciesOperationsRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
+	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_DelPoliciesOperations_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -160,9 +173,9 @@ func (c *baseIamManagePlusClient) DelPoliciesOperations(ctx context.Context, in 
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) GetRolePolicies(ctx context.Context, in *v11.Str, opts ...grpc.CallOption) (*v11.StrArray, error) {
+func (c *baseIamManagePlusClient) GetRolePolicies(ctx context.Context, in *v1.Str, opts ...grpc.CallOption) (*v1.StrArray, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.StrArray)
+	out := new(v1.StrArray)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_GetRolePolicies_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -170,9 +183,9 @@ func (c *baseIamManagePlusClient) GetRolePolicies(ctx context.Context, in *v11.S
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) AddRolePolicies(ctx context.Context, in *RolePoliciesRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
+func (c *baseIamManagePlusClient) AddRolePolicies(ctx context.Context, in *RolePoliciesRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
+	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_AddRolePolicies_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -180,9 +193,9 @@ func (c *baseIamManagePlusClient) AddRolePolicies(ctx context.Context, in *RoleP
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) DelRolePolicies(ctx context.Context, in *RolePoliciesRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
+func (c *baseIamManagePlusClient) DelRolePolicies(ctx context.Context, in *RolePoliciesRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
+	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_DelRolePolicies_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -190,9 +203,9 @@ func (c *baseIamManagePlusClient) DelRolePolicies(ctx context.Context, in *RoleP
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) GetRoleOperations(ctx context.Context, in *v11.Str, opts ...grpc.CallOption) (*v11.StrArray, error) {
+func (c *baseIamManagePlusClient) GetRoleOperations(ctx context.Context, in *v1.Str, opts ...grpc.CallOption) (*v1.StrArray, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.StrArray)
+	out := new(v1.StrArray)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_GetRoleOperations_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -220,9 +233,9 @@ func (c *baseIamManagePlusClient) GetTenantStaffRole(ctx context.Context, in *Te
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) UpdateTenantStaffRole(ctx context.Context, in *UpdateTenantStaffRoleRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
+func (c *baseIamManagePlusClient) UpdateTenantStaffRole(ctx context.Context, in *UpdateTenantStaffRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
+	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_UpdateTenantStaffRole_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -240,9 +253,9 @@ func (c *baseIamManagePlusClient) GetTenantRoleStaffs(ctx context.Context, in *T
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) UpdateTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
+func (c *baseIamManagePlusClient) UpdateTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
+	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_UpdateTenantRoleStaff_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -250,9 +263,9 @@ func (c *baseIamManagePlusClient) UpdateTenantRoleStaff(ctx context.Context, in 
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) DelTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
+func (c *baseIamManagePlusClient) DelTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
+	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_DelTenantRoleStaff_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -260,9 +273,9 @@ func (c *baseIamManagePlusClient) DelTenantRoleStaff(ctx context.Context, in *Te
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) AddTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
+func (c *baseIamManagePlusClient) AddTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
+	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_AddTenantRoleStaff_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -280,9 +293,9 @@ func (c *baseIamManagePlusClient) GetModules(ctx context.Context, in *emptypb.Em
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) GetTenantModules(ctx context.Context, in *v1.OneTenantRequest, opts ...grpc.CallOption) (*v11.StrArray, error) {
+func (c *baseIamManagePlusClient) GetTenantModules(ctx context.Context, in *v11.OneTenantRequest, opts ...grpc.CallOption) (*v1.StrArray, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.StrArray)
+	out := new(v1.StrArray)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_GetTenantModules_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -290,9 +303,9 @@ func (c *baseIamManagePlusClient) GetTenantModules(ctx context.Context, in *v1.O
 	return out, nil
 }
 
-func (c *baseIamManagePlusClient) UpdateTenantModules(ctx context.Context, in *UpdateTenantModuleRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
+func (c *baseIamManagePlusClient) UpdateTenantModules(ctx context.Context, in *UpdateTenantModuleRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
+	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, BaseIamManagePlus_UpdateTenantModules_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -354,44 +367,46 @@ func (c *baseIamManagePlusClient) QueryStaffCrossTenantNoLimit(ctx context.Conte
 // All implementations must embed UnimplementedBaseIamManagePlusServer
 // for forward compatibility.
 type BaseIamManagePlusServer interface {
+	// [仅内部 gRPC] 任务服务核验同渠道内已明确指定的有效员工。
+	ValidateTaskRecipients(context.Context, *TaskRecipientsRequest) (*v1.Bool, error)
 	// 平台员工为已有租户按手机号匹配或建立员工，并授予管理员角色。
 	AssignTenantAdmin(context.Context, *AssignTenantAdminRequest) (*AssignedTenantAdmin, error)
 	// [仅内部 gRPC] 按租户 ID 解析权威 Realm，不依赖调用方 Realm metadata
-	ResolveTenantRealm(context.Context, *v1.OneTenantRequest) (*v11.Str, error)
+	ResolveTenantRealm(context.Context, *v11.OneTenantRequest) (*v1.Str, error)
 	// 获取策略的操作项
-	GetPoliciesOperations(context.Context, *v11.Str) (*v11.StrArray, error)
+	GetPoliciesOperations(context.Context, *v1.Str) (*v1.StrArray, error)
 	// 新增策略操作项
-	AddPoliciesOperations(context.Context, *PoliciesOperationsRequest) (*v11.Bool, error)
+	AddPoliciesOperations(context.Context, *PoliciesOperationsRequest) (*v1.Bool, error)
 	// 删除策略操作项
-	DelPoliciesOperations(context.Context, *PoliciesOperationsRequest) (*v11.Bool, error)
+	DelPoliciesOperations(context.Context, *PoliciesOperationsRequest) (*v1.Bool, error)
 	// 获取角色策略
-	GetRolePolicies(context.Context, *v11.Str) (*v11.StrArray, error)
+	GetRolePolicies(context.Context, *v1.Str) (*v1.StrArray, error)
 	// 给角色添加策略
-	AddRolePolicies(context.Context, *RolePoliciesRequest) (*v11.Bool, error)
+	AddRolePolicies(context.Context, *RolePoliciesRequest) (*v1.Bool, error)
 	// 给角色删除策略
-	DelRolePolicies(context.Context, *RolePoliciesRequest) (*v11.Bool, error)
+	DelRolePolicies(context.Context, *RolePoliciesRequest) (*v1.Bool, error)
 	// 获取角色的操作项
-	GetRoleOperations(context.Context, *v11.Str) (*v11.StrArray, error)
+	GetRoleOperations(context.Context, *v1.Str) (*v1.StrArray, error)
 	// 获取租户的角色树
 	GetTenantRoleTree(context.Context, *TenantRequest) (*RolePortalTreeReply, error)
 	// 获取租户员工的角色
 	GetTenantStaffRole(context.Context, *TenantStaffRequest) (*RolesReply, error)
 	// 更新租户员工的角色
-	UpdateTenantStaffRole(context.Context, *UpdateTenantStaffRoleRequest) (*v11.Bool, error)
+	UpdateTenantStaffRole(context.Context, *UpdateTenantStaffRoleRequest) (*v1.Bool, error)
 	// 获取租户角色的员工
 	GetTenantRoleStaffs(context.Context, *TenantRoleRequest) (*StaffPortalMultiReply, error)
 	// 更新租户角色的员工
-	UpdateTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v11.Bool, error)
+	UpdateTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v1.Bool, error)
 	// 删除租户角色的员工
-	DelTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v11.Bool, error)
+	DelTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v1.Bool, error)
 	// 添加租户角色的员工
-	AddTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v11.Bool, error)
+	AddTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v1.Bool, error)
 	// 获取功能模块数据（租户用）
 	GetModules(context.Context, *emptypb.Empty) (*RoleMultiReply, error)
 	// 获取租户的功能模块
-	GetTenantModules(context.Context, *v1.OneTenantRequest) (*v11.StrArray, error)
+	GetTenantModules(context.Context, *v11.OneTenantRequest) (*v1.StrArray, error)
 	// 更新租户的功能模块
-	UpdateTenantModules(context.Context, *UpdateTenantModuleRequest) (*v11.Bool, error)
+	UpdateTenantModules(context.Context, *UpdateTenantModuleRequest) (*v1.Bool, error)
 	// 按 name 批量 upsert 操作项（无相同 name 则新增，有则更新）
 	BatchUpsertOperationByName(context.Context, *BatchUpsertOperationByNameRequest) (*OperationMultiReply, error)
 	// 从云端同步 RBAC 种子数据（operations → policies → casbin p 策略）
@@ -412,31 +427,34 @@ type BaseIamManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseIamManagePlusServer struct{}
 
+func (UnimplementedBaseIamManagePlusServer) ValidateTaskRecipients(context.Context, *TaskRecipientsRequest) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method ValidateTaskRecipients not implemented")
+}
 func (UnimplementedBaseIamManagePlusServer) AssignTenantAdmin(context.Context, *AssignTenantAdminRequest) (*AssignedTenantAdmin, error) {
 	return nil, status.Error(codes.Unimplemented, "method AssignTenantAdmin not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) ResolveTenantRealm(context.Context, *v1.OneTenantRequest) (*v11.Str, error) {
+func (UnimplementedBaseIamManagePlusServer) ResolveTenantRealm(context.Context, *v11.OneTenantRequest) (*v1.Str, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveTenantRealm not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) GetPoliciesOperations(context.Context, *v11.Str) (*v11.StrArray, error) {
+func (UnimplementedBaseIamManagePlusServer) GetPoliciesOperations(context.Context, *v1.Str) (*v1.StrArray, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPoliciesOperations not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) AddPoliciesOperations(context.Context, *PoliciesOperationsRequest) (*v11.Bool, error) {
+func (UnimplementedBaseIamManagePlusServer) AddPoliciesOperations(context.Context, *PoliciesOperationsRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddPoliciesOperations not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) DelPoliciesOperations(context.Context, *PoliciesOperationsRequest) (*v11.Bool, error) {
+func (UnimplementedBaseIamManagePlusServer) DelPoliciesOperations(context.Context, *PoliciesOperationsRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelPoliciesOperations not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) GetRolePolicies(context.Context, *v11.Str) (*v11.StrArray, error) {
+func (UnimplementedBaseIamManagePlusServer) GetRolePolicies(context.Context, *v1.Str) (*v1.StrArray, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetRolePolicies not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) AddRolePolicies(context.Context, *RolePoliciesRequest) (*v11.Bool, error) {
+func (UnimplementedBaseIamManagePlusServer) AddRolePolicies(context.Context, *RolePoliciesRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddRolePolicies not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) DelRolePolicies(context.Context, *RolePoliciesRequest) (*v11.Bool, error) {
+func (UnimplementedBaseIamManagePlusServer) DelRolePolicies(context.Context, *RolePoliciesRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelRolePolicies not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) GetRoleOperations(context.Context, *v11.Str) (*v11.StrArray, error) {
+func (UnimplementedBaseIamManagePlusServer) GetRoleOperations(context.Context, *v1.Str) (*v1.StrArray, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetRoleOperations not implemented")
 }
 func (UnimplementedBaseIamManagePlusServer) GetTenantRoleTree(context.Context, *TenantRequest) (*RolePortalTreeReply, error) {
@@ -445,28 +463,28 @@ func (UnimplementedBaseIamManagePlusServer) GetTenantRoleTree(context.Context, *
 func (UnimplementedBaseIamManagePlusServer) GetTenantStaffRole(context.Context, *TenantStaffRequest) (*RolesReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTenantStaffRole not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) UpdateTenantStaffRole(context.Context, *UpdateTenantStaffRoleRequest) (*v11.Bool, error) {
+func (UnimplementedBaseIamManagePlusServer) UpdateTenantStaffRole(context.Context, *UpdateTenantStaffRoleRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateTenantStaffRole not implemented")
 }
 func (UnimplementedBaseIamManagePlusServer) GetTenantRoleStaffs(context.Context, *TenantRoleRequest) (*StaffPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTenantRoleStaffs not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) UpdateTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v11.Bool, error) {
+func (UnimplementedBaseIamManagePlusServer) UpdateTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateTenantRoleStaff not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) DelTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v11.Bool, error) {
+func (UnimplementedBaseIamManagePlusServer) DelTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelTenantRoleStaff not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) AddTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v11.Bool, error) {
+func (UnimplementedBaseIamManagePlusServer) AddTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddTenantRoleStaff not implemented")
 }
 func (UnimplementedBaseIamManagePlusServer) GetModules(context.Context, *emptypb.Empty) (*RoleMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetModules not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) GetTenantModules(context.Context, *v1.OneTenantRequest) (*v11.StrArray, error) {
+func (UnimplementedBaseIamManagePlusServer) GetTenantModules(context.Context, *v11.OneTenantRequest) (*v1.StrArray, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTenantModules not implemented")
 }
-func (UnimplementedBaseIamManagePlusServer) UpdateTenantModules(context.Context, *UpdateTenantModuleRequest) (*v11.Bool, error) {
+func (UnimplementedBaseIamManagePlusServer) UpdateTenantModules(context.Context, *UpdateTenantModuleRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateTenantModules not implemented")
 }
 func (UnimplementedBaseIamManagePlusServer) BatchUpsertOperationByName(context.Context, *BatchUpsertOperationByNameRequest) (*OperationMultiReply, error) {
@@ -505,6 +523,24 @@ func RegisterBaseIamManagePlusServer(s grpc.ServiceRegistrar, srv BaseIamManageP
 	s.RegisterService(&BaseIamManagePlus_ServiceDesc, srv)
 }
 
+func _BaseIamManagePlus_ValidateTaskRecipients_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaskRecipientsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseIamManagePlusServer).ValidateTaskRecipients(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseIamManagePlus_ValidateTaskRecipients_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseIamManagePlusServer).ValidateTaskRecipients(ctx, req.(*TaskRecipientsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseIamManagePlus_AssignTenantAdmin_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AssignTenantAdminRequest)
 	if err := dec(in); err != nil {
@@ -524,7 +560,7 @@ func _BaseIamManagePlus_AssignTenantAdmin_Handler(srv interface{}, ctx context.C
 }
 
 func _BaseIamManagePlus_ResolveTenantRealm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.OneTenantRequest)
+	in := new(v11.OneTenantRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -536,13 +572,13 @@ func _BaseIamManagePlus_ResolveTenantRealm_Handler(srv interface{}, ctx context.
 		FullMethod: BaseIamManagePlus_ResolveTenantRealm_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManagePlusServer).ResolveTenantRealm(ctx, req.(*v1.OneTenantRequest))
+		return srv.(BaseIamManagePlusServer).ResolveTenantRealm(ctx, req.(*v11.OneTenantRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseIamManagePlus_GetPoliciesOperations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v11.Str)
+	in := new(v1.Str)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -554,7 +590,7 @@ func _BaseIamManagePlus_GetPoliciesOperations_Handler(srv interface{}, ctx conte
 		FullMethod: BaseIamManagePlus_GetPoliciesOperations_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManagePlusServer).GetPoliciesOperations(ctx, req.(*v11.Str))
+		return srv.(BaseIamManagePlusServer).GetPoliciesOperations(ctx, req.(*v1.Str))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -596,7 +632,7 @@ func _BaseIamManagePlus_DelPoliciesOperations_Handler(srv interface{}, ctx conte
 }
 
 func _BaseIamManagePlus_GetRolePolicies_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v11.Str)
+	in := new(v1.Str)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -608,7 +644,7 @@ func _BaseIamManagePlus_GetRolePolicies_Handler(srv interface{}, ctx context.Con
 		FullMethod: BaseIamManagePlus_GetRolePolicies_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManagePlusServer).GetRolePolicies(ctx, req.(*v11.Str))
+		return srv.(BaseIamManagePlusServer).GetRolePolicies(ctx, req.(*v1.Str))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -650,7 +686,7 @@ func _BaseIamManagePlus_DelRolePolicies_Handler(srv interface{}, ctx context.Con
 }
 
 func _BaseIamManagePlus_GetRoleOperations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v11.Str)
+	in := new(v1.Str)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -662,7 +698,7 @@ func _BaseIamManagePlus_GetRoleOperations_Handler(srv interface{}, ctx context.C
 		FullMethod: BaseIamManagePlus_GetRoleOperations_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManagePlusServer).GetRoleOperations(ctx, req.(*v11.Str))
+		return srv.(BaseIamManagePlusServer).GetRoleOperations(ctx, req.(*v1.Str))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -812,7 +848,7 @@ func _BaseIamManagePlus_GetModules_Handler(srv interface{}, ctx context.Context,
 }
 
 func _BaseIamManagePlus_GetTenantModules_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.OneTenantRequest)
+	in := new(v11.OneTenantRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -824,7 +860,7 @@ func _BaseIamManagePlus_GetTenantModules_Handler(srv interface{}, ctx context.Co
 		FullMethod: BaseIamManagePlus_GetTenantModules_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManagePlusServer).GetTenantModules(ctx, req.(*v1.OneTenantRequest))
+		return srv.(BaseIamManagePlusServer).GetTenantModules(ctx, req.(*v11.OneTenantRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -944,6 +980,10 @@ var BaseIamManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.iam.BaseIamManagePlus",
 	HandlerType: (*BaseIamManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ValidateTaskRecipients",
+			Handler:    _BaseIamManagePlus_ValidateTaskRecipients_Handler,
+		},
 		{
 			MethodName: "AssignTenantAdmin",
 			Handler:    _BaseIamManagePlus_AssignTenantAdmin_Handler,

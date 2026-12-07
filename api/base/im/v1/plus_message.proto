@@ -10,12 +10,12 @@ option java_multiple_files = true;
 option java_package = "api.base.im";
 
 message Notice {
-  string title = 1;
-  string content = 2;
-  string noticeType = 3;
-  optional string noticeURL = 4;
+  string title = 1 [(buf.validate.field).string.max_len = 255];
+  string content = 2 [(buf.validate.field).string.max_bytes = 16384];
+  string noticeType = 3 [(buf.validate.field).string.max_len = 31];
+  optional string noticeURL = 4 [(buf.validate.field).string.max_len = 2048];
   google.protobuf.Struct extra = 5;
-  optional string senderName = 6;
+  optional string senderName = 6 [(buf.validate.field).string.max_len = 63];
 }
 
 message SystemTenantNotifyRequest {
@@ -43,9 +43,9 @@ message CreateGroupChatConversationRequest {
   string staffID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
   string staffTenantID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
   string name = 3 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
-  optional string avatarURL = 4;
-  optional string description = 5;
-  optional string notice = 6;
+  optional string avatarURL = 4 [(buf.validate.field).string.max_len = 2048];
+  optional string description = 5 [(buf.validate.field).string.max_len = 2048];
+  optional string notice = 6 [(buf.validate.field).string.max_len = 4096];
   google.protobuf.Struct ext = 7;
   // 同一群的操作共用 service、action 和 bizId，action 表示群用途。
   api.apicommon.BizCallRequest bizCall = 10 [(buf.validate.field).required = true];

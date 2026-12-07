@@ -78,11 +78,12 @@ func TestStaticStoreRoutesManageAndPortalSeparately(t *testing.T) {
 	go func() { _ = srv.Serve(lis) }()
 	t.Cleanup(srv.Stop)
 
-	store, err := NewStaticStore(&StaticConfig{
+	store, cleanup, err := NewStaticStoreWithConfig(&StaticConfig{
 		Endpoint: lis.Addr().String(),
 		Service:  "base-iam",
-	})
+	}, nil)
 	require.NoError(t, err)
+	t.Cleanup(cleanup)
 
 	// 1. 门户带 x-md-global-tenantid 调用走 PortalPlus
 	portalCtx := meta.ForceInjectTenantID(context.Background(), "tenant-a")

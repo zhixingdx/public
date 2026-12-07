@@ -20,7 +20,6 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationBaseStatManageActivateQueryTemplateVersion = "/api.base.stat.BaseStatManage/ActivateQueryTemplateVersion"
-const OperationBaseStatManageAddProjection = "/api.base.stat.BaseStatManage/AddProjection"
 const OperationBaseStatManageAddQueryTemplate = "/api.base.stat.BaseStatManage/AddQueryTemplate"
 const OperationBaseStatManageAddQueryTemplateDraft = "/api.base.stat.BaseStatManage/AddQueryTemplateDraft"
 const OperationBaseStatManageCountCounts = "/api.base.stat.BaseStatManage/CountCounts"
@@ -28,8 +27,6 @@ const OperationBaseStatManageCountCountsMap = "/api.base.stat.BaseStatManage/Cou
 const OperationBaseStatManageCountProjection = "/api.base.stat.BaseStatManage/CountProjection"
 const OperationBaseStatManageCountQueryTemplate = "/api.base.stat.BaseStatManage/CountQueryTemplate"
 const OperationBaseStatManageCountQueryTemplateVersion = "/api.base.stat.BaseStatManage/CountQueryTemplateVersion"
-const OperationBaseStatManageDelCountsCacheByKey = "/api.base.stat.BaseStatManage/DelCountsCacheByKey"
-const OperationBaseStatManageDelProjection = "/api.base.stat.BaseStatManage/DelProjection"
 const OperationBaseStatManageDelQueryTemplateDraft = "/api.base.stat.BaseStatManage/DelQueryTemplateDraft"
 const OperationBaseStatManageDeprecateQueryTemplateVersion = "/api.base.stat.BaseStatManage/DeprecateQueryTemplateVersion"
 const OperationBaseStatManageDetailCounts = "/api.base.stat.BaseStatManage/DetailCounts"
@@ -38,18 +35,14 @@ const OperationBaseStatManageDetailProjection = "/api.base.stat.BaseStatManage/D
 const OperationBaseStatManageDetailQueryTemplate = "/api.base.stat.BaseStatManage/DetailQueryTemplate"
 const OperationBaseStatManageDetailQueryTemplateVersion = "/api.base.stat.BaseStatManage/DetailQueryTemplateVersion"
 const OperationBaseStatManageDisableQueryTemplate = "/api.base.stat.BaseStatManage/DisableQueryTemplate"
-const OperationBaseStatManageEditProjection = "/api.base.stat.BaseStatManage/EditProjection"
 const OperationBaseStatManageEditQueryTemplateDraft = "/api.base.stat.BaseStatManage/EditQueryTemplateDraft"
 const OperationBaseStatManageEnableQueryTemplate = "/api.base.stat.BaseStatManage/EnableQueryTemplate"
-const OperationBaseStatManageGetCountsCacheByKey = "/api.base.stat.BaseStatManage/GetCountsCacheByKey"
 const OperationBaseStatManageHealth = "/api.base.stat.BaseStatManage/Health"
 const OperationBaseStatManageListCounts = "/api.base.stat.BaseStatManage/ListCounts"
 const OperationBaseStatManageListCountsMap = "/api.base.stat.BaseStatManage/ListCountsMap"
 const OperationBaseStatManageListProjection = "/api.base.stat.BaseStatManage/ListProjection"
 const OperationBaseStatManageListQueryTemplate = "/api.base.stat.BaseStatManage/ListQueryTemplate"
 const OperationBaseStatManageListQueryTemplateVersion = "/api.base.stat.BaseStatManage/ListQueryTemplateVersion"
-const OperationBaseStatManageMGetCountsCacheByKey = "/api.base.stat.BaseStatManage/MGetCountsCacheByKey"
-const OperationBaseStatManageMSetCountsCacheByKey = "/api.base.stat.BaseStatManage/MSetCountsCacheByKey"
 const OperationBaseStatManageMultiCounts = "/api.base.stat.BaseStatManage/MultiCounts"
 const OperationBaseStatManageMultiCountsMap = "/api.base.stat.BaseStatManage/MultiCountsMap"
 const OperationBaseStatManageMultiProjection = "/api.base.stat.BaseStatManage/MultiProjection"
@@ -66,13 +59,10 @@ const OperationBaseStatManageQueryOneQueryTemplateVersion = "/api.base.stat.Base
 const OperationBaseStatManageQueryProjection = "/api.base.stat.BaseStatManage/QueryProjection"
 const OperationBaseStatManageQueryQueryTemplate = "/api.base.stat.BaseStatManage/QueryQueryTemplate"
 const OperationBaseStatManageQueryQueryTemplateVersion = "/api.base.stat.BaseStatManage/QueryQueryTemplateVersion"
-const OperationBaseStatManageSetCountsCacheByKey = "/api.base.stat.BaseStatManage/SetCountsCacheByKey"
 
 type BaseStatManageHTTPServer interface {
 	// ActivateQueryTemplateVersion 激活历史发布版本，保留原修订号和当前草稿
 	ActivateQueryTemplateVersion(context.Context, *ActivateQueryTemplateVersionRequest) (*QueryTemplateDetailReply, error)
-	// AddProjection 添加投影配置
-	AddProjection(context.Context, *AddProjectionRequest) (*ProjectionDetailReply, error)
 	// AddQueryTemplate 创建资源及首个草稿
 	AddQueryTemplate(context.Context, *AddQueryTemplateRequest) (*QueryTemplateDetailReply, error)
 	// AddQueryTemplateDraft 创建或克隆新草稿
@@ -87,10 +77,6 @@ type BaseStatManageHTTPServer interface {
 	CountQueryTemplate(context.Context, *QueryQueryTemplateRequest) (*v1.BigNum, error)
 	// CountQueryTemplateVersion 查询统计查询模板版本数量
 	CountQueryTemplateVersion(context.Context, *QueryQueryTemplateVersionRequest) (*v1.BigNum, error)
-	// DelCountsCacheByKey 通过键批量删除计数详情缓存
-	DelCountsCacheByKey(context.Context, *MultiCountsByKeyRequest) (*v1.Bool, error)
-	// DelProjection 批量删除投影配置
-	DelProjection(context.Context, *MultiProjectionRequest) (*v1.BigNum, error)
 	// DelQueryTemplateDraft 删除当前草稿
 	DelQueryTemplateDraft(context.Context, *DelQueryTemplateDraftRequest) (*QueryTemplateDetailReply, error)
 	// DeprecateQueryTemplateVersion 废弃历史发布版本
@@ -107,14 +93,10 @@ type BaseStatManageHTTPServer interface {
 	DetailQueryTemplateVersion(context.Context, *OneQueryTemplateVersionRequest) (*QueryTemplateVersionDetailReply, error)
 	// DisableQueryTemplate 批量禁用统计查询模板
 	DisableQueryTemplate(context.Context, *MultiQueryTemplateRequest) (*v1.BigNum, error)
-	// EditProjection 编辑投影配置
-	EditProjection(context.Context, *EditProjectionRequest) (*ProjectionDetailReply, error)
 	// EditQueryTemplateDraft 完整编辑当前草稿
 	EditQueryTemplateDraft(context.Context, *EditQueryTemplateDraftRequest) (*QueryTemplateDetailReply, error)
 	// EnableQueryTemplate 批量启用统计查询模板
 	EnableQueryTemplate(context.Context, *MultiQueryTemplateRequest) (*v1.BigNum, error)
-	// GetCountsCacheByKey 通过键获取计数详情缓存
-	GetCountsCacheByKey(context.Context, *OneCountsByKeyRequest) (*CountsDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListCounts 获取计数列表
@@ -127,10 +109,6 @@ type BaseStatManageHTTPServer interface {
 	ListQueryTemplate(context.Context, *ListQueryTemplateRequest) (*QueryTemplateListReply, error)
 	// ListQueryTemplateVersion 获取统计查询模板版本列表
 	ListQueryTemplateVersion(context.Context, *ListQueryTemplateVersionRequest) (*QueryTemplateVersionListReply, error)
-	// MGetCountsCacheByKey 通过键批量获取计数详情缓存
-	MGetCountsCacheByKey(context.Context, *MultiCountsByKeyRequest) (*CountsMultiReply, error)
-	// MSetCountsCacheByKey 通过键批量设置计数详情缓存
-	MSetCountsCacheByKey(context.Context, *MultiCountsByKeyRequest) (*v1.Bool, error)
 	// MultiCounts 获取多个计数详情
 	MultiCounts(context.Context, *MultiCountsRequest) (*CountsMultiReply, error)
 	// MultiCountsMap 获取多个计数 map详情
@@ -163,8 +141,6 @@ type BaseStatManageHTTPServer interface {
 	QueryQueryTemplate(context.Context, *QueryQueryTemplateRequest) (*QueryTemplateRowsReply, error)
 	// QueryQueryTemplateVersion 查询统计查询模板版本
 	QueryQueryTemplateVersion(context.Context, *QueryQueryTemplateVersionRequest) (*QueryTemplateVersionRowsReply, error)
-	// SetCountsCacheByKey 通过键设置计数详情缓存
-	SetCountsCacheByKey(context.Context, *OneCountsByKeyRequest) (*v1.Bool, error)
 }
 
 func RegisterBaseStatManageHTTPServer(s *http.Server, srv BaseStatManageHTTPServer) {
@@ -176,22 +152,14 @@ func RegisterBaseStatManageHTTPServer(s *http.Server, srv BaseStatManageHTTPServ
 	r.Handle("POST", "/api/base/stat/manage/counts/query", _BaseStatManage_QueryCounts0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/stat/manage/counts/count", _BaseStatManage_CountCounts0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/stat/manage/counts/list", _BaseStatManage_ListCounts0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/stat/manage/counts/getCacheByKey", _BaseStatManage_GetCountsCacheByKey0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/stat/manage/counts/setCacheByKey", _BaseStatManage_SetCountsCacheByKey0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/stat/manage/counts/mGetCacheByKey", _BaseStatManage_MGetCountsCacheByKey0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/stat/manage/counts/mSetCacheByKey", _BaseStatManage_MSetCountsCacheByKey0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/stat/manage/counts/delCacheByKey", _BaseStatManage_DelCountsCacheByKey0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/stat/manage/countsMap/detail", _BaseStatManage_DetailCountsMap0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/stat/manage/countsMap/multi", _BaseStatManage_MultiCountsMap0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/stat/manage/countsMap/queryOne", _BaseStatManage_QueryOneCountsMap0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/stat/manage/countsMap/query", _BaseStatManage_QueryCountsMap0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/stat/manage/countsMap/count", _BaseStatManage_CountCountsMap0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/stat/manage/countsMap/list", _BaseStatManage_ListCountsMap0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/stat/manage/projection/add", _BaseStatManage_AddProjection0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/stat/manage/projection/edit", _BaseStatManage_EditProjection0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/stat/manage/projection/detail", _BaseStatManage_DetailProjection0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/stat/manage/projection/multi", _BaseStatManage_MultiProjection0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/stat/manage/projection/del", _BaseStatManage_DelProjection0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/stat/manage/projection/queryOne", _BaseStatManage_QueryOneProjection0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/stat/manage/projection/query", _BaseStatManage_QueryProjection0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/stat/manage/projection/count", _BaseStatManage_CountProjection0_HTTP_Handler(srv))
@@ -352,101 +320,6 @@ func _BaseStatManage_ListCounts0_HTTP_Handler(srv BaseStatManageHTTPServer) func
 	}
 }
 
-func _BaseStatManage_GetCountsCacheByKey0_HTTP_Handler(srv BaseStatManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneCountsByKeyRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStatManageGetCountsCacheByKey)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetCountsCacheByKey(ctx, req.(*OneCountsByKeyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CountsDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStatManage_SetCountsCacheByKey0_HTTP_Handler(srv BaseStatManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneCountsByKeyRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStatManageSetCountsCacheByKey)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetCountsCacheByKey(ctx, req.(*OneCountsByKeyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStatManage_MGetCountsCacheByKey0_HTTP_Handler(srv BaseStatManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiCountsByKeyRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStatManageMGetCountsCacheByKey)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetCountsCacheByKey(ctx, req.(*MultiCountsByKeyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CountsMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStatManage_MSetCountsCacheByKey0_HTTP_Handler(srv BaseStatManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiCountsByKeyRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStatManageMSetCountsCacheByKey)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetCountsCacheByKey(ctx, req.(*MultiCountsByKeyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStatManage_DelCountsCacheByKey0_HTTP_Handler(srv BaseStatManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiCountsByKeyRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStatManageDelCountsCacheByKey)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelCountsCacheByKey(ctx, req.(*MultiCountsByKeyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseStatManage_DetailCountsMap0_HTTP_Handler(srv BaseStatManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneCountsMapRequest
@@ -561,44 +434,6 @@ func _BaseStatManage_ListCountsMap0_HTTP_Handler(srv BaseStatManageHTTPServer) f
 	}
 }
 
-func _BaseStatManage_AddProjection0_HTTP_Handler(srv BaseStatManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AddProjectionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStatManageAddProjection)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddProjection(ctx, req.(*AddProjectionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ProjectionDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStatManage_EditProjection0_HTTP_Handler(srv BaseStatManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EditProjectionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStatManageEditProjection)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditProjection(ctx, req.(*EditProjectionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ProjectionDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseStatManage_DetailProjection0_HTTP_Handler(srv BaseStatManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneProjectionRequest
@@ -633,25 +468,6 @@ func _BaseStatManage_MultiProjection0_HTTP_Handler(srv BaseStatManageHTTPServer)
 			return err
 		}
 		reply := out.(*ProjectionMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStatManage_DelProjection0_HTTP_Handler(srv BaseStatManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiProjectionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStatManageDelProjection)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelProjection(ctx, req.(*MultiProjectionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1134,8 +950,6 @@ func _BaseStatManage_ListQueryTemplateVersion0_HTTP_Handler(srv BaseStatManageHT
 type BaseStatManageHTTPClient interface {
 	// ActivateQueryTemplateVersion 激活历史发布版本，保留原修订号和当前草稿
 	ActivateQueryTemplateVersion(ctx context.Context, req *ActivateQueryTemplateVersionRequest, opts ...http.CallOption) (rsp *QueryTemplateDetailReply, err error)
-	// AddProjection 添加投影配置
-	AddProjection(ctx context.Context, req *AddProjectionRequest, opts ...http.CallOption) (rsp *ProjectionDetailReply, err error)
 	// AddQueryTemplate 创建资源及首个草稿
 	AddQueryTemplate(ctx context.Context, req *AddQueryTemplateRequest, opts ...http.CallOption) (rsp *QueryTemplateDetailReply, err error)
 	// AddQueryTemplateDraft 创建或克隆新草稿
@@ -1150,10 +964,6 @@ type BaseStatManageHTTPClient interface {
 	CountQueryTemplate(ctx context.Context, req *QueryQueryTemplateRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountQueryTemplateVersion 查询统计查询模板版本数量
 	CountQueryTemplateVersion(ctx context.Context, req *QueryQueryTemplateVersionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelCountsCacheByKey 通过键批量删除计数详情缓存
-	DelCountsCacheByKey(ctx context.Context, req *MultiCountsByKeyRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelProjection 批量删除投影配置
-	DelProjection(ctx context.Context, req *MultiProjectionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelQueryTemplateDraft 删除当前草稿
 	DelQueryTemplateDraft(ctx context.Context, req *DelQueryTemplateDraftRequest, opts ...http.CallOption) (rsp *QueryTemplateDetailReply, err error)
 	// DeprecateQueryTemplateVersion 废弃历史发布版本
@@ -1170,14 +980,10 @@ type BaseStatManageHTTPClient interface {
 	DetailQueryTemplateVersion(ctx context.Context, req *OneQueryTemplateVersionRequest, opts ...http.CallOption) (rsp *QueryTemplateVersionDetailReply, err error)
 	// DisableQueryTemplate 批量禁用统计查询模板
 	DisableQueryTemplate(ctx context.Context, req *MultiQueryTemplateRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// EditProjection 编辑投影配置
-	EditProjection(ctx context.Context, req *EditProjectionRequest, opts ...http.CallOption) (rsp *ProjectionDetailReply, err error)
 	// EditQueryTemplateDraft 完整编辑当前草稿
 	EditQueryTemplateDraft(ctx context.Context, req *EditQueryTemplateDraftRequest, opts ...http.CallOption) (rsp *QueryTemplateDetailReply, err error)
 	// EnableQueryTemplate 批量启用统计查询模板
 	EnableQueryTemplate(ctx context.Context, req *MultiQueryTemplateRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// GetCountsCacheByKey 通过键获取计数详情缓存
-	GetCountsCacheByKey(ctx context.Context, req *OneCountsByKeyRequest, opts ...http.CallOption) (rsp *CountsDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListCounts 获取计数列表
@@ -1190,10 +996,6 @@ type BaseStatManageHTTPClient interface {
 	ListQueryTemplate(ctx context.Context, req *ListQueryTemplateRequest, opts ...http.CallOption) (rsp *QueryTemplateListReply, err error)
 	// ListQueryTemplateVersion 获取统计查询模板版本列表
 	ListQueryTemplateVersion(ctx context.Context, req *ListQueryTemplateVersionRequest, opts ...http.CallOption) (rsp *QueryTemplateVersionListReply, err error)
-	// MGetCountsCacheByKey 通过键批量获取计数详情缓存
-	MGetCountsCacheByKey(ctx context.Context, req *MultiCountsByKeyRequest, opts ...http.CallOption) (rsp *CountsMultiReply, err error)
-	// MSetCountsCacheByKey 通过键批量设置计数详情缓存
-	MSetCountsCacheByKey(ctx context.Context, req *MultiCountsByKeyRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MultiCounts 获取多个计数详情
 	MultiCounts(ctx context.Context, req *MultiCountsRequest, opts ...http.CallOption) (rsp *CountsMultiReply, err error)
 	// MultiCountsMap 获取多个计数 map详情
@@ -1226,8 +1028,6 @@ type BaseStatManageHTTPClient interface {
 	QueryQueryTemplate(ctx context.Context, req *QueryQueryTemplateRequest, opts ...http.CallOption) (rsp *QueryTemplateRowsReply, err error)
 	// QueryQueryTemplateVersion 查询统计查询模板版本
 	QueryQueryTemplateVersion(ctx context.Context, req *QueryQueryTemplateVersionRequest, opts ...http.CallOption) (rsp *QueryTemplateVersionRowsReply, err error)
-	// SetCountsCacheByKey 通过键设置计数详情缓存
-	SetCountsCacheByKey(ctx context.Context, req *OneCountsByKeyRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
 type BaseStatManageHTTPClientImpl struct {
@@ -1247,24 +1047,6 @@ func (c *BaseStatManageHTTPClientImpl) ActivateQueryTemplateVersion(ctx context.
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStatManageActivateQueryTemplateVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// AddProjection 添加投影配置
-func (c *BaseStatManageHTTPClientImpl) AddProjection(ctx context.Context, in *AddProjectionRequest, opts ...http.CallOption) (*ProjectionDetailReply, error) {
-	var out ProjectionDetailReply
-	pattern := "/api/base/stat/manage/projection/add"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStatManageAddProjection),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1391,42 +1173,6 @@ func (c *BaseStatManageHTTPClientImpl) CountQueryTemplateVersion(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStatManageCountQueryTemplateVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelCountsCacheByKey 通过键批量删除计数详情缓存
-func (c *BaseStatManageHTTPClientImpl) DelCountsCacheByKey(ctx context.Context, in *MultiCountsByKeyRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/stat/manage/counts/delCacheByKey"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStatManageDelCountsCacheByKey),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelProjection 批量删除投影配置
-func (c *BaseStatManageHTTPClientImpl) DelProjection(ctx context.Context, in *MultiProjectionRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/stat/manage/projection/del"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStatManageDelProjection),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1575,24 +1321,6 @@ func (c *BaseStatManageHTTPClientImpl) DisableQueryTemplate(ctx context.Context,
 	return &out, nil
 }
 
-// EditProjection 编辑投影配置
-func (c *BaseStatManageHTTPClientImpl) EditProjection(ctx context.Context, in *EditProjectionRequest, opts ...http.CallOption) (*ProjectionDetailReply, error) {
-	var out ProjectionDetailReply
-	pattern := "/api/base/stat/manage/projection/edit"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStatManageEditProjection),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // EditQueryTemplateDraft 完整编辑当前草稿
 func (c *BaseStatManageHTTPClientImpl) EditQueryTemplateDraft(ctx context.Context, in *EditQueryTemplateDraftRequest, opts ...http.CallOption) (*QueryTemplateDetailReply, error) {
 	var out QueryTemplateDetailReply
@@ -1623,23 +1351,6 @@ func (c *BaseStatManageHTTPClientImpl) EnableQueryTemplate(ctx context.Context, 
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetCountsCacheByKey 通过键获取计数详情缓存
-func (c *BaseStatManageHTTPClientImpl) GetCountsCacheByKey(ctx context.Context, in *OneCountsByKeyRequest, opts ...http.CallOption) (*CountsDetailReply, error) {
-	var out CountsDetailReply
-	pattern := "/api/base/stat/manage/counts/getCacheByKey"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStatManageGetCountsCacheByKey),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1744,42 +1455,6 @@ func (c *BaseStatManageHTTPClientImpl) ListQueryTemplateVersion(ctx context.Cont
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStatManageListQueryTemplateVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetCountsCacheByKey 通过键批量获取计数详情缓存
-func (c *BaseStatManageHTTPClientImpl) MGetCountsCacheByKey(ctx context.Context, in *MultiCountsByKeyRequest, opts ...http.CallOption) (*CountsMultiReply, error) {
-	var out CountsMultiReply
-	pattern := "/api/base/stat/manage/counts/mGetCacheByKey"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStatManageMGetCountsCacheByKey),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetCountsCacheByKey 通过键批量设置计数详情缓存
-func (c *BaseStatManageHTTPClientImpl) MSetCountsCacheByKey(ctx context.Context, in *MultiCountsByKeyRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/stat/manage/counts/mSetCacheByKey"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStatManageMSetCountsCacheByKey),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2063,24 +1738,6 @@ func (c *BaseStatManageHTTPClientImpl) QueryQueryTemplateVersion(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStatManageQueryQueryTemplateVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetCountsCacheByKey 通过键设置计数详情缓存
-func (c *BaseStatManageHTTPClientImpl) SetCountsCacheByKey(ctx context.Context, in *OneCountsByKeyRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/stat/manage/counts/setCacheByKey"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStatManageSetCountsCacheByKey),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

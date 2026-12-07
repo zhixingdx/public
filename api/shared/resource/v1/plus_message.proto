@@ -1,0 +1,240 @@
+syntax = "proto3";
+package api.shared.resource;
+
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/resource/v1;resource";
+option java_multiple_files = true;
+option java_package = "api.shared.resource";
+
+// 个人资源仅凭当前会话定位，列表和命令不接受 ownerID 或 tenantID。
+message PersonalKey {
+  string kind = 1 [(buf.validate.field).string = {
+    in: [
+      "file",
+      "notebook",
+      "note",
+      "tag"
+    ]
+  }];
+  string id = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+}
+message PersonalSelection {
+  string kind = 1 [(buf.validate.field).string = {
+    in: [
+      "file",
+      "notebook",
+      "note",
+      "tag"
+    ]
+  }];
+  string parentID = 2 [(buf.validate.field).string.max_len = 15];
+  bool trash = 3;
+  int32 page = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  bool recent = 5;
+}
+// 创建与编辑共用的个人资源属性。编辑时 parentID、markdown、staffReadable、color 省略即保持原值；
+// 显式传空串 parentID 表示移至根目录，显式传 false/空串表示清除。
+message PersonalWrite {
+  string kind = 1 [(buf.validate.field).string = {
+    in: [
+      "file",
+      "notebook",
+      "note",
+      "tag"
+    ]
+  }];
+  string name = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 191
+  }];
+  optional string parentID = 3 [(buf.validate.field).string.max_len = 15];
+  optional string markdown = 4 [(buf.validate.field).string.max_bytes = 1048576];
+  optional bool staffReadable = 5;
+  optional string color = 6 [(buf.validate.field).string.max_len = 32];
+}
+message EditPersonalRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  int64 expectedRevision = 2 [(buf.validate.field).int64.gt = 0];
+  PersonalWrite value = 3 [(buf.validate.field).required = true];
+}
+message PersonalItem {
+  string id = 1;
+  string kind = 2;
+  string name = 3;
+  string parentID = 4;
+  bool isFolder = 5;
+  int64 revision = 6;
+  bool trashed = 7;
+  string mimeType = 8;
+  int64 size = 9;
+  repeated string tagIDs = 10;
+  string markdown = 11;
+  bool staffReadable = 12;
+  string color = 13;
+}
+message PersonalPage {
+  repeated PersonalItem items = 1;
+  bool hasMore = 2;
+}
+message FileCopyRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  string folderID = 2 [(buf.validate.field).string.max_len = 15];
+  string name = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 191
+  }];
+}
+message FileTagRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+    unique: true
+    items: {
+      string: {
+        min_len: 1
+        max_len: 15
+      }
+    }
+  }];
+  repeated string tagIDs = 2 [(buf.validate.field).repeated = {
+    max_items: 32
+    unique: true
+    items: {
+      string: {
+        min_len: 1
+        max_len: 15
+      }
+    }
+  }];
+}
+message StartUploadRequest {
+  string name = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 191
+  }];
+  string folderID = 2 [(buf.validate.field).string.max_len = 15];
+}
+message UploadPermit {
+  string ticketID = 1;
+  string uploadURL = 2;
+  int64 expiresAt = 3;
+}
+message ResourceKey {
+  string id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+}
+message DownloadPermit {
+  string url = 1;
+  int64 expiresAt = 2;
+  string name = 3;
+}
+message NoteSession {
+  string room = 1;
+  string url = 2;
+  string token = 3;
+  int64 expiresAt = 4;
+  bool canWrite = 5;
+}
+message CategoryInput {
+  string id = 1 [(buf.validate.field).string.max_len = 15];
+  string name = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 191
+  }];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 0];
+}
+message CategoryItem {
+  string id = 1;
+  string name = 2;
+  int64 revision = 3;
+  bool trashed = 4;
+}
+message CategoryPage {
+  repeated CategoryItem items = 1;
+  bool hasMore = 2;
+}
+message LibrarySelection {
+  string categoryID = 1 [(buf.validate.field).string.max_len = 15];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+}
+message SubmitFileRequest {
+  string fileID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  int64 expectedRevision = 2 [(buf.validate.field).int64.gt = 0];
+  string categoryID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  string audience = 4 [(buf.validate.field).string = {
+    in: [
+      "",
+      "staff",
+      "user",
+      "both"
+    ]
+  }];
+  string commandID = 5 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  reserved 6;
+}
+message SubmissionItem {
+  string id = 1;
+  string fileID = 2;
+  string name = 3;
+  string categoryID = 4;
+  string audience = 5;
+  string state = 6;
+  string instanceID = 7;
+  int64 size = 8;
+  string mimeType = 9;
+}
+message SubmissionPage {
+  repeated SubmissionItem items = 1;
+  bool hasMore = 2;
+}
+message LibraryItem {
+  string audience = 8; // 管理员治理页读取当前受众。
+  string id = 1;
+  string publicationID = 2;
+  string categoryID = 3;
+  string name = 4;
+  string mimeType = 5;
+  int64 size = 6;
+  int64 revision = 7;
+}
+message LibraryPage {
+  repeated LibraryItem items = 1;
+  bool hasMore = 2;
+}
+message WithdrawRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  int64 expectedRevision = 2 [(buf.validate.field).int64.gt = 0];
+}
+message CommandResult {
+  bool applied = 1;
+}

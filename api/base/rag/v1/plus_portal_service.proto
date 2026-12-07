@@ -6,6 +6,7 @@ option java_package = "api.base.rag";
 
 import "google/api/annotations.proto";
 import "base/rag/v1/plus_message.proto";
+import "base/rag/v1/plus_message_dag.proto";
 import "google/protobuf/empty.proto";
 
 // BaseRagPortalPlus 只向已登录租户提供可用于业务配置的只读目录。
@@ -18,33 +19,33 @@ service BaseRagPortalPlus {
     };
   }
 
-  // ResolveConfigReferences 供业务服务在保存 Library 前解析配置引用。
+  // 供业务服务在保存 Library 前解析配置引用。
   rpc ResolveConfigReferences(ResolveConfigReferencesRequest)
       returns (ResolveConfigReferencesReply);
-  // EnsureIndexCollection 幂等建立业务知识库技术投影，仅开放服务间 gRPC。
+  // 幂等建立业务知识库技术投影，仅开放服务间 gRPC。
   rpc EnsureIndexCollection(EnsureIndexCollectionRequest)
       returns (EnsureIndexCollectionReply);
-  // GetIndexCollectionRuntime 按业务引用读取知识库投影状态。
+  // 按业务引用读取知识库投影状态。
   rpc GetIndexCollectionRuntime(GetIndexCollectionRuntimeRequest)
       returns (IndexCollectionRuntimeReply);
-  // DeleteIndexCollection 在所有文档索引删除后幂等删除知识库技术投影。
+  // 在所有文档索引删除后幂等删除知识库技术投影。
   rpc DeleteIndexCollection(DeleteIndexCollectionRequest)
       returns (DeleteIndexCollectionReply);
-  // UpsertIndexedSource 异步提交文档 revision 索引命令。
+  // 异步提交文档 revision 索引命令。
   rpc UpsertIndexedSource(UpsertIndexedSourceRequest)
       returns (UpsertIndexedSourceReply);
-  // PatchIndexedSourceMetadata 只更新已提交向量的通用过滤属性。
+  // 只更新已提交向量的通用过滤属性。
   rpc PatchIndexedSourceMetadata(PatchIndexedSourceMetadataRequest)
       returns (PatchIndexedSourceMetadataReply);
-  // DeleteIndexedSource 异步删除文档索引。
+  // 异步删除文档索引。
   rpc DeleteIndexedSource(DeleteIndexedSourceRequest)
       returns (UpsertIndexedSourceReply);
-  // GetIndexedSourceRuntime 按业务引用读取文档投影与任务时间线。
+  // 按业务引用读取文档投影与任务时间线。
   rpc GetIndexedSourceRuntime(GetIndexedSourceRuntimeRequest)
       returns (IndexedSourceRuntimeReply);
-  // RetryIndexedSource 按业务引用重试当前失败或取消的文档任务。
+  // 按业务引用重试当前失败或取消的文档任务。
   rpc RetryIndexedSource(RetryIndexedSourceRequest)
       returns (IndexedSourceRuntimeReply);
-  // RetrieveChunks 执行低延迟向量召回与重排，不启动 Workflow。
+  // 执行低延迟向量召回与重排，不启动 Workflow。
   rpc RetrieveChunks(RetrieveChunksRequest) returns (RetrieveChunksReply);
 }

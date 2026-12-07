@@ -17,7 +17,10 @@ message OneMiniprogramPortalRequest {
 }
 
 message MultiMiniprogramPortalRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
 }
 
 message AddMiniprogramPortalRequest {
@@ -44,7 +47,10 @@ message AddMiniprogramPortalRequest {
 }
 
 message BatchAddMiniprogramPortalRequest {
-  repeated AddMiniprogramPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated AddMiniprogramPortalRequest data = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
 }
 
 message EditMiniprogramPortalRequest {
@@ -69,7 +75,10 @@ message EditMiniprogramPortalRequest {
 }
 
 message BatchEditMiniprogramPortalRequest {
-  repeated EditMiniprogramPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated EditMiniprogramPortalRequest data = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
 }
 
 message QueryMiniprogramPortalRequest {
@@ -116,9 +125,12 @@ message QueryMiniprogramPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -167,9 +179,12 @@ message ListMiniprogramPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

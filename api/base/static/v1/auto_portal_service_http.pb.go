@@ -35,6 +35,24 @@ const OperationBaseStaticPortalAllImageCategory = "/api.base.static.BaseStaticPo
 const OperationBaseStaticPortalAllSecret = "/api.base.static.BaseStaticPortal/AllSecret"
 const OperationBaseStaticPortalAllTag = "/api.base.static.BaseStaticPortal/AllTag"
 const OperationBaseStaticPortalAllVideoCategory = "/api.base.static.BaseStaticPortal/AllVideoCategory"
+const OperationBaseStaticPortalBatchAddAudio = "/api.base.static.BaseStaticPortal/BatchAddAudio"
+const OperationBaseStaticPortalBatchAddAudioCategory = "/api.base.static.BaseStaticPortal/BatchAddAudioCategory"
+const OperationBaseStaticPortalBatchAddFile = "/api.base.static.BaseStaticPortal/BatchAddFile"
+const OperationBaseStaticPortalBatchAddFileCategory = "/api.base.static.BaseStaticPortal/BatchAddFileCategory"
+const OperationBaseStaticPortalBatchAddImage = "/api.base.static.BaseStaticPortal/BatchAddImage"
+const OperationBaseStaticPortalBatchAddImageCategory = "/api.base.static.BaseStaticPortal/BatchAddImageCategory"
+const OperationBaseStaticPortalBatchAddTag = "/api.base.static.BaseStaticPortal/BatchAddTag"
+const OperationBaseStaticPortalBatchAddVideo = "/api.base.static.BaseStaticPortal/BatchAddVideo"
+const OperationBaseStaticPortalBatchAddVideoCategory = "/api.base.static.BaseStaticPortal/BatchAddVideoCategory"
+const OperationBaseStaticPortalBatchEditAudio = "/api.base.static.BaseStaticPortal/BatchEditAudio"
+const OperationBaseStaticPortalBatchEditAudioCategory = "/api.base.static.BaseStaticPortal/BatchEditAudioCategory"
+const OperationBaseStaticPortalBatchEditFile = "/api.base.static.BaseStaticPortal/BatchEditFile"
+const OperationBaseStaticPortalBatchEditFileCategory = "/api.base.static.BaseStaticPortal/BatchEditFileCategory"
+const OperationBaseStaticPortalBatchEditImage = "/api.base.static.BaseStaticPortal/BatchEditImage"
+const OperationBaseStaticPortalBatchEditImageCategory = "/api.base.static.BaseStaticPortal/BatchEditImageCategory"
+const OperationBaseStaticPortalBatchEditTag = "/api.base.static.BaseStaticPortal/BatchEditTag"
+const OperationBaseStaticPortalBatchEditVideo = "/api.base.static.BaseStaticPortal/BatchEditVideo"
+const OperationBaseStaticPortalBatchEditVideoCategory = "/api.base.static.BaseStaticPortal/BatchEditVideoCategory"
 const OperationBaseStaticPortalCountAudio = "/api.base.static.BaseStaticPortal/CountAudio"
 const OperationBaseStaticPortalCountAudioCategory = "/api.base.static.BaseStaticPortal/CountAudioCategory"
 const OperationBaseStaticPortalCountFile = "/api.base.static.BaseStaticPortal/CountFile"
@@ -98,6 +116,7 @@ const OperationBaseStaticPortalMultiImage = "/api.base.static.BaseStaticPortal/M
 const OperationBaseStaticPortalMultiImageCategory = "/api.base.static.BaseStaticPortal/MultiImageCategory"
 const OperationBaseStaticPortalMultiSecret = "/api.base.static.BaseStaticPortal/MultiSecret"
 const OperationBaseStaticPortalMultiTag = "/api.base.static.BaseStaticPortal/MultiTag"
+const OperationBaseStaticPortalMultiUploadTask = "/api.base.static.BaseStaticPortal/MultiUploadTask"
 const OperationBaseStaticPortalMultiVideo = "/api.base.static.BaseStaticPortal/MultiVideo"
 const OperationBaseStaticPortalMultiVideoCategory = "/api.base.static.BaseStaticPortal/MultiVideoCategory"
 const OperationBaseStaticPortalQueryAudio = "/api.base.static.BaseStaticPortal/QueryAudio"
@@ -114,6 +133,7 @@ const OperationBaseStaticPortalQueryOneImage = "/api.base.static.BaseStaticPorta
 const OperationBaseStaticPortalQueryOneImageCategory = "/api.base.static.BaseStaticPortal/QueryOneImageCategory"
 const OperationBaseStaticPortalQueryOneSecret = "/api.base.static.BaseStaticPortal/QueryOneSecret"
 const OperationBaseStaticPortalQueryOneTag = "/api.base.static.BaseStaticPortal/QueryOneTag"
+const OperationBaseStaticPortalQueryOneUploadTask = "/api.base.static.BaseStaticPortal/QueryOneUploadTask"
 const OperationBaseStaticPortalQueryOneVideo = "/api.base.static.BaseStaticPortal/QueryOneVideo"
 const OperationBaseStaticPortalQueryOneVideoCategory = "/api.base.static.BaseStaticPortal/QueryOneVideoCategory"
 const OperationBaseStaticPortalQuerySecret = "/api.base.static.BaseStaticPortal/QuerySecret"
@@ -154,17 +174,53 @@ type BaseStaticPortalHTTPServer interface {
 	// AddVideoCategory 添加视频分类
 	AddVideoCategory(context.Context, *AddVideoCategoryPortalRequest) (*VideoCategoryPortalDetailReply, error)
 	// AllAudioCategory 获取所有音频分类
-	AllAudioCategory(context.Context, *emptypb.Empty) (*AudioCategoryPortalMultiReply, error)
+	AllAudioCategory(context.Context, *AllAudioCategoryPortalRequest) (*AudioCategoryPortalMultiReply, error)
 	// AllFileCategory 获取所有文件分类
-	AllFileCategory(context.Context, *emptypb.Empty) (*FileCategoryPortalMultiReply, error)
+	AllFileCategory(context.Context, *AllFileCategoryPortalRequest) (*FileCategoryPortalMultiReply, error)
 	// AllImageCategory 获取所有图片分类
-	AllImageCategory(context.Context, *emptypb.Empty) (*ImageCategoryPortalMultiReply, error)
+	AllImageCategory(context.Context, *AllImageCategoryPortalRequest) (*ImageCategoryPortalMultiReply, error)
 	// AllSecret 获取所有存储配置
-	AllSecret(context.Context, *emptypb.Empty) (*SecretPortalMultiReply, error)
+	AllSecret(context.Context, *AllSecretPortalRequest) (*SecretPortalMultiReply, error)
 	// AllTag 获取所有标签
-	AllTag(context.Context, *emptypb.Empty) (*TagPortalMultiReply, error)
+	AllTag(context.Context, *AllTagPortalRequest) (*TagPortalMultiReply, error)
 	// AllVideoCategory 获取所有视频分类
-	AllVideoCategory(context.Context, *emptypb.Empty) (*VideoCategoryPortalMultiReply, error)
+	AllVideoCategory(context.Context, *AllVideoCategoryPortalRequest) (*VideoCategoryPortalMultiReply, error)
+	// BatchAddAudio 批量添加音频
+	BatchAddAudio(context.Context, *BatchAddAudioPortalRequest) (*AudioPortalMultiReply, error)
+	// BatchAddAudioCategory 批量添加音频分类
+	BatchAddAudioCategory(context.Context, *BatchAddAudioCategoryPortalRequest) (*AudioCategoryPortalMultiReply, error)
+	// BatchAddFile 批量添加文件
+	BatchAddFile(context.Context, *BatchAddFilePortalRequest) (*FilePortalMultiReply, error)
+	// BatchAddFileCategory 批量添加文件分类
+	BatchAddFileCategory(context.Context, *BatchAddFileCategoryPortalRequest) (*FileCategoryPortalMultiReply, error)
+	// BatchAddImage 批量添加图片
+	BatchAddImage(context.Context, *BatchAddImagePortalRequest) (*ImagePortalMultiReply, error)
+	// BatchAddImageCategory 批量添加图片分类
+	BatchAddImageCategory(context.Context, *BatchAddImageCategoryPortalRequest) (*ImageCategoryPortalMultiReply, error)
+	// BatchAddTag 批量添加标签
+	BatchAddTag(context.Context, *BatchAddTagPortalRequest) (*TagPortalMultiReply, error)
+	// BatchAddVideo 批量添加视频
+	BatchAddVideo(context.Context, *BatchAddVideoPortalRequest) (*VideoPortalMultiReply, error)
+	// BatchAddVideoCategory 批量添加视频分类
+	BatchAddVideoCategory(context.Context, *BatchAddVideoCategoryPortalRequest) (*VideoCategoryPortalMultiReply, error)
+	// BatchEditAudio 批量编辑音频
+	BatchEditAudio(context.Context, *BatchEditAudioPortalRequest) (*AudioPortalMultiReply, error)
+	// BatchEditAudioCategory 批量编辑音频分类
+	BatchEditAudioCategory(context.Context, *BatchEditAudioCategoryPortalRequest) (*AudioCategoryPortalMultiReply, error)
+	// BatchEditFile 批量编辑文件
+	BatchEditFile(context.Context, *BatchEditFilePortalRequest) (*FilePortalMultiReply, error)
+	// BatchEditFileCategory 批量编辑文件分类
+	BatchEditFileCategory(context.Context, *BatchEditFileCategoryPortalRequest) (*FileCategoryPortalMultiReply, error)
+	// BatchEditImage 批量编辑图片
+	BatchEditImage(context.Context, *BatchEditImagePortalRequest) (*ImagePortalMultiReply, error)
+	// BatchEditImageCategory 批量编辑图片分类
+	BatchEditImageCategory(context.Context, *BatchEditImageCategoryPortalRequest) (*ImageCategoryPortalMultiReply, error)
+	// BatchEditTag 批量编辑标签
+	BatchEditTag(context.Context, *BatchEditTagPortalRequest) (*TagPortalMultiReply, error)
+	// BatchEditVideo 批量编辑视频
+	BatchEditVideo(context.Context, *BatchEditVideoPortalRequest) (*VideoPortalMultiReply, error)
+	// BatchEditVideoCategory 批量编辑视频分类
+	BatchEditVideoCategory(context.Context, *BatchEditVideoCategoryPortalRequest) (*VideoCategoryPortalMultiReply, error)
 	// CountAudio 查询音频数量
 	CountAudio(context.Context, *QueryAudioPortalRequest) (*v1.BigNum, error)
 	// CountAudioCategory 查询音频分类数量
@@ -291,6 +347,8 @@ type BaseStaticPortalHTTPServer interface {
 	MultiSecret(context.Context, *MultiSecretPortalRequest) (*SecretPortalMultiReply, error)
 	// MultiTag 批量获取标签详情
 	MultiTag(context.Context, *MultiTagPortalRequest) (*TagPortalMultiReply, error)
+	// MultiUploadTask 批量获取上传任务详情
+	MultiUploadTask(context.Context, *MultiUploadTaskPortalRequest) (*UploadTaskPortalMultiReply, error)
 	// MultiVideo 批量获取视频详情
 	MultiVideo(context.Context, *MultiVideoPortalRequest) (*VideoPortalMultiReply, error)
 	// MultiVideoCategory 批量获取视频分类详情
@@ -323,6 +381,8 @@ type BaseStaticPortalHTTPServer interface {
 	QueryOneSecret(context.Context, *QuerySecretPortalRequest) (*SecretPortalDetailReply, error)
 	// QueryOneTag 查询单个标签
 	QueryOneTag(context.Context, *QueryTagPortalRequest) (*TagPortalDetailReply, error)
+	// QueryOneUploadTask 查询单个上传任务
+	QueryOneUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error)
 	// QueryOneVideo 查询单个视频
 	QueryOneVideo(context.Context, *QueryVideoPortalRequest) (*VideoPortalDetailReply, error)
 	// QueryOneVideoCategory 查询单个视频分类
@@ -363,7 +423,9 @@ func RegisterBaseStaticPortalHTTPServer(s *http.Server, srv BaseStaticPortalHTTP
 	r := s.Route("/")
 	r.Handle("GET", "/api/base/static/portal/health", _BaseStaticPortal_Health0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/audio/add", _BaseStaticPortal_AddAudio0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/audio/batchAdd", _BaseStaticPortal_BatchAddAudio0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/audio/edit", _BaseStaticPortal_EditAudio0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/audio/batchEdit", _BaseStaticPortal_BatchEditAudio0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/static/portal/audio/detail", _BaseStaticPortal_DetailAudio0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/audio/multi", _BaseStaticPortal_MultiAudio0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/audio/del", _BaseStaticPortal_DelAudio0_HTTP_Handler(srv))
@@ -373,7 +435,9 @@ func RegisterBaseStaticPortalHTTPServer(s *http.Server, srv BaseStaticPortalHTTP
 	r.Handle("POST", "/api/base/static/portal/audio/list", _BaseStaticPortal_ListAudio0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/audio/restore", _BaseStaticPortal_RestoreAudio0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/audioCategory/add", _BaseStaticPortal_AddAudioCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/audioCategory/batchAdd", _BaseStaticPortal_BatchAddAudioCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/audioCategory/edit", _BaseStaticPortal_EditAudioCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/audioCategory/batchEdit", _BaseStaticPortal_BatchEditAudioCategory0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/static/portal/audioCategory/detail", _BaseStaticPortal_DetailAudioCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/audioCategory/multi", _BaseStaticPortal_MultiAudioCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/audioCategory/del", _BaseStaticPortal_DelAudioCategory0_HTTP_Handler(srv))
@@ -381,10 +445,12 @@ func RegisterBaseStaticPortalHTTPServer(s *http.Server, srv BaseStaticPortalHTTP
 	r.Handle("POST", "/api/base/static/portal/audioCategory/query", _BaseStaticPortal_QueryAudioCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/audioCategory/count", _BaseStaticPortal_CountAudioCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/audioCategory/list", _BaseStaticPortal_ListAudioCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/portal/audioCategory/all", _BaseStaticPortal_AllAudioCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/audioCategory/all", _BaseStaticPortal_AllAudioCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/audioCategory/restore", _BaseStaticPortal_RestoreAudioCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/file/add", _BaseStaticPortal_AddFile0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/file/batchAdd", _BaseStaticPortal_BatchAddFile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/file/edit", _BaseStaticPortal_EditFile0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/file/batchEdit", _BaseStaticPortal_BatchEditFile0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/static/portal/file/detail", _BaseStaticPortal_DetailFile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/file/multi", _BaseStaticPortal_MultiFile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/file/del", _BaseStaticPortal_DelFile0_HTTP_Handler(srv))
@@ -394,7 +460,9 @@ func RegisterBaseStaticPortalHTTPServer(s *http.Server, srv BaseStaticPortalHTTP
 	r.Handle("POST", "/api/base/static/portal/file/list", _BaseStaticPortal_ListFile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/file/restore", _BaseStaticPortal_RestoreFile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/fileCategory/add", _BaseStaticPortal_AddFileCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/fileCategory/batchAdd", _BaseStaticPortal_BatchAddFileCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/fileCategory/edit", _BaseStaticPortal_EditFileCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/fileCategory/batchEdit", _BaseStaticPortal_BatchEditFileCategory0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/static/portal/fileCategory/detail", _BaseStaticPortal_DetailFileCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/fileCategory/multi", _BaseStaticPortal_MultiFileCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/fileCategory/del", _BaseStaticPortal_DelFileCategory0_HTTP_Handler(srv))
@@ -402,10 +470,12 @@ func RegisterBaseStaticPortalHTTPServer(s *http.Server, srv BaseStaticPortalHTTP
 	r.Handle("POST", "/api/base/static/portal/fileCategory/query", _BaseStaticPortal_QueryFileCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/fileCategory/count", _BaseStaticPortal_CountFileCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/fileCategory/list", _BaseStaticPortal_ListFileCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/portal/fileCategory/all", _BaseStaticPortal_AllFileCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/fileCategory/all", _BaseStaticPortal_AllFileCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/fileCategory/restore", _BaseStaticPortal_RestoreFileCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/image/add", _BaseStaticPortal_AddImage0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/image/batchAdd", _BaseStaticPortal_BatchAddImage0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/image/edit", _BaseStaticPortal_EditImage0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/image/batchEdit", _BaseStaticPortal_BatchEditImage0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/static/portal/image/detail", _BaseStaticPortal_DetailImage0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/image/multi", _BaseStaticPortal_MultiImage0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/image/del", _BaseStaticPortal_DelImage0_HTTP_Handler(srv))
@@ -415,7 +485,9 @@ func RegisterBaseStaticPortalHTTPServer(s *http.Server, srv BaseStaticPortalHTTP
 	r.Handle("POST", "/api/base/static/portal/image/list", _BaseStaticPortal_ListImage0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/image/restore", _BaseStaticPortal_RestoreImage0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/imageCategory/add", _BaseStaticPortal_AddImageCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/imageCategory/batchAdd", _BaseStaticPortal_BatchAddImageCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/imageCategory/edit", _BaseStaticPortal_EditImageCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/imageCategory/batchEdit", _BaseStaticPortal_BatchEditImageCategory0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/static/portal/imageCategory/detail", _BaseStaticPortal_DetailImageCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/imageCategory/multi", _BaseStaticPortal_MultiImageCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/imageCategory/del", _BaseStaticPortal_DelImageCategory0_HTTP_Handler(srv))
@@ -423,7 +495,7 @@ func RegisterBaseStaticPortalHTTPServer(s *http.Server, srv BaseStaticPortalHTTP
 	r.Handle("POST", "/api/base/static/portal/imageCategory/query", _BaseStaticPortal_QueryImageCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/imageCategory/count", _BaseStaticPortal_CountImageCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/imageCategory/list", _BaseStaticPortal_ListImageCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/portal/imageCategory/all", _BaseStaticPortal_AllImageCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/imageCategory/all", _BaseStaticPortal_AllImageCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/imageCategory/restore", _BaseStaticPortal_RestoreImageCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/secret/add", _BaseStaticPortal_AddSecret0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/secret/edit", _BaseStaticPortal_EditSecret0_HTTP_Handler(srv))
@@ -434,12 +506,14 @@ func RegisterBaseStaticPortalHTTPServer(s *http.Server, srv BaseStaticPortalHTTP
 	r.Handle("POST", "/api/base/static/portal/secret/query", _BaseStaticPortal_QuerySecret0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/secret/count", _BaseStaticPortal_CountSecret0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/secret/list", _BaseStaticPortal_ListSecret0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/portal/secret/all", _BaseStaticPortal_AllSecret0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/secret/all", _BaseStaticPortal_AllSecret0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/secret/enable", _BaseStaticPortal_EnableSecret0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/secret/disable", _BaseStaticPortal_DisableSecret0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/secret/restore", _BaseStaticPortal_RestoreSecret0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/tag/add", _BaseStaticPortal_AddTag0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/tag/batchAdd", _BaseStaticPortal_BatchAddTag0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/tag/edit", _BaseStaticPortal_EditTag0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/tag/batchEdit", _BaseStaticPortal_BatchEditTag0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/static/portal/tag/detail", _BaseStaticPortal_DetailTag0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/tag/multi", _BaseStaticPortal_MultiTag0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/tag/del", _BaseStaticPortal_DelTag0_HTTP_Handler(srv))
@@ -447,13 +521,17 @@ func RegisterBaseStaticPortalHTTPServer(s *http.Server, srv BaseStaticPortalHTTP
 	r.Handle("POST", "/api/base/static/portal/tag/query", _BaseStaticPortal_QueryTag0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/tag/count", _BaseStaticPortal_CountTag0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/tag/list", _BaseStaticPortal_ListTag0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/portal/tag/all", _BaseStaticPortal_AllTag0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/tag/all", _BaseStaticPortal_AllTag0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/tag/restore", _BaseStaticPortal_RestoreTag0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/uploadTask/multi", _BaseStaticPortal_MultiUploadTask0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/uploadTask/queryOne", _BaseStaticPortal_QueryOneUploadTask0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/uploadTask/query", _BaseStaticPortal_QueryUploadTask0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/uploadTask/count", _BaseStaticPortal_CountUploadTask0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/uploadTask/list", _BaseStaticPortal_ListUploadTask0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/video/add", _BaseStaticPortal_AddVideo0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/video/batchAdd", _BaseStaticPortal_BatchAddVideo0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/video/edit", _BaseStaticPortal_EditVideo0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/video/batchEdit", _BaseStaticPortal_BatchEditVideo0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/static/portal/video/detail", _BaseStaticPortal_DetailVideo0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/video/multi", _BaseStaticPortal_MultiVideo0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/video/del", _BaseStaticPortal_DelVideo0_HTTP_Handler(srv))
@@ -463,7 +541,9 @@ func RegisterBaseStaticPortalHTTPServer(s *http.Server, srv BaseStaticPortalHTTP
 	r.Handle("POST", "/api/base/static/portal/video/list", _BaseStaticPortal_ListVideo0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/video/restore", _BaseStaticPortal_RestoreVideo0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/videoCategory/add", _BaseStaticPortal_AddVideoCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/videoCategory/batchAdd", _BaseStaticPortal_BatchAddVideoCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/videoCategory/edit", _BaseStaticPortal_EditVideoCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/videoCategory/batchEdit", _BaseStaticPortal_BatchEditVideoCategory0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/static/portal/videoCategory/detail", _BaseStaticPortal_DetailVideoCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/videoCategory/multi", _BaseStaticPortal_MultiVideoCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/videoCategory/del", _BaseStaticPortal_DelVideoCategory0_HTTP_Handler(srv))
@@ -471,7 +551,7 @@ func RegisterBaseStaticPortalHTTPServer(s *http.Server, srv BaseStaticPortalHTTP
 	r.Handle("POST", "/api/base/static/portal/videoCategory/query", _BaseStaticPortal_QueryVideoCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/videoCategory/count", _BaseStaticPortal_CountVideoCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/videoCategory/list", _BaseStaticPortal_ListVideoCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/portal/videoCategory/all", _BaseStaticPortal_AllVideoCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/videoCategory/all", _BaseStaticPortal_AllVideoCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/videoCategory/restore", _BaseStaticPortal_RestoreVideoCategory0_HTTP_Handler(srv))
 }
 
@@ -513,6 +593,25 @@ func _BaseStaticPortal_AddAudio0_HTTP_Handler(srv BaseStaticPortalHTTPServer) fu
 	}
 }
 
+func _BaseStaticPortal_BatchAddAudio0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchAddAudioPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchAddAudio)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchAddAudio(ctx, req.(*BatchAddAudioPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AudioPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseStaticPortal_EditAudio0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditAudioPortalRequest
@@ -528,6 +627,25 @@ func _BaseStaticPortal_EditAudio0_HTTP_Handler(srv BaseStaticPortalHTTPServer) f
 			return err
 		}
 		reply := out.(*AudioPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortal_BatchEditAudio0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchEditAudioPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchEditAudio)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchEditAudio(ctx, req.(*BatchEditAudioPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AudioPortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -703,6 +821,25 @@ func _BaseStaticPortal_AddAudioCategory0_HTTP_Handler(srv BaseStaticPortalHTTPSe
 	}
 }
 
+func _BaseStaticPortal_BatchAddAudioCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchAddAudioCategoryPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchAddAudioCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchAddAudioCategory(ctx, req.(*BatchAddAudioCategoryPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AudioCategoryPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseStaticPortal_EditAudioCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditAudioCategoryPortalRequest
@@ -718,6 +855,25 @@ func _BaseStaticPortal_EditAudioCategory0_HTTP_Handler(srv BaseStaticPortalHTTPS
 			return err
 		}
 		reply := out.(*AudioCategoryPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortal_BatchEditAudioCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchEditAudioCategoryPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchEditAudioCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchEditAudioCategory(ctx, req.(*BatchEditAudioCategoryPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AudioCategoryPortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -857,13 +1013,13 @@ func _BaseStaticPortal_ListAudioCategory0_HTTP_Handler(srv BaseStaticPortalHTTPS
 
 func _BaseStaticPortal_AllAudioCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllAudioCategoryPortalRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseStaticPortalAllAudioCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllAudioCategory(ctx, req.(*emptypb.Empty))
+			return srv.AllAudioCategory(ctx, req.(*AllAudioCategoryPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -912,6 +1068,25 @@ func _BaseStaticPortal_AddFile0_HTTP_Handler(srv BaseStaticPortalHTTPServer) fun
 	}
 }
 
+func _BaseStaticPortal_BatchAddFile0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchAddFilePortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchAddFile)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchAddFile(ctx, req.(*BatchAddFilePortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FilePortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseStaticPortal_EditFile0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditFilePortalRequest
@@ -927,6 +1102,25 @@ func _BaseStaticPortal_EditFile0_HTTP_Handler(srv BaseStaticPortalHTTPServer) fu
 			return err
 		}
 		reply := out.(*FilePortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortal_BatchEditFile0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchEditFilePortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchEditFile)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchEditFile(ctx, req.(*BatchEditFilePortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FilePortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1102,6 +1296,25 @@ func _BaseStaticPortal_AddFileCategory0_HTTP_Handler(srv BaseStaticPortalHTTPSer
 	}
 }
 
+func _BaseStaticPortal_BatchAddFileCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchAddFileCategoryPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchAddFileCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchAddFileCategory(ctx, req.(*BatchAddFileCategoryPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FileCategoryPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseStaticPortal_EditFileCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditFileCategoryPortalRequest
@@ -1117,6 +1330,25 @@ func _BaseStaticPortal_EditFileCategory0_HTTP_Handler(srv BaseStaticPortalHTTPSe
 			return err
 		}
 		reply := out.(*FileCategoryPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortal_BatchEditFileCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchEditFileCategoryPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchEditFileCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchEditFileCategory(ctx, req.(*BatchEditFileCategoryPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FileCategoryPortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1256,13 +1488,13 @@ func _BaseStaticPortal_ListFileCategory0_HTTP_Handler(srv BaseStaticPortalHTTPSe
 
 func _BaseStaticPortal_AllFileCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllFileCategoryPortalRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseStaticPortalAllFileCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllFileCategory(ctx, req.(*emptypb.Empty))
+			return srv.AllFileCategory(ctx, req.(*AllFileCategoryPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -1311,6 +1543,25 @@ func _BaseStaticPortal_AddImage0_HTTP_Handler(srv BaseStaticPortalHTTPServer) fu
 	}
 }
 
+func _BaseStaticPortal_BatchAddImage0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchAddImagePortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchAddImage)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchAddImage(ctx, req.(*BatchAddImagePortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ImagePortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseStaticPortal_EditImage0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditImagePortalRequest
@@ -1326,6 +1577,25 @@ func _BaseStaticPortal_EditImage0_HTTP_Handler(srv BaseStaticPortalHTTPServer) f
 			return err
 		}
 		reply := out.(*ImagePortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortal_BatchEditImage0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchEditImagePortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchEditImage)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchEditImage(ctx, req.(*BatchEditImagePortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ImagePortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1501,6 +1771,25 @@ func _BaseStaticPortal_AddImageCategory0_HTTP_Handler(srv BaseStaticPortalHTTPSe
 	}
 }
 
+func _BaseStaticPortal_BatchAddImageCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchAddImageCategoryPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchAddImageCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchAddImageCategory(ctx, req.(*BatchAddImageCategoryPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ImageCategoryPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseStaticPortal_EditImageCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditImageCategoryPortalRequest
@@ -1516,6 +1805,25 @@ func _BaseStaticPortal_EditImageCategory0_HTTP_Handler(srv BaseStaticPortalHTTPS
 			return err
 		}
 		reply := out.(*ImageCategoryPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortal_BatchEditImageCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchEditImageCategoryPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchEditImageCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchEditImageCategory(ctx, req.(*BatchEditImageCategoryPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ImageCategoryPortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1655,13 +1963,13 @@ func _BaseStaticPortal_ListImageCategory0_HTTP_Handler(srv BaseStaticPortalHTTPS
 
 func _BaseStaticPortal_AllImageCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllImageCategoryPortalRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseStaticPortalAllImageCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllImageCategory(ctx, req.(*emptypb.Empty))
+			return srv.AllImageCategory(ctx, req.(*AllImageCategoryPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -1864,13 +2172,13 @@ func _BaseStaticPortal_ListSecret0_HTTP_Handler(srv BaseStaticPortalHTTPServer) 
 
 func _BaseStaticPortal_AllSecret0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllSecretPortalRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseStaticPortalAllSecret)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllSecret(ctx, req.(*emptypb.Empty))
+			return srv.AllSecret(ctx, req.(*AllSecretPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -1957,6 +2265,25 @@ func _BaseStaticPortal_AddTag0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func
 	}
 }
 
+func _BaseStaticPortal_BatchAddTag0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchAddTagPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchAddTag)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchAddTag(ctx, req.(*BatchAddTagPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TagPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseStaticPortal_EditTag0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditTagPortalRequest
@@ -1972,6 +2299,25 @@ func _BaseStaticPortal_EditTag0_HTTP_Handler(srv BaseStaticPortalHTTPServer) fun
 			return err
 		}
 		reply := out.(*TagPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortal_BatchEditTag0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchEditTagPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchEditTag)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchEditTag(ctx, req.(*BatchEditTagPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TagPortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2111,13 +2457,13 @@ func _BaseStaticPortal_ListTag0_HTTP_Handler(srv BaseStaticPortalHTTPServer) fun
 
 func _BaseStaticPortal_AllTag0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllTagPortalRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseStaticPortalAllTag)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllTag(ctx, req.(*emptypb.Empty))
+			return srv.AllTag(ctx, req.(*AllTagPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -2143,6 +2489,44 @@ func _BaseStaticPortal_RestoreTag0_HTTP_Handler(srv BaseStaticPortalHTTPServer) 
 			return err
 		}
 		reply := out.(*TagPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortal_MultiUploadTask0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiUploadTaskPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalMultiUploadTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiUploadTask(ctx, req.(*MultiUploadTaskPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UploadTaskPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortal_QueryOneUploadTask0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryUploadTaskPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalQueryOneUploadTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneUploadTask(ctx, req.(*QueryUploadTaskPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UploadTaskPortalDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2223,6 +2607,25 @@ func _BaseStaticPortal_AddVideo0_HTTP_Handler(srv BaseStaticPortalHTTPServer) fu
 	}
 }
 
+func _BaseStaticPortal_BatchAddVideo0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchAddVideoPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchAddVideo)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchAddVideo(ctx, req.(*BatchAddVideoPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*VideoPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseStaticPortal_EditVideo0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditVideoPortalRequest
@@ -2238,6 +2641,25 @@ func _BaseStaticPortal_EditVideo0_HTTP_Handler(srv BaseStaticPortalHTTPServer) f
 			return err
 		}
 		reply := out.(*VideoPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortal_BatchEditVideo0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchEditVideoPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchEditVideo)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchEditVideo(ctx, req.(*BatchEditVideoPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*VideoPortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2413,6 +2835,25 @@ func _BaseStaticPortal_AddVideoCategory0_HTTP_Handler(srv BaseStaticPortalHTTPSe
 	}
 }
 
+func _BaseStaticPortal_BatchAddVideoCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchAddVideoCategoryPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchAddVideoCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchAddVideoCategory(ctx, req.(*BatchAddVideoCategoryPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*VideoCategoryPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseStaticPortal_EditVideoCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditVideoCategoryPortalRequest
@@ -2428,6 +2869,25 @@ func _BaseStaticPortal_EditVideoCategory0_HTTP_Handler(srv BaseStaticPortalHTTPS
 			return err
 		}
 		reply := out.(*VideoCategoryPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortal_BatchEditVideoCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchEditVideoCategoryPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalBatchEditVideoCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchEditVideoCategory(ctx, req.(*BatchEditVideoCategoryPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*VideoCategoryPortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2567,13 +3027,13 @@ func _BaseStaticPortal_ListVideoCategory0_HTTP_Handler(srv BaseStaticPortalHTTPS
 
 func _BaseStaticPortal_AllVideoCategory0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllVideoCategoryPortalRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseStaticPortalAllVideoCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllVideoCategory(ctx, req.(*emptypb.Empty))
+			return srv.AllVideoCategory(ctx, req.(*AllVideoCategoryPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -2625,17 +3085,53 @@ type BaseStaticPortalHTTPClient interface {
 	// AddVideoCategory 添加视频分类
 	AddVideoCategory(ctx context.Context, req *AddVideoCategoryPortalRequest, opts ...http.CallOption) (rsp *VideoCategoryPortalDetailReply, err error)
 	// AllAudioCategory 获取所有音频分类
-	AllAudioCategory(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AudioCategoryPortalMultiReply, err error)
+	AllAudioCategory(ctx context.Context, req *AllAudioCategoryPortalRequest, opts ...http.CallOption) (rsp *AudioCategoryPortalMultiReply, err error)
 	// AllFileCategory 获取所有文件分类
-	AllFileCategory(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *FileCategoryPortalMultiReply, err error)
+	AllFileCategory(ctx context.Context, req *AllFileCategoryPortalRequest, opts ...http.CallOption) (rsp *FileCategoryPortalMultiReply, err error)
 	// AllImageCategory 获取所有图片分类
-	AllImageCategory(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *ImageCategoryPortalMultiReply, err error)
+	AllImageCategory(ctx context.Context, req *AllImageCategoryPortalRequest, opts ...http.CallOption) (rsp *ImageCategoryPortalMultiReply, err error)
 	// AllSecret 获取所有存储配置
-	AllSecret(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *SecretPortalMultiReply, err error)
+	AllSecret(ctx context.Context, req *AllSecretPortalRequest, opts ...http.CallOption) (rsp *SecretPortalMultiReply, err error)
 	// AllTag 获取所有标签
-	AllTag(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
+	AllTag(ctx context.Context, req *AllTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
 	// AllVideoCategory 获取所有视频分类
-	AllVideoCategory(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *VideoCategoryPortalMultiReply, err error)
+	AllVideoCategory(ctx context.Context, req *AllVideoCategoryPortalRequest, opts ...http.CallOption) (rsp *VideoCategoryPortalMultiReply, err error)
+	// BatchAddAudio 批量添加音频
+	BatchAddAudio(ctx context.Context, req *BatchAddAudioPortalRequest, opts ...http.CallOption) (rsp *AudioPortalMultiReply, err error)
+	// BatchAddAudioCategory 批量添加音频分类
+	BatchAddAudioCategory(ctx context.Context, req *BatchAddAudioCategoryPortalRequest, opts ...http.CallOption) (rsp *AudioCategoryPortalMultiReply, err error)
+	// BatchAddFile 批量添加文件
+	BatchAddFile(ctx context.Context, req *BatchAddFilePortalRequest, opts ...http.CallOption) (rsp *FilePortalMultiReply, err error)
+	// BatchAddFileCategory 批量添加文件分类
+	BatchAddFileCategory(ctx context.Context, req *BatchAddFileCategoryPortalRequest, opts ...http.CallOption) (rsp *FileCategoryPortalMultiReply, err error)
+	// BatchAddImage 批量添加图片
+	BatchAddImage(ctx context.Context, req *BatchAddImagePortalRequest, opts ...http.CallOption) (rsp *ImagePortalMultiReply, err error)
+	// BatchAddImageCategory 批量添加图片分类
+	BatchAddImageCategory(ctx context.Context, req *BatchAddImageCategoryPortalRequest, opts ...http.CallOption) (rsp *ImageCategoryPortalMultiReply, err error)
+	// BatchAddTag 批量添加标签
+	BatchAddTag(ctx context.Context, req *BatchAddTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
+	// BatchAddVideo 批量添加视频
+	BatchAddVideo(ctx context.Context, req *BatchAddVideoPortalRequest, opts ...http.CallOption) (rsp *VideoPortalMultiReply, err error)
+	// BatchAddVideoCategory 批量添加视频分类
+	BatchAddVideoCategory(ctx context.Context, req *BatchAddVideoCategoryPortalRequest, opts ...http.CallOption) (rsp *VideoCategoryPortalMultiReply, err error)
+	// BatchEditAudio 批量编辑音频
+	BatchEditAudio(ctx context.Context, req *BatchEditAudioPortalRequest, opts ...http.CallOption) (rsp *AudioPortalMultiReply, err error)
+	// BatchEditAudioCategory 批量编辑音频分类
+	BatchEditAudioCategory(ctx context.Context, req *BatchEditAudioCategoryPortalRequest, opts ...http.CallOption) (rsp *AudioCategoryPortalMultiReply, err error)
+	// BatchEditFile 批量编辑文件
+	BatchEditFile(ctx context.Context, req *BatchEditFilePortalRequest, opts ...http.CallOption) (rsp *FilePortalMultiReply, err error)
+	// BatchEditFileCategory 批量编辑文件分类
+	BatchEditFileCategory(ctx context.Context, req *BatchEditFileCategoryPortalRequest, opts ...http.CallOption) (rsp *FileCategoryPortalMultiReply, err error)
+	// BatchEditImage 批量编辑图片
+	BatchEditImage(ctx context.Context, req *BatchEditImagePortalRequest, opts ...http.CallOption) (rsp *ImagePortalMultiReply, err error)
+	// BatchEditImageCategory 批量编辑图片分类
+	BatchEditImageCategory(ctx context.Context, req *BatchEditImageCategoryPortalRequest, opts ...http.CallOption) (rsp *ImageCategoryPortalMultiReply, err error)
+	// BatchEditTag 批量编辑标签
+	BatchEditTag(ctx context.Context, req *BatchEditTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
+	// BatchEditVideo 批量编辑视频
+	BatchEditVideo(ctx context.Context, req *BatchEditVideoPortalRequest, opts ...http.CallOption) (rsp *VideoPortalMultiReply, err error)
+	// BatchEditVideoCategory 批量编辑视频分类
+	BatchEditVideoCategory(ctx context.Context, req *BatchEditVideoCategoryPortalRequest, opts ...http.CallOption) (rsp *VideoCategoryPortalMultiReply, err error)
 	// CountAudio 查询音频数量
 	CountAudio(ctx context.Context, req *QueryAudioPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountAudioCategory 查询音频分类数量
@@ -2762,6 +3258,8 @@ type BaseStaticPortalHTTPClient interface {
 	MultiSecret(ctx context.Context, req *MultiSecretPortalRequest, opts ...http.CallOption) (rsp *SecretPortalMultiReply, err error)
 	// MultiTag 批量获取标签详情
 	MultiTag(ctx context.Context, req *MultiTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
+	// MultiUploadTask 批量获取上传任务详情
+	MultiUploadTask(ctx context.Context, req *MultiUploadTaskPortalRequest, opts ...http.CallOption) (rsp *UploadTaskPortalMultiReply, err error)
 	// MultiVideo 批量获取视频详情
 	MultiVideo(ctx context.Context, req *MultiVideoPortalRequest, opts ...http.CallOption) (rsp *VideoPortalMultiReply, err error)
 	// MultiVideoCategory 批量获取视频分类详情
@@ -2794,6 +3292,8 @@ type BaseStaticPortalHTTPClient interface {
 	QueryOneSecret(ctx context.Context, req *QuerySecretPortalRequest, opts ...http.CallOption) (rsp *SecretPortalDetailReply, err error)
 	// QueryOneTag 查询单个标签
 	QueryOneTag(ctx context.Context, req *QueryTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalDetailReply, err error)
+	// QueryOneUploadTask 查询单个上传任务
+	QueryOneUploadTask(ctx context.Context, req *QueryUploadTaskPortalRequest, opts ...http.CallOption) (rsp *UploadTaskPortalDetailReply, err error)
 	// QueryOneVideo 查询单个视频
 	QueryOneVideo(ctx context.Context, req *QueryVideoPortalRequest, opts ...http.CallOption) (rsp *VideoPortalDetailReply, err error)
 	// QueryOneVideoCategory 查询单个视频分类
@@ -3019,16 +3519,17 @@ func (c *BaseStaticPortalHTTPClientImpl) AddVideoCategory(ctx context.Context, i
 }
 
 // AllAudioCategory 获取所有音频分类
-func (c *BaseStaticPortalHTTPClientImpl) AllAudioCategory(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*AudioCategoryPortalMultiReply, error) {
+func (c *BaseStaticPortalHTTPClientImpl) AllAudioCategory(ctx context.Context, in *AllAudioCategoryPortalRequest, opts ...http.CallOption) (*AudioCategoryPortalMultiReply, error) {
 	var out AudioCategoryPortalMultiReply
 	pattern := "/api/base/static/portal/audioCategory/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticPortalAllAudioCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3036,16 +3537,17 @@ func (c *BaseStaticPortalHTTPClientImpl) AllAudioCategory(ctx context.Context, i
 }
 
 // AllFileCategory 获取所有文件分类
-func (c *BaseStaticPortalHTTPClientImpl) AllFileCategory(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*FileCategoryPortalMultiReply, error) {
+func (c *BaseStaticPortalHTTPClientImpl) AllFileCategory(ctx context.Context, in *AllFileCategoryPortalRequest, opts ...http.CallOption) (*FileCategoryPortalMultiReply, error) {
 	var out FileCategoryPortalMultiReply
 	pattern := "/api/base/static/portal/fileCategory/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticPortalAllFileCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3053,16 +3555,17 @@ func (c *BaseStaticPortalHTTPClientImpl) AllFileCategory(ctx context.Context, in
 }
 
 // AllImageCategory 获取所有图片分类
-func (c *BaseStaticPortalHTTPClientImpl) AllImageCategory(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*ImageCategoryPortalMultiReply, error) {
+func (c *BaseStaticPortalHTTPClientImpl) AllImageCategory(ctx context.Context, in *AllImageCategoryPortalRequest, opts ...http.CallOption) (*ImageCategoryPortalMultiReply, error) {
 	var out ImageCategoryPortalMultiReply
 	pattern := "/api/base/static/portal/imageCategory/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticPortalAllImageCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3070,16 +3573,17 @@ func (c *BaseStaticPortalHTTPClientImpl) AllImageCategory(ctx context.Context, i
 }
 
 // AllSecret 获取所有存储配置
-func (c *BaseStaticPortalHTTPClientImpl) AllSecret(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*SecretPortalMultiReply, error) {
+func (c *BaseStaticPortalHTTPClientImpl) AllSecret(ctx context.Context, in *AllSecretPortalRequest, opts ...http.CallOption) (*SecretPortalMultiReply, error) {
 	var out SecretPortalMultiReply
 	pattern := "/api/base/static/portal/secret/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticPortalAllSecret),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3087,16 +3591,17 @@ func (c *BaseStaticPortalHTTPClientImpl) AllSecret(ctx context.Context, in *empt
 }
 
 // AllTag 获取所有标签
-func (c *BaseStaticPortalHTTPClientImpl) AllTag(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*TagPortalMultiReply, error) {
+func (c *BaseStaticPortalHTTPClientImpl) AllTag(ctx context.Context, in *AllTagPortalRequest, opts ...http.CallOption) (*TagPortalMultiReply, error) {
 	var out TagPortalMultiReply
 	pattern := "/api/base/static/portal/tag/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticPortalAllTag),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3104,16 +3609,341 @@ func (c *BaseStaticPortalHTTPClientImpl) AllTag(ctx context.Context, in *emptypb
 }
 
 // AllVideoCategory 获取所有视频分类
-func (c *BaseStaticPortalHTTPClientImpl) AllVideoCategory(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*VideoCategoryPortalMultiReply, error) {
+func (c *BaseStaticPortalHTTPClientImpl) AllVideoCategory(ctx context.Context, in *AllVideoCategoryPortalRequest, opts ...http.CallOption) (*VideoCategoryPortalMultiReply, error) {
 	var out VideoCategoryPortalMultiReply
 	pattern := "/api/base/static/portal/videoCategory/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticPortalAllVideoCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchAddAudio 批量添加音频
+func (c *BaseStaticPortalHTTPClientImpl) BatchAddAudio(ctx context.Context, in *BatchAddAudioPortalRequest, opts ...http.CallOption) (*AudioPortalMultiReply, error) {
+	var out AudioPortalMultiReply
+	pattern := "/api/base/static/portal/audio/batchAdd"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchAddAudio),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchAddAudioCategory 批量添加音频分类
+func (c *BaseStaticPortalHTTPClientImpl) BatchAddAudioCategory(ctx context.Context, in *BatchAddAudioCategoryPortalRequest, opts ...http.CallOption) (*AudioCategoryPortalMultiReply, error) {
+	var out AudioCategoryPortalMultiReply
+	pattern := "/api/base/static/portal/audioCategory/batchAdd"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchAddAudioCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchAddFile 批量添加文件
+func (c *BaseStaticPortalHTTPClientImpl) BatchAddFile(ctx context.Context, in *BatchAddFilePortalRequest, opts ...http.CallOption) (*FilePortalMultiReply, error) {
+	var out FilePortalMultiReply
+	pattern := "/api/base/static/portal/file/batchAdd"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchAddFile),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchAddFileCategory 批量添加文件分类
+func (c *BaseStaticPortalHTTPClientImpl) BatchAddFileCategory(ctx context.Context, in *BatchAddFileCategoryPortalRequest, opts ...http.CallOption) (*FileCategoryPortalMultiReply, error) {
+	var out FileCategoryPortalMultiReply
+	pattern := "/api/base/static/portal/fileCategory/batchAdd"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchAddFileCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchAddImage 批量添加图片
+func (c *BaseStaticPortalHTTPClientImpl) BatchAddImage(ctx context.Context, in *BatchAddImagePortalRequest, opts ...http.CallOption) (*ImagePortalMultiReply, error) {
+	var out ImagePortalMultiReply
+	pattern := "/api/base/static/portal/image/batchAdd"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchAddImage),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchAddImageCategory 批量添加图片分类
+func (c *BaseStaticPortalHTTPClientImpl) BatchAddImageCategory(ctx context.Context, in *BatchAddImageCategoryPortalRequest, opts ...http.CallOption) (*ImageCategoryPortalMultiReply, error) {
+	var out ImageCategoryPortalMultiReply
+	pattern := "/api/base/static/portal/imageCategory/batchAdd"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchAddImageCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchAddTag 批量添加标签
+func (c *BaseStaticPortalHTTPClientImpl) BatchAddTag(ctx context.Context, in *BatchAddTagPortalRequest, opts ...http.CallOption) (*TagPortalMultiReply, error) {
+	var out TagPortalMultiReply
+	pattern := "/api/base/static/portal/tag/batchAdd"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchAddTag),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchAddVideo 批量添加视频
+func (c *BaseStaticPortalHTTPClientImpl) BatchAddVideo(ctx context.Context, in *BatchAddVideoPortalRequest, opts ...http.CallOption) (*VideoPortalMultiReply, error) {
+	var out VideoPortalMultiReply
+	pattern := "/api/base/static/portal/video/batchAdd"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchAddVideo),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchAddVideoCategory 批量添加视频分类
+func (c *BaseStaticPortalHTTPClientImpl) BatchAddVideoCategory(ctx context.Context, in *BatchAddVideoCategoryPortalRequest, opts ...http.CallOption) (*VideoCategoryPortalMultiReply, error) {
+	var out VideoCategoryPortalMultiReply
+	pattern := "/api/base/static/portal/videoCategory/batchAdd"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchAddVideoCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchEditAudio 批量编辑音频
+func (c *BaseStaticPortalHTTPClientImpl) BatchEditAudio(ctx context.Context, in *BatchEditAudioPortalRequest, opts ...http.CallOption) (*AudioPortalMultiReply, error) {
+	var out AudioPortalMultiReply
+	pattern := "/api/base/static/portal/audio/batchEdit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchEditAudio),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchEditAudioCategory 批量编辑音频分类
+func (c *BaseStaticPortalHTTPClientImpl) BatchEditAudioCategory(ctx context.Context, in *BatchEditAudioCategoryPortalRequest, opts ...http.CallOption) (*AudioCategoryPortalMultiReply, error) {
+	var out AudioCategoryPortalMultiReply
+	pattern := "/api/base/static/portal/audioCategory/batchEdit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchEditAudioCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchEditFile 批量编辑文件
+func (c *BaseStaticPortalHTTPClientImpl) BatchEditFile(ctx context.Context, in *BatchEditFilePortalRequest, opts ...http.CallOption) (*FilePortalMultiReply, error) {
+	var out FilePortalMultiReply
+	pattern := "/api/base/static/portal/file/batchEdit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchEditFile),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchEditFileCategory 批量编辑文件分类
+func (c *BaseStaticPortalHTTPClientImpl) BatchEditFileCategory(ctx context.Context, in *BatchEditFileCategoryPortalRequest, opts ...http.CallOption) (*FileCategoryPortalMultiReply, error) {
+	var out FileCategoryPortalMultiReply
+	pattern := "/api/base/static/portal/fileCategory/batchEdit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchEditFileCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchEditImage 批量编辑图片
+func (c *BaseStaticPortalHTTPClientImpl) BatchEditImage(ctx context.Context, in *BatchEditImagePortalRequest, opts ...http.CallOption) (*ImagePortalMultiReply, error) {
+	var out ImagePortalMultiReply
+	pattern := "/api/base/static/portal/image/batchEdit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchEditImage),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchEditImageCategory 批量编辑图片分类
+func (c *BaseStaticPortalHTTPClientImpl) BatchEditImageCategory(ctx context.Context, in *BatchEditImageCategoryPortalRequest, opts ...http.CallOption) (*ImageCategoryPortalMultiReply, error) {
+	var out ImageCategoryPortalMultiReply
+	pattern := "/api/base/static/portal/imageCategory/batchEdit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchEditImageCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchEditTag 批量编辑标签
+func (c *BaseStaticPortalHTTPClientImpl) BatchEditTag(ctx context.Context, in *BatchEditTagPortalRequest, opts ...http.CallOption) (*TagPortalMultiReply, error) {
+	var out TagPortalMultiReply
+	pattern := "/api/base/static/portal/tag/batchEdit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchEditTag),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchEditVideo 批量编辑视频
+func (c *BaseStaticPortalHTTPClientImpl) BatchEditVideo(ctx context.Context, in *BatchEditVideoPortalRequest, opts ...http.CallOption) (*VideoPortalMultiReply, error) {
+	var out VideoPortalMultiReply
+	pattern := "/api/base/static/portal/video/batchEdit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchEditVideo),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchEditVideoCategory 批量编辑视频分类
+func (c *BaseStaticPortalHTTPClientImpl) BatchEditVideoCategory(ctx context.Context, in *BatchEditVideoCategoryPortalRequest, opts ...http.CallOption) (*VideoCategoryPortalMultiReply, error) {
+	var out VideoCategoryPortalMultiReply
+	pattern := "/api/base/static/portal/videoCategory/batchEdit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalBatchEditVideoCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -4243,6 +5073,24 @@ func (c *BaseStaticPortalHTTPClientImpl) MultiTag(ctx context.Context, in *Multi
 	return &out, nil
 }
 
+// MultiUploadTask 批量获取上传任务详情
+func (c *BaseStaticPortalHTTPClientImpl) MultiUploadTask(ctx context.Context, in *MultiUploadTaskPortalRequest, opts ...http.CallOption) (*UploadTaskPortalMultiReply, error) {
+	var out UploadTaskPortalMultiReply
+	pattern := "/api/base/static/portal/uploadTask/multi"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalMultiUploadTask),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // MultiVideo 批量获取视频详情
 func (c *BaseStaticPortalHTTPClientImpl) MultiVideo(ctx context.Context, in *MultiVideoPortalRequest, opts ...http.CallOption) (*VideoPortalMultiReply, error) {
 	var out VideoPortalMultiReply
@@ -4522,6 +5370,24 @@ func (c *BaseStaticPortalHTTPClientImpl) QueryOneTag(ctx context.Context, in *Qu
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticPortalQueryOneTag),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneUploadTask 查询单个上传任务
+func (c *BaseStaticPortalHTTPClientImpl) QueryOneUploadTask(ctx context.Context, in *QueryUploadTaskPortalRequest, opts ...http.CallOption) (*UploadTaskPortalDetailReply, error) {
+	var out UploadTaskPortalDetailReply
+	pattern := "/api/base/static/portal/uploadTask/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalQueryOneUploadTask),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

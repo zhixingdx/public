@@ -60,7 +60,10 @@ message OneMiniprogramRequest {
 }
 
 message MultiMiniprogramRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
   string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
@@ -93,7 +96,10 @@ message AddMiniprogramRequest {
 }
 
 message BatchAddMiniprogramRequest {
-  repeated AddMiniprogramRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated AddMiniprogramRequest data = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
@@ -125,7 +131,10 @@ message EditMiniprogramRequest {
 }
 
 message BatchEditMiniprogramRequest {
-  repeated EditMiniprogramRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  repeated EditMiniprogramRequest data = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
@@ -195,9 +204,12 @@ message QueryMiniprogramRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -264,9 +276,12 @@ message ListMiniprogramRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

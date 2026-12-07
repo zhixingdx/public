@@ -5,11 +5,45 @@ option java_multiple_files = true;
 option java_package = "api.base.user";
 
 import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
 import "apicommon/v1/common.proto";
 import "base/user/v1/auto_message.proto";
 import "base/user/v1/plus_message.proto";
 
 service BaseUserManagePlus {
+  // 获取全局认证配置详情
+  rpc DetailAuth(google.protobuf.Empty) returns (AuthDetailReply) {
+    option (google.api.http) = {
+      get: "/api/base/user/manage/auth/detail"
+    };
+  }
+  // 编辑全局认证配置
+  rpc EditAuth(EditAuthRequest) returns (AuthDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/user/manage/auth/edit"
+      body: "*"
+    };
+  }
+  // 获取全局认证配置缓存
+  rpc GetAuthCache(google.protobuf.Empty) returns (AuthDetailReply) {
+    option (google.api.http) = {
+      get: "/api/base/user/manage/auth/getCache"
+    };
+  }
+  // 设置全局认证配置缓存
+  rpc SetAuthCache(google.protobuf.Empty) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post: "/api/base/user/manage/auth/setCache"
+      body: "*"
+    };
+  }
+  // 删除全局认证配置缓存
+  rpc DelAuthCache(google.protobuf.Empty) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post: "/api/base/user/manage/auth/delCache"
+      body: "*"
+    };
+  }
   // 根据已确认归档重建停用用户，返回新的用户 ID。
   rpc RestoreUser(RestoreUserRequest) returns (api.apicommon.Str) {
     option (google.api.http) = {
@@ -50,15 +84,15 @@ service BaseUserManagePlus {
       body : "*"
     };
   }
-  // 查询当前租户最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
-  rpc GetProfileBackfill(TargetTenantRequest) returns (ProfileBackfillReply) {
+  // 查询全局最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
+  rpc GetProfileBackfill(google.protobuf.Empty) returns (ProfileBackfillReply) {
     option (google.api.http) = {
       get : "/api/base/user/manage/user/profileBackfill"
     };
   }
-  // [仅内部 gRPC] 按显式目标租户读取用户不脱敏资料并写入敏感读取审计，供后台管理流程调用。
+  // [仅内部 gRPC] 读取全局用户不脱敏资料并写入敏感读取审计，供后台管理流程调用。
   rpc DetailUserWithoutMask(OneUserRequest) returns (UserDetailReply);
 
-  // [仅内部 gRPC] 按显式目标租户精确查询单个用户，供后台开通流程调用。
-  rpc QueryOneUser(ManageUserLookupRequest) returns (UserDetailReply);
+  // [仅内部 gRPC] 精确查询单个全局用户，供后台开通流程调用。
+  rpc QueryOneUser(UserLookupRequest) returns (UserDetailReply);
 }

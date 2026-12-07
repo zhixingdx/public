@@ -18,6 +18,7 @@ service BaseSubscriptionManagePlus {
   rpc Cancel(OneSubscriptionRequest) returns (api.apicommon.Bool) {
     option (google.api.http) = {post: "/api/base/subscription/manage/subscription/cancel", body: "*"};
   }
+  // 调整订阅配额上限。
   rpc SetQuotaLimit(SetQuotaLimitRequest) returns (api.apicommon.Bool) {
     option (google.api.http) = {post: "/api/base/subscription/manage/quota/setLimit", body: "*"};
   }
