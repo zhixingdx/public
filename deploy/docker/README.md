@@ -26,6 +26,8 @@ OIPIVOT_ADMIN_PHONE=13800000000 ./base/start.sh
 docker compose --env-file base/.env.local -f base/compose.yaml up -d --no-deps --force-recreate base-artifact
 ```
 
+审计采集器以 UID 10001 写入和轮换日志。初始化使用本部署固定版本的 Redis 镜像设置审计挂载目录权限，宿主部署账号可读取日志用于冷备份。首次启动、升级旧版可公开写入的目录或跨主机恢复时，需要该镜像已缓存或可拉取。
+
 ## 备份与恢复
 
 在部署包目录执行下列命令。备份包含私钥与业务数据，目录应放在仅管理员可读的加密存储。先停止本项目全部容器，保留数据卷。备份工具会拒绝复制仍在使用的卷。

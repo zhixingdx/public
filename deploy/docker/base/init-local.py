@@ -12,7 +12,7 @@ import tempfile
 import sys
 
 from state import (CORE_SERVICES, EXTENDED_SERVICES, REMOTE_TRANSFER_PROCESSOR, STATIC_TRANSFER_POLICY,
-                   TRANSFER_PROCESSOR, check_material, configure_login, existing_volumes, layout, upgrade_artifact_seeds)
+                   TRANSFER_PROCESSOR, check_material, configure_login, existing_volumes, layout, prepare_audit_events, upgrade_artifact_seeds)
 
 here = Path(__file__).resolve().parent
 
@@ -30,7 +30,7 @@ def run(*args):
     subprocess.run(args, check=True, stdout=subprocess.DEVNULL)
 
 
-def prepare(root):
+def prepare(root, image):
     web = root / "web-tls"
     web.mkdir()
     run("mkcert", "-cert-file", web / "cert.pem", "-key-file", web / "key.pem",
@@ -54,10 +54,7 @@ def prepare(root):
         tls.chmod(0o755)
         for path in tls.iterdir():
             path.chmod(0o444)
-    # 配置根目录仅本机用户能进入，挂载点单独授予容器 UID 访问。
-    events = root / "audit-events"
-    events.mkdir()
-    events.chmod(0o777)
+    prepare_audit_events(root, image)
     sql = []
     write(root / "db-root", secrets.token_hex(24))
     for service in CORE_SERVICES:
@@ -233,7 +230,7 @@ def initialize_extended(target):
 # 串行化同一部署目录的首次初始化，临时文件与最终文件位于同一文件系统。
 lock = os.open(here, os.O_RDONLY)
 fcntl.flock(lock, fcntl.LOCK_EX)
-target, _, volumes, _ = layout(init_origin=True)
+target, _, volumes, image = layout(init_origin=True)
 has_volumes = bool(existing_volumes(volumes))
 if target.is_dir() and not any(target.iterdir()) and not has_volumes:
     target.rmdir()
@@ -247,8 +244,11 @@ if not target.exists():
     with tempfile.TemporaryDirectory(dir=target.parent) as staging:
         root = Path(staging) / ".local"
         root.mkdir()
-        prepare(root)
+        prepare(root, image)
         root.rename(target)
+elif not (target / "audit-events").exists() or (target / "audit-events").stat().st_mode & 0o002:
+    # 已收紧的部署保留自定义权限，只升级旧安装产生的公共写目录。
+    prepare_audit_events(target, image)
 configure_login(target / "iam/login.local.yaml", login_template((target / "staff-password").read_text()), phone)
 tenant_identity = target / "tenant-identity"
 if not tenant_identity.exists():

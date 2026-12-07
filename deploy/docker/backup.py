@@ -14,7 +14,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "base"))
-from state import check_material, existing_volumes, layout
+from state import check_material, existing_volumes, layout, prepare_audit_events
 
 
 def docker(*args):
@@ -97,6 +97,8 @@ def restore(source):
         if any(dst.exists() for _, dst in files) or existing_volumes(volumes) or docker(
                 "ps", "-aq", "--filter", "label=com.docker.compose.project=" + project):
             raise SystemExit("请恢复到新的部署目录及空 Compose 项目；目标已有配置、容器或卷。")
+        # 跨主机恢复时，归档中的数字属主可能与当前 Docker 映射不同。
+        prepare_audit_events(stage / "state", image)
         # 本次恢复独占的新卷才允许回滚，保留其他项目和并发操作的文件。
         attempt = uuid.uuid4().hex
         created = []

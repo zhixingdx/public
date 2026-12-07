@@ -29,6 +29,38 @@ def existing_volumes(volumes):
     return {k: v for k, v in volumes.items() if v in names}
 
 
+def prepare_audit_events(root, image):
+    events = root / "audit-events"
+    if events.is_symlink():
+        raise SystemExit("审计目录不能是符号链接。")
+    # 从 Docker 的 UID 映射设置权限；目录保留部署者的组，便于宿主冷备份。
+    # 仅挂载日志目录。采集器以 UID 10001 轮换文件，新日志继承目录所属组。
+    script = """
+        cd /events
+        group=$(stat -c %g .)
+        [ ! -L audit.jsonl ]
+        if [ ! -e audit.jsonl ]; then (umask 077; set -C; : > audit.jsonl); fi
+        for log in audit.jsonl audit-*.jsonl audit-*.jsonl.gz; do
+            [ ! -L "$log" ]
+            [ -e "$log" ] || continue
+            [ -f "$log" ] && [ "$(stat -c %h "$log")" = 1 ] || exit 1
+            chown "10001:$group" "$log"
+            chmod 0640 "$log"
+        done
+        chown "10001:$group" .
+        chmod 2770 .
+    """
+    # 缺失目录只在初始化成功后出现，拉取镜像失败时可直接重试。
+    with tempfile.TemporaryDirectory(dir=root) as staging:
+        mount = events if events.exists() else Path(staging) / events.name
+        mount.mkdir(mode=0o700, exist_ok=True)
+        subprocess.run(["docker", "run", "--rm", "--network", "none", "--read-only",
+                        "--platform", "linux/amd64", "--user", "0:0", "--entrypoint", "sh",
+                        "-v", f"{mount}:/events", image, "-ec", script], check=True)
+        if mount != events:
+            mount.rename(events)
+
+
 def configure_login(path, template, phone):
     current = path.read_text()
     password_only = template.split("  third_oauth:", 1)[0]
