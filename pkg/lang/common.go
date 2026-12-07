@@ -441,3 +441,18 @@ func (c *CommonLang) GetCacheMGetFailMsg(ctx context.Context, langs ...string) s
 func (c *CommonLang) GetCacheMDelFailMsg(ctx context.Context, langs ...string) string {
 	return c.getMsg(ctx, cacheMDelFailKey, nil, langs...)
 }
+
+// GetPasswordTooShortMsg 返回新设口令规则的本地化提示。
+func (c *CommonLang) GetPasswordTooShortMsg(ctx context.Context, langs ...string) string {
+	return c.getMsg(ctx, passwordTooShort, nil, langs...)
+}
+
+// GetPasswordClassesMsg 返回新设口令规则的本地化提示。
+func (c *CommonLang) GetPasswordClassesMsg(ctx context.Context, langs ...string) string {
+	return c.getMsg(ctx, passwordClasses, nil, langs...)
+}
+
+// GetPasswordMatchesAccountMsg 返回新设口令规则的本地化提示。
+func (c *CommonLang) GetPasswordMatchesAccountMsg(ctx context.Context, langs ...string) string {
+	return c.getMsg(ctx, passwordMatchesAccount, nil, langs...)
+}

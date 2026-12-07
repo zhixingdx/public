@@ -63,11 +63,14 @@ const (
 	needReLoginKey               MsgKey = "need_re_login"                // 需要重新登录
 	accountDisabledKey           MsgKey = "account_disabled"             // 账号已禁用
 	pleaseChangePasswordKey      MsgKey = "please_change_password"       // 请修改密码
-	passwordErrorKey             MsgKey = "password_error"               // 密码错误
-	noPermissionKey              MsgKey = "no_permission"                // 无权限
-	notConfiguredKey             MsgKey = "not_configured"               // 未配置
-	canNotEmptyKey               MsgKey = "can_not_empty"                // 不能为空
-	expiredKey                   MsgKey = "expired"                      // 已过期
+	passwordTooShort             MsgKey = "password_too_short"
+	passwordClasses              MsgKey = "password_classes"
+	passwordMatchesAccount       MsgKey = "password_matches_account"
+	passwordErrorKey             MsgKey = "password_error" // 密码错误
+	noPermissionKey              MsgKey = "no_permission"  // 无权限
+	notConfiguredKey             MsgKey = "not_configured" // 未配置
+	canNotEmptyKey               MsgKey = "can_not_empty"  // 不能为空
+	expiredKey                   MsgKey = "expired"        // 已过期
 
 	// 数据相关错误消息键
 	dataAbnormalKey        MsgKey = "data_abnormal"         // 数据异常
@@ -338,8 +341,8 @@ const (
 // 默认语言的 msg 配置 英语
 var dfMsgMap = map[MsgKey]*i18n.Message{
 	parameterErrorKey:            {ID: parameterErrorKey.String(), Other: "Parameter error, please check your parameters"},
-	getMetadataFailKey:                {ID: getMetadataFailKey.String(), Other: "Get metadata failed"},
-	getMetadataConversionFailKey:      {ID: getMetadataConversionFailKey.String(), Other: "metadata {{.Source}} conversion to {{.Target}} failed"},
+	getMetadataFailKey:           {ID: getMetadataFailKey.String(), Other: "Get metadata failed"},
+	getMetadataConversionFailKey: {ID: getMetadataConversionFailKey.String(), Other: "metadata {{.Source}} conversion to {{.Target}} failed"},
 	missingMetadataKey: {
 		ID:    missingMetadataKey.String(),
 		Other: "Missing metadata {{.Name}}, please check whether the transmission link is enabled for metadata transmission and pass the value",
@@ -355,6 +358,9 @@ var dfMsgMap = map[MsgKey]*i18n.Message{
 	needReLoginKey:          {ID: needReLoginKey.String(), Other: "Need to re login"},
 	accountDisabledKey:      {ID: accountDisabledKey.String(), Other: "Account has been disabled"},
 	pleaseChangePasswordKey: {ID: pleaseChangePasswordKey.String(), Other: "Please change your password first"},
+	passwordTooShort:        {ID: passwordTooShort.String(), Other: "Use at least 8 characters."},
+	passwordClasses:         {ID: passwordClasses.String(), Other: "Use at least two of lowercase letters, uppercase letters, digits and special characters."},
+	passwordMatchesAccount:  {ID: passwordMatchesAccount.String(), Other: "Choose a password different from your login account."},
 	passwordErrorKey:        {ID: passwordErrorKey.String(), Other: "Password error"},
 	noPermissionKey:         {ID: noPermissionKey.String(), Other: "No permission"},
 	notConfiguredKey:        {ID: notConfiguredKey.String(), Other: "{{.Name}} not configured"},
@@ -625,25 +631,28 @@ var dfMsgMap = map[MsgKey]*i18n.Message{
 
 var zhMsgMap = map[MsgKey]*i18n.Message{
 	parameterErrorKey:            {ID: parameterErrorKey.String(), Other: "参数错误,请检查您的参数"},
-	getMetadataFailKey:                {ID: getMetadataFailKey.String(), Other: "获取元数据失败"},
-	getMetadataConversionFailKey:      {ID: getMetadataConversionFailKey.String(), Other: "元数据 {{.Source}} 转换为 {{.Target}} 失败"},
-	missingMetadataKey:                {ID: missingMetadataKey.String(), Other: "缺少元数据 {{.Name}},请检查传输链路是否启用元数据传递,并传值。"},
-	organizationIDParamKey:            {ID: organizationIDParamKey.String(), Other: "单位 ID"},
-	organizationIDsParamKey:           {ID: organizationIDsParamKey.String(), Other: "单位 ID 列表"},
-	encryptFailKey:                    {ID: encryptFailKey.String(), Other: "加密失败"},
-	decryptFailKey:                    {ID: decryptFailKey.String(), Other: "解密失败"},
-	paramCanNotEmptyKey:               {ID: paramCanNotEmptyKey.String(), Other: "参数 {{.Name}} 不能为空"},
-	notEditableKey:                    {ID: notEditableKey.String(), Other: "数据不可编辑"},
-	requestErrorKey:                   {ID: requestErrorKey.String(), Other: "请求出错了"},
-	pleaseLoginKey:                    {ID: pleaseLoginKey.String(), Other: "请先登录"},
-	needReLoginKey:                    {ID: needReLoginKey.String(), Other: "需要重新登录"},
-	accountDisabledKey:                {ID: accountDisabledKey.String(), Other: "账号已被禁用"},
-	pleaseChangePasswordKey:           {ID: pleaseChangePasswordKey.String(), Other: "请先修改密码"},
-	passwordErrorKey:                  {ID: passwordErrorKey.String(), Other: "密码错误"},
-	noPermissionKey:                   {ID: noPermissionKey.String(), Other: "没有权限"},
-	notConfiguredKey:                  {ID: notConfiguredKey.String(), Other: "{{.Name}} 未配置"},
-	canNotEmptyKey:                    {ID: canNotEmptyKey.String(), Other: "{{.Name}} 不能为空"},
-	expiredKey:                        {ID: expiredKey.String(), Other: "{{.Name}} 已过期"},
+	getMetadataFailKey:           {ID: getMetadataFailKey.String(), Other: "获取元数据失败"},
+	getMetadataConversionFailKey: {ID: getMetadataConversionFailKey.String(), Other: "元数据 {{.Source}} 转换为 {{.Target}} 失败"},
+	missingMetadataKey:           {ID: missingMetadataKey.String(), Other: "缺少元数据 {{.Name}},请检查传输链路是否启用元数据传递,并传值。"},
+	organizationIDParamKey:       {ID: organizationIDParamKey.String(), Other: "单位 ID"},
+	organizationIDsParamKey:      {ID: organizationIDsParamKey.String(), Other: "单位 ID 列表"},
+	encryptFailKey:               {ID: encryptFailKey.String(), Other: "加密失败"},
+	decryptFailKey:               {ID: decryptFailKey.String(), Other: "解密失败"},
+	paramCanNotEmptyKey:          {ID: paramCanNotEmptyKey.String(), Other: "参数 {{.Name}} 不能为空"},
+	notEditableKey:               {ID: notEditableKey.String(), Other: "数据不可编辑"},
+	requestErrorKey:              {ID: requestErrorKey.String(), Other: "请求出错了"},
+	pleaseLoginKey:               {ID: pleaseLoginKey.String(), Other: "请先登录"},
+	needReLoginKey:               {ID: needReLoginKey.String(), Other: "需要重新登录"},
+	accountDisabledKey:           {ID: accountDisabledKey.String(), Other: "账号已被禁用"},
+	pleaseChangePasswordKey:      {ID: pleaseChangePasswordKey.String(), Other: "请先修改密码"},
+	passwordTooShort:             {ID: passwordTooShort.String(), Other: "口令至少需要 8 个字符。"},
+	passwordClasses:              {ID: passwordClasses.String(), Other: "口令须包含小写字母、大写字母、数字、特殊字符中的至少两类。"},
+	passwordMatchesAccount:       {ID: passwordMatchesAccount.String(), Other: "口令不能与登录账号相同。"},
+	passwordErrorKey:             {ID: passwordErrorKey.String(), Other: "密码错误"},
+	noPermissionKey:              {ID: noPermissionKey.String(), Other: "没有权限"},
+	notConfiguredKey:             {ID: notConfiguredKey.String(), Other: "{{.Name}} 未配置"},
+	canNotEmptyKey:               {ID: canNotEmptyKey.String(), Other: "{{.Name}} 不能为空"},
+	expiredKey:                   {ID: expiredKey.String(), Other: "{{.Name}} 已过期"},
 
 	dataAbnormalKey:        {ID: dataAbnormalKey.String(), Other: "{{.Name}} 数据异常"},
 	dataNotFoundKey:        {ID: dataNotFoundKey.String(), Other: "找不到数据"},
@@ -924,6 +933,9 @@ var zhHKMsgMap = map[MsgKey]*i18n.Message{
 	needReLoginKey:               {ID: needReLoginKey.String(), Other: "需要重新登入"},
 	accountDisabledKey:           {ID: accountDisabledKey.String(), Other: "帳號已被停用"},
 	pleaseChangePasswordKey:      {ID: pleaseChangePasswordKey.String(), Other: "請先修改密碼"},
+	passwordTooShort:             {ID: passwordTooShort.String(), Other: "口令至少需要 8 個字元。"},
+	passwordClasses:              {ID: passwordClasses.String(), Other: "口令須包含小寫字母、大寫字母、數字、特殊字元中的至少兩類。"},
+	passwordMatchesAccount:       {ID: passwordMatchesAccount.String(), Other: "口令不能與登入帳號相同。"},
 	passwordErrorKey:             {ID: passwordErrorKey.String(), Other: "密碼錯誤"},
 	noPermissionKey:              {ID: noPermissionKey.String(), Other: "沒有權限"},
 	notConfiguredKey:             {ID: notConfiguredKey.String(), Other: "{{.Name}} 未設定"},
@@ -1211,6 +1223,9 @@ var ruMsgMap = map[MsgKey]*i18n.Message{
 	needReLoginKey:          {ID: needReLoginKey.String(), Other: "Нужно перелогиниться"},
 	accountDisabledKey:      {ID: accountDisabledKey.String(), Other: "Учетная запись отключена"},
 	pleaseChangePasswordKey: {ID: pleaseChangePasswordKey.String(), Other: "Пожалуйста, сначала измените пароль"},
+	passwordTooShort:        {ID: passwordTooShort.String(), Other: "Используйте не менее 8 символов."},
+	passwordClasses:         {ID: passwordClasses.String(), Other: "Используйте хотя бы две категории символов: строчные буквы, прописные буквы, цифры и специальные символы."},
+	passwordMatchesAccount:  {ID: passwordMatchesAccount.String(), Other: "Пароль не должен совпадать с именем входа."},
 	passwordErrorKey:        {ID: passwordErrorKey.String(), Other: "Ошибка пар оля"},
 	noPermissionKey:         {ID: noPermissionKey.String(), Other: "Нет разрешения"},
 	notConfiguredKey:        {ID: notConfiguredKey.String(), Other: "{{.Name}} не настроено"},
@@ -1498,6 +1513,9 @@ var frMsgMap = map[MsgKey]*i18n.Message{
 	needReLoginKey:          {ID: needReLoginKey.String(), Other: "Besoin de se reconnecter"},
 	accountDisabledKey:      {ID: accountDisabledKey.String(), Other: "Le compte a été désactivé"},
 	pleaseChangePasswordKey: {ID: pleaseChangePasswordKey.String(), Other: "Veuillez d'abord changer votre mot de passe"},
+	passwordTooShort:        {ID: passwordTooShort.String(), Other: "Utilisez au moins 8 caractères."},
+	passwordClasses:         {ID: passwordClasses.String(), Other: "Utilisez au moins deux catégories parmi les minuscules, les majuscules, les chiffres et les caractères spéciaux."},
+	passwordMatchesAccount:  {ID: passwordMatchesAccount.String(), Other: "Le mot de passe doit être différent de l’identifiant de connexion."},
 	passwordErrorKey:        {ID: passwordErrorKey.String(), Other: "Erreur de mot de passe"},
 	noPermissionKey:         {ID: noPermissionKey.String(), Other: "Pas de permission"},
 	notConfiguredKey:        {ID: notConfiguredKey.String(), Other: "{{.Name}} non configuré"},
