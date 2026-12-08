@@ -98,6 +98,38 @@ def upgrade_artifact_seeds(path):
         return
     extra["initProcessors"]["data"].append(REMOTE_TRANSFER_PROCESSOR)
     extra["initCallerPolicies"]["data"] = [STATIC_TRANSFER_POLICY]
+    replace_config(path, config)
+
+
+def upgrade_local_service_config(path):
+    # 初始化文件为 JSON。用户自行维护的 YAML 或符号链接由部署者管理。
+    if path.is_symlink() or not path.is_file():
+        return
+    try:
+        config = json.loads(path.read_text())
+    except json.JSONDecodeError:
+        return
+    extra = config.get("extra") if isinstance(config, dict) else None
+    if not isinstance(extra, dict):
+        return
+    changed = extra.get("project") == "oipivot-local"
+    if changed:
+        del extra["project"]
+    if path.name == "static.yaml":
+        bucket = extra
+        for key in ("storage", "platform", "bucket"):
+            bucket = bucket.get(key) if isinstance(bucket, dict) else None
+        if (isinstance(bucket, dict) and bucket.get("internal_endpoint") == "http://object-store:9000"
+                and bucket.get("internal_endpoint_path_style") is True
+                and "internalEndpoint" not in bucket and "internalEndpointPathStyle" not in bucket):
+            bucket["internalEndpoint"] = bucket.pop("internal_endpoint")
+            bucket["internalEndpointPathStyle"] = bucket.pop("internal_endpoint_path_style")
+            changed = True
+    if changed:
+        replace_config(path, config)
+
+
+def replace_config(path, config):
     with tempfile.NamedTemporaryFile(dir=path.parent, mode="w", delete=False) as out:
         json.dump(config, out, ensure_ascii=False, indent=2)
     replacement = Path(out.name)

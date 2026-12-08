@@ -12,7 +12,8 @@ import tempfile
 import sys
 
 from state import (CORE_SERVICES, EXTENDED_SERVICES, REMOTE_TRANSFER_PROCESSOR, STATIC_TRANSFER_POLICY,
-                   TRANSFER_PROCESSOR, check_material, configure_login, existing_volumes, layout, prepare_audit_events, upgrade_artifact_seeds)
+                   TRANSFER_PROCESSOR, check_material, configure_login, existing_volumes, layout, prepare_audit_events,
+                   upgrade_artifact_seeds, upgrade_local_service_config)
 
 here = Path(__file__).resolve().parent
 
@@ -138,14 +139,14 @@ def prepare_management(root):
     write(root / "temporal.env", f"MYSQL_PWD={passwords['temporal']}\n", 0o600)
     write(root / "fields.json", json.dumps({"active": "v1", "encryption": {"v1": b64(secrets.token_bytes(32))}, "index": b64(secrets.token_bytes(32))}))
     for name in ("static", "artifact"):
-        extra = {"project": "oipivot-local", "auditProducer": {"unscopedTenant": "1000"}}
+        extra = {"auditProducer": {"unscopedTenant": "1000"}}
         if name == "static":
             # 浏览器 PUT 和 GET 都通过本机同源网关，内网任务单独使用对象存储地址。
             extra["storage"] = {"use_platform": True, "platform": {
                 "provider": "custom", "secret_id": key, "secret_key": secret, "artifact_profile_code": "platform-files",
                 "bucket": {"bucket": "platform-files", "region": "us-east-1", "dir": "tenants",
                            "endpoint": os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002"),
-                           "internal_endpoint": "http://object-store:9000", "internal_endpoint_path_style": True}}}
+                           "internalEndpoint": "http://object-store:9000", "internalEndpointPathStyle": True}}}
         else:
             extra["initStorageProfiles"] = {"data": [{"code": "platform-files", "name": "本地文件",
                 "region": "us-east-1", "bucket": "platform-files", "endpoint": "http://object-store:9000",
@@ -169,7 +170,7 @@ def prepare_dataset(root):
         "USE dataset;",
     ]
     config = {
-        "extra": {"project": "oipivot-local", "auditProducer": {"unscopedTenant": "1000"}},
+        "extra": {"auditProducer": {"unscopedTenant": "1000"}},
         "data": {"noCreateSchema": False, "secret": secrets.token_hex(16), "database": {
             "driver": "mysql", "source": f"dataset:{password}@tcp(mysql:3306)/dataset?parseTime=true"}},
     }
@@ -274,6 +275,8 @@ if not (target / "dataset").exists():
         root.mkdir()
         prepare_dataset(root)
         root.rename(target / "dataset")
+for config_file in ("dataset/config.local.yaml", "management/artifact.yaml", "management/static.yaml"):
+    upgrade_local_service_config(target / config_file)
 # 复用已有工作台的本机桶和账号，旧版 .local 也能补齐该挂载文件。
 store_config = target / "management/object-store.yaml"
 if not store_config.exists():

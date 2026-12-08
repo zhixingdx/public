@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from state import TRANSFER_PROCESSOR, configure_login, upgrade_artifact_seeds
+from state import TRANSFER_PROCESSOR, configure_login, upgrade_artifact_seeds, upgrade_local_service_config
 
 
 class LoginPermissionsTest(unittest.TestCase):
@@ -62,6 +62,47 @@ class ArtifactSeedsTest(unittest.TestCase):
             path.write_text(custom)
             upgrade_artifact_seeds(path)
             self.assertEqual(path.read_text(), custom)
+
+
+class LocalServiceConfigTest(unittest.TestCase):
+    def test_upgrades_only_old_defaults_and_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for filename in ("config.local.yaml", "artifact.yaml", "static.yaml"):
+                with self.subTest(filename=filename):
+                    path = Path(directory) / filename
+                    bucket = {"endpoint": "https://files.example", "internal_endpoint": "http://object-store:9000",
+                              "internal_endpoint_path_style": True}
+                    config = {"data": {"secret": "fixture"}, "extra": {"project": "oipivot-local",
+                              "auditProducer": {"unscopedTenant": "1000"}, "storage": {"platform": {"bucket": bucket}}}}
+                    path.write_text(json.dumps(config))
+                    path.chmod(0o440)
+                    upgrade_local_service_config(path)
+                    del config["extra"]["project"]
+                    if filename == "static.yaml":
+                        bucket["internalEndpoint"] = bucket.pop("internal_endpoint")
+                        bucket["internalEndpointPathStyle"] = bucket.pop("internal_endpoint_path_style")
+                    self.assertEqual(json.loads(path.read_text()), config)
+                    self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o440)
+                    inode = path.stat().st_ino
+                    upgrade_local_service_config(path)
+                    self.assertEqual(path.stat().st_ino, inode)
+
+    def test_preserves_custom_storage_and_yaml(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "static.yaml"
+            for bucket in ({"internal_endpoint": "https://custom", "internal_endpoint_path_style": True},
+                           {"internal_endpoint": "http://object-store:9000", "internal_endpoint_path_style": False},
+                           {"internal_endpoint": "http://object-store:9000", "internal_endpoint_path_style": True,
+                            "internalEndpoint": "https://existing"}):
+                config = {"extra": {"project": "custom", "storage": {"platform": {"bucket": bucket}}}}
+                original = json.dumps(config)
+                path.write_text(original)
+                upgrade_local_service_config(path)
+                self.assertEqual(path.read_text(), original)
+            original = "extra: {}  # custom YAML"
+            path.write_text(original)
+            upgrade_local_service_config(path)
+            self.assertEqual(path.read_text(), original)
 
 
 if __name__ == "__main__":
