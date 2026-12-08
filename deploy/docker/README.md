@@ -1,6 +1,6 @@
 # OIPivot Docker 部署包
 
-业务方可在公共仓的 `deploy/docker/` 直接运行以下命令，或在固定版本的部署包中运行。需要 Docker（支持 linux/amd64）、支持 `config --no-env-resolution` 的 Docker Compose、Bash、Python 3.9 或以上版本、OpenSSL、mkcert 和 curl，并能拉取广州 SWR 公开镜像。首次启动前执行 `mkcert -install`，让本机浏览器信任本地证书。平台与租户页面使用已编译的公开镜像。MySQL 初始化只分配库和账号，各后端启动时创建自己的表、索引并读取业务种子。
+业务方可在公共仓的 `deploy/docker/` 直接运行以下命令，或在固定版本的部署包中运行。需要 Docker（支持 linux/amd64）、支持 `config --no-env-resolution` 的 Docker Compose、Bash、Python 3.9 或以上版本、OpenSSL、mkcert 和 curl，并能通过 HTTPS 从默认镜像仓库 `registry.cn-gdgz1.ctyun.cn` 拉取镜像。首次启动前执行 `mkcert -install`，让本机浏览器信任本地证书。平台与租户页面使用已编译的公开镜像。MySQL 初始化只分配库和账号，各后端启动时创建自己的表、索引并读取业务种子。
 
 ```sh
 # 首次把下面的示例替换为管理员实际手机号
@@ -8,7 +8,7 @@ OIPIVOT_ADMIN_PHONE=13800000000 ./base/start.sh
 ./tenant-web/start.sh
 ```
 
-员工工作台地址为 `https://localhost:8002/staff/login`，用户名为 `admin-1000`，首次密码保存在 `base/.local/staff-password`。租户宿主地址为 `https://localhost:8011`。启动会自动创建缺少的 `.env.local`。如需自定义，可在首次启动前按 `.env.example` 创建它，在 `base/.env.local` 设置 `PLATFORM_PORT` 和固定的 `COMPOSE_PROJECT_NAME`，租户端口在 `tenant-web/.env.local` 设置 `TENANT_WEB_PORT`。请在首次启动前确定项目名，Docker 按该名称识别数据卷。手机号仅用于初始化原始登录模板，已有管理员和自定义登录配置会继续沿用。
+平台管理员在本机打开 `https://localhost:8002/staff/login` 登录，初始用户名为 `admin-1000`，首次密码保存在 `base/.local/staff-password`。员工从租户门户 `https://localhost:8011` 登录并选择单位。两个地址默认只监听本机回环，公网部署时由网关分别提供客户域名。启动会自动创建缺少的 `.env.local`。如需自定义，可在首次启动前按 `.env.example` 创建它，在 `base/.env.local` 设置 `PLATFORM_PORT` 和固定的 `COMPOSE_PROJECT_NAME`，租户端口在 `tenant-web/.env.local` 设置 `TENANT_WEB_PORT`。请在首次启动前确定项目名，Docker 按该名称识别数据卷。手机号仅用于初始化原始登录模板，已有管理员和自定义登录配置会继续沿用。
 
 旧版工作台升级后，重新运行初始化会纠正数据集、制品和文件服务旧模板中的默认字段。若这三个容器已经存在，在原部署的 `base` 目录、沿用原 Compose 项目和环境变量执行以下命令，让容器重新挂载更新后的配置。自定义的存储地址或存在新旧键冲突时，请按当前配置核对 `internalEndpoint` 和 `internalEndpointPathStyle`。
 
@@ -61,4 +61,4 @@ python3 backup.py restore /安全目录/oipivot-backup
 
 ## 维护者打包
 
-需要归档并锁定镜像时，在仓库根目录安装 PyYAML，执行 `python3 deploy/docker/package.py --tag dev --pull`。产物为 `out/oipivot-docker.tar.gz`。省略 `--pull` 会优先使用本机已拉取标签的 SWR digest。流水线可通过 `--output` 指定导出位置。
+需要归档并锁定镜像时，在仓库根目录安装 PyYAML，执行 `python3 deploy/docker/package.py --tag dev --pull`。产物为 `out/oipivot-docker.tar.gz`。省略 `--pull` 会优先使用本机已拉取镜像的仓库摘要。流水线可通过 `--output` 指定导出位置。

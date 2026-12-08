@@ -1,8 +1,8 @@
 # 本地 Docker 部署
 
-后端默认从广州 SWR 拉取 `linux/amd64` 的 `dev` 镜像。Apple Silicon 需要 Docker 的 amd64 模拟支持。每次启动检查所选后端的最新标签，已存在的镜像层由 Docker 复用。这里沿用 Qiyun `release/3.0.0@b3ceccc3` 的国内镜像和按需组合方式。本机密钥、数据库、平台 IAM 与租户 IAM 由 OIPivot 独立初始化。
+后端默认从 `registry.cn-gdgz1.ctyun.cn/zhixingdx` 拉取 `linux/amd64` 的 `dev` 镜像。Apple Silicon 需要 Docker 的 amd64 模拟支持。每次启动检查所选后端的最新标签，已存在的镜像层由 Docker 复用。这里沿用 Qiyun `release/3.0.0@b3ceccc3` 的国内镜像和按需组合方式。本机密钥、数据库、平台 IAM 与租户 IAM 由 OIPivot 独立初始化。
 
-`deploy/docker/base` 编排后端和工作台，引用 `deploy/docker/paas` 的基础组件。两套 IAM 使用相同的 SWR 镜像。业务服务沿用 `manageAuth` 向 `platform-base-iam` 核验租户 `1000` 的员工，沿用 `portalAuth` 向 `base-iam` 核验请求租户的员工。二者使用各自的员工库和凭据密钥，共用一个按租户隔离会话、邀请和风控数据的 `base-safe`。租户前端通过全局无租户的 `base-user` 完成自然人登录，再选择业务单位。后续 `shared-*` 按服务部署一份，业务租户按授权读取官方租户发布的共享数据。
+`deploy/docker/base` 编排后端和工作台，引用 `deploy/docker/paas` 的基础组件。两套 IAM 使用相同的 base-iam 镜像。业务服务沿用 `manageAuth` 向 `platform-base-iam` 核验租户 `1000` 的员工，沿用 `portalAuth` 向 `base-iam` 核验请求租户的员工。二者使用各自的员工库和凭据密钥，共用一个按租户隔离会话、邀请和风控数据的 `base-safe`。租户前端通过全局无租户的 `base-user` 完成自然人登录，再选择业务单位。后续 `shared-*` 按服务部署一份，业务租户按授权读取官方租户发布的共享数据。
 
 旧部署升级前，在旧目录使用原 Compose 项目执行 `docker compose --env-file .env.local down` 保留卷。首次初始化会把旧目录下的配置及密钥移到新目录，并在本机环境文件中保留旧项目名以复用命名卷。从旧版专用 safe 切换到共享 safe 时，普通租户的旧会话和邀请需要重新登录或签发。仅迁移部署目录时会沿用原有会话存储。新安装默认项目名为 `oipivot-base`。
 
@@ -10,7 +10,7 @@
 
 ## 按需启动
 
-安装 Docker Compose v2.24.4 或以上版本、Python 3、OpenSSL 和 mkcert。运行单个后端只需要后端及其依赖。首次启动 HTTPS 工作台时安装本地证书，填写种子管理员手机号。前端静态文件由 SWR 镜像提供。飞书登录可按需配置。
+安装 Docker Compose v2.24.4 或以上版本、Python 3、OpenSSL 和 mkcert。运行单个后端只需要后端及其依赖。首次启动 HTTPS 工作台时安装本地证书，填写种子管理员手机号。平台门户静态文件由 web-platform 镜像提供。飞书登录可按需配置。
 
 ```sh
 deploy/docker/base/start.sh base-notify
@@ -22,7 +22,7 @@ deploy/docker/base/start.sh all
 | 入口 | 启动范围 |
 | --- | --- |
 | 指定 `base-*` 或 `platform-base-iam` | 所选服务与 Compose 声明的依赖 |
-| 无参数 | 员工工作台、audit、safe、user、tenant、iam、dataset、static、artifact |
+| 无参数 | 平台管理门户、audit、safe、user、tenant、iam、dataset、static、artifact |
 | `all` | 工作台及全部 19 个后端。扩展服务为 analysis、crdt、im、notify、ontology、rag、rtc、stat、subscription、wechat、workflow |
 
 `deploy/docker/base/.env.local` 可设置 `OIPIVOT_TAG`、`OIPIVOT_REGISTRY` 和 `PLATFORM_PORT`。使用与目标镜像版本对应的仓库配置和迁移。单个服务的 release 标签仅对该服务有效。开发机只向回环地址发布工作台端口，其他服务可从同一 Compose 网络按服务名及各自 README 中的端口访问。管理和租户 HTTP 接口需要对应的 IAM，在单服务联调时按需同时启动工作台。
@@ -55,7 +55,7 @@ OIPIVOT_LOCAL_DIR="$PWD/.local-paas-trial" docker compose -p oipivot-paas-trial 
 
 ## 维护国内镜像
 
-上游标签、广州路径和 amd64 manifest digest 记录在 [images.lock](../paas/images.lock)，Compose 按 digest 拉取。升级时核对官方发行版本及平台摘要，在 main 运行「同步本地部署的 PaaS 镜像」，或在已登录 SWR 的机器运行 [sync.sh](../paas/sync.sh)。新仓库在 SWR 设为公开后，脚本用匿名身份回读摘要。MySQL、Redis 直接复制 Qiyun 的 amd64 manifest，在基础 Compose 中固定。其他组件先在试验配置验证。[MySQL 发行系列](https://dev.mysql.com/doc/refman/8.4/en/mysql-releases.html) · [Temporal 容器构建](https://github.com/temporalio/docker-builds)
+上游标签、广州路径和 amd64 manifest digest 记录在 [images.lock](../paas/images.lock)，Compose 按 digest 拉取。升级时核对官方发行版本及平台摘要，在 main 运行「同步本地部署的 PaaS 镜像」，或在已登录目标镜像仓库的机器运行 [sync.sh](../paas/sync.sh)。将目标仓库设为公开后，脚本用匿名身份回读摘要。MySQL、Redis 直接复制 Qiyun 的 amd64 manifest，在基础 Compose 中固定。其他组件先在试验配置验证。[MySQL 发行系列](https://dev.mysql.com/doc/refman/8.4/en/mysql-releases.html) · [Temporal 容器构建](https://github.com/temporalio/docker-builds)
 
 MinIO 社区版现提供源码。仓内脚本通过 Go 模块校验下载指定发布提交，编译服务端和 `mc`，镜像内附带两份许可证。维护者可以在具备 Go、jq 和 Docker 的机器重建、推送并记录本次 digest。示例使用十月版，四月版将日期改为 `2025-04-22` 并使用相应标签。[构建脚本](../paas/build-minio.sh) · [MinIO 官方源码](https://github.com/minio/minio)
 
