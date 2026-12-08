@@ -10,6 +10,8 @@ OIPIVOT_ADMIN_PHONE=13800000000 ./base/start.sh
 
 员工工作台地址为 `https://localhost:8002/staff/login`，用户名为 `admin-1000`，首次密码保存在 `base/.local/staff-password`。租户宿主地址为 `https://localhost:8011`。启动会自动创建缺少的 `.env.local`。如需自定义，可在首次启动前按 `.env.example` 创建它，在 `base/.env.local` 设置 `PLATFORM_PORT` 和固定的 `COMPOSE_PROJECT_NAME`，租户端口在 `tenant-web/.env.local` 设置 `TENANT_WEB_PORT`。请在首次启动前确定项目名，Docker 按该名称识别数据卷。手机号仅用于初始化原始登录模板，已有管理员和自定义登录配置会继续沿用。
 
+FTR 交付版新建平台时，管理员用初始口令登录后，页面会要求输入当前口令和不同的新口令。保存后使用新口令重新登录工作台。重启服务会沿用已设置的口令。部署工具仍需读取 `base/.local/staff-password`，请按部署凭据的权限保管该文件及其备份。升级已有平台时，由管理员自行完成原有账号的口令交接。
+
 再次执行相同的启动命令即可复用密码、加密密钥和数据卷。单项示例为 `./base/start.sh base-notify`，`./base/start.sh all` 启动全部 19 个后端。扩展服务所需的短信、RTC、模型或其他外部供应商凭据由业务方填写。部署包按 digest 固定本次打包的后端和基础镜像，升级前保留当前部署包和配套备份。
 
 ## 前端运行配置
