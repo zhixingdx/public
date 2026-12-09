@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package api.base.workflow;
+
+import "apicommon/v1/biz_call.proto";
+import "base/workflow/v1/auto_message.proto";
+import "base/workflow/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/base/workflow/v1;workflow";
+option java_multiple_files = true;
+option java_package = "api.base.workflow";
+
+service BaseWorkflowPortalPlus {
+  // 启动业务工作流实例。
+  rpc StartInstance(StartInstanceRequest) returns (InstanceDetailReply) {}
+  // 按编码解析当前生效的已发布工作流定义。
+  rpc ResolveDefinition(ResolveDefinitionRequest) returns (PublishedDefinitionReply) {}
+  // 供评审读取指定实例的状态和输入。
+  rpc DetailInstance(OneInstanceRequest) returns (InstanceDetailReply) {}
+  // 供网课按本次轮询中的实例 ID 读取状态。
+  rpc QueryInstancesByIDs(MultiInstanceRequest) returns (InstanceRowsReply) {}
+  // 按业务调用标识查询关联的工作流实例。
+  rpc QueryInstanceByBizCall(api.apicommon.BizCallRequest) returns (InstanceRowsReply) {}
+  // 按输入文档 ID 集合查询关联的工作流实例。
+  rpc QueryInstancesByInputDocIDs(QueryInstancesByInputDocIDsRequest) returns (InstanceInputDocIDRowsReply) {}
+  // 取消指定的业务工作流实例。
+  rpc CancelInstance(OneInstanceRequest) returns (InstanceDetailReply) {}
+}

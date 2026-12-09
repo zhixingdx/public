@@ -11,6 +11,8 @@ import (
 type TenantVisibilityScope string
 
 const (
+	// TenantVisibilityScopeTenants 仅用于平台资源，表示同 Realm 的已认证租户。
+	TenantVisibilityScopeTenants TenantVisibilityScope = "tenants"
 	// TenantVisibilityScopeSelf 个人可见（仅所属租户内的本人可见，Schema 须显式启用）。
 	TenantVisibilityScopeSelf TenantVisibilityScope = "self"
 	// TenantVisibilityScopeInternal 内部可见（仅本租户可见）

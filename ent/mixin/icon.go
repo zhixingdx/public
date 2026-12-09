@@ -31,8 +31,3 @@ func (Icon) Fields() []ent.Field {
 			}),
 	}
 }
-
-// Index _
-func (Icon) Index() []ent.Index {
-	return []ent.Index{}
-}

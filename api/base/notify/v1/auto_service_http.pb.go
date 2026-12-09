@@ -26,22 +26,16 @@ const OperationBaseNotifyManageCountMailRecord = "/api.base.notify.BaseNotifyMan
 const OperationBaseNotifyManageCountSmsConfig = "/api.base.notify.BaseNotifyManage/CountSmsConfig"
 const OperationBaseNotifyManageCountSmsRecord = "/api.base.notify.BaseNotifyManage/CountSmsRecord"
 const OperationBaseNotifyManageDelMailConfig = "/api.base.notify.BaseNotifyManage/DelMailConfig"
-const OperationBaseNotifyManageDelOneMailConfig = "/api.base.notify.BaseNotifyManage/DelOneMailConfig"
-const OperationBaseNotifyManageDelOneSmsConfig = "/api.base.notify.BaseNotifyManage/DelOneSmsConfig"
 const OperationBaseNotifyManageDelSmsConfig = "/api.base.notify.BaseNotifyManage/DelSmsConfig"
 const OperationBaseNotifyManageDetailMailConfig = "/api.base.notify.BaseNotifyManage/DetailMailConfig"
 const OperationBaseNotifyManageDetailMailRecord = "/api.base.notify.BaseNotifyManage/DetailMailRecord"
 const OperationBaseNotifyManageDetailSmsConfig = "/api.base.notify.BaseNotifyManage/DetailSmsConfig"
 const OperationBaseNotifyManageDetailSmsRecord = "/api.base.notify.BaseNotifyManage/DetailSmsRecord"
 const OperationBaseNotifyManageDisableMailConfig = "/api.base.notify.BaseNotifyManage/DisableMailConfig"
-const OperationBaseNotifyManageDisableOneMailConfig = "/api.base.notify.BaseNotifyManage/DisableOneMailConfig"
-const OperationBaseNotifyManageDisableOneSmsConfig = "/api.base.notify.BaseNotifyManage/DisableOneSmsConfig"
 const OperationBaseNotifyManageDisableSmsConfig = "/api.base.notify.BaseNotifyManage/DisableSmsConfig"
 const OperationBaseNotifyManageEditMailConfig = "/api.base.notify.BaseNotifyManage/EditMailConfig"
 const OperationBaseNotifyManageEditSmsConfig = "/api.base.notify.BaseNotifyManage/EditSmsConfig"
 const OperationBaseNotifyManageEnableMailConfig = "/api.base.notify.BaseNotifyManage/EnableMailConfig"
-const OperationBaseNotifyManageEnableOneMailConfig = "/api.base.notify.BaseNotifyManage/EnableOneMailConfig"
-const OperationBaseNotifyManageEnableOneSmsConfig = "/api.base.notify.BaseNotifyManage/EnableOneSmsConfig"
 const OperationBaseNotifyManageEnableSmsConfig = "/api.base.notify.BaseNotifyManage/EnableSmsConfig"
 const OperationBaseNotifyManageHealth = "/api.base.notify.BaseNotifyManage/Health"
 const OperationBaseNotifyManageListMailConfig = "/api.base.notify.BaseNotifyManage/ListMailConfig"
@@ -60,6 +54,8 @@ const OperationBaseNotifyManageQueryOneSmsConfig = "/api.base.notify.BaseNotifyM
 const OperationBaseNotifyManageQueryOneSmsRecord = "/api.base.notify.BaseNotifyManage/QueryOneSmsRecord"
 const OperationBaseNotifyManageQuerySmsConfig = "/api.base.notify.BaseNotifyManage/QuerySmsConfig"
 const OperationBaseNotifyManageQuerySmsRecord = "/api.base.notify.BaseNotifyManage/QuerySmsRecord"
+const OperationBaseNotifyManageRestoreMailConfig = "/api.base.notify.BaseNotifyManage/RestoreMailConfig"
+const OperationBaseNotifyManageRestoreSmsConfig = "/api.base.notify.BaseNotifyManage/RestoreSmsConfig"
 
 type BaseNotifyManageHTTPServer interface {
 	// AddMailConfig 添加邮件配置
@@ -76,10 +72,6 @@ type BaseNotifyManageHTTPServer interface {
 	CountSmsRecord(context.Context, *QuerySmsRecordRequest) (*v1.BigNum, error)
 	// DelMailConfig 批量删除邮件配置
 	DelMailConfig(context.Context, *MultiMailConfigRequest) (*v1.BigNum, error)
-	// DelOneMailConfig 删除邮件配置
-	DelOneMailConfig(context.Context, *OneMailConfigRequest) (*v1.BigNum, error)
-	// DelOneSmsConfig 删除短信配置
-	DelOneSmsConfig(context.Context, *OneSmsConfigRequest) (*v1.BigNum, error)
 	// DelSmsConfig 批量删除短信配置
 	DelSmsConfig(context.Context, *MultiSmsConfigRequest) (*v1.BigNum, error)
 	// DetailMailConfig 获取邮件配置详情
@@ -92,10 +84,6 @@ type BaseNotifyManageHTTPServer interface {
 	DetailSmsRecord(context.Context, *OneSmsRecordRequest) (*SmsRecordDetailReply, error)
 	// DisableMailConfig 批量禁用邮件配置
 	DisableMailConfig(context.Context, *MultiMailConfigRequest) (*v1.BigNum, error)
-	// DisableOneMailConfig 禁用邮件配置
-	DisableOneMailConfig(context.Context, *OneMailConfigRequest) (*MailConfigDetailReply, error)
-	// DisableOneSmsConfig 禁用短信配置
-	DisableOneSmsConfig(context.Context, *OneSmsConfigRequest) (*SmsConfigDetailReply, error)
 	// DisableSmsConfig 批量禁用短信配置
 	DisableSmsConfig(context.Context, *MultiSmsConfigRequest) (*v1.BigNum, error)
 	// EditMailConfig 编辑邮件配置
@@ -104,10 +92,6 @@ type BaseNotifyManageHTTPServer interface {
 	EditSmsConfig(context.Context, *EditSmsConfigRequest) (*SmsConfigDetailReply, error)
 	// EnableMailConfig 批量启用邮件配置
 	EnableMailConfig(context.Context, *MultiMailConfigRequest) (*v1.BigNum, error)
-	// EnableOneMailConfig 启用邮件配置
-	EnableOneMailConfig(context.Context, *OneMailConfigRequest) (*MailConfigDetailReply, error)
-	// EnableOneSmsConfig 启用短信配置
-	EnableOneSmsConfig(context.Context, *OneSmsConfigRequest) (*SmsConfigDetailReply, error)
 	// EnableSmsConfig 批量启用短信配置
 	EnableSmsConfig(context.Context, *MultiSmsConfigRequest) (*v1.BigNum, error)
 	// Health 健康检查 Health
@@ -144,43 +128,43 @@ type BaseNotifyManageHTTPServer interface {
 	QuerySmsConfig(context.Context, *QuerySmsConfigRequest) (*SmsConfigMultiReply, error)
 	// QuerySmsRecord 查询短信发送记录
 	QuerySmsRecord(context.Context, *QuerySmsRecordRequest) (*SmsRecordMultiReply, error)
+	// RestoreMailConfig 恢复邮件配置归档
+	RestoreMailConfig(context.Context, *RestoreMailConfigRequest) (*MailConfigDetailReply, error)
+	// RestoreSmsConfig 恢复短信配置归档
+	RestoreSmsConfig(context.Context, *RestoreSmsConfigRequest) (*SmsConfigDetailReply, error)
 }
 
 func RegisterBaseNotifyManageHTTPServer(s *http.Server, srv BaseNotifyManageHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/base/notify/manage/health", _BaseNotifyManage_Health1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/MailConfig/add", _BaseNotifyManage_AddMailConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/MailConfig/edit", _BaseNotifyManage_EditMailConfig0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/notify/manage/MailConfig/detail", _BaseNotifyManage_DetailMailConfig0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/notify/manage/MailConfig/multi", _BaseNotifyManage_MultiMailConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/MailConfig/delOne", _BaseNotifyManage_DelOneMailConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/MailConfig/del", _BaseNotifyManage_DelMailConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/MailConfig/queryOne", _BaseNotifyManage_QueryOneMailConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/MailConfig/query", _BaseNotifyManage_QueryMailConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/MailConfig/count", _BaseNotifyManage_CountMailConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/MailConfig/list", _BaseNotifyManage_ListMailConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/MailConfig/enableOne", _BaseNotifyManage_EnableOneMailConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/MailConfig/disableOne", _BaseNotifyManage_DisableOneMailConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/MailConfig/enable", _BaseNotifyManage_EnableMailConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/MailConfig/disable", _BaseNotifyManage_DisableMailConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/manage/mailConfig/restore", _BaseNotifyManage_RestoreMailConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/manage/mailConfig/add", _BaseNotifyManage_AddMailConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/manage/mailConfig/edit", _BaseNotifyManage_EditMailConfig0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/notify/manage/mailConfig/detail", _BaseNotifyManage_DetailMailConfig0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/notify/manage/mailConfig/multi", _BaseNotifyManage_MultiMailConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/manage/mailConfig/del", _BaseNotifyManage_DelMailConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/manage/mailConfig/queryOne", _BaseNotifyManage_QueryOneMailConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/manage/mailConfig/query", _BaseNotifyManage_QueryMailConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/manage/mailConfig/count", _BaseNotifyManage_CountMailConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/manage/mailConfig/list", _BaseNotifyManage_ListMailConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/manage/mailConfig/enable", _BaseNotifyManage_EnableMailConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/manage/mailConfig/disable", _BaseNotifyManage_DisableMailConfig0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/notify/manage/mailRecord/detail", _BaseNotifyManage_DetailMailRecord1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/notify/manage/mailRecord/multi", _BaseNotifyManage_MultiMailRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/mailRecord/queryOne", _BaseNotifyManage_QueryOneMailRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/mailRecord/query", _BaseNotifyManage_QueryMailRecord1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/mailRecord/count", _BaseNotifyManage_CountMailRecord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/mailRecord/list", _BaseNotifyManage_ListMailRecord0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/manage/mailRecord/list", _BaseNotifyManage_ListMailRecord1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/manage/smsConfig/restore", _BaseNotifyManage_RestoreSmsConfig0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/smsConfig/add", _BaseNotifyManage_AddSmsConfig0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/smsConfig/edit", _BaseNotifyManage_EditSmsConfig0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/notify/manage/smsConfig/detail", _BaseNotifyManage_DetailSmsConfig0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/notify/manage/smsConfig/multi", _BaseNotifyManage_MultiSmsConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/smsConfig/delOne", _BaseNotifyManage_DelOneSmsConfig0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/smsConfig/del", _BaseNotifyManage_DelSmsConfig0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/smsConfig/queryOne", _BaseNotifyManage_QueryOneSmsConfig0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/smsConfig/query", _BaseNotifyManage_QuerySmsConfig0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/smsConfig/count", _BaseNotifyManage_CountSmsConfig0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/smsConfig/list", _BaseNotifyManage_ListSmsConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/smsConfig/enableOne", _BaseNotifyManage_EnableOneSmsConfig0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/smsConfig/disableOne", _BaseNotifyManage_DisableOneSmsConfig0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/smsConfig/enable", _BaseNotifyManage_EnableSmsConfig0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/smsConfig/disable", _BaseNotifyManage_DisableSmsConfig0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/notify/manage/smsRecord/detail", _BaseNotifyManage_DetailSmsRecord1_HTTP_Handler(srv))
@@ -188,7 +172,7 @@ func RegisterBaseNotifyManageHTTPServer(s *http.Server, srv BaseNotifyManageHTTP
 	r.Handle("POST", "/api/base/notify/manage/smsRecord/queryOne", _BaseNotifyManage_QueryOneSmsRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/smsRecord/query", _BaseNotifyManage_QuerySmsRecord1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/manage/smsRecord/count", _BaseNotifyManage_CountSmsRecord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/notify/manage/smsRecord/list", _BaseNotifyManage_ListSmsRecord0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/manage/smsRecord/list", _BaseNotifyManage_ListSmsRecord1_HTTP_Handler(srv))
 }
 
 func _BaseNotifyManage_Health1_HTTP_Handler(srv BaseNotifyManageHTTPServer) func(ctx http.Context) error {
@@ -206,6 +190,25 @@ func _BaseNotifyManage_Health1_HTTP_Handler(srv BaseNotifyManageHTTPServer) func
 			return err
 		}
 		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseNotifyManage_RestoreMailConfig0_HTTP_Handler(srv BaseNotifyManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreMailConfigRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseNotifyManageRestoreMailConfig)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreMailConfig(ctx, req.(*RestoreMailConfigRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MailConfigDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -282,25 +285,6 @@ func _BaseNotifyManage_MultiMailConfig0_HTTP_Handler(srv BaseNotifyManageHTTPSer
 			return err
 		}
 		reply := out.(*MailConfigMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseNotifyManage_DelOneMailConfig0_HTTP_Handler(srv BaseNotifyManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneMailConfigRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseNotifyManageDelOneMailConfig)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneMailConfig(ctx, req.(*OneMailConfigRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
 		return ctx.Result(200, reply)
 	}
 }
@@ -396,44 +380,6 @@ func _BaseNotifyManage_ListMailConfig0_HTTP_Handler(srv BaseNotifyManageHTTPServ
 			return err
 		}
 		reply := out.(*MailConfigListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseNotifyManage_EnableOneMailConfig0_HTTP_Handler(srv BaseNotifyManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneMailConfigRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseNotifyManageEnableOneMailConfig)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableOneMailConfig(ctx, req.(*OneMailConfigRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MailConfigDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseNotifyManage_DisableOneMailConfig0_HTTP_Handler(srv BaseNotifyManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneMailConfigRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseNotifyManageDisableOneMailConfig)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableOneMailConfig(ctx, req.(*OneMailConfigRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MailConfigDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -571,7 +517,7 @@ func _BaseNotifyManage_CountMailRecord0_HTTP_Handler(srv BaseNotifyManageHTTPSer
 	}
 }
 
-func _BaseNotifyManage_ListMailRecord0_HTTP_Handler(srv BaseNotifyManageHTTPServer) func(ctx http.Context) error {
+func _BaseNotifyManage_ListMailRecord1_HTTP_Handler(srv BaseNotifyManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListMailRecordRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -586,6 +532,25 @@ func _BaseNotifyManage_ListMailRecord0_HTTP_Handler(srv BaseNotifyManageHTTPServ
 			return err
 		}
 		reply := out.(*MailRecordListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseNotifyManage_RestoreSmsConfig0_HTTP_Handler(srv BaseNotifyManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreSmsConfigRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseNotifyManageRestoreSmsConfig)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreSmsConfig(ctx, req.(*RestoreSmsConfigRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SmsConfigDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -662,25 +627,6 @@ func _BaseNotifyManage_MultiSmsConfig0_HTTP_Handler(srv BaseNotifyManageHTTPServ
 			return err
 		}
 		reply := out.(*SmsConfigMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseNotifyManage_DelOneSmsConfig0_HTTP_Handler(srv BaseNotifyManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneSmsConfigRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseNotifyManageDelOneSmsConfig)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneSmsConfig(ctx, req.(*OneSmsConfigRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
 		return ctx.Result(200, reply)
 	}
 }
@@ -776,44 +722,6 @@ func _BaseNotifyManage_ListSmsConfig0_HTTP_Handler(srv BaseNotifyManageHTTPServe
 			return err
 		}
 		reply := out.(*SmsConfigListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseNotifyManage_EnableOneSmsConfig0_HTTP_Handler(srv BaseNotifyManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneSmsConfigRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseNotifyManageEnableOneSmsConfig)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableOneSmsConfig(ctx, req.(*OneSmsConfigRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SmsConfigDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseNotifyManage_DisableOneSmsConfig0_HTTP_Handler(srv BaseNotifyManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneSmsConfigRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseNotifyManageDisableOneSmsConfig)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableOneSmsConfig(ctx, req.(*OneSmsConfigRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SmsConfigDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -951,7 +859,7 @@ func _BaseNotifyManage_CountSmsRecord0_HTTP_Handler(srv BaseNotifyManageHTTPServ
 	}
 }
 
-func _BaseNotifyManage_ListSmsRecord0_HTTP_Handler(srv BaseNotifyManageHTTPServer) func(ctx http.Context) error {
+func _BaseNotifyManage_ListSmsRecord1_HTTP_Handler(srv BaseNotifyManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListSmsRecordRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -985,10 +893,6 @@ type BaseNotifyManageHTTPClient interface {
 	CountSmsRecord(ctx context.Context, req *QuerySmsRecordRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelMailConfig 批量删除邮件配置
 	DelMailConfig(ctx context.Context, req *MultiMailConfigRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneMailConfig 删除邮件配置
-	DelOneMailConfig(ctx context.Context, req *OneMailConfigRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneSmsConfig 删除短信配置
-	DelOneSmsConfig(ctx context.Context, req *OneSmsConfigRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelSmsConfig 批量删除短信配置
 	DelSmsConfig(ctx context.Context, req *MultiSmsConfigRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DetailMailConfig 获取邮件配置详情
@@ -1001,10 +905,6 @@ type BaseNotifyManageHTTPClient interface {
 	DetailSmsRecord(ctx context.Context, req *OneSmsRecordRequest, opts ...http.CallOption) (rsp *SmsRecordDetailReply, err error)
 	// DisableMailConfig 批量禁用邮件配置
 	DisableMailConfig(ctx context.Context, req *MultiMailConfigRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DisableOneMailConfig 禁用邮件配置
-	DisableOneMailConfig(ctx context.Context, req *OneMailConfigRequest, opts ...http.CallOption) (rsp *MailConfigDetailReply, err error)
-	// DisableOneSmsConfig 禁用短信配置
-	DisableOneSmsConfig(ctx context.Context, req *OneSmsConfigRequest, opts ...http.CallOption) (rsp *SmsConfigDetailReply, err error)
 	// DisableSmsConfig 批量禁用短信配置
 	DisableSmsConfig(ctx context.Context, req *MultiSmsConfigRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EditMailConfig 编辑邮件配置
@@ -1013,10 +913,6 @@ type BaseNotifyManageHTTPClient interface {
 	EditSmsConfig(ctx context.Context, req *EditSmsConfigRequest, opts ...http.CallOption) (rsp *SmsConfigDetailReply, err error)
 	// EnableMailConfig 批量启用邮件配置
 	EnableMailConfig(ctx context.Context, req *MultiMailConfigRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// EnableOneMailConfig 启用邮件配置
-	EnableOneMailConfig(ctx context.Context, req *OneMailConfigRequest, opts ...http.CallOption) (rsp *MailConfigDetailReply, err error)
-	// EnableOneSmsConfig 启用短信配置
-	EnableOneSmsConfig(ctx context.Context, req *OneSmsConfigRequest, opts ...http.CallOption) (rsp *SmsConfigDetailReply, err error)
 	// EnableSmsConfig 批量启用短信配置
 	EnableSmsConfig(ctx context.Context, req *MultiSmsConfigRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// Health 健康检查 Health
@@ -1053,6 +949,10 @@ type BaseNotifyManageHTTPClient interface {
 	QuerySmsConfig(ctx context.Context, req *QuerySmsConfigRequest, opts ...http.CallOption) (rsp *SmsConfigMultiReply, err error)
 	// QuerySmsRecord 查询短信发送记录
 	QuerySmsRecord(ctx context.Context, req *QuerySmsRecordRequest, opts ...http.CallOption) (rsp *SmsRecordMultiReply, err error)
+	// RestoreMailConfig 恢复邮件配置归档
+	RestoreMailConfig(ctx context.Context, req *RestoreMailConfigRequest, opts ...http.CallOption) (rsp *MailConfigDetailReply, err error)
+	// RestoreSmsConfig 恢复短信配置归档
+	RestoreSmsConfig(ctx context.Context, req *RestoreSmsConfigRequest, opts ...http.CallOption) (rsp *SmsConfigDetailReply, err error)
 }
 
 type BaseNotifyManageHTTPClientImpl struct {
@@ -1066,7 +966,7 @@ func NewBaseNotifyManageHTTPClient(client *http.Client) BaseNotifyManageHTTPClie
 // AddMailConfig 添加邮件配置
 func (c *BaseNotifyManageHTTPClientImpl) AddMailConfig(ctx context.Context, in *AddMailConfigRequest, opts ...http.CallOption) (*MailConfigDetailReply, error) {
 	var out MailConfigDetailReply
-	pattern := "/api/base/notify/manage/MailConfig/add"
+	pattern := "/api/base/notify/manage/mailConfig/add"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -1102,7 +1002,7 @@ func (c *BaseNotifyManageHTTPClientImpl) AddSmsConfig(ctx context.Context, in *A
 // CountMailConfig 查询邮件配置数量
 func (c *BaseNotifyManageHTTPClientImpl) CountMailConfig(ctx context.Context, in *QueryMailConfigRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/base/notify/manage/MailConfig/count"
+	pattern := "/api/base/notify/manage/mailConfig/count"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -1174,48 +1074,12 @@ func (c *BaseNotifyManageHTTPClientImpl) CountSmsRecord(ctx context.Context, in 
 // DelMailConfig 批量删除邮件配置
 func (c *BaseNotifyManageHTTPClientImpl) DelMailConfig(ctx context.Context, in *MultiMailConfigRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/base/notify/manage/MailConfig/del"
+	pattern := "/api/base/notify/manage/mailConfig/del"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseNotifyManageDelMailConfig),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneMailConfig 删除邮件配置
-func (c *BaseNotifyManageHTTPClientImpl) DelOneMailConfig(ctx context.Context, in *OneMailConfigRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/notify/manage/MailConfig/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseNotifyManageDelOneMailConfig),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneSmsConfig 删除短信配置
-func (c *BaseNotifyManageHTTPClientImpl) DelOneSmsConfig(ctx context.Context, in *OneSmsConfigRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/notify/manage/smsConfig/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseNotifyManageDelOneSmsConfig),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1246,7 +1110,7 @@ func (c *BaseNotifyManageHTTPClientImpl) DelSmsConfig(ctx context.Context, in *M
 // DetailMailConfig 获取邮件配置详情
 func (c *BaseNotifyManageHTTPClientImpl) DetailMailConfig(ctx context.Context, in *OneMailConfigRequest, opts ...http.CallOption) (*MailConfigDetailReply, error) {
 	var out MailConfigDetailReply
-	pattern := "/api/base/notify/manage/MailConfig/detail"
+	pattern := "/api/base/notify/manage/mailConfig/detail"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -1314,48 +1178,12 @@ func (c *BaseNotifyManageHTTPClientImpl) DetailSmsRecord(ctx context.Context, in
 // DisableMailConfig 批量禁用邮件配置
 func (c *BaseNotifyManageHTTPClientImpl) DisableMailConfig(ctx context.Context, in *MultiMailConfigRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/base/notify/manage/MailConfig/disable"
+	pattern := "/api/base/notify/manage/mailConfig/disable"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseNotifyManageDisableMailConfig),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableOneMailConfig 禁用邮件配置
-func (c *BaseNotifyManageHTTPClientImpl) DisableOneMailConfig(ctx context.Context, in *OneMailConfigRequest, opts ...http.CallOption) (*MailConfigDetailReply, error) {
-	var out MailConfigDetailReply
-	pattern := "/api/base/notify/manage/MailConfig/disableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseNotifyManageDisableOneMailConfig),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableOneSmsConfig 禁用短信配置
-func (c *BaseNotifyManageHTTPClientImpl) DisableOneSmsConfig(ctx context.Context, in *OneSmsConfigRequest, opts ...http.CallOption) (*SmsConfigDetailReply, error) {
-	var out SmsConfigDetailReply
-	pattern := "/api/base/notify/manage/smsConfig/disableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseNotifyManageDisableOneSmsConfig),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1386,7 +1214,7 @@ func (c *BaseNotifyManageHTTPClientImpl) DisableSmsConfig(ctx context.Context, i
 // EditMailConfig 编辑邮件配置
 func (c *BaseNotifyManageHTTPClientImpl) EditMailConfig(ctx context.Context, in *EditMailConfigRequest, opts ...http.CallOption) (*MailConfigDetailReply, error) {
 	var out MailConfigDetailReply
-	pattern := "/api/base/notify/manage/MailConfig/edit"
+	pattern := "/api/base/notify/manage/mailConfig/edit"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -1422,48 +1250,12 @@ func (c *BaseNotifyManageHTTPClientImpl) EditSmsConfig(ctx context.Context, in *
 // EnableMailConfig 批量启用邮件配置
 func (c *BaseNotifyManageHTTPClientImpl) EnableMailConfig(ctx context.Context, in *MultiMailConfigRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/base/notify/manage/MailConfig/enable"
+	pattern := "/api/base/notify/manage/mailConfig/enable"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseNotifyManageEnableMailConfig),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableOneMailConfig 启用邮件配置
-func (c *BaseNotifyManageHTTPClientImpl) EnableOneMailConfig(ctx context.Context, in *OneMailConfigRequest, opts ...http.CallOption) (*MailConfigDetailReply, error) {
-	var out MailConfigDetailReply
-	pattern := "/api/base/notify/manage/MailConfig/enableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseNotifyManageEnableOneMailConfig),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableOneSmsConfig 启用短信配置
-func (c *BaseNotifyManageHTTPClientImpl) EnableOneSmsConfig(ctx context.Context, in *OneSmsConfigRequest, opts ...http.CallOption) (*SmsConfigDetailReply, error) {
-	var out SmsConfigDetailReply
-	pattern := "/api/base/notify/manage/smsConfig/enableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseNotifyManageEnableOneSmsConfig),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1511,7 +1303,7 @@ func (c *BaseNotifyManageHTTPClientImpl) Health(ctx context.Context, in *emptypb
 // ListMailConfig 获取邮件配置列表
 func (c *BaseNotifyManageHTTPClientImpl) ListMailConfig(ctx context.Context, in *ListMailConfigRequest, opts ...http.CallOption) (*MailConfigListReply, error) {
 	var out MailConfigListReply
-	pattern := "/api/base/notify/manage/MailConfig/list"
+	pattern := "/api/base/notify/manage/mailConfig/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -1583,7 +1375,7 @@ func (c *BaseNotifyManageHTTPClientImpl) ListSmsRecord(ctx context.Context, in *
 // MultiMailConfig 获取多个邮件配置详情
 func (c *BaseNotifyManageHTTPClientImpl) MultiMailConfig(ctx context.Context, in *MultiMailConfigRequest, opts ...http.CallOption) (*MailConfigMultiReply, error) {
 	var out MailConfigMultiReply
-	pattern := "/api/base/notify/manage/MailConfig/multi"
+	pattern := "/api/base/notify/manage/mailConfig/multi"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -1651,7 +1443,7 @@ func (c *BaseNotifyManageHTTPClientImpl) MultiSmsRecord(ctx context.Context, in 
 // QueryMailConfig 查询邮件配置
 func (c *BaseNotifyManageHTTPClientImpl) QueryMailConfig(ctx context.Context, in *QueryMailConfigRequest, opts ...http.CallOption) (*MailConfigMultiReply, error) {
 	var out MailConfigMultiReply
-	pattern := "/api/base/notify/manage/MailConfig/query"
+	pattern := "/api/base/notify/manage/mailConfig/query"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -1687,7 +1479,7 @@ func (c *BaseNotifyManageHTTPClientImpl) QueryMailRecord(ctx context.Context, in
 // QueryOneMailConfig 查询单个邮件配置
 func (c *BaseNotifyManageHTTPClientImpl) QueryOneMailConfig(ctx context.Context, in *QueryMailConfigRequest, opts ...http.CallOption) (*MailConfigDetailReply, error) {
 	var out MailConfigDetailReply
-	pattern := "/api/base/notify/manage/MailConfig/queryOne"
+	pattern := "/api/base/notify/manage/mailConfig/queryOne"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -1783,6 +1575,42 @@ func (c *BaseNotifyManageHTTPClientImpl) QuerySmsRecord(ctx context.Context, in 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseNotifyManageQuerySmsRecord),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreMailConfig 恢复邮件配置归档
+func (c *BaseNotifyManageHTTPClientImpl) RestoreMailConfig(ctx context.Context, in *RestoreMailConfigRequest, opts ...http.CallOption) (*MailConfigDetailReply, error) {
+	var out MailConfigDetailReply
+	pattern := "/api/base/notify/manage/mailConfig/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseNotifyManageRestoreMailConfig),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreSmsConfig 恢复短信配置归档
+func (c *BaseNotifyManageHTTPClientImpl) RestoreSmsConfig(ctx context.Context, in *RestoreSmsConfigRequest, opts ...http.CallOption) (*SmsConfigDetailReply, error) {
+	var out SmsConfigDetailReply
+	pattern := "/api/base/notify/manage/smsConfig/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseNotifyManageRestoreSmsConfig),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

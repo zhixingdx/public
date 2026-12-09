@@ -1,0 +1,135 @@
+syntax = "proto3";
+package api.base.rag;
+option go_package = "github.com/zhixingdx/public/api/base/rag/v1;rag";
+option java_multiple_files = true;
+option java_package = "api.base.rag";
+
+import "google/api/annotations.proto";
+import "base/rag/v1/auto_message.proto";
+import "base/rag/v1/plus_message.proto";
+import "base/rag/v1/plus_message_dag.proto";
+import "google/protobuf/empty.proto";
+
+// BaseRagManagePlus 提供平台治理、配置解析、任务控制与调试检索接口。
+service BaseRagManagePlus {
+  // 验证数据库和全部生产向量后端是否可以接收流量。
+  rpc Readiness(google.protobuf.Empty) returns (ReadinessReply) {
+    option (google.api.http) = {
+      get : "/api/base/rag/manage/readiness"
+    };
+  }
+  // 原子地设置一个模型类别的唯一默认配置。
+  rpc SetModelDefault(SetModelDefaultRequest)
+      returns (ModelDefaultDetailReply) {
+    option (google.api.http) = {
+      post : "/api/base/rag/manage/plus/modelDefault/set"
+      body : "*"
+    };
+  }
+
+  // 按 Workflow 指定编码或类别默认值解析可调用模型。
+  rpc ResolveModel(ResolveModelRequest) returns (ResolvedModelReply) {
+    option (google.api.http) = {
+      post : "/api/base/rag/manage/plus/modelConfig/resolve"
+      body : "*"
+    };
+  }
+
+  // 校验并解析 Library 使用的精确 RAG 配置版本。
+  rpc ResolveConfigReferences(ResolveConfigReferencesRequest)
+      returns (ResolveConfigReferencesReply) {
+    option (google.api.http) = {
+      post : "/api/base/rag/manage/plus/config/resolve"
+      body : "*"
+    };
+  }
+
+  // 解释业务场景将命中的精确 Pipeline 版本。
+  rpc ResolvePipeline(ResolvePipelineRequest) returns (ResolvedPipelineReply) {
+    option (google.api.http) = {
+      post : "/api/base/rag/manage/plus/pipeline/resolve"
+      body : "*"
+    };
+  }
+  // 幂等建立业务知识库的技术索引投影。
+  rpc EnsureIndexCollection(ManageEnsureIndexCollectionRequest)
+      returns (EnsureIndexCollectionReply) {
+    option (google.api.http) = {
+      post : "/api/base/rag/manage/plus/indexCollection/ensure"
+      body : "*"
+    };
+  }
+  // 按业务引用读取集合与当前任务状态。
+  rpc GetIndexCollectionRuntime(ManageGetIndexCollectionRuntimeRequest)
+      returns (IndexCollectionRuntimeReply) {
+    option (google.api.http) = {
+      get : "/api/base/rag/manage/plus/indexCollection/runtime"
+    };
+  }
+  // 在文档索引清空后删除知识库技术投影。
+  rpc DeleteIndexCollection(ManageDeleteIndexCollectionRequest)
+      returns (DeleteIndexCollectionReply) {
+    option (google.api.http) = {
+      post : "/api/base/rag/manage/plus/indexCollection/delete"
+      body : "*"
+    };
+  }
+  // 按业务引用读取文档与当前任务状态。
+  rpc GetIndexedSourceRuntime(ManageGetIndexedSourceRuntimeRequest)
+      returns (IndexedSourceRuntimeReply) {
+    option (google.api.http) = {
+      get : "/api/base/rag/manage/plus/indexedSource/runtime"
+    };
+  }
+  // 按业务引用重试当前文档任务。
+  rpc RetryIndexedSource(ManageRetryIndexedSourceRequest)
+      returns (IndexedSourceRuntimeReply) {
+    option (google.api.http) = {
+      post : "/api/base/rag/manage/plus/indexedSource/retry"
+      body : "*"
+    };
+  }
+  // 查询任务和全部阶段时间线。
+  rpc GetIndexJob(GetIndexJobRequest) returns (IndexJobRuntimeReply) {
+    option (google.api.http) = {
+      get : "/api/base/rag/manage/plus/indexJob/runtime"
+    };
+  }
+  // 对可重试终态创建新尝试。
+  rpc RetryIndexJob(RetryIndexJobRequest) returns (IndexJobDetailReply) {
+    option (google.api.http) = {
+      post : "/api/base/rag/manage/plus/indexJob/retry"
+      body : "*"
+    };
+  }
+  // 协作式取消运行中任务。
+  rpc CancelIndexJob(CancelIndexJobRequest) returns (IndexJobDetailReply) {
+    option (google.api.http) = {
+      post : "/api/base/rag/manage/plus/indexJob/cancel"
+      body : "*"
+    };
+  }
+  // 供平台调试中心提交索引命令并查看完整链路。
+  rpc DebugUpsertIndexedSource(ManageUpsertIndexedSourceRequest)
+      returns (UpsertIndexedSourceReply) {
+    option (google.api.http) = {
+      post : "/api/base/rag/manage/plus/debug/indexedSource/upsert"
+      body : "*"
+    };
+  }
+  // 供平台调试中心验证索引删除和幂等恢复。
+  rpc DebugDeleteIndexedSource(ManageDeleteIndexedSourceRequest)
+      returns (UpsertIndexedSourceReply) {
+    option (google.api.http) = {
+      post : "/api/base/rag/manage/plus/debug/indexedSource/delete"
+      body : "*"
+    };
+  }
+  // 供平台调试中心展示召回、重排、耗时和溯源信息。
+  rpc DebugRetrieveChunks(ManageRetrieveChunksRequest) returns (RetrieveChunksReply) {
+    option (google.api.http) = {
+      post : "/api/base/rag/manage/plus/debug/retrieve"
+      body : "*"
+    };
+  }
+}

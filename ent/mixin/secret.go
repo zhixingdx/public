@@ -47,6 +47,7 @@ func (s Secret) Fields() []ent.Field {
 				Encrypt:        true,
 				NotQueryReply:  true,
 				NotDetailReply: true,
+				Query:          ann.FieldQuery{Disabled: true},
 			},
 			),
 	}

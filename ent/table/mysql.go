@@ -31,18 +31,29 @@ func MigrateOptions(driver string, options ...schema.MigrateOption) []schema.Mig
 	return append(options, schema.WithHooks(mysqlTableDefaultsHook))
 }
 
-// mysqlTableDefaultsHook 在 Ent 比较目标 Schema 前冻结 MySQL 表默认值。
+// mysqlTableDefaultsHook 在 Ent 比较目标 Schema 前补齐未显式声明的 MySQL 表默认值，并保留表自身显式声明的 entsql.Annotation（如 utf8mb4_0900_bin）。
 func mysqlTableDefaultsHook(next schema.Creator) schema.Creator {
 	return schema.CreateFunc(func(ctx context.Context, tables ...*schema.Table) error {
 		for _, table := range tables {
 			if table == nil {
 				continue
 			}
-			if table.Annotation == nil {
-				table.Annotation = &entsql.Annotation{}
+			ann := &entsql.Annotation{}
+			if table.Annotation != nil {
+				cloned := *table.Annotation
+				ann = &cloned
 			}
-			table.Annotation.Charset = MySQLCharset
-			table.Annotation.Collation = MySQLCaseSensitiveCollation
+			if ann.Charset == "" {
+				ann.Charset = MySQLCharset
+			}
+			if ann.Collation == "" {
+				ann.Collation = MySQLCaseSensitiveCollation
+			}
+			if ann.WithComments == nil {
+				withComments := true
+				ann.WithComments = &withComments
+			}
+			table.Annotation = ann
 			for _, column := range table.Columns {
 				if column == nil || column.Type != field.TypeUUID {
 					continue

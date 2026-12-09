@@ -72,7 +72,7 @@ func (TextResult) EnumDescriptor() ([]byte, []int) {
 	return file_base_safe_v1_plus_message_proto_rawDescGZIP(), []int{0}
 }
 
-// IAM 的门户 HTTP 图形验证码接口使用此响应。
+// IAM 与用户门户 HTTP 图形验证码接口复用的响应消息。
 type ImageCaptchaReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 图片 base64
@@ -274,9 +274,11 @@ func (x *SensitiveWordStatusReply) GetAllApplied() bool {
 }
 
 type Phone struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Prefix        string                 `protobuf:"bytes,1,opt,name=prefix,proto3" json:"prefix,omitempty"` // 国际区号，纯数字，不带 +。
-	Number        string                 `protobuf:"bytes,2,opt,name=number,proto3" json:"number,omitempty"` // 本地号码，纯数字。
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 国际区号，纯数字，不带 +。
+	Prefix string `protobuf:"bytes,1,opt,name=prefix,proto3" json:"prefix,omitempty"`
+	// 本地号码，纯数字。
+	Number        string `protobuf:"bytes,2,opt,name=number,proto3" json:"number,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -411,8 +413,9 @@ type IssueChallengeRequest struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
 	BizCall     *v1.BizCall            `protobuf:"bytes,1,opt,name=biz_call,json=bizCall,proto3" json:"biz_call,omitempty"`
 	Destination *Destination           `protobuf:"bytes,2,opt,name=destination,proto3" json:"destination,omitempty"`
-	Channel     string                 `protobuf:"bytes,3,opt,name=channel,proto3" json:"channel,omitempty"` // 可选，使用通知服务中同名渠道。
-	Template    string                 `protobuf:"bytes,4,opt,name=template,proto3" json:"template,omitempty"`
+	// 可选，使用通知服务中同名渠道。
+	Channel  string `protobuf:"bytes,3,opt,name=channel,proto3" json:"channel,omitempty"`
+	Template string `protobuf:"bytes,4,opt,name=template,proto3" json:"template,omitempty"`
 	// 收到 needCaptcha 提示后，提交同一租户、业务用途的图形挑战。
 	ImageProof    *ImageProof `protobuf:"bytes,5,opt,name=image_proof,json=imageProof,proto3" json:"image_proof,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -597,11 +600,12 @@ func (x *IssueChallengeResponse) GetExpiresAtUnix() int64 {
 }
 
 type VerifyChallengeRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	BizCall       *v1.BizCall            `protobuf:"bytes,1,opt,name=biz_call,json=bizCall,proto3" json:"biz_call,omitempty"`
-	ChallengeId   string                 `protobuf:"bytes,2,opt,name=challenge_id,json=challengeId,proto3" json:"challenge_id,omitempty"`
-	Code          string                 `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
-	Destination   *Destination           `protobuf:"bytes,4,opt,name=destination,proto3" json:"destination,omitempty"` // 填本次操作真正要核验的目标。
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	BizCall     *v1.BizCall            `protobuf:"bytes,1,opt,name=biz_call,json=bizCall,proto3" json:"biz_call,omitempty"`
+	ChallengeId string                 `protobuf:"bytes,2,opt,name=challenge_id,json=challengeId,proto3" json:"challenge_id,omitempty"`
+	Code        string                 `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
+	// 填本次操作真正要核验的目标。
+	Destination   *Destination `protobuf:"bytes,4,opt,name=destination,proto3" json:"destination,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -700,7 +704,7 @@ func (*VerifyChallengeResponse) Descriptor() ([]byte, []int) {
 	return file_base_safe_v1_plus_message_proto_rawDescGZIP(), []int{9}
 }
 
-// subject 是业务方的稳定对象标识。namespace 和 action 限定用途。
+// subject 是业务方的稳定对象标识，namespace 和 action 限定用途。
 type GuardKey struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Namespace     string                 `protobuf:"bytes,1,opt,name=namespace,proto3" json:"namespace,omitempty"`
@@ -1609,7 +1613,7 @@ func (*RevokeSessionResponse) Descriptor() ([]byte, []int) {
 	return file_base_safe_v1_plus_message_proto_rawDescGZIP(), []int{27}
 }
 
-// 匿名会话的随机客户端标识，用于绑定挑战和密封载荷。不能代表人员身份。
+// 匿名会话的随机客户端标识，用于绑定挑战和密封载荷，不能代表人员身份。
 type RegisterClientRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserAgent     string                 `protobuf:"bytes,1,opt,name=user_agent,json=userAgent,proto3" json:"user_agent,omitempty"`
@@ -2046,7 +2050,7 @@ func (*VerifyImageResponse) Descriptor() ([]byte, []int) {
 	return file_base_safe_v1_plus_message_proto_rawDescGZIP(), []int{36}
 }
 
-// 供受信服务传递短时密封值。客户端到 IAM 的口令传输使用 HTTPS。
+// 供受信服务传递短时密封值，客户端到认证服务的口令传输使用 HTTPS 与 JWE 信封。
 type SealValueRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Binding       *ClientBinding         `protobuf:"bytes,1,opt,name=binding,proto3" json:"binding,omitempty"`
@@ -2412,10 +2416,12 @@ func (x *TextFinding) GetResult() TextResult {
 }
 
 type CheckTextBatchResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Findings      []*TextFinding         `protobuf:"bytes,1,rep,name=findings,proto3" json:"findings,omitempty"`
-	Revision      uint64                 `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`                            // 本批实际使用的词库修订。
-	AssessmentId  string                 `protobuf:"bytes,3,opt,name=assessment_id,json=assessmentId,proto3" json:"assessment_id,omitempty"` // 本次检测或掩码的唯一编号，与平台审计的业务对象 ID 一致。
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Findings []*TextFinding         `protobuf:"bytes,1,rep,name=findings,proto3" json:"findings,omitempty"`
+	// 本批实际使用的词库修订。
+	Revision uint64 `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
+	// 本次检测或掩码的唯一编号，与平台审计的业务对象 ID 一致。
+	AssessmentId  string `protobuf:"bytes,3,opt,name=assessment_id,json=assessmentId,proto3" json:"assessment_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2576,10 +2582,12 @@ func (x *MaskedText) GetChanged() bool {
 }
 
 type MaskTextBatchResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Items         []*MaskedText          `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
-	Revision      uint64                 `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`                            // 本批实际使用的词库修订。
-	AssessmentId  string                 `protobuf:"bytes,3,opt,name=assessment_id,json=assessmentId,proto3" json:"assessment_id,omitempty"` // 本次检测或掩码的唯一编号，与平台审计的业务对象 ID 一致。
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Items []*MaskedText          `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	// 本批实际使用的词库修订。
+	Revision uint64 `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
+	// 本次检测或掩码的唯一编号，与平台审计的业务对象 ID 一致。
+	AssessmentId  string `protobuf:"bytes,3,opt,name=assessment_id,json=assessmentId,proto3" json:"assessment_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2655,39 +2663,39 @@ const file_base_safe_v1_plus_message_proto_rawDesc = "" +
 	"\x04data\x18\x03 \x03(\v2#.api.base.safe.SensitiveWordReplicaR\x04data\x12\x1e\n" +
 	"\n" +
 	"allApplied\x18\x04 \x01(\bR\n" +
-	"allApplied\"7\n" +
-	"\x05Phone\x12\x16\n" +
-	"\x06prefix\x18\x01 \x01(\tR\x06prefix\x12\x16\n" +
-	"\x06number\x18\x02 \x01(\tR\x06number\"^\n" +
+	"allApplied\"I\n" +
+	"\x05Phone\x12\x1f\n" +
+	"\x06prefix\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\bR\x06prefix\x12\x1f\n" +
+	"\x06number\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18 R\x06number\"h\n" +
 	"\vDestination\x12,\n" +
-	"\x05phone\x18\x01 \x01(\v2\x14.api.base.safe.PhoneH\x00R\x05phone\x12\x16\n" +
-	"\x05email\x18\x02 \x01(\tH\x00R\x05emailB\t\n" +
-	"\aaddress\"\xfa\x01\n" +
+	"\x05phone\x18\x01 \x01(\v2\x14.api.base.safe.PhoneH\x00R\x05phone\x12 \n" +
+	"\x05email\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xc0\x02H\x00R\x05emailB\t\n" +
+	"\aaddress\"\x8d\x02\n" +
 	"\x15IssueChallengeRequest\x121\n" +
 	"\bbiz_call\x18\x01 \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12<\n" +
-	"\vdestination\x18\x02 \x01(\v2\x1a.api.base.safe.DestinationR\vdestination\x12\x18\n" +
-	"\achannel\x18\x03 \x01(\tR\achannel\x12\x1a\n" +
-	"\btemplate\x18\x04 \x01(\tR\btemplate\x12:\n" +
+	"\vdestination\x18\x02 \x01(\v2\x1a.api.base.safe.DestinationR\vdestination\x12!\n" +
+	"\achannel\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18@R\achannel\x12$\n" +
+	"\btemplate\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\btemplate\x12:\n" +
 	"\vimage_proof\x18\x05 \x01(\v2\x19.api.base.safe.ImageProofR\n" +
-	"imageProof\"\x7f\n" +
+	"imageProof\"\x91\x01\n" +
 	"\n" +
 	"ImageProof\x126\n" +
-	"\abinding\x18\x01 \x01(\v2\x1c.api.base.safe.ClientBindingR\abinding\x12!\n" +
-	"\fchallenge_id\x18\x02 \x01(\tR\vchallengeId\x12\x16\n" +
-	"\x06answer\x18\x03 \x01(\tR\x06answer\"c\n" +
+	"\abinding\x18\x01 \x01(\v2\x1c.api.base.safe.ClientBindingR\abinding\x12*\n" +
+	"\fchallenge_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18@R\vchallengeId\x12\x1f\n" +
+	"\x06answer\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x10R\x06answer\"c\n" +
 	"\x16IssueChallengeResponse\x12!\n" +
 	"\fchallenge_id\x18\x01 \x01(\tR\vchallengeId\x12&\n" +
-	"\x0fexpires_at_unix\x18\x02 \x01(\x03R\rexpiresAtUnix\"\xc0\x01\n" +
+	"\x0fexpires_at_unix\x18\x02 \x01(\x03R\rexpiresAtUnix\"\xd2\x01\n" +
 	"\x16VerifyChallengeRequest\x121\n" +
-	"\bbiz_call\x18\x01 \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12!\n" +
-	"\fchallenge_id\x18\x02 \x01(\tR\vchallengeId\x12\x12\n" +
-	"\x04code\x18\x03 \x01(\tR\x04code\x12<\n" +
+	"\bbiz_call\x18\x01 \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12*\n" +
+	"\fchallenge_id\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18@R\vchallengeId\x12\x1b\n" +
+	"\x04code\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x10R\x04code\x12<\n" +
 	"\vdestination\x18\x04 \x01(\v2\x1a.api.base.safe.DestinationR\vdestination\"\x19\n" +
-	"\x17VerifyChallengeResponse\"Z\n" +
-	"\bGuardKey\x12\x1c\n" +
-	"\tnamespace\x18\x01 \x01(\tR\tnamespace\x12\x16\n" +
-	"\x06action\x18\x02 \x01(\tR\x06action\x12\x18\n" +
-	"\asubject\x18\x03 \x01(\tR\asubject\"\xb3\x01\n" +
+	"\x17VerifyChallengeResponse\"x\n" +
+	"\bGuardKey\x12&\n" +
+	"\tnamespace\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\tnamespace\x12 \n" +
+	"\x06action\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\x06action\x12\"\n" +
+	"\asubject\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\asubject\"\xb3\x01\n" +
 	"\x10TakeQuotaRequest\x12)\n" +
 	"\x03key\x18\x01 \x01(\v2\x17.api.base.safe.GuardKeyR\x03key\x12\x14\n" +
 	"\x05limit\x18\x02 \x01(\rR\x05limit\x12%\n" +
@@ -2714,24 +2722,24 @@ const file_base_safe_v1_plus_message_proto_rawDesc = "" +
 	"\x11remaining_seconds\x18\x01 \x01(\rR\x10remainingSeconds\"=\n" +
 	"\x10ClearLockRequest\x12)\n" +
 	"\x03key\x18\x01 \x01(\v2\x17.api.base.safe.GuardKeyR\x03key\"\x13\n" +
-	"\x11ClearLockResponse\"\x8c\x02\n" +
-	"\x13IssueSessionRequest\x12\x1a\n" +
-	"\baudience\x18\x01 \x01(\tR\baudience\x12\x18\n" +
-	"\asubject\x18\x02 \x01(\tR\asubject\x12\x1f\n" +
+	"\x11ClearLockResponse\"\xc2\x02\n" +
+	"\x13IssueSessionRequest\x12$\n" +
+	"\baudience\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\baudience\x12\"\n" +
+	"\asubject\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\asubject\x12\x1f\n" +
 	"\vttl_seconds\x18\x03 \x01(\rR\n" +
-	"ttlSeconds\x12F\n" +
-	"\x06claims\x18\x04 \x03(\v2..api.base.safe.IssueSessionRequest.ClaimsEntryR\x06claims\x12\x1b\n" +
-	"\tclient_id\x18\x05 \x01(\tR\bclientId\x1a9\n" +
+	"ttlSeconds\x12^\n" +
+	"\x06claims\x18\x04 \x03(\v2..api.base.safe.IssueSessionRequest.ClaimsEntryB\x16\xbaH\x13\x9a\x01\x10\x10@\"\x05r\x03\x18\x80\x01*\x05r\x03\x18\x80\x10R\x06claims\x12%\n" +
+	"\tclient_id\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\bclientId\x1a9\n" +
 	"\vClaimsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"T\n" +
 	"\x14IssueSessionResponse\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\x12&\n" +
-	"\x0fexpires_at_unix\x18\x02 \x01(\x03R\rexpiresAtUnix\"b\n" +
-	"\x11SessionCredential\x12\x1a\n" +
-	"\baudience\x18\x01 \x01(\tR\baudience\x12\x14\n" +
-	"\x05token\x18\x02 \x01(\tR\x05token\x12\x1b\n" +
-	"\tclient_id\x18\x03 \x01(\tR\bclientId\"V\n" +
+	"\x0fexpires_at_unix\x18\x02 \x01(\x03R\rexpiresAtUnix\"\x80\x01\n" +
+	"\x11SessionCredential\x12$\n" +
+	"\baudience\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\baudience\x12\x1e\n" +
+	"\x05token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02R\x05token\x12%\n" +
+	"\tclient_id\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\bclientId\"V\n" +
 	"\x12ReadSessionRequest\x12@\n" +
 	"\n" +
 	"credential\x18\x01 \x01(\v2 .api.base.safe.SessionCredentialR\n" +
@@ -2747,16 +2755,16 @@ const file_base_safe_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"credential\x18\x01 \x01(\v2 .api.base.safe.SessionCredentialR\n" +
 	"credential\"\x17\n" +
-	"\x15RevokeSessionResponse\"6\n" +
-	"\x15RegisterClientRequest\x12\x1d\n" +
+	"\x15RevokeSessionResponse\"@\n" +
+	"\x15RegisterClientRequest\x12'\n" +
 	"\n" +
-	"user_agent\x18\x01 \x01(\tR\tuserAgent\"5\n" +
+	"user_agent\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\tuserAgent\"5\n" +
 	"\x16RegisterClientResponse\x12\x1b\n" +
-	"\tclient_id\x18\x01 \x01(\tR\bclientId\"K\n" +
-	"\rClientBinding\x12\x1b\n" +
-	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12\x1d\n" +
+	"\tclient_id\x18\x01 \x01(\tR\bclientId\"_\n" +
+	"\rClientBinding\x12%\n" +
+	"\tclient_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\bclientId\x12'\n" +
 	"\n" +
-	"user_agent\x18\x02 \x01(\tR\tuserAgent\"K\n" +
+	"user_agent\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\tuserAgent\"K\n" +
 	"\x11ReadClientRequest\x126\n" +
 	"\abinding\x18\x01 \x01(\v2\x1c.api.base.safe.ClientBindingR\abinding\"<\n" +
 	"\x12ReadClientResponse\x12&\n" +
@@ -2766,40 +2774,40 @@ const file_base_safe_v1_plus_message_proto_rawDesc = "" +
 	"\bbiz_call\x18\x02 \x01(\v2\x16.api.apicommon.BizCallR\abizCall\"I\n" +
 	"\x12IssueImageResponse\x12!\n" +
 	"\fchallenge_id\x18\x01 \x01(\tR\vchallengeId\x12\x10\n" +
-	"\x03png\x18\x02 \x01(\fR\x03png\"\xba\x01\n" +
+	"\x03png\x18\x02 \x01(\fR\x03png\"\xcc\x01\n" +
 	"\x12VerifyImageRequest\x126\n" +
 	"\abinding\x18\x01 \x01(\v2\x1c.api.base.safe.ClientBindingR\abinding\x121\n" +
-	"\bbiz_call\x18\x02 \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12!\n" +
-	"\fchallenge_id\x18\x03 \x01(\tR\vchallengeId\x12\x16\n" +
-	"\x06answer\x18\x04 \x01(\tR\x06answer\"\x15\n" +
-	"\x13VerifyImageResponse\"z\n" +
+	"\bbiz_call\x18\x02 \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12*\n" +
+	"\fchallenge_id\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18@R\vchallengeId\x12\x1f\n" +
+	"\x06answer\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x10R\x06answer\"\x15\n" +
+	"\x13VerifyImageResponse\"\x8f\x01\n" +
 	"\x10SealValueRequest\x126\n" +
-	"\abinding\x18\x01 \x01(\v2\x1c.api.base.safe.ClientBindingR\abinding\x12\x18\n" +
-	"\apurpose\x18\x02 \x01(\tR\apurpose\x12\x14\n" +
-	"\x05value\x18\x03 \x01(\fR\x05value\"/\n" +
+	"\abinding\x18\x01 \x01(\v2\x1c.api.base.safe.ClientBindingR\abinding\x12\"\n" +
+	"\apurpose\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\apurpose\x12\x1f\n" +
+	"\x05value\x18\x03 \x01(\fB\t\xbaH\x06z\x04\x18\x80\x80\x01R\x05value\"/\n" +
 	"\x11SealValueResponse\x12\x1a\n" +
-	"\benvelope\x18\x01 \x01(\tR\benvelope\"\x80\x01\n" +
+	"\benvelope\x18\x01 \x01(\tR\benvelope\"\x94\x01\n" +
 	"\x10OpenValueRequest\x126\n" +
-	"\abinding\x18\x01 \x01(\v2\x1c.api.base.safe.ClientBindingR\abinding\x12\x18\n" +
-	"\apurpose\x18\x02 \x01(\tR\apurpose\x12\x1a\n" +
-	"\benvelope\x18\x03 \x01(\tR\benvelope\")\n" +
+	"\abinding\x18\x01 \x01(\v2\x1c.api.base.safe.ClientBindingR\abinding\x12\"\n" +
+	"\apurpose\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\apurpose\x12$\n" +
+	"\benvelope\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\benvelope\")\n" +
 	"\x11OpenValueResponse\x12\x14\n" +
-	"\x05value\x18\x01 \x01(\fR\x05value\"D\n" +
-	"\bTextItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04text\x18\x02 \x01(\tR\x04text\x12\x14\n" +
-	"\x05scene\x18\x03 \x01(\tR\x05scene\"F\n" +
-	"\x15CheckTextBatchRequest\x12-\n" +
-	"\x05items\x18\x01 \x03(\v2\x17.api.base.safe.TextItemR\x05items\"P\n" +
+	"\x05value\x18\x01 \x01(\fR\x05value\"c\n" +
+	"\bTextItem\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\x02id\x12\x1d\n" +
+	"\x04text\x18\x02 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x02R\x04text\x12\x1e\n" +
+	"\x05scene\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\x05scene\"Q\n" +
+	"\x15CheckTextBatchRequest\x128\n" +
+	"\x05items\x18\x01 \x03(\v2\x17.api.base.safe.TextItemB\t\xbaH\x06\x92\x01\x03\x10\xd0\x0fR\x05items\"P\n" +
 	"\vTextFinding\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x121\n" +
 	"\x06result\x18\x02 \x01(\x0e2\x19.api.base.safe.TextResultR\x06result\"\x91\x01\n" +
 	"\x16CheckTextBatchResponse\x126\n" +
 	"\bfindings\x18\x01 \x03(\v2\x1a.api.base.safe.TextFindingR\bfindings\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\x04R\brevision\x12#\n" +
-	"\rassessment_id\x18\x03 \x01(\tR\fassessmentId\"E\n" +
-	"\x14MaskTextBatchRequest\x12-\n" +
-	"\x05items\x18\x01 \x03(\v2\x17.api.base.safe.TextItemR\x05items\"J\n" +
+	"\rassessment_id\x18\x03 \x01(\tR\fassessmentId\"P\n" +
+	"\x14MaskTextBatchRequest\x128\n" +
+	"\x05items\x18\x01 \x03(\v2\x17.api.base.safe.TextItemB\t\xbaH\x06\x92\x01\x03\x10\xd0\x0fR\x05items\"J\n" +
 	"\n" +
 	"MaskedText\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +

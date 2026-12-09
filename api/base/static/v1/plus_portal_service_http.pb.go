@@ -9,6 +9,7 @@ package static
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
+	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -17,16 +18,36 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationBaseStaticPortalPlusCancelUploadTask = "/api.base.static.BaseStaticPortalPlus/CancelUploadTask"
 const OperationBaseStaticPortalPlusGetPublicFileAccess = "/api.base.static.BaseStaticPortalPlus/GetPublicFileAccess"
+const OperationBaseStaticPortalPlusGetTenantStorageUsage = "/api.base.static.BaseStaticPortalPlus/GetTenantStorageUsage"
+const OperationBaseStaticPortalPlusGetUploadCredential = "/api.base.static.BaseStaticPortalPlus/GetUploadCredential"
+const OperationBaseStaticPortalPlusGetUploadTask = "/api.base.static.BaseStaticPortalPlus/GetUploadTask"
+const OperationBaseStaticPortalPlusUploadFromURL = "/api.base.static.BaseStaticPortalPlus/UploadFromURL"
 
 type BaseStaticPortalPlusHTTPServer interface {
+	// CancelUploadTask [免权限] 取消当前租户上传任务（仍需登录）。
+	CancelUploadTask(context.Context, *OneUploadTaskPortalRequest) (*v1.Bool, error)
 	// GetPublicFileAccess [免鉴权] 获取公开文件访问权限（通过 URL host 匹配，验证 publicDir）
 	GetPublicFileAccess(context.Context, *GetPublicFileAccessRequest) (*GetPublicFileAccessReply, error)
+	// GetTenantStorageUsage 获取当前租户对象存储用量（总字节及一级子路径聚合）；租户由登录上下文决定，路径突出存储资源
+	GetTenantStorageUsage(context.Context, *GetTenantStorageUsageRequest) (*GetTenantStorageUsageReply, error)
+	// GetUploadCredential 获取上传凭证
+	GetUploadCredential(context.Context, *GetUploadCredentialRequest) (*GetUploadCredentialReply, error)
+	// GetUploadTask [免权限] 查询当前租户上传任务状态（仍需登录）。
+	GetUploadTask(context.Context, *OneUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error)
+	// UploadFromURL [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
+	UploadFromURL(context.Context, *UploadFromURLRequest) (*UploadTaskPortalDetailReply, error)
 }
 
 func RegisterBaseStaticPortalPlusHTTPServer(s *http.Server, srv BaseStaticPortalPlusHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/base/static/portal/file/public/access", _BaseStaticPortalPlus_GetPublicFileAccess0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/portal/getUploadCredential", _BaseStaticPortalPlus_GetUploadCredential0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/portal/storage/usage", _BaseStaticPortalPlus_GetTenantStorageUsage0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/uploadTask/fromURL", _BaseStaticPortalPlus_UploadFromURL0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/portal/uploadTask/get", _BaseStaticPortalPlus_GetUploadTask0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/uploadTask/cancel", _BaseStaticPortalPlus_CancelUploadTask0_HTTP_Handler(srv))
 }
 
 func _BaseStaticPortalPlus_GetPublicFileAccess0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -48,9 +69,114 @@ func _BaseStaticPortalPlus_GetPublicFileAccess0_HTTP_Handler(srv BaseStaticPorta
 	}
 }
 
+func _BaseStaticPortalPlus_GetUploadCredential0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetUploadCredentialRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalPlusGetUploadCredential)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetUploadCredential(ctx, req.(*GetUploadCredentialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetUploadCredentialReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortalPlus_GetTenantStorageUsage0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetTenantStorageUsageRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalPlusGetTenantStorageUsage)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetTenantStorageUsage(ctx, req.(*GetTenantStorageUsageRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetTenantStorageUsageReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortalPlus_UploadFromURL0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UploadFromURLRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalPlusUploadFromURL)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UploadFromURL(ctx, req.(*UploadFromURLRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UploadTaskPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortalPlus_GetUploadTask0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneUploadTaskPortalRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalPlusGetUploadTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetUploadTask(ctx, req.(*OneUploadTaskPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UploadTaskPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortalPlus_CancelUploadTask0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneUploadTaskPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalPlusCancelUploadTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CancelUploadTask(ctx, req.(*OneUploadTaskPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
 type BaseStaticPortalPlusHTTPClient interface {
+	// CancelUploadTask [免权限] 取消当前租户上传任务（仍需登录）。
+	CancelUploadTask(ctx context.Context, req *OneUploadTaskPortalRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// GetPublicFileAccess [免鉴权] 获取公开文件访问权限（通过 URL host 匹配，验证 publicDir）
 	GetPublicFileAccess(ctx context.Context, req *GetPublicFileAccessRequest, opts ...http.CallOption) (rsp *GetPublicFileAccessReply, err error)
+	// GetTenantStorageUsage 获取当前租户对象存储用量（总字节及一级子路径聚合）；租户由登录上下文决定，路径突出存储资源
+	GetTenantStorageUsage(ctx context.Context, req *GetTenantStorageUsageRequest, opts ...http.CallOption) (rsp *GetTenantStorageUsageReply, err error)
+	// GetUploadCredential 获取上传凭证
+	GetUploadCredential(ctx context.Context, req *GetUploadCredentialRequest, opts ...http.CallOption) (rsp *GetUploadCredentialReply, err error)
+	// GetUploadTask [免权限] 查询当前租户上传任务状态（仍需登录）。
+	GetUploadTask(ctx context.Context, req *OneUploadTaskPortalRequest, opts ...http.CallOption) (rsp *UploadTaskPortalDetailReply, err error)
+	// UploadFromURL [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
+	UploadFromURL(ctx context.Context, req *UploadFromURLRequest, opts ...http.CallOption) (rsp *UploadTaskPortalDetailReply, err error)
 }
 
 type BaseStaticPortalPlusHTTPClientImpl struct {
@@ -59,6 +185,24 @@ type BaseStaticPortalPlusHTTPClientImpl struct {
 
 func NewBaseStaticPortalPlusHTTPClient(client *http.Client) BaseStaticPortalPlusHTTPClient {
 	return &BaseStaticPortalPlusHTTPClientImpl{client}
+}
+
+// CancelUploadTask [免权限] 取消当前租户上传任务（仍需登录）。
+func (c *BaseStaticPortalPlusHTTPClientImpl) CancelUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...http.CallOption) (*v1.Bool, error) {
+	var out v1.Bool
+	pattern := "/api/base/static/portal/uploadTask/cancel"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalPlusCancelUploadTask),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // GetPublicFileAccess [免鉴权] 获取公开文件访问权限（通过 URL host 匹配，验证 publicDir）
@@ -72,6 +216,75 @@ func (c *BaseStaticPortalPlusHTTPClientImpl) GetPublicFileAccess(ctx context.Con
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetTenantStorageUsage 获取当前租户对象存储用量（总字节及一级子路径聚合）；租户由登录上下文决定，路径突出存储资源
+func (c *BaseStaticPortalPlusHTTPClientImpl) GetTenantStorageUsage(ctx context.Context, in *GetTenantStorageUsageRequest, opts ...http.CallOption) (*GetTenantStorageUsageReply, error) {
+	var out GetTenantStorageUsageReply
+	pattern := "/api/base/static/portal/storage/usage"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseStaticPortalPlusGetTenantStorageUsage),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetUploadCredential 获取上传凭证
+func (c *BaseStaticPortalPlusHTTPClientImpl) GetUploadCredential(ctx context.Context, in *GetUploadCredentialRequest, opts ...http.CallOption) (*GetUploadCredentialReply, error) {
+	var out GetUploadCredentialReply
+	pattern := "/api/base/static/portal/getUploadCredential"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseStaticPortalPlusGetUploadCredential),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetUploadTask [免权限] 查询当前租户上传任务状态（仍需登录）。
+func (c *BaseStaticPortalPlusHTTPClientImpl) GetUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...http.CallOption) (*UploadTaskPortalDetailReply, error) {
+	var out UploadTaskPortalDetailReply
+	pattern := "/api/base/static/portal/uploadTask/get"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseStaticPortalPlusGetUploadTask),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UploadFromURL [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
+func (c *BaseStaticPortalPlusHTTPClientImpl) UploadFromURL(ctx context.Context, in *UploadFromURLRequest, opts ...http.CallOption) (*UploadTaskPortalDetailReply, error) {
+	var out UploadTaskPortalDetailReply
+	pattern := "/api/base/static/portal/uploadTask/fromURL"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalPlusUploadFromURL),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

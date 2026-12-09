@@ -22,6 +22,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// 小程序 Miniprogram
 type MiniCode2SessionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	JsCode        string                 `protobuf:"bytes,1,opt,name=js_code,json=jsCode,proto3" json:"js_code,omitempty"`
@@ -254,6 +255,306 @@ func (x *MiniGetPhoneNumberReply) GetPhoneInfo() *MiniGetPhoneNumberReply_PhoneI
 	return nil
 }
 
+// 获取用户 encryptKey
+type MiniGetUserEncryptKeyRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Openid string                 `protobuf:"bytes,1,opt,name=openid,proto3" json:"openid,omitempty"`
+	// 不传则必须传 session_key
+	Signature  *string `protobuf:"bytes,2,opt,name=signature,proto3,oneof" json:"signature,omitempty"`
+	SessionKey *string `protobuf:"bytes,3,opt,name=session_key,json=sessionKey,proto3,oneof" json:"session_key,omitempty"`
+	// 如果 session_key 为空 可通过 js_code 获取
+	JsCode *string `protobuf:"bytes,4,opt,name=js_code,json=jsCode,proto3,oneof" json:"js_code,omitempty"`
+	// 签名方法，只支持 hmac_sha256 不传则自动填上，留参待后续扩展
+	SigMethod     *string `protobuf:"bytes,5,opt,name=sig_method,json=sigMethod,proto3,oneof" json:"sig_method,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MiniGetUserEncryptKeyRequest) Reset() {
+	*x = MiniGetUserEncryptKeyRequest{}
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MiniGetUserEncryptKeyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MiniGetUserEncryptKeyRequest) ProtoMessage() {}
+
+func (x *MiniGetUserEncryptKeyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MiniGetUserEncryptKeyRequest.ProtoReflect.Descriptor instead.
+func (*MiniGetUserEncryptKeyRequest) Descriptor() ([]byte, []int) {
+	return file_base_wechat_v1_plus_message_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *MiniGetUserEncryptKeyRequest) GetOpenid() string {
+	if x != nil {
+		return x.Openid
+	}
+	return ""
+}
+
+func (x *MiniGetUserEncryptKeyRequest) GetSignature() string {
+	if x != nil && x.Signature != nil {
+		return *x.Signature
+	}
+	return ""
+}
+
+func (x *MiniGetUserEncryptKeyRequest) GetSessionKey() string {
+	if x != nil && x.SessionKey != nil {
+		return *x.SessionKey
+	}
+	return ""
+}
+
+func (x *MiniGetUserEncryptKeyRequest) GetJsCode() string {
+	if x != nil && x.JsCode != nil {
+		return *x.JsCode
+	}
+	return ""
+}
+
+func (x *MiniGetUserEncryptKeyRequest) GetSigMethod() string {
+	if x != nil && x.SigMethod != nil {
+		return *x.SigMethod
+	}
+	return ""
+}
+
+type MiniGetUserEncryptKeyReply struct {
+	state         protoimpl.MessageState                `protogen:"open.v1"`
+	Errcode       int32                                 `protobuf:"varint,1,opt,name=errcode,proto3" json:"errcode,omitempty"`
+	Errmsg        string                                `protobuf:"bytes,2,opt,name=errmsg,proto3" json:"errmsg,omitempty"`
+	KeyInfoList   []*MiniGetUserEncryptKeyReply_KeyInfo `protobuf:"bytes,3,rep,name=key_info_list,json=keyInfoList,proto3" json:"key_info_list,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MiniGetUserEncryptKeyReply) Reset() {
+	*x = MiniGetUserEncryptKeyReply{}
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MiniGetUserEncryptKeyReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MiniGetUserEncryptKeyReply) ProtoMessage() {}
+
+func (x *MiniGetUserEncryptKeyReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MiniGetUserEncryptKeyReply.ProtoReflect.Descriptor instead.
+func (*MiniGetUserEncryptKeyReply) Descriptor() ([]byte, []int) {
+	return file_base_wechat_v1_plus_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *MiniGetUserEncryptKeyReply) GetErrcode() int32 {
+	if x != nil {
+		return x.Errcode
+	}
+	return 0
+}
+
+func (x *MiniGetUserEncryptKeyReply) GetErrmsg() string {
+	if x != nil {
+		return x.Errmsg
+	}
+	return ""
+}
+
+func (x *MiniGetUserEncryptKeyReply) GetKeyInfoList() []*MiniGetUserEncryptKeyReply_KeyInfo {
+	if x != nil {
+		return x.KeyInfoList
+	}
+	return nil
+}
+
+type MiniDecryptRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 版本号
+	Version int32 `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
+	// 加密的数据
+	Value string `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
+	// 解密方式，默认 aes-256-cbc，也支持 ecb。
+	Method        *string                       `protobuf:"bytes,3,opt,name=method,proto3,oneof" json:"method,omitempty"`
+	Encrypt       *MiniGetUserEncryptKeyRequest `protobuf:"bytes,4,opt,name=encrypt,proto3" json:"encrypt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MiniDecryptRequest) Reset() {
+	*x = MiniDecryptRequest{}
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MiniDecryptRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MiniDecryptRequest) ProtoMessage() {}
+
+func (x *MiniDecryptRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MiniDecryptRequest.ProtoReflect.Descriptor instead.
+func (*MiniDecryptRequest) Descriptor() ([]byte, []int) {
+	return file_base_wechat_v1_plus_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *MiniDecryptRequest) GetVersion() int32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *MiniDecryptRequest) GetValue() string {
+	if x != nil {
+		return x.Value
+	}
+	return ""
+}
+
+func (x *MiniDecryptRequest) GetMethod() string {
+	if x != nil && x.Method != nil {
+		return *x.Method
+	}
+	return ""
+}
+
+func (x *MiniDecryptRequest) GetEncrypt() *MiniGetUserEncryptKeyRequest {
+	if x != nil {
+		return x.Encrypt
+	}
+	return nil
+}
+
+type MiniVerifySignatureRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 版本号
+	Version int32 `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
+	// 原文
+	Original string `protobuf:"bytes,2,opt,name=original,proto3" json:"original,omitempty"`
+	// 签名
+	Signature string `protobuf:"bytes,3,opt,name=signature,proto3" json:"signature,omitempty"`
+	// nonce
+	Nonce string `protobuf:"bytes,4,opt,name=nonce,proto3" json:"nonce,omitempty"`
+	// 验签使用的摘要算法，默认为 sha256。
+	Method        *string                       `protobuf:"bytes,5,opt,name=method,proto3,oneof" json:"method,omitempty"`
+	Encrypt       *MiniGetUserEncryptKeyRequest `protobuf:"bytes,6,opt,name=encrypt,proto3" json:"encrypt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MiniVerifySignatureRequest) Reset() {
+	*x = MiniVerifySignatureRequest{}
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MiniVerifySignatureRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MiniVerifySignatureRequest) ProtoMessage() {}
+
+func (x *MiniVerifySignatureRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MiniVerifySignatureRequest.ProtoReflect.Descriptor instead.
+func (*MiniVerifySignatureRequest) Descriptor() ([]byte, []int) {
+	return file_base_wechat_v1_plus_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *MiniVerifySignatureRequest) GetVersion() int32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *MiniVerifySignatureRequest) GetOriginal() string {
+	if x != nil {
+		return x.Original
+	}
+	return ""
+}
+
+func (x *MiniVerifySignatureRequest) GetSignature() string {
+	if x != nil {
+		return x.Signature
+	}
+	return ""
+}
+
+func (x *MiniVerifySignatureRequest) GetNonce() string {
+	if x != nil {
+		return x.Nonce
+	}
+	return ""
+}
+
+func (x *MiniVerifySignatureRequest) GetMethod() string {
+	if x != nil && x.Method != nil {
+		return *x.Method
+	}
+	return ""
+}
+
+func (x *MiniVerifySignatureRequest) GetEncrypt() *MiniGetUserEncryptKeyRequest {
+	if x != nil {
+		return x.Encrypt
+	}
+	return nil
+}
+
 type MiniGetPhoneNumberReply_PhoneInfo struct {
 	state           protoimpl.MessageState                       `protogen:"open.v1"`
 	PhoneNumber     string                                       `protobuf:"bytes,1,opt,name=phoneNumber,proto3" json:"phoneNumber,omitempty"`
@@ -266,7 +567,7 @@ type MiniGetPhoneNumberReply_PhoneInfo struct {
 
 func (x *MiniGetPhoneNumberReply_PhoneInfo) Reset() {
 	*x = MiniGetPhoneNumberReply_PhoneInfo{}
-	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[4]
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -278,7 +579,7 @@ func (x *MiniGetPhoneNumberReply_PhoneInfo) String() string {
 func (*MiniGetPhoneNumberReply_PhoneInfo) ProtoMessage() {}
 
 func (x *MiniGetPhoneNumberReply_PhoneInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[4]
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -332,7 +633,7 @@ type MiniGetPhoneNumberReply_PhoneInfo_Watermark struct {
 
 func (x *MiniGetPhoneNumberReply_PhoneInfo_Watermark) Reset() {
 	*x = MiniGetPhoneNumberReply_PhoneInfo_Watermark{}
-	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[5]
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -344,7 +645,7 @@ func (x *MiniGetPhoneNumberReply_PhoneInfo_Watermark) String() string {
 func (*MiniGetPhoneNumberReply_PhoneInfo_Watermark) ProtoMessage() {}
 
 func (x *MiniGetPhoneNumberReply_PhoneInfo_Watermark) ProtoReflect() protoreflect.Message {
-	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[5]
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -374,23 +675,102 @@ func (x *MiniGetPhoneNumberReply_PhoneInfo_Watermark) GetTimestamp() int64 {
 	return 0
 }
 
+type MiniGetUserEncryptKeyReply_KeyInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EncryptKey    string                 `protobuf:"bytes,1,opt,name=encrypt_key,json=encryptKey,proto3" json:"encrypt_key,omitempty"`
+	Version       int32                  `protobuf:"varint,2,opt,name=version,proto3" json:"version,omitempty"`
+	ExpireIn      int32                  `protobuf:"varint,3,opt,name=expire_in,json=expireIn,proto3" json:"expire_in,omitempty"`
+	Iv            string                 `protobuf:"bytes,4,opt,name=iv,proto3" json:"iv,omitempty"`
+	CreateTime    int64                  `protobuf:"varint,5,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MiniGetUserEncryptKeyReply_KeyInfo) Reset() {
+	*x = MiniGetUserEncryptKeyReply_KeyInfo{}
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MiniGetUserEncryptKeyReply_KeyInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MiniGetUserEncryptKeyReply_KeyInfo) ProtoMessage() {}
+
+func (x *MiniGetUserEncryptKeyReply_KeyInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_base_wechat_v1_plus_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MiniGetUserEncryptKeyReply_KeyInfo.ProtoReflect.Descriptor instead.
+func (*MiniGetUserEncryptKeyReply_KeyInfo) Descriptor() ([]byte, []int) {
+	return file_base_wechat_v1_plus_message_proto_rawDescGZIP(), []int{5, 0}
+}
+
+func (x *MiniGetUserEncryptKeyReply_KeyInfo) GetEncryptKey() string {
+	if x != nil {
+		return x.EncryptKey
+	}
+	return ""
+}
+
+func (x *MiniGetUserEncryptKeyReply_KeyInfo) GetVersion() int32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *MiniGetUserEncryptKeyReply_KeyInfo) GetExpireIn() int32 {
+	if x != nil {
+		return x.ExpireIn
+	}
+	return 0
+}
+
+func (x *MiniGetUserEncryptKeyReply_KeyInfo) GetIv() string {
+	if x != nil {
+		return x.Iv
+	}
+	return ""
+}
+
+func (x *MiniGetUserEncryptKeyReply_KeyInfo) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
 var File_base_wechat_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_wechat_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"!base/wechat/v1/plus_message.proto\x12\x0fapi.base.wechat\x1a\x1bbuf/validate/validate.proto\";\n" +
-	"\x17MiniCode2SessionRequest\x12 \n" +
-	"\ajs_code\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x06R\x06jsCode\"\x9c\x01\n" +
+	"!base/wechat/v1/plus_message.proto\x12\x0fapi.base.wechat\x1a\x1bbuf/validate/validate.proto\">\n" +
+	"\x17MiniCode2SessionRequest\x12#\n" +
+	"\ajs_code\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x06\x18\x80\x04R\x06jsCode\"\x9c\x01\n" +
 	"\x15MiniCode2SessionReply\x12\x18\n" +
 	"\aerrcode\x18\x01 \x01(\x05R\aerrcode\x12\x16\n" +
 	"\x06errmsg\x18\x02 \x01(\tR\x06errmsg\x12\x16\n" +
 	"\x06openid\x18\x03 \x01(\tR\x06openid\x12\x1f\n" +
 	"\vsession_key\x18\x04 \x01(\tR\n" +
 	"sessionKey\x12\x18\n" +
-	"\aunionid\x18\x05 \x01(\tR\aunionid\"_\n" +
-	"\x19MiniGetPhoneNumberRequest\x12\x1a\n" +
-	"\x04code\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04code\x12\x1b\n" +
-	"\x06openid\x18\x02 \x01(\tH\x00R\x06openid\x88\x01\x01B\t\n" +
+	"\aunionid\x18\x05 \x01(\tR\aunionid\"r\n" +
+	"\x19MiniGetPhoneNumberRequest\x12!\n" +
+	"\x04code\x18\x01 \x01(\tB\r\xbaH\n" +
+	"\xc8\x01\x01r\x05\x10\x01\x18\x80\x04R\x04code\x12'\n" +
+	"\x06openid\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01H\x00R\x06openid\x88\x01\x01B\t\n" +
 	"\a_openid\"\xb7\x03\n" +
 	"\x17MiniGetPhoneNumberReply\x12\x18\n" +
 	"\aerrcode\x18\x01 \x01(\x05R\aerrcode\x12\x16\n" +
@@ -404,7 +784,50 @@ const file_base_wechat_v1_plus_message_proto_rawDesc = "" +
 	"\twatermark\x18\x04 \x01(\v2<.api.base.wechat.MiniGetPhoneNumberReply.PhoneInfo.WatermarkR\twatermark\x1a?\n" +
 	"\tWatermark\x12\x14\n" +
 	"\x05appid\x18\x01 \x01(\tR\x05appid\x12\x1c\n" +
-	"\ttimestamp\x18\x02 \x01(\x03R\ttimestampBJ\n" +
+	"\ttimestamp\x18\x02 \x01(\x03R\ttimestamp\"\xb0\x02\n" +
+	"\x1cMiniGetUserEncryptKeyRequest\x12%\n" +
+	"\x06openid\x18\x01 \x01(\tB\r\xbaH\n" +
+	"\xc8\x01\x01r\x05\x10\x01\x18\x80\x01R\x06openid\x12+\n" +
+	"\tsignature\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02H\x00R\tsignature\x88\x01\x01\x12.\n" +
+	"\vsession_key\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02H\x01R\n" +
+	"sessionKey\x88\x01\x01\x12&\n" +
+	"\ajs_code\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x04H\x02R\x06jsCode\x88\x01\x01\x12+\n" +
+	"\n" +
+	"sig_method\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18 H\x03R\tsigMethod\x88\x01\x01B\f\n" +
+	"\n" +
+	"_signatureB\x0e\n" +
+	"\f_session_keyB\n" +
+	"\n" +
+	"\b_js_codeB\r\n" +
+	"\v_sig_method\"\xbc\x02\n" +
+	"\x1aMiniGetUserEncryptKeyReply\x12\x18\n" +
+	"\aerrcode\x18\x01 \x01(\x05R\aerrcode\x12\x16\n" +
+	"\x06errmsg\x18\x02 \x01(\tR\x06errmsg\x12W\n" +
+	"\rkey_info_list\x18\x03 \x03(\v23.api.base.wechat.MiniGetUserEncryptKeyReply.KeyInfoR\vkeyInfoList\x1a\x92\x01\n" +
+	"\aKeyInfo\x12\x1f\n" +
+	"\vencrypt_key\x18\x01 \x01(\tR\n" +
+	"encryptKey\x12\x18\n" +
+	"\aversion\x18\x02 \x01(\x05R\aversion\x12\x1b\n" +
+	"\texpire_in\x18\x03 \x01(\x05R\bexpireIn\x12\x0e\n" +
+	"\x02iv\x18\x04 \x01(\tR\x02iv\x12\x1f\n" +
+	"\vcreate_time\x18\x05 \x01(\x03R\n" +
+	"createTime\"\xe7\x01\n" +
+	"\x12MiniDecryptRequest\x12\x18\n" +
+	"\aversion\x18\x01 \x01(\x05R\aversion\x12!\n" +
+	"\x05value\x18\x02 \x01(\tB\v\xbaH\br\x06\x10\x01(\x80\x80@R\x05value\x128\n" +
+	"\x06method\x18\x03 \x01(\tB\x1b\xbaH\x18r\x16\x18 R\x00R\vaes-256-cbcR\x03ecbH\x00R\x06method\x88\x01\x01\x12O\n" +
+	"\aencrypt\x18\x04 \x01(\v2-.api.base.wechat.MiniGetUserEncryptKeyRequestB\x06\xbaH\x03\xc8\x01\x01R\aencryptB\t\n" +
+	"\a_method\"\xb7\x02\n" +
+	"\x1aMiniVerifySignatureRequest\x12\x18\n" +
+	"\aversion\x18\x01 \x01(\x05R\aversion\x12'\n" +
+	"\boriginal\x18\x02 \x01(\tB\v\xbaH\br\x06\x10\x01(\x80\x80@R\boriginal\x12(\n" +
+	"\tsignature\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\tsignature\x12 \n" +
+	"\x05nonce\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x02R\x05nonce\x12.\n" +
+	"\x06method\x18\x05 \x01(\tB\x11\xbaH\x0er\f\x18 R\x00R\x06sha256H\x00R\x06method\x88\x01\x01\x12O\n" +
+	"\aencrypt\x18\x06 \x01(\v2-.api.base.wechat.MiniGetUserEncryptKeyRequestB\x06\xbaH\x03\xc8\x01\x01R\aencryptB\t\n" +
+	"\a_methodBJ\n" +
 	"\x0fapi.base.wechatP\x01Z5github.com/zhixingdx/public/api/base/wechat/v1;wechatb\x06proto3"
 
 var (
@@ -419,23 +842,31 @@ func file_base_wechat_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_wechat_v1_plus_message_proto_rawDescData
 }
 
-var file_base_wechat_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_base_wechat_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_base_wechat_v1_plus_message_proto_goTypes = []any{
 	(*MiniCode2SessionRequest)(nil),                     // 0: api.base.wechat.MiniCode2SessionRequest
 	(*MiniCode2SessionReply)(nil),                       // 1: api.base.wechat.MiniCode2SessionReply
 	(*MiniGetPhoneNumberRequest)(nil),                   // 2: api.base.wechat.MiniGetPhoneNumberRequest
 	(*MiniGetPhoneNumberReply)(nil),                     // 3: api.base.wechat.MiniGetPhoneNumberReply
-	(*MiniGetPhoneNumberReply_PhoneInfo)(nil),           // 4: api.base.wechat.MiniGetPhoneNumberReply.PhoneInfo
-	(*MiniGetPhoneNumberReply_PhoneInfo_Watermark)(nil), // 5: api.base.wechat.MiniGetPhoneNumberReply.PhoneInfo.Watermark
+	(*MiniGetUserEncryptKeyRequest)(nil),                // 4: api.base.wechat.MiniGetUserEncryptKeyRequest
+	(*MiniGetUserEncryptKeyReply)(nil),                  // 5: api.base.wechat.MiniGetUserEncryptKeyReply
+	(*MiniDecryptRequest)(nil),                          // 6: api.base.wechat.MiniDecryptRequest
+	(*MiniVerifySignatureRequest)(nil),                  // 7: api.base.wechat.MiniVerifySignatureRequest
+	(*MiniGetPhoneNumberReply_PhoneInfo)(nil),           // 8: api.base.wechat.MiniGetPhoneNumberReply.PhoneInfo
+	(*MiniGetPhoneNumberReply_PhoneInfo_Watermark)(nil), // 9: api.base.wechat.MiniGetPhoneNumberReply.PhoneInfo.Watermark
+	(*MiniGetUserEncryptKeyReply_KeyInfo)(nil),          // 10: api.base.wechat.MiniGetUserEncryptKeyReply.KeyInfo
 }
 var file_base_wechat_v1_plus_message_proto_depIdxs = []int32{
-	4, // 0: api.base.wechat.MiniGetPhoneNumberReply.phone_info:type_name -> api.base.wechat.MiniGetPhoneNumberReply.PhoneInfo
-	5, // 1: api.base.wechat.MiniGetPhoneNumberReply.PhoneInfo.watermark:type_name -> api.base.wechat.MiniGetPhoneNumberReply.PhoneInfo.Watermark
-	2, // [2:2] is the sub-list for method output_type
-	2, // [2:2] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	8,  // 0: api.base.wechat.MiniGetPhoneNumberReply.phone_info:type_name -> api.base.wechat.MiniGetPhoneNumberReply.PhoneInfo
+	10, // 1: api.base.wechat.MiniGetUserEncryptKeyReply.key_info_list:type_name -> api.base.wechat.MiniGetUserEncryptKeyReply.KeyInfo
+	4,  // 2: api.base.wechat.MiniDecryptRequest.encrypt:type_name -> api.base.wechat.MiniGetUserEncryptKeyRequest
+	4,  // 3: api.base.wechat.MiniVerifySignatureRequest.encrypt:type_name -> api.base.wechat.MiniGetUserEncryptKeyRequest
+	9,  // 4: api.base.wechat.MiniGetPhoneNumberReply.PhoneInfo.watermark:type_name -> api.base.wechat.MiniGetPhoneNumberReply.PhoneInfo.Watermark
+	5,  // [5:5] is the sub-list for method output_type
+	5,  // [5:5] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_base_wechat_v1_plus_message_proto_init() }
@@ -444,13 +875,16 @@ func file_base_wechat_v1_plus_message_proto_init() {
 		return
 	}
 	file_base_wechat_v1_plus_message_proto_msgTypes[2].OneofWrappers = []any{}
+	file_base_wechat_v1_plus_message_proto_msgTypes[4].OneofWrappers = []any{}
+	file_base_wechat_v1_plus_message_proto_msgTypes[6].OneofWrappers = []any{}
+	file_base_wechat_v1_plus_message_proto_msgTypes[7].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_wechat_v1_plus_message_proto_rawDesc), len(file_base_wechat_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

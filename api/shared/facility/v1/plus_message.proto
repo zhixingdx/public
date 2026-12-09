@@ -1,0 +1,472 @@
+syntax = "proto3";
+package api.shared.facility;
+
+import "apicommon/v1/biz_call.proto";
+import "base/device/v1/plus_message.proto";
+import "base/rtc/v1/plus_message.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/facility/v1;facility";
+option java_multiple_files = true;
+option java_package = "api.shared.facility";
+
+// id 留空新增，有值时完整替换设备名称、类型、房间和开关。
+message SaveTerminalRequest {
+  string id = 1 [(buf.validate.field).string = {max_len: 15}];
+  string name = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  string deviceType = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 31
+  }];
+  string roomID = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  bool enabled = 5;
+}
+
+message TerminalKey {
+  string id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+}
+
+message PreRegisterRequest {
+  string brand = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  string uniqueID = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  string name = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  string roomID = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  string deviceType = 5 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 31
+  }];
+}
+
+message ClaimRequest {
+  string registrationProof = 1 [(buf.validate.field).string = {max_len: 4096}];
+  // 已通过扫码入账的终端同时证明其原身份，预登记关联到同一台账。
+  HeartbeatRequest existingSession = 2;
+  // 与预登记完全匹配的品牌、硬件唯一标识，用于选择本机出厂密钥。
+  string brand = 3 [(buf.validate.field).string = {max_len: 127}];
+  string uniqueID = 4 [(buf.validate.field).string = {max_len: 255}];
+}
+
+message PairingCode {
+  string code = 1;
+  string pollSecret = 2;
+  int64 expiresInSec = 3;
+}
+
+message ApprovePairingRequest {
+  string code = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 64
+  }];
+  string deviceID = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+}
+
+message PollPairingRequest {
+  string code = 1 [(buf.validate.field).string = {max_len: 64}];
+  string pollSecret = 2 [(buf.validate.field).string = {max_len: 64}];
+}
+
+message TerminalSession {
+  string tenantID = 1;
+  string deviceID = 2;
+  string token = 3;
+  int64 expiresAtSec = 4;
+  bool pending = 5;
+}
+
+message HeartbeatRequest {
+  string tenantID = 1 [(buf.validate.field).string = {max_len: 63}];
+  string token = 2 [(buf.validate.field).string = {max_len: 256}];
+}
+
+message OnlineSelection {
+  enum Scope {
+    SCOPE_UNSPECIFIED = 0;
+    SCOPE_SERVICE = 4;
+    SCOPE_TENANT = 1;
+    SCOPE_ROOM = 2;
+    SCOPE_DEVICE_TYPE = 3;
+  }
+  Scope scope = 1 [(buf.validate.field).enum = {defined_only: true}];
+  string deviceType = 2 [(buf.validate.field).string = {max_len: 31}];
+  string roomID = 3 [(buf.validate.field).string = {max_len: 15}];
+}
+
+message DeviceSelection {
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 500
+    items: {
+      string: {
+        min_len: 1
+        max_len: 15
+      }
+    }
+  }];
+}
+
+// nextID 作为下一页的 afterID，空值表示已结束；limit 为 0 时默认按 50 条分页。
+message FacilityPage {
+  string afterID = 1 [(buf.validate.field).string = {max_len: 15}];
+  int32 limit = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 200
+  }];
+}
+
+message EnrollCameraRequest {
+  string name = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 64
+  }];
+  string deviceCode = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 64
+  }];
+  string kind = 3 [(buf.validate.field).string = {
+    in: [
+      "",
+      "ipc",
+      "nvr"
+    ]
+  }];
+  int32 channelCount = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 256
+  }];
+  string roomID = 5 [(buf.validate.field).string = {max_len: 15}];
+}
+
+message CameraAccess {
+  string cameraID = 1;
+  api.base.device.RegistrationReply registration = 2;
+}
+
+message CameraInfo {
+  string id = 1;
+  string name = 2;
+  string deviceCode = 3;
+  string kind = 4;
+  string state = 5;
+  string defaultRoomID = 6;
+  int32 channelCount = 7;
+}
+
+message CameraPage {
+  repeated CameraInfo data = 1;
+  string nextID = 2;
+}
+
+message CameraChannelInfo {
+  api.base.device.CameraChannel channel = 1;
+  string assignmentID = 2;
+  string roomID = 3;
+}
+
+message CameraInventory {
+  CameraInfo camera = 1;
+  repeated CameraChannelInfo channels = 2;
+  string providerState = 3;
+}
+
+message AssignChannelRequest {
+  string cameraID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  string channelID = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  string roomID = 3 [(buf.validate.field).string = {max_len: 15}];
+}
+
+message RoomChannelsRequest {
+  string roomID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  FacilityPage page = 2;
+  bool includeHistory = 3;
+  string roomTenantID = 4 [(buf.validate.field).string = {max_len: 63}];
+}
+
+message RoomCameraChannel {
+  string id = 1;
+  string cameraID = 2;
+  string cameraName = 3;
+  string channelID = 4;
+  string roomID = 5;
+  int64 startSec = 6;
+  int64 endSec = 7;
+}
+
+message RoomChannelPage {
+  repeated RoomCameraChannel data = 1;
+  string nextID = 2;
+}
+
+message RoomChannelSelection {
+  string roomID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  string assignmentID = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  string roomTenantID = 3 [(buf.validate.field).string = {max_len: 63}];
+}
+
+message RoomVideoWindow {
+  RoomChannelSelection channel = 1 [(buf.validate.field).required = true];
+  api.base.device.RecordingSource source = 2 [(buf.validate.field).enum = {defined_only: true}];
+  int64 startSec = 3 [(buf.validate.field).int64 = {gt: 0}];
+  int64 endSec = 4 [(buf.validate.field).int64 = {gt: 0}];
+}
+
+message ReserveRoomRecordRequest {
+  RoomVideoWindow window = 1 [(buf.validate.field).required = true];
+  api.apicommon.BizCall bizCall = 2 [(buf.validate.field).required = true];
+  // 内网业务可订阅终态；回调投递至服务配置中对应调用方的地址。
+  bool notify = 3;
+  // 仅内网业务可为已获授权的协作单位场地预约。
+  string roomTenantID = 4 [(buf.validate.field).string = {max_len: 63}];
+}
+
+message RoomRecordInfo {
+  string id = 1;
+  string state = 2;
+  RoomVideoWindow window = 3;
+  api.apicommon.BizCall bizCall = 4;
+  string roomTenantID = 5;
+  int32 errorCode = 6;
+  // 按时间顺序返回已完成的导出片段，每片最多两小时。
+  repeated api.base.device.ExportReply parts = 7;
+  string errorDetail = 8;
+}
+
+message RoomRecordQuery {
+  api.apicommon.BizCall bizCall = 1;
+  FacilityPage page = 2;
+  repeated string ids = 3 [(buf.validate.field).repeated = {
+    max_items: 200
+    items: {
+      string: {
+        min_len: 1
+        max_len: 15
+      }
+    }
+  }];
+}
+
+message RoomRecordPage {
+  repeated RoomRecordInfo data = 1;
+  string nextID = 2;
+}
+
+message RoomRecordNotice {
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 15
+  }];
+  string state = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 32
+  }];
+  api.apicommon.BizCall bizCall = 3 [(buf.validate.field).required = true];
+}
+
+message LocationQuery {
+  FacilityPage page = 1;
+  string tenantID = 2 [(buf.validate.field).string = {max_len: 63}];
+  string buildingID = 3 [(buf.validate.field).string = {max_len: 15}];
+  string name = 4 [(buf.validate.field).string = {max_len: 512}];
+  repeated string ids = 5 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {
+      string: {
+        min_len: 1
+        max_len: 15
+      }
+    }
+  }];
+  repeated string kinds = 6 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {
+      string: {
+        min_len: 1
+        max_len: 127
+      }
+    }
+  }];
+}
+
+message LocationItem {
+  string id = 1;
+  string name = 2;
+  string tenantID = 3;
+  string buildingID = 4;
+  string kind = 5;
+  int32 floor = 6;
+}
+
+message LocationPage {
+  repeated LocationItem data = 1;
+  string nextID = 2;
+}
+
+message PartnerRoomRequest {
+  HeartbeatRequest session = 1;
+  LocationQuery query = 2;
+}
+
+message TerminalInfo {
+  string id = 1;
+  string name = 2;
+  string deviceType = 3;
+  LocationItem room = 4;
+}
+
+message InventoryFilter {
+  repeated string roomIDs = 1 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {
+      string: {
+        min_len: 1
+        max_len: 15
+      }
+    }
+  }];
+  string deviceType = 2 [(buf.validate.field).string = {max_len: 31}];
+  string name = 3 [(buf.validate.field).string = {max_len: 512}];
+  optional bool enabled = 4;
+}
+
+message InventoryQuery {
+  InventoryFilter filter = 1;
+  FacilityPage page = 2;
+  string roomTenantID = 3 [(buf.validate.field).string = {max_len: 63}];
+}
+
+message InventoryItem {
+  string id = 1;
+  string roomID = 2;
+  string name = 3;
+  string deviceType = 4;
+  bool enabled = 5;
+  api.base.device.DevicePresenceState state = 6;
+  repeated string roomIDs = 7;
+}
+
+message InventoryPage {
+  repeated InventoryItem data = 1;
+  string nextID = 2;
+}
+
+message InventoryStats {
+  int64 total = 1;
+  int64 online = 2;
+  int64 offline = 3;
+  int64 unknown = 4;
+}
+
+message TerminalAiTokenRequest {
+  HeartbeatRequest session = 1;
+  string agentID = 2 [(buf.validate.field).string = {max_len: 63}];
+}
+
+message TerminalAiTokenReply {
+  string accessToken = 1;
+  int64 expiresAtSec = 2;
+  int32 ttlSeconds = 3;
+  string tenantID = 4;
+  string deviceID = 5;
+  string subjectID = 6;
+  string agentID = 7;
+  repeated string scopes = 8;
+}
+
+message TerminalUploadCredentialRequest {
+  HeartbeatRequest session = 1;
+  // 设备隔离根目录下的可选相对子目录；禁止绝对路径、.. 与反斜杠。
+  string dir = 2 [(buf.validate.field).string = {max_len: 127}];
+  string type = 3 [(buf.validate.field).string = {max_len: 127}];
+  string filename = 4 [(buf.validate.field).string = {max_len: 255}];
+  bool temporary = 5;
+}
+
+message TerminalUploadCredentialReply {
+  string uploadURL = 1;
+  string accessURL = 2;
+  int32 ttlSeconds = 3;
+  string tenantID = 4;
+  string deviceID = 5;
+  string objectDir = 6;
+}
+
+message TerminalRtcEndpointRequest {
+  HeartbeatRequest session = 1;
+  // 可选；省略或为 0 时默认签发 300 秒，指定时范围须为 60..300 秒。
+  uint32 ttlSeconds = 2 [(buf.validate.field).uint32 = {lte: 300}];
+}
+
+message TerminalRtcEndpointReply {
+  string tenantID = 1;
+  string deviceID = 2;
+  int32 ttlSeconds = 3;
+  int64 expiresAtSec = 4;
+  string provider = 5;
+  api.base.rtc.RoomCredentialReply credential = 6;
+}
+
+message TerminalWhiteboardRequest {
+  HeartbeatRequest session = 1;
+  // 首次开启留空由服务端分配；同场续签传入首次返回的 whiteboardID。
+  string whiteboardID = 2 [(buf.validate.field).string = {max_len: 63}];
+  // 同场续签时可传入上次返回的 sessionKey；首次开启留空。
+  string sessionKey = 3 [(buf.validate.field).string = {max_len: 63}];
+  // 可选；省略或为 0 时默认签发 300 秒，指定时范围须为 60..300 秒。
+  uint32 ttlSeconds = 4 [(buf.validate.field).uint32 = {lte: 300}];
+}
+
+message TerminalWhiteboardReply {
+  string whiteboardID = 1;
+  string roomID = 2;
+  string tenantID = 3;
+  string deviceID = 4;
+  string memberID = 5;
+  string sessionKey = 6;
+  int32 ttlSeconds = 7;
+  int64 expiresAtSec = 8;
+  string provider = 9;
+  api.base.rtc.RoomCredentialReply credential = 10;
+}
+
+message CloseTerminalWhiteboardRequest {
+  HeartbeatRequest session = 1;
+  string whiteboardID = 2 [(buf.validate.field).string = {max_len: 63}];
+}

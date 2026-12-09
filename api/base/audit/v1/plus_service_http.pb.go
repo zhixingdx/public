@@ -21,9 +21,9 @@ const OperationBaseAuditManagePlusQueryRecords = "/api.base.audit.BaseAuditManag
 const OperationBaseAuditManagePlusReadPayload = "/api.base.audit.BaseAuditManagePlus/ReadPayload"
 
 type BaseAuditManagePlusHTTPServer interface {
-	// QueryRecords QueryRecords 只允许平台HTTP索引查询。
+	// QueryRecords 只允许平台HTTP索引查询。
 	QueryRecords(context.Context, *ManageQueryRecordsRequest) (*QueryRecordsReply, error)
-	// ReadPayload ReadPayload 只允许平台HTTP经授权与访问留痕后读取。
+	// ReadPayload [免权限] 只允许平台HTTP经授权与访问留痕后读取。
 	ReadPayload(context.Context, *ManageReadPayloadRequest) (*PayloadReply, error)
 }
 
@@ -72,9 +72,9 @@ func _BaseAuditManagePlus_ReadPayload1_HTTP_Handler(srv BaseAuditManagePlusHTTPS
 }
 
 type BaseAuditManagePlusHTTPClient interface {
-	// QueryRecords QueryRecords 只允许平台HTTP索引查询。
+	// QueryRecords 只允许平台HTTP索引查询。
 	QueryRecords(ctx context.Context, req *ManageQueryRecordsRequest, opts ...http.CallOption) (rsp *QueryRecordsReply, err error)
-	// ReadPayload ReadPayload 只允许平台HTTP经授权与访问留痕后读取。
+	// ReadPayload [免权限] 只允许平台HTTP经授权与访问留痕后读取。
 	ReadPayload(ctx context.Context, req *ManageReadPayloadRequest, opts ...http.CallOption) (rsp *PayloadReply, err error)
 }
 
@@ -86,7 +86,7 @@ func NewBaseAuditManagePlusHTTPClient(client *http.Client) BaseAuditManagePlusHT
 	return &BaseAuditManagePlusHTTPClientImpl{client}
 }
 
-// QueryRecords QueryRecords 只允许平台HTTP索引查询。
+// QueryRecords 只允许平台HTTP索引查询。
 func (c *BaseAuditManagePlusHTTPClientImpl) QueryRecords(ctx context.Context, in *ManageQueryRecordsRequest, opts ...http.CallOption) (*QueryRecordsReply, error) {
 	var out QueryRecordsReply
 	pattern := "/api/base/audit/manage/plus/record/query"
@@ -104,7 +104,7 @@ func (c *BaseAuditManagePlusHTTPClientImpl) QueryRecords(ctx context.Context, in
 	return &out, nil
 }
 
-// ReadPayload ReadPayload 只允许平台HTTP经授权与访问留痕后读取。
+// ReadPayload [免权限] 只允许平台HTTP经授权与访问留痕后读取。
 func (c *BaseAuditManagePlusHTTPClientImpl) ReadPayload(ctx context.Context, in *ManageReadPayloadRequest, opts ...http.CallOption) (*PayloadReply, error) {
 	var out PayloadReply
 	pattern := "/api/base/audit/manage/plus/record/readPayload"

@@ -7,65 +7,107 @@ option java_multiple_files = true;
 option java_package = "api.base.iam";
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
+import "apicommon/v1/cross_tenant.proto";
+
+// 仅校验调用方已经持有的确切员工身份，不返回员工目录。
+message TaskRecipientsRequest {
+  repeated api.apicommon.CrossTenantStaffRequest recipients = 1
+      [(buf.validate.field).repeated = {min_items: 1, max_items: 100}];
+}
 
 message TenantRequest {
-  string tenantID = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string tenantID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
 }
 
 message UpdateTenantModuleRequest {
-  string tenantID = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  repeated string modules = 2;
+  string tenantID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  repeated string modules = 2 [ (buf.validate.field).repeated = {
+    max_items : 256,
+    items : {string : {min_len : 1, max_len : 63}}
+  } ];
 }
-
 
 message LoginRequest {
   // 选择手机登录时提交号码与区号，用户名和手机号二选一。
-  optional string phone = 6 [(buf.validate.field).string = {min_len:1,max_len:15,pattern:"^[0-9]+$"}];
-  optional string phonePrefix = 7 [(buf.validate.field).string = {pattern:"^\\+[1-9][0-9]{0,2}$"}];
-  string name = 1 [ (buf.validate.field).string = {max_len : 32} ];
-  string password = 2 [ (buf.validate.field).string = {min_len : 8} ];
-  optional string captchaID = 3 [ (buf.validate.field).string = {min_len : 4} ];
+  optional string phone = 6 [ (buf.validate.field).string = {
+    min_len : 1,
+    max_len : 15,
+    pattern : "^[0-9]+$"
+  } ];
+  optional string phonePrefix = 7
+      [ (buf.validate.field).string = {pattern : "^\\+[1-9][0-9]{0,2}$"} ];
+  string name = 1 [ (buf.validate.field).string = {max_len : 63} ];
+  string password = 2
+      [ (buf.validate.field).string = {min_len : 8, max_len : 4096} ];
+  optional string captchaID = 3
+      [ (buf.validate.field).string = {min_len : 4, max_len : 128} ];
   optional string captchaCode = 4
-      [ (buf.validate.field).string = {min_len : 4} ];
+      [ (buf.validate.field).string = {min_len : 4, max_len : 16} ];
   bool remember = 5;
 }
 
 message ChangePasswordRequest {
-  string oldPassword = 1 [ (buf.validate.field).string = {min_len : 8} ];
-  string newPassword = 2 [ (buf.validate.field).string = {min_len : 8} ];
+  string oldPassword = 1
+      [ (buf.validate.field).string = {min_len : 8, max_len : 4096} ];
+  string newPassword = 2
+      [ (buf.validate.field).string = {min_len : 8, max_len : 4096} ];
+}
+
+message ResetStaffPasswordRequest {
+  string staffID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string password = 2
+      [ (buf.validate.field).string = {min_len : 8, max_len : 4096} ];
+  // 受控下级的数据归属，省略时使用当前单位。
+  optional string childTenantID = 3
+      [ (buf.validate.field).string = {max_len : 63} ];
 }
 
 message StaffInfoRequest {
   // http 时可不传 grpc 时必传
-  string token = 1;
+  string token = 1 [ (buf.validate.field).string = {max_len : 4096} ];
   // http 时可不传 grpc 时必传
-  string userAgent = 2;
+  string userAgent = 2 [ (buf.validate.field).string = {max_len : 1024} ];
 }
 
 message CheckStaffPermissionRequest {
-  string staffID = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  string path = 2 [ (buf.validate.field).string = {min_len : 1} ];
+  string staffID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string path = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 511} ];
 }
 
 message StaffRequest {
-  string staffID = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string staffID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
   // 受控下级的数据归属，省略时使用当前单位。
-  optional string childTenantID = 2;
+  optional string childTenantID = 2
+      [ (buf.validate.field).string = {max_len : 63} ];
 }
 
 message TenantStaffRequest {
-  string staffID = 1;
-  string tenantID = 2 [ (buf.validate.field).string = {min_len : 1} ];
+  string staffID = 1 [ (buf.validate.field).string = {max_len : 63} ];
+  string tenantID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
 }
 
 message PoliciesOperationsRequest {
-  string name = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  repeated string operations = 2;
+  string name = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+  repeated string operations = 2 [ (buf.validate.field).repeated = {
+    max_items : 2000,
+    items : {string : {min_len : 1, max_len : 511}}
+  } ];
 }
 
 message RolePoliciesRequest {
-  string name = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  repeated string policies = 2;
+  string name = 1 [ (buf.validate.field).string = {min_len : 1, max_len : 64} ];
+  repeated string policies = 2 [ (buf.validate.field).repeated = {
+    max_items : 1000,
+    items : {string : {min_len : 1, max_len : 255}}
+  } ];
 }
 
 message PermissionsReply { repeated string paths = 1; }
@@ -73,97 +115,103 @@ message PermissionsReply { repeated string paths = 1; }
 message RolesReply { repeated string roles = 1; }
 
 message CheckRolePermissionRequest {
-  string role = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  string path = 2 [ (buf.validate.field).string = {min_len : 1} ];
+  string role = 1 [ (buf.validate.field).string = {min_len : 1, max_len : 64} ];
+  string path = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 511} ];
 }
 
 message UpdateStaffRoleRequest {
-  string staffID = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  repeated string roles = 2;
-  optional string childTenantID = 3;
+  string staffID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  repeated string roles = 2 [ (buf.validate.field).repeated = {
+    max_items : 256,
+    items : {string : {min_len : 1, max_len : 64}}
+  } ];
+  optional string childTenantID = 3
+      [ (buf.validate.field).string = {max_len : 63} ];
 }
 
 message UpdateTenantStaffRoleRequest {
-  string staffID = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  repeated string roles = 2;
-  string tenantID = 3 [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string staffID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  repeated string roles = 2 [ (buf.validate.field).repeated = {
+    max_items : 256,
+    items : {string : {min_len : 1, max_len : 64}}
+  } ];
+  string tenantID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
 }
 
 message UpdateRolePermissionRequest {
-  string role = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  repeated string paths = 2;
+  string role = 1 [ (buf.validate.field).string = {min_len : 1, max_len : 64} ];
+  repeated string paths = 2 [ (buf.validate.field).repeated = {
+    max_items : 2000,
+    items : {string : {min_len : 1, max_len : 511}}
+  } ];
 }
 
 message UpdateTenantRolePermissionRequest {
-  string role = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  repeated string paths = 2;
-  string tenantID = 3 [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+  string role = 1 [ (buf.validate.field).string = {min_len : 1, max_len : 64} ];
+  repeated string paths = 2 [ (buf.validate.field).repeated = {
+    max_items : 2000,
+    items : {string : {min_len : 1, max_len : 511}}
+  } ];
+  string tenantID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
 }
 
 message RoleRequest {
-  string role = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string role = 1 [ (buf.validate.field).string = {min_len : 1, max_len : 64} ];
 }
 
 message PoliciesRequest {
-  string name = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string name = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
 }
 
 message TenantRoleRequest {
-  string role = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  string tenantID = 2 [ (buf.validate.field).string = {min_len : 1} ];
+  string role = 1 [ (buf.validate.field).string = {min_len : 1, max_len : 64} ];
+  string tenantID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
 }
 
 message RoleStaffRequest {
-  string role = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  repeated string staffIDs = 2;
+  string role = 1 [ (buf.validate.field).string = {min_len : 1, max_len : 64} ];
+  repeated string staffIDs = 2 [ (buf.validate.field).repeated = {
+    max_items : 1000,
+    items : {string : {min_len : 1, max_len : 63}}
+  } ];
 }
 
 message TenantRoleStaffRequest {
-  string role = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  repeated string staffIDs = 2;
-  string tenantID = 3 [ (buf.validate.field).string = {min_len : 1} ];
+  string role = 1 [ (buf.validate.field).string = {min_len : 1, max_len : 64} ];
+  repeated string staffIDs = 2 [ (buf.validate.field).repeated = {
+    max_items : 1000,
+    items : {string : {min_len : 1, max_len : 63}}
+  } ];
+  string tenantID = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
 }
 
 message PermissionRequest {
-  string path = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string path = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 511} ];
 }
-
-message Option {
-  string value = 1;
-  string label = 2;
-  optional string desc = 3;
-  optional string url = 4;
-  optional string img = 5;
-  optional string icon = 6;
-  optional string color = 7;
-  optional string background = 8;
-  // 激活态
-  optional string activeImg = 9;
-  optional string activeIcon = 10;
-  optional string activeColor = 11;
-  optional string activeBackground = 12;
-
-  optional bool disabled = 13;
-  // 存放一些额外的数据
-  google.protobuf.Struct extra = 14;
-  repeated Option children = 15;
-  // 开关、软删除
-  optional bool switch = 16;
-  optional bool del = 17;
-}
-
-message OptionsReply { repeated Option data = 1; }
 
 message GetDepartmentStaffsRequest {
-  string departmentID = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string departmentID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
   bool includeChildren = 2;
 }
 
 message VerifyLinkRequest {
-  string token = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  string phonePrefix = 2 [ (buf.validate.field).string = {min_len : 1} ];
-  string phone = 3 [ (buf.validate.field).string = {min_len : 1} ];
-  string tenantID = 4;
+  string token = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 512} ];
+  string phonePrefix = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 8} ];
+  string phone = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 32} ];
+  string tenantID = 4 [ (buf.validate.field).string = {max_len : 63} ];
 }
 
 // 应用菜单项内容
@@ -186,46 +234,27 @@ message MenuItem {
   google.protobuf.Struct extra = 8;
 }
 
-// 应用菜单项编辑内容
-message MenuEditItem {
-  // 路径
-  string path = 1;
-  // 标题
-  string title = 2;
-  // 标题国际化
-  map<string, string> titleI18n = 3;
-  // 图标
-  string icon = 4;
-  // disabled 是否禁用
-  bool disabled = 5;
-  // 排序
-  int32 sort = 6;
-  // 子菜单
-  repeated MenuEditItem children = 7;
-  // 是否需要有子节点，当无子节点时不展示
-  bool needChildren = 8;
-  // 编辑时 需要与权限策略相关做绑定，以判断在不同权限是否展示或者 disabled
-  // 当为 true 时，即看 policiesByAnd 和 policiesByOr 是否满足 或者有叶子节点
-  bool needPolicy = 9;
-  // 需要的 Policy 都满足 (AND 关系)
-  repeated string policiesByAnd = 10;
-  // 只需要其中一个 Policy 满足 (OR 关系)
-  repeated string policiesByOr = 11;
-  // 扩展字段 支持任意属性
-  google.protobuf.Struct extra = 12;
-}
-
 message MenusReply { repeated MenuItem data = 1; }
 
 // 根据组ID和员工ID删除对应教研组下的老师
 message DelGroupRelPortalRequest {
-  string groupID = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  repeated string staffIDs = 2;
+  string groupID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  repeated string staffIDs = 2 [ (buf.validate.field).repeated = {
+    max_items : 1000,
+    items : {string : {min_len : 1, max_len : 63}}
+  } ];
 }
 
 message QueryDataCrossTenantRequest {
-  repeated string tenantIDs = 1;
-  repeated string dataIDs = 2;
+  repeated string tenantIDs = 1 [ (buf.validate.field).repeated = {
+    max_items : 1000,
+    items : {string : {max_len : 63}}
+  } ];
+  repeated string dataIDs = 2 [ (buf.validate.field).repeated = {
+    max_items : 1000,
+    items : {string : {max_len : 63}}
+  } ];
 }
 
 message ListStaffRecordsReply {
@@ -253,12 +282,13 @@ message ListStaffRecordsItem {
 // OAuth 用户访问令牌
 message OAuthAccessTokenParamsRequest {
   // 省略时读取请求头，支持 Authorization: Bearer。
-  optional string accessToken = 1;
+  optional string accessToken = 1
+      [ (buf.validate.field).string = {max_len : 4096} ];
   // 可省略，显式传入时必须匹配令牌的 client_id。
-  string appid = 2;
+  string appid = 2 [ (buf.validate.field).string = {max_len : 128} ];
 }
 
-message OAuthGetUserTenantSupplier {
+message OAuthGetUserSupplier {
   string code = 1;
   string value = 2;
 }
@@ -272,7 +302,7 @@ message OAuthGetUserTenant {
   string staffPhone = 6;
   string staffEmail = 7;
   repeated string roles = 8;
-  repeated OAuthGetUserTenantSupplier suppliers = 9;
+  repeated OAuthGetUserSupplier suppliers = 9;
 }
 
 message OAuthGetUserTenantsReply { repeated OAuthGetUserTenant data = 1; }
@@ -285,11 +315,13 @@ message ThirdOAuthAccessTokenRequest {
   string clientID = 2
       [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
   // 授权码
-  string code = 3 [ (buf.validate.field).string = {min_len : 1} ];
+  string code = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 2048} ];
   // 重定向地址；不传时由服务端模板按租户生成
-  optional string redirectURL = 4;
+  optional string redirectURL = 4
+      [ (buf.validate.field).string = {max_len : 1024} ];
   // OAuth state，可携带 tenantID:<租户ID>[:csrf]
-  optional string state = 5;
+  optional string state = 5 [ (buf.validate.field).string = {max_len : 512} ];
 }
 
 // 第三方 OAuth token 响应
@@ -303,18 +335,23 @@ message ThirdOAuthTokenResponse {
 
 // 第三方 OAuth 刷新 token 请求
 message ThirdOAuthRefreshTokenRequest {
-  string provider = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  string clientID = 2 [ (buf.validate.field).string = {min_len : 1} ];
-  string refreshToken = 3 [ (buf.validate.field).string = {min_len : 1} ];
-  optional string scope = 4;
+  string provider = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+  string clientID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string refreshToken = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 2048} ];
+  optional string scope = 4 [ (buf.validate.field).string = {max_len : 511} ];
 }
 
 // 第三方 OAuth 获取账号信息请求
 message ThirdOAuthProviderAccountRequest {
-  string provider = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  string clientID = 2 [ (buf.validate.field).string = {min_len : 1} ];
+  string provider = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+  string clientID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
   // access token；不传时从 Authorization header 读取
-  optional string token = 3;
+  optional string token = 3 [ (buf.validate.field).string = {max_len : 4096} ];
 }
 
 // 第三方 OAuth 提供商公开配置项
@@ -345,42 +382,7 @@ message PlatformUserAutoCreateStaffRequest {
       [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
   // 本次 OAuth 登录命中的第三方账号绑定 ID，必须与 base-user 用户会话一致。
   string oauthAccountID = 3
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
-}
-
-// 存储策略配置项（单个资源类型的配置）
-message StoragePolicyItem {
-  // 资源类型标识（如：course_video、inspection_video、platform_resource 等）
-  string type = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  // 存储位置（存储池）
-  optional string location = 2;
-  // 存储路径
-  optional string path = 3;
-  // 覆盖策略（如：按时间、手动清理）
-  optional string overwrite = 4;
-  // 保留周期（如：14 天）
-  optional string retention = 5;
-}
-
-// 存储桶配置项
-message StorageBucketConfig {
-  string name = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  optional int64 capacity = 2;
-  string type = 3 [ (buf.validate.field).string = {min_len : 1} ];
-  // 状态跟已使用 计划返回 当前 前端暂时不需要 后续使用自动计算添加返回
-  optional string status = 5;
-  optional string used = 6;
-}
-
-// 存储配置项编辑请求
-message StorageConf {
-  // 所有资源类型的存储策略配置
-  repeated StoragePolicyItem policies = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
-  // 桶的配置列表
-  repeated StorageBucketConfig buckets = 2;
-  // 备注
-  optional string remark = 3;
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
 }
 
 // SyncEntityStats 单类实体同步统计
@@ -463,21 +465,31 @@ message UpsertOperationByNameItem {
 
 message BatchUpsertOperationByNameRequest {
   repeated UpsertOperationByNameItem data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+      [ (buf.validate.field).repeated = {min_items : 1, max_items : 5000} ];
 }
 
 message StaffPoliciesRequest {
   // 员工 ID，保留现有查询参数名。
-  string value = 1;
-  optional string childTenantID = 2;
+  string value = 1 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string childTenantID = 2
+      [ (buf.validate.field).string = {max_len : 63} ];
 }
 
-message ChildTenantScopeRequest { optional string childTenantID = 1; }
+message ChildTenantScopeRequest {
+  optional string childTenantID = 1
+      [ (buf.validate.field).string = {max_len : 63} ];
+}
 
 message AssignTenantAdminRequest {
-  string tenantID = 1 [(buf.validate.field).string = {min_len:1,max_len:15}];
-  string phonePrefix = 2 [(buf.validate.field).string.pattern = "^\\+[1-9][0-9]{0,2}$"];
-  string phone = 3 [(buf.validate.field).string = {min_len:1,max_len:15,pattern:"^[0-9]+$"}];
+  string tenantID = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string phonePrefix = 2
+      [ (buf.validate.field).string.pattern = "^\\+[1-9][0-9]{0,2}$" ];
+  string phone = 3 [ (buf.validate.field).string = {
+    min_len : 1,
+    max_len : 15,
+    pattern : "^[0-9]+$"
+  } ];
 }
 
 message AssignedTenantAdmin {

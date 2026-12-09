@@ -24,39 +24,20 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseSafeManage_Health_FullMethodName                           = "/api.base.safe.BaseSafeManage/Health"
-	BaseSafeManage_DetailMailCaptcha_FullMethodName                = "/api.base.safe.BaseSafeManage/DetailMailCaptcha"
-	BaseSafeManage_MultiMailCaptcha_FullMethodName                 = "/api.base.safe.BaseSafeManage/MultiMailCaptcha"
-	BaseSafeManage_QueryOneMailCaptcha_FullMethodName              = "/api.base.safe.BaseSafeManage/QueryOneMailCaptcha"
-	BaseSafeManage_QueryMailCaptcha_FullMethodName                 = "/api.base.safe.BaseSafeManage/QueryMailCaptcha"
-	BaseSafeManage_CountMailCaptcha_FullMethodName                 = "/api.base.safe.BaseSafeManage/CountMailCaptcha"
-	BaseSafeManage_ListMailCaptcha_FullMethodName                  = "/api.base.safe.BaseSafeManage/ListMailCaptcha"
-	BaseSafeManage_DetailPhoneCaptcha_FullMethodName               = "/api.base.safe.BaseSafeManage/DetailPhoneCaptcha"
-	BaseSafeManage_MultiPhoneCaptcha_FullMethodName                = "/api.base.safe.BaseSafeManage/MultiPhoneCaptcha"
-	BaseSafeManage_QueryOnePhoneCaptcha_FullMethodName             = "/api.base.safe.BaseSafeManage/QueryOnePhoneCaptcha"
-	BaseSafeManage_QueryPhoneCaptcha_FullMethodName                = "/api.base.safe.BaseSafeManage/QueryPhoneCaptcha"
-	BaseSafeManage_CountPhoneCaptcha_FullMethodName                = "/api.base.safe.BaseSafeManage/CountPhoneCaptcha"
-	BaseSafeManage_ListPhoneCaptcha_FullMethodName                 = "/api.base.safe.BaseSafeManage/ListPhoneCaptcha"
-	BaseSafeManage_DetailSensitiveWord_FullMethodName              = "/api.base.safe.BaseSafeManage/DetailSensitiveWord"
-	BaseSafeManage_MultiSensitiveWord_FullMethodName               = "/api.base.safe.BaseSafeManage/MultiSensitiveWord"
-	BaseSafeManage_QueryOneSensitiveWord_FullMethodName            = "/api.base.safe.BaseSafeManage/QueryOneSensitiveWord"
-	BaseSafeManage_QuerySensitiveWord_FullMethodName               = "/api.base.safe.BaseSafeManage/QuerySensitiveWord"
-	BaseSafeManage_CountSensitiveWord_FullMethodName               = "/api.base.safe.BaseSafeManage/CountSensitiveWord"
-	BaseSafeManage_ListSensitiveWord_FullMethodName                = "/api.base.safe.BaseSafeManage/ListSensitiveWord"
-	BaseSafeManage_AddSensitiveWord_FullMethodName                 = "/api.base.safe.BaseSafeManage/AddSensitiveWord"
-	BaseSafeManage_AddSensitiveWordDraft_FullMethodName            = "/api.base.safe.BaseSafeManage/AddSensitiveWordDraft"
-	BaseSafeManage_EditSensitiveWordDraft_FullMethodName           = "/api.base.safe.BaseSafeManage/EditSensitiveWordDraft"
-	BaseSafeManage_PublishSensitiveWordDraft_FullMethodName        = "/api.base.safe.BaseSafeManage/PublishSensitiveWordDraft"
-	BaseSafeManage_DelSensitiveWordDraft_FullMethodName            = "/api.base.safe.BaseSafeManage/DelSensitiveWordDraft"
-	BaseSafeManage_DeprecateSensitiveWordVersion_FullMethodName    = "/api.base.safe.BaseSafeManage/DeprecateSensitiveWordVersion"
-	BaseSafeManage_ActivateSensitiveWordVersion_FullMethodName     = "/api.base.safe.BaseSafeManage/ActivateSensitiveWordVersion"
-	BaseSafeManage_DetailSensitiveWordVersion_FullMethodName       = "/api.base.safe.BaseSafeManage/DetailSensitiveWordVersion"
-	BaseSafeManage_MultiSensitiveWordVersion_FullMethodName        = "/api.base.safe.BaseSafeManage/MultiSensitiveWordVersion"
-	BaseSafeManage_QueryOneSensitiveWordVersion_FullMethodName     = "/api.base.safe.BaseSafeManage/QueryOneSensitiveWordVersion"
-	BaseSafeManage_QuerySensitiveWordVersion_FullMethodName        = "/api.base.safe.BaseSafeManage/QuerySensitiveWordVersion"
-	BaseSafeManage_CountSensitiveWordVersion_FullMethodName        = "/api.base.safe.BaseSafeManage/CountSensitiveWordVersion"
-	BaseSafeManage_ListSensitiveWordVersion_FullMethodName         = "/api.base.safe.BaseSafeManage/ListSensitiveWordVersion"
-	BaseSafeManage_EditSensitiveWordVersionMetadata_FullMethodName = "/api.base.safe.BaseSafeManage/EditSensitiveWordVersionMetadata"
+	BaseSafeManage_Health_FullMethodName                        = "/api.base.safe.BaseSafeManage/Health"
+	BaseSafeManage_DetailMailCaptcha_FullMethodName             = "/api.base.safe.BaseSafeManage/DetailMailCaptcha"
+	BaseSafeManage_ListMailCaptcha_FullMethodName               = "/api.base.safe.BaseSafeManage/ListMailCaptcha"
+	BaseSafeManage_DetailPhoneCaptcha_FullMethodName            = "/api.base.safe.BaseSafeManage/DetailPhoneCaptcha"
+	BaseSafeManage_ListPhoneCaptcha_FullMethodName              = "/api.base.safe.BaseSafeManage/ListPhoneCaptcha"
+	BaseSafeManage_DetailSensitiveWord_FullMethodName           = "/api.base.safe.BaseSafeManage/DetailSensitiveWord"
+	BaseSafeManage_AddSensitiveWordDraft_FullMethodName         = "/api.base.safe.BaseSafeManage/AddSensitiveWordDraft"
+	BaseSafeManage_EditSensitiveWordDraft_FullMethodName        = "/api.base.safe.BaseSafeManage/EditSensitiveWordDraft"
+	BaseSafeManage_PublishSensitiveWordDraft_FullMethodName     = "/api.base.safe.BaseSafeManage/PublishSensitiveWordDraft"
+	BaseSafeManage_DelSensitiveWordDraft_FullMethodName         = "/api.base.safe.BaseSafeManage/DelSensitiveWordDraft"
+	BaseSafeManage_DeprecateSensitiveWordVersion_FullMethodName = "/api.base.safe.BaseSafeManage/DeprecateSensitiveWordVersion"
+	BaseSafeManage_ActivateSensitiveWordVersion_FullMethodName  = "/api.base.safe.BaseSafeManage/ActivateSensitiveWordVersion"
+	BaseSafeManage_DetailSensitiveWordVersion_FullMethodName    = "/api.base.safe.BaseSafeManage/DetailSensitiveWordVersion"
+	BaseSafeManage_ListSensitiveWordVersion_FullMethodName      = "/api.base.safe.BaseSafeManage/ListSensitiveWordVersion"
 )
 
 // BaseSafeManageClient is the client API for BaseSafeManage service.
@@ -67,42 +48,14 @@ type BaseSafeManageClient interface {
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取邮件验证码记录详情
 	DetailMailCaptcha(ctx context.Context, in *OneMailCaptchaRequest, opts ...grpc.CallOption) (*MailCaptchaDetailReply, error)
-	// 获取多个邮件验证码记录详情
-	MultiMailCaptcha(ctx context.Context, in *MultiMailCaptchaRequest, opts ...grpc.CallOption) (*MailCaptchaMultiReply, error)
-	// 查询单个邮件验证码记录
-	QueryOneMailCaptcha(ctx context.Context, in *QueryMailCaptchaRequest, opts ...grpc.CallOption) (*MailCaptchaDetailReply, error)
-	// 查询邮件验证码记录
-	QueryMailCaptcha(ctx context.Context, in *QueryMailCaptchaRequest, opts ...grpc.CallOption) (*MailCaptchaMultiReply, error)
-	// 查询邮件验证码记录数量
-	CountMailCaptcha(ctx context.Context, in *QueryMailCaptchaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取邮件验证码记录列表
 	ListMailCaptcha(ctx context.Context, in *ListMailCaptchaRequest, opts ...grpc.CallOption) (*MailCaptchaListReply, error)
 	// 获取短信验证码记录详情
 	DetailPhoneCaptcha(ctx context.Context, in *OnePhoneCaptchaRequest, opts ...grpc.CallOption) (*PhoneCaptchaDetailReply, error)
-	// 获取多个短信验证码记录详情
-	MultiPhoneCaptcha(ctx context.Context, in *MultiPhoneCaptchaRequest, opts ...grpc.CallOption) (*PhoneCaptchaMultiReply, error)
-	// 查询单个短信验证码记录
-	QueryOnePhoneCaptcha(ctx context.Context, in *QueryPhoneCaptchaRequest, opts ...grpc.CallOption) (*PhoneCaptchaDetailReply, error)
-	// 查询短信验证码记录
-	QueryPhoneCaptcha(ctx context.Context, in *QueryPhoneCaptchaRequest, opts ...grpc.CallOption) (*PhoneCaptchaMultiReply, error)
-	// 查询短信验证码记录数量
-	CountPhoneCaptcha(ctx context.Context, in *QueryPhoneCaptchaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取短信验证码记录列表
 	ListPhoneCaptcha(ctx context.Context, in *ListPhoneCaptchaRequest, opts ...grpc.CallOption) (*PhoneCaptchaListReply, error)
 	// 获取平台敏感词库详情
 	DetailSensitiveWord(ctx context.Context, in *OneSensitiveWordRequest, opts ...grpc.CallOption) (*SensitiveWordDetailReply, error)
-	// 获取多个平台敏感词库详情
-	MultiSensitiveWord(ctx context.Context, in *MultiSensitiveWordRequest, opts ...grpc.CallOption) (*SensitiveWordMultiReply, error)
-	// 查询单个平台敏感词库
-	QueryOneSensitiveWord(ctx context.Context, in *QuerySensitiveWordRequest, opts ...grpc.CallOption) (*SensitiveWordDetailReply, error)
-	// 查询平台敏感词库
-	QuerySensitiveWord(ctx context.Context, in *QuerySensitiveWordRequest, opts ...grpc.CallOption) (*SensitiveWordRowsReply, error)
-	// 查询平台敏感词库数量
-	CountSensitiveWord(ctx context.Context, in *QuerySensitiveWordRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取平台敏感词库列表
-	ListSensitiveWord(ctx context.Context, in *ListSensitiveWordRequest, opts ...grpc.CallOption) (*SensitiveWordListReply, error)
-	// 创建资源及首个草稿
-	AddSensitiveWord(ctx context.Context, in *AddSensitiveWordRequest, opts ...grpc.CallOption) (*SensitiveWordDetailReply, error)
 	// 创建或克隆新草稿
 	AddSensitiveWordDraft(ctx context.Context, in *AddSensitiveWordDraftRequest, opts ...grpc.CallOption) (*SensitiveWordDetailReply, error)
 	// 完整编辑当前草稿
@@ -117,18 +70,8 @@ type BaseSafeManageClient interface {
 	ActivateSensitiveWordVersion(ctx context.Context, in *ActivateSensitiveWordVersionRequest, opts ...grpc.CallOption) (*SensitiveWordDetailReply, error)
 	// 获取词库版本详情
 	DetailSensitiveWordVersion(ctx context.Context, in *OneSensitiveWordVersionRequest, opts ...grpc.CallOption) (*SensitiveWordVersionDetailReply, error)
-	// 获取多个词库版本详情
-	MultiSensitiveWordVersion(ctx context.Context, in *MultiSensitiveWordVersionRequest, opts ...grpc.CallOption) (*SensitiveWordVersionMultiReply, error)
-	// 查询单个词库版本
-	QueryOneSensitiveWordVersion(ctx context.Context, in *QuerySensitiveWordVersionRequest, opts ...grpc.CallOption) (*SensitiveWordVersionDetailReply, error)
-	// 查询词库版本
-	QuerySensitiveWordVersion(ctx context.Context, in *QuerySensitiveWordVersionRequest, opts ...grpc.CallOption) (*SensitiveWordVersionRowsReply, error)
-	// 查询词库版本数量
-	CountSensitiveWordVersion(ctx context.Context, in *QuerySensitiveWordVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取词库版本列表
 	ListSensitiveWordVersion(ctx context.Context, in *ListSensitiveWordVersionRequest, opts ...grpc.CallOption) (*SensitiveWordVersionListReply, error)
-	// 编辑版本控制元数据
-	EditSensitiveWordVersionMetadata(ctx context.Context, in *EditSensitiveWordVersionMetadataRequest, opts ...grpc.CallOption) (*SensitiveWordVersionDetailReply, error)
 }
 
 type baseSafeManageClient struct {
@@ -159,46 +102,6 @@ func (c *baseSafeManageClient) DetailMailCaptcha(ctx context.Context, in *OneMai
 	return out, nil
 }
 
-func (c *baseSafeManageClient) MultiMailCaptcha(ctx context.Context, in *MultiMailCaptchaRequest, opts ...grpc.CallOption) (*MailCaptchaMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MailCaptchaMultiReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_MultiMailCaptcha_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) QueryOneMailCaptcha(ctx context.Context, in *QueryMailCaptchaRequest, opts ...grpc.CallOption) (*MailCaptchaDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MailCaptchaDetailReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_QueryOneMailCaptcha_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) QueryMailCaptcha(ctx context.Context, in *QueryMailCaptchaRequest, opts ...grpc.CallOption) (*MailCaptchaMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MailCaptchaMultiReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_QueryMailCaptcha_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) CountMailCaptcha(ctx context.Context, in *QueryMailCaptchaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseSafeManage_CountMailCaptcha_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseSafeManageClient) ListMailCaptcha(ctx context.Context, in *ListMailCaptchaRequest, opts ...grpc.CallOption) (*MailCaptchaListReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(MailCaptchaListReply)
@@ -219,46 +122,6 @@ func (c *baseSafeManageClient) DetailPhoneCaptcha(ctx context.Context, in *OnePh
 	return out, nil
 }
 
-func (c *baseSafeManageClient) MultiPhoneCaptcha(ctx context.Context, in *MultiPhoneCaptchaRequest, opts ...grpc.CallOption) (*PhoneCaptchaMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PhoneCaptchaMultiReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_MultiPhoneCaptcha_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) QueryOnePhoneCaptcha(ctx context.Context, in *QueryPhoneCaptchaRequest, opts ...grpc.CallOption) (*PhoneCaptchaDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PhoneCaptchaDetailReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_QueryOnePhoneCaptcha_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) QueryPhoneCaptcha(ctx context.Context, in *QueryPhoneCaptchaRequest, opts ...grpc.CallOption) (*PhoneCaptchaMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PhoneCaptchaMultiReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_QueryPhoneCaptcha_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) CountPhoneCaptcha(ctx context.Context, in *QueryPhoneCaptchaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseSafeManage_CountPhoneCaptcha_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseSafeManageClient) ListPhoneCaptcha(ctx context.Context, in *ListPhoneCaptchaRequest, opts ...grpc.CallOption) (*PhoneCaptchaListReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PhoneCaptchaListReply)
@@ -273,66 +136,6 @@ func (c *baseSafeManageClient) DetailSensitiveWord(ctx context.Context, in *OneS
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SensitiveWordDetailReply)
 	err := c.cc.Invoke(ctx, BaseSafeManage_DetailSensitiveWord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) MultiSensitiveWord(ctx context.Context, in *MultiSensitiveWordRequest, opts ...grpc.CallOption) (*SensitiveWordMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SensitiveWordMultiReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_MultiSensitiveWord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) QueryOneSensitiveWord(ctx context.Context, in *QuerySensitiveWordRequest, opts ...grpc.CallOption) (*SensitiveWordDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SensitiveWordDetailReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_QueryOneSensitiveWord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) QuerySensitiveWord(ctx context.Context, in *QuerySensitiveWordRequest, opts ...grpc.CallOption) (*SensitiveWordRowsReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SensitiveWordRowsReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_QuerySensitiveWord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) CountSensitiveWord(ctx context.Context, in *QuerySensitiveWordRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseSafeManage_CountSensitiveWord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) ListSensitiveWord(ctx context.Context, in *ListSensitiveWordRequest, opts ...grpc.CallOption) (*SensitiveWordListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SensitiveWordListReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_ListSensitiveWord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) AddSensitiveWord(ctx context.Context, in *AddSensitiveWordRequest, opts ...grpc.CallOption) (*SensitiveWordDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SensitiveWordDetailReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_AddSensitiveWord_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -409,60 +212,10 @@ func (c *baseSafeManageClient) DetailSensitiveWordVersion(ctx context.Context, i
 	return out, nil
 }
 
-func (c *baseSafeManageClient) MultiSensitiveWordVersion(ctx context.Context, in *MultiSensitiveWordVersionRequest, opts ...grpc.CallOption) (*SensitiveWordVersionMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SensitiveWordVersionMultiReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_MultiSensitiveWordVersion_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) QueryOneSensitiveWordVersion(ctx context.Context, in *QuerySensitiveWordVersionRequest, opts ...grpc.CallOption) (*SensitiveWordVersionDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SensitiveWordVersionDetailReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_QueryOneSensitiveWordVersion_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) QuerySensitiveWordVersion(ctx context.Context, in *QuerySensitiveWordVersionRequest, opts ...grpc.CallOption) (*SensitiveWordVersionRowsReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SensitiveWordVersionRowsReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_QuerySensitiveWordVersion_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) CountSensitiveWordVersion(ctx context.Context, in *QuerySensitiveWordVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseSafeManage_CountSensitiveWordVersion_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseSafeManageClient) ListSensitiveWordVersion(ctx context.Context, in *ListSensitiveWordVersionRequest, opts ...grpc.CallOption) (*SensitiveWordVersionListReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SensitiveWordVersionListReply)
 	err := c.cc.Invoke(ctx, BaseSafeManage_ListSensitiveWordVersion_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSafeManageClient) EditSensitiveWordVersionMetadata(ctx context.Context, in *EditSensitiveWordVersionMetadataRequest, opts ...grpc.CallOption) (*SensitiveWordVersionDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SensitiveWordVersionDetailReply)
-	err := c.cc.Invoke(ctx, BaseSafeManage_EditSensitiveWordVersionMetadata_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -477,42 +230,14 @@ type BaseSafeManageServer interface {
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 获取邮件验证码记录详情
 	DetailMailCaptcha(context.Context, *OneMailCaptchaRequest) (*MailCaptchaDetailReply, error)
-	// 获取多个邮件验证码记录详情
-	MultiMailCaptcha(context.Context, *MultiMailCaptchaRequest) (*MailCaptchaMultiReply, error)
-	// 查询单个邮件验证码记录
-	QueryOneMailCaptcha(context.Context, *QueryMailCaptchaRequest) (*MailCaptchaDetailReply, error)
-	// 查询邮件验证码记录
-	QueryMailCaptcha(context.Context, *QueryMailCaptchaRequest) (*MailCaptchaMultiReply, error)
-	// 查询邮件验证码记录数量
-	CountMailCaptcha(context.Context, *QueryMailCaptchaRequest) (*v1.BigNum, error)
 	// 获取邮件验证码记录列表
 	ListMailCaptcha(context.Context, *ListMailCaptchaRequest) (*MailCaptchaListReply, error)
 	// 获取短信验证码记录详情
 	DetailPhoneCaptcha(context.Context, *OnePhoneCaptchaRequest) (*PhoneCaptchaDetailReply, error)
-	// 获取多个短信验证码记录详情
-	MultiPhoneCaptcha(context.Context, *MultiPhoneCaptchaRequest) (*PhoneCaptchaMultiReply, error)
-	// 查询单个短信验证码记录
-	QueryOnePhoneCaptcha(context.Context, *QueryPhoneCaptchaRequest) (*PhoneCaptchaDetailReply, error)
-	// 查询短信验证码记录
-	QueryPhoneCaptcha(context.Context, *QueryPhoneCaptchaRequest) (*PhoneCaptchaMultiReply, error)
-	// 查询短信验证码记录数量
-	CountPhoneCaptcha(context.Context, *QueryPhoneCaptchaRequest) (*v1.BigNum, error)
 	// 获取短信验证码记录列表
 	ListPhoneCaptcha(context.Context, *ListPhoneCaptchaRequest) (*PhoneCaptchaListReply, error)
 	// 获取平台敏感词库详情
 	DetailSensitiveWord(context.Context, *OneSensitiveWordRequest) (*SensitiveWordDetailReply, error)
-	// 获取多个平台敏感词库详情
-	MultiSensitiveWord(context.Context, *MultiSensitiveWordRequest) (*SensitiveWordMultiReply, error)
-	// 查询单个平台敏感词库
-	QueryOneSensitiveWord(context.Context, *QuerySensitiveWordRequest) (*SensitiveWordDetailReply, error)
-	// 查询平台敏感词库
-	QuerySensitiveWord(context.Context, *QuerySensitiveWordRequest) (*SensitiveWordRowsReply, error)
-	// 查询平台敏感词库数量
-	CountSensitiveWord(context.Context, *QuerySensitiveWordRequest) (*v1.BigNum, error)
-	// 获取平台敏感词库列表
-	ListSensitiveWord(context.Context, *ListSensitiveWordRequest) (*SensitiveWordListReply, error)
-	// 创建资源及首个草稿
-	AddSensitiveWord(context.Context, *AddSensitiveWordRequest) (*SensitiveWordDetailReply, error)
 	// 创建或克隆新草稿
 	AddSensitiveWordDraft(context.Context, *AddSensitiveWordDraftRequest) (*SensitiveWordDetailReply, error)
 	// 完整编辑当前草稿
@@ -527,18 +252,8 @@ type BaseSafeManageServer interface {
 	ActivateSensitiveWordVersion(context.Context, *ActivateSensitiveWordVersionRequest) (*SensitiveWordDetailReply, error)
 	// 获取词库版本详情
 	DetailSensitiveWordVersion(context.Context, *OneSensitiveWordVersionRequest) (*SensitiveWordVersionDetailReply, error)
-	// 获取多个词库版本详情
-	MultiSensitiveWordVersion(context.Context, *MultiSensitiveWordVersionRequest) (*SensitiveWordVersionMultiReply, error)
-	// 查询单个词库版本
-	QueryOneSensitiveWordVersion(context.Context, *QuerySensitiveWordVersionRequest) (*SensitiveWordVersionDetailReply, error)
-	// 查询词库版本
-	QuerySensitiveWordVersion(context.Context, *QuerySensitiveWordVersionRequest) (*SensitiveWordVersionRowsReply, error)
-	// 查询词库版本数量
-	CountSensitiveWordVersion(context.Context, *QuerySensitiveWordVersionRequest) (*v1.BigNum, error)
 	// 获取词库版本列表
 	ListSensitiveWordVersion(context.Context, *ListSensitiveWordVersionRequest) (*SensitiveWordVersionListReply, error)
-	// 编辑版本控制元数据
-	EditSensitiveWordVersionMetadata(context.Context, *EditSensitiveWordVersionMetadataRequest) (*SensitiveWordVersionDetailReply, error)
 	mustEmbedUnimplementedBaseSafeManageServer()
 }
 
@@ -555,59 +270,17 @@ func (UnimplementedBaseSafeManageServer) Health(context.Context, *emptypb.Empty)
 func (UnimplementedBaseSafeManageServer) DetailMailCaptcha(context.Context, *OneMailCaptchaRequest) (*MailCaptchaDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailMailCaptcha not implemented")
 }
-func (UnimplementedBaseSafeManageServer) MultiMailCaptcha(context.Context, *MultiMailCaptchaRequest) (*MailCaptchaMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiMailCaptcha not implemented")
-}
-func (UnimplementedBaseSafeManageServer) QueryOneMailCaptcha(context.Context, *QueryMailCaptchaRequest) (*MailCaptchaDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneMailCaptcha not implemented")
-}
-func (UnimplementedBaseSafeManageServer) QueryMailCaptcha(context.Context, *QueryMailCaptchaRequest) (*MailCaptchaMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryMailCaptcha not implemented")
-}
-func (UnimplementedBaseSafeManageServer) CountMailCaptcha(context.Context, *QueryMailCaptchaRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountMailCaptcha not implemented")
-}
 func (UnimplementedBaseSafeManageServer) ListMailCaptcha(context.Context, *ListMailCaptchaRequest) (*MailCaptchaListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMailCaptcha not implemented")
 }
 func (UnimplementedBaseSafeManageServer) DetailPhoneCaptcha(context.Context, *OnePhoneCaptchaRequest) (*PhoneCaptchaDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailPhoneCaptcha not implemented")
 }
-func (UnimplementedBaseSafeManageServer) MultiPhoneCaptcha(context.Context, *MultiPhoneCaptchaRequest) (*PhoneCaptchaMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiPhoneCaptcha not implemented")
-}
-func (UnimplementedBaseSafeManageServer) QueryOnePhoneCaptcha(context.Context, *QueryPhoneCaptchaRequest) (*PhoneCaptchaDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOnePhoneCaptcha not implemented")
-}
-func (UnimplementedBaseSafeManageServer) QueryPhoneCaptcha(context.Context, *QueryPhoneCaptchaRequest) (*PhoneCaptchaMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryPhoneCaptcha not implemented")
-}
-func (UnimplementedBaseSafeManageServer) CountPhoneCaptcha(context.Context, *QueryPhoneCaptchaRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountPhoneCaptcha not implemented")
-}
 func (UnimplementedBaseSafeManageServer) ListPhoneCaptcha(context.Context, *ListPhoneCaptchaRequest) (*PhoneCaptchaListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPhoneCaptcha not implemented")
 }
 func (UnimplementedBaseSafeManageServer) DetailSensitiveWord(context.Context, *OneSensitiveWordRequest) (*SensitiveWordDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailSensitiveWord not implemented")
-}
-func (UnimplementedBaseSafeManageServer) MultiSensitiveWord(context.Context, *MultiSensitiveWordRequest) (*SensitiveWordMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiSensitiveWord not implemented")
-}
-func (UnimplementedBaseSafeManageServer) QueryOneSensitiveWord(context.Context, *QuerySensitiveWordRequest) (*SensitiveWordDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneSensitiveWord not implemented")
-}
-func (UnimplementedBaseSafeManageServer) QuerySensitiveWord(context.Context, *QuerySensitiveWordRequest) (*SensitiveWordRowsReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QuerySensitiveWord not implemented")
-}
-func (UnimplementedBaseSafeManageServer) CountSensitiveWord(context.Context, *QuerySensitiveWordRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountSensitiveWord not implemented")
-}
-func (UnimplementedBaseSafeManageServer) ListSensitiveWord(context.Context, *ListSensitiveWordRequest) (*SensitiveWordListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListSensitiveWord not implemented")
-}
-func (UnimplementedBaseSafeManageServer) AddSensitiveWord(context.Context, *AddSensitiveWordRequest) (*SensitiveWordDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddSensitiveWord not implemented")
 }
 func (UnimplementedBaseSafeManageServer) AddSensitiveWordDraft(context.Context, *AddSensitiveWordDraftRequest) (*SensitiveWordDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddSensitiveWordDraft not implemented")
@@ -630,23 +303,8 @@ func (UnimplementedBaseSafeManageServer) ActivateSensitiveWordVersion(context.Co
 func (UnimplementedBaseSafeManageServer) DetailSensitiveWordVersion(context.Context, *OneSensitiveWordVersionRequest) (*SensitiveWordVersionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailSensitiveWordVersion not implemented")
 }
-func (UnimplementedBaseSafeManageServer) MultiSensitiveWordVersion(context.Context, *MultiSensitiveWordVersionRequest) (*SensitiveWordVersionMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiSensitiveWordVersion not implemented")
-}
-func (UnimplementedBaseSafeManageServer) QueryOneSensitiveWordVersion(context.Context, *QuerySensitiveWordVersionRequest) (*SensitiveWordVersionDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneSensitiveWordVersion not implemented")
-}
-func (UnimplementedBaseSafeManageServer) QuerySensitiveWordVersion(context.Context, *QuerySensitiveWordVersionRequest) (*SensitiveWordVersionRowsReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QuerySensitiveWordVersion not implemented")
-}
-func (UnimplementedBaseSafeManageServer) CountSensitiveWordVersion(context.Context, *QuerySensitiveWordVersionRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountSensitiveWordVersion not implemented")
-}
 func (UnimplementedBaseSafeManageServer) ListSensitiveWordVersion(context.Context, *ListSensitiveWordVersionRequest) (*SensitiveWordVersionListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSensitiveWordVersion not implemented")
-}
-func (UnimplementedBaseSafeManageServer) EditSensitiveWordVersionMetadata(context.Context, *EditSensitiveWordVersionMetadataRequest) (*SensitiveWordVersionDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditSensitiveWordVersionMetadata not implemented")
 }
 func (UnimplementedBaseSafeManageServer) mustEmbedUnimplementedBaseSafeManageServer() {}
 func (UnimplementedBaseSafeManageServer) testEmbeddedByValue()                        {}
@@ -705,78 +363,6 @@ func _BaseSafeManage_DetailMailCaptcha_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseSafeManage_MultiMailCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiMailCaptchaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).MultiMailCaptcha(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_MultiMailCaptcha_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).MultiMailCaptcha(ctx, req.(*MultiMailCaptchaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_QueryOneMailCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryMailCaptchaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).QueryOneMailCaptcha(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_QueryOneMailCaptcha_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).QueryOneMailCaptcha(ctx, req.(*QueryMailCaptchaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_QueryMailCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryMailCaptchaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).QueryMailCaptcha(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_QueryMailCaptcha_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).QueryMailCaptcha(ctx, req.(*QueryMailCaptchaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_CountMailCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryMailCaptchaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).CountMailCaptcha(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_CountMailCaptcha_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).CountMailCaptcha(ctx, req.(*QueryMailCaptchaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseSafeManage_ListMailCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListMailCaptchaRequest)
 	if err := dec(in); err != nil {
@@ -813,78 +399,6 @@ func _BaseSafeManage_DetailPhoneCaptcha_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseSafeManage_MultiPhoneCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiPhoneCaptchaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).MultiPhoneCaptcha(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_MultiPhoneCaptcha_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).MultiPhoneCaptcha(ctx, req.(*MultiPhoneCaptchaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_QueryOnePhoneCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryPhoneCaptchaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).QueryOnePhoneCaptcha(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_QueryOnePhoneCaptcha_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).QueryOnePhoneCaptcha(ctx, req.(*QueryPhoneCaptchaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_QueryPhoneCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryPhoneCaptchaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).QueryPhoneCaptcha(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_QueryPhoneCaptcha_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).QueryPhoneCaptcha(ctx, req.(*QueryPhoneCaptchaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_CountPhoneCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryPhoneCaptchaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).CountPhoneCaptcha(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_CountPhoneCaptcha_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).CountPhoneCaptcha(ctx, req.(*QueryPhoneCaptchaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseSafeManage_ListPhoneCaptcha_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListPhoneCaptchaRequest)
 	if err := dec(in); err != nil {
@@ -917,114 +431,6 @@ func _BaseSafeManage_DetailSensitiveWord_Handler(srv interface{}, ctx context.Co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseSafeManageServer).DetailSensitiveWord(ctx, req.(*OneSensitiveWordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_MultiSensitiveWord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiSensitiveWordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).MultiSensitiveWord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_MultiSensitiveWord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).MultiSensitiveWord(ctx, req.(*MultiSensitiveWordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_QueryOneSensitiveWord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QuerySensitiveWordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).QueryOneSensitiveWord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_QueryOneSensitiveWord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).QueryOneSensitiveWord(ctx, req.(*QuerySensitiveWordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_QuerySensitiveWord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QuerySensitiveWordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).QuerySensitiveWord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_QuerySensitiveWord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).QuerySensitiveWord(ctx, req.(*QuerySensitiveWordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_CountSensitiveWord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QuerySensitiveWordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).CountSensitiveWord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_CountSensitiveWord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).CountSensitiveWord(ctx, req.(*QuerySensitiveWordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_ListSensitiveWord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListSensitiveWordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).ListSensitiveWord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_ListSensitiveWord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).ListSensitiveWord(ctx, req.(*ListSensitiveWordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_AddSensitiveWord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddSensitiveWordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).AddSensitiveWord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_AddSensitiveWord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).AddSensitiveWord(ctx, req.(*AddSensitiveWordRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1155,78 +561,6 @@ func _BaseSafeManage_DetailSensitiveWordVersion_Handler(srv interface{}, ctx con
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseSafeManage_MultiSensitiveWordVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiSensitiveWordVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).MultiSensitiveWordVersion(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_MultiSensitiveWordVersion_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).MultiSensitiveWordVersion(ctx, req.(*MultiSensitiveWordVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_QueryOneSensitiveWordVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QuerySensitiveWordVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).QueryOneSensitiveWordVersion(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_QueryOneSensitiveWordVersion_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).QueryOneSensitiveWordVersion(ctx, req.(*QuerySensitiveWordVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_QuerySensitiveWordVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QuerySensitiveWordVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).QuerySensitiveWordVersion(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_QuerySensitiveWordVersion_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).QuerySensitiveWordVersion(ctx, req.(*QuerySensitiveWordVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_CountSensitiveWordVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QuerySensitiveWordVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).CountSensitiveWordVersion(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_CountSensitiveWordVersion_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).CountSensitiveWordVersion(ctx, req.(*QuerySensitiveWordVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseSafeManage_ListSensitiveWordVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListSensitiveWordVersionRequest)
 	if err := dec(in); err != nil {
@@ -1241,24 +575,6 @@ func _BaseSafeManage_ListSensitiveWordVersion_Handler(srv interface{}, ctx conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseSafeManageServer).ListSensitiveWordVersion(ctx, req.(*ListSensitiveWordVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSafeManage_EditSensitiveWordVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EditSensitiveWordVersionMetadataRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSafeManageServer).EditSensitiveWordVersionMetadata(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSafeManage_EditSensitiveWordVersionMetadata_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSafeManageServer).EditSensitiveWordVersionMetadata(ctx, req.(*EditSensitiveWordVersionMetadataRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1279,22 +595,6 @@ var BaseSafeManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseSafeManage_DetailMailCaptcha_Handler,
 		},
 		{
-			MethodName: "MultiMailCaptcha",
-			Handler:    _BaseSafeManage_MultiMailCaptcha_Handler,
-		},
-		{
-			MethodName: "QueryOneMailCaptcha",
-			Handler:    _BaseSafeManage_QueryOneMailCaptcha_Handler,
-		},
-		{
-			MethodName: "QueryMailCaptcha",
-			Handler:    _BaseSafeManage_QueryMailCaptcha_Handler,
-		},
-		{
-			MethodName: "CountMailCaptcha",
-			Handler:    _BaseSafeManage_CountMailCaptcha_Handler,
-		},
-		{
 			MethodName: "ListMailCaptcha",
 			Handler:    _BaseSafeManage_ListMailCaptcha_Handler,
 		},
@@ -1303,52 +603,12 @@ var BaseSafeManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseSafeManage_DetailPhoneCaptcha_Handler,
 		},
 		{
-			MethodName: "MultiPhoneCaptcha",
-			Handler:    _BaseSafeManage_MultiPhoneCaptcha_Handler,
-		},
-		{
-			MethodName: "QueryOnePhoneCaptcha",
-			Handler:    _BaseSafeManage_QueryOnePhoneCaptcha_Handler,
-		},
-		{
-			MethodName: "QueryPhoneCaptcha",
-			Handler:    _BaseSafeManage_QueryPhoneCaptcha_Handler,
-		},
-		{
-			MethodName: "CountPhoneCaptcha",
-			Handler:    _BaseSafeManage_CountPhoneCaptcha_Handler,
-		},
-		{
 			MethodName: "ListPhoneCaptcha",
 			Handler:    _BaseSafeManage_ListPhoneCaptcha_Handler,
 		},
 		{
 			MethodName: "DetailSensitiveWord",
 			Handler:    _BaseSafeManage_DetailSensitiveWord_Handler,
-		},
-		{
-			MethodName: "MultiSensitiveWord",
-			Handler:    _BaseSafeManage_MultiSensitiveWord_Handler,
-		},
-		{
-			MethodName: "QueryOneSensitiveWord",
-			Handler:    _BaseSafeManage_QueryOneSensitiveWord_Handler,
-		},
-		{
-			MethodName: "QuerySensitiveWord",
-			Handler:    _BaseSafeManage_QuerySensitiveWord_Handler,
-		},
-		{
-			MethodName: "CountSensitiveWord",
-			Handler:    _BaseSafeManage_CountSensitiveWord_Handler,
-		},
-		{
-			MethodName: "ListSensitiveWord",
-			Handler:    _BaseSafeManage_ListSensitiveWord_Handler,
-		},
-		{
-			MethodName: "AddSensitiveWord",
-			Handler:    _BaseSafeManage_AddSensitiveWord_Handler,
 		},
 		{
 			MethodName: "AddSensitiveWordDraft",
@@ -1379,28 +639,8 @@ var BaseSafeManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseSafeManage_DetailSensitiveWordVersion_Handler,
 		},
 		{
-			MethodName: "MultiSensitiveWordVersion",
-			Handler:    _BaseSafeManage_MultiSensitiveWordVersion_Handler,
-		},
-		{
-			MethodName: "QueryOneSensitiveWordVersion",
-			Handler:    _BaseSafeManage_QueryOneSensitiveWordVersion_Handler,
-		},
-		{
-			MethodName: "QuerySensitiveWordVersion",
-			Handler:    _BaseSafeManage_QuerySensitiveWordVersion_Handler,
-		},
-		{
-			MethodName: "CountSensitiveWordVersion",
-			Handler:    _BaseSafeManage_CountSensitiveWordVersion_Handler,
-		},
-		{
 			MethodName: "ListSensitiveWordVersion",
 			Handler:    _BaseSafeManage_ListSensitiveWordVersion_Handler,
-		},
-		{
-			MethodName: "EditSensitiveWordVersionMetadata",
-			Handler:    _BaseSafeManage_EditSensitiveWordVersionMetadata_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

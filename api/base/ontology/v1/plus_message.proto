@@ -1,0 +1,96 @@
+syntax = "proto3";
+package api.base.ontology;
+option go_package = "github.com/zhixingdx/public/api/base/ontology/v1;ontology";
+option java_multiple_files = true;
+option java_package = "api.base.ontology";
+
+import "google/protobuf/struct.proto";
+
+// DefinitionDiagnostic 返回本地化的离线校验诊断，不包含定义正文。
+message DefinitionDiagnostic {
+  string code = 1;
+  string path = 2;
+  string severity = 3;
+  string message = 4;
+}
+// DefinitionDependency 标识校验时读取的具体依赖版本及其内容摘要。
+message DefinitionDependency {
+  string kind = 1;
+  string id = 2;
+  string contentHash = 3;
+}
+// ValidateReply 是即时校验结果，不构成未来发布时的有效性凭证。
+message ValidateReply {
+  bool valid = 1;
+  string contentHash = 2;
+  repeated DefinitionDependency dependencies = 3;
+  repeated DefinitionDiagnostic data = 4;
+}
+
+// ReadActionRequest 仅引用明确发布的动作版本。
+message ReadActionRequest { string actionVersionID = 1; }
+// ReadActionReply 返回受控只读工具的描述与参数合同。
+message ReadActionReply {
+  string actionVersionID = 1;
+  string name = 2;
+  string description = 3;
+  google.protobuf.Struct inputSchema = 4;
+  string actionID = 5;
+  string domainID = 6;
+  string objectID = 7;
+  string endpointVersionID = 8;
+  google.protobuf.Struct outputSchema = 9;
+  google.protobuf.Struct semanticConfig = 10;
+  string semanticHash = 11;
+}
+// ExecuteReadActionRequest 的身份取自认证上下文，input
+// 仅承载动作合同允许的业务参数。
+message ExecuteReadActionRequest {
+  string actionVersionID = 1;
+  google.protobuf.Struct input = 2;
+}
+// ExecuteReadActionReply 只返回执行配置明确投影的业务字段。
+message ExecuteReadActionReply { google.protobuf.Struct output = 1; }
+
+// DiscoverReadActionsRequest 限定调用者指定的领域；发现不替代目标业务接口授权。
+message DiscoverReadActionsRequest {
+  repeated string domainIDs = 1;
+  string catalogID = 2;
+}
+// DiscoverReadActionsReply 完整返回预算内可发现能力，不静默截断。
+message DiscoverReadActionsReply {
+  repeated ReadActionReply data = 1;
+  repeated SemanticContext semanticContexts = 2;
+}
+
+// SemanticContext 返回领域内可共享的语义层及稳定摘要。
+message SemanticContext {
+  string catalogID = 1;
+  string domainID = 2;
+  google.protobuf.Struct catalogConfig = 3;
+  google.protobuf.Struct domainConfig = 4;
+  google.protobuf.Struct effectiveConfig = 5;
+  string configHash = 6;
+}
+
+// ListAgentScopesRequest 只允许安全的名称检索和有界精确标识过滤。
+message ListAgentScopesRequest {
+  string scopeType = 1;
+  string catalogID = 2;
+  string query = 3;
+  int32 page = 4;
+  int32 pageSize = 5;
+  repeated string ids = 6;
+}
+// AgentScope 仅投影公开标识、名称与目录归属。
+message AgentScope {
+  string id = 1;
+  string title = 2;
+  string scopeType = 3;
+  string catalogID = 4;
+}
+// ListAgentScopesReply 复用生成查询，避免暴露管理正文。
+message ListAgentScopesReply {
+  repeated AgentScope data = 1;
+  int64 total = 2;
+}

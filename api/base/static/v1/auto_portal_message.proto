@@ -3,74 +3,95 @@
 
 syntax = "proto3";
 package api.base.static;
+
+import "apicommon/v1/common.proto";
+import "base/static/v1/plus_message.proto";
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+
 option go_package = "github.com/zhixingdx/public/api/base/static/v1;static";
 option java_multiple_files = true;
 option java_package = "api.base.static";
-import "buf/validate/validate.proto";
-import "apicommon/v1/common.proto";
-import "google/protobuf/struct.proto";
-import "base/static/v1/plus_message.proto";
+
+// 恢复音频归档请求
+message RestoreAudioPortalRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
+message OneAudioPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiAudioPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
 
 message AddAudioPortalRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 4095}
+    (buf.validate.field).string = {max_len: 4095}
   ];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
 }
 
 message BatchAddAudioPortalRequest {
-  repeated AddAudioPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddAudioPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message EditAudioPortalRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [ (buf.validate.field).string = {max_len : 4095} ];
+  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
-  // 标签
-  repeated string tagIDs = 6;
-  // 标签 为空时忽略更新
-  bool tagIDsIgnoreUpdateIfEmpty = 621;
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
+  // 标签 为空时忽略更新
+  bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
 
 message BatchEditAudioPortalRequest {
-  repeated EditAudioPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditAudioPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message QueryAudioPortalRequest {
@@ -84,12 +105,12 @@ message QueryAudioPortalRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -109,8 +130,6 @@ message QueryAudioPortalRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -127,11 +146,16 @@ message QueryAudioPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -147,12 +171,12 @@ message ListAudioPortalRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -172,8 +196,6 @@ message ListAudioPortalRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -190,11 +212,16 @@ message ListAudioPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -210,8 +237,6 @@ message AudioPortalDetailReply {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -222,11 +247,15 @@ message AudioPortalDetailReply {
   optional string summary = 217;
   // 封面
   optional string cover = 218;
+  // 标签
+  repeated string tagIDs = 250;
 
   // 边
 }
 
-message AudioPortalMultiReply { repeated AudioPortalDetailReply data = 1; }
+message AudioPortalMultiReply {
+  repeated AudioPortalDetailReply data = 1;
+}
 
 message AudioPortalListReply {
   repeated AudioPortalDetailReply data = 1;
@@ -236,43 +265,62 @@ message AudioPortalListReply {
   int32 totalPages = 5;
 }
 
+// 恢复音频分类归档请求
+message RestoreAudioCategoryPortalRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
+message OneAudioCategoryPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiAudioCategoryPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message AddAudioCategoryPortalRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchAddAudioCategoryPortalRequest {
-  repeated AddAudioCategoryPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddAudioCategoryPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message EditAudioCategoryPortalRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchEditAudioCategoryPortalRequest {
-  repeated EditAudioCategoryPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditAudioCategoryPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message QueryAudioCategoryPortalRequest {
@@ -313,9 +361,12 @@ message QueryAudioCategoryPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -358,9 +409,53 @@ message ListAudioCategoryPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllAudioCategoryPortalRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -396,66 +491,85 @@ message AudioCategoryPortalListReply {
   int32 totalPages = 5;
 }
 
+// 恢复文件归档请求
+message RestoreFilePortalRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
+message OneFilePortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiFilePortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message AddFilePortalRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 4095}
+    (buf.validate.field).string = {max_len: 4095}
   ];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
 }
 
 message BatchAddFilePortalRequest {
-  repeated AddFilePortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddFilePortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message EditFilePortalRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [ (buf.validate.field).string = {max_len : 4095} ];
+  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
-  // 标签
-  repeated string tagIDs = 6;
-  // 标签 为空时忽略更新
-  bool tagIDsIgnoreUpdateIfEmpty = 621;
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
+  // 标签 为空时忽略更新
+  bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
 
 message BatchEditFilePortalRequest {
-  repeated EditFilePortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditFilePortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message QueryFilePortalRequest {
@@ -469,12 +583,12 @@ message QueryFilePortalRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -494,8 +608,6 @@ message QueryFilePortalRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -512,11 +624,16 @@ message QueryFilePortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -532,12 +649,12 @@ message ListFilePortalRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -557,8 +674,6 @@ message ListFilePortalRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -575,11 +690,16 @@ message ListFilePortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -595,8 +715,6 @@ message FilePortalDetailReply {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -607,11 +725,15 @@ message FilePortalDetailReply {
   optional string summary = 217;
   // 封面
   optional string cover = 218;
+  // 标签
+  repeated string tagIDs = 250;
 
   // 边
 }
 
-message FilePortalMultiReply { repeated FilePortalDetailReply data = 1; }
+message FilePortalMultiReply {
+  repeated FilePortalDetailReply data = 1;
+}
 
 message FilePortalListReply {
   repeated FilePortalDetailReply data = 1;
@@ -621,43 +743,62 @@ message FilePortalListReply {
   int32 totalPages = 5;
 }
 
+// 恢复文件分类归档请求
+message RestoreFileCategoryPortalRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
+message OneFileCategoryPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiFileCategoryPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message AddFileCategoryPortalRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchAddFileCategoryPortalRequest {
-  repeated AddFileCategoryPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddFileCategoryPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message EditFileCategoryPortalRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchEditFileCategoryPortalRequest {
-  repeated EditFileCategoryPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditFileCategoryPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message QueryFileCategoryPortalRequest {
@@ -698,9 +839,12 @@ message QueryFileCategoryPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -743,9 +887,53 @@ message ListFileCategoryPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllFileCategoryPortalRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -781,66 +969,85 @@ message FileCategoryPortalListReply {
   int32 totalPages = 5;
 }
 
+// 恢复图片归档请求
+message RestoreImagePortalRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
+message OneImagePortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiImagePortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message AddImagePortalRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 4095}
+    (buf.validate.field).string = {max_len: 4095}
   ];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
 }
 
 message BatchAddImagePortalRequest {
-  repeated AddImagePortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddImagePortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message EditImagePortalRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [ (buf.validate.field).string = {max_len : 4095} ];
+  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
-  // 标签
-  repeated string tagIDs = 6;
-  // 标签 为空时忽略更新
-  bool tagIDsIgnoreUpdateIfEmpty = 621;
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
+  // 标签 为空时忽略更新
+  bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
 
 message BatchEditImagePortalRequest {
-  repeated EditImagePortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditImagePortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message QueryImagePortalRequest {
@@ -854,12 +1061,12 @@ message QueryImagePortalRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -879,8 +1086,6 @@ message QueryImagePortalRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -897,11 +1102,16 @@ message QueryImagePortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -917,12 +1127,12 @@ message ListImagePortalRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -942,8 +1152,6 @@ message ListImagePortalRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -960,11 +1168,16 @@ message ListImagePortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -980,8 +1193,6 @@ message ImagePortalDetailReply {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -992,11 +1203,15 @@ message ImagePortalDetailReply {
   optional string summary = 217;
   // 封面
   optional string cover = 218;
+  // 标签
+  repeated string tagIDs = 250;
 
   // 边
 }
 
-message ImagePortalMultiReply { repeated ImagePortalDetailReply data = 1; }
+message ImagePortalMultiReply {
+  repeated ImagePortalDetailReply data = 1;
+}
 
 message ImagePortalListReply {
   repeated ImagePortalDetailReply data = 1;
@@ -1006,43 +1221,62 @@ message ImagePortalListReply {
   int32 totalPages = 5;
 }
 
+// 恢复图片分类归档请求
+message RestoreImageCategoryPortalRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
+message OneImageCategoryPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiImageCategoryPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message AddImageCategoryPortalRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchAddImageCategoryPortalRequest {
-  repeated AddImageCategoryPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddImageCategoryPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message EditImageCategoryPortalRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchEditImageCategoryPortalRequest {
-  repeated EditImageCategoryPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditImageCategoryPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message QueryImageCategoryPortalRequest {
@@ -1083,9 +1317,12 @@ message QueryImageCategoryPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1128,9 +1365,53 @@ message ListImageCategoryPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllImageCategoryPortalRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1166,60 +1447,74 @@ message ImageCategoryPortalListReply {
   int32 totalPages = 5;
 }
 
+// 恢复存储配置归档请求
+message RestoreSecretPortalRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
+message OneSecretPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiSecretPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message AddSecretPortalRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // [必填] 服务商
   string provider = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 63}
+    (buf.validate.field).string = {max_len: 63}
   ];
   // [必填] 默认配置
-  BucketConfig default = 4 [ (buf.validate.field).required = true ];
+  BucketConfig default = 4 [(buf.validate.field).required = true];
   // [必填] 配置列表
-  repeated BucketConfig configs = 5 [ (buf.validate.field).required = true ];
-  // [必填] 密钥ID
+  repeated BucketConfig configs = 5 [(buf.validate.field).required = true];
+  // [必填] 加密存储的访问密钥 ID
   string secretID = 211 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 127}
+    (buf.validate.field).string = {max_len: 127}
   ];
-  // 密钥Key
-  optional string secretKey = 212
-      [ (buf.validate.field).string = {max_len : 255} ];
-}
-
-message BatchAddSecretPortalRequest {
-  repeated AddSecretPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  // 加密存储的访问密钥
+  optional string secretKey = 212 [(buf.validate.field).string = {max_len: 255}];
+  // 开关
+  bool switch = 213;
 }
 
 message EditSecretPortalRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 服务商
-  optional string provider = 3 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string provider = 3 [(buf.validate.field).string = {max_len: 63}];
   // 默认配置
   BucketConfig default = 4;
   // 配置列表
   repeated BucketConfig configs = 5;
   // 配置列表 为空时忽略更新
   bool configsIgnoreUpdateIfEmpty = 601;
-  // 密钥ID
-  optional string secretID = 211
-      [ (buf.validate.field).string = {max_len : 127} ];
-  // 密钥Key
-  optional string secretKey = 212
-      [ (buf.validate.field).string = {max_len : 255} ];
-}
-
-message BatchEditSecretPortalRequest {
-  repeated EditSecretPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  // 加密存储的访问密钥 ID
+  optional string secretID = 211 [(buf.validate.field).string = {max_len: 127}];
+  // 加密存储的访问密钥
+  optional string secretKey = 212 [(buf.validate.field).string = {max_len: 255}];
+  // 开关
+  optional bool switch = 213;
 }
 
 message QuerySecretPortalRequest {
@@ -1229,18 +1524,12 @@ message QuerySecretPortalRequest {
   optional string name = 2;
   // 服务商
   optional string provider = 3;
-  // 默认配置
-  BucketConfig default = 4;
-  // 配置列表
-  repeated BucketConfig configs = 5;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 密钥ID
-  optional string secretID = 211;
-  // 密钥Key
-  optional string secretKey = 212;
+  // 开关
+  optional bool switch = 213;
 
   // ID 不等于
   optional string idNot = 520;
@@ -1268,17 +1557,14 @@ message QuerySecretPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
-  // 密钥ID 不等于
-  optional string secretIDNot = 4720;
-  // 密钥ID 包含
-  repeated string secretIDIn = 4721;
-  // 密钥ID 不包含
-  repeated string secretIDNotIn = 4722;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1290,18 +1576,12 @@ message ListSecretPortalRequest {
   optional string name = 2;
   // 服务商
   optional string provider = 3;
-  // 默认配置
-  BucketConfig default = 4;
-  // 配置列表
-  repeated BucketConfig configs = 5;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 密钥ID
-  optional string secretID = 211;
-  // 密钥Key
-  optional string secretKey = 212;
+  // 开关
+  optional bool switch = 213;
 
   // ID 不等于
   optional string idNot = 520;
@@ -1329,17 +1609,59 @@ message ListSecretPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
-  // 密钥ID 不等于
-  optional string secretIDNot = 4720;
-  // 密钥ID 包含
-  repeated string secretIDIn = 4721;
-  // 密钥ID 不包含
-  repeated string secretIDNotIn = 4722;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllSecretPortalRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 服务商
+  optional string provider = 3;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 开关
+  optional bool switch = 213;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1359,13 +1681,15 @@ message SecretPortalDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 密钥ID
-  string secretID = 211;
+  // 开关
+  bool switch = 213;
 
   // 边
 }
 
-message SecretPortalMultiReply { repeated SecretPortalDetailReply data = 1; }
+message SecretPortalMultiReply {
+  repeated SecretPortalDetailReply data = 1;
+}
 
 message SecretPortalListReply {
   repeated SecretPortalDetailReply data = 1;
@@ -1375,43 +1699,62 @@ message SecretPortalListReply {
   int32 totalPages = 5;
 }
 
+// 恢复标签归档请求
+message RestoreTagPortalRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
+message OneTagPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiTagPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message AddTagPortalRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchAddTagPortalRequest {
-  repeated AddTagPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddTagPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message EditTagPortalRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchEditTagPortalRequest {
-  repeated EditTagPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditTagPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message QueryTagPortalRequest {
@@ -1452,9 +1795,12 @@ message QueryTagPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1497,9 +1843,53 @@ message ListTagPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllTagPortalRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1523,7 +1913,9 @@ message TagPortalDetailReply {
   // 边
 }
 
-message TagPortalMultiReply { repeated TagPortalDetailReply data = 1; }
+message TagPortalMultiReply {
+  repeated TagPortalDetailReply data = 1;
+}
 
 message TagPortalListReply {
   repeated TagPortalDetailReply data = 1;
@@ -1533,13 +1925,21 @@ message TagPortalListReply {
   int32 totalPages = 5;
 }
 
+message OneUploadTaskPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiUploadTaskPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message QueryUploadTaskPortalRequest {
   // ID
   optional string id = 1;
-  // 任务状态
-  // 取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
-  optional string status = 2 [ (buf.validate.field).string = {
-    in : [
+  // 任务状态 取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+  optional string status = 2 [(buf.validate.field).string = {
+    in: [
       "pending",
       "assigned",
       "inProgress",
@@ -1548,7 +1948,7 @@ message QueryUploadTaskPortalRequest {
       "overdue",
       "failed"
     ]
-  } ];
+  }];
   // 源文件 URL
   optional string sourceURL = 3;
   // 桶名
@@ -1584,11 +1984,9 @@ message QueryUploadTaskPortalRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  // 任务状态 包含
-  // 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+  // 任务状态 包含 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
   repeated string statusIn = 541;
-  // 任务状态 不包含
-  // 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+  // 任务状态 不包含 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
   repeated string statusNotIn = 542;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -1608,9 +2006,12 @@ message QueryUploadTaskPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1618,10 +2019,9 @@ message QueryUploadTaskPortalRequest {
 message ListUploadTaskPortalRequest {
   // ID
   optional string id = 1;
-  // 任务状态
-  // 取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
-  optional string status = 2 [ (buf.validate.field).string = {
-    in : [
+  // 任务状态 取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+  optional string status = 2 [(buf.validate.field).string = {
+    in: [
       "pending",
       "assigned",
       "inProgress",
@@ -1630,7 +2030,7 @@ message ListUploadTaskPortalRequest {
       "overdue",
       "failed"
     ]
-  } ];
+  }];
   // 源文件 URL
   optional string sourceURL = 3;
   // 桶名
@@ -1666,11 +2066,9 @@ message ListUploadTaskPortalRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  // 任务状态 包含
-  // 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+  // 任务状态 包含 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
   repeated string statusIn = 541;
-  // 任务状态 不包含
-  // 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+  // 任务状态 不包含 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
   repeated string statusNotIn = 542;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -1690,9 +2088,12 @@ message ListUploadTaskPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1746,66 +2147,85 @@ message UploadTaskPortalListReply {
   int32 totalPages = 5;
 }
 
+// 恢复视频归档请求
+message RestoreVideoPortalRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
+message OneVideoPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiVideoPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message AddVideoPortalRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 4095}
+    (buf.validate.field).string = {max_len: 4095}
   ];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
 }
 
 message BatchAddVideoPortalRequest {
-  repeated AddVideoPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddVideoPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message EditVideoPortalRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [ (buf.validate.field).string = {max_len : 4095} ];
+  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
-  // 标签
-  repeated string tagIDs = 6;
-  // 标签 为空时忽略更新
-  bool tagIDsIgnoreUpdateIfEmpty = 621;
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
+  // 标签 为空时忽略更新
+  bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
 
 message BatchEditVideoPortalRequest {
-  repeated EditVideoPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditVideoPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message QueryVideoPortalRequest {
@@ -1819,12 +2239,12 @@ message QueryVideoPortalRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -1844,8 +2264,6 @@ message QueryVideoPortalRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -1862,11 +2280,16 @@ message QueryVideoPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1882,12 +2305,12 @@ message ListVideoPortalRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -1907,8 +2330,6 @@ message ListVideoPortalRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -1925,11 +2346,16 @@ message ListVideoPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1945,8 +2371,6 @@ message VideoPortalDetailReply {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -1957,11 +2381,15 @@ message VideoPortalDetailReply {
   optional string summary = 217;
   // 封面
   optional string cover = 218;
+  // 标签
+  repeated string tagIDs = 250;
 
   // 边
 }
 
-message VideoPortalMultiReply { repeated VideoPortalDetailReply data = 1; }
+message VideoPortalMultiReply {
+  repeated VideoPortalDetailReply data = 1;
+}
 
 message VideoPortalListReply {
   repeated VideoPortalDetailReply data = 1;
@@ -1971,43 +2399,62 @@ message VideoPortalListReply {
   int32 totalPages = 5;
 }
 
+// 恢复视频分类归档请求
+message RestoreVideoCategoryPortalRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
+message OneVideoCategoryPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiVideoCategoryPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message AddVideoCategoryPortalRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchAddVideoCategoryPortalRequest {
-  repeated AddVideoCategoryPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddVideoCategoryPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message EditVideoCategoryPortalRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchEditVideoCategoryPortalRequest {
-  repeated EditVideoCategoryPortalRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditVideoCategoryPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message QueryVideoCategoryPortalRequest {
@@ -2048,9 +2495,12 @@ message QueryVideoCategoryPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2093,9 +2543,53 @@ message ListVideoCategoryPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllVideoCategoryPortalRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

@@ -1,0 +1,181 @@
+syntax = "proto3";
+package api.shared.resource;
+
+import "google/api/annotations.proto";
+import "shared/resource/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/resource/v1;resource";
+option java_multiple_files = true;
+option java_package = "api.shared.resource";
+
+service SharedResourcePortalPlus {
+  // 创建本人目录、笔记本、笔记或标签。
+  rpc CreatePersonal(PersonalWrite) returns (PersonalItem) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/personal/create"
+      body: "*"
+    };
+  }
+  // 本人修改名称、父目录或正文，携带所见版本；可选属性省略即保持原值。
+  rpc EditPersonal(EditPersonalRequest) returns (PersonalItem) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/personal/edit"
+      body: "*"
+    };
+  }
+  // 读取本人资源或授权可读的员工笔记。
+  rpc ReadPersonal(PersonalKey) returns (PersonalItem) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/personal/detail"
+      body: "*"
+    };
+  }
+  // 分页读取本人空间、最近记录或回收站。
+  rpc ListPersonal(PersonalSelection) returns (PersonalPage) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/personal/list"
+      body: "*"
+    };
+  }
+  // 将本人资源连同子目录或笔记本内笔记移入回收站（业务软回收，不物理删除）。
+  rpc TrashPersonal(PersonalKey) returns (CommandResult) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/personal/trash"
+      body: "*"
+    };
+  }
+  // 按原归属恢复并校验父资源和名称。
+  rpc RestorePersonal(PersonalKey) returns (PersonalItem) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/personal/restore"
+      body: "*"
+    };
+  }
+  // 复制本人文件或目录树。
+  rpc CopyPersonalFile(FileCopyRequest) returns (PersonalItem) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/file/copy"
+      body: "*"
+    };
+  }
+  // 整批校验本人文件和私有标签。
+  rpc SetPersonalFileTags(FileTagRequest) returns (CommandResult) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/file/tags"
+      body: "*"
+    };
+  }
+  // 创建本人私有上传回执。
+  rpc StartFileUpload(StartUploadRequest) returns (UploadPermit) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/file/upload"
+      body: "*"
+    };
+  }
+  // 按回执确认文件并幂等入库。
+  rpc FinishFileUpload(ResourceKey) returns (PersonalItem) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/file/confirm"
+      body: "*"
+    };
+  }
+  // 授权后签发本人文件下载地址。
+  rpc DownloadPersonalFile(ResourceKey) returns (DownloadPermit) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/file/download"
+      body: "*"
+    };
+  }
+  // 授权后打包本人目录。
+  rpc DownloadFolder(ResourceKey) returns (DownloadPermit) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/folder/download"
+      body: "*"
+    };
+  }
+  // 签发当前主体的协同会话。
+  rpc OpenNoteSession(ResourceKey) returns (NoteSession) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/note/session"
+      body: "*"
+    };
+  }
+  // 分页查阅本租户资料分类。
+  rpc ListCategories(LibrarySelection) returns (CategoryPage) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/category/list"
+      body: "*"
+    };
+  }
+  // 管理员维护组织资料分类。
+  rpc SaveCategory(CategoryInput) returns (CategoryItem) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/category/save"
+      body: "*"
+    };
+  }
+  // 管理员归档空分类。
+  rpc TrashCategory(ResourceKey) returns (CommandResult) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/category/trash"
+      body: "*"
+    };
+  }
+  // 管理员找回资料分类。
+  rpc RestoreCategory(ResourceKey) returns (CategoryItem) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/category/restore"
+      body: "*"
+    };
+  }
+  // 固定本人文件并送审。
+  rpc SubmitFile(SubmitFileRequest) returns (SubmissionItem) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/submission/submit"
+      body: "*"
+    };
+  }
+  // 读取本人的投稿进度。
+  rpc ListMySubmissions(LibrarySelection) returns (SubmissionPage) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/submission/list"
+      body: "*"
+    };
+  }
+  // 读取显式对员工开放的在架资料。
+  rpc ListLibrary(LibrarySelection) returns (LibraryPage) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/library/list"
+      body: "*"
+    };
+  }
+  // 读取员工有权查看的确定发布版。
+  rpc ReadLibrary(ResourceKey) returns (LibraryItem) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/library/detail"
+      body: "*"
+    };
+  }
+  // 按当前员工授权重新签发下载。
+  rpc DownloadLibrary(ResourceKey) returns (DownloadPermit) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/library/download"
+      body: "*"
+    };
+  }
+  // 治理所有受众的已上架资料，需要独立的租户管理权限。
+  rpc ListManagedLibrary(LibrarySelection) returns (LibraryPage) {
+    option (google.api.http) = { post: "/api/shared/resource/portal/library/manage" body: "*" };
+  }
+  // 供分类恢复页面选择已归档的分类。
+  rpc ListArchivedCategories(LibrarySelection) returns (CategoryPage) {
+    option (google.api.http) = { post: "/api/shared/resource/portal/category/archived" body: "*" };
+  }
+  // 管理员按当前条目版本下架资料。
+  rpc WithdrawLibrary(WithdrawRequest) returns (CommandResult) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/portal/library/withdraw"
+      body: "*"
+    };
+  }
+}

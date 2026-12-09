@@ -24,238 +24,121 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseIamManage_Health_FullMethodName                        = "/api.base.iam.BaseIamManage/Health"
-	BaseIamManage_DetailConf_FullMethodName                    = "/api.base.iam.BaseIamManage/DetailConf"
-	BaseIamManage_MultiConf_FullMethodName                     = "/api.base.iam.BaseIamManage/MultiConf"
-	BaseIamManage_QueryOneConf_FullMethodName                  = "/api.base.iam.BaseIamManage/QueryOneConf"
-	BaseIamManage_QueryConf_FullMethodName                     = "/api.base.iam.BaseIamManage/QueryConf"
-	BaseIamManage_CountConf_FullMethodName                     = "/api.base.iam.BaseIamManage/CountConf"
-	BaseIamManage_ListConf_FullMethodName                      = "/api.base.iam.BaseIamManage/ListConf"
-	BaseIamManage_GetConfCacheByName_FullMethodName            = "/api.base.iam.BaseIamManage/GetConfCacheByName"
-	BaseIamManage_SetConfCacheByName_FullMethodName            = "/api.base.iam.BaseIamManage/SetConfCacheByName"
-	BaseIamManage_MGetConfCacheByName_FullMethodName           = "/api.base.iam.BaseIamManage/MGetConfCacheByName"
-	BaseIamManage_MSetConfCacheByName_FullMethodName           = "/api.base.iam.BaseIamManage/MSetConfCacheByName"
-	BaseIamManage_DelConfCacheByName_FullMethodName            = "/api.base.iam.BaseIamManage/DelConfCacheByName"
-	BaseIamManage_AddDepartment_FullMethodName                 = "/api.base.iam.BaseIamManage/AddDepartment"
-	BaseIamManage_EditDepartment_FullMethodName                = "/api.base.iam.BaseIamManage/EditDepartment"
-	BaseIamManage_DetailDepartment_FullMethodName              = "/api.base.iam.BaseIamManage/DetailDepartment"
-	BaseIamManage_MultiDepartment_FullMethodName               = "/api.base.iam.BaseIamManage/MultiDepartment"
-	BaseIamManage_DelOneDepartment_FullMethodName              = "/api.base.iam.BaseIamManage/DelOneDepartment"
-	BaseIamManage_DelDepartment_FullMethodName                 = "/api.base.iam.BaseIamManage/DelDepartment"
-	BaseIamManage_QueryOneDepartment_FullMethodName            = "/api.base.iam.BaseIamManage/QueryOneDepartment"
-	BaseIamManage_QueryDepartment_FullMethodName               = "/api.base.iam.BaseIamManage/QueryDepartment"
-	BaseIamManage_CountDepartment_FullMethodName               = "/api.base.iam.BaseIamManage/CountDepartment"
-	BaseIamManage_ListDepartment_FullMethodName                = "/api.base.iam.BaseIamManage/ListDepartment"
-	BaseIamManage_GetDepartmentCache_FullMethodName            = "/api.base.iam.BaseIamManage/GetDepartmentCache"
-	BaseIamManage_SetDepartmentCache_FullMethodName            = "/api.base.iam.BaseIamManage/SetDepartmentCache"
-	BaseIamManage_MGetDepartmentCache_FullMethodName           = "/api.base.iam.BaseIamManage/MGetDepartmentCache"
-	BaseIamManage_MSetDepartmentCache_FullMethodName           = "/api.base.iam.BaseIamManage/MSetDepartmentCache"
-	BaseIamManage_DelDepartmentCache_FullMethodName            = "/api.base.iam.BaseIamManage/DelDepartmentCache"
-	BaseIamManage_DetailDepartmentCrossTenant_FullMethodName   = "/api.base.iam.BaseIamManage/DetailDepartmentCrossTenant"
-	BaseIamManage_MultiDepartmentCrossTenant_FullMethodName    = "/api.base.iam.BaseIamManage/MultiDepartmentCrossTenant"
-	BaseIamManage_QueryOneDepartmentCrossTenant_FullMethodName = "/api.base.iam.BaseIamManage/QueryOneDepartmentCrossTenant"
-	BaseIamManage_QueryDepartmentCrossTenant_FullMethodName    = "/api.base.iam.BaseIamManage/QueryDepartmentCrossTenant"
-	BaseIamManage_CountDepartmentCrossTenant_FullMethodName    = "/api.base.iam.BaseIamManage/CountDepartmentCrossTenant"
-	BaseIamManage_ListDepartmentCrossTenant_FullMethodName     = "/api.base.iam.BaseIamManage/ListDepartmentCrossTenant"
-	BaseIamManage_PublicQueryDepartment_FullMethodName         = "/api.base.iam.BaseIamManage/PublicQueryDepartment"
-	BaseIamManage_PublicListDepartment_FullMethodName          = "/api.base.iam.BaseIamManage/PublicListDepartment"
-	BaseIamManage_AddDictionary_FullMethodName                 = "/api.base.iam.BaseIamManage/AddDictionary"
-	BaseIamManage_BatchAddDictionary_FullMethodName            = "/api.base.iam.BaseIamManage/BatchAddDictionary"
-	BaseIamManage_EditDictionary_FullMethodName                = "/api.base.iam.BaseIamManage/EditDictionary"
-	BaseIamManage_BatchEditDictionary_FullMethodName           = "/api.base.iam.BaseIamManage/BatchEditDictionary"
-	BaseIamManage_DetailDictionary_FullMethodName              = "/api.base.iam.BaseIamManage/DetailDictionary"
-	BaseIamManage_MultiDictionary_FullMethodName               = "/api.base.iam.BaseIamManage/MultiDictionary"
-	BaseIamManage_DelOneDictionary_FullMethodName              = "/api.base.iam.BaseIamManage/DelOneDictionary"
-	BaseIamManage_DelDictionary_FullMethodName                 = "/api.base.iam.BaseIamManage/DelDictionary"
-	BaseIamManage_QueryOneDictionary_FullMethodName            = "/api.base.iam.BaseIamManage/QueryOneDictionary"
-	BaseIamManage_QueryDictionary_FullMethodName               = "/api.base.iam.BaseIamManage/QueryDictionary"
-	BaseIamManage_CountDictionary_FullMethodName               = "/api.base.iam.BaseIamManage/CountDictionary"
-	BaseIamManage_ListDictionary_FullMethodName                = "/api.base.iam.BaseIamManage/ListDictionary"
-	BaseIamManage_EnableOneDictionary_FullMethodName           = "/api.base.iam.BaseIamManage/EnableOneDictionary"
-	BaseIamManage_DisableOneDictionary_FullMethodName          = "/api.base.iam.BaseIamManage/DisableOneDictionary"
-	BaseIamManage_EnableDictionary_FullMethodName              = "/api.base.iam.BaseIamManage/EnableDictionary"
-	BaseIamManage_DisableDictionary_FullMethodName             = "/api.base.iam.BaseIamManage/DisableDictionary"
-	BaseIamManage_GetDictionaryCacheByName_FullMethodName      = "/api.base.iam.BaseIamManage/GetDictionaryCacheByName"
-	BaseIamManage_SetDictionaryCacheByName_FullMethodName      = "/api.base.iam.BaseIamManage/SetDictionaryCacheByName"
-	BaseIamManage_MGetDictionaryCacheByName_FullMethodName     = "/api.base.iam.BaseIamManage/MGetDictionaryCacheByName"
-	BaseIamManage_MSetDictionaryCacheByName_FullMethodName     = "/api.base.iam.BaseIamManage/MSetDictionaryCacheByName"
-	BaseIamManage_DelDictionaryCacheByName_FullMethodName      = "/api.base.iam.BaseIamManage/DelDictionaryCacheByName"
-	BaseIamManage_AddGroupRel_FullMethodName                   = "/api.base.iam.BaseIamManage/AddGroupRel"
-	BaseIamManage_EditGroupRel_FullMethodName                  = "/api.base.iam.BaseIamManage/EditGroupRel"
-	BaseIamManage_DetailGroupRel_FullMethodName                = "/api.base.iam.BaseIamManage/DetailGroupRel"
-	BaseIamManage_MultiGroupRel_FullMethodName                 = "/api.base.iam.BaseIamManage/MultiGroupRel"
-	BaseIamManage_DelOneGroupRel_FullMethodName                = "/api.base.iam.BaseIamManage/DelOneGroupRel"
-	BaseIamManage_DelGroupRel_FullMethodName                   = "/api.base.iam.BaseIamManage/DelGroupRel"
-	BaseIamManage_QueryOneGroupRel_FullMethodName              = "/api.base.iam.BaseIamManage/QueryOneGroupRel"
-	BaseIamManage_QueryGroupRel_FullMethodName                 = "/api.base.iam.BaseIamManage/QueryGroupRel"
-	BaseIamManage_CountGroupRel_FullMethodName                 = "/api.base.iam.BaseIamManage/CountGroupRel"
-	BaseIamManage_ListGroupRel_FullMethodName                  = "/api.base.iam.BaseIamManage/ListGroupRel"
-	BaseIamManage_GetGroupRelCache_FullMethodName              = "/api.base.iam.BaseIamManage/GetGroupRelCache"
-	BaseIamManage_SetGroupRelCache_FullMethodName              = "/api.base.iam.BaseIamManage/SetGroupRelCache"
-	BaseIamManage_MGetGroupRelCache_FullMethodName             = "/api.base.iam.BaseIamManage/MGetGroupRelCache"
-	BaseIamManage_MSetGroupRelCache_FullMethodName             = "/api.base.iam.BaseIamManage/MSetGroupRelCache"
-	BaseIamManage_DelGroupRelCache_FullMethodName              = "/api.base.iam.BaseIamManage/DelGroupRelCache"
-	BaseIamManage_AddMenu_FullMethodName                       = "/api.base.iam.BaseIamManage/AddMenu"
-	BaseIamManage_EditMenu_FullMethodName                      = "/api.base.iam.BaseIamManage/EditMenu"
-	BaseIamManage_DetailMenu_FullMethodName                    = "/api.base.iam.BaseIamManage/DetailMenu"
-	BaseIamManage_MultiMenu_FullMethodName                     = "/api.base.iam.BaseIamManage/MultiMenu"
-	BaseIamManage_DelOneMenu_FullMethodName                    = "/api.base.iam.BaseIamManage/DelOneMenu"
-	BaseIamManage_DelMenu_FullMethodName                       = "/api.base.iam.BaseIamManage/DelMenu"
-	BaseIamManage_QueryOneMenu_FullMethodName                  = "/api.base.iam.BaseIamManage/QueryOneMenu"
-	BaseIamManage_QueryMenu_FullMethodName                     = "/api.base.iam.BaseIamManage/QueryMenu"
-	BaseIamManage_CountMenu_FullMethodName                     = "/api.base.iam.BaseIamManage/CountMenu"
-	BaseIamManage_ListMenu_FullMethodName                      = "/api.base.iam.BaseIamManage/ListMenu"
-	BaseIamManage_AllMenu_FullMethodName                       = "/api.base.iam.BaseIamManage/AllMenu"
-	BaseIamManage_GetMenuCacheByApp_FullMethodName             = "/api.base.iam.BaseIamManage/GetMenuCacheByApp"
-	BaseIamManage_SetMenuCacheByApp_FullMethodName             = "/api.base.iam.BaseIamManage/SetMenuCacheByApp"
-	BaseIamManage_MGetMenuCacheByApp_FullMethodName            = "/api.base.iam.BaseIamManage/MGetMenuCacheByApp"
-	BaseIamManage_MSetMenuCacheByApp_FullMethodName            = "/api.base.iam.BaseIamManage/MSetMenuCacheByApp"
-	BaseIamManage_DelMenuCacheByApp_FullMethodName             = "/api.base.iam.BaseIamManage/DelMenuCacheByApp"
-	BaseIamManage_GetMenuAllCache_FullMethodName               = "/api.base.iam.BaseIamManage/GetMenuAllCache"
-	BaseIamManage_SetMenuAllCache_FullMethodName               = "/api.base.iam.BaseIamManage/SetMenuAllCache"
-	BaseIamManage_DelMenuAllCache_FullMethodName               = "/api.base.iam.BaseIamManage/DelMenuAllCache"
-	BaseIamManage_AddOperation_FullMethodName                  = "/api.base.iam.BaseIamManage/AddOperation"
-	BaseIamManage_EditOperation_FullMethodName                 = "/api.base.iam.BaseIamManage/EditOperation"
-	BaseIamManage_BatchEditOperation_FullMethodName            = "/api.base.iam.BaseIamManage/BatchEditOperation"
-	BaseIamManage_DetailOperation_FullMethodName               = "/api.base.iam.BaseIamManage/DetailOperation"
-	BaseIamManage_MultiOperation_FullMethodName                = "/api.base.iam.BaseIamManage/MultiOperation"
-	BaseIamManage_DelOneOperation_FullMethodName               = "/api.base.iam.BaseIamManage/DelOneOperation"
-	BaseIamManage_DelOperation_FullMethodName                  = "/api.base.iam.BaseIamManage/DelOperation"
-	BaseIamManage_QueryOneOperation_FullMethodName             = "/api.base.iam.BaseIamManage/QueryOneOperation"
-	BaseIamManage_QueryOperation_FullMethodName                = "/api.base.iam.BaseIamManage/QueryOperation"
-	BaseIamManage_CountOperation_FullMethodName                = "/api.base.iam.BaseIamManage/CountOperation"
-	BaseIamManage_ListOperation_FullMethodName                 = "/api.base.iam.BaseIamManage/ListOperation"
-	BaseIamManage_AllOperation_FullMethodName                  = "/api.base.iam.BaseIamManage/AllOperation"
-	BaseIamManage_GetOperationAllCache_FullMethodName          = "/api.base.iam.BaseIamManage/GetOperationAllCache"
-	BaseIamManage_SetOperationAllCache_FullMethodName          = "/api.base.iam.BaseIamManage/SetOperationAllCache"
-	BaseIamManage_DelOperationAllCache_FullMethodName          = "/api.base.iam.BaseIamManage/DelOperationAllCache"
-	BaseIamManage_AddPolicies_FullMethodName                   = "/api.base.iam.BaseIamManage/AddPolicies"
-	BaseIamManage_EditPolicies_FullMethodName                  = "/api.base.iam.BaseIamManage/EditPolicies"
-	BaseIamManage_DetailPolicies_FullMethodName                = "/api.base.iam.BaseIamManage/DetailPolicies"
-	BaseIamManage_MultiPolicies_FullMethodName                 = "/api.base.iam.BaseIamManage/MultiPolicies"
-	BaseIamManage_DelOnePolicies_FullMethodName                = "/api.base.iam.BaseIamManage/DelOnePolicies"
-	BaseIamManage_DelPolicies_FullMethodName                   = "/api.base.iam.BaseIamManage/DelPolicies"
-	BaseIamManage_QueryOnePolicies_FullMethodName              = "/api.base.iam.BaseIamManage/QueryOnePolicies"
-	BaseIamManage_QueryPolicies_FullMethodName                 = "/api.base.iam.BaseIamManage/QueryPolicies"
-	BaseIamManage_CountPolicies_FullMethodName                 = "/api.base.iam.BaseIamManage/CountPolicies"
-	BaseIamManage_ListPolicies_FullMethodName                  = "/api.base.iam.BaseIamManage/ListPolicies"
-	BaseIamManage_AllPolicies_FullMethodName                   = "/api.base.iam.BaseIamManage/AllPolicies"
-	BaseIamManage_TreePolicies_FullMethodName                  = "/api.base.iam.BaseIamManage/TreePolicies"
-	BaseIamManage_TreeCachePolicies_FullMethodName             = "/api.base.iam.BaseIamManage/TreeCachePolicies"
-	BaseIamManage_MovePoliciesTreeNode_FullMethodName          = "/api.base.iam.BaseIamManage/MovePoliciesTreeNode"
-	BaseIamManage_RepairPoliciesTreeRootID_FullMethodName      = "/api.base.iam.BaseIamManage/RepairPoliciesTreeRootID"
-	BaseIamManage_EnableOnePolicies_FullMethodName             = "/api.base.iam.BaseIamManage/EnableOnePolicies"
-	BaseIamManage_DisableOnePolicies_FullMethodName            = "/api.base.iam.BaseIamManage/DisableOnePolicies"
-	BaseIamManage_EnablePolicies_FullMethodName                = "/api.base.iam.BaseIamManage/EnablePolicies"
-	BaseIamManage_DisablePolicies_FullMethodName               = "/api.base.iam.BaseIamManage/DisablePolicies"
-	BaseIamManage_GetPoliciesAllCache_FullMethodName           = "/api.base.iam.BaseIamManage/GetPoliciesAllCache"
-	BaseIamManage_SetPoliciesAllCache_FullMethodName           = "/api.base.iam.BaseIamManage/SetPoliciesAllCache"
-	BaseIamManage_DelPoliciesAllCache_FullMethodName           = "/api.base.iam.BaseIamManage/DelPoliciesAllCache"
-	BaseIamManage_AddPrivateRole_FullMethodName                = "/api.base.iam.BaseIamManage/AddPrivateRole"
-	BaseIamManage_EditPrivateRole_FullMethodName               = "/api.base.iam.BaseIamManage/EditPrivateRole"
-	BaseIamManage_DetailPrivateRole_FullMethodName             = "/api.base.iam.BaseIamManage/DetailPrivateRole"
-	BaseIamManage_MultiPrivateRole_FullMethodName              = "/api.base.iam.BaseIamManage/MultiPrivateRole"
-	BaseIamManage_DelOnePrivateRole_FullMethodName             = "/api.base.iam.BaseIamManage/DelOnePrivateRole"
-	BaseIamManage_DelPrivateRole_FullMethodName                = "/api.base.iam.BaseIamManage/DelPrivateRole"
-	BaseIamManage_QueryOnePrivateRole_FullMethodName           = "/api.base.iam.BaseIamManage/QueryOnePrivateRole"
-	BaseIamManage_QueryPrivateRole_FullMethodName              = "/api.base.iam.BaseIamManage/QueryPrivateRole"
-	BaseIamManage_CountPrivateRole_FullMethodName              = "/api.base.iam.BaseIamManage/CountPrivateRole"
-	BaseIamManage_ListPrivateRole_FullMethodName               = "/api.base.iam.BaseIamManage/ListPrivateRole"
-	BaseIamManage_GetPrivateRoleCache_FullMethodName           = "/api.base.iam.BaseIamManage/GetPrivateRoleCache"
-	BaseIamManage_SetPrivateRoleCache_FullMethodName           = "/api.base.iam.BaseIamManage/SetPrivateRoleCache"
-	BaseIamManage_MGetPrivateRoleCache_FullMethodName          = "/api.base.iam.BaseIamManage/MGetPrivateRoleCache"
-	BaseIamManage_MSetPrivateRoleCache_FullMethodName          = "/api.base.iam.BaseIamManage/MSetPrivateRoleCache"
-	BaseIamManage_DelPrivateRoleCache_FullMethodName           = "/api.base.iam.BaseIamManage/DelPrivateRoleCache"
-	BaseIamManage_AddRole_FullMethodName                       = "/api.base.iam.BaseIamManage/AddRole"
-	BaseIamManage_BatchAddRole_FullMethodName                  = "/api.base.iam.BaseIamManage/BatchAddRole"
-	BaseIamManage_EditRole_FullMethodName                      = "/api.base.iam.BaseIamManage/EditRole"
-	BaseIamManage_BatchEditRole_FullMethodName                 = "/api.base.iam.BaseIamManage/BatchEditRole"
-	BaseIamManage_DetailRole_FullMethodName                    = "/api.base.iam.BaseIamManage/DetailRole"
-	BaseIamManage_MultiRole_FullMethodName                     = "/api.base.iam.BaseIamManage/MultiRole"
-	BaseIamManage_DelOneRole_FullMethodName                    = "/api.base.iam.BaseIamManage/DelOneRole"
-	BaseIamManage_DelRole_FullMethodName                       = "/api.base.iam.BaseIamManage/DelRole"
-	BaseIamManage_QueryOneRole_FullMethodName                  = "/api.base.iam.BaseIamManage/QueryOneRole"
-	BaseIamManage_QueryRole_FullMethodName                     = "/api.base.iam.BaseIamManage/QueryRole"
-	BaseIamManage_CountRole_FullMethodName                     = "/api.base.iam.BaseIamManage/CountRole"
-	BaseIamManage_ListRole_FullMethodName                      = "/api.base.iam.BaseIamManage/ListRole"
-	BaseIamManage_AllRole_FullMethodName                       = "/api.base.iam.BaseIamManage/AllRole"
-	BaseIamManage_TreeRole_FullMethodName                      = "/api.base.iam.BaseIamManage/TreeRole"
-	BaseIamManage_TreeCacheRole_FullMethodName                 = "/api.base.iam.BaseIamManage/TreeCacheRole"
-	BaseIamManage_GetRoleCache_FullMethodName                  = "/api.base.iam.BaseIamManage/GetRoleCache"
-	BaseIamManage_SetRoleCache_FullMethodName                  = "/api.base.iam.BaseIamManage/SetRoleCache"
-	BaseIamManage_MGetRoleCache_FullMethodName                 = "/api.base.iam.BaseIamManage/MGetRoleCache"
-	BaseIamManage_MSetRoleCache_FullMethodName                 = "/api.base.iam.BaseIamManage/MSetRoleCache"
-	BaseIamManage_DelRoleCache_FullMethodName                  = "/api.base.iam.BaseIamManage/DelRoleCache"
-	BaseIamManage_GetRoleAllCache_FullMethodName               = "/api.base.iam.BaseIamManage/GetRoleAllCache"
-	BaseIamManage_SetRoleAllCache_FullMethodName               = "/api.base.iam.BaseIamManage/SetRoleAllCache"
-	BaseIamManage_DelRoleAllCache_FullMethodName               = "/api.base.iam.BaseIamManage/DelRoleAllCache"
-	BaseIamManage_AddStaff_FullMethodName                      = "/api.base.iam.BaseIamManage/AddStaff"
-	BaseIamManage_EditStaff_FullMethodName                     = "/api.base.iam.BaseIamManage/EditStaff"
-	BaseIamManage_DetailStaff_FullMethodName                   = "/api.base.iam.BaseIamManage/DetailStaff"
-	BaseIamManage_MultiStaff_FullMethodName                    = "/api.base.iam.BaseIamManage/MultiStaff"
-	BaseIamManage_DelOneStaff_FullMethodName                   = "/api.base.iam.BaseIamManage/DelOneStaff"
-	BaseIamManage_DelStaff_FullMethodName                      = "/api.base.iam.BaseIamManage/DelStaff"
-	BaseIamManage_QueryOneStaff_FullMethodName                 = "/api.base.iam.BaseIamManage/QueryOneStaff"
-	BaseIamManage_QueryStaff_FullMethodName                    = "/api.base.iam.BaseIamManage/QueryStaff"
-	BaseIamManage_CountStaff_FullMethodName                    = "/api.base.iam.BaseIamManage/CountStaff"
-	BaseIamManage_ListStaff_FullMethodName                     = "/api.base.iam.BaseIamManage/ListStaff"
-	BaseIamManage_GetStaffCache_FullMethodName                 = "/api.base.iam.BaseIamManage/GetStaffCache"
-	BaseIamManage_SetStaffCache_FullMethodName                 = "/api.base.iam.BaseIamManage/SetStaffCache"
-	BaseIamManage_MGetStaffCache_FullMethodName                = "/api.base.iam.BaseIamManage/MGetStaffCache"
-	BaseIamManage_MSetStaffCache_FullMethodName                = "/api.base.iam.BaseIamManage/MSetStaffCache"
-	BaseIamManage_DelStaffCache_FullMethodName                 = "/api.base.iam.BaseIamManage/DelStaffCache"
-	BaseIamManage_DetailStaffCrossTenant_FullMethodName        = "/api.base.iam.BaseIamManage/DetailStaffCrossTenant"
-	BaseIamManage_MultiStaffCrossTenant_FullMethodName         = "/api.base.iam.BaseIamManage/MultiStaffCrossTenant"
-	BaseIamManage_QueryOneStaffCrossTenant_FullMethodName      = "/api.base.iam.BaseIamManage/QueryOneStaffCrossTenant"
-	BaseIamManage_QueryStaffCrossTenant_FullMethodName         = "/api.base.iam.BaseIamManage/QueryStaffCrossTenant"
-	BaseIamManage_CountStaffCrossTenant_FullMethodName         = "/api.base.iam.BaseIamManage/CountStaffCrossTenant"
-	BaseIamManage_ListStaffCrossTenant_FullMethodName          = "/api.base.iam.BaseIamManage/ListStaffCrossTenant"
-	BaseIamManage_PublicDetailStaff_FullMethodName             = "/api.base.iam.BaseIamManage/PublicDetailStaff"
-	BaseIamManage_PublicMultiStaff_FullMethodName              = "/api.base.iam.BaseIamManage/PublicMultiStaff"
-	BaseIamManage_SearchStaff_FullMethodName                   = "/api.base.iam.BaseIamManage/SearchStaff"
-	BaseIamManage_AddTag_FullMethodName                        = "/api.base.iam.BaseIamManage/AddTag"
-	BaseIamManage_EditTag_FullMethodName                       = "/api.base.iam.BaseIamManage/EditTag"
-	BaseIamManage_DetailTag_FullMethodName                     = "/api.base.iam.BaseIamManage/DetailTag"
-	BaseIamManage_MultiTag_FullMethodName                      = "/api.base.iam.BaseIamManage/MultiTag"
-	BaseIamManage_DelOneTag_FullMethodName                     = "/api.base.iam.BaseIamManage/DelOneTag"
-	BaseIamManage_DelTag_FullMethodName                        = "/api.base.iam.BaseIamManage/DelTag"
-	BaseIamManage_QueryOneTag_FullMethodName                   = "/api.base.iam.BaseIamManage/QueryOneTag"
-	BaseIamManage_QueryTag_FullMethodName                      = "/api.base.iam.BaseIamManage/QueryTag"
-	BaseIamManage_CountTag_FullMethodName                      = "/api.base.iam.BaseIamManage/CountTag"
-	BaseIamManage_ListTag_FullMethodName                       = "/api.base.iam.BaseIamManage/ListTag"
-	BaseIamManage_EnableOneTag_FullMethodName                  = "/api.base.iam.BaseIamManage/EnableOneTag"
-	BaseIamManage_DisableOneTag_FullMethodName                 = "/api.base.iam.BaseIamManage/DisableOneTag"
-	BaseIamManage_EnableTag_FullMethodName                     = "/api.base.iam.BaseIamManage/EnableTag"
-	BaseIamManage_DisableTag_FullMethodName                    = "/api.base.iam.BaseIamManage/DisableTag"
-	BaseIamManage_GetTagCache_FullMethodName                   = "/api.base.iam.BaseIamManage/GetTagCache"
-	BaseIamManage_SetTagCache_FullMethodName                   = "/api.base.iam.BaseIamManage/SetTagCache"
-	BaseIamManage_MGetTagCache_FullMethodName                  = "/api.base.iam.BaseIamManage/MGetTagCache"
-	BaseIamManage_MSetTagCache_FullMethodName                  = "/api.base.iam.BaseIamManage/MSetTagCache"
-	BaseIamManage_DelTagCache_FullMethodName                   = "/api.base.iam.BaseIamManage/DelTagCache"
-	BaseIamManage_GetTagAllCache_FullMethodName                = "/api.base.iam.BaseIamManage/GetTagAllCache"
-	BaseIamManage_SetTagAllCache_FullMethodName                = "/api.base.iam.BaseIamManage/SetTagAllCache"
-	BaseIamManage_DelTagAllCache_FullMethodName                = "/api.base.iam.BaseIamManage/DelTagAllCache"
-	BaseIamManage_AddThirdOAuthStaffAccount_FullMethodName     = "/api.base.iam.BaseIamManage/AddThirdOAuthStaffAccount"
-	BaseIamManage_EditThirdOAuthStaffAccount_FullMethodName    = "/api.base.iam.BaseIamManage/EditThirdOAuthStaffAccount"
-	BaseIamManage_DetailThirdOAuthStaffAccount_FullMethodName  = "/api.base.iam.BaseIamManage/DetailThirdOAuthStaffAccount"
-	BaseIamManage_QueryThirdOAuthStaffAccount_FullMethodName   = "/api.base.iam.BaseIamManage/QueryThirdOAuthStaffAccount"
-	BaseIamManage_CountThirdOAuthStaffAccount_FullMethodName   = "/api.base.iam.BaseIamManage/CountThirdOAuthStaffAccount"
-	BaseIamManage_ListThirdOAuthStaffAccount_FullMethodName    = "/api.base.iam.BaseIamManage/ListThirdOAuthStaffAccount"
-	BaseIamManage_AddUserGroup_FullMethodName                  = "/api.base.iam.BaseIamManage/AddUserGroup"
-	BaseIamManage_EditUserGroup_FullMethodName                 = "/api.base.iam.BaseIamManage/EditUserGroup"
-	BaseIamManage_DetailUserGroup_FullMethodName               = "/api.base.iam.BaseIamManage/DetailUserGroup"
-	BaseIamManage_MultiUserGroup_FullMethodName                = "/api.base.iam.BaseIamManage/MultiUserGroup"
-	BaseIamManage_DelOneUserGroup_FullMethodName               = "/api.base.iam.BaseIamManage/DelOneUserGroup"
-	BaseIamManage_DelUserGroup_FullMethodName                  = "/api.base.iam.BaseIamManage/DelUserGroup"
-	BaseIamManage_QueryOneUserGroup_FullMethodName             = "/api.base.iam.BaseIamManage/QueryOneUserGroup"
-	BaseIamManage_QueryUserGroup_FullMethodName                = "/api.base.iam.BaseIamManage/QueryUserGroup"
-	BaseIamManage_CountUserGroup_FullMethodName                = "/api.base.iam.BaseIamManage/CountUserGroup"
-	BaseIamManage_ListUserGroup_FullMethodName                 = "/api.base.iam.BaseIamManage/ListUserGroup"
-	BaseIamManage_GetUserGroupCache_FullMethodName             = "/api.base.iam.BaseIamManage/GetUserGroupCache"
-	BaseIamManage_SetUserGroupCache_FullMethodName             = "/api.base.iam.BaseIamManage/SetUserGroupCache"
-	BaseIamManage_MGetUserGroupCache_FullMethodName            = "/api.base.iam.BaseIamManage/MGetUserGroupCache"
-	BaseIamManage_MSetUserGroupCache_FullMethodName            = "/api.base.iam.BaseIamManage/MSetUserGroupCache"
-	BaseIamManage_DelUserGroupCache_FullMethodName             = "/api.base.iam.BaseIamManage/DelUserGroupCache"
+	BaseIamManage_Health_FullMethodName                       = "/api.base.iam.BaseIamManage/Health"
+	BaseIamManage_RestoreDepartment_FullMethodName            = "/api.base.iam.BaseIamManage/RestoreDepartment"
+	BaseIamManage_AddDepartment_FullMethodName                = "/api.base.iam.BaseIamManage/AddDepartment"
+	BaseIamManage_EditDepartment_FullMethodName               = "/api.base.iam.BaseIamManage/EditDepartment"
+	BaseIamManage_DetailDepartment_FullMethodName             = "/api.base.iam.BaseIamManage/DetailDepartment"
+	BaseIamManage_MultiDepartment_FullMethodName              = "/api.base.iam.BaseIamManage/MultiDepartment"
+	BaseIamManage_DelDepartment_FullMethodName                = "/api.base.iam.BaseIamManage/DelDepartment"
+	BaseIamManage_QueryOneDepartment_FullMethodName           = "/api.base.iam.BaseIamManage/QueryOneDepartment"
+	BaseIamManage_QueryDepartment_FullMethodName              = "/api.base.iam.BaseIamManage/QueryDepartment"
+	BaseIamManage_CountDepartment_FullMethodName              = "/api.base.iam.BaseIamManage/CountDepartment"
+	BaseIamManage_ListDepartment_FullMethodName               = "/api.base.iam.BaseIamManage/ListDepartment"
+	BaseIamManage_PublicQueryDepartment_FullMethodName        = "/api.base.iam.BaseIamManage/PublicQueryDepartment"
+	BaseIamManage_PublicListDepartment_FullMethodName         = "/api.base.iam.BaseIamManage/PublicListDepartment"
+	BaseIamManage_RestoreGroup_FullMethodName                 = "/api.base.iam.BaseIamManage/RestoreGroup"
+	BaseIamManage_AddGroup_FullMethodName                     = "/api.base.iam.BaseIamManage/AddGroup"
+	BaseIamManage_EditGroup_FullMethodName                    = "/api.base.iam.BaseIamManage/EditGroup"
+	BaseIamManage_DetailGroup_FullMethodName                  = "/api.base.iam.BaseIamManage/DetailGroup"
+	BaseIamManage_MultiGroup_FullMethodName                   = "/api.base.iam.BaseIamManage/MultiGroup"
+	BaseIamManage_DelGroup_FullMethodName                     = "/api.base.iam.BaseIamManage/DelGroup"
+	BaseIamManage_QueryOneGroup_FullMethodName                = "/api.base.iam.BaseIamManage/QueryOneGroup"
+	BaseIamManage_QueryGroup_FullMethodName                   = "/api.base.iam.BaseIamManage/QueryGroup"
+	BaseIamManage_CountGroup_FullMethodName                   = "/api.base.iam.BaseIamManage/CountGroup"
+	BaseIamManage_ListGroup_FullMethodName                    = "/api.base.iam.BaseIamManage/ListGroup"
+	BaseIamManage_AddGroupRel_FullMethodName                  = "/api.base.iam.BaseIamManage/AddGroupRel"
+	BaseIamManage_EditGroupRel_FullMethodName                 = "/api.base.iam.BaseIamManage/EditGroupRel"
+	BaseIamManage_DetailGroupRel_FullMethodName               = "/api.base.iam.BaseIamManage/DetailGroupRel"
+	BaseIamManage_MultiGroupRel_FullMethodName                = "/api.base.iam.BaseIamManage/MultiGroupRel"
+	BaseIamManage_DelGroupRel_FullMethodName                  = "/api.base.iam.BaseIamManage/DelGroupRel"
+	BaseIamManage_QueryOneGroupRel_FullMethodName             = "/api.base.iam.BaseIamManage/QueryOneGroupRel"
+	BaseIamManage_QueryGroupRel_FullMethodName                = "/api.base.iam.BaseIamManage/QueryGroupRel"
+	BaseIamManage_CountGroupRel_FullMethodName                = "/api.base.iam.BaseIamManage/CountGroupRel"
+	BaseIamManage_ListGroupRel_FullMethodName                 = "/api.base.iam.BaseIamManage/ListGroupRel"
+	BaseIamManage_AddOperation_FullMethodName                 = "/api.base.iam.BaseIamManage/AddOperation"
+	BaseIamManage_EditOperation_FullMethodName                = "/api.base.iam.BaseIamManage/EditOperation"
+	BaseIamManage_BatchEditOperation_FullMethodName           = "/api.base.iam.BaseIamManage/BatchEditOperation"
+	BaseIamManage_DetailOperation_FullMethodName              = "/api.base.iam.BaseIamManage/DetailOperation"
+	BaseIamManage_MultiOperation_FullMethodName               = "/api.base.iam.BaseIamManage/MultiOperation"
+	BaseIamManage_DelOperation_FullMethodName                 = "/api.base.iam.BaseIamManage/DelOperation"
+	BaseIamManage_QueryOneOperation_FullMethodName            = "/api.base.iam.BaseIamManage/QueryOneOperation"
+	BaseIamManage_QueryOperation_FullMethodName               = "/api.base.iam.BaseIamManage/QueryOperation"
+	BaseIamManage_CountOperation_FullMethodName               = "/api.base.iam.BaseIamManage/CountOperation"
+	BaseIamManage_ListOperation_FullMethodName                = "/api.base.iam.BaseIamManage/ListOperation"
+	BaseIamManage_AllOperation_FullMethodName                 = "/api.base.iam.BaseIamManage/AllOperation"
+	BaseIamManage_GetOperationAllCache_FullMethodName         = "/api.base.iam.BaseIamManage/GetOperationAllCache"
+	BaseIamManage_SetOperationAllCache_FullMethodName         = "/api.base.iam.BaseIamManage/SetOperationAllCache"
+	BaseIamManage_DelOperationAllCache_FullMethodName         = "/api.base.iam.BaseIamManage/DelOperationAllCache"
+	BaseIamManage_AddPolicies_FullMethodName                  = "/api.base.iam.BaseIamManage/AddPolicies"
+	BaseIamManage_EditPolicies_FullMethodName                 = "/api.base.iam.BaseIamManage/EditPolicies"
+	BaseIamManage_DetailPolicies_FullMethodName               = "/api.base.iam.BaseIamManage/DetailPolicies"
+	BaseIamManage_MultiPolicies_FullMethodName                = "/api.base.iam.BaseIamManage/MultiPolicies"
+	BaseIamManage_DelPolicies_FullMethodName                  = "/api.base.iam.BaseIamManage/DelPolicies"
+	BaseIamManage_QueryOnePolicies_FullMethodName             = "/api.base.iam.BaseIamManage/QueryOnePolicies"
+	BaseIamManage_QueryPolicies_FullMethodName                = "/api.base.iam.BaseIamManage/QueryPolicies"
+	BaseIamManage_CountPolicies_FullMethodName                = "/api.base.iam.BaseIamManage/CountPolicies"
+	BaseIamManage_ListPolicies_FullMethodName                 = "/api.base.iam.BaseIamManage/ListPolicies"
+	BaseIamManage_AllPolicies_FullMethodName                  = "/api.base.iam.BaseIamManage/AllPolicies"
+	BaseIamManage_TreePolicies_FullMethodName                 = "/api.base.iam.BaseIamManage/TreePolicies"
+	BaseIamManage_TreeCachePolicies_FullMethodName            = "/api.base.iam.BaseIamManage/TreeCachePolicies"
+	BaseIamManage_MovePoliciesTreeNode_FullMethodName         = "/api.base.iam.BaseIamManage/MovePoliciesTreeNode"
+	BaseIamManage_RepairPoliciesTreeRootID_FullMethodName     = "/api.base.iam.BaseIamManage/RepairPoliciesTreeRootID"
+	BaseIamManage_EnablePolicies_FullMethodName               = "/api.base.iam.BaseIamManage/EnablePolicies"
+	BaseIamManage_DisablePolicies_FullMethodName              = "/api.base.iam.BaseIamManage/DisablePolicies"
+	BaseIamManage_GetPoliciesAllCache_FullMethodName          = "/api.base.iam.BaseIamManage/GetPoliciesAllCache"
+	BaseIamManage_SetPoliciesAllCache_FullMethodName          = "/api.base.iam.BaseIamManage/SetPoliciesAllCache"
+	BaseIamManage_DelPoliciesAllCache_FullMethodName          = "/api.base.iam.BaseIamManage/DelPoliciesAllCache"
+	BaseIamManage_AddPrivateRole_FullMethodName               = "/api.base.iam.BaseIamManage/AddPrivateRole"
+	BaseIamManage_EditPrivateRole_FullMethodName              = "/api.base.iam.BaseIamManage/EditPrivateRole"
+	BaseIamManage_DetailPrivateRole_FullMethodName            = "/api.base.iam.BaseIamManage/DetailPrivateRole"
+	BaseIamManage_MultiPrivateRole_FullMethodName             = "/api.base.iam.BaseIamManage/MultiPrivateRole"
+	BaseIamManage_DelPrivateRole_FullMethodName               = "/api.base.iam.BaseIamManage/DelPrivateRole"
+	BaseIamManage_QueryOnePrivateRole_FullMethodName          = "/api.base.iam.BaseIamManage/QueryOnePrivateRole"
+	BaseIamManage_QueryPrivateRole_FullMethodName             = "/api.base.iam.BaseIamManage/QueryPrivateRole"
+	BaseIamManage_CountPrivateRole_FullMethodName             = "/api.base.iam.BaseIamManage/CountPrivateRole"
+	BaseIamManage_ListPrivateRole_FullMethodName              = "/api.base.iam.BaseIamManage/ListPrivateRole"
+	BaseIamManage_AddRole_FullMethodName                      = "/api.base.iam.BaseIamManage/AddRole"
+	BaseIamManage_BatchAddRole_FullMethodName                 = "/api.base.iam.BaseIamManage/BatchAddRole"
+	BaseIamManage_EditRole_FullMethodName                     = "/api.base.iam.BaseIamManage/EditRole"
+	BaseIamManage_BatchEditRole_FullMethodName                = "/api.base.iam.BaseIamManage/BatchEditRole"
+	BaseIamManage_DetailRole_FullMethodName                   = "/api.base.iam.BaseIamManage/DetailRole"
+	BaseIamManage_MultiRole_FullMethodName                    = "/api.base.iam.BaseIamManage/MultiRole"
+	BaseIamManage_DelRole_FullMethodName                      = "/api.base.iam.BaseIamManage/DelRole"
+	BaseIamManage_QueryOneRole_FullMethodName                 = "/api.base.iam.BaseIamManage/QueryOneRole"
+	BaseIamManage_QueryRole_FullMethodName                    = "/api.base.iam.BaseIamManage/QueryRole"
+	BaseIamManage_CountRole_FullMethodName                    = "/api.base.iam.BaseIamManage/CountRole"
+	BaseIamManage_ListRole_FullMethodName                     = "/api.base.iam.BaseIamManage/ListRole"
+	BaseIamManage_AllRole_FullMethodName                      = "/api.base.iam.BaseIamManage/AllRole"
+	BaseIamManage_TreeRole_FullMethodName                     = "/api.base.iam.BaseIamManage/TreeRole"
+	BaseIamManage_TreeCacheRole_FullMethodName                = "/api.base.iam.BaseIamManage/TreeCacheRole"
+	BaseIamManage_GetRoleCache_FullMethodName                 = "/api.base.iam.BaseIamManage/GetRoleCache"
+	BaseIamManage_SetRoleCache_FullMethodName                 = "/api.base.iam.BaseIamManage/SetRoleCache"
+	BaseIamManage_MGetRoleCache_FullMethodName                = "/api.base.iam.BaseIamManage/MGetRoleCache"
+	BaseIamManage_MSetRoleCache_FullMethodName                = "/api.base.iam.BaseIamManage/MSetRoleCache"
+	BaseIamManage_DelRoleCache_FullMethodName                 = "/api.base.iam.BaseIamManage/DelRoleCache"
+	BaseIamManage_GetRoleAllCache_FullMethodName              = "/api.base.iam.BaseIamManage/GetRoleAllCache"
+	BaseIamManage_SetRoleAllCache_FullMethodName              = "/api.base.iam.BaseIamManage/SetRoleAllCache"
+	BaseIamManage_DelRoleAllCache_FullMethodName              = "/api.base.iam.BaseIamManage/DelRoleAllCache"
+	BaseIamManage_RestoreStaff_FullMethodName                 = "/api.base.iam.BaseIamManage/RestoreStaff"
+	BaseIamManage_AddStaff_FullMethodName                     = "/api.base.iam.BaseIamManage/AddStaff"
+	BaseIamManage_BatchAddStaff_FullMethodName                = "/api.base.iam.BaseIamManage/BatchAddStaff"
+	BaseIamManage_EditStaff_FullMethodName                    = "/api.base.iam.BaseIamManage/EditStaff"
+	BaseIamManage_DetailStaff_FullMethodName                  = "/api.base.iam.BaseIamManage/DetailStaff"
+	BaseIamManage_MultiStaff_FullMethodName                   = "/api.base.iam.BaseIamManage/MultiStaff"
+	BaseIamManage_DelStaff_FullMethodName                     = "/api.base.iam.BaseIamManage/DelStaff"
+	BaseIamManage_QueryOneStaff_FullMethodName                = "/api.base.iam.BaseIamManage/QueryOneStaff"
+	BaseIamManage_QueryStaff_FullMethodName                   = "/api.base.iam.BaseIamManage/QueryStaff"
+	BaseIamManage_CountStaff_FullMethodName                   = "/api.base.iam.BaseIamManage/CountStaff"
+	BaseIamManage_ListStaff_FullMethodName                    = "/api.base.iam.BaseIamManage/ListStaff"
+	BaseIamManage_GetStaffCache_FullMethodName                = "/api.base.iam.BaseIamManage/GetStaffCache"
+	BaseIamManage_PublicDetailStaff_FullMethodName            = "/api.base.iam.BaseIamManage/PublicDetailStaff"
+	BaseIamManage_PublicMultiStaff_FullMethodName             = "/api.base.iam.BaseIamManage/PublicMultiStaff"
+	BaseIamManage_SearchStaff_FullMethodName                  = "/api.base.iam.BaseIamManage/SearchStaff"
+	BaseIamManage_DetailThirdOAuthStaffAccount_FullMethodName = "/api.base.iam.BaseIamManage/DetailThirdOAuthStaffAccount"
+	BaseIamManage_QueryThirdOAuthStaffAccount_FullMethodName  = "/api.base.iam.BaseIamManage/QueryThirdOAuthStaffAccount"
+	BaseIamManage_CountThirdOAuthStaffAccount_FullMethodName  = "/api.base.iam.BaseIamManage/CountThirdOAuthStaffAccount"
+	BaseIamManage_ListThirdOAuthStaffAccount_FullMethodName   = "/api.base.iam.BaseIamManage/ListThirdOAuthStaffAccount"
 )
 
 // BaseIamManageClient is the client API for BaseIamManage service.
@@ -264,28 +147,8 @@ const (
 type BaseIamManageClient interface {
 	// 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 获取conf详情
-	DetailConf(ctx context.Context, in *OneConfRequest, opts ...grpc.CallOption) (*ConfDetailReply, error)
-	// 获取多个conf详情
-	MultiConf(ctx context.Context, in *MultiConfRequest, opts ...grpc.CallOption) (*ConfMultiReply, error)
-	// 查询单个conf
-	QueryOneConf(ctx context.Context, in *QueryConfRequest, opts ...grpc.CallOption) (*ConfDetailReply, error)
-	// 查询conf
-	QueryConf(ctx context.Context, in *QueryConfRequest, opts ...grpc.CallOption) (*ConfMultiReply, error)
-	// 查询conf数量
-	CountConf(ctx context.Context, in *QueryConfRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取conf列表
-	ListConf(ctx context.Context, in *ListConfRequest, opts ...grpc.CallOption) (*ConfListReply, error)
-	// 通过名称获取conf详情缓存
-	GetConfCacheByName(ctx context.Context, in *OneConfByNameRequest, opts ...grpc.CallOption) (*ConfDetailReply, error)
-	// 通过名称设置conf详情缓存
-	SetConfCacheByName(ctx context.Context, in *OneConfByNameRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 通过名称批量获取conf详情缓存
-	MGetConfCacheByName(ctx context.Context, in *MultiConfByNameRequest, opts ...grpc.CallOption) (*ConfMultiReply, error)
-	// 通过名称批量设置conf详情缓存
-	MSetConfCacheByName(ctx context.Context, in *MultiConfByNameRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 通过名称批量删除conf详情缓存
-	DelConfCacheByName(ctx context.Context, in *MultiConfByNameRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 恢复部门归档
+	RestoreDepartment(ctx context.Context, in *RestoreDepartmentRequest, opts ...grpc.CallOption) (*DepartmentDetailReply, error)
 	// 添加部门
 	AddDepartment(ctx context.Context, in *AddDepartmentRequest, opts ...grpc.CallOption) (*DepartmentDetailReply, error)
 	// 编辑部门
@@ -294,8 +157,6 @@ type BaseIamManageClient interface {
 	DetailDepartment(ctx context.Context, in *OneDepartmentRequest, opts ...grpc.CallOption) (*DepartmentDetailReply, error)
 	// 获取多个部门详情
 	MultiDepartment(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*DepartmentMultiReply, error)
-	// 删除部门
-	DelOneDepartment(ctx context.Context, in *OneDepartmentRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量删除部门
 	DelDepartment(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 查询单个部门
@@ -306,142 +167,48 @@ type BaseIamManageClient interface {
 	CountDepartment(ctx context.Context, in *QueryDepartmentRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取部门列表
 	ListDepartment(ctx context.Context, in *ListDepartmentRequest, opts ...grpc.CallOption) (*DepartmentListReply, error)
-	// 获取部门详情缓存
-	GetDepartmentCache(ctx context.Context, in *OneDepartmentRequest, opts ...grpc.CallOption) (*DepartmentDetailReply, error)
-	// 设置部门详情缓存
-	SetDepartmentCache(ctx context.Context, in *OneDepartmentRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取部门详情缓存
-	MGetDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*DepartmentMultiReply, error)
-	// 批量设置部门详情缓存
-	MSetDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除部门详情缓存
-	DelDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 获取部门详情(跨租户)
-	DetailDepartmentCrossTenant(ctx context.Context, in *OneDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentDetailReply, error)
-	// 获取多个部门详情(跨租户)
-	MultiDepartmentCrossTenant(ctx context.Context, in *MultiDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentMultiReply, error)
-	// 查询单个部门(跨租户)
-	QueryOneDepartmentCrossTenant(ctx context.Context, in *QueryDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentDetailReply, error)
-	// 查询部门(跨租户)
-	QueryDepartmentCrossTenant(ctx context.Context, in *QueryDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentMultiReply, error)
-	// 查询部门数量(跨租户)
-	CountDepartmentCrossTenant(ctx context.Context, in *QueryDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取部门列表(跨租户)
-	ListDepartmentCrossTenant(ctx context.Context, in *ListDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentListReply, error)
-	// [免鉴权] 查询部门公开
+	// [免权限] 查询部门公开
 	PublicQueryDepartment(ctx context.Context, in *QueryDepartmentRequest, opts ...grpc.CallOption) (*DepartmentPublicMultiReply, error)
-	// [免鉴权] 获取部门公开列表
+	// [免权限] 获取部门公开列表
 	PublicListDepartment(ctx context.Context, in *ListDepartmentRequest, opts ...grpc.CallOption) (*DepartmentPublicListReply, error)
-	// 添加字典
-	AddDictionary(ctx context.Context, in *AddDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error)
-	// 批量添加字典
-	BatchAddDictionary(ctx context.Context, in *BatchAddDictionaryRequest, opts ...grpc.CallOption) (*DictionaryMultiReply, error)
-	// 编辑字典
-	EditDictionary(ctx context.Context, in *EditDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error)
-	// 批量编辑字典
-	BatchEditDictionary(ctx context.Context, in *BatchEditDictionaryRequest, opts ...grpc.CallOption) (*DictionaryMultiReply, error)
-	// 获取字典详情
-	DetailDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error)
-	// 获取多个字典详情
-	MultiDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*DictionaryMultiReply, error)
-	// 删除字典
-	DelOneDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 批量删除字典
-	DelDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 查询单个字典
-	QueryOneDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error)
-	// 查询字典
-	QueryDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...grpc.CallOption) (*DictionaryMultiReply, error)
-	// 查询字典数量
-	CountDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取字典列表
-	ListDictionary(ctx context.Context, in *ListDictionaryRequest, opts ...grpc.CallOption) (*DictionaryListReply, error)
-	// 启用字典
-	EnableOneDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error)
-	// 禁用字典
-	DisableOneDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error)
-	// 批量启用字典
-	EnableDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 批量禁用字典
-	DisableDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 通过名称获取字典详情缓存
-	GetDictionaryCacheByName(ctx context.Context, in *OneDictionaryByNameRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error)
-	// 通过名称设置字典详情缓存
-	SetDictionaryCacheByName(ctx context.Context, in *OneDictionaryByNameRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 通过名称批量获取字典详情缓存
-	MGetDictionaryCacheByName(ctx context.Context, in *MultiDictionaryByNameRequest, opts ...grpc.CallOption) (*DictionaryMultiReply, error)
-	// 通过名称批量设置字典详情缓存
-	MSetDictionaryCacheByName(ctx context.Context, in *MultiDictionaryByNameRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 通过名称批量删除字典详情缓存
-	DelDictionaryCacheByName(ctx context.Context, in *MultiDictionaryByNameRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 添加用户组员工关系
+	// 恢复员工组归档
+	RestoreGroup(ctx context.Context, in *RestoreGroupRequest, opts ...grpc.CallOption) (*GroupDetailReply, error)
+	// 添加员工组
+	AddGroup(ctx context.Context, in *AddGroupRequest, opts ...grpc.CallOption) (*GroupDetailReply, error)
+	// 编辑员工组
+	EditGroup(ctx context.Context, in *EditGroupRequest, opts ...grpc.CallOption) (*GroupDetailReply, error)
+	// 获取员工组详情
+	DetailGroup(ctx context.Context, in *OneGroupRequest, opts ...grpc.CallOption) (*GroupDetailReply, error)
+	// 获取多个员工组详情
+	MultiGroup(ctx context.Context, in *MultiGroupRequest, opts ...grpc.CallOption) (*GroupMultiReply, error)
+	// 批量删除员工组
+	DelGroup(ctx context.Context, in *MultiGroupRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个员工组
+	QueryOneGroup(ctx context.Context, in *QueryGroupRequest, opts ...grpc.CallOption) (*GroupDetailReply, error)
+	// 查询员工组
+	QueryGroup(ctx context.Context, in *QueryGroupRequest, opts ...grpc.CallOption) (*GroupMultiReply, error)
+	// 查询员工组数量
+	CountGroup(ctx context.Context, in *QueryGroupRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取员工组列表
+	ListGroup(ctx context.Context, in *ListGroupRequest, opts ...grpc.CallOption) (*GroupListReply, error)
+	// 添加员工组成员关系
 	AddGroupRel(ctx context.Context, in *AddGroupRelRequest, opts ...grpc.CallOption) (*GroupRelDetailReply, error)
-	// 编辑用户组员工关系
+	// 编辑员工组成员关系
 	EditGroupRel(ctx context.Context, in *EditGroupRelRequest, opts ...grpc.CallOption) (*GroupRelDetailReply, error)
-	// 获取用户组员工关系详情
+	// 获取员工组成员关系详情
 	DetailGroupRel(ctx context.Context, in *OneGroupRelRequest, opts ...grpc.CallOption) (*GroupRelDetailReply, error)
-	// 获取多个用户组员工关系详情
+	// 获取多个员工组成员关系详情
 	MultiGroupRel(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*GroupRelMultiReply, error)
-	// 删除用户组员工关系
-	DelOneGroupRel(ctx context.Context, in *OneGroupRelRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 批量删除用户组员工关系
+	// 批量删除员工组成员关系
 	DelGroupRel(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 查询单个用户组员工关系
+	// 查询单个员工组成员关系
 	QueryOneGroupRel(ctx context.Context, in *QueryGroupRelRequest, opts ...grpc.CallOption) (*GroupRelDetailReply, error)
-	// 查询用户组员工关系
+	// 查询员工组成员关系
 	QueryGroupRel(ctx context.Context, in *QueryGroupRelRequest, opts ...grpc.CallOption) (*GroupRelMultiReply, error)
-	// 查询用户组员工关系数量
+	// 查询员工组成员关系数量
 	CountGroupRel(ctx context.Context, in *QueryGroupRelRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取用户组员工关系列表
+	// 获取员工组成员关系列表
 	ListGroupRel(ctx context.Context, in *ListGroupRelRequest, opts ...grpc.CallOption) (*GroupRelListReply, error)
-	// 获取用户组员工关系详情缓存
-	GetGroupRelCache(ctx context.Context, in *OneGroupRelRequest, opts ...grpc.CallOption) (*GroupRelDetailReply, error)
-	// 设置用户组员工关系详情缓存
-	SetGroupRelCache(ctx context.Context, in *OneGroupRelRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取用户组员工关系详情缓存
-	MGetGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*GroupRelMultiReply, error)
-	// 批量设置用户组员工关系详情缓存
-	MSetGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除用户组员工关系详情缓存
-	DelGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 添加菜单
-	AddMenu(ctx context.Context, in *AddMenuRequest, opts ...grpc.CallOption) (*MenuDetailReply, error)
-	// 编辑菜单
-	EditMenu(ctx context.Context, in *EditMenuRequest, opts ...grpc.CallOption) (*MenuDetailReply, error)
-	// 获取菜单详情
-	DetailMenu(ctx context.Context, in *OneMenuRequest, opts ...grpc.CallOption) (*MenuDetailReply, error)
-	// 获取多个菜单详情
-	MultiMenu(ctx context.Context, in *MultiMenuRequest, opts ...grpc.CallOption) (*MenuMultiReply, error)
-	// 删除菜单
-	DelOneMenu(ctx context.Context, in *OneMenuRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 批量删除菜单
-	DelMenu(ctx context.Context, in *MultiMenuRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 查询单个菜单
-	QueryOneMenu(ctx context.Context, in *QueryMenuRequest, opts ...grpc.CallOption) (*MenuDetailReply, error)
-	// 查询菜单
-	QueryMenu(ctx context.Context, in *QueryMenuRequest, opts ...grpc.CallOption) (*MenuMultiReply, error)
-	// 查询菜单数量
-	CountMenu(ctx context.Context, in *QueryMenuRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取菜单列表
-	ListMenu(ctx context.Context, in *ListMenuRequest, opts ...grpc.CallOption) (*MenuListReply, error)
-	// 获取所有菜单
-	AllMenu(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*MenuMultiReply, error)
-	// 通过应用获取菜单详情缓存
-	GetMenuCacheByApp(ctx context.Context, in *OneMenuByAppRequest, opts ...grpc.CallOption) (*MenuDetailReply, error)
-	// 通过应用设置菜单详情缓存
-	SetMenuCacheByApp(ctx context.Context, in *OneMenuByAppRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 通过应用批量获取菜单详情缓存
-	MGetMenuCacheByApp(ctx context.Context, in *MultiMenuByAppRequest, opts ...grpc.CallOption) (*MenuMultiReply, error)
-	// 通过应用批量设置菜单详情缓存
-	MSetMenuCacheByApp(ctx context.Context, in *MultiMenuByAppRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 通过应用批量删除菜单详情缓存
-	DelMenuCacheByApp(ctx context.Context, in *MultiMenuByAppRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 获取菜单所有缓存
-	GetMenuAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*MenuMultiReply, error)
-	// 设置菜单所有缓存
-	SetMenuAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 删除菜单所有缓存
-	DelMenuAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加操作项
 	AddOperation(ctx context.Context, in *AddOperationRequest, opts ...grpc.CallOption) (*OperationDetailReply, error)
 	// 编辑操作项
@@ -452,8 +219,6 @@ type BaseIamManageClient interface {
 	DetailOperation(ctx context.Context, in *OneOperationRequest, opts ...grpc.CallOption) (*OperationDetailReply, error)
 	// 获取多个操作项详情
 	MultiOperation(ctx context.Context, in *MultiOperationRequest, opts ...grpc.CallOption) (*OperationMultiReply, error)
-	// 删除操作项
-	DelOneOperation(ctx context.Context, in *OneOperationRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量删除操作项
 	DelOperation(ctx context.Context, in *MultiOperationRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 查询单个操作项
@@ -465,8 +230,8 @@ type BaseIamManageClient interface {
 	// 获取操作项列表
 	ListOperation(ctx context.Context, in *ListOperationRequest, opts ...grpc.CallOption) (*OperationListReply, error)
 	// 获取所有操作项
-	AllOperation(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*OperationMultiReply, error)
-	// 获取操作项所有缓存
+	AllOperation(ctx context.Context, in *AllOperationRequest, opts ...grpc.CallOption) (*OperationMultiReply, error)
+	// [免权限] 获取操作项所有缓存
 	GetOperationAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*OperationMultiReply, error)
 	// 设置操作项所有缓存
 	SetOperationAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
@@ -480,8 +245,6 @@ type BaseIamManageClient interface {
 	DetailPolicies(ctx context.Context, in *OnePoliciesRequest, opts ...grpc.CallOption) (*PoliciesDetailReply, error)
 	// 获取多个策略详情
 	MultiPolicies(ctx context.Context, in *MultiPoliciesRequest, opts ...grpc.CallOption) (*PoliciesMultiReply, error)
-	// 删除策略
-	DelOnePolicies(ctx context.Context, in *OnePoliciesRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量删除策略
 	DelPolicies(ctx context.Context, in *MultiPoliciesRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 查询单个策略
@@ -493,7 +256,7 @@ type BaseIamManageClient interface {
 	// 获取策略列表
 	ListPolicies(ctx context.Context, in *ListPoliciesRequest, opts ...grpc.CallOption) (*PoliciesListReply, error)
 	// 获取所有策略
-	AllPolicies(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PoliciesMultiReply, error)
+	AllPolicies(ctx context.Context, in *AllPoliciesRequest, opts ...grpc.CallOption) (*PoliciesMultiReply, error)
 	// 获取树结构策略
 	TreePolicies(ctx context.Context, in *TreePoliciesRequest, opts ...grpc.CallOption) (*PoliciesTreeReply, error)
 	// 获取树结构缓存策略
@@ -502,15 +265,11 @@ type BaseIamManageClient interface {
 	MovePoliciesTreeNode(ctx context.Context, in *MovePoliciesTreeNodeRequest, opts ...grpc.CallOption) (*PoliciesDetailReply, error)
 	// 修复策略树根ID
 	RepairPoliciesTreeRootID(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 启用策略
-	EnableOnePolicies(ctx context.Context, in *OnePoliciesRequest, opts ...grpc.CallOption) (*PoliciesDetailReply, error)
-	// 禁用策略
-	DisableOnePolicies(ctx context.Context, in *OnePoliciesRequest, opts ...grpc.CallOption) (*PoliciesDetailReply, error)
 	// 批量启用策略
 	EnablePolicies(ctx context.Context, in *MultiPoliciesRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用策略
 	DisablePolicies(ctx context.Context, in *MultiPoliciesRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取策略所有缓存
+	// [免权限] 获取策略所有缓存
 	GetPoliciesAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PoliciesMultiReply, error)
 	// 设置策略所有缓存
 	SetPoliciesAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
@@ -524,8 +283,6 @@ type BaseIamManageClient interface {
 	DetailPrivateRole(ctx context.Context, in *OnePrivateRoleRequest, opts ...grpc.CallOption) (*PrivateRoleDetailReply, error)
 	// 获取多个私有角色详情
 	MultiPrivateRole(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*PrivateRoleMultiReply, error)
-	// 删除私有角色
-	DelOnePrivateRole(ctx context.Context, in *OnePrivateRoleRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量删除私有角色
 	DelPrivateRole(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 查询单个私有角色
@@ -536,16 +293,6 @@ type BaseIamManageClient interface {
 	CountPrivateRole(ctx context.Context, in *QueryPrivateRoleRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取私有角色列表
 	ListPrivateRole(ctx context.Context, in *ListPrivateRoleRequest, opts ...grpc.CallOption) (*PrivateRoleListReply, error)
-	// 获取私有角色详情缓存
-	GetPrivateRoleCache(ctx context.Context, in *OnePrivateRoleRequest, opts ...grpc.CallOption) (*PrivateRoleDetailReply, error)
-	// 设置私有角色详情缓存
-	SetPrivateRoleCache(ctx context.Context, in *OnePrivateRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取私有角色详情缓存
-	MGetPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*PrivateRoleMultiReply, error)
-	// 批量设置私有角色详情缓存
-	MSetPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除私有角色详情缓存
-	DelPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加系统角色
 	AddRole(ctx context.Context, in *AddRoleRequest, opts ...grpc.CallOption) (*RoleDetailReply, error)
 	// 批量添加系统角色
@@ -558,8 +305,6 @@ type BaseIamManageClient interface {
 	DetailRole(ctx context.Context, in *OneRoleRequest, opts ...grpc.CallOption) (*RoleDetailReply, error)
 	// 获取多个系统角色详情
 	MultiRole(ctx context.Context, in *MultiRoleRequest, opts ...grpc.CallOption) (*RoleMultiReply, error)
-	// 删除系统角色
-	DelOneRole(ctx context.Context, in *OneRoleRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量删除系统角色
 	DelRole(ctx context.Context, in *MultiRoleRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 查询单个系统角色
@@ -571,7 +316,7 @@ type BaseIamManageClient interface {
 	// 获取系统角色列表
 	ListRole(ctx context.Context, in *ListRoleRequest, opts ...grpc.CallOption) (*RoleListReply, error)
 	// 获取所有系统角色
-	AllRole(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*RoleMultiReply, error)
+	AllRole(ctx context.Context, in *AllRoleRequest, opts ...grpc.CallOption) (*RoleMultiReply, error)
 	// 获取树结构系统角色
 	TreeRole(ctx context.Context, in *TreeRoleRequest, opts ...grpc.CallOption) (*RoleTreeReply, error)
 	// 获取树结构缓存系统角色
@@ -592,16 +337,18 @@ type BaseIamManageClient interface {
 	SetRoleAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 删除系统角色所有缓存
 	DelRoleAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 恢复人员归档
+	RestoreStaff(ctx context.Context, in *RestoreStaffRequest, opts ...grpc.CallOption) (*StaffDetailReply, error)
 	// 添加人员
 	AddStaff(ctx context.Context, in *AddStaffRequest, opts ...grpc.CallOption) (*StaffDetailReply, error)
+	// 批量添加人员
+	BatchAddStaff(ctx context.Context, in *BatchAddStaffRequest, opts ...grpc.CallOption) (*StaffMultiReply, error)
 	// 编辑人员
 	EditStaff(ctx context.Context, in *EditStaffRequest, opts ...grpc.CallOption) (*StaffDetailReply, error)
 	// 获取人员详情
 	DetailStaff(ctx context.Context, in *OneStaffRequest, opts ...grpc.CallOption) (*StaffDetailReply, error)
 	// 获取多个人员详情
 	MultiStaff(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*StaffMultiReply, error)
-	// 删除人员
-	DelOneStaff(ctx context.Context, in *OneStaffRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量删除人员
 	DelStaff(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 查询单个人员
@@ -614,80 +361,12 @@ type BaseIamManageClient interface {
 	ListStaff(ctx context.Context, in *ListStaffRequest, opts ...grpc.CallOption) (*StaffListReply, error)
 	// 获取人员详情缓存
 	GetStaffCache(ctx context.Context, in *OneStaffRequest, opts ...grpc.CallOption) (*StaffDetailReply, error)
-	// 设置人员详情缓存
-	SetStaffCache(ctx context.Context, in *OneStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取人员详情缓存
-	MGetStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*StaffMultiReply, error)
-	// 批量设置人员详情缓存
-	MSetStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除人员详情缓存
-	DelStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 获取人员详情(跨租户)
-	DetailStaffCrossTenant(ctx context.Context, in *OneStaffCrossTenantRequest, opts ...grpc.CallOption) (*StaffDetailReply, error)
-	// 获取多个人员详情(跨租户)
-	MultiStaffCrossTenant(ctx context.Context, in *MultiStaffCrossTenantRequest, opts ...grpc.CallOption) (*StaffMultiReply, error)
-	// 查询单个人员(跨租户)
-	QueryOneStaffCrossTenant(ctx context.Context, in *QueryStaffCrossTenantRequest, opts ...grpc.CallOption) (*StaffDetailReply, error)
-	// 查询人员(跨租户)
-	QueryStaffCrossTenant(ctx context.Context, in *QueryStaffCrossTenantRequest, opts ...grpc.CallOption) (*StaffRowsReply, error)
-	// 查询人员数量(跨租户)
-	CountStaffCrossTenant(ctx context.Context, in *QueryStaffCrossTenantRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取人员列表(跨租户)
-	ListStaffCrossTenant(ctx context.Context, in *ListStaffCrossTenantRequest, opts ...grpc.CallOption) (*StaffListReply, error)
-	// [免鉴权] 获取人员公开详情
+	// [免权限] 获取人员公开详情
 	PublicDetailStaff(ctx context.Context, in *OneStaffRequest, opts ...grpc.CallOption) (*StaffPublicDetailReply, error)
-	// [免鉴权] 批量获取人员公开详情
+	// [免权限] 批量获取人员公开详情
 	PublicMultiStaff(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*StaffPublicMultiReply, error)
 	// 搜索Staff
 	SearchStaff(ctx context.Context, in *SearchStaffRequest, opts ...grpc.CallOption) (*SearchStaffReply, error)
-	// 添加标签
-	AddTag(ctx context.Context, in *AddTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error)
-	// 编辑标签
-	EditTag(ctx context.Context, in *EditTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error)
-	// 获取标签详情
-	DetailTag(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error)
-	// 获取多个标签详情
-	MultiTag(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*TagMultiReply, error)
-	// 删除标签
-	DelOneTag(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 批量删除标签
-	DelTag(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 查询单个标签
-	QueryOneTag(ctx context.Context, in *QueryTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error)
-	// 查询标签
-	QueryTag(ctx context.Context, in *QueryTagRequest, opts ...grpc.CallOption) (*TagMultiReply, error)
-	// 查询标签数量
-	CountTag(ctx context.Context, in *QueryTagRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取标签列表
-	ListTag(ctx context.Context, in *ListTagRequest, opts ...grpc.CallOption) (*TagListReply, error)
-	// 启用标签
-	EnableOneTag(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error)
-	// 禁用标签
-	DisableOneTag(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error)
-	// 批量启用标签
-	EnableTag(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 批量禁用标签
-	DisableTag(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// [免鉴权] 获取标签详情缓存
-	GetTagCache(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error)
-	// 设置标签详情缓存
-	SetTagCache(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// [免鉴权] 批量获取标签详情缓存
-	MGetTagCache(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*TagMultiReply, error)
-	// 批量设置标签详情缓存
-	MSetTagCache(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除标签详情缓存
-	DelTagCache(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// [免鉴权] 获取标签所有缓存
-	GetTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TagMultiReply, error)
-	// 设置标签所有缓存
-	SetTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 删除标签所有缓存
-	DelTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 添加第三方 OAuth 员工账号绑定
-	AddThirdOAuthStaffAccount(ctx context.Context, in *AddThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthStaffAccountDetailReply, error)
-	// 编辑第三方 OAuth 员工账号绑定
-	EditThirdOAuthStaffAccount(ctx context.Context, in *EditThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthStaffAccountDetailReply, error)
 	// 获取第三方 OAuth 员工账号绑定详情
 	DetailThirdOAuthStaffAccount(ctx context.Context, in *OneThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthStaffAccountDetailReply, error)
 	// 查询第三方 OAuth 员工账号绑定
@@ -696,36 +375,6 @@ type BaseIamManageClient interface {
 	CountThirdOAuthStaffAccount(ctx context.Context, in *QueryThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取第三方 OAuth 员工账号绑定列表
 	ListThirdOAuthStaffAccount(ctx context.Context, in *ListThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthStaffAccountListReply, error)
-	// 添加用户组
-	AddUserGroup(ctx context.Context, in *AddUserGroupRequest, opts ...grpc.CallOption) (*UserGroupDetailReply, error)
-	// 编辑用户组
-	EditUserGroup(ctx context.Context, in *EditUserGroupRequest, opts ...grpc.CallOption) (*UserGroupDetailReply, error)
-	// 获取用户组详情
-	DetailUserGroup(ctx context.Context, in *OneUserGroupRequest, opts ...grpc.CallOption) (*UserGroupDetailReply, error)
-	// 获取多个用户组详情
-	MultiUserGroup(ctx context.Context, in *MultiUserGroupRequest, opts ...grpc.CallOption) (*UserGroupMultiReply, error)
-	// 删除用户组
-	DelOneUserGroup(ctx context.Context, in *OneUserGroupRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 批量删除用户组
-	DelUserGroup(ctx context.Context, in *MultiUserGroupRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 查询单个用户组
-	QueryOneUserGroup(ctx context.Context, in *QueryUserGroupRequest, opts ...grpc.CallOption) (*UserGroupDetailReply, error)
-	// 查询用户组
-	QueryUserGroup(ctx context.Context, in *QueryUserGroupRequest, opts ...grpc.CallOption) (*UserGroupMultiReply, error)
-	// 查询用户组数量
-	CountUserGroup(ctx context.Context, in *QueryUserGroupRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取用户组列表
-	ListUserGroup(ctx context.Context, in *ListUserGroupRequest, opts ...grpc.CallOption) (*UserGroupListReply, error)
-	// 获取用户组详情缓存
-	GetUserGroupCache(ctx context.Context, in *OneUserGroupRequest, opts ...grpc.CallOption) (*UserGroupDetailReply, error)
-	// 设置用户组详情缓存
-	SetUserGroupCache(ctx context.Context, in *OneUserGroupRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取用户组详情缓存
-	MGetUserGroupCache(ctx context.Context, in *MultiUserGroupRequest, opts ...grpc.CallOption) (*UserGroupMultiReply, error)
-	// 批量设置用户组详情缓存
-	MSetUserGroupCache(ctx context.Context, in *MultiUserGroupRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除用户组详情缓存
-	DelUserGroupCache(ctx context.Context, in *MultiUserGroupRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 }
 
 type baseIamManageClient struct {
@@ -746,110 +395,10 @@ func (c *baseIamManageClient) Health(ctx context.Context, in *emptypb.Empty, opt
 	return out, nil
 }
 
-func (c *baseIamManageClient) DetailConf(ctx context.Context, in *OneConfRequest, opts ...grpc.CallOption) (*ConfDetailReply, error) {
+func (c *baseIamManageClient) RestoreDepartment(ctx context.Context, in *RestoreDepartmentRequest, opts ...grpc.CallOption) (*DepartmentDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ConfDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_DetailConf_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MultiConf(ctx context.Context, in *MultiConfRequest, opts ...grpc.CallOption) (*ConfMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ConfMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MultiConf_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) QueryOneConf(ctx context.Context, in *QueryConfRequest, opts ...grpc.CallOption) (*ConfDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ConfDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryOneConf_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) QueryConf(ctx context.Context, in *QueryConfRequest, opts ...grpc.CallOption) (*ConfMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ConfMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryConf_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) CountConf(ctx context.Context, in *QueryConfRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_CountConf_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) ListConf(ctx context.Context, in *ListConfRequest, opts ...grpc.CallOption) (*ConfListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ConfListReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_ListConf_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) GetConfCacheByName(ctx context.Context, in *OneConfByNameRequest, opts ...grpc.CallOption) (*ConfDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ConfDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetConfCacheByName_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetConfCacheByName(ctx context.Context, in *OneConfByNameRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetConfCacheByName_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetConfCacheByName(ctx context.Context, in *MultiConfByNameRequest, opts ...grpc.CallOption) (*ConfMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ConfMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetConfCacheByName_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetConfCacheByName(ctx context.Context, in *MultiConfByNameRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetConfCacheByName_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelConfCacheByName(ctx context.Context, in *MultiConfByNameRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelConfCacheByName_FullMethodName, in, out, cOpts...)
+	out := new(DepartmentDetailReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_RestoreDepartment_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -890,16 +439,6 @@ func (c *baseIamManageClient) MultiDepartment(ctx context.Context, in *MultiDepa
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DepartmentMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_MultiDepartment_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelOneDepartment(ctx context.Context, in *OneDepartmentRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelOneDepartment_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -956,116 +495,6 @@ func (c *baseIamManageClient) ListDepartment(ctx context.Context, in *ListDepart
 	return out, nil
 }
 
-func (c *baseIamManageClient) GetDepartmentCache(ctx context.Context, in *OneDepartmentRequest, opts ...grpc.CallOption) (*DepartmentDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DepartmentDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetDepartmentCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetDepartmentCache(ctx context.Context, in *OneDepartmentRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetDepartmentCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*DepartmentMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DepartmentMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetDepartmentCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetDepartmentCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelDepartmentCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DetailDepartmentCrossTenant(ctx context.Context, in *OneDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DepartmentDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_DetailDepartmentCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MultiDepartmentCrossTenant(ctx context.Context, in *MultiDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DepartmentMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MultiDepartmentCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) QueryOneDepartmentCrossTenant(ctx context.Context, in *QueryDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DepartmentDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryOneDepartmentCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) QueryDepartmentCrossTenant(ctx context.Context, in *QueryDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DepartmentMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryDepartmentCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) CountDepartmentCrossTenant(ctx context.Context, in *QueryDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_CountDepartmentCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) ListDepartmentCrossTenant(ctx context.Context, in *ListDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DepartmentListReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_ListDepartmentCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseIamManageClient) PublicQueryDepartment(ctx context.Context, in *QueryDepartmentRequest, opts ...grpc.CallOption) (*DepartmentPublicMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DepartmentPublicMultiReply)
@@ -1086,210 +515,100 @@ func (c *baseIamManageClient) PublicListDepartment(ctx context.Context, in *List
 	return out, nil
 }
 
-func (c *baseIamManageClient) AddDictionary(ctx context.Context, in *AddDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error) {
+func (c *baseIamManageClient) RestoreGroup(ctx context.Context, in *RestoreGroupRequest, opts ...grpc.CallOption) (*GroupDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DictionaryDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_AddDictionary_FullMethodName, in, out, cOpts...)
+	out := new(GroupDetailReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_RestoreGroup_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseIamManageClient) BatchAddDictionary(ctx context.Context, in *BatchAddDictionaryRequest, opts ...grpc.CallOption) (*DictionaryMultiReply, error) {
+func (c *baseIamManageClient) AddGroup(ctx context.Context, in *AddGroupRequest, opts ...grpc.CallOption) (*GroupDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DictionaryMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_BatchAddDictionary_FullMethodName, in, out, cOpts...)
+	out := new(GroupDetailReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_AddGroup_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseIamManageClient) EditDictionary(ctx context.Context, in *EditDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error) {
+func (c *baseIamManageClient) EditGroup(ctx context.Context, in *EditGroupRequest, opts ...grpc.CallOption) (*GroupDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DictionaryDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_EditDictionary_FullMethodName, in, out, cOpts...)
+	out := new(GroupDetailReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_EditGroup_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseIamManageClient) BatchEditDictionary(ctx context.Context, in *BatchEditDictionaryRequest, opts ...grpc.CallOption) (*DictionaryMultiReply, error) {
+func (c *baseIamManageClient) DetailGroup(ctx context.Context, in *OneGroupRequest, opts ...grpc.CallOption) (*GroupDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DictionaryMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_BatchEditDictionary_FullMethodName, in, out, cOpts...)
+	out := new(GroupDetailReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_DetailGroup_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseIamManageClient) DetailDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error) {
+func (c *baseIamManageClient) MultiGroup(ctx context.Context, in *MultiGroupRequest, opts ...grpc.CallOption) (*GroupMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DictionaryDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_DetailDictionary_FullMethodName, in, out, cOpts...)
+	out := new(GroupMultiReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_MultiGroup_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseIamManageClient) MultiDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*DictionaryMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DictionaryMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MultiDictionary_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelOneDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+func (c *baseIamManageClient) DelGroup(ctx context.Context, in *MultiGroupRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelOneDictionary_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BaseIamManage_DelGroup_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseIamManageClient) DelDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+func (c *baseIamManageClient) QueryOneGroup(ctx context.Context, in *QueryGroupRequest, opts ...grpc.CallOption) (*GroupDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GroupDetailReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_QueryOneGroup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseIamManageClient) QueryGroup(ctx context.Context, in *QueryGroupRequest, opts ...grpc.CallOption) (*GroupMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GroupMultiReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_QueryGroup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseIamManageClient) CountGroup(ctx context.Context, in *QueryGroupRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelDictionary_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BaseIamManage_CountGroup_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseIamManageClient) QueryOneDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error) {
+func (c *baseIamManageClient) ListGroup(ctx context.Context, in *ListGroupRequest, opts ...grpc.CallOption) (*GroupListReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DictionaryDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryOneDictionary_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) QueryDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...grpc.CallOption) (*DictionaryMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DictionaryMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryDictionary_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) CountDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_CountDictionary_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) ListDictionary(ctx context.Context, in *ListDictionaryRequest, opts ...grpc.CallOption) (*DictionaryListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DictionaryListReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_ListDictionary_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) EnableOneDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DictionaryDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_EnableOneDictionary_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DisableOneDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DictionaryDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_DisableOneDictionary_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) EnableDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_EnableDictionary_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DisableDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DisableDictionary_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) GetDictionaryCacheByName(ctx context.Context, in *OneDictionaryByNameRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DictionaryDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetDictionaryCacheByName_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetDictionaryCacheByName(ctx context.Context, in *OneDictionaryByNameRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetDictionaryCacheByName_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetDictionaryCacheByName(ctx context.Context, in *MultiDictionaryByNameRequest, opts ...grpc.CallOption) (*DictionaryMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DictionaryMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetDictionaryCacheByName_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetDictionaryCacheByName(ctx context.Context, in *MultiDictionaryByNameRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetDictionaryCacheByName_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelDictionaryCacheByName(ctx context.Context, in *MultiDictionaryByNameRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelDictionaryCacheByName_FullMethodName, in, out, cOpts...)
+	out := new(GroupListReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_ListGroup_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1330,16 +649,6 @@ func (c *baseIamManageClient) MultiGroupRel(ctx context.Context, in *MultiGroupR
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GroupRelMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_MultiGroupRel_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelOneGroupRel(ctx context.Context, in *OneGroupRelRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelOneGroupRel_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1396,246 +705,6 @@ func (c *baseIamManageClient) ListGroupRel(ctx context.Context, in *ListGroupRel
 	return out, nil
 }
 
-func (c *baseIamManageClient) GetGroupRelCache(ctx context.Context, in *OneGroupRelRequest, opts ...grpc.CallOption) (*GroupRelDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GroupRelDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetGroupRelCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetGroupRelCache(ctx context.Context, in *OneGroupRelRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetGroupRelCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*GroupRelMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GroupRelMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetGroupRelCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetGroupRelCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelGroupRelCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) AddMenu(ctx context.Context, in *AddMenuRequest, opts ...grpc.CallOption) (*MenuDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MenuDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_AddMenu_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) EditMenu(ctx context.Context, in *EditMenuRequest, opts ...grpc.CallOption) (*MenuDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MenuDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_EditMenu_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DetailMenu(ctx context.Context, in *OneMenuRequest, opts ...grpc.CallOption) (*MenuDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MenuDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_DetailMenu_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MultiMenu(ctx context.Context, in *MultiMenuRequest, opts ...grpc.CallOption) (*MenuMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MenuMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MultiMenu_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelOneMenu(ctx context.Context, in *OneMenuRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelOneMenu_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelMenu(ctx context.Context, in *MultiMenuRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelMenu_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) QueryOneMenu(ctx context.Context, in *QueryMenuRequest, opts ...grpc.CallOption) (*MenuDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MenuDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryOneMenu_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) QueryMenu(ctx context.Context, in *QueryMenuRequest, opts ...grpc.CallOption) (*MenuMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MenuMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryMenu_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) CountMenu(ctx context.Context, in *QueryMenuRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_CountMenu_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) ListMenu(ctx context.Context, in *ListMenuRequest, opts ...grpc.CallOption) (*MenuListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MenuListReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_ListMenu_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) AllMenu(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*MenuMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MenuMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_AllMenu_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) GetMenuCacheByApp(ctx context.Context, in *OneMenuByAppRequest, opts ...grpc.CallOption) (*MenuDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MenuDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetMenuCacheByApp_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetMenuCacheByApp(ctx context.Context, in *OneMenuByAppRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetMenuCacheByApp_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetMenuCacheByApp(ctx context.Context, in *MultiMenuByAppRequest, opts ...grpc.CallOption) (*MenuMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MenuMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetMenuCacheByApp_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetMenuCacheByApp(ctx context.Context, in *MultiMenuByAppRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetMenuCacheByApp_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelMenuCacheByApp(ctx context.Context, in *MultiMenuByAppRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelMenuCacheByApp_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) GetMenuAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*MenuMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MenuMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetMenuAllCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetMenuAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetMenuAllCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelMenuAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelMenuAllCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseIamManageClient) AddOperation(ctx context.Context, in *AddOperationRequest, opts ...grpc.CallOption) (*OperationDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OperationDetailReply)
@@ -1680,16 +749,6 @@ func (c *baseIamManageClient) MultiOperation(ctx context.Context, in *MultiOpera
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OperationMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_MultiOperation_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelOneOperation(ctx context.Context, in *OneOperationRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelOneOperation_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1746,7 +805,7 @@ func (c *baseIamManageClient) ListOperation(ctx context.Context, in *ListOperati
 	return out, nil
 }
 
-func (c *baseIamManageClient) AllOperation(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*OperationMultiReply, error) {
+func (c *baseIamManageClient) AllOperation(ctx context.Context, in *AllOperationRequest, opts ...grpc.CallOption) (*OperationMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OperationMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_AllOperation_FullMethodName, in, out, cOpts...)
@@ -1826,16 +885,6 @@ func (c *baseIamManageClient) MultiPolicies(ctx context.Context, in *MultiPolici
 	return out, nil
 }
 
-func (c *baseIamManageClient) DelOnePolicies(ctx context.Context, in *OnePoliciesRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelOnePolicies_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseIamManageClient) DelPolicies(ctx context.Context, in *MultiPoliciesRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
@@ -1886,7 +935,7 @@ func (c *baseIamManageClient) ListPolicies(ctx context.Context, in *ListPolicies
 	return out, nil
 }
 
-func (c *baseIamManageClient) AllPolicies(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PoliciesMultiReply, error) {
+func (c *baseIamManageClient) AllPolicies(ctx context.Context, in *AllPoliciesRequest, opts ...grpc.CallOption) (*PoliciesMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PoliciesMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_AllPolicies_FullMethodName, in, out, cOpts...)
@@ -1930,26 +979,6 @@ func (c *baseIamManageClient) RepairPoliciesTreeRootID(ctx context.Context, in *
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
 	err := c.cc.Invoke(ctx, BaseIamManage_RepairPoliciesTreeRootID_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) EnableOnePolicies(ctx context.Context, in *OnePoliciesRequest, opts ...grpc.CallOption) (*PoliciesDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PoliciesDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_EnableOnePolicies_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DisableOnePolicies(ctx context.Context, in *OnePoliciesRequest, opts ...grpc.CallOption) (*PoliciesDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PoliciesDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_DisableOnePolicies_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2046,16 +1075,6 @@ func (c *baseIamManageClient) MultiPrivateRole(ctx context.Context, in *MultiPri
 	return out, nil
 }
 
-func (c *baseIamManageClient) DelOnePrivateRole(ctx context.Context, in *OnePrivateRoleRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelOnePrivateRole_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseIamManageClient) DelPrivateRole(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
@@ -2100,56 +1119,6 @@ func (c *baseIamManageClient) ListPrivateRole(ctx context.Context, in *ListPriva
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PrivateRoleListReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_ListPrivateRole_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) GetPrivateRoleCache(ctx context.Context, in *OnePrivateRoleRequest, opts ...grpc.CallOption) (*PrivateRoleDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PrivateRoleDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetPrivateRoleCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetPrivateRoleCache(ctx context.Context, in *OnePrivateRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetPrivateRoleCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*PrivateRoleMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PrivateRoleMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetPrivateRoleCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetPrivateRoleCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelPrivateRoleCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2216,16 +1185,6 @@ func (c *baseIamManageClient) MultiRole(ctx context.Context, in *MultiRoleReques
 	return out, nil
 }
 
-func (c *baseIamManageClient) DelOneRole(ctx context.Context, in *OneRoleRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelOneRole_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseIamManageClient) DelRole(ctx context.Context, in *MultiRoleRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
@@ -2276,7 +1235,7 @@ func (c *baseIamManageClient) ListRole(ctx context.Context, in *ListRoleRequest,
 	return out, nil
 }
 
-func (c *baseIamManageClient) AllRole(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*RoleMultiReply, error) {
+func (c *baseIamManageClient) AllRole(ctx context.Context, in *AllRoleRequest, opts ...grpc.CallOption) (*RoleMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RoleMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_AllRole_FullMethodName, in, out, cOpts...)
@@ -2386,10 +1345,30 @@ func (c *baseIamManageClient) DelRoleAllCache(ctx context.Context, in *emptypb.E
 	return out, nil
 }
 
+func (c *baseIamManageClient) RestoreStaff(ctx context.Context, in *RestoreStaffRequest, opts ...grpc.CallOption) (*StaffDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StaffDetailReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_RestoreStaff_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseIamManageClient) AddStaff(ctx context.Context, in *AddStaffRequest, opts ...grpc.CallOption) (*StaffDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(StaffDetailReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_AddStaff_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseIamManageClient) BatchAddStaff(ctx context.Context, in *BatchAddStaffRequest, opts ...grpc.CallOption) (*StaffMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StaffMultiReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_BatchAddStaff_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2420,16 +1399,6 @@ func (c *baseIamManageClient) MultiStaff(ctx context.Context, in *MultiStaffRequ
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(StaffMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_MultiStaff_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelOneStaff(ctx context.Context, in *OneStaffRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelOneStaff_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2496,106 +1465,6 @@ func (c *baseIamManageClient) GetStaffCache(ctx context.Context, in *OneStaffReq
 	return out, nil
 }
 
-func (c *baseIamManageClient) SetStaffCache(ctx context.Context, in *OneStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetStaffCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*StaffMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StaffMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetStaffCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetStaffCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelStaffCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DetailStaffCrossTenant(ctx context.Context, in *OneStaffCrossTenantRequest, opts ...grpc.CallOption) (*StaffDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StaffDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_DetailStaffCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MultiStaffCrossTenant(ctx context.Context, in *MultiStaffCrossTenantRequest, opts ...grpc.CallOption) (*StaffMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StaffMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MultiStaffCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) QueryOneStaffCrossTenant(ctx context.Context, in *QueryStaffCrossTenantRequest, opts ...grpc.CallOption) (*StaffDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StaffDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryOneStaffCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) QueryStaffCrossTenant(ctx context.Context, in *QueryStaffCrossTenantRequest, opts ...grpc.CallOption) (*StaffRowsReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StaffRowsReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryStaffCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) CountStaffCrossTenant(ctx context.Context, in *QueryStaffCrossTenantRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_CountStaffCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) ListStaffCrossTenant(ctx context.Context, in *ListStaffCrossTenantRequest, opts ...grpc.CallOption) (*StaffListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StaffListReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_ListStaffCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseIamManageClient) PublicDetailStaff(ctx context.Context, in *OneStaffRequest, opts ...grpc.CallOption) (*StaffPublicDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(StaffPublicDetailReply)
@@ -2620,246 +1489,6 @@ func (c *baseIamManageClient) SearchStaff(ctx context.Context, in *SearchStaffRe
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SearchStaffReply)
 	err := c.cc.Invoke(ctx, BaseIamManage_SearchStaff_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) AddTag(ctx context.Context, in *AddTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TagDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_AddTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) EditTag(ctx context.Context, in *EditTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TagDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_EditTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DetailTag(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TagDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_DetailTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MultiTag(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*TagMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TagMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MultiTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelOneTag(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelOneTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelTag(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) QueryOneTag(ctx context.Context, in *QueryTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TagDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryOneTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) QueryTag(ctx context.Context, in *QueryTagRequest, opts ...grpc.CallOption) (*TagMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TagMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) CountTag(ctx context.Context, in *QueryTagRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_CountTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) ListTag(ctx context.Context, in *ListTagRequest, opts ...grpc.CallOption) (*TagListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TagListReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_ListTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) EnableOneTag(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TagDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_EnableOneTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DisableOneTag(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TagDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_DisableOneTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) EnableTag(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_EnableTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DisableTag(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DisableTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) GetTagCache(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TagDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetTagCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetTagCache(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetTagCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetTagCache(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*TagMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TagMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetTagCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetTagCache(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetTagCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelTagCache(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelTagCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) GetTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TagMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TagMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetTagAllCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetTagAllCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelTagAllCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) AddThirdOAuthStaffAccount(ctx context.Context, in *AddThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthStaffAccountDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ThirdOAuthStaffAccountDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_AddThirdOAuthStaffAccount_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) EditThirdOAuthStaffAccount(ctx context.Context, in *EditThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthStaffAccountDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ThirdOAuthStaffAccountDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_EditThirdOAuthStaffAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2906,184 +1535,14 @@ func (c *baseIamManageClient) ListThirdOAuthStaffAccount(ctx context.Context, in
 	return out, nil
 }
 
-func (c *baseIamManageClient) AddUserGroup(ctx context.Context, in *AddUserGroupRequest, opts ...grpc.CallOption) (*UserGroupDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UserGroupDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_AddUserGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) EditUserGroup(ctx context.Context, in *EditUserGroupRequest, opts ...grpc.CallOption) (*UserGroupDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UserGroupDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_EditUserGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DetailUserGroup(ctx context.Context, in *OneUserGroupRequest, opts ...grpc.CallOption) (*UserGroupDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UserGroupDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_DetailUserGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MultiUserGroup(ctx context.Context, in *MultiUserGroupRequest, opts ...grpc.CallOption) (*UserGroupMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UserGroupMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MultiUserGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelOneUserGroup(ctx context.Context, in *OneUserGroupRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelOneUserGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelUserGroup(ctx context.Context, in *MultiUserGroupRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelUserGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) QueryOneUserGroup(ctx context.Context, in *QueryUserGroupRequest, opts ...grpc.CallOption) (*UserGroupDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UserGroupDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryOneUserGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) QueryUserGroup(ctx context.Context, in *QueryUserGroupRequest, opts ...grpc.CallOption) (*UserGroupMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UserGroupMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryUserGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) CountUserGroup(ctx context.Context, in *QueryUserGroupRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_CountUserGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) ListUserGroup(ctx context.Context, in *ListUserGroupRequest, opts ...grpc.CallOption) (*UserGroupListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UserGroupListReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_ListUserGroup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) GetUserGroupCache(ctx context.Context, in *OneUserGroupRequest, opts ...grpc.CallOption) (*UserGroupDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UserGroupDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_GetUserGroupCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) SetUserGroupCache(ctx context.Context, in *OneUserGroupRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_SetUserGroupCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MGetUserGroupCache(ctx context.Context, in *MultiUserGroupRequest, opts ...grpc.CallOption) (*UserGroupMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UserGroupMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_MGetUserGroupCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) MSetUserGroupCache(ctx context.Context, in *MultiUserGroupRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_MSetUserGroupCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamManageClient) DelUserGroupCache(ctx context.Context, in *MultiUserGroupRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseIamManage_DelUserGroupCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // BaseIamManageServer is the server API for BaseIamManage service.
 // All implementations must embed UnimplementedBaseIamManageServer
 // for forward compatibility.
 type BaseIamManageServer interface {
 	// 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// 获取conf详情
-	DetailConf(context.Context, *OneConfRequest) (*ConfDetailReply, error)
-	// 获取多个conf详情
-	MultiConf(context.Context, *MultiConfRequest) (*ConfMultiReply, error)
-	// 查询单个conf
-	QueryOneConf(context.Context, *QueryConfRequest) (*ConfDetailReply, error)
-	// 查询conf
-	QueryConf(context.Context, *QueryConfRequest) (*ConfMultiReply, error)
-	// 查询conf数量
-	CountConf(context.Context, *QueryConfRequest) (*v1.BigNum, error)
-	// 获取conf列表
-	ListConf(context.Context, *ListConfRequest) (*ConfListReply, error)
-	// 通过名称获取conf详情缓存
-	GetConfCacheByName(context.Context, *OneConfByNameRequest) (*ConfDetailReply, error)
-	// 通过名称设置conf详情缓存
-	SetConfCacheByName(context.Context, *OneConfByNameRequest) (*v1.Bool, error)
-	// 通过名称批量获取conf详情缓存
-	MGetConfCacheByName(context.Context, *MultiConfByNameRequest) (*ConfMultiReply, error)
-	// 通过名称批量设置conf详情缓存
-	MSetConfCacheByName(context.Context, *MultiConfByNameRequest) (*v1.Bool, error)
-	// 通过名称批量删除conf详情缓存
-	DelConfCacheByName(context.Context, *MultiConfByNameRequest) (*v1.Bool, error)
+	// 恢复部门归档
+	RestoreDepartment(context.Context, *RestoreDepartmentRequest) (*DepartmentDetailReply, error)
 	// 添加部门
 	AddDepartment(context.Context, *AddDepartmentRequest) (*DepartmentDetailReply, error)
 	// 编辑部门
@@ -3092,8 +1551,6 @@ type BaseIamManageServer interface {
 	DetailDepartment(context.Context, *OneDepartmentRequest) (*DepartmentDetailReply, error)
 	// 获取多个部门详情
 	MultiDepartment(context.Context, *MultiDepartmentRequest) (*DepartmentMultiReply, error)
-	// 删除部门
-	DelOneDepartment(context.Context, *OneDepartmentRequest) (*v1.BigNum, error)
 	// 批量删除部门
 	DelDepartment(context.Context, *MultiDepartmentRequest) (*v1.BigNum, error)
 	// 查询单个部门
@@ -3104,142 +1561,48 @@ type BaseIamManageServer interface {
 	CountDepartment(context.Context, *QueryDepartmentRequest) (*v1.BigNum, error)
 	// 获取部门列表
 	ListDepartment(context.Context, *ListDepartmentRequest) (*DepartmentListReply, error)
-	// 获取部门详情缓存
-	GetDepartmentCache(context.Context, *OneDepartmentRequest) (*DepartmentDetailReply, error)
-	// 设置部门详情缓存
-	SetDepartmentCache(context.Context, *OneDepartmentRequest) (*v1.Bool, error)
-	// 批量获取部门详情缓存
-	MGetDepartmentCache(context.Context, *MultiDepartmentRequest) (*DepartmentMultiReply, error)
-	// 批量设置部门详情缓存
-	MSetDepartmentCache(context.Context, *MultiDepartmentRequest) (*v1.Bool, error)
-	// 批量删除部门详情缓存
-	DelDepartmentCache(context.Context, *MultiDepartmentRequest) (*v1.Bool, error)
-	// 获取部门详情(跨租户)
-	DetailDepartmentCrossTenant(context.Context, *OneDepartmentCrossTenantRequest) (*DepartmentDetailReply, error)
-	// 获取多个部门详情(跨租户)
-	MultiDepartmentCrossTenant(context.Context, *MultiDepartmentCrossTenantRequest) (*DepartmentMultiReply, error)
-	// 查询单个部门(跨租户)
-	QueryOneDepartmentCrossTenant(context.Context, *QueryDepartmentCrossTenantRequest) (*DepartmentDetailReply, error)
-	// 查询部门(跨租户)
-	QueryDepartmentCrossTenant(context.Context, *QueryDepartmentCrossTenantRequest) (*DepartmentMultiReply, error)
-	// 查询部门数量(跨租户)
-	CountDepartmentCrossTenant(context.Context, *QueryDepartmentCrossTenantRequest) (*v1.BigNum, error)
-	// 获取部门列表(跨租户)
-	ListDepartmentCrossTenant(context.Context, *ListDepartmentCrossTenantRequest) (*DepartmentListReply, error)
-	// [免鉴权] 查询部门公开
+	// [免权限] 查询部门公开
 	PublicQueryDepartment(context.Context, *QueryDepartmentRequest) (*DepartmentPublicMultiReply, error)
-	// [免鉴权] 获取部门公开列表
+	// [免权限] 获取部门公开列表
 	PublicListDepartment(context.Context, *ListDepartmentRequest) (*DepartmentPublicListReply, error)
-	// 添加字典
-	AddDictionary(context.Context, *AddDictionaryRequest) (*DictionaryDetailReply, error)
-	// 批量添加字典
-	BatchAddDictionary(context.Context, *BatchAddDictionaryRequest) (*DictionaryMultiReply, error)
-	// 编辑字典
-	EditDictionary(context.Context, *EditDictionaryRequest) (*DictionaryDetailReply, error)
-	// 批量编辑字典
-	BatchEditDictionary(context.Context, *BatchEditDictionaryRequest) (*DictionaryMultiReply, error)
-	// 获取字典详情
-	DetailDictionary(context.Context, *OneDictionaryRequest) (*DictionaryDetailReply, error)
-	// 获取多个字典详情
-	MultiDictionary(context.Context, *MultiDictionaryRequest) (*DictionaryMultiReply, error)
-	// 删除字典
-	DelOneDictionary(context.Context, *OneDictionaryRequest) (*v1.BigNum, error)
-	// 批量删除字典
-	DelDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error)
-	// 查询单个字典
-	QueryOneDictionary(context.Context, *QueryDictionaryRequest) (*DictionaryDetailReply, error)
-	// 查询字典
-	QueryDictionary(context.Context, *QueryDictionaryRequest) (*DictionaryMultiReply, error)
-	// 查询字典数量
-	CountDictionary(context.Context, *QueryDictionaryRequest) (*v1.BigNum, error)
-	// 获取字典列表
-	ListDictionary(context.Context, *ListDictionaryRequest) (*DictionaryListReply, error)
-	// 启用字典
-	EnableOneDictionary(context.Context, *OneDictionaryRequest) (*DictionaryDetailReply, error)
-	// 禁用字典
-	DisableOneDictionary(context.Context, *OneDictionaryRequest) (*DictionaryDetailReply, error)
-	// 批量启用字典
-	EnableDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error)
-	// 批量禁用字典
-	DisableDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error)
-	// 通过名称获取字典详情缓存
-	GetDictionaryCacheByName(context.Context, *OneDictionaryByNameRequest) (*DictionaryDetailReply, error)
-	// 通过名称设置字典详情缓存
-	SetDictionaryCacheByName(context.Context, *OneDictionaryByNameRequest) (*v1.Bool, error)
-	// 通过名称批量获取字典详情缓存
-	MGetDictionaryCacheByName(context.Context, *MultiDictionaryByNameRequest) (*DictionaryMultiReply, error)
-	// 通过名称批量设置字典详情缓存
-	MSetDictionaryCacheByName(context.Context, *MultiDictionaryByNameRequest) (*v1.Bool, error)
-	// 通过名称批量删除字典详情缓存
-	DelDictionaryCacheByName(context.Context, *MultiDictionaryByNameRequest) (*v1.Bool, error)
-	// 添加用户组员工关系
+	// 恢复员工组归档
+	RestoreGroup(context.Context, *RestoreGroupRequest) (*GroupDetailReply, error)
+	// 添加员工组
+	AddGroup(context.Context, *AddGroupRequest) (*GroupDetailReply, error)
+	// 编辑员工组
+	EditGroup(context.Context, *EditGroupRequest) (*GroupDetailReply, error)
+	// 获取员工组详情
+	DetailGroup(context.Context, *OneGroupRequest) (*GroupDetailReply, error)
+	// 获取多个员工组详情
+	MultiGroup(context.Context, *MultiGroupRequest) (*GroupMultiReply, error)
+	// 批量删除员工组
+	DelGroup(context.Context, *MultiGroupRequest) (*v1.BigNum, error)
+	// 查询单个员工组
+	QueryOneGroup(context.Context, *QueryGroupRequest) (*GroupDetailReply, error)
+	// 查询员工组
+	QueryGroup(context.Context, *QueryGroupRequest) (*GroupMultiReply, error)
+	// 查询员工组数量
+	CountGroup(context.Context, *QueryGroupRequest) (*v1.BigNum, error)
+	// 获取员工组列表
+	ListGroup(context.Context, *ListGroupRequest) (*GroupListReply, error)
+	// 添加员工组成员关系
 	AddGroupRel(context.Context, *AddGroupRelRequest) (*GroupRelDetailReply, error)
-	// 编辑用户组员工关系
+	// 编辑员工组成员关系
 	EditGroupRel(context.Context, *EditGroupRelRequest) (*GroupRelDetailReply, error)
-	// 获取用户组员工关系详情
+	// 获取员工组成员关系详情
 	DetailGroupRel(context.Context, *OneGroupRelRequest) (*GroupRelDetailReply, error)
-	// 获取多个用户组员工关系详情
+	// 获取多个员工组成员关系详情
 	MultiGroupRel(context.Context, *MultiGroupRelRequest) (*GroupRelMultiReply, error)
-	// 删除用户组员工关系
-	DelOneGroupRel(context.Context, *OneGroupRelRequest) (*v1.BigNum, error)
-	// 批量删除用户组员工关系
+	// 批量删除员工组成员关系
 	DelGroupRel(context.Context, *MultiGroupRelRequest) (*v1.BigNum, error)
-	// 查询单个用户组员工关系
+	// 查询单个员工组成员关系
 	QueryOneGroupRel(context.Context, *QueryGroupRelRequest) (*GroupRelDetailReply, error)
-	// 查询用户组员工关系
+	// 查询员工组成员关系
 	QueryGroupRel(context.Context, *QueryGroupRelRequest) (*GroupRelMultiReply, error)
-	// 查询用户组员工关系数量
+	// 查询员工组成员关系数量
 	CountGroupRel(context.Context, *QueryGroupRelRequest) (*v1.BigNum, error)
-	// 获取用户组员工关系列表
+	// 获取员工组成员关系列表
 	ListGroupRel(context.Context, *ListGroupRelRequest) (*GroupRelListReply, error)
-	// 获取用户组员工关系详情缓存
-	GetGroupRelCache(context.Context, *OneGroupRelRequest) (*GroupRelDetailReply, error)
-	// 设置用户组员工关系详情缓存
-	SetGroupRelCache(context.Context, *OneGroupRelRequest) (*v1.Bool, error)
-	// 批量获取用户组员工关系详情缓存
-	MGetGroupRelCache(context.Context, *MultiGroupRelRequest) (*GroupRelMultiReply, error)
-	// 批量设置用户组员工关系详情缓存
-	MSetGroupRelCache(context.Context, *MultiGroupRelRequest) (*v1.Bool, error)
-	// 批量删除用户组员工关系详情缓存
-	DelGroupRelCache(context.Context, *MultiGroupRelRequest) (*v1.Bool, error)
-	// 添加菜单
-	AddMenu(context.Context, *AddMenuRequest) (*MenuDetailReply, error)
-	// 编辑菜单
-	EditMenu(context.Context, *EditMenuRequest) (*MenuDetailReply, error)
-	// 获取菜单详情
-	DetailMenu(context.Context, *OneMenuRequest) (*MenuDetailReply, error)
-	// 获取多个菜单详情
-	MultiMenu(context.Context, *MultiMenuRequest) (*MenuMultiReply, error)
-	// 删除菜单
-	DelOneMenu(context.Context, *OneMenuRequest) (*v1.BigNum, error)
-	// 批量删除菜单
-	DelMenu(context.Context, *MultiMenuRequest) (*v1.BigNum, error)
-	// 查询单个菜单
-	QueryOneMenu(context.Context, *QueryMenuRequest) (*MenuDetailReply, error)
-	// 查询菜单
-	QueryMenu(context.Context, *QueryMenuRequest) (*MenuMultiReply, error)
-	// 查询菜单数量
-	CountMenu(context.Context, *QueryMenuRequest) (*v1.BigNum, error)
-	// 获取菜单列表
-	ListMenu(context.Context, *ListMenuRequest) (*MenuListReply, error)
-	// 获取所有菜单
-	AllMenu(context.Context, *emptypb.Empty) (*MenuMultiReply, error)
-	// 通过应用获取菜单详情缓存
-	GetMenuCacheByApp(context.Context, *OneMenuByAppRequest) (*MenuDetailReply, error)
-	// 通过应用设置菜单详情缓存
-	SetMenuCacheByApp(context.Context, *OneMenuByAppRequest) (*v1.Bool, error)
-	// 通过应用批量获取菜单详情缓存
-	MGetMenuCacheByApp(context.Context, *MultiMenuByAppRequest) (*MenuMultiReply, error)
-	// 通过应用批量设置菜单详情缓存
-	MSetMenuCacheByApp(context.Context, *MultiMenuByAppRequest) (*v1.Bool, error)
-	// 通过应用批量删除菜单详情缓存
-	DelMenuCacheByApp(context.Context, *MultiMenuByAppRequest) (*v1.Bool, error)
-	// 获取菜单所有缓存
-	GetMenuAllCache(context.Context, *emptypb.Empty) (*MenuMultiReply, error)
-	// 设置菜单所有缓存
-	SetMenuAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// 删除菜单所有缓存
-	DelMenuAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 添加操作项
 	AddOperation(context.Context, *AddOperationRequest) (*OperationDetailReply, error)
 	// 编辑操作项
@@ -3250,8 +1613,6 @@ type BaseIamManageServer interface {
 	DetailOperation(context.Context, *OneOperationRequest) (*OperationDetailReply, error)
 	// 获取多个操作项详情
 	MultiOperation(context.Context, *MultiOperationRequest) (*OperationMultiReply, error)
-	// 删除操作项
-	DelOneOperation(context.Context, *OneOperationRequest) (*v1.BigNum, error)
 	// 批量删除操作项
 	DelOperation(context.Context, *MultiOperationRequest) (*v1.BigNum, error)
 	// 查询单个操作项
@@ -3263,8 +1624,8 @@ type BaseIamManageServer interface {
 	// 获取操作项列表
 	ListOperation(context.Context, *ListOperationRequest) (*OperationListReply, error)
 	// 获取所有操作项
-	AllOperation(context.Context, *emptypb.Empty) (*OperationMultiReply, error)
-	// 获取操作项所有缓存
+	AllOperation(context.Context, *AllOperationRequest) (*OperationMultiReply, error)
+	// [免权限] 获取操作项所有缓存
 	GetOperationAllCache(context.Context, *emptypb.Empty) (*OperationMultiReply, error)
 	// 设置操作项所有缓存
 	SetOperationAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
@@ -3278,8 +1639,6 @@ type BaseIamManageServer interface {
 	DetailPolicies(context.Context, *OnePoliciesRequest) (*PoliciesDetailReply, error)
 	// 获取多个策略详情
 	MultiPolicies(context.Context, *MultiPoliciesRequest) (*PoliciesMultiReply, error)
-	// 删除策略
-	DelOnePolicies(context.Context, *OnePoliciesRequest) (*v1.BigNum, error)
 	// 批量删除策略
 	DelPolicies(context.Context, *MultiPoliciesRequest) (*v1.BigNum, error)
 	// 查询单个策略
@@ -3291,7 +1650,7 @@ type BaseIamManageServer interface {
 	// 获取策略列表
 	ListPolicies(context.Context, *ListPoliciesRequest) (*PoliciesListReply, error)
 	// 获取所有策略
-	AllPolicies(context.Context, *emptypb.Empty) (*PoliciesMultiReply, error)
+	AllPolicies(context.Context, *AllPoliciesRequest) (*PoliciesMultiReply, error)
 	// 获取树结构策略
 	TreePolicies(context.Context, *TreePoliciesRequest) (*PoliciesTreeReply, error)
 	// 获取树结构缓存策略
@@ -3300,15 +1659,11 @@ type BaseIamManageServer interface {
 	MovePoliciesTreeNode(context.Context, *MovePoliciesTreeNodeRequest) (*PoliciesDetailReply, error)
 	// 修复策略树根ID
 	RepairPoliciesTreeRootID(context.Context, *emptypb.Empty) (*v1.BigNum, error)
-	// 启用策略
-	EnableOnePolicies(context.Context, *OnePoliciesRequest) (*PoliciesDetailReply, error)
-	// 禁用策略
-	DisableOnePolicies(context.Context, *OnePoliciesRequest) (*PoliciesDetailReply, error)
 	// 批量启用策略
 	EnablePolicies(context.Context, *MultiPoliciesRequest) (*v1.BigNum, error)
 	// 批量禁用策略
 	DisablePolicies(context.Context, *MultiPoliciesRequest) (*v1.BigNum, error)
-	// 获取策略所有缓存
+	// [免权限] 获取策略所有缓存
 	GetPoliciesAllCache(context.Context, *emptypb.Empty) (*PoliciesMultiReply, error)
 	// 设置策略所有缓存
 	SetPoliciesAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
@@ -3322,8 +1677,6 @@ type BaseIamManageServer interface {
 	DetailPrivateRole(context.Context, *OnePrivateRoleRequest) (*PrivateRoleDetailReply, error)
 	// 获取多个私有角色详情
 	MultiPrivateRole(context.Context, *MultiPrivateRoleRequest) (*PrivateRoleMultiReply, error)
-	// 删除私有角色
-	DelOnePrivateRole(context.Context, *OnePrivateRoleRequest) (*v1.BigNum, error)
 	// 批量删除私有角色
 	DelPrivateRole(context.Context, *MultiPrivateRoleRequest) (*v1.BigNum, error)
 	// 查询单个私有角色
@@ -3334,16 +1687,6 @@ type BaseIamManageServer interface {
 	CountPrivateRole(context.Context, *QueryPrivateRoleRequest) (*v1.BigNum, error)
 	// 获取私有角色列表
 	ListPrivateRole(context.Context, *ListPrivateRoleRequest) (*PrivateRoleListReply, error)
-	// 获取私有角色详情缓存
-	GetPrivateRoleCache(context.Context, *OnePrivateRoleRequest) (*PrivateRoleDetailReply, error)
-	// 设置私有角色详情缓存
-	SetPrivateRoleCache(context.Context, *OnePrivateRoleRequest) (*v1.Bool, error)
-	// 批量获取私有角色详情缓存
-	MGetPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*PrivateRoleMultiReply, error)
-	// 批量设置私有角色详情缓存
-	MSetPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*v1.Bool, error)
-	// 批量删除私有角色详情缓存
-	DelPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*v1.Bool, error)
 	// 添加系统角色
 	AddRole(context.Context, *AddRoleRequest) (*RoleDetailReply, error)
 	// 批量添加系统角色
@@ -3356,8 +1699,6 @@ type BaseIamManageServer interface {
 	DetailRole(context.Context, *OneRoleRequest) (*RoleDetailReply, error)
 	// 获取多个系统角色详情
 	MultiRole(context.Context, *MultiRoleRequest) (*RoleMultiReply, error)
-	// 删除系统角色
-	DelOneRole(context.Context, *OneRoleRequest) (*v1.BigNum, error)
 	// 批量删除系统角色
 	DelRole(context.Context, *MultiRoleRequest) (*v1.BigNum, error)
 	// 查询单个系统角色
@@ -3369,7 +1710,7 @@ type BaseIamManageServer interface {
 	// 获取系统角色列表
 	ListRole(context.Context, *ListRoleRequest) (*RoleListReply, error)
 	// 获取所有系统角色
-	AllRole(context.Context, *emptypb.Empty) (*RoleMultiReply, error)
+	AllRole(context.Context, *AllRoleRequest) (*RoleMultiReply, error)
 	// 获取树结构系统角色
 	TreeRole(context.Context, *TreeRoleRequest) (*RoleTreeReply, error)
 	// 获取树结构缓存系统角色
@@ -3390,16 +1731,18 @@ type BaseIamManageServer interface {
 	SetRoleAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 删除系统角色所有缓存
 	DelRoleAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 恢复人员归档
+	RestoreStaff(context.Context, *RestoreStaffRequest) (*StaffDetailReply, error)
 	// 添加人员
 	AddStaff(context.Context, *AddStaffRequest) (*StaffDetailReply, error)
+	// 批量添加人员
+	BatchAddStaff(context.Context, *BatchAddStaffRequest) (*StaffMultiReply, error)
 	// 编辑人员
 	EditStaff(context.Context, *EditStaffRequest) (*StaffDetailReply, error)
 	// 获取人员详情
 	DetailStaff(context.Context, *OneStaffRequest) (*StaffDetailReply, error)
 	// 获取多个人员详情
 	MultiStaff(context.Context, *MultiStaffRequest) (*StaffMultiReply, error)
-	// 删除人员
-	DelOneStaff(context.Context, *OneStaffRequest) (*v1.BigNum, error)
 	// 批量删除人员
 	DelStaff(context.Context, *MultiStaffRequest) (*v1.BigNum, error)
 	// 查询单个人员
@@ -3412,80 +1755,12 @@ type BaseIamManageServer interface {
 	ListStaff(context.Context, *ListStaffRequest) (*StaffListReply, error)
 	// 获取人员详情缓存
 	GetStaffCache(context.Context, *OneStaffRequest) (*StaffDetailReply, error)
-	// 设置人员详情缓存
-	SetStaffCache(context.Context, *OneStaffRequest) (*v1.Bool, error)
-	// 批量获取人员详情缓存
-	MGetStaffCache(context.Context, *MultiStaffRequest) (*StaffMultiReply, error)
-	// 批量设置人员详情缓存
-	MSetStaffCache(context.Context, *MultiStaffRequest) (*v1.Bool, error)
-	// 批量删除人员详情缓存
-	DelStaffCache(context.Context, *MultiStaffRequest) (*v1.Bool, error)
-	// 获取人员详情(跨租户)
-	DetailStaffCrossTenant(context.Context, *OneStaffCrossTenantRequest) (*StaffDetailReply, error)
-	// 获取多个人员详情(跨租户)
-	MultiStaffCrossTenant(context.Context, *MultiStaffCrossTenantRequest) (*StaffMultiReply, error)
-	// 查询单个人员(跨租户)
-	QueryOneStaffCrossTenant(context.Context, *QueryStaffCrossTenantRequest) (*StaffDetailReply, error)
-	// 查询人员(跨租户)
-	QueryStaffCrossTenant(context.Context, *QueryStaffCrossTenantRequest) (*StaffRowsReply, error)
-	// 查询人员数量(跨租户)
-	CountStaffCrossTenant(context.Context, *QueryStaffCrossTenantRequest) (*v1.BigNum, error)
-	// 获取人员列表(跨租户)
-	ListStaffCrossTenant(context.Context, *ListStaffCrossTenantRequest) (*StaffListReply, error)
-	// [免鉴权] 获取人员公开详情
+	// [免权限] 获取人员公开详情
 	PublicDetailStaff(context.Context, *OneStaffRequest) (*StaffPublicDetailReply, error)
-	// [免鉴权] 批量获取人员公开详情
+	// [免权限] 批量获取人员公开详情
 	PublicMultiStaff(context.Context, *MultiStaffRequest) (*StaffPublicMultiReply, error)
 	// 搜索Staff
 	SearchStaff(context.Context, *SearchStaffRequest) (*SearchStaffReply, error)
-	// 添加标签
-	AddTag(context.Context, *AddTagRequest) (*TagDetailReply, error)
-	// 编辑标签
-	EditTag(context.Context, *EditTagRequest) (*TagDetailReply, error)
-	// 获取标签详情
-	DetailTag(context.Context, *OneTagRequest) (*TagDetailReply, error)
-	// 获取多个标签详情
-	MultiTag(context.Context, *MultiTagRequest) (*TagMultiReply, error)
-	// 删除标签
-	DelOneTag(context.Context, *OneTagRequest) (*v1.BigNum, error)
-	// 批量删除标签
-	DelTag(context.Context, *MultiTagRequest) (*v1.BigNum, error)
-	// 查询单个标签
-	QueryOneTag(context.Context, *QueryTagRequest) (*TagDetailReply, error)
-	// 查询标签
-	QueryTag(context.Context, *QueryTagRequest) (*TagMultiReply, error)
-	// 查询标签数量
-	CountTag(context.Context, *QueryTagRequest) (*v1.BigNum, error)
-	// 获取标签列表
-	ListTag(context.Context, *ListTagRequest) (*TagListReply, error)
-	// 启用标签
-	EnableOneTag(context.Context, *OneTagRequest) (*TagDetailReply, error)
-	// 禁用标签
-	DisableOneTag(context.Context, *OneTagRequest) (*TagDetailReply, error)
-	// 批量启用标签
-	EnableTag(context.Context, *MultiTagRequest) (*v1.BigNum, error)
-	// 批量禁用标签
-	DisableTag(context.Context, *MultiTagRequest) (*v1.BigNum, error)
-	// [免鉴权] 获取标签详情缓存
-	GetTagCache(context.Context, *OneTagRequest) (*TagDetailReply, error)
-	// 设置标签详情缓存
-	SetTagCache(context.Context, *OneTagRequest) (*v1.Bool, error)
-	// [免鉴权] 批量获取标签详情缓存
-	MGetTagCache(context.Context, *MultiTagRequest) (*TagMultiReply, error)
-	// 批量设置标签详情缓存
-	MSetTagCache(context.Context, *MultiTagRequest) (*v1.Bool, error)
-	// 批量删除标签详情缓存
-	DelTagCache(context.Context, *MultiTagRequest) (*v1.Bool, error)
-	// [免鉴权] 获取标签所有缓存
-	GetTagAllCache(context.Context, *emptypb.Empty) (*TagMultiReply, error)
-	// 设置标签所有缓存
-	SetTagAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// 删除标签所有缓存
-	DelTagAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// 添加第三方 OAuth 员工账号绑定
-	AddThirdOAuthStaffAccount(context.Context, *AddThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountDetailReply, error)
-	// 编辑第三方 OAuth 员工账号绑定
-	EditThirdOAuthStaffAccount(context.Context, *EditThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountDetailReply, error)
 	// 获取第三方 OAuth 员工账号绑定详情
 	DetailThirdOAuthStaffAccount(context.Context, *OneThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountDetailReply, error)
 	// 查询第三方 OAuth 员工账号绑定
@@ -3494,36 +1769,6 @@ type BaseIamManageServer interface {
 	CountThirdOAuthStaffAccount(context.Context, *QueryThirdOAuthStaffAccountRequest) (*v1.BigNum, error)
 	// 获取第三方 OAuth 员工账号绑定列表
 	ListThirdOAuthStaffAccount(context.Context, *ListThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountListReply, error)
-	// 添加用户组
-	AddUserGroup(context.Context, *AddUserGroupRequest) (*UserGroupDetailReply, error)
-	// 编辑用户组
-	EditUserGroup(context.Context, *EditUserGroupRequest) (*UserGroupDetailReply, error)
-	// 获取用户组详情
-	DetailUserGroup(context.Context, *OneUserGroupRequest) (*UserGroupDetailReply, error)
-	// 获取多个用户组详情
-	MultiUserGroup(context.Context, *MultiUserGroupRequest) (*UserGroupMultiReply, error)
-	// 删除用户组
-	DelOneUserGroup(context.Context, *OneUserGroupRequest) (*v1.BigNum, error)
-	// 批量删除用户组
-	DelUserGroup(context.Context, *MultiUserGroupRequest) (*v1.BigNum, error)
-	// 查询单个用户组
-	QueryOneUserGroup(context.Context, *QueryUserGroupRequest) (*UserGroupDetailReply, error)
-	// 查询用户组
-	QueryUserGroup(context.Context, *QueryUserGroupRequest) (*UserGroupMultiReply, error)
-	// 查询用户组数量
-	CountUserGroup(context.Context, *QueryUserGroupRequest) (*v1.BigNum, error)
-	// 获取用户组列表
-	ListUserGroup(context.Context, *ListUserGroupRequest) (*UserGroupListReply, error)
-	// 获取用户组详情缓存
-	GetUserGroupCache(context.Context, *OneUserGroupRequest) (*UserGroupDetailReply, error)
-	// 设置用户组详情缓存
-	SetUserGroupCache(context.Context, *OneUserGroupRequest) (*v1.Bool, error)
-	// 批量获取用户组详情缓存
-	MGetUserGroupCache(context.Context, *MultiUserGroupRequest) (*UserGroupMultiReply, error)
-	// 批量设置用户组详情缓存
-	MSetUserGroupCache(context.Context, *MultiUserGroupRequest) (*v1.Bool, error)
-	// 批量删除用户组详情缓存
-	DelUserGroupCache(context.Context, *MultiUserGroupRequest) (*v1.Bool, error)
 	mustEmbedUnimplementedBaseIamManageServer()
 }
 
@@ -3537,38 +1782,8 @@ type UnimplementedBaseIamManageServer struct{}
 func (UnimplementedBaseIamManageServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
 }
-func (UnimplementedBaseIamManageServer) DetailConf(context.Context, *OneConfRequest) (*ConfDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailConf not implemented")
-}
-func (UnimplementedBaseIamManageServer) MultiConf(context.Context, *MultiConfRequest) (*ConfMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiConf not implemented")
-}
-func (UnimplementedBaseIamManageServer) QueryOneConf(context.Context, *QueryConfRequest) (*ConfDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneConf not implemented")
-}
-func (UnimplementedBaseIamManageServer) QueryConf(context.Context, *QueryConfRequest) (*ConfMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryConf not implemented")
-}
-func (UnimplementedBaseIamManageServer) CountConf(context.Context, *QueryConfRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountConf not implemented")
-}
-func (UnimplementedBaseIamManageServer) ListConf(context.Context, *ListConfRequest) (*ConfListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListConf not implemented")
-}
-func (UnimplementedBaseIamManageServer) GetConfCacheByName(context.Context, *OneConfByNameRequest) (*ConfDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetConfCacheByName not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetConfCacheByName(context.Context, *OneConfByNameRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetConfCacheByName not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetConfCacheByName(context.Context, *MultiConfByNameRequest) (*ConfMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetConfCacheByName not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetConfCacheByName(context.Context, *MultiConfByNameRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetConfCacheByName not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelConfCacheByName(context.Context, *MultiConfByNameRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelConfCacheByName not implemented")
+func (UnimplementedBaseIamManageServer) RestoreDepartment(context.Context, *RestoreDepartmentRequest) (*DepartmentDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreDepartment not implemented")
 }
 func (UnimplementedBaseIamManageServer) AddDepartment(context.Context, *AddDepartmentRequest) (*DepartmentDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddDepartment not implemented")
@@ -3581,9 +1796,6 @@ func (UnimplementedBaseIamManageServer) DetailDepartment(context.Context, *OneDe
 }
 func (UnimplementedBaseIamManageServer) MultiDepartment(context.Context, *MultiDepartmentRequest) (*DepartmentMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiDepartment not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelOneDepartment(context.Context, *OneDepartmentRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneDepartment not implemented")
 }
 func (UnimplementedBaseIamManageServer) DelDepartment(context.Context, *MultiDepartmentRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelDepartment not implemented")
@@ -3600,107 +1812,41 @@ func (UnimplementedBaseIamManageServer) CountDepartment(context.Context, *QueryD
 func (UnimplementedBaseIamManageServer) ListDepartment(context.Context, *ListDepartmentRequest) (*DepartmentListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListDepartment not implemented")
 }
-func (UnimplementedBaseIamManageServer) GetDepartmentCache(context.Context, *OneDepartmentRequest) (*DepartmentDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDepartmentCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetDepartmentCache(context.Context, *OneDepartmentRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetDepartmentCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetDepartmentCache(context.Context, *MultiDepartmentRequest) (*DepartmentMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetDepartmentCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetDepartmentCache(context.Context, *MultiDepartmentRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetDepartmentCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelDepartmentCache(context.Context, *MultiDepartmentRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelDepartmentCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DetailDepartmentCrossTenant(context.Context, *OneDepartmentCrossTenantRequest) (*DepartmentDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailDepartmentCrossTenant not implemented")
-}
-func (UnimplementedBaseIamManageServer) MultiDepartmentCrossTenant(context.Context, *MultiDepartmentCrossTenantRequest) (*DepartmentMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiDepartmentCrossTenant not implemented")
-}
-func (UnimplementedBaseIamManageServer) QueryOneDepartmentCrossTenant(context.Context, *QueryDepartmentCrossTenantRequest) (*DepartmentDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneDepartmentCrossTenant not implemented")
-}
-func (UnimplementedBaseIamManageServer) QueryDepartmentCrossTenant(context.Context, *QueryDepartmentCrossTenantRequest) (*DepartmentMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryDepartmentCrossTenant not implemented")
-}
-func (UnimplementedBaseIamManageServer) CountDepartmentCrossTenant(context.Context, *QueryDepartmentCrossTenantRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountDepartmentCrossTenant not implemented")
-}
-func (UnimplementedBaseIamManageServer) ListDepartmentCrossTenant(context.Context, *ListDepartmentCrossTenantRequest) (*DepartmentListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListDepartmentCrossTenant not implemented")
-}
 func (UnimplementedBaseIamManageServer) PublicQueryDepartment(context.Context, *QueryDepartmentRequest) (*DepartmentPublicMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method PublicQueryDepartment not implemented")
 }
 func (UnimplementedBaseIamManageServer) PublicListDepartment(context.Context, *ListDepartmentRequest) (*DepartmentPublicListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method PublicListDepartment not implemented")
 }
-func (UnimplementedBaseIamManageServer) AddDictionary(context.Context, *AddDictionaryRequest) (*DictionaryDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddDictionary not implemented")
+func (UnimplementedBaseIamManageServer) RestoreGroup(context.Context, *RestoreGroupRequest) (*GroupDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreGroup not implemented")
 }
-func (UnimplementedBaseIamManageServer) BatchAddDictionary(context.Context, *BatchAddDictionaryRequest) (*DictionaryMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method BatchAddDictionary not implemented")
+func (UnimplementedBaseIamManageServer) AddGroup(context.Context, *AddGroupRequest) (*GroupDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddGroup not implemented")
 }
-func (UnimplementedBaseIamManageServer) EditDictionary(context.Context, *EditDictionaryRequest) (*DictionaryDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditDictionary not implemented")
+func (UnimplementedBaseIamManageServer) EditGroup(context.Context, *EditGroupRequest) (*GroupDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditGroup not implemented")
 }
-func (UnimplementedBaseIamManageServer) BatchEditDictionary(context.Context, *BatchEditDictionaryRequest) (*DictionaryMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method BatchEditDictionary not implemented")
+func (UnimplementedBaseIamManageServer) DetailGroup(context.Context, *OneGroupRequest) (*GroupDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailGroup not implemented")
 }
-func (UnimplementedBaseIamManageServer) DetailDictionary(context.Context, *OneDictionaryRequest) (*DictionaryDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailDictionary not implemented")
+func (UnimplementedBaseIamManageServer) MultiGroup(context.Context, *MultiGroupRequest) (*GroupMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiGroup not implemented")
 }
-func (UnimplementedBaseIamManageServer) MultiDictionary(context.Context, *MultiDictionaryRequest) (*DictionaryMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiDictionary not implemented")
+func (UnimplementedBaseIamManageServer) DelGroup(context.Context, *MultiGroupRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelGroup not implemented")
 }
-func (UnimplementedBaseIamManageServer) DelOneDictionary(context.Context, *OneDictionaryRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneDictionary not implemented")
+func (UnimplementedBaseIamManageServer) QueryOneGroup(context.Context, *QueryGroupRequest) (*GroupDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneGroup not implemented")
 }
-func (UnimplementedBaseIamManageServer) DelDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelDictionary not implemented")
+func (UnimplementedBaseIamManageServer) QueryGroup(context.Context, *QueryGroupRequest) (*GroupMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryGroup not implemented")
 }
-func (UnimplementedBaseIamManageServer) QueryOneDictionary(context.Context, *QueryDictionaryRequest) (*DictionaryDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneDictionary not implemented")
+func (UnimplementedBaseIamManageServer) CountGroup(context.Context, *QueryGroupRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountGroup not implemented")
 }
-func (UnimplementedBaseIamManageServer) QueryDictionary(context.Context, *QueryDictionaryRequest) (*DictionaryMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryDictionary not implemented")
-}
-func (UnimplementedBaseIamManageServer) CountDictionary(context.Context, *QueryDictionaryRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountDictionary not implemented")
-}
-func (UnimplementedBaseIamManageServer) ListDictionary(context.Context, *ListDictionaryRequest) (*DictionaryListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListDictionary not implemented")
-}
-func (UnimplementedBaseIamManageServer) EnableOneDictionary(context.Context, *OneDictionaryRequest) (*DictionaryDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableOneDictionary not implemented")
-}
-func (UnimplementedBaseIamManageServer) DisableOneDictionary(context.Context, *OneDictionaryRequest) (*DictionaryDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableOneDictionary not implemented")
-}
-func (UnimplementedBaseIamManageServer) EnableDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableDictionary not implemented")
-}
-func (UnimplementedBaseIamManageServer) DisableDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableDictionary not implemented")
-}
-func (UnimplementedBaseIamManageServer) GetDictionaryCacheByName(context.Context, *OneDictionaryByNameRequest) (*DictionaryDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDictionaryCacheByName not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetDictionaryCacheByName(context.Context, *OneDictionaryByNameRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetDictionaryCacheByName not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetDictionaryCacheByName(context.Context, *MultiDictionaryByNameRequest) (*DictionaryMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetDictionaryCacheByName not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetDictionaryCacheByName(context.Context, *MultiDictionaryByNameRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetDictionaryCacheByName not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelDictionaryCacheByName(context.Context, *MultiDictionaryByNameRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelDictionaryCacheByName not implemented")
+func (UnimplementedBaseIamManageServer) ListGroup(context.Context, *ListGroupRequest) (*GroupListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListGroup not implemented")
 }
 func (UnimplementedBaseIamManageServer) AddGroupRel(context.Context, *AddGroupRelRequest) (*GroupRelDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddGroupRel not implemented")
@@ -3713,9 +1859,6 @@ func (UnimplementedBaseIamManageServer) DetailGroupRel(context.Context, *OneGrou
 }
 func (UnimplementedBaseIamManageServer) MultiGroupRel(context.Context, *MultiGroupRelRequest) (*GroupRelMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiGroupRel not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelOneGroupRel(context.Context, *OneGroupRelRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneGroupRel not implemented")
 }
 func (UnimplementedBaseIamManageServer) DelGroupRel(context.Context, *MultiGroupRelRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelGroupRel not implemented")
@@ -3732,78 +1875,6 @@ func (UnimplementedBaseIamManageServer) CountGroupRel(context.Context, *QueryGro
 func (UnimplementedBaseIamManageServer) ListGroupRel(context.Context, *ListGroupRelRequest) (*GroupRelListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListGroupRel not implemented")
 }
-func (UnimplementedBaseIamManageServer) GetGroupRelCache(context.Context, *OneGroupRelRequest) (*GroupRelDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetGroupRelCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetGroupRelCache(context.Context, *OneGroupRelRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetGroupRelCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetGroupRelCache(context.Context, *MultiGroupRelRequest) (*GroupRelMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetGroupRelCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetGroupRelCache(context.Context, *MultiGroupRelRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetGroupRelCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelGroupRelCache(context.Context, *MultiGroupRelRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelGroupRelCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) AddMenu(context.Context, *AddMenuRequest) (*MenuDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddMenu not implemented")
-}
-func (UnimplementedBaseIamManageServer) EditMenu(context.Context, *EditMenuRequest) (*MenuDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditMenu not implemented")
-}
-func (UnimplementedBaseIamManageServer) DetailMenu(context.Context, *OneMenuRequest) (*MenuDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailMenu not implemented")
-}
-func (UnimplementedBaseIamManageServer) MultiMenu(context.Context, *MultiMenuRequest) (*MenuMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiMenu not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelOneMenu(context.Context, *OneMenuRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneMenu not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelMenu(context.Context, *MultiMenuRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelMenu not implemented")
-}
-func (UnimplementedBaseIamManageServer) QueryOneMenu(context.Context, *QueryMenuRequest) (*MenuDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneMenu not implemented")
-}
-func (UnimplementedBaseIamManageServer) QueryMenu(context.Context, *QueryMenuRequest) (*MenuMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryMenu not implemented")
-}
-func (UnimplementedBaseIamManageServer) CountMenu(context.Context, *QueryMenuRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountMenu not implemented")
-}
-func (UnimplementedBaseIamManageServer) ListMenu(context.Context, *ListMenuRequest) (*MenuListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListMenu not implemented")
-}
-func (UnimplementedBaseIamManageServer) AllMenu(context.Context, *emptypb.Empty) (*MenuMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AllMenu not implemented")
-}
-func (UnimplementedBaseIamManageServer) GetMenuCacheByApp(context.Context, *OneMenuByAppRequest) (*MenuDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetMenuCacheByApp not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetMenuCacheByApp(context.Context, *OneMenuByAppRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetMenuCacheByApp not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetMenuCacheByApp(context.Context, *MultiMenuByAppRequest) (*MenuMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetMenuCacheByApp not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetMenuCacheByApp(context.Context, *MultiMenuByAppRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetMenuCacheByApp not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelMenuCacheByApp(context.Context, *MultiMenuByAppRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelMenuCacheByApp not implemented")
-}
-func (UnimplementedBaseIamManageServer) GetMenuAllCache(context.Context, *emptypb.Empty) (*MenuMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetMenuAllCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetMenuAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetMenuAllCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelMenuAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelMenuAllCache not implemented")
-}
 func (UnimplementedBaseIamManageServer) AddOperation(context.Context, *AddOperationRequest) (*OperationDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddOperation not implemented")
 }
@@ -3818,9 +1889,6 @@ func (UnimplementedBaseIamManageServer) DetailOperation(context.Context, *OneOpe
 }
 func (UnimplementedBaseIamManageServer) MultiOperation(context.Context, *MultiOperationRequest) (*OperationMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiOperation not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelOneOperation(context.Context, *OneOperationRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneOperation not implemented")
 }
 func (UnimplementedBaseIamManageServer) DelOperation(context.Context, *MultiOperationRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelOperation not implemented")
@@ -3837,7 +1905,7 @@ func (UnimplementedBaseIamManageServer) CountOperation(context.Context, *QueryOp
 func (UnimplementedBaseIamManageServer) ListOperation(context.Context, *ListOperationRequest) (*OperationListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListOperation not implemented")
 }
-func (UnimplementedBaseIamManageServer) AllOperation(context.Context, *emptypb.Empty) (*OperationMultiReply, error) {
+func (UnimplementedBaseIamManageServer) AllOperation(context.Context, *AllOperationRequest) (*OperationMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllOperation not implemented")
 }
 func (UnimplementedBaseIamManageServer) GetOperationAllCache(context.Context, *emptypb.Empty) (*OperationMultiReply, error) {
@@ -3861,9 +1929,6 @@ func (UnimplementedBaseIamManageServer) DetailPolicies(context.Context, *OnePoli
 func (UnimplementedBaseIamManageServer) MultiPolicies(context.Context, *MultiPoliciesRequest) (*PoliciesMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiPolicies not implemented")
 }
-func (UnimplementedBaseIamManageServer) DelOnePolicies(context.Context, *OnePoliciesRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOnePolicies not implemented")
-}
 func (UnimplementedBaseIamManageServer) DelPolicies(context.Context, *MultiPoliciesRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelPolicies not implemented")
 }
@@ -3879,7 +1944,7 @@ func (UnimplementedBaseIamManageServer) CountPolicies(context.Context, *QueryPol
 func (UnimplementedBaseIamManageServer) ListPolicies(context.Context, *ListPoliciesRequest) (*PoliciesListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPolicies not implemented")
 }
-func (UnimplementedBaseIamManageServer) AllPolicies(context.Context, *emptypb.Empty) (*PoliciesMultiReply, error) {
+func (UnimplementedBaseIamManageServer) AllPolicies(context.Context, *AllPoliciesRequest) (*PoliciesMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllPolicies not implemented")
 }
 func (UnimplementedBaseIamManageServer) TreePolicies(context.Context, *TreePoliciesRequest) (*PoliciesTreeReply, error) {
@@ -3893,12 +1958,6 @@ func (UnimplementedBaseIamManageServer) MovePoliciesTreeNode(context.Context, *M
 }
 func (UnimplementedBaseIamManageServer) RepairPoliciesTreeRootID(context.Context, *emptypb.Empty) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method RepairPoliciesTreeRootID not implemented")
-}
-func (UnimplementedBaseIamManageServer) EnableOnePolicies(context.Context, *OnePoliciesRequest) (*PoliciesDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableOnePolicies not implemented")
-}
-func (UnimplementedBaseIamManageServer) DisableOnePolicies(context.Context, *OnePoliciesRequest) (*PoliciesDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableOnePolicies not implemented")
 }
 func (UnimplementedBaseIamManageServer) EnablePolicies(context.Context, *MultiPoliciesRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnablePolicies not implemented")
@@ -3927,9 +1986,6 @@ func (UnimplementedBaseIamManageServer) DetailPrivateRole(context.Context, *OneP
 func (UnimplementedBaseIamManageServer) MultiPrivateRole(context.Context, *MultiPrivateRoleRequest) (*PrivateRoleMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiPrivateRole not implemented")
 }
-func (UnimplementedBaseIamManageServer) DelOnePrivateRole(context.Context, *OnePrivateRoleRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOnePrivateRole not implemented")
-}
 func (UnimplementedBaseIamManageServer) DelPrivateRole(context.Context, *MultiPrivateRoleRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelPrivateRole not implemented")
 }
@@ -3944,21 +2000,6 @@ func (UnimplementedBaseIamManageServer) CountPrivateRole(context.Context, *Query
 }
 func (UnimplementedBaseIamManageServer) ListPrivateRole(context.Context, *ListPrivateRoleRequest) (*PrivateRoleListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPrivateRole not implemented")
-}
-func (UnimplementedBaseIamManageServer) GetPrivateRoleCache(context.Context, *OnePrivateRoleRequest) (*PrivateRoleDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetPrivateRoleCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetPrivateRoleCache(context.Context, *OnePrivateRoleRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetPrivateRoleCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*PrivateRoleMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetPrivateRoleCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetPrivateRoleCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelPrivateRoleCache not implemented")
 }
 func (UnimplementedBaseIamManageServer) AddRole(context.Context, *AddRoleRequest) (*RoleDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddRole not implemented")
@@ -3978,9 +2019,6 @@ func (UnimplementedBaseIamManageServer) DetailRole(context.Context, *OneRoleRequ
 func (UnimplementedBaseIamManageServer) MultiRole(context.Context, *MultiRoleRequest) (*RoleMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiRole not implemented")
 }
-func (UnimplementedBaseIamManageServer) DelOneRole(context.Context, *OneRoleRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneRole not implemented")
-}
 func (UnimplementedBaseIamManageServer) DelRole(context.Context, *MultiRoleRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelRole not implemented")
 }
@@ -3996,7 +2034,7 @@ func (UnimplementedBaseIamManageServer) CountRole(context.Context, *QueryRoleReq
 func (UnimplementedBaseIamManageServer) ListRole(context.Context, *ListRoleRequest) (*RoleListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListRole not implemented")
 }
-func (UnimplementedBaseIamManageServer) AllRole(context.Context, *emptypb.Empty) (*RoleMultiReply, error) {
+func (UnimplementedBaseIamManageServer) AllRole(context.Context, *AllRoleRequest) (*RoleMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AllRole not implemented")
 }
 func (UnimplementedBaseIamManageServer) TreeRole(context.Context, *TreeRoleRequest) (*RoleTreeReply, error) {
@@ -4029,8 +2067,14 @@ func (UnimplementedBaseIamManageServer) SetRoleAllCache(context.Context, *emptyp
 func (UnimplementedBaseIamManageServer) DelRoleAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelRoleAllCache not implemented")
 }
+func (UnimplementedBaseIamManageServer) RestoreStaff(context.Context, *RestoreStaffRequest) (*StaffDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreStaff not implemented")
+}
 func (UnimplementedBaseIamManageServer) AddStaff(context.Context, *AddStaffRequest) (*StaffDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddStaff not implemented")
+}
+func (UnimplementedBaseIamManageServer) BatchAddStaff(context.Context, *BatchAddStaffRequest) (*StaffMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchAddStaff not implemented")
 }
 func (UnimplementedBaseIamManageServer) EditStaff(context.Context, *EditStaffRequest) (*StaffDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditStaff not implemented")
@@ -4040,9 +2084,6 @@ func (UnimplementedBaseIamManageServer) DetailStaff(context.Context, *OneStaffRe
 }
 func (UnimplementedBaseIamManageServer) MultiStaff(context.Context, *MultiStaffRequest) (*StaffMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiStaff not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelOneStaff(context.Context, *OneStaffRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneStaff not implemented")
 }
 func (UnimplementedBaseIamManageServer) DelStaff(context.Context, *MultiStaffRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelStaff not implemented")
@@ -4062,36 +2103,6 @@ func (UnimplementedBaseIamManageServer) ListStaff(context.Context, *ListStaffReq
 func (UnimplementedBaseIamManageServer) GetStaffCache(context.Context, *OneStaffRequest) (*StaffDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetStaffCache not implemented")
 }
-func (UnimplementedBaseIamManageServer) SetStaffCache(context.Context, *OneStaffRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetStaffCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetStaffCache(context.Context, *MultiStaffRequest) (*StaffMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetStaffCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetStaffCache(context.Context, *MultiStaffRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetStaffCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelStaffCache(context.Context, *MultiStaffRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelStaffCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DetailStaffCrossTenant(context.Context, *OneStaffCrossTenantRequest) (*StaffDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailStaffCrossTenant not implemented")
-}
-func (UnimplementedBaseIamManageServer) MultiStaffCrossTenant(context.Context, *MultiStaffCrossTenantRequest) (*StaffMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiStaffCrossTenant not implemented")
-}
-func (UnimplementedBaseIamManageServer) QueryOneStaffCrossTenant(context.Context, *QueryStaffCrossTenantRequest) (*StaffDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneStaffCrossTenant not implemented")
-}
-func (UnimplementedBaseIamManageServer) QueryStaffCrossTenant(context.Context, *QueryStaffCrossTenantRequest) (*StaffRowsReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryStaffCrossTenant not implemented")
-}
-func (UnimplementedBaseIamManageServer) CountStaffCrossTenant(context.Context, *QueryStaffCrossTenantRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountStaffCrossTenant not implemented")
-}
-func (UnimplementedBaseIamManageServer) ListStaffCrossTenant(context.Context, *ListStaffCrossTenantRequest) (*StaffListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListStaffCrossTenant not implemented")
-}
 func (UnimplementedBaseIamManageServer) PublicDetailStaff(context.Context, *OneStaffRequest) (*StaffPublicDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method PublicDetailStaff not implemented")
 }
@@ -4100,78 +2111,6 @@ func (UnimplementedBaseIamManageServer) PublicMultiStaff(context.Context, *Multi
 }
 func (UnimplementedBaseIamManageServer) SearchStaff(context.Context, *SearchStaffRequest) (*SearchStaffReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method SearchStaff not implemented")
-}
-func (UnimplementedBaseIamManageServer) AddTag(context.Context, *AddTagRequest) (*TagDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) EditTag(context.Context, *EditTagRequest) (*TagDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) DetailTag(context.Context, *OneTagRequest) (*TagDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) MultiTag(context.Context, *MultiTagRequest) (*TagMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelOneTag(context.Context, *OneTagRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelTag(context.Context, *MultiTagRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) QueryOneTag(context.Context, *QueryTagRequest) (*TagDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) QueryTag(context.Context, *QueryTagRequest) (*TagMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) CountTag(context.Context, *QueryTagRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) ListTag(context.Context, *ListTagRequest) (*TagListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) EnableOneTag(context.Context, *OneTagRequest) (*TagDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableOneTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) DisableOneTag(context.Context, *OneTagRequest) (*TagDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableOneTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) EnableTag(context.Context, *MultiTagRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) DisableTag(context.Context, *MultiTagRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableTag not implemented")
-}
-func (UnimplementedBaseIamManageServer) GetTagCache(context.Context, *OneTagRequest) (*TagDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetTagCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetTagCache(context.Context, *OneTagRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetTagCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetTagCache(context.Context, *MultiTagRequest) (*TagMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetTagCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetTagCache(context.Context, *MultiTagRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetTagCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelTagCache(context.Context, *MultiTagRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelTagCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) GetTagAllCache(context.Context, *emptypb.Empty) (*TagMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetTagAllCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetTagAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetTagAllCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelTagAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelTagAllCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) AddThirdOAuthStaffAccount(context.Context, *AddThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddThirdOAuthStaffAccount not implemented")
-}
-func (UnimplementedBaseIamManageServer) EditThirdOAuthStaffAccount(context.Context, *EditThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditThirdOAuthStaffAccount not implemented")
 }
 func (UnimplementedBaseIamManageServer) DetailThirdOAuthStaffAccount(context.Context, *OneThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailThirdOAuthStaffAccount not implemented")
@@ -4184,51 +2123,6 @@ func (UnimplementedBaseIamManageServer) CountThirdOAuthStaffAccount(context.Cont
 }
 func (UnimplementedBaseIamManageServer) ListThirdOAuthStaffAccount(context.Context, *ListThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListThirdOAuthStaffAccount not implemented")
-}
-func (UnimplementedBaseIamManageServer) AddUserGroup(context.Context, *AddUserGroupRequest) (*UserGroupDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddUserGroup not implemented")
-}
-func (UnimplementedBaseIamManageServer) EditUserGroup(context.Context, *EditUserGroupRequest) (*UserGroupDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditUserGroup not implemented")
-}
-func (UnimplementedBaseIamManageServer) DetailUserGroup(context.Context, *OneUserGroupRequest) (*UserGroupDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailUserGroup not implemented")
-}
-func (UnimplementedBaseIamManageServer) MultiUserGroup(context.Context, *MultiUserGroupRequest) (*UserGroupMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiUserGroup not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelOneUserGroup(context.Context, *OneUserGroupRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneUserGroup not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelUserGroup(context.Context, *MultiUserGroupRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelUserGroup not implemented")
-}
-func (UnimplementedBaseIamManageServer) QueryOneUserGroup(context.Context, *QueryUserGroupRequest) (*UserGroupDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneUserGroup not implemented")
-}
-func (UnimplementedBaseIamManageServer) QueryUserGroup(context.Context, *QueryUserGroupRequest) (*UserGroupMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryUserGroup not implemented")
-}
-func (UnimplementedBaseIamManageServer) CountUserGroup(context.Context, *QueryUserGroupRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountUserGroup not implemented")
-}
-func (UnimplementedBaseIamManageServer) ListUserGroup(context.Context, *ListUserGroupRequest) (*UserGroupListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListUserGroup not implemented")
-}
-func (UnimplementedBaseIamManageServer) GetUserGroupCache(context.Context, *OneUserGroupRequest) (*UserGroupDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetUserGroupCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) SetUserGroupCache(context.Context, *OneUserGroupRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetUserGroupCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MGetUserGroupCache(context.Context, *MultiUserGroupRequest) (*UserGroupMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetUserGroupCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) MSetUserGroupCache(context.Context, *MultiUserGroupRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetUserGroupCache not implemented")
-}
-func (UnimplementedBaseIamManageServer) DelUserGroupCache(context.Context, *MultiUserGroupRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelUserGroupCache not implemented")
 }
 func (UnimplementedBaseIamManageServer) mustEmbedUnimplementedBaseIamManageServer() {}
 func (UnimplementedBaseIamManageServer) testEmbeddedByValue()                       {}
@@ -4269,200 +2163,20 @@ func _BaseIamManage_Health_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_DetailConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneConfRequest)
+func _BaseIamManage_RestoreDepartment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreDepartmentRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).DetailConf(ctx, in)
+		return srv.(BaseIamManageServer).RestoreDepartment(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_DetailConf_FullMethodName,
+		FullMethod: BaseIamManage_RestoreDepartment_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DetailConf(ctx, req.(*OneConfRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MultiConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiConfRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MultiConf(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MultiConf_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MultiConf(ctx, req.(*MultiConfRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_QueryOneConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryConfRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryOneConf(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_QueryOneConf_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryOneConf(ctx, req.(*QueryConfRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_QueryConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryConfRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryConf(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_QueryConf_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryConf(ctx, req.(*QueryConfRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_CountConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryConfRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).CountConf(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_CountConf_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).CountConf(ctx, req.(*QueryConfRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_ListConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListConfRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).ListConf(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_ListConf_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).ListConf(ctx, req.(*ListConfRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_GetConfCacheByName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneConfByNameRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetConfCacheByName(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetConfCacheByName_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetConfCacheByName(ctx, req.(*OneConfByNameRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetConfCacheByName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneConfByNameRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetConfCacheByName(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetConfCacheByName_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetConfCacheByName(ctx, req.(*OneConfByNameRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetConfCacheByName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiConfByNameRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetConfCacheByName(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetConfCacheByName_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetConfCacheByName(ctx, req.(*MultiConfByNameRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetConfCacheByName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiConfByNameRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetConfCacheByName(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetConfCacheByName_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetConfCacheByName(ctx, req.(*MultiConfByNameRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelConfCacheByName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiConfByNameRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelConfCacheByName(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelConfCacheByName_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelConfCacheByName(ctx, req.(*MultiConfByNameRequest))
+		return srv.(BaseIamManageServer).RestoreDepartment(ctx, req.(*RestoreDepartmentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -4535,24 +2249,6 @@ func _BaseIamManage_MultiDepartment_Handler(srv interface{}, ctx context.Context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamManageServer).MultiDepartment(ctx, req.(*MultiDepartmentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelOneDepartment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneDepartmentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelOneDepartment(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelOneDepartment_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelOneDepartment(ctx, req.(*OneDepartmentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -4647,204 +2343,6 @@ func _BaseIamManage_ListDepartment_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_GetDepartmentCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneDepartmentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetDepartmentCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetDepartmentCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetDepartmentCache(ctx, req.(*OneDepartmentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetDepartmentCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneDepartmentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetDepartmentCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetDepartmentCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetDepartmentCache(ctx, req.(*OneDepartmentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetDepartmentCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDepartmentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetDepartmentCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetDepartmentCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetDepartmentCache(ctx, req.(*MultiDepartmentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetDepartmentCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDepartmentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetDepartmentCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetDepartmentCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetDepartmentCache(ctx, req.(*MultiDepartmentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelDepartmentCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDepartmentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelDepartmentCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelDepartmentCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelDepartmentCache(ctx, req.(*MultiDepartmentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DetailDepartmentCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneDepartmentCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DetailDepartmentCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DetailDepartmentCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DetailDepartmentCrossTenant(ctx, req.(*OneDepartmentCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MultiDepartmentCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDepartmentCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MultiDepartmentCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MultiDepartmentCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MultiDepartmentCrossTenant(ctx, req.(*MultiDepartmentCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_QueryOneDepartmentCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryDepartmentCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryOneDepartmentCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_QueryOneDepartmentCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryOneDepartmentCrossTenant(ctx, req.(*QueryDepartmentCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_QueryDepartmentCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryDepartmentCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryDepartmentCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_QueryDepartmentCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryDepartmentCrossTenant(ctx, req.(*QueryDepartmentCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_CountDepartmentCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryDepartmentCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).CountDepartmentCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_CountDepartmentCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).CountDepartmentCrossTenant(ctx, req.(*QueryDepartmentCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_ListDepartmentCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListDepartmentCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).ListDepartmentCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_ListDepartmentCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).ListDepartmentCrossTenant(ctx, req.(*ListDepartmentCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseIamManage_PublicQueryDepartment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(QueryDepartmentRequest)
 	if err := dec(in); err != nil {
@@ -4881,380 +2379,182 @@ func _BaseIamManage_PublicListDepartment_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_AddDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddDictionaryRequest)
+func _BaseIamManage_RestoreGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreGroupRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).AddDictionary(ctx, in)
+		return srv.(BaseIamManageServer).RestoreGroup(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_AddDictionary_FullMethodName,
+		FullMethod: BaseIamManage_RestoreGroup_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).AddDictionary(ctx, req.(*AddDictionaryRequest))
+		return srv.(BaseIamManageServer).RestoreGroup(ctx, req.(*RestoreGroupRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_BatchAddDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(BatchAddDictionaryRequest)
+func _BaseIamManage_AddGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddGroupRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).BatchAddDictionary(ctx, in)
+		return srv.(BaseIamManageServer).AddGroup(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_BatchAddDictionary_FullMethodName,
+		FullMethod: BaseIamManage_AddGroup_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).BatchAddDictionary(ctx, req.(*BatchAddDictionaryRequest))
+		return srv.(BaseIamManageServer).AddGroup(ctx, req.(*AddGroupRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_EditDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EditDictionaryRequest)
+func _BaseIamManage_EditGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditGroupRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).EditDictionary(ctx, in)
+		return srv.(BaseIamManageServer).EditGroup(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_EditDictionary_FullMethodName,
+		FullMethod: BaseIamManage_EditGroup_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).EditDictionary(ctx, req.(*EditDictionaryRequest))
+		return srv.(BaseIamManageServer).EditGroup(ctx, req.(*EditGroupRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_BatchEditDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(BatchEditDictionaryRequest)
+func _BaseIamManage_DetailGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneGroupRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).BatchEditDictionary(ctx, in)
+		return srv.(BaseIamManageServer).DetailGroup(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_BatchEditDictionary_FullMethodName,
+		FullMethod: BaseIamManage_DetailGroup_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).BatchEditDictionary(ctx, req.(*BatchEditDictionaryRequest))
+		return srv.(BaseIamManageServer).DetailGroup(ctx, req.(*OneGroupRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_DetailDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneDictionaryRequest)
+func _BaseIamManage_MultiGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiGroupRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).DetailDictionary(ctx, in)
+		return srv.(BaseIamManageServer).MultiGroup(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_DetailDictionary_FullMethodName,
+		FullMethod: BaseIamManage_MultiGroup_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DetailDictionary(ctx, req.(*OneDictionaryRequest))
+		return srv.(BaseIamManageServer).MultiGroup(ctx, req.(*MultiGroupRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_MultiDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDictionaryRequest)
+func _BaseIamManage_DelGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiGroupRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).MultiDictionary(ctx, in)
+		return srv.(BaseIamManageServer).DelGroup(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_MultiDictionary_FullMethodName,
+		FullMethod: BaseIamManage_DelGroup_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MultiDictionary(ctx, req.(*MultiDictionaryRequest))
+		return srv.(BaseIamManageServer).DelGroup(ctx, req.(*MultiGroupRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_DelOneDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneDictionaryRequest)
+func _BaseIamManage_QueryOneGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryGroupRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelOneDictionary(ctx, in)
+		return srv.(BaseIamManageServer).QueryOneGroup(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_DelOneDictionary_FullMethodName,
+		FullMethod: BaseIamManage_QueryOneGroup_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelOneDictionary(ctx, req.(*OneDictionaryRequest))
+		return srv.(BaseIamManageServer).QueryOneGroup(ctx, req.(*QueryGroupRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_DelDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDictionaryRequest)
+func _BaseIamManage_QueryGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryGroupRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelDictionary(ctx, in)
+		return srv.(BaseIamManageServer).QueryGroup(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_DelDictionary_FullMethodName,
+		FullMethod: BaseIamManage_QueryGroup_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelDictionary(ctx, req.(*MultiDictionaryRequest))
+		return srv.(BaseIamManageServer).QueryGroup(ctx, req.(*QueryGroupRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_QueryOneDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryDictionaryRequest)
+func _BaseIamManage_CountGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryGroupRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryOneDictionary(ctx, in)
+		return srv.(BaseIamManageServer).CountGroup(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_QueryOneDictionary_FullMethodName,
+		FullMethod: BaseIamManage_CountGroup_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryOneDictionary(ctx, req.(*QueryDictionaryRequest))
+		return srv.(BaseIamManageServer).CountGroup(ctx, req.(*QueryGroupRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_QueryDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryDictionaryRequest)
+func _BaseIamManage_ListGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListGroupRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryDictionary(ctx, in)
+		return srv.(BaseIamManageServer).ListGroup(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_QueryDictionary_FullMethodName,
+		FullMethod: BaseIamManage_ListGroup_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryDictionary(ctx, req.(*QueryDictionaryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_CountDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryDictionaryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).CountDictionary(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_CountDictionary_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).CountDictionary(ctx, req.(*QueryDictionaryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_ListDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListDictionaryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).ListDictionary(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_ListDictionary_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).ListDictionary(ctx, req.(*ListDictionaryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_EnableOneDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneDictionaryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).EnableOneDictionary(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_EnableOneDictionary_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).EnableOneDictionary(ctx, req.(*OneDictionaryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DisableOneDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneDictionaryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DisableOneDictionary(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DisableOneDictionary_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DisableOneDictionary(ctx, req.(*OneDictionaryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_EnableDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDictionaryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).EnableDictionary(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_EnableDictionary_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).EnableDictionary(ctx, req.(*MultiDictionaryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DisableDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDictionaryRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DisableDictionary(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DisableDictionary_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DisableDictionary(ctx, req.(*MultiDictionaryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_GetDictionaryCacheByName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneDictionaryByNameRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetDictionaryCacheByName(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetDictionaryCacheByName_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetDictionaryCacheByName(ctx, req.(*OneDictionaryByNameRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetDictionaryCacheByName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneDictionaryByNameRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetDictionaryCacheByName(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetDictionaryCacheByName_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetDictionaryCacheByName(ctx, req.(*OneDictionaryByNameRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetDictionaryCacheByName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDictionaryByNameRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetDictionaryCacheByName(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetDictionaryCacheByName_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetDictionaryCacheByName(ctx, req.(*MultiDictionaryByNameRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetDictionaryCacheByName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDictionaryByNameRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetDictionaryCacheByName(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetDictionaryCacheByName_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetDictionaryCacheByName(ctx, req.(*MultiDictionaryByNameRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelDictionaryCacheByName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiDictionaryByNameRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelDictionaryCacheByName(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelDictionaryCacheByName_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelDictionaryCacheByName(ctx, req.(*MultiDictionaryByNameRequest))
+		return srv.(BaseIamManageServer).ListGroup(ctx, req.(*ListGroupRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -5327,24 +2627,6 @@ func _BaseIamManage_MultiGroupRel_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamManageServer).MultiGroupRel(ctx, req.(*MultiGroupRelRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelOneGroupRel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneGroupRelRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelOneGroupRel(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelOneGroupRel_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelOneGroupRel(ctx, req.(*OneGroupRelRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -5439,438 +2721,6 @@ func _BaseIamManage_ListGroupRel_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_GetGroupRelCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneGroupRelRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetGroupRelCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetGroupRelCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetGroupRelCache(ctx, req.(*OneGroupRelRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetGroupRelCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneGroupRelRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetGroupRelCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetGroupRelCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetGroupRelCache(ctx, req.(*OneGroupRelRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetGroupRelCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiGroupRelRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetGroupRelCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetGroupRelCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetGroupRelCache(ctx, req.(*MultiGroupRelRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetGroupRelCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiGroupRelRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetGroupRelCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetGroupRelCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetGroupRelCache(ctx, req.(*MultiGroupRelRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelGroupRelCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiGroupRelRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelGroupRelCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelGroupRelCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelGroupRelCache(ctx, req.(*MultiGroupRelRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_AddMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddMenuRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).AddMenu(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_AddMenu_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).AddMenu(ctx, req.(*AddMenuRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_EditMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EditMenuRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).EditMenu(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_EditMenu_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).EditMenu(ctx, req.(*EditMenuRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DetailMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneMenuRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DetailMenu(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DetailMenu_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DetailMenu(ctx, req.(*OneMenuRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MultiMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiMenuRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MultiMenu(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MultiMenu_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MultiMenu(ctx, req.(*MultiMenuRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelOneMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneMenuRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelOneMenu(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelOneMenu_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelOneMenu(ctx, req.(*OneMenuRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiMenuRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelMenu(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelMenu_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelMenu(ctx, req.(*MultiMenuRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_QueryOneMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryMenuRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryOneMenu(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_QueryOneMenu_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryOneMenu(ctx, req.(*QueryMenuRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_QueryMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryMenuRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryMenu(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_QueryMenu_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryMenu(ctx, req.(*QueryMenuRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_CountMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryMenuRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).CountMenu(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_CountMenu_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).CountMenu(ctx, req.(*QueryMenuRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_ListMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListMenuRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).ListMenu(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_ListMenu_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).ListMenu(ctx, req.(*ListMenuRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_AllMenu_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).AllMenu(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_AllMenu_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).AllMenu(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_GetMenuCacheByApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneMenuByAppRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetMenuCacheByApp(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetMenuCacheByApp_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetMenuCacheByApp(ctx, req.(*OneMenuByAppRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetMenuCacheByApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneMenuByAppRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetMenuCacheByApp(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetMenuCacheByApp_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetMenuCacheByApp(ctx, req.(*OneMenuByAppRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetMenuCacheByApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiMenuByAppRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetMenuCacheByApp(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetMenuCacheByApp_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetMenuCacheByApp(ctx, req.(*MultiMenuByAppRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetMenuCacheByApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiMenuByAppRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetMenuCacheByApp(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetMenuCacheByApp_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetMenuCacheByApp(ctx, req.(*MultiMenuByAppRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelMenuCacheByApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiMenuByAppRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelMenuCacheByApp(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelMenuCacheByApp_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelMenuCacheByApp(ctx, req.(*MultiMenuByAppRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_GetMenuAllCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetMenuAllCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetMenuAllCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetMenuAllCache(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetMenuAllCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetMenuAllCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetMenuAllCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetMenuAllCache(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelMenuAllCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelMenuAllCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelMenuAllCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelMenuAllCache(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseIamManage_AddOperation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AddOperationRequest)
 	if err := dec(in); err != nil {
@@ -5957,24 +2807,6 @@ func _BaseIamManage_MultiOperation_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamManageServer).MultiOperation(ctx, req.(*MultiOperationRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelOneOperation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneOperationRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelOneOperation(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelOneOperation_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelOneOperation(ctx, req.(*OneOperationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -6070,7 +2902,7 @@ func _BaseIamManage_ListOperation_Handler(srv interface{}, ctx context.Context, 
 }
 
 func _BaseIamManage_AllOperation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllOperationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -6082,7 +2914,7 @@ func _BaseIamManage_AllOperation_Handler(srv interface{}, ctx context.Context, d
 		FullMethod: BaseIamManage_AllOperation_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).AllOperation(ctx, req.(*emptypb.Empty))
+		return srv.(BaseIamManageServer).AllOperation(ctx, req.(*AllOperationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -6213,24 +3045,6 @@ func _BaseIamManage_MultiPolicies_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_DelOnePolicies_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OnePoliciesRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelOnePolicies(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelOnePolicies_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelOnePolicies(ctx, req.(*OnePoliciesRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseIamManage_DelPolicies_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(MultiPoliciesRequest)
 	if err := dec(in); err != nil {
@@ -6322,7 +3136,7 @@ func _BaseIamManage_ListPolicies_Handler(srv interface{}, ctx context.Context, d
 }
 
 func _BaseIamManage_AllPolicies_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllPoliciesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -6334,7 +3148,7 @@ func _BaseIamManage_AllPolicies_Handler(srv interface{}, ctx context.Context, de
 		FullMethod: BaseIamManage_AllPolicies_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).AllPolicies(ctx, req.(*emptypb.Empty))
+		return srv.(BaseIamManageServer).AllPolicies(ctx, req.(*AllPoliciesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -6407,42 +3221,6 @@ func _BaseIamManage_RepairPoliciesTreeRootID_Handler(srv interface{}, ctx contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamManageServer).RepairPoliciesTreeRootID(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_EnableOnePolicies_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OnePoliciesRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).EnableOnePolicies(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_EnableOnePolicies_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).EnableOnePolicies(ctx, req.(*OnePoliciesRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DisableOnePolicies_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OnePoliciesRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DisableOnePolicies(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DisableOnePolicies_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DisableOnePolicies(ctx, req.(*OnePoliciesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -6609,24 +3387,6 @@ func _BaseIamManage_MultiPrivateRole_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_DelOnePrivateRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OnePrivateRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelOnePrivateRole(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelOnePrivateRole_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelOnePrivateRole(ctx, req.(*OnePrivateRoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseIamManage_DelPrivateRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(MultiPrivateRoleRequest)
 	if err := dec(in); err != nil {
@@ -6713,96 +3473,6 @@ func _BaseIamManage_ListPrivateRole_Handler(srv interface{}, ctx context.Context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamManageServer).ListPrivateRole(ctx, req.(*ListPrivateRoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_GetPrivateRoleCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OnePrivateRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetPrivateRoleCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetPrivateRoleCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetPrivateRoleCache(ctx, req.(*OnePrivateRoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetPrivateRoleCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OnePrivateRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetPrivateRoleCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetPrivateRoleCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetPrivateRoleCache(ctx, req.(*OnePrivateRoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetPrivateRoleCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiPrivateRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetPrivateRoleCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetPrivateRoleCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetPrivateRoleCache(ctx, req.(*MultiPrivateRoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetPrivateRoleCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiPrivateRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetPrivateRoleCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetPrivateRoleCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetPrivateRoleCache(ctx, req.(*MultiPrivateRoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelPrivateRoleCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiPrivateRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelPrivateRoleCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelPrivateRoleCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelPrivateRoleCache(ctx, req.(*MultiPrivateRoleRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -6915,24 +3585,6 @@ func _BaseIamManage_MultiRole_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_DelOneRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneRoleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelOneRole(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelOneRole_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelOneRole(ctx, req.(*OneRoleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseIamManage_DelRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(MultiRoleRequest)
 	if err := dec(in); err != nil {
@@ -7024,7 +3676,7 @@ func _BaseIamManage_ListRole_Handler(srv interface{}, ctx context.Context, dec f
 }
 
 func _BaseIamManage_AllRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(AllRoleRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -7036,7 +3688,7 @@ func _BaseIamManage_AllRole_Handler(srv interface{}, ctx context.Context, dec fu
 		FullMethod: BaseIamManage_AllRole_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).AllRole(ctx, req.(*emptypb.Empty))
+		return srv.(BaseIamManageServer).AllRole(ctx, req.(*AllRoleRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -7221,6 +3873,24 @@ func _BaseIamManage_DelRoleAllCache_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseIamManage_RestoreStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreStaffRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseIamManageServer).RestoreStaff(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseIamManage_RestoreStaff_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseIamManageServer).RestoreStaff(ctx, req.(*RestoreStaffRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseIamManage_AddStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AddStaffRequest)
 	if err := dec(in); err != nil {
@@ -7235,6 +3905,24 @@ func _BaseIamManage_AddStaff_Handler(srv interface{}, ctx context.Context, dec f
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamManageServer).AddStaff(ctx, req.(*AddStaffRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseIamManage_BatchAddStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchAddStaffRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseIamManageServer).BatchAddStaff(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseIamManage_BatchAddStaff_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseIamManageServer).BatchAddStaff(ctx, req.(*BatchAddStaffRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -7289,24 +3977,6 @@ func _BaseIamManage_MultiStaff_Handler(srv interface{}, ctx context.Context, dec
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamManageServer).MultiStaff(ctx, req.(*MultiStaffRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelOneStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneStaffRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelOneStaff(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelOneStaff_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelOneStaff(ctx, req.(*OneStaffRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -7419,186 +4089,6 @@ func _BaseIamManage_GetStaffCache_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_SetStaffCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneStaffRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetStaffCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetStaffCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetStaffCache(ctx, req.(*OneStaffRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetStaffCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiStaffRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetStaffCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetStaffCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetStaffCache(ctx, req.(*MultiStaffRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetStaffCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiStaffRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetStaffCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetStaffCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetStaffCache(ctx, req.(*MultiStaffRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelStaffCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiStaffRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelStaffCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelStaffCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelStaffCache(ctx, req.(*MultiStaffRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DetailStaffCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneStaffCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DetailStaffCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DetailStaffCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DetailStaffCrossTenant(ctx, req.(*OneStaffCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MultiStaffCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiStaffCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MultiStaffCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MultiStaffCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MultiStaffCrossTenant(ctx, req.(*MultiStaffCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_QueryOneStaffCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryStaffCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryOneStaffCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_QueryOneStaffCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryOneStaffCrossTenant(ctx, req.(*QueryStaffCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_QueryStaffCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryStaffCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryStaffCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_QueryStaffCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryStaffCrossTenant(ctx, req.(*QueryStaffCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_CountStaffCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryStaffCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).CountStaffCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_CountStaffCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).CountStaffCrossTenant(ctx, req.(*QueryStaffCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_ListStaffCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListStaffCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).ListStaffCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_ListStaffCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).ListStaffCrossTenant(ctx, req.(*ListStaffCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseIamManage_PublicDetailStaff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OneStaffRequest)
 	if err := dec(in); err != nil {
@@ -7649,438 +4139,6 @@ func _BaseIamManage_SearchStaff_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamManageServer).SearchStaff(ctx, req.(*SearchStaffRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_AddTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).AddTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_AddTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).AddTag(ctx, req.(*AddTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_EditTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EditTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).EditTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_EditTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).EditTag(ctx, req.(*EditTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DetailTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DetailTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DetailTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DetailTag(ctx, req.(*OneTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MultiTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MultiTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MultiTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MultiTag(ctx, req.(*MultiTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelOneTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelOneTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelOneTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelOneTag(ctx, req.(*OneTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelTag(ctx, req.(*MultiTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_QueryOneTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryOneTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_QueryOneTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryOneTag(ctx, req.(*QueryTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_QueryTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_QueryTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryTag(ctx, req.(*QueryTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_CountTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).CountTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_CountTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).CountTag(ctx, req.(*QueryTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_ListTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).ListTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_ListTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).ListTag(ctx, req.(*ListTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_EnableOneTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).EnableOneTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_EnableOneTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).EnableOneTag(ctx, req.(*OneTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DisableOneTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DisableOneTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DisableOneTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DisableOneTag(ctx, req.(*OneTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_EnableTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).EnableTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_EnableTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).EnableTag(ctx, req.(*MultiTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DisableTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DisableTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DisableTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DisableTag(ctx, req.(*MultiTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_GetTagCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetTagCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetTagCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetTagCache(ctx, req.(*OneTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetTagCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetTagCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetTagCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetTagCache(ctx, req.(*OneTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetTagCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetTagCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetTagCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetTagCache(ctx, req.(*MultiTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetTagCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetTagCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetTagCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetTagCache(ctx, req.(*MultiTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelTagCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTagRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelTagCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelTagCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelTagCache(ctx, req.(*MultiTagRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_GetTagAllCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetTagAllCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetTagAllCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetTagAllCache(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetTagAllCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetTagAllCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetTagAllCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetTagAllCache(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelTagAllCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelTagAllCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelTagAllCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelTagAllCache(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_AddThirdOAuthStaffAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddThirdOAuthStaffAccountRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).AddThirdOAuthStaffAccount(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_AddThirdOAuthStaffAccount_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).AddThirdOAuthStaffAccount(ctx, req.(*AddThirdOAuthStaffAccountRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_EditThirdOAuthStaffAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EditThirdOAuthStaffAccountRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).EditThirdOAuthStaffAccount(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_EditThirdOAuthStaffAccount_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).EditThirdOAuthStaffAccount(ctx, req.(*EditThirdOAuthStaffAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -8157,276 +4215,6 @@ func _BaseIamManage_ListThirdOAuthStaffAccount_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_AddUserGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).AddUserGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_AddUserGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).AddUserGroup(ctx, req.(*AddUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_EditUserGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EditUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).EditUserGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_EditUserGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).EditUserGroup(ctx, req.(*EditUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DetailUserGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DetailUserGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DetailUserGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DetailUserGroup(ctx, req.(*OneUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MultiUserGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MultiUserGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MultiUserGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MultiUserGroup(ctx, req.(*MultiUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelOneUserGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelOneUserGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelOneUserGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelOneUserGroup(ctx, req.(*OneUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelUserGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelUserGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelUserGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelUserGroup(ctx, req.(*MultiUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_QueryOneUserGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryOneUserGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_QueryOneUserGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryOneUserGroup(ctx, req.(*QueryUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_QueryUserGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryUserGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_QueryUserGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryUserGroup(ctx, req.(*QueryUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_CountUserGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).CountUserGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_CountUserGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).CountUserGroup(ctx, req.(*QueryUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_ListUserGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).ListUserGroup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_ListUserGroup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).ListUserGroup(ctx, req.(*ListUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_GetUserGroupCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).GetUserGroupCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_GetUserGroupCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).GetUserGroupCache(ctx, req.(*OneUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_SetUserGroupCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).SetUserGroupCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_SetUserGroupCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).SetUserGroupCache(ctx, req.(*OneUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MGetUserGroupCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MGetUserGroupCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MGetUserGroupCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MGetUserGroupCache(ctx, req.(*MultiUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_MSetUserGroupCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).MSetUserGroupCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_MSetUserGroupCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).MSetUserGroupCache(ctx, req.(*MultiUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamManage_DelUserGroupCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiUserGroupRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamManageServer).DelUserGroupCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamManage_DelUserGroupCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DelUserGroupCache(ctx, req.(*MultiUserGroupRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // BaseIamManage_ServiceDesc is the grpc.ServiceDesc for BaseIamManage service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -8439,48 +4227,8 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_Health_Handler,
 		},
 		{
-			MethodName: "DetailConf",
-			Handler:    _BaseIamManage_DetailConf_Handler,
-		},
-		{
-			MethodName: "MultiConf",
-			Handler:    _BaseIamManage_MultiConf_Handler,
-		},
-		{
-			MethodName: "QueryOneConf",
-			Handler:    _BaseIamManage_QueryOneConf_Handler,
-		},
-		{
-			MethodName: "QueryConf",
-			Handler:    _BaseIamManage_QueryConf_Handler,
-		},
-		{
-			MethodName: "CountConf",
-			Handler:    _BaseIamManage_CountConf_Handler,
-		},
-		{
-			MethodName: "ListConf",
-			Handler:    _BaseIamManage_ListConf_Handler,
-		},
-		{
-			MethodName: "GetConfCacheByName",
-			Handler:    _BaseIamManage_GetConfCacheByName_Handler,
-		},
-		{
-			MethodName: "SetConfCacheByName",
-			Handler:    _BaseIamManage_SetConfCacheByName_Handler,
-		},
-		{
-			MethodName: "MGetConfCacheByName",
-			Handler:    _BaseIamManage_MGetConfCacheByName_Handler,
-		},
-		{
-			MethodName: "MSetConfCacheByName",
-			Handler:    _BaseIamManage_MSetConfCacheByName_Handler,
-		},
-		{
-			MethodName: "DelConfCacheByName",
-			Handler:    _BaseIamManage_DelConfCacheByName_Handler,
+			MethodName: "RestoreDepartment",
+			Handler:    _BaseIamManage_RestoreDepartment_Handler,
 		},
 		{
 			MethodName: "AddDepartment",
@@ -8497,10 +4245,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MultiDepartment",
 			Handler:    _BaseIamManage_MultiDepartment_Handler,
-		},
-		{
-			MethodName: "DelOneDepartment",
-			Handler:    _BaseIamManage_DelOneDepartment_Handler,
 		},
 		{
 			MethodName: "DelDepartment",
@@ -8523,50 +4267,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_ListDepartment_Handler,
 		},
 		{
-			MethodName: "GetDepartmentCache",
-			Handler:    _BaseIamManage_GetDepartmentCache_Handler,
-		},
-		{
-			MethodName: "SetDepartmentCache",
-			Handler:    _BaseIamManage_SetDepartmentCache_Handler,
-		},
-		{
-			MethodName: "MGetDepartmentCache",
-			Handler:    _BaseIamManage_MGetDepartmentCache_Handler,
-		},
-		{
-			MethodName: "MSetDepartmentCache",
-			Handler:    _BaseIamManage_MSetDepartmentCache_Handler,
-		},
-		{
-			MethodName: "DelDepartmentCache",
-			Handler:    _BaseIamManage_DelDepartmentCache_Handler,
-		},
-		{
-			MethodName: "DetailDepartmentCrossTenant",
-			Handler:    _BaseIamManage_DetailDepartmentCrossTenant_Handler,
-		},
-		{
-			MethodName: "MultiDepartmentCrossTenant",
-			Handler:    _BaseIamManage_MultiDepartmentCrossTenant_Handler,
-		},
-		{
-			MethodName: "QueryOneDepartmentCrossTenant",
-			Handler:    _BaseIamManage_QueryOneDepartmentCrossTenant_Handler,
-		},
-		{
-			MethodName: "QueryDepartmentCrossTenant",
-			Handler:    _BaseIamManage_QueryDepartmentCrossTenant_Handler,
-		},
-		{
-			MethodName: "CountDepartmentCrossTenant",
-			Handler:    _BaseIamManage_CountDepartmentCrossTenant_Handler,
-		},
-		{
-			MethodName: "ListDepartmentCrossTenant",
-			Handler:    _BaseIamManage_ListDepartmentCrossTenant_Handler,
-		},
-		{
 			MethodName: "PublicQueryDepartment",
 			Handler:    _BaseIamManage_PublicQueryDepartment_Handler,
 		},
@@ -8575,88 +4275,44 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_PublicListDepartment_Handler,
 		},
 		{
-			MethodName: "AddDictionary",
-			Handler:    _BaseIamManage_AddDictionary_Handler,
+			MethodName: "RestoreGroup",
+			Handler:    _BaseIamManage_RestoreGroup_Handler,
 		},
 		{
-			MethodName: "BatchAddDictionary",
-			Handler:    _BaseIamManage_BatchAddDictionary_Handler,
+			MethodName: "AddGroup",
+			Handler:    _BaseIamManage_AddGroup_Handler,
 		},
 		{
-			MethodName: "EditDictionary",
-			Handler:    _BaseIamManage_EditDictionary_Handler,
+			MethodName: "EditGroup",
+			Handler:    _BaseIamManage_EditGroup_Handler,
 		},
 		{
-			MethodName: "BatchEditDictionary",
-			Handler:    _BaseIamManage_BatchEditDictionary_Handler,
+			MethodName: "DetailGroup",
+			Handler:    _BaseIamManage_DetailGroup_Handler,
 		},
 		{
-			MethodName: "DetailDictionary",
-			Handler:    _BaseIamManage_DetailDictionary_Handler,
+			MethodName: "MultiGroup",
+			Handler:    _BaseIamManage_MultiGroup_Handler,
 		},
 		{
-			MethodName: "MultiDictionary",
-			Handler:    _BaseIamManage_MultiDictionary_Handler,
+			MethodName: "DelGroup",
+			Handler:    _BaseIamManage_DelGroup_Handler,
 		},
 		{
-			MethodName: "DelOneDictionary",
-			Handler:    _BaseIamManage_DelOneDictionary_Handler,
+			MethodName: "QueryOneGroup",
+			Handler:    _BaseIamManage_QueryOneGroup_Handler,
 		},
 		{
-			MethodName: "DelDictionary",
-			Handler:    _BaseIamManage_DelDictionary_Handler,
+			MethodName: "QueryGroup",
+			Handler:    _BaseIamManage_QueryGroup_Handler,
 		},
 		{
-			MethodName: "QueryOneDictionary",
-			Handler:    _BaseIamManage_QueryOneDictionary_Handler,
+			MethodName: "CountGroup",
+			Handler:    _BaseIamManage_CountGroup_Handler,
 		},
 		{
-			MethodName: "QueryDictionary",
-			Handler:    _BaseIamManage_QueryDictionary_Handler,
-		},
-		{
-			MethodName: "CountDictionary",
-			Handler:    _BaseIamManage_CountDictionary_Handler,
-		},
-		{
-			MethodName: "ListDictionary",
-			Handler:    _BaseIamManage_ListDictionary_Handler,
-		},
-		{
-			MethodName: "EnableOneDictionary",
-			Handler:    _BaseIamManage_EnableOneDictionary_Handler,
-		},
-		{
-			MethodName: "DisableOneDictionary",
-			Handler:    _BaseIamManage_DisableOneDictionary_Handler,
-		},
-		{
-			MethodName: "EnableDictionary",
-			Handler:    _BaseIamManage_EnableDictionary_Handler,
-		},
-		{
-			MethodName: "DisableDictionary",
-			Handler:    _BaseIamManage_DisableDictionary_Handler,
-		},
-		{
-			MethodName: "GetDictionaryCacheByName",
-			Handler:    _BaseIamManage_GetDictionaryCacheByName_Handler,
-		},
-		{
-			MethodName: "SetDictionaryCacheByName",
-			Handler:    _BaseIamManage_SetDictionaryCacheByName_Handler,
-		},
-		{
-			MethodName: "MGetDictionaryCacheByName",
-			Handler:    _BaseIamManage_MGetDictionaryCacheByName_Handler,
-		},
-		{
-			MethodName: "MSetDictionaryCacheByName",
-			Handler:    _BaseIamManage_MSetDictionaryCacheByName_Handler,
-		},
-		{
-			MethodName: "DelDictionaryCacheByName",
-			Handler:    _BaseIamManage_DelDictionaryCacheByName_Handler,
+			MethodName: "ListGroup",
+			Handler:    _BaseIamManage_ListGroup_Handler,
 		},
 		{
 			MethodName: "AddGroupRel",
@@ -8673,10 +4329,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MultiGroupRel",
 			Handler:    _BaseIamManage_MultiGroupRel_Handler,
-		},
-		{
-			MethodName: "DelOneGroupRel",
-			Handler:    _BaseIamManage_DelOneGroupRel_Handler,
 		},
 		{
 			MethodName: "DelGroupRel",
@@ -8699,102 +4351,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_ListGroupRel_Handler,
 		},
 		{
-			MethodName: "GetGroupRelCache",
-			Handler:    _BaseIamManage_GetGroupRelCache_Handler,
-		},
-		{
-			MethodName: "SetGroupRelCache",
-			Handler:    _BaseIamManage_SetGroupRelCache_Handler,
-		},
-		{
-			MethodName: "MGetGroupRelCache",
-			Handler:    _BaseIamManage_MGetGroupRelCache_Handler,
-		},
-		{
-			MethodName: "MSetGroupRelCache",
-			Handler:    _BaseIamManage_MSetGroupRelCache_Handler,
-		},
-		{
-			MethodName: "DelGroupRelCache",
-			Handler:    _BaseIamManage_DelGroupRelCache_Handler,
-		},
-		{
-			MethodName: "AddMenu",
-			Handler:    _BaseIamManage_AddMenu_Handler,
-		},
-		{
-			MethodName: "EditMenu",
-			Handler:    _BaseIamManage_EditMenu_Handler,
-		},
-		{
-			MethodName: "DetailMenu",
-			Handler:    _BaseIamManage_DetailMenu_Handler,
-		},
-		{
-			MethodName: "MultiMenu",
-			Handler:    _BaseIamManage_MultiMenu_Handler,
-		},
-		{
-			MethodName: "DelOneMenu",
-			Handler:    _BaseIamManage_DelOneMenu_Handler,
-		},
-		{
-			MethodName: "DelMenu",
-			Handler:    _BaseIamManage_DelMenu_Handler,
-		},
-		{
-			MethodName: "QueryOneMenu",
-			Handler:    _BaseIamManage_QueryOneMenu_Handler,
-		},
-		{
-			MethodName: "QueryMenu",
-			Handler:    _BaseIamManage_QueryMenu_Handler,
-		},
-		{
-			MethodName: "CountMenu",
-			Handler:    _BaseIamManage_CountMenu_Handler,
-		},
-		{
-			MethodName: "ListMenu",
-			Handler:    _BaseIamManage_ListMenu_Handler,
-		},
-		{
-			MethodName: "AllMenu",
-			Handler:    _BaseIamManage_AllMenu_Handler,
-		},
-		{
-			MethodName: "GetMenuCacheByApp",
-			Handler:    _BaseIamManage_GetMenuCacheByApp_Handler,
-		},
-		{
-			MethodName: "SetMenuCacheByApp",
-			Handler:    _BaseIamManage_SetMenuCacheByApp_Handler,
-		},
-		{
-			MethodName: "MGetMenuCacheByApp",
-			Handler:    _BaseIamManage_MGetMenuCacheByApp_Handler,
-		},
-		{
-			MethodName: "MSetMenuCacheByApp",
-			Handler:    _BaseIamManage_MSetMenuCacheByApp_Handler,
-		},
-		{
-			MethodName: "DelMenuCacheByApp",
-			Handler:    _BaseIamManage_DelMenuCacheByApp_Handler,
-		},
-		{
-			MethodName: "GetMenuAllCache",
-			Handler:    _BaseIamManage_GetMenuAllCache_Handler,
-		},
-		{
-			MethodName: "SetMenuAllCache",
-			Handler:    _BaseIamManage_SetMenuAllCache_Handler,
-		},
-		{
-			MethodName: "DelMenuAllCache",
-			Handler:    _BaseIamManage_DelMenuAllCache_Handler,
-		},
-		{
 			MethodName: "AddOperation",
 			Handler:    _BaseIamManage_AddOperation_Handler,
 		},
@@ -8813,10 +4369,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MultiOperation",
 			Handler:    _BaseIamManage_MultiOperation_Handler,
-		},
-		{
-			MethodName: "DelOneOperation",
-			Handler:    _BaseIamManage_DelOneOperation_Handler,
 		},
 		{
 			MethodName: "DelOperation",
@@ -8871,10 +4423,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_MultiPolicies_Handler,
 		},
 		{
-			MethodName: "DelOnePolicies",
-			Handler:    _BaseIamManage_DelOnePolicies_Handler,
-		},
-		{
 			MethodName: "DelPolicies",
 			Handler:    _BaseIamManage_DelPolicies_Handler,
 		},
@@ -8915,14 +4463,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_RepairPoliciesTreeRootID_Handler,
 		},
 		{
-			MethodName: "EnableOnePolicies",
-			Handler:    _BaseIamManage_EnableOnePolicies_Handler,
-		},
-		{
-			MethodName: "DisableOnePolicies",
-			Handler:    _BaseIamManage_DisableOnePolicies_Handler,
-		},
-		{
 			MethodName: "EnablePolicies",
 			Handler:    _BaseIamManage_EnablePolicies_Handler,
 		},
@@ -8959,10 +4499,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_MultiPrivateRole_Handler,
 		},
 		{
-			MethodName: "DelOnePrivateRole",
-			Handler:    _BaseIamManage_DelOnePrivateRole_Handler,
-		},
-		{
 			MethodName: "DelPrivateRole",
 			Handler:    _BaseIamManage_DelPrivateRole_Handler,
 		},
@@ -8981,26 +4517,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListPrivateRole",
 			Handler:    _BaseIamManage_ListPrivateRole_Handler,
-		},
-		{
-			MethodName: "GetPrivateRoleCache",
-			Handler:    _BaseIamManage_GetPrivateRoleCache_Handler,
-		},
-		{
-			MethodName: "SetPrivateRoleCache",
-			Handler:    _BaseIamManage_SetPrivateRoleCache_Handler,
-		},
-		{
-			MethodName: "MGetPrivateRoleCache",
-			Handler:    _BaseIamManage_MGetPrivateRoleCache_Handler,
-		},
-		{
-			MethodName: "MSetPrivateRoleCache",
-			Handler:    _BaseIamManage_MSetPrivateRoleCache_Handler,
-		},
-		{
-			MethodName: "DelPrivateRoleCache",
-			Handler:    _BaseIamManage_DelPrivateRoleCache_Handler,
 		},
 		{
 			MethodName: "AddRole",
@@ -9025,10 +4541,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MultiRole",
 			Handler:    _BaseIamManage_MultiRole_Handler,
-		},
-		{
-			MethodName: "DelOneRole",
-			Handler:    _BaseIamManage_DelOneRole_Handler,
 		},
 		{
 			MethodName: "DelRole",
@@ -9095,8 +4607,16 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_DelRoleAllCache_Handler,
 		},
 		{
+			MethodName: "RestoreStaff",
+			Handler:    _BaseIamManage_RestoreStaff_Handler,
+		},
+		{
 			MethodName: "AddStaff",
 			Handler:    _BaseIamManage_AddStaff_Handler,
+		},
+		{
+			MethodName: "BatchAddStaff",
+			Handler:    _BaseIamManage_BatchAddStaff_Handler,
 		},
 		{
 			MethodName: "EditStaff",
@@ -9109,10 +4629,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MultiStaff",
 			Handler:    _BaseIamManage_MultiStaff_Handler,
-		},
-		{
-			MethodName: "DelOneStaff",
-			Handler:    _BaseIamManage_DelOneStaff_Handler,
 		},
 		{
 			MethodName: "DelStaff",
@@ -9139,46 +4655,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_GetStaffCache_Handler,
 		},
 		{
-			MethodName: "SetStaffCache",
-			Handler:    _BaseIamManage_SetStaffCache_Handler,
-		},
-		{
-			MethodName: "MGetStaffCache",
-			Handler:    _BaseIamManage_MGetStaffCache_Handler,
-		},
-		{
-			MethodName: "MSetStaffCache",
-			Handler:    _BaseIamManage_MSetStaffCache_Handler,
-		},
-		{
-			MethodName: "DelStaffCache",
-			Handler:    _BaseIamManage_DelStaffCache_Handler,
-		},
-		{
-			MethodName: "DetailStaffCrossTenant",
-			Handler:    _BaseIamManage_DetailStaffCrossTenant_Handler,
-		},
-		{
-			MethodName: "MultiStaffCrossTenant",
-			Handler:    _BaseIamManage_MultiStaffCrossTenant_Handler,
-		},
-		{
-			MethodName: "QueryOneStaffCrossTenant",
-			Handler:    _BaseIamManage_QueryOneStaffCrossTenant_Handler,
-		},
-		{
-			MethodName: "QueryStaffCrossTenant",
-			Handler:    _BaseIamManage_QueryStaffCrossTenant_Handler,
-		},
-		{
-			MethodName: "CountStaffCrossTenant",
-			Handler:    _BaseIamManage_CountStaffCrossTenant_Handler,
-		},
-		{
-			MethodName: "ListStaffCrossTenant",
-			Handler:    _BaseIamManage_ListStaffCrossTenant_Handler,
-		},
-		{
 			MethodName: "PublicDetailStaff",
 			Handler:    _BaseIamManage_PublicDetailStaff_Handler,
 		},
@@ -9189,102 +4665,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SearchStaff",
 			Handler:    _BaseIamManage_SearchStaff_Handler,
-		},
-		{
-			MethodName: "AddTag",
-			Handler:    _BaseIamManage_AddTag_Handler,
-		},
-		{
-			MethodName: "EditTag",
-			Handler:    _BaseIamManage_EditTag_Handler,
-		},
-		{
-			MethodName: "DetailTag",
-			Handler:    _BaseIamManage_DetailTag_Handler,
-		},
-		{
-			MethodName: "MultiTag",
-			Handler:    _BaseIamManage_MultiTag_Handler,
-		},
-		{
-			MethodName: "DelOneTag",
-			Handler:    _BaseIamManage_DelOneTag_Handler,
-		},
-		{
-			MethodName: "DelTag",
-			Handler:    _BaseIamManage_DelTag_Handler,
-		},
-		{
-			MethodName: "QueryOneTag",
-			Handler:    _BaseIamManage_QueryOneTag_Handler,
-		},
-		{
-			MethodName: "QueryTag",
-			Handler:    _BaseIamManage_QueryTag_Handler,
-		},
-		{
-			MethodName: "CountTag",
-			Handler:    _BaseIamManage_CountTag_Handler,
-		},
-		{
-			MethodName: "ListTag",
-			Handler:    _BaseIamManage_ListTag_Handler,
-		},
-		{
-			MethodName: "EnableOneTag",
-			Handler:    _BaseIamManage_EnableOneTag_Handler,
-		},
-		{
-			MethodName: "DisableOneTag",
-			Handler:    _BaseIamManage_DisableOneTag_Handler,
-		},
-		{
-			MethodName: "EnableTag",
-			Handler:    _BaseIamManage_EnableTag_Handler,
-		},
-		{
-			MethodName: "DisableTag",
-			Handler:    _BaseIamManage_DisableTag_Handler,
-		},
-		{
-			MethodName: "GetTagCache",
-			Handler:    _BaseIamManage_GetTagCache_Handler,
-		},
-		{
-			MethodName: "SetTagCache",
-			Handler:    _BaseIamManage_SetTagCache_Handler,
-		},
-		{
-			MethodName: "MGetTagCache",
-			Handler:    _BaseIamManage_MGetTagCache_Handler,
-		},
-		{
-			MethodName: "MSetTagCache",
-			Handler:    _BaseIamManage_MSetTagCache_Handler,
-		},
-		{
-			MethodName: "DelTagCache",
-			Handler:    _BaseIamManage_DelTagCache_Handler,
-		},
-		{
-			MethodName: "GetTagAllCache",
-			Handler:    _BaseIamManage_GetTagAllCache_Handler,
-		},
-		{
-			MethodName: "SetTagAllCache",
-			Handler:    _BaseIamManage_SetTagAllCache_Handler,
-		},
-		{
-			MethodName: "DelTagAllCache",
-			Handler:    _BaseIamManage_DelTagAllCache_Handler,
-		},
-		{
-			MethodName: "AddThirdOAuthStaffAccount",
-			Handler:    _BaseIamManage_AddThirdOAuthStaffAccount_Handler,
-		},
-		{
-			MethodName: "EditThirdOAuthStaffAccount",
-			Handler:    _BaseIamManage_EditThirdOAuthStaffAccount_Handler,
 		},
 		{
 			MethodName: "DetailThirdOAuthStaffAccount",
@@ -9301,66 +4681,6 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListThirdOAuthStaffAccount",
 			Handler:    _BaseIamManage_ListThirdOAuthStaffAccount_Handler,
-		},
-		{
-			MethodName: "AddUserGroup",
-			Handler:    _BaseIamManage_AddUserGroup_Handler,
-		},
-		{
-			MethodName: "EditUserGroup",
-			Handler:    _BaseIamManage_EditUserGroup_Handler,
-		},
-		{
-			MethodName: "DetailUserGroup",
-			Handler:    _BaseIamManage_DetailUserGroup_Handler,
-		},
-		{
-			MethodName: "MultiUserGroup",
-			Handler:    _BaseIamManage_MultiUserGroup_Handler,
-		},
-		{
-			MethodName: "DelOneUserGroup",
-			Handler:    _BaseIamManage_DelOneUserGroup_Handler,
-		},
-		{
-			MethodName: "DelUserGroup",
-			Handler:    _BaseIamManage_DelUserGroup_Handler,
-		},
-		{
-			MethodName: "QueryOneUserGroup",
-			Handler:    _BaseIamManage_QueryOneUserGroup_Handler,
-		},
-		{
-			MethodName: "QueryUserGroup",
-			Handler:    _BaseIamManage_QueryUserGroup_Handler,
-		},
-		{
-			MethodName: "CountUserGroup",
-			Handler:    _BaseIamManage_CountUserGroup_Handler,
-		},
-		{
-			MethodName: "ListUserGroup",
-			Handler:    _BaseIamManage_ListUserGroup_Handler,
-		},
-		{
-			MethodName: "GetUserGroupCache",
-			Handler:    _BaseIamManage_GetUserGroupCache_Handler,
-		},
-		{
-			MethodName: "SetUserGroupCache",
-			Handler:    _BaseIamManage_SetUserGroupCache_Handler,
-		},
-		{
-			MethodName: "MGetUserGroupCache",
-			Handler:    _BaseIamManage_MGetUserGroupCache_Handler,
-		},
-		{
-			MethodName: "MSetUserGroupCache",
-			Handler:    _BaseIamManage_MSetUserGroupCache_Handler,
-		},
-		{
-			MethodName: "DelUserGroupCache",
-			Handler:    _BaseIamManage_DelUserGroupCache_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -8,8 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/zhixingdx/public/pkg/middleware/meta"
+	"github.com/go-kratos/kratos/v3/metadata"
 	"github.com/nicksnyder/go-i18n/v2/i18n"
+	"github.com/zhixingdx/public/pkg/middleware/meta"
 )
 
 // GetAccept 获取语言字符串
@@ -18,7 +19,16 @@ func GetAccept(ctx context.Context) string {
 	if err == nil && lang != "" {
 		return lang
 	}
+	// HTTP 请求体解码阶段（metadata.Server 中间件尚未执行）回退读取原始 x-md-global-language 请求头。
+	if headerLang := strings.TrimSpace(meta.GetRequestHeaderVal(ctx, "x-md-global-language")); headerLang != "" {
+		return headerLang
+	}
 	lang = meta.GetAcceptLanguage(ctx)
+	if lang == "" {
+		if md, ok := metadata.FromServerContext(ctx); ok {
+			lang = strings.TrimSpace(md.Get("accept-language"))
+		}
+	}
 	if lang != "" {
 		// 原地写入 metadata，使 gRPC 跨服务调用时 metadata.Client() 能自动传播语言设置
 		meta.SetValueOnCurrent(ctx, "language", lang)

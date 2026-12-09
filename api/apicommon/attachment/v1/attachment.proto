@@ -1,0 +1,29 @@
+syntax = "proto3";
+package apicommon.attachment.v1;
+option go_package = "github.com/zhixingdx/public/api/apicommon/attachment/v1;attachment";
+option java_multiple_files = true;
+option java_package = "apicommon.attachment.v1";
+
+import "apicommon/v1/biz_call.proto";
+
+// 由拥有附件及访问策略的来源服务实现，仅接受 shared-approval 的内部 gRPC 调用。
+service ApprovalAttachmentSourceService {
+  rpc IssueAttachmentPreview(IssueAttachmentPreviewRequest) returns (IssueAttachmentPreviewResponse) {}
+}
+
+message AttachmentReference {
+  string instance_id = 1;
+  string process_version_id = 2;
+  int64 round = 3;
+  string attachment_id = 4;
+}
+// 来源服务根据内网认证的审批服务身份、当前租户及员工，复核业务与附件的归属和读取权限。
+message IssueAttachmentPreviewRequest {
+  .api.apicommon.BizCallRequest biz_call = 1;
+  AttachmentReference attachment = 2;
+}
+message IssueAttachmentPreviewResponse {
+  string url = 1;
+  // 服务端签发的 HTTPS 地址，毫秒时间戳，最多五分钟。
+  int64 expires_at = 2;
+}

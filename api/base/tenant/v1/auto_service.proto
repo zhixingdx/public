@@ -20,40 +20,162 @@ service BaseTenantManage {
   }
 
   // 获取协作关系审批节点详情
-  rpc DetailCoopRelationApproval(OneCoopRelationApprovalRequest) returns (CoopRelationApprovalDetailReply) {}
+  rpc DetailCoopRelationApproval(OneCoopRelationApprovalRequest) returns (CoopRelationApprovalDetailReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/coopRelationApproval/detail"};
+  }
 
   // 获取多个协作关系审批节点详情
-  rpc MultiCoopRelationApproval(MultiCoopRelationApprovalRequest) returns (CoopRelationApprovalMultiReply) {}
+  rpc MultiCoopRelationApproval(MultiCoopRelationApprovalRequest) returns (CoopRelationApprovalMultiReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/coopRelationApproval/multi"};
+  }
 
   // 查询单个协作关系审批节点
-  rpc QueryOneCoopRelationApproval(QueryCoopRelationApprovalRequest) returns (CoopRelationApprovalDetailReply) {}
+  rpc QueryOneCoopRelationApproval(QueryCoopRelationApprovalRequest) returns (CoopRelationApprovalDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationApproval/queryOne"
+      body: "*"
+    };
+  }
 
   // 查询协作关系审批节点
-  rpc QueryCoopRelationApproval(QueryCoopRelationApprovalRequest) returns (CoopRelationApprovalMultiReply) {}
+  rpc QueryCoopRelationApproval(QueryCoopRelationApprovalRequest) returns (CoopRelationApprovalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationApproval/query"
+      body: "*"
+    };
+  }
 
   // 查询协作关系审批节点数量
-  rpc CountCoopRelationApproval(QueryCoopRelationApprovalRequest) returns (api.apicommon.BigNum) {}
+  rpc CountCoopRelationApproval(QueryCoopRelationApprovalRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationApproval/count"
+      body: "*"
+    };
+  }
 
   // 获取协作关系审批节点列表
-  rpc ListCoopRelationApproval(ListCoopRelationApprovalRequest) returns (CoopRelationApprovalListReply) {}
+  rpc ListCoopRelationApproval(ListCoopRelationApprovalRequest) returns (CoopRelationApprovalListReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationApproval/list"
+      body: "*"
+    };
+  }
 
   // 获取协作关系申请详情
-  rpc DetailCoopRelationRequest(OneCoopRelationRequestRequest) returns (CoopRelationRequestDetailReply) {}
+  rpc DetailCoopRelationRequest(OneCoopRelationRequestRequest) returns (CoopRelationRequestDetailReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/coopRelationRequest/detail"};
+  }
 
   // 获取多个协作关系申请详情
-  rpc MultiCoopRelationRequest(MultiCoopRelationRequestRequest) returns (CoopRelationRequestMultiReply) {}
+  rpc MultiCoopRelationRequest(MultiCoopRelationRequestRequest) returns (CoopRelationRequestMultiReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/coopRelationRequest/multi"};
+  }
 
   // 查询单个协作关系申请
-  rpc QueryOneCoopRelationRequest(QueryCoopRelationRequestRequest) returns (CoopRelationRequestDetailReply) {}
+  rpc QueryOneCoopRelationRequest(QueryCoopRelationRequestRequest) returns (CoopRelationRequestDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationRequest/queryOne"
+      body: "*"
+    };
+  }
 
   // 查询协作关系申请
-  rpc QueryCoopRelationRequest(QueryCoopRelationRequestRequest) returns (CoopRelationRequestMultiReply) {}
+  rpc QueryCoopRelationRequest(QueryCoopRelationRequestRequest) returns (CoopRelationRequestMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationRequest/query"
+      body: "*"
+    };
+  }
 
   // 查询协作关系申请数量
-  rpc CountCoopRelationRequest(QueryCoopRelationRequestRequest) returns (api.apicommon.BigNum) {}
+  rpc CountCoopRelationRequest(QueryCoopRelationRequestRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationRequest/count"
+      body: "*"
+    };
+  }
 
   // 获取协作关系申请列表
-  rpc ListCoopRelationRequest(ListCoopRelationRequestRequest) returns (CoopRelationRequestListReply) {}
+  rpc ListCoopRelationRequest(ListCoopRelationRequestRequest) returns (CoopRelationRequestListReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/coopRelationRequest/list"
+      body: "*"
+    };
+  }
+
+  // 添加租户直接上下级关系
+  rpc AddHierarchy(AddHierarchyRequest) returns (HierarchyDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/hierarchy/add"
+      body: "*"
+    };
+  }
+
+  // 获取租户直接上下级关系详情
+  rpc DetailHierarchy(OneHierarchyRequest) returns (HierarchyDetailReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/hierarchy/detail"};
+  }
+
+  // 获取多个租户直接上下级关系详情
+  rpc MultiHierarchy(MultiHierarchyRequest) returns (HierarchyMultiReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/hierarchy/multi"};
+  }
+
+  // 批量删除租户直接上下级关系
+  rpc DelHierarchy(MultiHierarchyRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/hierarchy/del"
+      body: "*"
+    };
+  }
+
+  // 查询单个租户直接上下级关系
+  rpc QueryOneHierarchy(QueryHierarchyRequest) returns (HierarchyDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/hierarchy/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询租户直接上下级关系
+  rpc QueryHierarchy(QueryHierarchyRequest) returns (HierarchyMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/hierarchy/query"
+      body: "*"
+    };
+  }
+
+  // 查询租户直接上下级关系数量
+  rpc CountHierarchy(QueryHierarchyRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/hierarchy/count"
+      body: "*"
+    };
+  }
+
+  // 获取租户直接上下级关系列表
+  rpc ListHierarchy(ListHierarchyRequest) returns (HierarchyListReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/hierarchy/list"
+      body: "*"
+    };
+  }
+
+  // 获取所有租户直接上下级关系
+  rpc AllHierarchy(AllHierarchyRequest) returns (HierarchyMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/hierarchy/all"
+      body: "*"
+    };
+  }
+
+  // 恢复租户注册归档
+  rpc RestoreJoin(RestoreJoinRequest) returns (JoinDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/join/restore"
+      body: "*"
+    };
+  }
 
   // 编辑租户注册
   rpc EditJoin(EditJoinRequest) returns (JoinDetailReply) {
@@ -71,14 +193,6 @@ service BaseTenantManage {
   // 获取多个租户注册详情
   rpc MultiJoin(MultiJoinRequest) returns (JoinMultiReply) {
     option (google.api.http) = {get: "/api/base/tenant/manage/join/multi"};
-  }
-
-  // 删除租户注册
-  rpc DelOneJoin(OneJoinRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/join/delOne"
-      body: "*"
-    };
   }
 
   // 批量删除租户注册
@@ -163,18 +277,10 @@ service BaseTenantManage {
     };
   }
 
-  // 启用渠道表
-  rpc EnableOneRealm(OneRealmRequest) returns (RealmDetailReply) {
+  // 获取所有渠道表
+  rpc AllRealm(AllRealmRequest) returns (RealmRowsReply) {
     option (google.api.http) = {
-      post: "/api/base/tenant/manage/realm/enableOne"
-      body: "*"
-    };
-  }
-
-  // 禁用渠道表
-  rpc DisableOneRealm(OneRealmRequest) returns (RealmDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realm/disableOne"
+      post: "/api/base/tenant/manage/realm/all"
       body: "*"
     };
   }
@@ -187,35 +293,10 @@ service BaseTenantManage {
     };
   }
 
-  // 获取渠道表详情缓存
-  rpc GetRealmCache(OneRealmRequest) returns (RealmDetailReply) {
-    option (google.api.http) = {get: "/api/base/tenant/manage/realm/getCache"};
-  }
-  // 设置渠道表详情缓存
-  rpc SetRealmCache(OneRealmRequest) returns (api.apicommon.Bool) {
+  // 批量禁用渠道表
+  rpc DisableRealm(MultiRealmRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/base/tenant/manage/realm/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取渠道表详情缓存
-  rpc MGetRealmCache(MultiRealmRequest) returns (RealmMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realm/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置渠道表详情缓存
-  rpc MSetRealmCache(MultiRealmRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realm/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除渠道表详情缓存
-  rpc DelRealmCache(MultiRealmRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realm/delCache"
+      post: "/api/base/tenant/manage/realm/disable"
       body: "*"
     };
   }
@@ -305,43 +386,92 @@ service BaseTenantManage {
     };
   }
 
-  // 获取渠道品牌版本详情缓存
-  rpc GetRealmVersionCache(OneRealmVersionRequest) returns (RealmVersionDetailReply) {
-    option (google.api.http) = {get: "/api/base/tenant/manage/realmVersion/getCache"};
-  }
-  // 设置渠道品牌版本详情缓存
-  rpc SetRealmVersionCache(OneRealmVersionRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realmVersion/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取渠道品牌版本详情缓存
-  rpc MGetRealmVersionCache(MultiRealmVersionRequest) returns (RealmVersionMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realmVersion/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置渠道品牌版本详情缓存
-  rpc MSetRealmVersionCache(MultiRealmVersionRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realmVersion/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除渠道品牌版本详情缓存
-  rpc DelRealmVersionCache(MultiRealmVersionRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/realmVersion/delCache"
-      body: "*"
-    };
-  }
-
   // 编辑版本控制元数据
   rpc EditRealmVersionMetadata(EditRealmVersionMetadataRequest) returns (RealmVersionDetailReply) {
     option (google.api.http) = {
       post: "/api/base/tenant/manage/realmVersion/editMetadata"
+      body: "*"
+    };
+  }
+
+  // 添加租户供应商关系
+  rpc AddSupplier(AddSupplierRequest) returns (SupplierDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/supplier/add"
+      body: "*"
+    };
+  }
+
+  // 编辑租户供应商关系
+  rpc EditSupplier(EditSupplierRequest) returns (SupplierDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/supplier/edit"
+      body: "*"
+    };
+  }
+
+  // 获取租户供应商关系详情
+  rpc DetailSupplier(OneSupplierRequest) returns (SupplierDetailReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/supplier/detail"};
+  }
+
+  // 获取多个租户供应商关系详情
+  rpc MultiSupplier(MultiSupplierRequest) returns (SupplierMultiReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/supplier/multi"};
+  }
+
+  // 批量删除租户供应商关系
+  rpc DelSupplier(MultiSupplierRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/supplier/del"
+      body: "*"
+    };
+  }
+
+  // 查询单个租户供应商关系
+  rpc QueryOneSupplier(QuerySupplierRequest) returns (SupplierDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/supplier/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询租户供应商关系
+  rpc QuerySupplier(QuerySupplierRequest) returns (SupplierMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/supplier/query"
+      body: "*"
+    };
+  }
+
+  // 查询租户供应商关系数量
+  rpc CountSupplier(QuerySupplierRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/supplier/count"
+      body: "*"
+    };
+  }
+
+  // 获取租户供应商关系列表
+  rpc ListSupplier(ListSupplierRequest) returns (SupplierListReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/supplier/list"
+      body: "*"
+    };
+  }
+
+  // 获取所有租户供应商关系
+  rpc AllSupplier(AllSupplierRequest) returns (SupplierMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/supplier/all"
+      body: "*"
+    };
+  }
+
+  // 恢复租户归档
+  rpc RestoreTenant(RestoreTenantRequest) returns (TenantDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/tenant/manage/tenant/restore"
       body: "*"
     };
   }
@@ -388,14 +518,6 @@ service BaseTenantManage {
     option (google.api.http) = {get: "/api/base/tenant/manage/tenant/multi"};
   }
 
-  // 删除租户
-  rpc DelOneTenant(OneTenantRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenant/delOne"
-      body: "*"
-    };
-  }
-
   // 批量删除租户
   rpc DelTenant(MultiTenantRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
@@ -432,22 +554,6 @@ service BaseTenantManage {
   rpc ListTenant(ListTenantRequest) returns (TenantListReply) {
     option (google.api.http) = {
       post: "/api/base/tenant/manage/tenant/list"
-      body: "*"
-    };
-  }
-
-  // 启用租户
-  rpc EnableOneTenant(OneTenantRequest) returns (TenantDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenant/enableOne"
-      body: "*"
-    };
-  }
-
-  // 禁用租户
-  rpc DisableOneTenant(OneTenantRequest) returns (TenantDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenant/disableOne"
       body: "*"
     };
   }
@@ -505,146 +611,6 @@ service BaseTenantManage {
   rpc SearchTenant(SearchTenantRequest) returns (SearchTenantReply) {
     option (google.api.http) = {
       post: "/api/base/tenant/manage/tenant/search"
-      body: "*"
-    };
-  }
-
-  // 添加租户直接上下级关系
-  rpc AddTenantHierarchy(AddTenantHierarchyRequest) returns (TenantHierarchyDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantHierarchy/add"
-      body: "*"
-    };
-  }
-
-  // 获取租户直接上下级关系详情
-  rpc DetailTenantHierarchy(OneTenantHierarchyRequest) returns (TenantHierarchyDetailReply) {
-    option (google.api.http) = {get: "/api/base/tenant/manage/tenantHierarchy/detail"};
-  }
-
-  // 获取多个租户直接上下级关系详情
-  rpc MultiTenantHierarchy(MultiTenantHierarchyRequest) returns (TenantHierarchyMultiReply) {
-    option (google.api.http) = {get: "/api/base/tenant/manage/tenantHierarchy/multi"};
-  }
-
-  // 删除租户直接上下级关系
-  rpc DelOneTenantHierarchy(OneTenantHierarchyRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantHierarchy/delOne"
-      body: "*"
-    };
-  }
-
-  // 批量删除租户直接上下级关系
-  rpc DelTenantHierarchy(MultiTenantHierarchyRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantHierarchy/del"
-      body: "*"
-    };
-  }
-
-  // 查询单个租户直接上下级关系
-  rpc QueryOneTenantHierarchy(QueryTenantHierarchyRequest) returns (TenantHierarchyDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantHierarchy/queryOne"
-      body: "*"
-    };
-  }
-
-  // 查询租户直接上下级关系
-  rpc QueryTenantHierarchy(QueryTenantHierarchyRequest) returns (TenantHierarchyMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantHierarchy/query"
-      body: "*"
-    };
-  }
-
-  // 查询租户直接上下级关系数量
-  rpc CountTenantHierarchy(QueryTenantHierarchyRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantHierarchy/count"
-      body: "*"
-    };
-  }
-
-  // 获取租户直接上下级关系列表
-  rpc ListTenantHierarchy(ListTenantHierarchyRequest) returns (TenantHierarchyListReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantHierarchy/list"
-      body: "*"
-    };
-  }
-
-  // 添加租户供应商关系
-  rpc AddTenantSupplier(AddTenantSupplierRequest) returns (TenantSupplierDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantSupplier/add"
-      body: "*"
-    };
-  }
-
-  // 编辑租户供应商关系
-  rpc EditTenantSupplier(EditTenantSupplierRequest) returns (TenantSupplierDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantSupplier/edit"
-      body: "*"
-    };
-  }
-
-  // 获取租户供应商关系详情
-  rpc DetailTenantSupplier(OneTenantSupplierRequest) returns (TenantSupplierDetailReply) {
-    option (google.api.http) = {get: "/api/base/tenant/manage/tenantSupplier/detail"};
-  }
-
-  // 获取多个租户供应商关系详情
-  rpc MultiTenantSupplier(MultiTenantSupplierRequest) returns (TenantSupplierMultiReply) {
-    option (google.api.http) = {get: "/api/base/tenant/manage/tenantSupplier/multi"};
-  }
-
-  // 删除租户供应商关系
-  rpc DelOneTenantSupplier(OneTenantSupplierRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantSupplier/delOne"
-      body: "*"
-    };
-  }
-
-  // 批量删除租户供应商关系
-  rpc DelTenantSupplier(MultiTenantSupplierRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantSupplier/del"
-      body: "*"
-    };
-  }
-
-  // 查询单个租户供应商关系
-  rpc QueryOneTenantSupplier(QueryTenantSupplierRequest) returns (TenantSupplierDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantSupplier/queryOne"
-      body: "*"
-    };
-  }
-
-  // 查询租户供应商关系
-  rpc QueryTenantSupplier(QueryTenantSupplierRequest) returns (TenantSupplierMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantSupplier/query"
-      body: "*"
-    };
-  }
-
-  // 查询租户供应商关系数量
-  rpc CountTenantSupplier(QueryTenantSupplierRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantSupplier/count"
-      body: "*"
-    };
-  }
-
-  // 获取租户供应商关系列表
-  rpc ListTenantSupplier(ListTenantSupplierRequest) returns (TenantSupplierListReply) {
-    option (google.api.http) = {
-      post: "/api/base/tenant/manage/tenantSupplier/list"
       body: "*"
     };
   }

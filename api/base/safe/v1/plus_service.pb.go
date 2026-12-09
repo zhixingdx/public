@@ -27,24 +27,34 @@ var File_base_safe_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_safe_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1fbase/safe/v1/plus_service.proto\x12\rapi.base.safe\x1a\x1fbase/safe/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x19apicommon/v1/common.proto2\xa0\x02\n" +
+	"\x1fbase/safe/v1/plus_service.proto\x12\rapi.base.safe\x1a\x1fbase/safe/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x19apicommon/v1/common.proto2\xdb\x03\n" +
 	"\x12BaseSafeManagePlus\x12\x8d\x01\n" +
 	"\x16GetSensitiveWordStatus\x12\x16.google.protobuf.Empty\x1a'.api.base.safe.SensitiveWordStatusReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/safe/manage/sensitiveWord/status\x12z\n" +
-	"\x14ReloadSensitiveWords\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/safe/manage/sensitiveWord/reloadBD\n" +
+	"\x14ReloadSensitiveWords\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/safe/manage/sensitiveWord/reload\x12]\n" +
+	"\x0eCheckTextBatch\x12$.api.base.safe.CheckTextBatchRequest\x1a%.api.base.safe.CheckTextBatchResponse\x12Z\n" +
+	"\rMaskTextBatch\x12#.api.base.safe.MaskTextBatchRequest\x1a$.api.base.safe.MaskTextBatchResponseBD\n" +
 	"\rapi.base.safeP\x01Z1github.com/zhixingdx/public/api/base/safe/v1;safeb\x06proto3"
 
 var file_base_safe_v1_plus_service_proto_goTypes = []any{
 	(*emptypb.Empty)(nil),            // 0: google.protobuf.Empty
-	(*SensitiveWordStatusReply)(nil), // 1: api.base.safe.SensitiveWordStatusReply
-	(*v1.Bool)(nil),                  // 2: api.apicommon.Bool
+	(*CheckTextBatchRequest)(nil),    // 1: api.base.safe.CheckTextBatchRequest
+	(*MaskTextBatchRequest)(nil),     // 2: api.base.safe.MaskTextBatchRequest
+	(*SensitiveWordStatusReply)(nil), // 3: api.base.safe.SensitiveWordStatusReply
+	(*v1.Bool)(nil),                  // 4: api.apicommon.Bool
+	(*CheckTextBatchResponse)(nil),   // 5: api.base.safe.CheckTextBatchResponse
+	(*MaskTextBatchResponse)(nil),    // 6: api.base.safe.MaskTextBatchResponse
 }
 var file_base_safe_v1_plus_service_proto_depIdxs = []int32{
 	0, // 0: api.base.safe.BaseSafeManagePlus.GetSensitiveWordStatus:input_type -> google.protobuf.Empty
 	0, // 1: api.base.safe.BaseSafeManagePlus.ReloadSensitiveWords:input_type -> google.protobuf.Empty
-	1, // 2: api.base.safe.BaseSafeManagePlus.GetSensitiveWordStatus:output_type -> api.base.safe.SensitiveWordStatusReply
-	2, // 3: api.base.safe.BaseSafeManagePlus.ReloadSensitiveWords:output_type -> api.apicommon.Bool
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	1, // 2: api.base.safe.BaseSafeManagePlus.CheckTextBatch:input_type -> api.base.safe.CheckTextBatchRequest
+	2, // 3: api.base.safe.BaseSafeManagePlus.MaskTextBatch:input_type -> api.base.safe.MaskTextBatchRequest
+	3, // 4: api.base.safe.BaseSafeManagePlus.GetSensitiveWordStatus:output_type -> api.base.safe.SensitiveWordStatusReply
+	4, // 5: api.base.safe.BaseSafeManagePlus.ReloadSensitiveWords:output_type -> api.apicommon.Bool
+	5, // 6: api.base.safe.BaseSafeManagePlus.CheckTextBatch:output_type -> api.base.safe.CheckTextBatchResponse
+	6, // 7: api.base.safe.BaseSafeManagePlus.MaskTextBatch:output_type -> api.base.safe.MaskTextBatchResponse
+	4, // [4:8] is the sub-list for method output_type
+	0, // [0:4] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

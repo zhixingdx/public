@@ -1,0 +1,186 @@
+syntax = "proto3";
+package api.shared.frontend;
+option go_package = "github.com/zhixingdx/public/api/shared/frontend/v1;frontend";
+option java_multiple_files = true;
+option java_package = "api.shared.frontend";
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+
+// BreadcrumbItem 定义实体页面的面包屑导航项。
+message BreadcrumbItem {
+  optional string label = 1 [(buf.validate.field).string = {max_len: 255}];
+  optional string icon = 2 [(buf.validate.field).string = {max_len: 255}];
+  optional string href = 3 [(buf.validate.field).string = {max_len: 1024}];
+  optional string path = 4 [(buf.validate.field).string = {max_len: 256}];
+}
+
+// APIRequestConfig 定义实体操作关联的后端请求配置。
+message APIRequestConfig {
+  string url = 1 [(buf.validate.field).string = {max_len: 1024}];
+  string method = 2 [(buf.validate.field).string = {max_len: 16}];
+  google.protobuf.Struct params = 3;
+  google.protobuf.Struct data = 4;
+  google.protobuf.Struct headers = 5;
+}
+
+// GenerateQRCodeRequest 定义生成二维码图片的请求。
+message GenerateQRCodeRequest {
+  string value = 1 [(buf.validate.field).string = {min_len: 1, max_bytes: 2048}];
+  // 质量 1-10，默认 5（可选）
+  optional int32 quality = 2 [(buf.validate.field).int32 = {gte: 1, lte: 10}];
+}
+
+// AppViewContentRequest 按应用内稳定路径读取当前发布或显式指定的页面版本。
+message AppViewContentRequest {
+  string appID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  optional string viewVersionID = 2 [(buf.validate.field).string = {max_len: 15}];
+  string path = 3 [(buf.validate.field).string = {min_len: 1, max_len: 256}];
+}
+
+// AppContentReply 返回已发布应用的运行外观；运行面不暴露管理员及草稿指针。
+message AppContentReply {
+  string appID = 1;
+  string appVersionID = 2;
+  string title = 3;
+  string logo = 4;
+  string favicon = 5;
+  string icp = 6;
+  google.protobuf.Struct theme = 7;
+  google.protobuf.Struct layout = 8;
+  google.protobuf.Struct components = 9;
+}
+
+// ViewContentReply 返回页面选中版本的渲染配置与固定实体标识。
+message ViewContentReply {
+  string appID = 1;
+  string viewID = 2;
+  string viewVersionID = 3;
+  string title = 4;
+  google.protobuf.Struct schema = 5;
+  google.protobuf.Struct defaultValues = 6;
+  google.protobuf.Struct values = 7;
+  string entityID = 8;
+  string entityVersionID = 9;
+  string entityOp = 10;
+  string operation = 11;
+}
+
+// NamedContentRequest 按租户内稳定名称读取当前或指定已发布资源版本。
+message NamedContentRequest {
+  string name = 1 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
+  string versionID = 2 [(buf.validate.field).string = {max_len: 15}];
+}
+
+// DictionaryOptionsReply 返回按调用方语言选择后的字典选项投影。
+message DictionaryOptionsReply {
+  string dictionaryID = 1;
+  string versionID = 2;
+  repeated google.protobuf.Struct options = 3;
+}
+
+// ObjectContentReply 返回按调用方语言选择后的对象正文投影。
+message ObjectContentReply {
+  string objectID = 1;
+  string versionID = 2;
+  google.protobuf.Struct content = 3;
+}
+
+// ResourceAccessRequest 切换租户资源的私有/公开可见范围。
+message ResourceAccessRequest {
+  string resource = 1 [(buf.validate.field).string = {min_len: 1, max_len: 32}];
+  string id = 2 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  bool public = 3;
+}
+
+// ResourceStateRequest 切换租户资源的启停状态。
+message ResourceStateRequest {
+  string resource = 1 [(buf.validate.field).string = {min_len: 1, max_len: 32}];
+  string id = 2 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  bool enabled = 3;
+}
+
+// ResourceRequest 标识待归档删除的空资源 ID 或待恢复的中央归档记录 ID。
+message ResourceRequest {
+  string resource = 1 [(buf.validate.field).string = {min_len: 1, max_len: 32}];
+  string id = 2 [(buf.validate.field).string = {min_len: 1, max_len: 128}];
+}
+
+// PortalEntityAPIConfig 只公开同源 Portal 操作，不携带请求头或传输覆盖选项。
+message PortalEntityAPIConfig {
+  string url = 1;
+  string method = 2;
+  google.protobuf.Struct params = 3;
+  google.protobuf.Struct data = 4;
+}
+
+// PortalEntityConfig 是页面选中操作所需的实体渲染投影，不包含管理路由或审计身份。
+message PortalEntityConfig {
+  string idKey = 1;
+  string idsKey = 2;
+  string labelKey = 3;
+  map<string, google.protobuf.Struct> fieldsConfig = 4;
+  map<string, PortalEntityAPIConfig> api = 5;
+  google.protobuf.Struct defaultQueryValues = 6;
+  google.protobuf.Struct defaultDetailValues = 7;
+  map<string, string> i18nFieldMap = 8;
+  google.protobuf.Struct i18nInSchema = 9;
+  google.protobuf.Struct i18nOutSchema = 10;
+}
+
+// ViewEntityContentReply 关联精确页面与实体版本；不能据此绕过目标业务接口鉴权。
+message ViewEntityContentReply {
+  string appID = 1;
+  string viewID = 2;
+  string viewVersionID = 3;
+  string entityID = 4;
+  string entityVersionID = 5;
+  string operation = 6;
+  PortalEntityConfig data = 7;
+}
+
+// BindableSchemaVersionRequest 查询当前租户可用于新绑定的已发布 Schema 版本（兼容 0 默认值并限制深偏移）。
+message BindableSchemaVersionRequest {
+  string dataSchemaID = 1 [(buf.validate.field).string = {max_len: 15}];
+  string keyword = 2 [(buf.validate.field).string = {max_len: 127}];
+  int32 page = 3 [(buf.validate.field).int32 = {gte: 0, lte: 1000}];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+// SchemaReference 返回可供对象绑定的已发布 Schema 版本摘要。
+message SchemaReference {
+  string versionID = 1;
+  string dataSchemaID = 2;
+  string title = 3;
+  int64 revision = 4;
+  string contentHash = 5;
+}
+
+// BindableSchemaVersions 返回可绑定 Schema 版本分页结果。
+message BindableSchemaVersions {
+  repeated SchemaReference data = 1;
+  int64 count = 2;
+}
+
+// ObjectDataReply 返回对象正文、多语言映射与绑定 Schema 诊断结果。
+message ObjectDataReply {
+  string objectID = 1;
+  string versionID = 2;
+  string contentHash = 3;
+  string schemaVersionID = 4;
+  google.protobuf.Struct content = 5;
+  map<string, google.protobuf.Struct> contentI18n = 6;
+  // unbound、valid、unavailable、invalid；诊断不遮蔽已有正文。
+  string validationStatus = 7;
+}
+
+// SaveObjectDataRequest 按草稿版本 ID 与期望摘要 CAS 保存对象正文、多语言及精确 Schema 绑定。
+message SaveObjectDataRequest {
+  string versionID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
+  string schemaVersionID = 3 [(buf.validate.field).string = {max_len: 15}];
+  google.protobuf.Struct content = 4 [(buf.validate.field).required = true];
+  map<string, google.protobuf.Struct> contentI18n = 5 [(buf.validate.field).map = {
+    max_pairs: 32,
+    keys: {string: {min_len: 1, max_len: 35}}
+  }];
+}

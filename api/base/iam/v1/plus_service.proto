@@ -15,6 +15,8 @@ import "base/iam/v1/auto_portal_message.proto";
 import "apicommon/v1/common.proto";
 
 service BaseIamManagePlus {
+  // [仅内部 gRPC] 任务服务核验同渠道内已明确指定的有效员工。
+  rpc ValidateTaskRecipients(TaskRecipientsRequest) returns (api.apicommon.Bool);
   // 平台员工为已有租户按手机号匹配或建立员工，并授予管理员角色。
   rpc AssignTenantAdmin(AssignTenantAdminRequest) returns (AssignedTenantAdmin) {
     option (google.api.http) = { post: "/api/base/iam/manage/tenant/admin/assign" body: "*" };
@@ -135,13 +137,6 @@ service BaseIamManagePlus {
     };
   }
 
-  // 获取字典选项
-  rpc GetDictionaryOptions(OneDictionaryByNameRequest) returns (OptionsReply) {
-    option (google.api.http) = {
-      get : "/api/base/iam/manage/dictionary/options",
-    };
-  }
-
   // 获取功能模块数据（租户用）
   rpc GetModules(google.protobuf.Empty) returns (RoleMultiReply) {
     option (google.api.http) = {
@@ -200,4 +195,7 @@ service BaseIamManagePlus {
       get : "/api/base/iam/manage/staff/profileBackfill",
     };
   }
+
+  // [仅内部 gRPC] 受控服务按员工 ID 集合跨租户读取员工身份。
+  rpc QueryStaffCrossTenantNoLimit(QueryDataCrossTenantRequest) returns (StaffRowsReply);
 }

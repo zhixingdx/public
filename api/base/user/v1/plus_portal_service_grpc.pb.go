@@ -34,10 +34,10 @@ const (
 	BaseUserPortalPlus_GetTimestamp_FullMethodName                      = "/api.base.user.BaseUserPortalPlus/GetTimestamp"
 	BaseUserPortalPlus_CreateID_FullMethodName                          = "/api.base.user.BaseUserPortalPlus/CreateID"
 	BaseUserPortalPlus_GetPasswordKey_FullMethodName                    = "/api.base.user.BaseUserPortalPlus/GetPasswordKey"
-	BaseUserPortalPlus_Encrypt_FullMethodName                           = "/api.base.user.BaseUserPortalPlus/Encrypt"
 	BaseUserPortalPlus_GetUploadCredential_FullMethodName               = "/api.base.user.BaseUserPortalPlus/GetUploadCredential"
 	BaseUserPortalPlus_GetImageCaptcha_FullMethodName                   = "/api.base.user.BaseUserPortalPlus/GetImageCaptcha"
 	BaseUserPortalPlus_GetAuthConfig_FullMethodName                     = "/api.base.user.BaseUserPortalPlus/GetAuthConfig"
+	BaseUserPortalPlus_GetAuthCache_FullMethodName                      = "/api.base.user.BaseUserPortalPlus/GetAuthCache"
 	BaseUserPortalPlus_Login_FullMethodName                             = "/api.base.user.BaseUserPortalPlus/Login"
 	BaseUserPortalPlus_Join_FullMethodName                              = "/api.base.user.BaseUserPortalPlus/Join"
 	BaseUserPortalPlus_Logout_FullMethodName                            = "/api.base.user.BaseUserPortalPlus/Logout"
@@ -48,7 +48,6 @@ const (
 	BaseUserPortalPlus_LoginByPhone_FullMethodName                      = "/api.base.user.BaseUserPortalPlus/LoginByPhone"
 	BaseUserPortalPlus_GetMailCaptcha_FullMethodName                    = "/api.base.user.BaseUserPortalPlus/GetMailCaptcha"
 	BaseUserPortalPlus_LoginByMail_FullMethodName                       = "/api.base.user.BaseUserPortalPlus/LoginByMail"
-	BaseUserPortalPlus_WechatMiniCode2Session_FullMethodName            = "/api.base.user.BaseUserPortalPlus/WechatMiniCode2Session"
 	BaseUserPortalPlus_LoginByWechatMiniCode_FullMethodName             = "/api.base.user.BaseUserPortalPlus/LoginByWechatMiniCode"
 	BaseUserPortalPlus_LoginByWechatMiniPhone_FullMethodName            = "/api.base.user.BaseUserPortalPlus/LoginByWechatMiniPhone"
 	BaseUserPortalPlus_BindPhone_FullMethodName                         = "/api.base.user.BaseUserPortalPlus/BindPhone"
@@ -77,14 +76,17 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseUserPortalPlusClient interface {
-	// 以下查询仅供受信业务服务通过 gRPC 使用。
+	// 供受信业务服务通过内部 gRPC 读取未脱敏用户详情。
 	DetailUserWithoutMask(ctx context.Context, in *ResourceIDRequest, opts ...grpc.CallOption) (*UserDetailReply, error)
+	// 供受信业务服务通过内部 gRPC 查询未脱敏第三方账号绑定。
 	QueryThirdOAuthAccountWithoutMask(ctx context.Context, in *AccountLookupRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountMultiReply, error)
+	// 供受信业务服务通过内部 gRPC 按精确条件查询单个用户。
 	QueryOneUser(ctx context.Context, in *UserLookupRequest, opts ...grpc.CallOption) (*UserDetailReply, error)
 	// 内部租户选择器凭用户令牌取应用的供应商范围。
 	ResolveOAuthAccess(ctx context.Context, in *OAuthAccessTokenParamsRequest, opts ...grpc.CallOption) (*OAuthAccessReply, error)
+	// 读取全局应用允许的供应商范围缓存。
 	GetAppCache(ctx context.Context, in *ResourceIDRequest, opts ...grpc.CallOption) (*AppSupplierAccessReply, error)
-	// 登录页仅读应用展示字段。
+	// [免鉴权] 登录页仅读应用展示字段。
 	GetAppDisplay(ctx context.Context, in *ResourceIDRequest, opts ...grpc.CallOption) (*AppDisplayReply, error)
 	// [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Str, error)
@@ -92,14 +94,14 @@ type BaseUserPortalPlusClient interface {
 	CreateID(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Str, error)
 	// [免鉴权] 为已登记的客户端签发五分钟内有效的单次口令挑战与公钥。响应禁止缓存。
 	GetPasswordKey(ctx context.Context, in *PasswordKeyRequest, opts ...grpc.CallOption) (*PasswordKeyReply, error)
-	// [免权限] 加密数据
-	Encrypt(ctx context.Context, in *EncryptRequest, opts ...grpc.CallOption) (*v1.Str, error)
 	// [免权限] 获取上传凭证
 	GetUploadCredential(ctx context.Context, in *v11.GetUploadCredentialByMicroRequest, opts ...grpc.CallOption) (*v11.GetUploadCredentialReply, error)
 	// [免鉴权] 获取图片验证码
 	GetImageCaptcha(ctx context.Context, in *ImageRequest, opts ...grpc.CallOption) (*v12.ImageCaptchaReply, error)
-	// [免鉴权] 获取当前租户的认证公开配置
+	// [免鉴权] 获取全局认证公开配置
 	GetAuthConfig(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthConfigReply, error)
+	// [免权限] 获取全局认证配置详情缓存
+	GetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthPortalDetailReply, error)
 	// [免鉴权] 账号登录 基于安全考虑默认不开启
 	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*UserAuthReply, error)
 	// [免鉴权] 账号注册 基于安全考虑默认不开启
@@ -122,8 +124,6 @@ type BaseUserPortalPlusClient interface {
 	GetMailCaptcha(ctx context.Context, in *MailCaptchaRequest, opts ...grpc.CallOption) (*v12.IssueChallengeResponse, error)
 	// [免鉴权] 通过邮箱验证码登录
 	LoginByMail(ctx context.Context, in *MailRequest, opts ...grpc.CallOption) (*UserAuthReply, error)
-	// [免鉴权] 微信小程序 code2Session
-	WechatMiniCode2Session(ctx context.Context, in *v13.MiniCode2SessionRequest, opts ...grpc.CallOption) (*v13.MiniCode2SessionReply, error)
 	// [免鉴权] 通过微信小程序 code 登录
 	LoginByWechatMiniCode(ctx context.Context, in *v13.MiniCode2SessionRequest, opts ...grpc.CallOption) (*UserAuthReply, error)
 	// [免鉴权] 通过微信小程序手机号登录
@@ -269,16 +269,6 @@ func (c *baseUserPortalPlusClient) GetPasswordKey(ctx context.Context, in *Passw
 	return out, nil
 }
 
-func (c *baseUserPortalPlusClient) Encrypt(ctx context.Context, in *EncryptRequest, opts ...grpc.CallOption) (*v1.Str, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Str)
-	err := c.cc.Invoke(ctx, BaseUserPortalPlus_Encrypt_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseUserPortalPlusClient) GetUploadCredential(ctx context.Context, in *v11.GetUploadCredentialByMicroRequest, opts ...grpc.CallOption) (*v11.GetUploadCredentialReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v11.GetUploadCredentialReply)
@@ -303,6 +293,16 @@ func (c *baseUserPortalPlusClient) GetAuthConfig(ctx context.Context, in *emptyp
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AuthConfigReply)
 	err := c.cc.Invoke(ctx, BaseUserPortalPlus_GetAuthConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserPortalPlusClient) GetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthPortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AuthPortalDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserPortalPlus_GetAuthCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -403,16 +403,6 @@ func (c *baseUserPortalPlusClient) LoginByMail(ctx context.Context, in *MailRequ
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UserAuthReply)
 	err := c.cc.Invoke(ctx, BaseUserPortalPlus_LoginByMail_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserPortalPlusClient) WechatMiniCode2Session(ctx context.Context, in *v13.MiniCode2SessionRequest, opts ...grpc.CallOption) (*v13.MiniCode2SessionReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v13.MiniCode2SessionReply)
-	err := c.cc.Invoke(ctx, BaseUserPortalPlus_WechatMiniCode2Session_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -643,14 +633,17 @@ func (c *baseUserPortalPlusClient) OAuthGetUserInfo(ctx context.Context, in *OAu
 // All implementations must embed UnimplementedBaseUserPortalPlusServer
 // for forward compatibility.
 type BaseUserPortalPlusServer interface {
-	// 以下查询仅供受信业务服务通过 gRPC 使用。
+	// 供受信业务服务通过内部 gRPC 读取未脱敏用户详情。
 	DetailUserWithoutMask(context.Context, *ResourceIDRequest) (*UserDetailReply, error)
+	// 供受信业务服务通过内部 gRPC 查询未脱敏第三方账号绑定。
 	QueryThirdOAuthAccountWithoutMask(context.Context, *AccountLookupRequest) (*ThirdOAuthAccountMultiReply, error)
+	// 供受信业务服务通过内部 gRPC 按精确条件查询单个用户。
 	QueryOneUser(context.Context, *UserLookupRequest) (*UserDetailReply, error)
 	// 内部租户选择器凭用户令牌取应用的供应商范围。
 	ResolveOAuthAccess(context.Context, *OAuthAccessTokenParamsRequest) (*OAuthAccessReply, error)
+	// 读取全局应用允许的供应商范围缓存。
 	GetAppCache(context.Context, *ResourceIDRequest) (*AppSupplierAccessReply, error)
-	// 登录页仅读应用展示字段。
+	// [免鉴权] 登录页仅读应用展示字段。
 	GetAppDisplay(context.Context, *ResourceIDRequest) (*AppDisplayReply, error)
 	// [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(context.Context, *emptypb.Empty) (*v1.Str, error)
@@ -658,14 +651,14 @@ type BaseUserPortalPlusServer interface {
 	CreateID(context.Context, *emptypb.Empty) (*v1.Str, error)
 	// [免鉴权] 为已登记的客户端签发五分钟内有效的单次口令挑战与公钥。响应禁止缓存。
 	GetPasswordKey(context.Context, *PasswordKeyRequest) (*PasswordKeyReply, error)
-	// [免权限] 加密数据
-	Encrypt(context.Context, *EncryptRequest) (*v1.Str, error)
 	// [免权限] 获取上传凭证
 	GetUploadCredential(context.Context, *v11.GetUploadCredentialByMicroRequest) (*v11.GetUploadCredentialReply, error)
 	// [免鉴权] 获取图片验证码
 	GetImageCaptcha(context.Context, *ImageRequest) (*v12.ImageCaptchaReply, error)
-	// [免鉴权] 获取当前租户的认证公开配置
+	// [免鉴权] 获取全局认证公开配置
 	GetAuthConfig(context.Context, *emptypb.Empty) (*AuthConfigReply, error)
+	// [免权限] 获取全局认证配置详情缓存
+	GetAuthCache(context.Context, *emptypb.Empty) (*AuthPortalDetailReply, error)
 	// [免鉴权] 账号登录 基于安全考虑默认不开启
 	Login(context.Context, *LoginRequest) (*UserAuthReply, error)
 	// [免鉴权] 账号注册 基于安全考虑默认不开启
@@ -688,8 +681,6 @@ type BaseUserPortalPlusServer interface {
 	GetMailCaptcha(context.Context, *MailCaptchaRequest) (*v12.IssueChallengeResponse, error)
 	// [免鉴权] 通过邮箱验证码登录
 	LoginByMail(context.Context, *MailRequest) (*UserAuthReply, error)
-	// [免鉴权] 微信小程序 code2Session
-	WechatMiniCode2Session(context.Context, *v13.MiniCode2SessionRequest) (*v13.MiniCode2SessionReply, error)
 	// [免鉴权] 通过微信小程序 code 登录
 	LoginByWechatMiniCode(context.Context, *v13.MiniCode2SessionRequest) (*UserAuthReply, error)
 	// [免鉴权] 通过微信小程序手机号登录
@@ -772,9 +763,6 @@ func (UnimplementedBaseUserPortalPlusServer) CreateID(context.Context, *emptypb.
 func (UnimplementedBaseUserPortalPlusServer) GetPasswordKey(context.Context, *PasswordKeyRequest) (*PasswordKeyReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPasswordKey not implemented")
 }
-func (UnimplementedBaseUserPortalPlusServer) Encrypt(context.Context, *EncryptRequest) (*v1.Str, error) {
-	return nil, status.Error(codes.Unimplemented, "method Encrypt not implemented")
-}
 func (UnimplementedBaseUserPortalPlusServer) GetUploadCredential(context.Context, *v11.GetUploadCredentialByMicroRequest) (*v11.GetUploadCredentialReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetUploadCredential not implemented")
 }
@@ -783,6 +771,9 @@ func (UnimplementedBaseUserPortalPlusServer) GetImageCaptcha(context.Context, *I
 }
 func (UnimplementedBaseUserPortalPlusServer) GetAuthConfig(context.Context, *emptypb.Empty) (*AuthConfigReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAuthConfig not implemented")
+}
+func (UnimplementedBaseUserPortalPlusServer) GetAuthCache(context.Context, *emptypb.Empty) (*AuthPortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAuthCache not implemented")
 }
 func (UnimplementedBaseUserPortalPlusServer) Login(context.Context, *LoginRequest) (*UserAuthReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method Login not implemented")
@@ -813,9 +804,6 @@ func (UnimplementedBaseUserPortalPlusServer) GetMailCaptcha(context.Context, *Ma
 }
 func (UnimplementedBaseUserPortalPlusServer) LoginByMail(context.Context, *MailRequest) (*UserAuthReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method LoginByMail not implemented")
-}
-func (UnimplementedBaseUserPortalPlusServer) WechatMiniCode2Session(context.Context, *v13.MiniCode2SessionRequest) (*v13.MiniCode2SessionReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method WechatMiniCode2Session not implemented")
 }
 func (UnimplementedBaseUserPortalPlusServer) LoginByWechatMiniCode(context.Context, *v13.MiniCode2SessionRequest) (*UserAuthReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method LoginByWechatMiniCode not implemented")
@@ -1066,24 +1054,6 @@ func _BaseUserPortalPlus_GetPasswordKey_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserPortalPlus_Encrypt_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EncryptRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserPortalPlusServer).Encrypt(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserPortalPlus_Encrypt_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserPortalPlusServer).Encrypt(ctx, req.(*EncryptRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseUserPortalPlus_GetUploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(v11.GetUploadCredentialByMicroRequest)
 	if err := dec(in); err != nil {
@@ -1134,6 +1104,24 @@ func _BaseUserPortalPlus_GetAuthConfig_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseUserPortalPlusServer).GetAuthConfig(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserPortalPlus_GetAuthCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserPortalPlusServer).GetAuthCache(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserPortalPlus_GetAuthCache_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserPortalPlusServer).GetAuthCache(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1314,24 +1302,6 @@ func _BaseUserPortalPlus_LoginByMail_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseUserPortalPlusServer).LoginByMail(ctx, req.(*MailRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserPortalPlus_WechatMiniCode2Session_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v13.MiniCode2SessionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserPortalPlusServer).WechatMiniCode2Session(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserPortalPlus_WechatMiniCode2Session_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserPortalPlusServer).WechatMiniCode2Session(ctx, req.(*v13.MiniCode2SessionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1776,10 +1746,6 @@ var BaseUserPortalPlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseUserPortalPlus_GetPasswordKey_Handler,
 		},
 		{
-			MethodName: "Encrypt",
-			Handler:    _BaseUserPortalPlus_Encrypt_Handler,
-		},
-		{
 			MethodName: "GetUploadCredential",
 			Handler:    _BaseUserPortalPlus_GetUploadCredential_Handler,
 		},
@@ -1790,6 +1756,10 @@ var BaseUserPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAuthConfig",
 			Handler:    _BaseUserPortalPlus_GetAuthConfig_Handler,
+		},
+		{
+			MethodName: "GetAuthCache",
+			Handler:    _BaseUserPortalPlus_GetAuthCache_Handler,
 		},
 		{
 			MethodName: "Login",
@@ -1830,10 +1800,6 @@ var BaseUserPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "LoginByMail",
 			Handler:    _BaseUserPortalPlus_LoginByMail_Handler,
-		},
-		{
-			MethodName: "WechatMiniCode2Session",
-			Handler:    _BaseUserPortalPlus_WechatMiniCode2Session_Handler,
 		},
 		{
 			MethodName: "LoginByWechatMiniCode",

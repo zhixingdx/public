@@ -25,63 +25,59 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseIamPortalPlus_GetPasswordKey_FullMethodName                    = "/api.base.iam.BaseIamPortalPlus/GetPasswordKey"
-	BaseIamPortalPlus_GetUserBindStaffs_FullMethodName                 = "/api.base.iam.BaseIamPortalPlus/GetUserBindStaffs"
-	BaseIamPortalPlus_AutoCreateStaffForPlatformUser_FullMethodName    = "/api.base.iam.BaseIamPortalPlus/AutoCreateStaffForPlatformUser"
-	BaseIamPortalPlus_LoginByUser_FullMethodName                       = "/api.base.iam.BaseIamPortalPlus/LoginByUser"
-	BaseIamPortalPlus_GetImageCaptcha_FullMethodName                   = "/api.base.iam.BaseIamPortalPlus/GetImageCaptcha"
-	BaseIamPortalPlus_Login_FullMethodName                             = "/api.base.iam.BaseIamPortalPlus/Login"
-	BaseIamPortalPlus_Logout_FullMethodName                            = "/api.base.iam.BaseIamPortalPlus/Logout"
-	BaseIamPortalPlus_ChangePassword_FullMethodName                    = "/api.base.iam.BaseIamPortalPlus/ChangePassword"
-	BaseIamPortalPlus_GetStaffInfo_FullMethodName                      = "/api.base.iam.BaseIamPortalPlus/GetStaffInfo"
-	BaseIamPortalPlus_GetTimestamp_FullMethodName                      = "/api.base.iam.BaseIamPortalPlus/GetTimestamp"
-	BaseIamPortalPlus_CreateID_FullMethodName                          = "/api.base.iam.BaseIamPortalPlus/CreateID"
-	BaseIamPortalPlus_MyMenu_FullMethodName                            = "/api.base.iam.BaseIamPortalPlus/MyMenu"
-	BaseIamPortalPlus_CheckStaffPermission_FullMethodName              = "/api.base.iam.BaseIamPortalPlus/CheckStaffPermission"
-	BaseIamPortalPlus_GetStaffRole_FullMethodName                      = "/api.base.iam.BaseIamPortalPlus/GetStaffRole"
-	BaseIamPortalPlus_GetStaffPolicies_FullMethodName                  = "/api.base.iam.BaseIamPortalPlus/GetStaffPolicies"
-	BaseIamPortalPlus_GetStaffOperations_FullMethodName                = "/api.base.iam.BaseIamPortalPlus/GetStaffOperations"
-	BaseIamPortalPlus_GetTenantPolicies_FullMethodName                 = "/api.base.iam.BaseIamPortalPlus/GetTenantPolicies"
-	BaseIamPortalPlus_GetTenantPoliciesTree_FullMethodName             = "/api.base.iam.BaseIamPortalPlus/GetTenantPoliciesTree"
-	BaseIamPortalPlus_GetMergedRoleTree_FullMethodName                 = "/api.base.iam.BaseIamPortalPlus/GetMergedRoleTree"
-	BaseIamPortalPlus_GetRolePolicies_FullMethodName                   = "/api.base.iam.BaseIamPortalPlus/GetRolePolicies"
-	BaseIamPortalPlus_GetPrivateRolePolicies_FullMethodName            = "/api.base.iam.BaseIamPortalPlus/GetPrivateRolePolicies"
-	BaseIamPortalPlus_AddPrivateRolePolicies_FullMethodName            = "/api.base.iam.BaseIamPortalPlus/AddPrivateRolePolicies"
-	BaseIamPortalPlus_DelPrivateRolePolicies_FullMethodName            = "/api.base.iam.BaseIamPortalPlus/DelPrivateRolePolicies"
-	BaseIamPortalPlus_GetPrivateRoleOperations_FullMethodName          = "/api.base.iam.BaseIamPortalPlus/GetPrivateRoleOperations"
-	BaseIamPortalPlus_UpdateStaffRole_FullMethodName                   = "/api.base.iam.BaseIamPortalPlus/UpdateStaffRole"
-	BaseIamPortalPlus_GetRoleStaffs_FullMethodName                     = "/api.base.iam.BaseIamPortalPlus/GetRoleStaffs"
-	BaseIamPortalPlus_UpdateRoleStaff_FullMethodName                   = "/api.base.iam.BaseIamPortalPlus/UpdateRoleStaff"
-	BaseIamPortalPlus_DelRoleStaff_FullMethodName                      = "/api.base.iam.BaseIamPortalPlus/DelRoleStaff"
-	BaseIamPortalPlus_AddRoleStaff_FullMethodName                      = "/api.base.iam.BaseIamPortalPlus/AddRoleStaff"
-	BaseIamPortalPlus_GetUploadCredential_FullMethodName               = "/api.base.iam.BaseIamPortalPlus/GetUploadCredential"
-	BaseIamPortalPlus_GetDictionaryOptions_FullMethodName              = "/api.base.iam.BaseIamPortalPlus/GetDictionaryOptions"
-	BaseIamPortalPlus_GetDepartmentStaffs_FullMethodName               = "/api.base.iam.BaseIamPortalPlus/GetDepartmentStaffs"
-	BaseIamPortalPlus_CreateInviteLink_FullMethodName                  = "/api.base.iam.BaseIamPortalPlus/CreateInviteLink"
-	BaseIamPortalPlus_VerifyInviteLink_FullMethodName                  = "/api.base.iam.BaseIamPortalPlus/VerifyInviteLink"
-	BaseIamPortalPlus_ListGroupStaff_FullMethodName                    = "/api.base.iam.BaseIamPortalPlus/ListGroupStaff"
-	BaseIamPortalPlus_DelGroupStaffByGroupIDAndStaffs_FullMethodName   = "/api.base.iam.BaseIamPortalPlus/DelGroupStaffByGroupIDAndStaffs"
-	BaseIamPortalPlus_QueryAccessibleDepartments_FullMethodName        = "/api.base.iam.BaseIamPortalPlus/QueryAccessibleDepartments"
-	BaseIamPortalPlus_ListMyStaffs_FullMethodName                      = "/api.base.iam.BaseIamPortalPlus/ListMyStaffs"
-	BaseIamPortalPlus_QueryAccessibleStaffs_FullMethodName             = "/api.base.iam.BaseIamPortalPlus/QueryAccessibleStaffs"
-	BaseIamPortalPlus_QueryDepartmentCrossTenantNoLimit_FullMethodName = "/api.base.iam.BaseIamPortalPlus/QueryDepartmentCrossTenantNoLimit"
-	BaseIamPortalPlus_QueryStaffCrossTenantNoLimit_FullMethodName      = "/api.base.iam.BaseIamPortalPlus/QueryStaffCrossTenantNoLimit"
-	BaseIamPortalPlus_ListStaffRecords_FullMethodName                  = "/api.base.iam.BaseIamPortalPlus/ListStaffRecords"
-	BaseIamPortalPlus_OAuthGetUserTenants_FullMethodName               = "/api.base.iam.BaseIamPortalPlus/OAuthGetUserTenants"
-	BaseIamPortalPlus_ListThirdOAuthProviders_FullMethodName           = "/api.base.iam.BaseIamPortalPlus/ListThirdOAuthProviders"
-	BaseIamPortalPlus_ThirdOAuthAccessToken_FullMethodName             = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthAccessToken"
-	BaseIamPortalPlus_ThirdOAuthRefreshToken_FullMethodName            = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthRefreshToken"
-	BaseIamPortalPlus_ThirdOAuthProviderAccount_FullMethodName         = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthProviderAccount"
-	BaseIamPortalPlus_ThirdOAuthStaffLoginByCode_FullMethodName        = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthStaffLoginByCode"
-	BaseIamPortalPlus_DetailConfStorage_FullMethodName                 = "/api.base.iam.BaseIamPortalPlus/DetailConfStorage"
-	BaseIamPortalPlus_EditConfStorage_FullMethodName                   = "/api.base.iam.BaseIamPortalPlus/EditConfStorage"
+	BaseIamPortalPlus_GetPasswordKey_FullMethodName                  = "/api.base.iam.BaseIamPortalPlus/GetPasswordKey"
+	BaseIamPortalPlus_GetUserBindStaffs_FullMethodName               = "/api.base.iam.BaseIamPortalPlus/GetUserBindStaffs"
+	BaseIamPortalPlus_AutoCreateStaffForPlatformUser_FullMethodName  = "/api.base.iam.BaseIamPortalPlus/AutoCreateStaffForPlatformUser"
+	BaseIamPortalPlus_LoginByUser_FullMethodName                     = "/api.base.iam.BaseIamPortalPlus/LoginByUser"
+	BaseIamPortalPlus_GetImageCaptcha_FullMethodName                 = "/api.base.iam.BaseIamPortalPlus/GetImageCaptcha"
+	BaseIamPortalPlus_Login_FullMethodName                           = "/api.base.iam.BaseIamPortalPlus/Login"
+	BaseIamPortalPlus_Logout_FullMethodName                          = "/api.base.iam.BaseIamPortalPlus/Logout"
+	BaseIamPortalPlus_ChangePassword_FullMethodName                  = "/api.base.iam.BaseIamPortalPlus/ChangePassword"
+	BaseIamPortalPlus_ResetStaffPassword_FullMethodName              = "/api.base.iam.BaseIamPortalPlus/ResetStaffPassword"
+	BaseIamPortalPlus_GetStaffInfo_FullMethodName                    = "/api.base.iam.BaseIamPortalPlus/GetStaffInfo"
+	BaseIamPortalPlus_GetTimestamp_FullMethodName                    = "/api.base.iam.BaseIamPortalPlus/GetTimestamp"
+	BaseIamPortalPlus_CreateID_FullMethodName                        = "/api.base.iam.BaseIamPortalPlus/CreateID"
+	BaseIamPortalPlus_MyMenu_FullMethodName                          = "/api.base.iam.BaseIamPortalPlus/MyMenu"
+	BaseIamPortalPlus_CheckStaffPermission_FullMethodName            = "/api.base.iam.BaseIamPortalPlus/CheckStaffPermission"
+	BaseIamPortalPlus_GetStaffRole_FullMethodName                    = "/api.base.iam.BaseIamPortalPlus/GetStaffRole"
+	BaseIamPortalPlus_GetStaffPolicies_FullMethodName                = "/api.base.iam.BaseIamPortalPlus/GetStaffPolicies"
+	BaseIamPortalPlus_GetStaffOperations_FullMethodName              = "/api.base.iam.BaseIamPortalPlus/GetStaffOperations"
+	BaseIamPortalPlus_GetTenantPolicies_FullMethodName               = "/api.base.iam.BaseIamPortalPlus/GetTenantPolicies"
+	BaseIamPortalPlus_GetTenantPoliciesTree_FullMethodName           = "/api.base.iam.BaseIamPortalPlus/GetTenantPoliciesTree"
+	BaseIamPortalPlus_GetMergedRoleTree_FullMethodName               = "/api.base.iam.BaseIamPortalPlus/GetMergedRoleTree"
+	BaseIamPortalPlus_GetRolePolicies_FullMethodName                 = "/api.base.iam.BaseIamPortalPlus/GetRolePolicies"
+	BaseIamPortalPlus_GetPrivateRolePolicies_FullMethodName          = "/api.base.iam.BaseIamPortalPlus/GetPrivateRolePolicies"
+	BaseIamPortalPlus_AddPrivateRolePolicies_FullMethodName          = "/api.base.iam.BaseIamPortalPlus/AddPrivateRolePolicies"
+	BaseIamPortalPlus_DelPrivateRolePolicies_FullMethodName          = "/api.base.iam.BaseIamPortalPlus/DelPrivateRolePolicies"
+	BaseIamPortalPlus_GetPrivateRoleOperations_FullMethodName        = "/api.base.iam.BaseIamPortalPlus/GetPrivateRoleOperations"
+	BaseIamPortalPlus_UpdateStaffRole_FullMethodName                 = "/api.base.iam.BaseIamPortalPlus/UpdateStaffRole"
+	BaseIamPortalPlus_GetRoleStaffs_FullMethodName                   = "/api.base.iam.BaseIamPortalPlus/GetRoleStaffs"
+	BaseIamPortalPlus_UpdateRoleStaff_FullMethodName                 = "/api.base.iam.BaseIamPortalPlus/UpdateRoleStaff"
+	BaseIamPortalPlus_DelRoleStaff_FullMethodName                    = "/api.base.iam.BaseIamPortalPlus/DelRoleStaff"
+	BaseIamPortalPlus_AddRoleStaff_FullMethodName                    = "/api.base.iam.BaseIamPortalPlus/AddRoleStaff"
+	BaseIamPortalPlus_GetUploadCredential_FullMethodName             = "/api.base.iam.BaseIamPortalPlus/GetUploadCredential"
+	BaseIamPortalPlus_GetDepartmentStaffs_FullMethodName             = "/api.base.iam.BaseIamPortalPlus/GetDepartmentStaffs"
+	BaseIamPortalPlus_CreateInviteLink_FullMethodName                = "/api.base.iam.BaseIamPortalPlus/CreateInviteLink"
+	BaseIamPortalPlus_VerifyInviteLink_FullMethodName                = "/api.base.iam.BaseIamPortalPlus/VerifyInviteLink"
+	BaseIamPortalPlus_ListGroupStaff_FullMethodName                  = "/api.base.iam.BaseIamPortalPlus/ListGroupStaff"
+	BaseIamPortalPlus_DelGroupStaffByGroupIDAndStaffs_FullMethodName = "/api.base.iam.BaseIamPortalPlus/DelGroupStaffByGroupIDAndStaffs"
+	BaseIamPortalPlus_QueryAccessibleDepartments_FullMethodName      = "/api.base.iam.BaseIamPortalPlus/QueryAccessibleDepartments"
+	BaseIamPortalPlus_ListMyStaffs_FullMethodName                    = "/api.base.iam.BaseIamPortalPlus/ListMyStaffs"
+	BaseIamPortalPlus_QueryAccessibleStaffs_FullMethodName           = "/api.base.iam.BaseIamPortalPlus/QueryAccessibleStaffs"
+	BaseIamPortalPlus_ListStaffRecords_FullMethodName                = "/api.base.iam.BaseIamPortalPlus/ListStaffRecords"
+	BaseIamPortalPlus_OAuthGetUserTenants_FullMethodName             = "/api.base.iam.BaseIamPortalPlus/OAuthGetUserTenants"
+	BaseIamPortalPlus_ListThirdOAuthProviders_FullMethodName         = "/api.base.iam.BaseIamPortalPlus/ListThirdOAuthProviders"
+	BaseIamPortalPlus_ThirdOAuthAccessToken_FullMethodName           = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthAccessToken"
+	BaseIamPortalPlus_ThirdOAuthRefreshToken_FullMethodName          = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthRefreshToken"
+	BaseIamPortalPlus_ThirdOAuthProviderAccount_FullMethodName       = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthProviderAccount"
+	BaseIamPortalPlus_ThirdOAuthStaffLoginByCode_FullMethodName      = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthStaffLoginByCode"
 )
 
 // BaseIamPortalPlusClient is the client API for BaseIamPortalPlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseIamPortalPlusClient interface {
-	// 员工口令信封，IAM 单独签发一次性挑战。
+	// [免鉴权] 员工口令信封，IAM 单独签发一次性挑战。
 	GetPasswordKey(ctx context.Context, in *v1.PasswordKeyRequest, opts ...grpc.CallOption) (*v1.PasswordKeyReply, error)
 	// [免鉴权]
 	// 获取用户名下的租户员工及当前渠道个人版候选；未加入的候选只有租户信息，员工
@@ -95,17 +91,19 @@ type BaseIamPortalPlusClient interface {
 	GetImageCaptcha(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.ImageCaptchaReply, error)
 	// [免鉴权] 员工账号登录
 	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*AuthReply, error)
-	// [免鉴权] 退出登录
+	// [免权限] 退出登录
 	Logout(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v12.Bool, error)
-	// [免鉴权] 修改密码
+	// [免权限] 修改密码
 	ChangePassword(ctx context.Context, in *ChangePasswordRequest, opts ...grpc.CallOption) (*v12.Bool, error)
-	// [免鉴权] 获取员工信息
+	// 重置本级或受控下级单位员工密码（需管理员操作权限，使用单次 JWE 口令信封）
+	ResetStaffPassword(ctx context.Context, in *ResetStaffPasswordRequest, opts ...grpc.CallOption) (*v12.Bool, error)
+	// [免权限] 获取员工信息
 	GetStaffInfo(ctx context.Context, in *StaffInfoRequest, opts ...grpc.CallOption) (*AuthReply, error)
 	// [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v12.Str, error)
 	// [免鉴权] 创建 ID
 	CreateID(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v12.Str, error)
-	// [免鉴权] 获取我的菜单
+	// [免权限] 获取我的菜单
 	MyMenu(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*MenusReply, error)
 	// 检查员工是否有权限（走操作项+策略模式，供鉴权中间件调用）
 	CheckStaffPermission(ctx context.Context, in *CheckStaffPermissionRequest, opts ...grpc.CallOption) (*v12.Bool, error)
@@ -141,10 +139,8 @@ type BaseIamPortalPlusClient interface {
 	DelRoleStaff(ctx context.Context, in *RoleStaffRequest, opts ...grpc.CallOption) (*v12.Bool, error)
 	// 添加角色的员工
 	AddRoleStaff(ctx context.Context, in *RoleStaffRequest, opts ...grpc.CallOption) (*v12.Bool, error)
-	// [免鉴权] 获取上传凭证
+	// [免权限] 获取上传凭证
 	GetUploadCredential(ctx context.Context, in *v13.GetUploadCredentialByMicroRequest, opts ...grpc.CallOption) (*v13.GetUploadCredentialReply, error)
-	// [免鉴权] 获取字典选项
-	GetDictionaryOptions(ctx context.Context, in *OneDictionaryByNameRequest, opts ...grpc.CallOption) (*OptionsReply, error)
 	// 获取部门下的员工信息
 	GetDepartmentStaffs(ctx context.Context, in *GetDepartmentStaffsRequest, opts ...grpc.CallOption) (*StaffPortalRowsReply, error)
 	// 生成员工邀请码
@@ -155,18 +151,14 @@ type BaseIamPortalPlusClient interface {
 	ListGroupStaff(ctx context.Context, in *GroupRelPortalRequest, opts ...grpc.CallOption) (*StaffPortalListReply, error)
 	// 删除校验组下的老师
 	DelGroupStaffByGroupIDAndStaffs(ctx context.Context, in *DelGroupRelPortalRequest, opts ...grpc.CallOption) (*v12.Bool, error)
-	// [免鉴权] 获取可访问租户的部门公开信息
-	QueryAccessibleDepartments(ctx context.Context, in *QueryDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentPublicMultiReply, error)
-	// [免鉴权] 获取当前租户的员工信息列表
+	// [免权限] 获取可访问租户的部门公开信息
+	QueryAccessibleDepartments(ctx context.Context, in *QueryDepartmentPortalCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentPublicMultiReply, error)
+	// [免权限] 获取当前租户的员工信息列表
 	ListMyStaffs(ctx context.Context, in *ListStaffPortalRequest, opts ...grpc.CallOption) (*StaffPortalListReply, error)
-	// [免鉴权] 获取可访问租户的员工公开信息
-	QueryAccessibleStaffs(ctx context.Context, in *QueryStaffCrossTenantRequest, opts ...grpc.CallOption) (*StaffPublicMultiReply, error)
-	// 跨租户查询所有部门（无限制）
-	QueryDepartmentCrossTenantNoLimit(ctx context.Context, in *QueryDataCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentMultiReply, error)
-	// 跨租户查询所有员工（无限制）
-	QueryStaffCrossTenantNoLimit(ctx context.Context, in *QueryDataCrossTenantRequest, opts ...grpc.CallOption) (*StaffRowsReply, error)
+	// [免权限] 获取可访问租户的员工公开信息
+	QueryAccessibleStaffs(ctx context.Context, in *QueryStaffPortalCrossTenantRequest, opts ...grpc.CallOption) (*StaffPublicMultiReply, error)
 	// 租户查询范围内的员工档案列表
-	ListStaffRecords(ctx context.Context, in *ListStaffCrossTenantRequest, opts ...grpc.CallOption) (*ListStaffRecordsReply, error)
+	ListStaffRecords(ctx context.Context, in *ListStaffPortalCrossTenantRequest, opts ...grpc.CallOption) (*ListStaffRecordsReply, error)
 	// [免鉴权] OAuth 通过 access token 获取用户绑定的租户员工信息 包含权限
 	OAuthGetUserTenants(ctx context.Context, in *OAuthAccessTokenParamsRequest, opts ...grpc.CallOption) (*OAuthGetUserTenantsReply, error)
 	// [免鉴权] 获取当前租户可用的第三方 OAuth 员工登录项
@@ -179,10 +171,6 @@ type BaseIamPortalPlusClient interface {
 	ThirdOAuthProviderAccount(ctx context.Context, in *ThirdOAuthProviderAccountRequest, opts ...grpc.CallOption) (*structpb.Struct, error)
 	// [免鉴权] 第三方 OAuth 授权码登录员工
 	ThirdOAuthStaffLoginByCode(ctx context.Context, in *ThirdOAuthAccessTokenRequest, opts ...grpc.CallOption) (*AuthReply, error)
-	// 存储配置项详情（整体配置）
-	DetailConfStorage(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*StorageConf, error)
-	// 存储配置项编辑（整体配置）
-	EditConfStorage(ctx context.Context, in *StorageConf, opts ...grpc.CallOption) (*StorageConf, error)
 }
 
 type baseIamPortalPlusClient struct {
@@ -267,6 +255,16 @@ func (c *baseIamPortalPlusClient) ChangePassword(ctx context.Context, in *Change
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v12.Bool)
 	err := c.cc.Invoke(ctx, BaseIamPortalPlus_ChangePassword_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseIamPortalPlusClient) ResetStaffPassword(ctx context.Context, in *ResetStaffPasswordRequest, opts ...grpc.CallOption) (*v12.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v12.Bool)
+	err := c.cc.Invoke(ctx, BaseIamPortalPlus_ResetStaffPassword_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -493,16 +491,6 @@ func (c *baseIamPortalPlusClient) GetUploadCredential(ctx context.Context, in *v
 	return out, nil
 }
 
-func (c *baseIamPortalPlusClient) GetDictionaryOptions(ctx context.Context, in *OneDictionaryByNameRequest, opts ...grpc.CallOption) (*OptionsReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(OptionsReply)
-	err := c.cc.Invoke(ctx, BaseIamPortalPlus_GetDictionaryOptions_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseIamPortalPlusClient) GetDepartmentStaffs(ctx context.Context, in *GetDepartmentStaffsRequest, opts ...grpc.CallOption) (*StaffPortalRowsReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(StaffPortalRowsReply)
@@ -553,7 +541,7 @@ func (c *baseIamPortalPlusClient) DelGroupStaffByGroupIDAndStaffs(ctx context.Co
 	return out, nil
 }
 
-func (c *baseIamPortalPlusClient) QueryAccessibleDepartments(ctx context.Context, in *QueryDepartmentCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentPublicMultiReply, error) {
+func (c *baseIamPortalPlusClient) QueryAccessibleDepartments(ctx context.Context, in *QueryDepartmentPortalCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentPublicMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DepartmentPublicMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamPortalPlus_QueryAccessibleDepartments_FullMethodName, in, out, cOpts...)
@@ -573,7 +561,7 @@ func (c *baseIamPortalPlusClient) ListMyStaffs(ctx context.Context, in *ListStaf
 	return out, nil
 }
 
-func (c *baseIamPortalPlusClient) QueryAccessibleStaffs(ctx context.Context, in *QueryStaffCrossTenantRequest, opts ...grpc.CallOption) (*StaffPublicMultiReply, error) {
+func (c *baseIamPortalPlusClient) QueryAccessibleStaffs(ctx context.Context, in *QueryStaffPortalCrossTenantRequest, opts ...grpc.CallOption) (*StaffPublicMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(StaffPublicMultiReply)
 	err := c.cc.Invoke(ctx, BaseIamPortalPlus_QueryAccessibleStaffs_FullMethodName, in, out, cOpts...)
@@ -583,27 +571,7 @@ func (c *baseIamPortalPlusClient) QueryAccessibleStaffs(ctx context.Context, in 
 	return out, nil
 }
 
-func (c *baseIamPortalPlusClient) QueryDepartmentCrossTenantNoLimit(ctx context.Context, in *QueryDataCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DepartmentMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamPortalPlus_QueryDepartmentCrossTenantNoLimit_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamPortalPlusClient) QueryStaffCrossTenantNoLimit(ctx context.Context, in *QueryDataCrossTenantRequest, opts ...grpc.CallOption) (*StaffRowsReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StaffRowsReply)
-	err := c.cc.Invoke(ctx, BaseIamPortalPlus_QueryStaffCrossTenantNoLimit_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamPortalPlusClient) ListStaffRecords(ctx context.Context, in *ListStaffCrossTenantRequest, opts ...grpc.CallOption) (*ListStaffRecordsReply, error) {
+func (c *baseIamPortalPlusClient) ListStaffRecords(ctx context.Context, in *ListStaffPortalCrossTenantRequest, opts ...grpc.CallOption) (*ListStaffRecordsReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListStaffRecordsReply)
 	err := c.cc.Invoke(ctx, BaseIamPortalPlus_ListStaffRecords_FullMethodName, in, out, cOpts...)
@@ -673,31 +641,11 @@ func (c *baseIamPortalPlusClient) ThirdOAuthStaffLoginByCode(ctx context.Context
 	return out, nil
 }
 
-func (c *baseIamPortalPlusClient) DetailConfStorage(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*StorageConf, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StorageConf)
-	err := c.cc.Invoke(ctx, BaseIamPortalPlus_DetailConfStorage_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseIamPortalPlusClient) EditConfStorage(ctx context.Context, in *StorageConf, opts ...grpc.CallOption) (*StorageConf, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StorageConf)
-	err := c.cc.Invoke(ctx, BaseIamPortalPlus_EditConfStorage_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // BaseIamPortalPlusServer is the server API for BaseIamPortalPlus service.
 // All implementations must embed UnimplementedBaseIamPortalPlusServer
 // for forward compatibility.
 type BaseIamPortalPlusServer interface {
-	// 员工口令信封，IAM 单独签发一次性挑战。
+	// [免鉴权] 员工口令信封，IAM 单独签发一次性挑战。
 	GetPasswordKey(context.Context, *v1.PasswordKeyRequest) (*v1.PasswordKeyReply, error)
 	// [免鉴权]
 	// 获取用户名下的租户员工及当前渠道个人版候选；未加入的候选只有租户信息，员工
@@ -711,17 +659,19 @@ type BaseIamPortalPlusServer interface {
 	GetImageCaptcha(context.Context, *emptypb.Empty) (*v11.ImageCaptchaReply, error)
 	// [免鉴权] 员工账号登录
 	Login(context.Context, *LoginRequest) (*AuthReply, error)
-	// [免鉴权] 退出登录
+	// [免权限] 退出登录
 	Logout(context.Context, *emptypb.Empty) (*v12.Bool, error)
-	// [免鉴权] 修改密码
+	// [免权限] 修改密码
 	ChangePassword(context.Context, *ChangePasswordRequest) (*v12.Bool, error)
-	// [免鉴权] 获取员工信息
+	// 重置本级或受控下级单位员工密码（需管理员操作权限，使用单次 JWE 口令信封）
+	ResetStaffPassword(context.Context, *ResetStaffPasswordRequest) (*v12.Bool, error)
+	// [免权限] 获取员工信息
 	GetStaffInfo(context.Context, *StaffInfoRequest) (*AuthReply, error)
 	// [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(context.Context, *emptypb.Empty) (*v12.Str, error)
 	// [免鉴权] 创建 ID
 	CreateID(context.Context, *emptypb.Empty) (*v12.Str, error)
-	// [免鉴权] 获取我的菜单
+	// [免权限] 获取我的菜单
 	MyMenu(context.Context, *emptypb.Empty) (*MenusReply, error)
 	// 检查员工是否有权限（走操作项+策略模式，供鉴权中间件调用）
 	CheckStaffPermission(context.Context, *CheckStaffPermissionRequest) (*v12.Bool, error)
@@ -757,10 +707,8 @@ type BaseIamPortalPlusServer interface {
 	DelRoleStaff(context.Context, *RoleStaffRequest) (*v12.Bool, error)
 	// 添加角色的员工
 	AddRoleStaff(context.Context, *RoleStaffRequest) (*v12.Bool, error)
-	// [免鉴权] 获取上传凭证
+	// [免权限] 获取上传凭证
 	GetUploadCredential(context.Context, *v13.GetUploadCredentialByMicroRequest) (*v13.GetUploadCredentialReply, error)
-	// [免鉴权] 获取字典选项
-	GetDictionaryOptions(context.Context, *OneDictionaryByNameRequest) (*OptionsReply, error)
 	// 获取部门下的员工信息
 	GetDepartmentStaffs(context.Context, *GetDepartmentStaffsRequest) (*StaffPortalRowsReply, error)
 	// 生成员工邀请码
@@ -771,18 +719,14 @@ type BaseIamPortalPlusServer interface {
 	ListGroupStaff(context.Context, *GroupRelPortalRequest) (*StaffPortalListReply, error)
 	// 删除校验组下的老师
 	DelGroupStaffByGroupIDAndStaffs(context.Context, *DelGroupRelPortalRequest) (*v12.Bool, error)
-	// [免鉴权] 获取可访问租户的部门公开信息
-	QueryAccessibleDepartments(context.Context, *QueryDepartmentCrossTenantRequest) (*DepartmentPublicMultiReply, error)
-	// [免鉴权] 获取当前租户的员工信息列表
+	// [免权限] 获取可访问租户的部门公开信息
+	QueryAccessibleDepartments(context.Context, *QueryDepartmentPortalCrossTenantRequest) (*DepartmentPublicMultiReply, error)
+	// [免权限] 获取当前租户的员工信息列表
 	ListMyStaffs(context.Context, *ListStaffPortalRequest) (*StaffPortalListReply, error)
-	// [免鉴权] 获取可访问租户的员工公开信息
-	QueryAccessibleStaffs(context.Context, *QueryStaffCrossTenantRequest) (*StaffPublicMultiReply, error)
-	// 跨租户查询所有部门（无限制）
-	QueryDepartmentCrossTenantNoLimit(context.Context, *QueryDataCrossTenantRequest) (*DepartmentMultiReply, error)
-	// 跨租户查询所有员工（无限制）
-	QueryStaffCrossTenantNoLimit(context.Context, *QueryDataCrossTenantRequest) (*StaffRowsReply, error)
+	// [免权限] 获取可访问租户的员工公开信息
+	QueryAccessibleStaffs(context.Context, *QueryStaffPortalCrossTenantRequest) (*StaffPublicMultiReply, error)
 	// 租户查询范围内的员工档案列表
-	ListStaffRecords(context.Context, *ListStaffCrossTenantRequest) (*ListStaffRecordsReply, error)
+	ListStaffRecords(context.Context, *ListStaffPortalCrossTenantRequest) (*ListStaffRecordsReply, error)
 	// [免鉴权] OAuth 通过 access token 获取用户绑定的租户员工信息 包含权限
 	OAuthGetUserTenants(context.Context, *OAuthAccessTokenParamsRequest) (*OAuthGetUserTenantsReply, error)
 	// [免鉴权] 获取当前租户可用的第三方 OAuth 员工登录项
@@ -795,10 +739,6 @@ type BaseIamPortalPlusServer interface {
 	ThirdOAuthProviderAccount(context.Context, *ThirdOAuthProviderAccountRequest) (*structpb.Struct, error)
 	// [免鉴权] 第三方 OAuth 授权码登录员工
 	ThirdOAuthStaffLoginByCode(context.Context, *ThirdOAuthAccessTokenRequest) (*AuthReply, error)
-	// 存储配置项详情（整体配置）
-	DetailConfStorage(context.Context, *emptypb.Empty) (*StorageConf, error)
-	// 存储配置项编辑（整体配置）
-	EditConfStorage(context.Context, *StorageConf) (*StorageConf, error)
 	mustEmbedUnimplementedBaseIamPortalPlusServer()
 }
 
@@ -832,6 +772,9 @@ func (UnimplementedBaseIamPortalPlusServer) Logout(context.Context, *emptypb.Emp
 }
 func (UnimplementedBaseIamPortalPlusServer) ChangePassword(context.Context, *ChangePasswordRequest) (*v12.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method ChangePassword not implemented")
+}
+func (UnimplementedBaseIamPortalPlusServer) ResetStaffPassword(context.Context, *ResetStaffPasswordRequest) (*v12.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResetStaffPassword not implemented")
 }
 func (UnimplementedBaseIamPortalPlusServer) GetStaffInfo(context.Context, *StaffInfoRequest) (*AuthReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetStaffInfo not implemented")
@@ -899,9 +842,6 @@ func (UnimplementedBaseIamPortalPlusServer) AddRoleStaff(context.Context, *RoleS
 func (UnimplementedBaseIamPortalPlusServer) GetUploadCredential(context.Context, *v13.GetUploadCredentialByMicroRequest) (*v13.GetUploadCredentialReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetUploadCredential not implemented")
 }
-func (UnimplementedBaseIamPortalPlusServer) GetDictionaryOptions(context.Context, *OneDictionaryByNameRequest) (*OptionsReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDictionaryOptions not implemented")
-}
 func (UnimplementedBaseIamPortalPlusServer) GetDepartmentStaffs(context.Context, *GetDepartmentStaffsRequest) (*StaffPortalRowsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetDepartmentStaffs not implemented")
 }
@@ -917,22 +857,16 @@ func (UnimplementedBaseIamPortalPlusServer) ListGroupStaff(context.Context, *Gro
 func (UnimplementedBaseIamPortalPlusServer) DelGroupStaffByGroupIDAndStaffs(context.Context, *DelGroupRelPortalRequest) (*v12.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelGroupStaffByGroupIDAndStaffs not implemented")
 }
-func (UnimplementedBaseIamPortalPlusServer) QueryAccessibleDepartments(context.Context, *QueryDepartmentCrossTenantRequest) (*DepartmentPublicMultiReply, error) {
+func (UnimplementedBaseIamPortalPlusServer) QueryAccessibleDepartments(context.Context, *QueryDepartmentPortalCrossTenantRequest) (*DepartmentPublicMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryAccessibleDepartments not implemented")
 }
 func (UnimplementedBaseIamPortalPlusServer) ListMyStaffs(context.Context, *ListStaffPortalRequest) (*StaffPortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyStaffs not implemented")
 }
-func (UnimplementedBaseIamPortalPlusServer) QueryAccessibleStaffs(context.Context, *QueryStaffCrossTenantRequest) (*StaffPublicMultiReply, error) {
+func (UnimplementedBaseIamPortalPlusServer) QueryAccessibleStaffs(context.Context, *QueryStaffPortalCrossTenantRequest) (*StaffPublicMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryAccessibleStaffs not implemented")
 }
-func (UnimplementedBaseIamPortalPlusServer) QueryDepartmentCrossTenantNoLimit(context.Context, *QueryDataCrossTenantRequest) (*DepartmentMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryDepartmentCrossTenantNoLimit not implemented")
-}
-func (UnimplementedBaseIamPortalPlusServer) QueryStaffCrossTenantNoLimit(context.Context, *QueryDataCrossTenantRequest) (*StaffRowsReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryStaffCrossTenantNoLimit not implemented")
-}
-func (UnimplementedBaseIamPortalPlusServer) ListStaffRecords(context.Context, *ListStaffCrossTenantRequest) (*ListStaffRecordsReply, error) {
+func (UnimplementedBaseIamPortalPlusServer) ListStaffRecords(context.Context, *ListStaffPortalCrossTenantRequest) (*ListStaffRecordsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListStaffRecords not implemented")
 }
 func (UnimplementedBaseIamPortalPlusServer) OAuthGetUserTenants(context.Context, *OAuthAccessTokenParamsRequest) (*OAuthGetUserTenantsReply, error) {
@@ -952,12 +886,6 @@ func (UnimplementedBaseIamPortalPlusServer) ThirdOAuthProviderAccount(context.Co
 }
 func (UnimplementedBaseIamPortalPlusServer) ThirdOAuthStaffLoginByCode(context.Context, *ThirdOAuthAccessTokenRequest) (*AuthReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ThirdOAuthStaffLoginByCode not implemented")
-}
-func (UnimplementedBaseIamPortalPlusServer) DetailConfStorage(context.Context, *emptypb.Empty) (*StorageConf, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailConfStorage not implemented")
-}
-func (UnimplementedBaseIamPortalPlusServer) EditConfStorage(context.Context, *StorageConf) (*StorageConf, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditConfStorage not implemented")
 }
 func (UnimplementedBaseIamPortalPlusServer) mustEmbedUnimplementedBaseIamPortalPlusServer() {}
 func (UnimplementedBaseIamPortalPlusServer) testEmbeddedByValue()                           {}
@@ -1120,6 +1048,24 @@ func _BaseIamPortalPlus_ChangePassword_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseIamPortalPlusServer).ChangePassword(ctx, req.(*ChangePasswordRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseIamPortalPlus_ResetStaffPassword_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResetStaffPasswordRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseIamPortalPlusServer).ResetStaffPassword(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseIamPortalPlus_ResetStaffPassword_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseIamPortalPlusServer).ResetStaffPassword(ctx, req.(*ResetStaffPasswordRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1520,24 +1466,6 @@ func _BaseIamPortalPlus_GetUploadCredential_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamPortalPlus_GetDictionaryOptions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneDictionaryByNameRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamPortalPlusServer).GetDictionaryOptions(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamPortalPlus_GetDictionaryOptions_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalPlusServer).GetDictionaryOptions(ctx, req.(*OneDictionaryByNameRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseIamPortalPlus_GetDepartmentStaffs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetDepartmentStaffsRequest)
 	if err := dec(in); err != nil {
@@ -1629,7 +1557,7 @@ func _BaseIamPortalPlus_DelGroupStaffByGroupIDAndStaffs_Handler(srv interface{},
 }
 
 func _BaseIamPortalPlus_QueryAccessibleDepartments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryDepartmentCrossTenantRequest)
+	in := new(QueryDepartmentPortalCrossTenantRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -1641,7 +1569,7 @@ func _BaseIamPortalPlus_QueryAccessibleDepartments_Handler(srv interface{}, ctx 
 		FullMethod: BaseIamPortalPlus_QueryAccessibleDepartments_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalPlusServer).QueryAccessibleDepartments(ctx, req.(*QueryDepartmentCrossTenantRequest))
+		return srv.(BaseIamPortalPlusServer).QueryAccessibleDepartments(ctx, req.(*QueryDepartmentPortalCrossTenantRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1665,7 +1593,7 @@ func _BaseIamPortalPlus_ListMyStaffs_Handler(srv interface{}, ctx context.Contex
 }
 
 func _BaseIamPortalPlus_QueryAccessibleStaffs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryStaffCrossTenantRequest)
+	in := new(QueryStaffPortalCrossTenantRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -1677,49 +1605,13 @@ func _BaseIamPortalPlus_QueryAccessibleStaffs_Handler(srv interface{}, ctx conte
 		FullMethod: BaseIamPortalPlus_QueryAccessibleStaffs_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalPlusServer).QueryAccessibleStaffs(ctx, req.(*QueryStaffCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamPortalPlus_QueryDepartmentCrossTenantNoLimit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryDataCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamPortalPlusServer).QueryDepartmentCrossTenantNoLimit(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamPortalPlus_QueryDepartmentCrossTenantNoLimit_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalPlusServer).QueryDepartmentCrossTenantNoLimit(ctx, req.(*QueryDataCrossTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamPortalPlus_QueryStaffCrossTenantNoLimit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryDataCrossTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamPortalPlusServer).QueryStaffCrossTenantNoLimit(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamPortalPlus_QueryStaffCrossTenantNoLimit_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalPlusServer).QueryStaffCrossTenantNoLimit(ctx, req.(*QueryDataCrossTenantRequest))
+		return srv.(BaseIamPortalPlusServer).QueryAccessibleStaffs(ctx, req.(*QueryStaffPortalCrossTenantRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseIamPortalPlus_ListStaffRecords_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListStaffCrossTenantRequest)
+	in := new(ListStaffPortalCrossTenantRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -1731,7 +1623,7 @@ func _BaseIamPortalPlus_ListStaffRecords_Handler(srv interface{}, ctx context.Co
 		FullMethod: BaseIamPortalPlus_ListStaffRecords_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalPlusServer).ListStaffRecords(ctx, req.(*ListStaffCrossTenantRequest))
+		return srv.(BaseIamPortalPlusServer).ListStaffRecords(ctx, req.(*ListStaffPortalCrossTenantRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1844,42 +1736,6 @@ func _BaseIamPortalPlus_ThirdOAuthStaffLoginByCode_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamPortalPlus_DetailConfStorage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamPortalPlusServer).DetailConfStorage(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamPortalPlus_DetailConfStorage_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalPlusServer).DetailConfStorage(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseIamPortalPlus_EditConfStorage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(StorageConf)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamPortalPlusServer).EditConfStorage(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamPortalPlus_EditConfStorage_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalPlusServer).EditConfStorage(ctx, req.(*StorageConf))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // BaseIamPortalPlus_ServiceDesc is the grpc.ServiceDesc for BaseIamPortalPlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1918,6 +1774,10 @@ var BaseIamPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ChangePassword",
 			Handler:    _BaseIamPortalPlus_ChangePassword_Handler,
+		},
+		{
+			MethodName: "ResetStaffPassword",
+			Handler:    _BaseIamPortalPlus_ResetStaffPassword_Handler,
 		},
 		{
 			MethodName: "GetStaffInfo",
@@ -2008,10 +1868,6 @@ var BaseIamPortalPlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamPortalPlus_GetUploadCredential_Handler,
 		},
 		{
-			MethodName: "GetDictionaryOptions",
-			Handler:    _BaseIamPortalPlus_GetDictionaryOptions_Handler,
-		},
-		{
 			MethodName: "GetDepartmentStaffs",
 			Handler:    _BaseIamPortalPlus_GetDepartmentStaffs_Handler,
 		},
@@ -2044,14 +1900,6 @@ var BaseIamPortalPlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamPortalPlus_QueryAccessibleStaffs_Handler,
 		},
 		{
-			MethodName: "QueryDepartmentCrossTenantNoLimit",
-			Handler:    _BaseIamPortalPlus_QueryDepartmentCrossTenantNoLimit_Handler,
-		},
-		{
-			MethodName: "QueryStaffCrossTenantNoLimit",
-			Handler:    _BaseIamPortalPlus_QueryStaffCrossTenantNoLimit_Handler,
-		},
-		{
 			MethodName: "ListStaffRecords",
 			Handler:    _BaseIamPortalPlus_ListStaffRecords_Handler,
 		},
@@ -2078,14 +1926,6 @@ var BaseIamPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ThirdOAuthStaffLoginByCode",
 			Handler:    _BaseIamPortalPlus_ThirdOAuthStaffLoginByCode_Handler,
-		},
-		{
-			MethodName: "DetailConfStorage",
-			Handler:    _BaseIamPortalPlus_DetailConfStorage_Handler,
-		},
-		{
-			MethodName: "EditConfStorage",
-			Handler:    _BaseIamPortalPlus_EditConfStorage_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

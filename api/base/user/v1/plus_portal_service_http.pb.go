@@ -28,8 +28,8 @@ const OperationBaseUserPortalPlusBindPhoneByWechat = "/api.base.user.BaseUserPor
 const OperationBaseUserPortalPlusBindWechatMini = "/api.base.user.BaseUserPortalPlus/BindWechatMini"
 const OperationBaseUserPortalPlusCreateID = "/api.base.user.BaseUserPortalPlus/CreateID"
 const OperationBaseUserPortalPlusDestroy = "/api.base.user.BaseUserPortalPlus/Destroy"
-const OperationBaseUserPortalPlusEncrypt = "/api.base.user.BaseUserPortalPlus/Encrypt"
 const OperationBaseUserPortalPlusGetAppDisplay = "/api.base.user.BaseUserPortalPlus/GetAppDisplay"
+const OperationBaseUserPortalPlusGetAuthCache = "/api.base.user.BaseUserPortalPlus/GetAuthCache"
 const OperationBaseUserPortalPlusGetAuthConfig = "/api.base.user.BaseUserPortalPlus/GetAuthConfig"
 const OperationBaseUserPortalPlusGetImageCaptcha = "/api.base.user.BaseUserPortalPlus/GetImageCaptcha"
 const OperationBaseUserPortalPlusGetMailCaptcha = "/api.base.user.BaseUserPortalPlus/GetMailCaptcha"
@@ -63,7 +63,6 @@ const OperationBaseUserPortalPlusUpdateMyAvatar = "/api.base.user.BaseUserPortal
 const OperationBaseUserPortalPlusUpdateMyInfo = "/api.base.user.BaseUserPortalPlus/UpdateMyInfo"
 const OperationBaseUserPortalPlusUpdatePassword = "/api.base.user.BaseUserPortalPlus/UpdatePassword"
 const OperationBaseUserPortalPlusVerifyMyPhoneCaptcha = "/api.base.user.BaseUserPortalPlus/VerifyMyPhoneCaptcha"
-const OperationBaseUserPortalPlusWechatMiniCode2Session = "/api.base.user.BaseUserPortalPlus/WechatMiniCode2Session"
 
 type BaseUserPortalPlusHTTPServer interface {
 	// BindPhone [免权限] 绑定手机号
@@ -76,11 +75,11 @@ type BaseUserPortalPlusHTTPServer interface {
 	CreateID(context.Context, *emptypb.Empty) (*v1.Str, error)
 	// Destroy [免权限] 注销账号
 	Destroy(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// Encrypt [免权限] 加密数据
-	Encrypt(context.Context, *EncryptRequest) (*v1.Str, error)
-	// GetAppDisplay 登录页仅读应用展示字段。
+	// GetAppDisplay [免鉴权] 登录页仅读应用展示字段。
 	GetAppDisplay(context.Context, *ResourceIDRequest) (*AppDisplayReply, error)
-	// GetAuthConfig [免鉴权] 获取当前租户的认证公开配置
+	// GetAuthCache [免权限] 获取全局认证配置详情缓存
+	GetAuthCache(context.Context, *emptypb.Empty) (*AuthPortalDetailReply, error)
+	// GetAuthConfig [免鉴权] 获取全局认证公开配置
 	GetAuthConfig(context.Context, *emptypb.Empty) (*AuthConfigReply, error)
 	// GetImageCaptcha [免鉴权] 获取图片验证码
 	GetImageCaptcha(context.Context, *ImageRequest) (*v12.ImageCaptchaReply, error)
@@ -149,8 +148,6 @@ type BaseUserPortalPlusHTTPServer interface {
 	// VerifyMyPhoneCaptcha [免权限] 校验当前用户绑定手机号的验证码
 	// 需登录；未绑定手机号则报错；底层调用 base-safe。
 	VerifyMyPhoneCaptcha(context.Context, *VerifyMyPhoneCaptchaRequest) (*v1.Bool, error)
-	// WechatMiniCode2Session [免鉴权] 微信小程序 code2Session
-	WechatMiniCode2Session(context.Context, *v13.MiniCode2SessionRequest) (*v13.MiniCode2SessionReply, error)
 }
 
 func RegisterBaseUserPortalPlusHTTPServer(s *http.Server, srv BaseUserPortalPlusHTTPServer) {
@@ -159,10 +156,10 @@ func RegisterBaseUserPortalPlusHTTPServer(s *http.Server, srv BaseUserPortalPlus
 	r.Handle("GET", "/api/base/user/portal/timestamp", _BaseUserPortalPlus_GetTimestamp0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/id/create", _BaseUserPortalPlus_CreateID0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/password/key", _BaseUserPortalPlus_GetPasswordKey0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/portal/encrypt", _BaseUserPortalPlus_Encrypt0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/portal/getUploadCredential", _BaseUserPortalPlus_GetUploadCredential0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/portal/captcha/image", _BaseUserPortalPlus_GetImageCaptcha0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/portal/auth/config", _BaseUserPortalPlus_GetAuthConfig0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/user/portal/auth/getCache", _BaseUserPortalPlus_GetAuthCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/login", _BaseUserPortalPlus_Login0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/join", _BaseUserPortalPlus_Join0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/logout", _BaseUserPortalPlus_Logout0_HTTP_Handler(srv))
@@ -173,7 +170,6 @@ func RegisterBaseUserPortalPlusHTTPServer(s *http.Server, srv BaseUserPortalPlus
 	r.Handle("POST", "/api/base/user/portal/login/phone", _BaseUserPortalPlus_LoginByPhone0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/captcha/mail", _BaseUserPortalPlus_GetMailCaptcha0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/login/mail", _BaseUserPortalPlus_LoginByMail0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/user/portal/wechat/mini/code2Session", _BaseUserPortalPlus_WechatMiniCode2Session0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/login/wechat/mini", _BaseUserPortalPlus_LoginByWechatMiniCode0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/login/wechat/mini/phone", _BaseUserPortalPlus_LoginByWechatMiniPhone0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/portal/bind/phone", _BaseUserPortalPlus_BindPhone0_HTTP_Handler(srv))
@@ -274,25 +270,6 @@ func _BaseUserPortalPlus_GetPasswordKey0_HTTP_Handler(srv BaseUserPortalPlusHTTP
 	}
 }
 
-func _BaseUserPortalPlus_Encrypt0_HTTP_Handler(srv BaseUserPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EncryptRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserPortalPlusEncrypt)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.Encrypt(ctx, req.(*EncryptRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Str)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseUserPortalPlus_GetUploadCredential0_HTTP_Handler(srv BaseUserPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in v11.GetUploadCredentialByMicroRequest
@@ -346,6 +323,25 @@ func _BaseUserPortalPlus_GetAuthConfig0_HTTP_Handler(srv BaseUserPortalPlusHTTPS
 			return err
 		}
 		reply := out.(*AuthConfigReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserPortalPlus_GetAuthCache0_HTTP_Handler(srv BaseUserPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in emptypb.Empty
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserPortalPlusGetAuthCache)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetAuthCache(ctx, req.(*emptypb.Empty))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AuthPortalDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -536,25 +532,6 @@ func _BaseUserPortalPlus_LoginByMail0_HTTP_Handler(srv BaseUserPortalPlusHTTPSer
 			return err
 		}
 		reply := out.(*UserAuthReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserPortalPlus_WechatMiniCode2Session0_HTTP_Handler(srv BaseUserPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in v13.MiniCode2SessionRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserPortalPlusWechatMiniCode2Session)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.WechatMiniCode2Session(ctx, req.(*v13.MiniCode2SessionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v13.MiniCode2SessionReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -988,11 +965,11 @@ type BaseUserPortalPlusHTTPClient interface {
 	CreateID(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Str, err error)
 	// Destroy [免权限] 注销账号
 	Destroy(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// Encrypt [免权限] 加密数据
-	Encrypt(ctx context.Context, req *EncryptRequest, opts ...http.CallOption) (rsp *v1.Str, err error)
-	// GetAppDisplay 登录页仅读应用展示字段。
+	// GetAppDisplay [免鉴权] 登录页仅读应用展示字段。
 	GetAppDisplay(ctx context.Context, req *ResourceIDRequest, opts ...http.CallOption) (rsp *AppDisplayReply, err error)
-	// GetAuthConfig [免鉴权] 获取当前租户的认证公开配置
+	// GetAuthCache [免权限] 获取全局认证配置详情缓存
+	GetAuthCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AuthPortalDetailReply, err error)
+	// GetAuthConfig [免鉴权] 获取全局认证公开配置
 	GetAuthConfig(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AuthConfigReply, err error)
 	// GetImageCaptcha [免鉴权] 获取图片验证码
 	GetImageCaptcha(ctx context.Context, req *ImageRequest, opts ...http.CallOption) (rsp *v12.ImageCaptchaReply, err error)
@@ -1061,8 +1038,6 @@ type BaseUserPortalPlusHTTPClient interface {
 	// VerifyMyPhoneCaptcha [免权限] 校验当前用户绑定手机号的验证码
 	// 需登录；未绑定手机号则报错；底层调用 base-safe。
 	VerifyMyPhoneCaptcha(ctx context.Context, req *VerifyMyPhoneCaptchaRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// WechatMiniCode2Session [免鉴权] 微信小程序 code2Session
-	WechatMiniCode2Session(ctx context.Context, req *v13.MiniCode2SessionRequest, opts ...http.CallOption) (rsp *v13.MiniCode2SessionReply, err error)
 }
 
 type BaseUserPortalPlusHTTPClientImpl struct {
@@ -1163,25 +1138,7 @@ func (c *BaseUserPortalPlusHTTPClientImpl) Destroy(ctx context.Context, in *empt
 	return &out, nil
 }
 
-// Encrypt [免权限] 加密数据
-func (c *BaseUserPortalPlusHTTPClientImpl) Encrypt(ctx context.Context, in *EncryptRequest, opts ...http.CallOption) (*v1.Str, error) {
-	var out v1.Str
-	pattern := "/api/base/user/portal/encrypt"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserPortalPlusEncrypt),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetAppDisplay 登录页仅读应用展示字段。
+// GetAppDisplay [免鉴权] 登录页仅读应用展示字段。
 func (c *BaseUserPortalPlusHTTPClientImpl) GetAppDisplay(ctx context.Context, in *ResourceIDRequest, opts ...http.CallOption) (*AppDisplayReply, error) {
 	var out AppDisplayReply
 	pattern := "/api/base/user/portal/app/getCache"
@@ -1198,7 +1155,24 @@ func (c *BaseUserPortalPlusHTTPClientImpl) GetAppDisplay(ctx context.Context, in
 	return &out, nil
 }
 
-// GetAuthConfig [免鉴权] 获取当前租户的认证公开配置
+// GetAuthCache [免权限] 获取全局认证配置详情缓存
+func (c *BaseUserPortalPlusHTTPClientImpl) GetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*AuthPortalDetailReply, error) {
+	var out AuthPortalDetailReply
+	pattern := "/api/base/user/portal/auth/getCache"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseUserPortalPlusGetAuthCache),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetAuthConfig [免鉴权] 获取全局认证公开配置
 func (c *BaseUserPortalPlusHTTPClientImpl) GetAuthConfig(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*AuthConfigReply, error) {
 	var out AuthConfigReply
 	pattern := "/api/base/user/portal/auth/config"
@@ -1783,23 +1757,6 @@ func (c *BaseUserPortalPlusHTTPClientImpl) VerifyMyPhoneCaptcha(ctx context.Cont
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// WechatMiniCode2Session [免鉴权] 微信小程序 code2Session
-func (c *BaseUserPortalPlusHTTPClientImpl) WechatMiniCode2Session(ctx context.Context, in *v13.MiniCode2SessionRequest, opts ...http.CallOption) (*v13.MiniCode2SessionReply, error) {
-	var out v13.MiniCode2SessionReply
-	pattern := "/api/base/user/portal/wechat/mini/code2Session"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseUserPortalPlusWechatMiniCode2Session),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

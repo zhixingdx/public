@@ -22,6 +22,8 @@ const _ = http.SupportPackageIsVersion3
 const OperationBaseNotifyPortalDetailMailRecord = "/api.base.notify.BaseNotifyPortal/DetailMailRecord"
 const OperationBaseNotifyPortalDetailSmsRecord = "/api.base.notify.BaseNotifyPortal/DetailSmsRecord"
 const OperationBaseNotifyPortalHealth = "/api.base.notify.BaseNotifyPortal/Health"
+const OperationBaseNotifyPortalListMailRecord = "/api.base.notify.BaseNotifyPortal/ListMailRecord"
+const OperationBaseNotifyPortalListSmsRecord = "/api.base.notify.BaseNotifyPortal/ListSmsRecord"
 const OperationBaseNotifyPortalQueryMailRecord = "/api.base.notify.BaseNotifyPortal/QueryMailRecord"
 const OperationBaseNotifyPortalQuerySmsRecord = "/api.base.notify.BaseNotifyPortal/QuerySmsRecord"
 
@@ -32,6 +34,10 @@ type BaseNotifyPortalHTTPServer interface {
 	DetailSmsRecord(context.Context, *OneSmsRecordPortalRequest) (*SmsRecordPortalDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// ListMailRecord 获取邮件发送记录列表
+	ListMailRecord(context.Context, *ListMailRecordPortalRequest) (*MailRecordPortalListReply, error)
+	// ListSmsRecord 获取短信发送记录列表
+	ListSmsRecord(context.Context, *ListSmsRecordPortalRequest) (*SmsRecordPortalListReply, error)
 	// QueryMailRecord 查询邮件发送记录
 	QueryMailRecord(context.Context, *QueryMailRecordPortalRequest) (*MailRecordPortalMultiReply, error)
 	// QuerySmsRecord 查询短信发送记录
@@ -43,8 +49,10 @@ func RegisterBaseNotifyPortalHTTPServer(s *http.Server, srv BaseNotifyPortalHTTP
 	r.Handle("GET", "/api/base/notify/portal/health", _BaseNotifyPortal_Health0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/notify/portal/mailRecord/detail", _BaseNotifyPortal_DetailMailRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/portal/mailRecord/query", _BaseNotifyPortal_QueryMailRecord0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/portal/mailRecord/list", _BaseNotifyPortal_ListMailRecord0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/notify/portal/smsRecord/detail", _BaseNotifyPortal_DetailSmsRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/notify/portal/smsRecord/query", _BaseNotifyPortal_QuerySmsRecord0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/notify/portal/smsRecord/list", _BaseNotifyPortal_ListSmsRecord0_HTTP_Handler(srv))
 }
 
 func _BaseNotifyPortal_Health0_HTTP_Handler(srv BaseNotifyPortalHTTPServer) func(ctx http.Context) error {
@@ -104,6 +112,25 @@ func _BaseNotifyPortal_QueryMailRecord0_HTTP_Handler(srv BaseNotifyPortalHTTPSer
 	}
 }
 
+func _BaseNotifyPortal_ListMailRecord0_HTTP_Handler(srv BaseNotifyPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListMailRecordPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseNotifyPortalListMailRecord)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMailRecord(ctx, req.(*ListMailRecordPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MailRecordPortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseNotifyPortal_DetailSmsRecord0_HTTP_Handler(srv BaseNotifyPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneSmsRecordPortalRequest
@@ -142,6 +169,25 @@ func _BaseNotifyPortal_QuerySmsRecord0_HTTP_Handler(srv BaseNotifyPortalHTTPServ
 	}
 }
 
+func _BaseNotifyPortal_ListSmsRecord0_HTTP_Handler(srv BaseNotifyPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListSmsRecordPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseNotifyPortalListSmsRecord)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListSmsRecord(ctx, req.(*ListSmsRecordPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SmsRecordPortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 type BaseNotifyPortalHTTPClient interface {
 	// DetailMailRecord 获取邮件发送记录详情
 	DetailMailRecord(ctx context.Context, req *OneMailRecordPortalRequest, opts ...http.CallOption) (rsp *MailRecordPortalDetailReply, err error)
@@ -149,6 +195,10 @@ type BaseNotifyPortalHTTPClient interface {
 	DetailSmsRecord(ctx context.Context, req *OneSmsRecordPortalRequest, opts ...http.CallOption) (rsp *SmsRecordPortalDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// ListMailRecord 获取邮件发送记录列表
+	ListMailRecord(ctx context.Context, req *ListMailRecordPortalRequest, opts ...http.CallOption) (rsp *MailRecordPortalListReply, err error)
+	// ListSmsRecord 获取短信发送记录列表
+	ListSmsRecord(ctx context.Context, req *ListSmsRecordPortalRequest, opts ...http.CallOption) (rsp *SmsRecordPortalListReply, err error)
 	// QueryMailRecord 查询邮件发送记录
 	QueryMailRecord(ctx context.Context, req *QueryMailRecordPortalRequest, opts ...http.CallOption) (rsp *MailRecordPortalMultiReply, err error)
 	// QuerySmsRecord 查询短信发送记录
@@ -208,6 +258,42 @@ func (c *BaseNotifyPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMailRecord 获取邮件发送记录列表
+func (c *BaseNotifyPortalHTTPClientImpl) ListMailRecord(ctx context.Context, in *ListMailRecordPortalRequest, opts ...http.CallOption) (*MailRecordPortalListReply, error) {
+	var out MailRecordPortalListReply
+	pattern := "/api/base/notify/portal/mailRecord/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseNotifyPortalListMailRecord),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListSmsRecord 获取短信发送记录列表
+func (c *BaseNotifyPortalHTTPClientImpl) ListSmsRecord(ctx context.Context, in *ListSmsRecordPortalRequest, opts ...http.CallOption) (*SmsRecordPortalListReply, error) {
+	var out SmsRecordPortalListReply
+	pattern := "/api/base/notify/portal/smsRecord/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseNotifyPortalListSmsRecord),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

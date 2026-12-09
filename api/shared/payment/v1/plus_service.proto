@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package api.shared.payment;
+
+import "google/api/annotations.proto";
+import "shared/payment/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/payment/v1;payment";
+option java_multiple_files = true;
+option java_package = "api.shared.payment";
+
+service SharedPaymentManagePlus {
+  // 业务所有者按已确认报价建单并取得调起参数
+  rpc CreatePaymentOrder(CreateOrderRequest) returns (CreatedOrder);
+  // 业务所有者代表付款人读取订单状态
+  rpc GetOrderStatus(OwnerKey) returns (OrderView);
+  // 业务所有者代表付款人取消未成交订单
+  rpc CancelOrder(OwnerKey) returns (OrderView);
+  // 业务所有者代表付款人申请订单退款
+  rpc RequestRefund(OwnerRefundRequest) returns (RefundView);
+  // 业务所有者开立付款人计费订阅
+  rpc OpenSubscription(OpenSubscriptionRequest) returns (SubscriptionView);
+  // 业务所有者读取付款人计费订阅
+  rpc CheckSubscription(OwnerKey) returns (SubscriptionView);
+  // 业务所有者取消付款人计费订阅
+  rpc CancelSubscription(OwnerKey) returns (SubscriptionView);
+  // 业务所有者设置付款人计费订阅续期意愿
+  rpc ToggleAutoRenew(OwnerChoice) returns (SubscriptionView);
+  // 平台员工按用途查询目标租户脱敏订单
+  rpc InspectOrder(SupportQuery) returns (OrderView) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/manage/order/inspect"
+      body: "*"
+    };
+  }
+}

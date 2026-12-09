@@ -8,6 +8,7 @@ package tenant
 
 import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
+	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -23,28 +24,27 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// 租户时区请求
-type TenantTimeZoneRequest struct {
+type SearchTenantsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *TenantTimeZoneRequest) Reset() {
-	*x = TenantTimeZoneRequest{}
+func (x *SearchTenantsRequest) Reset() {
+	*x = SearchTenantsRequest{}
 	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TenantTimeZoneRequest) String() string {
+func (x *SearchTenantsRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TenantTimeZoneRequest) ProtoMessage() {}
+func (*SearchTenantsRequest) ProtoMessage() {}
 
-func (x *TenantTimeZoneRequest) ProtoReflect() protoreflect.Message {
+func (x *SearchTenantsRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -56,68 +56,248 @@ func (x *TenantTimeZoneRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TenantTimeZoneRequest.ProtoReflect.Descriptor instead.
-func (*TenantTimeZoneRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use SearchTenantsRequest.ProtoReflect.Descriptor instead.
+func (*SearchTenantsRequest) Descriptor() ([]byte, []int) {
 	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *TenantTimeZoneRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
-type TenantTimeZoneResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`           // IANA 格式 如：Asia/Shanghai
-	UTCOffset     string                 `protobuf:"bytes,2,opt,name=UTCOffset,proto3" json:"UTCOffset,omitempty"` // UTC 偏移，如：+08:00（支持分钟级偏移）
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TenantTimeZoneResponse) Reset() {
-	*x = TenantTimeZoneResponse{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TenantTimeZoneResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TenantTimeZoneResponse) ProtoMessage() {}
-
-func (x *TenantTimeZoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TenantTimeZoneResponse.ProtoReflect.Descriptor instead.
-func (*TenantTimeZoneResponse) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *TenantTimeZoneResponse) GetName() string {
+func (x *SearchTenantsRequest) GetName() string {
 	if x != nil {
 		return x.Name
 	}
 	return ""
 }
 
-func (x *TenantTimeZoneResponse) GetUTCOffset() string {
+type TenantSearchResult struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Logo          *string                `protobuf:"bytes,234,opt,name=logo,proto3,oneof" json:"logo,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TenantSearchResult) Reset() {
+	*x = TenantSearchResult{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TenantSearchResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TenantSearchResult) ProtoMessage() {}
+
+func (x *TenantSearchResult) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[1]
 	if x != nil {
-		return x.UTCOffset
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TenantSearchResult.ProtoReflect.Descriptor instead.
+func (*TenantSearchResult) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *TenantSearchResult) GetId() string {
+	if x != nil {
+		return x.Id
 	}
 	return ""
+}
+
+func (x *TenantSearchResult) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *TenantSearchResult) GetLogo() string {
+	if x != nil && x.Logo != nil {
+		return *x.Logo
+	}
+	return ""
+}
+
+type SearchTenantsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*TenantSearchResult  `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchTenantsReply) Reset() {
+	*x = SearchTenantsReply{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchTenantsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchTenantsReply) ProtoMessage() {}
+
+func (x *SearchTenantsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchTenantsReply.ProtoReflect.Descriptor instead.
+func (*SearchTenantsReply) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *SearchTenantsReply) GetData() []*TenantSearchResult {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type AccessibleTenant struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Realm         string                 `protobuf:"bytes,3,opt,name=realm,proto3" json:"realm,omitempty"`
+	Company       *string                `protobuf:"bytes,4,opt,name=company,proto3,oneof" json:"company,omitempty"`
+	Kind          *string                `protobuf:"bytes,7,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
+	Logo          *string                `protobuf:"bytes,234,opt,name=logo,proto3,oneof" json:"logo,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccessibleTenant) Reset() {
+	*x = AccessibleTenant{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccessibleTenant) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccessibleTenant) ProtoMessage() {}
+
+func (x *AccessibleTenant) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccessibleTenant.ProtoReflect.Descriptor instead.
+func (*AccessibleTenant) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *AccessibleTenant) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AccessibleTenant) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *AccessibleTenant) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *AccessibleTenant) GetCompany() string {
+	if x != nil && x.Company != nil {
+		return *x.Company
+	}
+	return ""
+}
+
+func (x *AccessibleTenant) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ""
+}
+
+func (x *AccessibleTenant) GetLogo() string {
+	if x != nil && x.Logo != nil {
+		return *x.Logo
+	}
+	return ""
+}
+
+type AccessibleTenantsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*AccessibleTenant    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccessibleTenantsReply) Reset() {
+	*x = AccessibleTenantsReply{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccessibleTenantsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccessibleTenantsReply) ProtoMessage() {}
+
+func (x *AccessibleTenantsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccessibleTenantsReply.ProtoReflect.Descriptor instead.
+func (*AccessibleTenantsReply) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *AccessibleTenantsReply) GetData() []*AccessibleTenant {
+	if x != nil {
+		return x.Data
+	}
+	return nil
 }
 
 type ApproveJoinRequest struct {
@@ -136,7 +316,7 @@ type ApproveJoinRequest struct {
 
 func (x *ApproveJoinRequest) Reset() {
 	*x = ApproveJoinRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[2]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -148,7 +328,7 @@ func (x *ApproveJoinRequest) String() string {
 func (*ApproveJoinRequest) ProtoMessage() {}
 
 func (x *ApproveJoinRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[2]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -161,7 +341,7 @@ func (x *ApproveJoinRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApproveJoinRequest.ProtoReflect.Descriptor instead.
 func (*ApproveJoinRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{2}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ApproveJoinRequest) GetId() int32 {
@@ -192,6 +372,342 @@ func (x *ApproveJoinRequest) GetRemark() string {
 	return ""
 }
 
+type JoinOpening struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string                 `protobuf:"bytes,2,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Applicant     string                 `protobuf:"bytes,3,opt,name=applicant,proto3" json:"applicant,omitempty"`
+	Realm         string                 `protobuf:"bytes,4,opt,name=realm,proto3" json:"realm,omitempty"`
+	Attempt       int32                  `protobuf:"varint,5,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JoinOpening) Reset() {
+	*x = JoinOpening{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JoinOpening) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JoinOpening) ProtoMessage() {}
+
+func (x *JoinOpening) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JoinOpening.ProtoReflect.Descriptor instead.
+func (*JoinOpening) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *JoinOpening) GetId() int32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *JoinOpening) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *JoinOpening) GetApplicant() string {
+	if x != nil {
+		return x.Applicant
+	}
+	return ""
+}
+
+func (x *JoinOpening) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *JoinOpening) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+type ListJoinOpeningsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AfterID       int32                  `protobuf:"varint,1,opt,name=afterID,proto3" json:"afterID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListJoinOpeningsRequest) Reset() {
+	*x = ListJoinOpeningsRequest{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListJoinOpeningsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListJoinOpeningsRequest) ProtoMessage() {}
+
+func (x *ListJoinOpeningsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListJoinOpeningsRequest.ProtoReflect.Descriptor instead.
+func (*ListJoinOpeningsRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ListJoinOpeningsRequest) GetAfterID() int32 {
+	if x != nil {
+		return x.AfterID
+	}
+	return 0
+}
+
+type ListJoinOpeningsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*JoinOpening         `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListJoinOpeningsReply) Reset() {
+	*x = ListJoinOpeningsReply{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListJoinOpeningsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListJoinOpeningsReply) ProtoMessage() {}
+
+func (x *ListJoinOpeningsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListJoinOpeningsReply.ProtoReflect.Descriptor instead.
+func (*ListJoinOpeningsReply) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ListJoinOpeningsReply) GetData() []*JoinOpening {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ConfirmJoinOpeningRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string                 `protobuf:"bytes,2,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Applicant     string                 `protobuf:"bytes,3,opt,name=applicant,proto3" json:"applicant,omitempty"`
+	Attempt       int32                  `protobuf:"varint,4,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ConfirmJoinOpeningRequest) Reset() {
+	*x = ConfirmJoinOpeningRequest{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConfirmJoinOpeningRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConfirmJoinOpeningRequest) ProtoMessage() {}
+
+func (x *ConfirmJoinOpeningRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConfirmJoinOpeningRequest.ProtoReflect.Descriptor instead.
+func (*ConfirmJoinOpeningRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ConfirmJoinOpeningRequest) GetId() int32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *ConfirmJoinOpeningRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ConfirmJoinOpeningRequest) GetApplicant() string {
+	if x != nil {
+		return x.Applicant
+	}
+	return ""
+}
+
+func (x *ConfirmJoinOpeningRequest) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+type FailJoinOpeningRequest struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Opening       *ConfirmJoinOpeningRequest `protobuf:"bytes,1,opt,name=opening,proto3" json:"opening,omitempty"`
+	Reason        string                     `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FailJoinOpeningRequest) Reset() {
+	*x = FailJoinOpeningRequest{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FailJoinOpeningRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FailJoinOpeningRequest) ProtoMessage() {}
+
+func (x *FailJoinOpeningRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FailJoinOpeningRequest.ProtoReflect.Descriptor instead.
+func (*FailJoinOpeningRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *FailJoinOpeningRequest) GetOpening() *ConfirmJoinOpeningRequest {
+	if x != nil {
+		return x.Opening
+	}
+	return nil
+}
+
+func (x *FailJoinOpeningRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type ChangeJoinOpeningRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	ExpectedAttempt int32                  `protobuf:"varint,2,opt,name=expectedAttempt,proto3" json:"expectedAttempt,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ChangeJoinOpeningRequest) Reset() {
+	*x = ChangeJoinOpeningRequest{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChangeJoinOpeningRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChangeJoinOpeningRequest) ProtoMessage() {}
+
+func (x *ChangeJoinOpeningRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChangeJoinOpeningRequest.ProtoReflect.Descriptor instead.
+func (*ChangeJoinOpeningRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ChangeJoinOpeningRequest) GetId() int32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *ChangeJoinOpeningRequest) GetExpectedAttempt() int32 {
+	if x != nil {
+		return x.ExpectedAttempt
+	}
+	return 0
+}
+
 type TenantContactReply struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	ContactMail        string                 `protobuf:"bytes,1,opt,name=contactMail,proto3" json:"contactMail,omitempty"`
@@ -204,7 +720,7 @@ type TenantContactReply struct {
 
 func (x *TenantContactReply) Reset() {
 	*x = TenantContactReply{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[3]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -216,7 +732,7 @@ func (x *TenantContactReply) String() string {
 func (*TenantContactReply) ProtoMessage() {}
 
 func (x *TenantContactReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[3]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -229,7 +745,7 @@ func (x *TenantContactReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantContactReply.ProtoReflect.Descriptor instead.
 func (*TenantContactReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{3}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *TenantContactReply) GetContactMail() string {
@@ -288,7 +804,7 @@ type Option struct {
 
 func (x *Option) Reset() {
 	*x = Option{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[4]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -300,7 +816,7 @@ func (x *Option) String() string {
 func (*Option) ProtoMessage() {}
 
 func (x *Option) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[4]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -313,7 +829,7 @@ func (x *Option) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Option.ProtoReflect.Descriptor instead.
 func (*Option) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{4}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *Option) GetValue() string {
@@ -444,7 +960,7 @@ type OptionsReply struct {
 
 func (x *OptionsReply) Reset() {
 	*x = OptionsReply{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[5]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -456,7 +972,7 @@ func (x *OptionsReply) String() string {
 func (*OptionsReply) ProtoMessage() {}
 
 func (x *OptionsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[5]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -469,7 +985,7 @@ func (x *OptionsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OptionsReply.ProtoReflect.Descriptor instead.
 func (*OptionsReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{5}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *OptionsReply) GetData() []*Option {
@@ -489,7 +1005,7 @@ type QueryTenantRangeRequest struct {
 
 func (x *QueryTenantRangeRequest) Reset() {
 	*x = QueryTenantRangeRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[6]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -501,7 +1017,7 @@ func (x *QueryTenantRangeRequest) String() string {
 func (*QueryTenantRangeRequest) ProtoMessage() {}
 
 func (x *QueryTenantRangeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[6]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -514,7 +1030,7 @@ func (x *QueryTenantRangeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTenantRangeRequest.ProtoReflect.Descriptor instead.
 func (*QueryTenantRangeRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{6}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *QueryTenantRangeRequest) GetAction() string {
@@ -533,7 +1049,7 @@ type QueryTenantRangeResponse struct {
 
 func (x *QueryTenantRangeResponse) Reset() {
 	*x = QueryTenantRangeResponse{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[7]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -545,7 +1061,7 @@ func (x *QueryTenantRangeResponse) String() string {
 func (*QueryTenantRangeResponse) ProtoMessage() {}
 
 func (x *QueryTenantRangeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[7]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -558,7 +1074,7 @@ func (x *QueryTenantRangeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTenantRangeResponse.ProtoReflect.Descriptor instead.
 func (*QueryTenantRangeResponse) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{7}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *QueryTenantRangeResponse) GetTenantDetails() []*TenantBriefDetail {
@@ -579,7 +1095,7 @@ type TenantBriefDetail struct {
 
 func (x *TenantBriefDetail) Reset() {
 	*x = TenantBriefDetail{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[8]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -591,7 +1107,7 @@ func (x *TenantBriefDetail) String() string {
 func (*TenantBriefDetail) ProtoMessage() {}
 
 func (x *TenantBriefDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[8]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -604,7 +1120,7 @@ func (x *TenantBriefDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantBriefDetail.ProtoReflect.Descriptor instead.
 func (*TenantBriefDetail) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{8}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *TenantBriefDetail) GetId() string {
@@ -641,7 +1157,7 @@ type SelectableParentTenantsRequest struct {
 
 func (x *SelectableParentTenantsRequest) Reset() {
 	*x = SelectableParentTenantsRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[9]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -653,7 +1169,7 @@ func (x *SelectableParentTenantsRequest) String() string {
 func (*SelectableParentTenantsRequest) ProtoMessage() {}
 
 func (x *SelectableParentTenantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[9]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -666,7 +1182,7 @@ func (x *SelectableParentTenantsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SelectableParentTenantsRequest.ProtoReflect.Descriptor instead.
 func (*SelectableParentTenantsRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{9}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *SelectableParentTenantsRequest) GetTenantID() string {
@@ -699,7 +1215,7 @@ type TenantRelationBrief struct {
 
 func (x *TenantRelationBrief) Reset() {
 	*x = TenantRelationBrief{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -711,7 +1227,7 @@ func (x *TenantRelationBrief) String() string {
 func (*TenantRelationBrief) ProtoMessage() {}
 
 func (x *TenantRelationBrief) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -724,7 +1240,7 @@ func (x *TenantRelationBrief) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantRelationBrief.ProtoReflect.Descriptor instead.
 func (*TenantRelationBrief) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{10}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *TenantRelationBrief) GetId() string {
@@ -786,7 +1302,7 @@ type TenantRelationBriefMultiReply struct {
 
 func (x *TenantRelationBriefMultiReply) Reset() {
 	*x = TenantRelationBriefMultiReply{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -798,7 +1314,7 @@ func (x *TenantRelationBriefMultiReply) String() string {
 func (*TenantRelationBriefMultiReply) ProtoMessage() {}
 
 func (x *TenantRelationBriefMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -811,7 +1327,7 @@ func (x *TenantRelationBriefMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantRelationBriefMultiReply.ProtoReflect.Descriptor instead.
 func (*TenantRelationBriefMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{11}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *TenantRelationBriefMultiReply) GetData() []*TenantRelationBrief {
@@ -834,7 +1350,7 @@ type SelectableCoopTenant struct {
 
 func (x *SelectableCoopTenant) Reset() {
 	*x = SelectableCoopTenant{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -846,7 +1362,7 @@ func (x *SelectableCoopTenant) String() string {
 func (*SelectableCoopTenant) ProtoMessage() {}
 
 func (x *SelectableCoopTenant) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -859,7 +1375,7 @@ func (x *SelectableCoopTenant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SelectableCoopTenant.ProtoReflect.Descriptor instead.
 func (*SelectableCoopTenant) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{12}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *SelectableCoopTenant) GetId() string {
@@ -900,7 +1416,7 @@ type SelectableCoopTenantMultiReply struct {
 
 func (x *SelectableCoopTenantMultiReply) Reset() {
 	*x = SelectableCoopTenantMultiReply{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -912,7 +1428,7 @@ func (x *SelectableCoopTenantMultiReply) String() string {
 func (*SelectableCoopTenantMultiReply) ProtoMessage() {}
 
 func (x *SelectableCoopTenantMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -925,7 +1441,7 @@ func (x *SelectableCoopTenantMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SelectableCoopTenantMultiReply.ProtoReflect.Descriptor instead.
 func (*SelectableCoopTenantMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{13}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *SelectableCoopTenantMultiReply) GetData() []*SelectableCoopTenant {
@@ -947,13 +1463,15 @@ type InitiateCoopRelationRequest struct {
 	Purpose string `protobuf:"bytes,3,opt,name=purpose,proto3" json:"purpose,omitempty"`
 	// 发起方的上级审批租户编码；是否必填由发起方 coopRule 决定。
 	ParentApprovalTenantID *string `protobuf:"bytes,4,opt,name=parentApprovalTenantID,proto3,oneof" json:"parentApprovalTenantID,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// 同一发起员工重试时复用该 UUID，返回原申请 ID。
+	IdempotencyKey *string `protobuf:"bytes,5,opt,name=idempotencyKey,proto3,oneof" json:"idempotencyKey,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *InitiateCoopRelationRequest) Reset() {
 	*x = InitiateCoopRelationRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[14]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -965,7 +1483,7 @@ func (x *InitiateCoopRelationRequest) String() string {
 func (*InitiateCoopRelationRequest) ProtoMessage() {}
 
 func (x *InitiateCoopRelationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[14]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -978,7 +1496,7 @@ func (x *InitiateCoopRelationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitiateCoopRelationRequest.ProtoReflect.Descriptor instead.
 func (*InitiateCoopRelationRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{14}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *InitiateCoopRelationRequest) GetReceiverTenantID() string {
@@ -1009,6 +1527,13 @@ func (x *InitiateCoopRelationRequest) GetParentApprovalTenantID() string {
 	return ""
 }
 
+func (x *InitiateCoopRelationRequest) GetIdempotencyKey() string {
+	if x != nil && x.IdempotencyKey != nil {
+		return *x.IdempotencyKey
+	}
+	return ""
+}
+
 // ApproveCoopRelationRequest 处理一个协作关系申请审批节点。
 type ApproveCoopRelationRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1026,7 +1551,7 @@ type ApproveCoopRelationRequest struct {
 
 func (x *ApproveCoopRelationRequest) Reset() {
 	*x = ApproveCoopRelationRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[15]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1038,7 +1563,7 @@ func (x *ApproveCoopRelationRequest) String() string {
 func (*ApproveCoopRelationRequest) ProtoMessage() {}
 
 func (x *ApproveCoopRelationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[15]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1051,7 +1576,7 @@ func (x *ApproveCoopRelationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApproveCoopRelationRequest.ProtoReflect.Descriptor instead.
 func (*ApproveCoopRelationRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{15}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ApproveCoopRelationRequest) GetNodeID() string {
@@ -1093,7 +1618,7 @@ type WithdrawCoopRelationRequest struct {
 
 func (x *WithdrawCoopRelationRequest) Reset() {
 	*x = WithdrawCoopRelationRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[16]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1105,7 +1630,7 @@ func (x *WithdrawCoopRelationRequest) String() string {
 func (*WithdrawCoopRelationRequest) ProtoMessage() {}
 
 func (x *WithdrawCoopRelationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[16]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1118,7 +1643,7 @@ func (x *WithdrawCoopRelationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WithdrawCoopRelationRequest.ProtoReflect.Descriptor instead.
 func (*WithdrawCoopRelationRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{16}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *WithdrawCoopRelationRequest) GetRequestID() string {
@@ -1149,7 +1674,7 @@ type CoopRelationApprovalStep struct {
 
 func (x *CoopRelationApprovalStep) Reset() {
 	*x = CoopRelationApprovalStep{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[17]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1161,7 +1686,7 @@ func (x *CoopRelationApprovalStep) String() string {
 func (*CoopRelationApprovalStep) ProtoMessage() {}
 
 func (x *CoopRelationApprovalStep) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[17]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1174,7 +1699,7 @@ func (x *CoopRelationApprovalStep) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CoopRelationApprovalStep.ProtoReflect.Descriptor instead.
 func (*CoopRelationApprovalStep) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{17}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *CoopRelationApprovalStep) GetApprovalTenantName() string {
@@ -1236,7 +1761,7 @@ type CoopRelationApprovalChain struct {
 
 func (x *CoopRelationApprovalChain) Reset() {
 	*x = CoopRelationApprovalChain{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[18]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1248,7 +1773,7 @@ func (x *CoopRelationApprovalChain) String() string {
 func (*CoopRelationApprovalChain) ProtoMessage() {}
 
 func (x *CoopRelationApprovalChain) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[18]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1261,7 +1786,7 @@ func (x *CoopRelationApprovalChain) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CoopRelationApprovalChain.ProtoReflect.Descriptor instead.
 func (*CoopRelationApprovalChain) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{18}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *CoopRelationApprovalChain) GetApprovalRule() string {
@@ -1314,7 +1839,7 @@ type MyInitiatedCoopRelationDetailReply struct {
 
 func (x *MyInitiatedCoopRelationDetailReply) Reset() {
 	*x = MyInitiatedCoopRelationDetailReply{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[19]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1326,7 +1851,7 @@ func (x *MyInitiatedCoopRelationDetailReply) String() string {
 func (*MyInitiatedCoopRelationDetailReply) ProtoMessage() {}
 
 func (x *MyInitiatedCoopRelationDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[19]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1339,7 +1864,7 @@ func (x *MyInitiatedCoopRelationDetailReply) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use MyInitiatedCoopRelationDetailReply.ProtoReflect.Descriptor instead.
 func (*MyInitiatedCoopRelationDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{19}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *MyInitiatedCoopRelationDetailReply) GetRequestID() string {
@@ -1447,7 +1972,7 @@ type MyCoopRelationApprovalDetailReply struct {
 
 func (x *MyCoopRelationApprovalDetailReply) Reset() {
 	*x = MyCoopRelationApprovalDetailReply{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1459,7 +1984,7 @@ func (x *MyCoopRelationApprovalDetailReply) String() string {
 func (*MyCoopRelationApprovalDetailReply) ProtoMessage() {}
 
 func (x *MyCoopRelationApprovalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1472,7 +1997,7 @@ func (x *MyCoopRelationApprovalDetailReply) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use MyCoopRelationApprovalDetailReply.ProtoReflect.Descriptor instead.
 func (*MyCoopRelationApprovalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{20}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *MyCoopRelationApprovalDetailReply) GetRequestID() string {
@@ -1570,7 +2095,7 @@ type TenantCrossListReply struct {
 
 func (x *TenantCrossListReply) Reset() {
 	*x = TenantCrossListReply{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[21]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1582,7 +2107,7 @@ func (x *TenantCrossListReply) String() string {
 func (*TenantCrossListReply) ProtoMessage() {}
 
 func (x *TenantCrossListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[21]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1595,7 +2120,7 @@ func (x *TenantCrossListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantCrossListReply.ProtoReflect.Descriptor instead.
 func (*TenantCrossListReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{21}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *TenantCrossListReply) GetData() []*TenantCrossListRow {
@@ -1646,7 +2171,7 @@ type TenantAccessRequest struct {
 
 func (x *TenantAccessRequest) Reset() {
 	*x = TenantAccessRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1658,7 +2183,7 @@ func (x *TenantAccessRequest) String() string {
 func (*TenantAccessRequest) ProtoMessage() {}
 
 func (x *TenantAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1671,7 +2196,7 @@ func (x *TenantAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantAccessRequest.ProtoReflect.Descriptor instead.
 func (*TenantAccessRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{22}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *TenantAccessRequest) GetTargetTenantID() string {
@@ -1716,7 +2241,7 @@ type TenantAccessDecision struct {
 
 func (x *TenantAccessDecision) Reset() {
 	*x = TenantAccessDecision{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[23]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1728,7 +2253,7 @@ func (x *TenantAccessDecision) String() string {
 func (*TenantAccessDecision) ProtoMessage() {}
 
 func (x *TenantAccessDecision) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[23]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1741,7 +2266,7 @@ func (x *TenantAccessDecision) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantAccessDecision.ProtoReflect.Descriptor instead.
 func (*TenantAccessDecision) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{23}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *TenantAccessDecision) GetTargetTenantID() string {
@@ -1795,7 +2320,7 @@ type BatchTenantAccessRequest struct {
 
 func (x *BatchTenantAccessRequest) Reset() {
 	*x = BatchTenantAccessRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1807,7 +2332,7 @@ func (x *BatchTenantAccessRequest) String() string {
 func (*BatchTenantAccessRequest) ProtoMessage() {}
 
 func (x *BatchTenantAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1820,7 +2345,7 @@ func (x *BatchTenantAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchTenantAccessRequest.ProtoReflect.Descriptor instead.
 func (*BatchTenantAccessRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{24}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *BatchTenantAccessRequest) GetData() []*TenantAccessRequest {
@@ -1839,7 +2364,7 @@ type BatchTenantAccessReply struct {
 
 func (x *BatchTenantAccessReply) Reset() {
 	*x = BatchTenantAccessReply{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1851,7 +2376,7 @@ func (x *BatchTenantAccessReply) String() string {
 func (*BatchTenantAccessReply) ProtoMessage() {}
 
 func (x *BatchTenantAccessReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1864,7 +2389,7 @@ func (x *BatchTenantAccessReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchTenantAccessReply.ProtoReflect.Descriptor instead.
 func (*BatchTenantAccessReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{25}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *BatchTenantAccessReply) GetData() []*TenantAccessDecision {
@@ -1875,7 +2400,7 @@ func (x *BatchTenantAccessReply) GetData() []*TenantAccessDecision {
 }
 
 // 游标分页返回 DAG 节点及其直接父引用，客户端按 ID 去重，不复制所有路径。
-type ListMyTenantHierarchyRequest struct {
+type ListMyHierarchyRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Direction     string                 `protobuf:"bytes,1,opt,name=direction,proto3" json:"direction,omitempty"`
 	After         string                 `protobuf:"bytes,2,opt,name=after,proto3" json:"after,omitempty"`
@@ -1884,21 +2409,21 @@ type ListMyTenantHierarchyRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListMyTenantHierarchyRequest) Reset() {
-	*x = ListMyTenantHierarchyRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[26]
+func (x *ListMyHierarchyRequest) Reset() {
+	*x = ListMyHierarchyRequest{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ListMyTenantHierarchyRequest) String() string {
+func (x *ListMyHierarchyRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ListMyTenantHierarchyRequest) ProtoMessage() {}
+func (*ListMyHierarchyRequest) ProtoMessage() {}
 
-func (x *ListMyTenantHierarchyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[26]
+func (x *ListMyHierarchyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1909,33 +2434,33 @@ func (x *ListMyTenantHierarchyRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ListMyTenantHierarchyRequest.ProtoReflect.Descriptor instead.
-func (*ListMyTenantHierarchyRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{26}
+// Deprecated: Use ListMyHierarchyRequest.ProtoReflect.Descriptor instead.
+func (*ListMyHierarchyRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{35}
 }
 
-func (x *ListMyTenantHierarchyRequest) GetDirection() string {
+func (x *ListMyHierarchyRequest) GetDirection() string {
 	if x != nil {
 		return x.Direction
 	}
 	return ""
 }
 
-func (x *ListMyTenantHierarchyRequest) GetAfter() string {
+func (x *ListMyHierarchyRequest) GetAfter() string {
 	if x != nil {
 		return x.After
 	}
 	return ""
 }
 
-func (x *ListMyTenantHierarchyRequest) GetLimit() int32 {
+func (x *ListMyHierarchyRequest) GetLimit() int32 {
 	if x != nil {
 		return x.Limit
 	}
 	return 0
 }
 
-type TenantHierarchyNode struct {
+type HierarchyNode struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	TenantID        string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	Name            string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
@@ -1944,21 +2469,21 @@ type TenantHierarchyNode struct {
 	sizeCache       protoimpl.SizeCache
 }
 
-func (x *TenantHierarchyNode) Reset() {
-	*x = TenantHierarchyNode{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[27]
+func (x *HierarchyNode) Reset() {
+	*x = HierarchyNode{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TenantHierarchyNode) String() string {
+func (x *HierarchyNode) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TenantHierarchyNode) ProtoMessage() {}
+func (*HierarchyNode) ProtoMessage() {}
 
-func (x *TenantHierarchyNode) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[27]
+func (x *HierarchyNode) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1969,56 +2494,56 @@ func (x *TenantHierarchyNode) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TenantHierarchyNode.ProtoReflect.Descriptor instead.
-func (*TenantHierarchyNode) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{27}
+// Deprecated: Use HierarchyNode.ProtoReflect.Descriptor instead.
+func (*HierarchyNode) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{36}
 }
 
-func (x *TenantHierarchyNode) GetTenantID() string {
+func (x *HierarchyNode) GetTenantID() string {
 	if x != nil {
 		return x.TenantID
 	}
 	return ""
 }
 
-func (x *TenantHierarchyNode) GetName() string {
+func (x *HierarchyNode) GetName() string {
 	if x != nil {
 		return x.Name
 	}
 	return ""
 }
 
-func (x *TenantHierarchyNode) GetDirectParentIDs() []string {
+func (x *HierarchyNode) GetDirectParentIDs() []string {
 	if x != nil {
 		return x.DirectParentIDs
 	}
 	return nil
 }
 
-type TenantHierarchyReply struct {
+type HierarchyReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*TenantHierarchyNode `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Data          []*HierarchyNode       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	Next          string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
 	HasMore       bool                   `protobuf:"varint,3,opt,name=hasMore,proto3" json:"hasMore,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *TenantHierarchyReply) Reset() {
-	*x = TenantHierarchyReply{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[28]
+func (x *HierarchyReply) Reset() {
+	*x = HierarchyReply{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TenantHierarchyReply) String() string {
+func (x *HierarchyReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TenantHierarchyReply) ProtoMessage() {}
+func (*HierarchyReply) ProtoMessage() {}
 
-func (x *TenantHierarchyReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[28]
+func (x *HierarchyReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2029,26 +2554,26 @@ func (x *TenantHierarchyReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TenantHierarchyReply.ProtoReflect.Descriptor instead.
-func (*TenantHierarchyReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{28}
+// Deprecated: Use HierarchyReply.ProtoReflect.Descriptor instead.
+func (*HierarchyReply) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{37}
 }
 
-func (x *TenantHierarchyReply) GetData() []*TenantHierarchyNode {
+func (x *HierarchyReply) GetData() []*HierarchyNode {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-func (x *TenantHierarchyReply) GetNext() string {
+func (x *HierarchyReply) GetNext() string {
 	if x != nil {
 		return x.Next
 	}
 	return ""
 }
 
-func (x *TenantHierarchyReply) GetHasMore() bool {
+func (x *HierarchyReply) GetHasMore() bool {
 	if x != nil {
 		return x.HasMore
 	}
@@ -2067,13 +2592,14 @@ type TenantProfileDetailReply struct {
 	Contact       string                 `protobuf:"bytes,9,opt,name=contact,proto3" json:"contact,omitempty"`
 	UnitTypeID    string                 `protobuf:"bytes,10,opt,name=unitTypeID,proto3" json:"unitTypeID,omitempty"`
 	Summary       string                 `protobuf:"bytes,11,opt,name=summary,proto3" json:"summary,omitempty"`
+	Timezone      string                 `protobuf:"bytes,12,opt,name=timezone,proto3" json:"timezone,omitempty"` // 租户业务时区（IANA 名称）
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TenantProfileDetailReply) Reset() {
 	*x = TenantProfileDetailReply{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[29]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2085,7 +2611,7 @@ func (x *TenantProfileDetailReply) String() string {
 func (*TenantProfileDetailReply) ProtoMessage() {}
 
 func (x *TenantProfileDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[29]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2098,7 +2624,7 @@ func (x *TenantProfileDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantProfileDetailReply.ProtoReflect.Descriptor instead.
 func (*TenantProfileDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{29}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *TenantProfileDetailReply) GetId() string {
@@ -2171,6 +2697,13 @@ func (x *TenantProfileDetailReply) GetSummary() string {
 	return ""
 }
 
+func (x *TenantProfileDetailReply) GetTimezone() string {
+	if x != nil {
+		return x.Timezone
+	}
+	return ""
+}
+
 type TenantCrossListRow struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -2187,7 +2720,7 @@ type TenantCrossListRow struct {
 
 func (x *TenantCrossListRow) Reset() {
 	*x = TenantCrossListRow{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[30]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2199,7 +2732,7 @@ func (x *TenantCrossListRow) String() string {
 func (*TenantCrossListRow) ProtoMessage() {}
 
 func (x *TenantCrossListRow) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[30]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2212,7 +2745,7 @@ func (x *TenantCrossListRow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantCrossListRow.ProtoReflect.Descriptor instead.
 func (*TenantCrossListRow) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{30}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *TenantCrossListRow) GetId() string {
@@ -2271,6 +2804,432 @@ func (x *TenantCrossListRow) GetNameI18N() map[string]string {
 	return nil
 }
 
+// QueryCrossTenantPortalRequest 限定门户跨租户目录查询仅允许公开目录筛选条件，剥离联系方式盲索引枚举。
+type QueryCrossTenantPortalRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	Company       *string                `protobuf:"bytes,4,opt,name=company,proto3,oneof" json:"company,omitempty"`
+	Kind          *string                `protobuf:"bytes,7,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
+	Country       *string                `protobuf:"bytes,8,opt,name=country,proto3,oneof" json:"country,omitempty"`
+	Province      *string                `protobuf:"bytes,9,opt,name=province,proto3,oneof" json:"province,omitempty"`
+	City          *string                `protobuf:"bytes,10,opt,name=city,proto3,oneof" json:"city,omitempty"`
+	IsVerified    *bool                  `protobuf:"varint,12,opt,name=isVerified,proto3,oneof" json:"isVerified,omitempty"`
+	UnitTypeID    *string                `protobuf:"bytes,13,opt,name=unitTypeID,proto3,oneof" json:"unitTypeID,omitempty"`
+	RegionID      *string                `protobuf:"bytes,15,opt,name=regionID,proto3,oneof" json:"regionID,omitempty"`
+	IdNot         *string                `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	IdIn          []string               `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	IdNotIn       []string               `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	NameLike      *string                `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	KindIn        []string               `protobuf:"bytes,641,rep,name=kindIn,proto3" json:"kindIn,omitempty"`
+	KindNotIn     []string               `protobuf:"bytes,642,rep,name=kindNotIn,proto3" json:"kindNotIn,omitempty"`
+	CountryIn     []string               `protobuf:"bytes,661,rep,name=countryIn,proto3" json:"countryIn,omitempty"`
+	ProvinceIn    []string               `protobuf:"bytes,681,rep,name=provinceIn,proto3" json:"provinceIn,omitempty"`
+	CityIn        []string               `protobuf:"bytes,701,rep,name=cityIn,proto3" json:"cityIn,omitempty"`
+	Limit         *int32                 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	Offset        *int64                 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	SortOrder     []*v1.SortOrder        `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryCrossTenantPortalRequest) Reset() {
+	*x = QueryCrossTenantPortalRequest{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryCrossTenantPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryCrossTenantPortalRequest) ProtoMessage() {}
+
+func (x *QueryCrossTenantPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryCrossTenantPortalRequest.ProtoReflect.Descriptor instead.
+func (*QueryCrossTenantPortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *QueryCrossTenantPortalRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetCompany() string {
+	if x != nil && x.Company != nil {
+		return *x.Company
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetCountry() string {
+	if x != nil && x.Country != nil {
+		return *x.Country
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetProvince() string {
+	if x != nil && x.Province != nil {
+		return *x.Province
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetCity() string {
+	if x != nil && x.City != nil {
+		return *x.City
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetIsVerified() bool {
+	if x != nil && x.IsVerified != nil {
+		return *x.IsVerified
+	}
+	return false
+}
+
+func (x *QueryCrossTenantPortalRequest) GetUnitTypeID() string {
+	if x != nil && x.UnitTypeID != nil {
+		return *x.UnitTypeID
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetRegionID() string {
+	if x != nil && x.RegionID != nil {
+		return *x.RegionID
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *QueryCrossTenantPortalRequest) GetKindIn() []string {
+	if x != nil {
+		return x.KindIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetKindNotIn() []string {
+	if x != nil {
+		return x.KindNotIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetCountryIn() []string {
+	if x != nil {
+		return x.CountryIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetProvinceIn() []string {
+	if x != nil {
+		return x.ProvinceIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetCityIn() []string {
+	if x != nil {
+		return x.CityIn
+	}
+	return nil
+}
+
+func (x *QueryCrossTenantPortalRequest) GetLimit() int32 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+func (x *QueryCrossTenantPortalRequest) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *QueryCrossTenantPortalRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+// ListCrossTenantPortalRequest 限定门户跨租户目录分页查询仅允许公开目录筛选条件。
+type ListCrossTenantPortalRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	Company       *string                `protobuf:"bytes,4,opt,name=company,proto3,oneof" json:"company,omitempty"`
+	Kind          *string                `protobuf:"bytes,7,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
+	Country       *string                `protobuf:"bytes,8,opt,name=country,proto3,oneof" json:"country,omitempty"`
+	Province      *string                `protobuf:"bytes,9,opt,name=province,proto3,oneof" json:"province,omitempty"`
+	City          *string                `protobuf:"bytes,10,opt,name=city,proto3,oneof" json:"city,omitempty"`
+	IsVerified    *bool                  `protobuf:"varint,12,opt,name=isVerified,proto3,oneof" json:"isVerified,omitempty"`
+	UnitTypeID    *string                `protobuf:"bytes,13,opt,name=unitTypeID,proto3,oneof" json:"unitTypeID,omitempty"`
+	RegionID      *string                `protobuf:"bytes,15,opt,name=regionID,proto3,oneof" json:"regionID,omitempty"`
+	IdNot         *string                `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	IdIn          []string               `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	IdNotIn       []string               `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	NameLike      *string                `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	KindIn        []string               `protobuf:"bytes,641,rep,name=kindIn,proto3" json:"kindIn,omitempty"`
+	KindNotIn     []string               `protobuf:"bytes,642,rep,name=kindNotIn,proto3" json:"kindNotIn,omitempty"`
+	CountryIn     []string               `protobuf:"bytes,661,rep,name=countryIn,proto3" json:"countryIn,omitempty"`
+	ProvinceIn    []string               `protobuf:"bytes,681,rep,name=provinceIn,proto3" json:"provinceIn,omitempty"`
+	CityIn        []string               `protobuf:"bytes,701,rep,name=cityIn,proto3" json:"cityIn,omitempty"`
+	Page          *int32                 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize      *int32                 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
+	SortOrder     []*v1.SortOrder        `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListCrossTenantPortalRequest) Reset() {
+	*x = ListCrossTenantPortalRequest{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCrossTenantPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCrossTenantPortalRequest) ProtoMessage() {}
+
+func (x *ListCrossTenantPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCrossTenantPortalRequest.ProtoReflect.Descriptor instead.
+func (*ListCrossTenantPortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *ListCrossTenantPortalRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetCompany() string {
+	if x != nil && x.Company != nil {
+		return *x.Company
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetCountry() string {
+	if x != nil && x.Country != nil {
+		return *x.Country
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetProvince() string {
+	if x != nil && x.Province != nil {
+		return *x.Province
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetCity() string {
+	if x != nil && x.City != nil {
+		return *x.City
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetIsVerified() bool {
+	if x != nil && x.IsVerified != nil {
+		return *x.IsVerified
+	}
+	return false
+}
+
+func (x *ListCrossTenantPortalRequest) GetUnitTypeID() string {
+	if x != nil && x.UnitTypeID != nil {
+		return *x.UnitTypeID
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetRegionID() string {
+	if x != nil && x.RegionID != nil {
+		return *x.RegionID
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *ListCrossTenantPortalRequest) GetKindIn() []string {
+	if x != nil {
+		return x.KindIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetKindNotIn() []string {
+	if x != nil {
+		return x.KindNotIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetCountryIn() []string {
+	if x != nil {
+		return x.CountryIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetProvinceIn() []string {
+	if x != nil {
+		return x.ProvinceIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetCityIn() []string {
+	if x != nil {
+		return x.CityIn
+	}
+	return nil
+}
+
+func (x *ListCrossTenantPortalRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListCrossTenantPortalRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListCrossTenantPortalRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
 // 按调用身份限定查询范围，分页按租户 ID 升序。
 type ActiveTenantPageRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
@@ -2283,7 +3242,7 @@ type ActiveTenantPageRequest struct {
 
 func (x *ActiveTenantPageRequest) Reset() {
 	*x = ActiveTenantPageRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[31]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2295,7 +3254,7 @@ func (x *ActiveTenantPageRequest) String() string {
 func (*ActiveTenantPageRequest) ProtoMessage() {}
 
 func (x *ActiveTenantPageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[31]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2308,7 +3267,7 @@ func (x *ActiveTenantPageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActiveTenantPageRequest.ProtoReflect.Descriptor instead.
 func (*ActiveTenantPageRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{31}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ActiveTenantPageRequest) GetAfter() string {
@@ -2347,7 +3306,7 @@ type ActiveTenant struct {
 
 func (x *ActiveTenant) Reset() {
 	*x = ActiveTenant{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[32]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2359,7 +3318,7 @@ func (x *ActiveTenant) String() string {
 func (*ActiveTenant) ProtoMessage() {}
 
 func (x *ActiveTenant) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[32]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2372,7 +3331,7 @@ func (x *ActiveTenant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActiveTenant.ProtoReflect.Descriptor instead.
 func (*ActiveTenant) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{32}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ActiveTenant) GetId() string {
@@ -2434,7 +3393,7 @@ type ActiveTenantPage struct {
 
 func (x *ActiveTenantPage) Reset() {
 	*x = ActiveTenantPage{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[33]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2446,7 +3405,7 @@ func (x *ActiveTenantPage) String() string {
 func (*ActiveTenantPage) ProtoMessage() {}
 
 func (x *ActiveTenantPage) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[33]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2459,7 +3418,7 @@ func (x *ActiveTenantPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActiveTenantPage.ProtoReflect.Descriptor instead.
 func (*ActiveTenantPage) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{33}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ActiveTenantPage) GetData() []*ActiveTenant {
@@ -2489,7 +3448,7 @@ type LookupSupplierBindingsRequest struct {
 
 func (x *LookupSupplierBindingsRequest) Reset() {
 	*x = LookupSupplierBindingsRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[34]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2501,7 +3460,7 @@ func (x *LookupSupplierBindingsRequest) String() string {
 func (*LookupSupplierBindingsRequest) ProtoMessage() {}
 
 func (x *LookupSupplierBindingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[34]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2514,7 +3473,7 @@ func (x *LookupSupplierBindingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LookupSupplierBindingsRequest.ProtoReflect.Descriptor instead.
 func (*LookupSupplierBindingsRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{34}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *LookupSupplierBindingsRequest) GetTenantIds() []string {
@@ -2558,7 +3517,7 @@ type InitTenantRequest struct {
 
 func (x *InitTenantRequest) Reset() {
 	*x = InitTenantRequest{}
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[35]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2570,7 +3529,7 @@ func (x *InitTenantRequest) String() string {
 func (*InitTenantRequest) ProtoMessage() {}
 
 func (x *InitTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[35]
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2583,7 +3542,7 @@ func (x *InitTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InitTenantRequest.ProtoReflect.Descriptor instead.
 func (*InitTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{35}
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *InitTenantRequest) GetId() string {
@@ -2611,19 +3570,57 @@ var File_base_tenant_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"!base/tenant/v1/plus_message.proto\x12\x0fapi.base.tenant\x1a!base/tenant/v1/auto_message.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1bbuf/validate/validate.proto\"<\n" +
-	"\x15TenantTimeZoneRequest\x12#\n" +
-	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"J\n" +
-	"\x16TenantTimeZoneResponse\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1c\n" +
-	"\tUTCOffset\x18\x02 \x01(\tR\tUTCOffset\"\x8e\x01\n" +
-	"\x12ApproveJoinRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x18\n" +
-	"\aapprove\x18\x02 \x01(\bR\aapprove\x12\x1b\n" +
-	"\x06reason\x18\x03 \x01(\tH\x00R\x06reason\x88\x01\x01\x12\x1b\n" +
-	"\x06remark\x18\x04 \x01(\tH\x01R\x06remark\x88\x01\x01B\t\n" +
+	"!base/tenant/v1/plus_message.proto\x12\x0fapi.base.tenant\x1a\x19apicommon/v1/common.proto\x1a!base/tenant/v1/auto_message.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1bbuf/validate/validate.proto\"5\n" +
+	"\x14SearchTenantsRequest\x12\x1d\n" +
+	"\x04name\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x04name\"[\n" +
+	"\x12TenantSearchResult\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
+	"\x04logo\x18\xea\x01 \x01(\tH\x00R\x04logo\x88\x01\x01B\a\n" +
+	"\x05_logo\"M\n" +
+	"\x12SearchTenantsReply\x127\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.base.tenant.TenantSearchResultR\x04data\"\xbc\x01\n" +
+	"\x10AccessibleTenant\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
+	"\x05realm\x18\x03 \x01(\tR\x05realm\x12\x1d\n" +
+	"\acompany\x18\x04 \x01(\tH\x00R\acompany\x88\x01\x01\x12\x17\n" +
+	"\x04kind\x18\a \x01(\tH\x01R\x04kind\x88\x01\x01\x12\x18\n" +
+	"\x04logo\x18\xea\x01 \x01(\tH\x02R\x04logo\x88\x01\x01B\n" +
+	"\n" +
+	"\b_companyB\a\n" +
+	"\x05_kindB\a\n" +
+	"\x05_logo\"O\n" +
+	"\x16AccessibleTenantsReply\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.base.tenant.AccessibleTenantR\x04data\"\xab\x01\n" +
+	"\x12ApproveJoinRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\x12\x18\n" +
+	"\aapprove\x18\x02 \x01(\bR\aapprove\x12%\n" +
+	"\x06reason\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x00R\x06reason\x88\x01\x01\x12%\n" +
+	"\x06remark\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01B\t\n" +
 	"\a_reasonB\t\n" +
-	"\a_remark\"\xb4\x01\n" +
+	"\a_remark\"\x87\x01\n" +
+	"\vJoinOpening\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x1a\n" +
+	"\btenantID\x18\x02 \x01(\tR\btenantID\x12\x1c\n" +
+	"\tapplicant\x18\x03 \x01(\tR\tapplicant\x12\x14\n" +
+	"\x05realm\x18\x04 \x01(\tR\x05realm\x12\x18\n" +
+	"\aattempt\x18\x05 \x01(\x05R\aattempt\"<\n" +
+	"\x17ListJoinOpeningsRequest\x12!\n" +
+	"\aafterID\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\aafterID\"I\n" +
+	"\x15ListJoinOpeningsReply\x120\n" +
+	"\x04data\x18\x01 \x03(\v2\x1c.api.base.tenant.JoinOpeningR\x04data\"\xa7\x01\n" +
+	"\x19ConfirmJoinOpeningRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\x12%\n" +
+	"\btenantID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\btenantID\x12'\n" +
+	"\tapplicant\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\tapplicant\x12!\n" +
+	"\aattempt\x18\x04 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\aattempt\"\xc1\x01\n" +
+	"\x16FailJoinOpeningRequest\x12L\n" +
+	"\aopening\x18\x01 \x01(\v2*.api.base.tenant.ConfirmJoinOpeningRequestB\x06\xbaH\x03\xc8\x01\x01R\aopening\x12Y\n" +
+	"\x06reason\x18\x02 \x01(\tBA\xbaH>r<R\x13APPLICANT_NOT_FOUNDR\x12APPLICANT_DISABLEDR\x11STAFF_UNAVAILABLER\x06reason\"f\n" +
+	"\x18ChangeJoinOpeningRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\x121\n" +
+	"\x0fexpectedAttempt\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x0fexpectedAttempt\"\xb4\x01\n" +
 	"\x12TenantContactReply\x12 \n" +
 	"\vcontactMail\x18\x01 \x01(\tR\vcontactMail\x12.\n" +
 	"\x12contactPhonePrefix\x18\x02 \x01(\tR\x12contactPhonePrefix\x12\"\n" +
@@ -2668,9 +3665,9 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\a_switchB\x06\n" +
 	"\x04_del\";\n" +
 	"\fOptionsReply\x12+\n" +
-	"\x04data\x18\x01 \x03(\v2\x17.api.base.tenant.OptionR\x04data\"A\n" +
-	"\x17QueryTenantRangeRequest\x12\x1b\n" +
-	"\x06action\x18\x01 \x01(\tH\x00R\x06action\x88\x01\x01B\t\n" +
+	"\x04data\x18\x01 \x03(\v2\x17.api.base.tenant.OptionR\x04data\"J\n" +
+	"\x17QueryTenantRangeRequest\x12$\n" +
+	"\x06action\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x06action\x88\x01\x01B\t\n" +
 	"\a_action\"d\n" +
 	"\x18QueryTenantRangeResponse\x12H\n" +
 	"\rtenantDetails\x18\x02 \x03(\v2\".api.base.tenant.TenantBriefDetailR\rtenantDetails\"Q\n" +
@@ -2701,18 +3698,21 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\bregionID\x18\x03 \x01(\tR\bregionID\x12\x12\n" +
 	"\x04kind\x18\x04 \x01(\tR\x04kind\"[\n" +
 	"\x1eSelectableCoopTenantMultiReply\x129\n" +
-	"\x04data\x18\x01 \x03(\v2%.api.base.tenant.SelectableCoopTenantR\x04data\"\x8c\x02\n" +
+	"\x04data\x18\x01 \x03(\v2%.api.base.tenant.SelectableCoopTenantR\x04data\"\xda\x02\n" +
 	"\x1bInitiateCoopRelationRequest\x125\n" +
 	"\x10receiverTenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x10receiverTenantID\x123\n" +
-	"\x06action\x18\x02 \x01(\tB\x1b\xbaH\x18r\x16R\tESTABLISHR\tTERMINATER\x06action\x12 \n" +
-	"\apurpose\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\apurpose\x12D\n" +
-	"\x16parentApprovalTenantID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\x16parentApprovalTenantID\x88\x01\x01B\x19\n" +
-	"\x17_parentApprovalTenantID\"\xf7\x01\n" +
+	"\x06action\x18\x02 \x01(\tB\x1b\xbaH\x18r\x16R\tESTABLISHR\tTERMINATER\x06action\x12$\n" +
+	"\apurpose\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\aR\apurpose\x12D\n" +
+	"\x16parentApprovalTenantID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\x16parentApprovalTenantID\x88\x01\x01\x125\n" +
+	"\x0eidempotencyKey\x18\x05 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x01R\x0eidempotencyKey\x88\x01\x01B\x19\n" +
+	"\x17_parentApprovalTenantIDB\x11\n" +
+	"\x0f_idempotencyKey\"\x9a\x02\n" +
 	"\x1aApproveCoopRelationRequest\x12!\n" +
-	"\x06nodeID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x06nodeID\x12!\n" +
-	"\x06action\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x06action\x12@\n" +
-	"\x14nextApprovalTenantID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\x14nextApprovalTenantID\x88\x01\x01\x12'\n" +
-	"\frejectReason\x18\x04 \x01(\tH\x01R\frejectReason\x88\x01\x01B\x17\n" +
+	"\x06nodeID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x06nodeID\x12:\n" +
+	"\x06action\x18\x02 \x01(\tB\"\xbaH\x1fr\x1dR\x04passR\rpass_continueR\x06rejectR\x06action\x12@\n" +
+	"\x14nextApprovalTenantID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\x14nextApprovalTenantID\x88\x01\x01\x121\n" +
+	"\frejectReason\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\frejectReason\x88\x01\x01B\x17\n" +
 	"\x15_nextApprovalTenantIDB\x0f\n" +
 	"\r_rejectReason\"F\n" +
 	"\x1bWithdrawCoopRelationRequest\x12'\n" +
@@ -2774,12 +3774,13 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\xb4\x01\n" +
+	"totalPages\"\xbc\x01\n" +
 	"\x13TenantAccessRequest\x121\n" +
 	"\x0etargetTenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x0etargetTenantID\x12%\n" +
 	"\bresource\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\bresource\x12!\n" +
-	"\x06action\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\x06action\x12 \n" +
-	"\x06fields\x18\x04 \x03(\tB\b\xbaH\x05\x92\x01\x02\x10dR\x06fields\"\xc2\x01\n" +
+	"\x06action\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\x06action\x12(\n" +
+	"\x06fields\x18\x04 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18?R\x06fields\"\xc2\x01\n" +
 	"\x14TenantAccessDecision\x12&\n" +
 	"\x0etargetTenantID\x18\x01 \x01(\tR\x0etargetTenantID\x12\x1a\n" +
 	"\bresource\x18\x02 \x01(\tR\bresource\x12\x16\n" +
@@ -2790,20 +3791,20 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\x18BatchTenantAccessRequest\x12E\n" +
 	"\x04data\x18\x01 \x03(\v2$.api.base.tenant.TenantAccessRequestB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x04data\"S\n" +
 	"\x16BatchTenantAccessReply\x129\n" +
-	"\x04data\x18\x01 \x03(\v2%.api.base.tenant.TenantAccessDecisionR\x04data\"\x9c\x01\n" +
-	"\x1cListMyTenantHierarchyRequest\x12;\n" +
+	"\x04data\x18\x01 \x03(\v2%.api.base.tenant.TenantAccessDecisionR\x04data\"\x96\x01\n" +
+	"\x16ListMyHierarchyRequest\x12;\n" +
 	"\tdirection\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x18R\tancestorsR\vdescendantsR\tdirection\x12\x1d\n" +
 	"\x05after\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x05after\x12 \n" +
 	"\x05limit\x18\x03 \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x00R\x05limit\"o\n" +
-	"\x13TenantHierarchyNode\x12\x1a\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x00R\x05limit\"i\n" +
+	"\rHierarchyNode\x12\x1a\n" +
 	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12(\n" +
-	"\x0fdirectParentIDs\x18\x03 \x03(\tR\x0fdirectParentIDs\"~\n" +
-	"\x14TenantHierarchyReply\x128\n" +
-	"\x04data\x18\x01 \x03(\v2$.api.base.tenant.TenantHierarchyNodeR\x04data\x12\x12\n" +
+	"\x0fdirectParentIDs\x18\x03 \x03(\tR\x0fdirectParentIDs\"r\n" +
+	"\x0eHierarchyReply\x122\n" +
+	"\x04data\x18\x01 \x03(\v2\x1e.api.base.tenant.HierarchyNodeR\x04data\x12\x12\n" +
 	"\x04next\x18\x02 \x01(\tR\x04next\x12\x18\n" +
-	"\ahasMore\x18\x03 \x01(\bR\ahasMore\"\xa4\x02\n" +
+	"\ahasMore\x18\x03 \x01(\bR\ahasMore\"\xc0\x02\n" +
 	"\x18TenantProfileDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
@@ -2817,7 +3818,8 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"unitTypeID\x18\n" +
 	" \x01(\tR\n" +
 	"unitTypeID\x12\x18\n" +
-	"\asummary\x18\v \x01(\tR\asummaryJ\x04\b\a\x10\b\"\xca\x02\n" +
+	"\asummary\x18\v \x01(\tR\asummary\x12\x1a\n" +
+	"\btimezone\x18\f \x01(\tR\btimezoneJ\x04\b\a\x10\b\"\xca\x02\n" +
 	"\x12TenantCrossListRow\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
@@ -2829,10 +3831,118 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\bnameI18n\x18\t \x03(\v21.api.base.tenant.TenantCrossListRow.NameI18nEntryR\bnameI18n\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01J\x04\b\b\x10\t\"~\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01J\x04\b\b\x10\t\"\xdb\b\n" +
+	"\x1dQueryCrossTenantPortalRequest\x12\x1c\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\x02id\x88\x01\x01\x12 \n" +
+	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x01R\x04name\x88\x01\x01\x12&\n" +
+	"\acompany\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x02R\acompany\x88\x01\x01\x12 \n" +
+	"\x04kind\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x03R\x04kind\x88\x01\x01\x12&\n" +
+	"\acountry\x18\b \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x04R\acountry\x88\x01\x01\x12(\n" +
+	"\bprovince\x18\t \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x05R\bprovince\x88\x01\x01\x12 \n" +
+	"\x04city\x18\n" +
+	" \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x06R\x04city\x88\x01\x01\x12#\n" +
+	"\n" +
+	"isVerified\x18\f \x01(\bH\aR\n" +
+	"isVerified\x88\x01\x01\x12,\n" +
+	"\n" +
+	"unitTypeID\x18\r \x01(\tB\a\xbaH\x04r\x02\x18?H\bR\n" +
+	"unitTypeID\x88\x01\x01\x12(\n" +
+	"\bregionID\x18\x0f \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\tR\bregionID\x88\x01\x01\x12#\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\n" +
+	"R\x05idNot\x88\x01\x01\x12&\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18\x0fR\x04idIn\x12,\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18\x0fR\aidNotIn\x12)\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\vR\bnameLike\x88\x01\x01\x12)\n" +
+	"\x06kindIn\x18\x81\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x102\"\x06r\x04\x10\x01\x18\x1fR\x06kindIn\x12/\n" +
+	"\tkindNotIn\x18\x82\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x102\"\x06r\x04\x10\x01\x18\x1fR\tkindNotIn\x12/\n" +
+	"\tcountryIn\x18\x95\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18\x1fR\tcountryIn\x121\n" +
+	"\n" +
+	"provinceIn\x18\xa9\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18\x1fR\n" +
+	"provinceIn\x12)\n" +
+	"\x06cityIn\x18\xbd\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18\x1fR\x06cityIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xc8\x01 \x00H\fR\x05limit\x88\x01\x01\x12'\n" +
+	"\x06offset\x18f \x01(\x03B\n" +
+	"\xbaH\a\"\x05\x18\x90N(\x00H\rR\x06offset\x88\x01\x01\x12@\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderB\b\xbaH\x05\x92\x01\x02\x10\x05R\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\n" +
+	"\n" +
+	"\b_companyB\a\n" +
+	"\x05_kindB\n" +
+	"\n" +
+	"\b_countryB\v\n" +
+	"\t_provinceB\a\n" +
+	"\x05_cityB\r\n" +
+	"\v_isVerifiedB\r\n" +
+	"\v_unitTypeIDB\v\n" +
+	"\t_regionIDB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\b\n" +
+	"\x06_limitB\t\n" +
+	"\a_offset\"\xdd\b\n" +
+	"\x1cListCrossTenantPortalRequest\x12\x1c\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\x02id\x88\x01\x01\x12 \n" +
+	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x01R\x04name\x88\x01\x01\x12&\n" +
+	"\acompany\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x02R\acompany\x88\x01\x01\x12 \n" +
+	"\x04kind\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x03R\x04kind\x88\x01\x01\x12&\n" +
+	"\acountry\x18\b \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x04R\acountry\x88\x01\x01\x12(\n" +
+	"\bprovince\x18\t \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x05R\bprovince\x88\x01\x01\x12 \n" +
+	"\x04city\x18\n" +
+	" \x01(\tB\a\xbaH\x04r\x02\x18\x1fH\x06R\x04city\x88\x01\x01\x12#\n" +
+	"\n" +
+	"isVerified\x18\f \x01(\bH\aR\n" +
+	"isVerified\x88\x01\x01\x12,\n" +
+	"\n" +
+	"unitTypeID\x18\r \x01(\tB\a\xbaH\x04r\x02\x18?H\bR\n" +
+	"unitTypeID\x88\x01\x01\x12(\n" +
+	"\bregionID\x18\x0f \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\tR\bregionID\x88\x01\x01\x12#\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\n" +
+	"R\x05idNot\x88\x01\x01\x12&\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18\x0fR\x04idIn\x12,\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18\x0fR\aidNotIn\x12)\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\vR\bnameLike\x88\x01\x01\x12)\n" +
+	"\x06kindIn\x18\x81\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x102\"\x06r\x04\x10\x01\x18\x1fR\x06kindIn\x12/\n" +
+	"\tkindNotIn\x18\x82\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x102\"\x06r\x04\x10\x01\x18\x1fR\tkindNotIn\x12/\n" +
+	"\tcountryIn\x18\x95\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18\x1fR\tcountryIn\x121\n" +
+	"\n" +
+	"provinceIn\x18\xa9\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18\x1fR\n" +
+	"provinceIn\x12)\n" +
+	"\x06cityIn\x18\xbd\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18\x1fR\x06cityIn\x12#\n" +
+	"\x04page\x18g \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90N \x00H\fR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xc8\x01 \x00H\rR\bpageSize\x88\x01\x01\x12@\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderB\b\xbaH\x05\x92\x01\x02\x10\x05R\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\n" +
+	"\n" +
+	"\b_companyB\a\n" +
+	"\x05_kindB\n" +
+	"\n" +
+	"\b_countryB\v\n" +
+	"\t_provinceB\a\n" +
+	"\x05_cityB\r\n" +
+	"\v_isVerifiedB\r\n" +
+	"\v_unitTypeIDB\v\n" +
+	"\t_regionIDB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\a\n" +
+	"\x05_pageB\v\n" +
+	"\t_pageSize\"\x86\x01\n" +
 	"\x17ActiveTenantPageRequest\x12\x1d\n" +
-	"\x05after\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x05after\x12\x1b\n" +
-	"\x03ids\x18\x02 \x03(\tB\t\xbaH\x06\x92\x01\x03\x10\xe8\aR\x03ids\x12'\n" +
+	"\x05after\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x05after\x12#\n" +
+	"\x03ids\x18\x02 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18\x0fR\x03ids\x12'\n" +
 	"\x0fcontrolled_only\x18\x03 \x01(\bR\x0econtrolledOnly\"\x8e\x02\n" +
 	"\fActiveTenant\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
@@ -2847,11 +3957,12 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"Y\n" +
 	"\x10ActiveTenantPage\x121\n" +
 	"\x04data\x18\x01 \x03(\v2\x1d.api.base.tenant.ActiveTenantR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\xda\x01\n" +
-	"\x1dLookupSupplierBindingsRequest\x12-\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xe1\x01\n" +
+	"\x1dLookupSupplierBindingsRequest\x120\n" +
 	"\n" +
-	"tenant_ids\x18\x01 \x03(\tB\x0e\xbaH\v\x92\x01\b\"\x06r\x04\x10\x01\x18\x0fR\ttenantIds\x12\"\n" +
-	"\x05codes\x18\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02\x10\x01R\x05codes\x123\n" +
+	"tenant_ids\x18\x01 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18\x0fR\ttenantIds\x12&\n" +
+	"\x05codes\x18\x02 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04\x10\x01\x18?R\x05codes\x123\n" +
 	"\forganization\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01H\x00R\forganization\x88\x01\x01\x12 \n" +
 	"\x05limit\x18\x04 \x01(\x05B\n" +
@@ -2875,75 +3986,93 @@ func file_base_tenant_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_tenant_v1_plus_message_proto_rawDescData
 }
 
-var file_base_tenant_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
+var file_base_tenant_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
 var file_base_tenant_v1_plus_message_proto_goTypes = []any{
-	(*TenantTimeZoneRequest)(nil),              // 0: api.base.tenant.TenantTimeZoneRequest
-	(*TenantTimeZoneResponse)(nil),             // 1: api.base.tenant.TenantTimeZoneResponse
-	(*ApproveJoinRequest)(nil),                 // 2: api.base.tenant.ApproveJoinRequest
-	(*TenantContactReply)(nil),                 // 3: api.base.tenant.TenantContactReply
-	(*Option)(nil),                             // 4: api.base.tenant.Option
-	(*OptionsReply)(nil),                       // 5: api.base.tenant.OptionsReply
-	(*QueryTenantRangeRequest)(nil),            // 6: api.base.tenant.QueryTenantRangeRequest
-	(*QueryTenantRangeResponse)(nil),           // 7: api.base.tenant.QueryTenantRangeResponse
-	(*TenantBriefDetail)(nil),                  // 8: api.base.tenant.TenantBriefDetail
-	(*SelectableParentTenantsRequest)(nil),     // 9: api.base.tenant.SelectableParentTenantsRequest
-	(*TenantRelationBrief)(nil),                // 10: api.base.tenant.TenantRelationBrief
-	(*TenantRelationBriefMultiReply)(nil),      // 11: api.base.tenant.TenantRelationBriefMultiReply
-	(*SelectableCoopTenant)(nil),               // 12: api.base.tenant.SelectableCoopTenant
-	(*SelectableCoopTenantMultiReply)(nil),     // 13: api.base.tenant.SelectableCoopTenantMultiReply
-	(*InitiateCoopRelationRequest)(nil),        // 14: api.base.tenant.InitiateCoopRelationRequest
-	(*ApproveCoopRelationRequest)(nil),         // 15: api.base.tenant.ApproveCoopRelationRequest
-	(*WithdrawCoopRelationRequest)(nil),        // 16: api.base.tenant.WithdrawCoopRelationRequest
-	(*CoopRelationApprovalStep)(nil),           // 17: api.base.tenant.CoopRelationApprovalStep
-	(*CoopRelationApprovalChain)(nil),          // 18: api.base.tenant.CoopRelationApprovalChain
-	(*MyInitiatedCoopRelationDetailReply)(nil), // 19: api.base.tenant.MyInitiatedCoopRelationDetailReply
-	(*MyCoopRelationApprovalDetailReply)(nil),  // 20: api.base.tenant.MyCoopRelationApprovalDetailReply
-	(*TenantCrossListReply)(nil),               // 21: api.base.tenant.TenantCrossListReply
-	(*TenantAccessRequest)(nil),                // 22: api.base.tenant.TenantAccessRequest
-	(*TenantAccessDecision)(nil),               // 23: api.base.tenant.TenantAccessDecision
-	(*BatchTenantAccessRequest)(nil),           // 24: api.base.tenant.BatchTenantAccessRequest
-	(*BatchTenantAccessReply)(nil),             // 25: api.base.tenant.BatchTenantAccessReply
-	(*ListMyTenantHierarchyRequest)(nil),       // 26: api.base.tenant.ListMyTenantHierarchyRequest
-	(*TenantHierarchyNode)(nil),                // 27: api.base.tenant.TenantHierarchyNode
-	(*TenantHierarchyReply)(nil),               // 28: api.base.tenant.TenantHierarchyReply
-	(*TenantProfileDetailReply)(nil),           // 29: api.base.tenant.TenantProfileDetailReply
-	(*TenantCrossListRow)(nil),                 // 30: api.base.tenant.TenantCrossListRow
-	(*ActiveTenantPageRequest)(nil),            // 31: api.base.tenant.ActiveTenantPageRequest
-	(*ActiveTenant)(nil),                       // 32: api.base.tenant.ActiveTenant
-	(*ActiveTenantPage)(nil),                   // 33: api.base.tenant.ActiveTenantPage
-	(*LookupSupplierBindingsRequest)(nil),      // 34: api.base.tenant.LookupSupplierBindingsRequest
-	(*InitTenantRequest)(nil),                  // 35: api.base.tenant.InitTenantRequest
-	nil,                                        // 36: api.base.tenant.TenantRelationBrief.NameI18nEntry
-	nil,                                        // 37: api.base.tenant.TenantCrossListRow.NameI18nEntry
-	nil,                                        // 38: api.base.tenant.ActiveTenant.NameI18nEntry
-	(*structpb.Struct)(nil),                    // 39: google.protobuf.Struct
-	(*AddTenantRequest)(nil),                   // 40: api.base.tenant.AddTenantRequest
+	(*SearchTenantsRequest)(nil),               // 0: api.base.tenant.SearchTenantsRequest
+	(*TenantSearchResult)(nil),                 // 1: api.base.tenant.TenantSearchResult
+	(*SearchTenantsReply)(nil),                 // 2: api.base.tenant.SearchTenantsReply
+	(*AccessibleTenant)(nil),                   // 3: api.base.tenant.AccessibleTenant
+	(*AccessibleTenantsReply)(nil),             // 4: api.base.tenant.AccessibleTenantsReply
+	(*ApproveJoinRequest)(nil),                 // 5: api.base.tenant.ApproveJoinRequest
+	(*JoinOpening)(nil),                        // 6: api.base.tenant.JoinOpening
+	(*ListJoinOpeningsRequest)(nil),            // 7: api.base.tenant.ListJoinOpeningsRequest
+	(*ListJoinOpeningsReply)(nil),              // 8: api.base.tenant.ListJoinOpeningsReply
+	(*ConfirmJoinOpeningRequest)(nil),          // 9: api.base.tenant.ConfirmJoinOpeningRequest
+	(*FailJoinOpeningRequest)(nil),             // 10: api.base.tenant.FailJoinOpeningRequest
+	(*ChangeJoinOpeningRequest)(nil),           // 11: api.base.tenant.ChangeJoinOpeningRequest
+	(*TenantContactReply)(nil),                 // 12: api.base.tenant.TenantContactReply
+	(*Option)(nil),                             // 13: api.base.tenant.Option
+	(*OptionsReply)(nil),                       // 14: api.base.tenant.OptionsReply
+	(*QueryTenantRangeRequest)(nil),            // 15: api.base.tenant.QueryTenantRangeRequest
+	(*QueryTenantRangeResponse)(nil),           // 16: api.base.tenant.QueryTenantRangeResponse
+	(*TenantBriefDetail)(nil),                  // 17: api.base.tenant.TenantBriefDetail
+	(*SelectableParentTenantsRequest)(nil),     // 18: api.base.tenant.SelectableParentTenantsRequest
+	(*TenantRelationBrief)(nil),                // 19: api.base.tenant.TenantRelationBrief
+	(*TenantRelationBriefMultiReply)(nil),      // 20: api.base.tenant.TenantRelationBriefMultiReply
+	(*SelectableCoopTenant)(nil),               // 21: api.base.tenant.SelectableCoopTenant
+	(*SelectableCoopTenantMultiReply)(nil),     // 22: api.base.tenant.SelectableCoopTenantMultiReply
+	(*InitiateCoopRelationRequest)(nil),        // 23: api.base.tenant.InitiateCoopRelationRequest
+	(*ApproveCoopRelationRequest)(nil),         // 24: api.base.tenant.ApproveCoopRelationRequest
+	(*WithdrawCoopRelationRequest)(nil),        // 25: api.base.tenant.WithdrawCoopRelationRequest
+	(*CoopRelationApprovalStep)(nil),           // 26: api.base.tenant.CoopRelationApprovalStep
+	(*CoopRelationApprovalChain)(nil),          // 27: api.base.tenant.CoopRelationApprovalChain
+	(*MyInitiatedCoopRelationDetailReply)(nil), // 28: api.base.tenant.MyInitiatedCoopRelationDetailReply
+	(*MyCoopRelationApprovalDetailReply)(nil),  // 29: api.base.tenant.MyCoopRelationApprovalDetailReply
+	(*TenantCrossListReply)(nil),               // 30: api.base.tenant.TenantCrossListReply
+	(*TenantAccessRequest)(nil),                // 31: api.base.tenant.TenantAccessRequest
+	(*TenantAccessDecision)(nil),               // 32: api.base.tenant.TenantAccessDecision
+	(*BatchTenantAccessRequest)(nil),           // 33: api.base.tenant.BatchTenantAccessRequest
+	(*BatchTenantAccessReply)(nil),             // 34: api.base.tenant.BatchTenantAccessReply
+	(*ListMyHierarchyRequest)(nil),             // 35: api.base.tenant.ListMyHierarchyRequest
+	(*HierarchyNode)(nil),                      // 36: api.base.tenant.HierarchyNode
+	(*HierarchyReply)(nil),                     // 37: api.base.tenant.HierarchyReply
+	(*TenantProfileDetailReply)(nil),           // 38: api.base.tenant.TenantProfileDetailReply
+	(*TenantCrossListRow)(nil),                 // 39: api.base.tenant.TenantCrossListRow
+	(*QueryCrossTenantPortalRequest)(nil),      // 40: api.base.tenant.QueryCrossTenantPortalRequest
+	(*ListCrossTenantPortalRequest)(nil),       // 41: api.base.tenant.ListCrossTenantPortalRequest
+	(*ActiveTenantPageRequest)(nil),            // 42: api.base.tenant.ActiveTenantPageRequest
+	(*ActiveTenant)(nil),                       // 43: api.base.tenant.ActiveTenant
+	(*ActiveTenantPage)(nil),                   // 44: api.base.tenant.ActiveTenantPage
+	(*LookupSupplierBindingsRequest)(nil),      // 45: api.base.tenant.LookupSupplierBindingsRequest
+	(*InitTenantRequest)(nil),                  // 46: api.base.tenant.InitTenantRequest
+	nil,                                        // 47: api.base.tenant.TenantRelationBrief.NameI18nEntry
+	nil,                                        // 48: api.base.tenant.TenantCrossListRow.NameI18nEntry
+	nil,                                        // 49: api.base.tenant.ActiveTenant.NameI18nEntry
+	(*structpb.Struct)(nil),                    // 50: google.protobuf.Struct
+	(*v1.SortOrder)(nil),                       // 51: api.apicommon.SortOrder
+	(*AddTenantRequest)(nil),                   // 52: api.base.tenant.AddTenantRequest
 }
 var file_base_tenant_v1_plus_message_proto_depIdxs = []int32{
-	39, // 0: api.base.tenant.Option.extra:type_name -> google.protobuf.Struct
-	4,  // 1: api.base.tenant.Option.children:type_name -> api.base.tenant.Option
-	4,  // 2: api.base.tenant.OptionsReply.data:type_name -> api.base.tenant.Option
-	8,  // 3: api.base.tenant.QueryTenantRangeResponse.tenantDetails:type_name -> api.base.tenant.TenantBriefDetail
-	36, // 4: api.base.tenant.TenantRelationBrief.nameI18n:type_name -> api.base.tenant.TenantRelationBrief.NameI18nEntry
-	10, // 5: api.base.tenant.TenantRelationBriefMultiReply.data:type_name -> api.base.tenant.TenantRelationBrief
-	12, // 6: api.base.tenant.SelectableCoopTenantMultiReply.data:type_name -> api.base.tenant.SelectableCoopTenant
-	17, // 7: api.base.tenant.CoopRelationApprovalChain.steps:type_name -> api.base.tenant.CoopRelationApprovalStep
-	18, // 8: api.base.tenant.MyInitiatedCoopRelationDetailReply.initiatorApprovalChain:type_name -> api.base.tenant.CoopRelationApprovalChain
-	18, // 9: api.base.tenant.MyInitiatedCoopRelationDetailReply.receiverApprovalChain:type_name -> api.base.tenant.CoopRelationApprovalChain
-	18, // 10: api.base.tenant.MyCoopRelationApprovalDetailReply.approvalChain:type_name -> api.base.tenant.CoopRelationApprovalChain
-	30, // 11: api.base.tenant.TenantCrossListReply.data:type_name -> api.base.tenant.TenantCrossListRow
-	22, // 12: api.base.tenant.BatchTenantAccessRequest.data:type_name -> api.base.tenant.TenantAccessRequest
-	23, // 13: api.base.tenant.BatchTenantAccessReply.data:type_name -> api.base.tenant.TenantAccessDecision
-	27, // 14: api.base.tenant.TenantHierarchyReply.data:type_name -> api.base.tenant.TenantHierarchyNode
-	37, // 15: api.base.tenant.TenantCrossListRow.nameI18n:type_name -> api.base.tenant.TenantCrossListRow.NameI18nEntry
-	38, // 16: api.base.tenant.ActiveTenant.nameI18n:type_name -> api.base.tenant.ActiveTenant.NameI18nEntry
-	32, // 17: api.base.tenant.ActiveTenantPage.data:type_name -> api.base.tenant.ActiveTenant
-	40, // 18: api.base.tenant.InitTenantRequest.tenant:type_name -> api.base.tenant.AddTenantRequest
-	19, // [19:19] is the sub-list for method output_type
-	19, // [19:19] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	1,  // 0: api.base.tenant.SearchTenantsReply.data:type_name -> api.base.tenant.TenantSearchResult
+	3,  // 1: api.base.tenant.AccessibleTenantsReply.data:type_name -> api.base.tenant.AccessibleTenant
+	6,  // 2: api.base.tenant.ListJoinOpeningsReply.data:type_name -> api.base.tenant.JoinOpening
+	9,  // 3: api.base.tenant.FailJoinOpeningRequest.opening:type_name -> api.base.tenant.ConfirmJoinOpeningRequest
+	50, // 4: api.base.tenant.Option.extra:type_name -> google.protobuf.Struct
+	13, // 5: api.base.tenant.Option.children:type_name -> api.base.tenant.Option
+	13, // 6: api.base.tenant.OptionsReply.data:type_name -> api.base.tenant.Option
+	17, // 7: api.base.tenant.QueryTenantRangeResponse.tenantDetails:type_name -> api.base.tenant.TenantBriefDetail
+	47, // 8: api.base.tenant.TenantRelationBrief.nameI18n:type_name -> api.base.tenant.TenantRelationBrief.NameI18nEntry
+	19, // 9: api.base.tenant.TenantRelationBriefMultiReply.data:type_name -> api.base.tenant.TenantRelationBrief
+	21, // 10: api.base.tenant.SelectableCoopTenantMultiReply.data:type_name -> api.base.tenant.SelectableCoopTenant
+	26, // 11: api.base.tenant.CoopRelationApprovalChain.steps:type_name -> api.base.tenant.CoopRelationApprovalStep
+	27, // 12: api.base.tenant.MyInitiatedCoopRelationDetailReply.initiatorApprovalChain:type_name -> api.base.tenant.CoopRelationApprovalChain
+	27, // 13: api.base.tenant.MyInitiatedCoopRelationDetailReply.receiverApprovalChain:type_name -> api.base.tenant.CoopRelationApprovalChain
+	27, // 14: api.base.tenant.MyCoopRelationApprovalDetailReply.approvalChain:type_name -> api.base.tenant.CoopRelationApprovalChain
+	39, // 15: api.base.tenant.TenantCrossListReply.data:type_name -> api.base.tenant.TenantCrossListRow
+	31, // 16: api.base.tenant.BatchTenantAccessRequest.data:type_name -> api.base.tenant.TenantAccessRequest
+	32, // 17: api.base.tenant.BatchTenantAccessReply.data:type_name -> api.base.tenant.TenantAccessDecision
+	36, // 18: api.base.tenant.HierarchyReply.data:type_name -> api.base.tenant.HierarchyNode
+	48, // 19: api.base.tenant.TenantCrossListRow.nameI18n:type_name -> api.base.tenant.TenantCrossListRow.NameI18nEntry
+	51, // 20: api.base.tenant.QueryCrossTenantPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	51, // 21: api.base.tenant.ListCrossTenantPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	49, // 22: api.base.tenant.ActiveTenant.nameI18n:type_name -> api.base.tenant.ActiveTenant.NameI18nEntry
+	43, // 23: api.base.tenant.ActiveTenantPage.data:type_name -> api.base.tenant.ActiveTenant
+	52, // 24: api.base.tenant.InitTenantRequest.tenant:type_name -> api.base.tenant.AddTenantRequest
+	25, // [25:25] is the sub-list for method output_type
+	25, // [25:25] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_base_tenant_v1_plus_message_proto_init() }
@@ -2952,21 +4081,25 @@ func file_base_tenant_v1_plus_message_proto_init() {
 		return
 	}
 	file_base_tenant_v1_auto_message_proto_init()
-	file_base_tenant_v1_plus_message_proto_msgTypes[2].OneofWrappers = []any{}
-	file_base_tenant_v1_plus_message_proto_msgTypes[4].OneofWrappers = []any{}
-	file_base_tenant_v1_plus_message_proto_msgTypes[6].OneofWrappers = []any{}
-	file_base_tenant_v1_plus_message_proto_msgTypes[9].OneofWrappers = []any{}
-	file_base_tenant_v1_plus_message_proto_msgTypes[14].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[1].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[3].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[5].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[13].OneofWrappers = []any{}
 	file_base_tenant_v1_plus_message_proto_msgTypes[15].OneofWrappers = []any{}
-	file_base_tenant_v1_plus_message_proto_msgTypes[17].OneofWrappers = []any{}
-	file_base_tenant_v1_plus_message_proto_msgTypes[34].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[18].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[23].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[24].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[26].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[40].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[41].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[45].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_tenant_v1_plus_message_proto_rawDesc), len(file_base_tenant_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   39,
+			NumMessages:   50,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

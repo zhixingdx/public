@@ -1,0 +1,379 @@
+syntax = "proto3";
+package api.shared.frontend;
+
+option go_package = "github.com/zhixingdx/public/api/shared/frontend/v1;frontend";
+option java_multiple_files = true;
+option java_package = "api.shared.frontend";
+
+import "google/api/annotations.proto";
+import "apicommon/v1/common.proto";
+import "shared/frontend/v1/plus_message.proto";
+import "shared/frontend/v1/auto_message.proto";
+
+// SharedFrontendPortalPlus 提供租户前端资源生命周期管理、门户运行投影与公开站点只读投影。
+service SharedFrontendPortalPlus {
+  // 获取应用详情
+  rpc DetailApp(OneAppRequest) returns (AppDetailReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/app/detail" };
+  }
+  // 查询应用列表
+  rpc ListApp(ListAppRequest) returns (AppListReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/app/list" body: "*" };
+  }
+  // 创建普通应用及首个草稿
+  rpc AddApp(AddAppRequest) returns (AppDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/app/add" body: "*" };
+  }
+  // 创建或克隆应用草稿
+  rpc AddAppDraft(AddAppDraftRequest) returns (AppDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/app/addDraft" body: "*" };
+  }
+  // 完整编辑当前应用草稿
+  rpc EditAppDraft(EditAppDraftRequest) returns (AppDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/app/editDraft" body: "*" };
+  }
+  // 发布当前应用草稿
+  rpc PublishAppDraft(PublishAppDraftRequest) returns (AppDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/app/publishDraft" body: "*" };
+  }
+  // 删除当前应用草稿
+  rpc DelAppDraft(DelAppDraftRequest) returns (AppDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/app/delDraft" body: "*" };
+  }
+  // 废弃历史应用发布版本
+  rpc DeprecateAppVersion(OneAppVersionRequest) returns (AppDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/app/deprecateVersion" body: "*" };
+  }
+  // 激活历史应用发布版本并保留原修订号与当前草稿
+  rpc ActivateAppVersion(ActivateAppVersionRequest) returns (AppDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/app/activateVersion" body: "*" };
+  }
+  // 获取应用版本详情
+  rpc DetailAppVersion(OneAppVersionRequest) returns (AppVersionDetailReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/appVersion/detail" };
+  }
+  // 查询应用版本列表
+  rpc ListAppVersion(ListAppVersionRequest) returns (AppVersionListReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/appVersion/list" body: "*" };
+  }
+  // 编辑应用版本控制元数据
+  rpc EditAppVersionMetadata(EditAppVersionMetadataRequest) returns (AppVersionDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/appVersion/editMetadata" body: "*" };
+  }
+  // 获取数据 Schema 详情
+  rpc DetailDataSchema(OneDataSchemaRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/dataSchema/detail" };
+  }
+  // 查询数据 Schema 列表
+  rpc ListDataSchema(ListDataSchemaRequest) returns (DataSchemaListReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dataSchema/list" body: "*" };
+  }
+  // 创建数据 Schema 及首个草稿
+  rpc AddDataSchema(AddDataSchemaRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dataSchema/add" body: "*" };
+  }
+  // 创建或克隆数据 Schema 草稿
+  rpc AddDataSchemaDraft(AddDataSchemaDraftRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dataSchema/addDraft" body: "*" };
+  }
+  // 完整编辑当前数据 Schema 草稿
+  rpc EditDataSchemaDraft(EditDataSchemaDraftRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dataSchema/editDraft" body: "*" };
+  }
+  // 发布当前数据 Schema 草稿
+  rpc PublishDataSchemaDraft(PublishDataSchemaDraftRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dataSchema/publishDraft" body: "*" };
+  }
+  // 删除当前数据 Schema 草稿
+  rpc DelDataSchemaDraft(DelDataSchemaDraftRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dataSchema/delDraft" body: "*" };
+  }
+  // 废弃历史数据 Schema 发布版本
+  rpc DeprecateDataSchemaVersion(OneSchemaVersionRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dataSchema/deprecateVersion" body: "*" };
+  }
+  // 激活历史数据 Schema 发布版本并保留原修订号与当前草稿
+  rpc ActivateDataSchemaVersion(ActivateDataSchemaVersionRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dataSchema/activateVersion" body: "*" };
+  }
+  // 获取租户字典详情
+  rpc DetailDictionary(OneDictionaryRequest) returns (DictionaryDetailReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/dictionary/detail" };
+  }
+  // 查询租户字典列表
+  rpc ListDictionary(ListDictionaryRequest) returns (DictionaryListReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dictionary/list" body: "*" };
+  }
+  // 创建租户字典及首个草稿
+  rpc AddDictionary(AddDictionaryRequest) returns (DictionaryDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dictionary/add" body: "*" };
+  }
+  // 创建或克隆租户字典草稿
+  rpc AddDictionaryDraft(AddDictionaryDraftRequest) returns (DictionaryDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dictionary/addDraft" body: "*" };
+  }
+  // 完整编辑当前租户字典草稿
+  rpc EditDictionaryDraft(EditDictionaryDraftRequest) returns (DictionaryDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dictionary/editDraft" body: "*" };
+  }
+  // 发布当前租户字典草稿
+  rpc PublishDictionaryDraft(PublishDictionaryDraftRequest) returns (DictionaryDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dictionary/publishDraft" body: "*" };
+  }
+  // 删除当前租户字典草稿
+  rpc DelDictionaryDraft(DelDictionaryDraftRequest) returns (DictionaryDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dictionary/delDraft" body: "*" };
+  }
+  // 废弃历史租户字典发布版本
+  rpc DeprecateDictionaryVersion(OneDictionaryVersionRequest) returns (DictionaryDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dictionary/deprecateVersion" body: "*" };
+  }
+  // 激活历史租户字典发布版本并保留原修订号与当前草稿
+  rpc ActivateDictionaryVersion(ActivateDictionaryVersionRequest) returns (DictionaryDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dictionary/activateVersion" body: "*" };
+  }
+  // 获取租户字典版本详情
+  rpc DetailDictionaryVersion(OneDictionaryVersionRequest) returns (DictionaryVersionDetailReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/dictionaryVersion/detail" };
+  }
+  // 查询租户字典版本列表
+  rpc ListDictionaryVersion(ListDictionaryVersionRequest) returns (DictionaryVersionListReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dictionaryVersion/list" body: "*" };
+  }
+  // 编辑租户字典版本控制元数据
+  rpc EditDictionaryVersionMetadata(EditDictionaryVersionMetadataRequest) returns (DictionaryVersionDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/dictionaryVersion/editMetadata" body: "*" };
+  }
+  // 获取实体详情
+  rpc DetailEntity(OneEntityRequest) returns (EntityDetailReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/entity/detail" };
+  }
+  // 查询实体列表
+  rpc ListEntity(ListEntityRequest) returns (EntityListReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/entity/list" body: "*" };
+  }
+  // 创建实体及首个草稿
+  rpc AddEntity(AddEntityRequest) returns (EntityDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/entity/add" body: "*" };
+  }
+  // 创建或克隆实体草稿
+  rpc AddEntityDraft(AddEntityDraftRequest) returns (EntityDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/entity/addDraft" body: "*" };
+  }
+  // 完整编辑当前实体草稿
+  rpc EditEntityDraft(EditEntityDraftRequest) returns (EntityDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/entity/editDraft" body: "*" };
+  }
+  // 发布当前实体草稿
+  rpc PublishEntityDraft(PublishEntityDraftRequest) returns (EntityDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/entity/publishDraft" body: "*" };
+  }
+  // 删除当前实体草稿
+  rpc DelEntityDraft(DelEntityDraftRequest) returns (EntityDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/entity/delDraft" body: "*" };
+  }
+  // 废弃历史实体发布版本
+  rpc DeprecateEntityVersion(OneEntityVersionRequest) returns (EntityDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/entity/deprecateVersion" body: "*" };
+  }
+  // 激活历史实体发布版本并保留原修订号与当前草稿
+  rpc ActivateEntityVersion(ActivateEntityVersionRequest) returns (EntityDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/entity/activateVersion" body: "*" };
+  }
+  // 获取实体版本详情
+  rpc DetailEntityVersion(OneEntityVersionRequest) returns (EntityVersionDetailReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/entityVersion/detail" };
+  }
+  // 查询实体版本列表
+  rpc ListEntityVersion(ListEntityVersionRequest) returns (EntityVersionListReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/entityVersion/list" body: "*" };
+  }
+  // 编辑实体版本控制元数据
+  rpc EditEntityVersionMetadata(EditEntityVersionMetadataRequest) returns (EntityVersionDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/entityVersion/editMetadata" body: "*" };
+  }
+  // 获取数据对象详情
+  rpc DetailObject(OneObjectRequest) returns (ObjectDetailReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/object/detail" };
+  }
+  // 查询数据对象列表
+  rpc ListObject(ListObjectRequest) returns (ObjectListReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/object/list" body: "*" };
+  }
+  // 创建数据对象及首个草稿
+  rpc AddObject(AddObjectRequest) returns (ObjectDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/object/add" body: "*" };
+  }
+  // 创建或克隆数据对象草稿
+  rpc AddObjectDraft(AddObjectDraftRequest) returns (ObjectDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/object/addDraft" body: "*" };
+  }
+  // 完整编辑当前数据对象草稿
+  rpc EditObjectDraft(EditObjectDraftRequest) returns (ObjectDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/object/editDraft" body: "*" };
+  }
+  // 发布当前数据对象草稿
+  rpc PublishObjectDraft(PublishObjectDraftRequest) returns (ObjectDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/object/publishDraft" body: "*" };
+  }
+  // 删除当前数据对象草稿
+  rpc DelObjectDraft(DelObjectDraftRequest) returns (ObjectDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/object/delDraft" body: "*" };
+  }
+  // 废弃历史数据对象发布版本
+  rpc DeprecateObjectVersion(OneObjectVersionRequest) returns (ObjectDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/object/deprecateVersion" body: "*" };
+  }
+  // 激活历史数据对象发布版本并保留原修订号与当前草稿
+  rpc ActivateObjectVersion(ActivateObjectVersionRequest) returns (ObjectDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/object/activateVersion" body: "*" };
+  }
+  // 获取数据对象版本详情
+  rpc DetailObjectVersion(OneObjectVersionRequest) returns (ObjectVersionDetailReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/objectVersion/detail" };
+  }
+  // 查询数据对象版本列表
+  rpc ListObjectVersion(ListObjectVersionRequest) returns (ObjectVersionListReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/objectVersion/list" body: "*" };
+  }
+  // 编辑数据对象版本控制元数据
+  rpc EditObjectVersionMetadata(EditObjectVersionMetadataRequest) returns (ObjectVersionDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/objectVersion/editMetadata" body: "*" };
+  }
+  // 获取 Schema 版本详情
+  rpc DetailSchemaVersion(OneSchemaVersionRequest) returns (SchemaVersionDetailReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/schemaVersion/detail" };
+  }
+  // 查询 Schema 版本列表
+  rpc ListSchemaVersion(ListSchemaVersionRequest) returns (SchemaVersionListReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/schemaVersion/list" body: "*" };
+  }
+  // 编辑 Schema 版本控制元数据
+  rpc EditSchemaVersionMetadata(EditSchemaVersionMetadataRequest) returns (SchemaVersionDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/schemaVersion/editMetadata" body: "*" };
+  }
+  // 获取页面详情
+  rpc DetailView(OneViewRequest) returns (ViewDetailReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/view/detail" };
+  }
+  // 查询页面列表
+  rpc ListView(ListViewRequest) returns (ViewListReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/view/list" body: "*" };
+  }
+  // 创建页面及首个草稿
+  rpc AddView(AddViewRequest) returns (ViewDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/view/add" body: "*" };
+  }
+  // 创建或克隆页面草稿
+  rpc AddViewDraft(AddViewDraftRequest) returns (ViewDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/view/addDraft" body: "*" };
+  }
+  // 完整编辑当前页面草稿
+  rpc EditViewDraft(EditViewDraftRequest) returns (ViewDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/view/editDraft" body: "*" };
+  }
+  // 发布当前页面草稿
+  rpc PublishViewDraft(PublishViewDraftRequest) returns (ViewDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/view/publishDraft" body: "*" };
+  }
+  // 删除当前页面草稿
+  rpc DelViewDraft(DelViewDraftRequest) returns (ViewDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/view/delDraft" body: "*" };
+  }
+  // 废弃历史页面发布版本
+  rpc DeprecateViewVersion(OneViewVersionRequest) returns (ViewDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/view/deprecateVersion" body: "*" };
+  }
+  // 激活历史页面发布版本并保留原修订号与当前草稿
+  rpc ActivateViewVersion(ActivateViewVersionRequest) returns (ViewDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/view/activateVersion" body: "*" };
+  }
+  // 获取页面版本详情
+  rpc DetailViewVersion(OneViewVersionRequest) returns (ViewVersionDetailReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/viewVersion/detail" };
+  }
+  // 查询页面版本列表
+  rpc ListViewVersion(ListViewVersionRequest) returns (ViewVersionListReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/viewVersion/list" body: "*" };
+  }
+  // 编辑页面版本控制元数据
+  rpc EditViewVersionMetadata(EditViewVersionMetadataRequest) returns (ViewVersionDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/viewVersion/editMetadata" body: "*" };
+  }
+  // 按租户稳定键读取已发布应用运行配置
+  rpc GetAppByKey(api.apicommon.Str) returns (AppContentReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/app/byKey" };
+  }
+  // 读取应用中已发布的页面配置
+  rpc GetViewContent(AppViewContentRequest) returns (ViewContentReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/view/content" };
+  }
+  // 读取页面固定版本关联的只读实体操作投影
+  rpc GetViewEntityContent(AppViewContentRequest) returns (ViewEntityContentReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/view/entityContent" };
+  }
+  // 读取已发布租户字典选项
+  rpc GetDictionaryOptions(NamedContentRequest) returns (DictionaryOptionsReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/dictionary/options" };
+  }
+  // 读取已发布数据对象正文
+  rpc GetObjectContent(NamedContentRequest) returns (ObjectContentReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/object/content" };
+  }
+  // [免鉴权] 解析当前访问域名的公开应用运行配置
+  rpc GetAppByDomain(api.apicommon.Str) returns (AppContentReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/public/app/byDomain" };
+  }
+  // [免鉴权] 读取公开应用中已发布的页面配置
+  rpc GetPublicViewContent(AppViewContentRequest) returns (ViewContentReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/public/view/content" };
+  }
+  // [免鉴权] 读取公开页面固定版本关联的只读实体操作投影
+  rpc GetPublicViewEntityContent(AppViewContentRequest) returns (ViewEntityContentReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/public/view/entityContent" };
+  }
+  // [免鉴权] 读取公开站点的已发布租户字典选项
+  rpc GetPublicDictionaryOptions(NamedContentRequest) returns (DictionaryOptionsReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/public/dictionary/options" };
+  }
+  // [免鉴权] 读取公开站点的已发布数据对象正文
+  rpc GetPublicObjectContent(NamedContentRequest) returns (ObjectContentReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/public/object/content" };
+  }
+  // 将指定内容编码为二维码图片
+  rpc GenerateQRCode(GenerateQRCodeRequest) returns (api.apicommon.Str) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/qrcode/generate" body: "*" };
+  }
+  // 切换指定租户资源的私有或公开范围
+  rpc SetResourceAccess(ResourceAccessRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/resource/access" body: "*" };
+  }
+  // 切换指定租户资源的启停状态
+  rpc SetResourceState(ResourceStateRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/resource/state" body: "*" };
+  }
+  // 归档并删除未发布且无引用的空资源
+  rpc DeleteEmptyResource(ResourceRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/resource/delete" body: "*" };
+  }
+  // 按中央归档记录 ID 恢复租户空资源
+  rpc RestoreResource(ResourceRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/resource/restore" body: "*" };
+  }
+  // 从已登记验证域名创建站点应用
+  rpc AddDomainApp(AddAppRequest) returns (AppDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/app/addDomain" body: "*" };
+  }
+  // 查询当前租户可供对象新绑定的已发布 Schema 版本
+  rpc ListBindableSchemaVersion(BindableSchemaVersionRequest) returns (BindableSchemaVersions) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/schemaVersion/bindable" };
+  }
+  // 读取对象草稿或当前发布正文及 Schema 校验诊断
+  rpc GetObjectData(OneObjectRequest) returns (ObjectDataReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/portal/object/data" };
+  }
+  // 按草稿版本 ID 与摘要 CAS 保存对象正文、多语言及精确 Schema 绑定
+  rpc SaveObjectData(SaveObjectDataRequest) returns (ObjectDataReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/portal/object/data/save" body: "*" };
+  }
+}

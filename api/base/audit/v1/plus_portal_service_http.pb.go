@@ -21,9 +21,9 @@ const OperationBaseAuditPortalPlusQueryRecords = "/api.base.audit.BaseAuditPorta
 const OperationBaseAuditPortalPlusReadPayload = "/api.base.audit.BaseAuditPortalPlus/ReadPayload"
 
 type BaseAuditPortalPlusHTTPServer interface {
-	// QueryRecords QueryRecords 只允许租户HTTP索引查询。
+	// QueryRecords 只允许租户HTTP索引查询。
 	QueryRecords(context.Context, *PortalQueryRecordsRequest) (*QueryRecordsReply, error)
-	// ReadPayload ReadPayload 只允许租户HTTP授权回读。
+	// ReadPayload [免权限] 只允许租户HTTP授权回读。
 	ReadPayload(context.Context, *PortalReadPayloadRequest) (*PayloadReply, error)
 }
 
@@ -72,9 +72,9 @@ func _BaseAuditPortalPlus_ReadPayload0_HTTP_Handler(srv BaseAuditPortalPlusHTTPS
 }
 
 type BaseAuditPortalPlusHTTPClient interface {
-	// QueryRecords QueryRecords 只允许租户HTTP索引查询。
+	// QueryRecords 只允许租户HTTP索引查询。
 	QueryRecords(ctx context.Context, req *PortalQueryRecordsRequest, opts ...http.CallOption) (rsp *QueryRecordsReply, err error)
-	// ReadPayload ReadPayload 只允许租户HTTP授权回读。
+	// ReadPayload [免权限] 只允许租户HTTP授权回读。
 	ReadPayload(ctx context.Context, req *PortalReadPayloadRequest, opts ...http.CallOption) (rsp *PayloadReply, err error)
 }
 
@@ -86,7 +86,7 @@ func NewBaseAuditPortalPlusHTTPClient(client *http.Client) BaseAuditPortalPlusHT
 	return &BaseAuditPortalPlusHTTPClientImpl{client}
 }
 
-// QueryRecords QueryRecords 只允许租户HTTP索引查询。
+// QueryRecords 只允许租户HTTP索引查询。
 func (c *BaseAuditPortalPlusHTTPClientImpl) QueryRecords(ctx context.Context, in *PortalQueryRecordsRequest, opts ...http.CallOption) (*QueryRecordsReply, error) {
 	var out QueryRecordsReply
 	pattern := "/api/base/audit/portal/plus/record/query"
@@ -104,7 +104,7 @@ func (c *BaseAuditPortalPlusHTTPClientImpl) QueryRecords(ctx context.Context, in
 	return &out, nil
 }
 
-// ReadPayload ReadPayload 只允许租户HTTP授权回读。
+// ReadPayload [免权限] 只允许租户HTTP授权回读。
 func (c *BaseAuditPortalPlusHTTPClientImpl) ReadPayload(ctx context.Context, in *PortalReadPayloadRequest, opts ...http.CallOption) (*PayloadReply, error) {
 	var out PayloadReply
 	pattern := "/api/base/audit/portal/plus/record/readPayload"

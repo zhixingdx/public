@@ -4,13 +4,10 @@
 syntax = "proto3";
 package api.base.iam;
 
-import "apicommon/v1/biz_call.proto";
 import "apicommon/v1/common.proto";
-import "base/iam/v1/auto_message.proto";
 import "base/iam/v1/auto_portal_message.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
-import "google/protobuf/struct.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/iam/v1;iam";
 option java_multiple_files = true;
@@ -22,23 +19,6 @@ service BaseIamPortal {
     option (google.api.http) = {get: "/api/base/iam/portal/health"};
   }
 
-  // 按完整业务键查看conf
-  rpc DetailConfBizCall(api.apicommon.BizCallRequest) returns (google.protobuf.Struct) {}
-
-  // 按完整业务键编辑conf
-  rpc EditConfBizCall(EditConfBizCallPortalRequest) returns (google.protobuf.Struct) {}
-
-  // 通过名称获取conf详情缓存
-  rpc GetConfCacheByName(OneConfByNamePortalRequest) returns (ConfPortalDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/conf/getCacheByName"};
-  }
-  // 通过名称批量获取conf详情缓存
-  rpc MGetConfCacheByName(MultiConfByNamePortalRequest) returns (ConfPortalMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/conf/mGetCacheByName"
-      body: "*"
-    };
-  }
   // 添加部门
   rpc AddDepartment(AddDepartmentPortalRequest) returns (DepartmentPortalDetailReply) {
     option (google.api.http) = {
@@ -84,14 +64,6 @@ service BaseIamPortal {
     };
   }
 
-  // 删除部门
-  rpc DelOneDepartment(OneDepartmentPortalRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/department/delOne"
-      body: "*"
-    };
-  }
-
   // 批量删除部门
   rpc DelDepartment(MultiDepartmentPortalRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
@@ -124,18 +96,10 @@ service BaseIamPortal {
     };
   }
 
-  // 启用部门
-  rpc EnableOneDepartment(OneDepartmentPortalRequest) returns (DepartmentPortalDetailReply) {
+  // 获取所有部门
+  rpc AllDepartment(AllDepartmentPortalRequest) returns (DepartmentPortalMultiReply) {
     option (google.api.http) = {
-      post: "/api/base/iam/portal/department/enableOne"
-      body: "*"
-    };
-  }
-
-  // 禁用部门
-  rpc DisableOneDepartment(OneDepartmentPortalRequest) returns (DepartmentPortalDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/department/disableOne"
+      post: "/api/base/iam/portal/department/all"
       body: "*"
     };
   }
@@ -156,7 +120,15 @@ service BaseIamPortal {
     };
   }
 
-  // [免鉴权] 获取部门所有缓存
+  // 恢复部门归档
+  rpc RestoreDepartment(RestoreDepartmentPortalRequest) returns (DepartmentPortalDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/department/restore"
+      body: "*"
+    };
+  }
+
+  // [免权限] 获取部门所有缓存
   rpc GetDepartmentAllCache(google.protobuf.Empty) returns (DepartmentPortalMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/portal/department/getAllCache"};
   }
@@ -203,7 +175,121 @@ service BaseIamPortal {
     };
   }
 
-  // 添加用户组员工关系
+  // 添加员工组
+  rpc AddGroup(AddGroupPortalRequest) returns (GroupPortalDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/add"
+      body: "*"
+    };
+  }
+
+  // 批量添加员工组
+  rpc BatchAddGroup(BatchAddGroupPortalRequest) returns (GroupPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/batchAdd"
+      body: "*"
+    };
+  }
+
+  // 编辑员工组
+  rpc EditGroup(EditGroupPortalRequest) returns (GroupPortalDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/edit"
+      body: "*"
+    };
+  }
+
+  // 批量编辑员工组
+  rpc BatchEditGroup(BatchEditGroupPortalRequest) returns (GroupPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/batchEdit"
+      body: "*"
+    };
+  }
+
+  // 获取员工组详情
+  rpc DetailGroup(OneGroupPortalRequest) returns (GroupPortalDetailReply) {
+    option (google.api.http) = {get: "/api/base/iam/portal/group/detail"};
+  }
+
+  // 批量获取员工组详情
+  rpc MultiGroup(MultiGroupPortalRequest) returns (GroupPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/multi"
+      body: "*"
+    };
+  }
+
+  // 批量删除员工组
+  rpc DelGroup(MultiGroupPortalRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/del"
+      body: "*"
+    };
+  }
+
+  // 查询单个员工组
+  rpc QueryOneGroup(QueryGroupPortalRequest) returns (GroupPortalDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询员工组
+  rpc QueryGroup(QueryGroupPortalRequest) returns (GroupPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/query"
+      body: "*"
+    };
+  }
+
+  // 获取员工组列表
+  rpc ListGroup(ListGroupPortalRequest) returns (GroupPortalListReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/list"
+      body: "*"
+    };
+  }
+
+  // 获取所有员工组
+  rpc AllGroup(AllGroupPortalRequest) returns (GroupPortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/all"
+      body: "*"
+    };
+  }
+
+  // 批量启用员工组
+  rpc EnableGroup(MultiGroupPortalRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用员工组
+  rpc DisableGroup(MultiGroupPortalRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/disable"
+      body: "*"
+    };
+  }
+
+  // 恢复员工组归档
+  rpc RestoreGroup(RestoreGroupPortalRequest) returns (GroupPortalDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/group/restore"
+      body: "*"
+    };
+  }
+
+  // 获取员工组所有缓存
+  rpc GetGroupAllCache(google.protobuf.Empty) returns (GroupPortalMultiReply) {
+    option (google.api.http) = {get: "/api/base/iam/portal/group/getAllCache"};
+  }
+
+  // 添加员工组成员关系
   rpc AddGroupRel(AddGroupRelPortalRequest) returns (GroupRelPortalDetailReply) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/groupRel/add"
@@ -211,7 +297,7 @@ service BaseIamPortal {
     };
   }
 
-  // 批量添加用户组员工关系
+  // 批量添加员工组成员关系
   rpc BatchAddGroupRel(BatchAddGroupRelPortalRequest) returns (GroupRelPortalMultiReply) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/groupRel/batchAdd"
@@ -219,7 +305,7 @@ service BaseIamPortal {
     };
   }
 
-  // 编辑用户组员工关系
+  // 编辑员工组成员关系
   rpc EditGroupRel(EditGroupRelPortalRequest) returns (GroupRelPortalDetailReply) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/groupRel/edit"
@@ -227,7 +313,7 @@ service BaseIamPortal {
     };
   }
 
-  // 批量编辑用户组员工关系
+  // 批量编辑员工组成员关系
   rpc BatchEditGroupRel(BatchEditGroupRelPortalRequest) returns (GroupRelPortalMultiReply) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/groupRel/batchEdit"
@@ -235,12 +321,12 @@ service BaseIamPortal {
     };
   }
 
-  // 获取用户组员工关系详情
+  // 获取员工组成员关系详情
   rpc DetailGroupRel(OneGroupRelPortalRequest) returns (GroupRelPortalDetailReply) {
     option (google.api.http) = {get: "/api/base/iam/portal/groupRel/detail"};
   }
 
-  // 批量获取用户组员工关系详情
+  // 批量获取员工组成员关系详情
   rpc MultiGroupRel(MultiGroupRelPortalRequest) returns (GroupRelPortalMultiReply) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/groupRel/multi"
@@ -248,15 +334,7 @@ service BaseIamPortal {
     };
   }
 
-  // 删除用户组员工关系
-  rpc DelOneGroupRel(OneGroupRelPortalRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/groupRel/delOne"
-      body: "*"
-    };
-  }
-
-  // 批量删除用户组员工关系
+  // 批量删除员工组成员关系
   rpc DelGroupRel(MultiGroupRelPortalRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/groupRel/del"
@@ -264,7 +342,7 @@ service BaseIamPortal {
     };
   }
 
-  // 查询单个用户组员工关系
+  // 查询单个员工组成员关系
   rpc QueryOneGroupRel(QueryGroupRelPortalRequest) returns (GroupRelPortalDetailReply) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/groupRel/queryOne"
@@ -272,7 +350,7 @@ service BaseIamPortal {
     };
   }
 
-  // 查询用户组员工关系
+  // 查询员工组成员关系
   rpc QueryGroupRel(QueryGroupRelPortalRequest) returns (GroupRelPortalMultiReply) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/groupRel/query"
@@ -280,7 +358,7 @@ service BaseIamPortal {
     };
   }
 
-  // 获取用户组员工关系列表
+  // 获取员工组成员关系列表
   rpc ListGroupRel(ListGroupRelPortalRequest) returns (GroupRelPortalListReply) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/groupRel/list"
@@ -288,28 +366,15 @@ service BaseIamPortal {
     };
   }
 
-  // 获取所有用户组员工关系
-  rpc AllGroupRel(google.protobuf.Empty) returns (GroupRelPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/groupRel/all"};
-  }
-
-  // 启用用户组员工关系
-  rpc EnableOneGroupRel(OneGroupRelPortalRequest) returns (GroupRelPortalDetailReply) {
+  // 获取所有员工组成员关系
+  rpc AllGroupRel(AllGroupRelPortalRequest) returns (GroupRelPortalMultiReply) {
     option (google.api.http) = {
-      post: "/api/base/iam/portal/groupRel/enableOne"
+      post: "/api/base/iam/portal/groupRel/all"
       body: "*"
     };
   }
 
-  // 禁用用户组员工关系
-  rpc DisableOneGroupRel(OneGroupRelPortalRequest) returns (GroupRelPortalDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/groupRel/disableOne"
-      body: "*"
-    };
-  }
-
-  // 批量启用用户组员工关系
+  // 批量启用员工组成员关系
   rpc EnableGroupRel(MultiGroupRelPortalRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/groupRel/enable"
@@ -317,7 +382,7 @@ service BaseIamPortal {
     };
   }
 
-  // 批量禁用用户组员工关系
+  // 批量禁用员工组成员关系
   rpc DisableGroupRel(MultiGroupRelPortalRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/groupRel/disable"
@@ -325,14 +390,9 @@ service BaseIamPortal {
     };
   }
 
-  // 获取用户组员工关系所有缓存
+  // 获取员工组成员关系所有缓存
   rpc GetGroupRelAllCache(google.protobuf.Empty) returns (GroupRelPortalMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/portal/groupRel/getAllCache"};
-  }
-
-  // 获取策略所有缓存
-  rpc GetPoliciesAllCache(google.protobuf.Empty) returns (PoliciesPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/policies/getAllCache"};
   }
 
   // 添加私有角色
@@ -380,14 +440,6 @@ service BaseIamPortal {
     };
   }
 
-  // 删除私有角色
-  rpc DelOnePrivateRole(OnePrivateRolePortalRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/privateRole/delOne"
-      body: "*"
-    };
-  }
-
   // 批量删除私有角色
   rpc DelPrivateRole(MultiPrivateRolePortalRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
@@ -421,18 +473,11 @@ service BaseIamPortal {
   }
 
   // 获取所有私有角色
-  rpc AllPrivateRole(google.protobuf.Empty) returns (PrivateRolePortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/privateRole/all"};
-  }
-
-  // 获取树结构系统角色
-  rpc TreeRole(TreeRoleRequest) returns (RolePortalTreeReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/role/tree"};
-  }
-
-  // 获取树结构缓存系统角色
-  rpc TreeCacheRole(TreeRoleRequest) returns (RolePortalTreeReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/role/treeCache"};
+  rpc AllPrivateRole(AllPrivateRolePortalRequest) returns (PrivateRolePortalMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/privateRole/all"
+      body: "*"
+    };
   }
 
   // 添加人员
@@ -480,14 +525,6 @@ service BaseIamPortal {
     };
   }
 
-  // 删除人员
-  rpc DelOneStaff(OneStaffPortalRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/staff/delOne"
-      body: "*"
-    };
-  }
-
   // 批量删除人员
   rpc DelStaff(MultiStaffPortalRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
@@ -528,18 +565,10 @@ service BaseIamPortal {
     };
   }
 
-  // 启用人员
-  rpc EnableOneStaff(OneStaffPortalRequest) returns (StaffPortalDetailReply) {
+  // 获取所有人员
+  rpc AllStaff(AllStaffPortalRequest) returns (StaffPortalRowsReply) {
     option (google.api.http) = {
-      post: "/api/base/iam/portal/staff/enableOne"
-      body: "*"
-    };
-  }
-
-  // 禁用人员
-  rpc DisableOneStaff(OneStaffPortalRequest) returns (StaffPortalDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/staff/disableOne"
+      post: "/api/base/iam/portal/staff/all"
       body: "*"
     };
   }
@@ -556,6 +585,14 @@ service BaseIamPortal {
   rpc DisableStaff(MultiStaffPortalRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/staff/disable"
+      body: "*"
+    };
+  }
+
+  // 恢复人员归档
+  rpc RestoreStaff(RestoreStaffPortalRequest) returns (StaffPortalDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/portal/staff/restore"
       body: "*"
     };
   }
@@ -619,17 +656,17 @@ service BaseIamPortal {
     };
   }
 
-  // [免鉴权] 获取人员公开详情
+  // [免权限] 获取人员公开详情
   rpc PublicDetailStaff(OneStaffPortalRequest) returns (StaffPortalPublicDetailReply) {
     option (google.api.http) = {get: "/api/base/iam/portal/staff/public/detail"};
   }
 
-  // [免鉴权] 批量获取人员公开详情
+  // [免权限] 批量获取人员公开详情
   rpc PublicMultiStaff(MultiStaffPortalRequest) returns (StaffPortalPublicMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/portal/staff/public/multi"};
   }
 
-  // [免鉴权] 查询人员公开
+  // [免权限] 查询人员公开
   rpc PublicQueryStaff(QueryStaffPortalRequest) returns (StaffPortalPublicMultiReply) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/staff/public/query"
@@ -637,7 +674,7 @@ service BaseIamPortal {
     };
   }
 
-  // [免鉴权] 获取人员公开列表
+  // [免权限] 获取人员公开列表
   rpc PublicListStaff(ListStaffPortalRequest) returns (StaffPortalPublicListReply) {
     option (google.api.http) = {
       post: "/api/base/iam/portal/staff/public/list"
@@ -645,7 +682,7 @@ service BaseIamPortal {
     };
   }
 
-  // [免鉴权] 获取所有人员公开
+  // [免权限] 获取所有人员公开
   rpc PublicAllStaff(google.protobuf.Empty) returns (StaffPortalPublicMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/portal/staff/public/all"};
   }
@@ -664,164 +701,4 @@ service BaseIamPortal {
 
   // 敏感读取仅 gRPC，明文输出前必须完成独立授权和审计。
   rpc ListStaffWithoutMask(ListStaffPortalRequest) returns (StaffPortalListReply) {}
-
-  // 查询标签
-  rpc QueryTag(QueryTagPortalRequest) returns (TagPortalMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/tag/query"
-      body: "*"
-    };
-  }
-
-  // 获取标签列表
-  rpc ListTag(ListTagPortalRequest) returns (TagPortalListReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/tag/list"
-      body: "*"
-    };
-  }
-
-  // [免鉴权] 获取标签详情缓存
-  rpc GetTagCache(OneTagRequest) returns (TagPortalDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/tag/getCache"};
-  }
-  // [免鉴权] 批量获取标签详情缓存
-  rpc MGetTagCache(MultiTagRequest) returns (TagPortalMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/tag/mGetCache"
-      body: "*"
-    };
-  }
-
-  // [免鉴权] 获取标签所有缓存
-  rpc GetTagAllCache(google.protobuf.Empty) returns (TagPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/tag/getAllCache"};
-  }
-
-  // 添加用户组
-  rpc AddUserGroup(AddUserGroupPortalRequest) returns (UserGroupPortalDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/add"
-      body: "*"
-    };
-  }
-
-  // 批量添加用户组
-  rpc BatchAddUserGroup(BatchAddUserGroupPortalRequest) returns (UserGroupPortalMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/batchAdd"
-      body: "*"
-    };
-  }
-
-  // 编辑用户组
-  rpc EditUserGroup(EditUserGroupPortalRequest) returns (UserGroupPortalDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/edit"
-      body: "*"
-    };
-  }
-
-  // 批量编辑用户组
-  rpc BatchEditUserGroup(BatchEditUserGroupPortalRequest) returns (UserGroupPortalMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/batchEdit"
-      body: "*"
-    };
-  }
-
-  // 获取用户组详情
-  rpc DetailUserGroup(OneUserGroupPortalRequest) returns (UserGroupPortalDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/userGroup/detail"};
-  }
-
-  // 批量获取用户组详情
-  rpc MultiUserGroup(MultiUserGroupPortalRequest) returns (UserGroupPortalMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/multi"
-      body: "*"
-    };
-  }
-
-  // 删除用户组
-  rpc DelOneUserGroup(OneUserGroupPortalRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/delOne"
-      body: "*"
-    };
-  }
-
-  // 批量删除用户组
-  rpc DelUserGroup(MultiUserGroupPortalRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/del"
-      body: "*"
-    };
-  }
-
-  // 查询单个用户组
-  rpc QueryOneUserGroup(QueryUserGroupPortalRequest) returns (UserGroupPortalDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/queryOne"
-      body: "*"
-    };
-  }
-
-  // 查询用户组
-  rpc QueryUserGroup(QueryUserGroupPortalRequest) returns (UserGroupPortalMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/query"
-      body: "*"
-    };
-  }
-
-  // 获取用户组列表
-  rpc ListUserGroup(ListUserGroupPortalRequest) returns (UserGroupPortalListReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/list"
-      body: "*"
-    };
-  }
-
-  // 获取所有用户组
-  rpc AllUserGroup(google.protobuf.Empty) returns (UserGroupPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/userGroup/all"};
-  }
-
-  // 启用用户组
-  rpc EnableOneUserGroup(OneUserGroupPortalRequest) returns (UserGroupPortalDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/enableOne"
-      body: "*"
-    };
-  }
-
-  // 禁用用户组
-  rpc DisableOneUserGroup(OneUserGroupPortalRequest) returns (UserGroupPortalDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/disableOne"
-      body: "*"
-    };
-  }
-
-  // 批量启用用户组
-  rpc EnableUserGroup(MultiUserGroupPortalRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/enable"
-      body: "*"
-    };
-  }
-
-  // 批量禁用用户组
-  rpc DisableUserGroup(MultiUserGroupPortalRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/portal/userGroup/disable"
-      body: "*"
-    };
-  }
-
-  // 获取用户组所有缓存
-  rpc GetUserGroupAllCache(google.protobuf.Empty) returns (UserGroupPortalMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/portal/userGroup/getAllCache"};
-  }
 }

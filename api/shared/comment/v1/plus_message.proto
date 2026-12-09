@@ -1,0 +1,273 @@
+syntax = "proto3";
+
+package api.shared.comment;
+
+option go_package = "github.com/zhixingdx/public/api/shared/comment/v1;comment";
+option java_multiple_files = true;
+option java_package = "api.shared.comment";
+
+import "apicommon/v1/biz_call.proto";
+import "apicommon/v1/resource_metadata.proto";
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+// Comment 是评论对外安全视图；不暴露 threadID、租户、运行表或原始 document。
+message Comment {
+  string id = 1;
+  string parentID = 2;
+  string rootID = 3;
+  string content = 4;
+  string status = 5;
+  string creatorType = 6;
+  string creatorID = 7;
+  int64 version = 8;
+  int32 depth = 9;
+  int64 replyCount = 10;
+  google.protobuf.Timestamp createTime = 11;
+  google.protobuf.Timestamp updateTime = 12;
+}
+
+// CommentReply 承载一个已按身份、目标状态和可见性裁剪的评论。
+message CommentReply { Comment comment = 1; }
+
+// CommentMutationReply 只返回稳定的评论命令回执；最新实体状态应另行查询。
+message CommentMutationReply {
+  string commentID = 1;
+  int64 version = 2;
+}
+
+// CommentPageReply 以密封 cursor 返回有限评论列表；生成 List Reply 无 cursor。
+message CommentPageReply {
+  repeated Comment data = 1;
+  string nextCursor = 2;
+}
+
+// TargetCommentState 是目标状态与两类调用者的显式策略。
+message TargetCommentState {
+  api.apicommon.BizCall bizCall = 1;
+  string status = 2;
+  string staffPolicy = 3;
+  string userPolicy = 4;
+  int64 version = 5;
+  int64 commentCount = 6;
+}
+
+// TargetCommentStateReply 返回一个目标的当前策略和版本。
+message TargetCommentStateReply { TargetCommentState state = 1; }
+
+// MetadataDocumentChange 对单个 space/name 文档使用显式三态。
+message MetadataDocumentChange {
+  string space = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string name = 2 [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  oneof change {
+    option (buf.validate.oneof).required = true;
+
+    google.protobuf.Struct set = 3;
+    bool clear = 4;
+    bool unchanged = 5;
+  }
+}
+
+// MetadataValueEntry 是可检索标量，不允许在 value 替换中夹带 document。
+message MetadataValueEntry {
+  string name = 1 [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string value = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+}
+
+// MetadataValueSpace 是单个 space 的完整可检索 value 集合。
+message MetadataValueSpace {
+  string space = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  repeated MetadataValueEntry entries = 2
+      [ (buf.validate.field).repeated = {max_items : 32} ];
+}
+
+// ContextWrite 用完整 value 空间和逐项文档变更表达上下文替换。
+// document 不进入公开 Reply、搜索索引或中央审计。
+message ContextWrite {
+  repeated MetadataValueSpace values = 1
+      [ (buf.validate.field).repeated = {max_items : 16} ];
+  repeated MetadataDocumentChange documents = 2
+      [ (buf.validate.field).repeated = {max_items : 32} ];
+}
+
+// VersionReply 只返回目标或上下文命令提交后的稳定版本。
+message VersionReply { int64 version = 1; }
+
+// CommentWrite 是已授权业务调用内部 gRPC 时使用的纯文本输入。
+message CommentWrite {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string content = 2 [ (buf.validate.field).string = {
+    min_len : 1,
+    max_len : 10000,
+    max_bytes : 16384
+  } ];
+  string idempotencyKey = 3
+      [ (buf.validate.field).string = {min_len : 16, max_len : 128} ];
+}
+
+// CreateCommentRequest 创建目标下的顶层评论。
+message CreateCommentRequest {
+  CommentWrite write = 1 [ (buf.validate.field).required = true ];
+  ContextWrite context = 2;
+}
+
+// ReplyCommentRequest 在同一目标下回复已存在的活动评论。
+message ReplyCommentRequest {
+  CommentWrite write = 1 [ (buf.validate.field).required = true ];
+  string parentID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+  ContextWrite context = 3;
+}
+
+// CommentIDRequest 以目标与评论 ID 双重定位，禁止跨目标探测。
+message CommentIDRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string commentID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+}
+
+// CommentListRequest 使用与目标和身份绑定的密封 cursor（limit=0 归一为默认页大小 20）。
+message CommentListRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  int32 limit = 2 [ (buf.validate.field).int32 = {gte : 0, lte : 100} ];
+  string cursor = 3 [ (buf.validate.field).string = {max_len : 2048} ];
+}
+
+// ReplyListRequest 列出目标内指定父评论的直接回复（limit=0 归一为默认页大小 20）。
+message ReplyListRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string parentID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+  int32 limit = 3 [ (buf.validate.field).int32 = {gte : 0, lte : 100} ];
+  string cursor = 4 [ (buf.validate.field).string = {max_len : 2048} ];
+}
+
+// EditMyCommentRequest 使用版本比较交换修改本人正文。
+message EditMyCommentRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string commentID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+  int64 expectedVersion = 3 [ (buf.validate.field).int64 = {gt : 0} ];
+  string content = 4 [ (buf.validate.field).string = {
+    min_len : 1,
+    max_len : 10000,
+    max_bytes : 16384
+  } ];
+  string idempotencyKey = 5
+      [ (buf.validate.field).string = {min_len : 16, max_len : 128} ];
+  ContextWrite context = 6;
+}
+
+// DeleteMyCommentByBizCallRequest 由内部业务按目标执行本人评论正文擦除。
+message DeleteMyCommentByBizCallRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string commentID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+  int64 expectedVersion = 3 [ (buf.validate.field).int64 = {gt : 0} ];
+  string idempotencyKey = 4
+      [ (buf.validate.field).string = {min_len : 16, max_len : 128} ];
+}
+
+// UpsertTargetCommentPolicyRequest 仅供内部 gRPC 注册目标或修改双策略。
+message UpsertTargetCommentPolicyRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64 = {gte : 0} ];
+  string staffPolicy = 3
+      [ (buf.validate.field).string = {in : [ "disabled", "proxy_only" ]} ];
+  string userPolicy = 4
+      [ (buf.validate.field).string = {in : [ "disabled", "proxy_only" ]} ];
+  string idempotencyKey = 5
+      [ (buf.validate.field).string = {min_len : 16, max_len : 128} ];
+}
+
+// ApplyTargetCommentLifecycleRequest 以受限状态动作推进目标生命周期。
+message ApplyTargetCommentLifecycleRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64 = {gt : 0} ];
+  string action = 3 [ (buf.validate.field).string = {
+    in : [ "open", "lock", "archive", "delete", "restore" ]
+  } ];
+  string idempotencyKey = 4
+      [ (buf.validate.field).string = {min_len : 16, max_len : 128} ];
+}
+
+// ReplaceTargetContextRequest 替换目标上下文，所有写入受目标版本约束。
+message ReplaceTargetContextRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  int64 expectedVersion = 2 [ (buf.validate.field).int64 = {gt : 0} ];
+  string idempotencyKey = 3
+      [ (buf.validate.field).string = {min_len : 16, max_len : 128} ];
+  ContextWrite context = 4;
+}
+
+// GetTargetContextRequest 按业务目标读取一个元数据空间，不暴露内部 threadID。
+message GetTargetContextRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string space = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+}
+
+// ReplaceCommentContextRequest 替换目标内一条评论的上下文。
+message ReplaceCommentContextRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string commentID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+  int64 expectedVersion = 3 [ (buf.validate.field).int64 = {gt : 0} ];
+  string idempotencyKey = 4
+      [ (buf.validate.field).string = {min_len : 16, max_len : 128} ];
+  ContextWrite context = 5;
+}
+
+// SearchCommentsRequest 只允许单一目标范围的受控检索（limit=0 归一为默认页大小 20）。
+message SearchCommentsRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string query = 2 [ (buf.validate.field).string = {max_len : 256} ];
+  api.apicommon.ResourceMetadataExpression metadata = 3;
+  int32 limit = 4 [ (buf.validate.field).int32 = {gte : 0, lte : 100} ];
+  string cursor = 5 [ (buf.validate.field).string = {max_len : 2048} ];
+}
+
+// ManageableListCommentRequest 在目标管理范围内分页筛选评论（limit=0 归一为默认页大小 20）。
+message ManageableListCommentRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string status = 2 [
+    (buf.validate.field).string = {in : [ "", "active", "hidden", "deleted" ]}
+  ];
+  string query = 3 [ (buf.validate.field).string = {max_bytes : 256} ];
+  api.apicommon.ResourceMetadataExpression metadata = 4;
+  int32 limit = 5 [ (buf.validate.field).int32 = {gte : 0, lte : 100} ];
+  string cursor = 6 [ (buf.validate.field).string = {max_len : 2048} ];
+}
+
+// ModerateCommentRequest 是审核的状态、版本、原因和幂等输入。
+message ModerateCommentRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string commentID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+  int64 expectedVersion = 3 [ (buf.validate.field).int64 = {gt : 0} ];
+  string action = 4
+      [ (buf.validate.field).string = {in : [ "hide", "restore", "delete" ]} ];
+  string reason = 5 [ (buf.validate.field).string = {max_bytes : 4096} ];
+  string idempotencyKey = 6
+      [ (buf.validate.field).string = {min_len : 16, max_len : 128} ];
+}
+
+// ModerateCommentReply 返回稳定的审核命令回执，不复制可继续变化的评论正文。
+message ModerateCommentReply {
+  string commentID = 1;
+  int64 version = 2;
+  string moderationActionID = 3;
+}
+
+// GetCommentContextRequest 按业务目标与评论 ID 读取指定评论的单个元数据空间。
+message GetCommentContextRequest {
+  api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
+  string commentID = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+  string space = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+}

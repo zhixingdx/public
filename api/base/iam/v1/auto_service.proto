@@ -19,77 +19,10 @@ service BaseIamManage {
     option (google.api.http) = {get: "/api/base/iam/manage/health"};
   }
 
-  // 获取conf详情
-  rpc DetailConf(OneConfRequest) returns (ConfDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/conf/detail"};
-  }
-
-  // 获取多个conf详情
-  rpc MultiConf(MultiConfRequest) returns (ConfMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/conf/multi"};
-  }
-
-  // 查询单个conf
-  rpc QueryOneConf(QueryConfRequest) returns (ConfDetailReply) {
+  // 恢复部门归档
+  rpc RestoreDepartment(RestoreDepartmentRequest) returns (DepartmentDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/iam/manage/conf/queryOne"
-      body: "*"
-    };
-  }
-
-  // 查询conf
-  rpc QueryConf(QueryConfRequest) returns (ConfMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/conf/query"
-      body: "*"
-    };
-  }
-
-  // 查询conf数量
-  rpc CountConf(QueryConfRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/conf/count"
-      body: "*"
-    };
-  }
-
-  // 获取conf列表
-  rpc ListConf(ListConfRequest) returns (ConfListReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/conf/list"
-      body: "*"
-    };
-  }
-
-  // 通过名称获取conf详情缓存
-  rpc GetConfCacheByName(OneConfByNameRequest) returns (ConfDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/conf/getCacheByName"};
-  }
-  // 通过名称设置conf详情缓存
-  rpc SetConfCacheByName(OneConfByNameRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/conf/setCacheByName"
-      body: "*"
-    };
-  }
-  // 通过名称批量获取conf详情缓存
-  rpc MGetConfCacheByName(MultiConfByNameRequest) returns (ConfMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/conf/mGetCacheByName"
-      body: "*"
-    };
-  }
-  // 通过名称批量设置conf详情缓存
-  rpc MSetConfCacheByName(MultiConfByNameRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/conf/mSetCacheByName"
-      body: "*"
-    };
-  }
-  // 通过名称批量删除conf详情缓存
-  rpc DelConfCacheByName(MultiConfByNameRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/conf/delCacheByName"
+      post: "/api/base/iam/manage/department/restore"
       body: "*"
     };
   }
@@ -118,14 +51,6 @@ service BaseIamManage {
   // 获取多个部门详情
   rpc MultiDepartment(MultiDepartmentRequest) returns (DepartmentMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/manage/department/multi"};
-  }
-
-  // 删除部门
-  rpc DelOneDepartment(OneDepartmentRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/department/delOne"
-      body: "*"
-    };
   }
 
   // 批量删除部门
@@ -168,82 +93,7 @@ service BaseIamManage {
     };
   }
 
-  // 获取部门详情缓存
-  rpc GetDepartmentCache(OneDepartmentRequest) returns (DepartmentDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/department/getCache"};
-  }
-  // 设置部门详情缓存
-  rpc SetDepartmentCache(OneDepartmentRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/department/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取部门详情缓存
-  rpc MGetDepartmentCache(MultiDepartmentRequest) returns (DepartmentMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/department/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置部门详情缓存
-  rpc MSetDepartmentCache(MultiDepartmentRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/department/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除部门详情缓存
-  rpc DelDepartmentCache(MultiDepartmentRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/department/delCache"
-      body: "*"
-    };
-  }
-
-  // 获取部门详情(跨租户)
-  rpc DetailDepartmentCrossTenant(OneDepartmentCrossTenantRequest) returns (DepartmentDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/department/detailCrossTenant"};
-  }
-
-  // 获取多个部门详情(跨租户)
-  rpc MultiDepartmentCrossTenant(MultiDepartmentCrossTenantRequest) returns (DepartmentMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/department/multiCrossTenant"};
-  }
-
-  // 查询单个部门(跨租户)
-  rpc QueryOneDepartmentCrossTenant(QueryDepartmentCrossTenantRequest) returns (DepartmentDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/department/queryOneCrossTenant"
-      body: "*"
-    };
-  }
-
-  // 查询部门(跨租户)
-  rpc QueryDepartmentCrossTenant(QueryDepartmentCrossTenantRequest) returns (DepartmentMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/department/queryCrossTenant"
-      body: "*"
-    };
-  }
-
-  // 查询部门数量(跨租户)
-  rpc CountDepartmentCrossTenant(QueryDepartmentCrossTenantRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/department/countCrossTenant"
-      body: "*"
-    };
-  }
-
-  // 获取部门列表(跨租户)
-  rpc ListDepartmentCrossTenant(ListDepartmentCrossTenantRequest) returns (DepartmentListReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/department/listCrossTenant"
-      body: "*"
-    };
-  }
-
-  // [免鉴权] 查询部门公开
+  // [免权限] 查询部门公开
   rpc PublicQueryDepartment(QueryDepartmentRequest) returns (DepartmentPublicMultiReply) {
     option (google.api.http) = {
       post: "/api/base/iam/manage/department/public/query"
@@ -251,7 +101,7 @@ service BaseIamManage {
     };
   }
 
-  // [免鉴权] 获取部门公开列表
+  // [免权限] 获取部门公开列表
   rpc PublicListDepartment(ListDepartmentRequest) returns (DepartmentPublicListReply) {
     option (google.api.http) = {
       post: "/api/base/iam/manage/department/public/list"
@@ -259,162 +109,81 @@ service BaseIamManage {
     };
   }
 
-  // 添加字典
-  rpc AddDictionary(AddDictionaryRequest) returns (DictionaryDetailReply) {
+  // 恢复员工组归档
+  rpc RestoreGroup(RestoreGroupRequest) returns (GroupDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/add"
+      post: "/api/base/iam/manage/group/restore"
       body: "*"
     };
   }
 
-  // 批量添加字典
-  rpc BatchAddDictionary(BatchAddDictionaryRequest) returns (DictionaryMultiReply) {
+  // 添加员工组
+  rpc AddGroup(AddGroupRequest) returns (GroupDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/batchAdd"
+      post: "/api/base/iam/manage/group/add"
       body: "*"
     };
   }
 
-  // 编辑字典
-  rpc EditDictionary(EditDictionaryRequest) returns (DictionaryDetailReply) {
+  // 编辑员工组
+  rpc EditGroup(EditGroupRequest) returns (GroupDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/edit"
+      post: "/api/base/iam/manage/group/edit"
       body: "*"
     };
   }
 
-  // 批量编辑字典
-  rpc BatchEditDictionary(BatchEditDictionaryRequest) returns (DictionaryMultiReply) {
+  // 获取员工组详情
+  rpc DetailGroup(OneGroupRequest) returns (GroupDetailReply) {
+    option (google.api.http) = {get: "/api/base/iam/manage/group/detail"};
+  }
+
+  // 获取多个员工组详情
+  rpc MultiGroup(MultiGroupRequest) returns (GroupMultiReply) {
+    option (google.api.http) = {get: "/api/base/iam/manage/group/multi"};
+  }
+
+  // 批量删除员工组
+  rpc DelGroup(MultiGroupRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/batchEdit"
+      post: "/api/base/iam/manage/group/del"
       body: "*"
     };
   }
 
-  // 获取字典详情
-  rpc DetailDictionary(OneDictionaryRequest) returns (DictionaryDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/dictionary/detail"};
-  }
-
-  // 获取多个字典详情
-  rpc MultiDictionary(MultiDictionaryRequest) returns (DictionaryMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/dictionary/multi"};
-  }
-
-  // 删除字典
-  rpc DelOneDictionary(OneDictionaryRequest) returns (api.apicommon.BigNum) {
+  // 查询单个员工组
+  rpc QueryOneGroup(QueryGroupRequest) returns (GroupDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/delOne"
+      post: "/api/base/iam/manage/group/queryOne"
       body: "*"
     };
   }
 
-  // 批量删除字典
-  rpc DelDictionary(MultiDictionaryRequest) returns (api.apicommon.BigNum) {
+  // 查询员工组
+  rpc QueryGroup(QueryGroupRequest) returns (GroupMultiReply) {
     option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/del"
+      post: "/api/base/iam/manage/group/query"
       body: "*"
     };
   }
 
-  // 查询单个字典
-  rpc QueryOneDictionary(QueryDictionaryRequest) returns (DictionaryDetailReply) {
+  // 查询员工组数量
+  rpc CountGroup(QueryGroupRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/queryOne"
+      post: "/api/base/iam/manage/group/count"
       body: "*"
     };
   }
 
-  // 查询字典
-  rpc QueryDictionary(QueryDictionaryRequest) returns (DictionaryMultiReply) {
+  // 获取员工组列表
+  rpc ListGroup(ListGroupRequest) returns (GroupListReply) {
     option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/query"
+      post: "/api/base/iam/manage/group/list"
       body: "*"
     };
   }
 
-  // 查询字典数量
-  rpc CountDictionary(QueryDictionaryRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/count"
-      body: "*"
-    };
-  }
-
-  // 获取字典列表
-  rpc ListDictionary(ListDictionaryRequest) returns (DictionaryListReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/list"
-      body: "*"
-    };
-  }
-
-  // 启用字典
-  rpc EnableOneDictionary(OneDictionaryRequest) returns (DictionaryDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/enableOne"
-      body: "*"
-    };
-  }
-
-  // 禁用字典
-  rpc DisableOneDictionary(OneDictionaryRequest) returns (DictionaryDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/disableOne"
-      body: "*"
-    };
-  }
-
-  // 批量启用字典
-  rpc EnableDictionary(MultiDictionaryRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/enable"
-      body: "*"
-    };
-  }
-
-  // 批量禁用字典
-  rpc DisableDictionary(MultiDictionaryRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/disable"
-      body: "*"
-    };
-  }
-
-  // 通过名称获取字典详情缓存
-  rpc GetDictionaryCacheByName(OneDictionaryByNameRequest) returns (DictionaryDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/dictionary/getCacheByName"};
-  }
-  // 通过名称设置字典详情缓存
-  rpc SetDictionaryCacheByName(OneDictionaryByNameRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/setCacheByName"
-      body: "*"
-    };
-  }
-  // 通过名称批量获取字典详情缓存
-  rpc MGetDictionaryCacheByName(MultiDictionaryByNameRequest) returns (DictionaryMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/mGetCacheByName"
-      body: "*"
-    };
-  }
-  // 通过名称批量设置字典详情缓存
-  rpc MSetDictionaryCacheByName(MultiDictionaryByNameRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/mSetCacheByName"
-      body: "*"
-    };
-  }
-  // 通过名称批量删除字典详情缓存
-  rpc DelDictionaryCacheByName(MultiDictionaryByNameRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/dictionary/delCacheByName"
-      body: "*"
-    };
-  }
-
-  // 添加用户组员工关系
+  // 添加员工组成员关系
   rpc AddGroupRel(AddGroupRelRequest) returns (GroupRelDetailReply) {
     option (google.api.http) = {
       post: "/api/base/iam/manage/groupRel/add"
@@ -422,7 +191,7 @@ service BaseIamManage {
     };
   }
 
-  // 编辑用户组员工关系
+  // 编辑员工组成员关系
   rpc EditGroupRel(EditGroupRelRequest) returns (GroupRelDetailReply) {
     option (google.api.http) = {
       post: "/api/base/iam/manage/groupRel/edit"
@@ -430,25 +199,17 @@ service BaseIamManage {
     };
   }
 
-  // 获取用户组员工关系详情
+  // 获取员工组成员关系详情
   rpc DetailGroupRel(OneGroupRelRequest) returns (GroupRelDetailReply) {
     option (google.api.http) = {get: "/api/base/iam/manage/groupRel/detail"};
   }
 
-  // 获取多个用户组员工关系详情
+  // 获取多个员工组成员关系详情
   rpc MultiGroupRel(MultiGroupRelRequest) returns (GroupRelMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/manage/groupRel/multi"};
   }
 
-  // 删除用户组员工关系
-  rpc DelOneGroupRel(OneGroupRelRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/groupRel/delOne"
-      body: "*"
-    };
-  }
-
-  // 批量删除用户组员工关系
+  // 批量删除员工组成员关系
   rpc DelGroupRel(MultiGroupRelRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
       post: "/api/base/iam/manage/groupRel/del"
@@ -456,7 +217,7 @@ service BaseIamManage {
     };
   }
 
-  // 查询单个用户组员工关系
+  // 查询单个员工组成员关系
   rpc QueryOneGroupRel(QueryGroupRelRequest) returns (GroupRelDetailReply) {
     option (google.api.http) = {
       post: "/api/base/iam/manage/groupRel/queryOne"
@@ -464,7 +225,7 @@ service BaseIamManage {
     };
   }
 
-  // 查询用户组员工关系
+  // 查询员工组成员关系
   rpc QueryGroupRel(QueryGroupRelRequest) returns (GroupRelMultiReply) {
     option (google.api.http) = {
       post: "/api/base/iam/manage/groupRel/query"
@@ -472,7 +233,7 @@ service BaseIamManage {
     };
   }
 
-  // 查询用户组员工关系数量
+  // 查询员工组成员关系数量
   rpc CountGroupRel(QueryGroupRelRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
       post: "/api/base/iam/manage/groupRel/count"
@@ -480,176 +241,10 @@ service BaseIamManage {
     };
   }
 
-  // 获取用户组员工关系列表
+  // 获取员工组成员关系列表
   rpc ListGroupRel(ListGroupRelRequest) returns (GroupRelListReply) {
     option (google.api.http) = {
       post: "/api/base/iam/manage/groupRel/list"
-      body: "*"
-    };
-  }
-
-  // 获取用户组员工关系详情缓存
-  rpc GetGroupRelCache(OneGroupRelRequest) returns (GroupRelDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/groupRel/getCache"};
-  }
-  // 设置用户组员工关系详情缓存
-  rpc SetGroupRelCache(OneGroupRelRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/groupRel/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取用户组员工关系详情缓存
-  rpc MGetGroupRelCache(MultiGroupRelRequest) returns (GroupRelMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/groupRel/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置用户组员工关系详情缓存
-  rpc MSetGroupRelCache(MultiGroupRelRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/groupRel/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除用户组员工关系详情缓存
-  rpc DelGroupRelCache(MultiGroupRelRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/groupRel/delCache"
-      body: "*"
-    };
-  }
-
-  // 添加菜单
-  rpc AddMenu(AddMenuRequest) returns (MenuDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/add"
-      body: "*"
-    };
-  }
-
-  // 编辑菜单
-  rpc EditMenu(EditMenuRequest) returns (MenuDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/edit"
-      body: "*"
-    };
-  }
-
-  // 获取菜单详情
-  rpc DetailMenu(OneMenuRequest) returns (MenuDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/menu/detail"};
-  }
-
-  // 获取多个菜单详情
-  rpc MultiMenu(MultiMenuRequest) returns (MenuMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/menu/multi"};
-  }
-
-  // 删除菜单
-  rpc DelOneMenu(OneMenuRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/delOne"
-      body: "*"
-    };
-  }
-
-  // 批量删除菜单
-  rpc DelMenu(MultiMenuRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/del"
-      body: "*"
-    };
-  }
-
-  // 查询单个菜单
-  rpc QueryOneMenu(QueryMenuRequest) returns (MenuDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/queryOne"
-      body: "*"
-    };
-  }
-
-  // 查询菜单
-  rpc QueryMenu(QueryMenuRequest) returns (MenuMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/query"
-      body: "*"
-    };
-  }
-
-  // 查询菜单数量
-  rpc CountMenu(QueryMenuRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/count"
-      body: "*"
-    };
-  }
-
-  // 获取菜单列表
-  rpc ListMenu(ListMenuRequest) returns (MenuListReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/list"
-      body: "*"
-    };
-  }
-
-  // 获取所有菜单
-  rpc AllMenu(google.protobuf.Empty) returns (MenuMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/menu/all"};
-  }
-
-  // 通过应用获取菜单详情缓存
-  rpc GetMenuCacheByApp(OneMenuByAppRequest) returns (MenuDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/menu/getCacheByApp"};
-  }
-  // 通过应用设置菜单详情缓存
-  rpc SetMenuCacheByApp(OneMenuByAppRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/setCacheByApp"
-      body: "*"
-    };
-  }
-  // 通过应用批量获取菜单详情缓存
-  rpc MGetMenuCacheByApp(MultiMenuByAppRequest) returns (MenuMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/mGetCacheByApp"
-      body: "*"
-    };
-  }
-  // 通过应用批量设置菜单详情缓存
-  rpc MSetMenuCacheByApp(MultiMenuByAppRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/mSetCacheByApp"
-      body: "*"
-    };
-  }
-  // 通过应用批量删除菜单详情缓存
-  rpc DelMenuCacheByApp(MultiMenuByAppRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/delCacheByApp"
-      body: "*"
-    };
-  }
-
-  // 获取菜单所有缓存
-  rpc GetMenuAllCache(google.protobuf.Empty) returns (MenuMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/menu/getAllCache"};
-  }
-
-  // 设置菜单所有缓存
-  rpc SetMenuAllCache(google.protobuf.Empty) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/setAllCache"
-      body: "*"
-    };
-  }
-
-  // 删除菜单所有缓存
-  rpc DelMenuAllCache(google.protobuf.Empty) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/menu/delAllCache"
       body: "*"
     };
   }
@@ -686,14 +281,6 @@ service BaseIamManage {
   // 获取多个操作项详情
   rpc MultiOperation(MultiOperationRequest) returns (OperationMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/manage/operation/multi"};
-  }
-
-  // 删除操作项
-  rpc DelOneOperation(OneOperationRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/operation/delOne"
-      body: "*"
-    };
   }
 
   // 批量删除操作项
@@ -737,11 +324,14 @@ service BaseIamManage {
   }
 
   // 获取所有操作项
-  rpc AllOperation(google.protobuf.Empty) returns (OperationMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/operation/all"};
+  rpc AllOperation(AllOperationRequest) returns (OperationMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/manage/operation/all"
+      body: "*"
+    };
   }
 
-  // 获取操作项所有缓存
+  // [免权限] 获取操作项所有缓存
   rpc GetOperationAllCache(google.protobuf.Empty) returns (OperationMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/manage/operation/getAllCache"};
   }
@@ -788,14 +378,6 @@ service BaseIamManage {
     option (google.api.http) = {get: "/api/base/iam/manage/policies/multi"};
   }
 
-  // 删除策略
-  rpc DelOnePolicies(OnePoliciesRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/policies/delOne"
-      body: "*"
-    };
-  }
-
   // 批量删除策略
   rpc DelPolicies(MultiPoliciesRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
@@ -837,8 +419,11 @@ service BaseIamManage {
   }
 
   // 获取所有策略
-  rpc AllPolicies(google.protobuf.Empty) returns (PoliciesMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/policies/all"};
+  rpc AllPolicies(AllPoliciesRequest) returns (PoliciesMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/manage/policies/all"
+      body: "*"
+    };
   }
 
   // 获取树结构策略
@@ -867,22 +452,6 @@ service BaseIamManage {
     };
   }
 
-  // 启用策略
-  rpc EnableOnePolicies(OnePoliciesRequest) returns (PoliciesDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/policies/enableOne"
-      body: "*"
-    };
-  }
-
-  // 禁用策略
-  rpc DisableOnePolicies(OnePoliciesRequest) returns (PoliciesDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/policies/disableOne"
-      body: "*"
-    };
-  }
-
   // 批量启用策略
   rpc EnablePolicies(MultiPoliciesRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
@@ -899,7 +468,7 @@ service BaseIamManage {
     };
   }
 
-  // 获取策略所有缓存
+  // [免权限] 获取策略所有缓存
   rpc GetPoliciesAllCache(google.protobuf.Empty) returns (PoliciesMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/manage/policies/getAllCache"};
   }
@@ -946,14 +515,6 @@ service BaseIamManage {
     option (google.api.http) = {get: "/api/base/iam/manage/privateRole/multi"};
   }
 
-  // 删除私有角色
-  rpc DelOnePrivateRole(OnePrivateRoleRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/privateRole/delOne"
-      body: "*"
-    };
-  }
-
   // 批量删除私有角色
   rpc DelPrivateRole(MultiPrivateRoleRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
@@ -990,39 +551,6 @@ service BaseIamManage {
   rpc ListPrivateRole(ListPrivateRoleRequest) returns (PrivateRoleListReply) {
     option (google.api.http) = {
       post: "/api/base/iam/manage/privateRole/list"
-      body: "*"
-    };
-  }
-
-  // 获取私有角色详情缓存
-  rpc GetPrivateRoleCache(OnePrivateRoleRequest) returns (PrivateRoleDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/privateRole/getCache"};
-  }
-  // 设置私有角色详情缓存
-  rpc SetPrivateRoleCache(OnePrivateRoleRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/privateRole/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取私有角色详情缓存
-  rpc MGetPrivateRoleCache(MultiPrivateRoleRequest) returns (PrivateRoleMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/privateRole/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置私有角色详情缓存
-  rpc MSetPrivateRoleCache(MultiPrivateRoleRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/privateRole/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除私有角色详情缓存
-  rpc DelPrivateRoleCache(MultiPrivateRoleRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/privateRole/delCache"
       body: "*"
     };
   }
@@ -1069,14 +597,6 @@ service BaseIamManage {
     option (google.api.http) = {get: "/api/base/iam/manage/role/multi"};
   }
 
-  // 删除系统角色
-  rpc DelOneRole(OneRoleRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/role/delOne"
-      body: "*"
-    };
-  }
-
   // 批量删除系统角色
   rpc DelRole(MultiRoleRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
@@ -1118,8 +638,11 @@ service BaseIamManage {
   }
 
   // 获取所有系统角色
-  rpc AllRole(google.protobuf.Empty) returns (RoleMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/role/all"};
+  rpc AllRole(AllRoleRequest) returns (RoleMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/manage/role/all"
+      body: "*"
+    };
   }
 
   // 获取树结构系统角色
@@ -1186,10 +709,26 @@ service BaseIamManage {
     };
   }
 
+  // 恢复人员归档
+  rpc RestoreStaff(RestoreStaffRequest) returns (StaffDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/manage/staff/restore"
+      body: "*"
+    };
+  }
+
   // 添加人员
   rpc AddStaff(AddStaffRequest) returns (StaffDetailReply) {
     option (google.api.http) = {
       post: "/api/base/iam/manage/staff/add"
+      body: "*"
+    };
+  }
+
+  // 批量添加人员
+  rpc BatchAddStaff(BatchAddStaffRequest) returns (StaffMultiReply) {
+    option (google.api.http) = {
+      post: "/api/base/iam/manage/staff/batchAdd"
       body: "*"
     };
   }
@@ -1210,14 +749,6 @@ service BaseIamManage {
   // 获取多个人员详情
   rpc MultiStaff(MultiStaffRequest) returns (StaffMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/manage/staff/multi"};
-  }
-
-  // 删除人员
-  rpc DelOneStaff(OneStaffRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/staff/delOne"
-      body: "*"
-    };
   }
 
   // 批量删除人员
@@ -1264,83 +795,13 @@ service BaseIamManage {
   rpc GetStaffCache(OneStaffRequest) returns (StaffDetailReply) {
     option (google.api.http) = {get: "/api/base/iam/manage/staff/getCache"};
   }
-  // 设置人员详情缓存
-  rpc SetStaffCache(OneStaffRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/staff/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取人员详情缓存
-  rpc MGetStaffCache(MultiStaffRequest) returns (StaffMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/staff/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置人员详情缓存
-  rpc MSetStaffCache(MultiStaffRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/staff/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除人员详情缓存
-  rpc DelStaffCache(MultiStaffRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/staff/delCache"
-      body: "*"
-    };
-  }
 
-  // 获取人员详情(跨租户)
-  rpc DetailStaffCrossTenant(OneStaffCrossTenantRequest) returns (StaffDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/staff/detailCrossTenant"};
-  }
-
-  // 获取多个人员详情(跨租户)
-  rpc MultiStaffCrossTenant(MultiStaffCrossTenantRequest) returns (StaffMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/staff/multiCrossTenant"};
-  }
-
-  // 查询单个人员(跨租户)
-  rpc QueryOneStaffCrossTenant(QueryStaffCrossTenantRequest) returns (StaffDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/staff/queryOneCrossTenant"
-      body: "*"
-    };
-  }
-
-  // 查询人员(跨租户)
-  rpc QueryStaffCrossTenant(QueryStaffCrossTenantRequest) returns (StaffRowsReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/staff/queryCrossTenant"
-      body: "*"
-    };
-  }
-
-  // 查询人员数量(跨租户)
-  rpc CountStaffCrossTenant(QueryStaffCrossTenantRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/staff/countCrossTenant"
-      body: "*"
-    };
-  }
-
-  // 获取人员列表(跨租户)
-  rpc ListStaffCrossTenant(ListStaffCrossTenantRequest) returns (StaffListReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/staff/listCrossTenant"
-      body: "*"
-    };
-  }
-
-  // [免鉴权] 获取人员公开详情
+  // [免权限] 获取人员公开详情
   rpc PublicDetailStaff(OneStaffRequest) returns (StaffPublicDetailReply) {
     option (google.api.http) = {get: "/api/base/iam/manage/staff/public/detail"};
   }
 
-  // [免鉴权] 批量获取人员公开详情
+  // [免权限] 批量获取人员公开详情
   rpc PublicMultiStaff(MultiStaffRequest) returns (StaffPublicMultiReply) {
     option (google.api.http) = {get: "/api/base/iam/manage/staff/public/multi"};
   }
@@ -1349,182 +810,6 @@ service BaseIamManage {
   rpc SearchStaff(SearchStaffRequest) returns (SearchStaffReply) {
     option (google.api.http) = {
       post: "/api/base/iam/manage/staff/search"
-      body: "*"
-    };
-  }
-
-  // 添加标签
-  rpc AddTag(AddTagRequest) returns (TagDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/add"
-      body: "*"
-    };
-  }
-
-  // 编辑标签
-  rpc EditTag(EditTagRequest) returns (TagDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/edit"
-      body: "*"
-    };
-  }
-
-  // 获取标签详情
-  rpc DetailTag(OneTagRequest) returns (TagDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/tag/detail"};
-  }
-
-  // 获取多个标签详情
-  rpc MultiTag(MultiTagRequest) returns (TagMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/tag/multi"};
-  }
-
-  // 删除标签
-  rpc DelOneTag(OneTagRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/delOne"
-      body: "*"
-    };
-  }
-
-  // 批量删除标签
-  rpc DelTag(MultiTagRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/del"
-      body: "*"
-    };
-  }
-
-  // 查询单个标签
-  rpc QueryOneTag(QueryTagRequest) returns (TagDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/queryOne"
-      body: "*"
-    };
-  }
-
-  // 查询标签
-  rpc QueryTag(QueryTagRequest) returns (TagMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/query"
-      body: "*"
-    };
-  }
-
-  // 查询标签数量
-  rpc CountTag(QueryTagRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/count"
-      body: "*"
-    };
-  }
-
-  // 获取标签列表
-  rpc ListTag(ListTagRequest) returns (TagListReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/list"
-      body: "*"
-    };
-  }
-
-  // 启用标签
-  rpc EnableOneTag(OneTagRequest) returns (TagDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/enableOne"
-      body: "*"
-    };
-  }
-
-  // 禁用标签
-  rpc DisableOneTag(OneTagRequest) returns (TagDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/disableOne"
-      body: "*"
-    };
-  }
-
-  // 批量启用标签
-  rpc EnableTag(MultiTagRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/enable"
-      body: "*"
-    };
-  }
-
-  // 批量禁用标签
-  rpc DisableTag(MultiTagRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/disable"
-      body: "*"
-    };
-  }
-
-  // [免鉴权] 获取标签详情缓存
-  rpc GetTagCache(OneTagRequest) returns (TagDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/tag/getCache"};
-  }
-  // 设置标签详情缓存
-  rpc SetTagCache(OneTagRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/setCache"
-      body: "*"
-    };
-  }
-  // [免鉴权] 批量获取标签详情缓存
-  rpc MGetTagCache(MultiTagRequest) returns (TagMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置标签详情缓存
-  rpc MSetTagCache(MultiTagRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除标签详情缓存
-  rpc DelTagCache(MultiTagRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/delCache"
-      body: "*"
-    };
-  }
-
-  // [免鉴权] 获取标签所有缓存
-  rpc GetTagAllCache(google.protobuf.Empty) returns (TagMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/tag/getAllCache"};
-  }
-
-  // 设置标签所有缓存
-  rpc SetTagAllCache(google.protobuf.Empty) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/setAllCache"
-      body: "*"
-    };
-  }
-
-  // 删除标签所有缓存
-  rpc DelTagAllCache(google.protobuf.Empty) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/tag/delAllCache"
-      body: "*"
-    };
-  }
-
-  // 添加第三方 OAuth 员工账号绑定
-  rpc AddThirdOAuthStaffAccount(AddThirdOAuthStaffAccountRequest) returns (ThirdOAuthStaffAccountDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/thirdOAuthStaffAccount/add"
-      body: "*"
-    };
-  }
-
-  // 编辑第三方 OAuth 员工账号绑定
-  rpc EditThirdOAuthStaffAccount(EditThirdOAuthStaffAccountRequest) returns (ThirdOAuthStaffAccountDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/thirdOAuthStaffAccount/edit"
       body: "*"
     };
   }
@@ -1554,113 +839,6 @@ service BaseIamManage {
   rpc ListThirdOAuthStaffAccount(ListThirdOAuthStaffAccountRequest) returns (ThirdOAuthStaffAccountListReply) {
     option (google.api.http) = {
       post: "/api/base/iam/manage/thirdOAuthStaffAccount/list"
-      body: "*"
-    };
-  }
-
-  // 添加用户组
-  rpc AddUserGroup(AddUserGroupRequest) returns (UserGroupDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/userGroup/add"
-      body: "*"
-    };
-  }
-
-  // 编辑用户组
-  rpc EditUserGroup(EditUserGroupRequest) returns (UserGroupDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/userGroup/edit"
-      body: "*"
-    };
-  }
-
-  // 获取用户组详情
-  rpc DetailUserGroup(OneUserGroupRequest) returns (UserGroupDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/userGroup/detail"};
-  }
-
-  // 获取多个用户组详情
-  rpc MultiUserGroup(MultiUserGroupRequest) returns (UserGroupMultiReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/userGroup/multi"};
-  }
-
-  // 删除用户组
-  rpc DelOneUserGroup(OneUserGroupRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/userGroup/delOne"
-      body: "*"
-    };
-  }
-
-  // 批量删除用户组
-  rpc DelUserGroup(MultiUserGroupRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/userGroup/del"
-      body: "*"
-    };
-  }
-
-  // 查询单个用户组
-  rpc QueryOneUserGroup(QueryUserGroupRequest) returns (UserGroupDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/userGroup/queryOne"
-      body: "*"
-    };
-  }
-
-  // 查询用户组
-  rpc QueryUserGroup(QueryUserGroupRequest) returns (UserGroupMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/userGroup/query"
-      body: "*"
-    };
-  }
-
-  // 查询用户组数量
-  rpc CountUserGroup(QueryUserGroupRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/userGroup/count"
-      body: "*"
-    };
-  }
-
-  // 获取用户组列表
-  rpc ListUserGroup(ListUserGroupRequest) returns (UserGroupListReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/userGroup/list"
-      body: "*"
-    };
-  }
-
-  // 获取用户组详情缓存
-  rpc GetUserGroupCache(OneUserGroupRequest) returns (UserGroupDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/userGroup/getCache"};
-  }
-  // 设置用户组详情缓存
-  rpc SetUserGroupCache(OneUserGroupRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/userGroup/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取用户组详情缓存
-  rpc MGetUserGroupCache(MultiUserGroupRequest) returns (UserGroupMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/userGroup/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置用户组详情缓存
-  rpc MSetUserGroupCache(MultiUserGroupRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/userGroup/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除用户组详情缓存
-  rpc DelUserGroupCache(MultiUserGroupRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/iam/manage/userGroup/delCache"
       body: "*"
     };
   }

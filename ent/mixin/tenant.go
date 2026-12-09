@@ -3,6 +3,7 @@ package mixin
 
 import (
 	"entgo.io/ent"
+	"entgo.io/ent/dialect/entsql"
 	"entgo.io/ent/schema/field"
 	"entgo.io/ent/schema/index"
 	"entgo.io/ent/schema/mixin"
@@ -13,25 +14,28 @@ import (
 // TenantID mixin 通常用于 sass 场景中标识不同的 租户
 type TenantID struct {
 	mixin.Schema
+	Collation string
 }
 
 // Fields 定义由生成器参与租户隔离的不可变归属字段。
-func (TenantID) Fields() []ent.Field {
-	return []ent.Field{
-		field.String("tenantID").
-			MaxLen(63).
-			Comment("租户 ID").
-			Immutable().
-			Annotations(ann.Field{
-				PbIndex:   205,
-				SassField: true,
-				Validate:  "{max_len:63}",
-			}),
+func (m TenantID) Fields() []ent.Field {
+	f := field.String("tenantID").
+		MaxLen(63).
+		Comment("租户 ID").
+		Immutable().
+		Annotations(ann.Field{
+			PbIndex:   205,
+			SassField: true,
+			Validate:  "{max_len:63}",
+		})
+	if m.Collation != "" {
+		f.Annotations(entsql.Annotation{Collation: m.Collation})
 	}
+	return []ent.Field{f}
 }
 
-// Index 为租户归属查询声明索引。
-func (TenantID) Index() []ent.Index {
+// Indexes 为租户归属查询声明索引。
+func (TenantID) Indexes() []ent.Index {
 	return []ent.Index{
 		index.Fields("tenantID"),
 	}
@@ -40,26 +44,29 @@ func (TenantID) Index() []ent.Index {
 // TenantIDOnlyPortal mixin 通常用于 sass 场景中标识不同的 租户
 type TenantIDOnlyPortal struct {
 	mixin.Schema
+	Collation string
 }
 
 // Fields 定义仅在 Portal 侧自动参与租户隔离的不可变归属字段。
-func (TenantIDOnlyPortal) Fields() []ent.Field {
-	return []ent.Field{
-		field.String("tenantID").
-			MaxLen(63).
-			Comment("租户 ID").
-			Immutable().
-			Annotations(ann.Field{
-				PbIndex:        205,
-				SassField:      true,
-				SassOnlyPortal: true,
-				Validate:       "{max_len:63}",
-			}),
+func (m TenantIDOnlyPortal) Fields() []ent.Field {
+	f := field.String("tenantID").
+		MaxLen(63).
+		Comment("租户 ID").
+		Immutable().
+		Annotations(ann.Field{
+			PbIndex:        205,
+			SassField:      true,
+			SassOnlyPortal: true,
+			Validate:       "{max_len:63}",
+		})
+	if m.Collation != "" {
+		f.Annotations(entsql.Annotation{Collation: m.Collation})
 	}
+	return []ent.Field{f}
 }
 
-// Index 为门户租户归属查询声明索引。
-func (TenantIDOnlyPortal) Index() []ent.Index {
+// Indexes 为门户租户归属查询声明索引。
+func (TenantIDOnlyPortal) Indexes() []ent.Index {
 	return []ent.Index{
 		index.Fields("tenantID"),
 	}
@@ -80,7 +87,7 @@ func (m TenantVisibilityScope) Fields() []ent.Field {
 	}
 	return []ent.Field{
 		scope,
-		field.JSON("visibleTenants", []string{}).Optional().Default([]string{}).Comment("可见租户").Annotations(ann.Field{PbIndex: 232, IndexJSONArrItemLen: 15}),
+		field.JSON("visibleTenants", []string{}).Optional().Default([]string{}).Comment("可见租户").Annotations(ann.Field{PbIndex: 232, IndexJSONArrItemLen: 63}),
 		field.String("realm").
 			MinLen(2).
 			MaxLen(31).
@@ -107,4 +114,17 @@ func (TenantVisibilityScope) Indexes() []ent.Index {
 	return []ent.Index{
 		index.Fields("realm", "visibilityScope"),
 	}
+}
+
+// PlatformVisibilityScope 为平台维护的无租户归属资源提供四档范围，沿用既有 Realm 写入规则和索引。
+type PlatformVisibilityScope struct{ TenantVisibilityScope }
+
+func (v PlatformVisibilityScope) Fields() []ent.Field {
+	fields := v.TenantVisibilityScope.Fields()
+	fields[0] = field.Enum("visibilityScope").GoType(dict.TenantVisibilityScope("")).Values(dict.TenantVisibilityScopeTenants.String()).
+		Optional().Default("internal").Comment("平台、指定租户、全部已登录租户或公开").
+		Annotations(ann.Field{PbIndex: 231, Query: ann.FieldQuery{In: true, NotIn: true}})
+	fields[1] = field.JSON("visibleTenants", []string{}).Optional().Default([]string{}).Comment("可见租户").
+		Annotations(ann.Field{PbIndex: 232, IndexJSONArrItemLen: 63})
+	return fields
 }

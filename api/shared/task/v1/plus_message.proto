@@ -1,0 +1,353 @@
+syntax = "proto3";
+
+package api.shared.task;
+option go_package = "github.com/zhixingdx/public/api/shared/task/v1;task";
+option java_multiple_files = true;
+option java_package = "api.shared.task";
+
+import "apicommon/v1/biz_call.proto";
+import "apicommon/v1/cross_tenant.proto";
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+
+// TaskNode 描述任务派发或子树编排节点；新建节点分配独立 ID，引用既有节点时仅允许归属同一棵任务树。
+message TaskNode {
+  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string title = 2 [(buf.validate.field).string = {max_bytes: 511}];
+  string summary = 3 [(buf.validate.field).string = {max_bytes: 2048}];
+  repeated api.apicommon.CrossTenantStaffRequest handlers = 4 [(buf.validate.field).repeated = {max_items: 100}];
+  string handler_rule = 5 [(buf.validate.field).string = {
+    in: [
+      "",
+      "any",
+      "all",
+      "none"
+    ]
+  }];
+  string child_rule = 6 [(buf.validate.field).string = {
+    in: [
+      "",
+      "any",
+      "all",
+      "none"
+    ]
+  }];
+  repeated TaskNode children = 7 [(buf.validate.field).repeated = {max_items: 100}];
+  api.apicommon.BizCall business = 8;
+  int64 start_time = 9 [(buf.validate.field).int64 = {gte: 0}];
+  int64 end_time = 10 [(buf.validate.field).int64 = {gte: 0}];
+  string remark = 11 [(buf.validate.field).string = {max_bytes: 1023}];
+  google.protobuf.Struct extra = 12;
+  map<string, string> title_i18n = 13 [(buf.validate.field).map = {
+    max_pairs: 32
+    keys: {
+      string: {
+        min_bytes: 1
+        max_bytes: 16
+      }
+    }
+    values: {
+      string: {max_bytes: 511}
+    }
+  }];
+  string template = 14 [(buf.validate.field).string = {max_bytes: 63}];
+}
+
+// DispatchRequest 请求按幂等命令标识派发单条原生任务或来源业务任务树。
+message DispatchRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  TaskNode task = 2 [(buf.validate.field).required = true];
+}
+
+// AcceptTaskRequest 请求由受信业务来源为受邀员工建立定向任务待办。
+message AcceptTaskRequest {
+  string command_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  TaskNode task = 2 [(buf.validate.field).required = true];
+  api.apicommon.CrossTenantStaffRequest creator = 3 [(buf.validate.field).required = true];
+}
+
+// TreeChangeRequest 请求按预期修订号替换根下子树或向指定节点追加子节点。
+message TreeChangeRequest {
+  string task_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  int64 expected_revision = 2 [(buf.validate.field).int64 = {gte: 1}];
+  repeated TaskNode children = 3 [(buf.validate.field).repeated = {max_items: 100}];
+  string command_id = 4 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+// TaskSelection 定义任务列表与查询筛选条件；page_size 为 0 时使用安全默认值，最大不超过 1000。
+message TaskSelection {
+  string task_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  repeated string ids = 2 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+      }
+    }
+  }];
+  repeated string root_ids = 3 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+      }
+    }
+  }];
+  repeated string parent_ids = 4 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {
+      string: {max_bytes: 63}
+    }
+  }];
+  api.apicommon.BizCall business = 5;
+  string status = 6 [(buf.validate.field).string = {max_bytes: 16}];
+  string dispatch_id = 7 [(buf.validate.field).string = {max_bytes: 63}];
+  int32 page = 8 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 page_size = 9 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000
+  }];
+  repeated api.apicommon.CrossTenantStaffRequest handlers = 10 [(buf.validate.field).repeated = {max_items: 100}];
+  optional int64 start_from = 11 [(buf.validate.field).int64 = {gte: 0}];
+  optional int64 end_before = 12 [(buf.validate.field).int64 = {gte: 0}];
+}
+
+// TaskKey 按单个任务 ID 定位目标节点。
+message TaskKey {
+  string task_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+// TaskCommand 携带绑定当前轮次与幂等命令标识的任务流转动作。
+message TaskCommand {
+  string task_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string command_id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  int64 round = 3 [(buf.validate.field).int64 = {gte: 1}];
+}
+
+// TaskEdit 请求编辑原生派发任务的标题、摘要、有效期或同批处理人员；省略的可选字段保持原值。
+message TaskEdit {
+  string task_id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  int64 expected_revision = 2 [(buf.validate.field).int64 = {gte: 1}];
+  optional string title = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 511
+  }];
+  optional string summary = 4 [(buf.validate.field).string = {max_bytes: 2048}];
+  optional int64 start_time = 5 [(buf.validate.field).int64 = {gte: 0}];
+  optional int64 end_time = 6 [(buf.validate.field).int64 = {gte: 0}];
+  repeated api.apicommon.CrossTenantStaffRequest handlers = 7 [(buf.validate.field).repeated = {max_items: 100}];
+  string command_id = 8 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+// TaskDelete 请求按任务 ID 集合执行删除前永久归档与源表清理。
+message TaskDelete {
+  repeated string task_ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+    unique: true
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+      }
+    }
+  }];
+}
+
+// TaskPatch 请求由受信业务来源批量更新所属任务的展示字段、有效期或终态；省略字段保持原值。
+message TaskPatch {
+  repeated string task_ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+    unique: true
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+      }
+    }
+  }];
+  optional string title = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 511
+  }];
+  optional string summary = 3 [(buf.validate.field).string = {max_bytes: 2048}];
+  optional string status = 4 [(buf.validate.field).string = {
+    in: [
+      "completed",
+      "cancelled"
+    ]
+  }];
+  optional int64 start_time = 5 [(buf.validate.field).int64 = {gte: 0}];
+  optional int64 end_time = 6 [(buf.validate.field).int64 = {gte: 0}];
+  optional string remark = 7 [(buf.validate.field).string = {max_bytes: 1023}];
+  google.protobuf.Struct extra = 8;
+  string command_id = 9 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+// TaskView 为任务对外投影视图；个人视角仅暴露本人相关字段，分配方与来源所有者返回完整治理字段。
+message TaskView {
+  string id = 1;
+  string root_id = 2;
+  string parent_id = 3;
+  string title = 4;
+  string summary = 5;
+  string status = 6;
+  int64 round = 7;
+  int64 revision = 8;
+  int64 completed_time = 9;
+  int64 start_time = 10;
+  int64 end_time = 11;
+  api.apicommon.BizCall business = 12;
+  repeated api.apicommon.CrossTenantStaffRequest handlers = 13;
+  string handler_rule = 14;
+  string child_rule = 15;
+  string owner_tenant_id = 16;
+  string creator_id = 17;
+  string dispatch_id = 18;
+  int32 sort = 19;
+  string template = 20;
+  bool my_completed = 21;
+  string remark = 22;
+  google.protobuf.Struct extra = 23;
+  map<string, string> title_i18n = 24;
+  int64 create_time = 25;
+}
+
+// TaskPage 返回带总条数的任务分页结果。
+message TaskPage {
+  repeated TaskView data = 1;
+  int64 count = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+// TaskViews 返回有界任务视图列表。
+message TaskViews {
+  repeated TaskView data = 1;
+}
+
+// TaskTemplateInput 描述新增或编辑租户任务模板的参数。
+message TaskTemplateInput {
+  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string name = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string title = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 511
+  }];
+  string summary = 4 [(buf.validate.field).string = {max_bytes: 2048}];
+  string handler_rule = 5 [(buf.validate.field).string = {
+    in: [
+      "",
+      "any",
+      "all",
+      "none"
+    ]
+  }];
+  string child_rule = 6 [(buf.validate.field).string = {
+    in: [
+      "",
+      "any",
+      "all",
+      "none"
+    ]
+  }];
+}
+
+// TemplateSelection 定义任务模板查询、单条详情与批量启停删除条件。
+message TemplateSelection {
+  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  repeated string ids = 2 [(buf.validate.field).repeated = {
+    max_items: 100
+    unique: true
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+      }
+    }
+  }];
+  int32 page = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 page_size = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000
+  }];
+  optional bool enabled = 5;
+}
+
+// TaskTemplateView 为租户任务模板对外展示视图。
+message TaskTemplateView {
+  string id = 1;
+  string name = 2;
+  string title = 3;
+  string summary = 4;
+  string handler_rule = 5;
+  string child_rule = 6;
+  bool enabled = 7;
+}
+
+// TaskTemplates 返回租户任务模板列表及总条数。
+message TaskTemplates {
+  repeated TaskTemplateView data = 1;
+  int64 count = 2;
+}
+
+// TaskRestore 请求根据已确认的中央删除归档记录 ID 列表与用途说明执行原主键恢复。
+message TaskRestore {
+  repeated string record_ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+    unique: true
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+      }
+    }
+  }];
+  string purpose = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 512
+  }];
+}

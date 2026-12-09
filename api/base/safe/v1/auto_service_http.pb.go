@@ -20,12 +20,7 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationBaseSafeManageActivateSensitiveWordVersion = "/api.base.safe.BaseSafeManage/ActivateSensitiveWordVersion"
-const OperationBaseSafeManageAddSensitiveWord = "/api.base.safe.BaseSafeManage/AddSensitiveWord"
 const OperationBaseSafeManageAddSensitiveWordDraft = "/api.base.safe.BaseSafeManage/AddSensitiveWordDraft"
-const OperationBaseSafeManageCountMailCaptcha = "/api.base.safe.BaseSafeManage/CountMailCaptcha"
-const OperationBaseSafeManageCountPhoneCaptcha = "/api.base.safe.BaseSafeManage/CountPhoneCaptcha"
-const OperationBaseSafeManageCountSensitiveWord = "/api.base.safe.BaseSafeManage/CountSensitiveWord"
-const OperationBaseSafeManageCountSensitiveWordVersion = "/api.base.safe.BaseSafeManage/CountSensitiveWordVersion"
 const OperationBaseSafeManageDelSensitiveWordDraft = "/api.base.safe.BaseSafeManage/DelSensitiveWordDraft"
 const OperationBaseSafeManageDeprecateSensitiveWordVersion = "/api.base.safe.BaseSafeManage/DeprecateSensitiveWordVersion"
 const OperationBaseSafeManageDetailMailCaptcha = "/api.base.safe.BaseSafeManage/DetailMailCaptcha"
@@ -33,41 +28,17 @@ const OperationBaseSafeManageDetailPhoneCaptcha = "/api.base.safe.BaseSafeManage
 const OperationBaseSafeManageDetailSensitiveWord = "/api.base.safe.BaseSafeManage/DetailSensitiveWord"
 const OperationBaseSafeManageDetailSensitiveWordVersion = "/api.base.safe.BaseSafeManage/DetailSensitiveWordVersion"
 const OperationBaseSafeManageEditSensitiveWordDraft = "/api.base.safe.BaseSafeManage/EditSensitiveWordDraft"
-const OperationBaseSafeManageEditSensitiveWordVersionMetadata = "/api.base.safe.BaseSafeManage/EditSensitiveWordVersionMetadata"
 const OperationBaseSafeManageHealth = "/api.base.safe.BaseSafeManage/Health"
 const OperationBaseSafeManageListMailCaptcha = "/api.base.safe.BaseSafeManage/ListMailCaptcha"
 const OperationBaseSafeManageListPhoneCaptcha = "/api.base.safe.BaseSafeManage/ListPhoneCaptcha"
-const OperationBaseSafeManageListSensitiveWord = "/api.base.safe.BaseSafeManage/ListSensitiveWord"
 const OperationBaseSafeManageListSensitiveWordVersion = "/api.base.safe.BaseSafeManage/ListSensitiveWordVersion"
-const OperationBaseSafeManageMultiMailCaptcha = "/api.base.safe.BaseSafeManage/MultiMailCaptcha"
-const OperationBaseSafeManageMultiPhoneCaptcha = "/api.base.safe.BaseSafeManage/MultiPhoneCaptcha"
-const OperationBaseSafeManageMultiSensitiveWord = "/api.base.safe.BaseSafeManage/MultiSensitiveWord"
-const OperationBaseSafeManageMultiSensitiveWordVersion = "/api.base.safe.BaseSafeManage/MultiSensitiveWordVersion"
 const OperationBaseSafeManagePublishSensitiveWordDraft = "/api.base.safe.BaseSafeManage/PublishSensitiveWordDraft"
-const OperationBaseSafeManageQueryMailCaptcha = "/api.base.safe.BaseSafeManage/QueryMailCaptcha"
-const OperationBaseSafeManageQueryOneMailCaptcha = "/api.base.safe.BaseSafeManage/QueryOneMailCaptcha"
-const OperationBaseSafeManageQueryOnePhoneCaptcha = "/api.base.safe.BaseSafeManage/QueryOnePhoneCaptcha"
-const OperationBaseSafeManageQueryOneSensitiveWord = "/api.base.safe.BaseSafeManage/QueryOneSensitiveWord"
-const OperationBaseSafeManageQueryOneSensitiveWordVersion = "/api.base.safe.BaseSafeManage/QueryOneSensitiveWordVersion"
-const OperationBaseSafeManageQueryPhoneCaptcha = "/api.base.safe.BaseSafeManage/QueryPhoneCaptcha"
-const OperationBaseSafeManageQuerySensitiveWord = "/api.base.safe.BaseSafeManage/QuerySensitiveWord"
-const OperationBaseSafeManageQuerySensitiveWordVersion = "/api.base.safe.BaseSafeManage/QuerySensitiveWordVersion"
 
 type BaseSafeManageHTTPServer interface {
 	// ActivateSensitiveWordVersion 激活历史发布版本，保留原修订号和当前草稿
 	ActivateSensitiveWordVersion(context.Context, *ActivateSensitiveWordVersionRequest) (*SensitiveWordDetailReply, error)
-	// AddSensitiveWord 创建资源及首个草稿
-	AddSensitiveWord(context.Context, *AddSensitiveWordRequest) (*SensitiveWordDetailReply, error)
 	// AddSensitiveWordDraft 创建或克隆新草稿
 	AddSensitiveWordDraft(context.Context, *AddSensitiveWordDraftRequest) (*SensitiveWordDetailReply, error)
-	// CountMailCaptcha 查询邮件验证码记录数量
-	CountMailCaptcha(context.Context, *QueryMailCaptchaRequest) (*v1.BigNum, error)
-	// CountPhoneCaptcha 查询短信验证码记录数量
-	CountPhoneCaptcha(context.Context, *QueryPhoneCaptchaRequest) (*v1.BigNum, error)
-	// CountSensitiveWord 查询平台敏感词库数量
-	CountSensitiveWord(context.Context, *QuerySensitiveWordRequest) (*v1.BigNum, error)
-	// CountSensitiveWordVersion 查询词库版本数量
-	CountSensitiveWordVersion(context.Context, *QuerySensitiveWordVersionRequest) (*v1.BigNum, error)
 	// DelSensitiveWordDraft 删除当前草稿
 	DelSensitiveWordDraft(context.Context, *DelSensitiveWordDraftRequest) (*SensitiveWordDetailReply, error)
 	// DeprecateSensitiveWordVersion 废弃历史发布版本
@@ -82,68 +53,26 @@ type BaseSafeManageHTTPServer interface {
 	DetailSensitiveWordVersion(context.Context, *OneSensitiveWordVersionRequest) (*SensitiveWordVersionDetailReply, error)
 	// EditSensitiveWordDraft 完整编辑当前草稿
 	EditSensitiveWordDraft(context.Context, *EditSensitiveWordDraftRequest) (*SensitiveWordDetailReply, error)
-	// EditSensitiveWordVersionMetadata 编辑版本控制元数据
-	EditSensitiveWordVersionMetadata(context.Context, *EditSensitiveWordVersionMetadataRequest) (*SensitiveWordVersionDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListMailCaptcha 获取邮件验证码记录列表
 	ListMailCaptcha(context.Context, *ListMailCaptchaRequest) (*MailCaptchaListReply, error)
 	// ListPhoneCaptcha 获取短信验证码记录列表
 	ListPhoneCaptcha(context.Context, *ListPhoneCaptchaRequest) (*PhoneCaptchaListReply, error)
-	// ListSensitiveWord 获取平台敏感词库列表
-	ListSensitiveWord(context.Context, *ListSensitiveWordRequest) (*SensitiveWordListReply, error)
 	// ListSensitiveWordVersion 获取词库版本列表
 	ListSensitiveWordVersion(context.Context, *ListSensitiveWordVersionRequest) (*SensitiveWordVersionListReply, error)
-	// MultiMailCaptcha 获取多个邮件验证码记录详情
-	MultiMailCaptcha(context.Context, *MultiMailCaptchaRequest) (*MailCaptchaMultiReply, error)
-	// MultiPhoneCaptcha 获取多个短信验证码记录详情
-	MultiPhoneCaptcha(context.Context, *MultiPhoneCaptchaRequest) (*PhoneCaptchaMultiReply, error)
-	// MultiSensitiveWord 获取多个平台敏感词库详情
-	MultiSensitiveWord(context.Context, *MultiSensitiveWordRequest) (*SensitiveWordMultiReply, error)
-	// MultiSensitiveWordVersion 获取多个词库版本详情
-	MultiSensitiveWordVersion(context.Context, *MultiSensitiveWordVersionRequest) (*SensitiveWordVersionMultiReply, error)
 	// PublishSensitiveWordDraft 发布当前草稿
 	PublishSensitiveWordDraft(context.Context, *PublishSensitiveWordDraftRequest) (*SensitiveWordDetailReply, error)
-	// QueryMailCaptcha 查询邮件验证码记录
-	QueryMailCaptcha(context.Context, *QueryMailCaptchaRequest) (*MailCaptchaMultiReply, error)
-	// QueryOneMailCaptcha 查询单个邮件验证码记录
-	QueryOneMailCaptcha(context.Context, *QueryMailCaptchaRequest) (*MailCaptchaDetailReply, error)
-	// QueryOnePhoneCaptcha 查询单个短信验证码记录
-	QueryOnePhoneCaptcha(context.Context, *QueryPhoneCaptchaRequest) (*PhoneCaptchaDetailReply, error)
-	// QueryOneSensitiveWord 查询单个平台敏感词库
-	QueryOneSensitiveWord(context.Context, *QuerySensitiveWordRequest) (*SensitiveWordDetailReply, error)
-	// QueryOneSensitiveWordVersion 查询单个词库版本
-	QueryOneSensitiveWordVersion(context.Context, *QuerySensitiveWordVersionRequest) (*SensitiveWordVersionDetailReply, error)
-	// QueryPhoneCaptcha 查询短信验证码记录
-	QueryPhoneCaptcha(context.Context, *QueryPhoneCaptchaRequest) (*PhoneCaptchaMultiReply, error)
-	// QuerySensitiveWord 查询平台敏感词库
-	QuerySensitiveWord(context.Context, *QuerySensitiveWordRequest) (*SensitiveWordRowsReply, error)
-	// QuerySensitiveWordVersion 查询词库版本
-	QuerySensitiveWordVersion(context.Context, *QuerySensitiveWordVersionRequest) (*SensitiveWordVersionRowsReply, error)
 }
 
 func RegisterBaseSafeManageHTTPServer(s *http.Server, srv BaseSafeManageHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/base/safe/manage/health", _BaseSafeManage_Health0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/safe/manage/mailCaptcha/detail", _BaseSafeManage_DetailMailCaptcha0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/safe/manage/mailCaptcha/multi", _BaseSafeManage_MultiMailCaptcha0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/mailCaptcha/queryOne", _BaseSafeManage_QueryOneMailCaptcha0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/mailCaptcha/query", _BaseSafeManage_QueryMailCaptcha0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/mailCaptcha/count", _BaseSafeManage_CountMailCaptcha0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/safe/manage/mailCaptcha/list", _BaseSafeManage_ListMailCaptcha0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/safe/manage/phoneCaptcha/detail", _BaseSafeManage_DetailPhoneCaptcha0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/safe/manage/phoneCaptcha/multi", _BaseSafeManage_MultiPhoneCaptcha0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/phoneCaptcha/queryOne", _BaseSafeManage_QueryOnePhoneCaptcha0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/phoneCaptcha/query", _BaseSafeManage_QueryPhoneCaptcha0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/phoneCaptcha/count", _BaseSafeManage_CountPhoneCaptcha0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/safe/manage/phoneCaptcha/list", _BaseSafeManage_ListPhoneCaptcha0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/safe/manage/sensitiveWord/detail", _BaseSafeManage_DetailSensitiveWord0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/safe/manage/sensitiveWord/multi", _BaseSafeManage_MultiSensitiveWord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/sensitiveWord/queryOne", _BaseSafeManage_QueryOneSensitiveWord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/sensitiveWord/query", _BaseSafeManage_QuerySensitiveWord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/sensitiveWord/count", _BaseSafeManage_CountSensitiveWord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/sensitiveWord/list", _BaseSafeManage_ListSensitiveWord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/sensitiveWord/add", _BaseSafeManage_AddSensitiveWord0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/safe/manage/sensitiveWord/addDraft", _BaseSafeManage_AddSensitiveWordDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/safe/manage/sensitiveWord/editDraft", _BaseSafeManage_EditSensitiveWordDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/safe/manage/sensitiveWord/publishDraft", _BaseSafeManage_PublishSensitiveWordDraft0_HTTP_Handler(srv))
@@ -151,12 +80,7 @@ func RegisterBaseSafeManageHTTPServer(s *http.Server, srv BaseSafeManageHTTPServ
 	r.Handle("POST", "/api/base/safe/manage/sensitiveWord/deprecateVersion", _BaseSafeManage_DeprecateSensitiveWordVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/safe/manage/sensitiveWord/activateVersion", _BaseSafeManage_ActivateSensitiveWordVersion0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/safe/manage/sensitiveWordVersion/detail", _BaseSafeManage_DetailSensitiveWordVersion0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/safe/manage/sensitiveWordVersion/multi", _BaseSafeManage_MultiSensitiveWordVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/sensitiveWordVersion/queryOne", _BaseSafeManage_QueryOneSensitiveWordVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/sensitiveWordVersion/query", _BaseSafeManage_QuerySensitiveWordVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/sensitiveWordVersion/count", _BaseSafeManage_CountSensitiveWordVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/safe/manage/sensitiveWordVersion/list", _BaseSafeManage_ListSensitiveWordVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/safe/manage/sensitiveWordVersion/editMetadata", _BaseSafeManage_EditSensitiveWordVersionMetadata0_HTTP_Handler(srv))
 }
 
 func _BaseSafeManage_Health0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
@@ -193,82 +117,6 @@ func _BaseSafeManage_DetailMailCaptcha0_HTTP_Handler(srv BaseSafeManageHTTPServe
 			return err
 		}
 		reply := out.(*MailCaptchaDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_MultiMailCaptcha0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiMailCaptchaRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageMultiMailCaptcha)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiMailCaptcha(ctx, req.(*MultiMailCaptchaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MailCaptchaMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_QueryOneMailCaptcha0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryMailCaptchaRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageQueryOneMailCaptcha)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneMailCaptcha(ctx, req.(*QueryMailCaptchaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MailCaptchaDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_QueryMailCaptcha0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryMailCaptchaRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageQueryMailCaptcha)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryMailCaptcha(ctx, req.(*QueryMailCaptchaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MailCaptchaMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_CountMailCaptcha0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryMailCaptchaRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageCountMailCaptcha)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountMailCaptcha(ctx, req.(*QueryMailCaptchaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
 		return ctx.Result(200, reply)
 	}
 }
@@ -311,82 +159,6 @@ func _BaseSafeManage_DetailPhoneCaptcha0_HTTP_Handler(srv BaseSafeManageHTTPServ
 	}
 }
 
-func _BaseSafeManage_MultiPhoneCaptcha0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiPhoneCaptchaRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageMultiPhoneCaptcha)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiPhoneCaptcha(ctx, req.(*MultiPhoneCaptchaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PhoneCaptchaMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_QueryOnePhoneCaptcha0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryPhoneCaptchaRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageQueryOnePhoneCaptcha)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOnePhoneCaptcha(ctx, req.(*QueryPhoneCaptchaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PhoneCaptchaDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_QueryPhoneCaptcha0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryPhoneCaptchaRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageQueryPhoneCaptcha)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryPhoneCaptcha(ctx, req.(*QueryPhoneCaptchaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PhoneCaptchaMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_CountPhoneCaptcha0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryPhoneCaptchaRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageCountPhoneCaptcha)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountPhoneCaptcha(ctx, req.(*QueryPhoneCaptchaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseSafeManage_ListPhoneCaptcha0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListPhoneCaptchaRequest
@@ -415,120 +187,6 @@ func _BaseSafeManage_DetailSensitiveWord0_HTTP_Handler(srv BaseSafeManageHTTPSer
 		http.SetOperation(ctx, OperationBaseSafeManageDetailSensitiveWord)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.DetailSensitiveWord(ctx, req.(*OneSensitiveWordRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SensitiveWordDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_MultiSensitiveWord0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiSensitiveWordRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageMultiSensitiveWord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiSensitiveWord(ctx, req.(*MultiSensitiveWordRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SensitiveWordMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_QueryOneSensitiveWord0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QuerySensitiveWordRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageQueryOneSensitiveWord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneSensitiveWord(ctx, req.(*QuerySensitiveWordRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SensitiveWordDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_QuerySensitiveWord0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QuerySensitiveWordRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageQuerySensitiveWord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QuerySensitiveWord(ctx, req.(*QuerySensitiveWordRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SensitiveWordRowsReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_CountSensitiveWord0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QuerySensitiveWordRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageCountSensitiveWord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountSensitiveWord(ctx, req.(*QuerySensitiveWordRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_ListSensitiveWord0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListSensitiveWordRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageListSensitiveWord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListSensitiveWord(ctx, req.(*ListSensitiveWordRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SensitiveWordListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_AddSensitiveWord0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AddSensitiveWordRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageAddSensitiveWord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddSensitiveWord(ctx, req.(*AddSensitiveWordRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -672,82 +330,6 @@ func _BaseSafeManage_DetailSensitiveWordVersion0_HTTP_Handler(srv BaseSafeManage
 	}
 }
 
-func _BaseSafeManage_MultiSensitiveWordVersion0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiSensitiveWordVersionRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageMultiSensitiveWordVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiSensitiveWordVersion(ctx, req.(*MultiSensitiveWordVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SensitiveWordVersionMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_QueryOneSensitiveWordVersion0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QuerySensitiveWordVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageQueryOneSensitiveWordVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneSensitiveWordVersion(ctx, req.(*QuerySensitiveWordVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SensitiveWordVersionDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_QuerySensitiveWordVersion0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QuerySensitiveWordVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageQuerySensitiveWordVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QuerySensitiveWordVersion(ctx, req.(*QuerySensitiveWordVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SensitiveWordVersionRowsReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSafeManage_CountSensitiveWordVersion0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QuerySensitiveWordVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageCountSensitiveWordVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountSensitiveWordVersion(ctx, req.(*QuerySensitiveWordVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseSafeManage_ListSensitiveWordVersion0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListSensitiveWordVersionRequest
@@ -767,40 +349,11 @@ func _BaseSafeManage_ListSensitiveWordVersion0_HTTP_Handler(srv BaseSafeManageHT
 	}
 }
 
-func _BaseSafeManage_EditSensitiveWordVersionMetadata0_HTTP_Handler(srv BaseSafeManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EditSensitiveWordVersionMetadataRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSafeManageEditSensitiveWordVersionMetadata)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditSensitiveWordVersionMetadata(ctx, req.(*EditSensitiveWordVersionMetadataRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SensitiveWordVersionDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 type BaseSafeManageHTTPClient interface {
 	// ActivateSensitiveWordVersion 激活历史发布版本，保留原修订号和当前草稿
 	ActivateSensitiveWordVersion(ctx context.Context, req *ActivateSensitiveWordVersionRequest, opts ...http.CallOption) (rsp *SensitiveWordDetailReply, err error)
-	// AddSensitiveWord 创建资源及首个草稿
-	AddSensitiveWord(ctx context.Context, req *AddSensitiveWordRequest, opts ...http.CallOption) (rsp *SensitiveWordDetailReply, err error)
 	// AddSensitiveWordDraft 创建或克隆新草稿
 	AddSensitiveWordDraft(ctx context.Context, req *AddSensitiveWordDraftRequest, opts ...http.CallOption) (rsp *SensitiveWordDetailReply, err error)
-	// CountMailCaptcha 查询邮件验证码记录数量
-	CountMailCaptcha(ctx context.Context, req *QueryMailCaptchaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountPhoneCaptcha 查询短信验证码记录数量
-	CountPhoneCaptcha(ctx context.Context, req *QueryPhoneCaptchaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountSensitiveWord 查询平台敏感词库数量
-	CountSensitiveWord(ctx context.Context, req *QuerySensitiveWordRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountSensitiveWordVersion 查询词库版本数量
-	CountSensitiveWordVersion(ctx context.Context, req *QuerySensitiveWordVersionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelSensitiveWordDraft 删除当前草稿
 	DelSensitiveWordDraft(ctx context.Context, req *DelSensitiveWordDraftRequest, opts ...http.CallOption) (rsp *SensitiveWordDetailReply, err error)
 	// DeprecateSensitiveWordVersion 废弃历史发布版本
@@ -815,44 +368,16 @@ type BaseSafeManageHTTPClient interface {
 	DetailSensitiveWordVersion(ctx context.Context, req *OneSensitiveWordVersionRequest, opts ...http.CallOption) (rsp *SensitiveWordVersionDetailReply, err error)
 	// EditSensitiveWordDraft 完整编辑当前草稿
 	EditSensitiveWordDraft(ctx context.Context, req *EditSensitiveWordDraftRequest, opts ...http.CallOption) (rsp *SensitiveWordDetailReply, err error)
-	// EditSensitiveWordVersionMetadata 编辑版本控制元数据
-	EditSensitiveWordVersionMetadata(ctx context.Context, req *EditSensitiveWordVersionMetadataRequest, opts ...http.CallOption) (rsp *SensitiveWordVersionDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListMailCaptcha 获取邮件验证码记录列表
 	ListMailCaptcha(ctx context.Context, req *ListMailCaptchaRequest, opts ...http.CallOption) (rsp *MailCaptchaListReply, err error)
 	// ListPhoneCaptcha 获取短信验证码记录列表
 	ListPhoneCaptcha(ctx context.Context, req *ListPhoneCaptchaRequest, opts ...http.CallOption) (rsp *PhoneCaptchaListReply, err error)
-	// ListSensitiveWord 获取平台敏感词库列表
-	ListSensitiveWord(ctx context.Context, req *ListSensitiveWordRequest, opts ...http.CallOption) (rsp *SensitiveWordListReply, err error)
 	// ListSensitiveWordVersion 获取词库版本列表
 	ListSensitiveWordVersion(ctx context.Context, req *ListSensitiveWordVersionRequest, opts ...http.CallOption) (rsp *SensitiveWordVersionListReply, err error)
-	// MultiMailCaptcha 获取多个邮件验证码记录详情
-	MultiMailCaptcha(ctx context.Context, req *MultiMailCaptchaRequest, opts ...http.CallOption) (rsp *MailCaptchaMultiReply, err error)
-	// MultiPhoneCaptcha 获取多个短信验证码记录详情
-	MultiPhoneCaptcha(ctx context.Context, req *MultiPhoneCaptchaRequest, opts ...http.CallOption) (rsp *PhoneCaptchaMultiReply, err error)
-	// MultiSensitiveWord 获取多个平台敏感词库详情
-	MultiSensitiveWord(ctx context.Context, req *MultiSensitiveWordRequest, opts ...http.CallOption) (rsp *SensitiveWordMultiReply, err error)
-	// MultiSensitiveWordVersion 获取多个词库版本详情
-	MultiSensitiveWordVersion(ctx context.Context, req *MultiSensitiveWordVersionRequest, opts ...http.CallOption) (rsp *SensitiveWordVersionMultiReply, err error)
 	// PublishSensitiveWordDraft 发布当前草稿
 	PublishSensitiveWordDraft(ctx context.Context, req *PublishSensitiveWordDraftRequest, opts ...http.CallOption) (rsp *SensitiveWordDetailReply, err error)
-	// QueryMailCaptcha 查询邮件验证码记录
-	QueryMailCaptcha(ctx context.Context, req *QueryMailCaptchaRequest, opts ...http.CallOption) (rsp *MailCaptchaMultiReply, err error)
-	// QueryOneMailCaptcha 查询单个邮件验证码记录
-	QueryOneMailCaptcha(ctx context.Context, req *QueryMailCaptchaRequest, opts ...http.CallOption) (rsp *MailCaptchaDetailReply, err error)
-	// QueryOnePhoneCaptcha 查询单个短信验证码记录
-	QueryOnePhoneCaptcha(ctx context.Context, req *QueryPhoneCaptchaRequest, opts ...http.CallOption) (rsp *PhoneCaptchaDetailReply, err error)
-	// QueryOneSensitiveWord 查询单个平台敏感词库
-	QueryOneSensitiveWord(ctx context.Context, req *QuerySensitiveWordRequest, opts ...http.CallOption) (rsp *SensitiveWordDetailReply, err error)
-	// QueryOneSensitiveWordVersion 查询单个词库版本
-	QueryOneSensitiveWordVersion(ctx context.Context, req *QuerySensitiveWordVersionRequest, opts ...http.CallOption) (rsp *SensitiveWordVersionDetailReply, err error)
-	// QueryPhoneCaptcha 查询短信验证码记录
-	QueryPhoneCaptcha(ctx context.Context, req *QueryPhoneCaptchaRequest, opts ...http.CallOption) (rsp *PhoneCaptchaMultiReply, err error)
-	// QuerySensitiveWord 查询平台敏感词库
-	QuerySensitiveWord(ctx context.Context, req *QuerySensitiveWordRequest, opts ...http.CallOption) (rsp *SensitiveWordRowsReply, err error)
-	// QuerySensitiveWordVersion 查询词库版本
-	QuerySensitiveWordVersion(ctx context.Context, req *QuerySensitiveWordVersionRequest, opts ...http.CallOption) (rsp *SensitiveWordVersionRowsReply, err error)
 }
 
 type BaseSafeManageHTTPClientImpl struct {
@@ -881,24 +406,6 @@ func (c *BaseSafeManageHTTPClientImpl) ActivateSensitiveWordVersion(ctx context.
 	return &out, nil
 }
 
-// AddSensitiveWord 创建资源及首个草稿
-func (c *BaseSafeManageHTTPClientImpl) AddSensitiveWord(ctx context.Context, in *AddSensitiveWordRequest, opts ...http.CallOption) (*SensitiveWordDetailReply, error) {
-	var out SensitiveWordDetailReply
-	pattern := "/api/base/safe/manage/sensitiveWord/add"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageAddSensitiveWord),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // AddSensitiveWordDraft 创建或克隆新草稿
 func (c *BaseSafeManageHTTPClientImpl) AddSensitiveWordDraft(ctx context.Context, in *AddSensitiveWordDraftRequest, opts ...http.CallOption) (*SensitiveWordDetailReply, error) {
 	var out SensitiveWordDetailReply
@@ -908,78 +415,6 @@ func (c *BaseSafeManageHTTPClientImpl) AddSensitiveWordDraft(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseSafeManageAddSensitiveWordDraft),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// CountMailCaptcha 查询邮件验证码记录数量
-func (c *BaseSafeManageHTTPClientImpl) CountMailCaptcha(ctx context.Context, in *QueryMailCaptchaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/safe/manage/mailCaptcha/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageCountMailCaptcha),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// CountPhoneCaptcha 查询短信验证码记录数量
-func (c *BaseSafeManageHTTPClientImpl) CountPhoneCaptcha(ctx context.Context, in *QueryPhoneCaptchaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/safe/manage/phoneCaptcha/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageCountPhoneCaptcha),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// CountSensitiveWord 查询平台敏感词库数量
-func (c *BaseSafeManageHTTPClientImpl) CountSensitiveWord(ctx context.Context, in *QuerySensitiveWordRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/safe/manage/sensitiveWord/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageCountSensitiveWord),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// CountSensitiveWordVersion 查询词库版本数量
-func (c *BaseSafeManageHTTPClientImpl) CountSensitiveWordVersion(ctx context.Context, in *QuerySensitiveWordVersionRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/safe/manage/sensitiveWordVersion/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageCountSensitiveWordVersion),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1111,24 +546,6 @@ func (c *BaseSafeManageHTTPClientImpl) EditSensitiveWordDraft(ctx context.Contex
 	return &out, nil
 }
 
-// EditSensitiveWordVersionMetadata 编辑版本控制元数据
-func (c *BaseSafeManageHTTPClientImpl) EditSensitiveWordVersionMetadata(ctx context.Context, in *EditSensitiveWordVersionMetadataRequest, opts ...http.CallOption) (*SensitiveWordVersionDetailReply, error) {
-	var out SensitiveWordVersionDetailReply
-	pattern := "/api/base/safe/manage/sensitiveWordVersion/editMetadata"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageEditSensitiveWordVersionMetadata),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // Health 健康检查 Health
 func (c *BaseSafeManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
@@ -1182,24 +599,6 @@ func (c *BaseSafeManageHTTPClientImpl) ListPhoneCaptcha(ctx context.Context, in 
 	return &out, nil
 }
 
-// ListSensitiveWord 获取平台敏感词库列表
-func (c *BaseSafeManageHTTPClientImpl) ListSensitiveWord(ctx context.Context, in *ListSensitiveWordRequest, opts ...http.CallOption) (*SensitiveWordListReply, error) {
-	var out SensitiveWordListReply
-	pattern := "/api/base/safe/manage/sensitiveWord/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageListSensitiveWord),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // ListSensitiveWordVersion 获取词库版本列表
 func (c *BaseSafeManageHTTPClientImpl) ListSensitiveWordVersion(ctx context.Context, in *ListSensitiveWordVersionRequest, opts ...http.CallOption) (*SensitiveWordVersionListReply, error) {
 	var out SensitiveWordVersionListReply
@@ -1218,74 +617,6 @@ func (c *BaseSafeManageHTTPClientImpl) ListSensitiveWordVersion(ctx context.Cont
 	return &out, nil
 }
 
-// MultiMailCaptcha 获取多个邮件验证码记录详情
-func (c *BaseSafeManageHTTPClientImpl) MultiMailCaptcha(ctx context.Context, in *MultiMailCaptchaRequest, opts ...http.CallOption) (*MailCaptchaMultiReply, error) {
-	var out MailCaptchaMultiReply
-	pattern := "/api/base/safe/manage/mailCaptcha/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseSafeManageMultiMailCaptcha),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MultiPhoneCaptcha 获取多个短信验证码记录详情
-func (c *BaseSafeManageHTTPClientImpl) MultiPhoneCaptcha(ctx context.Context, in *MultiPhoneCaptchaRequest, opts ...http.CallOption) (*PhoneCaptchaMultiReply, error) {
-	var out PhoneCaptchaMultiReply
-	pattern := "/api/base/safe/manage/phoneCaptcha/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseSafeManageMultiPhoneCaptcha),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MultiSensitiveWord 获取多个平台敏感词库详情
-func (c *BaseSafeManageHTTPClientImpl) MultiSensitiveWord(ctx context.Context, in *MultiSensitiveWordRequest, opts ...http.CallOption) (*SensitiveWordMultiReply, error) {
-	var out SensitiveWordMultiReply
-	pattern := "/api/base/safe/manage/sensitiveWord/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseSafeManageMultiSensitiveWord),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MultiSensitiveWordVersion 获取多个词库版本详情
-func (c *BaseSafeManageHTTPClientImpl) MultiSensitiveWordVersion(ctx context.Context, in *MultiSensitiveWordVersionRequest, opts ...http.CallOption) (*SensitiveWordVersionMultiReply, error) {
-	var out SensitiveWordVersionMultiReply
-	pattern := "/api/base/safe/manage/sensitiveWordVersion/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseSafeManageMultiSensitiveWordVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // PublishSensitiveWordDraft 发布当前草稿
 func (c *BaseSafeManageHTTPClientImpl) PublishSensitiveWordDraft(ctx context.Context, in *PublishSensitiveWordDraftRequest, opts ...http.CallOption) (*SensitiveWordDetailReply, error) {
 	var out SensitiveWordDetailReply
@@ -1295,150 +626,6 @@ func (c *BaseSafeManageHTTPClientImpl) PublishSensitiveWordDraft(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseSafeManagePublishSensitiveWordDraft),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryMailCaptcha 查询邮件验证码记录
-func (c *BaseSafeManageHTTPClientImpl) QueryMailCaptcha(ctx context.Context, in *QueryMailCaptchaRequest, opts ...http.CallOption) (*MailCaptchaMultiReply, error) {
-	var out MailCaptchaMultiReply
-	pattern := "/api/base/safe/manage/mailCaptcha/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageQueryMailCaptcha),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryOneMailCaptcha 查询单个邮件验证码记录
-func (c *BaseSafeManageHTTPClientImpl) QueryOneMailCaptcha(ctx context.Context, in *QueryMailCaptchaRequest, opts ...http.CallOption) (*MailCaptchaDetailReply, error) {
-	var out MailCaptchaDetailReply
-	pattern := "/api/base/safe/manage/mailCaptcha/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageQueryOneMailCaptcha),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryOnePhoneCaptcha 查询单个短信验证码记录
-func (c *BaseSafeManageHTTPClientImpl) QueryOnePhoneCaptcha(ctx context.Context, in *QueryPhoneCaptchaRequest, opts ...http.CallOption) (*PhoneCaptchaDetailReply, error) {
-	var out PhoneCaptchaDetailReply
-	pattern := "/api/base/safe/manage/phoneCaptcha/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageQueryOnePhoneCaptcha),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryOneSensitiveWord 查询单个平台敏感词库
-func (c *BaseSafeManageHTTPClientImpl) QueryOneSensitiveWord(ctx context.Context, in *QuerySensitiveWordRequest, opts ...http.CallOption) (*SensitiveWordDetailReply, error) {
-	var out SensitiveWordDetailReply
-	pattern := "/api/base/safe/manage/sensitiveWord/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageQueryOneSensitiveWord),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryOneSensitiveWordVersion 查询单个词库版本
-func (c *BaseSafeManageHTTPClientImpl) QueryOneSensitiveWordVersion(ctx context.Context, in *QuerySensitiveWordVersionRequest, opts ...http.CallOption) (*SensitiveWordVersionDetailReply, error) {
-	var out SensitiveWordVersionDetailReply
-	pattern := "/api/base/safe/manage/sensitiveWordVersion/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageQueryOneSensitiveWordVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryPhoneCaptcha 查询短信验证码记录
-func (c *BaseSafeManageHTTPClientImpl) QueryPhoneCaptcha(ctx context.Context, in *QueryPhoneCaptchaRequest, opts ...http.CallOption) (*PhoneCaptchaMultiReply, error) {
-	var out PhoneCaptchaMultiReply
-	pattern := "/api/base/safe/manage/phoneCaptcha/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageQueryPhoneCaptcha),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QuerySensitiveWord 查询平台敏感词库
-func (c *BaseSafeManageHTTPClientImpl) QuerySensitiveWord(ctx context.Context, in *QuerySensitiveWordRequest, opts ...http.CallOption) (*SensitiveWordRowsReply, error) {
-	var out SensitiveWordRowsReply
-	pattern := "/api/base/safe/manage/sensitiveWord/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageQuerySensitiveWord),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QuerySensitiveWordVersion 查询词库版本
-func (c *BaseSafeManageHTTPClientImpl) QuerySensitiveWordVersion(ctx context.Context, in *QuerySensitiveWordVersionRequest, opts ...http.CallOption) (*SensitiveWordVersionRowsReply, error) {
-	var out SensitiveWordVersionRowsReply
-	pattern := "/api/base/safe/manage/sensitiveWordVersion/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSafeManageQuerySensitiveWordVersion),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

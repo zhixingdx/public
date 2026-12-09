@@ -12,6 +12,25 @@ option go_package = "github.com/zhixingdx/public/api/base/notify/v1;notify";
 option java_multiple_files = true;
 option java_package = "api.base.notify";
 
+// 恢复邮件配置归档请求
+message RestoreMailConfigRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  // 资源所属租户 ID
+  string tenantID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+}
+
 message MailConfigDetailReply {
   // ID
   string id = 1;
@@ -105,7 +124,10 @@ message AddMailConfigRequest {
   // SMTP 服务器
   optional string host = 7 [(buf.validate.field).string = {max_len: 127}];
   // 端口
-  optional int32 port = 8 [(buf.validate.field).int32 = {lte: 65535}];
+  optional int32 port = 8 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 65535
+  }];
   // 用户名
   optional string user = 9 [(buf.validate.field).string = {max_len: 63}];
   // 密码
@@ -156,7 +178,10 @@ message EditMailConfigRequest {
   // SMTP 服务器
   optional string host = 7 [(buf.validate.field).string = {max_len: 127}];
   // 端口
-  optional int32 port = 8 [(buf.validate.field).int32 = {lte: 65535}];
+  optional int32 port = 8 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 65535
+  }];
   // 用户名
   optional string user = 9 [(buf.validate.field).string = {max_len: 63}];
   // 密码
@@ -209,16 +234,8 @@ message QueryMailConfigRequest {
   optional string host = 7;
   // 端口
   optional int32 port = 8;
-  // 用户名
-  optional string user = 9;
-  // 密码
-  optional string password = 10;
   // 发件人
   optional string sender = 11;
-  // 默认模板
-  map<string, string> template = 12;
-  // 模板内容
-  map<string, string> templateContent = 13;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -227,8 +244,6 @@ message QueryMailConfigRequest {
   string tenantID = 205;
   // 密钥ID
   optional string secretID = 211;
-  // 密钥Key
-  optional string secretKey = 212;
   // 开关
   optional bool switch = 213;
   // 备注
@@ -284,9 +299,12 @@ message QueryMailConfigRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -308,16 +326,8 @@ message ListMailConfigRequest {
   optional string host = 7;
   // 端口
   optional int32 port = 8;
-  // 用户名
-  optional string user = 9;
-  // 密码
-  optional string password = 10;
   // 发件人
   optional string sender = 11;
-  // 默认模板
-  map<string, string> template = 12;
-  // 模板内容
-  map<string, string> templateContent = 13;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -326,8 +336,6 @@ message ListMailConfigRequest {
   string tenantID = 205;
   // 密钥ID
   optional string secretID = 211;
-  // 密钥Key
-  optional string secretKey = 212;
   // 开关
   optional bool switch = 213;
   // 备注
@@ -383,9 +391,12 @@ message ListMailConfigRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -505,9 +516,12 @@ message QueryMailRecordRequest {
   repeated string bizIDNotIn = 5082;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -570,11 +584,33 @@ message ListMailRecordRequest {
   repeated string bizIDNotIn = 5082;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+// 恢复短信配置归档请求
+message RestoreSmsConfigRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  // 资源所属租户 ID
+  string tenantID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
 }
 
 message SmsConfigDetailReply {
@@ -729,8 +765,6 @@ message QuerySmsConfigRequest {
   optional string endpoint = 4;
   // 地域
   optional string region = 5;
-  // 配置信息
-  repeated SmsConfig configs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -739,8 +773,6 @@ message QuerySmsConfigRequest {
   string tenantID = 205;
   // 密钥ID
   optional string secretID = 211;
-  // 密钥Key
-  optional string secretKey = 212;
   // 开关
   optional bool switch = 213;
   // 备注
@@ -796,9 +828,12 @@ message QuerySmsConfigRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -814,8 +849,6 @@ message ListSmsConfigRequest {
   optional string endpoint = 4;
   // 地域
   optional string region = 5;
-  // 配置信息
-  repeated SmsConfig configs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -824,8 +857,6 @@ message ListSmsConfigRequest {
   string tenantID = 205;
   // 密钥ID
   optional string secretID = 211;
-  // 密钥Key
-  optional string secretKey = 212;
   // 开关
   optional bool switch = 213;
   // 备注
@@ -881,9 +912,12 @@ message ListSmsConfigRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1017,9 +1051,12 @@ message QuerySmsRecordRequest {
   repeated string bizIDNotIn = 5082;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1090,9 +1127,12 @@ message ListSmsRecordRequest {
   repeated string bizIDNotIn = 5082;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

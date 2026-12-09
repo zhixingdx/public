@@ -27,6 +27,14 @@ service BaseUserManage {
     };
   }
 
+  // 编辑应用
+  rpc EditApp(EditAppRequest) returns (AppDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/user/manage/app/edit"
+      body: "*"
+    };
+  }
+
   // 获取应用详情
   rpc DetailApp(OneAppRequest) returns (AppDetailReply) {
     option (google.api.http) = {get: "/api/base/user/manage/app/detail"};
@@ -35,14 +43,6 @@ service BaseUserManage {
   // 获取多个应用详情
   rpc MultiApp(MultiAppRequest) returns (AppMultiReply) {
     option (google.api.http) = {get: "/api/base/user/manage/app/multi"};
-  }
-
-  // 删除应用
-  rpc DelOneApp(OneAppRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/app/delOne"
-      body: "*"
-    };
   }
 
   // 批量删除应用
@@ -81,22 +81,6 @@ service BaseUserManage {
   rpc ListApp(ListAppRequest) returns (AppListReply) {
     option (google.api.http) = {
       post: "/api/base/user/manage/app/list"
-      body: "*"
-    };
-  }
-
-  // 启用应用
-  rpc EnableOneApp(OneAppRequest) returns (AppDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/app/enableOne"
-      body: "*"
-    };
-  }
-
-  // 禁用应用
-  rpc DisableOneApp(OneAppRequest) returns (AppDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/app/disableOne"
       body: "*"
     };
   }
@@ -183,38 +167,6 @@ service BaseUserManage {
     };
   }
 
-  // 编辑认证配置
-  rpc EditAuth(EditAuthRequest) returns (AuthDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/auth/edit"
-      body: "*"
-    };
-  }
-
-  // 获取认证配置详情
-  rpc DetailAuth(OneAuthRequest) returns (AuthDetailReply) {
-    option (google.api.http) = {get: "/api/base/user/manage/auth/detail"};
-  }
-
-  // 获取认证配置详情缓存
-  rpc GetAuthCache(OneAuthRequest) returns (AuthDetailReply) {
-    option (google.api.http) = {get: "/api/base/user/manage/auth/getCache"};
-  }
-  // 设置认证配置详情缓存
-  rpc SetAuthCache(OneAuthRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/auth/setCache"
-      body: "*"
-    };
-  }
-  // 批量删除认证配置详情缓存
-  rpc DelAuthCache(OneAuthRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/auth/delCache"
-      body: "*"
-    };
-  }
-
   // 添加第三方 OAuth 认证配置
   rpc AddAuthThirdOAuth(AddAuthThirdOAuthRequest) returns (AuthThirdOAuthDetailReply) {
     option (google.api.http) = {
@@ -239,14 +191,6 @@ service BaseUserManage {
   // 获取多个第三方 OAuth 认证配置详情
   rpc MultiAuthThirdOAuth(MultiAuthThirdOAuthRequest) returns (AuthThirdOAuthMultiReply) {
     option (google.api.http) = {get: "/api/base/user/manage/authThirdOAuth/multi"};
-  }
-
-  // 删除第三方 OAuth 认证配置
-  rpc DelOneAuthThirdOAuth(OneAuthThirdOAuthRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/authThirdOAuth/delOne"
-      body: "*"
-    };
   }
 
   // 批量删除第三方 OAuth 认证配置
@@ -285,22 +229,6 @@ service BaseUserManage {
   rpc ListAuthThirdOAuth(ListAuthThirdOAuthRequest) returns (AuthThirdOAuthListReply) {
     option (google.api.http) = {
       post: "/api/base/user/manage/authThirdOAuth/list"
-      body: "*"
-    };
-  }
-
-  // 启用第三方 OAuth 认证配置
-  rpc EnableOneAuthThirdOAuth(OneAuthThirdOAuthRequest) returns (AuthThirdOAuthDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/authThirdOAuth/enableOne"
-      body: "*"
-    };
-  }
-
-  // 禁用第三方 OAuth 认证配置
-  rpc DisableOneAuthThirdOAuth(OneAuthThirdOAuthRequest) returns (AuthThirdOAuthDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/authThirdOAuth/disableOne"
       body: "*"
     };
   }
@@ -440,14 +368,6 @@ service BaseUserManage {
     option (google.api.http) = {get: "/api/base/user/manage/user/multi"};
   }
 
-  // 删除用户
-  rpc DelOneUser(OneUserRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/user/delOne"
-      body: "*"
-    };
-  }
-
   // 批量删除用户
   rpc DelUser(MultiUserRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
@@ -488,22 +408,6 @@ service BaseUserManage {
     };
   }
 
-  // 启用用户
-  rpc EnableOneUser(OneUserRequest) returns (UserDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/user/enableOne"
-      body: "*"
-    };
-  }
-
-  // 禁用用户
-  rpc DisableOneUser(OneUserRequest) returns (UserDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/user/disableOne"
-      body: "*"
-    };
-  }
-
   // 批量启用用户
   rpc EnableUser(MultiUserRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
@@ -516,39 +420,6 @@ service BaseUserManage {
   rpc DisableUser(MultiUserRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
       post: "/api/base/user/manage/user/disable"
-      body: "*"
-    };
-  }
-
-  // 获取用户详情缓存
-  rpc GetUserCache(OneUserRequest) returns (UserDetailReply) {
-    option (google.api.http) = {get: "/api/base/user/manage/user/getCache"};
-  }
-  // 设置用户详情缓存
-  rpc SetUserCache(OneUserRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/user/setCache"
-      body: "*"
-    };
-  }
-  // 批量获取用户详情缓存
-  rpc MGetUserCache(MultiUserRequest) returns (UserMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/user/mGetCache"
-      body: "*"
-    };
-  }
-  // 批量设置用户详情缓存
-  rpc MSetUserCache(MultiUserRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/user/mSetCache"
-      body: "*"
-    };
-  }
-  // 批量删除用户详情缓存
-  rpc DelUserCache(MultiUserRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/user/delCache"
       body: "*"
     };
   }
@@ -591,72 +462,6 @@ service BaseUserManage {
   rpc ListWechat(ListWechatRequest) returns (WechatListReply) {
     option (google.api.http) = {
       post: "/api/base/user/manage/wechat/list"
-      body: "*"
-    };
-  }
-
-  // 通过openID获取微信详情缓存
-  rpc GetWechatCacheByOpenID(OneWechatByOpenIDRequest) returns (WechatDetailReply) {
-    option (google.api.http) = {get: "/api/base/user/manage/wechat/getCacheByOpenID"};
-  }
-  // 通过openID设置微信详情缓存
-  rpc SetWechatCacheByOpenID(OneWechatByOpenIDRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/wechat/setCacheByOpenID"
-      body: "*"
-    };
-  }
-  // 通过openID批量获取微信详情缓存
-  rpc MGetWechatCacheByOpenID(MultiWechatByOpenIDRequest) returns (WechatMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/wechat/mGetCacheByOpenID"
-      body: "*"
-    };
-  }
-  // 通过openID批量设置微信详情缓存
-  rpc MSetWechatCacheByOpenID(MultiWechatByOpenIDRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/wechat/mSetCacheByOpenID"
-      body: "*"
-    };
-  }
-  // 通过openID批量删除微信详情缓存
-  rpc DelWechatCacheByOpenID(MultiWechatByOpenIDRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/wechat/delCacheByOpenID"
-      body: "*"
-    };
-  }
-
-  // 通过unionID获取微信查询缓存
-  rpc GetWechatQueryCacheByUnionID(OneWechatByUnionIDRequest) returns (WechatMultiReply) {
-    option (google.api.http) = {get: "/api/base/user/manage/wechat/getQueryCacheByUnionID"};
-  }
-  // 通过unionID设置微信查询缓存
-  rpc SetWechatQueryCacheByUnionID(OneWechatByUnionIDRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/wechat/setQueryCacheByUnionID"
-      body: "*"
-    };
-  }
-  // 通过unionID批量获取微信查询缓存
-  rpc MGetWechatQueryCacheByUnionID(MultiWechatByUnionIDRequest) returns (WechatMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/wechat/mGetQueryCacheByUnionID"
-      body: "*"
-    };
-  }
-  // 通过unionID批量设置微信查询缓存
-  rpc MSetWechatQueryCacheByUnionID(MultiWechatByUnionIDRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/wechat/mSetQueryCacheByUnionID"
-      body: "*"
-    };
-  }
-  // 通过unionID批量删除微信查询缓存
-  rpc DelWechatQueryCacheByUnionID(MultiWechatByUnionIDRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/wechat/delQueryCacheByUnionID"
       body: "*"
     };
   }

@@ -1,0 +1,15 @@
+syntax = "proto3";
+package api.base.analysis;
+option go_package = "github.com/zhixingdx/public/api/base/analysis/v1;analysis";
+option java_multiple_files = true;
+option java_package = "api.base.analysis";
+
+import "base/analysis/v1/auto_message.proto";
+
+// AnalysisJobRuntimeReply 聚合任务、阶段和产物元数据，不加载产物正文。
+// 独立于 plus_message.proto 以保持 auto_message.proto -> plus_message.proto 单向依赖无环。
+message AnalysisJobRuntimeReply {
+  AnalysisJobDetailReply job = 1;
+  repeated AnalysisJobStageDetailReply stages = 2;
+  repeated AnalysisOutputDetailReply outputs = 3;
+}

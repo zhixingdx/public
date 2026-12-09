@@ -112,7 +112,7 @@ func (r *RedisCache) MSet(ctx context.Context, data map[string]string, expiratio
 	}
 	_, err := pipe.Exec(ctx)
 	if err != nil {
-		r.log.Errorf("redis pipe.Set data: %v error: %v", data, err)
+		r.log.Errorf("redis pipe.Set keys: %d error: %v", len(data), err)
 		return fault.ErrorInternalServerError("%s", r.lang.GetCacheMSetFailMsg(ctx))
 	}
 	return nil

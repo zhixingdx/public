@@ -19,17 +19,29 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseAuditManagePlus_QueryRecords_FullMethodName = "/api.base.audit.BaseAuditManagePlus/QueryRecords"
-	BaseAuditManagePlus_ReadPayload_FullMethodName  = "/api.base.audit.BaseAuditManagePlus/ReadPayload"
+	BaseAuditManagePlus_AppendRecords_FullMethodName         = "/api.base.audit.BaseAuditManagePlus/AppendRecords"
+	BaseAuditManagePlus_ConfirmSoftDelete_FullMethodName     = "/api.base.audit.BaseAuditManagePlus/ConfirmSoftDelete"
+	BaseAuditManagePlus_ConfirmArchiveRestore_FullMethodName = "/api.base.audit.BaseAuditManagePlus/ConfirmArchiveRestore"
+	BaseAuditManagePlus_GetPayload_FullMethodName            = "/api.base.audit.BaseAuditManagePlus/GetPayload"
+	BaseAuditManagePlus_QueryRecords_FullMethodName          = "/api.base.audit.BaseAuditManagePlus/QueryRecords"
+	BaseAuditManagePlus_ReadPayload_FullMethodName           = "/api.base.audit.BaseAuditManagePlus/ReadPayload"
 )
 
 // BaseAuditManagePlusClient is the client API for BaseAuditManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseAuditManagePlusClient interface {
-	// QueryRecords 只允许平台HTTP索引查询。
+	// 仅内部RPC按显式归属租户追加管理面或无租户列审计。
+	AppendRecords(ctx context.Context, in *ManageAppendRecordsRequest, opts ...grpc.CallOption) (*AppendRecordsReply, error)
+	// 仅内部RPC按显式归属租户确认源库软删，不提供HTTP路由。
+	ConfirmSoftDelete(ctx context.Context, in *ManageConfirmSoftDeleteRequest, opts ...grpc.CallOption) (*AppendRecordsReply, error)
+	// 仅内部RPC按显式归属租户确认归档恢复，不提供HTTP路由。
+	ConfirmArchiveRestore(ctx context.Context, in *ManageConfirmArchiveRestoreRequest, opts ...grpc.CallOption) (*AppendRecordsReply, error)
+	// 仅内部RPC按显式归属租户读取并留存访问证据。
+	GetPayload(ctx context.Context, in *ManageGetPayloadRequest, opts ...grpc.CallOption) (*PayloadReply, error)
+	// 只允许平台HTTP索引查询。
 	QueryRecords(ctx context.Context, in *ManageQueryRecordsRequest, opts ...grpc.CallOption) (*QueryRecordsReply, error)
-	// ReadPayload 只允许平台HTTP经授权与访问留痕后读取。
+	// [免权限] 只允许平台HTTP经授权与访问留痕后读取。
 	ReadPayload(ctx context.Context, in *ManageReadPayloadRequest, opts ...grpc.CallOption) (*PayloadReply, error)
 }
 
@@ -39,6 +51,46 @@ type baseAuditManagePlusClient struct {
 
 func NewBaseAuditManagePlusClient(cc grpc.ClientConnInterface) BaseAuditManagePlusClient {
 	return &baseAuditManagePlusClient{cc}
+}
+
+func (c *baseAuditManagePlusClient) AppendRecords(ctx context.Context, in *ManageAppendRecordsRequest, opts ...grpc.CallOption) (*AppendRecordsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppendRecordsReply)
+	err := c.cc.Invoke(ctx, BaseAuditManagePlus_AppendRecords_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseAuditManagePlusClient) ConfirmSoftDelete(ctx context.Context, in *ManageConfirmSoftDeleteRequest, opts ...grpc.CallOption) (*AppendRecordsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppendRecordsReply)
+	err := c.cc.Invoke(ctx, BaseAuditManagePlus_ConfirmSoftDelete_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseAuditManagePlusClient) ConfirmArchiveRestore(ctx context.Context, in *ManageConfirmArchiveRestoreRequest, opts ...grpc.CallOption) (*AppendRecordsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppendRecordsReply)
+	err := c.cc.Invoke(ctx, BaseAuditManagePlus_ConfirmArchiveRestore_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseAuditManagePlusClient) GetPayload(ctx context.Context, in *ManageGetPayloadRequest, opts ...grpc.CallOption) (*PayloadReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PayloadReply)
+	err := c.cc.Invoke(ctx, BaseAuditManagePlus_GetPayload_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *baseAuditManagePlusClient) QueryRecords(ctx context.Context, in *ManageQueryRecordsRequest, opts ...grpc.CallOption) (*QueryRecordsReply, error) {
@@ -65,9 +117,17 @@ func (c *baseAuditManagePlusClient) ReadPayload(ctx context.Context, in *ManageR
 // All implementations must embed UnimplementedBaseAuditManagePlusServer
 // for forward compatibility.
 type BaseAuditManagePlusServer interface {
-	// QueryRecords 只允许平台HTTP索引查询。
+	// 仅内部RPC按显式归属租户追加管理面或无租户列审计。
+	AppendRecords(context.Context, *ManageAppendRecordsRequest) (*AppendRecordsReply, error)
+	// 仅内部RPC按显式归属租户确认源库软删，不提供HTTP路由。
+	ConfirmSoftDelete(context.Context, *ManageConfirmSoftDeleteRequest) (*AppendRecordsReply, error)
+	// 仅内部RPC按显式归属租户确认归档恢复，不提供HTTP路由。
+	ConfirmArchiveRestore(context.Context, *ManageConfirmArchiveRestoreRequest) (*AppendRecordsReply, error)
+	// 仅内部RPC按显式归属租户读取并留存访问证据。
+	GetPayload(context.Context, *ManageGetPayloadRequest) (*PayloadReply, error)
+	// 只允许平台HTTP索引查询。
 	QueryRecords(context.Context, *ManageQueryRecordsRequest) (*QueryRecordsReply, error)
-	// ReadPayload 只允许平台HTTP经授权与访问留痕后读取。
+	// [免权限] 只允许平台HTTP经授权与访问留痕后读取。
 	ReadPayload(context.Context, *ManageReadPayloadRequest) (*PayloadReply, error)
 	mustEmbedUnimplementedBaseAuditManagePlusServer()
 }
@@ -79,6 +139,18 @@ type BaseAuditManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseAuditManagePlusServer struct{}
 
+func (UnimplementedBaseAuditManagePlusServer) AppendRecords(context.Context, *ManageAppendRecordsRequest) (*AppendRecordsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AppendRecords not implemented")
+}
+func (UnimplementedBaseAuditManagePlusServer) ConfirmSoftDelete(context.Context, *ManageConfirmSoftDeleteRequest) (*AppendRecordsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmSoftDelete not implemented")
+}
+func (UnimplementedBaseAuditManagePlusServer) ConfirmArchiveRestore(context.Context, *ManageConfirmArchiveRestoreRequest) (*AppendRecordsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmArchiveRestore not implemented")
+}
+func (UnimplementedBaseAuditManagePlusServer) GetPayload(context.Context, *ManageGetPayloadRequest) (*PayloadReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPayload not implemented")
+}
 func (UnimplementedBaseAuditManagePlusServer) QueryRecords(context.Context, *ManageQueryRecordsRequest) (*QueryRecordsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryRecords not implemented")
 }
@@ -104,6 +176,78 @@ func RegisterBaseAuditManagePlusServer(s grpc.ServiceRegistrar, srv BaseAuditMan
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BaseAuditManagePlus_ServiceDesc, srv)
+}
+
+func _BaseAuditManagePlus_AppendRecords_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ManageAppendRecordsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseAuditManagePlusServer).AppendRecords(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseAuditManagePlus_AppendRecords_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseAuditManagePlusServer).AppendRecords(ctx, req.(*ManageAppendRecordsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseAuditManagePlus_ConfirmSoftDelete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ManageConfirmSoftDeleteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseAuditManagePlusServer).ConfirmSoftDelete(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseAuditManagePlus_ConfirmSoftDelete_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseAuditManagePlusServer).ConfirmSoftDelete(ctx, req.(*ManageConfirmSoftDeleteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseAuditManagePlus_ConfirmArchiveRestore_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ManageConfirmArchiveRestoreRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseAuditManagePlusServer).ConfirmArchiveRestore(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseAuditManagePlus_ConfirmArchiveRestore_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseAuditManagePlusServer).ConfirmArchiveRestore(ctx, req.(*ManageConfirmArchiveRestoreRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseAuditManagePlus_GetPayload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ManageGetPayloadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseAuditManagePlusServer).GetPayload(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseAuditManagePlus_GetPayload_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseAuditManagePlusServer).GetPayload(ctx, req.(*ManageGetPayloadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseAuditManagePlus_QueryRecords_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -149,6 +293,22 @@ var BaseAuditManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.audit.BaseAuditManagePlus",
 	HandlerType: (*BaseAuditManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "AppendRecords",
+			Handler:    _BaseAuditManagePlus_AppendRecords_Handler,
+		},
+		{
+			MethodName: "ConfirmSoftDelete",
+			Handler:    _BaseAuditManagePlus_ConfirmSoftDelete_Handler,
+		},
+		{
+			MethodName: "ConfirmArchiveRestore",
+			Handler:    _BaseAuditManagePlus_ConfirmArchiveRestore_Handler,
+		},
+		{
+			MethodName: "GetPayload",
+			Handler:    _BaseAuditManagePlus_GetPayload_Handler,
+		},
 		{
 			MethodName: "QueryRecords",
 			Handler:    _BaseAuditManagePlus_QueryRecords_Handler,

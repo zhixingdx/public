@@ -16,6 +16,12 @@ const tenantIDKey = "tenantid"
 // TenantIDHeader 是跨服务传递资源租户的 gRPC metadata 键。
 const TenantIDHeader = globalPrefix + tenantIDKey
 
+// 服务 ID
+const serviceIDKey = "service-id"
+
+// ServiceIDHeader 是跨服务传递调用方服务标识的唯一标准 gRPC metadata 键。
+const ServiceIDHeader = globalPrefix + serviceIDKey
+
 // 客户端 ID
 const clientIDKey = "client-id"
 

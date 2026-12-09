@@ -8,8 +8,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/zhixingdx/public/pkg/utils"
 	"github.com/samber/lo"
+	"github.com/zhixingdx/public/pkg/utils"
 
 	"entgo.io/ent/entc/gen"
 )
@@ -160,6 +160,8 @@ type Field struct {
 	// 支持纯 URL 字段（如封面 cover）和富文本字段（如 content、markdown）
 	// JSON 字段（如 attachments）通过 json.Marshal → 替换 → json.Unmarshal 处理
 	S3Presign bool
+	// KeepTemporaryS3URL 在服务启用临时对象确认时，保留本字段的临时路径。
+	KeepTemporaryS3URL bool `json:"keepTemporaryS3URL,omitempty"`
 
 	// 当字段为结构体时 支持配置 pb 的包名和 import 路径
 	PB FieldPB

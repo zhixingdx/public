@@ -30,43 +30,53 @@ var File_base_notify_v1_auto_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_notify_v1_auto_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"(base/notify/v1/auto_portal_service.proto\x12\x0fapi.base.notify\x1a\x19apicommon/v1/common.proto\x1a(base/notify/v1/auto_portal_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xf9\x05\n" +
+	"(base/notify/v1/auto_portal_service.proto\x12\x0fapi.base.notify\x1a\x19apicommon/v1/common.proto\x1a(base/notify/v1/auto_portal_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xb7\b\n" +
 	"\x10BaseNotifyPortal\x12]\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/base/notify/portal/health\x12\xa0\x01\n" +
 	"\x10DetailMailRecord\x12+.api.base.notify.OneMailRecordPortalRequest\x1a,.api.base.notify.MailRecordPortalDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/notify/portal/mailRecord/detail\x12\xa2\x01\n" +
-	"\x0fQueryMailRecord\x12-.api.base.notify.QueryMailRecordPortalRequest\x1a+.api.base.notify.MailRecordPortalMultiReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/notify/portal/mailRecord/query\x12\x9c\x01\n" +
+	"\x0fQueryMailRecord\x12-.api.base.notify.QueryMailRecordPortalRequest\x1a+.api.base.notify.MailRecordPortalMultiReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/notify/portal/mailRecord/query\x12\x9e\x01\n" +
+	"\x0eListMailRecord\x12,.api.base.notify.ListMailRecordPortalRequest\x1a*.api.base.notify.MailRecordPortalListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/notify/portal/mailRecord/list\x12\x9c\x01\n" +
 	"\x0fDetailSmsRecord\x12*.api.base.notify.OneSmsRecordPortalRequest\x1a+.api.base.notify.SmsRecordPortalDetailReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/notify/portal/smsRecord/detail\x12\x9e\x01\n" +
-	"\x0eQuerySmsRecord\x12,.api.base.notify.QuerySmsRecordPortalRequest\x1a*.api.base.notify.SmsRecordPortalMultiReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/notify/portal/smsRecord/queryBJ\n" +
+	"\x0eQuerySmsRecord\x12,.api.base.notify.QuerySmsRecordPortalRequest\x1a*.api.base.notify.SmsRecordPortalMultiReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/notify/portal/smsRecord/query\x12\x9a\x01\n" +
+	"\rListSmsRecord\x12+.api.base.notify.ListSmsRecordPortalRequest\x1a).api.base.notify.SmsRecordPortalListReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/notify/portal/smsRecord/listBJ\n" +
 	"\x0fapi.base.notifyP\x01Z5github.com/zhixingdx/public/api/base/notify/v1;notifyb\x06proto3"
 
 var file_base_notify_v1_auto_portal_service_proto_goTypes = []any{
 	(*emptypb.Empty)(nil),                // 0: google.protobuf.Empty
 	(*OneMailRecordPortalRequest)(nil),   // 1: api.base.notify.OneMailRecordPortalRequest
 	(*QueryMailRecordPortalRequest)(nil), // 2: api.base.notify.QueryMailRecordPortalRequest
-	(*OneSmsRecordPortalRequest)(nil),    // 3: api.base.notify.OneSmsRecordPortalRequest
-	(*QuerySmsRecordPortalRequest)(nil),  // 4: api.base.notify.QuerySmsRecordPortalRequest
-	(*v1.Bool)(nil),                      // 5: api.apicommon.Bool
-	(*MailRecordPortalDetailReply)(nil),  // 6: api.base.notify.MailRecordPortalDetailReply
-	(*MailRecordPortalMultiReply)(nil),   // 7: api.base.notify.MailRecordPortalMultiReply
-	(*SmsRecordPortalDetailReply)(nil),   // 8: api.base.notify.SmsRecordPortalDetailReply
-	(*SmsRecordPortalMultiReply)(nil),    // 9: api.base.notify.SmsRecordPortalMultiReply
+	(*ListMailRecordPortalRequest)(nil),  // 3: api.base.notify.ListMailRecordPortalRequest
+	(*OneSmsRecordPortalRequest)(nil),    // 4: api.base.notify.OneSmsRecordPortalRequest
+	(*QuerySmsRecordPortalRequest)(nil),  // 5: api.base.notify.QuerySmsRecordPortalRequest
+	(*ListSmsRecordPortalRequest)(nil),   // 6: api.base.notify.ListSmsRecordPortalRequest
+	(*v1.Bool)(nil),                      // 7: api.apicommon.Bool
+	(*MailRecordPortalDetailReply)(nil),  // 8: api.base.notify.MailRecordPortalDetailReply
+	(*MailRecordPortalMultiReply)(nil),   // 9: api.base.notify.MailRecordPortalMultiReply
+	(*MailRecordPortalListReply)(nil),    // 10: api.base.notify.MailRecordPortalListReply
+	(*SmsRecordPortalDetailReply)(nil),   // 11: api.base.notify.SmsRecordPortalDetailReply
+	(*SmsRecordPortalMultiReply)(nil),    // 12: api.base.notify.SmsRecordPortalMultiReply
+	(*SmsRecordPortalListReply)(nil),     // 13: api.base.notify.SmsRecordPortalListReply
 }
 var file_base_notify_v1_auto_portal_service_proto_depIdxs = []int32{
-	0, // 0: api.base.notify.BaseNotifyPortal.Health:input_type -> google.protobuf.Empty
-	1, // 1: api.base.notify.BaseNotifyPortal.DetailMailRecord:input_type -> api.base.notify.OneMailRecordPortalRequest
-	2, // 2: api.base.notify.BaseNotifyPortal.QueryMailRecord:input_type -> api.base.notify.QueryMailRecordPortalRequest
-	3, // 3: api.base.notify.BaseNotifyPortal.DetailSmsRecord:input_type -> api.base.notify.OneSmsRecordPortalRequest
-	4, // 4: api.base.notify.BaseNotifyPortal.QuerySmsRecord:input_type -> api.base.notify.QuerySmsRecordPortalRequest
-	5, // 5: api.base.notify.BaseNotifyPortal.Health:output_type -> api.apicommon.Bool
-	6, // 6: api.base.notify.BaseNotifyPortal.DetailMailRecord:output_type -> api.base.notify.MailRecordPortalDetailReply
-	7, // 7: api.base.notify.BaseNotifyPortal.QueryMailRecord:output_type -> api.base.notify.MailRecordPortalMultiReply
-	8, // 8: api.base.notify.BaseNotifyPortal.DetailSmsRecord:output_type -> api.base.notify.SmsRecordPortalDetailReply
-	9, // 9: api.base.notify.BaseNotifyPortal.QuerySmsRecord:output_type -> api.base.notify.SmsRecordPortalMultiReply
-	5, // [5:10] is the sub-list for method output_type
-	0, // [0:5] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: api.base.notify.BaseNotifyPortal.Health:input_type -> google.protobuf.Empty
+	1,  // 1: api.base.notify.BaseNotifyPortal.DetailMailRecord:input_type -> api.base.notify.OneMailRecordPortalRequest
+	2,  // 2: api.base.notify.BaseNotifyPortal.QueryMailRecord:input_type -> api.base.notify.QueryMailRecordPortalRequest
+	3,  // 3: api.base.notify.BaseNotifyPortal.ListMailRecord:input_type -> api.base.notify.ListMailRecordPortalRequest
+	4,  // 4: api.base.notify.BaseNotifyPortal.DetailSmsRecord:input_type -> api.base.notify.OneSmsRecordPortalRequest
+	5,  // 5: api.base.notify.BaseNotifyPortal.QuerySmsRecord:input_type -> api.base.notify.QuerySmsRecordPortalRequest
+	6,  // 6: api.base.notify.BaseNotifyPortal.ListSmsRecord:input_type -> api.base.notify.ListSmsRecordPortalRequest
+	7,  // 7: api.base.notify.BaseNotifyPortal.Health:output_type -> api.apicommon.Bool
+	8,  // 8: api.base.notify.BaseNotifyPortal.DetailMailRecord:output_type -> api.base.notify.MailRecordPortalDetailReply
+	9,  // 9: api.base.notify.BaseNotifyPortal.QueryMailRecord:output_type -> api.base.notify.MailRecordPortalMultiReply
+	10, // 10: api.base.notify.BaseNotifyPortal.ListMailRecord:output_type -> api.base.notify.MailRecordPortalListReply
+	11, // 11: api.base.notify.BaseNotifyPortal.DetailSmsRecord:output_type -> api.base.notify.SmsRecordPortalDetailReply
+	12, // 12: api.base.notify.BaseNotifyPortal.QuerySmsRecord:output_type -> api.base.notify.SmsRecordPortalMultiReply
+	13, // 13: api.base.notify.BaseNotifyPortal.ListSmsRecord:output_type -> api.base.notify.SmsRecordPortalListReply
+	7,  // [7:14] is the sub-list for method output_type
+	0,  // [0:7] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_base_notify_v1_auto_portal_service_proto_init() }

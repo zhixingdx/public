@@ -37,10 +37,19 @@ const (
 	BaseTenantManage_QueryCoopRelationRequest_FullMethodName     = "/api.base.tenant.BaseTenantManage/QueryCoopRelationRequest"
 	BaseTenantManage_CountCoopRelationRequest_FullMethodName     = "/api.base.tenant.BaseTenantManage/CountCoopRelationRequest"
 	BaseTenantManage_ListCoopRelationRequest_FullMethodName      = "/api.base.tenant.BaseTenantManage/ListCoopRelationRequest"
+	BaseTenantManage_AddHierarchy_FullMethodName                 = "/api.base.tenant.BaseTenantManage/AddHierarchy"
+	BaseTenantManage_DetailHierarchy_FullMethodName              = "/api.base.tenant.BaseTenantManage/DetailHierarchy"
+	BaseTenantManage_MultiHierarchy_FullMethodName               = "/api.base.tenant.BaseTenantManage/MultiHierarchy"
+	BaseTenantManage_DelHierarchy_FullMethodName                 = "/api.base.tenant.BaseTenantManage/DelHierarchy"
+	BaseTenantManage_QueryOneHierarchy_FullMethodName            = "/api.base.tenant.BaseTenantManage/QueryOneHierarchy"
+	BaseTenantManage_QueryHierarchy_FullMethodName               = "/api.base.tenant.BaseTenantManage/QueryHierarchy"
+	BaseTenantManage_CountHierarchy_FullMethodName               = "/api.base.tenant.BaseTenantManage/CountHierarchy"
+	BaseTenantManage_ListHierarchy_FullMethodName                = "/api.base.tenant.BaseTenantManage/ListHierarchy"
+	BaseTenantManage_AllHierarchy_FullMethodName                 = "/api.base.tenant.BaseTenantManage/AllHierarchy"
+	BaseTenantManage_RestoreJoin_FullMethodName                  = "/api.base.tenant.BaseTenantManage/RestoreJoin"
 	BaseTenantManage_EditJoin_FullMethodName                     = "/api.base.tenant.BaseTenantManage/EditJoin"
 	BaseTenantManage_DetailJoin_FullMethodName                   = "/api.base.tenant.BaseTenantManage/DetailJoin"
 	BaseTenantManage_MultiJoin_FullMethodName                    = "/api.base.tenant.BaseTenantManage/MultiJoin"
-	BaseTenantManage_DelOneJoin_FullMethodName                   = "/api.base.tenant.BaseTenantManage/DelOneJoin"
 	BaseTenantManage_DelJoin_FullMethodName                      = "/api.base.tenant.BaseTenantManage/DelJoin"
 	BaseTenantManage_QueryOneJoin_FullMethodName                 = "/api.base.tenant.BaseTenantManage/QueryOneJoin"
 	BaseTenantManage_QueryJoin_FullMethodName                    = "/api.base.tenant.BaseTenantManage/QueryJoin"
@@ -52,14 +61,9 @@ const (
 	BaseTenantManage_QueryRealm_FullMethodName                   = "/api.base.tenant.BaseTenantManage/QueryRealm"
 	BaseTenantManage_CountRealm_FullMethodName                   = "/api.base.tenant.BaseTenantManage/CountRealm"
 	BaseTenantManage_ListRealm_FullMethodName                    = "/api.base.tenant.BaseTenantManage/ListRealm"
-	BaseTenantManage_EnableOneRealm_FullMethodName               = "/api.base.tenant.BaseTenantManage/EnableOneRealm"
-	BaseTenantManage_DisableOneRealm_FullMethodName              = "/api.base.tenant.BaseTenantManage/DisableOneRealm"
+	BaseTenantManage_AllRealm_FullMethodName                     = "/api.base.tenant.BaseTenantManage/AllRealm"
 	BaseTenantManage_EnableRealm_FullMethodName                  = "/api.base.tenant.BaseTenantManage/EnableRealm"
-	BaseTenantManage_GetRealmCache_FullMethodName                = "/api.base.tenant.BaseTenantManage/GetRealmCache"
-	BaseTenantManage_SetRealmCache_FullMethodName                = "/api.base.tenant.BaseTenantManage/SetRealmCache"
-	BaseTenantManage_MGetRealmCache_FullMethodName               = "/api.base.tenant.BaseTenantManage/MGetRealmCache"
-	BaseTenantManage_MSetRealmCache_FullMethodName               = "/api.base.tenant.BaseTenantManage/MSetRealmCache"
-	BaseTenantManage_DelRealmCache_FullMethodName                = "/api.base.tenant.BaseTenantManage/DelRealmCache"
+	BaseTenantManage_DisableRealm_FullMethodName                 = "/api.base.tenant.BaseTenantManage/DisableRealm"
 	BaseTenantManage_AddRealm_FullMethodName                     = "/api.base.tenant.BaseTenantManage/AddRealm"
 	BaseTenantManage_AddRealmDraft_FullMethodName                = "/api.base.tenant.BaseTenantManage/AddRealmDraft"
 	BaseTenantManage_EditRealmDraft_FullMethodName               = "/api.base.tenant.BaseTenantManage/EditRealmDraft"
@@ -72,26 +76,29 @@ const (
 	BaseTenantManage_QueryRealmVersion_FullMethodName            = "/api.base.tenant.BaseTenantManage/QueryRealmVersion"
 	BaseTenantManage_CountRealmVersion_FullMethodName            = "/api.base.tenant.BaseTenantManage/CountRealmVersion"
 	BaseTenantManage_ListRealmVersion_FullMethodName             = "/api.base.tenant.BaseTenantManage/ListRealmVersion"
-	BaseTenantManage_GetRealmVersionCache_FullMethodName         = "/api.base.tenant.BaseTenantManage/GetRealmVersionCache"
-	BaseTenantManage_SetRealmVersionCache_FullMethodName         = "/api.base.tenant.BaseTenantManage/SetRealmVersionCache"
-	BaseTenantManage_MGetRealmVersionCache_FullMethodName        = "/api.base.tenant.BaseTenantManage/MGetRealmVersionCache"
-	BaseTenantManage_MSetRealmVersionCache_FullMethodName        = "/api.base.tenant.BaseTenantManage/MSetRealmVersionCache"
-	BaseTenantManage_DelRealmVersionCache_FullMethodName         = "/api.base.tenant.BaseTenantManage/DelRealmVersionCache"
 	BaseTenantManage_EditRealmVersionMetadata_FullMethodName     = "/api.base.tenant.BaseTenantManage/EditRealmVersionMetadata"
+	BaseTenantManage_AddSupplier_FullMethodName                  = "/api.base.tenant.BaseTenantManage/AddSupplier"
+	BaseTenantManage_EditSupplier_FullMethodName                 = "/api.base.tenant.BaseTenantManage/EditSupplier"
+	BaseTenantManage_DetailSupplier_FullMethodName               = "/api.base.tenant.BaseTenantManage/DetailSupplier"
+	BaseTenantManage_MultiSupplier_FullMethodName                = "/api.base.tenant.BaseTenantManage/MultiSupplier"
+	BaseTenantManage_DelSupplier_FullMethodName                  = "/api.base.tenant.BaseTenantManage/DelSupplier"
+	BaseTenantManage_QueryOneSupplier_FullMethodName             = "/api.base.tenant.BaseTenantManage/QueryOneSupplier"
+	BaseTenantManage_QuerySupplier_FullMethodName                = "/api.base.tenant.BaseTenantManage/QuerySupplier"
+	BaseTenantManage_CountSupplier_FullMethodName                = "/api.base.tenant.BaseTenantManage/CountSupplier"
+	BaseTenantManage_ListSupplier_FullMethodName                 = "/api.base.tenant.BaseTenantManage/ListSupplier"
+	BaseTenantManage_AllSupplier_FullMethodName                  = "/api.base.tenant.BaseTenantManage/AllSupplier"
+	BaseTenantManage_RestoreTenant_FullMethodName                = "/api.base.tenant.BaseTenantManage/RestoreTenant"
 	BaseTenantManage_AddTenant_FullMethodName                    = "/api.base.tenant.BaseTenantManage/AddTenant"
 	BaseTenantManage_BatchAddTenant_FullMethodName               = "/api.base.tenant.BaseTenantManage/BatchAddTenant"
 	BaseTenantManage_EditTenant_FullMethodName                   = "/api.base.tenant.BaseTenantManage/EditTenant"
 	BaseTenantManage_BatchEditTenant_FullMethodName              = "/api.base.tenant.BaseTenantManage/BatchEditTenant"
 	BaseTenantManage_DetailTenant_FullMethodName                 = "/api.base.tenant.BaseTenantManage/DetailTenant"
 	BaseTenantManage_MultiTenant_FullMethodName                  = "/api.base.tenant.BaseTenantManage/MultiTenant"
-	BaseTenantManage_DelOneTenant_FullMethodName                 = "/api.base.tenant.BaseTenantManage/DelOneTenant"
 	BaseTenantManage_DelTenant_FullMethodName                    = "/api.base.tenant.BaseTenantManage/DelTenant"
 	BaseTenantManage_QueryOneTenant_FullMethodName               = "/api.base.tenant.BaseTenantManage/QueryOneTenant"
 	BaseTenantManage_QueryTenant_FullMethodName                  = "/api.base.tenant.BaseTenantManage/QueryTenant"
 	BaseTenantManage_CountTenant_FullMethodName                  = "/api.base.tenant.BaseTenantManage/CountTenant"
 	BaseTenantManage_ListTenant_FullMethodName                   = "/api.base.tenant.BaseTenantManage/ListTenant"
-	BaseTenantManage_EnableOneTenant_FullMethodName              = "/api.base.tenant.BaseTenantManage/EnableOneTenant"
-	BaseTenantManage_DisableOneTenant_FullMethodName             = "/api.base.tenant.BaseTenantManage/DisableOneTenant"
 	BaseTenantManage_EnableTenant_FullMethodName                 = "/api.base.tenant.BaseTenantManage/EnableTenant"
 	BaseTenantManage_DisableTenant_FullMethodName                = "/api.base.tenant.BaseTenantManage/DisableTenant"
 	BaseTenantManage_GetTenantCache_FullMethodName               = "/api.base.tenant.BaseTenantManage/GetTenantCache"
@@ -100,25 +107,6 @@ const (
 	BaseTenantManage_MSetTenantCache_FullMethodName              = "/api.base.tenant.BaseTenantManage/MSetTenantCache"
 	BaseTenantManage_DelTenantCache_FullMethodName               = "/api.base.tenant.BaseTenantManage/DelTenantCache"
 	BaseTenantManage_SearchTenant_FullMethodName                 = "/api.base.tenant.BaseTenantManage/SearchTenant"
-	BaseTenantManage_AddTenantHierarchy_FullMethodName           = "/api.base.tenant.BaseTenantManage/AddTenantHierarchy"
-	BaseTenantManage_DetailTenantHierarchy_FullMethodName        = "/api.base.tenant.BaseTenantManage/DetailTenantHierarchy"
-	BaseTenantManage_MultiTenantHierarchy_FullMethodName         = "/api.base.tenant.BaseTenantManage/MultiTenantHierarchy"
-	BaseTenantManage_DelOneTenantHierarchy_FullMethodName        = "/api.base.tenant.BaseTenantManage/DelOneTenantHierarchy"
-	BaseTenantManage_DelTenantHierarchy_FullMethodName           = "/api.base.tenant.BaseTenantManage/DelTenantHierarchy"
-	BaseTenantManage_QueryOneTenantHierarchy_FullMethodName      = "/api.base.tenant.BaseTenantManage/QueryOneTenantHierarchy"
-	BaseTenantManage_QueryTenantHierarchy_FullMethodName         = "/api.base.tenant.BaseTenantManage/QueryTenantHierarchy"
-	BaseTenantManage_CountTenantHierarchy_FullMethodName         = "/api.base.tenant.BaseTenantManage/CountTenantHierarchy"
-	BaseTenantManage_ListTenantHierarchy_FullMethodName          = "/api.base.tenant.BaseTenantManage/ListTenantHierarchy"
-	BaseTenantManage_AddTenantSupplier_FullMethodName            = "/api.base.tenant.BaseTenantManage/AddTenantSupplier"
-	BaseTenantManage_EditTenantSupplier_FullMethodName           = "/api.base.tenant.BaseTenantManage/EditTenantSupplier"
-	BaseTenantManage_DetailTenantSupplier_FullMethodName         = "/api.base.tenant.BaseTenantManage/DetailTenantSupplier"
-	BaseTenantManage_MultiTenantSupplier_FullMethodName          = "/api.base.tenant.BaseTenantManage/MultiTenantSupplier"
-	BaseTenantManage_DelOneTenantSupplier_FullMethodName         = "/api.base.tenant.BaseTenantManage/DelOneTenantSupplier"
-	BaseTenantManage_DelTenantSupplier_FullMethodName            = "/api.base.tenant.BaseTenantManage/DelTenantSupplier"
-	BaseTenantManage_QueryOneTenantSupplier_FullMethodName       = "/api.base.tenant.BaseTenantManage/QueryOneTenantSupplier"
-	BaseTenantManage_QueryTenantSupplier_FullMethodName          = "/api.base.tenant.BaseTenantManage/QueryTenantSupplier"
-	BaseTenantManage_CountTenantSupplier_FullMethodName          = "/api.base.tenant.BaseTenantManage/CountTenantSupplier"
-	BaseTenantManage_ListTenantSupplier_FullMethodName           = "/api.base.tenant.BaseTenantManage/ListTenantSupplier"
 )
 
 // BaseTenantManageClient is the client API for BaseTenantManage service.
@@ -151,14 +139,32 @@ type BaseTenantManageClient interface {
 	CountCoopRelationRequest(ctx context.Context, in *QueryCoopRelationRequestRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取协作关系申请列表
 	ListCoopRelationRequest(ctx context.Context, in *ListCoopRelationRequestRequest, opts ...grpc.CallOption) (*CoopRelationRequestListReply, error)
+	// 添加租户直接上下级关系
+	AddHierarchy(ctx context.Context, in *AddHierarchyRequest, opts ...grpc.CallOption) (*HierarchyDetailReply, error)
+	// 获取租户直接上下级关系详情
+	DetailHierarchy(ctx context.Context, in *OneHierarchyRequest, opts ...grpc.CallOption) (*HierarchyDetailReply, error)
+	// 获取多个租户直接上下级关系详情
+	MultiHierarchy(ctx context.Context, in *MultiHierarchyRequest, opts ...grpc.CallOption) (*HierarchyMultiReply, error)
+	// 批量删除租户直接上下级关系
+	DelHierarchy(ctx context.Context, in *MultiHierarchyRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个租户直接上下级关系
+	QueryOneHierarchy(ctx context.Context, in *QueryHierarchyRequest, opts ...grpc.CallOption) (*HierarchyDetailReply, error)
+	// 查询租户直接上下级关系
+	QueryHierarchy(ctx context.Context, in *QueryHierarchyRequest, opts ...grpc.CallOption) (*HierarchyMultiReply, error)
+	// 查询租户直接上下级关系数量
+	CountHierarchy(ctx context.Context, in *QueryHierarchyRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取租户直接上下级关系列表
+	ListHierarchy(ctx context.Context, in *ListHierarchyRequest, opts ...grpc.CallOption) (*HierarchyListReply, error)
+	// 获取所有租户直接上下级关系
+	AllHierarchy(ctx context.Context, in *AllHierarchyRequest, opts ...grpc.CallOption) (*HierarchyMultiReply, error)
+	// 恢复租户注册归档
+	RestoreJoin(ctx context.Context, in *RestoreJoinRequest, opts ...grpc.CallOption) (*JoinDetailReply, error)
 	// 编辑租户注册
 	EditJoin(ctx context.Context, in *EditJoinRequest, opts ...grpc.CallOption) (*JoinDetailReply, error)
 	// 获取租户注册详情
 	DetailJoin(ctx context.Context, in *OneJoinRequest, opts ...grpc.CallOption) (*JoinDetailReply, error)
 	// 获取多个租户注册详情
 	MultiJoin(ctx context.Context, in *MultiJoinRequest, opts ...grpc.CallOption) (*JoinMultiReply, error)
-	// 删除租户注册
-	DelOneJoin(ctx context.Context, in *OneJoinRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量删除租户注册
 	DelJoin(ctx context.Context, in *MultiJoinRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 查询单个租户注册
@@ -181,22 +187,12 @@ type BaseTenantManageClient interface {
 	CountRealm(ctx context.Context, in *QueryRealmRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取渠道表列表
 	ListRealm(ctx context.Context, in *ListRealmRequest, opts ...grpc.CallOption) (*RealmListReply, error)
-	// 启用渠道表
-	EnableOneRealm(ctx context.Context, in *OneRealmRequest, opts ...grpc.CallOption) (*RealmDetailReply, error)
-	// 禁用渠道表
-	DisableOneRealm(ctx context.Context, in *OneRealmRequest, opts ...grpc.CallOption) (*RealmDetailReply, error)
+	// 获取所有渠道表
+	AllRealm(ctx context.Context, in *AllRealmRequest, opts ...grpc.CallOption) (*RealmRowsReply, error)
 	// 批量启用渠道表
 	EnableRealm(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取渠道表详情缓存
-	GetRealmCache(ctx context.Context, in *OneRealmRequest, opts ...grpc.CallOption) (*RealmDetailReply, error)
-	// 设置渠道表详情缓存
-	SetRealmCache(ctx context.Context, in *OneRealmRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取渠道表详情缓存
-	MGetRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*RealmMultiReply, error)
-	// 批量设置渠道表详情缓存
-	MSetRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除渠道表详情缓存
-	DelRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 批量禁用渠道表
+	DisableRealm(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddRealm(ctx context.Context, in *AddRealmRequest, opts ...grpc.CallOption) (*RealmDetailReply, error)
 	// 创建或克隆新草稿
@@ -221,18 +217,30 @@ type BaseTenantManageClient interface {
 	CountRealmVersion(ctx context.Context, in *QueryRealmVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取渠道品牌版本列表
 	ListRealmVersion(ctx context.Context, in *ListRealmVersionRequest, opts ...grpc.CallOption) (*RealmVersionListReply, error)
-	// 获取渠道品牌版本详情缓存
-	GetRealmVersionCache(ctx context.Context, in *OneRealmVersionRequest, opts ...grpc.CallOption) (*RealmVersionDetailReply, error)
-	// 设置渠道品牌版本详情缓存
-	SetRealmVersionCache(ctx context.Context, in *OneRealmVersionRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量获取渠道品牌版本详情缓存
-	MGetRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...grpc.CallOption) (*RealmVersionMultiReply, error)
-	// 批量设置渠道品牌版本详情缓存
-	MSetRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 批量删除渠道品牌版本详情缓存
-	DelRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 编辑版本控制元数据
 	EditRealmVersionMetadata(ctx context.Context, in *EditRealmVersionMetadataRequest, opts ...grpc.CallOption) (*RealmVersionDetailReply, error)
+	// 添加租户供应商关系
+	AddSupplier(ctx context.Context, in *AddSupplierRequest, opts ...grpc.CallOption) (*SupplierDetailReply, error)
+	// 编辑租户供应商关系
+	EditSupplier(ctx context.Context, in *EditSupplierRequest, opts ...grpc.CallOption) (*SupplierDetailReply, error)
+	// 获取租户供应商关系详情
+	DetailSupplier(ctx context.Context, in *OneSupplierRequest, opts ...grpc.CallOption) (*SupplierDetailReply, error)
+	// 获取多个租户供应商关系详情
+	MultiSupplier(ctx context.Context, in *MultiSupplierRequest, opts ...grpc.CallOption) (*SupplierMultiReply, error)
+	// 批量删除租户供应商关系
+	DelSupplier(ctx context.Context, in *MultiSupplierRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个租户供应商关系
+	QueryOneSupplier(ctx context.Context, in *QuerySupplierRequest, opts ...grpc.CallOption) (*SupplierDetailReply, error)
+	// 查询租户供应商关系
+	QuerySupplier(ctx context.Context, in *QuerySupplierRequest, opts ...grpc.CallOption) (*SupplierMultiReply, error)
+	// 查询租户供应商关系数量
+	CountSupplier(ctx context.Context, in *QuerySupplierRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取租户供应商关系列表
+	ListSupplier(ctx context.Context, in *ListSupplierRequest, opts ...grpc.CallOption) (*SupplierListReply, error)
+	// 获取所有租户供应商关系
+	AllSupplier(ctx context.Context, in *AllSupplierRequest, opts ...grpc.CallOption) (*SupplierMultiReply, error)
+	// 恢复租户归档
+	RestoreTenant(ctx context.Context, in *RestoreTenantRequest, opts ...grpc.CallOption) (*TenantDetailReply, error)
 	// 添加租户
 	AddTenant(ctx context.Context, in *AddTenantRequest, opts ...grpc.CallOption) (*TenantDetailReply, error)
 	// 批量添加租户
@@ -245,8 +253,6 @@ type BaseTenantManageClient interface {
 	DetailTenant(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*TenantDetailReply, error)
 	// 获取多个租户详情
 	MultiTenant(ctx context.Context, in *MultiTenantRequest, opts ...grpc.CallOption) (*TenantMultiReply, error)
-	// 删除租户
-	DelOneTenant(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量删除租户
 	DelTenant(ctx context.Context, in *MultiTenantRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 查询单个租户
@@ -257,10 +263,6 @@ type BaseTenantManageClient interface {
 	CountTenant(ctx context.Context, in *QueryTenantRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取租户列表
 	ListTenant(ctx context.Context, in *ListTenantRequest, opts ...grpc.CallOption) (*TenantListReply, error)
-	// 启用租户
-	EnableOneTenant(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*TenantDetailReply, error)
-	// 禁用租户
-	DisableOneTenant(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*TenantDetailReply, error)
 	// 批量启用租户
 	EnableTenant(ctx context.Context, in *MultiTenantRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用租户
@@ -277,44 +279,6 @@ type BaseTenantManageClient interface {
 	DelTenantCache(ctx context.Context, in *MultiTenantRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 搜索Tenant
 	SearchTenant(ctx context.Context, in *SearchTenantRequest, opts ...grpc.CallOption) (*SearchTenantReply, error)
-	// 添加租户直接上下级关系
-	AddTenantHierarchy(ctx context.Context, in *AddTenantHierarchyRequest, opts ...grpc.CallOption) (*TenantHierarchyDetailReply, error)
-	// 获取租户直接上下级关系详情
-	DetailTenantHierarchy(ctx context.Context, in *OneTenantHierarchyRequest, opts ...grpc.CallOption) (*TenantHierarchyDetailReply, error)
-	// 获取多个租户直接上下级关系详情
-	MultiTenantHierarchy(ctx context.Context, in *MultiTenantHierarchyRequest, opts ...grpc.CallOption) (*TenantHierarchyMultiReply, error)
-	// 删除租户直接上下级关系
-	DelOneTenantHierarchy(ctx context.Context, in *OneTenantHierarchyRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 批量删除租户直接上下级关系
-	DelTenantHierarchy(ctx context.Context, in *MultiTenantHierarchyRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 查询单个租户直接上下级关系
-	QueryOneTenantHierarchy(ctx context.Context, in *QueryTenantHierarchyRequest, opts ...grpc.CallOption) (*TenantHierarchyDetailReply, error)
-	// 查询租户直接上下级关系
-	QueryTenantHierarchy(ctx context.Context, in *QueryTenantHierarchyRequest, opts ...grpc.CallOption) (*TenantHierarchyMultiReply, error)
-	// 查询租户直接上下级关系数量
-	CountTenantHierarchy(ctx context.Context, in *QueryTenantHierarchyRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取租户直接上下级关系列表
-	ListTenantHierarchy(ctx context.Context, in *ListTenantHierarchyRequest, opts ...grpc.CallOption) (*TenantHierarchyListReply, error)
-	// 添加租户供应商关系
-	AddTenantSupplier(ctx context.Context, in *AddTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierDetailReply, error)
-	// 编辑租户供应商关系
-	EditTenantSupplier(ctx context.Context, in *EditTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierDetailReply, error)
-	// 获取租户供应商关系详情
-	DetailTenantSupplier(ctx context.Context, in *OneTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierDetailReply, error)
-	// 获取多个租户供应商关系详情
-	MultiTenantSupplier(ctx context.Context, in *MultiTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierMultiReply, error)
-	// 删除租户供应商关系
-	DelOneTenantSupplier(ctx context.Context, in *OneTenantSupplierRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 批量删除租户供应商关系
-	DelTenantSupplier(ctx context.Context, in *MultiTenantSupplierRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 查询单个租户供应商关系
-	QueryOneTenantSupplier(ctx context.Context, in *QueryTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierDetailReply, error)
-	// 查询租户供应商关系
-	QueryTenantSupplier(ctx context.Context, in *QueryTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierMultiReply, error)
-	// 查询租户供应商关系数量
-	CountTenantSupplier(ctx context.Context, in *QueryTenantSupplierRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取租户供应商关系列表
-	ListTenantSupplier(ctx context.Context, in *ListTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierListReply, error)
 }
 
 type baseTenantManageClient struct {
@@ -455,6 +419,106 @@ func (c *baseTenantManageClient) ListCoopRelationRequest(ctx context.Context, in
 	return out, nil
 }
 
+func (c *baseTenantManageClient) AddHierarchy(ctx context.Context, in *AddHierarchyRequest, opts ...grpc.CallOption) (*HierarchyDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(HierarchyDetailReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_AddHierarchy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) DetailHierarchy(ctx context.Context, in *OneHierarchyRequest, opts ...grpc.CallOption) (*HierarchyDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(HierarchyDetailReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_DetailHierarchy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) MultiHierarchy(ctx context.Context, in *MultiHierarchyRequest, opts ...grpc.CallOption) (*HierarchyMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(HierarchyMultiReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_MultiHierarchy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) DelHierarchy(ctx context.Context, in *MultiHierarchyRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, BaseTenantManage_DelHierarchy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) QueryOneHierarchy(ctx context.Context, in *QueryHierarchyRequest, opts ...grpc.CallOption) (*HierarchyDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(HierarchyDetailReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_QueryOneHierarchy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) QueryHierarchy(ctx context.Context, in *QueryHierarchyRequest, opts ...grpc.CallOption) (*HierarchyMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(HierarchyMultiReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_QueryHierarchy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) CountHierarchy(ctx context.Context, in *QueryHierarchyRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, BaseTenantManage_CountHierarchy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) ListHierarchy(ctx context.Context, in *ListHierarchyRequest, opts ...grpc.CallOption) (*HierarchyListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(HierarchyListReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_ListHierarchy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) AllHierarchy(ctx context.Context, in *AllHierarchyRequest, opts ...grpc.CallOption) (*HierarchyMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(HierarchyMultiReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_AllHierarchy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) RestoreJoin(ctx context.Context, in *RestoreJoinRequest, opts ...grpc.CallOption) (*JoinDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(JoinDetailReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_RestoreJoin_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseTenantManageClient) EditJoin(ctx context.Context, in *EditJoinRequest, opts ...grpc.CallOption) (*JoinDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(JoinDetailReply)
@@ -479,16 +543,6 @@ func (c *baseTenantManageClient) MultiJoin(ctx context.Context, in *MultiJoinReq
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(JoinMultiReply)
 	err := c.cc.Invoke(ctx, BaseTenantManage_MultiJoin_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) DelOneJoin(ctx context.Context, in *OneJoinRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DelOneJoin_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -605,20 +659,10 @@ func (c *baseTenantManageClient) ListRealm(ctx context.Context, in *ListRealmReq
 	return out, nil
 }
 
-func (c *baseTenantManageClient) EnableOneRealm(ctx context.Context, in *OneRealmRequest, opts ...grpc.CallOption) (*RealmDetailReply, error) {
+func (c *baseTenantManageClient) AllRealm(ctx context.Context, in *AllRealmRequest, opts ...grpc.CallOption) (*RealmRowsReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RealmDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_EnableOneRealm_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) DisableOneRealm(ctx context.Context, in *OneRealmRequest, opts ...grpc.CallOption) (*RealmDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RealmDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DisableOneRealm_FullMethodName, in, out, cOpts...)
+	out := new(RealmRowsReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_AllRealm_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -635,50 +679,10 @@ func (c *baseTenantManageClient) EnableRealm(ctx context.Context, in *MultiRealm
 	return out, nil
 }
 
-func (c *baseTenantManageClient) GetRealmCache(ctx context.Context, in *OneRealmRequest, opts ...grpc.CallOption) (*RealmDetailReply, error) {
+func (c *baseTenantManageClient) DisableRealm(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RealmDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_GetRealmCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) SetRealmCache(ctx context.Context, in *OneRealmRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseTenantManage_SetRealmCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) MGetRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*RealmMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RealmMultiReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_MGetRealmCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) MSetRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseTenantManage_MSetRealmCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) DelRealmCache(ctx context.Context, in *MultiRealmRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DelRealmCache_FullMethodName, in, out, cOpts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, BaseTenantManage_DisableRealm_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -805,60 +809,120 @@ func (c *baseTenantManageClient) ListRealmVersion(ctx context.Context, in *ListR
 	return out, nil
 }
 
-func (c *baseTenantManageClient) GetRealmVersionCache(ctx context.Context, in *OneRealmVersionRequest, opts ...grpc.CallOption) (*RealmVersionDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RealmVersionDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_GetRealmVersionCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) SetRealmVersionCache(ctx context.Context, in *OneRealmVersionRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseTenantManage_SetRealmVersionCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) MGetRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...grpc.CallOption) (*RealmVersionMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RealmVersionMultiReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_MGetRealmVersionCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) MSetRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseTenantManage_MSetRealmVersionCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) DelRealmVersionCache(ctx context.Context, in *MultiRealmVersionRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DelRealmVersionCache_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseTenantManageClient) EditRealmVersionMetadata(ctx context.Context, in *EditRealmVersionMetadataRequest, opts ...grpc.CallOption) (*RealmVersionDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RealmVersionDetailReply)
 	err := c.cc.Invoke(ctx, BaseTenantManage_EditRealmVersionMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) AddSupplier(ctx context.Context, in *AddSupplierRequest, opts ...grpc.CallOption) (*SupplierDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SupplierDetailReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_AddSupplier_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) EditSupplier(ctx context.Context, in *EditSupplierRequest, opts ...grpc.CallOption) (*SupplierDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SupplierDetailReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_EditSupplier_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) DetailSupplier(ctx context.Context, in *OneSupplierRequest, opts ...grpc.CallOption) (*SupplierDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SupplierDetailReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_DetailSupplier_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) MultiSupplier(ctx context.Context, in *MultiSupplierRequest, opts ...grpc.CallOption) (*SupplierMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SupplierMultiReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_MultiSupplier_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) DelSupplier(ctx context.Context, in *MultiSupplierRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, BaseTenantManage_DelSupplier_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) QueryOneSupplier(ctx context.Context, in *QuerySupplierRequest, opts ...grpc.CallOption) (*SupplierDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SupplierDetailReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_QueryOneSupplier_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) QuerySupplier(ctx context.Context, in *QuerySupplierRequest, opts ...grpc.CallOption) (*SupplierMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SupplierMultiReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_QuerySupplier_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) CountSupplier(ctx context.Context, in *QuerySupplierRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, BaseTenantManage_CountSupplier_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) ListSupplier(ctx context.Context, in *ListSupplierRequest, opts ...grpc.CallOption) (*SupplierListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SupplierListReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_ListSupplier_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) AllSupplier(ctx context.Context, in *AllSupplierRequest, opts ...grpc.CallOption) (*SupplierMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SupplierMultiReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_AllSupplier_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManageClient) RestoreTenant(ctx context.Context, in *RestoreTenantRequest, opts ...grpc.CallOption) (*TenantDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TenantDetailReply)
+	err := c.cc.Invoke(ctx, BaseTenantManage_RestoreTenant_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -925,16 +989,6 @@ func (c *baseTenantManageClient) MultiTenant(ctx context.Context, in *MultiTenan
 	return out, nil
 }
 
-func (c *baseTenantManageClient) DelOneTenant(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DelOneTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseTenantManageClient) DelTenant(ctx context.Context, in *MultiTenantRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
@@ -979,26 +1033,6 @@ func (c *baseTenantManageClient) ListTenant(ctx context.Context, in *ListTenantR
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(TenantListReply)
 	err := c.cc.Invoke(ctx, BaseTenantManage_ListTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) EnableOneTenant(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*TenantDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_EnableOneTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) DisableOneTenant(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*TenantDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DisableOneTenant_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1085,196 +1119,6 @@ func (c *baseTenantManageClient) SearchTenant(ctx context.Context, in *SearchTen
 	return out, nil
 }
 
-func (c *baseTenantManageClient) AddTenantHierarchy(ctx context.Context, in *AddTenantHierarchyRequest, opts ...grpc.CallOption) (*TenantHierarchyDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantHierarchyDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_AddTenantHierarchy_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) DetailTenantHierarchy(ctx context.Context, in *OneTenantHierarchyRequest, opts ...grpc.CallOption) (*TenantHierarchyDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantHierarchyDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DetailTenantHierarchy_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) MultiTenantHierarchy(ctx context.Context, in *MultiTenantHierarchyRequest, opts ...grpc.CallOption) (*TenantHierarchyMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantHierarchyMultiReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_MultiTenantHierarchy_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) DelOneTenantHierarchy(ctx context.Context, in *OneTenantHierarchyRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DelOneTenantHierarchy_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) DelTenantHierarchy(ctx context.Context, in *MultiTenantHierarchyRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DelTenantHierarchy_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) QueryOneTenantHierarchy(ctx context.Context, in *QueryTenantHierarchyRequest, opts ...grpc.CallOption) (*TenantHierarchyDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantHierarchyDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_QueryOneTenantHierarchy_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) QueryTenantHierarchy(ctx context.Context, in *QueryTenantHierarchyRequest, opts ...grpc.CallOption) (*TenantHierarchyMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantHierarchyMultiReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_QueryTenantHierarchy_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) CountTenantHierarchy(ctx context.Context, in *QueryTenantHierarchyRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseTenantManage_CountTenantHierarchy_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) ListTenantHierarchy(ctx context.Context, in *ListTenantHierarchyRequest, opts ...grpc.CallOption) (*TenantHierarchyListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantHierarchyListReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_ListTenantHierarchy_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) AddTenantSupplier(ctx context.Context, in *AddTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantSupplierDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_AddTenantSupplier_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) EditTenantSupplier(ctx context.Context, in *EditTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantSupplierDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_EditTenantSupplier_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) DetailTenantSupplier(ctx context.Context, in *OneTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantSupplierDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DetailTenantSupplier_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) MultiTenantSupplier(ctx context.Context, in *MultiTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantSupplierMultiReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_MultiTenantSupplier_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) DelOneTenantSupplier(ctx context.Context, in *OneTenantSupplierRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DelOneTenantSupplier_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) DelTenantSupplier(ctx context.Context, in *MultiTenantSupplierRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseTenantManage_DelTenantSupplier_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) QueryOneTenantSupplier(ctx context.Context, in *QueryTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantSupplierDetailReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_QueryOneTenantSupplier_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) QueryTenantSupplier(ctx context.Context, in *QueryTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantSupplierMultiReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_QueryTenantSupplier_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) CountTenantSupplier(ctx context.Context, in *QueryTenantSupplierRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseTenantManage_CountTenantSupplier_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseTenantManageClient) ListTenantSupplier(ctx context.Context, in *ListTenantSupplierRequest, opts ...grpc.CallOption) (*TenantSupplierListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantSupplierListReply)
-	err := c.cc.Invoke(ctx, BaseTenantManage_ListTenantSupplier_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // BaseTenantManageServer is the server API for BaseTenantManage service.
 // All implementations must embed UnimplementedBaseTenantManageServer
 // for forward compatibility.
@@ -1305,14 +1149,32 @@ type BaseTenantManageServer interface {
 	CountCoopRelationRequest(context.Context, *QueryCoopRelationRequestRequest) (*v1.BigNum, error)
 	// 获取协作关系申请列表
 	ListCoopRelationRequest(context.Context, *ListCoopRelationRequestRequest) (*CoopRelationRequestListReply, error)
+	// 添加租户直接上下级关系
+	AddHierarchy(context.Context, *AddHierarchyRequest) (*HierarchyDetailReply, error)
+	// 获取租户直接上下级关系详情
+	DetailHierarchy(context.Context, *OneHierarchyRequest) (*HierarchyDetailReply, error)
+	// 获取多个租户直接上下级关系详情
+	MultiHierarchy(context.Context, *MultiHierarchyRequest) (*HierarchyMultiReply, error)
+	// 批量删除租户直接上下级关系
+	DelHierarchy(context.Context, *MultiHierarchyRequest) (*v1.BigNum, error)
+	// 查询单个租户直接上下级关系
+	QueryOneHierarchy(context.Context, *QueryHierarchyRequest) (*HierarchyDetailReply, error)
+	// 查询租户直接上下级关系
+	QueryHierarchy(context.Context, *QueryHierarchyRequest) (*HierarchyMultiReply, error)
+	// 查询租户直接上下级关系数量
+	CountHierarchy(context.Context, *QueryHierarchyRequest) (*v1.BigNum, error)
+	// 获取租户直接上下级关系列表
+	ListHierarchy(context.Context, *ListHierarchyRequest) (*HierarchyListReply, error)
+	// 获取所有租户直接上下级关系
+	AllHierarchy(context.Context, *AllHierarchyRequest) (*HierarchyMultiReply, error)
+	// 恢复租户注册归档
+	RestoreJoin(context.Context, *RestoreJoinRequest) (*JoinDetailReply, error)
 	// 编辑租户注册
 	EditJoin(context.Context, *EditJoinRequest) (*JoinDetailReply, error)
 	// 获取租户注册详情
 	DetailJoin(context.Context, *OneJoinRequest) (*JoinDetailReply, error)
 	// 获取多个租户注册详情
 	MultiJoin(context.Context, *MultiJoinRequest) (*JoinMultiReply, error)
-	// 删除租户注册
-	DelOneJoin(context.Context, *OneJoinRequest) (*v1.BigNum, error)
 	// 批量删除租户注册
 	DelJoin(context.Context, *MultiJoinRequest) (*v1.BigNum, error)
 	// 查询单个租户注册
@@ -1335,22 +1197,12 @@ type BaseTenantManageServer interface {
 	CountRealm(context.Context, *QueryRealmRequest) (*v1.BigNum, error)
 	// 获取渠道表列表
 	ListRealm(context.Context, *ListRealmRequest) (*RealmListReply, error)
-	// 启用渠道表
-	EnableOneRealm(context.Context, *OneRealmRequest) (*RealmDetailReply, error)
-	// 禁用渠道表
-	DisableOneRealm(context.Context, *OneRealmRequest) (*RealmDetailReply, error)
+	// 获取所有渠道表
+	AllRealm(context.Context, *AllRealmRequest) (*RealmRowsReply, error)
 	// 批量启用渠道表
 	EnableRealm(context.Context, *MultiRealmRequest) (*v1.BigNum, error)
-	// 获取渠道表详情缓存
-	GetRealmCache(context.Context, *OneRealmRequest) (*RealmDetailReply, error)
-	// 设置渠道表详情缓存
-	SetRealmCache(context.Context, *OneRealmRequest) (*v1.Bool, error)
-	// 批量获取渠道表详情缓存
-	MGetRealmCache(context.Context, *MultiRealmRequest) (*RealmMultiReply, error)
-	// 批量设置渠道表详情缓存
-	MSetRealmCache(context.Context, *MultiRealmRequest) (*v1.Bool, error)
-	// 批量删除渠道表详情缓存
-	DelRealmCache(context.Context, *MultiRealmRequest) (*v1.Bool, error)
+	// 批量禁用渠道表
+	DisableRealm(context.Context, *MultiRealmRequest) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddRealm(context.Context, *AddRealmRequest) (*RealmDetailReply, error)
 	// 创建或克隆新草稿
@@ -1375,18 +1227,30 @@ type BaseTenantManageServer interface {
 	CountRealmVersion(context.Context, *QueryRealmVersionRequest) (*v1.BigNum, error)
 	// 获取渠道品牌版本列表
 	ListRealmVersion(context.Context, *ListRealmVersionRequest) (*RealmVersionListReply, error)
-	// 获取渠道品牌版本详情缓存
-	GetRealmVersionCache(context.Context, *OneRealmVersionRequest) (*RealmVersionDetailReply, error)
-	// 设置渠道品牌版本详情缓存
-	SetRealmVersionCache(context.Context, *OneRealmVersionRequest) (*v1.Bool, error)
-	// 批量获取渠道品牌版本详情缓存
-	MGetRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*RealmVersionMultiReply, error)
-	// 批量设置渠道品牌版本详情缓存
-	MSetRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*v1.Bool, error)
-	// 批量删除渠道品牌版本详情缓存
-	DelRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*v1.Bool, error)
 	// 编辑版本控制元数据
 	EditRealmVersionMetadata(context.Context, *EditRealmVersionMetadataRequest) (*RealmVersionDetailReply, error)
+	// 添加租户供应商关系
+	AddSupplier(context.Context, *AddSupplierRequest) (*SupplierDetailReply, error)
+	// 编辑租户供应商关系
+	EditSupplier(context.Context, *EditSupplierRequest) (*SupplierDetailReply, error)
+	// 获取租户供应商关系详情
+	DetailSupplier(context.Context, *OneSupplierRequest) (*SupplierDetailReply, error)
+	// 获取多个租户供应商关系详情
+	MultiSupplier(context.Context, *MultiSupplierRequest) (*SupplierMultiReply, error)
+	// 批量删除租户供应商关系
+	DelSupplier(context.Context, *MultiSupplierRequest) (*v1.BigNum, error)
+	// 查询单个租户供应商关系
+	QueryOneSupplier(context.Context, *QuerySupplierRequest) (*SupplierDetailReply, error)
+	// 查询租户供应商关系
+	QuerySupplier(context.Context, *QuerySupplierRequest) (*SupplierMultiReply, error)
+	// 查询租户供应商关系数量
+	CountSupplier(context.Context, *QuerySupplierRequest) (*v1.BigNum, error)
+	// 获取租户供应商关系列表
+	ListSupplier(context.Context, *ListSupplierRequest) (*SupplierListReply, error)
+	// 获取所有租户供应商关系
+	AllSupplier(context.Context, *AllSupplierRequest) (*SupplierMultiReply, error)
+	// 恢复租户归档
+	RestoreTenant(context.Context, *RestoreTenantRequest) (*TenantDetailReply, error)
 	// 添加租户
 	AddTenant(context.Context, *AddTenantRequest) (*TenantDetailReply, error)
 	// 批量添加租户
@@ -1399,8 +1263,6 @@ type BaseTenantManageServer interface {
 	DetailTenant(context.Context, *OneTenantRequest) (*TenantDetailReply, error)
 	// 获取多个租户详情
 	MultiTenant(context.Context, *MultiTenantRequest) (*TenantMultiReply, error)
-	// 删除租户
-	DelOneTenant(context.Context, *OneTenantRequest) (*v1.BigNum, error)
 	// 批量删除租户
 	DelTenant(context.Context, *MultiTenantRequest) (*v1.BigNum, error)
 	// 查询单个租户
@@ -1411,10 +1273,6 @@ type BaseTenantManageServer interface {
 	CountTenant(context.Context, *QueryTenantRequest) (*v1.BigNum, error)
 	// 获取租户列表
 	ListTenant(context.Context, *ListTenantRequest) (*TenantListReply, error)
-	// 启用租户
-	EnableOneTenant(context.Context, *OneTenantRequest) (*TenantDetailReply, error)
-	// 禁用租户
-	DisableOneTenant(context.Context, *OneTenantRequest) (*TenantDetailReply, error)
 	// 批量启用租户
 	EnableTenant(context.Context, *MultiTenantRequest) (*v1.BigNum, error)
 	// 批量禁用租户
@@ -1431,44 +1289,6 @@ type BaseTenantManageServer interface {
 	DelTenantCache(context.Context, *MultiTenantRequest) (*v1.Bool, error)
 	// 搜索Tenant
 	SearchTenant(context.Context, *SearchTenantRequest) (*SearchTenantReply, error)
-	// 添加租户直接上下级关系
-	AddTenantHierarchy(context.Context, *AddTenantHierarchyRequest) (*TenantHierarchyDetailReply, error)
-	// 获取租户直接上下级关系详情
-	DetailTenantHierarchy(context.Context, *OneTenantHierarchyRequest) (*TenantHierarchyDetailReply, error)
-	// 获取多个租户直接上下级关系详情
-	MultiTenantHierarchy(context.Context, *MultiTenantHierarchyRequest) (*TenantHierarchyMultiReply, error)
-	// 删除租户直接上下级关系
-	DelOneTenantHierarchy(context.Context, *OneTenantHierarchyRequest) (*v1.BigNum, error)
-	// 批量删除租户直接上下级关系
-	DelTenantHierarchy(context.Context, *MultiTenantHierarchyRequest) (*v1.BigNum, error)
-	// 查询单个租户直接上下级关系
-	QueryOneTenantHierarchy(context.Context, *QueryTenantHierarchyRequest) (*TenantHierarchyDetailReply, error)
-	// 查询租户直接上下级关系
-	QueryTenantHierarchy(context.Context, *QueryTenantHierarchyRequest) (*TenantHierarchyMultiReply, error)
-	// 查询租户直接上下级关系数量
-	CountTenantHierarchy(context.Context, *QueryTenantHierarchyRequest) (*v1.BigNum, error)
-	// 获取租户直接上下级关系列表
-	ListTenantHierarchy(context.Context, *ListTenantHierarchyRequest) (*TenantHierarchyListReply, error)
-	// 添加租户供应商关系
-	AddTenantSupplier(context.Context, *AddTenantSupplierRequest) (*TenantSupplierDetailReply, error)
-	// 编辑租户供应商关系
-	EditTenantSupplier(context.Context, *EditTenantSupplierRequest) (*TenantSupplierDetailReply, error)
-	// 获取租户供应商关系详情
-	DetailTenantSupplier(context.Context, *OneTenantSupplierRequest) (*TenantSupplierDetailReply, error)
-	// 获取多个租户供应商关系详情
-	MultiTenantSupplier(context.Context, *MultiTenantSupplierRequest) (*TenantSupplierMultiReply, error)
-	// 删除租户供应商关系
-	DelOneTenantSupplier(context.Context, *OneTenantSupplierRequest) (*v1.BigNum, error)
-	// 批量删除租户供应商关系
-	DelTenantSupplier(context.Context, *MultiTenantSupplierRequest) (*v1.BigNum, error)
-	// 查询单个租户供应商关系
-	QueryOneTenantSupplier(context.Context, *QueryTenantSupplierRequest) (*TenantSupplierDetailReply, error)
-	// 查询租户供应商关系
-	QueryTenantSupplier(context.Context, *QueryTenantSupplierRequest) (*TenantSupplierMultiReply, error)
-	// 查询租户供应商关系数量
-	CountTenantSupplier(context.Context, *QueryTenantSupplierRequest) (*v1.BigNum, error)
-	// 获取租户供应商关系列表
-	ListTenantSupplier(context.Context, *ListTenantSupplierRequest) (*TenantSupplierListReply, error)
 	mustEmbedUnimplementedBaseTenantManageServer()
 }
 
@@ -1518,6 +1338,36 @@ func (UnimplementedBaseTenantManageServer) CountCoopRelationRequest(context.Cont
 func (UnimplementedBaseTenantManageServer) ListCoopRelationRequest(context.Context, *ListCoopRelationRequestRequest) (*CoopRelationRequestListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListCoopRelationRequest not implemented")
 }
+func (UnimplementedBaseTenantManageServer) AddHierarchy(context.Context, *AddHierarchyRequest) (*HierarchyDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddHierarchy not implemented")
+}
+func (UnimplementedBaseTenantManageServer) DetailHierarchy(context.Context, *OneHierarchyRequest) (*HierarchyDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailHierarchy not implemented")
+}
+func (UnimplementedBaseTenantManageServer) MultiHierarchy(context.Context, *MultiHierarchyRequest) (*HierarchyMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiHierarchy not implemented")
+}
+func (UnimplementedBaseTenantManageServer) DelHierarchy(context.Context, *MultiHierarchyRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelHierarchy not implemented")
+}
+func (UnimplementedBaseTenantManageServer) QueryOneHierarchy(context.Context, *QueryHierarchyRequest) (*HierarchyDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneHierarchy not implemented")
+}
+func (UnimplementedBaseTenantManageServer) QueryHierarchy(context.Context, *QueryHierarchyRequest) (*HierarchyMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryHierarchy not implemented")
+}
+func (UnimplementedBaseTenantManageServer) CountHierarchy(context.Context, *QueryHierarchyRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountHierarchy not implemented")
+}
+func (UnimplementedBaseTenantManageServer) ListHierarchy(context.Context, *ListHierarchyRequest) (*HierarchyListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListHierarchy not implemented")
+}
+func (UnimplementedBaseTenantManageServer) AllHierarchy(context.Context, *AllHierarchyRequest) (*HierarchyMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllHierarchy not implemented")
+}
+func (UnimplementedBaseTenantManageServer) RestoreJoin(context.Context, *RestoreJoinRequest) (*JoinDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreJoin not implemented")
+}
 func (UnimplementedBaseTenantManageServer) EditJoin(context.Context, *EditJoinRequest) (*JoinDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditJoin not implemented")
 }
@@ -1526,9 +1376,6 @@ func (UnimplementedBaseTenantManageServer) DetailJoin(context.Context, *OneJoinR
 }
 func (UnimplementedBaseTenantManageServer) MultiJoin(context.Context, *MultiJoinRequest) (*JoinMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiJoin not implemented")
-}
-func (UnimplementedBaseTenantManageServer) DelOneJoin(context.Context, *OneJoinRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneJoin not implemented")
 }
 func (UnimplementedBaseTenantManageServer) DelJoin(context.Context, *MultiJoinRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelJoin not implemented")
@@ -1563,29 +1410,14 @@ func (UnimplementedBaseTenantManageServer) CountRealm(context.Context, *QueryRea
 func (UnimplementedBaseTenantManageServer) ListRealm(context.Context, *ListRealmRequest) (*RealmListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListRealm not implemented")
 }
-func (UnimplementedBaseTenantManageServer) EnableOneRealm(context.Context, *OneRealmRequest) (*RealmDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableOneRealm not implemented")
-}
-func (UnimplementedBaseTenantManageServer) DisableOneRealm(context.Context, *OneRealmRequest) (*RealmDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableOneRealm not implemented")
+func (UnimplementedBaseTenantManageServer) AllRealm(context.Context, *AllRealmRequest) (*RealmRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllRealm not implemented")
 }
 func (UnimplementedBaseTenantManageServer) EnableRealm(context.Context, *MultiRealmRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnableRealm not implemented")
 }
-func (UnimplementedBaseTenantManageServer) GetRealmCache(context.Context, *OneRealmRequest) (*RealmDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetRealmCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) SetRealmCache(context.Context, *OneRealmRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetRealmCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) MGetRealmCache(context.Context, *MultiRealmRequest) (*RealmMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetRealmCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) MSetRealmCache(context.Context, *MultiRealmRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetRealmCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) DelRealmCache(context.Context, *MultiRealmRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelRealmCache not implemented")
+func (UnimplementedBaseTenantManageServer) DisableRealm(context.Context, *MultiRealmRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableRealm not implemented")
 }
 func (UnimplementedBaseTenantManageServer) AddRealm(context.Context, *AddRealmRequest) (*RealmDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddRealm not implemented")
@@ -1623,23 +1455,41 @@ func (UnimplementedBaseTenantManageServer) CountRealmVersion(context.Context, *Q
 func (UnimplementedBaseTenantManageServer) ListRealmVersion(context.Context, *ListRealmVersionRequest) (*RealmVersionListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListRealmVersion not implemented")
 }
-func (UnimplementedBaseTenantManageServer) GetRealmVersionCache(context.Context, *OneRealmVersionRequest) (*RealmVersionDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetRealmVersionCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) SetRealmVersionCache(context.Context, *OneRealmVersionRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetRealmVersionCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) MGetRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*RealmVersionMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MGetRealmVersionCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) MSetRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method MSetRealmVersionCache not implemented")
-}
-func (UnimplementedBaseTenantManageServer) DelRealmVersionCache(context.Context, *MultiRealmVersionRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelRealmVersionCache not implemented")
-}
 func (UnimplementedBaseTenantManageServer) EditRealmVersionMetadata(context.Context, *EditRealmVersionMetadataRequest) (*RealmVersionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditRealmVersionMetadata not implemented")
+}
+func (UnimplementedBaseTenantManageServer) AddSupplier(context.Context, *AddSupplierRequest) (*SupplierDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddSupplier not implemented")
+}
+func (UnimplementedBaseTenantManageServer) EditSupplier(context.Context, *EditSupplierRequest) (*SupplierDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditSupplier not implemented")
+}
+func (UnimplementedBaseTenantManageServer) DetailSupplier(context.Context, *OneSupplierRequest) (*SupplierDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailSupplier not implemented")
+}
+func (UnimplementedBaseTenantManageServer) MultiSupplier(context.Context, *MultiSupplierRequest) (*SupplierMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiSupplier not implemented")
+}
+func (UnimplementedBaseTenantManageServer) DelSupplier(context.Context, *MultiSupplierRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelSupplier not implemented")
+}
+func (UnimplementedBaseTenantManageServer) QueryOneSupplier(context.Context, *QuerySupplierRequest) (*SupplierDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneSupplier not implemented")
+}
+func (UnimplementedBaseTenantManageServer) QuerySupplier(context.Context, *QuerySupplierRequest) (*SupplierMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QuerySupplier not implemented")
+}
+func (UnimplementedBaseTenantManageServer) CountSupplier(context.Context, *QuerySupplierRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountSupplier not implemented")
+}
+func (UnimplementedBaseTenantManageServer) ListSupplier(context.Context, *ListSupplierRequest) (*SupplierListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSupplier not implemented")
+}
+func (UnimplementedBaseTenantManageServer) AllSupplier(context.Context, *AllSupplierRequest) (*SupplierMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllSupplier not implemented")
+}
+func (UnimplementedBaseTenantManageServer) RestoreTenant(context.Context, *RestoreTenantRequest) (*TenantDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreTenant not implemented")
 }
 func (UnimplementedBaseTenantManageServer) AddTenant(context.Context, *AddTenantRequest) (*TenantDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddTenant not implemented")
@@ -1659,9 +1509,6 @@ func (UnimplementedBaseTenantManageServer) DetailTenant(context.Context, *OneTen
 func (UnimplementedBaseTenantManageServer) MultiTenant(context.Context, *MultiTenantRequest) (*TenantMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiTenant not implemented")
 }
-func (UnimplementedBaseTenantManageServer) DelOneTenant(context.Context, *OneTenantRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneTenant not implemented")
-}
 func (UnimplementedBaseTenantManageServer) DelTenant(context.Context, *MultiTenantRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelTenant not implemented")
 }
@@ -1676,12 +1523,6 @@ func (UnimplementedBaseTenantManageServer) CountTenant(context.Context, *QueryTe
 }
 func (UnimplementedBaseTenantManageServer) ListTenant(context.Context, *ListTenantRequest) (*TenantListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListTenant not implemented")
-}
-func (UnimplementedBaseTenantManageServer) EnableOneTenant(context.Context, *OneTenantRequest) (*TenantDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableOneTenant not implemented")
-}
-func (UnimplementedBaseTenantManageServer) DisableOneTenant(context.Context, *OneTenantRequest) (*TenantDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableOneTenant not implemented")
 }
 func (UnimplementedBaseTenantManageServer) EnableTenant(context.Context, *MultiTenantRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnableTenant not implemented")
@@ -1706,63 +1547,6 @@ func (UnimplementedBaseTenantManageServer) DelTenantCache(context.Context, *Mult
 }
 func (UnimplementedBaseTenantManageServer) SearchTenant(context.Context, *SearchTenantRequest) (*SearchTenantReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method SearchTenant not implemented")
-}
-func (UnimplementedBaseTenantManageServer) AddTenantHierarchy(context.Context, *AddTenantHierarchyRequest) (*TenantHierarchyDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddTenantHierarchy not implemented")
-}
-func (UnimplementedBaseTenantManageServer) DetailTenantHierarchy(context.Context, *OneTenantHierarchyRequest) (*TenantHierarchyDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailTenantHierarchy not implemented")
-}
-func (UnimplementedBaseTenantManageServer) MultiTenantHierarchy(context.Context, *MultiTenantHierarchyRequest) (*TenantHierarchyMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiTenantHierarchy not implemented")
-}
-func (UnimplementedBaseTenantManageServer) DelOneTenantHierarchy(context.Context, *OneTenantHierarchyRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneTenantHierarchy not implemented")
-}
-func (UnimplementedBaseTenantManageServer) DelTenantHierarchy(context.Context, *MultiTenantHierarchyRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelTenantHierarchy not implemented")
-}
-func (UnimplementedBaseTenantManageServer) QueryOneTenantHierarchy(context.Context, *QueryTenantHierarchyRequest) (*TenantHierarchyDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneTenantHierarchy not implemented")
-}
-func (UnimplementedBaseTenantManageServer) QueryTenantHierarchy(context.Context, *QueryTenantHierarchyRequest) (*TenantHierarchyMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryTenantHierarchy not implemented")
-}
-func (UnimplementedBaseTenantManageServer) CountTenantHierarchy(context.Context, *QueryTenantHierarchyRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountTenantHierarchy not implemented")
-}
-func (UnimplementedBaseTenantManageServer) ListTenantHierarchy(context.Context, *ListTenantHierarchyRequest) (*TenantHierarchyListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListTenantHierarchy not implemented")
-}
-func (UnimplementedBaseTenantManageServer) AddTenantSupplier(context.Context, *AddTenantSupplierRequest) (*TenantSupplierDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddTenantSupplier not implemented")
-}
-func (UnimplementedBaseTenantManageServer) EditTenantSupplier(context.Context, *EditTenantSupplierRequest) (*TenantSupplierDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditTenantSupplier not implemented")
-}
-func (UnimplementedBaseTenantManageServer) DetailTenantSupplier(context.Context, *OneTenantSupplierRequest) (*TenantSupplierDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailTenantSupplier not implemented")
-}
-func (UnimplementedBaseTenantManageServer) MultiTenantSupplier(context.Context, *MultiTenantSupplierRequest) (*TenantSupplierMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiTenantSupplier not implemented")
-}
-func (UnimplementedBaseTenantManageServer) DelOneTenantSupplier(context.Context, *OneTenantSupplierRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneTenantSupplier not implemented")
-}
-func (UnimplementedBaseTenantManageServer) DelTenantSupplier(context.Context, *MultiTenantSupplierRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelTenantSupplier not implemented")
-}
-func (UnimplementedBaseTenantManageServer) QueryOneTenantSupplier(context.Context, *QueryTenantSupplierRequest) (*TenantSupplierDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneTenantSupplier not implemented")
-}
-func (UnimplementedBaseTenantManageServer) QueryTenantSupplier(context.Context, *QueryTenantSupplierRequest) (*TenantSupplierMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryTenantSupplier not implemented")
-}
-func (UnimplementedBaseTenantManageServer) CountTenantSupplier(context.Context, *QueryTenantSupplierRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountTenantSupplier not implemented")
-}
-func (UnimplementedBaseTenantManageServer) ListTenantSupplier(context.Context, *ListTenantSupplierRequest) (*TenantSupplierListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListTenantSupplier not implemented")
 }
 func (UnimplementedBaseTenantManageServer) mustEmbedUnimplementedBaseTenantManageServer() {}
 func (UnimplementedBaseTenantManageServer) testEmbeddedByValue()                          {}
@@ -2019,6 +1803,186 @@ func _BaseTenantManage_ListCoopRelationRequest_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseTenantManage_AddHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddHierarchyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).AddHierarchy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_AddHierarchy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).AddHierarchy(ctx, req.(*AddHierarchyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_DetailHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneHierarchyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).DetailHierarchy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_DetailHierarchy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).DetailHierarchy(ctx, req.(*OneHierarchyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_MultiHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiHierarchyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).MultiHierarchy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_MultiHierarchy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).MultiHierarchy(ctx, req.(*MultiHierarchyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_DelHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiHierarchyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).DelHierarchy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_DelHierarchy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).DelHierarchy(ctx, req.(*MultiHierarchyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_QueryOneHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryHierarchyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).QueryOneHierarchy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_QueryOneHierarchy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).QueryOneHierarchy(ctx, req.(*QueryHierarchyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_QueryHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryHierarchyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).QueryHierarchy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_QueryHierarchy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).QueryHierarchy(ctx, req.(*QueryHierarchyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_CountHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryHierarchyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).CountHierarchy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_CountHierarchy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).CountHierarchy(ctx, req.(*QueryHierarchyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_ListHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListHierarchyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).ListHierarchy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_ListHierarchy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).ListHierarchy(ctx, req.(*ListHierarchyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_AllHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllHierarchyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).AllHierarchy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_AllHierarchy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).AllHierarchy(ctx, req.(*AllHierarchyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_RestoreJoin_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreJoinRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).RestoreJoin(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_RestoreJoin_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).RestoreJoin(ctx, req.(*RestoreJoinRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseTenantManage_EditJoin_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditJoinRequest)
 	if err := dec(in); err != nil {
@@ -2069,24 +2033,6 @@ func _BaseTenantManage_MultiJoin_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseTenantManageServer).MultiJoin(ctx, req.(*MultiJoinRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_DelOneJoin_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneJoinRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DelOneJoin(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DelOneJoin_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DelOneJoin(ctx, req.(*OneJoinRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2289,38 +2235,20 @@ func _BaseTenantManage_ListRealm_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseTenantManage_EnableOneRealm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneRealmRequest)
+func _BaseTenantManage_AllRealm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllRealmRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseTenantManageServer).EnableOneRealm(ctx, in)
+		return srv.(BaseTenantManageServer).AllRealm(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseTenantManage_EnableOneRealm_FullMethodName,
+		FullMethod: BaseTenantManage_AllRealm_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).EnableOneRealm(ctx, req.(*OneRealmRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_DisableOneRealm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneRealmRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DisableOneRealm(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DisableOneRealm_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DisableOneRealm(ctx, req.(*OneRealmRequest))
+		return srv.(BaseTenantManageServer).AllRealm(ctx, req.(*AllRealmRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2343,92 +2271,20 @@ func _BaseTenantManage_EnableRealm_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseTenantManage_GetRealmCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneRealmRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).GetRealmCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_GetRealmCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).GetRealmCache(ctx, req.(*OneRealmRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_SetRealmCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneRealmRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).SetRealmCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_SetRealmCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).SetRealmCache(ctx, req.(*OneRealmRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_MGetRealmCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _BaseTenantManage_DisableRealm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(MultiRealmRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseTenantManageServer).MGetRealmCache(ctx, in)
+		return srv.(BaseTenantManageServer).DisableRealm(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseTenantManage_MGetRealmCache_FullMethodName,
+		FullMethod: BaseTenantManage_DisableRealm_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).MGetRealmCache(ctx, req.(*MultiRealmRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_MSetRealmCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiRealmRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).MSetRealmCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_MSetRealmCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).MSetRealmCache(ctx, req.(*MultiRealmRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_DelRealmCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiRealmRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DelRealmCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DelRealmCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DelRealmCache(ctx, req.(*MultiRealmRequest))
+		return srv.(BaseTenantManageServer).DisableRealm(ctx, req.(*MultiRealmRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2649,96 +2505,6 @@ func _BaseTenantManage_ListRealmVersion_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseTenantManage_GetRealmVersionCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneRealmVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).GetRealmVersionCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_GetRealmVersionCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).GetRealmVersionCache(ctx, req.(*OneRealmVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_SetRealmVersionCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneRealmVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).SetRealmVersionCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_SetRealmVersionCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).SetRealmVersionCache(ctx, req.(*OneRealmVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_MGetRealmVersionCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiRealmVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).MGetRealmVersionCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_MGetRealmVersionCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).MGetRealmVersionCache(ctx, req.(*MultiRealmVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_MSetRealmVersionCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiRealmVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).MSetRealmVersionCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_MSetRealmVersionCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).MSetRealmVersionCache(ctx, req.(*MultiRealmVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_DelRealmVersionCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiRealmVersionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DelRealmVersionCache(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DelRealmVersionCache_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DelRealmVersionCache(ctx, req.(*MultiRealmVersionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseTenantManage_EditRealmVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditRealmVersionMetadataRequest)
 	if err := dec(in); err != nil {
@@ -2753,6 +2519,204 @@ func _BaseTenantManage_EditRealmVersionMetadata_Handler(srv interface{}, ctx con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseTenantManageServer).EditRealmVersionMetadata(ctx, req.(*EditRealmVersionMetadataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_AddSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddSupplierRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).AddSupplier(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_AddSupplier_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).AddSupplier(ctx, req.(*AddSupplierRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_EditSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditSupplierRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).EditSupplier(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_EditSupplier_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).EditSupplier(ctx, req.(*EditSupplierRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_DetailSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneSupplierRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).DetailSupplier(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_DetailSupplier_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).DetailSupplier(ctx, req.(*OneSupplierRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_MultiSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiSupplierRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).MultiSupplier(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_MultiSupplier_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).MultiSupplier(ctx, req.(*MultiSupplierRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_DelSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiSupplierRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).DelSupplier(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_DelSupplier_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).DelSupplier(ctx, req.(*MultiSupplierRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_QueryOneSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuerySupplierRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).QueryOneSupplier(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_QueryOneSupplier_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).QueryOneSupplier(ctx, req.(*QuerySupplierRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_QuerySupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuerySupplierRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).QuerySupplier(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_QuerySupplier_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).QuerySupplier(ctx, req.(*QuerySupplierRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_CountSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuerySupplierRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).CountSupplier(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_CountSupplier_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).CountSupplier(ctx, req.(*QuerySupplierRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_ListSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSupplierRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).ListSupplier(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_ListSupplier_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).ListSupplier(ctx, req.(*ListSupplierRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_AllSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllSupplierRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).AllSupplier(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_AllSupplier_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).AllSupplier(ctx, req.(*AllSupplierRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManage_RestoreTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreTenantRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManageServer).RestoreTenant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManage_RestoreTenant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManageServer).RestoreTenant(ctx, req.(*RestoreTenantRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2865,24 +2829,6 @@ func _BaseTenantManage_MultiTenant_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseTenantManage_DelOneTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DelOneTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DelOneTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DelOneTenant(ctx, req.(*OneTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseTenantManage_DelTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(MultiTenantRequest)
 	if err := dec(in); err != nil {
@@ -2969,42 +2915,6 @@ func _BaseTenantManage_ListTenant_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseTenantManageServer).ListTenant(ctx, req.(*ListTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_EnableOneTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).EnableOneTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_EnableOneTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).EnableOneTenant(ctx, req.(*OneTenantRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_DisableOneTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTenantRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DisableOneTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DisableOneTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DisableOneTenant(ctx, req.(*OneTenantRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3153,348 +3063,6 @@ func _BaseTenantManage_SearchTenant_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseTenantManage_AddTenantHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddTenantHierarchyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).AddTenantHierarchy(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_AddTenantHierarchy_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).AddTenantHierarchy(ctx, req.(*AddTenantHierarchyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_DetailTenantHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTenantHierarchyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DetailTenantHierarchy(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DetailTenantHierarchy_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DetailTenantHierarchy(ctx, req.(*OneTenantHierarchyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_MultiTenantHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTenantHierarchyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).MultiTenantHierarchy(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_MultiTenantHierarchy_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).MultiTenantHierarchy(ctx, req.(*MultiTenantHierarchyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_DelOneTenantHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTenantHierarchyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DelOneTenantHierarchy(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DelOneTenantHierarchy_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DelOneTenantHierarchy(ctx, req.(*OneTenantHierarchyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_DelTenantHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTenantHierarchyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DelTenantHierarchy(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DelTenantHierarchy_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DelTenantHierarchy(ctx, req.(*MultiTenantHierarchyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_QueryOneTenantHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryTenantHierarchyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).QueryOneTenantHierarchy(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_QueryOneTenantHierarchy_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).QueryOneTenantHierarchy(ctx, req.(*QueryTenantHierarchyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_QueryTenantHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryTenantHierarchyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).QueryTenantHierarchy(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_QueryTenantHierarchy_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).QueryTenantHierarchy(ctx, req.(*QueryTenantHierarchyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_CountTenantHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryTenantHierarchyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).CountTenantHierarchy(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_CountTenantHierarchy_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).CountTenantHierarchy(ctx, req.(*QueryTenantHierarchyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_ListTenantHierarchy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListTenantHierarchyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).ListTenantHierarchy(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_ListTenantHierarchy_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).ListTenantHierarchy(ctx, req.(*ListTenantHierarchyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_AddTenantSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddTenantSupplierRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).AddTenantSupplier(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_AddTenantSupplier_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).AddTenantSupplier(ctx, req.(*AddTenantSupplierRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_EditTenantSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EditTenantSupplierRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).EditTenantSupplier(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_EditTenantSupplier_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).EditTenantSupplier(ctx, req.(*EditTenantSupplierRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_DetailTenantSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTenantSupplierRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DetailTenantSupplier(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DetailTenantSupplier_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DetailTenantSupplier(ctx, req.(*OneTenantSupplierRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_MultiTenantSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTenantSupplierRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).MultiTenantSupplier(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_MultiTenantSupplier_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).MultiTenantSupplier(ctx, req.(*MultiTenantSupplierRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_DelOneTenantSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneTenantSupplierRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DelOneTenantSupplier(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DelOneTenantSupplier_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DelOneTenantSupplier(ctx, req.(*OneTenantSupplierRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_DelTenantSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiTenantSupplierRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).DelTenantSupplier(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_DelTenantSupplier_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).DelTenantSupplier(ctx, req.(*MultiTenantSupplierRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_QueryOneTenantSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryTenantSupplierRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).QueryOneTenantSupplier(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_QueryOneTenantSupplier_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).QueryOneTenantSupplier(ctx, req.(*QueryTenantSupplierRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_QueryTenantSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryTenantSupplierRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).QueryTenantSupplier(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_QueryTenantSupplier_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).QueryTenantSupplier(ctx, req.(*QueryTenantSupplierRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_CountTenantSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryTenantSupplierRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).CountTenantSupplier(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_CountTenantSupplier_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).CountTenantSupplier(ctx, req.(*QueryTenantSupplierRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseTenantManage_ListTenantSupplier_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListTenantSupplierRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseTenantManageServer).ListTenantSupplier(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseTenantManage_ListTenantSupplier_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManageServer).ListTenantSupplier(ctx, req.(*ListTenantSupplierRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // BaseTenantManage_ServiceDesc is the grpc.ServiceDesc for BaseTenantManage service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3555,6 +3123,46 @@ var BaseTenantManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseTenantManage_ListCoopRelationRequest_Handler,
 		},
 		{
+			MethodName: "AddHierarchy",
+			Handler:    _BaseTenantManage_AddHierarchy_Handler,
+		},
+		{
+			MethodName: "DetailHierarchy",
+			Handler:    _BaseTenantManage_DetailHierarchy_Handler,
+		},
+		{
+			MethodName: "MultiHierarchy",
+			Handler:    _BaseTenantManage_MultiHierarchy_Handler,
+		},
+		{
+			MethodName: "DelHierarchy",
+			Handler:    _BaseTenantManage_DelHierarchy_Handler,
+		},
+		{
+			MethodName: "QueryOneHierarchy",
+			Handler:    _BaseTenantManage_QueryOneHierarchy_Handler,
+		},
+		{
+			MethodName: "QueryHierarchy",
+			Handler:    _BaseTenantManage_QueryHierarchy_Handler,
+		},
+		{
+			MethodName: "CountHierarchy",
+			Handler:    _BaseTenantManage_CountHierarchy_Handler,
+		},
+		{
+			MethodName: "ListHierarchy",
+			Handler:    _BaseTenantManage_ListHierarchy_Handler,
+		},
+		{
+			MethodName: "AllHierarchy",
+			Handler:    _BaseTenantManage_AllHierarchy_Handler,
+		},
+		{
+			MethodName: "RestoreJoin",
+			Handler:    _BaseTenantManage_RestoreJoin_Handler,
+		},
+		{
 			MethodName: "EditJoin",
 			Handler:    _BaseTenantManage_EditJoin_Handler,
 		},
@@ -3565,10 +3173,6 @@ var BaseTenantManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MultiJoin",
 			Handler:    _BaseTenantManage_MultiJoin_Handler,
-		},
-		{
-			MethodName: "DelOneJoin",
-			Handler:    _BaseTenantManage_DelOneJoin_Handler,
 		},
 		{
 			MethodName: "DelJoin",
@@ -3615,36 +3219,16 @@ var BaseTenantManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseTenantManage_ListRealm_Handler,
 		},
 		{
-			MethodName: "EnableOneRealm",
-			Handler:    _BaseTenantManage_EnableOneRealm_Handler,
-		},
-		{
-			MethodName: "DisableOneRealm",
-			Handler:    _BaseTenantManage_DisableOneRealm_Handler,
+			MethodName: "AllRealm",
+			Handler:    _BaseTenantManage_AllRealm_Handler,
 		},
 		{
 			MethodName: "EnableRealm",
 			Handler:    _BaseTenantManage_EnableRealm_Handler,
 		},
 		{
-			MethodName: "GetRealmCache",
-			Handler:    _BaseTenantManage_GetRealmCache_Handler,
-		},
-		{
-			MethodName: "SetRealmCache",
-			Handler:    _BaseTenantManage_SetRealmCache_Handler,
-		},
-		{
-			MethodName: "MGetRealmCache",
-			Handler:    _BaseTenantManage_MGetRealmCache_Handler,
-		},
-		{
-			MethodName: "MSetRealmCache",
-			Handler:    _BaseTenantManage_MSetRealmCache_Handler,
-		},
-		{
-			MethodName: "DelRealmCache",
-			Handler:    _BaseTenantManage_DelRealmCache_Handler,
+			MethodName: "DisableRealm",
+			Handler:    _BaseTenantManage_DisableRealm_Handler,
 		},
 		{
 			MethodName: "AddRealm",
@@ -3695,28 +3279,52 @@ var BaseTenantManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseTenantManage_ListRealmVersion_Handler,
 		},
 		{
-			MethodName: "GetRealmVersionCache",
-			Handler:    _BaseTenantManage_GetRealmVersionCache_Handler,
-		},
-		{
-			MethodName: "SetRealmVersionCache",
-			Handler:    _BaseTenantManage_SetRealmVersionCache_Handler,
-		},
-		{
-			MethodName: "MGetRealmVersionCache",
-			Handler:    _BaseTenantManage_MGetRealmVersionCache_Handler,
-		},
-		{
-			MethodName: "MSetRealmVersionCache",
-			Handler:    _BaseTenantManage_MSetRealmVersionCache_Handler,
-		},
-		{
-			MethodName: "DelRealmVersionCache",
-			Handler:    _BaseTenantManage_DelRealmVersionCache_Handler,
-		},
-		{
 			MethodName: "EditRealmVersionMetadata",
 			Handler:    _BaseTenantManage_EditRealmVersionMetadata_Handler,
+		},
+		{
+			MethodName: "AddSupplier",
+			Handler:    _BaseTenantManage_AddSupplier_Handler,
+		},
+		{
+			MethodName: "EditSupplier",
+			Handler:    _BaseTenantManage_EditSupplier_Handler,
+		},
+		{
+			MethodName: "DetailSupplier",
+			Handler:    _BaseTenantManage_DetailSupplier_Handler,
+		},
+		{
+			MethodName: "MultiSupplier",
+			Handler:    _BaseTenantManage_MultiSupplier_Handler,
+		},
+		{
+			MethodName: "DelSupplier",
+			Handler:    _BaseTenantManage_DelSupplier_Handler,
+		},
+		{
+			MethodName: "QueryOneSupplier",
+			Handler:    _BaseTenantManage_QueryOneSupplier_Handler,
+		},
+		{
+			MethodName: "QuerySupplier",
+			Handler:    _BaseTenantManage_QuerySupplier_Handler,
+		},
+		{
+			MethodName: "CountSupplier",
+			Handler:    _BaseTenantManage_CountSupplier_Handler,
+		},
+		{
+			MethodName: "ListSupplier",
+			Handler:    _BaseTenantManage_ListSupplier_Handler,
+		},
+		{
+			MethodName: "AllSupplier",
+			Handler:    _BaseTenantManage_AllSupplier_Handler,
+		},
+		{
+			MethodName: "RestoreTenant",
+			Handler:    _BaseTenantManage_RestoreTenant_Handler,
 		},
 		{
 			MethodName: "AddTenant",
@@ -3743,10 +3351,6 @@ var BaseTenantManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseTenantManage_MultiTenant_Handler,
 		},
 		{
-			MethodName: "DelOneTenant",
-			Handler:    _BaseTenantManage_DelOneTenant_Handler,
-		},
-		{
 			MethodName: "DelTenant",
 			Handler:    _BaseTenantManage_DelTenant_Handler,
 		},
@@ -3765,14 +3369,6 @@ var BaseTenantManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListTenant",
 			Handler:    _BaseTenantManage_ListTenant_Handler,
-		},
-		{
-			MethodName: "EnableOneTenant",
-			Handler:    _BaseTenantManage_EnableOneTenant_Handler,
-		},
-		{
-			MethodName: "DisableOneTenant",
-			Handler:    _BaseTenantManage_DisableOneTenant_Handler,
 		},
 		{
 			MethodName: "EnableTenant",
@@ -3805,82 +3401,6 @@ var BaseTenantManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SearchTenant",
 			Handler:    _BaseTenantManage_SearchTenant_Handler,
-		},
-		{
-			MethodName: "AddTenantHierarchy",
-			Handler:    _BaseTenantManage_AddTenantHierarchy_Handler,
-		},
-		{
-			MethodName: "DetailTenantHierarchy",
-			Handler:    _BaseTenantManage_DetailTenantHierarchy_Handler,
-		},
-		{
-			MethodName: "MultiTenantHierarchy",
-			Handler:    _BaseTenantManage_MultiTenantHierarchy_Handler,
-		},
-		{
-			MethodName: "DelOneTenantHierarchy",
-			Handler:    _BaseTenantManage_DelOneTenantHierarchy_Handler,
-		},
-		{
-			MethodName: "DelTenantHierarchy",
-			Handler:    _BaseTenantManage_DelTenantHierarchy_Handler,
-		},
-		{
-			MethodName: "QueryOneTenantHierarchy",
-			Handler:    _BaseTenantManage_QueryOneTenantHierarchy_Handler,
-		},
-		{
-			MethodName: "QueryTenantHierarchy",
-			Handler:    _BaseTenantManage_QueryTenantHierarchy_Handler,
-		},
-		{
-			MethodName: "CountTenantHierarchy",
-			Handler:    _BaseTenantManage_CountTenantHierarchy_Handler,
-		},
-		{
-			MethodName: "ListTenantHierarchy",
-			Handler:    _BaseTenantManage_ListTenantHierarchy_Handler,
-		},
-		{
-			MethodName: "AddTenantSupplier",
-			Handler:    _BaseTenantManage_AddTenantSupplier_Handler,
-		},
-		{
-			MethodName: "EditTenantSupplier",
-			Handler:    _BaseTenantManage_EditTenantSupplier_Handler,
-		},
-		{
-			MethodName: "DetailTenantSupplier",
-			Handler:    _BaseTenantManage_DetailTenantSupplier_Handler,
-		},
-		{
-			MethodName: "MultiTenantSupplier",
-			Handler:    _BaseTenantManage_MultiTenantSupplier_Handler,
-		},
-		{
-			MethodName: "DelOneTenantSupplier",
-			Handler:    _BaseTenantManage_DelOneTenantSupplier_Handler,
-		},
-		{
-			MethodName: "DelTenantSupplier",
-			Handler:    _BaseTenantManage_DelTenantSupplier_Handler,
-		},
-		{
-			MethodName: "QueryOneTenantSupplier",
-			Handler:    _BaseTenantManage_QueryOneTenantSupplier_Handler,
-		},
-		{
-			MethodName: "QueryTenantSupplier",
-			Handler:    _BaseTenantManage_QueryTenantSupplier_Handler,
-		},
-		{
-			MethodName: "CountTenantSupplier",
-			Handler:    _BaseTenantManage_CountTenantSupplier_Handler,
-		},
-		{
-			MethodName: "ListTenantSupplier",
-			Handler:    _BaseTenantManage_ListTenantSupplier_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

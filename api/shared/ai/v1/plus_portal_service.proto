@@ -1,0 +1,532 @@
+syntax = "proto3";
+package api.shared.ai;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "shared/ai/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;ai";
+option java_multiple_files = true;
+option java_package = "api.shared.ai";
+
+service SharedAiPortalPlus {
+  // [免权限] 修改本人会话名称
+  rpc RenameMyConversation(RenameMyConversationRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/conversation/my/rename"
+      body: "*"
+    };
+  }
+  // [免权限] 置顶或取消置顶本人会话
+  rpc SetMyConversationFavorite(SetMyConversationFavoriteRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/conversation/my/favorite"
+      body: "*"
+    };
+  }
+  // [免权限] 删除本人会话
+  rpc DeleteMyConversation(MyConversationRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/conversation/my/delete"
+      body: "*"
+    };
+  }
+  // [免权限] 提交本人消息反馈
+  rpc FeedbackMyMessage(FeedbackMyMessageRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/message/my/feedback"
+      body: "*"
+    };
+  }
+  // [免权限] 分页查询本人会话列表
+  rpc ListMyConversations(MyConversationListRequest) returns (MyConversationList) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/conversation/my/list"
+      body: "*"
+    };
+  }
+  // [免权限] 获取本人会话详情
+  rpc GetMyConversation(MyConversationRequest) returns (MyConversationInfo) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/conversation/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 分页查询本人会话消息
+  rpc ListMyMessages(MyMessageListRequest) returns (MyMessageList) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/message/my/list"
+      body: "*"
+    };
+  }
+
+  // 分页查询本租户模型摘要
+  rpc ListModels(ConsolePageRequest) returns (ResourcePage) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/listModels"
+      body: "*"
+    };
+  }
+  // 分页查询本租户供应商摘要
+  rpc ListProviders(ConsolePageRequest) returns (ResourcePage) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/listProviders"
+      body: "*"
+    };
+  }
+  // 分页查询本租户智能体摘要
+  rpc ListAgents(ConsolePageRequest) returns (ResourcePage) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/listAgents"
+      body: "*"
+    };
+  }
+  // 分页查询官方租户共享配置
+  rpc ListConfigShares(ConsolePageRequest) returns (ConfigSharePage) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/listConfigShares"
+      body: "*"
+    };
+  }
+  // 发现供应商远端可用应用
+  rpc DiscoverApplications(DiscoverApplicationsRequest) returns (DiscoverApplicationsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/discoverApplications"
+      body: "*"
+    };
+  }
+  // 测试供应商连通性与凭据配置
+  rpc TestProvider(TestProviderRequest) returns (TestProviderReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/provider/test"
+      body: "*"
+    };
+  }
+  // 查询租户可用运行配置目录
+  rpc ListAvailableConfigs(ConfigCatalogRequest) returns (ConfigCatalogReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/listAvailableConfigs"
+      body: "*"
+    };
+  }
+  // 发布官方配置跨租户共享
+  rpc PublishConfigShare(PublishShareRequest) returns (ConfigID) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/publishConfigShare"
+      body: "*"
+    };
+  }
+  // 撤回官方配置跨租户共享
+  rpc RevokeConfigShare(ConfigID) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/revokeConfigShare"
+      body: "*"
+    };
+  }
+  // 启停资源或轮换运行凭据
+  rpc ControlConfig(ConfigControlRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/controlConfig"
+      body: "*"
+    };
+  }
+  // 调用已发布智能体对话
+  rpc RunAgent(google.protobuf.Empty) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/runAgent"
+      body: "*"
+    };
+  }
+  // 签发本租户受限 AI 运行令牌
+  rpc CreateAccessToken(CreateAccessTokenRequest) returns (AccessTokenReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/accessToken/create"
+      body: "*"
+    };
+  }
+  // 查询本租户 AI 默认模型设置
+  rpc GetTenantSetting(google.protobuf.Empty) returns (TenantSettingReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/setting/get"
+      body: "*"
+    };
+  }
+  // 设置本租户 AI 默认模型
+  rpc SetTenantSetting(SetTenantSettingRequest) returns (TenantSettingReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/setting/set"
+      body: "*"
+    };
+  }
+  // 批量翻译多语言表单字段文本
+  rpc TranslateText(TranslateTextRequest) returns (TranslateTextReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/translation/translate"
+      body: "*"
+    };
+  }
+  // 更新官方共享项单租户并发与配额限制
+  rpc UpdateConfigShareQuota(UpdateShareQuotaRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/share/quota"
+      body: "*"
+    };
+  }
+  // 查询租户或官方共享项 AI 用量汇总
+  rpc GetUsageSummary(UsageSummaryRequest) returns (UsageSummaryReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/usage/summary"
+      body: "*"
+    };
+  }
+  // 调用智能体草稿调试对话
+  rpc DebugAgent(google.protobuf.Empty) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/debugAgent"
+      body: "*"
+    };
+  }
+  // 查询智能体草稿调试运行诊断报告
+  rpc GetAgentDebugReport(GetAgentDebugReportRequest) returns (GetAgentDebugReportReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/debugReport"
+      body: "*"
+    };
+  }
+  // 发布或更新智能体市场上架记录
+  rpc PublishAgentPublication(PublishAgentPublicationRequest) returns (AgentPublicationSummary) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/publication/publish"
+      body: "*"
+    };
+  }
+  // 下架智能体市场发布记录
+  rpc UnpublishAgentPublication(UnpublishAgentPublicationRequest) returns (AgentPublicationSummary) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/publication/unpublish"
+      body: "*"
+    };
+  }
+  // 分页查询本租户智能体市场上架记录
+  rpc ListAgentPublications(ListAgentPublicationsRequest) returns (ListAgentPublicationsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/publication/list"
+      body: "*"
+    };
+  }
+  // [免权限] 分页查询员工可见智能体广场列表
+  rpc ListPlazaAgents(ListPlazaAgentsRequest) returns (ListPlazaAgentsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/plaza/my/list"
+      body: "*"
+    };
+  }
+  // [免权限] 获取员工可见智能体广场详情
+  rpc GetPlazaAgent(GetPlazaAgentRequest) returns (PlazaAgentItem) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/plaza/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 收藏或取消收藏广场智能体
+  rpc SetMyAgentFavorite(SetMyAgentFavoriteRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/plaza/my/favorite"
+      body: "*"
+    };
+  }
+  // [免权限] 调用智能体广场已上架智能体对话
+  rpc RunPlazaAgent(google.protobuf.Empty) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/plaza/my/run"
+      body: "*"
+    };
+  }
+  // [免权限] 将本人已完成消息回答发布为可编辑文档产物
+  rpc PublishMyMessageArtifact(PublishMyMessageArtifactRequest) returns (MyArtifactDetail) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/artifact/my/publishFromMessage"
+      body: "*"
+    };
+  }
+  // [免权限] 分页查询本人 AI 生成产物列表
+  rpc ListMyArtifacts(ListMyArtifactsRequest) returns (ListMyArtifactsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/artifact/my/list"
+      body: "*"
+    };
+  }
+  // [免权限] 获取本人 AI 生成产物详情与正文
+  rpc GetMyArtifact(GetMyArtifactRequest) returns (MyArtifactDetail) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/artifact/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 基于期望内容摘要保存本人产物修订
+  rpc SaveMyArtifact(SaveMyArtifactRequest) returns (MyArtifactDetail) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/artifact/my/save"
+      body: "*"
+    };
+  }
+  // 新增或编辑知识库文档并同步 base-rag 索引
+  rpc UpsertLibraryDoc(UpsertLibraryDocRequest) returns (LibraryDocSummary) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/library/doc/upsert"
+      body: "*"
+    };
+  }
+  // 重试知识库文档的 base-rag 索引任务
+  rpc RetryDocIndex(RetryDocIndexRequest) returns (LibraryDocSummary) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/library/doc/retryIndex"
+      body: "*"
+    };
+  }
+  // 分页查询当前租户可访问的自有及官方共享知识库
+  rpc ListAccessibleLibraries(ListAccessibleLibrariesRequest) returns (ListAccessibleLibrariesReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/library/accessible"
+      body: "*"
+    };
+  }
+  // 为智能体挂载可访问知识库
+  rpc BindAgentLibrary(BindAgentLibraryRequest) returns (AgentLibrarySummary) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/library/bind"
+      body: "*"
+    };
+  }
+  // 解除智能体与知识库的挂载关系
+  rpc UnbindAgentLibrary(UnbindAgentLibraryRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/library/unbind"
+      body: "*"
+    };
+  }
+  // 查询智能体已挂载的知识库列表
+  rpc ListAgentLibraries(ListAgentLibrariesRequest) returns (ListAgentLibrariesReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/library/list"
+      body: "*"
+    };
+  }
+  // 在可访问知识库范围内执行知识片段召回检索
+  rpc RetrieveAccessibleLibraryChunks(RetrieveAccessibleLibraryChunksRequest) returns (RetrieveAccessibleLibraryChunksReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/library/retrieve"
+      body: "*"
+    };
+  }
+  // 设置技能跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
+  rpc SetSkillVisibility(SetSkillVisibilityRequest) returns (SkillVisibilityReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/skill/visibility"
+      body: "*"
+    };
+  }
+  // 分页查询当前租户可访问的自有及官方共享已发布技能
+  rpc ListAccessibleSkills(ListAccessibleSkillsRequest) returns (ListAccessibleSkillsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/skill/accessible"
+      body: "*"
+    };
+  }
+  // 为智能体挂载可访问技能
+  rpc BindAgentSkill(BindAgentSkillRequest) returns (AgentSkillSummary) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/skill/bind"
+      body: "*"
+    };
+  }
+  // 解除智能体与技能的挂载关系
+  rpc UnbindAgentSkill(UnbindAgentSkillRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/skill/unbind"
+      body: "*"
+    };
+  }
+  // 查询智能体已挂载的技能列表
+  rpc ListAgentSkills(ListAgentSkillsRequest) returns (ListAgentSkillsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/skill/list"
+      body: "*"
+    };
+  }
+  // 新增或更新本租户本体作用域到委派智能体的绑定
+  rpc UpsertOntologyAgentBinding(UpsertOntologyAgentBindingRequest) returns (OntologyAgentBindingSummary) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/ontologyBinding/upsert"
+      body: "*"
+    };
+  }
+  // 分页查询本租户本体作用域与委派智能体绑定列表
+  rpc ListOntologyAgentBindings(ListOntologyAgentBindingsRequest) returns (ListOntologyAgentBindingsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/ontologyBinding/list"
+      body: "*"
+    };
+  }
+  // [免权限] 查询员工自建智能体可选的模型、知识库与技能目录
+  rpc ListMyAgentCatalog(ListMyAgentCatalogRequest) returns (ListMyAgentCatalogReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/my/catalog"
+      body: "*"
+    };
+  }
+  // [免权限] 分页查询本人自建智能体列表
+  rpc ListMyAgents(ListMyAgentsRequest) returns (ListMyAgentsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/my/list"
+      body: "*"
+    };
+  }
+  // [免权限] 获取本人自建智能体详情
+  rpc GetMyAgent(MyAgentIDRequest) returns (MyAgentDetail) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 创建或更新并发布本人自建智能体
+  rpc SaveMyAgent(SaveMyAgentRequest) returns (MyAgentDetail) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/my/save"
+      body: "*"
+    };
+  }
+  // [免权限] 归档删除本人自建智能体
+  rpc DeleteMyAgent(MyAgentIDRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/my/delete"
+      body: "*"
+    };
+  }
+  // 测试语音供应商配置连通性与合成能力
+  rpc TestSpeechConfig(TestSpeechConfigRequest) returns (TestSpeechConfigReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/speechConfig/test"
+      body: "*"
+    };
+  }
+  // 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
+  rpc SetVoiceToneVisibility(SetVoiceToneVisibilityRequest) returns (VoiceToneVisibilityReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/voiceTone/visibility"
+      body: "*"
+    };
+  }
+  // 分页查询当前租户可访问的自有及官方共享音色
+  rpc ListAccessibleVoiceTones(ListAccessibleVoiceTonesRequest) returns (ListAccessibleVoiceTonesReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/voiceTone/accessible"
+      body: "*"
+    };
+  }
+  // 为智能体挂载可访问音色
+  rpc BindAgentVoiceTone(BindAgentVoiceToneRequest) returns (AgentVoiceToneSummary) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/voiceTone/bind"
+      body: "*"
+    };
+  }
+  // 解除智能体与音色的挂载关系
+  rpc UnbindAgentVoiceTone(UnbindAgentVoiceToneRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/voiceTone/unbind"
+      body: "*"
+    };
+  }
+  // 查询智能体已挂载的音色列表
+  rpc ListAgentVoiceTones(ListAgentVoiceTonesRequest) returns (ListAgentVoiceTonesReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/voiceTone/list"
+      body: "*"
+    };
+  }
+  // 设置数字人形象跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
+  rpc SetDigitalHumanVisibility(SetDigitalHumanVisibilityRequest) returns (DigitalHumanVisibilityReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/digitalHuman/visibility"
+      body: "*"
+    };
+  }
+  // 分页查询当前租户可访问的自有及官方共享数字人形象
+  rpc ListAccessibleDigitalHumans(ListAccessibleDigitalHumansRequest) returns (ListAccessibleDigitalHumansReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/digitalHuman/accessible"
+      body: "*"
+    };
+  }
+  // 为智能体挂载可访问数字人形象
+  rpc BindAgentDigitalHuman(BindAgentDigitalHumanRequest) returns (AgentDigitalHumanSummary) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/digitalHuman/bind"
+      body: "*"
+    };
+  }
+  // 解除智能体与数字人形象的挂载关系
+  rpc UnbindAgentDigitalHuman(UnbindAgentDigitalHumanRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/digitalHuman/unbind"
+      body: "*"
+    };
+  }
+  // 查询智能体已挂载的数字人形象列表
+  rpc ListAgentDigitalHumans(ListAgentDigitalHumansRequest) returns (ListAgentDigitalHumansReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/agent/digitalHuman/list"
+      body: "*"
+    };
+  }
+  // 调用租户智能体同步语音合成
+  rpc TextToSpeech(TextToSpeechRequest) returns (TextToSpeechReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/speech/tts"
+      body: "*"
+    };
+  }
+  // 调用租户智能体流式语音合成（WebSocket 权限锚点）
+  rpc StreamSpeechTTS(google.protobuf.Empty) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/speech/ttsStream"
+      body: "*"
+    };
+  }
+  // 调用租户智能体流式语音识别（WebSocket 权限锚点）
+  rpc StreamSpeechASR(google.protobuf.Empty) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/speech/asrStream"
+      body: "*"
+    };
+  }
+  // 调用租户智能体实时双向语音对话（WebSocket 权限锚点）
+  rpc StreamSpeechRealtime(google.protobuf.Empty) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/speech/realtimeStream"
+      body: "*"
+    };
+  }
+  // [免权限] 获取广场上架或本人自建智能体的语音与数字人配置
+  rpc GetMySpeechProfile(GetMySpeechProfileRequest) returns (AgentSpeechProfileReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/speech/my/profile"
+      body: "*"
+    };
+  }
+  // [免权限] 调用广场上架或本人自建智能体同步语音合成
+  rpc MyTextToSpeech(MyTextToSpeechRequest) returns (TextToSpeechReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/speech/my/tts"
+      body: "*"
+    };
+  }
+  // [免权限] 签发广场上架或本人自建智能体短期流式语音会话凭证
+  rpc CreateMySpeechSession(CreateMySpeechSessionRequest) returns (CreateMySpeechSessionReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/portal/speech/my/session"
+      body: "*"
+    };
+  }
+}

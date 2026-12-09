@@ -44,8 +44,6 @@ message AppDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 开关
   bool switch = 213;
   // 备注
@@ -111,23 +109,19 @@ message AppPublicListReply {
 message OneAppRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiAppRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message OneAppByDomainRequest {
   // 访问域名
   string domain = 13 [(buf.validate.field).string = {min_len: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiAppByDomainRequest {
   repeated string domains = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddAppRequest {
@@ -200,11 +194,6 @@ message AddAppRequest {
   bool skipConsent = 16;
   // 允许获取的供应商
   repeated string allowedSupplierCodes = 17;
-  // [必填] 租户 ID
-  string tenantID = 205 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
   // 开关
   bool switch = 213;
   // 备注
@@ -226,11 +215,111 @@ message AddAppRequest {
   map<string, string> titleI18n = 304;
 }
 
+message EditAppRequest {
+  // ID
+  string id = 1;
+  // 应用密钥
+  optional string appSecret = 3 [(buf.validate.field).string = {max_len: 255}];
+  // 渠道 取值:web,h5,app,miniprogram,desktop,embed
+  optional string channel = 4 [(buf.validate.field).string = {
+    in: [
+      "web",
+      "h5",
+      "app",
+      "miniprogram",
+      "desktop",
+      "embed"
+    ]
+  }];
+  // 平台 取值:android,ios,mac,windows,linux,Pad,POS,PDA,other
+  optional string platform = 5 [(buf.validate.field).string = {
+    in: [
+      "android",
+      "ios",
+      "mac",
+      "windows",
+      "linux",
+      "Pad",
+      "POS",
+      "PDA",
+      "other"
+    ]
+  }];
+  // 小程序平台 取值:wechat,jd,baidu,alipay,douyin,qq,dingtalk,wecom,alipayiot,feishu,other
+  optional string miniPlatform = 6 [(buf.validate.field).string = {
+    in: [
+      "wechat",
+      "jd",
+      "baidu",
+      "alipay",
+      "douyin",
+      "qq",
+      "dingtalk",
+      "wecom",
+      "alipayiot",
+      "feishu",
+      "other"
+    ]
+  }];
+  // icp
+  optional string icp = 9 [(buf.validate.field).string = {max_len: 63}];
+  // 主题
+  google.protobuf.Struct theme = 10;
+  // 内部应用
+  optional bool isInternal = 11;
+  // 负责人
+  optional string ownerID = 12 [(buf.validate.field).string = {max_len: 15}];
+  // 访问域名
+  optional string domain = 13 [(buf.validate.field).string = {max_len: 511}];
+  // 回调域名
+  repeated string redirectUris = 14;
+  // 回调域名 为空时忽略更新
+  bool redirectUrisIgnoreUpdateIfEmpty = 781;
+  // 授权类型 取值:authorization_code,implicit,password,client_credentials,device_code
+  optional string grantType = 15 [(buf.validate.field).string = {
+    in: [
+      "authorization_code",
+      "implicit",
+      "password",
+      "client_credentials",
+      "device_code"
+    ]
+  }];
+  // 跳过 consent
+  optional bool skipConsent = 16;
+  // 允许获取的供应商
+  repeated string allowedSupplierCodes = 17;
+  // 允许获取的供应商 为空时忽略更新
+  bool allowedSupplierCodesIgnoreUpdateIfEmpty = 841;
+  // 开关
+  optional bool switch = 213;
+  // 备注
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 标题
+  optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
+  // logo
+  optional string logo = 234 [(buf.validate.field).string = {max_len: 1023}];
+  // favicon
+  optional string favicon = 235 [(buf.validate.field).string = {max_len: 1023}];
+  // 国际化扩展信息
+  map<string, google.protobuf.Struct> extraI18n = 300;
+  // 国际化扩展信息 为空时忽略更新
+  bool extraI18nIgnoreUpdateIfEmpty = 6501;
+  // 国际化标题
+  map<string, string> titleI18n = 304;
+  // 国际化标题 为空时忽略更新
+  bool titleI18nIgnoreUpdateIfEmpty = 6581;
+}
+
+message BatchEditAppRequest {
+  repeated EditAppRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message QueryAppRequest {
   // ID
   optional string id = 1;
-  // 应用密钥
-  optional string appSecret = 3;
   // 渠道 取值:web,h5,app,miniprogram,desktop,embed
   optional string channel = 4 [(buf.validate.field).string = {
     in: [
@@ -302,8 +391,6 @@ message QueryAppRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 开关
   optional bool switch = 213;
   // 备注
@@ -367,9 +454,12 @@ message QueryAppRequest {
   map<string, string> titleI18nNotLike = 6588;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -377,8 +467,6 @@ message QueryAppRequest {
 message ListAppRequest {
   // ID
   optional string id = 1;
-  // 应用密钥
-  optional string appSecret = 3;
   // 渠道 取值:web,h5,app,miniprogram,desktop,embed
   optional string channel = 4 [(buf.validate.field).string = {
     in: [
@@ -450,8 +538,6 @@ message ListAppRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 开关
   optional bool switch = 213;
   // 备注
@@ -515,9 +601,12 @@ message ListAppRequest {
   map<string, string> titleI18nNotLike = 6588;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -529,12 +618,12 @@ message AuthDetailReply {
   JoinConfig join = 2;
   // 登录配置
   LoginConfig login = 3;
+  // 配置键
+  string code = 4;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 备注
   optional string remark = 214;
 
@@ -559,23 +648,12 @@ message AuthListReply {
 }
 
 message OneAuthRequest {
-  // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+  // 配置键
+  string code = 4 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiAuthRequest {
-  repeated string tenantIDs = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message EditAuthRequest {
-  // 注册配置
-  JoinConfig join = 2;
-  // 登录配置
-  LoginConfig login = 3;
-  // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
-  // 备注
-  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+  repeated string codes = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message AuthThirdOAuthDetailReply {
@@ -609,8 +687,6 @@ message AuthThirdOAuthDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 开关
   bool switch = 213;
   // 备注
@@ -644,8 +720,6 @@ message AuthThirdOAuthRowsItem {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 开关
   bool switch = 213;
   // 备注
@@ -674,12 +748,10 @@ message AuthThirdOAuthListReply {
 message OneAuthThirdOAuthRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiAuthThirdOAuthRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddAuthThirdOAuthRequest {
@@ -718,11 +790,6 @@ message AddAuthThirdOAuthRequest {
   ThirdOAuthUserFields userFields = 13;
   // 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail）
   repeated string autoLinkFields = 14;
-  // [必填] 租户 ID
-  string tenantID = 205 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
   // 开关
   bool switch = 213;
   // 备注
@@ -731,11 +798,6 @@ message AddAuthThirdOAuthRequest {
 
 message BatchAddAuthThirdOAuthRequest {
   repeated AddAuthThirdOAuthRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  // [必填] 租户 ID
-  string tenantID = 205 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
 }
 
 message EditAuthThirdOAuthRequest {
@@ -771,8 +833,6 @@ message EditAuthThirdOAuthRequest {
   repeated string autoLinkFields = 14;
   // 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail） 为空时忽略更新
   bool autoLinkFieldsIgnoreUpdateIfEmpty = 781;
-  // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
   // 开关
   optional bool switch = 213;
   // 备注
@@ -781,11 +841,6 @@ message EditAuthThirdOAuthRequest {
 
 message BatchEditAuthThirdOAuthRequest {
   repeated EditAuthThirdOAuthRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  // [必填] 租户 ID
-  string tenantID = 205 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
 }
 
 message QueryAuthThirdOAuthRequest {
@@ -795,32 +850,12 @@ message QueryAuthThirdOAuthRequest {
   optional string provider = 2;
   // 客户端 ID
   optional string clientID = 3;
-  // OAuth 服务基础 URL
-  optional string baseURL = 5;
   // 登录入口名称
   optional string name = 6;
-  // 登录入口 Logo URL
-  optional string logo = 7;
-  // 授权范围
-  optional string scope = 8;
-  // 允许的回调地址
-  repeated string redirectURLs = 9;
-  // OAuth API 路径映射
-  ThirdOAuthPaths paths = 10;
-  // OAuth API 请求方法映射
-  ThirdOAuthPaths methods = 11;
-  // 特殊数据处理映射
-  ThirdOAuthPaths specialHandling = 12;
-  // 第三方用户字段映射
-  ThirdOAuthUserFields userFields = 13;
-  // 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail）
-  repeated string autoLinkFields = 14;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 开关
   optional bool switch = 213;
   // 备注
@@ -834,10 +869,6 @@ message QueryAuthThirdOAuthRequest {
   repeated string idNotIn = 522;
   // 提供商 包含
   repeated string providerIn = 541;
-  // 允许的回调地址 包含且
-  repeated string redirectURLsAnd = 689;
-  // 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail） 包含且
-  repeated string autoLinkFieldsAnd = 789;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -858,9 +889,12 @@ message QueryAuthThirdOAuthRequest {
   optional string remarkLike = 4787;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -872,32 +906,12 @@ message ListAuthThirdOAuthRequest {
   optional string provider = 2;
   // 客户端 ID
   optional string clientID = 3;
-  // OAuth 服务基础 URL
-  optional string baseURL = 5;
   // 登录入口名称
   optional string name = 6;
-  // 登录入口 Logo URL
-  optional string logo = 7;
-  // 授权范围
-  optional string scope = 8;
-  // 允许的回调地址
-  repeated string redirectURLs = 9;
-  // OAuth API 路径映射
-  ThirdOAuthPaths paths = 10;
-  // OAuth API 请求方法映射
-  ThirdOAuthPaths methods = 11;
-  // 特殊数据处理映射
-  ThirdOAuthPaths specialHandling = 12;
-  // 第三方用户字段映射
-  ThirdOAuthUserFields userFields = 13;
-  // 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail）
-  repeated string autoLinkFields = 14;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 开关
   optional bool switch = 213;
   // 备注
@@ -911,10 +925,6 @@ message ListAuthThirdOAuthRequest {
   repeated string idNotIn = 522;
   // 提供商 包含
   repeated string providerIn = 541;
-  // 允许的回调地址 包含且
-  repeated string redirectURLsAnd = 689;
-  // 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail） 包含且
-  repeated string autoLinkFieldsAnd = 789;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -935,9 +945,12 @@ message ListAuthThirdOAuthRequest {
   optional string remarkLike = 4787;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -979,8 +992,6 @@ message ThirdAccountSyncItemDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 区号
   optional string phonePrefix = 207;
   // 手机号码
@@ -1013,12 +1024,10 @@ message ThirdAccountSyncItemListReply {
 message OneThirdAccountSyncItemRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiThirdAccountSyncItemRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddThirdAccountSyncItemRequest {
@@ -1069,11 +1078,6 @@ message AddThirdAccountSyncItemRequest {
     (buf.validate.field).required = true,
     (buf.validate.field).int64 = {gt: 0}
   ];
-  // [必填] 租户 ID
-  string tenantID = 205 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
   // 区号
   optional string phonePrefix = 207 [(buf.validate.field).string = {max_len: 7}];
   // 手机号码
@@ -1089,11 +1093,6 @@ message AddThirdAccountSyncItemRequest {
 
 message BatchAddThirdAccountSyncItemRequest {
   repeated AddThirdAccountSyncItemRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  // [必填] 租户 ID
-  string tenantID = 205 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
 }
 
 message ListThirdAccountSyncItemRequest {
@@ -1133,8 +1132,6 @@ message ListThirdAccountSyncItemRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 区号
   optional string phonePrefix = 207;
   // 手机号码
@@ -1192,9 +1189,12 @@ message ListThirdAccountSyncItemRequest {
   repeated string idCardNotIn = 5482;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1230,8 +1230,6 @@ message ThirdOAuthAccountDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 区号
   optional string phonePrefix = 207;
   // 手机号码
@@ -1266,12 +1264,10 @@ message ThirdOAuthAccountListReply {
 message OneThirdOAuthAccountRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiThirdOAuthAccountRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddThirdOAuthAccountRequest {
@@ -1303,11 +1299,6 @@ message AddThirdOAuthAccountRequest {
   optional string organizationID = 11 [(buf.validate.field).string = {max_len: 255}];
   // 组织名称
   optional string organizationName = 12 [(buf.validate.field).string = {max_len: 255}];
-  // [必填] 租户 ID
-  string tenantID = 205 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
   // 区号
   optional string phonePrefix = 207 [(buf.validate.field).string = {max_len: 7}];
   // 手机号码
@@ -1325,11 +1316,6 @@ message AddThirdOAuthAccountRequest {
 
 message BatchAddThirdOAuthAccountRequest {
   repeated AddThirdOAuthAccountRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  // [必填] 租户 ID
-  string tenantID = 205 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
 }
 
 message EditThirdOAuthAccountRequest {
@@ -1359,8 +1345,6 @@ message EditThirdOAuthAccountRequest {
   optional string organizationName = 12 [(buf.validate.field).string = {max_len: 255}];
   // 最后登录时间
   optional int64 lastLoginTime = 13;
-  // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
   // 区号
   optional string phonePrefix = 207 [(buf.validate.field).string = {max_len: 7}];
   // 手机号码
@@ -1407,8 +1391,6 @@ message QueryThirdOAuthAccountRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 区号
   optional string phonePrefix = 207;
   // 手机号码
@@ -1498,9 +1480,12 @@ message QueryThirdOAuthAccountRequest {
   repeated string idCardNotIn = 5482;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1536,8 +1521,6 @@ message ListThirdOAuthAccountRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 区号
   optional string phonePrefix = 207;
   // 手机号码
@@ -1627,9 +1610,12 @@ message ListThirdOAuthAccountRequest {
   repeated string idCardNotIn = 5482;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1651,8 +1637,6 @@ message UserDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 区号
   optional string phonePrefix = 207;
   // 手机号码
@@ -1708,12 +1692,10 @@ message UserPublicListReply {
 message OneUserRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiUserRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddUserRequest {
@@ -1730,11 +1712,6 @@ message AddUserRequest {
   bool verified = 6;
   // 已实名认证
   bool realNameVerified = 7;
-  // [必填] 租户 ID
-  string tenantID = 205 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
   // 区号
   optional string phonePrefix = 207 [(buf.validate.field).string = {max_len: 7}];
   // 手机号码
@@ -1756,11 +1733,6 @@ message AddUserRequest {
 
 message BatchAddUserRequest {
   repeated AddUserRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  // [必填] 租户 ID
-  string tenantID = 205 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
 }
 
 message EditUserRequest {
@@ -1779,8 +1751,6 @@ message EditUserRequest {
   optional bool verified = 6;
   // 已实名认证
   optional bool realNameVerified = 7;
-  // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
   // 区号
   optional string phonePrefix = 207 [(buf.validate.field).string = {max_len: 7}];
   // 手机号码
@@ -1802,11 +1772,6 @@ message EditUserRequest {
 
 message BatchEditUserRequest {
   repeated EditUserRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  // [必填] 租户 ID
-  string tenantID = 205 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
 }
 
 message QueryUserRequest {
@@ -1826,8 +1791,6 @@ message QueryUserRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 区号
   optional string phonePrefix = 207;
   // 手机号码
@@ -1895,9 +1858,12 @@ message QueryUserRequest {
   repeated string idCardNotIn = 5482;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1919,8 +1885,6 @@ message ListUserRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
   // 区号
   optional string phonePrefix = 207;
   // 手机号码
@@ -1988,9 +1952,12 @@ message ListUserRequest {
   repeated string idCardNotIn = 5482;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2012,8 +1979,6 @@ message WechatDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
 
   // 边
 }
@@ -2038,34 +2003,28 @@ message WechatListReply {
 message OneWechatRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiWechatRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message OneWechatByOpenIDRequest {
   // openID
   string openID = 4 [(buf.validate.field).string = {min_len: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiWechatByOpenIDRequest {
   repeated string openIDs = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message OneWechatByUnionIDRequest {
   // unionID
   string unionID = 7 [(buf.validate.field).string = {min_len: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiWechatByUnionIDRequest {
   repeated string unionIDs = 1 [(buf.validate.field).repeated = {min_items: 1}];
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message QueryWechatRequest {
@@ -2085,8 +2044,6 @@ message QueryWechatRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
 
   // ID 不等于
   optional string idNot = 520;
@@ -2122,9 +2079,12 @@ message QueryWechatRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2146,8 +2106,6 @@ message ListWechatRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205;
 
   // ID 不等于
   optional string idNot = 520;
@@ -2183,9 +2141,12 @@ message ListWechatRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

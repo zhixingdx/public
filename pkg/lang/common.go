@@ -135,6 +135,11 @@ func (c *CommonLang) GetRequestErrorMsg(ctx context.Context, langs ...string) st
 	return c.getMsg(ctx, requestErrorKey, nil, langs...)
 }
 
+// GetPayloadTooLargeMsg 获取 HTTP 请求体超过大小上限的多语言消息。
+func (c *CommonLang) GetPayloadTooLargeMsg(ctx context.Context, langs ...string) string {
+	return c.getMsg(ctx, payloadTooLargeKey, nil, langs...)
+}
+
 // GetPleaseLoginMsg 获取请登录消息
 func (c *CommonLang) GetPleaseLoginMsg(ctx context.Context, langs ...string) string {
 	return c.getMsg(ctx, pleaseLoginKey, nil, langs...)

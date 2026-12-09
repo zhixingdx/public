@@ -36,43 +36,25 @@ const OperationBaseUserManageCountWechat = "/api.base.user.BaseUserManage/CountW
 const OperationBaseUserManageDelApp = "/api.base.user.BaseUserManage/DelApp"
 const OperationBaseUserManageDelAppCache = "/api.base.user.BaseUserManage/DelAppCache"
 const OperationBaseUserManageDelAppCacheByDomain = "/api.base.user.BaseUserManage/DelAppCacheByDomain"
-const OperationBaseUserManageDelAuthCache = "/api.base.user.BaseUserManage/DelAuthCache"
 const OperationBaseUserManageDelAuthThirdOAuth = "/api.base.user.BaseUserManage/DelAuthThirdOAuth"
-const OperationBaseUserManageDelOneApp = "/api.base.user.BaseUserManage/DelOneApp"
-const OperationBaseUserManageDelOneAuthThirdOAuth = "/api.base.user.BaseUserManage/DelOneAuthThirdOAuth"
-const OperationBaseUserManageDelOneUser = "/api.base.user.BaseUserManage/DelOneUser"
 const OperationBaseUserManageDelUser = "/api.base.user.BaseUserManage/DelUser"
-const OperationBaseUserManageDelUserCache = "/api.base.user.BaseUserManage/DelUserCache"
-const OperationBaseUserManageDelWechatCacheByOpenID = "/api.base.user.BaseUserManage/DelWechatCacheByOpenID"
-const OperationBaseUserManageDelWechatQueryCacheByUnionID = "/api.base.user.BaseUserManage/DelWechatQueryCacheByUnionID"
 const OperationBaseUserManageDetailApp = "/api.base.user.BaseUserManage/DetailApp"
-const OperationBaseUserManageDetailAuth = "/api.base.user.BaseUserManage/DetailAuth"
 const OperationBaseUserManageDetailAuthThirdOAuth = "/api.base.user.BaseUserManage/DetailAuthThirdOAuth"
 const OperationBaseUserManageDetailThirdOAuthAccount = "/api.base.user.BaseUserManage/DetailThirdOAuthAccount"
 const OperationBaseUserManageDetailUser = "/api.base.user.BaseUserManage/DetailUser"
 const OperationBaseUserManageDetailWechat = "/api.base.user.BaseUserManage/DetailWechat"
 const OperationBaseUserManageDisableApp = "/api.base.user.BaseUserManage/DisableApp"
 const OperationBaseUserManageDisableAuthThirdOAuth = "/api.base.user.BaseUserManage/DisableAuthThirdOAuth"
-const OperationBaseUserManageDisableOneApp = "/api.base.user.BaseUserManage/DisableOneApp"
-const OperationBaseUserManageDisableOneAuthThirdOAuth = "/api.base.user.BaseUserManage/DisableOneAuthThirdOAuth"
-const OperationBaseUserManageDisableOneUser = "/api.base.user.BaseUserManage/DisableOneUser"
 const OperationBaseUserManageDisableUser = "/api.base.user.BaseUserManage/DisableUser"
-const OperationBaseUserManageEditAuth = "/api.base.user.BaseUserManage/EditAuth"
+const OperationBaseUserManageEditApp = "/api.base.user.BaseUserManage/EditApp"
 const OperationBaseUserManageEditAuthThirdOAuth = "/api.base.user.BaseUserManage/EditAuthThirdOAuth"
 const OperationBaseUserManageEditThirdOAuthAccount = "/api.base.user.BaseUserManage/EditThirdOAuthAccount"
 const OperationBaseUserManageEditUser = "/api.base.user.BaseUserManage/EditUser"
 const OperationBaseUserManageEnableApp = "/api.base.user.BaseUserManage/EnableApp"
 const OperationBaseUserManageEnableAuthThirdOAuth = "/api.base.user.BaseUserManage/EnableAuthThirdOAuth"
-const OperationBaseUserManageEnableOneApp = "/api.base.user.BaseUserManage/EnableOneApp"
-const OperationBaseUserManageEnableOneAuthThirdOAuth = "/api.base.user.BaseUserManage/EnableOneAuthThirdOAuth"
-const OperationBaseUserManageEnableOneUser = "/api.base.user.BaseUserManage/EnableOneUser"
 const OperationBaseUserManageEnableUser = "/api.base.user.BaseUserManage/EnableUser"
 const OperationBaseUserManageGetAppCache = "/api.base.user.BaseUserManage/GetAppCache"
 const OperationBaseUserManageGetAppCacheByDomain = "/api.base.user.BaseUserManage/GetAppCacheByDomain"
-const OperationBaseUserManageGetAuthCache = "/api.base.user.BaseUserManage/GetAuthCache"
-const OperationBaseUserManageGetUserCache = "/api.base.user.BaseUserManage/GetUserCache"
-const OperationBaseUserManageGetWechatCacheByOpenID = "/api.base.user.BaseUserManage/GetWechatCacheByOpenID"
-const OperationBaseUserManageGetWechatQueryCacheByUnionID = "/api.base.user.BaseUserManage/GetWechatQueryCacheByUnionID"
 const OperationBaseUserManageHealth = "/api.base.user.BaseUserManage/Health"
 const OperationBaseUserManageListApp = "/api.base.user.BaseUserManage/ListApp"
 const OperationBaseUserManageListAuthThirdOAuth = "/api.base.user.BaseUserManage/ListAuthThirdOAuth"
@@ -82,14 +64,8 @@ const OperationBaseUserManageListUser = "/api.base.user.BaseUserManage/ListUser"
 const OperationBaseUserManageListWechat = "/api.base.user.BaseUserManage/ListWechat"
 const OperationBaseUserManageMGetAppCache = "/api.base.user.BaseUserManage/MGetAppCache"
 const OperationBaseUserManageMGetAppCacheByDomain = "/api.base.user.BaseUserManage/MGetAppCacheByDomain"
-const OperationBaseUserManageMGetUserCache = "/api.base.user.BaseUserManage/MGetUserCache"
-const OperationBaseUserManageMGetWechatCacheByOpenID = "/api.base.user.BaseUserManage/MGetWechatCacheByOpenID"
-const OperationBaseUserManageMGetWechatQueryCacheByUnionID = "/api.base.user.BaseUserManage/MGetWechatQueryCacheByUnionID"
 const OperationBaseUserManageMSetAppCache = "/api.base.user.BaseUserManage/MSetAppCache"
 const OperationBaseUserManageMSetAppCacheByDomain = "/api.base.user.BaseUserManage/MSetAppCacheByDomain"
-const OperationBaseUserManageMSetUserCache = "/api.base.user.BaseUserManage/MSetUserCache"
-const OperationBaseUserManageMSetWechatCacheByOpenID = "/api.base.user.BaseUserManage/MSetWechatCacheByOpenID"
-const OperationBaseUserManageMSetWechatQueryCacheByUnionID = "/api.base.user.BaseUserManage/MSetWechatQueryCacheByUnionID"
 const OperationBaseUserManageMultiApp = "/api.base.user.BaseUserManage/MultiApp"
 const OperationBaseUserManageMultiAuthThirdOAuth = "/api.base.user.BaseUserManage/MultiAuthThirdOAuth"
 const OperationBaseUserManageMultiUser = "/api.base.user.BaseUserManage/MultiUser"
@@ -105,10 +81,6 @@ const OperationBaseUserManageQueryUser = "/api.base.user.BaseUserManage/QueryUse
 const OperationBaseUserManageQueryWechat = "/api.base.user.BaseUserManage/QueryWechat"
 const OperationBaseUserManageSetAppCache = "/api.base.user.BaseUserManage/SetAppCache"
 const OperationBaseUserManageSetAppCacheByDomain = "/api.base.user.BaseUserManage/SetAppCacheByDomain"
-const OperationBaseUserManageSetAuthCache = "/api.base.user.BaseUserManage/SetAuthCache"
-const OperationBaseUserManageSetUserCache = "/api.base.user.BaseUserManage/SetUserCache"
-const OperationBaseUserManageSetWechatCacheByOpenID = "/api.base.user.BaseUserManage/SetWechatCacheByOpenID"
-const OperationBaseUserManageSetWechatQueryCacheByUnionID = "/api.base.user.BaseUserManage/SetWechatQueryCacheByUnionID"
 
 type BaseUserManageHTTPServer interface {
 	// AddApp 添加应用
@@ -145,28 +117,12 @@ type BaseUserManageHTTPServer interface {
 	DelAppCache(context.Context, *MultiAppRequest) (*v1.Bool, error)
 	// DelAppCacheByDomain 通过访问域名批量删除应用详情缓存
 	DelAppCacheByDomain(context.Context, *MultiAppByDomainRequest) (*v1.Bool, error)
-	// DelAuthCache 批量删除认证配置详情缓存
-	DelAuthCache(context.Context, *OneAuthRequest) (*v1.Bool, error)
 	// DelAuthThirdOAuth 批量删除第三方 OAuth 认证配置
 	DelAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*v1.BigNum, error)
-	// DelOneApp 删除应用
-	DelOneApp(context.Context, *OneAppRequest) (*v1.BigNum, error)
-	// DelOneAuthThirdOAuth 删除第三方 OAuth 认证配置
-	DelOneAuthThirdOAuth(context.Context, *OneAuthThirdOAuthRequest) (*v1.BigNum, error)
-	// DelOneUser 删除用户
-	DelOneUser(context.Context, *OneUserRequest) (*v1.BigNum, error)
 	// DelUser 批量删除用户
 	DelUser(context.Context, *MultiUserRequest) (*v1.BigNum, error)
-	// DelUserCache 批量删除用户详情缓存
-	DelUserCache(context.Context, *MultiUserRequest) (*v1.Bool, error)
-	// DelWechatCacheByOpenID 通过openID批量删除微信详情缓存
-	DelWechatCacheByOpenID(context.Context, *MultiWechatByOpenIDRequest) (*v1.Bool, error)
-	// DelWechatQueryCacheByUnionID 通过unionID批量删除微信查询缓存
-	DelWechatQueryCacheByUnionID(context.Context, *MultiWechatByUnionIDRequest) (*v1.Bool, error)
 	// DetailApp 获取应用详情
 	DetailApp(context.Context, *OneAppRequest) (*AppDetailReply, error)
-	// DetailAuth 获取认证配置详情
-	DetailAuth(context.Context, *OneAuthRequest) (*AuthDetailReply, error)
 	// DetailAuthThirdOAuth 获取第三方 OAuth 认证配置详情
 	DetailAuthThirdOAuth(context.Context, *OneAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error)
 	// DetailThirdOAuthAccount 获取第三方 OAuth 账号绑定详情
@@ -179,16 +135,10 @@ type BaseUserManageHTTPServer interface {
 	DisableApp(context.Context, *MultiAppRequest) (*v1.BigNum, error)
 	// DisableAuthThirdOAuth 批量禁用第三方 OAuth 认证配置
 	DisableAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*v1.BigNum, error)
-	// DisableOneApp 禁用应用
-	DisableOneApp(context.Context, *OneAppRequest) (*AppDetailReply, error)
-	// DisableOneAuthThirdOAuth 禁用第三方 OAuth 认证配置
-	DisableOneAuthThirdOAuth(context.Context, *OneAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error)
-	// DisableOneUser 禁用用户
-	DisableOneUser(context.Context, *OneUserRequest) (*UserDetailReply, error)
 	// DisableUser 批量禁用用户
 	DisableUser(context.Context, *MultiUserRequest) (*v1.BigNum, error)
-	// EditAuth 编辑认证配置
-	EditAuth(context.Context, *EditAuthRequest) (*AuthDetailReply, error)
+	// EditApp 编辑应用
+	EditApp(context.Context, *EditAppRequest) (*AppDetailReply, error)
 	// EditAuthThirdOAuth 编辑第三方 OAuth 认证配置
 	EditAuthThirdOAuth(context.Context, *EditAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error)
 	// EditThirdOAuthAccount 编辑第三方 OAuth 账号绑定
@@ -199,26 +149,12 @@ type BaseUserManageHTTPServer interface {
 	EnableApp(context.Context, *MultiAppRequest) (*v1.BigNum, error)
 	// EnableAuthThirdOAuth 批量启用第三方 OAuth 认证配置
 	EnableAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*v1.BigNum, error)
-	// EnableOneApp 启用应用
-	EnableOneApp(context.Context, *OneAppRequest) (*AppDetailReply, error)
-	// EnableOneAuthThirdOAuth 启用第三方 OAuth 认证配置
-	EnableOneAuthThirdOAuth(context.Context, *OneAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error)
-	// EnableOneUser 启用用户
-	EnableOneUser(context.Context, *OneUserRequest) (*UserDetailReply, error)
 	// EnableUser 批量启用用户
 	EnableUser(context.Context, *MultiUserRequest) (*v1.BigNum, error)
 	// GetAppCache 获取应用详情缓存
 	GetAppCache(context.Context, *OneAppRequest) (*AppDetailReply, error)
 	// GetAppCacheByDomain 通过访问域名获取应用详情缓存
 	GetAppCacheByDomain(context.Context, *OneAppByDomainRequest) (*AppDetailReply, error)
-	// GetAuthCache 获取认证配置详情缓存
-	GetAuthCache(context.Context, *OneAuthRequest) (*AuthDetailReply, error)
-	// GetUserCache 获取用户详情缓存
-	GetUserCache(context.Context, *OneUserRequest) (*UserDetailReply, error)
-	// GetWechatCacheByOpenID 通过openID获取微信详情缓存
-	GetWechatCacheByOpenID(context.Context, *OneWechatByOpenIDRequest) (*WechatDetailReply, error)
-	// GetWechatQueryCacheByUnionID 通过unionID获取微信查询缓存
-	GetWechatQueryCacheByUnionID(context.Context, *OneWechatByUnionIDRequest) (*WechatMultiReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListApp 获取应用列表
@@ -237,22 +173,10 @@ type BaseUserManageHTTPServer interface {
 	MGetAppCache(context.Context, *MultiAppRequest) (*AppMultiReply, error)
 	// MGetAppCacheByDomain 通过访问域名批量获取应用详情缓存
 	MGetAppCacheByDomain(context.Context, *MultiAppByDomainRequest) (*AppMultiReply, error)
-	// MGetUserCache 批量获取用户详情缓存
-	MGetUserCache(context.Context, *MultiUserRequest) (*UserMultiReply, error)
-	// MGetWechatCacheByOpenID 通过openID批量获取微信详情缓存
-	MGetWechatCacheByOpenID(context.Context, *MultiWechatByOpenIDRequest) (*WechatMultiReply, error)
-	// MGetWechatQueryCacheByUnionID 通过unionID批量获取微信查询缓存
-	MGetWechatQueryCacheByUnionID(context.Context, *MultiWechatByUnionIDRequest) (*WechatMultiReply, error)
 	// MSetAppCache 批量设置应用详情缓存
 	MSetAppCache(context.Context, *MultiAppRequest) (*v1.Bool, error)
 	// MSetAppCacheByDomain 通过访问域名批量设置应用详情缓存
 	MSetAppCacheByDomain(context.Context, *MultiAppByDomainRequest) (*v1.Bool, error)
-	// MSetUserCache 批量设置用户详情缓存
-	MSetUserCache(context.Context, *MultiUserRequest) (*v1.Bool, error)
-	// MSetWechatCacheByOpenID 通过openID批量设置微信详情缓存
-	MSetWechatCacheByOpenID(context.Context, *MultiWechatByOpenIDRequest) (*v1.Bool, error)
-	// MSetWechatQueryCacheByUnionID 通过unionID批量设置微信查询缓存
-	MSetWechatQueryCacheByUnionID(context.Context, *MultiWechatByUnionIDRequest) (*v1.Bool, error)
 	// MultiApp 获取多个应用详情
 	MultiApp(context.Context, *MultiAppRequest) (*AppMultiReply, error)
 	// MultiAuthThirdOAuth 获取多个第三方 OAuth 认证配置详情
@@ -283,30 +207,20 @@ type BaseUserManageHTTPServer interface {
 	SetAppCache(context.Context, *OneAppRequest) (*v1.Bool, error)
 	// SetAppCacheByDomain 通过访问域名设置应用详情缓存
 	SetAppCacheByDomain(context.Context, *OneAppByDomainRequest) (*v1.Bool, error)
-	// SetAuthCache 设置认证配置详情缓存
-	SetAuthCache(context.Context, *OneAuthRequest) (*v1.Bool, error)
-	// SetUserCache 设置用户详情缓存
-	SetUserCache(context.Context, *OneUserRequest) (*v1.Bool, error)
-	// SetWechatCacheByOpenID 通过openID设置微信详情缓存
-	SetWechatCacheByOpenID(context.Context, *OneWechatByOpenIDRequest) (*v1.Bool, error)
-	// SetWechatQueryCacheByUnionID 通过unionID设置微信查询缓存
-	SetWechatQueryCacheByUnionID(context.Context, *OneWechatByUnionIDRequest) (*v1.Bool, error)
 }
 
 func RegisterBaseUserManageHTTPServer(s *http.Server, srv BaseUserManageHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/base/user/manage/health", _BaseUserManage_Health1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/app/add", _BaseUserManage_AddApp0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/app/edit", _BaseUserManage_EditApp0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/manage/app/detail", _BaseUserManage_DetailApp0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/manage/app/multi", _BaseUserManage_MultiApp0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/app/delOne", _BaseUserManage_DelOneApp0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/app/del", _BaseUserManage_DelApp0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/app/queryOne", _BaseUserManage_QueryOneApp0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/app/query", _BaseUserManage_QueryApp0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/app/count", _BaseUserManage_CountApp0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/app/list", _BaseUserManage_ListApp0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/app/enableOne", _BaseUserManage_EnableOneApp0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/app/disableOne", _BaseUserManage_DisableOneApp0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/app/enable", _BaseUserManage_EnableApp0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/app/disable", _BaseUserManage_DisableApp0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/manage/app/getCache", _BaseUserManage_GetAppCache0_HTTP_Handler(srv))
@@ -319,23 +233,15 @@ func RegisterBaseUserManageHTTPServer(s *http.Server, srv BaseUserManageHTTPServ
 	r.Handle("POST", "/api/base/user/manage/app/mGetCacheByDomain", _BaseUserManage_MGetAppCacheByDomain0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/app/mSetCacheByDomain", _BaseUserManage_MSetAppCacheByDomain0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/app/delCacheByDomain", _BaseUserManage_DelAppCacheByDomain0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/auth/edit", _BaseUserManage_EditAuth0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/user/manage/auth/detail", _BaseUserManage_DetailAuth0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/user/manage/auth/getCache", _BaseUserManage_GetAuthCache1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/auth/setCache", _BaseUserManage_SetAuthCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/auth/delCache", _BaseUserManage_DelAuthCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/add", _BaseUserManage_AddAuthThirdOAuth0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/edit", _BaseUserManage_EditAuthThirdOAuth0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/manage/authThirdOAuth/detail", _BaseUserManage_DetailAuthThirdOAuth0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/manage/authThirdOAuth/multi", _BaseUserManage_MultiAuthThirdOAuth0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/delOne", _BaseUserManage_DelOneAuthThirdOAuth0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/del", _BaseUserManage_DelAuthThirdOAuth0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/queryOne", _BaseUserManage_QueryOneAuthThirdOAuth0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/query", _BaseUserManage_QueryAuthThirdOAuth0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/count", _BaseUserManage_CountAuthThirdOAuth0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/list", _BaseUserManage_ListAuthThirdOAuth0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/enableOne", _BaseUserManage_EnableOneAuthThirdOAuth0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/disableOne", _BaseUserManage_DisableOneAuthThirdOAuth0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/enable", _BaseUserManage_EnableAuthThirdOAuth0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/disable", _BaseUserManage_DisableAuthThirdOAuth0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/thirdAccountSyncItem/add", _BaseUserManage_AddThirdAccountSyncItem0_HTTP_Handler(srv))
@@ -354,37 +260,19 @@ func RegisterBaseUserManageHTTPServer(s *http.Server, srv BaseUserManageHTTPServ
 	r.Handle("POST", "/api/base/user/manage/user/batchEdit", _BaseUserManage_BatchEditUser0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/manage/user/detail", _BaseUserManage_DetailUser0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/manage/user/multi", _BaseUserManage_MultiUser0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/user/delOne", _BaseUserManage_DelOneUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/user/del", _BaseUserManage_DelUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/user/queryOne", _BaseUserManage_QueryOneUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/user/query", _BaseUserManage_QueryUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/user/count", _BaseUserManage_CountUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/user/list", _BaseUserManage_ListUser0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/user/enableOne", _BaseUserManage_EnableOneUser0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/user/disableOne", _BaseUserManage_DisableOneUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/user/enable", _BaseUserManage_EnableUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/user/disable", _BaseUserManage_DisableUser0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/user/manage/user/getCache", _BaseUserManage_GetUserCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/user/setCache", _BaseUserManage_SetUserCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/user/mGetCache", _BaseUserManage_MGetUserCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/user/mSetCache", _BaseUserManage_MSetUserCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/user/delCache", _BaseUserManage_DelUserCache0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/manage/wechat/detail", _BaseUserManage_DetailWechat0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/manage/wechat/multi", _BaseUserManage_MultiWechat0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/wechat/queryOne", _BaseUserManage_QueryOneWechat0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/wechat/query", _BaseUserManage_QueryWechat0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/wechat/count", _BaseUserManage_CountWechat0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/wechat/list", _BaseUserManage_ListWechat0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/user/manage/wechat/getCacheByOpenID", _BaseUserManage_GetWechatCacheByOpenID0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/wechat/setCacheByOpenID", _BaseUserManage_SetWechatCacheByOpenID0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/wechat/mGetCacheByOpenID", _BaseUserManage_MGetWechatCacheByOpenID0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/wechat/mSetCacheByOpenID", _BaseUserManage_MSetWechatCacheByOpenID0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/wechat/delCacheByOpenID", _BaseUserManage_DelWechatCacheByOpenID0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/user/manage/wechat/getQueryCacheByUnionID", _BaseUserManage_GetWechatQueryCacheByUnionID0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/wechat/setQueryCacheByUnionID", _BaseUserManage_SetWechatQueryCacheByUnionID0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/wechat/mGetQueryCacheByUnionID", _BaseUserManage_MGetWechatQueryCacheByUnionID0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/wechat/mSetQueryCacheByUnionID", _BaseUserManage_MSetWechatQueryCacheByUnionID0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/wechat/delQueryCacheByUnionID", _BaseUserManage_DelWechatQueryCacheByUnionID0_HTTP_Handler(srv))
 }
 
 func _BaseUserManage_Health1_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
@@ -415,6 +303,25 @@ func _BaseUserManage_AddApp0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx
 		http.SetOperation(ctx, OperationBaseUserManageAddApp)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.AddApp(ctx, req.(*AddAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManage_EditApp0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditAppRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManageEditApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditApp(ctx, req.(*EditAppRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -459,25 +366,6 @@ func _BaseUserManage_MultiApp0_HTTP_Handler(srv BaseUserManageHTTPServer) func(c
 			return err
 		}
 		reply := out.(*AppMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_DelOneApp0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAppRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageDelOneApp)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneApp(ctx, req.(*OneAppRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
 		return ctx.Result(200, reply)
 	}
 }
@@ -573,44 +461,6 @@ func _BaseUserManage_ListApp0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ct
 			return err
 		}
 		reply := out.(*AppListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_EnableOneApp0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAppRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageEnableOneApp)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableOneApp(ctx, req.(*OneAppRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AppDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_DisableOneApp0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAppRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageDisableOneApp)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableOneApp(ctx, req.(*OneAppRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AppDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -843,101 +693,6 @@ func _BaseUserManage_DelAppCacheByDomain0_HTTP_Handler(srv BaseUserManageHTTPSer
 	}
 }
 
-func _BaseUserManage_EditAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EditAuthRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageEditAuth)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditAuth(ctx, req.(*EditAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AuthDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_DetailAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAuthRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageDetailAuth)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailAuth(ctx, req.(*OneAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AuthDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_GetAuthCache1_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAuthRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageGetAuthCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetAuthCache(ctx, req.(*OneAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AuthDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_SetAuthCache0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAuthRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageSetAuthCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetAuthCache(ctx, req.(*OneAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_DelAuthCache0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAuthRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageDelAuthCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelAuthCache(ctx, req.(*OneAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseUserManage_AddAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddAuthThirdOAuthRequest
@@ -1010,25 +765,6 @@ func _BaseUserManage_MultiAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPSer
 			return err
 		}
 		reply := out.(*AuthThirdOAuthMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_DelOneAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAuthThirdOAuthRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageDelOneAuthThirdOAuth)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneAuthThirdOAuth(ctx, req.(*OneAuthThirdOAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1124,44 +860,6 @@ func _BaseUserManage_ListAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServ
 			return err
 		}
 		reply := out.(*AuthThirdOAuthListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_EnableOneAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAuthThirdOAuthRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageEnableOneAuthThirdOAuth)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableOneAuthThirdOAuth(ctx, req.(*OneAuthThirdOAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AuthThirdOAuthDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_DisableOneAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAuthThirdOAuthRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageDisableOneAuthThirdOAuth)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableOneAuthThirdOAuth(ctx, req.(*OneAuthThirdOAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AuthThirdOAuthDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1508,25 +1206,6 @@ func _BaseUserManage_MultiUser0_HTTP_Handler(srv BaseUserManageHTTPServer) func(
 	}
 }
 
-func _BaseUserManage_DelOneUser0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUserRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageDelOneUser)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneUser(ctx, req.(*OneUserRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseUserManage_DelUser0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiUserRequest
@@ -1622,44 +1301,6 @@ func _BaseUserManage_ListUser0_HTTP_Handler(srv BaseUserManageHTTPServer) func(c
 	}
 }
 
-func _BaseUserManage_EnableOneUser0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUserRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageEnableOneUser)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableOneUser(ctx, req.(*OneUserRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_DisableOneUser0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUserRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageDisableOneUser)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableOneUser(ctx, req.(*OneUserRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseUserManage_EnableUser0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiUserRequest
@@ -1694,101 +1335,6 @@ func _BaseUserManage_DisableUser0_HTTP_Handler(srv BaseUserManageHTTPServer) fun
 			return err
 		}
 		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_GetUserCache0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUserRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageGetUserCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetUserCache(ctx, req.(*OneUserRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_SetUserCache0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUserRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageSetUserCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetUserCache(ctx, req.(*OneUserRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_MGetUserCache0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUserRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageMGetUserCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetUserCache(ctx, req.(*MultiUserRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_MSetUserCache0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUserRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageMSetUserCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetUserCache(ctx, req.(*MultiUserRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_DelUserCache0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUserRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageDelUserCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelUserCache(ctx, req.(*MultiUserRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1907,196 +1453,6 @@ func _BaseUserManage_ListWechat0_HTTP_Handler(srv BaseUserManageHTTPServer) func
 	}
 }
 
-func _BaseUserManage_GetWechatCacheByOpenID0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneWechatByOpenIDRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageGetWechatCacheByOpenID)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetWechatCacheByOpenID(ctx, req.(*OneWechatByOpenIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*WechatDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_SetWechatCacheByOpenID0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneWechatByOpenIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageSetWechatCacheByOpenID)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetWechatCacheByOpenID(ctx, req.(*OneWechatByOpenIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_MGetWechatCacheByOpenID0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiWechatByOpenIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageMGetWechatCacheByOpenID)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetWechatCacheByOpenID(ctx, req.(*MultiWechatByOpenIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*WechatMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_MSetWechatCacheByOpenID0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiWechatByOpenIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageMSetWechatCacheByOpenID)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetWechatCacheByOpenID(ctx, req.(*MultiWechatByOpenIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_DelWechatCacheByOpenID0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiWechatByOpenIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageDelWechatCacheByOpenID)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelWechatCacheByOpenID(ctx, req.(*MultiWechatByOpenIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_GetWechatQueryCacheByUnionID0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneWechatByUnionIDRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageGetWechatQueryCacheByUnionID)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetWechatQueryCacheByUnionID(ctx, req.(*OneWechatByUnionIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*WechatMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_SetWechatQueryCacheByUnionID0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneWechatByUnionIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageSetWechatQueryCacheByUnionID)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetWechatQueryCacheByUnionID(ctx, req.(*OneWechatByUnionIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_MGetWechatQueryCacheByUnionID0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiWechatByUnionIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageMGetWechatQueryCacheByUnionID)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetWechatQueryCacheByUnionID(ctx, req.(*MultiWechatByUnionIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*WechatMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_MSetWechatQueryCacheByUnionID0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiWechatByUnionIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageMSetWechatQueryCacheByUnionID)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetWechatQueryCacheByUnionID(ctx, req.(*MultiWechatByUnionIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_DelWechatQueryCacheByUnionID0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiWechatByUnionIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageDelWechatQueryCacheByUnionID)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelWechatQueryCacheByUnionID(ctx, req.(*MultiWechatByUnionIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
 type BaseUserManageHTTPClient interface {
 	// AddApp 添加应用
 	AddApp(ctx context.Context, req *AddAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
@@ -2132,28 +1488,12 @@ type BaseUserManageHTTPClient interface {
 	DelAppCache(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelAppCacheByDomain 通过访问域名批量删除应用详情缓存
 	DelAppCacheByDomain(ctx context.Context, req *MultiAppByDomainRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelAuthCache 批量删除认证配置详情缓存
-	DelAuthCache(ctx context.Context, req *OneAuthRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelAuthThirdOAuth 批量删除第三方 OAuth 认证配置
 	DelAuthThirdOAuth(ctx context.Context, req *MultiAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneApp 删除应用
-	DelOneApp(ctx context.Context, req *OneAppRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneAuthThirdOAuth 删除第三方 OAuth 认证配置
-	DelOneAuthThirdOAuth(ctx context.Context, req *OneAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneUser 删除用户
-	DelOneUser(ctx context.Context, req *OneUserRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelUser 批量删除用户
 	DelUser(ctx context.Context, req *MultiUserRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelUserCache 批量删除用户详情缓存
-	DelUserCache(ctx context.Context, req *MultiUserRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelWechatCacheByOpenID 通过openID批量删除微信详情缓存
-	DelWechatCacheByOpenID(ctx context.Context, req *MultiWechatByOpenIDRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelWechatQueryCacheByUnionID 通过unionID批量删除微信查询缓存
-	DelWechatQueryCacheByUnionID(ctx context.Context, req *MultiWechatByUnionIDRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DetailApp 获取应用详情
 	DetailApp(ctx context.Context, req *OneAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
-	// DetailAuth 获取认证配置详情
-	DetailAuth(ctx context.Context, req *OneAuthRequest, opts ...http.CallOption) (rsp *AuthDetailReply, err error)
 	// DetailAuthThirdOAuth 获取第三方 OAuth 认证配置详情
 	DetailAuthThirdOAuth(ctx context.Context, req *OneAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *AuthThirdOAuthDetailReply, err error)
 	// DetailThirdOAuthAccount 获取第三方 OAuth 账号绑定详情
@@ -2166,16 +1506,10 @@ type BaseUserManageHTTPClient interface {
 	DisableApp(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DisableAuthThirdOAuth 批量禁用第三方 OAuth 认证配置
 	DisableAuthThirdOAuth(ctx context.Context, req *MultiAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DisableOneApp 禁用应用
-	DisableOneApp(ctx context.Context, req *OneAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
-	// DisableOneAuthThirdOAuth 禁用第三方 OAuth 认证配置
-	DisableOneAuthThirdOAuth(ctx context.Context, req *OneAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *AuthThirdOAuthDetailReply, err error)
-	// DisableOneUser 禁用用户
-	DisableOneUser(ctx context.Context, req *OneUserRequest, opts ...http.CallOption) (rsp *UserDetailReply, err error)
 	// DisableUser 批量禁用用户
 	DisableUser(ctx context.Context, req *MultiUserRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// EditAuth 编辑认证配置
-	EditAuth(ctx context.Context, req *EditAuthRequest, opts ...http.CallOption) (rsp *AuthDetailReply, err error)
+	// EditApp 编辑应用
+	EditApp(ctx context.Context, req *EditAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
 	// EditAuthThirdOAuth 编辑第三方 OAuth 认证配置
 	EditAuthThirdOAuth(ctx context.Context, req *EditAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *AuthThirdOAuthDetailReply, err error)
 	// EditThirdOAuthAccount 编辑第三方 OAuth 账号绑定
@@ -2186,26 +1520,12 @@ type BaseUserManageHTTPClient interface {
 	EnableApp(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableAuthThirdOAuth 批量启用第三方 OAuth 认证配置
 	EnableAuthThirdOAuth(ctx context.Context, req *MultiAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// EnableOneApp 启用应用
-	EnableOneApp(ctx context.Context, req *OneAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
-	// EnableOneAuthThirdOAuth 启用第三方 OAuth 认证配置
-	EnableOneAuthThirdOAuth(ctx context.Context, req *OneAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *AuthThirdOAuthDetailReply, err error)
-	// EnableOneUser 启用用户
-	EnableOneUser(ctx context.Context, req *OneUserRequest, opts ...http.CallOption) (rsp *UserDetailReply, err error)
 	// EnableUser 批量启用用户
 	EnableUser(ctx context.Context, req *MultiUserRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// GetAppCache 获取应用详情缓存
 	GetAppCache(ctx context.Context, req *OneAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
 	// GetAppCacheByDomain 通过访问域名获取应用详情缓存
 	GetAppCacheByDomain(ctx context.Context, req *OneAppByDomainRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
-	// GetAuthCache 获取认证配置详情缓存
-	GetAuthCache(ctx context.Context, req *OneAuthRequest, opts ...http.CallOption) (rsp *AuthDetailReply, err error)
-	// GetUserCache 获取用户详情缓存
-	GetUserCache(ctx context.Context, req *OneUserRequest, opts ...http.CallOption) (rsp *UserDetailReply, err error)
-	// GetWechatCacheByOpenID 通过openID获取微信详情缓存
-	GetWechatCacheByOpenID(ctx context.Context, req *OneWechatByOpenIDRequest, opts ...http.CallOption) (rsp *WechatDetailReply, err error)
-	// GetWechatQueryCacheByUnionID 通过unionID获取微信查询缓存
-	GetWechatQueryCacheByUnionID(ctx context.Context, req *OneWechatByUnionIDRequest, opts ...http.CallOption) (rsp *WechatMultiReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListApp 获取应用列表
@@ -2224,22 +1544,10 @@ type BaseUserManageHTTPClient interface {
 	MGetAppCache(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *AppMultiReply, err error)
 	// MGetAppCacheByDomain 通过访问域名批量获取应用详情缓存
 	MGetAppCacheByDomain(ctx context.Context, req *MultiAppByDomainRequest, opts ...http.CallOption) (rsp *AppMultiReply, err error)
-	// MGetUserCache 批量获取用户详情缓存
-	MGetUserCache(ctx context.Context, req *MultiUserRequest, opts ...http.CallOption) (rsp *UserMultiReply, err error)
-	// MGetWechatCacheByOpenID 通过openID批量获取微信详情缓存
-	MGetWechatCacheByOpenID(ctx context.Context, req *MultiWechatByOpenIDRequest, opts ...http.CallOption) (rsp *WechatMultiReply, err error)
-	// MGetWechatQueryCacheByUnionID 通过unionID批量获取微信查询缓存
-	MGetWechatQueryCacheByUnionID(ctx context.Context, req *MultiWechatByUnionIDRequest, opts ...http.CallOption) (rsp *WechatMultiReply, err error)
 	// MSetAppCache 批量设置应用详情缓存
 	MSetAppCache(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MSetAppCacheByDomain 通过访问域名批量设置应用详情缓存
 	MSetAppCacheByDomain(ctx context.Context, req *MultiAppByDomainRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetUserCache 批量设置用户详情缓存
-	MSetUserCache(ctx context.Context, req *MultiUserRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetWechatCacheByOpenID 通过openID批量设置微信详情缓存
-	MSetWechatCacheByOpenID(ctx context.Context, req *MultiWechatByOpenIDRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetWechatQueryCacheByUnionID 通过unionID批量设置微信查询缓存
-	MSetWechatQueryCacheByUnionID(ctx context.Context, req *MultiWechatByUnionIDRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MultiApp 获取多个应用详情
 	MultiApp(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *AppMultiReply, err error)
 	// MultiAuthThirdOAuth 获取多个第三方 OAuth 认证配置详情
@@ -2270,14 +1578,6 @@ type BaseUserManageHTTPClient interface {
 	SetAppCache(ctx context.Context, req *OneAppRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// SetAppCacheByDomain 通过访问域名设置应用详情缓存
 	SetAppCacheByDomain(ctx context.Context, req *OneAppByDomainRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetAuthCache 设置认证配置详情缓存
-	SetAuthCache(ctx context.Context, req *OneAuthRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetUserCache 设置用户详情缓存
-	SetUserCache(ctx context.Context, req *OneUserRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetWechatCacheByOpenID 通过openID设置微信详情缓存
-	SetWechatCacheByOpenID(ctx context.Context, req *OneWechatByOpenIDRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetWechatQueryCacheByUnionID 通过unionID设置微信查询缓存
-	SetWechatQueryCacheByUnionID(ctx context.Context, req *OneWechatByUnionIDRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
 type BaseUserManageHTTPClientImpl struct {
@@ -2594,24 +1894,6 @@ func (c *BaseUserManageHTTPClientImpl) DelAppCacheByDomain(ctx context.Context, 
 	return &out, nil
 }
 
-// DelAuthCache 批量删除认证配置详情缓存
-func (c *BaseUserManageHTTPClientImpl) DelAuthCache(ctx context.Context, in *OneAuthRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/user/manage/auth/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageDelAuthCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DelAuthThirdOAuth 批量删除第三方 OAuth 认证配置
 func (c *BaseUserManageHTTPClientImpl) DelAuthThirdOAuth(ctx context.Context, in *MultiAuthThirdOAuthRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -2621,60 +1903,6 @@ func (c *BaseUserManageHTTPClientImpl) DelAuthThirdOAuth(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseUserManageDelAuthThirdOAuth),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneApp 删除应用
-func (c *BaseUserManageHTTPClientImpl) DelOneApp(ctx context.Context, in *OneAppRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/user/manage/app/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageDelOneApp),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneAuthThirdOAuth 删除第三方 OAuth 认证配置
-func (c *BaseUserManageHTTPClientImpl) DelOneAuthThirdOAuth(ctx context.Context, in *OneAuthThirdOAuthRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/user/manage/authThirdOAuth/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageDelOneAuthThirdOAuth),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneUser 删除用户
-func (c *BaseUserManageHTTPClientImpl) DelOneUser(ctx context.Context, in *OneUserRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/user/manage/user/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageDelOneUser),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2702,60 +1930,6 @@ func (c *BaseUserManageHTTPClientImpl) DelUser(ctx context.Context, in *MultiUse
 	return &out, nil
 }
 
-// DelUserCache 批量删除用户详情缓存
-func (c *BaseUserManageHTTPClientImpl) DelUserCache(ctx context.Context, in *MultiUserRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/user/manage/user/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageDelUserCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelWechatCacheByOpenID 通过openID批量删除微信详情缓存
-func (c *BaseUserManageHTTPClientImpl) DelWechatCacheByOpenID(ctx context.Context, in *MultiWechatByOpenIDRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/user/manage/wechat/delCacheByOpenID"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageDelWechatCacheByOpenID),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelWechatQueryCacheByUnionID 通过unionID批量删除微信查询缓存
-func (c *BaseUserManageHTTPClientImpl) DelWechatQueryCacheByUnionID(ctx context.Context, in *MultiWechatByUnionIDRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/user/manage/wechat/delQueryCacheByUnionID"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageDelWechatQueryCacheByUnionID),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DetailApp 获取应用详情
 func (c *BaseUserManageHTTPClientImpl) DetailApp(ctx context.Context, in *OneAppRequest, opts ...http.CallOption) (*AppDetailReply, error) {
 	var out AppDetailReply
@@ -2764,23 +1938,6 @@ func (c *BaseUserManageHTTPClientImpl) DetailApp(ctx context.Context, in *OneApp
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseUserManageDetailApp),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DetailAuth 获取认证配置详情
-func (c *BaseUserManageHTTPClientImpl) DetailAuth(ctx context.Context, in *OneAuthRequest, opts ...http.CallOption) (*AuthDetailReply, error) {
-	var out AuthDetailReply
-	pattern := "/api/base/user/manage/auth/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseUserManageDetailAuth),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -2894,60 +2051,6 @@ func (c *BaseUserManageHTTPClientImpl) DisableAuthThirdOAuth(ctx context.Context
 	return &out, nil
 }
 
-// DisableOneApp 禁用应用
-func (c *BaseUserManageHTTPClientImpl) DisableOneApp(ctx context.Context, in *OneAppRequest, opts ...http.CallOption) (*AppDetailReply, error) {
-	var out AppDetailReply
-	pattern := "/api/base/user/manage/app/disableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageDisableOneApp),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableOneAuthThirdOAuth 禁用第三方 OAuth 认证配置
-func (c *BaseUserManageHTTPClientImpl) DisableOneAuthThirdOAuth(ctx context.Context, in *OneAuthThirdOAuthRequest, opts ...http.CallOption) (*AuthThirdOAuthDetailReply, error) {
-	var out AuthThirdOAuthDetailReply
-	pattern := "/api/base/user/manage/authThirdOAuth/disableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageDisableOneAuthThirdOAuth),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableOneUser 禁用用户
-func (c *BaseUserManageHTTPClientImpl) DisableOneUser(ctx context.Context, in *OneUserRequest, opts ...http.CallOption) (*UserDetailReply, error) {
-	var out UserDetailReply
-	pattern := "/api/base/user/manage/user/disableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageDisableOneUser),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DisableUser 批量禁用用户
 func (c *BaseUserManageHTTPClientImpl) DisableUser(ctx context.Context, in *MultiUserRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -2966,15 +2069,15 @@ func (c *BaseUserManageHTTPClientImpl) DisableUser(ctx context.Context, in *Mult
 	return &out, nil
 }
 
-// EditAuth 编辑认证配置
-func (c *BaseUserManageHTTPClientImpl) EditAuth(ctx context.Context, in *EditAuthRequest, opts ...http.CallOption) (*AuthDetailReply, error) {
-	var out AuthDetailReply
-	pattern := "/api/base/user/manage/auth/edit"
+// EditApp 编辑应用
+func (c *BaseUserManageHTTPClientImpl) EditApp(ctx context.Context, in *EditAppRequest, opts ...http.CallOption) (*AppDetailReply, error) {
+	var out AppDetailReply
+	pattern := "/api/base/user/manage/app/edit"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageEditAuth),
+		http.Operation(OperationBaseUserManageEditApp),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3074,60 +2177,6 @@ func (c *BaseUserManageHTTPClientImpl) EnableAuthThirdOAuth(ctx context.Context,
 	return &out, nil
 }
 
-// EnableOneApp 启用应用
-func (c *BaseUserManageHTTPClientImpl) EnableOneApp(ctx context.Context, in *OneAppRequest, opts ...http.CallOption) (*AppDetailReply, error) {
-	var out AppDetailReply
-	pattern := "/api/base/user/manage/app/enableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageEnableOneApp),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableOneAuthThirdOAuth 启用第三方 OAuth 认证配置
-func (c *BaseUserManageHTTPClientImpl) EnableOneAuthThirdOAuth(ctx context.Context, in *OneAuthThirdOAuthRequest, opts ...http.CallOption) (*AuthThirdOAuthDetailReply, error) {
-	var out AuthThirdOAuthDetailReply
-	pattern := "/api/base/user/manage/authThirdOAuth/enableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageEnableOneAuthThirdOAuth),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableOneUser 启用用户
-func (c *BaseUserManageHTTPClientImpl) EnableOneUser(ctx context.Context, in *OneUserRequest, opts ...http.CallOption) (*UserDetailReply, error) {
-	var out UserDetailReply
-	pattern := "/api/base/user/manage/user/enableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageEnableOneUser),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // EnableUser 批量启用用户
 func (c *BaseUserManageHTTPClientImpl) EnableUser(ctx context.Context, in *MultiUserRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -3171,74 +2220,6 @@ func (c *BaseUserManageHTTPClientImpl) GetAppCacheByDomain(ctx context.Context, 
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseUserManageGetAppCacheByDomain),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetAuthCache 获取认证配置详情缓存
-func (c *BaseUserManageHTTPClientImpl) GetAuthCache(ctx context.Context, in *OneAuthRequest, opts ...http.CallOption) (*AuthDetailReply, error) {
-	var out AuthDetailReply
-	pattern := "/api/base/user/manage/auth/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseUserManageGetAuthCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetUserCache 获取用户详情缓存
-func (c *BaseUserManageHTTPClientImpl) GetUserCache(ctx context.Context, in *OneUserRequest, opts ...http.CallOption) (*UserDetailReply, error) {
-	var out UserDetailReply
-	pattern := "/api/base/user/manage/user/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseUserManageGetUserCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetWechatCacheByOpenID 通过openID获取微信详情缓存
-func (c *BaseUserManageHTTPClientImpl) GetWechatCacheByOpenID(ctx context.Context, in *OneWechatByOpenIDRequest, opts ...http.CallOption) (*WechatDetailReply, error) {
-	var out WechatDetailReply
-	pattern := "/api/base/user/manage/wechat/getCacheByOpenID"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseUserManageGetWechatCacheByOpenID),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetWechatQueryCacheByUnionID 通过unionID获取微信查询缓存
-func (c *BaseUserManageHTTPClientImpl) GetWechatQueryCacheByUnionID(ctx context.Context, in *OneWechatByUnionIDRequest, opts ...http.CallOption) (*WechatMultiReply, error) {
-	var out WechatMultiReply
-	pattern := "/api/base/user/manage/wechat/getQueryCacheByUnionID"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseUserManageGetWechatQueryCacheByUnionID),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -3409,60 +2390,6 @@ func (c *BaseUserManageHTTPClientImpl) MGetAppCacheByDomain(ctx context.Context,
 	return &out, nil
 }
 
-// MGetUserCache 批量获取用户详情缓存
-func (c *BaseUserManageHTTPClientImpl) MGetUserCache(ctx context.Context, in *MultiUserRequest, opts ...http.CallOption) (*UserMultiReply, error) {
-	var out UserMultiReply
-	pattern := "/api/base/user/manage/user/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageMGetUserCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetWechatCacheByOpenID 通过openID批量获取微信详情缓存
-func (c *BaseUserManageHTTPClientImpl) MGetWechatCacheByOpenID(ctx context.Context, in *MultiWechatByOpenIDRequest, opts ...http.CallOption) (*WechatMultiReply, error) {
-	var out WechatMultiReply
-	pattern := "/api/base/user/manage/wechat/mGetCacheByOpenID"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageMGetWechatCacheByOpenID),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetWechatQueryCacheByUnionID 通过unionID批量获取微信查询缓存
-func (c *BaseUserManageHTTPClientImpl) MGetWechatQueryCacheByUnionID(ctx context.Context, in *MultiWechatByUnionIDRequest, opts ...http.CallOption) (*WechatMultiReply, error) {
-	var out WechatMultiReply
-	pattern := "/api/base/user/manage/wechat/mGetQueryCacheByUnionID"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageMGetWechatQueryCacheByUnionID),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // MSetAppCache 批量设置应用详情缓存
 func (c *BaseUserManageHTTPClientImpl) MSetAppCache(ctx context.Context, in *MultiAppRequest, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
@@ -3490,60 +2417,6 @@ func (c *BaseUserManageHTTPClientImpl) MSetAppCacheByDomain(ctx context.Context,
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseUserManageMSetAppCacheByDomain),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetUserCache 批量设置用户详情缓存
-func (c *BaseUserManageHTTPClientImpl) MSetUserCache(ctx context.Context, in *MultiUserRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/user/manage/user/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageMSetUserCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetWechatCacheByOpenID 通过openID批量设置微信详情缓存
-func (c *BaseUserManageHTTPClientImpl) MSetWechatCacheByOpenID(ctx context.Context, in *MultiWechatByOpenIDRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/user/manage/wechat/mSetCacheByOpenID"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageMSetWechatCacheByOpenID),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetWechatQueryCacheByUnionID 通过unionID批量设置微信查询缓存
-func (c *BaseUserManageHTTPClientImpl) MSetWechatQueryCacheByUnionID(ctx context.Context, in *MultiWechatByUnionIDRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/user/manage/wechat/mSetQueryCacheByUnionID"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageMSetWechatQueryCacheByUnionID),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3810,78 +2683,6 @@ func (c *BaseUserManageHTTPClientImpl) SetAppCacheByDomain(ctx context.Context, 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseUserManageSetAppCacheByDomain),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetAuthCache 设置认证配置详情缓存
-func (c *BaseUserManageHTTPClientImpl) SetAuthCache(ctx context.Context, in *OneAuthRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/user/manage/auth/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageSetAuthCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetUserCache 设置用户详情缓存
-func (c *BaseUserManageHTTPClientImpl) SetUserCache(ctx context.Context, in *OneUserRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/user/manage/user/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageSetUserCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetWechatCacheByOpenID 通过openID设置微信详情缓存
-func (c *BaseUserManageHTTPClientImpl) SetWechatCacheByOpenID(ctx context.Context, in *OneWechatByOpenIDRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/user/manage/wechat/setCacheByOpenID"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageSetWechatCacheByOpenID),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetWechatQueryCacheByUnionID 通过unionID设置微信查询缓存
-func (c *BaseUserManageHTTPClientImpl) SetWechatQueryCacheByUnionID(ctx context.Context, in *OneWechatByUnionIDRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/user/manage/wechat/setQueryCacheByUnionID"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageSetWechatQueryCacheByUnionID),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

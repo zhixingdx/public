@@ -31,6 +31,39 @@ func GetTenantID(ctx context.Context) (string, error) {
 	return values[0], nil
 }
 
+// GetServiceID 读取跨服务传播的唯一调用方服务标识，拒绝缺失、重复或格式非法的 metadata。
+func GetServiceID(ctx context.Context) (string, error) {
+	md, _ := metadata.FromServerContext(ctx)
+	values := md.Values(ServiceIDHeader)
+	if len(values) != 1 || !ValidTenantID(values[0]) {
+		return "", fault.ErrorForbidden("expected one valid caller service")
+	}
+	return values[0], nil
+}
+
+// GetRequiredStaffID 读取并严格校验唯一非空的员工身份元数据，阻断缺失、空值、重复或格式非法的头注入。
+func GetRequiredStaffID(ctx context.Context) (string, error) {
+	md, _ := metadata.FromServerContext(ctx)
+	values := md.Values(globalPrefix + staffIDKey)
+	if len(values) != 1 || !ValidTenantID(values[0]) {
+		return "", fault.ErrorUnauthorized("expected one valid staff identity")
+	}
+	return values[0], nil
+}
+
+// SetClientServiceID 在出站客户端上下文中设置唯一调用方服务标识（覆盖已有同名键，避免重复追加）。
+func SetClientServiceID(ctx context.Context, serviceID string) context.Context {
+	var clean metadata.Metadata
+	if existing, ok := metadata.FromClientContext(ctx); ok {
+		clean = existing.Clone()
+		delete(clean, ServiceIDHeader)
+	} else {
+		clean = metadata.Metadata{}
+	}
+	clean.Set(ServiceIDHeader, serviceID)
+	return metadata.NewClientContext(ctx, clean)
+}
+
 // GetNewCtx _
 func GetNewCtx(ctx context.Context) context.Context {
 	newCtx := context.Background()
@@ -69,7 +102,9 @@ func InjectTenantID(ctx context.Context, tenantID string) context.Context {
 // 用于必须按调用方指定租户执行的内部场景（如跨租户运维、回调里重绑租户等）
 // 若 ctx 无 metadata，会先创建再写入；其他 metadata 键保持不变
 func ForceInjectTenantID(ctx context.Context, tenantID string) context.Context {
-	if _, ok := metadata.FromServerContext(ctx); !ok {
+	if md, ok := metadata.FromServerContext(ctx); ok {
+		ctx = metadata.NewServerContext(ctx, md.Clone())
+	} else {
 		ctx = metadata.NewServerContext(ctx, metadata.Metadata{})
 	}
 	return SetValue(ctx, tenantIDKey, tenantID)

@@ -29,6 +29,12 @@ type Service struct {
 	APIPrefix string `yaml:"apiPrefix"`
 	// DisablePortal 关闭 Portal 与 PortalPlus 契约及生成实现。
 	DisablePortal bool `yaml:"disablePortal"`
+	// DisableAutoPortal 仅关闭自动生成的 Portal 契约与实现（保留手写 PortalPlus）。
+	DisableAutoPortal bool `yaml:"disableAutoPortal"`
+	// ConfirmTemporaryS3Uploads 使写入 S3Presign 字段时确认临时直传对象。
+	ConfirmTemporaryS3Uploads bool `yaml:"confirmTemporaryS3Uploads"`
+	// DefaultMaxBatchSize 指定本服务表级批量请求默认最大元素数；0 表示沿用全仓硬上限，正数不能超过 BatchMaximumSize。
+	DefaultMaxBatchSize int `yaml:"defaultMaxBatchSize"`
 }
 
 const serviceNameKey = "Service"

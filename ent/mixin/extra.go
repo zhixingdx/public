@@ -27,8 +27,3 @@ func (Extra) Fields() []ent.Field {
 			}),
 	}
 }
-
-// Index _
-func (Extra) Index() []ent.Index {
-	return []ent.Index{}
-}

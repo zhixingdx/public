@@ -25,7 +25,6 @@ const OperationBaseStaticManageAddFile = "/api.base.static.BaseStaticManage/AddF
 const OperationBaseStaticManageAddFileCategory = "/api.base.static.BaseStaticManage/AddFileCategory"
 const OperationBaseStaticManageAddImage = "/api.base.static.BaseStaticManage/AddImage"
 const OperationBaseStaticManageAddImageCategory = "/api.base.static.BaseStaticManage/AddImageCategory"
-const OperationBaseStaticManageAddSecret = "/api.base.static.BaseStaticManage/AddSecret"
 const OperationBaseStaticManageAddTag = "/api.base.static.BaseStaticManage/AddTag"
 const OperationBaseStaticManageAddVideo = "/api.base.static.BaseStaticManage/AddVideo"
 const OperationBaseStaticManageAddVideoCategory = "/api.base.static.BaseStaticManage/AddVideoCategory"
@@ -47,42 +46,16 @@ const OperationBaseStaticManageCountUploadTask = "/api.base.static.BaseStaticMan
 const OperationBaseStaticManageCountVideo = "/api.base.static.BaseStaticManage/CountVideo"
 const OperationBaseStaticManageCountVideoCategory = "/api.base.static.BaseStaticManage/CountVideoCategory"
 const OperationBaseStaticManageDelAudio = "/api.base.static.BaseStaticManage/DelAudio"
-const OperationBaseStaticManageDelAudioCache = "/api.base.static.BaseStaticManage/DelAudioCache"
 const OperationBaseStaticManageDelAudioCategory = "/api.base.static.BaseStaticManage/DelAudioCategory"
-const OperationBaseStaticManageDelAudioCategoryAllCache = "/api.base.static.BaseStaticManage/DelAudioCategoryAllCache"
-const OperationBaseStaticManageDelAudioCategoryCache = "/api.base.static.BaseStaticManage/DelAudioCategoryCache"
 const OperationBaseStaticManageDelFile = "/api.base.static.BaseStaticManage/DelFile"
-const OperationBaseStaticManageDelFileCache = "/api.base.static.BaseStaticManage/DelFileCache"
 const OperationBaseStaticManageDelFileCategory = "/api.base.static.BaseStaticManage/DelFileCategory"
-const OperationBaseStaticManageDelFileCategoryAllCache = "/api.base.static.BaseStaticManage/DelFileCategoryAllCache"
-const OperationBaseStaticManageDelFileCategoryCache = "/api.base.static.BaseStaticManage/DelFileCategoryCache"
 const OperationBaseStaticManageDelImage = "/api.base.static.BaseStaticManage/DelImage"
-const OperationBaseStaticManageDelImageCache = "/api.base.static.BaseStaticManage/DelImageCache"
 const OperationBaseStaticManageDelImageCategory = "/api.base.static.BaseStaticManage/DelImageCategory"
-const OperationBaseStaticManageDelImageCategoryAllCache = "/api.base.static.BaseStaticManage/DelImageCategoryAllCache"
-const OperationBaseStaticManageDelImageCategoryCache = "/api.base.static.BaseStaticManage/DelImageCategoryCache"
-const OperationBaseStaticManageDelOneAudio = "/api.base.static.BaseStaticManage/DelOneAudio"
-const OperationBaseStaticManageDelOneAudioCategory = "/api.base.static.BaseStaticManage/DelOneAudioCategory"
-const OperationBaseStaticManageDelOneFile = "/api.base.static.BaseStaticManage/DelOneFile"
-const OperationBaseStaticManageDelOneFileCategory = "/api.base.static.BaseStaticManage/DelOneFileCategory"
-const OperationBaseStaticManageDelOneImage = "/api.base.static.BaseStaticManage/DelOneImage"
-const OperationBaseStaticManageDelOneImageCategory = "/api.base.static.BaseStaticManage/DelOneImageCategory"
-const OperationBaseStaticManageDelOneSecret = "/api.base.static.BaseStaticManage/DelOneSecret"
-const OperationBaseStaticManageDelOneTag = "/api.base.static.BaseStaticManage/DelOneTag"
-const OperationBaseStaticManageDelOneVideo = "/api.base.static.BaseStaticManage/DelOneVideo"
-const OperationBaseStaticManageDelOneVideoCategory = "/api.base.static.BaseStaticManage/DelOneVideoCategory"
 const OperationBaseStaticManageDelSecret = "/api.base.static.BaseStaticManage/DelSecret"
-const OperationBaseStaticManageDelSecretAllCache = "/api.base.static.BaseStaticManage/DelSecretAllCache"
-const OperationBaseStaticManageDelSecretCache = "/api.base.static.BaseStaticManage/DelSecretCache"
 const OperationBaseStaticManageDelTag = "/api.base.static.BaseStaticManage/DelTag"
-const OperationBaseStaticManageDelTagAllCache = "/api.base.static.BaseStaticManage/DelTagAllCache"
-const OperationBaseStaticManageDelTagCache = "/api.base.static.BaseStaticManage/DelTagCache"
-const OperationBaseStaticManageDelUploadTaskCache = "/api.base.static.BaseStaticManage/DelUploadTaskCache"
+const OperationBaseStaticManageDelUploadTask = "/api.base.static.BaseStaticManage/DelUploadTask"
 const OperationBaseStaticManageDelVideo = "/api.base.static.BaseStaticManage/DelVideo"
-const OperationBaseStaticManageDelVideoCache = "/api.base.static.BaseStaticManage/DelVideoCache"
 const OperationBaseStaticManageDelVideoCategory = "/api.base.static.BaseStaticManage/DelVideoCategory"
-const OperationBaseStaticManageDelVideoCategoryAllCache = "/api.base.static.BaseStaticManage/DelVideoCategoryAllCache"
-const OperationBaseStaticManageDelVideoCategoryCache = "/api.base.static.BaseStaticManage/DelVideoCategoryCache"
 const OperationBaseStaticManageDetailAudio = "/api.base.static.BaseStaticManage/DetailAudio"
 const OperationBaseStaticManageDetailAudioCategory = "/api.base.static.BaseStaticManage/DetailAudioCategory"
 const OperationBaseStaticManageDetailFile = "/api.base.static.BaseStaticManage/DetailFile"
@@ -91,39 +64,18 @@ const OperationBaseStaticManageDetailImage = "/api.base.static.BaseStaticManage/
 const OperationBaseStaticManageDetailImageCategory = "/api.base.static.BaseStaticManage/DetailImageCategory"
 const OperationBaseStaticManageDetailSecret = "/api.base.static.BaseStaticManage/DetailSecret"
 const OperationBaseStaticManageDetailTag = "/api.base.static.BaseStaticManage/DetailTag"
+const OperationBaseStaticManageDetailUploadTask = "/api.base.static.BaseStaticManage/DetailUploadTask"
 const OperationBaseStaticManageDetailVideo = "/api.base.static.BaseStaticManage/DetailVideo"
 const OperationBaseStaticManageDetailVideoCategory = "/api.base.static.BaseStaticManage/DetailVideoCategory"
-const OperationBaseStaticManageDisableOneSecret = "/api.base.static.BaseStaticManage/DisableOneSecret"
-const OperationBaseStaticManageDisableSecret = "/api.base.static.BaseStaticManage/DisableSecret"
 const OperationBaseStaticManageEditAudio = "/api.base.static.BaseStaticManage/EditAudio"
 const OperationBaseStaticManageEditAudioCategory = "/api.base.static.BaseStaticManage/EditAudioCategory"
 const OperationBaseStaticManageEditFile = "/api.base.static.BaseStaticManage/EditFile"
 const OperationBaseStaticManageEditFileCategory = "/api.base.static.BaseStaticManage/EditFileCategory"
 const OperationBaseStaticManageEditImage = "/api.base.static.BaseStaticManage/EditImage"
 const OperationBaseStaticManageEditImageCategory = "/api.base.static.BaseStaticManage/EditImageCategory"
-const OperationBaseStaticManageEditSecret = "/api.base.static.BaseStaticManage/EditSecret"
 const OperationBaseStaticManageEditTag = "/api.base.static.BaseStaticManage/EditTag"
 const OperationBaseStaticManageEditVideo = "/api.base.static.BaseStaticManage/EditVideo"
 const OperationBaseStaticManageEditVideoCategory = "/api.base.static.BaseStaticManage/EditVideoCategory"
-const OperationBaseStaticManageEnableOneSecret = "/api.base.static.BaseStaticManage/EnableOneSecret"
-const OperationBaseStaticManageEnableSecret = "/api.base.static.BaseStaticManage/EnableSecret"
-const OperationBaseStaticManageGetAudioCache = "/api.base.static.BaseStaticManage/GetAudioCache"
-const OperationBaseStaticManageGetAudioCategoryAllCache = "/api.base.static.BaseStaticManage/GetAudioCategoryAllCache"
-const OperationBaseStaticManageGetAudioCategoryCache = "/api.base.static.BaseStaticManage/GetAudioCategoryCache"
-const OperationBaseStaticManageGetFileCache = "/api.base.static.BaseStaticManage/GetFileCache"
-const OperationBaseStaticManageGetFileCategoryAllCache = "/api.base.static.BaseStaticManage/GetFileCategoryAllCache"
-const OperationBaseStaticManageGetFileCategoryCache = "/api.base.static.BaseStaticManage/GetFileCategoryCache"
-const OperationBaseStaticManageGetImageCache = "/api.base.static.BaseStaticManage/GetImageCache"
-const OperationBaseStaticManageGetImageCategoryAllCache = "/api.base.static.BaseStaticManage/GetImageCategoryAllCache"
-const OperationBaseStaticManageGetImageCategoryCache = "/api.base.static.BaseStaticManage/GetImageCategoryCache"
-const OperationBaseStaticManageGetSecretAllCache = "/api.base.static.BaseStaticManage/GetSecretAllCache"
-const OperationBaseStaticManageGetSecretCache = "/api.base.static.BaseStaticManage/GetSecretCache"
-const OperationBaseStaticManageGetTagAllCache = "/api.base.static.BaseStaticManage/GetTagAllCache"
-const OperationBaseStaticManageGetTagCache = "/api.base.static.BaseStaticManage/GetTagCache"
-const OperationBaseStaticManageGetUploadTaskCache = "/api.base.static.BaseStaticManage/GetUploadTaskCache"
-const OperationBaseStaticManageGetVideoCache = "/api.base.static.BaseStaticManage/GetVideoCache"
-const OperationBaseStaticManageGetVideoCategoryAllCache = "/api.base.static.BaseStaticManage/GetVideoCategoryAllCache"
-const OperationBaseStaticManageGetVideoCategoryCache = "/api.base.static.BaseStaticManage/GetVideoCategoryCache"
 const OperationBaseStaticManageHealth = "/api.base.static.BaseStaticManage/Health"
 const OperationBaseStaticManageListAudio = "/api.base.static.BaseStaticManage/ListAudio"
 const OperationBaseStaticManageListAudioCategory = "/api.base.static.BaseStaticManage/ListAudioCategory"
@@ -136,28 +88,6 @@ const OperationBaseStaticManageListTag = "/api.base.static.BaseStaticManage/List
 const OperationBaseStaticManageListUploadTask = "/api.base.static.BaseStaticManage/ListUploadTask"
 const OperationBaseStaticManageListVideo = "/api.base.static.BaseStaticManage/ListVideo"
 const OperationBaseStaticManageListVideoCategory = "/api.base.static.BaseStaticManage/ListVideoCategory"
-const OperationBaseStaticManageMGetAudioCache = "/api.base.static.BaseStaticManage/MGetAudioCache"
-const OperationBaseStaticManageMGetAudioCategoryCache = "/api.base.static.BaseStaticManage/MGetAudioCategoryCache"
-const OperationBaseStaticManageMGetFileCache = "/api.base.static.BaseStaticManage/MGetFileCache"
-const OperationBaseStaticManageMGetFileCategoryCache = "/api.base.static.BaseStaticManage/MGetFileCategoryCache"
-const OperationBaseStaticManageMGetImageCache = "/api.base.static.BaseStaticManage/MGetImageCache"
-const OperationBaseStaticManageMGetImageCategoryCache = "/api.base.static.BaseStaticManage/MGetImageCategoryCache"
-const OperationBaseStaticManageMGetSecretCache = "/api.base.static.BaseStaticManage/MGetSecretCache"
-const OperationBaseStaticManageMGetTagCache = "/api.base.static.BaseStaticManage/MGetTagCache"
-const OperationBaseStaticManageMGetUploadTaskCache = "/api.base.static.BaseStaticManage/MGetUploadTaskCache"
-const OperationBaseStaticManageMGetVideoCache = "/api.base.static.BaseStaticManage/MGetVideoCache"
-const OperationBaseStaticManageMGetVideoCategoryCache = "/api.base.static.BaseStaticManage/MGetVideoCategoryCache"
-const OperationBaseStaticManageMSetAudioCache = "/api.base.static.BaseStaticManage/MSetAudioCache"
-const OperationBaseStaticManageMSetAudioCategoryCache = "/api.base.static.BaseStaticManage/MSetAudioCategoryCache"
-const OperationBaseStaticManageMSetFileCache = "/api.base.static.BaseStaticManage/MSetFileCache"
-const OperationBaseStaticManageMSetFileCategoryCache = "/api.base.static.BaseStaticManage/MSetFileCategoryCache"
-const OperationBaseStaticManageMSetImageCache = "/api.base.static.BaseStaticManage/MSetImageCache"
-const OperationBaseStaticManageMSetImageCategoryCache = "/api.base.static.BaseStaticManage/MSetImageCategoryCache"
-const OperationBaseStaticManageMSetSecretCache = "/api.base.static.BaseStaticManage/MSetSecretCache"
-const OperationBaseStaticManageMSetTagCache = "/api.base.static.BaseStaticManage/MSetTagCache"
-const OperationBaseStaticManageMSetUploadTaskCache = "/api.base.static.BaseStaticManage/MSetUploadTaskCache"
-const OperationBaseStaticManageMSetVideoCache = "/api.base.static.BaseStaticManage/MSetVideoCache"
-const OperationBaseStaticManageMSetVideoCategoryCache = "/api.base.static.BaseStaticManage/MSetVideoCategoryCache"
 const OperationBaseStaticManageMultiAudio = "/api.base.static.BaseStaticManage/MultiAudio"
 const OperationBaseStaticManageMultiAudioCategory = "/api.base.static.BaseStaticManage/MultiAudioCategory"
 const OperationBaseStaticManageMultiFile = "/api.base.static.BaseStaticManage/MultiFile"
@@ -191,23 +121,15 @@ const OperationBaseStaticManageQueryTag = "/api.base.static.BaseStaticManage/Que
 const OperationBaseStaticManageQueryUploadTask = "/api.base.static.BaseStaticManage/QueryUploadTask"
 const OperationBaseStaticManageQueryVideo = "/api.base.static.BaseStaticManage/QueryVideo"
 const OperationBaseStaticManageQueryVideoCategory = "/api.base.static.BaseStaticManage/QueryVideoCategory"
-const OperationBaseStaticManageSetAudioCache = "/api.base.static.BaseStaticManage/SetAudioCache"
-const OperationBaseStaticManageSetAudioCategoryAllCache = "/api.base.static.BaseStaticManage/SetAudioCategoryAllCache"
-const OperationBaseStaticManageSetAudioCategoryCache = "/api.base.static.BaseStaticManage/SetAudioCategoryCache"
-const OperationBaseStaticManageSetFileCache = "/api.base.static.BaseStaticManage/SetFileCache"
-const OperationBaseStaticManageSetFileCategoryAllCache = "/api.base.static.BaseStaticManage/SetFileCategoryAllCache"
-const OperationBaseStaticManageSetFileCategoryCache = "/api.base.static.BaseStaticManage/SetFileCategoryCache"
-const OperationBaseStaticManageSetImageCache = "/api.base.static.BaseStaticManage/SetImageCache"
-const OperationBaseStaticManageSetImageCategoryAllCache = "/api.base.static.BaseStaticManage/SetImageCategoryAllCache"
-const OperationBaseStaticManageSetImageCategoryCache = "/api.base.static.BaseStaticManage/SetImageCategoryCache"
-const OperationBaseStaticManageSetSecretAllCache = "/api.base.static.BaseStaticManage/SetSecretAllCache"
-const OperationBaseStaticManageSetSecretCache = "/api.base.static.BaseStaticManage/SetSecretCache"
-const OperationBaseStaticManageSetTagAllCache = "/api.base.static.BaseStaticManage/SetTagAllCache"
-const OperationBaseStaticManageSetTagCache = "/api.base.static.BaseStaticManage/SetTagCache"
-const OperationBaseStaticManageSetUploadTaskCache = "/api.base.static.BaseStaticManage/SetUploadTaskCache"
-const OperationBaseStaticManageSetVideoCache = "/api.base.static.BaseStaticManage/SetVideoCache"
-const OperationBaseStaticManageSetVideoCategoryAllCache = "/api.base.static.BaseStaticManage/SetVideoCategoryAllCache"
-const OperationBaseStaticManageSetVideoCategoryCache = "/api.base.static.BaseStaticManage/SetVideoCategoryCache"
+const OperationBaseStaticManageRestoreAudio = "/api.base.static.BaseStaticManage/RestoreAudio"
+const OperationBaseStaticManageRestoreAudioCategory = "/api.base.static.BaseStaticManage/RestoreAudioCategory"
+const OperationBaseStaticManageRestoreFile = "/api.base.static.BaseStaticManage/RestoreFile"
+const OperationBaseStaticManageRestoreFileCategory = "/api.base.static.BaseStaticManage/RestoreFileCategory"
+const OperationBaseStaticManageRestoreImage = "/api.base.static.BaseStaticManage/RestoreImage"
+const OperationBaseStaticManageRestoreImageCategory = "/api.base.static.BaseStaticManage/RestoreImageCategory"
+const OperationBaseStaticManageRestoreTag = "/api.base.static.BaseStaticManage/RestoreTag"
+const OperationBaseStaticManageRestoreVideo = "/api.base.static.BaseStaticManage/RestoreVideo"
+const OperationBaseStaticManageRestoreVideoCategory = "/api.base.static.BaseStaticManage/RestoreVideoCategory"
 
 type BaseStaticManageHTTPServer interface {
 	// AddAudio 添加音频
@@ -222,8 +144,6 @@ type BaseStaticManageHTTPServer interface {
 	AddImage(context.Context, *AddImageRequest) (*ImageDetailReply, error)
 	// AddImageCategory 添加图片分类
 	AddImageCategory(context.Context, *AddImageCategoryRequest) (*ImageCategoryDetailReply, error)
-	// AddSecret 添加存储配置
-	AddSecret(context.Context, *AddSecretRequest) (*SecretDetailReply, error)
 	// AddTag 添加标签
 	AddTag(context.Context, *AddTagRequest) (*TagDetailReply, error)
 	// AddVideo 添加视频
@@ -231,17 +151,17 @@ type BaseStaticManageHTTPServer interface {
 	// AddVideoCategory 添加视频分类
 	AddVideoCategory(context.Context, *AddVideoCategoryRequest) (*VideoCategoryDetailReply, error)
 	// AllAudioCategory 获取所有音频分类
-	AllAudioCategory(context.Context, *emptypb.Empty) (*AudioCategoryMultiReply, error)
+	AllAudioCategory(context.Context, *AllAudioCategoryRequest) (*AudioCategoryMultiReply, error)
 	// AllFileCategory 获取所有文件分类
-	AllFileCategory(context.Context, *emptypb.Empty) (*FileCategoryMultiReply, error)
+	AllFileCategory(context.Context, *AllFileCategoryRequest) (*FileCategoryMultiReply, error)
 	// AllImageCategory 获取所有图片分类
-	AllImageCategory(context.Context, *emptypb.Empty) (*ImageCategoryMultiReply, error)
+	AllImageCategory(context.Context, *AllImageCategoryRequest) (*ImageCategoryMultiReply, error)
 	// AllSecret 获取所有存储配置
-	AllSecret(context.Context, *emptypb.Empty) (*SecretMultiReply, error)
+	AllSecret(context.Context, *AllSecretRequest) (*SecretMultiReply, error)
 	// AllTag 获取所有标签
-	AllTag(context.Context, *emptypb.Empty) (*TagMultiReply, error)
+	AllTag(context.Context, *AllTagRequest) (*TagMultiReply, error)
 	// AllVideoCategory 获取所有视频分类
-	AllVideoCategory(context.Context, *emptypb.Empty) (*VideoCategoryMultiReply, error)
+	AllVideoCategory(context.Context, *AllVideoCategoryRequest) (*VideoCategoryMultiReply, error)
 	// CountAudio 查询音频数量
 	CountAudio(context.Context, *QueryAudioRequest) (*v1.BigNum, error)
 	// CountAudioCategory 查询音频分类数量
@@ -266,78 +186,26 @@ type BaseStaticManageHTTPServer interface {
 	CountVideoCategory(context.Context, *QueryVideoCategoryRequest) (*v1.BigNum, error)
 	// DelAudio 批量删除音频
 	DelAudio(context.Context, *MultiAudioRequest) (*v1.BigNum, error)
-	// DelAudioCache 批量删除音频详情缓存
-	DelAudioCache(context.Context, *MultiAudioRequest) (*v1.Bool, error)
 	// DelAudioCategory 批量删除音频分类
 	DelAudioCategory(context.Context, *MultiAudioCategoryRequest) (*v1.BigNum, error)
-	// DelAudioCategoryAllCache 删除音频分类所有缓存
-	DelAudioCategoryAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// DelAudioCategoryCache 批量删除音频分类详情缓存
-	DelAudioCategoryCache(context.Context, *MultiAudioCategoryRequest) (*v1.Bool, error)
 	// DelFile 批量删除文件
 	DelFile(context.Context, *MultiFileRequest) (*v1.BigNum, error)
-	// DelFileCache 批量删除文件详情缓存
-	DelFileCache(context.Context, *MultiFileRequest) (*v1.Bool, error)
 	// DelFileCategory 批量删除文件分类
 	DelFileCategory(context.Context, *MultiFileCategoryRequest) (*v1.BigNum, error)
-	// DelFileCategoryAllCache 删除文件分类所有缓存
-	DelFileCategoryAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// DelFileCategoryCache 批量删除文件分类详情缓存
-	DelFileCategoryCache(context.Context, *MultiFileCategoryRequest) (*v1.Bool, error)
 	// DelImage 批量删除图片
 	DelImage(context.Context, *MultiImageRequest) (*v1.BigNum, error)
-	// DelImageCache 批量删除图片详情缓存
-	DelImageCache(context.Context, *MultiImageRequest) (*v1.Bool, error)
 	// DelImageCategory 批量删除图片分类
 	DelImageCategory(context.Context, *MultiImageCategoryRequest) (*v1.BigNum, error)
-	// DelImageCategoryAllCache 删除图片分类所有缓存
-	DelImageCategoryAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// DelImageCategoryCache 批量删除图片分类详情缓存
-	DelImageCategoryCache(context.Context, *MultiImageCategoryRequest) (*v1.Bool, error)
-	// DelOneAudio 删除音频
-	DelOneAudio(context.Context, *OneAudioRequest) (*v1.BigNum, error)
-	// DelOneAudioCategory 删除音频分类
-	DelOneAudioCategory(context.Context, *OneAudioCategoryRequest) (*v1.BigNum, error)
-	// DelOneFile 删除文件
-	DelOneFile(context.Context, *OneFileRequest) (*v1.BigNum, error)
-	// DelOneFileCategory 删除文件分类
-	DelOneFileCategory(context.Context, *OneFileCategoryRequest) (*v1.BigNum, error)
-	// DelOneImage 删除图片
-	DelOneImage(context.Context, *OneImageRequest) (*v1.BigNum, error)
-	// DelOneImageCategory 删除图片分类
-	DelOneImageCategory(context.Context, *OneImageCategoryRequest) (*v1.BigNum, error)
-	// DelOneSecret 删除存储配置
-	DelOneSecret(context.Context, *OneSecretRequest) (*v1.BigNum, error)
-	// DelOneTag 删除标签
-	DelOneTag(context.Context, *OneTagRequest) (*v1.BigNum, error)
-	// DelOneVideo 删除视频
-	DelOneVideo(context.Context, *OneVideoRequest) (*v1.BigNum, error)
-	// DelOneVideoCategory 删除视频分类
-	DelOneVideoCategory(context.Context, *OneVideoCategoryRequest) (*v1.BigNum, error)
 	// DelSecret 批量删除存储配置
 	DelSecret(context.Context, *MultiSecretRequest) (*v1.BigNum, error)
-	// DelSecretAllCache 删除存储配置所有缓存
-	DelSecretAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// DelSecretCache 批量删除存储配置详情缓存
-	DelSecretCache(context.Context, *MultiSecretRequest) (*v1.Bool, error)
 	// DelTag 批量删除标签
 	DelTag(context.Context, *MultiTagRequest) (*v1.BigNum, error)
-	// DelTagAllCache 删除标签所有缓存
-	DelTagAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// DelTagCache 批量删除标签详情缓存
-	DelTagCache(context.Context, *MultiTagRequest) (*v1.Bool, error)
-	// DelUploadTaskCache 批量删除上传任务详情缓存
-	DelUploadTaskCache(context.Context, *MultiUploadTaskRequest) (*v1.Bool, error)
+	// DelUploadTask 批量删除上传任务
+	DelUploadTask(context.Context, *MultiUploadTaskRequest) (*v1.BigNum, error)
 	// DelVideo 批量删除视频
 	DelVideo(context.Context, *MultiVideoRequest) (*v1.BigNum, error)
-	// DelVideoCache 批量删除视频详情缓存
-	DelVideoCache(context.Context, *MultiVideoRequest) (*v1.Bool, error)
 	// DelVideoCategory 批量删除视频分类
 	DelVideoCategory(context.Context, *MultiVideoCategoryRequest) (*v1.BigNum, error)
-	// DelVideoCategoryAllCache 删除视频分类所有缓存
-	DelVideoCategoryAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// DelVideoCategoryCache 批量删除视频分类详情缓存
-	DelVideoCategoryCache(context.Context, *MultiVideoCategoryRequest) (*v1.Bool, error)
 	// DetailAudio 获取音频详情
 	DetailAudio(context.Context, *OneAudioRequest) (*AudioDetailReply, error)
 	// DetailAudioCategory 获取音频分类详情
@@ -354,14 +222,12 @@ type BaseStaticManageHTTPServer interface {
 	DetailSecret(context.Context, *OneSecretRequest) (*SecretDetailReply, error)
 	// DetailTag 获取标签详情
 	DetailTag(context.Context, *OneTagRequest) (*TagDetailReply, error)
+	// DetailUploadTask 获取上传任务详情
+	DetailUploadTask(context.Context, *OneUploadTaskRequest) (*UploadTaskDetailReply, error)
 	// DetailVideo 获取视频详情
 	DetailVideo(context.Context, *OneVideoRequest) (*VideoDetailReply, error)
 	// DetailVideoCategory 获取视频分类详情
 	DetailVideoCategory(context.Context, *OneVideoCategoryRequest) (*VideoCategoryDetailReply, error)
-	// DisableOneSecret 禁用存储配置
-	DisableOneSecret(context.Context, *OneSecretRequest) (*SecretDetailReply, error)
-	// DisableSecret 批量禁用存储配置
-	DisableSecret(context.Context, *MultiSecretRequest) (*v1.BigNum, error)
 	// EditAudio 编辑音频
 	EditAudio(context.Context, *EditAudioRequest) (*AudioDetailReply, error)
 	// EditAudioCategory 编辑音频分类
@@ -374,52 +240,12 @@ type BaseStaticManageHTTPServer interface {
 	EditImage(context.Context, *EditImageRequest) (*ImageDetailReply, error)
 	// EditImageCategory 编辑图片分类
 	EditImageCategory(context.Context, *EditImageCategoryRequest) (*ImageCategoryDetailReply, error)
-	// EditSecret 编辑存储配置
-	EditSecret(context.Context, *EditSecretRequest) (*SecretDetailReply, error)
 	// EditTag 编辑标签
 	EditTag(context.Context, *EditTagRequest) (*TagDetailReply, error)
 	// EditVideo 编辑视频
 	EditVideo(context.Context, *EditVideoRequest) (*VideoDetailReply, error)
 	// EditVideoCategory 编辑视频分类
 	EditVideoCategory(context.Context, *EditVideoCategoryRequest) (*VideoCategoryDetailReply, error)
-	// EnableOneSecret 启用存储配置
-	EnableOneSecret(context.Context, *OneSecretRequest) (*SecretDetailReply, error)
-	// EnableSecret 批量启用存储配置
-	EnableSecret(context.Context, *MultiSecretRequest) (*v1.BigNum, error)
-	// GetAudioCache 获取音频详情缓存
-	GetAudioCache(context.Context, *OneAudioRequest) (*AudioDetailReply, error)
-	// GetAudioCategoryAllCache 获取音频分类所有缓存
-	GetAudioCategoryAllCache(context.Context, *emptypb.Empty) (*AudioCategoryMultiReply, error)
-	// GetAudioCategoryCache 获取音频分类详情缓存
-	GetAudioCategoryCache(context.Context, *OneAudioCategoryRequest) (*AudioCategoryDetailReply, error)
-	// GetFileCache 获取文件详情缓存
-	GetFileCache(context.Context, *OneFileRequest) (*FileDetailReply, error)
-	// GetFileCategoryAllCache 获取文件分类所有缓存
-	GetFileCategoryAllCache(context.Context, *emptypb.Empty) (*FileCategoryMultiReply, error)
-	// GetFileCategoryCache 获取文件分类详情缓存
-	GetFileCategoryCache(context.Context, *OneFileCategoryRequest) (*FileCategoryDetailReply, error)
-	// GetImageCache 获取图片详情缓存
-	GetImageCache(context.Context, *OneImageRequest) (*ImageDetailReply, error)
-	// GetImageCategoryAllCache 获取图片分类所有缓存
-	GetImageCategoryAllCache(context.Context, *emptypb.Empty) (*ImageCategoryMultiReply, error)
-	// GetImageCategoryCache 获取图片分类详情缓存
-	GetImageCategoryCache(context.Context, *OneImageCategoryRequest) (*ImageCategoryDetailReply, error)
-	// GetSecretAllCache 获取存储配置所有缓存
-	GetSecretAllCache(context.Context, *emptypb.Empty) (*SecretMultiReply, error)
-	// GetSecretCache 获取存储配置详情缓存
-	GetSecretCache(context.Context, *OneSecretRequest) (*SecretDetailReply, error)
-	// GetTagAllCache 获取标签所有缓存
-	GetTagAllCache(context.Context, *emptypb.Empty) (*TagMultiReply, error)
-	// GetTagCache 获取标签详情缓存
-	GetTagCache(context.Context, *OneTagRequest) (*TagDetailReply, error)
-	// GetUploadTaskCache 获取上传任务详情缓存
-	GetUploadTaskCache(context.Context, *OneUploadTaskRequest) (*UploadTaskDetailReply, error)
-	// GetVideoCache 获取视频详情缓存
-	GetVideoCache(context.Context, *OneVideoRequest) (*VideoDetailReply, error)
-	// GetVideoCategoryAllCache 获取视频分类所有缓存
-	GetVideoCategoryAllCache(context.Context, *emptypb.Empty) (*VideoCategoryMultiReply, error)
-	// GetVideoCategoryCache 获取视频分类详情缓存
-	GetVideoCategoryCache(context.Context, *OneVideoCategoryRequest) (*VideoCategoryDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListAudio 获取音频列表
@@ -444,50 +270,6 @@ type BaseStaticManageHTTPServer interface {
 	ListVideo(context.Context, *ListVideoRequest) (*VideoListReply, error)
 	// ListVideoCategory 获取视频分类列表
 	ListVideoCategory(context.Context, *ListVideoCategoryRequest) (*VideoCategoryListReply, error)
-	// MGetAudioCache 批量获取音频详情缓存
-	MGetAudioCache(context.Context, *MultiAudioRequest) (*AudioMultiReply, error)
-	// MGetAudioCategoryCache 批量获取音频分类详情缓存
-	MGetAudioCategoryCache(context.Context, *MultiAudioCategoryRequest) (*AudioCategoryMultiReply, error)
-	// MGetFileCache 批量获取文件详情缓存
-	MGetFileCache(context.Context, *MultiFileRequest) (*FileMultiReply, error)
-	// MGetFileCategoryCache 批量获取文件分类详情缓存
-	MGetFileCategoryCache(context.Context, *MultiFileCategoryRequest) (*FileCategoryMultiReply, error)
-	// MGetImageCache 批量获取图片详情缓存
-	MGetImageCache(context.Context, *MultiImageRequest) (*ImageMultiReply, error)
-	// MGetImageCategoryCache 批量获取图片分类详情缓存
-	MGetImageCategoryCache(context.Context, *MultiImageCategoryRequest) (*ImageCategoryMultiReply, error)
-	// MGetSecretCache 批量获取存储配置详情缓存
-	MGetSecretCache(context.Context, *MultiSecretRequest) (*SecretMultiReply, error)
-	// MGetTagCache 批量获取标签详情缓存
-	MGetTagCache(context.Context, *MultiTagRequest) (*TagMultiReply, error)
-	// MGetUploadTaskCache 批量获取上传任务详情缓存
-	MGetUploadTaskCache(context.Context, *MultiUploadTaskRequest) (*UploadTaskMultiReply, error)
-	// MGetVideoCache 批量获取视频详情缓存
-	MGetVideoCache(context.Context, *MultiVideoRequest) (*VideoMultiReply, error)
-	// MGetVideoCategoryCache 批量获取视频分类详情缓存
-	MGetVideoCategoryCache(context.Context, *MultiVideoCategoryRequest) (*VideoCategoryMultiReply, error)
-	// MSetAudioCache 批量设置音频详情缓存
-	MSetAudioCache(context.Context, *MultiAudioRequest) (*v1.Bool, error)
-	// MSetAudioCategoryCache 批量设置音频分类详情缓存
-	MSetAudioCategoryCache(context.Context, *MultiAudioCategoryRequest) (*v1.Bool, error)
-	// MSetFileCache 批量设置文件详情缓存
-	MSetFileCache(context.Context, *MultiFileRequest) (*v1.Bool, error)
-	// MSetFileCategoryCache 批量设置文件分类详情缓存
-	MSetFileCategoryCache(context.Context, *MultiFileCategoryRequest) (*v1.Bool, error)
-	// MSetImageCache 批量设置图片详情缓存
-	MSetImageCache(context.Context, *MultiImageRequest) (*v1.Bool, error)
-	// MSetImageCategoryCache 批量设置图片分类详情缓存
-	MSetImageCategoryCache(context.Context, *MultiImageCategoryRequest) (*v1.Bool, error)
-	// MSetSecretCache 批量设置存储配置详情缓存
-	MSetSecretCache(context.Context, *MultiSecretRequest) (*v1.Bool, error)
-	// MSetTagCache 批量设置标签详情缓存
-	MSetTagCache(context.Context, *MultiTagRequest) (*v1.Bool, error)
-	// MSetUploadTaskCache 批量设置上传任务详情缓存
-	MSetUploadTaskCache(context.Context, *MultiUploadTaskRequest) (*v1.Bool, error)
-	// MSetVideoCache 批量设置视频详情缓存
-	MSetVideoCache(context.Context, *MultiVideoRequest) (*v1.Bool, error)
-	// MSetVideoCategoryCache 批量设置视频分类详情缓存
-	MSetVideoCategoryCache(context.Context, *MultiVideoCategoryRequest) (*v1.Bool, error)
 	// MultiAudio 获取多个音频详情
 	MultiAudio(context.Context, *MultiAudioRequest) (*AudioMultiReply, error)
 	// MultiAudioCategory 获取多个音频分类详情
@@ -554,233 +336,139 @@ type BaseStaticManageHTTPServer interface {
 	QueryVideo(context.Context, *QueryVideoRequest) (*VideoMultiReply, error)
 	// QueryVideoCategory 查询视频分类
 	QueryVideoCategory(context.Context, *QueryVideoCategoryRequest) (*VideoCategoryMultiReply, error)
-	// SetAudioCache 设置音频详情缓存
-	SetAudioCache(context.Context, *OneAudioRequest) (*v1.Bool, error)
-	// SetAudioCategoryAllCache 设置音频分类所有缓存
-	SetAudioCategoryAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// SetAudioCategoryCache 设置音频分类详情缓存
-	SetAudioCategoryCache(context.Context, *OneAudioCategoryRequest) (*v1.Bool, error)
-	// SetFileCache 设置文件详情缓存
-	SetFileCache(context.Context, *OneFileRequest) (*v1.Bool, error)
-	// SetFileCategoryAllCache 设置文件分类所有缓存
-	SetFileCategoryAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// SetFileCategoryCache 设置文件分类详情缓存
-	SetFileCategoryCache(context.Context, *OneFileCategoryRequest) (*v1.Bool, error)
-	// SetImageCache 设置图片详情缓存
-	SetImageCache(context.Context, *OneImageRequest) (*v1.Bool, error)
-	// SetImageCategoryAllCache 设置图片分类所有缓存
-	SetImageCategoryAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// SetImageCategoryCache 设置图片分类详情缓存
-	SetImageCategoryCache(context.Context, *OneImageCategoryRequest) (*v1.Bool, error)
-	// SetSecretAllCache 设置存储配置所有缓存
-	SetSecretAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// SetSecretCache 设置存储配置详情缓存
-	SetSecretCache(context.Context, *OneSecretRequest) (*v1.Bool, error)
-	// SetTagAllCache 设置标签所有缓存
-	SetTagAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// SetTagCache 设置标签详情缓存
-	SetTagCache(context.Context, *OneTagRequest) (*v1.Bool, error)
-	// SetUploadTaskCache 设置上传任务详情缓存
-	SetUploadTaskCache(context.Context, *OneUploadTaskRequest) (*v1.Bool, error)
-	// SetVideoCache 设置视频详情缓存
-	SetVideoCache(context.Context, *OneVideoRequest) (*v1.Bool, error)
-	// SetVideoCategoryAllCache 设置视频分类所有缓存
-	SetVideoCategoryAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// SetVideoCategoryCache 设置视频分类详情缓存
-	SetVideoCategoryCache(context.Context, *OneVideoCategoryRequest) (*v1.Bool, error)
+	// RestoreAudio 恢复音频归档
+	RestoreAudio(context.Context, *RestoreAudioRequest) (*AudioDetailReply, error)
+	// RestoreAudioCategory 恢复音频分类归档
+	RestoreAudioCategory(context.Context, *RestoreAudioCategoryRequest) (*AudioCategoryDetailReply, error)
+	// RestoreFile 恢复文件归档
+	RestoreFile(context.Context, *RestoreFileRequest) (*FileDetailReply, error)
+	// RestoreFileCategory 恢复文件分类归档
+	RestoreFileCategory(context.Context, *RestoreFileCategoryRequest) (*FileCategoryDetailReply, error)
+	// RestoreImage 恢复图片归档
+	RestoreImage(context.Context, *RestoreImageRequest) (*ImageDetailReply, error)
+	// RestoreImageCategory 恢复图片分类归档
+	RestoreImageCategory(context.Context, *RestoreImageCategoryRequest) (*ImageCategoryDetailReply, error)
+	// RestoreTag 恢复标签归档
+	RestoreTag(context.Context, *RestoreTagRequest) (*TagDetailReply, error)
+	// RestoreVideo 恢复视频归档
+	RestoreVideo(context.Context, *RestoreVideoRequest) (*VideoDetailReply, error)
+	// RestoreVideoCategory 恢复视频分类归档
+	RestoreVideoCategory(context.Context, *RestoreVideoCategoryRequest) (*VideoCategoryDetailReply, error)
 }
 
 func RegisterBaseStaticManageHTTPServer(s *http.Server, srv BaseStaticManageHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/base/static/manage/health", _BaseStaticManage_Health1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audio/add", _BaseStaticManage_AddAudio0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audio/edit", _BaseStaticManage_EditAudio0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/audio/detail", _BaseStaticManage_DetailAudio0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/audio/multi", _BaseStaticManage_MultiAudio0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audio/delOne", _BaseStaticManage_DelOneAudio0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audio/del", _BaseStaticManage_DelAudio0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audio/queryOne", _BaseStaticManage_QueryOneAudio0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audio/query", _BaseStaticManage_QueryAudio0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audio/count", _BaseStaticManage_CountAudio0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audio/list", _BaseStaticManage_ListAudio0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/audio/getCache", _BaseStaticManage_GetAudioCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audio/setCache", _BaseStaticManage_SetAudioCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audio/mGetCache", _BaseStaticManage_MGetAudioCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audio/mSetCache", _BaseStaticManage_MSetAudioCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audio/delCache", _BaseStaticManage_DelAudioCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/add", _BaseStaticManage_AddAudioCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/edit", _BaseStaticManage_EditAudioCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/audioCategory/detail", _BaseStaticManage_DetailAudioCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/audioCategory/multi", _BaseStaticManage_MultiAudioCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/delOne", _BaseStaticManage_DelOneAudioCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/del", _BaseStaticManage_DelAudioCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/queryOne", _BaseStaticManage_QueryOneAudioCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/query", _BaseStaticManage_QueryAudioCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/count", _BaseStaticManage_CountAudioCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/list", _BaseStaticManage_ListAudioCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/audioCategory/all", _BaseStaticManage_AllAudioCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/audioCategory/getCache", _BaseStaticManage_GetAudioCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/setCache", _BaseStaticManage_SetAudioCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/mGetCache", _BaseStaticManage_MGetAudioCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/mSetCache", _BaseStaticManage_MSetAudioCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/delCache", _BaseStaticManage_DelAudioCategoryCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/audioCategory/getAllCache", _BaseStaticManage_GetAudioCategoryAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/setAllCache", _BaseStaticManage_SetAudioCategoryAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/audioCategory/delAllCache", _BaseStaticManage_DelAudioCategoryAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/file/add", _BaseStaticManage_AddFile0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/file/edit", _BaseStaticManage_EditFile0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/file/detail", _BaseStaticManage_DetailFile0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/file/multi", _BaseStaticManage_MultiFile0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/file/delOne", _BaseStaticManage_DelOneFile0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/file/del", _BaseStaticManage_DelFile0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/file/queryOne", _BaseStaticManage_QueryOneFile0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/file/query", _BaseStaticManage_QueryFile0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/file/count", _BaseStaticManage_CountFile0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/file/list", _BaseStaticManage_ListFile0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/file/getCache", _BaseStaticManage_GetFileCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/file/setCache", _BaseStaticManage_SetFileCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/file/mGetCache", _BaseStaticManage_MGetFileCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/file/mSetCache", _BaseStaticManage_MSetFileCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/file/delCache", _BaseStaticManage_DelFileCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/add", _BaseStaticManage_AddFileCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/edit", _BaseStaticManage_EditFileCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/fileCategory/detail", _BaseStaticManage_DetailFileCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/fileCategory/multi", _BaseStaticManage_MultiFileCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/delOne", _BaseStaticManage_DelOneFileCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/del", _BaseStaticManage_DelFileCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/queryOne", _BaseStaticManage_QueryOneFileCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/query", _BaseStaticManage_QueryFileCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/count", _BaseStaticManage_CountFileCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/list", _BaseStaticManage_ListFileCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/fileCategory/all", _BaseStaticManage_AllFileCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/fileCategory/getCache", _BaseStaticManage_GetFileCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/setCache", _BaseStaticManage_SetFileCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/mGetCache", _BaseStaticManage_MGetFileCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/mSetCache", _BaseStaticManage_MSetFileCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/delCache", _BaseStaticManage_DelFileCategoryCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/fileCategory/getAllCache", _BaseStaticManage_GetFileCategoryAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/setAllCache", _BaseStaticManage_SetFileCategoryAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/fileCategory/delAllCache", _BaseStaticManage_DelFileCategoryAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/image/add", _BaseStaticManage_AddImage0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/image/edit", _BaseStaticManage_EditImage0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/image/detail", _BaseStaticManage_DetailImage0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/image/multi", _BaseStaticManage_MultiImage0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/image/delOne", _BaseStaticManage_DelOneImage0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/image/del", _BaseStaticManage_DelImage0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/image/queryOne", _BaseStaticManage_QueryOneImage0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/image/query", _BaseStaticManage_QueryImage0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/image/count", _BaseStaticManage_CountImage0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/image/list", _BaseStaticManage_ListImage0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/image/getCache", _BaseStaticManage_GetImageCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/image/setCache", _BaseStaticManage_SetImageCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/image/mGetCache", _BaseStaticManage_MGetImageCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/image/mSetCache", _BaseStaticManage_MSetImageCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/image/delCache", _BaseStaticManage_DelImageCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/add", _BaseStaticManage_AddImageCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/edit", _BaseStaticManage_EditImageCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/imageCategory/detail", _BaseStaticManage_DetailImageCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/imageCategory/multi", _BaseStaticManage_MultiImageCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/delOne", _BaseStaticManage_DelOneImageCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/del", _BaseStaticManage_DelImageCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/queryOne", _BaseStaticManage_QueryOneImageCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/query", _BaseStaticManage_QueryImageCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/count", _BaseStaticManage_CountImageCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/list", _BaseStaticManage_ListImageCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/imageCategory/all", _BaseStaticManage_AllImageCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/imageCategory/getCache", _BaseStaticManage_GetImageCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/setCache", _BaseStaticManage_SetImageCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/mGetCache", _BaseStaticManage_MGetImageCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/mSetCache", _BaseStaticManage_MSetImageCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/delCache", _BaseStaticManage_DelImageCategoryCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/imageCategory/getAllCache", _BaseStaticManage_GetImageCategoryAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/setAllCache", _BaseStaticManage_SetImageCategoryAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/imageCategory/delAllCache", _BaseStaticManage_DelImageCategoryAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/add", _BaseStaticManage_AddSecret0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/edit", _BaseStaticManage_EditSecret0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/secret/detail", _BaseStaticManage_DetailSecret0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/secret/multi", _BaseStaticManage_MultiSecret0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/delOne", _BaseStaticManage_DelOneSecret0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/del", _BaseStaticManage_DelSecret0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/queryOne", _BaseStaticManage_QueryOneSecret0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/query", _BaseStaticManage_QuerySecret0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/count", _BaseStaticManage_CountSecret0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/list", _BaseStaticManage_ListSecret0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/secret/all", _BaseStaticManage_AllSecret0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/enableOne", _BaseStaticManage_EnableOneSecret0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/disableOne", _BaseStaticManage_DisableOneSecret0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/enable", _BaseStaticManage_EnableSecret0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/disable", _BaseStaticManage_DisableSecret0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/secret/getCache", _BaseStaticManage_GetSecretCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/setCache", _BaseStaticManage_SetSecretCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/mGetCache", _BaseStaticManage_MGetSecretCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/mSetCache", _BaseStaticManage_MSetSecretCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/delCache", _BaseStaticManage_DelSecretCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/secret/getAllCache", _BaseStaticManage_GetSecretAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/setAllCache", _BaseStaticManage_SetSecretAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/secret/delAllCache", _BaseStaticManage_DelSecretAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/add", _BaseStaticManage_AddTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/edit", _BaseStaticManage_EditTag0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/tag/detail", _BaseStaticManage_DetailTag0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/tag/multi", _BaseStaticManage_MultiTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/delOne", _BaseStaticManage_DelOneTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/del", _BaseStaticManage_DelTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/queryOne", _BaseStaticManage_QueryOneTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/query", _BaseStaticManage_QueryTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/count", _BaseStaticManage_CountTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/list", _BaseStaticManage_ListTag0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/tag/all", _BaseStaticManage_AllTag0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/tag/getCache", _BaseStaticManage_GetTagCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/setCache", _BaseStaticManage_SetTagCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/mGetCache", _BaseStaticManage_MGetTagCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/mSetCache", _BaseStaticManage_MSetTagCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/delCache", _BaseStaticManage_DelTagCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/tag/getAllCache", _BaseStaticManage_GetTagAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/setAllCache", _BaseStaticManage_SetTagAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/tag/delAllCache", _BaseStaticManage_DelTagAllCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/uploadTask/multi", _BaseStaticManage_MultiUploadTask0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/uploadTask/queryOne", _BaseStaticManage_QueryOneUploadTask0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/uploadTask/query", _BaseStaticManage_QueryUploadTask0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/uploadTask/count", _BaseStaticManage_CountUploadTask0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/uploadTask/list", _BaseStaticManage_ListUploadTask0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/uploadTask/getCache", _BaseStaticManage_GetUploadTaskCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/uploadTask/setCache", _BaseStaticManage_SetUploadTaskCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/uploadTask/mGetCache", _BaseStaticManage_MGetUploadTaskCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/uploadTask/mSetCache", _BaseStaticManage_MSetUploadTaskCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/uploadTask/delCache", _BaseStaticManage_DelUploadTaskCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/video/add", _BaseStaticManage_AddVideo0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/video/edit", _BaseStaticManage_EditVideo0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/video/detail", _BaseStaticManage_DetailVideo0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/video/multi", _BaseStaticManage_MultiVideo0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/video/delOne", _BaseStaticManage_DelOneVideo0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/video/del", _BaseStaticManage_DelVideo0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/video/queryOne", _BaseStaticManage_QueryOneVideo0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/video/query", _BaseStaticManage_QueryVideo0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/video/count", _BaseStaticManage_CountVideo0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/video/list", _BaseStaticManage_ListVideo0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/video/getCache", _BaseStaticManage_GetVideoCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/video/setCache", _BaseStaticManage_SetVideoCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/video/mGetCache", _BaseStaticManage_MGetVideoCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/video/mSetCache", _BaseStaticManage_MSetVideoCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/video/delCache", _BaseStaticManage_DelVideoCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/add", _BaseStaticManage_AddVideoCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/edit", _BaseStaticManage_EditVideoCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/videoCategory/detail", _BaseStaticManage_DetailVideoCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/videoCategory/multi", _BaseStaticManage_MultiVideoCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/delOne", _BaseStaticManage_DelOneVideoCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/del", _BaseStaticManage_DelVideoCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/queryOne", _BaseStaticManage_QueryOneVideoCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/query", _BaseStaticManage_QueryVideoCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/count", _BaseStaticManage_CountVideoCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/list", _BaseStaticManage_ListVideoCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/videoCategory/all", _BaseStaticManage_AllVideoCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/videoCategory/getCache", _BaseStaticManage_GetVideoCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/setCache", _BaseStaticManage_SetVideoCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/mGetCache", _BaseStaticManage_MGetVideoCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/mSetCache", _BaseStaticManage_MSetVideoCategoryCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/delCache", _BaseStaticManage_DelVideoCategoryCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/videoCategory/getAllCache", _BaseStaticManage_GetVideoCategoryAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/setAllCache", _BaseStaticManage_SetVideoCategoryAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/manage/videoCategory/delAllCache", _BaseStaticManage_DelVideoCategoryAllCache0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audio/restore", _BaseStaticManage_RestoreAudio1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audio/add", _BaseStaticManage_AddAudio1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audio/edit", _BaseStaticManage_EditAudio1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/audio/detail", _BaseStaticManage_DetailAudio1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/audio/multi", _BaseStaticManage_MultiAudio1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audio/del", _BaseStaticManage_DelAudio1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audio/queryOne", _BaseStaticManage_QueryOneAudio1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audio/query", _BaseStaticManage_QueryAudio1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audio/count", _BaseStaticManage_CountAudio1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audio/list", _BaseStaticManage_ListAudio1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audioCategory/restore", _BaseStaticManage_RestoreAudioCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audioCategory/add", _BaseStaticManage_AddAudioCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audioCategory/edit", _BaseStaticManage_EditAudioCategory1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/audioCategory/detail", _BaseStaticManage_DetailAudioCategory1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/audioCategory/multi", _BaseStaticManage_MultiAudioCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audioCategory/del", _BaseStaticManage_DelAudioCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audioCategory/queryOne", _BaseStaticManage_QueryOneAudioCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audioCategory/query", _BaseStaticManage_QueryAudioCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audioCategory/count", _BaseStaticManage_CountAudioCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audioCategory/list", _BaseStaticManage_ListAudioCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/audioCategory/all", _BaseStaticManage_AllAudioCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/file/restore", _BaseStaticManage_RestoreFile1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/file/add", _BaseStaticManage_AddFile1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/file/edit", _BaseStaticManage_EditFile1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/file/detail", _BaseStaticManage_DetailFile1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/file/multi", _BaseStaticManage_MultiFile1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/file/del", _BaseStaticManage_DelFile1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/file/queryOne", _BaseStaticManage_QueryOneFile1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/file/query", _BaseStaticManage_QueryFile1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/file/count", _BaseStaticManage_CountFile1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/file/list", _BaseStaticManage_ListFile1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/fileCategory/restore", _BaseStaticManage_RestoreFileCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/fileCategory/add", _BaseStaticManage_AddFileCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/fileCategory/edit", _BaseStaticManage_EditFileCategory1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/fileCategory/detail", _BaseStaticManage_DetailFileCategory1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/fileCategory/multi", _BaseStaticManage_MultiFileCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/fileCategory/del", _BaseStaticManage_DelFileCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/fileCategory/queryOne", _BaseStaticManage_QueryOneFileCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/fileCategory/query", _BaseStaticManage_QueryFileCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/fileCategory/count", _BaseStaticManage_CountFileCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/fileCategory/list", _BaseStaticManage_ListFileCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/fileCategory/all", _BaseStaticManage_AllFileCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/image/restore", _BaseStaticManage_RestoreImage1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/image/add", _BaseStaticManage_AddImage1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/image/edit", _BaseStaticManage_EditImage1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/image/detail", _BaseStaticManage_DetailImage1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/image/multi", _BaseStaticManage_MultiImage1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/image/del", _BaseStaticManage_DelImage1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/image/queryOne", _BaseStaticManage_QueryOneImage1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/image/query", _BaseStaticManage_QueryImage1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/image/count", _BaseStaticManage_CountImage1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/image/list", _BaseStaticManage_ListImage1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/imageCategory/restore", _BaseStaticManage_RestoreImageCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/imageCategory/add", _BaseStaticManage_AddImageCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/imageCategory/edit", _BaseStaticManage_EditImageCategory1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/imageCategory/detail", _BaseStaticManage_DetailImageCategory1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/imageCategory/multi", _BaseStaticManage_MultiImageCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/imageCategory/del", _BaseStaticManage_DelImageCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/imageCategory/queryOne", _BaseStaticManage_QueryOneImageCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/imageCategory/query", _BaseStaticManage_QueryImageCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/imageCategory/count", _BaseStaticManage_CountImageCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/imageCategory/list", _BaseStaticManage_ListImageCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/imageCategory/all", _BaseStaticManage_AllImageCategory1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/secret/detail", _BaseStaticManage_DetailSecret1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/secret/multi", _BaseStaticManage_MultiSecret1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/secret/del", _BaseStaticManage_DelSecret1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/secret/queryOne", _BaseStaticManage_QueryOneSecret1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/secret/query", _BaseStaticManage_QuerySecret1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/secret/count", _BaseStaticManage_CountSecret1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/secret/list", _BaseStaticManage_ListSecret1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/secret/all", _BaseStaticManage_AllSecret1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/tag/restore", _BaseStaticManage_RestoreTag1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/tag/add", _BaseStaticManage_AddTag1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/tag/edit", _BaseStaticManage_EditTag1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/tag/detail", _BaseStaticManage_DetailTag1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/tag/multi", _BaseStaticManage_MultiTag1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/tag/del", _BaseStaticManage_DelTag1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/tag/queryOne", _BaseStaticManage_QueryOneTag1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/tag/query", _BaseStaticManage_QueryTag1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/tag/count", _BaseStaticManage_CountTag1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/tag/list", _BaseStaticManage_ListTag1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/tag/all", _BaseStaticManage_AllTag1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/uploadTask/detail", _BaseStaticManage_DetailUploadTask0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/uploadTask/multi", _BaseStaticManage_MultiUploadTask1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/uploadTask/del", _BaseStaticManage_DelUploadTask0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/uploadTask/queryOne", _BaseStaticManage_QueryOneUploadTask1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/uploadTask/query", _BaseStaticManage_QueryUploadTask1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/uploadTask/count", _BaseStaticManage_CountUploadTask1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/uploadTask/list", _BaseStaticManage_ListUploadTask1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/video/restore", _BaseStaticManage_RestoreVideo1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/video/add", _BaseStaticManage_AddVideo1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/video/edit", _BaseStaticManage_EditVideo1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/video/detail", _BaseStaticManage_DetailVideo1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/video/multi", _BaseStaticManage_MultiVideo1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/video/del", _BaseStaticManage_DelVideo1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/video/queryOne", _BaseStaticManage_QueryOneVideo1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/video/query", _BaseStaticManage_QueryVideo1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/video/count", _BaseStaticManage_CountVideo1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/video/list", _BaseStaticManage_ListVideo1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/videoCategory/restore", _BaseStaticManage_RestoreVideoCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/videoCategory/add", _BaseStaticManage_AddVideoCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/videoCategory/edit", _BaseStaticManage_EditVideoCategory1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/videoCategory/detail", _BaseStaticManage_DetailVideoCategory1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/videoCategory/multi", _BaseStaticManage_MultiVideoCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/videoCategory/del", _BaseStaticManage_DelVideoCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/videoCategory/queryOne", _BaseStaticManage_QueryOneVideoCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/videoCategory/query", _BaseStaticManage_QueryVideoCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/videoCategory/count", _BaseStaticManage_CountVideoCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/videoCategory/list", _BaseStaticManage_ListVideoCategory1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/manage/videoCategory/all", _BaseStaticManage_AllVideoCategory1_HTTP_Handler(srv))
 }
 
 func _BaseStaticManage_Health1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
@@ -802,7 +490,26 @@ func _BaseStaticManage_Health1_HTTP_Handler(srv BaseStaticManageHTTPServer) func
 	}
 }
 
-func _BaseStaticManage_AddAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_RestoreAudio1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreAudioRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticManageRestoreAudio)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreAudio(ctx, req.(*RestoreAudioRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AudioDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticManage_AddAudio1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddAudioRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -821,7 +528,7 @@ func _BaseStaticManage_AddAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) fu
 	}
 }
 
-func _BaseStaticManage_EditAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_EditAudio1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditAudioRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -840,7 +547,7 @@ func _BaseStaticManage_EditAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) f
 	}
 }
 
-func _BaseStaticManage_DetailAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DetailAudio1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneAudioRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -859,7 +566,7 @@ func _BaseStaticManage_DetailAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer)
 	}
 }
 
-func _BaseStaticManage_MultiAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_MultiAudio1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiAudioRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -878,26 +585,7 @@ func _BaseStaticManage_MultiAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) 
 	}
 }
 
-func _BaseStaticManage_DelOneAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAudioRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelOneAudio)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneAudio(ctx, req.(*OneAudioRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DelAudio1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiAudioRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -916,7 +604,7 @@ func _BaseStaticManage_DelAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) fu
 	}
 }
 
-func _BaseStaticManage_QueryOneAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryOneAudio1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryAudioRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -935,7 +623,7 @@ func _BaseStaticManage_QueryOneAudio0_HTTP_Handler(srv BaseStaticManageHTTPServe
 	}
 }
 
-func _BaseStaticManage_QueryAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryAudio1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryAudioRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -954,7 +642,7 @@ func _BaseStaticManage_QueryAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) 
 	}
 }
 
-func _BaseStaticManage_CountAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_CountAudio1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryAudioRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -973,7 +661,7 @@ func _BaseStaticManage_CountAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) 
 	}
 }
 
-func _BaseStaticManage_ListAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_ListAudio1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListAudioRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -992,102 +680,26 @@ func _BaseStaticManage_ListAudio0_HTTP_Handler(srv BaseStaticManageHTTPServer) f
 	}
 }
 
-func _BaseStaticManage_GetAudioCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_RestoreAudioCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneAudioRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetAudioCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetAudioCache(ctx, req.(*OneAudioRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AudioDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetAudioCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAudioRequest
+		var in RestoreAudioCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetAudioCache)
+		http.SetOperation(ctx, OperationBaseStaticManageRestoreAudioCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetAudioCache(ctx, req.(*OneAudioRequest))
+			return srv.RestoreAudioCategory(ctx, req.(*RestoreAudioCategoryRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*AudioCategoryDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseStaticManage_MGetAudioCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiAudioRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMGetAudioCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetAudioCache(ctx, req.(*MultiAudioRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AudioMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MSetAudioCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiAudioRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMSetAudioCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetAudioCache(ctx, req.(*MultiAudioRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelAudioCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiAudioRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelAudioCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelAudioCache(ctx, req.(*MultiAudioRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_AddAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AddAudioCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddAudioCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1106,7 +718,7 @@ func _BaseStaticManage_AddAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPSe
 	}
 }
 
-func _BaseStaticManage_EditAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_EditAudioCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditAudioCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1125,7 +737,7 @@ func _BaseStaticManage_EditAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPS
 	}
 }
 
-func _BaseStaticManage_DetailAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DetailAudioCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneAudioCategoryRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -1144,7 +756,7 @@ func _BaseStaticManage_DetailAudioCategory0_HTTP_Handler(srv BaseStaticManageHTT
 	}
 }
 
-func _BaseStaticManage_MultiAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_MultiAudioCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiAudioCategoryRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -1163,26 +775,7 @@ func _BaseStaticManage_MultiAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTP
 	}
 }
 
-func _BaseStaticManage_DelOneAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAudioCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelOneAudioCategory)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneAudioCategory(ctx, req.(*OneAudioCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DelAudioCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiAudioCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1201,7 +794,7 @@ func _BaseStaticManage_DelAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPSe
 	}
 }
 
-func _BaseStaticManage_QueryOneAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryOneAudioCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryAudioCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1220,7 +813,7 @@ func _BaseStaticManage_QueryOneAudioCategory0_HTTP_Handler(srv BaseStaticManageH
 	}
 }
 
-func _BaseStaticManage_QueryAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryAudioCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryAudioCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1239,7 +832,7 @@ func _BaseStaticManage_QueryAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTP
 	}
 }
 
-func _BaseStaticManage_CountAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_CountAudioCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryAudioCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1258,7 +851,7 @@ func _BaseStaticManage_CountAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTP
 	}
 }
 
-func _BaseStaticManage_ListAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_ListAudioCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListAudioCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1277,15 +870,15 @@ func _BaseStaticManage_ListAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPS
 	}
 }
 
-func _BaseStaticManage_AllAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AllAudioCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllAudioCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseStaticManageAllAudioCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllAudioCategory(ctx, req.(*emptypb.Empty))
+			return srv.AllAudioCategory(ctx, req.(*AllAudioCategoryRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -1296,159 +889,26 @@ func _BaseStaticManage_AllAudioCategory0_HTTP_Handler(srv BaseStaticManageHTTPSe
 	}
 }
 
-func _BaseStaticManage_GetAudioCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_RestoreFile1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneAudioCategoryRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetAudioCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetAudioCategoryCache(ctx, req.(*OneAudioCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AudioCategoryDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetAudioCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneAudioCategoryRequest
+		var in RestoreFileRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetAudioCategoryCache)
+		http.SetOperation(ctx, OperationBaseStaticManageRestoreFile)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetAudioCategoryCache(ctx, req.(*OneAudioCategoryRequest))
+			return srv.RestoreFile(ctx, req.(*RestoreFileRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*FileDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseStaticManage_MGetAudioCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiAudioCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMGetAudioCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetAudioCategoryCache(ctx, req.(*MultiAudioCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AudioCategoryMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MSetAudioCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiAudioCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMSetAudioCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetAudioCategoryCache(ctx, req.(*MultiAudioCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelAudioCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiAudioCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelAudioCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelAudioCategoryCache(ctx, req.(*MultiAudioCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_GetAudioCategoryAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetAudioCategoryAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetAudioCategoryAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AudioCategoryMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetAudioCategoryAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetAudioCategoryAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetAudioCategoryAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelAudioCategoryAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelAudioCategoryAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelAudioCategoryAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_AddFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AddFile1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddFileRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1467,7 +927,7 @@ func _BaseStaticManage_AddFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) fun
 	}
 }
 
-func _BaseStaticManage_EditFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_EditFile1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditFileRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1486,7 +946,7 @@ func _BaseStaticManage_EditFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) fu
 	}
 }
 
-func _BaseStaticManage_DetailFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DetailFile1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneFileRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -1505,7 +965,7 @@ func _BaseStaticManage_DetailFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) 
 	}
 }
 
-func _BaseStaticManage_MultiFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_MultiFile1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiFileRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -1524,26 +984,7 @@ func _BaseStaticManage_MultiFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) f
 	}
 }
 
-func _BaseStaticManage_DelOneFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneFileRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelOneFile)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneFile(ctx, req.(*OneFileRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DelFile1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiFileRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1562,7 +1003,7 @@ func _BaseStaticManage_DelFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) fun
 	}
 }
 
-func _BaseStaticManage_QueryOneFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryOneFile1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryFileRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1581,7 +1022,7 @@ func _BaseStaticManage_QueryOneFile0_HTTP_Handler(srv BaseStaticManageHTTPServer
 	}
 }
 
-func _BaseStaticManage_QueryFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryFile1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryFileRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1600,7 +1041,7 @@ func _BaseStaticManage_QueryFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) f
 	}
 }
 
-func _BaseStaticManage_CountFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_CountFile1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryFileRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1619,7 +1060,7 @@ func _BaseStaticManage_CountFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) f
 	}
 }
 
-func _BaseStaticManage_ListFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_ListFile1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListFileRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1638,102 +1079,26 @@ func _BaseStaticManage_ListFile0_HTTP_Handler(srv BaseStaticManageHTTPServer) fu
 	}
 }
 
-func _BaseStaticManage_GetFileCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_RestoreFileCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneFileRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetFileCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetFileCache(ctx, req.(*OneFileRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*FileDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetFileCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneFileRequest
+		var in RestoreFileCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetFileCache)
+		http.SetOperation(ctx, OperationBaseStaticManageRestoreFileCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetFileCache(ctx, req.(*OneFileRequest))
+			return srv.RestoreFileCategory(ctx, req.(*RestoreFileCategoryRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*FileCategoryDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseStaticManage_MGetFileCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiFileRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMGetFileCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetFileCache(ctx, req.(*MultiFileRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*FileMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MSetFileCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiFileRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMSetFileCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetFileCache(ctx, req.(*MultiFileRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelFileCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiFileRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelFileCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelFileCache(ctx, req.(*MultiFileRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_AddFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AddFileCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddFileCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1752,7 +1117,7 @@ func _BaseStaticManage_AddFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPSer
 	}
 }
 
-func _BaseStaticManage_EditFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_EditFileCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditFileCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1771,7 +1136,7 @@ func _BaseStaticManage_EditFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPSe
 	}
 }
 
-func _BaseStaticManage_DetailFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DetailFileCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneFileCategoryRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -1790,7 +1155,7 @@ func _BaseStaticManage_DetailFileCategory0_HTTP_Handler(srv BaseStaticManageHTTP
 	}
 }
 
-func _BaseStaticManage_MultiFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_MultiFileCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiFileCategoryRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -1809,26 +1174,7 @@ func _BaseStaticManage_MultiFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPS
 	}
 }
 
-func _BaseStaticManage_DelOneFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneFileCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelOneFileCategory)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneFileCategory(ctx, req.(*OneFileCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DelFileCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiFileCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1847,7 +1193,7 @@ func _BaseStaticManage_DelFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPSer
 	}
 }
 
-func _BaseStaticManage_QueryOneFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryOneFileCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryFileCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1866,7 +1212,7 @@ func _BaseStaticManage_QueryOneFileCategory0_HTTP_Handler(srv BaseStaticManageHT
 	}
 }
 
-func _BaseStaticManage_QueryFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryFileCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryFileCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1885,7 +1231,7 @@ func _BaseStaticManage_QueryFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPS
 	}
 }
 
-func _BaseStaticManage_CountFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_CountFileCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryFileCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1904,7 +1250,7 @@ func _BaseStaticManage_CountFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPS
 	}
 }
 
-func _BaseStaticManage_ListFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_ListFileCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListFileCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1923,15 +1269,15 @@ func _BaseStaticManage_ListFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPSe
 	}
 }
 
-func _BaseStaticManage_AllFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AllFileCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllFileCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseStaticManageAllFileCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllFileCategory(ctx, req.(*emptypb.Empty))
+			return srv.AllFileCategory(ctx, req.(*AllFileCategoryRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -1942,159 +1288,26 @@ func _BaseStaticManage_AllFileCategory0_HTTP_Handler(srv BaseStaticManageHTTPSer
 	}
 }
 
-func _BaseStaticManage_GetFileCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_RestoreImage1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneFileCategoryRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetFileCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetFileCategoryCache(ctx, req.(*OneFileCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*FileCategoryDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetFileCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneFileCategoryRequest
+		var in RestoreImageRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetFileCategoryCache)
+		http.SetOperation(ctx, OperationBaseStaticManageRestoreImage)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetFileCategoryCache(ctx, req.(*OneFileCategoryRequest))
+			return srv.RestoreImage(ctx, req.(*RestoreImageRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*ImageDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseStaticManage_MGetFileCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiFileCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMGetFileCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetFileCategoryCache(ctx, req.(*MultiFileCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*FileCategoryMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MSetFileCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiFileCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMSetFileCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetFileCategoryCache(ctx, req.(*MultiFileCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelFileCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiFileCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelFileCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelFileCategoryCache(ctx, req.(*MultiFileCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_GetFileCategoryAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetFileCategoryAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetFileCategoryAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*FileCategoryMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetFileCategoryAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetFileCategoryAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetFileCategoryAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelFileCategoryAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelFileCategoryAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelFileCategoryAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_AddImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AddImage1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddImageRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2113,7 +1326,7 @@ func _BaseStaticManage_AddImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) fu
 	}
 }
 
-func _BaseStaticManage_EditImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_EditImage1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditImageRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2132,7 +1345,7 @@ func _BaseStaticManage_EditImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) f
 	}
 }
 
-func _BaseStaticManage_DetailImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DetailImage1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneImageRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -2151,7 +1364,7 @@ func _BaseStaticManage_DetailImage0_HTTP_Handler(srv BaseStaticManageHTTPServer)
 	}
 }
 
-func _BaseStaticManage_MultiImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_MultiImage1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiImageRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -2170,26 +1383,7 @@ func _BaseStaticManage_MultiImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) 
 	}
 }
 
-func _BaseStaticManage_DelOneImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneImageRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelOneImage)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneImage(ctx, req.(*OneImageRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DelImage1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiImageRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2208,7 +1402,7 @@ func _BaseStaticManage_DelImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) fu
 	}
 }
 
-func _BaseStaticManage_QueryOneImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryOneImage1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryImageRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2227,7 +1421,7 @@ func _BaseStaticManage_QueryOneImage0_HTTP_Handler(srv BaseStaticManageHTTPServe
 	}
 }
 
-func _BaseStaticManage_QueryImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryImage1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryImageRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2246,7 +1440,7 @@ func _BaseStaticManage_QueryImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) 
 	}
 }
 
-func _BaseStaticManage_CountImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_CountImage1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryImageRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2265,7 +1459,7 @@ func _BaseStaticManage_CountImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) 
 	}
 }
 
-func _BaseStaticManage_ListImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_ListImage1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListImageRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2284,102 +1478,26 @@ func _BaseStaticManage_ListImage0_HTTP_Handler(srv BaseStaticManageHTTPServer) f
 	}
 }
 
-func _BaseStaticManage_GetImageCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_RestoreImageCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneImageRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetImageCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetImageCache(ctx, req.(*OneImageRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ImageDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetImageCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneImageRequest
+		var in RestoreImageCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetImageCache)
+		http.SetOperation(ctx, OperationBaseStaticManageRestoreImageCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetImageCache(ctx, req.(*OneImageRequest))
+			return srv.RestoreImageCategory(ctx, req.(*RestoreImageCategoryRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*ImageCategoryDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseStaticManage_MGetImageCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiImageRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMGetImageCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetImageCache(ctx, req.(*MultiImageRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ImageMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MSetImageCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiImageRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMSetImageCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetImageCache(ctx, req.(*MultiImageRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelImageCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiImageRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelImageCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelImageCache(ctx, req.(*MultiImageRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_AddImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AddImageCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddImageCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2398,7 +1516,7 @@ func _BaseStaticManage_AddImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPSe
 	}
 }
 
-func _BaseStaticManage_EditImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_EditImageCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditImageCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2417,7 +1535,7 @@ func _BaseStaticManage_EditImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPS
 	}
 }
 
-func _BaseStaticManage_DetailImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DetailImageCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneImageCategoryRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -2436,7 +1554,7 @@ func _BaseStaticManage_DetailImageCategory0_HTTP_Handler(srv BaseStaticManageHTT
 	}
 }
 
-func _BaseStaticManage_MultiImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_MultiImageCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiImageCategoryRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -2455,26 +1573,7 @@ func _BaseStaticManage_MultiImageCategory0_HTTP_Handler(srv BaseStaticManageHTTP
 	}
 }
 
-func _BaseStaticManage_DelOneImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneImageCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelOneImageCategory)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneImageCategory(ctx, req.(*OneImageCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DelImageCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiImageCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2493,7 +1592,7 @@ func _BaseStaticManage_DelImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPSe
 	}
 }
 
-func _BaseStaticManage_QueryOneImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryOneImageCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryImageCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2512,7 +1611,7 @@ func _BaseStaticManage_QueryOneImageCategory0_HTTP_Handler(srv BaseStaticManageH
 	}
 }
 
-func _BaseStaticManage_QueryImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryImageCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryImageCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2531,7 +1630,7 @@ func _BaseStaticManage_QueryImageCategory0_HTTP_Handler(srv BaseStaticManageHTTP
 	}
 }
 
-func _BaseStaticManage_CountImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_CountImageCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryImageCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2550,7 +1649,7 @@ func _BaseStaticManage_CountImageCategory0_HTTP_Handler(srv BaseStaticManageHTTP
 	}
 }
 
-func _BaseStaticManage_ListImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_ListImageCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListImageCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2569,15 +1668,15 @@ func _BaseStaticManage_ListImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPS
 	}
 }
 
-func _BaseStaticManage_AllImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AllImageCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllImageCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseStaticManageAllImageCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllImageCategory(ctx, req.(*emptypb.Empty))
+			return srv.AllImageCategory(ctx, req.(*AllImageCategoryRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -2588,197 +1687,7 @@ func _BaseStaticManage_AllImageCategory0_HTTP_Handler(srv BaseStaticManageHTTPSe
 	}
 }
 
-func _BaseStaticManage_GetImageCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneImageCategoryRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetImageCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetImageCategoryCache(ctx, req.(*OneImageCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ImageCategoryDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetImageCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneImageCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetImageCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetImageCategoryCache(ctx, req.(*OneImageCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MGetImageCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiImageCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMGetImageCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetImageCategoryCache(ctx, req.(*MultiImageCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ImageCategoryMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MSetImageCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiImageCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMSetImageCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetImageCategoryCache(ctx, req.(*MultiImageCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelImageCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiImageCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelImageCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelImageCategoryCache(ctx, req.(*MultiImageCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_GetImageCategoryAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetImageCategoryAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetImageCategoryAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ImageCategoryMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetImageCategoryAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetImageCategoryAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetImageCategoryAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelImageCategoryAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelImageCategoryAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelImageCategoryAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_AddSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AddSecretRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageAddSecret)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddSecret(ctx, req.(*AddSecretRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SecretDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_EditSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EditSecretRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageEditSecret)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditSecret(ctx, req.(*EditSecretRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SecretDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DetailSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DetailSecret1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneSecretRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -2797,7 +1706,7 @@ func _BaseStaticManage_DetailSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer
 	}
 }
 
-func _BaseStaticManage_MultiSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_MultiSecret1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiSecretRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -2816,26 +1725,7 @@ func _BaseStaticManage_MultiSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer)
 	}
 }
 
-func _BaseStaticManage_DelOneSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneSecretRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelOneSecret)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneSecret(ctx, req.(*OneSecretRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DelSecret1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiSecretRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2854,7 +1744,7 @@ func _BaseStaticManage_DelSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) f
 	}
 }
 
-func _BaseStaticManage_QueryOneSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryOneSecret1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QuerySecretRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2873,7 +1763,7 @@ func _BaseStaticManage_QueryOneSecret0_HTTP_Handler(srv BaseStaticManageHTTPServ
 	}
 }
 
-func _BaseStaticManage_QuerySecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QuerySecret1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QuerySecretRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2892,7 +1782,7 @@ func _BaseStaticManage_QuerySecret0_HTTP_Handler(srv BaseStaticManageHTTPServer)
 	}
 }
 
-func _BaseStaticManage_CountSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_CountSecret1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QuerySecretRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2911,7 +1801,7 @@ func _BaseStaticManage_CountSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer)
 	}
 }
 
-func _BaseStaticManage_ListSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_ListSecret1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListSecretRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -2930,15 +1820,15 @@ func _BaseStaticManage_ListSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) 
 	}
 }
 
-func _BaseStaticManage_AllSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AllSecret1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllSecretRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseStaticManageAllSecret)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllSecret(ctx, req.(*emptypb.Empty))
+			return srv.AllSecret(ctx, req.(*AllSecretRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -2949,235 +1839,26 @@ func _BaseStaticManage_AllSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) f
 	}
 }
 
-func _BaseStaticManage_EnableOneSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_RestoreTag1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneSecretRequest
+		var in RestoreTagRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseStaticManageEnableOneSecret)
+		http.SetOperation(ctx, OperationBaseStaticManageRestoreTag)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableOneSecret(ctx, req.(*OneSecretRequest))
+			return srv.RestoreTag(ctx, req.(*RestoreTagRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*SecretDetailReply)
+		reply := out.(*TagDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseStaticManage_DisableOneSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneSecretRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDisableOneSecret)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableOneSecret(ctx, req.(*OneSecretRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SecretDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_EnableSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiSecretRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageEnableSecret)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableSecret(ctx, req.(*MultiSecretRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DisableSecret0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiSecretRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDisableSecret)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableSecret(ctx, req.(*MultiSecretRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_GetSecretCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneSecretRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetSecretCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetSecretCache(ctx, req.(*OneSecretRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SecretDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetSecretCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneSecretRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetSecretCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetSecretCache(ctx, req.(*OneSecretRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MGetSecretCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiSecretRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMGetSecretCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetSecretCache(ctx, req.(*MultiSecretRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SecretMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MSetSecretCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiSecretRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMSetSecretCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetSecretCache(ctx, req.(*MultiSecretRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelSecretCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiSecretRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelSecretCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelSecretCache(ctx, req.(*MultiSecretRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_GetSecretAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetSecretAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetSecretAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SecretMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetSecretAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetSecretAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetSecretAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelSecretAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelSecretAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelSecretAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_AddTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AddTag1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddTagRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3196,7 +1877,7 @@ func _BaseStaticManage_AddTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func
 	}
 }
 
-func _BaseStaticManage_EditTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_EditTag1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditTagRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3215,7 +1896,7 @@ func _BaseStaticManage_EditTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) fun
 	}
 }
 
-func _BaseStaticManage_DetailTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DetailTag1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneTagRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -3234,7 +1915,7 @@ func _BaseStaticManage_DetailTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) f
 	}
 }
 
-func _BaseStaticManage_MultiTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_MultiTag1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiTagRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -3253,26 +1934,7 @@ func _BaseStaticManage_MultiTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) fu
 	}
 }
 
-func _BaseStaticManage_DelOneTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelOneTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneTag(ctx, req.(*OneTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DelTag1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiTagRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3291,7 +1953,7 @@ func _BaseStaticManage_DelTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func
 	}
 }
 
-func _BaseStaticManage_QueryOneTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryOneTag1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryTagRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3310,7 +1972,7 @@ func _BaseStaticManage_QueryOneTag0_HTTP_Handler(srv BaseStaticManageHTTPServer)
 	}
 }
 
-func _BaseStaticManage_QueryTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryTag1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryTagRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3329,7 +1991,7 @@ func _BaseStaticManage_QueryTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) fu
 	}
 }
 
-func _BaseStaticManage_CountTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_CountTag1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryTagRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3348,7 +2010,7 @@ func _BaseStaticManage_CountTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) fu
 	}
 }
 
-func _BaseStaticManage_ListTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_ListTag1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListTagRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3367,15 +2029,15 @@ func _BaseStaticManage_ListTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) fun
 	}
 }
 
-func _BaseStaticManage_AllTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AllTag1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllTagRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseStaticManageAllTag)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllTag(ctx, req.(*emptypb.Empty))
+			return srv.AllTag(ctx, req.(*AllTagRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -3386,159 +2048,26 @@ func _BaseStaticManage_AllTag0_HTTP_Handler(srv BaseStaticManageHTTPServer) func
 	}
 }
 
-func _BaseStaticManage_GetTagCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DetailUploadTask0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneTagRequest
+		var in OneUploadTaskRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetTagCache)
+		http.SetOperation(ctx, OperationBaseStaticManageDetailUploadTask)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetTagCache(ctx, req.(*OneTagRequest))
+			return srv.DetailUploadTask(ctx, req.(*OneUploadTaskRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TagDetailReply)
+		reply := out.(*UploadTaskDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseStaticManage_SetTagCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetTagCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetTagCache(ctx, req.(*OneTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MGetTagCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMGetTagCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetTagCache(ctx, req.(*MultiTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MSetTagCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMSetTagCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetTagCache(ctx, req.(*MultiTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelTagCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelTagCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelTagCache(ctx, req.(*MultiTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_GetTagAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetTagAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetTagAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetTagAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetTagAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetTagAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelTagAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelTagAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelTagAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MultiUploadTask0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_MultiUploadTask1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiUploadTaskRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -3557,7 +2086,26 @@ func _BaseStaticManage_MultiUploadTask0_HTTP_Handler(srv BaseStaticManageHTTPSer
 	}
 }
 
-func _BaseStaticManage_QueryOneUploadTask0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DelUploadTask0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiUploadTaskRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticManageDelUploadTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelUploadTask(ctx, req.(*MultiUploadTaskRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticManage_QueryOneUploadTask1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryUploadTaskRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3576,7 +2124,7 @@ func _BaseStaticManage_QueryOneUploadTask0_HTTP_Handler(srv BaseStaticManageHTTP
 	}
 }
 
-func _BaseStaticManage_QueryUploadTask0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryUploadTask1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryUploadTaskRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3595,7 +2143,7 @@ func _BaseStaticManage_QueryUploadTask0_HTTP_Handler(srv BaseStaticManageHTTPSer
 	}
 }
 
-func _BaseStaticManage_CountUploadTask0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_CountUploadTask1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryUploadTaskRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3614,7 +2162,7 @@ func _BaseStaticManage_CountUploadTask0_HTTP_Handler(srv BaseStaticManageHTTPSer
 	}
 }
 
-func _BaseStaticManage_ListUploadTask0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_ListUploadTask1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListUploadTaskRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3633,102 +2181,26 @@ func _BaseStaticManage_ListUploadTask0_HTTP_Handler(srv BaseStaticManageHTTPServ
 	}
 }
 
-func _BaseStaticManage_GetUploadTaskCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_RestoreVideo1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneUploadTaskRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetUploadTaskCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetUploadTaskCache(ctx, req.(*OneUploadTaskRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UploadTaskDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetUploadTaskCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUploadTaskRequest
+		var in RestoreVideoRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetUploadTaskCache)
+		http.SetOperation(ctx, OperationBaseStaticManageRestoreVideo)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetUploadTaskCache(ctx, req.(*OneUploadTaskRequest))
+			return srv.RestoreVideo(ctx, req.(*RestoreVideoRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*VideoDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseStaticManage_MGetUploadTaskCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUploadTaskRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMGetUploadTaskCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetUploadTaskCache(ctx, req.(*MultiUploadTaskRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UploadTaskMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MSetUploadTaskCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUploadTaskRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMSetUploadTaskCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetUploadTaskCache(ctx, req.(*MultiUploadTaskRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelUploadTaskCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUploadTaskRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelUploadTaskCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelUploadTaskCache(ctx, req.(*MultiUploadTaskRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_AddVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AddVideo1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddVideoRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3747,7 +2219,7 @@ func _BaseStaticManage_AddVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) fu
 	}
 }
 
-func _BaseStaticManage_EditVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_EditVideo1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditVideoRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3766,7 +2238,7 @@ func _BaseStaticManage_EditVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) f
 	}
 }
 
-func _BaseStaticManage_DetailVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DetailVideo1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneVideoRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -3785,7 +2257,7 @@ func _BaseStaticManage_DetailVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer)
 	}
 }
 
-func _BaseStaticManage_MultiVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_MultiVideo1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiVideoRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -3804,26 +2276,7 @@ func _BaseStaticManage_MultiVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) 
 	}
 }
 
-func _BaseStaticManage_DelOneVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneVideoRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelOneVideo)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneVideo(ctx, req.(*OneVideoRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DelVideo1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiVideoRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3842,7 +2295,7 @@ func _BaseStaticManage_DelVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) fu
 	}
 }
 
-func _BaseStaticManage_QueryOneVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryOneVideo1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryVideoRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3861,7 +2314,7 @@ func _BaseStaticManage_QueryOneVideo0_HTTP_Handler(srv BaseStaticManageHTTPServe
 	}
 }
 
-func _BaseStaticManage_QueryVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryVideo1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryVideoRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3880,7 +2333,7 @@ func _BaseStaticManage_QueryVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) 
 	}
 }
 
-func _BaseStaticManage_CountVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_CountVideo1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryVideoRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3899,7 +2352,7 @@ func _BaseStaticManage_CountVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) 
 	}
 }
 
-func _BaseStaticManage_ListVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_ListVideo1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListVideoRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -3918,102 +2371,26 @@ func _BaseStaticManage_ListVideo0_HTTP_Handler(srv BaseStaticManageHTTPServer) f
 	}
 }
 
-func _BaseStaticManage_GetVideoCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_RestoreVideoCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneVideoRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetVideoCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetVideoCache(ctx, req.(*OneVideoRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*VideoDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetVideoCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneVideoRequest
+		var in RestoreVideoCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetVideoCache)
+		http.SetOperation(ctx, OperationBaseStaticManageRestoreVideoCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetVideoCache(ctx, req.(*OneVideoRequest))
+			return srv.RestoreVideoCategory(ctx, req.(*RestoreVideoCategoryRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*VideoCategoryDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseStaticManage_MGetVideoCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiVideoRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMGetVideoCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetVideoCache(ctx, req.(*MultiVideoRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*VideoMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MSetVideoCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiVideoRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMSetVideoCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetVideoCache(ctx, req.(*MultiVideoRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelVideoCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiVideoRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelVideoCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelVideoCache(ctx, req.(*MultiVideoRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_AddVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AddVideoCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddVideoCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -4032,7 +2409,7 @@ func _BaseStaticManage_AddVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPSe
 	}
 }
 
-func _BaseStaticManage_EditVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_EditVideoCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditVideoCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -4051,7 +2428,7 @@ func _BaseStaticManage_EditVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPS
 	}
 }
 
-func _BaseStaticManage_DetailVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DetailVideoCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneVideoCategoryRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -4070,7 +2447,7 @@ func _BaseStaticManage_DetailVideoCategory0_HTTP_Handler(srv BaseStaticManageHTT
 	}
 }
 
-func _BaseStaticManage_MultiVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_MultiVideoCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiVideoCategoryRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -4089,26 +2466,7 @@ func _BaseStaticManage_MultiVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTP
 	}
 }
 
-func _BaseStaticManage_DelOneVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneVideoCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelOneVideoCategory)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneVideoCategory(ctx, req.(*OneVideoCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DelVideoCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiVideoCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -4127,7 +2485,7 @@ func _BaseStaticManage_DelVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPSe
 	}
 }
 
-func _BaseStaticManage_QueryOneVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryOneVideoCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryVideoCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -4146,7 +2504,7 @@ func _BaseStaticManage_QueryOneVideoCategory0_HTTP_Handler(srv BaseStaticManageH
 	}
 }
 
-func _BaseStaticManage_QueryVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_QueryVideoCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryVideoCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -4165,7 +2523,7 @@ func _BaseStaticManage_QueryVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTP
 	}
 }
 
-func _BaseStaticManage_CountVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_CountVideoCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryVideoCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -4184,7 +2542,7 @@ func _BaseStaticManage_CountVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTP
 	}
 }
 
-func _BaseStaticManage_ListVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_ListVideoCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListVideoCategoryRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -4203,173 +2561,21 @@ func _BaseStaticManage_ListVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPS
 	}
 }
 
-func _BaseStaticManage_AllVideoCategory0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_AllVideoCategory1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllVideoCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseStaticManageAllVideoCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllVideoCategory(ctx, req.(*emptypb.Empty))
+			return srv.AllVideoCategory(ctx, req.(*AllVideoCategoryRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
 		reply := out.(*VideoCategoryMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_GetVideoCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneVideoCategoryRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetVideoCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetVideoCategoryCache(ctx, req.(*OneVideoCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*VideoCategoryDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetVideoCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneVideoCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetVideoCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetVideoCategoryCache(ctx, req.(*OneVideoCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MGetVideoCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiVideoCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMGetVideoCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetVideoCategoryCache(ctx, req.(*MultiVideoCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*VideoCategoryMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_MSetVideoCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiVideoCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageMSetVideoCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetVideoCategoryCache(ctx, req.(*MultiVideoCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelVideoCategoryCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiVideoCategoryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelVideoCategoryCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelVideoCategoryCache(ctx, req.(*MultiVideoCategoryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_GetVideoCategoryAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageGetVideoCategoryAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetVideoCategoryAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*VideoCategoryMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_SetVideoCategoryAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageSetVideoCategoryAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetVideoCategoryAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseStaticManage_DelVideoCategoryAllCache0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticManageDelVideoCategoryAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelVideoCategoryAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -4387,8 +2593,6 @@ type BaseStaticManageHTTPClient interface {
 	AddImage(ctx context.Context, req *AddImageRequest, opts ...http.CallOption) (rsp *ImageDetailReply, err error)
 	// AddImageCategory 添加图片分类
 	AddImageCategory(ctx context.Context, req *AddImageCategoryRequest, opts ...http.CallOption) (rsp *ImageCategoryDetailReply, err error)
-	// AddSecret 添加存储配置
-	AddSecret(ctx context.Context, req *AddSecretRequest, opts ...http.CallOption) (rsp *SecretDetailReply, err error)
 	// AddTag 添加标签
 	AddTag(ctx context.Context, req *AddTagRequest, opts ...http.CallOption) (rsp *TagDetailReply, err error)
 	// AddVideo 添加视频
@@ -4396,17 +2600,17 @@ type BaseStaticManageHTTPClient interface {
 	// AddVideoCategory 添加视频分类
 	AddVideoCategory(ctx context.Context, req *AddVideoCategoryRequest, opts ...http.CallOption) (rsp *VideoCategoryDetailReply, err error)
 	// AllAudioCategory 获取所有音频分类
-	AllAudioCategory(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AudioCategoryMultiReply, err error)
+	AllAudioCategory(ctx context.Context, req *AllAudioCategoryRequest, opts ...http.CallOption) (rsp *AudioCategoryMultiReply, err error)
 	// AllFileCategory 获取所有文件分类
-	AllFileCategory(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *FileCategoryMultiReply, err error)
+	AllFileCategory(ctx context.Context, req *AllFileCategoryRequest, opts ...http.CallOption) (rsp *FileCategoryMultiReply, err error)
 	// AllImageCategory 获取所有图片分类
-	AllImageCategory(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *ImageCategoryMultiReply, err error)
+	AllImageCategory(ctx context.Context, req *AllImageCategoryRequest, opts ...http.CallOption) (rsp *ImageCategoryMultiReply, err error)
 	// AllSecret 获取所有存储配置
-	AllSecret(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *SecretMultiReply, err error)
+	AllSecret(ctx context.Context, req *AllSecretRequest, opts ...http.CallOption) (rsp *SecretMultiReply, err error)
 	// AllTag 获取所有标签
-	AllTag(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TagMultiReply, err error)
+	AllTag(ctx context.Context, req *AllTagRequest, opts ...http.CallOption) (rsp *TagMultiReply, err error)
 	// AllVideoCategory 获取所有视频分类
-	AllVideoCategory(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *VideoCategoryMultiReply, err error)
+	AllVideoCategory(ctx context.Context, req *AllVideoCategoryRequest, opts ...http.CallOption) (rsp *VideoCategoryMultiReply, err error)
 	// CountAudio 查询音频数量
 	CountAudio(ctx context.Context, req *QueryAudioRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountAudioCategory 查询音频分类数量
@@ -4431,78 +2635,26 @@ type BaseStaticManageHTTPClient interface {
 	CountVideoCategory(ctx context.Context, req *QueryVideoCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelAudio 批量删除音频
 	DelAudio(ctx context.Context, req *MultiAudioRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelAudioCache 批量删除音频详情缓存
-	DelAudioCache(ctx context.Context, req *MultiAudioRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelAudioCategory 批量删除音频分类
 	DelAudioCategory(ctx context.Context, req *MultiAudioCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelAudioCategoryAllCache 删除音频分类所有缓存
-	DelAudioCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelAudioCategoryCache 批量删除音频分类详情缓存
-	DelAudioCategoryCache(ctx context.Context, req *MultiAudioCategoryRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelFile 批量删除文件
 	DelFile(ctx context.Context, req *MultiFileRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelFileCache 批量删除文件详情缓存
-	DelFileCache(ctx context.Context, req *MultiFileRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelFileCategory 批量删除文件分类
 	DelFileCategory(ctx context.Context, req *MultiFileCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelFileCategoryAllCache 删除文件分类所有缓存
-	DelFileCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelFileCategoryCache 批量删除文件分类详情缓存
-	DelFileCategoryCache(ctx context.Context, req *MultiFileCategoryRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelImage 批量删除图片
 	DelImage(ctx context.Context, req *MultiImageRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelImageCache 批量删除图片详情缓存
-	DelImageCache(ctx context.Context, req *MultiImageRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelImageCategory 批量删除图片分类
 	DelImageCategory(ctx context.Context, req *MultiImageCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelImageCategoryAllCache 删除图片分类所有缓存
-	DelImageCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelImageCategoryCache 批量删除图片分类详情缓存
-	DelImageCategoryCache(ctx context.Context, req *MultiImageCategoryRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelOneAudio 删除音频
-	DelOneAudio(ctx context.Context, req *OneAudioRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneAudioCategory 删除音频分类
-	DelOneAudioCategory(ctx context.Context, req *OneAudioCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneFile 删除文件
-	DelOneFile(ctx context.Context, req *OneFileRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneFileCategory 删除文件分类
-	DelOneFileCategory(ctx context.Context, req *OneFileCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneImage 删除图片
-	DelOneImage(ctx context.Context, req *OneImageRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneImageCategory 删除图片分类
-	DelOneImageCategory(ctx context.Context, req *OneImageCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneSecret 删除存储配置
-	DelOneSecret(ctx context.Context, req *OneSecretRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneTag 删除标签
-	DelOneTag(ctx context.Context, req *OneTagRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneVideo 删除视频
-	DelOneVideo(ctx context.Context, req *OneVideoRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneVideoCategory 删除视频分类
-	DelOneVideoCategory(ctx context.Context, req *OneVideoCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelSecret 批量删除存储配置
 	DelSecret(ctx context.Context, req *MultiSecretRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelSecretAllCache 删除存储配置所有缓存
-	DelSecretAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelSecretCache 批量删除存储配置详情缓存
-	DelSecretCache(ctx context.Context, req *MultiSecretRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelTag 批量删除标签
 	DelTag(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelTagAllCache 删除标签所有缓存
-	DelTagAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelTagCache 批量删除标签详情缓存
-	DelTagCache(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelUploadTaskCache 批量删除上传任务详情缓存
-	DelUploadTaskCache(ctx context.Context, req *MultiUploadTaskRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// DelUploadTask 批量删除上传任务
+	DelUploadTask(ctx context.Context, req *MultiUploadTaskRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelVideo 批量删除视频
 	DelVideo(ctx context.Context, req *MultiVideoRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelVideoCache 批量删除视频详情缓存
-	DelVideoCache(ctx context.Context, req *MultiVideoRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelVideoCategory 批量删除视频分类
 	DelVideoCategory(ctx context.Context, req *MultiVideoCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelVideoCategoryAllCache 删除视频分类所有缓存
-	DelVideoCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelVideoCategoryCache 批量删除视频分类详情缓存
-	DelVideoCategoryCache(ctx context.Context, req *MultiVideoCategoryRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DetailAudio 获取音频详情
 	DetailAudio(ctx context.Context, req *OneAudioRequest, opts ...http.CallOption) (rsp *AudioDetailReply, err error)
 	// DetailAudioCategory 获取音频分类详情
@@ -4519,14 +2671,12 @@ type BaseStaticManageHTTPClient interface {
 	DetailSecret(ctx context.Context, req *OneSecretRequest, opts ...http.CallOption) (rsp *SecretDetailReply, err error)
 	// DetailTag 获取标签详情
 	DetailTag(ctx context.Context, req *OneTagRequest, opts ...http.CallOption) (rsp *TagDetailReply, err error)
+	// DetailUploadTask 获取上传任务详情
+	DetailUploadTask(ctx context.Context, req *OneUploadTaskRequest, opts ...http.CallOption) (rsp *UploadTaskDetailReply, err error)
 	// DetailVideo 获取视频详情
 	DetailVideo(ctx context.Context, req *OneVideoRequest, opts ...http.CallOption) (rsp *VideoDetailReply, err error)
 	// DetailVideoCategory 获取视频分类详情
 	DetailVideoCategory(ctx context.Context, req *OneVideoCategoryRequest, opts ...http.CallOption) (rsp *VideoCategoryDetailReply, err error)
-	// DisableOneSecret 禁用存储配置
-	DisableOneSecret(ctx context.Context, req *OneSecretRequest, opts ...http.CallOption) (rsp *SecretDetailReply, err error)
-	// DisableSecret 批量禁用存储配置
-	DisableSecret(ctx context.Context, req *MultiSecretRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EditAudio 编辑音频
 	EditAudio(ctx context.Context, req *EditAudioRequest, opts ...http.CallOption) (rsp *AudioDetailReply, err error)
 	// EditAudioCategory 编辑音频分类
@@ -4539,52 +2689,12 @@ type BaseStaticManageHTTPClient interface {
 	EditImage(ctx context.Context, req *EditImageRequest, opts ...http.CallOption) (rsp *ImageDetailReply, err error)
 	// EditImageCategory 编辑图片分类
 	EditImageCategory(ctx context.Context, req *EditImageCategoryRequest, opts ...http.CallOption) (rsp *ImageCategoryDetailReply, err error)
-	// EditSecret 编辑存储配置
-	EditSecret(ctx context.Context, req *EditSecretRequest, opts ...http.CallOption) (rsp *SecretDetailReply, err error)
 	// EditTag 编辑标签
 	EditTag(ctx context.Context, req *EditTagRequest, opts ...http.CallOption) (rsp *TagDetailReply, err error)
 	// EditVideo 编辑视频
 	EditVideo(ctx context.Context, req *EditVideoRequest, opts ...http.CallOption) (rsp *VideoDetailReply, err error)
 	// EditVideoCategory 编辑视频分类
 	EditVideoCategory(ctx context.Context, req *EditVideoCategoryRequest, opts ...http.CallOption) (rsp *VideoCategoryDetailReply, err error)
-	// EnableOneSecret 启用存储配置
-	EnableOneSecret(ctx context.Context, req *OneSecretRequest, opts ...http.CallOption) (rsp *SecretDetailReply, err error)
-	// EnableSecret 批量启用存储配置
-	EnableSecret(ctx context.Context, req *MultiSecretRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// GetAudioCache 获取音频详情缓存
-	GetAudioCache(ctx context.Context, req *OneAudioRequest, opts ...http.CallOption) (rsp *AudioDetailReply, err error)
-	// GetAudioCategoryAllCache 获取音频分类所有缓存
-	GetAudioCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AudioCategoryMultiReply, err error)
-	// GetAudioCategoryCache 获取音频分类详情缓存
-	GetAudioCategoryCache(ctx context.Context, req *OneAudioCategoryRequest, opts ...http.CallOption) (rsp *AudioCategoryDetailReply, err error)
-	// GetFileCache 获取文件详情缓存
-	GetFileCache(ctx context.Context, req *OneFileRequest, opts ...http.CallOption) (rsp *FileDetailReply, err error)
-	// GetFileCategoryAllCache 获取文件分类所有缓存
-	GetFileCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *FileCategoryMultiReply, err error)
-	// GetFileCategoryCache 获取文件分类详情缓存
-	GetFileCategoryCache(ctx context.Context, req *OneFileCategoryRequest, opts ...http.CallOption) (rsp *FileCategoryDetailReply, err error)
-	// GetImageCache 获取图片详情缓存
-	GetImageCache(ctx context.Context, req *OneImageRequest, opts ...http.CallOption) (rsp *ImageDetailReply, err error)
-	// GetImageCategoryAllCache 获取图片分类所有缓存
-	GetImageCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *ImageCategoryMultiReply, err error)
-	// GetImageCategoryCache 获取图片分类详情缓存
-	GetImageCategoryCache(ctx context.Context, req *OneImageCategoryRequest, opts ...http.CallOption) (rsp *ImageCategoryDetailReply, err error)
-	// GetSecretAllCache 获取存储配置所有缓存
-	GetSecretAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *SecretMultiReply, err error)
-	// GetSecretCache 获取存储配置详情缓存
-	GetSecretCache(ctx context.Context, req *OneSecretRequest, opts ...http.CallOption) (rsp *SecretDetailReply, err error)
-	// GetTagAllCache 获取标签所有缓存
-	GetTagAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TagMultiReply, err error)
-	// GetTagCache 获取标签详情缓存
-	GetTagCache(ctx context.Context, req *OneTagRequest, opts ...http.CallOption) (rsp *TagDetailReply, err error)
-	// GetUploadTaskCache 获取上传任务详情缓存
-	GetUploadTaskCache(ctx context.Context, req *OneUploadTaskRequest, opts ...http.CallOption) (rsp *UploadTaskDetailReply, err error)
-	// GetVideoCache 获取视频详情缓存
-	GetVideoCache(ctx context.Context, req *OneVideoRequest, opts ...http.CallOption) (rsp *VideoDetailReply, err error)
-	// GetVideoCategoryAllCache 获取视频分类所有缓存
-	GetVideoCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *VideoCategoryMultiReply, err error)
-	// GetVideoCategoryCache 获取视频分类详情缓存
-	GetVideoCategoryCache(ctx context.Context, req *OneVideoCategoryRequest, opts ...http.CallOption) (rsp *VideoCategoryDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListAudio 获取音频列表
@@ -4609,50 +2719,6 @@ type BaseStaticManageHTTPClient interface {
 	ListVideo(ctx context.Context, req *ListVideoRequest, opts ...http.CallOption) (rsp *VideoListReply, err error)
 	// ListVideoCategory 获取视频分类列表
 	ListVideoCategory(ctx context.Context, req *ListVideoCategoryRequest, opts ...http.CallOption) (rsp *VideoCategoryListReply, err error)
-	// MGetAudioCache 批量获取音频详情缓存
-	MGetAudioCache(ctx context.Context, req *MultiAudioRequest, opts ...http.CallOption) (rsp *AudioMultiReply, err error)
-	// MGetAudioCategoryCache 批量获取音频分类详情缓存
-	MGetAudioCategoryCache(ctx context.Context, req *MultiAudioCategoryRequest, opts ...http.CallOption) (rsp *AudioCategoryMultiReply, err error)
-	// MGetFileCache 批量获取文件详情缓存
-	MGetFileCache(ctx context.Context, req *MultiFileRequest, opts ...http.CallOption) (rsp *FileMultiReply, err error)
-	// MGetFileCategoryCache 批量获取文件分类详情缓存
-	MGetFileCategoryCache(ctx context.Context, req *MultiFileCategoryRequest, opts ...http.CallOption) (rsp *FileCategoryMultiReply, err error)
-	// MGetImageCache 批量获取图片详情缓存
-	MGetImageCache(ctx context.Context, req *MultiImageRequest, opts ...http.CallOption) (rsp *ImageMultiReply, err error)
-	// MGetImageCategoryCache 批量获取图片分类详情缓存
-	MGetImageCategoryCache(ctx context.Context, req *MultiImageCategoryRequest, opts ...http.CallOption) (rsp *ImageCategoryMultiReply, err error)
-	// MGetSecretCache 批量获取存储配置详情缓存
-	MGetSecretCache(ctx context.Context, req *MultiSecretRequest, opts ...http.CallOption) (rsp *SecretMultiReply, err error)
-	// MGetTagCache 批量获取标签详情缓存
-	MGetTagCache(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *TagMultiReply, err error)
-	// MGetUploadTaskCache 批量获取上传任务详情缓存
-	MGetUploadTaskCache(ctx context.Context, req *MultiUploadTaskRequest, opts ...http.CallOption) (rsp *UploadTaskMultiReply, err error)
-	// MGetVideoCache 批量获取视频详情缓存
-	MGetVideoCache(ctx context.Context, req *MultiVideoRequest, opts ...http.CallOption) (rsp *VideoMultiReply, err error)
-	// MGetVideoCategoryCache 批量获取视频分类详情缓存
-	MGetVideoCategoryCache(ctx context.Context, req *MultiVideoCategoryRequest, opts ...http.CallOption) (rsp *VideoCategoryMultiReply, err error)
-	// MSetAudioCache 批量设置音频详情缓存
-	MSetAudioCache(ctx context.Context, req *MultiAudioRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetAudioCategoryCache 批量设置音频分类详情缓存
-	MSetAudioCategoryCache(ctx context.Context, req *MultiAudioCategoryRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetFileCache 批量设置文件详情缓存
-	MSetFileCache(ctx context.Context, req *MultiFileRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetFileCategoryCache 批量设置文件分类详情缓存
-	MSetFileCategoryCache(ctx context.Context, req *MultiFileCategoryRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetImageCache 批量设置图片详情缓存
-	MSetImageCache(ctx context.Context, req *MultiImageRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetImageCategoryCache 批量设置图片分类详情缓存
-	MSetImageCategoryCache(ctx context.Context, req *MultiImageCategoryRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetSecretCache 批量设置存储配置详情缓存
-	MSetSecretCache(ctx context.Context, req *MultiSecretRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetTagCache 批量设置标签详情缓存
-	MSetTagCache(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetUploadTaskCache 批量设置上传任务详情缓存
-	MSetUploadTaskCache(ctx context.Context, req *MultiUploadTaskRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetVideoCache 批量设置视频详情缓存
-	MSetVideoCache(ctx context.Context, req *MultiVideoRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetVideoCategoryCache 批量设置视频分类详情缓存
-	MSetVideoCategoryCache(ctx context.Context, req *MultiVideoCategoryRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MultiAudio 获取多个音频详情
 	MultiAudio(ctx context.Context, req *MultiAudioRequest, opts ...http.CallOption) (rsp *AudioMultiReply, err error)
 	// MultiAudioCategory 获取多个音频分类详情
@@ -4719,40 +2785,24 @@ type BaseStaticManageHTTPClient interface {
 	QueryVideo(ctx context.Context, req *QueryVideoRequest, opts ...http.CallOption) (rsp *VideoMultiReply, err error)
 	// QueryVideoCategory 查询视频分类
 	QueryVideoCategory(ctx context.Context, req *QueryVideoCategoryRequest, opts ...http.CallOption) (rsp *VideoCategoryMultiReply, err error)
-	// SetAudioCache 设置音频详情缓存
-	SetAudioCache(ctx context.Context, req *OneAudioRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetAudioCategoryAllCache 设置音频分类所有缓存
-	SetAudioCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetAudioCategoryCache 设置音频分类详情缓存
-	SetAudioCategoryCache(ctx context.Context, req *OneAudioCategoryRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetFileCache 设置文件详情缓存
-	SetFileCache(ctx context.Context, req *OneFileRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetFileCategoryAllCache 设置文件分类所有缓存
-	SetFileCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetFileCategoryCache 设置文件分类详情缓存
-	SetFileCategoryCache(ctx context.Context, req *OneFileCategoryRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetImageCache 设置图片详情缓存
-	SetImageCache(ctx context.Context, req *OneImageRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetImageCategoryAllCache 设置图片分类所有缓存
-	SetImageCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetImageCategoryCache 设置图片分类详情缓存
-	SetImageCategoryCache(ctx context.Context, req *OneImageCategoryRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetSecretAllCache 设置存储配置所有缓存
-	SetSecretAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetSecretCache 设置存储配置详情缓存
-	SetSecretCache(ctx context.Context, req *OneSecretRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetTagAllCache 设置标签所有缓存
-	SetTagAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetTagCache 设置标签详情缓存
-	SetTagCache(ctx context.Context, req *OneTagRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetUploadTaskCache 设置上传任务详情缓存
-	SetUploadTaskCache(ctx context.Context, req *OneUploadTaskRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetVideoCache 设置视频详情缓存
-	SetVideoCache(ctx context.Context, req *OneVideoRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetVideoCategoryAllCache 设置视频分类所有缓存
-	SetVideoCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetVideoCategoryCache 设置视频分类详情缓存
-	SetVideoCategoryCache(ctx context.Context, req *OneVideoCategoryRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// RestoreAudio 恢复音频归档
+	RestoreAudio(ctx context.Context, req *RestoreAudioRequest, opts ...http.CallOption) (rsp *AudioDetailReply, err error)
+	// RestoreAudioCategory 恢复音频分类归档
+	RestoreAudioCategory(ctx context.Context, req *RestoreAudioCategoryRequest, opts ...http.CallOption) (rsp *AudioCategoryDetailReply, err error)
+	// RestoreFile 恢复文件归档
+	RestoreFile(ctx context.Context, req *RestoreFileRequest, opts ...http.CallOption) (rsp *FileDetailReply, err error)
+	// RestoreFileCategory 恢复文件分类归档
+	RestoreFileCategory(ctx context.Context, req *RestoreFileCategoryRequest, opts ...http.CallOption) (rsp *FileCategoryDetailReply, err error)
+	// RestoreImage 恢复图片归档
+	RestoreImage(ctx context.Context, req *RestoreImageRequest, opts ...http.CallOption) (rsp *ImageDetailReply, err error)
+	// RestoreImageCategory 恢复图片分类归档
+	RestoreImageCategory(ctx context.Context, req *RestoreImageCategoryRequest, opts ...http.CallOption) (rsp *ImageCategoryDetailReply, err error)
+	// RestoreTag 恢复标签归档
+	RestoreTag(ctx context.Context, req *RestoreTagRequest, opts ...http.CallOption) (rsp *TagDetailReply, err error)
+	// RestoreVideo 恢复视频归档
+	RestoreVideo(ctx context.Context, req *RestoreVideoRequest, opts ...http.CallOption) (rsp *VideoDetailReply, err error)
+	// RestoreVideoCategory 恢复视频分类归档
+	RestoreVideoCategory(ctx context.Context, req *RestoreVideoCategoryRequest, opts ...http.CallOption) (rsp *VideoCategoryDetailReply, err error)
 }
 
 type BaseStaticManageHTTPClientImpl struct {
@@ -4871,24 +2921,6 @@ func (c *BaseStaticManageHTTPClientImpl) AddImageCategory(ctx context.Context, i
 	return &out, nil
 }
 
-// AddSecret 添加存储配置
-func (c *BaseStaticManageHTTPClientImpl) AddSecret(ctx context.Context, in *AddSecretRequest, opts ...http.CallOption) (*SecretDetailReply, error) {
-	var out SecretDetailReply
-	pattern := "/api/base/static/manage/secret/add"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageAddSecret),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // AddTag 添加标签
 func (c *BaseStaticManageHTTPClientImpl) AddTag(ctx context.Context, in *AddTagRequest, opts ...http.CallOption) (*TagDetailReply, error) {
 	var out TagDetailReply
@@ -4944,16 +2976,17 @@ func (c *BaseStaticManageHTTPClientImpl) AddVideoCategory(ctx context.Context, i
 }
 
 // AllAudioCategory 获取所有音频分类
-func (c *BaseStaticManageHTTPClientImpl) AllAudioCategory(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*AudioCategoryMultiReply, error) {
+func (c *BaseStaticManageHTTPClientImpl) AllAudioCategory(ctx context.Context, in *AllAudioCategoryRequest, opts ...http.CallOption) (*AudioCategoryMultiReply, error) {
 	var out AudioCategoryMultiReply
 	pattern := "/api/base/static/manage/audioCategory/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticManageAllAudioCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -4961,16 +2994,17 @@ func (c *BaseStaticManageHTTPClientImpl) AllAudioCategory(ctx context.Context, i
 }
 
 // AllFileCategory 获取所有文件分类
-func (c *BaseStaticManageHTTPClientImpl) AllFileCategory(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*FileCategoryMultiReply, error) {
+func (c *BaseStaticManageHTTPClientImpl) AllFileCategory(ctx context.Context, in *AllFileCategoryRequest, opts ...http.CallOption) (*FileCategoryMultiReply, error) {
 	var out FileCategoryMultiReply
 	pattern := "/api/base/static/manage/fileCategory/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticManageAllFileCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -4978,16 +3012,17 @@ func (c *BaseStaticManageHTTPClientImpl) AllFileCategory(ctx context.Context, in
 }
 
 // AllImageCategory 获取所有图片分类
-func (c *BaseStaticManageHTTPClientImpl) AllImageCategory(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*ImageCategoryMultiReply, error) {
+func (c *BaseStaticManageHTTPClientImpl) AllImageCategory(ctx context.Context, in *AllImageCategoryRequest, opts ...http.CallOption) (*ImageCategoryMultiReply, error) {
 	var out ImageCategoryMultiReply
 	pattern := "/api/base/static/manage/imageCategory/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticManageAllImageCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -4995,16 +3030,17 @@ func (c *BaseStaticManageHTTPClientImpl) AllImageCategory(ctx context.Context, i
 }
 
 // AllSecret 获取所有存储配置
-func (c *BaseStaticManageHTTPClientImpl) AllSecret(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*SecretMultiReply, error) {
+func (c *BaseStaticManageHTTPClientImpl) AllSecret(ctx context.Context, in *AllSecretRequest, opts ...http.CallOption) (*SecretMultiReply, error) {
 	var out SecretMultiReply
 	pattern := "/api/base/static/manage/secret/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticManageAllSecret),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -5012,16 +3048,17 @@ func (c *BaseStaticManageHTTPClientImpl) AllSecret(ctx context.Context, in *empt
 }
 
 // AllTag 获取所有标签
-func (c *BaseStaticManageHTTPClientImpl) AllTag(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*TagMultiReply, error) {
+func (c *BaseStaticManageHTTPClientImpl) AllTag(ctx context.Context, in *AllTagRequest, opts ...http.CallOption) (*TagMultiReply, error) {
 	var out TagMultiReply
 	pattern := "/api/base/static/manage/tag/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticManageAllTag),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -5029,16 +3066,17 @@ func (c *BaseStaticManageHTTPClientImpl) AllTag(ctx context.Context, in *emptypb
 }
 
 // AllVideoCategory 获取所有视频分类
-func (c *BaseStaticManageHTTPClientImpl) AllVideoCategory(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*VideoCategoryMultiReply, error) {
+func (c *BaseStaticManageHTTPClientImpl) AllVideoCategory(ctx context.Context, in *AllVideoCategoryRequest, opts ...http.CallOption) (*VideoCategoryMultiReply, error) {
 	var out VideoCategoryMultiReply
 	pattern := "/api/base/static/manage/videoCategory/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticManageAllVideoCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -5261,24 +3299,6 @@ func (c *BaseStaticManageHTTPClientImpl) DelAudio(ctx context.Context, in *Multi
 	return &out, nil
 }
 
-// DelAudioCache 批量删除音频详情缓存
-func (c *BaseStaticManageHTTPClientImpl) DelAudioCache(ctx context.Context, in *MultiAudioRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/audio/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelAudioCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DelAudioCategory 批量删除音频分类
 func (c *BaseStaticManageHTTPClientImpl) DelAudioCategory(ctx context.Context, in *MultiAudioCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -5288,42 +3308,6 @@ func (c *BaseStaticManageHTTPClientImpl) DelAudioCategory(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticManageDelAudioCategory),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelAudioCategoryAllCache 删除音频分类所有缓存
-func (c *BaseStaticManageHTTPClientImpl) DelAudioCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/audioCategory/delAllCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelAudioCategoryAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelAudioCategoryCache 批量删除音频分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) DelAudioCategoryCache(ctx context.Context, in *MultiAudioCategoryRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/audioCategory/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelAudioCategoryCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -5351,24 +3335,6 @@ func (c *BaseStaticManageHTTPClientImpl) DelFile(ctx context.Context, in *MultiF
 	return &out, nil
 }
 
-// DelFileCache 批量删除文件详情缓存
-func (c *BaseStaticManageHTTPClientImpl) DelFileCache(ctx context.Context, in *MultiFileRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/file/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelFileCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DelFileCategory 批量删除文件分类
 func (c *BaseStaticManageHTTPClientImpl) DelFileCategory(ctx context.Context, in *MultiFileCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -5378,42 +3344,6 @@ func (c *BaseStaticManageHTTPClientImpl) DelFileCategory(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticManageDelFileCategory),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelFileCategoryAllCache 删除文件分类所有缓存
-func (c *BaseStaticManageHTTPClientImpl) DelFileCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/fileCategory/delAllCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelFileCategoryAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelFileCategoryCache 批量删除文件分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) DelFileCategoryCache(ctx context.Context, in *MultiFileCategoryRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/fileCategory/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelFileCategoryCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -5441,24 +3371,6 @@ func (c *BaseStaticManageHTTPClientImpl) DelImage(ctx context.Context, in *Multi
 	return &out, nil
 }
 
-// DelImageCache 批量删除图片详情缓存
-func (c *BaseStaticManageHTTPClientImpl) DelImageCache(ctx context.Context, in *MultiImageRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/image/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelImageCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DelImageCategory 批量删除图片分类
 func (c *BaseStaticManageHTTPClientImpl) DelImageCategory(ctx context.Context, in *MultiImageCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -5468,222 +3380,6 @@ func (c *BaseStaticManageHTTPClientImpl) DelImageCategory(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticManageDelImageCategory),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelImageCategoryAllCache 删除图片分类所有缓存
-func (c *BaseStaticManageHTTPClientImpl) DelImageCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/imageCategory/delAllCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelImageCategoryAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelImageCategoryCache 批量删除图片分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) DelImageCategoryCache(ctx context.Context, in *MultiImageCategoryRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/imageCategory/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelImageCategoryCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneAudio 删除音频
-func (c *BaseStaticManageHTTPClientImpl) DelOneAudio(ctx context.Context, in *OneAudioRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/static/manage/audio/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelOneAudio),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneAudioCategory 删除音频分类
-func (c *BaseStaticManageHTTPClientImpl) DelOneAudioCategory(ctx context.Context, in *OneAudioCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/static/manage/audioCategory/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelOneAudioCategory),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneFile 删除文件
-func (c *BaseStaticManageHTTPClientImpl) DelOneFile(ctx context.Context, in *OneFileRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/static/manage/file/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelOneFile),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneFileCategory 删除文件分类
-func (c *BaseStaticManageHTTPClientImpl) DelOneFileCategory(ctx context.Context, in *OneFileCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/static/manage/fileCategory/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelOneFileCategory),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneImage 删除图片
-func (c *BaseStaticManageHTTPClientImpl) DelOneImage(ctx context.Context, in *OneImageRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/static/manage/image/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelOneImage),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneImageCategory 删除图片分类
-func (c *BaseStaticManageHTTPClientImpl) DelOneImageCategory(ctx context.Context, in *OneImageCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/static/manage/imageCategory/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelOneImageCategory),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneSecret 删除存储配置
-func (c *BaseStaticManageHTTPClientImpl) DelOneSecret(ctx context.Context, in *OneSecretRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/static/manage/secret/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelOneSecret),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneTag 删除标签
-func (c *BaseStaticManageHTTPClientImpl) DelOneTag(ctx context.Context, in *OneTagRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/static/manage/tag/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelOneTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneVideo 删除视频
-func (c *BaseStaticManageHTTPClientImpl) DelOneVideo(ctx context.Context, in *OneVideoRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/static/manage/video/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelOneVideo),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneVideoCategory 删除视频分类
-func (c *BaseStaticManageHTTPClientImpl) DelOneVideoCategory(ctx context.Context, in *OneVideoCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/static/manage/videoCategory/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelOneVideoCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -5711,42 +3407,6 @@ func (c *BaseStaticManageHTTPClientImpl) DelSecret(ctx context.Context, in *Mult
 	return &out, nil
 }
 
-// DelSecretAllCache 删除存储配置所有缓存
-func (c *BaseStaticManageHTTPClientImpl) DelSecretAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/secret/delAllCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelSecretAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelSecretCache 批量删除存储配置详情缓存
-func (c *BaseStaticManageHTTPClientImpl) DelSecretCache(ctx context.Context, in *MultiSecretRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/secret/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelSecretCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DelTag 批量删除标签
 func (c *BaseStaticManageHTTPClientImpl) DelTag(ctx context.Context, in *MultiTagRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -5765,51 +3425,15 @@ func (c *BaseStaticManageHTTPClientImpl) DelTag(ctx context.Context, in *MultiTa
 	return &out, nil
 }
 
-// DelTagAllCache 删除标签所有缓存
-func (c *BaseStaticManageHTTPClientImpl) DelTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/tag/delAllCache"
+// DelUploadTask 批量删除上传任务
+func (c *BaseStaticManageHTTPClientImpl) DelUploadTask(ctx context.Context, in *MultiUploadTaskRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/base/static/manage/uploadTask/del"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelTagAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelTagCache 批量删除标签详情缓存
-func (c *BaseStaticManageHTTPClientImpl) DelTagCache(ctx context.Context, in *MultiTagRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/tag/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelTagCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelUploadTaskCache 批量删除上传任务详情缓存
-func (c *BaseStaticManageHTTPClientImpl) DelUploadTaskCache(ctx context.Context, in *MultiUploadTaskRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/uploadTask/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelUploadTaskCache),
+		http.Operation(OperationBaseStaticManageDelUploadTask),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -5837,24 +3461,6 @@ func (c *BaseStaticManageHTTPClientImpl) DelVideo(ctx context.Context, in *Multi
 	return &out, nil
 }
 
-// DelVideoCache 批量删除视频详情缓存
-func (c *BaseStaticManageHTTPClientImpl) DelVideoCache(ctx context.Context, in *MultiVideoRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/video/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelVideoCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DelVideoCategory 批量删除视频分类
 func (c *BaseStaticManageHTTPClientImpl) DelVideoCategory(ctx context.Context, in *MultiVideoCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -5864,42 +3470,6 @@ func (c *BaseStaticManageHTTPClientImpl) DelVideoCategory(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticManageDelVideoCategory),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelVideoCategoryAllCache 删除视频分类所有缓存
-func (c *BaseStaticManageHTTPClientImpl) DelVideoCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/videoCategory/delAllCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelVideoCategoryAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelVideoCategoryCache 批量删除视频分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) DelVideoCategoryCache(ctx context.Context, in *MultiVideoCategoryRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/videoCategory/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDelVideoCategoryCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -6045,6 +3615,23 @@ func (c *BaseStaticManageHTTPClientImpl) DetailTag(ctx context.Context, in *OneT
 	return &out, nil
 }
 
+// DetailUploadTask 获取上传任务详情
+func (c *BaseStaticManageHTTPClientImpl) DetailUploadTask(ctx context.Context, in *OneUploadTaskRequest, opts ...http.CallOption) (*UploadTaskDetailReply, error) {
+	var out UploadTaskDetailReply
+	pattern := "/api/base/static/manage/uploadTask/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseStaticManageDetailUploadTask),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // DetailVideo 获取视频详情
 func (c *BaseStaticManageHTTPClientImpl) DetailVideo(ctx context.Context, in *OneVideoRequest, opts ...http.CallOption) (*VideoDetailReply, error) {
 	var out VideoDetailReply
@@ -6073,42 +3660,6 @@ func (c *BaseStaticManageHTTPClientImpl) DetailVideoCategory(ctx context.Context
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableOneSecret 禁用存储配置
-func (c *BaseStaticManageHTTPClientImpl) DisableOneSecret(ctx context.Context, in *OneSecretRequest, opts ...http.CallOption) (*SecretDetailReply, error) {
-	var out SecretDetailReply
-	pattern := "/api/base/static/manage/secret/disableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDisableOneSecret),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableSecret 批量禁用存储配置
-func (c *BaseStaticManageHTTPClientImpl) DisableSecret(ctx context.Context, in *MultiSecretRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/static/manage/secret/disable"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageDisableSecret),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -6223,24 +3774,6 @@ func (c *BaseStaticManageHTTPClientImpl) EditImageCategory(ctx context.Context, 
 	return &out, nil
 }
 
-// EditSecret 编辑存储配置
-func (c *BaseStaticManageHTTPClientImpl) EditSecret(ctx context.Context, in *EditSecretRequest, opts ...http.CallOption) (*SecretDetailReply, error) {
-	var out SecretDetailReply
-	pattern := "/api/base/static/manage/secret/edit"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageEditSecret),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // EditTag 编辑标签
 func (c *BaseStaticManageHTTPClientImpl) EditTag(ctx context.Context, in *EditTagRequest, opts ...http.CallOption) (*TagDetailReply, error) {
 	var out TagDetailReply
@@ -6289,331 +3822,6 @@ func (c *BaseStaticManageHTTPClientImpl) EditVideoCategory(ctx context.Context, 
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableOneSecret 启用存储配置
-func (c *BaseStaticManageHTTPClientImpl) EnableOneSecret(ctx context.Context, in *OneSecretRequest, opts ...http.CallOption) (*SecretDetailReply, error) {
-	var out SecretDetailReply
-	pattern := "/api/base/static/manage/secret/enableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageEnableOneSecret),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableSecret 批量启用存储配置
-func (c *BaseStaticManageHTTPClientImpl) EnableSecret(ctx context.Context, in *MultiSecretRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/static/manage/secret/enable"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageEnableSecret),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetAudioCache 获取音频详情缓存
-func (c *BaseStaticManageHTTPClientImpl) GetAudioCache(ctx context.Context, in *OneAudioRequest, opts ...http.CallOption) (*AudioDetailReply, error) {
-	var out AudioDetailReply
-	pattern := "/api/base/static/manage/audio/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetAudioCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetAudioCategoryAllCache 获取音频分类所有缓存
-func (c *BaseStaticManageHTTPClientImpl) GetAudioCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*AudioCategoryMultiReply, error) {
-	var out AudioCategoryMultiReply
-	pattern := "/api/base/static/manage/audioCategory/getAllCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetAudioCategoryAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetAudioCategoryCache 获取音频分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) GetAudioCategoryCache(ctx context.Context, in *OneAudioCategoryRequest, opts ...http.CallOption) (*AudioCategoryDetailReply, error) {
-	var out AudioCategoryDetailReply
-	pattern := "/api/base/static/manage/audioCategory/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetAudioCategoryCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetFileCache 获取文件详情缓存
-func (c *BaseStaticManageHTTPClientImpl) GetFileCache(ctx context.Context, in *OneFileRequest, opts ...http.CallOption) (*FileDetailReply, error) {
-	var out FileDetailReply
-	pattern := "/api/base/static/manage/file/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetFileCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetFileCategoryAllCache 获取文件分类所有缓存
-func (c *BaseStaticManageHTTPClientImpl) GetFileCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*FileCategoryMultiReply, error) {
-	var out FileCategoryMultiReply
-	pattern := "/api/base/static/manage/fileCategory/getAllCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetFileCategoryAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetFileCategoryCache 获取文件分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) GetFileCategoryCache(ctx context.Context, in *OneFileCategoryRequest, opts ...http.CallOption) (*FileCategoryDetailReply, error) {
-	var out FileCategoryDetailReply
-	pattern := "/api/base/static/manage/fileCategory/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetFileCategoryCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetImageCache 获取图片详情缓存
-func (c *BaseStaticManageHTTPClientImpl) GetImageCache(ctx context.Context, in *OneImageRequest, opts ...http.CallOption) (*ImageDetailReply, error) {
-	var out ImageDetailReply
-	pattern := "/api/base/static/manage/image/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetImageCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetImageCategoryAllCache 获取图片分类所有缓存
-func (c *BaseStaticManageHTTPClientImpl) GetImageCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*ImageCategoryMultiReply, error) {
-	var out ImageCategoryMultiReply
-	pattern := "/api/base/static/manage/imageCategory/getAllCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetImageCategoryAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetImageCategoryCache 获取图片分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) GetImageCategoryCache(ctx context.Context, in *OneImageCategoryRequest, opts ...http.CallOption) (*ImageCategoryDetailReply, error) {
-	var out ImageCategoryDetailReply
-	pattern := "/api/base/static/manage/imageCategory/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetImageCategoryCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetSecretAllCache 获取存储配置所有缓存
-func (c *BaseStaticManageHTTPClientImpl) GetSecretAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*SecretMultiReply, error) {
-	var out SecretMultiReply
-	pattern := "/api/base/static/manage/secret/getAllCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetSecretAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetSecretCache 获取存储配置详情缓存
-func (c *BaseStaticManageHTTPClientImpl) GetSecretCache(ctx context.Context, in *OneSecretRequest, opts ...http.CallOption) (*SecretDetailReply, error) {
-	var out SecretDetailReply
-	pattern := "/api/base/static/manage/secret/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetSecretCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetTagAllCache 获取标签所有缓存
-func (c *BaseStaticManageHTTPClientImpl) GetTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*TagMultiReply, error) {
-	var out TagMultiReply
-	pattern := "/api/base/static/manage/tag/getAllCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetTagAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetTagCache 获取标签详情缓存
-func (c *BaseStaticManageHTTPClientImpl) GetTagCache(ctx context.Context, in *OneTagRequest, opts ...http.CallOption) (*TagDetailReply, error) {
-	var out TagDetailReply
-	pattern := "/api/base/static/manage/tag/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetTagCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetUploadTaskCache 获取上传任务详情缓存
-func (c *BaseStaticManageHTTPClientImpl) GetUploadTaskCache(ctx context.Context, in *OneUploadTaskRequest, opts ...http.CallOption) (*UploadTaskDetailReply, error) {
-	var out UploadTaskDetailReply
-	pattern := "/api/base/static/manage/uploadTask/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetUploadTaskCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetVideoCache 获取视频详情缓存
-func (c *BaseStaticManageHTTPClientImpl) GetVideoCache(ctx context.Context, in *OneVideoRequest, opts ...http.CallOption) (*VideoDetailReply, error) {
-	var out VideoDetailReply
-	pattern := "/api/base/static/manage/video/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetVideoCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetVideoCategoryAllCache 获取视频分类所有缓存
-func (c *BaseStaticManageHTTPClientImpl) GetVideoCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*VideoCategoryMultiReply, error) {
-	var out VideoCategoryMultiReply
-	pattern := "/api/base/static/manage/videoCategory/getAllCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetVideoCategoryAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetVideoCategoryCache 获取视频分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) GetVideoCategoryCache(ctx context.Context, in *OneVideoCategoryRequest, opts ...http.CallOption) (*VideoCategoryDetailReply, error) {
-	var out VideoCategoryDetailReply
-	pattern := "/api/base/static/manage/videoCategory/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticManageGetVideoCategoryCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -6826,402 +4034,6 @@ func (c *BaseStaticManageHTTPClientImpl) ListVideoCategory(ctx context.Context, 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticManageListVideoCategory),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetAudioCache 批量获取音频详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MGetAudioCache(ctx context.Context, in *MultiAudioRequest, opts ...http.CallOption) (*AudioMultiReply, error) {
-	var out AudioMultiReply
-	pattern := "/api/base/static/manage/audio/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMGetAudioCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetAudioCategoryCache 批量获取音频分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MGetAudioCategoryCache(ctx context.Context, in *MultiAudioCategoryRequest, opts ...http.CallOption) (*AudioCategoryMultiReply, error) {
-	var out AudioCategoryMultiReply
-	pattern := "/api/base/static/manage/audioCategory/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMGetAudioCategoryCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetFileCache 批量获取文件详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MGetFileCache(ctx context.Context, in *MultiFileRequest, opts ...http.CallOption) (*FileMultiReply, error) {
-	var out FileMultiReply
-	pattern := "/api/base/static/manage/file/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMGetFileCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetFileCategoryCache 批量获取文件分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MGetFileCategoryCache(ctx context.Context, in *MultiFileCategoryRequest, opts ...http.CallOption) (*FileCategoryMultiReply, error) {
-	var out FileCategoryMultiReply
-	pattern := "/api/base/static/manage/fileCategory/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMGetFileCategoryCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetImageCache 批量获取图片详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MGetImageCache(ctx context.Context, in *MultiImageRequest, opts ...http.CallOption) (*ImageMultiReply, error) {
-	var out ImageMultiReply
-	pattern := "/api/base/static/manage/image/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMGetImageCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetImageCategoryCache 批量获取图片分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MGetImageCategoryCache(ctx context.Context, in *MultiImageCategoryRequest, opts ...http.CallOption) (*ImageCategoryMultiReply, error) {
-	var out ImageCategoryMultiReply
-	pattern := "/api/base/static/manage/imageCategory/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMGetImageCategoryCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetSecretCache 批量获取存储配置详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MGetSecretCache(ctx context.Context, in *MultiSecretRequest, opts ...http.CallOption) (*SecretMultiReply, error) {
-	var out SecretMultiReply
-	pattern := "/api/base/static/manage/secret/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMGetSecretCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetTagCache 批量获取标签详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MGetTagCache(ctx context.Context, in *MultiTagRequest, opts ...http.CallOption) (*TagMultiReply, error) {
-	var out TagMultiReply
-	pattern := "/api/base/static/manage/tag/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMGetTagCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetUploadTaskCache 批量获取上传任务详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MGetUploadTaskCache(ctx context.Context, in *MultiUploadTaskRequest, opts ...http.CallOption) (*UploadTaskMultiReply, error) {
-	var out UploadTaskMultiReply
-	pattern := "/api/base/static/manage/uploadTask/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMGetUploadTaskCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetVideoCache 批量获取视频详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MGetVideoCache(ctx context.Context, in *MultiVideoRequest, opts ...http.CallOption) (*VideoMultiReply, error) {
-	var out VideoMultiReply
-	pattern := "/api/base/static/manage/video/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMGetVideoCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetVideoCategoryCache 批量获取视频分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MGetVideoCategoryCache(ctx context.Context, in *MultiVideoCategoryRequest, opts ...http.CallOption) (*VideoCategoryMultiReply, error) {
-	var out VideoCategoryMultiReply
-	pattern := "/api/base/static/manage/videoCategory/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMGetVideoCategoryCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetAudioCache 批量设置音频详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MSetAudioCache(ctx context.Context, in *MultiAudioRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/audio/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMSetAudioCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetAudioCategoryCache 批量设置音频分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MSetAudioCategoryCache(ctx context.Context, in *MultiAudioCategoryRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/audioCategory/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMSetAudioCategoryCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetFileCache 批量设置文件详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MSetFileCache(ctx context.Context, in *MultiFileRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/file/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMSetFileCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetFileCategoryCache 批量设置文件分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MSetFileCategoryCache(ctx context.Context, in *MultiFileCategoryRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/fileCategory/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMSetFileCategoryCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetImageCache 批量设置图片详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MSetImageCache(ctx context.Context, in *MultiImageRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/image/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMSetImageCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetImageCategoryCache 批量设置图片分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MSetImageCategoryCache(ctx context.Context, in *MultiImageCategoryRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/imageCategory/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMSetImageCategoryCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetSecretCache 批量设置存储配置详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MSetSecretCache(ctx context.Context, in *MultiSecretRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/secret/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMSetSecretCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetTagCache 批量设置标签详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MSetTagCache(ctx context.Context, in *MultiTagRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/tag/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMSetTagCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetUploadTaskCache 批量设置上传任务详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MSetUploadTaskCache(ctx context.Context, in *MultiUploadTaskRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/uploadTask/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMSetUploadTaskCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetVideoCache 批量设置视频详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MSetVideoCache(ctx context.Context, in *MultiVideoRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/video/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMSetVideoCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetVideoCategoryCache 批量设置视频分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) MSetVideoCategoryCache(ctx context.Context, in *MultiVideoCategoryRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/videoCategory/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageMSetVideoCategoryCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7814,15 +4626,15 @@ func (c *BaseStaticManageHTTPClientImpl) QueryVideoCategory(ctx context.Context,
 	return &out, nil
 }
 
-// SetAudioCache 设置音频详情缓存
-func (c *BaseStaticManageHTTPClientImpl) SetAudioCache(ctx context.Context, in *OneAudioRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/audio/setCache"
+// RestoreAudio 恢复音频归档
+func (c *BaseStaticManageHTTPClientImpl) RestoreAudio(ctx context.Context, in *RestoreAudioRequest, opts ...http.CallOption) (*AudioDetailReply, error) {
+	var out AudioDetailReply
+	pattern := "/api/base/static/manage/audio/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetAudioCache),
+		http.Operation(OperationBaseStaticManageRestoreAudio),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7832,15 +4644,15 @@ func (c *BaseStaticManageHTTPClientImpl) SetAudioCache(ctx context.Context, in *
 	return &out, nil
 }
 
-// SetAudioCategoryAllCache 设置音频分类所有缓存
-func (c *BaseStaticManageHTTPClientImpl) SetAudioCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/audioCategory/setAllCache"
+// RestoreAudioCategory 恢复音频分类归档
+func (c *BaseStaticManageHTTPClientImpl) RestoreAudioCategory(ctx context.Context, in *RestoreAudioCategoryRequest, opts ...http.CallOption) (*AudioCategoryDetailReply, error) {
+	var out AudioCategoryDetailReply
+	pattern := "/api/base/static/manage/audioCategory/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetAudioCategoryAllCache),
+		http.Operation(OperationBaseStaticManageRestoreAudioCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7850,15 +4662,15 @@ func (c *BaseStaticManageHTTPClientImpl) SetAudioCategoryAllCache(ctx context.Co
 	return &out, nil
 }
 
-// SetAudioCategoryCache 设置音频分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) SetAudioCategoryCache(ctx context.Context, in *OneAudioCategoryRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/audioCategory/setCache"
+// RestoreFile 恢复文件归档
+func (c *BaseStaticManageHTTPClientImpl) RestoreFile(ctx context.Context, in *RestoreFileRequest, opts ...http.CallOption) (*FileDetailReply, error) {
+	var out FileDetailReply
+	pattern := "/api/base/static/manage/file/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetAudioCategoryCache),
+		http.Operation(OperationBaseStaticManageRestoreFile),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7868,15 +4680,15 @@ func (c *BaseStaticManageHTTPClientImpl) SetAudioCategoryCache(ctx context.Conte
 	return &out, nil
 }
 
-// SetFileCache 设置文件详情缓存
-func (c *BaseStaticManageHTTPClientImpl) SetFileCache(ctx context.Context, in *OneFileRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/file/setCache"
+// RestoreFileCategory 恢复文件分类归档
+func (c *BaseStaticManageHTTPClientImpl) RestoreFileCategory(ctx context.Context, in *RestoreFileCategoryRequest, opts ...http.CallOption) (*FileCategoryDetailReply, error) {
+	var out FileCategoryDetailReply
+	pattern := "/api/base/static/manage/fileCategory/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetFileCache),
+		http.Operation(OperationBaseStaticManageRestoreFileCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7886,15 +4698,15 @@ func (c *BaseStaticManageHTTPClientImpl) SetFileCache(ctx context.Context, in *O
 	return &out, nil
 }
 
-// SetFileCategoryAllCache 设置文件分类所有缓存
-func (c *BaseStaticManageHTTPClientImpl) SetFileCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/fileCategory/setAllCache"
+// RestoreImage 恢复图片归档
+func (c *BaseStaticManageHTTPClientImpl) RestoreImage(ctx context.Context, in *RestoreImageRequest, opts ...http.CallOption) (*ImageDetailReply, error) {
+	var out ImageDetailReply
+	pattern := "/api/base/static/manage/image/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetFileCategoryAllCache),
+		http.Operation(OperationBaseStaticManageRestoreImage),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7904,15 +4716,15 @@ func (c *BaseStaticManageHTTPClientImpl) SetFileCategoryAllCache(ctx context.Con
 	return &out, nil
 }
 
-// SetFileCategoryCache 设置文件分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) SetFileCategoryCache(ctx context.Context, in *OneFileCategoryRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/fileCategory/setCache"
+// RestoreImageCategory 恢复图片分类归档
+func (c *BaseStaticManageHTTPClientImpl) RestoreImageCategory(ctx context.Context, in *RestoreImageCategoryRequest, opts ...http.CallOption) (*ImageCategoryDetailReply, error) {
+	var out ImageCategoryDetailReply
+	pattern := "/api/base/static/manage/imageCategory/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetFileCategoryCache),
+		http.Operation(OperationBaseStaticManageRestoreImageCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7922,15 +4734,15 @@ func (c *BaseStaticManageHTTPClientImpl) SetFileCategoryCache(ctx context.Contex
 	return &out, nil
 }
 
-// SetImageCache 设置图片详情缓存
-func (c *BaseStaticManageHTTPClientImpl) SetImageCache(ctx context.Context, in *OneImageRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/image/setCache"
+// RestoreTag 恢复标签归档
+func (c *BaseStaticManageHTTPClientImpl) RestoreTag(ctx context.Context, in *RestoreTagRequest, opts ...http.CallOption) (*TagDetailReply, error) {
+	var out TagDetailReply
+	pattern := "/api/base/static/manage/tag/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetImageCache),
+		http.Operation(OperationBaseStaticManageRestoreTag),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7940,15 +4752,15 @@ func (c *BaseStaticManageHTTPClientImpl) SetImageCache(ctx context.Context, in *
 	return &out, nil
 }
 
-// SetImageCategoryAllCache 设置图片分类所有缓存
-func (c *BaseStaticManageHTTPClientImpl) SetImageCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/imageCategory/setAllCache"
+// RestoreVideo 恢复视频归档
+func (c *BaseStaticManageHTTPClientImpl) RestoreVideo(ctx context.Context, in *RestoreVideoRequest, opts ...http.CallOption) (*VideoDetailReply, error) {
+	var out VideoDetailReply
+	pattern := "/api/base/static/manage/video/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetImageCategoryAllCache),
+		http.Operation(OperationBaseStaticManageRestoreVideo),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7958,159 +4770,15 @@ func (c *BaseStaticManageHTTPClientImpl) SetImageCategoryAllCache(ctx context.Co
 	return &out, nil
 }
 
-// SetImageCategoryCache 设置图片分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) SetImageCategoryCache(ctx context.Context, in *OneImageCategoryRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/imageCategory/setCache"
+// RestoreVideoCategory 恢复视频分类归档
+func (c *BaseStaticManageHTTPClientImpl) RestoreVideoCategory(ctx context.Context, in *RestoreVideoCategoryRequest, opts ...http.CallOption) (*VideoCategoryDetailReply, error) {
+	var out VideoCategoryDetailReply
+	pattern := "/api/base/static/manage/videoCategory/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetImageCategoryCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetSecretAllCache 设置存储配置所有缓存
-func (c *BaseStaticManageHTTPClientImpl) SetSecretAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/secret/setAllCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetSecretAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetSecretCache 设置存储配置详情缓存
-func (c *BaseStaticManageHTTPClientImpl) SetSecretCache(ctx context.Context, in *OneSecretRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/secret/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetSecretCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetTagAllCache 设置标签所有缓存
-func (c *BaseStaticManageHTTPClientImpl) SetTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/tag/setAllCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetTagAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetTagCache 设置标签详情缓存
-func (c *BaseStaticManageHTTPClientImpl) SetTagCache(ctx context.Context, in *OneTagRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/tag/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetTagCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetUploadTaskCache 设置上传任务详情缓存
-func (c *BaseStaticManageHTTPClientImpl) SetUploadTaskCache(ctx context.Context, in *OneUploadTaskRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/uploadTask/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetUploadTaskCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetVideoCache 设置视频详情缓存
-func (c *BaseStaticManageHTTPClientImpl) SetVideoCache(ctx context.Context, in *OneVideoRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/video/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetVideoCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetVideoCategoryAllCache 设置视频分类所有缓存
-func (c *BaseStaticManageHTTPClientImpl) SetVideoCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/videoCategory/setAllCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetVideoCategoryAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetVideoCategoryCache 设置视频分类详情缓存
-func (c *BaseStaticManageHTTPClientImpl) SetVideoCategoryCache(ctx context.Context, in *OneVideoCategoryRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/static/manage/videoCategory/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticManageSetVideoCategoryCache),
+		http.Operation(OperationBaseStaticManageRestoreVideoCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -1,13 +1,13 @@
 syntax = "proto3";
 package api.config;
 
+import "google/protobuf/duration.proto";
+import "google/protobuf/struct.proto";
+
 option go_package = "github.com/zhixingdx/public/api/config;config";
 option java_multiple_files = true;
 option java_package = "api.config";
 option objc_class_prefix = "ApiConfig";
-
-import "google/protobuf/duration.proto";
-import "google/protobuf/struct.proto";
 
 message Config {
   string name = 1;
@@ -17,8 +17,8 @@ message Config {
   Metrics metrics = 15;
   MQ mq = 5;
   Upload upload = 6;
-  map<string, string> services = 7;  // 连接其他服务
-  string callbackURL = 8;            // 回调地址 用于与第三方如微信支付宝等 接收回调
+  map<string, string> services = 7; // 连接其他服务
+  string callbackURL = 8; // 回调地址 用于与第三方如微信支付宝等 接收回调
   Logger logger = 9;
   // 多语言配置
   map<string, Lang> languages = 10;
@@ -32,8 +32,10 @@ message Config {
   // 门户/用户认证配置
   Auth portalAuth = 14;
   reserved 16;
+  // 内部 gRPC 出站客户端工作负载证书配置；未配置时走受信内网明文连接
+  ClientTLS grpcClientTLS = 17;
 
-  google.protobuf.Struct extra = 20;  // 扩展配置
+  google.protobuf.Struct extra = 20; // 扩展配置
 }
 
 // 为了区分 manage（管理后台）和 portal（门户/用户）接口
@@ -102,6 +104,14 @@ message MutualTLS {
   string clientCAFile = 3;
 }
 
+message ClientTLS {
+  string certFile = 1;
+  string keyFile = 2;
+  string caFile = 3;
+  string serverName = 4;
+  map<string, string> serverNames = 5;
+}
+
 // 数据配置
 message Data {
   Database database = 1;
@@ -109,11 +119,10 @@ message Data {
   Cache cache = 3;
   Search search = 4;
 
-  // 密钥，用于落库加密
-  // 默认密钥
+  // 密钥，用于落库加密（支持字面量或 file:///... / env://... 引用）
   string secret = 5;
-  // 自定义密钥，不同库或者表可以使用不同的密钥
-  map<string, string> secrets = 6;
+  reserved 6;
+  reserved "secrets";
   // 不创建表结构 通常生产环境账号只给读写数据权限，结果更改走审计
   bool noCreateSchema = 7;
   // 大字段对象存储配置（仅在 schema 使用了 ObjectStore 注解时需要配置）
@@ -152,6 +161,8 @@ message S3PresignConf {
   repeated string matchPrefixes = 1;
   // 预签名有效期（秒），默认 3600（1小时）
   int32 expiry = 2;
+  // 在启用生成写入能力的服务上，保存前确认临时直传对象。需要 static 模式。
+  bool confirmTemporary = 3;
 }
 
 message Database {
@@ -190,7 +201,7 @@ message Cache {
 
 message Search {
   string addr = 1;
-  repeated string addrs = 2;  // es 集群
+  repeated string addrs = 2; // es 集群
   string user = 3;
   string password = 4;
   // Index 前缀（类似 Cache.prefix），用于环境隔离
@@ -331,7 +342,9 @@ message LangMessage {
   string other = 11;
 }
 
-message DictData { map<string, string> data = 1; }
+message DictData {
+  map<string, string> data = 1;
+}
 
 // 工作流配置
 message Workflow {
@@ -380,4 +393,6 @@ message Auth {
   string type = 1;
   // 认证服务地址
   string addr = 2;
+  // 限制允许通过认证的员工所属租户 ID（例如平台管理端限制为 1000）；为空则按请求上下文租户隔离
+  string tenantID = 3;
 }

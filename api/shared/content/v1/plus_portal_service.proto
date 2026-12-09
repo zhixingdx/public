@@ -1,0 +1,672 @@
+syntax = "proto3";
+package api.shared.content;
+option go_package = "github.com/zhixingdx/public/api/shared/content/v1;content";
+option java_multiple_files = true;
+option java_package = "api.shared.content";
+
+import "google/api/annotations.proto";
+import "apicommon/v1/common.proto";
+import "shared/comment/v1/plus_message.proto";
+import "shared/content/v1/plus_message.proto";
+
+import "shared/content/v1/auto_message.proto";
+import "shared/content/v1/plus_message_dag.proto";
+
+service SharedContentPortalPlus {
+  // [免鉴权] 检索当前租户可见的已发布内容。
+  rpc PortalSearchContent(PortalSearchContentRequest) returns (PortalSearchContentReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/content/search"
+      body : "*"
+    };
+  }
+  // [免鉴权] 在内容对象公开可评时读取顶层评论。
+  rpc ListContentComments(ListContentCommentsRequest)
+      returns (api.shared.comment.CommentPageReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/comment/list"
+      body : "*"
+    };
+  }
+  // [免鉴权] 在内容对象公开可评时读取直接回复。
+  rpc ListContentReplies(ListContentRepliesRequest)
+      returns (api.shared.comment.CommentPageReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/comment/replies"
+      body : "*"
+    };
+  }
+  // 登录用户对公开可评内容发表顶层评论。
+  rpc CreateContentComment(CreateContentCommentRequest)
+      returns (api.shared.comment.CommentMutationReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/comment/create"
+      body : "*"
+    };
+  }
+  // 登录用户在同一内容对象下回复评论。
+  rpc ReplyContentComment(ReplyContentCommentRequest)
+      returns (api.shared.comment.CommentMutationReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/comment/reply"
+      body : "*"
+    };
+  }
+  // 登录用户按版本修改本人评论。
+  rpc EditMyContentComment(EditMyContentCommentRequest)
+      returns (api.shared.comment.CommentMutationReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/comment/my/edit"
+      body : "*"
+    };
+  }
+  // 登录用户按版本擦除本人评论（评论关闭后仍可删除）。
+  rpc DeleteMyContentComment(DeleteMyContentCommentRequest)
+      returns (api.shared.comment.CommentMutationReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/comment/my/delete"
+      body : "*"
+    };
+  }
+
+  // [免鉴权] 读取当前可见的已发布文章。
+  rpc QueryArticle(PublishedQueryArticlePortalRequest) returns (PublishedArticlePortalRowsReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/article/query",
+      body : "*",
+    };
+  }
+  // [免鉴权] 读取当前可见的已发布文章。
+  rpc ListArticle(PublishedListArticlePortalRequest) returns (PublishedArticlePortalListReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/article/list",
+      body : "*",
+    };
+  }
+  // [免鉴权] 读取当前可见的已发布文章。
+  rpc GetArticleCache(OneArticleRequest) returns (PublishedArticlePortalDetailReply) {
+    option (google.api.http) = {
+      get : "/api/shared/content/portal/article/getCache"
+    };
+  }
+  // [免鉴权] 读取当前可见的已发布文章。
+  rpc MGetArticleCache(MultiArticleRequest) returns (PublishedArticlePortalMultiReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/article/mGetCache",
+      body : "*",
+    };
+  }
+  // [免鉴权] 读取当前可见的已发布页面。
+  rpc QueryPage(PublishedQueryPagePortalRequest) returns (PublishedPagePortalRowsReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/page/query",
+      body : "*",
+    };
+  }
+  // [免鉴权] 读取当前可见的已发布页面。
+  rpc ListPage(PublishedListPagePortalRequest) returns (PublishedPagePortalListReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/page/list",
+      body : "*",
+    };
+  }
+  // [免鉴权] 读取当前可见的已发布页面。
+  rpc GetPageCache(OnePageRequest) returns (PublishedPagePortalDetailReply) {
+    option (google.api.http) = {
+      get : "/api/shared/content/portal/page/getCache"
+    };
+  }
+  // [免鉴权] 读取当前可见的已发布页面。
+  rpc MGetPageCache(MultiPageRequest) returns (PublishedPagePortalMultiReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/page/mGetCache",
+      body : "*",
+    };
+  }
+  // [免鉴权] 读取当前可见的已发布页面。
+  rpc GetPageCacheByPath(OnePageByPathRequest) returns (PublishedPagePortalDetailReply) {
+    option (google.api.http) = {
+      get : "/api/shared/content/portal/page/getCacheByPath"
+    };
+  }
+  // 租户内容管理：创建文章及首个草稿。
+  rpc CmsAddArticle(AddArticleRequest) returns (ArticleDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/article/add"
+      body: "*"
+    };
+  }
+  // 租户内容管理：编辑文章主记录（评论开关、置顶、隐藏语言等）。
+  rpc CmsEditArticle(EditArticleRequest) returns (ArticleDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/article/edit"
+      body: "*"
+    };
+  }
+  // 租户内容管理：删除文章（先归档）。
+  rpc CmsDelArticle(MultiArticleRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/article/del"
+      body: "*"
+    };
+  }
+  // 租户内容管理：启用文章。
+  rpc CmsEnableArticle(MultiArticleRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/article/enable"
+      body: "*"
+    };
+  }
+  // 租户内容管理：停用文章。
+  rpc CmsDisableArticle(MultiArticleRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/article/disable"
+      body: "*"
+    };
+  }
+  // 租户内容管理：读取文章管理详情。
+  rpc CmsDetailArticle(OneArticleRequest) returns (ArticleDetailReply) {
+    option (google.api.http) = {get: "/api/shared/content/portal/cms/article/detail"};
+  }
+  // 租户内容管理：分页查询文章。
+  rpc CmsListArticle(ListArticleRequest) returns (ArticleListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/article/list"
+      body: "*"
+    };
+  }
+  // 租户内容管理：新建文章草稿。
+  rpc CmsAddArticleDraft(AddArticleDraftRequest) returns (ArticleDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/article/addDraft"
+      body: "*"
+    };
+  }
+  // 租户内容管理：按内容摘要保存文章草稿。
+  rpc CmsEditArticleDraft(EditArticleDraftRequest) returns (ArticleDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/article/editDraft"
+      body: "*"
+    };
+  }
+  // 租户内容管理：发布文章草稿。
+  rpc CmsPublishArticleDraft(PublishArticleDraftRequest) returns (ArticleDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/article/publishDraft"
+      body: "*"
+    };
+  }
+  // 租户内容管理：丢弃文章草稿。
+  rpc CmsDelArticleDraft(DelArticleDraftRequest) returns (ArticleDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/article/delDraft"
+      body: "*"
+    };
+  }
+  // 租户内容管理：切换文章生效历史版本。
+  rpc CmsActivateArticleVersion(ActivateArticleVersionRequest) returns (ArticleDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/article/activateVersion"
+      body: "*"
+    };
+  }
+  // 租户内容管理：分页查询文章版本。
+  rpc CmsListArticleVersion(ListArticleVersionRequest) returns (ArticleVersionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/articleVersion/list"
+      body: "*"
+    };
+  }
+  // 租户内容管理：读取文章版本详情。
+  rpc CmsDetailArticleVersion(OneArticleVersionRequest) returns (ArticleVersionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/content/portal/cms/articleVersion/detail"};
+  }
+  // 租户内容管理：弃用文章历史版本。
+  rpc CmsDeprecateArticleVersion(OneArticleVersionRequest) returns (ArticleDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/article/deprecateVersion"
+      body: "*"
+    };
+  }
+  // 租户内容管理：创建页面及首个草稿。
+  rpc CmsAddPage(AddPageRequest) returns (PageDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/page/add"
+      body: "*"
+    };
+  }
+  // 租户内容管理：编辑页面主记录（评论开关、置顶、隐藏语言等）。
+  rpc CmsEditPage(EditPageRequest) returns (PageDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/page/edit"
+      body: "*"
+    };
+  }
+  // 租户内容管理：删除页面（先归档）。
+  rpc CmsDelPage(MultiPageRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/page/del"
+      body: "*"
+    };
+  }
+  // 租户内容管理：启用页面。
+  rpc CmsEnablePage(MultiPageRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/page/enable"
+      body: "*"
+    };
+  }
+  // 租户内容管理：停用页面。
+  rpc CmsDisablePage(MultiPageRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/page/disable"
+      body: "*"
+    };
+  }
+  // 租户内容管理：读取页面管理详情。
+  rpc CmsDetailPage(OnePageRequest) returns (PageDetailReply) {
+    option (google.api.http) = {get: "/api/shared/content/portal/cms/page/detail"};
+  }
+  // 租户内容管理：分页查询页面。
+  rpc CmsListPage(ListPageRequest) returns (PageListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/page/list"
+      body: "*"
+    };
+  }
+  // 租户内容管理：新建页面草稿。
+  rpc CmsAddPageDraft(AddPageDraftRequest) returns (PageDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/page/addDraft"
+      body: "*"
+    };
+  }
+  // 租户内容管理：按内容摘要保存页面草稿。
+  rpc CmsEditPageDraft(EditPageDraftRequest) returns (PageDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/page/editDraft"
+      body: "*"
+    };
+  }
+  // 租户内容管理：发布页面草稿。
+  rpc CmsPublishPageDraft(PublishPageDraftRequest) returns (PageDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/page/publishDraft"
+      body: "*"
+    };
+  }
+  // 租户内容管理：丢弃页面草稿。
+  rpc CmsDelPageDraft(DelPageDraftRequest) returns (PageDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/page/delDraft"
+      body: "*"
+    };
+  }
+  // 租户内容管理：切换页面生效历史版本。
+  rpc CmsActivatePageVersion(ActivatePageVersionRequest) returns (PageDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/page/activateVersion"
+      body: "*"
+    };
+  }
+  // 租户内容管理：分页查询页面版本。
+  rpc CmsListPageVersion(ListPageVersionRequest) returns (PageVersionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/pageVersion/list"
+      body: "*"
+    };
+  }
+  // 租户内容管理：读取页面版本详情。
+  rpc CmsDetailPageVersion(OnePageVersionRequest) returns (PageVersionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/content/portal/cms/pageVersion/detail"};
+  }
+  // 租户内容管理：弃用页面历史版本。
+  rpc CmsDeprecatePageVersion(OnePageVersionRequest) returns (PageDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/page/deprecateVersion"
+      body: "*"
+    };
+  }
+  // 租户员工读取本租户文章评论审核队列。
+  rpc ListArticleCommentsForModeration(ListManageableContentCommentsRequest)
+      returns (api.shared.comment.CommentPageReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/cms/articleComment/list"
+      body : "*"
+    };
+  }
+  // 租户员工按版本隐藏、恢复或删除本租户文章评论。
+  rpc ModerateArticleComment(ModerateContentCommentRequest)
+      returns (api.shared.comment.ModerateCommentReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/cms/articleComment/moderate"
+      body : "*"
+    };
+  }
+  // 租户员工读取本租户页面评论审核队列。
+  rpc ListPageCommentsForModeration(ListManageableContentCommentsRequest)
+      returns (api.shared.comment.CommentPageReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/cms/pageComment/list"
+      body : "*"
+    };
+  }
+  // 租户员工按版本隐藏、恢复或删除本租户页面评论。
+  rpc ModeratePageComment(ModerateContentCommentRequest)
+      returns (api.shared.comment.ModerateCommentReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/cms/pageComment/moderate"
+      body : "*"
+    };
+  }
+  // 租户内容管理：从删除归档恢复文章分类（停用态恢复）。
+  rpc CmsRestoreArticleCategory(RestoreContentRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {post: "/api/shared/content/portal/cms/articleCategory/restore" body: "*"};
+  }
+  // 租户内容管理：从删除归档恢复页面分类（停用态恢复）。
+  rpc CmsRestorePageCategory(RestoreContentRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {post: "/api/shared/content/portal/cms/pageCategory/restore" body: "*"};
+  }
+  // 租户内容管理：从删除归档恢复作者（停用态恢复）。
+  rpc CmsRestoreAuthor(RestoreContentRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {post: "/api/shared/content/portal/cms/author/restore" body: "*"};
+  }
+  // 租户内容管理：从删除归档恢复标签（停用态恢复）。
+  rpc CmsRestoreTag(RestoreContentRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {post: "/api/shared/content/portal/cms/tag/restore" body: "*"};
+  }
+  // 租户内容管理：从删除归档恢复文章及历史版本（停用态恢复）。
+  rpc CmsRestoreArticle(RestoreContentRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {post: "/api/shared/content/portal/cms/article/restore" body: "*"};
+  }
+  // 租户内容管理：从删除归档恢复页面及历史版本（停用态恢复）。
+  rpc CmsRestorePage(RestoreContentRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {post: "/api/shared/content/portal/cms/page/restore" body: "*"};
+  }
+  // 租户内容管理：创建文章分类。
+  rpc CmsAddArticleCategory(AddArticleCategoryRequest) returns (ArticleCategoryDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/articleCategory/add"
+      body: "*"
+    };
+  }
+  // 租户内容管理：批量创建文章分类。
+  rpc CmsBatchAddArticleCategory(BatchAddArticleCategoryRequest) returns (ArticleCategoryMultiReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/articleCategory/batchAdd"
+      body: "*"
+    };
+  }
+  // 租户内容管理：编辑文章分类。
+  rpc CmsEditArticleCategory(EditArticleCategoryRequest) returns (ArticleCategoryDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/articleCategory/edit"
+      body: "*"
+    };
+  }
+  // 租户内容管理：读取文章分类详情。
+  rpc CmsDetailArticleCategory(OneArticleCategoryRequest) returns (ArticleCategoryDetailReply) {
+    option (google.api.http) = {get: "/api/shared/content/portal/cms/articleCategory/detail"};
+  }
+  // 租户内容管理：删除文章分类。
+  rpc CmsDelArticleCategory(MultiArticleCategoryRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/articleCategory/del"
+      body: "*"
+    };
+  }
+  // 租户内容管理：分页查询文章分类。
+  rpc CmsListArticleCategory(ListArticleCategoryRequest) returns (ArticleCategoryListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/articleCategory/list"
+      body: "*"
+    };
+  }
+  // 租户内容管理：读取文章分类树。
+  rpc CmsTreeArticleCategory(TreeArticleCategoryRequest) returns (ArticleCategoryTreeReply) {
+    option (google.api.http) = {get: "/api/shared/content/portal/cms/articleCategory/tree"};
+  }
+  // 租户内容管理：启用文章分类。
+  rpc CmsEnableArticleCategory(MultiArticleCategoryRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/articleCategory/enable"
+      body: "*"
+    };
+  }
+  // 租户内容管理：停用文章分类。
+  rpc CmsDisableArticleCategory(MultiArticleCategoryRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/articleCategory/disable"
+      body: "*"
+    };
+  }
+  // 租户内容管理：创建作者。
+  rpc CmsAddAuthor(AddAuthorRequest) returns (AuthorDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/author/add"
+      body: "*"
+    };
+  }
+  // 租户内容管理：批量创建作者。
+  rpc CmsBatchAddAuthor(BatchAddAuthorRequest) returns (AuthorMultiReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/author/batchAdd"
+      body: "*"
+    };
+  }
+  // 租户内容管理：编辑作者。
+  rpc CmsEditAuthor(EditAuthorRequest) returns (AuthorDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/author/edit"
+      body: "*"
+    };
+  }
+  // 租户内容管理：读取作者详情。
+  rpc CmsDetailAuthor(OneAuthorRequest) returns (AuthorDetailReply) {
+    option (google.api.http) = {get: "/api/shared/content/portal/cms/author/detail"};
+  }
+  // 租户内容管理：删除作者。
+  rpc CmsDelAuthor(MultiAuthorRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/author/del"
+      body: "*"
+    };
+  }
+  // 租户内容管理：分页查询作者。
+  rpc CmsListAuthor(ListAuthorRequest) returns (AuthorListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/author/list"
+      body: "*"
+    };
+  }
+  // 租户内容管理：启用作者。
+  rpc CmsEnableAuthor(MultiAuthorRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/author/enable"
+      body: "*"
+    };
+  }
+  // 租户内容管理：停用作者。
+  rpc CmsDisableAuthor(MultiAuthorRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/author/disable"
+      body: "*"
+    };
+  }
+  // 租户内容管理：创建页面分类。
+  rpc CmsAddPageCategory(AddPageCategoryRequest) returns (PageCategoryDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/pageCategory/add"
+      body: "*"
+    };
+  }
+  // 租户内容管理：批量创建页面分类。
+  rpc CmsBatchAddPageCategory(BatchAddPageCategoryRequest) returns (PageCategoryMultiReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/pageCategory/batchAdd"
+      body: "*"
+    };
+  }
+  // 租户内容管理：编辑页面分类。
+  rpc CmsEditPageCategory(EditPageCategoryRequest) returns (PageCategoryDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/pageCategory/edit"
+      body: "*"
+    };
+  }
+  // 租户内容管理：读取页面分类详情。
+  rpc CmsDetailPageCategory(OnePageCategoryRequest) returns (PageCategoryDetailReply) {
+    option (google.api.http) = {get: "/api/shared/content/portal/cms/pageCategory/detail"};
+  }
+  // 租户内容管理：删除页面分类。
+  rpc CmsDelPageCategory(MultiPageCategoryRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/pageCategory/del"
+      body: "*"
+    };
+  }
+  // 租户内容管理：分页查询页面分类。
+  rpc CmsListPageCategory(ListPageCategoryRequest) returns (PageCategoryListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/pageCategory/list"
+      body: "*"
+    };
+  }
+  // 租户内容管理：读取页面分类树。
+  rpc CmsTreePageCategory(TreePageCategoryRequest) returns (PageCategoryTreeReply) {
+    option (google.api.http) = {get: "/api/shared/content/portal/cms/pageCategory/tree"};
+  }
+  // 租户内容管理：启用页面分类。
+  rpc CmsEnablePageCategory(MultiPageCategoryRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/pageCategory/enable"
+      body: "*"
+    };
+  }
+  // 租户内容管理：停用页面分类。
+  rpc CmsDisablePageCategory(MultiPageCategoryRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/pageCategory/disable"
+      body: "*"
+    };
+  }
+  // 租户内容管理：创建标签。
+  rpc CmsAddTag(AddTagRequest) returns (TagDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/tag/add"
+      body: "*"
+    };
+  }
+  // 租户内容管理：批量创建标签。
+  rpc CmsBatchAddTag(BatchAddTagRequest) returns (TagMultiReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/tag/batchAdd"
+      body: "*"
+    };
+  }
+  // 租户内容管理：编辑标签。
+  rpc CmsEditTag(EditTagRequest) returns (TagDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/tag/edit"
+      body: "*"
+    };
+  }
+  // 租户内容管理：读取标签详情。
+  rpc CmsDetailTag(OneTagRequest) returns (TagDetailReply) {
+    option (google.api.http) = {get: "/api/shared/content/portal/cms/tag/detail"};
+  }
+  // 租户内容管理：删除标签。
+  rpc CmsDelTag(MultiTagRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/tag/del"
+      body: "*"
+    };
+  }
+  // 租户内容管理：分页查询标签。
+  rpc CmsListTag(ListTagRequest) returns (TagListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/tag/list"
+      body: "*"
+    };
+  }
+  // 租户内容管理：启用标签。
+  rpc CmsEnableTag(MultiTagRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/tag/enable"
+      body: "*"
+    };
+  }
+  // 租户内容管理：停用标签。
+  rpc CmsDisableTag(MultiTagRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/cms/tag/disable"
+      body: "*"
+    };
+  }
+  // 点赞文章
+  rpc LikeArticle(OneArticleRequest) returns (ArticleLikeDetailReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/article/like",
+      body : "*",
+    };
+  }
+
+  // 取消点赞文章
+  rpc UnLikeArticle(OneArticleRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/article/unlike",
+      body : "*",
+    };
+  }
+
+  // 获取我点赞的文章
+  rpc GetMyLikeArticles(PublishedListArticlePortalRequest)
+      returns (PublishedArticlePortalListReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/article/my/like/list",
+      body : "*",
+    };
+  }
+
+  // 根据文章 ids 判断我是否点赞
+  rpc MyIsLikeArticles(MultiArticleRequest) returns (ArticleLikeMultiReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/article/my/like/is",
+      body : "*",
+    };
+  }
+
+  // 收藏文章
+  rpc FavoriteArticle(OneArticleRequest) returns (ArticleFavoriteDetailReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/article/favorite",
+      body : "*",
+    };
+  }
+
+  // 取消收藏文章
+  rpc UnFavoriteArticle(OneArticleRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/article/unfavorite",
+      body : "*",
+    };
+  }
+
+  // 获取我收藏的文章
+  rpc GetMyFavoriteArticles(PublishedListArticlePortalRequest)
+      returns (PublishedArticlePortalListReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/article/my/favorite/list",
+      body : "*",
+    };
+  }
+
+  // 根据文章 ids 判断我是否收藏
+  rpc MyIsFavoriteArticles(MultiArticleRequest)
+      returns (ArticleFavoriteMultiReply) {
+    option (google.api.http) = {
+      post : "/api/shared/content/portal/article/my/favorite/is",
+      body : "*",
+    };
+  }
+}

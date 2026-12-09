@@ -1,0 +1,34 @@
+syntax = "proto3";
+package api.base.stat;
+option go_package = "github.com/zhixingdx/public/api/base/stat/v1;stat";
+option java_multiple_files = true;
+option java_package = "api.base.stat";
+
+import "google/api/annotations.proto";
+import "base/stat/v1/plus_message.proto";
+import "apicommon/v1/common.proto";
+
+service BaseStatManagePlus {
+  // 显式校准投影
+  rpc SyncProjection(SyncProjectionRequest) returns (SyncProjectionReply) {
+    option (google.api.http) = {
+      post : "/api/base/stat/manage/projection/sync",
+      body : "*",
+    };
+  }
+  // 更新模板执行范围，与同 Realm 租户授权联动。
+  rpc SetQueryTemplateVisibility(SetQueryTemplateVisibilityRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post: "/api/base/stat/manage/queryTemplate/setVisibility"
+      body: "*"
+    };
+  }
+  // 清除统计查询缓存
+  rpc ClearStatQueryCache(ClearStatQueryCacheRequest)
+      returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post : "/api/base/stat/manage/statQuery/clearCache",
+      body : "*",
+    };
+  }
+}

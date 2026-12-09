@@ -31,8 +31,3 @@ func (Avatar) Fields() []ent.Field {
 			}),
 	}
 }
-
-// Index _
-func (Avatar) Index() []ent.Index {
-	return []ent.Index{}
-}

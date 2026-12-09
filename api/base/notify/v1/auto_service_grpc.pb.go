@@ -24,47 +24,43 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseNotifyManage_Health_FullMethodName               = "/api.base.notify.BaseNotifyManage/Health"
-	BaseNotifyManage_AddMailConfig_FullMethodName        = "/api.base.notify.BaseNotifyManage/AddMailConfig"
-	BaseNotifyManage_EditMailConfig_FullMethodName       = "/api.base.notify.BaseNotifyManage/EditMailConfig"
-	BaseNotifyManage_DetailMailConfig_FullMethodName     = "/api.base.notify.BaseNotifyManage/DetailMailConfig"
-	BaseNotifyManage_MultiMailConfig_FullMethodName      = "/api.base.notify.BaseNotifyManage/MultiMailConfig"
-	BaseNotifyManage_DelOneMailConfig_FullMethodName     = "/api.base.notify.BaseNotifyManage/DelOneMailConfig"
-	BaseNotifyManage_DelMailConfig_FullMethodName        = "/api.base.notify.BaseNotifyManage/DelMailConfig"
-	BaseNotifyManage_QueryOneMailConfig_FullMethodName   = "/api.base.notify.BaseNotifyManage/QueryOneMailConfig"
-	BaseNotifyManage_QueryMailConfig_FullMethodName      = "/api.base.notify.BaseNotifyManage/QueryMailConfig"
-	BaseNotifyManage_CountMailConfig_FullMethodName      = "/api.base.notify.BaseNotifyManage/CountMailConfig"
-	BaseNotifyManage_ListMailConfig_FullMethodName       = "/api.base.notify.BaseNotifyManage/ListMailConfig"
-	BaseNotifyManage_EnableOneMailConfig_FullMethodName  = "/api.base.notify.BaseNotifyManage/EnableOneMailConfig"
-	BaseNotifyManage_DisableOneMailConfig_FullMethodName = "/api.base.notify.BaseNotifyManage/DisableOneMailConfig"
-	BaseNotifyManage_EnableMailConfig_FullMethodName     = "/api.base.notify.BaseNotifyManage/EnableMailConfig"
-	BaseNotifyManage_DisableMailConfig_FullMethodName    = "/api.base.notify.BaseNotifyManage/DisableMailConfig"
-	BaseNotifyManage_DetailMailRecord_FullMethodName     = "/api.base.notify.BaseNotifyManage/DetailMailRecord"
-	BaseNotifyManage_MultiMailRecord_FullMethodName      = "/api.base.notify.BaseNotifyManage/MultiMailRecord"
-	BaseNotifyManage_QueryOneMailRecord_FullMethodName   = "/api.base.notify.BaseNotifyManage/QueryOneMailRecord"
-	BaseNotifyManage_QueryMailRecord_FullMethodName      = "/api.base.notify.BaseNotifyManage/QueryMailRecord"
-	BaseNotifyManage_CountMailRecord_FullMethodName      = "/api.base.notify.BaseNotifyManage/CountMailRecord"
-	BaseNotifyManage_ListMailRecord_FullMethodName       = "/api.base.notify.BaseNotifyManage/ListMailRecord"
-	BaseNotifyManage_AddSmsConfig_FullMethodName         = "/api.base.notify.BaseNotifyManage/AddSmsConfig"
-	BaseNotifyManage_EditSmsConfig_FullMethodName        = "/api.base.notify.BaseNotifyManage/EditSmsConfig"
-	BaseNotifyManage_DetailSmsConfig_FullMethodName      = "/api.base.notify.BaseNotifyManage/DetailSmsConfig"
-	BaseNotifyManage_MultiSmsConfig_FullMethodName       = "/api.base.notify.BaseNotifyManage/MultiSmsConfig"
-	BaseNotifyManage_DelOneSmsConfig_FullMethodName      = "/api.base.notify.BaseNotifyManage/DelOneSmsConfig"
-	BaseNotifyManage_DelSmsConfig_FullMethodName         = "/api.base.notify.BaseNotifyManage/DelSmsConfig"
-	BaseNotifyManage_QueryOneSmsConfig_FullMethodName    = "/api.base.notify.BaseNotifyManage/QueryOneSmsConfig"
-	BaseNotifyManage_QuerySmsConfig_FullMethodName       = "/api.base.notify.BaseNotifyManage/QuerySmsConfig"
-	BaseNotifyManage_CountSmsConfig_FullMethodName       = "/api.base.notify.BaseNotifyManage/CountSmsConfig"
-	BaseNotifyManage_ListSmsConfig_FullMethodName        = "/api.base.notify.BaseNotifyManage/ListSmsConfig"
-	BaseNotifyManage_EnableOneSmsConfig_FullMethodName   = "/api.base.notify.BaseNotifyManage/EnableOneSmsConfig"
-	BaseNotifyManage_DisableOneSmsConfig_FullMethodName  = "/api.base.notify.BaseNotifyManage/DisableOneSmsConfig"
-	BaseNotifyManage_EnableSmsConfig_FullMethodName      = "/api.base.notify.BaseNotifyManage/EnableSmsConfig"
-	BaseNotifyManage_DisableSmsConfig_FullMethodName     = "/api.base.notify.BaseNotifyManage/DisableSmsConfig"
-	BaseNotifyManage_DetailSmsRecord_FullMethodName      = "/api.base.notify.BaseNotifyManage/DetailSmsRecord"
-	BaseNotifyManage_MultiSmsRecord_FullMethodName       = "/api.base.notify.BaseNotifyManage/MultiSmsRecord"
-	BaseNotifyManage_QueryOneSmsRecord_FullMethodName    = "/api.base.notify.BaseNotifyManage/QueryOneSmsRecord"
-	BaseNotifyManage_QuerySmsRecord_FullMethodName       = "/api.base.notify.BaseNotifyManage/QuerySmsRecord"
-	BaseNotifyManage_CountSmsRecord_FullMethodName       = "/api.base.notify.BaseNotifyManage/CountSmsRecord"
-	BaseNotifyManage_ListSmsRecord_FullMethodName        = "/api.base.notify.BaseNotifyManage/ListSmsRecord"
+	BaseNotifyManage_Health_FullMethodName             = "/api.base.notify.BaseNotifyManage/Health"
+	BaseNotifyManage_RestoreMailConfig_FullMethodName  = "/api.base.notify.BaseNotifyManage/RestoreMailConfig"
+	BaseNotifyManage_AddMailConfig_FullMethodName      = "/api.base.notify.BaseNotifyManage/AddMailConfig"
+	BaseNotifyManage_EditMailConfig_FullMethodName     = "/api.base.notify.BaseNotifyManage/EditMailConfig"
+	BaseNotifyManage_DetailMailConfig_FullMethodName   = "/api.base.notify.BaseNotifyManage/DetailMailConfig"
+	BaseNotifyManage_MultiMailConfig_FullMethodName    = "/api.base.notify.BaseNotifyManage/MultiMailConfig"
+	BaseNotifyManage_DelMailConfig_FullMethodName      = "/api.base.notify.BaseNotifyManage/DelMailConfig"
+	BaseNotifyManage_QueryOneMailConfig_FullMethodName = "/api.base.notify.BaseNotifyManage/QueryOneMailConfig"
+	BaseNotifyManage_QueryMailConfig_FullMethodName    = "/api.base.notify.BaseNotifyManage/QueryMailConfig"
+	BaseNotifyManage_CountMailConfig_FullMethodName    = "/api.base.notify.BaseNotifyManage/CountMailConfig"
+	BaseNotifyManage_ListMailConfig_FullMethodName     = "/api.base.notify.BaseNotifyManage/ListMailConfig"
+	BaseNotifyManage_EnableMailConfig_FullMethodName   = "/api.base.notify.BaseNotifyManage/EnableMailConfig"
+	BaseNotifyManage_DisableMailConfig_FullMethodName  = "/api.base.notify.BaseNotifyManage/DisableMailConfig"
+	BaseNotifyManage_DetailMailRecord_FullMethodName   = "/api.base.notify.BaseNotifyManage/DetailMailRecord"
+	BaseNotifyManage_MultiMailRecord_FullMethodName    = "/api.base.notify.BaseNotifyManage/MultiMailRecord"
+	BaseNotifyManage_QueryOneMailRecord_FullMethodName = "/api.base.notify.BaseNotifyManage/QueryOneMailRecord"
+	BaseNotifyManage_QueryMailRecord_FullMethodName    = "/api.base.notify.BaseNotifyManage/QueryMailRecord"
+	BaseNotifyManage_CountMailRecord_FullMethodName    = "/api.base.notify.BaseNotifyManage/CountMailRecord"
+	BaseNotifyManage_ListMailRecord_FullMethodName     = "/api.base.notify.BaseNotifyManage/ListMailRecord"
+	BaseNotifyManage_RestoreSmsConfig_FullMethodName   = "/api.base.notify.BaseNotifyManage/RestoreSmsConfig"
+	BaseNotifyManage_AddSmsConfig_FullMethodName       = "/api.base.notify.BaseNotifyManage/AddSmsConfig"
+	BaseNotifyManage_EditSmsConfig_FullMethodName      = "/api.base.notify.BaseNotifyManage/EditSmsConfig"
+	BaseNotifyManage_DetailSmsConfig_FullMethodName    = "/api.base.notify.BaseNotifyManage/DetailSmsConfig"
+	BaseNotifyManage_MultiSmsConfig_FullMethodName     = "/api.base.notify.BaseNotifyManage/MultiSmsConfig"
+	BaseNotifyManage_DelSmsConfig_FullMethodName       = "/api.base.notify.BaseNotifyManage/DelSmsConfig"
+	BaseNotifyManage_QueryOneSmsConfig_FullMethodName  = "/api.base.notify.BaseNotifyManage/QueryOneSmsConfig"
+	BaseNotifyManage_QuerySmsConfig_FullMethodName     = "/api.base.notify.BaseNotifyManage/QuerySmsConfig"
+	BaseNotifyManage_CountSmsConfig_FullMethodName     = "/api.base.notify.BaseNotifyManage/CountSmsConfig"
+	BaseNotifyManage_ListSmsConfig_FullMethodName      = "/api.base.notify.BaseNotifyManage/ListSmsConfig"
+	BaseNotifyManage_EnableSmsConfig_FullMethodName    = "/api.base.notify.BaseNotifyManage/EnableSmsConfig"
+	BaseNotifyManage_DisableSmsConfig_FullMethodName   = "/api.base.notify.BaseNotifyManage/DisableSmsConfig"
+	BaseNotifyManage_DetailSmsRecord_FullMethodName    = "/api.base.notify.BaseNotifyManage/DetailSmsRecord"
+	BaseNotifyManage_MultiSmsRecord_FullMethodName     = "/api.base.notify.BaseNotifyManage/MultiSmsRecord"
+	BaseNotifyManage_QueryOneSmsRecord_FullMethodName  = "/api.base.notify.BaseNotifyManage/QueryOneSmsRecord"
+	BaseNotifyManage_QuerySmsRecord_FullMethodName     = "/api.base.notify.BaseNotifyManage/QuerySmsRecord"
+	BaseNotifyManage_CountSmsRecord_FullMethodName     = "/api.base.notify.BaseNotifyManage/CountSmsRecord"
+	BaseNotifyManage_ListSmsRecord_FullMethodName      = "/api.base.notify.BaseNotifyManage/ListSmsRecord"
 )
 
 // BaseNotifyManageClient is the client API for BaseNotifyManage service.
@@ -73,6 +69,8 @@ const (
 type BaseNotifyManageClient interface {
 	// 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 恢复邮件配置归档
+	RestoreMailConfig(ctx context.Context, in *RestoreMailConfigRequest, opts ...grpc.CallOption) (*MailConfigDetailReply, error)
 	// 添加邮件配置
 	AddMailConfig(ctx context.Context, in *AddMailConfigRequest, opts ...grpc.CallOption) (*MailConfigDetailReply, error)
 	// 编辑邮件配置
@@ -81,8 +79,6 @@ type BaseNotifyManageClient interface {
 	DetailMailConfig(ctx context.Context, in *OneMailConfigRequest, opts ...grpc.CallOption) (*MailConfigDetailReply, error)
 	// 获取多个邮件配置详情
 	MultiMailConfig(ctx context.Context, in *MultiMailConfigRequest, opts ...grpc.CallOption) (*MailConfigMultiReply, error)
-	// 删除邮件配置
-	DelOneMailConfig(ctx context.Context, in *OneMailConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量删除邮件配置
 	DelMailConfig(ctx context.Context, in *MultiMailConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 查询单个邮件配置
@@ -93,10 +89,6 @@ type BaseNotifyManageClient interface {
 	CountMailConfig(ctx context.Context, in *QueryMailConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取邮件配置列表
 	ListMailConfig(ctx context.Context, in *ListMailConfigRequest, opts ...grpc.CallOption) (*MailConfigListReply, error)
-	// 启用邮件配置
-	EnableOneMailConfig(ctx context.Context, in *OneMailConfigRequest, opts ...grpc.CallOption) (*MailConfigDetailReply, error)
-	// 禁用邮件配置
-	DisableOneMailConfig(ctx context.Context, in *OneMailConfigRequest, opts ...grpc.CallOption) (*MailConfigDetailReply, error)
 	// 批量启用邮件配置
 	EnableMailConfig(ctx context.Context, in *MultiMailConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用邮件配置
@@ -113,6 +105,8 @@ type BaseNotifyManageClient interface {
 	CountMailRecord(ctx context.Context, in *QueryMailRecordRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取邮件发送记录列表
 	ListMailRecord(ctx context.Context, in *ListMailRecordRequest, opts ...grpc.CallOption) (*MailRecordListReply, error)
+	// 恢复短信配置归档
+	RestoreSmsConfig(ctx context.Context, in *RestoreSmsConfigRequest, opts ...grpc.CallOption) (*SmsConfigDetailReply, error)
 	// 添加短信配置
 	AddSmsConfig(ctx context.Context, in *AddSmsConfigRequest, opts ...grpc.CallOption) (*SmsConfigDetailReply, error)
 	// 编辑短信配置
@@ -121,8 +115,6 @@ type BaseNotifyManageClient interface {
 	DetailSmsConfig(ctx context.Context, in *OneSmsConfigRequest, opts ...grpc.CallOption) (*SmsConfigDetailReply, error)
 	// 获取多个短信配置详情
 	MultiSmsConfig(ctx context.Context, in *MultiSmsConfigRequest, opts ...grpc.CallOption) (*SmsConfigMultiReply, error)
-	// 删除短信配置
-	DelOneSmsConfig(ctx context.Context, in *OneSmsConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量删除短信配置
 	DelSmsConfig(ctx context.Context, in *MultiSmsConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 查询单个短信配置
@@ -133,10 +125,6 @@ type BaseNotifyManageClient interface {
 	CountSmsConfig(ctx context.Context, in *QuerySmsConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取短信配置列表
 	ListSmsConfig(ctx context.Context, in *ListSmsConfigRequest, opts ...grpc.CallOption) (*SmsConfigListReply, error)
-	// 启用短信配置
-	EnableOneSmsConfig(ctx context.Context, in *OneSmsConfigRequest, opts ...grpc.CallOption) (*SmsConfigDetailReply, error)
-	// 禁用短信配置
-	DisableOneSmsConfig(ctx context.Context, in *OneSmsConfigRequest, opts ...grpc.CallOption) (*SmsConfigDetailReply, error)
 	// 批量启用短信配置
 	EnableSmsConfig(ctx context.Context, in *MultiSmsConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用短信配置
@@ -167,6 +155,16 @@ func (c *baseNotifyManageClient) Health(ctx context.Context, in *emptypb.Empty, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, BaseNotifyManage_Health_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseNotifyManageClient) RestoreMailConfig(ctx context.Context, in *RestoreMailConfigRequest, opts ...grpc.CallOption) (*MailConfigDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MailConfigDetailReply)
+	err := c.cc.Invoke(ctx, BaseNotifyManage_RestoreMailConfig_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -207,16 +205,6 @@ func (c *baseNotifyManageClient) MultiMailConfig(ctx context.Context, in *MultiM
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(MailConfigMultiReply)
 	err := c.cc.Invoke(ctx, BaseNotifyManage_MultiMailConfig_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseNotifyManageClient) DelOneMailConfig(ctx context.Context, in *OneMailConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseNotifyManage_DelOneMailConfig_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -267,26 +255,6 @@ func (c *baseNotifyManageClient) ListMailConfig(ctx context.Context, in *ListMai
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(MailConfigListReply)
 	err := c.cc.Invoke(ctx, BaseNotifyManage_ListMailConfig_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseNotifyManageClient) EnableOneMailConfig(ctx context.Context, in *OneMailConfigRequest, opts ...grpc.CallOption) (*MailConfigDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MailConfigDetailReply)
-	err := c.cc.Invoke(ctx, BaseNotifyManage_EnableOneMailConfig_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseNotifyManageClient) DisableOneMailConfig(ctx context.Context, in *OneMailConfigRequest, opts ...grpc.CallOption) (*MailConfigDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MailConfigDetailReply)
-	err := c.cc.Invoke(ctx, BaseNotifyManage_DisableOneMailConfig_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -373,6 +341,16 @@ func (c *baseNotifyManageClient) ListMailRecord(ctx context.Context, in *ListMai
 	return out, nil
 }
 
+func (c *baseNotifyManageClient) RestoreSmsConfig(ctx context.Context, in *RestoreSmsConfigRequest, opts ...grpc.CallOption) (*SmsConfigDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SmsConfigDetailReply)
+	err := c.cc.Invoke(ctx, BaseNotifyManage_RestoreSmsConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseNotifyManageClient) AddSmsConfig(ctx context.Context, in *AddSmsConfigRequest, opts ...grpc.CallOption) (*SmsConfigDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SmsConfigDetailReply)
@@ -407,16 +385,6 @@ func (c *baseNotifyManageClient) MultiSmsConfig(ctx context.Context, in *MultiSm
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SmsConfigMultiReply)
 	err := c.cc.Invoke(ctx, BaseNotifyManage_MultiSmsConfig_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseNotifyManageClient) DelOneSmsConfig(ctx context.Context, in *OneSmsConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseNotifyManage_DelOneSmsConfig_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -467,26 +435,6 @@ func (c *baseNotifyManageClient) ListSmsConfig(ctx context.Context, in *ListSmsC
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SmsConfigListReply)
 	err := c.cc.Invoke(ctx, BaseNotifyManage_ListSmsConfig_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseNotifyManageClient) EnableOneSmsConfig(ctx context.Context, in *OneSmsConfigRequest, opts ...grpc.CallOption) (*SmsConfigDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SmsConfigDetailReply)
-	err := c.cc.Invoke(ctx, BaseNotifyManage_EnableOneSmsConfig_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseNotifyManageClient) DisableOneSmsConfig(ctx context.Context, in *OneSmsConfigRequest, opts ...grpc.CallOption) (*SmsConfigDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SmsConfigDetailReply)
-	err := c.cc.Invoke(ctx, BaseNotifyManage_DisableOneSmsConfig_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -579,6 +527,8 @@ func (c *baseNotifyManageClient) ListSmsRecord(ctx context.Context, in *ListSmsR
 type BaseNotifyManageServer interface {
 	// 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 恢复邮件配置归档
+	RestoreMailConfig(context.Context, *RestoreMailConfigRequest) (*MailConfigDetailReply, error)
 	// 添加邮件配置
 	AddMailConfig(context.Context, *AddMailConfigRequest) (*MailConfigDetailReply, error)
 	// 编辑邮件配置
@@ -587,8 +537,6 @@ type BaseNotifyManageServer interface {
 	DetailMailConfig(context.Context, *OneMailConfigRequest) (*MailConfigDetailReply, error)
 	// 获取多个邮件配置详情
 	MultiMailConfig(context.Context, *MultiMailConfigRequest) (*MailConfigMultiReply, error)
-	// 删除邮件配置
-	DelOneMailConfig(context.Context, *OneMailConfigRequest) (*v1.BigNum, error)
 	// 批量删除邮件配置
 	DelMailConfig(context.Context, *MultiMailConfigRequest) (*v1.BigNum, error)
 	// 查询单个邮件配置
@@ -599,10 +547,6 @@ type BaseNotifyManageServer interface {
 	CountMailConfig(context.Context, *QueryMailConfigRequest) (*v1.BigNum, error)
 	// 获取邮件配置列表
 	ListMailConfig(context.Context, *ListMailConfigRequest) (*MailConfigListReply, error)
-	// 启用邮件配置
-	EnableOneMailConfig(context.Context, *OneMailConfigRequest) (*MailConfigDetailReply, error)
-	// 禁用邮件配置
-	DisableOneMailConfig(context.Context, *OneMailConfigRequest) (*MailConfigDetailReply, error)
 	// 批量启用邮件配置
 	EnableMailConfig(context.Context, *MultiMailConfigRequest) (*v1.BigNum, error)
 	// 批量禁用邮件配置
@@ -619,6 +563,8 @@ type BaseNotifyManageServer interface {
 	CountMailRecord(context.Context, *QueryMailRecordRequest) (*v1.BigNum, error)
 	// 获取邮件发送记录列表
 	ListMailRecord(context.Context, *ListMailRecordRequest) (*MailRecordListReply, error)
+	// 恢复短信配置归档
+	RestoreSmsConfig(context.Context, *RestoreSmsConfigRequest) (*SmsConfigDetailReply, error)
 	// 添加短信配置
 	AddSmsConfig(context.Context, *AddSmsConfigRequest) (*SmsConfigDetailReply, error)
 	// 编辑短信配置
@@ -627,8 +573,6 @@ type BaseNotifyManageServer interface {
 	DetailSmsConfig(context.Context, *OneSmsConfigRequest) (*SmsConfigDetailReply, error)
 	// 获取多个短信配置详情
 	MultiSmsConfig(context.Context, *MultiSmsConfigRequest) (*SmsConfigMultiReply, error)
-	// 删除短信配置
-	DelOneSmsConfig(context.Context, *OneSmsConfigRequest) (*v1.BigNum, error)
 	// 批量删除短信配置
 	DelSmsConfig(context.Context, *MultiSmsConfigRequest) (*v1.BigNum, error)
 	// 查询单个短信配置
@@ -639,10 +583,6 @@ type BaseNotifyManageServer interface {
 	CountSmsConfig(context.Context, *QuerySmsConfigRequest) (*v1.BigNum, error)
 	// 获取短信配置列表
 	ListSmsConfig(context.Context, *ListSmsConfigRequest) (*SmsConfigListReply, error)
-	// 启用短信配置
-	EnableOneSmsConfig(context.Context, *OneSmsConfigRequest) (*SmsConfigDetailReply, error)
-	// 禁用短信配置
-	DisableOneSmsConfig(context.Context, *OneSmsConfigRequest) (*SmsConfigDetailReply, error)
 	// 批量启用短信配置
 	EnableSmsConfig(context.Context, *MultiSmsConfigRequest) (*v1.BigNum, error)
 	// 批量禁用短信配置
@@ -672,6 +612,9 @@ type UnimplementedBaseNotifyManageServer struct{}
 func (UnimplementedBaseNotifyManageServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
 }
+func (UnimplementedBaseNotifyManageServer) RestoreMailConfig(context.Context, *RestoreMailConfigRequest) (*MailConfigDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreMailConfig not implemented")
+}
 func (UnimplementedBaseNotifyManageServer) AddMailConfig(context.Context, *AddMailConfigRequest) (*MailConfigDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddMailConfig not implemented")
 }
@@ -683,9 +626,6 @@ func (UnimplementedBaseNotifyManageServer) DetailMailConfig(context.Context, *On
 }
 func (UnimplementedBaseNotifyManageServer) MultiMailConfig(context.Context, *MultiMailConfigRequest) (*MailConfigMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiMailConfig not implemented")
-}
-func (UnimplementedBaseNotifyManageServer) DelOneMailConfig(context.Context, *OneMailConfigRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneMailConfig not implemented")
 }
 func (UnimplementedBaseNotifyManageServer) DelMailConfig(context.Context, *MultiMailConfigRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelMailConfig not implemented")
@@ -701,12 +641,6 @@ func (UnimplementedBaseNotifyManageServer) CountMailConfig(context.Context, *Que
 }
 func (UnimplementedBaseNotifyManageServer) ListMailConfig(context.Context, *ListMailConfigRequest) (*MailConfigListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMailConfig not implemented")
-}
-func (UnimplementedBaseNotifyManageServer) EnableOneMailConfig(context.Context, *OneMailConfigRequest) (*MailConfigDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableOneMailConfig not implemented")
-}
-func (UnimplementedBaseNotifyManageServer) DisableOneMailConfig(context.Context, *OneMailConfigRequest) (*MailConfigDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableOneMailConfig not implemented")
 }
 func (UnimplementedBaseNotifyManageServer) EnableMailConfig(context.Context, *MultiMailConfigRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnableMailConfig not implemented")
@@ -732,6 +666,9 @@ func (UnimplementedBaseNotifyManageServer) CountMailRecord(context.Context, *Que
 func (UnimplementedBaseNotifyManageServer) ListMailRecord(context.Context, *ListMailRecordRequest) (*MailRecordListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMailRecord not implemented")
 }
+func (UnimplementedBaseNotifyManageServer) RestoreSmsConfig(context.Context, *RestoreSmsConfigRequest) (*SmsConfigDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreSmsConfig not implemented")
+}
 func (UnimplementedBaseNotifyManageServer) AddSmsConfig(context.Context, *AddSmsConfigRequest) (*SmsConfigDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddSmsConfig not implemented")
 }
@@ -743,9 +680,6 @@ func (UnimplementedBaseNotifyManageServer) DetailSmsConfig(context.Context, *One
 }
 func (UnimplementedBaseNotifyManageServer) MultiSmsConfig(context.Context, *MultiSmsConfigRequest) (*SmsConfigMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiSmsConfig not implemented")
-}
-func (UnimplementedBaseNotifyManageServer) DelOneSmsConfig(context.Context, *OneSmsConfigRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelOneSmsConfig not implemented")
 }
 func (UnimplementedBaseNotifyManageServer) DelSmsConfig(context.Context, *MultiSmsConfigRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelSmsConfig not implemented")
@@ -761,12 +695,6 @@ func (UnimplementedBaseNotifyManageServer) CountSmsConfig(context.Context, *Quer
 }
 func (UnimplementedBaseNotifyManageServer) ListSmsConfig(context.Context, *ListSmsConfigRequest) (*SmsConfigListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSmsConfig not implemented")
-}
-func (UnimplementedBaseNotifyManageServer) EnableOneSmsConfig(context.Context, *OneSmsConfigRequest) (*SmsConfigDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableOneSmsConfig not implemented")
-}
-func (UnimplementedBaseNotifyManageServer) DisableOneSmsConfig(context.Context, *OneSmsConfigRequest) (*SmsConfigDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableOneSmsConfig not implemented")
 }
 func (UnimplementedBaseNotifyManageServer) EnableSmsConfig(context.Context, *MultiSmsConfigRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnableSmsConfig not implemented")
@@ -827,6 +755,24 @@ func _BaseNotifyManage_Health_Handler(srv interface{}, ctx context.Context, dec 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseNotifyManageServer).Health(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseNotifyManage_RestoreMailConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreMailConfigRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseNotifyManageServer).RestoreMailConfig(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseNotifyManage_RestoreMailConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseNotifyManageServer).RestoreMailConfig(ctx, req.(*RestoreMailConfigRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -899,24 +845,6 @@ func _BaseNotifyManage_MultiMailConfig_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseNotifyManageServer).MultiMailConfig(ctx, req.(*MultiMailConfigRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseNotifyManage_DelOneMailConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneMailConfigRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseNotifyManageServer).DelOneMailConfig(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseNotifyManage_DelOneMailConfig_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseNotifyManageServer).DelOneMailConfig(ctx, req.(*OneMailConfigRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1007,42 +935,6 @@ func _BaseNotifyManage_ListMailConfig_Handler(srv interface{}, ctx context.Conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseNotifyManageServer).ListMailConfig(ctx, req.(*ListMailConfigRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseNotifyManage_EnableOneMailConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneMailConfigRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseNotifyManageServer).EnableOneMailConfig(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseNotifyManage_EnableOneMailConfig_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseNotifyManageServer).EnableOneMailConfig(ctx, req.(*OneMailConfigRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseNotifyManage_DisableOneMailConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneMailConfigRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseNotifyManageServer).DisableOneMailConfig(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseNotifyManage_DisableOneMailConfig_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseNotifyManageServer).DisableOneMailConfig(ctx, req.(*OneMailConfigRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1191,6 +1083,24 @@ func _BaseNotifyManage_ListMailRecord_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseNotifyManage_RestoreSmsConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreSmsConfigRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseNotifyManageServer).RestoreSmsConfig(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseNotifyManage_RestoreSmsConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseNotifyManageServer).RestoreSmsConfig(ctx, req.(*RestoreSmsConfigRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseNotifyManage_AddSmsConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AddSmsConfigRequest)
 	if err := dec(in); err != nil {
@@ -1259,24 +1169,6 @@ func _BaseNotifyManage_MultiSmsConfig_Handler(srv interface{}, ctx context.Conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseNotifyManageServer).MultiSmsConfig(ctx, req.(*MultiSmsConfigRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseNotifyManage_DelOneSmsConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneSmsConfigRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseNotifyManageServer).DelOneSmsConfig(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseNotifyManage_DelOneSmsConfig_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseNotifyManageServer).DelOneSmsConfig(ctx, req.(*OneSmsConfigRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1367,42 +1259,6 @@ func _BaseNotifyManage_ListSmsConfig_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseNotifyManageServer).ListSmsConfig(ctx, req.(*ListSmsConfigRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseNotifyManage_EnableOneSmsConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneSmsConfigRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseNotifyManageServer).EnableOneSmsConfig(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseNotifyManage_EnableOneSmsConfig_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseNotifyManageServer).EnableOneSmsConfig(ctx, req.(*OneSmsConfigRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseNotifyManage_DisableOneSmsConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneSmsConfigRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseNotifyManageServer).DisableOneSmsConfig(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseNotifyManage_DisableOneSmsConfig_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseNotifyManageServer).DisableOneSmsConfig(ctx, req.(*OneSmsConfigRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1563,6 +1419,10 @@ var BaseNotifyManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseNotifyManage_Health_Handler,
 		},
 		{
+			MethodName: "RestoreMailConfig",
+			Handler:    _BaseNotifyManage_RestoreMailConfig_Handler,
+		},
+		{
 			MethodName: "AddMailConfig",
 			Handler:    _BaseNotifyManage_AddMailConfig_Handler,
 		},
@@ -1577,10 +1437,6 @@ var BaseNotifyManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MultiMailConfig",
 			Handler:    _BaseNotifyManage_MultiMailConfig_Handler,
-		},
-		{
-			MethodName: "DelOneMailConfig",
-			Handler:    _BaseNotifyManage_DelOneMailConfig_Handler,
 		},
 		{
 			MethodName: "DelMailConfig",
@@ -1601,14 +1457,6 @@ var BaseNotifyManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListMailConfig",
 			Handler:    _BaseNotifyManage_ListMailConfig_Handler,
-		},
-		{
-			MethodName: "EnableOneMailConfig",
-			Handler:    _BaseNotifyManage_EnableOneMailConfig_Handler,
-		},
-		{
-			MethodName: "DisableOneMailConfig",
-			Handler:    _BaseNotifyManage_DisableOneMailConfig_Handler,
 		},
 		{
 			MethodName: "EnableMailConfig",
@@ -1643,6 +1491,10 @@ var BaseNotifyManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseNotifyManage_ListMailRecord_Handler,
 		},
 		{
+			MethodName: "RestoreSmsConfig",
+			Handler:    _BaseNotifyManage_RestoreSmsConfig_Handler,
+		},
+		{
 			MethodName: "AddSmsConfig",
 			Handler:    _BaseNotifyManage_AddSmsConfig_Handler,
 		},
@@ -1657,10 +1509,6 @@ var BaseNotifyManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MultiSmsConfig",
 			Handler:    _BaseNotifyManage_MultiSmsConfig_Handler,
-		},
-		{
-			MethodName: "DelOneSmsConfig",
-			Handler:    _BaseNotifyManage_DelOneSmsConfig_Handler,
 		},
 		{
 			MethodName: "DelSmsConfig",
@@ -1681,14 +1529,6 @@ var BaseNotifyManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListSmsConfig",
 			Handler:    _BaseNotifyManage_ListSmsConfig_Handler,
-		},
-		{
-			MethodName: "EnableOneSmsConfig",
-			Handler:    _BaseNotifyManage_EnableOneSmsConfig_Handler,
-		},
-		{
-			MethodName: "DisableOneSmsConfig",
-			Handler:    _BaseNotifyManage_DisableOneSmsConfig_Handler,
 		},
 		{
 			MethodName: "EnableSmsConfig",

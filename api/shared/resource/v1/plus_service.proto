@@ -1,0 +1,17 @@
+syntax = "proto3";
+package api.shared.resource;
+
+import "shared/resource/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/resource/v1;resource";
+option java_multiple_files = true;
+option java_package = "api.shared.resource";
+
+service SharedResourceManagePlus {
+  // 租户用户身份权威校验成员后，读取对该用户受众开放的条目。
+  rpc ListUserLibrary(LibrarySelection) returns (LibraryPage) {}
+  // 受信用户入口读取当前可见发布版。
+  rpc ReadUserLibrary(ResourceKey) returns (LibraryItem) {}
+  // 重新核对已发布状态及受众后签发用户下载地址。
+  rpc DownloadUserLibrary(ResourceKey) returns (DownloadPermit) {}
+}

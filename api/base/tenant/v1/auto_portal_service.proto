@@ -110,7 +110,7 @@ service BaseTenantPortal {
     };
   }
 
-  // 获取渠道表当前发布版本
+  // [免鉴权] 获取渠道表当前发布版本
   rpc CurrentRealm(OneRealmRequest) returns (RealmVersionPortalDetailReply) {
     option (google.api.http) = {get: "/api/base/tenant/portal/realm/current"};
   }

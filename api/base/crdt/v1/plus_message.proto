@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package api.base.crdt;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/zhixingdx/public/api/base/crdt/v1;crdt";
+
+// DocumentKey 标识配置注册的业务、所属租户及文档。
+message DocumentKey {
+  string owner = 1;
+  string tenantID = 2;
+  string kind = 3;
+  string id = 4;
+}
+
+message AuthorizeDocumentRequest {
+  DocumentKey document = 1;
+  string token = 2;
+}
+
+message AuthorizeDocumentReply {
+  // 返回业务核验过的文档归属，必须与请求完全一致。
+  DocumentKey document = 1;
+  string actorID = 2;
+  string actorType = 3;
+  bool canWrite = 4;
+  google.protobuf.Timestamp expiresAt = 5;
+}
+
+message LoadDocumentRequest {
+  DocumentKey document = 1;
+  // 调用方已持有此版本时，宿主可仅返回 revision，省略 state。
+  optional uint64 knownRevision = 2;
+}
+
+message LoadDocumentReply {
+  // 无权访问或不存在的文档返回 gRPC 错误。已存在的新文档可返回空状态。
+  bytes state = 1;
+  uint64 revision = 2;
+}
+
+message SaveDocumentRequest {
+  DocumentKey document = 1;
+  bytes state = 2;
+  // 与业务当前版本不一致时返回 Aborted。先检查幂等键，再做版本比较。
+  uint64 expectedRevision = 3;
+  // 同一文档、起始版本及状态内容的稳定键。
+  string commitID = 4;
+  // 两项身份均来自本次已验证的编辑会话，宿主在写入前核对业务授权。
+  string actorID = 5;
+  string actorType = 6;
+}
+
+message SaveDocumentReply {
+  uint64 revision = 1;
+}

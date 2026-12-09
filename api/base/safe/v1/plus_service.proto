@@ -24,4 +24,8 @@ service BaseSafeManagePlus {
       body : "*"
     };
   }
+  // 跨租户或平台级内部内容检测，按部署声明的无租户归属留痕，仅暴露内部 gRPC。
+  rpc CheckTextBatch(CheckTextBatchRequest) returns (CheckTextBatchResponse);
+  // 跨租户或平台级内部内容脱敏，按部署声明的无租户归属留痕，仅暴露内部 gRPC。
+  rpc MaskTextBatch(MaskTextBatchRequest) returns (MaskTextBatchResponse);
 }

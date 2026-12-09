@@ -28,7 +28,6 @@ const OperationBaseIamManagePlusBatchUpsertOperationByName = "/api.base.iam.Base
 const OperationBaseIamManagePlusDelPoliciesOperations = "/api.base.iam.BaseIamManagePlus/DelPoliciesOperations"
 const OperationBaseIamManagePlusDelRolePolicies = "/api.base.iam.BaseIamManagePlus/DelRolePolicies"
 const OperationBaseIamManagePlusDelTenantRoleStaff = "/api.base.iam.BaseIamManagePlus/DelTenantRoleStaff"
-const OperationBaseIamManagePlusGetDictionaryOptions = "/api.base.iam.BaseIamManagePlus/GetDictionaryOptions"
 const OperationBaseIamManagePlusGetModules = "/api.base.iam.BaseIamManagePlus/GetModules"
 const OperationBaseIamManagePlusGetPoliciesOperations = "/api.base.iam.BaseIamManagePlus/GetPoliciesOperations"
 const OperationBaseIamManagePlusGetRoleOperations = "/api.base.iam.BaseIamManagePlus/GetRoleOperations"
@@ -61,8 +60,6 @@ type BaseIamManagePlusHTTPServer interface {
 	DelRolePolicies(context.Context, *RolePoliciesRequest) (*v1.Bool, error)
 	// DelTenantRoleStaff 删除租户角色的员工
 	DelTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v1.Bool, error)
-	// GetDictionaryOptions 获取字典选项
-	GetDictionaryOptions(context.Context, *OneDictionaryByNameRequest) (*OptionsReply, error)
 	// GetModules 获取功能模块数据（租户用）
 	GetModules(context.Context, *emptypb.Empty) (*RoleMultiReply, error)
 	// GetPoliciesOperations 获取策略的操作项
@@ -110,7 +107,6 @@ func RegisterBaseIamManagePlusHTTPServer(s *http.Server, srv BaseIamManagePlusHT
 	r.Handle("POST", "/api/base/iam/manage/tenant/role/staff/update", _BaseIamManagePlus_UpdateTenantRoleStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/tenant/role/staff/del", _BaseIamManagePlus_DelTenantRoleStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/tenant/role/staff/add", _BaseIamManagePlus_AddTenantRoleStaff0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/dictionary/options", _BaseIamManagePlus_GetDictionaryOptions1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/modules", _BaseIamManagePlus_GetModules0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/tenant/modules", _BaseIamManagePlus_GetTenantModules0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/tenant/modules/update", _BaseIamManagePlus_UpdateTenantModules0_HTTP_Handler(srv))
@@ -405,25 +401,6 @@ func _BaseIamManagePlus_AddTenantRoleStaff0_HTTP_Handler(srv BaseIamManagePlusHT
 	}
 }
 
-func _BaseIamManagePlus_GetDictionaryOptions1_HTTP_Handler(srv BaseIamManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneDictionaryByNameRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManagePlusGetDictionaryOptions)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetDictionaryOptions(ctx, req.(*OneDictionaryByNameRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*OptionsReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseIamManagePlus_GetModules0_HTTP_Handler(srv BaseIamManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in emptypb.Empty
@@ -574,8 +551,6 @@ type BaseIamManagePlusHTTPClient interface {
 	DelRolePolicies(ctx context.Context, req *RolePoliciesRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelTenantRoleStaff 删除租户角色的员工
 	DelTenantRoleStaff(ctx context.Context, req *TenantRoleStaffRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// GetDictionaryOptions 获取字典选项
-	GetDictionaryOptions(ctx context.Context, req *OneDictionaryByNameRequest, opts ...http.CallOption) (rsp *OptionsReply, err error)
 	// GetModules 获取功能模块数据（租户用）
 	GetModules(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *RoleMultiReply, err error)
 	// GetPoliciesOperations 获取策略的操作项
@@ -752,23 +727,6 @@ func (c *BaseIamManagePlusHTTPClientImpl) DelTenantRoleStaff(ctx context.Context
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetDictionaryOptions 获取字典选项
-func (c *BaseIamManagePlusHTTPClientImpl) GetDictionaryOptions(ctx context.Context, in *OneDictionaryByNameRequest, opts ...http.CallOption) (*OptionsReply, error) {
-	var out OptionsReply
-	pattern := "/api/base/iam/manage/dictionary/options"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManagePlusGetDictionaryOptions),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

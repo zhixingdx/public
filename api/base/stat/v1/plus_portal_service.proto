@@ -1,0 +1,60 @@
+syntax = "proto3";
+package api.base.stat;
+option go_package = "github.com/zhixingdx/public/api/base/stat/v1;stat";
+option java_multiple_files = true;
+option java_package = "api.base.stat";
+
+import "google/api/annotations.proto";
+import "base/stat/v1/plus_message.proto";
+import "apicommon/v1/common.proto";
+
+service BaseStatPortalPlus {
+  // 获取计数
+  rpc GetCount(GetCountRequest) returns (GetCountReply) {}
+  // 获取计数 map
+  rpc GetCountMap(GetCountMapRequest) returns (GetCountMapReply) {}
+  // 计数操作
+  rpc CountOp(CountOpRequest) returns (api.apicommon.Bool) {}
+  // map 类型的计数操作
+  rpc CountMapOp(CountMapOpRequest) returns (api.apicommon.Bool) {}
+  // 幂等注册投影配置
+  rpc EnsureProjection(EnsureProjectionRequest) returns (ProjectionReply) {}
+  // 获取投影配置
+  rpc GetProjection(GetProjectionRequest) returns (ProjectionReply) {}
+  // 执行统计查询
+  rpc ExecStatQuery(ExecStatQueryRequest) returns (ExecStatQueryReply) {
+    option (google.api.http) = {
+      post : "/api/base/stat/portal/statQuery/exec",
+      body : "*",
+    };
+  }
+  // [免鉴权] 执行已发布的公开统计模板，仅查询登记的公开数据源。
+  rpc PublicExecStatQuery(ExecStatQueryRequest) returns (ExecStatQueryReply) {
+    option (google.api.http) = {
+      post: "/api/base/stat/portal/public/statQuery/exec"
+      body: "*"
+    };
+  }
+  // 冻结身份、对象、策略和授权截止时间，仅供 gRPC 调用。
+  rpc OpenEngagementSession(OpenEngagementSessionRequest)
+      returns (OpenEngagementSessionReply) {}
+  // 在调用方重新授权后原子续租，仅供 gRPC 调用。
+  rpc RefreshEngagementSession(RefreshEngagementSessionRequest)
+      returns (RefreshEngagementSessionReply) {}
+  // 提交有序状态证据并返回服务端判定，仅供 gRPC 调用。
+  rpc ReportEngagementSignal(ReportEngagementSignalRequest)
+      returns (ReportEngagementSignalReply) {}
+  // 幂等关闭会话，仅供 gRPC 调用。
+  rpc CloseEngagementSession(CloseEngagementSessionRequest)
+      returns (CloseEngagementSessionReply) {}
+  // 按精确归属键读取 MySQL 权威进度，仅供 gRPC 调用。
+  rpc GetEngagementProgress(GetEngagementProgressRequest)
+      returns (GetEngagementProgressReply) {}
+  // 按 BizCall 不可变版本读取固定汇总，仅供 gRPC 调用。
+  rpc GetEngagementBizCallSummary(GetEngagementBizCallSummaryRequest)
+      returns (GetEngagementBizCallSummaryReply) {}
+  // 分页读取产生过有效时长的身份，仅供 gRPC 调用。
+  rpc ListEngagementBizCallParticipants(
+      ListEngagementBizCallParticipantsRequest)
+      returns (ListEngagementBizCallParticipantsReply) {}
+}

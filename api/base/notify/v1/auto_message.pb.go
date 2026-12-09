@@ -26,6 +26,70 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// 恢复邮件配置归档请求
+type RestoreMailConfigRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	// 资源所属租户 ID
+	TenantID      string `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreMailConfigRequest) Reset() {
+	*x = RestoreMailConfigRequest{}
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreMailConfigRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreMailConfigRequest) ProtoMessage() {}
+
+func (x *RestoreMailConfigRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreMailConfigRequest.ProtoReflect.Descriptor instead.
+func (*RestoreMailConfigRequest) Descriptor() ([]byte, []int) {
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *RestoreMailConfigRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreMailConfigRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *RestoreMailConfigRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MailConfigDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -74,7 +138,7 @@ type MailConfigDetailReply struct {
 
 func (x *MailConfigDetailReply) Reset() {
 	*x = MailConfigDetailReply{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[0]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -86,7 +150,7 @@ func (x *MailConfigDetailReply) String() string {
 func (*MailConfigDetailReply) ProtoMessage() {}
 
 func (x *MailConfigDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[0]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -99,7 +163,7 @@ func (x *MailConfigDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MailConfigDetailReply.ProtoReflect.Descriptor instead.
 func (*MailConfigDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{0}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *MailConfigDetailReply) GetId() string {
@@ -251,7 +315,7 @@ type MailConfigMultiReply struct {
 
 func (x *MailConfigMultiReply) Reset() {
 	*x = MailConfigMultiReply{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[1]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -263,7 +327,7 @@ func (x *MailConfigMultiReply) String() string {
 func (*MailConfigMultiReply) ProtoMessage() {}
 
 func (x *MailConfigMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[1]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -276,7 +340,7 @@ func (x *MailConfigMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MailConfigMultiReply.ProtoReflect.Descriptor instead.
 func (*MailConfigMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{1}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *MailConfigMultiReply) GetData() []*MailConfigDetailReply {
@@ -304,7 +368,7 @@ type MailConfigListReply struct {
 
 func (x *MailConfigListReply) Reset() {
 	*x = MailConfigListReply{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[2]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -316,7 +380,7 @@ func (x *MailConfigListReply) String() string {
 func (*MailConfigListReply) ProtoMessage() {}
 
 func (x *MailConfigListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[2]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -329,7 +393,7 @@ func (x *MailConfigListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MailConfigListReply.ProtoReflect.Descriptor instead.
 func (*MailConfigListReply) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{2}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *MailConfigListReply) GetData() []*MailConfigDetailReply {
@@ -378,7 +442,7 @@ type OneMailConfigRequest struct {
 
 func (x *OneMailConfigRequest) Reset() {
 	*x = OneMailConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[3]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -390,7 +454,7 @@ func (x *OneMailConfigRequest) String() string {
 func (*OneMailConfigRequest) ProtoMessage() {}
 
 func (x *OneMailConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[3]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -403,7 +467,7 @@ func (x *OneMailConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneMailConfigRequest.ProtoReflect.Descriptor instead.
 func (*OneMailConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{3}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *OneMailConfigRequest) GetId() string {
@@ -430,7 +494,7 @@ type MultiMailConfigRequest struct {
 
 func (x *MultiMailConfigRequest) Reset() {
 	*x = MultiMailConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[4]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -442,7 +506,7 @@ func (x *MultiMailConfigRequest) String() string {
 func (*MultiMailConfigRequest) ProtoMessage() {}
 
 func (x *MultiMailConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[4]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -455,7 +519,7 @@ func (x *MultiMailConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiMailConfigRequest.ProtoReflect.Descriptor instead.
 func (*MultiMailConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{4}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *MultiMailConfigRequest) GetIds() []string {
@@ -514,7 +578,7 @@ type AddMailConfigRequest struct {
 
 func (x *AddMailConfigRequest) Reset() {
 	*x = AddMailConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[5]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -526,7 +590,7 @@ func (x *AddMailConfigRequest) String() string {
 func (*AddMailConfigRequest) ProtoMessage() {}
 
 func (x *AddMailConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[5]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -539,7 +603,7 @@ func (x *AddMailConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddMailConfigRequest.ProtoReflect.Descriptor instead.
 func (*AddMailConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{5}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *AddMailConfigRequest) GetName() string {
@@ -672,7 +736,7 @@ type BatchAddMailConfigRequest struct {
 
 func (x *BatchAddMailConfigRequest) Reset() {
 	*x = BatchAddMailConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[6]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -684,7 +748,7 @@ func (x *BatchAddMailConfigRequest) String() string {
 func (*BatchAddMailConfigRequest) ProtoMessage() {}
 
 func (x *BatchAddMailConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[6]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -697,7 +761,7 @@ func (x *BatchAddMailConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddMailConfigRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddMailConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{6}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *BatchAddMailConfigRequest) GetData() []*AddMailConfigRequest {
@@ -762,7 +826,7 @@ type EditMailConfigRequest struct {
 
 func (x *EditMailConfigRequest) Reset() {
 	*x = EditMailConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[7]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -774,7 +838,7 @@ func (x *EditMailConfigRequest) String() string {
 func (*EditMailConfigRequest) ProtoMessage() {}
 
 func (x *EditMailConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[7]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -787,7 +851,7 @@ func (x *EditMailConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditMailConfigRequest.ProtoReflect.Descriptor instead.
 func (*EditMailConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{7}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *EditMailConfigRequest) GetId() string {
@@ -941,7 +1005,7 @@ type BatchEditMailConfigRequest struct {
 
 func (x *BatchEditMailConfigRequest) Reset() {
 	*x = BatchEditMailConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[8]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -953,7 +1017,7 @@ func (x *BatchEditMailConfigRequest) String() string {
 func (*BatchEditMailConfigRequest) ProtoMessage() {}
 
 func (x *BatchEditMailConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[8]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -966,7 +1030,7 @@ func (x *BatchEditMailConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditMailConfigRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditMailConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{8}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *BatchEditMailConfigRequest) GetData() []*EditMailConfigRequest {
@@ -1001,16 +1065,8 @@ type QueryMailConfigRequest struct {
 	Host *string `protobuf:"bytes,7,opt,name=host,proto3,oneof" json:"host,omitempty"`
 	// 端口
 	Port *int32 `protobuf:"varint,8,opt,name=port,proto3,oneof" json:"port,omitempty"`
-	// 用户名
-	User *string `protobuf:"bytes,9,opt,name=user,proto3,oneof" json:"user,omitempty"`
-	// 密码
-	Password *string `protobuf:"bytes,10,opt,name=password,proto3,oneof" json:"password,omitempty"`
 	// 发件人
 	Sender *string `protobuf:"bytes,11,opt,name=sender,proto3,oneof" json:"sender,omitempty"`
-	// 默认模板
-	Template map[string]string `protobuf:"bytes,12,rep,name=template,proto3" json:"template,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	// 模板内容
-	TemplateContent map[string]string `protobuf:"bytes,13,rep,name=templateContent,proto3" json:"templateContent,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -1019,8 +1075,6 @@ type QueryMailConfigRequest struct {
 	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 密钥ID
 	SecretID *string `protobuf:"bytes,211,opt,name=secretID,proto3,oneof" json:"secretID,omitempty"`
-	// 密钥Key
-	SecretKey *string `protobuf:"bytes,212,opt,name=secretKey,proto3,oneof" json:"secretKey,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -1085,7 +1139,7 @@ type QueryMailConfigRequest struct {
 
 func (x *QueryMailConfigRequest) Reset() {
 	*x = QueryMailConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[9]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1097,7 +1151,7 @@ func (x *QueryMailConfigRequest) String() string {
 func (*QueryMailConfigRequest) ProtoMessage() {}
 
 func (x *QueryMailConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[9]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1110,7 +1164,7 @@ func (x *QueryMailConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryMailConfigRequest.ProtoReflect.Descriptor instead.
 func (*QueryMailConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{9}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *QueryMailConfigRequest) GetId() string {
@@ -1169,39 +1223,11 @@ func (x *QueryMailConfigRequest) GetPort() int32 {
 	return 0
 }
 
-func (x *QueryMailConfigRequest) GetUser() string {
-	if x != nil && x.User != nil {
-		return *x.User
-	}
-	return ""
-}
-
-func (x *QueryMailConfigRequest) GetPassword() string {
-	if x != nil && x.Password != nil {
-		return *x.Password
-	}
-	return ""
-}
-
 func (x *QueryMailConfigRequest) GetSender() string {
 	if x != nil && x.Sender != nil {
 		return *x.Sender
 	}
 	return ""
-}
-
-func (x *QueryMailConfigRequest) GetTemplate() map[string]string {
-	if x != nil {
-		return x.Template
-	}
-	return nil
-}
-
-func (x *QueryMailConfigRequest) GetTemplateContent() map[string]string {
-	if x != nil {
-		return x.TemplateContent
-	}
-	return nil
 }
 
 func (x *QueryMailConfigRequest) GetCreateTime() int64 {
@@ -1228,13 +1254,6 @@ func (x *QueryMailConfigRequest) GetTenantID() string {
 func (x *QueryMailConfigRequest) GetSecretID() string {
 	if x != nil && x.SecretID != nil {
 		return *x.SecretID
-	}
-	return ""
-}
-
-func (x *QueryMailConfigRequest) GetSecretKey() string {
-	if x != nil && x.SecretKey != nil {
-		return *x.SecretKey
 	}
 	return ""
 }
@@ -1460,16 +1479,8 @@ type ListMailConfigRequest struct {
 	Host *string `protobuf:"bytes,7,opt,name=host,proto3,oneof" json:"host,omitempty"`
 	// 端口
 	Port *int32 `protobuf:"varint,8,opt,name=port,proto3,oneof" json:"port,omitempty"`
-	// 用户名
-	User *string `protobuf:"bytes,9,opt,name=user,proto3,oneof" json:"user,omitempty"`
-	// 密码
-	Password *string `protobuf:"bytes,10,opt,name=password,proto3,oneof" json:"password,omitempty"`
 	// 发件人
 	Sender *string `protobuf:"bytes,11,opt,name=sender,proto3,oneof" json:"sender,omitempty"`
-	// 默认模板
-	Template map[string]string `protobuf:"bytes,12,rep,name=template,proto3" json:"template,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	// 模板内容
-	TemplateContent map[string]string `protobuf:"bytes,13,rep,name=templateContent,proto3" json:"templateContent,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -1478,8 +1489,6 @@ type ListMailConfigRequest struct {
 	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 密钥ID
 	SecretID *string `protobuf:"bytes,211,opt,name=secretID,proto3,oneof" json:"secretID,omitempty"`
-	// 密钥Key
-	SecretKey *string `protobuf:"bytes,212,opt,name=secretKey,proto3,oneof" json:"secretKey,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -1544,7 +1553,7 @@ type ListMailConfigRequest struct {
 
 func (x *ListMailConfigRequest) Reset() {
 	*x = ListMailConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[10]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1556,7 +1565,7 @@ func (x *ListMailConfigRequest) String() string {
 func (*ListMailConfigRequest) ProtoMessage() {}
 
 func (x *ListMailConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[10]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1569,7 +1578,7 @@ func (x *ListMailConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMailConfigRequest.ProtoReflect.Descriptor instead.
 func (*ListMailConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{10}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListMailConfigRequest) GetId() string {
@@ -1628,39 +1637,11 @@ func (x *ListMailConfigRequest) GetPort() int32 {
 	return 0
 }
 
-func (x *ListMailConfigRequest) GetUser() string {
-	if x != nil && x.User != nil {
-		return *x.User
-	}
-	return ""
-}
-
-func (x *ListMailConfigRequest) GetPassword() string {
-	if x != nil && x.Password != nil {
-		return *x.Password
-	}
-	return ""
-}
-
 func (x *ListMailConfigRequest) GetSender() string {
 	if x != nil && x.Sender != nil {
 		return *x.Sender
 	}
 	return ""
-}
-
-func (x *ListMailConfigRequest) GetTemplate() map[string]string {
-	if x != nil {
-		return x.Template
-	}
-	return nil
-}
-
-func (x *ListMailConfigRequest) GetTemplateContent() map[string]string {
-	if x != nil {
-		return x.TemplateContent
-	}
-	return nil
 }
 
 func (x *ListMailConfigRequest) GetCreateTime() int64 {
@@ -1687,13 +1668,6 @@ func (x *ListMailConfigRequest) GetTenantID() string {
 func (x *ListMailConfigRequest) GetSecretID() string {
 	if x != nil && x.SecretID != nil {
 		return *x.SecretID
-	}
-	return ""
-}
-
-func (x *ListMailConfigRequest) GetSecretKey() string {
-	if x != nil && x.SecretKey != nil {
-		return *x.SecretKey
 	}
 	return ""
 }
@@ -1933,7 +1907,7 @@ type MailRecordDetailReply struct {
 
 func (x *MailRecordDetailReply) Reset() {
 	*x = MailRecordDetailReply{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[11]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1945,7 +1919,7 @@ func (x *MailRecordDetailReply) String() string {
 func (*MailRecordDetailReply) ProtoMessage() {}
 
 func (x *MailRecordDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[11]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1958,7 +1932,7 @@ func (x *MailRecordDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MailRecordDetailReply.ProtoReflect.Descriptor instead.
 func (*MailRecordDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{11}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *MailRecordDetailReply) GetId() string {
@@ -2054,7 +2028,7 @@ type MailRecordMultiReply struct {
 
 func (x *MailRecordMultiReply) Reset() {
 	*x = MailRecordMultiReply{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[12]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2066,7 +2040,7 @@ func (x *MailRecordMultiReply) String() string {
 func (*MailRecordMultiReply) ProtoMessage() {}
 
 func (x *MailRecordMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[12]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2079,7 +2053,7 @@ func (x *MailRecordMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MailRecordMultiReply.ProtoReflect.Descriptor instead.
 func (*MailRecordMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{12}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *MailRecordMultiReply) GetData() []*MailRecordDetailReply {
@@ -2107,7 +2081,7 @@ type MailRecordListReply struct {
 
 func (x *MailRecordListReply) Reset() {
 	*x = MailRecordListReply{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[13]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2119,7 +2093,7 @@ func (x *MailRecordListReply) String() string {
 func (*MailRecordListReply) ProtoMessage() {}
 
 func (x *MailRecordListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[13]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2132,7 +2106,7 @@ func (x *MailRecordListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MailRecordListReply.ProtoReflect.Descriptor instead.
 func (*MailRecordListReply) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{13}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *MailRecordListReply) GetData() []*MailRecordDetailReply {
@@ -2181,7 +2155,7 @@ type OneMailRecordRequest struct {
 
 func (x *OneMailRecordRequest) Reset() {
 	*x = OneMailRecordRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[14]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2193,7 +2167,7 @@ func (x *OneMailRecordRequest) String() string {
 func (*OneMailRecordRequest) ProtoMessage() {}
 
 func (x *OneMailRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[14]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2206,7 +2180,7 @@ func (x *OneMailRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneMailRecordRequest.ProtoReflect.Descriptor instead.
 func (*OneMailRecordRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{14}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *OneMailRecordRequest) GetId() string {
@@ -2233,7 +2207,7 @@ type MultiMailRecordRequest struct {
 
 func (x *MultiMailRecordRequest) Reset() {
 	*x = MultiMailRecordRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[15]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2245,7 +2219,7 @@ func (x *MultiMailRecordRequest) String() string {
 func (*MultiMailRecordRequest) ProtoMessage() {}
 
 func (x *MultiMailRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[15]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2258,7 +2232,7 @@ func (x *MultiMailRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiMailRecordRequest.ProtoReflect.Descriptor instead.
 func (*MultiMailRecordRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{15}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *MultiMailRecordRequest) GetIds() []string {
@@ -2337,7 +2311,7 @@ type QueryMailRecordRequest struct {
 
 func (x *QueryMailRecordRequest) Reset() {
 	*x = QueryMailRecordRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[16]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2349,7 +2323,7 @@ func (x *QueryMailRecordRequest) String() string {
 func (*QueryMailRecordRequest) ProtoMessage() {}
 
 func (x *QueryMailRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[16]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2362,7 +2336,7 @@ func (x *QueryMailRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryMailRecordRequest.ProtoReflect.Descriptor instead.
 func (*QueryMailRecordRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{16}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *QueryMailRecordRequest) GetId() string {
@@ -2616,7 +2590,7 @@ type ListMailRecordRequest struct {
 
 func (x *ListMailRecordRequest) Reset() {
 	*x = ListMailRecordRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[17]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2628,7 +2602,7 @@ func (x *ListMailRecordRequest) String() string {
 func (*ListMailRecordRequest) ProtoMessage() {}
 
 func (x *ListMailRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[17]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2641,7 +2615,7 @@ func (x *ListMailRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMailRecordRequest.ProtoReflect.Descriptor instead.
 func (*ListMailRecordRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{17}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ListMailRecordRequest) GetId() string {
@@ -2833,6 +2807,70 @@ func (x *ListMailRecordRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+// 恢复短信配置归档请求
+type RestoreSmsConfigRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	// 资源所属租户 ID
+	TenantID      string `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreSmsConfigRequest) Reset() {
+	*x = RestoreSmsConfigRequest{}
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreSmsConfigRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreSmsConfigRequest) ProtoMessage() {}
+
+func (x *RestoreSmsConfigRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreSmsConfigRequest.ProtoReflect.Descriptor instead.
+func (*RestoreSmsConfigRequest) Descriptor() ([]byte, []int) {
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *RestoreSmsConfigRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreSmsConfigRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *RestoreSmsConfigRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type SmsConfigDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -2869,7 +2907,7 @@ type SmsConfigDetailReply struct {
 
 func (x *SmsConfigDetailReply) Reset() {
 	*x = SmsConfigDetailReply{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[18]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2881,7 +2919,7 @@ func (x *SmsConfigDetailReply) String() string {
 func (*SmsConfigDetailReply) ProtoMessage() {}
 
 func (x *SmsConfigDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[18]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2894,7 +2932,7 @@ func (x *SmsConfigDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SmsConfigDetailReply.ProtoReflect.Descriptor instead.
 func (*SmsConfigDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{18}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *SmsConfigDetailReply) GetId() string {
@@ -3004,7 +3042,7 @@ type SmsConfigMultiReply struct {
 
 func (x *SmsConfigMultiReply) Reset() {
 	*x = SmsConfigMultiReply{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[19]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3016,7 +3054,7 @@ func (x *SmsConfigMultiReply) String() string {
 func (*SmsConfigMultiReply) ProtoMessage() {}
 
 func (x *SmsConfigMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[19]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3029,7 +3067,7 @@ func (x *SmsConfigMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SmsConfigMultiReply.ProtoReflect.Descriptor instead.
 func (*SmsConfigMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{19}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *SmsConfigMultiReply) GetData() []*SmsConfigDetailReply {
@@ -3057,7 +3095,7 @@ type SmsConfigListReply struct {
 
 func (x *SmsConfigListReply) Reset() {
 	*x = SmsConfigListReply{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[20]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3069,7 +3107,7 @@ func (x *SmsConfigListReply) String() string {
 func (*SmsConfigListReply) ProtoMessage() {}
 
 func (x *SmsConfigListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[20]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3082,7 +3120,7 @@ func (x *SmsConfigListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SmsConfigListReply.ProtoReflect.Descriptor instead.
 func (*SmsConfigListReply) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *SmsConfigListReply) GetData() []*SmsConfigDetailReply {
@@ -3131,7 +3169,7 @@ type OneSmsConfigRequest struct {
 
 func (x *OneSmsConfigRequest) Reset() {
 	*x = OneSmsConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[21]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3143,7 +3181,7 @@ func (x *OneSmsConfigRequest) String() string {
 func (*OneSmsConfigRequest) ProtoMessage() {}
 
 func (x *OneSmsConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[21]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3156,7 +3194,7 @@ func (x *OneSmsConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSmsConfigRequest.ProtoReflect.Descriptor instead.
 func (*OneSmsConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{21}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *OneSmsConfigRequest) GetId() string {
@@ -3183,7 +3221,7 @@ type MultiSmsConfigRequest struct {
 
 func (x *MultiSmsConfigRequest) Reset() {
 	*x = MultiSmsConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[22]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3195,7 +3233,7 @@ func (x *MultiSmsConfigRequest) String() string {
 func (*MultiSmsConfigRequest) ProtoMessage() {}
 
 func (x *MultiSmsConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[22]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3208,7 +3246,7 @@ func (x *MultiSmsConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSmsConfigRequest.ProtoReflect.Descriptor instead.
 func (*MultiSmsConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *MultiSmsConfigRequest) GetIds() []string {
@@ -3253,7 +3291,7 @@ type AddSmsConfigRequest struct {
 
 func (x *AddSmsConfigRequest) Reset() {
 	*x = AddSmsConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[23]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3265,7 +3303,7 @@ func (x *AddSmsConfigRequest) String() string {
 func (*AddSmsConfigRequest) ProtoMessage() {}
 
 func (x *AddSmsConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[23]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3278,7 +3316,7 @@ func (x *AddSmsConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddSmsConfigRequest.ProtoReflect.Descriptor instead.
 func (*AddSmsConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *AddSmsConfigRequest) GetName() string {
@@ -3362,7 +3400,7 @@ type BatchAddSmsConfigRequest struct {
 
 func (x *BatchAddSmsConfigRequest) Reset() {
 	*x = BatchAddSmsConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[24]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3374,7 +3412,7 @@ func (x *BatchAddSmsConfigRequest) String() string {
 func (*BatchAddSmsConfigRequest) ProtoMessage() {}
 
 func (x *BatchAddSmsConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[24]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3387,7 +3425,7 @@ func (x *BatchAddSmsConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddSmsConfigRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddSmsConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *BatchAddSmsConfigRequest) GetData() []*AddSmsConfigRequest {
@@ -3436,7 +3474,7 @@ type EditSmsConfigRequest struct {
 
 func (x *EditSmsConfigRequest) Reset() {
 	*x = EditSmsConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[25]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3448,7 +3486,7 @@ func (x *EditSmsConfigRequest) String() string {
 func (*EditSmsConfigRequest) ProtoMessage() {}
 
 func (x *EditSmsConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[25]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3461,7 +3499,7 @@ func (x *EditSmsConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditSmsConfigRequest.ProtoReflect.Descriptor instead.
 func (*EditSmsConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *EditSmsConfigRequest) GetId() string {
@@ -3559,7 +3597,7 @@ type BatchEditSmsConfigRequest struct {
 
 func (x *BatchEditSmsConfigRequest) Reset() {
 	*x = BatchEditSmsConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3571,7 +3609,7 @@ func (x *BatchEditSmsConfigRequest) String() string {
 func (*BatchEditSmsConfigRequest) ProtoMessage() {}
 
 func (x *BatchEditSmsConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3584,7 +3622,7 @@ func (x *BatchEditSmsConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditSmsConfigRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditSmsConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *BatchEditSmsConfigRequest) GetData() []*EditSmsConfigRequest {
@@ -3613,8 +3651,6 @@ type QuerySmsConfigRequest struct {
 	Endpoint *string `protobuf:"bytes,4,opt,name=endpoint,proto3,oneof" json:"endpoint,omitempty"`
 	// 地域
 	Region *string `protobuf:"bytes,5,opt,name=region,proto3,oneof" json:"region,omitempty"`
-	// 配置信息
-	Configs []*SmsConfig `protobuf:"bytes,6,rep,name=configs,proto3" json:"configs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -3623,8 +3659,6 @@ type QuerySmsConfigRequest struct {
 	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 密钥ID
 	SecretID *string `protobuf:"bytes,211,opt,name=secretID,proto3,oneof" json:"secretID,omitempty"`
-	// 密钥Key
-	SecretKey *string `protobuf:"bytes,212,opt,name=secretKey,proto3,oneof" json:"secretKey,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -3689,7 +3723,7 @@ type QuerySmsConfigRequest struct {
 
 func (x *QuerySmsConfigRequest) Reset() {
 	*x = QuerySmsConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3701,7 +3735,7 @@ func (x *QuerySmsConfigRequest) String() string {
 func (*QuerySmsConfigRequest) ProtoMessage() {}
 
 func (x *QuerySmsConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3714,7 +3748,7 @@ func (x *QuerySmsConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuerySmsConfigRequest.ProtoReflect.Descriptor instead.
 func (*QuerySmsConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *QuerySmsConfigRequest) GetId() string {
@@ -3752,13 +3786,6 @@ func (x *QuerySmsConfigRequest) GetRegion() string {
 	return ""
 }
 
-func (x *QuerySmsConfigRequest) GetConfigs() []*SmsConfig {
-	if x != nil {
-		return x.Configs
-	}
-	return nil
-}
-
 func (x *QuerySmsConfigRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -3783,13 +3810,6 @@ func (x *QuerySmsConfigRequest) GetTenantID() string {
 func (x *QuerySmsConfigRequest) GetSecretID() string {
 	if x != nil && x.SecretID != nil {
 		return *x.SecretID
-	}
-	return ""
-}
-
-func (x *QuerySmsConfigRequest) GetSecretKey() string {
-	if x != nil && x.SecretKey != nil {
-		return *x.SecretKey
 	}
 	return ""
 }
@@ -4009,8 +4029,6 @@ type ListSmsConfigRequest struct {
 	Endpoint *string `protobuf:"bytes,4,opt,name=endpoint,proto3,oneof" json:"endpoint,omitempty"`
 	// 地域
 	Region *string `protobuf:"bytes,5,opt,name=region,proto3,oneof" json:"region,omitempty"`
-	// 配置信息
-	Configs []*SmsConfig `protobuf:"bytes,6,rep,name=configs,proto3" json:"configs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -4019,8 +4037,6 @@ type ListSmsConfigRequest struct {
 	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 密钥ID
 	SecretID *string `protobuf:"bytes,211,opt,name=secretID,proto3,oneof" json:"secretID,omitempty"`
-	// 密钥Key
-	SecretKey *string `protobuf:"bytes,212,opt,name=secretKey,proto3,oneof" json:"secretKey,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -4085,7 +4101,7 @@ type ListSmsConfigRequest struct {
 
 func (x *ListSmsConfigRequest) Reset() {
 	*x = ListSmsConfigRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4097,7 +4113,7 @@ func (x *ListSmsConfigRequest) String() string {
 func (*ListSmsConfigRequest) ProtoMessage() {}
 
 func (x *ListSmsConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4110,7 +4126,7 @@ func (x *ListSmsConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSmsConfigRequest.ProtoReflect.Descriptor instead.
 func (*ListSmsConfigRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ListSmsConfigRequest) GetId() string {
@@ -4148,13 +4164,6 @@ func (x *ListSmsConfigRequest) GetRegion() string {
 	return ""
 }
 
-func (x *ListSmsConfigRequest) GetConfigs() []*SmsConfig {
-	if x != nil {
-		return x.Configs
-	}
-	return nil
-}
-
 func (x *ListSmsConfigRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -4179,13 +4188,6 @@ func (x *ListSmsConfigRequest) GetTenantID() string {
 func (x *ListSmsConfigRequest) GetSecretID() string {
 	if x != nil && x.SecretID != nil {
 		return *x.SecretID
-	}
-	return ""
-}
-
-func (x *ListSmsConfigRequest) GetSecretKey() string {
-	if x != nil && x.SecretKey != nil {
-		return *x.SecretKey
 	}
 	return ""
 }
@@ -4431,7 +4433,7 @@ type SmsRecordDetailReply struct {
 
 func (x *SmsRecordDetailReply) Reset() {
 	*x = SmsRecordDetailReply{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4443,7 +4445,7 @@ func (x *SmsRecordDetailReply) String() string {
 func (*SmsRecordDetailReply) ProtoMessage() {}
 
 func (x *SmsRecordDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4456,7 +4458,7 @@ func (x *SmsRecordDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SmsRecordDetailReply.ProtoReflect.Descriptor instead.
 func (*SmsRecordDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *SmsRecordDetailReply) GetId() string {
@@ -4573,7 +4575,7 @@ type SmsRecordMultiReply struct {
 
 func (x *SmsRecordMultiReply) Reset() {
 	*x = SmsRecordMultiReply{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4585,7 +4587,7 @@ func (x *SmsRecordMultiReply) String() string {
 func (*SmsRecordMultiReply) ProtoMessage() {}
 
 func (x *SmsRecordMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4598,7 +4600,7 @@ func (x *SmsRecordMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SmsRecordMultiReply.ProtoReflect.Descriptor instead.
 func (*SmsRecordMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *SmsRecordMultiReply) GetData() []*SmsRecordDetailReply {
@@ -4626,7 +4628,7 @@ type SmsRecordListReply struct {
 
 func (x *SmsRecordListReply) Reset() {
 	*x = SmsRecordListReply{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4638,7 +4640,7 @@ func (x *SmsRecordListReply) String() string {
 func (*SmsRecordListReply) ProtoMessage() {}
 
 func (x *SmsRecordListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4651,7 +4653,7 @@ func (x *SmsRecordListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SmsRecordListReply.ProtoReflect.Descriptor instead.
 func (*SmsRecordListReply) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *SmsRecordListReply) GetData() []*SmsRecordDetailReply {
@@ -4700,7 +4702,7 @@ type OneSmsRecordRequest struct {
 
 func (x *OneSmsRecordRequest) Reset() {
 	*x = OneSmsRecordRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4712,7 +4714,7 @@ func (x *OneSmsRecordRequest) String() string {
 func (*OneSmsRecordRequest) ProtoMessage() {}
 
 func (x *OneSmsRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4725,7 +4727,7 @@ func (x *OneSmsRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSmsRecordRequest.ProtoReflect.Descriptor instead.
 func (*OneSmsRecordRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *OneSmsRecordRequest) GetId() string {
@@ -4752,7 +4754,7 @@ type MultiSmsRecordRequest struct {
 
 func (x *MultiSmsRecordRequest) Reset() {
 	*x = MultiSmsRecordRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4764,7 +4766,7 @@ func (x *MultiSmsRecordRequest) String() string {
 func (*MultiSmsRecordRequest) ProtoMessage() {}
 
 func (x *MultiSmsRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4777,7 +4779,7 @@ func (x *MultiSmsRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSmsRecordRequest.ProtoReflect.Descriptor instead.
 func (*MultiSmsRecordRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *MultiSmsRecordRequest) GetIds() []string {
@@ -4864,7 +4866,7 @@ type QuerySmsRecordRequest struct {
 
 func (x *QuerySmsRecordRequest) Reset() {
 	*x = QuerySmsRecordRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4876,7 +4878,7 @@ func (x *QuerySmsRecordRequest) String() string {
 func (*QuerySmsRecordRequest) ProtoMessage() {}
 
 func (x *QuerySmsRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4889,7 +4891,7 @@ func (x *QuerySmsRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuerySmsRecordRequest.ProtoReflect.Descriptor instead.
 func (*QuerySmsRecordRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *QuerySmsRecordRequest) GetId() string {
@@ -5179,7 +5181,7 @@ type ListSmsRecordRequest struct {
 
 func (x *ListSmsRecordRequest) Reset() {
 	*x = ListSmsRecordRequest{}
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5191,7 +5193,7 @@ func (x *ListSmsRecordRequest) String() string {
 func (*ListSmsRecordRequest) ProtoMessage() {}
 
 func (x *ListSmsRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_notify_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_notify_v1_auto_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5204,7 +5206,7 @@ func (x *ListSmsRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSmsRecordRequest.ProtoReflect.Descriptor instead.
 func (*ListSmsRecordRequest) Descriptor() ([]byte, []int) {
-	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_base_notify_v1_auto_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ListSmsRecordRequest) GetId() string {
@@ -5428,7 +5430,13 @@ var File_base_notify_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"!base/notify/v1/auto_message.proto\x12\x0fapi.base.notify\x1a\x19apicommon/v1/common.proto\x1a!base/notify/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\"\xed\a\n" +
+	"!base/notify/v1/auto_message.proto\x12\x0fapi.base.notify\x1a\x19apicommon/v1/common.proto\x1a!base/notify/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\"\x8f\x01\n" +
+	"\x18RestoreMailConfigRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\x12%\n" +
+	"\btenantID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\"\xed\a\n" +
 	"\x15MailConfigDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
@@ -5487,7 +5495,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"Z\n" +
 	"\x16MultiMailConfigRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x81\b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x83\b\n" +
 	"\x14AddMailConfigRequest\x12\x1e\n" +
 	"\x04name\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x18?R\x04name\x12\x1e\n" +
@@ -5496,8 +5504,8 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\bprovider\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\bprovider\x88\x01\x01\x12(\n" +
 	"\bendpoint\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x01R\bendpoint\x88\x01\x01\x12$\n" +
 	"\x06region\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x02R\x06region\x88\x01\x01\x12 \n" +
-	"\x04host\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x03R\x04host\x88\x01\x01\x12\"\n" +
-	"\x04port\x18\b \x01(\x05B\t\xbaH\x06\x1a\x04\x18\xff\xff\x03H\x04R\x04port\x88\x01\x01\x12 \n" +
+	"\x04host\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x03R\x04host\x88\x01\x01\x12$\n" +
+	"\x04port\x18\b \x01(\x05B\v\xbaH\b\x1a\x06\x18\xff\xff\x03(\x01H\x04R\x04port\x88\x01\x01\x12 \n" +
 	"\x04user\x18\t \x01(\tB\a\xbaH\x04r\x02\x18?H\x05R\x04user\x88\x01\x01\x12(\n" +
 	"\bpassword\x18\n" +
 	" \x01(\tB\a\xbaH\x04r\x02\x18?H\x06R\bpassword\x88\x01\x01\x12$\n" +
@@ -5532,7 +5540,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\x19BatchAddMailConfigRequest\x12C\n" +
 	"\x04data\x18\x01 \x03(\v2%.api.base.notify.AddMailConfigRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xcb\t\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xcd\t\n" +
 	"\x15EditMailConfigRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x04name\x88\x01\x01\x12 \n" +
@@ -5540,8 +5548,8 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\bprovider\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x02R\bprovider\x88\x01\x01\x12(\n" +
 	"\bendpoint\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x03R\bendpoint\x88\x01\x01\x12$\n" +
 	"\x06region\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x04R\x06region\x88\x01\x01\x12 \n" +
-	"\x04host\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x05R\x04host\x88\x01\x01\x12\"\n" +
-	"\x04port\x18\b \x01(\x05B\t\xbaH\x06\x1a\x04\x18\xff\xff\x03H\x06R\x04port\x88\x01\x01\x12 \n" +
+	"\x04host\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x05R\x04host\x88\x01\x01\x12$\n" +
+	"\x04port\x18\b \x01(\x05B\v\xbaH\b\x1a\x06\x18\xff\xff\x03(\x01H\x06R\x04port\x88\x01\x01\x12 \n" +
 	"\x04user\x18\t \x01(\tB\a\xbaH\x04r\x02\x18?H\aR\x04user\x88\x01\x01\x12(\n" +
 	"\bpassword\x18\n" +
 	" \x01(\tB\a\xbaH\x04r\x02\x18?H\bR\bpassword\x88\x01\x01\x12$\n" +
@@ -5580,7 +5588,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\x1aBatchEditMailConfigRequest\x12D\n" +
 	"\x04data\x18\x01 \x03(\v2&.api.base.notify.EditMailConfigRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xa7\x13\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xfe\x0f\n" +
 	"\x16QueryMailConfigRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x17\n" +
@@ -5589,62 +5597,51 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\bendpoint\x18\x05 \x01(\tH\x04R\bendpoint\x88\x01\x01\x12\x1b\n" +
 	"\x06region\x18\x06 \x01(\tH\x05R\x06region\x88\x01\x01\x12\x17\n" +
 	"\x04host\x18\a \x01(\tH\x06R\x04host\x88\x01\x01\x12\x17\n" +
-	"\x04port\x18\b \x01(\x05H\aR\x04port\x88\x01\x01\x12\x17\n" +
-	"\x04user\x18\t \x01(\tH\bR\x04user\x88\x01\x01\x12\x1f\n" +
-	"\bpassword\x18\n" +
-	" \x01(\tH\tR\bpassword\x88\x01\x01\x12\x1b\n" +
-	"\x06sender\x18\v \x01(\tH\n" +
-	"R\x06sender\x88\x01\x01\x12Q\n" +
-	"\btemplate\x18\f \x03(\v25.api.base.notify.QueryMailConfigRequest.TemplateEntryR\btemplate\x12f\n" +
-	"\x0ftemplateContent\x18\r \x03(\v2<.api.base.notify.QueryMailConfigRequest.TemplateContentEntryR\x0ftemplateContent\x12$\n" +
+	"\x04port\x18\b \x01(\x05H\aR\x04port\x88\x01\x01\x12\x1b\n" +
+	"\x06sender\x18\v \x01(\tH\bR\x06sender\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\vR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\tR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\fR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\n" +
+	"R\n" +
 	"updateTime\x88\x01\x01\x12\x1b\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12 \n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tH\rR\bsecretID\x88\x01\x01\x12\"\n" +
-	"\tsecretKey\x18\xd4\x01 \x01(\tH\x0eR\tsecretKey\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\x0fR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\x10R\x06remark\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x11R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x12R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x13R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\bsecretID\x18\xd3\x01 \x01(\tH\vR\bsecretID\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\fR\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\rR\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x0eR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0fR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x10R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\x14R\bnameLike\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x15R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x16R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x17R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x18R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x19R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1aR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1bR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1cR\rupdateTimeLte\x88\x01\x01\x12&\n" +
-	"\vsecretIDNot\x18\xf0$ \x01(\tH\x1dR\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\x11R\bnameLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x12R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x13R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x14R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x15R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x16R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x17R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x18R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x12&\n" +
+	"\vsecretIDNot\x18\xf0$ \x01(\tH\x1aR\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"secretIDIn\x18\xf1$ \x03(\tR\n" +
 	"secretIDIn\x12%\n" +
 	"\rsecretIDNotIn\x18\xf2$ \x03(\tR\rsecretIDNotIn\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x1eR\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x1bR\n" +
 	"remarkLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1fR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1cR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1dR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H!R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\"R\x06offset\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a;\n" +
-	"\rTemplateEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aB\n" +
-	"\x14TemplateContentEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1eR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1fR\x06offset\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\a\n" +
 	"\x05_kindB\v\n" +
@@ -5652,15 +5649,11 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\t_endpointB\t\n" +
 	"\a_regionB\a\n" +
 	"\x05_hostB\a\n" +
-	"\x05_portB\a\n" +
-	"\x05_userB\v\n" +
-	"\t_passwordB\t\n" +
+	"\x05_portB\t\n" +
 	"\a_senderB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\v\n" +
-	"\t_secretIDB\f\n" +
-	"\n" +
-	"_secretKeyB\t\n" +
+	"\t_secretIDB\t\n" +
 	"\a_switchB\t\n" +
 	"\a_remarkB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
@@ -5680,7 +5673,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xa7\x13\n" +
+	"\a_offset\"\x80\x10\n" +
 	"\x15ListMailConfigRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x17\n" +
@@ -5689,62 +5682,51 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\bendpoint\x18\x05 \x01(\tH\x04R\bendpoint\x88\x01\x01\x12\x1b\n" +
 	"\x06region\x18\x06 \x01(\tH\x05R\x06region\x88\x01\x01\x12\x17\n" +
 	"\x04host\x18\a \x01(\tH\x06R\x04host\x88\x01\x01\x12\x17\n" +
-	"\x04port\x18\b \x01(\x05H\aR\x04port\x88\x01\x01\x12\x17\n" +
-	"\x04user\x18\t \x01(\tH\bR\x04user\x88\x01\x01\x12\x1f\n" +
-	"\bpassword\x18\n" +
-	" \x01(\tH\tR\bpassword\x88\x01\x01\x12\x1b\n" +
-	"\x06sender\x18\v \x01(\tH\n" +
-	"R\x06sender\x88\x01\x01\x12P\n" +
-	"\btemplate\x18\f \x03(\v24.api.base.notify.ListMailConfigRequest.TemplateEntryR\btemplate\x12e\n" +
-	"\x0ftemplateContent\x18\r \x03(\v2;.api.base.notify.ListMailConfigRequest.TemplateContentEntryR\x0ftemplateContent\x12$\n" +
+	"\x04port\x18\b \x01(\x05H\aR\x04port\x88\x01\x01\x12\x1b\n" +
+	"\x06sender\x18\v \x01(\tH\bR\x06sender\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\vR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\tR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\fR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\n" +
+	"R\n" +
 	"updateTime\x88\x01\x01\x12\x1b\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12 \n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tH\rR\bsecretID\x88\x01\x01\x12\"\n" +
-	"\tsecretKey\x18\xd4\x01 \x01(\tH\x0eR\tsecretKey\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\x0fR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\x10R\x06remark\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x11R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x12R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x13R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\bsecretID\x18\xd3\x01 \x01(\tH\vR\bsecretID\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\fR\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\rR\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x0eR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0fR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x10R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\x14R\bnameLike\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x15R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x16R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x17R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x18R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x19R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1aR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1bR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1cR\rupdateTimeLte\x88\x01\x01\x12&\n" +
-	"\vsecretIDNot\x18\xf0$ \x01(\tH\x1dR\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\x11R\bnameLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x12R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x13R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x14R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x15R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x16R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x17R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x18R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x12&\n" +
+	"\vsecretIDNot\x18\xf0$ \x01(\tH\x1aR\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"secretIDIn\x18\xf1$ \x03(\tR\n" +
 	"secretIDIn\x12%\n" +
 	"\rsecretIDNotIn\x18\xf2$ \x03(\tR\rsecretIDNotIn\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x1eR\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x1bR\n" +
 	"remarkLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1fR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1cR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1dR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H!R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\"R\bpageSize\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a;\n" +
-	"\rTemplateEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aB\n" +
-	"\x14TemplateContentEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1eR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1fR\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\a\n" +
 	"\x05_kindB\v\n" +
@@ -5752,15 +5734,11 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\t_endpointB\t\n" +
 	"\a_regionB\a\n" +
 	"\x05_hostB\a\n" +
-	"\x05_portB\a\n" +
-	"\x05_userB\v\n" +
-	"\t_passwordB\t\n" +
+	"\x05_portB\t\n" +
 	"\a_senderB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\v\n" +
-	"\t_secretIDB\f\n" +
-	"\n" +
-	"_secretKeyB\t\n" +
+	"\t_secretIDB\t\n" +
 	"\a_switchB\t\n" +
 	"\a_remarkB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
@@ -5816,7 +5794,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"Z\n" +
 	"\x16MultiMailRecordRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xa4\t\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xb9\t\n" +
 	"\x16QueryMailRecordRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06config\x18\x02 \x01(\tH\x01R\x06config\x88\x01\x01\x12\x1f\n" +
@@ -5849,9 +5827,10 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
 	"\n" +
 	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x10R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x11R\x06offset\x88\x01\x01\x126\n" +
+	"bizIDNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x10R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x11R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_configB\v\n" +
@@ -5873,7 +5852,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\r_createTimeLtB\x10\n" +
 	"\x0e_createTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xa6\t\n" +
+	"\a_offset\"\xbb\t\n" +
 	"\x15ListMailRecordRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06config\x18\x02 \x01(\tH\x01R\x06config\x88\x01\x01\x12\x1f\n" +
@@ -5906,9 +5885,10 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
 	"\n" +
 	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x10R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x11R\bpageSize\x88\x01\x01\x126\n" +
+	"bizIDNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x10R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x11R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_configB\v\n" +
@@ -5930,7 +5910,13 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\r_createTimeLtB\x10\n" +
 	"\x0e_createTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xa2\x04\n" +
+	"\t_pageSize\"\x8e\x01\n" +
+	"\x17RestoreSmsConfigRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\x12%\n" +
+	"\btenantID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\"\xa2\x04\n" +
 	"\x14SmsConfigDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
@@ -6020,14 +6006,13 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\x19BatchEditSmsConfigRequest\x12C\n" +
 	"\x04data\x18\x01 \x03(\v2%.api.base.notify.EditSmsConfigRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xc2\x0f\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xef\x0e\n" +
 	"\x15QuerySmsConfigRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x03 \x01(\tH\x02R\bprovider\x88\x01\x01\x12\x1f\n" +
 	"\bendpoint\x18\x04 \x01(\tH\x03R\bendpoint\x88\x01\x01\x12\x1b\n" +
-	"\x06region\x18\x05 \x01(\tH\x04R\x06region\x88\x01\x01\x124\n" +
-	"\aconfigs\x18\x06 \x03(\v2\x1a.api.base.notify.SmsConfigR\aconfigs\x12$\n" +
+	"\x06region\x18\x05 \x01(\tH\x04R\x06region\x88\x01\x01\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
@@ -6035,41 +6020,41 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x06R\n" +
 	"updateTime\x88\x01\x01\x12\x1b\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12 \n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tH\aR\bsecretID\x88\x01\x01\x12\"\n" +
-	"\tsecretKey\x18\xd4\x01 \x01(\tH\bR\tsecretKey\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\tR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\n" +
-	"R\x06remark\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\vR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\fR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\bsecretID\x18\xd3\x01 \x01(\tH\aR\bsecretID\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\bR\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\tR\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\n" +
+	"R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\vR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\x0eR\bnameLike\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x10R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x11R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x12R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x13R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x14R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x15R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x16R\rupdateTimeLte\x88\x01\x01\x12&\n" +
-	"\vsecretIDNot\x18\xf0$ \x01(\tH\x17R\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\rR\bnameLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x11R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12&\n" +
+	"\vsecretIDNot\x18\xf0$ \x01(\tH\x16R\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"secretIDIn\x18\xf1$ \x03(\tR\n" +
 	"secretIDIn\x12%\n" +
 	"\rsecretIDNotIn\x18\xf2$ \x03(\tR\rsecretIDNotIn\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x18R\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x17R\n" +
 	"remarkLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x19R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x18R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1aR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x19R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1bR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x1cR\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1aR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1bR\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +
@@ -6078,9 +6063,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\a_regionB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\v\n" +
-	"\t_secretIDB\f\n" +
-	"\n" +
-	"_secretKeyB\t\n" +
+	"\t_secretIDB\t\n" +
 	"\a_switchB\t\n" +
 	"\a_remarkB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
@@ -6100,14 +6083,13 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xc4\x0f\n" +
+	"\a_offset\"\xf1\x0e\n" +
 	"\x14ListSmsConfigRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x03 \x01(\tH\x02R\bprovider\x88\x01\x01\x12\x1f\n" +
 	"\bendpoint\x18\x04 \x01(\tH\x03R\bendpoint\x88\x01\x01\x12\x1b\n" +
-	"\x06region\x18\x05 \x01(\tH\x04R\x06region\x88\x01\x01\x124\n" +
-	"\aconfigs\x18\x06 \x03(\v2\x1a.api.base.notify.SmsConfigR\aconfigs\x12$\n" +
+	"\x06region\x18\x05 \x01(\tH\x04R\x06region\x88\x01\x01\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
@@ -6115,41 +6097,41 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x06R\n" +
 	"updateTime\x88\x01\x01\x12\x1b\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12 \n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tH\aR\bsecretID\x88\x01\x01\x12\"\n" +
-	"\tsecretKey\x18\xd4\x01 \x01(\tH\bR\tsecretKey\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\tR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\n" +
-	"R\x06remark\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\vR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\fR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\bsecretID\x18\xd3\x01 \x01(\tH\aR\bsecretID\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\bR\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\tR\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\n" +
+	"R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\vR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\x0eR\bnameLike\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x10R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x11R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x12R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x13R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x14R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x15R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x16R\rupdateTimeLte\x88\x01\x01\x12&\n" +
-	"\vsecretIDNot\x18\xf0$ \x01(\tH\x17R\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\rR\bnameLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x11R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12&\n" +
+	"\vsecretIDNot\x18\xf0$ \x01(\tH\x16R\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"secretIDIn\x18\xf1$ \x03(\tR\n" +
 	"secretIDIn\x12%\n" +
 	"\rsecretIDNotIn\x18\xf2$ \x03(\tR\rsecretIDNotIn\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x18R\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x17R\n" +
 	"remarkLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x19R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x18R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1aR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x19R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1bR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x1cR\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1aR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1bR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +
@@ -6158,9 +6140,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\a_regionB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\v\n" +
-	"\t_secretIDB\f\n" +
-	"\n" +
-	"_secretKeyB\t\n" +
+	"\t_secretIDB\t\n" +
 	"\a_switchB\t\n" +
 	"\a_remarkB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
@@ -6217,7 +6197,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"Y\n" +
 	"\x15MultiSmsRecordRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xc8\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xdd\n" +
 	"\n" +
 	"\x15QuerySmsRecordRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
@@ -6253,9 +6233,10 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
 	"\n" +
 	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"bizIDNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\n" +
@@ -6283,7 +6264,7 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\r_createTimeLtB\x10\n" +
 	"\x0e_createTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xca\n" +
+	"\a_offset\"\xdf\n" +
 	"\n" +
 	"\x14ListSmsRecordRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
@@ -6319,9 +6300,10 @@ const file_base_notify_v1_auto_message_proto_rawDesc = "" +
 	"\abizIDIn\x18\xd9' \x03(\tR\abizIDIn\x12\x1f\n" +
 	"\n" +
 	"bizIDNotIn\x18\xda' \x03(\tR\n" +
-	"bizIDNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"bizIDNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\n" +
@@ -6364,98 +6346,90 @@ func file_base_notify_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_base_notify_v1_auto_message_proto_rawDescData
 }
 
-var file_base_notify_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 46)
+var file_base_notify_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 44)
 var file_base_notify_v1_auto_message_proto_goTypes = []any{
-	(*MailConfigDetailReply)(nil),      // 0: api.base.notify.MailConfigDetailReply
-	(*MailConfigMultiReply)(nil),       // 1: api.base.notify.MailConfigMultiReply
-	(*MailConfigListReply)(nil),        // 2: api.base.notify.MailConfigListReply
-	(*OneMailConfigRequest)(nil),       // 3: api.base.notify.OneMailConfigRequest
-	(*MultiMailConfigRequest)(nil),     // 4: api.base.notify.MultiMailConfigRequest
-	(*AddMailConfigRequest)(nil),       // 5: api.base.notify.AddMailConfigRequest
-	(*BatchAddMailConfigRequest)(nil),  // 6: api.base.notify.BatchAddMailConfigRequest
-	(*EditMailConfigRequest)(nil),      // 7: api.base.notify.EditMailConfigRequest
-	(*BatchEditMailConfigRequest)(nil), // 8: api.base.notify.BatchEditMailConfigRequest
-	(*QueryMailConfigRequest)(nil),     // 9: api.base.notify.QueryMailConfigRequest
-	(*ListMailConfigRequest)(nil),      // 10: api.base.notify.ListMailConfigRequest
-	(*MailRecordDetailReply)(nil),      // 11: api.base.notify.MailRecordDetailReply
-	(*MailRecordMultiReply)(nil),       // 12: api.base.notify.MailRecordMultiReply
-	(*MailRecordListReply)(nil),        // 13: api.base.notify.MailRecordListReply
-	(*OneMailRecordRequest)(nil),       // 14: api.base.notify.OneMailRecordRequest
-	(*MultiMailRecordRequest)(nil),     // 15: api.base.notify.MultiMailRecordRequest
-	(*QueryMailRecordRequest)(nil),     // 16: api.base.notify.QueryMailRecordRequest
-	(*ListMailRecordRequest)(nil),      // 17: api.base.notify.ListMailRecordRequest
-	(*SmsConfigDetailReply)(nil),       // 18: api.base.notify.SmsConfigDetailReply
-	(*SmsConfigMultiReply)(nil),        // 19: api.base.notify.SmsConfigMultiReply
-	(*SmsConfigListReply)(nil),         // 20: api.base.notify.SmsConfigListReply
-	(*OneSmsConfigRequest)(nil),        // 21: api.base.notify.OneSmsConfigRequest
-	(*MultiSmsConfigRequest)(nil),      // 22: api.base.notify.MultiSmsConfigRequest
-	(*AddSmsConfigRequest)(nil),        // 23: api.base.notify.AddSmsConfigRequest
-	(*BatchAddSmsConfigRequest)(nil),   // 24: api.base.notify.BatchAddSmsConfigRequest
-	(*EditSmsConfigRequest)(nil),       // 25: api.base.notify.EditSmsConfigRequest
-	(*BatchEditSmsConfigRequest)(nil),  // 26: api.base.notify.BatchEditSmsConfigRequest
-	(*QuerySmsConfigRequest)(nil),      // 27: api.base.notify.QuerySmsConfigRequest
-	(*ListSmsConfigRequest)(nil),       // 28: api.base.notify.ListSmsConfigRequest
-	(*SmsRecordDetailReply)(nil),       // 29: api.base.notify.SmsRecordDetailReply
-	(*SmsRecordMultiReply)(nil),        // 30: api.base.notify.SmsRecordMultiReply
-	(*SmsRecordListReply)(nil),         // 31: api.base.notify.SmsRecordListReply
-	(*OneSmsRecordRequest)(nil),        // 32: api.base.notify.OneSmsRecordRequest
-	(*MultiSmsRecordRequest)(nil),      // 33: api.base.notify.MultiSmsRecordRequest
-	(*QuerySmsRecordRequest)(nil),      // 34: api.base.notify.QuerySmsRecordRequest
-	(*ListSmsRecordRequest)(nil),       // 35: api.base.notify.ListSmsRecordRequest
-	nil,                                // 36: api.base.notify.MailConfigDetailReply.TemplateEntry
-	nil,                                // 37: api.base.notify.MailConfigDetailReply.TemplateContentEntry
-	nil,                                // 38: api.base.notify.AddMailConfigRequest.TemplateEntry
-	nil,                                // 39: api.base.notify.AddMailConfigRequest.TemplateContentEntry
-	nil,                                // 40: api.base.notify.EditMailConfigRequest.TemplateEntry
-	nil,                                // 41: api.base.notify.EditMailConfigRequest.TemplateContentEntry
-	nil,                                // 42: api.base.notify.QueryMailConfigRequest.TemplateEntry
-	nil,                                // 43: api.base.notify.QueryMailConfigRequest.TemplateContentEntry
-	nil,                                // 44: api.base.notify.ListMailConfigRequest.TemplateEntry
-	nil,                                // 45: api.base.notify.ListMailConfigRequest.TemplateContentEntry
-	(*v1.SortOrder)(nil),               // 46: api.apicommon.SortOrder
-	(*SmsConfig)(nil),                  // 47: api.base.notify.SmsConfig
+	(*RestoreMailConfigRequest)(nil),   // 0: api.base.notify.RestoreMailConfigRequest
+	(*MailConfigDetailReply)(nil),      // 1: api.base.notify.MailConfigDetailReply
+	(*MailConfigMultiReply)(nil),       // 2: api.base.notify.MailConfigMultiReply
+	(*MailConfigListReply)(nil),        // 3: api.base.notify.MailConfigListReply
+	(*OneMailConfigRequest)(nil),       // 4: api.base.notify.OneMailConfigRequest
+	(*MultiMailConfigRequest)(nil),     // 5: api.base.notify.MultiMailConfigRequest
+	(*AddMailConfigRequest)(nil),       // 6: api.base.notify.AddMailConfigRequest
+	(*BatchAddMailConfigRequest)(nil),  // 7: api.base.notify.BatchAddMailConfigRequest
+	(*EditMailConfigRequest)(nil),      // 8: api.base.notify.EditMailConfigRequest
+	(*BatchEditMailConfigRequest)(nil), // 9: api.base.notify.BatchEditMailConfigRequest
+	(*QueryMailConfigRequest)(nil),     // 10: api.base.notify.QueryMailConfigRequest
+	(*ListMailConfigRequest)(nil),      // 11: api.base.notify.ListMailConfigRequest
+	(*MailRecordDetailReply)(nil),      // 12: api.base.notify.MailRecordDetailReply
+	(*MailRecordMultiReply)(nil),       // 13: api.base.notify.MailRecordMultiReply
+	(*MailRecordListReply)(nil),        // 14: api.base.notify.MailRecordListReply
+	(*OneMailRecordRequest)(nil),       // 15: api.base.notify.OneMailRecordRequest
+	(*MultiMailRecordRequest)(nil),     // 16: api.base.notify.MultiMailRecordRequest
+	(*QueryMailRecordRequest)(nil),     // 17: api.base.notify.QueryMailRecordRequest
+	(*ListMailRecordRequest)(nil),      // 18: api.base.notify.ListMailRecordRequest
+	(*RestoreSmsConfigRequest)(nil),    // 19: api.base.notify.RestoreSmsConfigRequest
+	(*SmsConfigDetailReply)(nil),       // 20: api.base.notify.SmsConfigDetailReply
+	(*SmsConfigMultiReply)(nil),        // 21: api.base.notify.SmsConfigMultiReply
+	(*SmsConfigListReply)(nil),         // 22: api.base.notify.SmsConfigListReply
+	(*OneSmsConfigRequest)(nil),        // 23: api.base.notify.OneSmsConfigRequest
+	(*MultiSmsConfigRequest)(nil),      // 24: api.base.notify.MultiSmsConfigRequest
+	(*AddSmsConfigRequest)(nil),        // 25: api.base.notify.AddSmsConfigRequest
+	(*BatchAddSmsConfigRequest)(nil),   // 26: api.base.notify.BatchAddSmsConfigRequest
+	(*EditSmsConfigRequest)(nil),       // 27: api.base.notify.EditSmsConfigRequest
+	(*BatchEditSmsConfigRequest)(nil),  // 28: api.base.notify.BatchEditSmsConfigRequest
+	(*QuerySmsConfigRequest)(nil),      // 29: api.base.notify.QuerySmsConfigRequest
+	(*ListSmsConfigRequest)(nil),       // 30: api.base.notify.ListSmsConfigRequest
+	(*SmsRecordDetailReply)(nil),       // 31: api.base.notify.SmsRecordDetailReply
+	(*SmsRecordMultiReply)(nil),        // 32: api.base.notify.SmsRecordMultiReply
+	(*SmsRecordListReply)(nil),         // 33: api.base.notify.SmsRecordListReply
+	(*OneSmsRecordRequest)(nil),        // 34: api.base.notify.OneSmsRecordRequest
+	(*MultiSmsRecordRequest)(nil),      // 35: api.base.notify.MultiSmsRecordRequest
+	(*QuerySmsRecordRequest)(nil),      // 36: api.base.notify.QuerySmsRecordRequest
+	(*ListSmsRecordRequest)(nil),       // 37: api.base.notify.ListSmsRecordRequest
+	nil,                                // 38: api.base.notify.MailConfigDetailReply.TemplateEntry
+	nil,                                // 39: api.base.notify.MailConfigDetailReply.TemplateContentEntry
+	nil,                                // 40: api.base.notify.AddMailConfigRequest.TemplateEntry
+	nil,                                // 41: api.base.notify.AddMailConfigRequest.TemplateContentEntry
+	nil,                                // 42: api.base.notify.EditMailConfigRequest.TemplateEntry
+	nil,                                // 43: api.base.notify.EditMailConfigRequest.TemplateContentEntry
+	(*v1.SortOrder)(nil),               // 44: api.apicommon.SortOrder
+	(*SmsConfig)(nil),                  // 45: api.base.notify.SmsConfig
 }
 var file_base_notify_v1_auto_message_proto_depIdxs = []int32{
-	36, // 0: api.base.notify.MailConfigDetailReply.template:type_name -> api.base.notify.MailConfigDetailReply.TemplateEntry
-	37, // 1: api.base.notify.MailConfigDetailReply.templateContent:type_name -> api.base.notify.MailConfigDetailReply.TemplateContentEntry
-	0,  // 2: api.base.notify.MailConfigMultiReply.data:type_name -> api.base.notify.MailConfigDetailReply
-	0,  // 3: api.base.notify.MailConfigListReply.data:type_name -> api.base.notify.MailConfigDetailReply
-	38, // 4: api.base.notify.AddMailConfigRequest.template:type_name -> api.base.notify.AddMailConfigRequest.TemplateEntry
-	39, // 5: api.base.notify.AddMailConfigRequest.templateContent:type_name -> api.base.notify.AddMailConfigRequest.TemplateContentEntry
-	5,  // 6: api.base.notify.BatchAddMailConfigRequest.data:type_name -> api.base.notify.AddMailConfigRequest
-	40, // 7: api.base.notify.EditMailConfigRequest.template:type_name -> api.base.notify.EditMailConfigRequest.TemplateEntry
-	41, // 8: api.base.notify.EditMailConfigRequest.templateContent:type_name -> api.base.notify.EditMailConfigRequest.TemplateContentEntry
-	7,  // 9: api.base.notify.BatchEditMailConfigRequest.data:type_name -> api.base.notify.EditMailConfigRequest
-	42, // 10: api.base.notify.QueryMailConfigRequest.template:type_name -> api.base.notify.QueryMailConfigRequest.TemplateEntry
-	43, // 11: api.base.notify.QueryMailConfigRequest.templateContent:type_name -> api.base.notify.QueryMailConfigRequest.TemplateContentEntry
-	46, // 12: api.base.notify.QueryMailConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	44, // 13: api.base.notify.ListMailConfigRequest.template:type_name -> api.base.notify.ListMailConfigRequest.TemplateEntry
-	45, // 14: api.base.notify.ListMailConfigRequest.templateContent:type_name -> api.base.notify.ListMailConfigRequest.TemplateContentEntry
-	46, // 15: api.base.notify.ListMailConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	11, // 16: api.base.notify.MailRecordMultiReply.data:type_name -> api.base.notify.MailRecordDetailReply
-	11, // 17: api.base.notify.MailRecordListReply.data:type_name -> api.base.notify.MailRecordDetailReply
-	46, // 18: api.base.notify.QueryMailRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	46, // 19: api.base.notify.ListMailRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	47, // 20: api.base.notify.SmsConfigDetailReply.configs:type_name -> api.base.notify.SmsConfig
-	18, // 21: api.base.notify.SmsConfigMultiReply.data:type_name -> api.base.notify.SmsConfigDetailReply
-	18, // 22: api.base.notify.SmsConfigListReply.data:type_name -> api.base.notify.SmsConfigDetailReply
-	47, // 23: api.base.notify.AddSmsConfigRequest.configs:type_name -> api.base.notify.SmsConfig
-	23, // 24: api.base.notify.BatchAddSmsConfigRequest.data:type_name -> api.base.notify.AddSmsConfigRequest
-	47, // 25: api.base.notify.EditSmsConfigRequest.configs:type_name -> api.base.notify.SmsConfig
-	25, // 26: api.base.notify.BatchEditSmsConfigRequest.data:type_name -> api.base.notify.EditSmsConfigRequest
-	47, // 27: api.base.notify.QuerySmsConfigRequest.configs:type_name -> api.base.notify.SmsConfig
-	46, // 28: api.base.notify.QuerySmsConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	47, // 29: api.base.notify.ListSmsConfigRequest.configs:type_name -> api.base.notify.SmsConfig
-	46, // 30: api.base.notify.ListSmsConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	29, // 31: api.base.notify.SmsRecordMultiReply.data:type_name -> api.base.notify.SmsRecordDetailReply
-	29, // 32: api.base.notify.SmsRecordListReply.data:type_name -> api.base.notify.SmsRecordDetailReply
-	46, // 33: api.base.notify.QuerySmsRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	46, // 34: api.base.notify.ListSmsRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	35, // [35:35] is the sub-list for method output_type
-	35, // [35:35] is the sub-list for method input_type
-	35, // [35:35] is the sub-list for extension type_name
-	35, // [35:35] is the sub-list for extension extendee
-	0,  // [0:35] is the sub-list for field type_name
+	38, // 0: api.base.notify.MailConfigDetailReply.template:type_name -> api.base.notify.MailConfigDetailReply.TemplateEntry
+	39, // 1: api.base.notify.MailConfigDetailReply.templateContent:type_name -> api.base.notify.MailConfigDetailReply.TemplateContentEntry
+	1,  // 2: api.base.notify.MailConfigMultiReply.data:type_name -> api.base.notify.MailConfigDetailReply
+	1,  // 3: api.base.notify.MailConfigListReply.data:type_name -> api.base.notify.MailConfigDetailReply
+	40, // 4: api.base.notify.AddMailConfigRequest.template:type_name -> api.base.notify.AddMailConfigRequest.TemplateEntry
+	41, // 5: api.base.notify.AddMailConfigRequest.templateContent:type_name -> api.base.notify.AddMailConfigRequest.TemplateContentEntry
+	6,  // 6: api.base.notify.BatchAddMailConfigRequest.data:type_name -> api.base.notify.AddMailConfigRequest
+	42, // 7: api.base.notify.EditMailConfigRequest.template:type_name -> api.base.notify.EditMailConfigRequest.TemplateEntry
+	43, // 8: api.base.notify.EditMailConfigRequest.templateContent:type_name -> api.base.notify.EditMailConfigRequest.TemplateContentEntry
+	8,  // 9: api.base.notify.BatchEditMailConfigRequest.data:type_name -> api.base.notify.EditMailConfigRequest
+	44, // 10: api.base.notify.QueryMailConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	44, // 11: api.base.notify.ListMailConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	12, // 12: api.base.notify.MailRecordMultiReply.data:type_name -> api.base.notify.MailRecordDetailReply
+	12, // 13: api.base.notify.MailRecordListReply.data:type_name -> api.base.notify.MailRecordDetailReply
+	44, // 14: api.base.notify.QueryMailRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	44, // 15: api.base.notify.ListMailRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	45, // 16: api.base.notify.SmsConfigDetailReply.configs:type_name -> api.base.notify.SmsConfig
+	20, // 17: api.base.notify.SmsConfigMultiReply.data:type_name -> api.base.notify.SmsConfigDetailReply
+	20, // 18: api.base.notify.SmsConfigListReply.data:type_name -> api.base.notify.SmsConfigDetailReply
+	45, // 19: api.base.notify.AddSmsConfigRequest.configs:type_name -> api.base.notify.SmsConfig
+	25, // 20: api.base.notify.BatchAddSmsConfigRequest.data:type_name -> api.base.notify.AddSmsConfigRequest
+	45, // 21: api.base.notify.EditSmsConfigRequest.configs:type_name -> api.base.notify.SmsConfig
+	27, // 22: api.base.notify.BatchEditSmsConfigRequest.data:type_name -> api.base.notify.EditSmsConfigRequest
+	44, // 23: api.base.notify.QuerySmsConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	44, // 24: api.base.notify.ListSmsConfigRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	31, // 25: api.base.notify.SmsRecordMultiReply.data:type_name -> api.base.notify.SmsRecordDetailReply
+	31, // 26: api.base.notify.SmsRecordListReply.data:type_name -> api.base.notify.SmsRecordDetailReply
+	44, // 27: api.base.notify.QuerySmsRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	44, // 28: api.base.notify.ListSmsRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	29, // [29:29] is the sub-list for method output_type
+	29, // [29:29] is the sub-list for method input_type
+	29, // [29:29] is the sub-list for extension type_name
+	29, // [29:29] is the sub-list for extension extendee
+	0,  // [0:29] is the sub-list for field type_name
 }
 
 func init() { file_base_notify_v1_auto_message_proto_init() }
@@ -6464,29 +6438,29 @@ func file_base_notify_v1_auto_message_proto_init() {
 		return
 	}
 	file_base_notify_v1_plus_message_proto_init()
-	file_base_notify_v1_auto_message_proto_msgTypes[0].OneofWrappers = []any{}
-	file_base_notify_v1_auto_message_proto_msgTypes[5].OneofWrappers = []any{}
-	file_base_notify_v1_auto_message_proto_msgTypes[7].OneofWrappers = []any{}
-	file_base_notify_v1_auto_message_proto_msgTypes[9].OneofWrappers = []any{}
+	file_base_notify_v1_auto_message_proto_msgTypes[1].OneofWrappers = []any{}
+	file_base_notify_v1_auto_message_proto_msgTypes[6].OneofWrappers = []any{}
+	file_base_notify_v1_auto_message_proto_msgTypes[8].OneofWrappers = []any{}
 	file_base_notify_v1_auto_message_proto_msgTypes[10].OneofWrappers = []any{}
 	file_base_notify_v1_auto_message_proto_msgTypes[11].OneofWrappers = []any{}
-	file_base_notify_v1_auto_message_proto_msgTypes[16].OneofWrappers = []any{}
+	file_base_notify_v1_auto_message_proto_msgTypes[12].OneofWrappers = []any{}
 	file_base_notify_v1_auto_message_proto_msgTypes[17].OneofWrappers = []any{}
 	file_base_notify_v1_auto_message_proto_msgTypes[18].OneofWrappers = []any{}
-	file_base_notify_v1_auto_message_proto_msgTypes[23].OneofWrappers = []any{}
+	file_base_notify_v1_auto_message_proto_msgTypes[20].OneofWrappers = []any{}
 	file_base_notify_v1_auto_message_proto_msgTypes[25].OneofWrappers = []any{}
 	file_base_notify_v1_auto_message_proto_msgTypes[27].OneofWrappers = []any{}
-	file_base_notify_v1_auto_message_proto_msgTypes[28].OneofWrappers = []any{}
 	file_base_notify_v1_auto_message_proto_msgTypes[29].OneofWrappers = []any{}
-	file_base_notify_v1_auto_message_proto_msgTypes[34].OneofWrappers = []any{}
-	file_base_notify_v1_auto_message_proto_msgTypes[35].OneofWrappers = []any{}
+	file_base_notify_v1_auto_message_proto_msgTypes[30].OneofWrappers = []any{}
+	file_base_notify_v1_auto_message_proto_msgTypes[31].OneofWrappers = []any{}
+	file_base_notify_v1_auto_message_proto_msgTypes[36].OneofWrappers = []any{}
+	file_base_notify_v1_auto_message_proto_msgTypes[37].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_notify_v1_auto_message_proto_rawDesc), len(file_base_notify_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   46,
+			NumMessages:   44,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

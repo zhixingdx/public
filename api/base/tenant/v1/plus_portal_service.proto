@@ -21,58 +21,32 @@ service BaseTenantPortalPlus {
       returns (BatchTenantAccessReply);
 
   // 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
-  rpc ListMyTenantHierarchy(ListMyTenantHierarchyRequest)
-      returns (TenantHierarchyReply) {
+  rpc ListMyHierarchy(ListMyHierarchyRequest)
+      returns (HierarchyReply) {
     option (google.api.http) = {
       post : "/api/base/tenant/portal/tenant/hierarchy/list",
       body : "*"
     };
   }
 
-  // 获取租户时区
-  rpc GetTenantTimeZone(TenantTimeZoneRequest)
-      returns (TenantTimeZoneResponse) {
-    option (google.api.http) = {
-      get : "/api/base/tenant/portal/tenant/timeZone",
-    };
-  }
-
-  // 获取租户类型
+  // [免权限] 获取租户类型
   rpc GetKindsMap(google.protobuf.Empty) returns (api.apicommon.StrMap) {
     option (google.api.http) = {
       get : "/api/base/tenant/portal/kinds",
     };
   }
 
-  // 已登录员工查询权限范围内的单位资料。
+  // [免权限] 已登录员工查询权限范围内的单位资料。
   rpc DetailTenantProfile(OneTenantRequest) returns (TenantProfileDetailReply) {
     option (google.api.http) = {
       get : "/api/base/tenant/portal/tenant/profile/detail",
     };
   }
 
-  // [免鉴权] 公开租户详情
-  rpc DetailPublicTenant(OneTenantRequest)
-      returns (TenantPortalPublicDetailReply) {
+  // [免鉴权] 登录前按名称查找允许发现的租户。
+  rpc SearchTenants(SearchTenantsRequest) returns (SearchTenantsReply) {
     option (google.api.http) = {
-      get : "/api/base/tenant/portal/tenant/public/detail",
-    };
-  }
-
-  // [免鉴权] 查询公开租户
-  rpc QueryPublicTenant(QueryTenantPortalRequest)
-      returns (TenantPortalPublicMultiReply) {
-    option (google.api.http) = {
-      post : "/api/base/tenant/portal/tenant/public/query",
-      body : "*",
-    };
-  }
-
-  // [免鉴权] 获取公开租户列表
-  rpc ListPublicTenant(ListTenantPortalRequest)
-      returns (TenantPortalPublicListReply) {
-    option (google.api.http) = {
-      post : "/api/base/tenant/portal/tenant/public/list",
+      post : "/api/base/tenant/portal/tenant/search",
       body : "*",
     };
   }
@@ -108,10 +82,10 @@ service BaseTenantPortalPlus {
     };
   }
 
-  // [免鉴权] 删除租户注册信息
-  rpc DelOneJoin(OneJoinRequest) returns (api.apicommon.BigNum) {
+  // [免鉴权] 按 ID 集合归档删除本人申请，返回实际删除数
+  rpc DelJoin(MultiJoinRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post : "/api/base/tenant/portal/tenant/join/delOne",
+      post : "/api/base/tenant/portal/tenant/join/del",
       body : "*",
     };
   }
@@ -121,7 +95,7 @@ service BaseTenantPortalPlus {
     option (google.api.http) = { get: "/api/base/tenant/portal/tenant/contact" };
   }
 
-  // 获取当前租户的普通资料，联系方式只返回掩码。
+  // [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
   rpc GetTenantInfo(google.protobuf.Empty) returns (TenantPortalDetailReply) {
     option (google.api.http) = {
       get : "/api/base/tenant/portal/tenant/info",
@@ -145,7 +119,7 @@ service BaseTenantPortalPlus {
     };
   }
 
-  // 查询下级租户 （上级租户默认拥有所有租户的权限）
+  // [免权限] 查询下级租户 （上级租户默认拥有所有租户的权限）
   rpc GetChildrenTenants(google.protobuf.Empty)
       returns (QueryTenantRangeResponse) {
     option (google.api.http) = {
@@ -170,16 +144,16 @@ service BaseTenantPortalPlus {
     };
   }
 
-  // [免鉴权] 获取所有可访问的租户公开信息
+  // [免权限] 获取所有可访问的租户公开信息
   rpc GetAccessibleTenants(google.protobuf.Empty)
-      returns (TenantPublicMultiReply) {
+      returns (AccessibleTenantsReply) {
     option (google.api.http) = {
       get : "/api/base/tenant/portal/tenant/accessible/all",
     };
   }
 
   // 查询跨租户租户
-  rpc QueryCrossTenant(QueryTenantRequest) returns (QueryTenantRangeResponse) {
+  rpc QueryCrossTenant(QueryCrossTenantPortalRequest) returns (QueryTenantRangeResponse) {
     option (google.api.http) = {
       post : "/api/base/tenant/portal/crossTenant/query",
       body : "*",
@@ -187,7 +161,7 @@ service BaseTenantPortalPlus {
   }
 
   // 获取跨租户租户列表
-  rpc ListCrossTenant(ListTenantRequest) returns (TenantCrossListReply) {
+  rpc ListCrossTenant(ListCrossTenantPortalRequest) returns (TenantCrossListReply) {
     option (google.api.http) = {
       post : "/api/base/tenant/portal/crossTenant/list",
       body : "*",
@@ -198,7 +172,7 @@ service BaseTenantPortalPlus {
   rpc GetParentTenants(google.protobuf.Empty)
       returns (QueryTenantRangeResponse);
 
-  // 查询我的直接上级单位
+  // [免权限] 查询我的直接上级单位
   rpc GetMyDirectParentTenants(google.protobuf.Empty)
       returns (TenantRelationBriefMultiReply) {
     option (google.api.http) = {
@@ -256,4 +230,22 @@ service BaseTenantPortalPlus {
       get : "/api/base/tenant/portal/coop/relation/approval/detail",
     };
   }
+
+  // [仅内部 gRPC] 按当前 metadata 资源租户解析权威启用 Realm，供门户依赖链路使用。
+  rpc ResolveMyTenantRealm(google.protobuf.Empty) returns (api.apicommon.Str);
+
+  // [仅内部 gRPC] 校验当前上下文业务渠道存在且处于启用状态。
+  rpc AssertCurrentRealmEnabled(google.protobuf.Empty) returns (api.apicommon.Bool);
+
+  // [仅内部 gRPC] 查询当前上下文业务渠道下唯一启用的个人版单位；不存在时返回空对象。
+  rpc GetCurrentPersonalTenant(google.protobuf.Empty) returns (TenantPortalDetailReply);
+
+  // [仅内部 gRPC] 按当前渠道读取有效租户分页，不跨渠道展开。
+  rpc ListActiveTenants(ActiveTenantPageRequest) returns (ActiveTenantPage);
+
+  // [仅内部 gRPC] 从当前 metadata 资源租户解析跨租户读取授权子集。
+  rpc ResolveProtectedTenantIDs(api.apicommon.StrArray) returns (api.apicommon.StrArray);
+
+  // [仅内部 gRPC] 在当前渠道的有效单位范围内查询供应商绑定。
+  rpc LookupSupplierBindings(LookupSupplierBindingsRequest) returns (SupplierMultiReply);
 }

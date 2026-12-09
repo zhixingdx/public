@@ -20,73 +20,35 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationBaseTenantManagePlusApproveJoin = "/api.base.tenant.BaseTenantManagePlus/ApproveJoin"
+const OperationBaseTenantManagePlusCancelJoinOpening = "/api.base.tenant.BaseTenantManagePlus/CancelJoinOpening"
 const OperationBaseTenantManagePlusGetKindsMap = "/api.base.tenant.BaseTenantManagePlus/GetKindsMap"
 const OperationBaseTenantManagePlusGetSelectableParentTenants = "/api.base.tenant.BaseTenantManagePlus/GetSelectableParentTenants"
 const OperationBaseTenantManagePlusGetSupplierOptions = "/api.base.tenant.BaseTenantManagePlus/GetSupplierOptions"
-const OperationBaseTenantManagePlusGetTenantTimeZone = "/api.base.tenant.BaseTenantManagePlus/GetTenantTimeZone"
-const OperationBaseTenantManagePlusListMyTenantHierarchy = "/api.base.tenant.BaseTenantManagePlus/ListMyTenantHierarchy"
+const OperationBaseTenantManagePlusRetryJoinOpening = "/api.base.tenant.BaseTenantManagePlus/RetryJoinOpening"
 
 type BaseTenantManagePlusHTTPServer interface {
 	// ApproveJoin 审批租户注册
 	ApproveJoin(context.Context, *ApproveJoinRequest) (*v1.Bool, error)
-	// GetKindsMap [免鉴权] 获取租户类型
+	// CancelJoinOpening 取消尚未授予管理员的开通，保留申请历史和停用租户。
+	CancelJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v1.Bool, error)
+	// GetKindsMap [免权限] 获取租户类型
 	GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error)
 	// GetSelectableParentTenants 查询可选择的上级单位
 	GetSelectableParentTenants(context.Context, *SelectableParentTenantsRequest) (*TenantRelationBriefMultiReply, error)
 	// GetSupplierOptions 获取供应商绑定的值选项
 	GetSupplierOptions(context.Context, *v1.Str) (*OptionsReply, error)
-	// GetTenantTimeZone 获取租户时区
-	GetTenantTimeZone(context.Context, *TenantTimeZoneRequest) (*TenantTimeZoneResponse, error)
-	// ListMyTenantHierarchy 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
-	ListMyTenantHierarchy(context.Context, *ListMyTenantHierarchyRequest) (*TenantHierarchyReply, error)
+	// RetryJoinOpening 重试已暂停的租户开通，继续核验原申请人。
+	RetryJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v1.Bool, error)
 }
 
 func RegisterBaseTenantManagePlusHTTPServer(s *http.Server, srv BaseTenantManagePlusHTTPServer) {
 	r := s.Route("/")
-	r.Handle("POST", "/api/base/tenant/manage/tenant/hierarchy/list", _BaseTenantManagePlus_ListMyTenantHierarchy1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/tenant/manage/tenant/timeZone", _BaseTenantManagePlus_GetTenantTimeZone1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/manage/kinds", _BaseTenantManagePlus_GetKindsMap1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/tenant/join/approve", _BaseTenantManagePlus_ApproveJoin0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/tenant/join/retryOpening", _BaseTenantManagePlus_RetryJoinOpening0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/tenant/join/cancelOpening", _BaseTenantManagePlus_CancelJoinOpening0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/manage/tenant/selectableParents", _BaseTenantManagePlus_GetSelectableParentTenants0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/manage/supplier/options", _BaseTenantManagePlus_GetSupplierOptions0_HTTP_Handler(srv))
-}
-
-func _BaseTenantManagePlus_ListMyTenantHierarchy1_HTTP_Handler(srv BaseTenantManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListMyTenantHierarchyRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantManagePlusListMyTenantHierarchy)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListMyTenantHierarchy(ctx, req.(*ListMyTenantHierarchyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TenantHierarchyReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseTenantManagePlus_GetTenantTimeZone1_HTTP_Handler(srv BaseTenantManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in TenantTimeZoneRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantManagePlusGetTenantTimeZone)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetTenantTimeZone(ctx, req.(*TenantTimeZoneRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TenantTimeZoneResponse)
-		return ctx.Result(200, reply)
-	}
 }
 
 func _BaseTenantManagePlus_GetKindsMap1_HTTP_Handler(srv BaseTenantManagePlusHTTPServer) func(ctx http.Context) error {
@@ -117,6 +79,44 @@ func _BaseTenantManagePlus_ApproveJoin0_HTTP_Handler(srv BaseTenantManagePlusHTT
 		http.SetOperation(ctx, OperationBaseTenantManagePlusApproveJoin)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ApproveJoin(ctx, req.(*ApproveJoinRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManagePlus_RetryJoinOpening0_HTTP_Handler(srv BaseTenantManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ChangeJoinOpeningRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManagePlusRetryJoinOpening)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RetryJoinOpening(ctx, req.(*ChangeJoinOpeningRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManagePlus_CancelJoinOpening0_HTTP_Handler(srv BaseTenantManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ChangeJoinOpeningRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManagePlusCancelJoinOpening)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CancelJoinOpening(ctx, req.(*ChangeJoinOpeningRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -168,16 +168,16 @@ func _BaseTenantManagePlus_GetSupplierOptions0_HTTP_Handler(srv BaseTenantManage
 type BaseTenantManagePlusHTTPClient interface {
 	// ApproveJoin 审批租户注册
 	ApproveJoin(ctx context.Context, req *ApproveJoinRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// GetKindsMap [免鉴权] 获取租户类型
+	// CancelJoinOpening 取消尚未授予管理员的开通，保留申请历史和停用租户。
+	CancelJoinOpening(ctx context.Context, req *ChangeJoinOpeningRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// GetKindsMap [免权限] 获取租户类型
 	GetKindsMap(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.StrMap, err error)
 	// GetSelectableParentTenants 查询可选择的上级单位
 	GetSelectableParentTenants(ctx context.Context, req *SelectableParentTenantsRequest, opts ...http.CallOption) (rsp *TenantRelationBriefMultiReply, err error)
 	// GetSupplierOptions 获取供应商绑定的值选项
 	GetSupplierOptions(ctx context.Context, req *v1.Str, opts ...http.CallOption) (rsp *OptionsReply, err error)
-	// GetTenantTimeZone 获取租户时区
-	GetTenantTimeZone(ctx context.Context, req *TenantTimeZoneRequest, opts ...http.CallOption) (rsp *TenantTimeZoneResponse, err error)
-	// ListMyTenantHierarchy 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
-	ListMyTenantHierarchy(ctx context.Context, req *ListMyTenantHierarchyRequest, opts ...http.CallOption) (rsp *TenantHierarchyReply, err error)
+	// RetryJoinOpening 重试已暂停的租户开通，继续核验原申请人。
+	RetryJoinOpening(ctx context.Context, req *ChangeJoinOpeningRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
 type BaseTenantManagePlusHTTPClientImpl struct {
@@ -206,7 +206,25 @@ func (c *BaseTenantManagePlusHTTPClientImpl) ApproveJoin(ctx context.Context, in
 	return &out, nil
 }
 
-// GetKindsMap [免鉴权] 获取租户类型
+// CancelJoinOpening 取消尚未授予管理员的开通，保留申请历史和停用租户。
+func (c *BaseTenantManagePlusHTTPClientImpl) CancelJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...http.CallOption) (*v1.Bool, error) {
+	var out v1.Bool
+	pattern := "/api/base/tenant/manage/tenant/join/cancelOpening"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManagePlusCancelJoinOpening),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetKindsMap [免权限] 获取租户类型
 func (c *BaseTenantManagePlusHTTPClientImpl) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.StrMap, error) {
 	var out v1.StrMap
 	pattern := "/api/base/tenant/manage/kinds"
@@ -257,32 +275,15 @@ func (c *BaseTenantManagePlusHTTPClientImpl) GetSupplierOptions(ctx context.Cont
 	return &out, nil
 }
 
-// GetTenantTimeZone 获取租户时区
-func (c *BaseTenantManagePlusHTTPClientImpl) GetTenantTimeZone(ctx context.Context, in *TenantTimeZoneRequest, opts ...http.CallOption) (*TenantTimeZoneResponse, error) {
-	var out TenantTimeZoneResponse
-	pattern := "/api/base/tenant/manage/tenant/timeZone"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseTenantManagePlusGetTenantTimeZone),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListMyTenantHierarchy 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
-func (c *BaseTenantManagePlusHTTPClientImpl) ListMyTenantHierarchy(ctx context.Context, in *ListMyTenantHierarchyRequest, opts ...http.CallOption) (*TenantHierarchyReply, error) {
-	var out TenantHierarchyReply
-	pattern := "/api/base/tenant/manage/tenant/hierarchy/list"
+// RetryJoinOpening 重试已暂停的租户开通，继续核验原申请人。
+func (c *BaseTenantManagePlusHTTPClientImpl) RetryJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...http.CallOption) (*v1.Bool, error) {
+	var out v1.Bool
+	pattern := "/api/base/tenant/manage/tenant/join/retryOpening"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseTenantManagePlusListMyTenantHierarchy),
+		http.Operation(OperationBaseTenantManagePlusRetryJoinOpening),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

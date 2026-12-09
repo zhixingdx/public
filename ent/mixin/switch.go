@@ -4,7 +4,6 @@ package mixin
 import (
 	"entgo.io/ent"
 	"entgo.io/ent/schema/field"
-	"entgo.io/ent/schema/index"
 	"entgo.io/ent/schema/mixin"
 	"github.com/zhixingdx/public/ent/ann"
 )
@@ -27,13 +26,6 @@ func (Switch) Fields() []ent.Field {
 	}
 }
 
-// Index _
-func (Switch) Index() []ent.Index {
-	return []ent.Index{
-		index.Fields("switch"),
-	}
-}
-
 // PortalSwitch  mixin 通常用于表示 停用/启用
 type PortalSwitch struct {
 	mixin.Schema
@@ -49,12 +41,5 @@ func (PortalSwitch) Fields() []ent.Field {
 				PbIndex:           213,
 				SwitchPortalField: true,
 			}),
-	}
-}
-
-// Index _
-func (PortalSwitch) Index() []ent.Index {
-	return []ent.Index{
-		index.Fields("switch"),
 	}
 }

@@ -26,7 +26,32 @@ var (
 // BatchAppend 按精确策略键分组后分块，避免数据库与云路由混批及超过服务端 100 条上限。
 // 返回的每条回执已校验，发生错误时保留此前已确认的回执；不自动重试或生成新事件 ID。
 func (c *ProducerClient) BatchAppend(ctx context.Context, tenant string, records []*Record) ([]*Receipt, error) {
-	client, ctx, err := c.tenantClient(ctx, tenant)
+	managePlane := IsManagePlane(ctx)
+	if !managePlane {
+		for _, r := range records {
+			if r != nil && isMarkedManageEvent(r.EventID) {
+				managePlane = true
+				break
+			}
+		}
+	}
+	return c.BatchAppendWithScope(ctx, tenant, managePlane, records)
+}
+
+// BatchAppendWithScope 根据显式平面标识路由至 BaseAuditManagePlus 或 BaseAuditPortalPlus。
+func (c *ProducerClient) BatchAppendWithScope(ctx context.Context, tenant string, managePlane bool, records []*Record) ([]*Receipt, error) {
+	useManage := c.useManage(tenant, managePlane)
+	var (
+		manageRPC pb.BaseAuditManagePlusClient
+		portalRPC pb.BaseAuditPortalPlusClient
+		callCtx   context.Context
+		err       error
+	)
+	if useManage {
+		manageRPC, callCtx, err = c.manageClient(ctx, tenant)
+	} else {
+		portalRPC, callCtx, err = c.tenantClient(ctx, tenant)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -65,7 +90,12 @@ func (c *ProducerClient) BatchAppend(ctx context.Context, tenant string, records
 		group := groups[key]
 		for offset := 0; offset < len(group); offset += 100 {
 			items := group[offset:min(offset+100, len(group))]
-			reply, err := client.AppendRecords(ctx, &pb.AppendRecordsRequest{Items: items})
+			var reply *pb.AppendRecordsReply
+			if useManage {
+				reply, err = manageRPC.AppendRecords(callCtx, &pb.ManageAppendRecordsRequest{TenantID: tenant, Items: items})
+			} else {
+				reply, err = portalRPC.AppendRecords(callCtx, &pb.AppendRecordsRequest{Items: items})
+			}
 			if err != nil {
 				return receipts, err
 			}

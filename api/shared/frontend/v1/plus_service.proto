@@ -1,0 +1,25 @@
+syntax = "proto3";
+package api.shared.frontend;
+
+option go_package = "github.com/zhixingdx/public/api/shared/frontend/v1;frontend";
+option java_multiple_files = true;
+option java_package = "api.shared.frontend";
+
+import "apicommon/v1/common.proto";
+import "shared/frontend/v1/plus_message.proto";
+
+// SharedFrontendManagePlus 提供受信内网服务按已授权租户读取已发布配置与生成二维码的 gRPC 接口。
+service SharedFrontendManagePlus {
+  // 受信服务按已授权租户读取已发布应用运行配置
+  rpc GetAppByKey(api.apicommon.Str) returns (AppContentReply);
+  // 受信服务按已授权租户读取应用中已发布的页面配置
+  rpc GetViewContent(AppViewContentRequest) returns (ViewContentReply);
+  // 受信服务按已授权租户读取页面固定版本关联的只读实体操作投影
+  rpc GetViewEntityContent(AppViewContentRequest) returns (ViewEntityContentReply);
+  // 受信服务按已授权租户读取已发布字典选项
+  rpc GetDictionaryOptions(NamedContentRequest) returns (DictionaryOptionsReply);
+  // 受信服务按已授权租户读取已发布对象正文
+  rpc GetObjectContent(NamedContentRequest) returns (ObjectContentReply);
+  // 受信服务按已授权租户将内容编码为二维码图片
+  rpc GenerateQRCode(GenerateQRCodeRequest) returns (api.apicommon.Str);
+}

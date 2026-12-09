@@ -12,6 +12,8 @@ type AuditConfig struct {
 	ExcludeFields []string `json:"excludeFields,omitempty"`
 	// ChangeExcludeFields 仅从普通增改事件排除字段，删除归档仍保留；凭据始终排除。
 	ChangeExcludeFields []string `json:"changeExcludeFields,omitempty"`
+	// SkipUpdateOnlyFields 仅更新这些已排除的运行状态字段时跳过普通更新事件；混合更新仍按原策略采集。
+	SkipUpdateOnlyFields []string `json:"skipUpdateOnlyFields,omitempty"`
 }
 
 // DeletionMode 表达源表删除生命周期，与普通修改审计的采集配置分离。

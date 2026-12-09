@@ -1,0 +1,25 @@
+syntax = "proto3";
+package api.base.subscription;
+option go_package = "github.com/zhixingdx/public/api/base/subscription/v1;subscription";
+option java_multiple_files = true;
+option java_package = "api.base.subscription";
+
+import "apicommon/v1/common.proto";
+import "base/subscription/v1/auto_message.proto";
+import "base/subscription/v1/plus_message.proto";
+import "google/api/annotations.proto";
+
+service BaseSubscriptionManagePlus {
+  // 按上架套餐在一个事务内创建订阅和配额快照。
+  rpc Open(OpenRequest) returns (SubscriptionDetailReply) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/subscription/open", body: "*"};
+  }
+  // 取消保留订阅、配额和用量凭证。
+  rpc Cancel(OneSubscriptionRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/subscription/cancel", body: "*"};
+  }
+  // 调整订阅配额上限。
+  rpc SetQuotaLimit(SetQuotaLimitRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/quota/setLimit", body: "*"};
+  }
+}

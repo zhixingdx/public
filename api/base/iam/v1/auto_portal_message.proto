@@ -5,7 +5,6 @@ syntax = "proto3";
 package api.base.iam;
 
 import "apicommon/v1/common.proto";
-import "base/iam/v1/plus_message.proto";
 import "base/tenant/v1/plus_message.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
@@ -13,228 +12,24 @@ import "google/protobuf/struct.proto";
 option go_package = "github.com/zhixingdx/public/api/base/iam/v1;iam";
 option java_multiple_files = true;
 option java_package = "api.base.iam";
-message EditConfBizCallPortalRequest {
-  option (buf.validate.message).cel = {
-    id: "biz_call.edit_fields"
-    message: "至少传一个编辑字段"
-    expression: "has(this.content)"
-  };
-  string service = 227 [(buf.validate.field).string = {
+
+// 恢复部门归档请求
+message RestoreDepartmentPortalRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
     min_len: 1
-    max_len: 127
+    max_len: 128
   }];
-  string action = 228 [(buf.validate.field).string = {
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
     min_len: 1
-    max_len: 127
+    max_len: 255
   }];
-  string biz_id = 229 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
-  }];
-  // 配置内容
-  google.protobuf.Struct content = 5;
-}
-
-message OneConfPortalRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiConfPortalRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message OneConfByNamePortalRequest {
-  // 名称
-  string name = 2 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiConfByNamePortalRequest {
-  repeated string names = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message QueryConfPortalRequest {
-  // ID
-  optional string id = 1;
-  // 名称
-  optional string name = 2;
-  // 输入配置
-  google.protobuf.Struct schema = 4;
-  // 配置内容
-  google.protobuf.Struct content = 5;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-  // 标题
-  optional string title = 219;
-  // 业务 ID
-  optional string bizID = 229;
-  // 国际化标题
-  optional string titleLocal = 304;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 名称 包含
-  repeated string nameIn = 541;
-  // 名称 不包含
-  repeated string nameNotIn = 542;
-  // 名称 模糊匹配
-  optional string nameLike = 547;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-  // 标题 模糊匹配
-  optional string titleLike = 4887;
-  // 标题 模糊不匹配
-  optional string titleNotLike = 4888;
-  // 业务 ID 包含
-  repeated string bizIDIn = 5081;
-  // 业务 ID 不包含
-  repeated string bizIDNotIn = 5082;
-  // 国际化标题 模糊匹配
-  string titleLocalLike = 6587;
-  // 国际化标题 模糊不匹配
-  string titleLocalNotLike = 6588;
-
-  // 条数
-  optional int32 limit = 101;
-  // 偏移数
-  optional int64 offset = 102;
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message ListConfPortalRequest {
-  // ID
-  optional string id = 1;
-  // 名称
-  optional string name = 2;
-  // 输入配置
-  google.protobuf.Struct schema = 4;
-  // 配置内容
-  google.protobuf.Struct content = 5;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-  // 标题
-  optional string title = 219;
-  // 业务 ID
-  optional string bizID = 229;
-  // 国际化标题
-  optional string titleLocal = 304;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 名称 包含
-  repeated string nameIn = 541;
-  // 名称 不包含
-  repeated string nameNotIn = 542;
-  // 名称 模糊匹配
-  optional string nameLike = 547;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-  // 标题 模糊匹配
-  optional string titleLike = 4887;
-  // 标题 模糊不匹配
-  optional string titleNotLike = 4888;
-  // 业务 ID 包含
-  repeated string bizIDIn = 5081;
-  // 业务 ID 不包含
-  repeated string bizIDNotIn = 5082;
-  // 国际化标题 模糊匹配
-  string titleLocalLike = 6587;
-  // 国际化标题 模糊不匹配
-  string titleLocalNotLike = 6588;
-
-  // 页码
-  optional int32 page = 103;
-  // 每页条数
-  optional int32 pageSize = 104;
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message ConfPortalDetailReply {
-  // ID
-  string id = 1;
-  // 名称
-  optional string name = 2;
-  // 输入配置
-  google.protobuf.Struct schema = 4;
-  // 配置内容
-  google.protobuf.Struct content = 5;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-  // 标题
-  string title = 219;
-  // 业务 ID
-  optional string bizID = 229;
-  // 国际化标题
-  string titleLocal = 304;
-
-  // 边
-}
-
-message ConfPortalMultiReply {
-  repeated ConfPortalDetailReply data = 1;
-}
-
-message ConfPortalListReply {
-  repeated ConfPortalDetailReply data = 1;
-  int32 page = 2;
-  int32 pageSize = 3;
-  int64 count = 4;
-  int32 totalPages = 5;
 }
 
 message OneDepartmentPortalRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
-
-  // 写入的下级租户；未传时操作当前操作者租户，显式目标须独立授权。
-  optional string childTenantID = 108 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
-  }];
 
   // 显式限定读取的本级或受控下级集合；空数组不增加限制，始终受当前授权范围约束。
   repeated string childTenantIDs = 109 [(buf.validate.field).repeated = {
@@ -395,9 +190,12 @@ message QueryDepartmentPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 
@@ -463,9 +261,76 @@ message ListDepartmentPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+
+  // 显式限定读取的本级或受控下级集合；空数组不增加限制，始终受当前授权范围约束。
+  repeated string childTenantIDs = 109 [(buf.validate.field).repeated = {
+    max_items: 1000
+    items: {
+      string: {
+        min_len: 1
+        max_len: 15
+      }
+    }
+  }];
+  // 扩展至受控下级；若同时指定集合则取交集，不会形成全局租户读取。
+  bool includeChildTenants = 110;
+}
+
+message AllDepartmentPortalRequest {
+  // ID
+  optional string id = 1;
+  // 部门名称
+  optional string name = 2;
+  // 上级部门编码
+  optional string parentID = 3;
+  // 主负责人员工编码
+  optional string primaryManager = 4;
+  // 其他负责人
+  repeated string assistantManagers = 5;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 开关
+  optional bool switch = 213;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 部门名称 模糊匹配
+  optional string nameLike = 547;
+  // 部门名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 其他负责人 包含且
+  repeated string assistantManagersAnd = 609;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 
@@ -532,9 +397,12 @@ message QueryDepartmentPortalCrossTenantRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -588,9 +456,12 @@ message ListDepartmentPortalCrossTenantRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -649,55 +520,81 @@ message DepartmentPortalPublicListReply {
   int32 totalPages = 5;
 }
 
-message AddDictionaryPortalRequest {
-  // [必填] 名称
+// 恢复员工组归档请求
+message RestoreGroupPortalRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
+message OneGroupPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiGroupPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message AddGroupPortalRequest {
+  // [必填] 员工组名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {
+      min_len: 2
+      max_len: 63
+    }
   ];
-  // 选项
-  repeated Option options = 4;
-  // [必填] 标题
-  string title = 219 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 511}
-  ];
+  // 开关
+  bool switch = 213;
+  // 标签
+  repeated string tagIDs = 250;
 }
 
-message BatchAddDictionaryPortalRequest {
-  repeated AddDictionaryPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+message BatchAddGroupPortalRequest {
+  repeated AddGroupPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
-message EditDictionaryPortalRequest {
+message EditGroupPortalRequest {
   // ID
   string id = 1;
-  // 名称
-  optional string name = 2 [(buf.validate.field).string = {max_len: 127}];
-  // 选项
-  repeated Option options = 4;
-  // 选项 为空时忽略更新
-  bool optionsIgnoreUpdateIfEmpty = 581;
-  // 标题
-  optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
+  // 员工组名称
+  optional string name = 2 [(buf.validate.field).string = {
+    min_len: 2
+    max_len: 63
+  }];
+  // 开关
+  optional bool switch = 213;
+  // 标签
+  repeated string tagIDs = 250;
+  // 标签 为空时忽略更新
+  bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
 
-message BatchEditDictionaryPortalRequest {
-  repeated EditDictionaryPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+message BatchEditGroupPortalRequest {
+  repeated EditGroupPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
-message QueryDictionaryPortalRequest {
+message QueryGroupPortalRequest {
   // ID
   optional string id = 1;
-  // 名称
+  // 员工组名称
   optional string name = 2;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 标题
-  optional string title = 219;
-  // 国际化标题
-  optional string titleLocal = 304;
+  // 开关
+  optional bool switch = 213;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -705,8 +602,10 @@ message QueryDictionaryPortalRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  // 名称 模糊匹配
+  // 员工组名称 模糊匹配
   optional string nameLike = 547;
+  // 员工组名称 模糊不匹配
+  optional string nameNotLike = 548;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -723,36 +622,33 @@ message QueryDictionaryPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
-  // 标题 模糊匹配
-  optional string titleLike = 4887;
-  // 标题 模糊不匹配
-  optional string titleNotLike = 4888;
-  // 国际化标题 模糊匹配
-  string titleLocalLike = 6587;
-  // 国际化标题 模糊不匹配
-  string titleLocalNotLike = 6588;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
-message ListDictionaryPortalRequest {
+message ListGroupPortalRequest {
   // ID
   optional string id = 1;
-  // 名称
+  // 员工组名称
   optional string name = 2;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 标题
-  optional string title = 219;
-  // 国际化标题
-  optional string titleLocal = 304;
+  // 开关
+  optional bool switch = 213;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -760,8 +656,10 @@ message ListDictionaryPortalRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  // 名称 模糊匹配
+  // 员工组名称 模糊匹配
   optional string nameLike = 547;
+  // 员工组名称 模糊不匹配
+  optional string nameNotLike = 548;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -778,50 +676,90 @@ message ListDictionaryPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
-  // 标题 模糊匹配
-  optional string titleLike = 4887;
-  // 标题 模糊不匹配
-  optional string titleNotLike = 4888;
-  // 国际化标题 模糊匹配
-  string titleLocalLike = 6587;
-  // 国际化标题 模糊不匹配
-  string titleLocalNotLike = 6588;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
-message DictionaryPortalDetailReply {
+message AllGroupPortalRequest {
+  // ID
+  optional string id = 1;
+  // 员工组名称
+  optional string name = 2;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 开关
+  optional bool switch = 213;
+  // 标签
+  repeated string tagIDs = 250;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 员工组名称 模糊匹配
+  optional string nameLike = 547;
+  // 员工组名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
+
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message GroupPortalDetailReply {
   // ID
   string id = 1;
-  // 名称
+  // 员工组名称
   string name = 2;
-  // 选项
-  repeated Option options = 4;
-  // 国际化选项
-  repeated Option optionsLocal = 5;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 标题
-  string title = 219;
-  // 国际化标题
-  string titleLocal = 304;
+  // 开关
+  bool switch = 213;
+  // 标签
+  repeated string tagIDs = 250;
 
   // 边
 }
 
-message DictionaryPortalMultiReply {
-  repeated DictionaryPortalDetailReply data = 1;
+message GroupPortalMultiReply {
+  repeated GroupPortalDetailReply data = 1;
 }
 
-message DictionaryPortalListReply {
-  repeated DictionaryPortalDetailReply data = 1;
+message GroupPortalListReply {
+  repeated GroupPortalDetailReply data = 1;
   int32 page = 2;
   int32 pageSize = 3;
   int64 count = 4;
@@ -838,7 +776,7 @@ message MultiGroupRelPortalRequest {
 }
 
 message AddGroupRelPortalRequest {
-  // [必填] 用户组编码
+  // [必填] 员工组编码
   string groupID = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {max_len: 15}
@@ -859,7 +797,7 @@ message BatchAddGroupRelPortalRequest {
 message EditGroupRelPortalRequest {
   // ID
   string id = 1;
-  // 用户组编码
+  // 员工组编码
   optional string groupID = 2 [(buf.validate.field).string = {max_len: 15}];
   // 员工编码
   optional string staffID = 3 [(buf.validate.field).string = {max_len: 15}];
@@ -874,7 +812,7 @@ message BatchEditGroupRelPortalRequest {
 message QueryGroupRelPortalRequest {
   // ID
   optional string id = 1;
-  // 用户组编码
+  // 员工组编码
   optional string groupID = 2;
   // 员工编码
   optional string staffID = 3;
@@ -891,9 +829,9 @@ message QueryGroupRelPortalRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  // 用户组编码 包含
+  // 员工组编码 包含
   repeated string groupIDIn = 541;
-  // 用户组编码 不包含
+  // 员工组编码 不包含
   repeated string groupIDNotIn = 542;
   // 员工编码 包含
   repeated string staffIDIn = 561;
@@ -917,9 +855,12 @@ message QueryGroupRelPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -927,7 +868,7 @@ message QueryGroupRelPortalRequest {
 message ListGroupRelPortalRequest {
   // ID
   optional string id = 1;
-  // 用户组编码
+  // 员工组编码
   optional string groupID = 2;
   // 员工编码
   optional string staffID = 3;
@@ -944,9 +885,9 @@ message ListGroupRelPortalRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  // 用户组编码 包含
+  // 员工组编码 包含
   repeated string groupIDIn = 541;
-  // 用户组编码 不包含
+  // 员工组编码 不包含
   repeated string groupIDNotIn = 542;
   // 员工编码 包含
   repeated string staffIDIn = 561;
@@ -970,9 +911,61 @@ message ListGroupRelPortalRequest {
   optional int64 updateTimeLte = 4546;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllGroupRelPortalRequest {
+  // ID
+  optional string id = 1;
+  // 员工组编码
+  optional string groupID = 2;
+  // 员工编码
+  optional string staffID = 3;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 开关
+  optional bool switch = 213;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 员工组编码 包含
+  repeated string groupIDIn = 541;
+  // 员工组编码 不包含
+  repeated string groupIDNotIn = 542;
+  // 员工编码 包含
+  repeated string staffIDIn = 561;
+  // 员工编码 不包含
+  repeated string staffIDNotIn = 562;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -980,7 +973,7 @@ message ListGroupRelPortalRequest {
 message GroupRelPortalDetailReply {
   // ID
   string id = 1;
-  // 用户组编码
+  // 员工组编码
   string groupID = 2;
   // 员工编码
   string staffID = 3;
@@ -1000,185 +993,6 @@ message GroupRelPortalMultiReply {
 
 message GroupRelPortalListReply {
   repeated GroupRelPortalDetailReply data = 1;
-  int32 page = 2;
-  int32 pageSize = 3;
-  int64 count = 4;
-  int32 totalPages = 5;
-}
-
-message AddMenuPortalRequest {
-  // [必填] 应用
-  string app = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 31}
-  ];
-  // 菜单
-  repeated MenuEditItem menus = 3;
-  // [必填] 标题
-  string title = 219 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 511}
-  ];
-}
-
-message BatchAddMenuPortalRequest {
-  repeated AddMenuPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message EditMenuPortalRequest {
-  // ID
-  string id = 1;
-  // 菜单
-  repeated MenuEditItem menus = 3;
-  // 菜单 为空时忽略更新
-  bool menusIgnoreUpdateIfEmpty = 561;
-  // 标题
-  optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
-}
-
-message BatchEditMenuPortalRequest {
-  repeated EditMenuPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message QueryMenuPortalRequest {
-  // ID
-  optional string id = 1;
-  // 应用
-  optional string app = 2;
-  // 菜单
-  repeated MenuEditItem menus = 3;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-  // 标题
-  optional string title = 219;
-  // 国际化标题
-  optional string titleLocal = 304;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 应用 模糊匹配
-  optional string appLike = 547;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-  // 标题 模糊匹配
-  optional string titleLike = 4887;
-  // 标题 模糊不匹配
-  optional string titleNotLike = 4888;
-  // 国际化标题 模糊匹配
-  string titleLocalLike = 6587;
-  // 国际化标题 模糊不匹配
-  string titleLocalNotLike = 6588;
-
-  // 条数
-  optional int32 limit = 101;
-  // 偏移数
-  optional int64 offset = 102;
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message ListMenuPortalRequest {
-  // ID
-  optional string id = 1;
-  // 应用
-  optional string app = 2;
-  // 菜单
-  repeated MenuEditItem menus = 3;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-  // 标题
-  optional string title = 219;
-  // 国际化标题
-  optional string titleLocal = 304;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 应用 模糊匹配
-  optional string appLike = 547;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-  // 标题 模糊匹配
-  optional string titleLike = 4887;
-  // 标题 模糊不匹配
-  optional string titleNotLike = 4888;
-  // 国际化标题 模糊匹配
-  string titleLocalLike = 6587;
-  // 国际化标题 模糊不匹配
-  string titleLocalNotLike = 6588;
-
-  // 页码
-  optional int32 page = 103;
-  // 每页条数
-  optional int32 pageSize = 104;
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message MenuPortalDetailReply {
-  // ID
-  string id = 1;
-  // 应用
-  string app = 2;
-  // 菜单
-  repeated MenuEditItem menus = 3;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-  // 标题
-  string title = 219;
-  // 国际化标题
-  string titleLocal = 304;
-
-  // 边
-}
-
-message MenuPortalMultiReply {
-  repeated MenuPortalDetailReply data = 1;
-}
-
-message MenuPortalListReply {
-  repeated MenuPortalDetailReply data = 1;
   int32 page = 2;
   int32 pageSize = 3;
   int64 count = 4;
@@ -1295,9 +1109,12 @@ message QueryOperationPortalRequest {
   string titleLocalNotLike = 6588;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1362,9 +1179,12 @@ message ListOperationPortalRequest {
   string titleLocalNotLike = 6588;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1544,9 +1364,12 @@ message QueryPoliciesPortalRequest {
   string titleLocalNotLike = 6588;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1623,9 +1446,12 @@ message ListPoliciesPortalRequest {
   string titleLocalNotLike = 6588;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1791,9 +1617,12 @@ message QueryPrivateRolePortalRequest {
   string titleLocalNotLike = 6588;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1842,9 +1671,59 @@ message ListPrivateRolePortalRequest {
   string titleLocalNotLike = 6588;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllPrivateRolePortalRequest {
+  // ID
+  optional string id = 1;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 标题
+  optional string title = 219;
+  // 国际化标题
+  optional string titleLocal = 304;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 标题 模糊匹配
+  optional string titleLike = 4887;
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888;
+  // 国际化标题 模糊匹配
+  string titleLocalLike = 6587;
+  // 国际化标题 模糊不匹配
+  string titleLocalNotLike = 6588;
+
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1978,9 +1857,12 @@ message QueryRolePortalRequest {
   string titleLocalNotLike = 6588;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2045,9 +1927,12 @@ message ListRolePortalRequest {
   string titleLocalNotLike = 6588;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2117,15 +2002,23 @@ message RolePortalTreeReply {
   repeated RolePortalTreeItem data = 1;
 }
 
+// 恢复人员归档请求
+message RestoreStaffPortalRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
 message OneStaffPortalRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
-
-  // 写入的下级租户；未传时操作当前操作者租户，显式目标须独立授权。
-  optional string childTenantID = 108 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
-  }];
 
   // 显式限定读取的本级或受控下级集合；空数组不增加限制，始终受当前授权范围约束。
   repeated string childTenantIDs = 109 [(buf.validate.field).repeated = {
@@ -2177,8 +2070,6 @@ message AddStaffPortalRequest {
   optional string realName = 3 [(buf.validate.field).string = {max_len: 31}];
   // 是否需要修改密码
   optional bool isChangePassword = 5;
-  // 用户 ID
-  optional string userID = 6 [(buf.validate.field).string = {max_len: 15}];
   // 工号
   optional string employeeNo = 8 [(buf.validate.field).string = {max_len: 31}];
   // 所属部门编码列表
@@ -2203,8 +2094,6 @@ message AddStaffPortalRequest {
     max_len: 63
     email: true
   }];
-  // 密码
-  optional string password = 210 [(buf.validate.field).string = {max_len: 255}];
   // 开关
   bool switch = 213;
   // 头像
@@ -2241,8 +2130,6 @@ message EditStaffPortalRequest {
   optional string realName = 3 [(buf.validate.field).string = {max_len: 31}];
   // 是否需要修改密码
   optional bool isChangePassword = 5;
-  // 用户 ID
-  optional string userID = 6 [(buf.validate.field).string = {max_len: 15}];
   // 工号
   optional string employeeNo = 8 [(buf.validate.field).string = {max_len: 31}];
   // 所属部门编码列表
@@ -2269,8 +2156,6 @@ message EditStaffPortalRequest {
     max_len: 63
     email: true
   }];
-  // 密码
-  optional string password = 210 [(buf.validate.field).string = {max_len: 255}];
   // 开关
   optional bool switch = 213;
   // 头像
@@ -2396,9 +2281,12 @@ message QueryStaffPortalRequest {
   repeated string idCardNotIn = 5482;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 
@@ -2517,9 +2405,129 @@ message ListStaffPortalRequest {
   repeated string idCardNotIn = 5482;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+
+  // 显式限定读取的本级或受控下级集合；空数组不增加限制，始终受当前授权范围约束。
+  repeated string childTenantIDs = 109 [(buf.validate.field).repeated = {
+    max_items: 1000
+    items: {
+      string: {
+        min_len: 1
+        max_len: 15
+      }
+    }
+  }];
+  // 扩展至受控下级；若同时指定集合则取交集，不会形成全局租户读取。
+  bool includeChildTenants = 110;
+}
+
+message AllStaffPortalRequest {
+  // ID
+  optional string id = 1;
+  // 用户名
+  optional string name = 2;
+  // 真实姓名
+  optional string realName = 3;
+  // 是否需要修改密码
+  optional bool isChangePassword = 5;
+  // 用户 ID
+  optional string userID = 6;
+  // 工号
+  optional string employeeNo = 8;
+  // 所属部门编码列表
+  repeated string departmentIDs = 9;
+  // 是否自动绑定用户
+  optional bool isBind = 10;
+  // 员工状态 取值:active,terminated,onLeave,pending
+  optional string employeeStatus = 11 [(buf.validate.field).string = {
+    in: [
+      "active",
+      "terminated",
+      "onLeave",
+      "pending"
+    ]
+  }];
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 区号
+  optional string phonePrefix = 207;
+  // 手机号码
+  optional string phone = 208;
+  // 邮箱
+  optional string mail = 209;
+  // 开关
+  optional bool switch = 213;
+  // 身份证号
+  optional string idCard = 249;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 用户名 模糊匹配
+  optional string nameLike = 547;
+  // 用户名 模糊不匹配
+  optional string nameNotLike = 548;
+  // 真实姓名 模糊匹配
+  optional string realNameLike = 567;
+  // 所属部门编码列表 包含且
+  repeated string departmentIDsAnd = 689;
+  // 员工状态 包含 单项取值:active,terminated,onLeave,pending
+  repeated string employeeStatusIn = 721;
+  // 员工状态 不包含 单项取值:active,terminated,onLeave,pending
+  repeated string employeeStatusNotIn = 722;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 区号 不等于
+  optional string phonePrefixNot = 4640;
+  // 区号 包含
+  repeated string phonePrefixIn = 4641;
+  // 区号 不包含
+  repeated string phonePrefixNotIn = 4642;
+  // 手机号码 不等于
+  optional string phoneNot = 4660;
+  // 手机号码 包含
+  repeated string phoneIn = 4661;
+  // 手机号码 不包含
+  repeated string phoneNotIn = 4662;
+  // 邮箱 不等于
+  optional string mailNot = 4680;
+  // 邮箱 包含
+  repeated string mailIn = 4681;
+  // 邮箱 不包含
+  repeated string mailNotIn = 4682;
+  // 身份证号 不等于
+  optional string idCardNot = 5480;
+  // 身份证号 包含
+  repeated string idCardIn = 5481;
+  // 身份证号 不包含
+  repeated string idCardNotIn = 5482;
+
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 
@@ -2639,9 +2647,12 @@ message QueryStaffPortalCrossTenantRequest {
   repeated string idCardNotIn = 5482;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2748,9 +2759,12 @@ message ListStaffPortalCrossTenantRequest {
   repeated string idCardNotIn = 5482;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2876,247 +2890,54 @@ message StaffPortalPublicListReply {
   int32 totalPages = 5;
 }
 
-message AddTagPortalRequest {
-  // [必填] 名称
-  string name = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
-  ];
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // 简介
-  optional string summary = 217;
-  // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
-}
-
-message BatchAddTagPortalRequest {
-  repeated AddTagPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message EditTagPortalRequest {
-  // ID
-  string id = 1;
-  // 名称
-  optional string name = 2 [(buf.validate.field).string = {max_len: 63}];
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // 简介
-  optional string summary = 217;
-  // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
-}
-
-message BatchEditTagPortalRequest {
-  repeated EditTagPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message QueryTagPortalRequest {
-  // ID
-  optional string id = 1;
-  // 名称
-  optional string name = 2;
-  // 国际化名称
-  optional string nameLocal = 3;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 名称 模糊匹配
-  optional string nameLike = 547;
-  // 国际化名称 模糊匹配
-  string nameLocalLike = 567;
-  // 国际化名称 模糊不匹配
-  string nameLocalNotLike = 568;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-
-  // 条数
-  optional int32 limit = 101;
-  // 偏移数
-  optional int64 offset = 102;
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message ListTagPortalRequest {
-  // ID
-  optional string id = 1;
-  // 名称
-  optional string name = 2;
-  // 国际化名称
-  optional string nameLocal = 3;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 名称 模糊匹配
-  optional string nameLike = 547;
-  // 国际化名称 模糊匹配
-  string nameLocalLike = 567;
-  // 国际化名称 模糊不匹配
-  string nameLocalNotLike = 568;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-
-  // 页码
-  optional int32 page = 103;
-  // 每页条数
-  optional int32 pageSize = 104;
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message TagPortalDetailReply {
-  // ID
-  string id = 1;
-  // 名称
-  string name = 2;
-  // 国际化名称
-  string nameLocal = 3;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // 简介
-  optional string summary = 217;
-  // 封面
-  optional string cover = 218;
-  // 国际化扩展信息
-  google.protobuf.Struct extraLocal = 300;
-  // 国际化简介
-  optional string summaryLocal = 302;
-  // 国际化封面
-  optional string coverLocal = 303;
-
-  // 边
-}
-
-message TagPortalMultiReply {
-  repeated TagPortalDetailReply data = 1;
-}
-
-message TagPortalListReply {
-  repeated TagPortalDetailReply data = 1;
-  int32 page = 2;
-  int32 pageSize = 3;
-  int64 count = 4;
-  int32 totalPages = 5;
-}
-
-// 添加字段相同 使用 AddThirdOAuthStaffAccountRequest
-
-// 编辑字段相同 使用 ThirdOAuthStaffAccountEditRequest
-
-// 查询字段相同 使用 ThirdOAuthStaffAccountQueryRequest
-
-// 查询字段相同 使用 ListThirdOAuthStaffAccountRequest
-
-message OneUserGroupPortalRequest {
+message OneThirdOAuthStaffAccountPortalRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
 }
 
-message MultiUserGroupPortalRequest {
+message MultiThirdOAuthStaffAccountPortalRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
-message AddUserGroupPortalRequest {
-  // [必填] 用户组名称
-  string name = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {
-      min_len: 2
-      max_len: 63
-    }
-  ];
-  // 标签ID列表
-  repeated string tagIDs = 5;
-  // 开关
-  bool switch = 213;
-}
-
-message BatchAddUserGroupPortalRequest {
-  repeated AddUserGroupPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message EditUserGroupPortalRequest {
-  // ID
-  string id = 1;
-  // 用户组名称
-  optional string name = 2 [(buf.validate.field).string = {
-    min_len: 2
-    max_len: 63
-  }];
-  // 标签ID列表
-  repeated string tagIDs = 5;
-  // 标签ID列表 为空时忽略更新
-  bool tagIDsIgnoreUpdateIfEmpty = 601;
-  // 开关
-  optional bool switch = 213;
-}
-
-message BatchEditUserGroupPortalRequest {
-  repeated EditUserGroupPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message QueryUserGroupPortalRequest {
+message QueryThirdOAuthStaffAccountPortalRequest {
   // ID
   optional string id = 1;
-  // 用户组名称
-  optional string name = 2;
-  // 标签ID列表
-  repeated string tagIDs = 5;
+  // 提供商
+  optional string provider = 2;
+  // 客户端ID
+  optional string clientID = 3;
+  // 第三方用户ID
+  optional string providerUserID = 4;
+  // 第三方用户昵称
+  optional string providerUserName = 5;
+  // 第三方用户头像
+  optional string providerUserAvatar = 6;
+  // 统一标识
+  optional string unionID = 7;
+  // 第三方账号ID
+  optional string providerAccountID = 8;
+  // 授权范围
+  optional string scope = 9;
+  // 员工ID
+  optional string staffID = 10;
+  // 组织ID
+  optional string organizationID = 11;
+  // 组织名称
+  optional string organizationName = 12;
+  // 最后登录时间
+  optional int64 lastLoginTime = 13;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 开关
-  optional bool switch = 213;
+  // 区号
+  optional string phonePrefix = 207;
+  // 手机号码
+  optional string phone = 208;
+  // 邮箱
+  optional string mail = 209;
+  // 身份证号
+  optional string idCard = 249;
 
   // ID 不等于
   optional string idNot = 520;
@@ -3124,12 +2945,38 @@ message QueryUserGroupPortalRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  // 用户组名称 模糊匹配
-  optional string nameLike = 547;
-  // 用户组名称 模糊不匹配
-  optional string nameNotLike = 548;
-  // 标签ID列表 包含且
-  repeated string tagIDsAnd = 609;
+  // 提供商 包含
+  repeated string providerIn = 541;
+  // 提供商 不包含
+  repeated string providerNotIn = 542;
+  // 第三方用户ID 不等于
+  optional string providerUserIDNot = 580;
+  // 第三方用户ID 包含
+  repeated string providerUserIDIn = 581;
+  // 第三方用户ID 模糊匹配
+  optional string providerUserIDLike = 587;
+  // 统一标识 包含
+  repeated string unionIDIn = 641;
+  // 统一标识 模糊匹配
+  optional string unionIDLike = 647;
+  // 第三方账号ID 不等于
+  optional string providerAccountIDNot = 660;
+  // 第三方账号ID 包含
+  repeated string providerAccountIDIn = 661;
+  // 第三方账号ID 模糊匹配
+  optional string providerAccountIDLike = 667;
+  // 授权范围 模糊匹配
+  optional string scopeLike = 687;
+  // 员工ID 包含
+  repeated string staffIDIn = 701;
+  // 最后登录时间 大于
+  optional int64 lastLoginTimeGt = 763;
+  // 最后登录时间 大于等于
+  optional int64 lastLoginTimeGte = 764;
+  // 最后登录时间 小于
+  optional int64 lastLoginTimeLt = 765;
+  // 最后登录时间 小于等于
+  optional int64 lastLoginTimeLte = 766;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -3146,28 +2993,81 @@ message QueryUserGroupPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
+  // 区号 不等于
+  optional string phonePrefixNot = 4640;
+  // 区号 包含
+  repeated string phonePrefixIn = 4641;
+  // 区号 不包含
+  repeated string phonePrefixNotIn = 4642;
+  // 手机号码 不等于
+  optional string phoneNot = 4660;
+  // 手机号码 包含
+  repeated string phoneIn = 4661;
+  // 手机号码 不包含
+  repeated string phoneNotIn = 4662;
+  // 邮箱 不等于
+  optional string mailNot = 4680;
+  // 邮箱 包含
+  repeated string mailIn = 4681;
+  // 邮箱 不包含
+  repeated string mailNotIn = 4682;
+  // 身份证号 不等于
+  optional string idCardNot = 5480;
+  // 身份证号 包含
+  repeated string idCardIn = 5481;
+  // 身份证号 不包含
+  repeated string idCardNotIn = 5482;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
-message ListUserGroupPortalRequest {
+message ListThirdOAuthStaffAccountPortalRequest {
   // ID
   optional string id = 1;
-  // 用户组名称
-  optional string name = 2;
-  // 标签ID列表
-  repeated string tagIDs = 5;
+  // 提供商
+  optional string provider = 2;
+  // 客户端ID
+  optional string clientID = 3;
+  // 第三方用户ID
+  optional string providerUserID = 4;
+  // 第三方用户昵称
+  optional string providerUserName = 5;
+  // 第三方用户头像
+  optional string providerUserAvatar = 6;
+  // 统一标识
+  optional string unionID = 7;
+  // 第三方账号ID
+  optional string providerAccountID = 8;
+  // 授权范围
+  optional string scope = 9;
+  // 员工ID
+  optional string staffID = 10;
+  // 组织ID
+  optional string organizationID = 11;
+  // 组织名称
+  optional string organizationName = 12;
+  // 最后登录时间
+  optional int64 lastLoginTime = 13;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 开关
-  optional bool switch = 213;
+  // 区号
+  optional string phonePrefix = 207;
+  // 手机号码
+  optional string phone = 208;
+  // 邮箱
+  optional string mail = 209;
+  // 身份证号
+  optional string idCard = 249;
 
   // ID 不等于
   optional string idNot = 520;
@@ -3175,12 +3075,38 @@ message ListUserGroupPortalRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  // 用户组名称 模糊匹配
-  optional string nameLike = 547;
-  // 用户组名称 模糊不匹配
-  optional string nameNotLike = 548;
-  // 标签ID列表 包含且
-  repeated string tagIDsAnd = 609;
+  // 提供商 包含
+  repeated string providerIn = 541;
+  // 提供商 不包含
+  repeated string providerNotIn = 542;
+  // 第三方用户ID 不等于
+  optional string providerUserIDNot = 580;
+  // 第三方用户ID 包含
+  repeated string providerUserIDIn = 581;
+  // 第三方用户ID 模糊匹配
+  optional string providerUserIDLike = 587;
+  // 统一标识 包含
+  repeated string unionIDIn = 641;
+  // 统一标识 模糊匹配
+  optional string unionIDLike = 647;
+  // 第三方账号ID 不等于
+  optional string providerAccountIDNot = 660;
+  // 第三方账号ID 包含
+  repeated string providerAccountIDIn = 661;
+  // 第三方账号ID 模糊匹配
+  optional string providerAccountIDLike = 667;
+  // 授权范围 模糊匹配
+  optional string scopeLike = 687;
+  // 员工ID 包含
+  repeated string staffIDIn = 701;
+  // 最后登录时间 大于
+  optional int64 lastLoginTimeGt = 763;
+  // 最后登录时间 大于等于
+  optional int64 lastLoginTimeGte = 764;
+  // 最后登录时间 小于
+  optional int64 lastLoginTimeLt = 765;
+  // 最后登录时间 小于等于
+  optional int64 lastLoginTimeLte = 766;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -3197,38 +3123,93 @@ message ListUserGroupPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
+  // 区号 不等于
+  optional string phonePrefixNot = 4640;
+  // 区号 包含
+  repeated string phonePrefixIn = 4641;
+  // 区号 不包含
+  repeated string phonePrefixNotIn = 4642;
+  // 手机号码 不等于
+  optional string phoneNot = 4660;
+  // 手机号码 包含
+  repeated string phoneIn = 4661;
+  // 手机号码 不包含
+  repeated string phoneNotIn = 4662;
+  // 邮箱 不等于
+  optional string mailNot = 4680;
+  // 邮箱 包含
+  repeated string mailIn = 4681;
+  // 邮箱 不包含
+  repeated string mailNotIn = 4682;
+  // 身份证号 不等于
+  optional string idCardNot = 5480;
+  // 身份证号 包含
+  repeated string idCardIn = 5481;
+  // 身份证号 不包含
+  repeated string idCardNotIn = 5482;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
-message UserGroupPortalDetailReply {
+message ThirdOAuthStaffAccountPortalDetailReply {
   // ID
   string id = 1;
-  // 用户组名称
-  string name = 2;
-  // 标签ID列表
-  repeated string tagIDs = 5;
+  // 提供商
+  string provider = 2;
+  // 客户端ID
+  string clientID = 3;
+  // 第三方用户ID
+  optional string providerUserID = 4;
+  // 第三方用户昵称
+  optional string providerUserName = 5;
+  // 第三方用户头像
+  optional string providerUserAvatar = 6;
+  // 统一标识
+  optional string unionID = 7;
+  // 第三方账号ID
+  optional string providerAccountID = 8;
+  // 授权范围
+  optional string scope = 9;
+  // 员工ID
+  optional string staffID = 10;
+  // 组织ID
+  optional string organizationID = 11;
+  // 组织名称
+  optional string organizationName = 12;
+  // 最后登录时间
+  int64 lastLoginTime = 13;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 开关
-  bool switch = 213;
+  // 区号
+  optional string phonePrefix = 207;
+  // 手机号码
+  optional string phone = 208;
+  // 邮箱
+  optional string mail = 209;
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 身份证号
+  optional string idCard = 249;
 
   // 边
 }
 
-message UserGroupPortalMultiReply {
-  repeated UserGroupPortalDetailReply data = 1;
+message ThirdOAuthStaffAccountPortalMultiReply {
+  repeated ThirdOAuthStaffAccountPortalDetailReply data = 1;
 }
 
-message UserGroupPortalListReply {
-  repeated UserGroupPortalDetailReply data = 1;
+message ThirdOAuthStaffAccountPortalListReply {
+  repeated ThirdOAuthStaffAccountPortalDetailReply data = 1;
   int32 page = 2;
   int32 pageSize = 3;
   int64 count = 4;

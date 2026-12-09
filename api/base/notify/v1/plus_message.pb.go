@@ -7,6 +7,7 @@
 package notify
 
 import (
+	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -252,7 +253,9 @@ type SendSmsCodeRequest struct {
 	Profile     string  `protobuf:"bytes,5,opt,name=profile,proto3" json:"profile,omitempty"`
 	Template    string  `protobuf:"bytes,6,opt,name=template,proto3" json:"template,omitempty"`
 	// 来源业务的 service、action 必填；有业务对象时填写 biz_id。
-	BizCall       *v1.BizCall `protobuf:"bytes,7,opt,name=biz_call,json=bizCall,proto3" json:"biz_call,omitempty"`
+	BizCall *v1.BizCall `protobuf:"bytes,7,opt,name=biz_call,json=bizCall,proto3" json:"biz_call,omitempty"`
+	// 有效分钟数，未传或为 0 时默认按 10 分钟填充模板占位符。
+	Expire        int32 `protobuf:"varint,8,opt,name=expire,proto3" json:"expire,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -334,6 +337,13 @@ func (x *SendSmsCodeRequest) GetBizCall() *v1.BizCall {
 		return x.BizCall
 	}
 	return nil
+}
+
+func (x *SendSmsCodeRequest) GetExpire() int32 {
+	if x != nil {
+		return x.Expire
+	}
+	return 0
 }
 
 type SendSmsCodeResponse struct {
@@ -445,12 +455,13 @@ func (x *SendSmsCodeResponse) GetRequestId() string {
 }
 
 type SendEmailCodeRequest struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Email    string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
-	Code     string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
-	Expire   int32                  `protobuf:"varint,3,opt,name=expire,proto3" json:"expire,omitempty"` // 有效分钟数，默认为 10。
-	Config   string                 `protobuf:"bytes,4,opt,name=config,proto3" json:"config,omitempty"`
-	Template string                 `protobuf:"bytes,6,opt,name=template,proto3" json:"template,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Email string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	Code  string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 有效分钟数，默认为 10。
+	Expire   int32  `protobuf:"varint,3,opt,name=expire,proto3" json:"expire,omitempty"`
+	Config   string `protobuf:"bytes,4,opt,name=config,proto3" json:"config,omitempty"`
+	Template string `protobuf:"bytes,6,opt,name=template,proto3" json:"template,omitempty"`
 	// 来源业务的 service、action 必填；有业务对象时填写 biz_id。
 	BizCall       *v1.BizCall `protobuf:"bytes,7,opt,name=biz_call,json=bizCall,proto3" json:"biz_call,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -827,9 +838,10 @@ func (x *SendEmailRequest_Template) GetTemplateData() string {
 }
 
 type SendEmailRequest_Attachment struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	FileName      string                 `protobuf:"bytes,1,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
-	Content       string                 `protobuf:"bytes,2,opt,name=content,proto3" json:"content,omitempty"` // Base64 编码。
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	FileName string                 `protobuf:"bytes,1,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	// Base64 编码，单封邮件解码后附件总大小不超过 4 MiB。
+	Content       string `protobuf:"bytes,2,opt,name=content,proto3" json:"content,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -882,35 +894,37 @@ var File_base_notify_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_notify_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"!base/notify/v1/plus_message.proto\x12\x0fapi.base.notify\x1a\x1bapicommon/v1/biz_call.proto\"\xba\x02\n" +
-	"\tSmsConfig\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1f\n" +
-	"\bsdkAppid\x18\x02 \x01(\tH\x00R\bsdkAppid\x88\x01\x01\x121\n" +
+	"!base/notify/v1/plus_message.proto\x12\x0fapi.base.notify\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\"\xe0\x02\n" +
+	"\tSmsConfig\x12\x1b\n" +
+	"\x04name\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\x04name\x12(\n" +
+	"\bsdkAppid\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\bsdkAppid\x88\x01\x01\x121\n" +
 	"\x04sign\x18\x03 \x01(\v2\x18.api.base.notify.SmsSignH\x01R\x04sign\x88\x01\x01\x12K\n" +
-	"\x0fdefaultTemplate\x18\x04 \x01(\v2\x1c.api.base.notify.SmsTemplateH\x02R\x0fdefaultTemplate\x88\x01\x01\x12:\n" +
-	"\ttemplates\x18\x05 \x03(\v2\x1c.api.base.notify.SmsTemplateR\ttemplates\x12\x12\n" +
-	"\x04desc\x18\x06 \x01(\tR\x04descB\v\n" +
+	"\x0fdefaultTemplate\x18\x04 \x01(\v2\x1c.api.base.notify.SmsTemplateH\x02R\x0fdefaultTemplate\x88\x01\x01\x12D\n" +
+	"\ttemplates\x18\x05 \x03(\v2\x1c.api.base.notify.SmsTemplateB\b\xbaH\x05\x92\x01\x02\x10@R\ttemplates\x12\x1c\n" +
+	"\x04desc\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x04descB\v\n" +
 	"\t_sdkAppidB\a\n" +
 	"\x05_signB\x12\n" +
-	"\x10_defaultTemplate\"_\n" +
-	"\vSmsTemplate\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
-	"\acontent\x18\x03 \x01(\tR\acontent\x12\x12\n" +
-	"\x04desc\x18\x04 \x01(\tR\x04desc\"[\n" +
-	"\aSmsSign\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
-	"\acontent\x18\x03 \x01(\tR\acontent\x12\x12\n" +
-	"\x04desc\x18\x04 \x01(\tR\x04desc\"\xf4\x01\n" +
-	"\x12SendSmsCodeRequest\x12&\n" +
-	"\fphone_prefix\x18\x01 \x01(\tH\x00R\vphonePrefix\x88\x01\x01\x12\x14\n" +
-	"\x05phone\x18\x02 \x01(\tR\x05phone\x12\x12\n" +
-	"\x04code\x18\x03 \x01(\tR\x04code\x12\x12\n" +
-	"\x04name\x18\x04 \x01(\tR\x04name\x12\x18\n" +
-	"\aprofile\x18\x05 \x01(\tR\aprofile\x12\x1a\n" +
-	"\btemplate\x18\x06 \x01(\tR\btemplate\x121\n" +
-	"\bbiz_call\x18\a \x01(\v2\x16.api.apicommon.BizCallR\abizCallB\x0f\n" +
+	"\x10_defaultTemplate\"\x85\x01\n" +
+	"\vSmsTemplate\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x02id\x12\x1b\n" +
+	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?R\x04name\x12\"\n" +
+	"\acontent\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\acontent\x12\x1c\n" +
+	"\x04desc\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x04desc\"\x81\x01\n" +
+	"\aSmsSign\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x02id\x12\x1b\n" +
+	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04name\x12\"\n" +
+	"\acontent\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x04R\acontent\x12\x1c\n" +
+	"\x04desc\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x04desc\"\xd2\x02\n" +
+	"\x12SendSmsCodeRequest\x12/\n" +
+	"\fphone_prefix\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\bH\x00R\vphonePrefix\x88\x01\x01\x12\x1f\n" +
+	"\x05phone\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18 R\x05phone\x12\x1d\n" +
+	"\x04code\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x10R\x04code\x12\x1b\n" +
+	"\x04name\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?R\x04name\x12!\n" +
+	"\aprofile\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18?R\aprofile\x12#\n" +
+	"\btemplate\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18?R\btemplate\x121\n" +
+	"\bbiz_call\x18\a \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12\"\n" +
+	"\x06expire\x18\b \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xa0\v(\x00R\x06expireB\x0f\n" +
 	"\r_phone_prefix\"\x8c\x03\n" +
 	"\x13SendSmsCodeResponse\x12 \n" +
 	"\tserial_no\x18\x01 \x01(\tH\x00R\bserialNo\x88\x01\x01\x12\x19\n" +
@@ -935,42 +949,47 @@ const file_base_notify_v1_plus_message_proto_rawDesc = "" +
 	"\t_iso_codeB\n" +
 	"\n" +
 	"\b_successB\r\n" +
-	"\v_request_id\"\xc5\x01\n" +
-	"\x14SendEmailCodeRequest\x12\x14\n" +
-	"\x05email\x18\x01 \x01(\tR\x05email\x12\x12\n" +
-	"\x04code\x18\x02 \x01(\tR\x04code\x12\x16\n" +
-	"\x06expire\x18\x03 \x01(\x05R\x06expire\x12\x16\n" +
-	"\x06config\x18\x04 \x01(\tR\x06config\x12\x1a\n" +
-	"\btemplate\x18\x06 \x01(\tR\btemplate\x121\n" +
+	"\v_request_id\"\xfa\x01\n" +
+	"\x14SendEmailCodeRequest\x12 \n" +
+	"\x05email\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x03\x18\xff\x01R\x05email\x12\x1d\n" +
+	"\x04code\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18 R\x04code\x12\"\n" +
+	"\x06expire\x18\x03 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xa0\v(\x00R\x06expire\x12\x1f\n" +
+	"\x06config\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?R\x06config\x12#\n" +
+	"\btemplate\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18?R\btemplate\x121\n" +
 	"\bbiz_call\x18\a \x01(\v2\x16.api.apicommon.BizCallR\abizCallJ\x04\b\x05\x10\x06\"U\n" +
 	"\x15SendEmailCodeResponse\x12\x1d\n" +
 	"\n" +
 	"message_id\x18\x01 \x01(\tR\tmessageId\x12\x1d\n" +
 	"\n" +
-	"request_id\x18\x02 \x01(\tR\trequestId\"\xa5\x05\n" +
-	"\x10SendEmailRequest\x12\x16\n" +
-	"\x06config\x18\x01 \x01(\tR\x06config\x12,\n" +
-	"\x12from_email_address\x18\x02 \x01(\tR\x10fromEmailAddress\x12 \n" +
-	"\vdestination\x18\x03 \x03(\tR\vdestination\x12\x18\n" +
-	"\asubject\x18\x04 \x01(\tR\asubject\x12,\n" +
-	"\x12reply_to_addresses\x18\x05 \x01(\tR\x10replyToAddresses\x12\x0e\n" +
-	"\x02cc\x18\x06 \x03(\tR\x02cc\x12\x10\n" +
-	"\x03bcc\x18\a \x03(\tR\x03bcc\x12F\n" +
-	"\btemplate\x18\b \x01(\v2*.api.base.notify.SendEmailRequest.TemplateR\btemplate\x12N\n" +
-	"\vattachments\x18\t \x03(\v2,.api.base.notify.SendEmailRequest.AttachmentR\vattachments\x12 \n" +
+	"request_id\x18\x02 \x01(\tR\trequestId\"\xc6\x06\n" +
+	"\x10SendEmailRequest\x12\x1f\n" +
+	"\x06config\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\x06config\x126\n" +
+	"\x12from_email_address\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x10fromEmailAddress\x123\n" +
+	"\vdestination\x18\x03 \x03(\tB\x11\xbaH\x0e\x92\x01\v\b\x01\x102\"\x05r\x03\x18\xff\x01R\vdestination\x12$\n" +
+	"\asubject\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\asubject\x126\n" +
+	"\x12reply_to_addresses\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x10replyToAddresses\x12\x1f\n" +
+	"\x02cc\x18\x06 \x03(\tB\x0f\xbaH\f\x92\x01\t\x10\x14\"\x05r\x03\x18\xff\x01R\x02cc\x12!\n" +
+	"\x03bcc\x18\a \x03(\tB\x0f\xbaH\f\x92\x01\t\x10\x14\"\x05r\x03\x18\xff\x01R\x03bcc\x12F\n" +
+	"\btemplate\x18\b \x01(\v2*.api.base.notify.SendEmailRequest.TemplateR\btemplate\x12X\n" +
+	"\vattachments\x18\t \x03(\v2,.api.base.notify.SendEmailRequest.AttachmentB\b\xbaH\x05\x92\x01\x02\x10\n" +
+	"R\vattachments\x12)\n" +
 	"\vunsubscribe\x18\n" +
-	" \x01(\tR\vunsubscribe\x12!\n" +
-	"\ftrigger_type\x18\v \x01(\x04R\vtriggerType\x12\x18\n" +
-	"\acontent\x18\f \x01(\tR\acontent\x121\n" +
-	"\bbiz_call\x18\r \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x1aP\n" +
+	" \x01(\tB\a\xbaH\x04r\x02\x18@R\vunsubscribe\x12!\n" +
+	"\ftrigger_type\x18\v \x01(\x04R\vtriggerType\x12#\n" +
+	"\acontent\x18\f \x01(\tB\t\xbaH\x06r\x04(\x80\x80@R\acontent\x121\n" +
+	"\bbiz_call\x18\r \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x1a[\n" +
 	"\bTemplate\x12\x1f\n" +
 	"\vtemplate_id\x18\x01 \x01(\x04R\n" +
-	"templateId\x12#\n" +
-	"\rtemplate_data\x18\x02 \x01(\tR\ftemplateData\x1aC\n" +
+	"templateId\x12.\n" +
+	"\rtemplate_data\x18\x02 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x04R\ftemplateData\x1a]\n" +
 	"\n" +
-	"Attachment\x12\x1b\n" +
-	"\tfile_name\x18\x01 \x01(\tR\bfileName\x12\x18\n" +
-	"\acontent\x18\x02 \x01(\tR\acontent\"Q\n" +
+	"Attachment\x12'\n" +
+	"\tfile_name\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\bfileName\x12&\n" +
+	"\acontent\x18\x02 \x01(\tB\f\xbaH\tr\a\x10\x01(\x80\xe6\xd5\x02R\acontent\"Q\n" +
 	"\x11SendEmailResponse\x12\x1d\n" +
 	"\n" +
 	"message_id\x18\x01 \x01(\tR\tmessageId\x12\x1d\n" +

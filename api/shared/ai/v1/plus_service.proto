@@ -1,0 +1,13 @@
+syntax = "proto3";
+package api.shared.ai;
+
+import "shared/ai/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;ai";
+option java_multiple_files = true;
+option java_package = "api.shared.ai";
+
+service SharedAiManagePlus {
+  // 内网受信服务按租户与主体签发受限 AI 运行令牌
+  rpc IssueAccessToken(IssueAccessTokenRequest) returns (AccessTokenReply);
+}

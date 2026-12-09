@@ -1,0 +1,133 @@
+syntax = "proto3";
+
+package api.shared.payment;
+
+import "apicommon/v1/common.proto";
+import "google/api/annotations.proto";
+import "shared/payment/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/payment/v1;payment";
+option java_multiple_files = true;
+option java_package = "api.shared.payment";
+
+service SharedPaymentPortalPlus {
+  // 查询本人订单列表
+  rpc ListMyOrders(Page) returns (OrderPage) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/orders/mine"
+      body: "*"
+    };
+  }
+  // 读取本人订单详情
+  rpc ReadMyOrder(Key) returns (OrderView) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/orders/detail"
+      body: "*"
+    };
+  }
+  // 为本人已付订单申请退款
+  rpc RequestMyRefund(RefundApplication) returns (RefundView) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/refunds/request"
+      body: "*"
+    };
+  }
+  // 查询本人退款列表
+  rpc ListMyRefunds(Page) returns (RefundPage) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/refunds/mine"
+      body: "*"
+    };
+  }
+  // 查询本人计费订阅列表
+  rpc ListMySubscriptions(Page) returns (SubscriptionPage) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/subscriptions/mine"
+      body: "*"
+    };
+  }
+  // 取消本人计费订阅
+  rpc CancelMySubscription(Key) returns (SubscriptionView) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/subscriptions/cancel"
+      body: "*"
+    };
+  }
+  // 更新本人计费订阅续期意愿
+  rpc SetMyAutoRenew(SubscriptionChoice) returns (SubscriptionView) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/subscriptions/renewal"
+      body: "*"
+    };
+  }
+  // 财务查询本租户收款订单
+  rpc FinanceOrders(Page) returns (OrderPage) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/finance/orders"
+      body: "*"
+    };
+  }
+  // 财务查询本租户退款记录
+  rpc FinanceRefunds(Page) returns (RefundPage) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/finance/refunds"
+      body: "*"
+    };
+  }
+  // 财务查询本租户计费订阅
+  rpc FinanceSubscriptions(Page) returns (SubscriptionPage) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/finance/subscriptions"
+      body: "*"
+    };
+  }
+  // 财务审批本租户退款申请
+  rpc ReviewRefund(RefundReview) returns (RefundView) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/finance/refunds/review"
+      body: "*"
+    };
+  }
+  // 财务向渠道核对处理中退款
+  rpc ReconcileRefund(Key) returns (RefundView) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/finance/refunds/reconcile"
+      body: "*"
+    };
+  }
+  // 财务按币种统计收支与有效订阅
+  rpc OrderStats(StatsWindow) returns (StatsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/finance/stats"
+      body: "*"
+    };
+  }
+  // 查看本租户支付渠道列表
+  rpc ListChannels(Page) returns (ChannelPage) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/channels/list"
+      body: "*"
+    };
+  }
+  // 新增或轮换本租户支付渠道配置
+  rpc SaveChannel(ChannelInput) returns (ChannelView) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/channels/save"
+      body: "*"
+    };
+  }
+  // 启停本租户支付渠道
+  rpc SetChannelEnabled(ChannelSwitch) returns (ChannelView) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/channels/switch"
+      body: "*"
+    };
+  }
+  // 归档删除无订单引用的停用渠道
+  rpc DeleteChannel(Key) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post: "/api/shared/payment/portal/channels/delete"
+      body: "*"
+    };
+  }
+}

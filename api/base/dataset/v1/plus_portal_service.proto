@@ -1,0 +1,34 @@
+syntax = "proto3";
+package api.base.dataset;
+import "base/dataset/v1/plus_message.proto";
+import "google/api/annotations.proto";
+option java_multiple_files = true;
+option java_package = "api.base.dataset";
+option go_package = "github.com/zhixingdx/public/api/base/dataset/v1;dataset";
+
+service BaseDatasetPortalPlus {
+  // 读取可访问的已发布数据版本
+  rpc ReadDataset(ReadDatasetRequest) returns (PublishedDatasetReply) {
+    option (google.api.http) = {get: "/api/base/dataset/portal/read"};
+  }
+  // 分页读取可访问地区的直接下级
+  rpc ListRegionChildren(RegionChildrenRequest) returns (RegionItemsReply) {
+    option (google.api.http) = {get: "/api/base/dataset/portal/regions/children"};
+  }
+  // 按编码批量回显可访问的地区
+  rpc LookupRegions(RegionCodesRequest) returns (RegionItemsReply) {
+    option (google.api.http) = {get: "/api/base/dataset/portal/regions/lookup"};
+  }
+  // [免鉴权] 读取当前 Realm 已公开的数据版本
+  rpc PublicReadDataset(ReadDatasetRequest) returns (PublishedDatasetReply) {
+    option (google.api.http) = {get: "/api/base/dataset/portal/public/read"};
+  }
+  // [免鉴权] 分页读取公开地区的直接下级
+  rpc PublicListRegionChildren(RegionChildrenRequest) returns (RegionItemsReply) {
+    option (google.api.http) = {get: "/api/base/dataset/portal/public/regions/children"};
+  }
+  // [免鉴权] 按编码批量回显公开地区
+  rpc PublicLookupRegions(RegionCodesRequest) returns (RegionItemsReply) {
+    option (google.api.http) = {get: "/api/base/dataset/portal/public/regions/lookup"};
+  }
+}

@@ -9,6 +9,8 @@ package user
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
+	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -17,28 +19,189 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationBaseUserManagePlusDelAuthCache = "/api.base.user.BaseUserManagePlus/DelAuthCache"
 const OperationBaseUserManagePlusDeleteThirdAccountSync = "/api.base.user.BaseUserManagePlus/DeleteThirdAccountSync"
+const OperationBaseUserManagePlusDetailAuth = "/api.base.user.BaseUserManagePlus/DetailAuth"
+const OperationBaseUserManagePlusEditAuth = "/api.base.user.BaseUserManagePlus/EditAuth"
+const OperationBaseUserManagePlusGetAuthCache = "/api.base.user.BaseUserManagePlus/GetAuthCache"
 const OperationBaseUserManagePlusGetProfileBackfill = "/api.base.user.BaseUserManagePlus/GetProfileBackfill"
 const OperationBaseUserManagePlusProcessThirdAccountSync = "/api.base.user.BaseUserManagePlus/ProcessThirdAccountSync"
+const OperationBaseUserManagePlusRestoreApp = "/api.base.user.BaseUserManagePlus/RestoreApp"
+const OperationBaseUserManagePlusRestoreUser = "/api.base.user.BaseUserManagePlus/RestoreUser"
+const OperationBaseUserManagePlusSetAuthCache = "/api.base.user.BaseUserManagePlus/SetAuthCache"
 const OperationBaseUserManagePlusStartProfileBackfill = "/api.base.user.BaseUserManagePlus/StartProfileBackfill"
 
 type BaseUserManagePlusHTTPServer interface {
+	// DelAuthCache 删除全局认证配置缓存
+	DelAuthCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// DeleteThirdAccountSync 清理已完成批次的暂存资料，每次最多100条；不删除正式账号或操作审计。
 	DeleteThirdAccountSync(context.Context, *ThirdAccountSyncRequest) (*ThirdAccountSyncReply, error)
-	// GetProfileBackfill 查询当前租户最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
-	GetProfileBackfill(context.Context, *TargetTenantRequest) (*ProfileBackfillReply, error)
+	// DetailAuth 获取全局认证配置详情
+	DetailAuth(context.Context, *emptypb.Empty) (*AuthDetailReply, error)
+	// EditAuth 编辑全局认证配置
+	EditAuth(context.Context, *EditAuthRequest) (*AuthDetailReply, error)
+	// GetAuthCache 获取全局认证配置缓存
+	GetAuthCache(context.Context, *emptypb.Empty) (*AuthDetailReply, error)
+	// GetProfileBackfill 查询全局最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
+	GetProfileBackfill(context.Context, *emptypb.Empty) (*ProfileBackfillReply, error)
 	// ProcessThirdAccountSync 默认预览并封存批次，mode=EXECUTE 才写入；每次最多100条，执行前复核目标。
 	ProcessThirdAccountSync(context.Context, *ThirdAccountSyncRequest) (*ThirdAccountSyncReply, error)
+	// RestoreApp 根据已确认归档重建停用应用，返回新的应用 ID。
+	RestoreApp(context.Context, *RestoreAppRequest) (*v1.Str, error)
+	// RestoreUser 根据已确认归档重建停用用户，返回新的用户 ID。
+	RestoreUser(context.Context, *RestoreUserRequest) (*v1.Str, error)
+	// SetAuthCache 设置全局认证配置缓存
+	SetAuthCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// StartProfileBackfill 启动单渠道用户资料补全，复用 Manage RBAC；只补空值，不创建用户或绑定。
 	StartProfileBackfill(context.Context, *StartProfileBackfillRequest) (*ProfileBackfillReply, error)
 }
 
 func RegisterBaseUserManagePlusHTTPServer(s *http.Server, srv BaseUserManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("GET", "/api/base/user/manage/auth/detail", _BaseUserManagePlus_DetailAuth0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/auth/edit", _BaseUserManagePlus_EditAuth0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/user/manage/auth/getCache", _BaseUserManagePlus_GetAuthCache1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/auth/setCache", _BaseUserManagePlus_SetAuthCache0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/auth/delCache", _BaseUserManagePlus_DelAuthCache0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/user/restore", _BaseUserManagePlus_RestoreUser0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/app/restore", _BaseUserManagePlus_RestoreApp0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/thirdAccountSync/delete", _BaseUserManagePlus_DeleteThirdAccountSync0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/thirdAccountSync/process", _BaseUserManagePlus_ProcessThirdAccountSync0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/user/profileBackfill/start", _BaseUserManagePlus_StartProfileBackfill0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/user/manage/user/profileBackfill", _BaseUserManagePlus_GetProfileBackfill0_HTTP_Handler(srv))
+}
+
+func _BaseUserManagePlus_DetailAuth0_HTTP_Handler(srv BaseUserManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in emptypb.Empty
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManagePlusDetailAuth)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailAuth(ctx, req.(*emptypb.Empty))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AuthDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManagePlus_EditAuth0_HTTP_Handler(srv BaseUserManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditAuthRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManagePlusEditAuth)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditAuth(ctx, req.(*EditAuthRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AuthDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManagePlus_GetAuthCache1_HTTP_Handler(srv BaseUserManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in emptypb.Empty
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManagePlusGetAuthCache)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetAuthCache(ctx, req.(*emptypb.Empty))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AuthDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManagePlus_SetAuthCache0_HTTP_Handler(srv BaseUserManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in emptypb.Empty
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManagePlusSetAuthCache)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SetAuthCache(ctx, req.(*emptypb.Empty))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManagePlus_DelAuthCache0_HTTP_Handler(srv BaseUserManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in emptypb.Empty
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManagePlusDelAuthCache)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelAuthCache(ctx, req.(*emptypb.Empty))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManagePlus_RestoreUser0_HTTP_Handler(srv BaseUserManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreUserRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManagePlusRestoreUser)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreUser(ctx, req.(*RestoreUserRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Str)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManagePlus_RestoreApp0_HTTP_Handler(srv BaseUserManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreAppRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManagePlusRestoreApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreApp(ctx, req.(*RestoreAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Str)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _BaseUserManagePlus_DeleteThirdAccountSync0_HTTP_Handler(srv BaseUserManagePlusHTTPServer) func(ctx http.Context) error {
@@ -100,13 +263,13 @@ func _BaseUserManagePlus_StartProfileBackfill0_HTTP_Handler(srv BaseUserManagePl
 
 func _BaseUserManagePlus_GetProfileBackfill0_HTTP_Handler(srv BaseUserManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TargetTenantRequest
+		var in emptypb.Empty
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseUserManagePlusGetProfileBackfill)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetProfileBackfill(ctx, req.(*TargetTenantRequest))
+			return srv.GetProfileBackfill(ctx, req.(*emptypb.Empty))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -118,12 +281,26 @@ func _BaseUserManagePlus_GetProfileBackfill0_HTTP_Handler(srv BaseUserManagePlus
 }
 
 type BaseUserManagePlusHTTPClient interface {
+	// DelAuthCache 删除全局认证配置缓存
+	DelAuthCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DeleteThirdAccountSync 清理已完成批次的暂存资料，每次最多100条；不删除正式账号或操作审计。
 	DeleteThirdAccountSync(ctx context.Context, req *ThirdAccountSyncRequest, opts ...http.CallOption) (rsp *ThirdAccountSyncReply, err error)
-	// GetProfileBackfill 查询当前租户最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
-	GetProfileBackfill(ctx context.Context, req *TargetTenantRequest, opts ...http.CallOption) (rsp *ProfileBackfillReply, err error)
+	// DetailAuth 获取全局认证配置详情
+	DetailAuth(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AuthDetailReply, err error)
+	// EditAuth 编辑全局认证配置
+	EditAuth(ctx context.Context, req *EditAuthRequest, opts ...http.CallOption) (rsp *AuthDetailReply, err error)
+	// GetAuthCache 获取全局认证配置缓存
+	GetAuthCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AuthDetailReply, err error)
+	// GetProfileBackfill 查询全局最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
+	GetProfileBackfill(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *ProfileBackfillReply, err error)
 	// ProcessThirdAccountSync 默认预览并封存批次，mode=EXECUTE 才写入；每次最多100条，执行前复核目标。
 	ProcessThirdAccountSync(ctx context.Context, req *ThirdAccountSyncRequest, opts ...http.CallOption) (rsp *ThirdAccountSyncReply, err error)
+	// RestoreApp 根据已确认归档重建停用应用，返回新的应用 ID。
+	RestoreApp(ctx context.Context, req *RestoreAppRequest, opts ...http.CallOption) (rsp *v1.Str, err error)
+	// RestoreUser 根据已确认归档重建停用用户，返回新的用户 ID。
+	RestoreUser(ctx context.Context, req *RestoreUserRequest, opts ...http.CallOption) (rsp *v1.Str, err error)
+	// SetAuthCache 设置全局认证配置缓存
+	SetAuthCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// StartProfileBackfill 启动单渠道用户资料补全，复用 Manage RBAC；只补空值，不创建用户或绑定。
 	StartProfileBackfill(ctx context.Context, req *StartProfileBackfillRequest, opts ...http.CallOption) (rsp *ProfileBackfillReply, err error)
 }
@@ -134,6 +311,24 @@ type BaseUserManagePlusHTTPClientImpl struct {
 
 func NewBaseUserManagePlusHTTPClient(client *http.Client) BaseUserManagePlusHTTPClient {
 	return &BaseUserManagePlusHTTPClientImpl{client}
+}
+
+// DelAuthCache 删除全局认证配置缓存
+func (c *BaseUserManagePlusHTTPClientImpl) DelAuthCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
+	var out v1.Bool
+	pattern := "/api/base/user/manage/auth/delCache"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseUserManagePlusDelAuthCache),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // DeleteThirdAccountSync 清理已完成批次的暂存资料，每次最多100条；不删除正式账号或操作审计。
@@ -154,8 +349,60 @@ func (c *BaseUserManagePlusHTTPClientImpl) DeleteThirdAccountSync(ctx context.Co
 	return &out, nil
 }
 
-// GetProfileBackfill 查询当前租户最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
-func (c *BaseUserManagePlusHTTPClientImpl) GetProfileBackfill(ctx context.Context, in *TargetTenantRequest, opts ...http.CallOption) (*ProfileBackfillReply, error) {
+// DetailAuth 获取全局认证配置详情
+func (c *BaseUserManagePlusHTTPClientImpl) DetailAuth(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*AuthDetailReply, error) {
+	var out AuthDetailReply
+	pattern := "/api/base/user/manage/auth/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseUserManagePlusDetailAuth),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditAuth 编辑全局认证配置
+func (c *BaseUserManagePlusHTTPClientImpl) EditAuth(ctx context.Context, in *EditAuthRequest, opts ...http.CallOption) (*AuthDetailReply, error) {
+	var out AuthDetailReply
+	pattern := "/api/base/user/manage/auth/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseUserManagePlusEditAuth),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetAuthCache 获取全局认证配置缓存
+func (c *BaseUserManagePlusHTTPClientImpl) GetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*AuthDetailReply, error) {
+	var out AuthDetailReply
+	pattern := "/api/base/user/manage/auth/getCache"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseUserManagePlusGetAuthCache),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetProfileBackfill 查询全局最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
+func (c *BaseUserManagePlusHTTPClientImpl) GetProfileBackfill(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*ProfileBackfillReply, error) {
 	var out ProfileBackfillReply
 	pattern := "/api/base/user/manage/user/profileBackfill"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
@@ -180,6 +427,60 @@ func (c *BaseUserManagePlusHTTPClientImpl) ProcessThirdAccountSync(ctx context.C
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseUserManagePlusProcessThirdAccountSync),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreApp 根据已确认归档重建停用应用，返回新的应用 ID。
+func (c *BaseUserManagePlusHTTPClientImpl) RestoreApp(ctx context.Context, in *RestoreAppRequest, opts ...http.CallOption) (*v1.Str, error) {
+	var out v1.Str
+	pattern := "/api/base/user/manage/app/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseUserManagePlusRestoreApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreUser 根据已确认归档重建停用用户，返回新的用户 ID。
+func (c *BaseUserManagePlusHTTPClientImpl) RestoreUser(ctx context.Context, in *RestoreUserRequest, opts ...http.CallOption) (*v1.Str, error) {
+	var out v1.Str
+	pattern := "/api/base/user/manage/user/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseUserManagePlusRestoreUser),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SetAuthCache 设置全局认证配置缓存
+func (c *BaseUserManagePlusHTTPClientImpl) SetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
+	var out v1.Bool
+	pattern := "/api/base/user/manage/auth/setCache"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseUserManagePlusSetAuthCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

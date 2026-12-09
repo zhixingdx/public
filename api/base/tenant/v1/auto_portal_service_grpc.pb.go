@@ -70,7 +70,7 @@ type BaseTenantPortalClient interface {
 	CountCoopRelationRequest(ctx context.Context, in *QueryCoopRelationRequestPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取协作关系申请列表
 	ListCoopRelationRequest(ctx context.Context, in *ListCoopRelationRequestPortalRequest, opts ...grpc.CallOption) (*CoopRelationRequestPortalListReply, error)
-	// 获取渠道表当前发布版本
+	// [免鉴权] 获取渠道表当前发布版本
 	CurrentRealm(ctx context.Context, in *OneRealmRequest, opts ...grpc.CallOption) (*RealmVersionPortalDetailReply, error)
 }
 
@@ -252,7 +252,7 @@ type BaseTenantPortalServer interface {
 	CountCoopRelationRequest(context.Context, *QueryCoopRelationRequestPortalRequest) (*v1.BigNum, error)
 	// 获取协作关系申请列表
 	ListCoopRelationRequest(context.Context, *ListCoopRelationRequestPortalRequest) (*CoopRelationRequestPortalListReply, error)
-	// 获取渠道表当前发布版本
+	// [免鉴权] 获取渠道表当前发布版本
 	CurrentRealm(context.Context, *OneRealmRequest) (*RealmVersionPortalDetailReply, error)
 	mustEmbedUnimplementedBaseTenantPortalServer()
 }

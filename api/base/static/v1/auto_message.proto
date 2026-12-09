@@ -3,14 +3,35 @@
 
 syntax = "proto3";
 package api.base.static;
+
+import "apicommon/v1/common.proto";
+import "base/static/v1/plus_message.proto";
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+import "temporal/api/workflowservice/v1/request_response.proto";
+
 option go_package = "github.com/zhixingdx/public/api/base/static/v1;static";
 option java_multiple_files = true;
 option java_package = "api.base.static";
-import "buf/validate/validate.proto";
-import "apicommon/v1/common.proto";
-import "google/protobuf/struct.proto";
-import "temporal/api/workflowservice/v1/request_response.proto";
-import "base/static/v1/plus_message.proto";
+
+// 恢复音频归档请求
+message RestoreAudioRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  // 资源所属租户 ID
+  string tenantID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+}
 
 message AudioDetailReply {
   // ID
@@ -23,12 +44,12 @@ message AudioDetailReply {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 扩展信息
@@ -41,11 +62,15 @@ message AudioDetailReply {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 标签
+  repeated string tagIDs = 250;
 
   // 边
 }
 
-message AudioMultiReply { repeated AudioDetailReply data = 1; }
+message AudioMultiReply {
+  repeated AudioDetailReply data = 1;
+}
 
 message AudioListReply {
   // 数据
@@ -62,79 +87,92 @@ message AudioListReply {
 
 message OneAudioRequest {
   // ID
-  string id = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiAudioRequest {
-  repeated string ids = 1 [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddAudioRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 4095}
+    (buf.validate.field).string = {max_len: 4095}
   ];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
 }
 
 message BatchAddAudioRequest {
-  repeated AddAudioRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddAudioRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message EditAudioRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [ (buf.validate.field).string = {max_len : 4095} ];
+  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
-  // 标签
-  repeated string tagIDs = 6;
-  // 标签 为空时忽略更新
-  bool tagIDsIgnoreUpdateIfEmpty = 621;
+  // 租户 ID
+  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
+  // 标签 为空时忽略更新
+  bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
 
 message BatchEditAudioRequest {
-  repeated EditAudioRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditAudioRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message QueryAudioRequest {
@@ -148,18 +186,20 @@ message QueryAudioRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -179,8 +219,6 @@ message QueryAudioRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -211,11 +249,16 @@ message QueryAudioRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -231,18 +274,20 @@ message ListAudioRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -262,8 +307,6 @@ message ListAudioRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -294,13 +337,37 @@ message ListAudioRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+// 恢复音频分类归档请求
+message RestoreAudioCategoryRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  // 资源所属租户 ID
+  string tenantID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
 }
 
 message AudioCategoryDetailReply {
@@ -312,6 +379,8 @@ message AudioCategoryDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 扩展信息
@@ -328,7 +397,9 @@ message AudioCategoryDetailReply {
   // 边
 }
 
-message AudioCategoryMultiReply { repeated AudioCategoryDetailReply data = 1; }
+message AudioCategoryMultiReply {
+  repeated AudioCategoryDetailReply data = 1;
+}
 
 message AudioCategoryListReply {
   // 数据
@@ -345,56 +416,69 @@ message AudioCategoryListReply {
 
 message OneAudioCategoryRequest {
   // ID
-  string id = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiAudioCategoryRequest {
-  repeated string ids = 1 [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddAudioCategoryRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
+  ];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
   ];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchAddAudioCategoryRequest {
-  repeated AddAudioCategoryRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddAudioCategoryRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message EditAudioCategoryRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
+  // 租户 ID
+  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchEditAudioCategoryRequest {
-  repeated EditAudioCategoryRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditAudioCategoryRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message QueryAudioCategoryRequest {
@@ -406,6 +490,8 @@ message QueryAudioCategoryRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
@@ -455,9 +541,12 @@ message QueryAudioCategoryRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -471,6 +560,8 @@ message ListAudioCategoryRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
@@ -520,11 +611,96 @@ message ListAudioCategoryRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllAudioCategoryRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+  // 备注
+  optional string remark = 214;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+// 恢复文件归档请求
+message RestoreFileRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  // 资源所属租户 ID
+  string tenantID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
 }
 
 message FileDetailReply {
@@ -538,12 +714,12 @@ message FileDetailReply {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 扩展信息
@@ -556,11 +732,15 @@ message FileDetailReply {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 标签
+  repeated string tagIDs = 250;
 
   // 边
 }
 
-message FileMultiReply { repeated FileDetailReply data = 1; }
+message FileMultiReply {
+  repeated FileDetailReply data = 1;
+}
 
 message FileListReply {
   // 数据
@@ -577,79 +757,92 @@ message FileListReply {
 
 message OneFileRequest {
   // ID
-  string id = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiFileRequest {
-  repeated string ids = 1 [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddFileRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 4095}
+    (buf.validate.field).string = {max_len: 4095}
   ];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
 }
 
 message BatchAddFileRequest {
-  repeated AddFileRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddFileRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message EditFileRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [ (buf.validate.field).string = {max_len : 4095} ];
+  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
-  // 标签
-  repeated string tagIDs = 6;
-  // 标签 为空时忽略更新
-  bool tagIDsIgnoreUpdateIfEmpty = 621;
+  // 租户 ID
+  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
+  // 标签 为空时忽略更新
+  bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
 
 message BatchEditFileRequest {
-  repeated EditFileRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditFileRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message QueryFileRequest {
@@ -663,18 +856,20 @@ message QueryFileRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -694,8 +889,6 @@ message QueryFileRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -726,11 +919,16 @@ message QueryFileRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -746,18 +944,20 @@ message ListFileRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -777,8 +977,6 @@ message ListFileRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -809,13 +1007,37 @@ message ListFileRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+// 恢复文件分类归档请求
+message RestoreFileCategoryRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  // 资源所属租户 ID
+  string tenantID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
 }
 
 message FileCategoryDetailReply {
@@ -827,6 +1049,8 @@ message FileCategoryDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 扩展信息
@@ -843,7 +1067,9 @@ message FileCategoryDetailReply {
   // 边
 }
 
-message FileCategoryMultiReply { repeated FileCategoryDetailReply data = 1; }
+message FileCategoryMultiReply {
+  repeated FileCategoryDetailReply data = 1;
+}
 
 message FileCategoryListReply {
   // 数据
@@ -860,56 +1086,69 @@ message FileCategoryListReply {
 
 message OneFileCategoryRequest {
   // ID
-  string id = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiFileCategoryRequest {
-  repeated string ids = 1 [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddFileCategoryRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
+  ];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
   ];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchAddFileCategoryRequest {
-  repeated AddFileCategoryRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddFileCategoryRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message EditFileCategoryRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
+  // 租户 ID
+  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchEditFileCategoryRequest {
-  repeated EditFileCategoryRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditFileCategoryRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message QueryFileCategoryRequest {
@@ -921,6 +1160,8 @@ message QueryFileCategoryRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
@@ -970,9 +1211,12 @@ message QueryFileCategoryRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -986,6 +1230,8 @@ message ListFileCategoryRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
@@ -1035,11 +1281,96 @@ message ListFileCategoryRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllFileCategoryRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+  // 备注
+  optional string remark = 214;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+// 恢复图片归档请求
+message RestoreImageRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  // 资源所属租户 ID
+  string tenantID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
 }
 
 message ImageDetailReply {
@@ -1053,12 +1384,12 @@ message ImageDetailReply {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 扩展信息
@@ -1071,11 +1402,15 @@ message ImageDetailReply {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 标签
+  repeated string tagIDs = 250;
 
   // 边
 }
 
-message ImageMultiReply { repeated ImageDetailReply data = 1; }
+message ImageMultiReply {
+  repeated ImageDetailReply data = 1;
+}
 
 message ImageListReply {
   // 数据
@@ -1092,79 +1427,92 @@ message ImageListReply {
 
 message OneImageRequest {
   // ID
-  string id = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiImageRequest {
-  repeated string ids = 1 [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddImageRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 4095}
+    (buf.validate.field).string = {max_len: 4095}
   ];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
 }
 
 message BatchAddImageRequest {
-  repeated AddImageRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddImageRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message EditImageRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [ (buf.validate.field).string = {max_len : 4095} ];
+  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
-  // 标签
-  repeated string tagIDs = 6;
-  // 标签 为空时忽略更新
-  bool tagIDsIgnoreUpdateIfEmpty = 621;
+  // 租户 ID
+  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
+  // 标签 为空时忽略更新
+  bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
 
 message BatchEditImageRequest {
-  repeated EditImageRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditImageRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message QueryImageRequest {
@@ -1178,18 +1526,20 @@ message QueryImageRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -1209,8 +1559,6 @@ message QueryImageRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -1241,11 +1589,16 @@ message QueryImageRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1261,18 +1614,20 @@ message ListImageRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -1292,8 +1647,6 @@ message ListImageRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -1324,13 +1677,37 @@ message ListImageRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+// 恢复图片分类归档请求
+message RestoreImageCategoryRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  // 资源所属租户 ID
+  string tenantID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
 }
 
 message ImageCategoryDetailReply {
@@ -1342,6 +1719,8 @@ message ImageCategoryDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 扩展信息
@@ -1358,7 +1737,9 @@ message ImageCategoryDetailReply {
   // 边
 }
 
-message ImageCategoryMultiReply { repeated ImageCategoryDetailReply data = 1; }
+message ImageCategoryMultiReply {
+  repeated ImageCategoryDetailReply data = 1;
+}
 
 message ImageCategoryListReply {
   // 数据
@@ -1375,56 +1756,69 @@ message ImageCategoryListReply {
 
 message OneImageCategoryRequest {
   // ID
-  string id = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiImageCategoryRequest {
-  repeated string ids = 1 [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddImageCategoryRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
+  ];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
   ];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchAddImageCategoryRequest {
-  repeated AddImageCategoryRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddImageCategoryRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message EditImageCategoryRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
+  // 租户 ID
+  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchEditImageCategoryRequest {
-  repeated EditImageCategoryRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditImageCategoryRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message QueryImageCategoryRequest {
@@ -1436,6 +1830,8 @@ message QueryImageCategoryRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
@@ -1485,9 +1881,12 @@ message QueryImageCategoryRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1501,6 +1900,8 @@ message ListImageCategoryRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
@@ -1550,9 +1951,75 @@ message ListImageCategoryRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllImageCategoryRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+  // 备注
+  optional string remark = 214;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1572,8 +2039,8 @@ message SecretDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 密钥ID
-  string secretID = 211;
+  // 租户 ID
+  string tenantID = 205;
   // 开关
   bool switch = 213;
   // 备注
@@ -1586,7 +2053,9 @@ message SecretDetailReply {
   // 边
 }
 
-message SecretMultiReply { repeated SecretDetailReply data = 1; }
+message SecretMultiReply {
+  repeated SecretDetailReply data = 1;
+}
 
 message SecretListReply {
   // 数据
@@ -1603,77 +2072,13 @@ message SecretListReply {
 
 message OneSecretRequest {
   // ID
-  string id = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiSecretRequest {
-  repeated string ids = 1 [ (buf.validate.field).repeated = {min_items : 1} ];
-}
-
-message AddSecretRequest {
-  // [必填] 名称
-  string name = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
-  ];
-  // [必填] 服务商
-  string provider = 3 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 63}
-  ];
-  // [必填] 默认配置
-  BucketConfig default = 4 [ (buf.validate.field).required = true ];
-  // [必填] 配置列表
-  repeated BucketConfig configs = 5 [ (buf.validate.field).required = true ];
-  // [必填] 密钥ID
-  string secretID = 211 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 127}
-  ];
-  // 密钥Key
-  optional string secretKey = 212
-      [ (buf.validate.field).string = {max_len : 255} ];
-  // 开关
-  bool switch = 213;
-  // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
-}
-
-message BatchAddSecretRequest {
-  repeated AddSecretRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
-}
-
-message EditSecretRequest {
-  // ID
-  string id = 1;
-  // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
-  // 服务商
-  optional string provider = 3 [ (buf.validate.field).string = {max_len : 63} ];
-  // 默认配置
-  BucketConfig default = 4;
-  // 配置列表
-  repeated BucketConfig configs = 5;
-  // 配置列表 为空时忽略更新
-  bool configsIgnoreUpdateIfEmpty = 601;
-  // 密钥ID
-  optional string secretID = 211
-      [ (buf.validate.field).string = {max_len : 127} ];
-  // 密钥Key
-  optional string secretKey = 212
-      [ (buf.validate.field).string = {max_len : 255} ];
-  // 开关
-  optional bool switch = 213;
-  // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
-}
-
-message BatchEditSecretRequest {
-  repeated EditSecretRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message QuerySecretRequest {
@@ -1683,18 +2088,12 @@ message QuerySecretRequest {
   optional string name = 2;
   // 服务商
   optional string provider = 3;
-  // 默认配置
-  BucketConfig default = 4;
-  // 配置列表
-  repeated BucketConfig configs = 5;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 密钥ID
-  optional string secretID = 211;
-  // 密钥Key
-  optional string secretKey = 212;
+  // 租户 ID
+  string tenantID = 205;
   // 开关
   optional bool switch = 213;
   // 备注
@@ -1730,12 +2129,6 @@ message QuerySecretRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
-  // 密钥ID 不等于
-  optional string secretIDNot = 4720;
-  // 密钥ID 包含
-  repeated string secretIDIn = 4721;
-  // 密钥ID 不包含
-  repeated string secretIDNotIn = 4722;
   // 备注 模糊匹配
   optional string remarkLike = 4787;
   // 创建人 不等于
@@ -1752,9 +2145,12 @@ message QuerySecretRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -1766,18 +2162,12 @@ message ListSecretRequest {
   optional string name = 2;
   // 服务商
   optional string provider = 3;
-  // 默认配置
-  BucketConfig default = 4;
-  // 配置列表
-  repeated BucketConfig configs = 5;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 密钥ID
-  optional string secretID = 211;
-  // 密钥Key
-  optional string secretKey = 212;
+  // 租户 ID
+  string tenantID = 205;
   // 开关
   optional bool switch = 213;
   // 备注
@@ -1813,12 +2203,6 @@ message ListSecretRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
-  // 密钥ID 不等于
-  optional string secretIDNot = 4720;
-  // 密钥ID 包含
-  repeated string secretIDIn = 4721;
-  // 密钥ID 不包含
-  repeated string secretIDNotIn = 4722;
   // 备注 模糊匹配
   optional string remarkLike = 4787;
   // 创建人 不等于
@@ -1835,11 +2219,104 @@ message ListSecretRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllSecretRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 服务商
+  optional string provider = 3;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+  // 开关
+  optional bool switch = 213;
+  // 备注
+  optional string remark = 214;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message SecretPortalSwitchRequest {
+  optional bool switch = 1;
+}
+
+// 恢复标签归档请求
+message RestoreTagRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  // 资源所属租户 ID
+  string tenantID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
 }
 
 message TagDetailReply {
@@ -1851,6 +2328,8 @@ message TagDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 扩展信息
@@ -1867,7 +2346,9 @@ message TagDetailReply {
   // 边
 }
 
-message TagMultiReply { repeated TagDetailReply data = 1; }
+message TagMultiReply {
+  repeated TagDetailReply data = 1;
+}
 
 message TagListReply {
   // 数据
@@ -1884,56 +2365,69 @@ message TagListReply {
 
 message OneTagRequest {
   // ID
-  string id = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiTagRequest {
-  repeated string ids = 1 [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddTagRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
+  ];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
   ];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchAddTagRequest {
-  repeated AddTagRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddTagRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message EditTagRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
+  // 租户 ID
+  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchEditTagRequest {
-  repeated EditTagRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditTagRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message QueryTagRequest {
@@ -1945,6 +2439,8 @@ message QueryTagRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
@@ -1994,9 +2490,12 @@ message QueryTagRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2010,6 +2509,8 @@ message ListTagRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
@@ -2059,9 +2560,75 @@ message ListTagRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllTagRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+  // 备注
+  optional string remark = 214;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2111,7 +2678,9 @@ message UploadTaskDetailReply {
   // 边
 }
 
-message UploadTaskMultiReply { repeated UploadTaskDetailReply data = 1; }
+message UploadTaskMultiReply {
+  repeated UploadTaskDetailReply data = 1;
+}
 
 message UploadTaskListReply {
   // 数据
@@ -2128,50 +2697,60 @@ message UploadTaskListReply {
 
 message OneUploadTaskRequest {
   // ID
-  string id = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiUploadTaskRequest {
-  repeated string ids = 1 [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddUploadTaskRequest {
   // [必填] 源文件 URL
   string sourceURL = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 1023}
+    (buf.validate.field).string = {max_len: 4095}
   ];
   // 桶名
-  optional string bucket = 4 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string bucket = 4 [(buf.validate.field).string = {max_len: 127}];
   // [必填] 服务
   string service = 5 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 127}
   ];
   // 目录
-  optional string dir = 6 [ (buf.validate.field).string = {max_len : 127} ];
+  optional string dir = 6 [(buf.validate.field).string = {max_len: 127}];
   // 是否私有
   optional bool private = 7;
   // 最大文件大小限制（字节）
   optional int64 maxSize = 8;
   // 是否临时上传（对象写入临时目录前缀）
   optional bool temporary = 13;
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
   // workflow 配置
   temporal.api.workflowservice.v1.StartWorkflowExecutionRequest workflowOptions = 224;
 }
 
 message BatchAddUploadTaskRequest {
-  repeated AddUploadTaskRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddUploadTaskRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message QueryUploadTaskRequest {
   // ID
   optional string id = 1;
-  // 任务状态
-  // 取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
-  optional string status = 2 [ (buf.validate.field).string = {
-    in : [
+  // 任务状态 取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+  optional string status = 2 [(buf.validate.field).string = {
+    in: [
       "pending",
       "assigned",
       "inProgress",
@@ -2180,7 +2759,7 @@ message QueryUploadTaskRequest {
       "overdue",
       "failed"
     ]
-  } ];
+  }];
   // 源文件 URL
   optional string sourceURL = 3;
   // 桶名
@@ -2209,6 +2788,8 @@ message QueryUploadTaskRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 创建人
   optional string creatorByStaff = 220;
 
@@ -2218,11 +2799,9 @@ message QueryUploadTaskRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  // 任务状态 包含
-  // 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+  // 任务状态 包含 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
   repeated string statusIn = 541;
-  // 任务状态 不包含
-  // 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+  // 任务状态 不包含 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
   repeated string statusNotIn = 542;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -2248,9 +2827,12 @@ message QueryUploadTaskRequest {
   repeated string creatorByStaffNotIn = 4902;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2258,10 +2840,9 @@ message QueryUploadTaskRequest {
 message ListUploadTaskRequest {
   // ID
   optional string id = 1;
-  // 任务状态
-  // 取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
-  optional string status = 2 [ (buf.validate.field).string = {
-    in : [
+  // 任务状态 取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+  optional string status = 2 [(buf.validate.field).string = {
+    in: [
       "pending",
       "assigned",
       "inProgress",
@@ -2270,7 +2851,7 @@ message ListUploadTaskRequest {
       "overdue",
       "failed"
     ]
-  } ];
+  }];
   // 源文件 URL
   optional string sourceURL = 3;
   // 桶名
@@ -2299,6 +2880,8 @@ message ListUploadTaskRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 创建人
   optional string creatorByStaff = 220;
 
@@ -2308,11 +2891,9 @@ message ListUploadTaskRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  // 任务状态 包含
-  // 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+  // 任务状态 包含 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
   repeated string statusIn = 541;
-  // 任务状态 不包含
-  // 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+  // 任务状态 不包含 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
   repeated string statusNotIn = 542;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -2338,11 +2919,33 @@ message ListUploadTaskRequest {
   repeated string creatorByStaffNotIn = 4902;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+// 恢复视频归档请求
+message RestoreVideoRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  // 资源所属租户 ID
+  string tenantID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
 }
 
 message VideoDetailReply {
@@ -2356,12 +2959,12 @@ message VideoDetailReply {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 扩展信息
@@ -2374,11 +2977,15 @@ message VideoDetailReply {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 标签
+  repeated string tagIDs = 250;
 
   // 边
 }
 
-message VideoMultiReply { repeated VideoDetailReply data = 1; }
+message VideoMultiReply {
+  repeated VideoDetailReply data = 1;
+}
 
 message VideoListReply {
   // 数据
@@ -2395,79 +3002,92 @@ message VideoListReply {
 
 message OneVideoRequest {
   // ID
-  string id = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiVideoRequest {
-  repeated string ids = 1 [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddVideoRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
   ];
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 4095}
+    (buf.validate.field).string = {max_len: 4095}
   ];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
 }
 
 message BatchAddVideoRequest {
-  repeated AddVideoRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddVideoRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message EditVideoRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [ (buf.validate.field).string = {max_len : 4095} ];
+  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
   // 格式
-  optional string format = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
   // 分类
   repeated string categoryIDs = 5;
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
-  // 标签
-  repeated string tagIDs = 6;
-  // 标签 为空时忽略更新
-  bool tagIDsIgnoreUpdateIfEmpty = 621;
+  // 租户 ID
+  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  // 标签
+  repeated string tagIDs = 250;
+  // 标签 为空时忽略更新
+  bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
 
 message BatchEditVideoRequest {
-  repeated EditVideoRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditVideoRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message QueryVideoRequest {
@@ -2481,18 +3101,20 @@ message QueryVideoRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -2512,8 +3134,6 @@ message QueryVideoRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -2544,11 +3164,16 @@ message QueryVideoRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2564,18 +3189,20 @@ message ListVideoRequest {
   optional string format = 4;
   // 分类
   repeated string categoryIDs = 5;
-  // 标签
-  repeated string tagIDs = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 标签
+  repeated string tagIDs = 250;
 
   // ID 不等于
   optional string idNot = 520;
@@ -2595,8 +3222,6 @@ message ListVideoRequest {
   repeated string formatNotIn = 582;
   // 分类 包含且
   repeated string categoryIDsAnd = 609;
-  // 标签 包含且
-  repeated string tagIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -2627,13 +3252,37 @@ message ListVideoRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 标签 包含且
+  repeated string tagIDsAnd = 5509;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+// 恢复视频分类归档请求
+message RestoreVideoCategoryRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  // 资源所属租户 ID
+  string tenantID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
 }
 
 message VideoCategoryDetailReply {
@@ -2645,6 +3294,8 @@ message VideoCategoryDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 扩展信息
@@ -2661,7 +3312,9 @@ message VideoCategoryDetailReply {
   // 边
 }
 
-message VideoCategoryMultiReply { repeated VideoCategoryDetailReply data = 1; }
+message VideoCategoryMultiReply {
+  repeated VideoCategoryDetailReply data = 1;
+}
 
 message VideoCategoryListReply {
   // 数据
@@ -2678,56 +3331,69 @@ message VideoCategoryListReply {
 
 message OneVideoCategoryRequest {
   // ID
-  string id = 1 [ (buf.validate.field).string = {min_len : 1} ];
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message MultiVideoCategoryRequest {
-  repeated string ids = 1 [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message AddVideoCategoryRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 255}
+    (buf.validate.field).string = {max_len: 255}
+  ];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
   ];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchAddVideoCategoryRequest {
-  repeated AddVideoCategoryRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated AddVideoCategoryRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message EditVideoCategoryRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [ (buf.validate.field).string = {max_len : 255} ];
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
+  // 租户 ID
+  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
   // 备注
-  optional string remark = 214
-      [ (buf.validate.field).string = {max_len : 1023} ];
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218
-      [ (buf.validate.field).string = {max_len : 2047} ];
+  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 message BatchEditVideoCategoryRequest {
-  repeated EditVideoCategoryRequest data = 1
-      [ (buf.validate.field).repeated = {min_items : 1} ];
+  repeated EditVideoCategoryRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  // [必填] 租户 ID
+  string tenantID = 205 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 63}
+  ];
 }
 
 message QueryVideoCategoryRequest {
@@ -2739,6 +3405,8 @@ message QueryVideoCategoryRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
@@ -2788,9 +3456,12 @@ message QueryVideoCategoryRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 条数
-  optional int32 limit = 101;
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 偏移数
-  optional int64 offset = 102;
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -2804,6 +3475,8 @@ message ListVideoCategoryRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
   // 备注
   optional string remark = 214;
   // 创建人
@@ -2853,9 +3526,75 @@ message ListVideoCategoryRequest {
   repeated string updaterByStaffNotIn = 4922;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AllVideoCategoryRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+  // 备注
+  optional string remark = 214;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 名称 模糊不匹配
+  optional string nameNotLike = 548;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }

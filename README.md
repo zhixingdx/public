@@ -35,7 +35,7 @@ yimoka version
 ```sh
 go mod tidy
 cd backend/edu/course
-yimoka gen --backend-only -c config.yaml
+yimoka gen -c config.yaml
 go mod tidy
 go tool wire ./cmd/app
 go build ./cmd/app

@@ -30,29 +30,25 @@ var File_base_user_v1_auto_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_user_v1_auto_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"&base/user/v1/auto_portal_service.proto\x12\rapi.base.user\x1a\x19apicommon/v1/common.proto\x1a&base/user/v1/auto_portal_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x85\x03\n" +
+	"&base/user/v1/auto_portal_service.proto\x12\rapi.base.user\x1a\x19apicommon/v1/common.proto\x1a\x1fbase/user/v1/auto_message.proto\x1a&base/user/v1/auto_portal_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x84\x02\n" +
 	"\x0eBaseUserPortal\x12[\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/base/user/portal/health\x12\x9a\x01\n" +
-	"\x13GetAppCacheByDomain\x12*.api.base.user.OneAppByDomainPortalRequest\x1a#.api.base.user.AppPortalDetailReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/user/portal/app/getCacheByDomain\x12y\n" +
-	"\fGetAuthCache\x12\x16.google.protobuf.Empty\x1a$.api.base.user.AuthPortalDetailReply\"+\x82\xd3\xe4\x93\x02%\x12#/api/base/user/portal/auth/getCacheBD\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/base/user/portal/health\x12\x94\x01\n" +
+	"\x13GetAppCacheByDomain\x12$.api.base.user.OneAppByDomainRequest\x1a#.api.base.user.AppPortalDetailReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/user/portal/app/getCacheByDomainBD\n" +
 	"\rapi.base.userP\x01Z1github.com/zhixingdx/public/api/base/user/v1;userb\x06proto3"
 
 var file_base_user_v1_auto_portal_service_proto_goTypes = []any{
-	(*emptypb.Empty)(nil),               // 0: google.protobuf.Empty
-	(*OneAppByDomainPortalRequest)(nil), // 1: api.base.user.OneAppByDomainPortalRequest
-	(*v1.Bool)(nil),                     // 2: api.apicommon.Bool
-	(*AppPortalDetailReply)(nil),        // 3: api.base.user.AppPortalDetailReply
-	(*AuthPortalDetailReply)(nil),       // 4: api.base.user.AuthPortalDetailReply
+	(*emptypb.Empty)(nil),         // 0: google.protobuf.Empty
+	(*OneAppByDomainRequest)(nil), // 1: api.base.user.OneAppByDomainRequest
+	(*v1.Bool)(nil),               // 2: api.apicommon.Bool
+	(*AppPortalDetailReply)(nil),  // 3: api.base.user.AppPortalDetailReply
 }
 var file_base_user_v1_auto_portal_service_proto_depIdxs = []int32{
 	0, // 0: api.base.user.BaseUserPortal.Health:input_type -> google.protobuf.Empty
-	1, // 1: api.base.user.BaseUserPortal.GetAppCacheByDomain:input_type -> api.base.user.OneAppByDomainPortalRequest
-	0, // 2: api.base.user.BaseUserPortal.GetAuthCache:input_type -> google.protobuf.Empty
-	2, // 3: api.base.user.BaseUserPortal.Health:output_type -> api.apicommon.Bool
-	3, // 4: api.base.user.BaseUserPortal.GetAppCacheByDomain:output_type -> api.base.user.AppPortalDetailReply
-	4, // 5: api.base.user.BaseUserPortal.GetAuthCache:output_type -> api.base.user.AuthPortalDetailReply
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
+	1, // 1: api.base.user.BaseUserPortal.GetAppCacheByDomain:input_type -> api.base.user.OneAppByDomainRequest
+	2, // 2: api.base.user.BaseUserPortal.Health:output_type -> api.apicommon.Bool
+	3, // 3: api.base.user.BaseUserPortal.GetAppCacheByDomain:output_type -> api.base.user.AppPortalDetailReply
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -63,6 +59,7 @@ func file_base_user_v1_auto_portal_service_proto_init() {
 	if File_base_user_v1_auto_portal_service_proto != nil {
 		return
 	}
+	file_base_user_v1_auto_message_proto_init()
 	file_base_user_v1_auto_portal_message_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{

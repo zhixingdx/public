@@ -30,8 +30,3 @@ func (Summary) Fields() []ent.Field {
 			}),
 	}
 }
-
-// Index _
-func (Summary) Index() []ent.Index {
-	return []ent.Index{}
-}

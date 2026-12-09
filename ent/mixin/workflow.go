@@ -22,30 +22,33 @@ type WorkflowOptions struct {
 
 // Fields _
 func (WorkflowOptions) Fields() []ent.Field {
-	return []ent.Field{
-		field.String("workflowOptions").
-			GoType(&workflowservice.StartWorkflowExecutionRequest{}).
-			SchemaType(map[string]string{dialect.MySQL: "json", dialect.Postgres: "jsonb", dialect.SQLite: "json"}).
-			ValueScanner(workflowRequestJSON).
-			Optional().
-			DefaultFunc(func() *workflowservice.StartWorkflowExecutionRequest {
-				return &workflowservice.StartWorkflowExecutionRequest{}
-			}).
-			Comment("workflow 配置").
-			Annotations(ann.Field{
-				PbIndex: 224,
-				Query:   ann.FieldQuery{Disabled: true},
-				PB: ann.FieldPB{
-					Package: "temporal.api.workflowservice.v1",
-					Import:  "temporal/api/workflowservice/v1/request_response.proto",
-				},
-				NotPortalAdd:         true,
-				NotPortalEdit:        true,
-				NotPortalQuery:       true,
-				NotPortalQueryReply:  true,
-				NotPortalDetailReply: true,
-			}),
-	}
+	return []ent.Field{WorkflowRequestField("workflowOptions", 224)}
+}
+
+// WorkflowRequestField 保存官方启动请求并通过 ProtoJSON 还原 oneof 字段。
+func WorkflowRequestField(name string, index int) ent.Field {
+	return field.String(name).
+		GoType(&workflowservice.StartWorkflowExecutionRequest{}).
+		SchemaType(map[string]string{dialect.MySQL: "json", dialect.Postgres: "jsonb", dialect.SQLite: "json"}).
+		ValueScanner(workflowRequestJSON).
+		Optional().
+		DefaultFunc(func() *workflowservice.StartWorkflowExecutionRequest {
+			return &workflowservice.StartWorkflowExecutionRequest{}
+		}).
+		Comment("workflow 配置").
+		Annotations(ann.Field{
+			PbIndex: index,
+			Query:   ann.FieldQuery{Disabled: true},
+			PB: ann.FieldPB{
+				Package: "temporal.api.workflowservice.v1",
+				Import:  "temporal/api/workflowservice/v1/request_response.proto",
+			},
+			NotPortalAdd:         true,
+			NotPortalEdit:        true,
+			NotPortalQuery:       true,
+			NotPortalQueryReply:  true,
+			NotPortalDetailReply: true,
+		})
 }
 
 // Ent 的默认 JSON 编码无法回读 Protobuf oneof；数据库使用官方 ProtoJSON。

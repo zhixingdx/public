@@ -20,92 +20,74 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationBaseIamPortalAddDepartment = "/api.base.iam.BaseIamPortal/AddDepartment"
+const OperationBaseIamPortalAddGroup = "/api.base.iam.BaseIamPortal/AddGroup"
 const OperationBaseIamPortalAddGroupRel = "/api.base.iam.BaseIamPortal/AddGroupRel"
 const OperationBaseIamPortalAddPrivateRole = "/api.base.iam.BaseIamPortal/AddPrivateRole"
 const OperationBaseIamPortalAddStaff = "/api.base.iam.BaseIamPortal/AddStaff"
-const OperationBaseIamPortalAddUserGroup = "/api.base.iam.BaseIamPortal/AddUserGroup"
+const OperationBaseIamPortalAllDepartment = "/api.base.iam.BaseIamPortal/AllDepartment"
+const OperationBaseIamPortalAllGroup = "/api.base.iam.BaseIamPortal/AllGroup"
 const OperationBaseIamPortalAllGroupRel = "/api.base.iam.BaseIamPortal/AllGroupRel"
 const OperationBaseIamPortalAllPrivateRole = "/api.base.iam.BaseIamPortal/AllPrivateRole"
-const OperationBaseIamPortalAllUserGroup = "/api.base.iam.BaseIamPortal/AllUserGroup"
+const OperationBaseIamPortalAllStaff = "/api.base.iam.BaseIamPortal/AllStaff"
 const OperationBaseIamPortalBatchAddDepartment = "/api.base.iam.BaseIamPortal/BatchAddDepartment"
+const OperationBaseIamPortalBatchAddGroup = "/api.base.iam.BaseIamPortal/BatchAddGroup"
 const OperationBaseIamPortalBatchAddGroupRel = "/api.base.iam.BaseIamPortal/BatchAddGroupRel"
 const OperationBaseIamPortalBatchAddPrivateRole = "/api.base.iam.BaseIamPortal/BatchAddPrivateRole"
 const OperationBaseIamPortalBatchAddStaff = "/api.base.iam.BaseIamPortal/BatchAddStaff"
-const OperationBaseIamPortalBatchAddUserGroup = "/api.base.iam.BaseIamPortal/BatchAddUserGroup"
 const OperationBaseIamPortalBatchEditDepartment = "/api.base.iam.BaseIamPortal/BatchEditDepartment"
+const OperationBaseIamPortalBatchEditGroup = "/api.base.iam.BaseIamPortal/BatchEditGroup"
 const OperationBaseIamPortalBatchEditGroupRel = "/api.base.iam.BaseIamPortal/BatchEditGroupRel"
 const OperationBaseIamPortalBatchEditPrivateRole = "/api.base.iam.BaseIamPortal/BatchEditPrivateRole"
 const OperationBaseIamPortalBatchEditStaff = "/api.base.iam.BaseIamPortal/BatchEditStaff"
-const OperationBaseIamPortalBatchEditUserGroup = "/api.base.iam.BaseIamPortal/BatchEditUserGroup"
 const OperationBaseIamPortalCountDepartmentCrossTenant = "/api.base.iam.BaseIamPortal/CountDepartmentCrossTenant"
 const OperationBaseIamPortalCountStaff = "/api.base.iam.BaseIamPortal/CountStaff"
 const OperationBaseIamPortalCountStaffCrossTenant = "/api.base.iam.BaseIamPortal/CountStaffCrossTenant"
 const OperationBaseIamPortalDelDepartment = "/api.base.iam.BaseIamPortal/DelDepartment"
+const OperationBaseIamPortalDelGroup = "/api.base.iam.BaseIamPortal/DelGroup"
 const OperationBaseIamPortalDelGroupRel = "/api.base.iam.BaseIamPortal/DelGroupRel"
-const OperationBaseIamPortalDelOneDepartment = "/api.base.iam.BaseIamPortal/DelOneDepartment"
-const OperationBaseIamPortalDelOneGroupRel = "/api.base.iam.BaseIamPortal/DelOneGroupRel"
-const OperationBaseIamPortalDelOnePrivateRole = "/api.base.iam.BaseIamPortal/DelOnePrivateRole"
-const OperationBaseIamPortalDelOneStaff = "/api.base.iam.BaseIamPortal/DelOneStaff"
-const OperationBaseIamPortalDelOneUserGroup = "/api.base.iam.BaseIamPortal/DelOneUserGroup"
 const OperationBaseIamPortalDelPrivateRole = "/api.base.iam.BaseIamPortal/DelPrivateRole"
 const OperationBaseIamPortalDelStaff = "/api.base.iam.BaseIamPortal/DelStaff"
-const OperationBaseIamPortalDelUserGroup = "/api.base.iam.BaseIamPortal/DelUserGroup"
 const OperationBaseIamPortalDetailDepartment = "/api.base.iam.BaseIamPortal/DetailDepartment"
 const OperationBaseIamPortalDetailDepartmentCrossTenant = "/api.base.iam.BaseIamPortal/DetailDepartmentCrossTenant"
+const OperationBaseIamPortalDetailGroup = "/api.base.iam.BaseIamPortal/DetailGroup"
 const OperationBaseIamPortalDetailGroupRel = "/api.base.iam.BaseIamPortal/DetailGroupRel"
 const OperationBaseIamPortalDetailPrivateRole = "/api.base.iam.BaseIamPortal/DetailPrivateRole"
 const OperationBaseIamPortalDetailStaff = "/api.base.iam.BaseIamPortal/DetailStaff"
 const OperationBaseIamPortalDetailStaffCrossTenant = "/api.base.iam.BaseIamPortal/DetailStaffCrossTenant"
-const OperationBaseIamPortalDetailUserGroup = "/api.base.iam.BaseIamPortal/DetailUserGroup"
 const OperationBaseIamPortalDisableDepartment = "/api.base.iam.BaseIamPortal/DisableDepartment"
+const OperationBaseIamPortalDisableGroup = "/api.base.iam.BaseIamPortal/DisableGroup"
 const OperationBaseIamPortalDisableGroupRel = "/api.base.iam.BaseIamPortal/DisableGroupRel"
-const OperationBaseIamPortalDisableOneDepartment = "/api.base.iam.BaseIamPortal/DisableOneDepartment"
-const OperationBaseIamPortalDisableOneGroupRel = "/api.base.iam.BaseIamPortal/DisableOneGroupRel"
-const OperationBaseIamPortalDisableOneStaff = "/api.base.iam.BaseIamPortal/DisableOneStaff"
-const OperationBaseIamPortalDisableOneUserGroup = "/api.base.iam.BaseIamPortal/DisableOneUserGroup"
 const OperationBaseIamPortalDisableStaff = "/api.base.iam.BaseIamPortal/DisableStaff"
-const OperationBaseIamPortalDisableUserGroup = "/api.base.iam.BaseIamPortal/DisableUserGroup"
 const OperationBaseIamPortalEditDepartment = "/api.base.iam.BaseIamPortal/EditDepartment"
+const OperationBaseIamPortalEditGroup = "/api.base.iam.BaseIamPortal/EditGroup"
 const OperationBaseIamPortalEditGroupRel = "/api.base.iam.BaseIamPortal/EditGroupRel"
 const OperationBaseIamPortalEditPrivateRole = "/api.base.iam.BaseIamPortal/EditPrivateRole"
 const OperationBaseIamPortalEditStaff = "/api.base.iam.BaseIamPortal/EditStaff"
-const OperationBaseIamPortalEditUserGroup = "/api.base.iam.BaseIamPortal/EditUserGroup"
 const OperationBaseIamPortalEnableDepartment = "/api.base.iam.BaseIamPortal/EnableDepartment"
+const OperationBaseIamPortalEnableGroup = "/api.base.iam.BaseIamPortal/EnableGroup"
 const OperationBaseIamPortalEnableGroupRel = "/api.base.iam.BaseIamPortal/EnableGroupRel"
-const OperationBaseIamPortalEnableOneDepartment = "/api.base.iam.BaseIamPortal/EnableOneDepartment"
-const OperationBaseIamPortalEnableOneGroupRel = "/api.base.iam.BaseIamPortal/EnableOneGroupRel"
-const OperationBaseIamPortalEnableOneStaff = "/api.base.iam.BaseIamPortal/EnableOneStaff"
-const OperationBaseIamPortalEnableOneUserGroup = "/api.base.iam.BaseIamPortal/EnableOneUserGroup"
 const OperationBaseIamPortalEnableStaff = "/api.base.iam.BaseIamPortal/EnableStaff"
-const OperationBaseIamPortalEnableUserGroup = "/api.base.iam.BaseIamPortal/EnableUserGroup"
-const OperationBaseIamPortalGetConfCacheByName = "/api.base.iam.BaseIamPortal/GetConfCacheByName"
 const OperationBaseIamPortalGetDepartmentAllCache = "/api.base.iam.BaseIamPortal/GetDepartmentAllCache"
+const OperationBaseIamPortalGetGroupAllCache = "/api.base.iam.BaseIamPortal/GetGroupAllCache"
 const OperationBaseIamPortalGetGroupRelAllCache = "/api.base.iam.BaseIamPortal/GetGroupRelAllCache"
-const OperationBaseIamPortalGetPoliciesAllCache = "/api.base.iam.BaseIamPortal/GetPoliciesAllCache"
 const OperationBaseIamPortalGetStaffAllCache = "/api.base.iam.BaseIamPortal/GetStaffAllCache"
 const OperationBaseIamPortalGetStaffCache = "/api.base.iam.BaseIamPortal/GetStaffCache"
-const OperationBaseIamPortalGetTagAllCache = "/api.base.iam.BaseIamPortal/GetTagAllCache"
-const OperationBaseIamPortalGetTagCache = "/api.base.iam.BaseIamPortal/GetTagCache"
-const OperationBaseIamPortalGetUserGroupAllCache = "/api.base.iam.BaseIamPortal/GetUserGroupAllCache"
 const OperationBaseIamPortalHealth = "/api.base.iam.BaseIamPortal/Health"
 const OperationBaseIamPortalListDepartment = "/api.base.iam.BaseIamPortal/ListDepartment"
 const OperationBaseIamPortalListDepartmentCrossTenant = "/api.base.iam.BaseIamPortal/ListDepartmentCrossTenant"
+const OperationBaseIamPortalListGroup = "/api.base.iam.BaseIamPortal/ListGroup"
 const OperationBaseIamPortalListGroupRel = "/api.base.iam.BaseIamPortal/ListGroupRel"
 const OperationBaseIamPortalListPrivateRole = "/api.base.iam.BaseIamPortal/ListPrivateRole"
 const OperationBaseIamPortalListStaff = "/api.base.iam.BaseIamPortal/ListStaff"
 const OperationBaseIamPortalListStaffCrossTenant = "/api.base.iam.BaseIamPortal/ListStaffCrossTenant"
-const OperationBaseIamPortalListTag = "/api.base.iam.BaseIamPortal/ListTag"
-const OperationBaseIamPortalListUserGroup = "/api.base.iam.BaseIamPortal/ListUserGroup"
-const OperationBaseIamPortalMGetConfCacheByName = "/api.base.iam.BaseIamPortal/MGetConfCacheByName"
 const OperationBaseIamPortalMGetStaffCache = "/api.base.iam.BaseIamPortal/MGetStaffCache"
-const OperationBaseIamPortalMGetTagCache = "/api.base.iam.BaseIamPortal/MGetTagCache"
 const OperationBaseIamPortalMultiDepartment = "/api.base.iam.BaseIamPortal/MultiDepartment"
 const OperationBaseIamPortalMultiDepartmentCrossTenant = "/api.base.iam.BaseIamPortal/MultiDepartmentCrossTenant"
+const OperationBaseIamPortalMultiGroup = "/api.base.iam.BaseIamPortal/MultiGroup"
 const OperationBaseIamPortalMultiGroupRel = "/api.base.iam.BaseIamPortal/MultiGroupRel"
 const OperationBaseIamPortalMultiPrivateRole = "/api.base.iam.BaseIamPortal/MultiPrivateRole"
 const OperationBaseIamPortalMultiStaff = "/api.base.iam.BaseIamPortal/MultiStaff"
 const OperationBaseIamPortalMultiStaffCrossTenant = "/api.base.iam.BaseIamPortal/MultiStaffCrossTenant"
-const OperationBaseIamPortalMultiUserGroup = "/api.base.iam.BaseIamPortal/MultiUserGroup"
 const OperationBaseIamPortalPublicAllStaff = "/api.base.iam.BaseIamPortal/PublicAllStaff"
 const OperationBaseIamPortalPublicDetailStaff = "/api.base.iam.BaseIamPortal/PublicDetailStaff"
 const OperationBaseIamPortalPublicListStaff = "/api.base.iam.BaseIamPortal/PublicListStaff"
@@ -113,59 +95,63 @@ const OperationBaseIamPortalPublicMultiStaff = "/api.base.iam.BaseIamPortal/Publ
 const OperationBaseIamPortalPublicQueryStaff = "/api.base.iam.BaseIamPortal/PublicQueryStaff"
 const OperationBaseIamPortalQueryDepartment = "/api.base.iam.BaseIamPortal/QueryDepartment"
 const OperationBaseIamPortalQueryDepartmentCrossTenant = "/api.base.iam.BaseIamPortal/QueryDepartmentCrossTenant"
+const OperationBaseIamPortalQueryGroup = "/api.base.iam.BaseIamPortal/QueryGroup"
 const OperationBaseIamPortalQueryGroupRel = "/api.base.iam.BaseIamPortal/QueryGroupRel"
 const OperationBaseIamPortalQueryOneDepartment = "/api.base.iam.BaseIamPortal/QueryOneDepartment"
 const OperationBaseIamPortalQueryOneDepartmentCrossTenant = "/api.base.iam.BaseIamPortal/QueryOneDepartmentCrossTenant"
+const OperationBaseIamPortalQueryOneGroup = "/api.base.iam.BaseIamPortal/QueryOneGroup"
 const OperationBaseIamPortalQueryOneGroupRel = "/api.base.iam.BaseIamPortal/QueryOneGroupRel"
 const OperationBaseIamPortalQueryOnePrivateRole = "/api.base.iam.BaseIamPortal/QueryOnePrivateRole"
 const OperationBaseIamPortalQueryOneStaff = "/api.base.iam.BaseIamPortal/QueryOneStaff"
 const OperationBaseIamPortalQueryOneStaffCrossTenant = "/api.base.iam.BaseIamPortal/QueryOneStaffCrossTenant"
-const OperationBaseIamPortalQueryOneUserGroup = "/api.base.iam.BaseIamPortal/QueryOneUserGroup"
 const OperationBaseIamPortalQueryPrivateRole = "/api.base.iam.BaseIamPortal/QueryPrivateRole"
 const OperationBaseIamPortalQueryStaff = "/api.base.iam.BaseIamPortal/QueryStaff"
 const OperationBaseIamPortalQueryStaffCrossTenant = "/api.base.iam.BaseIamPortal/QueryStaffCrossTenant"
-const OperationBaseIamPortalQueryTag = "/api.base.iam.BaseIamPortal/QueryTag"
-const OperationBaseIamPortalQueryUserGroup = "/api.base.iam.BaseIamPortal/QueryUserGroup"
-const OperationBaseIamPortalTreeCacheRole = "/api.base.iam.BaseIamPortal/TreeCacheRole"
-const OperationBaseIamPortalTreeRole = "/api.base.iam.BaseIamPortal/TreeRole"
+const OperationBaseIamPortalRestoreDepartment = "/api.base.iam.BaseIamPortal/RestoreDepartment"
+const OperationBaseIamPortalRestoreGroup = "/api.base.iam.BaseIamPortal/RestoreGroup"
+const OperationBaseIamPortalRestoreStaff = "/api.base.iam.BaseIamPortal/RestoreStaff"
 
 type BaseIamPortalHTTPServer interface {
 	// AddDepartment 添加部门
 	AddDepartment(context.Context, *AddDepartmentPortalRequest) (*DepartmentPortalDetailReply, error)
-	// AddGroupRel 添加用户组员工关系
+	// AddGroup 添加员工组
+	AddGroup(context.Context, *AddGroupPortalRequest) (*GroupPortalDetailReply, error)
+	// AddGroupRel 添加员工组成员关系
 	AddGroupRel(context.Context, *AddGroupRelPortalRequest) (*GroupRelPortalDetailReply, error)
 	// AddPrivateRole 添加私有角色
 	AddPrivateRole(context.Context, *AddPrivateRolePortalRequest) (*PrivateRolePortalDetailReply, error)
 	// AddStaff 添加人员
 	AddStaff(context.Context, *AddStaffPortalRequest) (*StaffPortalDetailReply, error)
-	// AddUserGroup 添加用户组
-	AddUserGroup(context.Context, *AddUserGroupPortalRequest) (*UserGroupPortalDetailReply, error)
-	// AllGroupRel 获取所有用户组员工关系
-	AllGroupRel(context.Context, *emptypb.Empty) (*GroupRelPortalMultiReply, error)
+	// AllDepartment 获取所有部门
+	AllDepartment(context.Context, *AllDepartmentPortalRequest) (*DepartmentPortalMultiReply, error)
+	// AllGroup 获取所有员工组
+	AllGroup(context.Context, *AllGroupPortalRequest) (*GroupPortalMultiReply, error)
+	// AllGroupRel 获取所有员工组成员关系
+	AllGroupRel(context.Context, *AllGroupRelPortalRequest) (*GroupRelPortalMultiReply, error)
 	// AllPrivateRole 获取所有私有角色
-	AllPrivateRole(context.Context, *emptypb.Empty) (*PrivateRolePortalMultiReply, error)
-	// AllUserGroup 获取所有用户组
-	AllUserGroup(context.Context, *emptypb.Empty) (*UserGroupPortalMultiReply, error)
+	AllPrivateRole(context.Context, *AllPrivateRolePortalRequest) (*PrivateRolePortalMultiReply, error)
+	// AllStaff 获取所有人员
+	AllStaff(context.Context, *AllStaffPortalRequest) (*StaffPortalRowsReply, error)
 	// BatchAddDepartment 批量添加部门
 	BatchAddDepartment(context.Context, *BatchAddDepartmentPortalRequest) (*DepartmentPortalMultiReply, error)
-	// BatchAddGroupRel 批量添加用户组员工关系
+	// BatchAddGroup 批量添加员工组
+	BatchAddGroup(context.Context, *BatchAddGroupPortalRequest) (*GroupPortalMultiReply, error)
+	// BatchAddGroupRel 批量添加员工组成员关系
 	BatchAddGroupRel(context.Context, *BatchAddGroupRelPortalRequest) (*GroupRelPortalMultiReply, error)
 	// BatchAddPrivateRole 批量添加私有角色
 	BatchAddPrivateRole(context.Context, *BatchAddPrivateRolePortalRequest) (*PrivateRolePortalMultiReply, error)
 	// BatchAddStaff 批量添加人员
 	BatchAddStaff(context.Context, *BatchAddStaffPortalRequest) (*StaffPortalMultiReply, error)
-	// BatchAddUserGroup 批量添加用户组
-	BatchAddUserGroup(context.Context, *BatchAddUserGroupPortalRequest) (*UserGroupPortalMultiReply, error)
 	// BatchEditDepartment 批量编辑部门
 	BatchEditDepartment(context.Context, *BatchEditDepartmentPortalRequest) (*DepartmentPortalMultiReply, error)
-	// BatchEditGroupRel 批量编辑用户组员工关系
+	// BatchEditGroup 批量编辑员工组
+	BatchEditGroup(context.Context, *BatchEditGroupPortalRequest) (*GroupPortalMultiReply, error)
+	// BatchEditGroupRel 批量编辑员工组成员关系
 	BatchEditGroupRel(context.Context, *BatchEditGroupRelPortalRequest) (*GroupRelPortalMultiReply, error)
 	// BatchEditPrivateRole 批量编辑私有角色
 	BatchEditPrivateRole(context.Context, *BatchEditPrivateRolePortalRequest) (*PrivateRolePortalMultiReply, error)
 	// BatchEditStaff 批量编辑人员
 	BatchEditStaff(context.Context, *BatchEditStaffPortalRequest) (*StaffPortalMultiReply, error)
-	// BatchEditUserGroup 批量编辑用户组
-	BatchEditUserGroup(context.Context, *BatchEditUserGroupPortalRequest) (*UserGroupPortalMultiReply, error)
 	// CountDepartmentCrossTenant 查询部门数量(跨租户)
 	CountDepartmentCrossTenant(context.Context, *QueryDepartmentPortalCrossTenantRequest) (*v1.BigNum, error)
 	// CountStaff 查询人员数量
@@ -174,29 +160,21 @@ type BaseIamPortalHTTPServer interface {
 	CountStaffCrossTenant(context.Context, *QueryStaffPortalCrossTenantRequest) (*v1.BigNum, error)
 	// DelDepartment 批量删除部门
 	DelDepartment(context.Context, *MultiDepartmentPortalRequest) (*v1.BigNum, error)
-	// DelGroupRel 批量删除用户组员工关系
+	// DelGroup 批量删除员工组
+	DelGroup(context.Context, *MultiGroupPortalRequest) (*v1.BigNum, error)
+	// DelGroupRel 批量删除员工组成员关系
 	DelGroupRel(context.Context, *MultiGroupRelPortalRequest) (*v1.BigNum, error)
-	// DelOneDepartment 删除部门
-	DelOneDepartment(context.Context, *OneDepartmentPortalRequest) (*v1.BigNum, error)
-	// DelOneGroupRel 删除用户组员工关系
-	DelOneGroupRel(context.Context, *OneGroupRelPortalRequest) (*v1.BigNum, error)
-	// DelOnePrivateRole 删除私有角色
-	DelOnePrivateRole(context.Context, *OnePrivateRolePortalRequest) (*v1.BigNum, error)
-	// DelOneStaff 删除人员
-	DelOneStaff(context.Context, *OneStaffPortalRequest) (*v1.BigNum, error)
-	// DelOneUserGroup 删除用户组
-	DelOneUserGroup(context.Context, *OneUserGroupPortalRequest) (*v1.BigNum, error)
 	// DelPrivateRole 批量删除私有角色
 	DelPrivateRole(context.Context, *MultiPrivateRolePortalRequest) (*v1.BigNum, error)
 	// DelStaff 批量删除人员
 	DelStaff(context.Context, *MultiStaffPortalRequest) (*v1.BigNum, error)
-	// DelUserGroup 批量删除用户组
-	DelUserGroup(context.Context, *MultiUserGroupPortalRequest) (*v1.BigNum, error)
 	// DetailDepartment 获取部门详情
 	DetailDepartment(context.Context, *OneDepartmentPortalRequest) (*DepartmentPortalDetailReply, error)
 	// DetailDepartmentCrossTenant 获取部门详情(跨租户)
 	DetailDepartmentCrossTenant(context.Context, *OneDepartmentPortalRequest) (*DepartmentPortalDetailReply, error)
-	// DetailGroupRel 获取用户组员工关系详情
+	// DetailGroup 获取员工组详情
+	DetailGroup(context.Context, *OneGroupPortalRequest) (*GroupPortalDetailReply, error)
+	// DetailGroupRel 获取员工组成员关系详情
 	DetailGroupRel(context.Context, *OneGroupRelPortalRequest) (*GroupRelPortalDetailReply, error)
 	// DetailPrivateRole 获取私有角色详情
 	DetailPrivateRole(context.Context, *OnePrivateRolePortalRequest) (*PrivateRolePortalDetailReply, error)
@@ -204,75 +182,51 @@ type BaseIamPortalHTTPServer interface {
 	DetailStaff(context.Context, *OneStaffPortalRequest) (*StaffPortalDetailReply, error)
 	// DetailStaffCrossTenant 获取人员详情(跨租户)
 	DetailStaffCrossTenant(context.Context, *OneStaffPortalRequest) (*StaffPortalDetailReply, error)
-	// DetailUserGroup 获取用户组详情
-	DetailUserGroup(context.Context, *OneUserGroupPortalRequest) (*UserGroupPortalDetailReply, error)
 	// DisableDepartment 批量禁用部门
 	DisableDepartment(context.Context, *MultiDepartmentPortalRequest) (*v1.BigNum, error)
-	// DisableGroupRel 批量禁用用户组员工关系
+	// DisableGroup 批量禁用员工组
+	DisableGroup(context.Context, *MultiGroupPortalRequest) (*v1.BigNum, error)
+	// DisableGroupRel 批量禁用员工组成员关系
 	DisableGroupRel(context.Context, *MultiGroupRelPortalRequest) (*v1.BigNum, error)
-	// DisableOneDepartment 禁用部门
-	DisableOneDepartment(context.Context, *OneDepartmentPortalRequest) (*DepartmentPortalDetailReply, error)
-	// DisableOneGroupRel 禁用用户组员工关系
-	DisableOneGroupRel(context.Context, *OneGroupRelPortalRequest) (*GroupRelPortalDetailReply, error)
-	// DisableOneStaff 禁用人员
-	DisableOneStaff(context.Context, *OneStaffPortalRequest) (*StaffPortalDetailReply, error)
-	// DisableOneUserGroup 禁用用户组
-	DisableOneUserGroup(context.Context, *OneUserGroupPortalRequest) (*UserGroupPortalDetailReply, error)
 	// DisableStaff 批量禁用人员
 	DisableStaff(context.Context, *MultiStaffPortalRequest) (*v1.BigNum, error)
-	// DisableUserGroup 批量禁用用户组
-	DisableUserGroup(context.Context, *MultiUserGroupPortalRequest) (*v1.BigNum, error)
 	// EditDepartment 编辑部门
 	EditDepartment(context.Context, *EditDepartmentPortalRequest) (*DepartmentPortalDetailReply, error)
-	// EditGroupRel 编辑用户组员工关系
+	// EditGroup 编辑员工组
+	EditGroup(context.Context, *EditGroupPortalRequest) (*GroupPortalDetailReply, error)
+	// EditGroupRel 编辑员工组成员关系
 	EditGroupRel(context.Context, *EditGroupRelPortalRequest) (*GroupRelPortalDetailReply, error)
 	// EditPrivateRole 编辑私有角色
 	EditPrivateRole(context.Context, *EditPrivateRolePortalRequest) (*PrivateRolePortalDetailReply, error)
 	// EditStaff 编辑人员
 	EditStaff(context.Context, *EditStaffPortalRequest) (*StaffPortalDetailReply, error)
-	// EditUserGroup 编辑用户组
-	EditUserGroup(context.Context, *EditUserGroupPortalRequest) (*UserGroupPortalDetailReply, error)
 	// EnableDepartment 批量启用部门
 	EnableDepartment(context.Context, *MultiDepartmentPortalRequest) (*v1.BigNum, error)
-	// EnableGroupRel 批量启用用户组员工关系
+	// EnableGroup 批量启用员工组
+	EnableGroup(context.Context, *MultiGroupPortalRequest) (*v1.BigNum, error)
+	// EnableGroupRel 批量启用员工组成员关系
 	EnableGroupRel(context.Context, *MultiGroupRelPortalRequest) (*v1.BigNum, error)
-	// EnableOneDepartment 启用部门
-	EnableOneDepartment(context.Context, *OneDepartmentPortalRequest) (*DepartmentPortalDetailReply, error)
-	// EnableOneGroupRel 启用用户组员工关系
-	EnableOneGroupRel(context.Context, *OneGroupRelPortalRequest) (*GroupRelPortalDetailReply, error)
-	// EnableOneStaff 启用人员
-	EnableOneStaff(context.Context, *OneStaffPortalRequest) (*StaffPortalDetailReply, error)
-	// EnableOneUserGroup 启用用户组
-	EnableOneUserGroup(context.Context, *OneUserGroupPortalRequest) (*UserGroupPortalDetailReply, error)
 	// EnableStaff 批量启用人员
 	EnableStaff(context.Context, *MultiStaffPortalRequest) (*v1.BigNum, error)
-	// EnableUserGroup 批量启用用户组
-	EnableUserGroup(context.Context, *MultiUserGroupPortalRequest) (*v1.BigNum, error)
-	// GetConfCacheByName 通过名称获取conf详情缓存
-	GetConfCacheByName(context.Context, *OneConfByNamePortalRequest) (*ConfPortalDetailReply, error)
-	// GetDepartmentAllCache [免鉴权] 获取部门所有缓存
+	// GetDepartmentAllCache [免权限] 获取部门所有缓存
 	GetDepartmentAllCache(context.Context, *emptypb.Empty) (*DepartmentPortalMultiReply, error)
-	// GetGroupRelAllCache 获取用户组员工关系所有缓存
+	// GetGroupAllCache 获取员工组所有缓存
+	GetGroupAllCache(context.Context, *emptypb.Empty) (*GroupPortalMultiReply, error)
+	// GetGroupRelAllCache 获取员工组成员关系所有缓存
 	GetGroupRelAllCache(context.Context, *emptypb.Empty) (*GroupRelPortalMultiReply, error)
-	// GetPoliciesAllCache 获取策略所有缓存
-	GetPoliciesAllCache(context.Context, *emptypb.Empty) (*PoliciesPortalMultiReply, error)
 	// GetStaffAllCache 获取人员所有缓存
 	GetStaffAllCache(context.Context, *emptypb.Empty) (*StaffPortalRowsReply, error)
 	// GetStaffCache 获取人员详情缓存
 	GetStaffCache(context.Context, *OneStaffPortalRequest) (*StaffPortalDetailReply, error)
-	// GetTagAllCache [免鉴权] 获取标签所有缓存
-	GetTagAllCache(context.Context, *emptypb.Empty) (*TagPortalMultiReply, error)
-	// GetTagCache [免鉴权] 获取标签详情缓存
-	GetTagCache(context.Context, *OneTagRequest) (*TagPortalDetailReply, error)
-	// GetUserGroupAllCache 获取用户组所有缓存
-	GetUserGroupAllCache(context.Context, *emptypb.Empty) (*UserGroupPortalMultiReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListDepartment 获取部门列表
 	ListDepartment(context.Context, *ListDepartmentPortalRequest) (*DepartmentPortalListReply, error)
 	// ListDepartmentCrossTenant 获取部门列表(跨租户)
 	ListDepartmentCrossTenant(context.Context, *ListDepartmentPortalCrossTenantRequest) (*DepartmentPortalListReply, error)
-	// ListGroupRel 获取用户组员工关系列表
+	// ListGroup 获取员工组列表
+	ListGroup(context.Context, *ListGroupPortalRequest) (*GroupPortalListReply, error)
+	// ListGroupRel 获取员工组成员关系列表
 	ListGroupRel(context.Context, *ListGroupRelPortalRequest) (*GroupRelPortalListReply, error)
 	// ListPrivateRole 获取私有角色列表
 	ListPrivateRole(context.Context, *ListPrivateRolePortalRequest) (*PrivateRolePortalListReply, error)
@@ -280,21 +234,15 @@ type BaseIamPortalHTTPServer interface {
 	ListStaff(context.Context, *ListStaffPortalRequest) (*StaffPortalListReply, error)
 	// ListStaffCrossTenant 获取人员列表(跨租户)
 	ListStaffCrossTenant(context.Context, *ListStaffPortalCrossTenantRequest) (*StaffPortalListReply, error)
-	// ListTag 获取标签列表
-	ListTag(context.Context, *ListTagPortalRequest) (*TagPortalListReply, error)
-	// ListUserGroup 获取用户组列表
-	ListUserGroup(context.Context, *ListUserGroupPortalRequest) (*UserGroupPortalListReply, error)
-	// MGetConfCacheByName 通过名称批量获取conf详情缓存
-	MGetConfCacheByName(context.Context, *MultiConfByNamePortalRequest) (*ConfPortalMultiReply, error)
 	// MGetStaffCache 批量获取人员详情缓存
 	MGetStaffCache(context.Context, *MultiStaffPortalRequest) (*StaffPortalMultiReply, error)
-	// MGetTagCache [免鉴权] 批量获取标签详情缓存
-	MGetTagCache(context.Context, *MultiTagRequest) (*TagPortalMultiReply, error)
 	// MultiDepartment 批量获取部门详情
 	MultiDepartment(context.Context, *MultiDepartmentPortalRequest) (*DepartmentPortalMultiReply, error)
 	// MultiDepartmentCrossTenant 获取多个部门详情(跨租户)
 	MultiDepartmentCrossTenant(context.Context, *MultiDepartmentPortalRequest) (*DepartmentPortalMultiReply, error)
-	// MultiGroupRel 批量获取用户组员工关系详情
+	// MultiGroup 批量获取员工组详情
+	MultiGroup(context.Context, *MultiGroupPortalRequest) (*GroupPortalMultiReply, error)
+	// MultiGroupRel 批量获取员工组成员关系详情
 	MultiGroupRel(context.Context, *MultiGroupRelPortalRequest) (*GroupRelPortalMultiReply, error)
 	// MultiPrivateRole 批量获取私有角色详情
 	MultiPrivateRole(context.Context, *MultiPrivateRolePortalRequest) (*PrivateRolePortalMultiReply, error)
@@ -302,29 +250,31 @@ type BaseIamPortalHTTPServer interface {
 	MultiStaff(context.Context, *MultiStaffPortalRequest) (*StaffPortalMultiReply, error)
 	// MultiStaffCrossTenant 获取多个人员详情(跨租户)
 	MultiStaffCrossTenant(context.Context, *MultiStaffPortalRequest) (*StaffPortalMultiReply, error)
-	// MultiUserGroup 批量获取用户组详情
-	MultiUserGroup(context.Context, *MultiUserGroupPortalRequest) (*UserGroupPortalMultiReply, error)
-	// PublicAllStaff [免鉴权] 获取所有人员公开
+	// PublicAllStaff [免权限] 获取所有人员公开
 	PublicAllStaff(context.Context, *emptypb.Empty) (*StaffPortalPublicMultiReply, error)
-	// PublicDetailStaff [免鉴权] 获取人员公开详情
+	// PublicDetailStaff [免权限] 获取人员公开详情
 	PublicDetailStaff(context.Context, *OneStaffPortalRequest) (*StaffPortalPublicDetailReply, error)
-	// PublicListStaff [免鉴权] 获取人员公开列表
+	// PublicListStaff [免权限] 获取人员公开列表
 	PublicListStaff(context.Context, *ListStaffPortalRequest) (*StaffPortalPublicListReply, error)
-	// PublicMultiStaff [免鉴权] 批量获取人员公开详情
+	// PublicMultiStaff [免权限] 批量获取人员公开详情
 	PublicMultiStaff(context.Context, *MultiStaffPortalRequest) (*StaffPortalPublicMultiReply, error)
-	// PublicQueryStaff [免鉴权] 查询人员公开
+	// PublicQueryStaff [免权限] 查询人员公开
 	PublicQueryStaff(context.Context, *QueryStaffPortalRequest) (*StaffPortalPublicMultiReply, error)
 	// QueryDepartment 查询部门
 	QueryDepartment(context.Context, *QueryDepartmentPortalRequest) (*DepartmentPortalMultiReply, error)
 	// QueryDepartmentCrossTenant 查询部门(跨租户)
 	QueryDepartmentCrossTenant(context.Context, *QueryDepartmentPortalCrossTenantRequest) (*DepartmentPortalMultiReply, error)
-	// QueryGroupRel 查询用户组员工关系
+	// QueryGroup 查询员工组
+	QueryGroup(context.Context, *QueryGroupPortalRequest) (*GroupPortalMultiReply, error)
+	// QueryGroupRel 查询员工组成员关系
 	QueryGroupRel(context.Context, *QueryGroupRelPortalRequest) (*GroupRelPortalMultiReply, error)
 	// QueryOneDepartment 查询单个部门
 	QueryOneDepartment(context.Context, *QueryDepartmentPortalRequest) (*DepartmentPortalDetailReply, error)
 	// QueryOneDepartmentCrossTenant 查询单个部门(跨租户)
 	QueryOneDepartmentCrossTenant(context.Context, *QueryDepartmentPortalCrossTenantRequest) (*DepartmentPortalDetailReply, error)
-	// QueryOneGroupRel 查询单个用户组员工关系
+	// QueryOneGroup 查询单个员工组
+	QueryOneGroup(context.Context, *QueryGroupPortalRequest) (*GroupPortalDetailReply, error)
+	// QueryOneGroupRel 查询单个员工组成员关系
 	QueryOneGroupRel(context.Context, *QueryGroupRelPortalRequest) (*GroupRelPortalDetailReply, error)
 	// QueryOnePrivateRole 查询单个私有角色
 	QueryOnePrivateRole(context.Context, *QueryPrivateRolePortalRequest) (*PrivateRolePortalDetailReply, error)
@@ -332,44 +282,37 @@ type BaseIamPortalHTTPServer interface {
 	QueryOneStaff(context.Context, *QueryStaffPortalRequest) (*StaffPortalDetailReply, error)
 	// QueryOneStaffCrossTenant 查询单个人员(跨租户)
 	QueryOneStaffCrossTenant(context.Context, *QueryStaffPortalCrossTenantRequest) (*StaffPortalDetailReply, error)
-	// QueryOneUserGroup 查询单个用户组
-	QueryOneUserGroup(context.Context, *QueryUserGroupPortalRequest) (*UserGroupPortalDetailReply, error)
 	// QueryPrivateRole 查询私有角色
 	QueryPrivateRole(context.Context, *QueryPrivateRolePortalRequest) (*PrivateRolePortalMultiReply, error)
 	// QueryStaff 查询人员
 	QueryStaff(context.Context, *QueryStaffPortalRequest) (*StaffPortalRowsReply, error)
 	// QueryStaffCrossTenant 查询人员(跨租户)
 	QueryStaffCrossTenant(context.Context, *QueryStaffPortalCrossTenantRequest) (*StaffPortalRowsReply, error)
-	// QueryTag 查询标签
-	QueryTag(context.Context, *QueryTagPortalRequest) (*TagPortalMultiReply, error)
-	// QueryUserGroup 查询用户组
-	QueryUserGroup(context.Context, *QueryUserGroupPortalRequest) (*UserGroupPortalMultiReply, error)
-	// TreeCacheRole 获取树结构缓存系统角色
-	TreeCacheRole(context.Context, *TreeRoleRequest) (*RolePortalTreeReply, error)
-	// TreeRole 获取树结构系统角色
-	TreeRole(context.Context, *TreeRoleRequest) (*RolePortalTreeReply, error)
+	// RestoreDepartment 恢复部门归档
+	RestoreDepartment(context.Context, *RestoreDepartmentPortalRequest) (*DepartmentPortalDetailReply, error)
+	// RestoreGroup 恢复员工组归档
+	RestoreGroup(context.Context, *RestoreGroupPortalRequest) (*GroupPortalDetailReply, error)
+	// RestoreStaff 恢复人员归档
+	RestoreStaff(context.Context, *RestoreStaffPortalRequest) (*StaffPortalDetailReply, error)
 }
 
 func RegisterBaseIamPortalHTTPServer(s *http.Server, srv BaseIamPortalHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/base/iam/portal/health", _BaseIamPortal_Health0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/conf/getCacheByName", _BaseIamPortal_GetConfCacheByName0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/conf/mGetCacheByName", _BaseIamPortal_MGetConfCacheByName0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/add", _BaseIamPortal_AddDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/batchAdd", _BaseIamPortal_BatchAddDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/edit", _BaseIamPortal_EditDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/batchEdit", _BaseIamPortal_BatchEditDepartment0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/department/detail", _BaseIamPortal_DetailDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/multi", _BaseIamPortal_MultiDepartment0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/department/delOne", _BaseIamPortal_DelOneDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/del", _BaseIamPortal_DelDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/queryOne", _BaseIamPortal_QueryOneDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/query", _BaseIamPortal_QueryDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/list", _BaseIamPortal_ListDepartment0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/department/enableOne", _BaseIamPortal_EnableOneDepartment0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/department/disableOne", _BaseIamPortal_DisableOneDepartment0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/department/all", _BaseIamPortal_AllDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/enable", _BaseIamPortal_EnableDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/disable", _BaseIamPortal_DisableDepartment0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/department/restore", _BaseIamPortal_RestoreDepartment0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/department/getAllCache", _BaseIamPortal_GetDepartmentAllCache0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/department/detailCrossTenant", _BaseIamPortal_DetailDepartmentCrossTenant0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/department/multiCrossTenant", _BaseIamPortal_MultiDepartmentCrossTenant0_HTTP_Handler(srv))
@@ -377,54 +320,61 @@ func RegisterBaseIamPortalHTTPServer(s *http.Server, srv BaseIamPortalHTTPServer
 	r.Handle("POST", "/api/base/iam/portal/department/queryCrossTenant", _BaseIamPortal_QueryDepartmentCrossTenant0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/countCrossTenant", _BaseIamPortal_CountDepartmentCrossTenant0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/listCrossTenant", _BaseIamPortal_ListDepartmentCrossTenant0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/add", _BaseIamPortal_AddGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/batchAdd", _BaseIamPortal_BatchAddGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/edit", _BaseIamPortal_EditGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/batchEdit", _BaseIamPortal_BatchEditGroup0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/iam/portal/group/detail", _BaseIamPortal_DetailGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/multi", _BaseIamPortal_MultiGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/del", _BaseIamPortal_DelGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/queryOne", _BaseIamPortal_QueryOneGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/query", _BaseIamPortal_QueryGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/list", _BaseIamPortal_ListGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/all", _BaseIamPortal_AllGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/enable", _BaseIamPortal_EnableGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/disable", _BaseIamPortal_DisableGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/group/restore", _BaseIamPortal_RestoreGroup0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/iam/portal/group/getAllCache", _BaseIamPortal_GetGroupAllCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/add", _BaseIamPortal_AddGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/batchAdd", _BaseIamPortal_BatchAddGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/edit", _BaseIamPortal_EditGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/batchEdit", _BaseIamPortal_BatchEditGroupRel0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/groupRel/detail", _BaseIamPortal_DetailGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/multi", _BaseIamPortal_MultiGroupRel0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/groupRel/delOne", _BaseIamPortal_DelOneGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/del", _BaseIamPortal_DelGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/queryOne", _BaseIamPortal_QueryOneGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/query", _BaseIamPortal_QueryGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/list", _BaseIamPortal_ListGroupRel0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/groupRel/all", _BaseIamPortal_AllGroupRel0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/groupRel/enableOne", _BaseIamPortal_EnableOneGroupRel0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/groupRel/disableOne", _BaseIamPortal_DisableOneGroupRel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/groupRel/all", _BaseIamPortal_AllGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/enable", _BaseIamPortal_EnableGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/disable", _BaseIamPortal_DisableGroupRel0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/groupRel/getAllCache", _BaseIamPortal_GetGroupRelAllCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/policies/getAllCache", _BaseIamPortal_GetPoliciesAllCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/add", _BaseIamPortal_AddPrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/batchAdd", _BaseIamPortal_BatchAddPrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/edit", _BaseIamPortal_EditPrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/batchEdit", _BaseIamPortal_BatchEditPrivateRole0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/privateRole/detail", _BaseIamPortal_DetailPrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/multi", _BaseIamPortal_MultiPrivateRole0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/privateRole/delOne", _BaseIamPortal_DelOnePrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/del", _BaseIamPortal_DelPrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/queryOne", _BaseIamPortal_QueryOnePrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/query", _BaseIamPortal_QueryPrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/privateRole/list", _BaseIamPortal_ListPrivateRole0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/privateRole/all", _BaseIamPortal_AllPrivateRole0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/role/tree", _BaseIamPortal_TreeRole0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/role/treeCache", _BaseIamPortal_TreeCacheRole0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/privateRole/all", _BaseIamPortal_AllPrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/add", _BaseIamPortal_AddStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/batchAdd", _BaseIamPortal_BatchAddStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/edit", _BaseIamPortal_EditStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/batchEdit", _BaseIamPortal_BatchEditStaff0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/staff/detail", _BaseIamPortal_DetailStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/multi", _BaseIamPortal_MultiStaff0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/staff/delOne", _BaseIamPortal_DelOneStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/del", _BaseIamPortal_DelStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/queryOne", _BaseIamPortal_QueryOneStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/query", _BaseIamPortal_QueryStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/count", _BaseIamPortal_CountStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/list", _BaseIamPortal_ListStaff0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/staff/enableOne", _BaseIamPortal_EnableOneStaff0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/staff/disableOne", _BaseIamPortal_DisableOneStaff0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/staff/all", _BaseIamPortal_AllStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/enable", _BaseIamPortal_EnableStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/disable", _BaseIamPortal_DisableStaff0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/staff/restore", _BaseIamPortal_RestoreStaff0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/staff/getCache", _BaseIamPortal_GetStaffCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/mGetCache", _BaseIamPortal_MGetStaffCache0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/staff/getAllCache", _BaseIamPortal_GetStaffAllCache0_HTTP_Handler(srv))
@@ -439,28 +389,6 @@ func RegisterBaseIamPortalHTTPServer(s *http.Server, srv BaseIamPortalHTTPServer
 	r.Handle("POST", "/api/base/iam/portal/staff/public/query", _BaseIamPortal_PublicQueryStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/public/list", _BaseIamPortal_PublicListStaff0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/staff/public/all", _BaseIamPortal_PublicAllStaff0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/tag/query", _BaseIamPortal_QueryTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/tag/list", _BaseIamPortal_ListTag0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/tag/getCache", _BaseIamPortal_GetTagCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/tag/mGetCache", _BaseIamPortal_MGetTagCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/tag/getAllCache", _BaseIamPortal_GetTagAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/add", _BaseIamPortal_AddUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/batchAdd", _BaseIamPortal_BatchAddUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/edit", _BaseIamPortal_EditUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/batchEdit", _BaseIamPortal_BatchEditUserGroup0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/userGroup/detail", _BaseIamPortal_DetailUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/multi", _BaseIamPortal_MultiUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/delOne", _BaseIamPortal_DelOneUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/del", _BaseIamPortal_DelUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/queryOne", _BaseIamPortal_QueryOneUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/query", _BaseIamPortal_QueryUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/list", _BaseIamPortal_ListUserGroup0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/userGroup/all", _BaseIamPortal_AllUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/enableOne", _BaseIamPortal_EnableOneUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/disableOne", _BaseIamPortal_DisableOneUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/enable", _BaseIamPortal_EnableUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/userGroup/disable", _BaseIamPortal_DisableUserGroup0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/portal/userGroup/getAllCache", _BaseIamPortal_GetUserGroupAllCache0_HTTP_Handler(srv))
 }
 
 func _BaseIamPortal_Health0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
@@ -478,44 +406,6 @@ func _BaseIamPortal_Health0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx h
 			return err
 		}
 		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_GetConfCacheByName0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneConfByNamePortalRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalGetConfCacheByName)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetConfCacheByName(ctx, req.(*OneConfByNamePortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ConfPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_MGetConfCacheByName0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiConfByNamePortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalMGetConfCacheByName)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetConfCacheByName(ctx, req.(*MultiConfByNamePortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ConfPortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -634,25 +524,6 @@ func _BaseIamPortal_MultiDepartment0_HTTP_Handler(srv BaseIamPortalHTTPServer) f
 	}
 }
 
-func _BaseIamPortal_DelOneDepartment0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneDepartmentPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalDelOneDepartment)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneDepartment(ctx, req.(*OneDepartmentPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseIamPortal_DelDepartment0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiDepartmentPortalRequest
@@ -729,40 +600,21 @@ func _BaseIamPortal_ListDepartment0_HTTP_Handler(srv BaseIamPortalHTTPServer) fu
 	}
 }
 
-func _BaseIamPortal_EnableOneDepartment0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+func _BaseIamPortal_AllDepartment0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneDepartmentPortalRequest
+		var in AllDepartmentPortalRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamPortalEnableOneDepartment)
+		http.SetOperation(ctx, OperationBaseIamPortalAllDepartment)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableOneDepartment(ctx, req.(*OneDepartmentPortalRequest))
+			return srv.AllDepartment(ctx, req.(*AllDepartmentPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*DepartmentPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_DisableOneDepartment0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneDepartmentPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalDisableOneDepartment)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableOneDepartment(ctx, req.(*OneDepartmentPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DepartmentPortalDetailReply)
+		reply := out.(*DepartmentPortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -801,6 +653,25 @@ func _BaseIamPortal_DisableDepartment0_HTTP_Handler(srv BaseIamPortalHTTPServer)
 			return err
 		}
 		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_RestoreDepartment0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreDepartmentPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalRestoreDepartment)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreDepartment(ctx, req.(*RestoreDepartmentPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DepartmentPortalDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -938,6 +809,291 @@ func _BaseIamPortal_ListDepartmentCrossTenant0_HTTP_Handler(srv BaseIamPortalHTT
 	}
 }
 
+func _BaseIamPortal_AddGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalAddGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddGroup(ctx, req.(*AddGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_BatchAddGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchAddGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalBatchAddGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchAddGroup(ctx, req.(*BatchAddGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_EditGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalEditGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditGroup(ctx, req.(*EditGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_BatchEditGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchEditGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalBatchEditGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchEditGroup(ctx, req.(*BatchEditGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_DetailGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneGroupPortalRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalDetailGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailGroup(ctx, req.(*OneGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_MultiGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalMultiGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiGroup(ctx, req.(*MultiGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_DelGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalDelGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelGroup(ctx, req.(*MultiGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_QueryOneGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalQueryOneGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneGroup(ctx, req.(*QueryGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_QueryGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalQueryGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryGroup(ctx, req.(*QueryGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_ListGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalListGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListGroup(ctx, req.(*ListGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupPortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_AllGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AllGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalAllGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AllGroup(ctx, req.(*AllGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_EnableGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalEnableGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableGroup(ctx, req.(*MultiGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_DisableGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalDisableGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableGroup(ctx, req.(*MultiGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_RestoreGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreGroupPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalRestoreGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreGroup(ctx, req.(*RestoreGroupPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_GetGroupAllCache0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in emptypb.Empty
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalGetGroupAllCache)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetGroupAllCache(ctx, req.(*emptypb.Empty))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseIamPortal_AddGroupRel0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddGroupRelPortalRequest
@@ -1052,25 +1208,6 @@ func _BaseIamPortal_MultiGroupRel0_HTTP_Handler(srv BaseIamPortalHTTPServer) fun
 	}
 }
 
-func _BaseIamPortal_DelOneGroupRel0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneGroupRelPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalDelOneGroupRel)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneGroupRel(ctx, req.(*OneGroupRelPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseIamPortal_DelGroupRel0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiGroupRelPortalRequest
@@ -1149,57 +1286,19 @@ func _BaseIamPortal_ListGroupRel0_HTTP_Handler(srv BaseIamPortalHTTPServer) func
 
 func _BaseIamPortal_AllGroupRel0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllGroupRelPortalRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseIamPortalAllGroupRel)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllGroupRel(ctx, req.(*emptypb.Empty))
+			return srv.AllGroupRel(ctx, req.(*AllGroupRelPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
 		reply := out.(*GroupRelPortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_EnableOneGroupRel0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneGroupRelPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalEnableOneGroupRel)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableOneGroupRel(ctx, req.(*OneGroupRelPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*GroupRelPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_DisableOneGroupRel0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneGroupRelPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalDisableOneGroupRel)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableOneGroupRel(ctx, req.(*OneGroupRelPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*GroupRelPortalDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1257,25 +1356,6 @@ func _BaseIamPortal_GetGroupRelAllCache0_HTTP_Handler(srv BaseIamPortalHTTPServe
 			return err
 		}
 		reply := out.(*GroupRelPortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_GetPoliciesAllCache0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalGetPoliciesAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetPoliciesAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PoliciesPortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1394,25 +1474,6 @@ func _BaseIamPortal_MultiPrivateRole0_HTTP_Handler(srv BaseIamPortalHTTPServer) 
 	}
 }
 
-func _BaseIamPortal_DelOnePrivateRole0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OnePrivateRolePortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalDelOnePrivateRole)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOnePrivateRole(ctx, req.(*OnePrivateRolePortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseIamPortal_DelPrivateRole0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiPrivateRolePortalRequest
@@ -1491,57 +1552,19 @@ func _BaseIamPortal_ListPrivateRole0_HTTP_Handler(srv BaseIamPortalHTTPServer) f
 
 func _BaseIamPortal_AllPrivateRole0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllPrivateRolePortalRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseIamPortalAllPrivateRole)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllPrivateRole(ctx, req.(*emptypb.Empty))
+			return srv.AllPrivateRole(ctx, req.(*AllPrivateRolePortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
 		reply := out.(*PrivateRolePortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_TreeRole0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in TreeRoleRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalTreeRole)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.TreeRole(ctx, req.(*TreeRoleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*RolePortalTreeReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_TreeCacheRole0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in TreeRoleRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalTreeCacheRole)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.TreeCacheRole(ctx, req.(*TreeRoleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*RolePortalTreeReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1660,25 +1683,6 @@ func _BaseIamPortal_MultiStaff0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(c
 	}
 }
 
-func _BaseIamPortal_DelOneStaff0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneStaffPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalDelOneStaff)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneStaff(ctx, req.(*OneStaffPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseIamPortal_DelStaff0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiStaffPortalRequest
@@ -1774,40 +1778,21 @@ func _BaseIamPortal_ListStaff0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ct
 	}
 }
 
-func _BaseIamPortal_EnableOneStaff0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+func _BaseIamPortal_AllStaff0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneStaffPortalRequest
+		var in AllStaffPortalRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamPortalEnableOneStaff)
+		http.SetOperation(ctx, OperationBaseIamPortalAllStaff)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableOneStaff(ctx, req.(*OneStaffPortalRequest))
+			return srv.AllStaff(ctx, req.(*AllStaffPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*StaffPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_DisableOneStaff0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneStaffPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalDisableOneStaff)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableOneStaff(ctx, req.(*OneStaffPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*StaffPortalDetailReply)
+		reply := out.(*StaffPortalRowsReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1846,6 +1831,25 @@ func _BaseIamPortal_DisableStaff0_HTTP_Handler(srv BaseIamPortalHTTPServer) func
 			return err
 		}
 		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortal_RestoreStaff0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreStaffPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalRestoreStaff)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreStaff(ctx, req.(*RestoreStaffPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*StaffPortalDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2116,461 +2120,47 @@ func _BaseIamPortal_PublicAllStaff0_HTTP_Handler(srv BaseIamPortalHTTPServer) fu
 	}
 }
 
-func _BaseIamPortal_QueryTag0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryTagPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalQueryTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryTag(ctx, req.(*QueryTagPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagPortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_ListTag0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListTagPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalListTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListTag(ctx, req.(*ListTagPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagPortalListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_GetTagCache0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneTagRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalGetTagCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetTagCache(ctx, req.(*OneTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_MGetTagCache0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalMGetTagCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetTagCache(ctx, req.(*MultiTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagPortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_GetTagAllCache0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalGetTagAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetTagAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagPortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_AddUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AddUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalAddUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddUserGroup(ctx, req.(*AddUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_BatchAddUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in BatchAddUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalBatchAddUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.BatchAddUserGroup(ctx, req.(*BatchAddUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupPortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_EditUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EditUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalEditUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditUserGroup(ctx, req.(*EditUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_BatchEditUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in BatchEditUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalBatchEditUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.BatchEditUserGroup(ctx, req.(*BatchEditUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupPortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_DetailUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUserGroupPortalRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalDetailUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailUserGroup(ctx, req.(*OneUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_MultiUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalMultiUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiUserGroup(ctx, req.(*MultiUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupPortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_DelOneUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalDelOneUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneUserGroup(ctx, req.(*OneUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_DelUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalDelUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelUserGroup(ctx, req.(*MultiUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_QueryOneUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalQueryOneUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneUserGroup(ctx, req.(*QueryUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_QueryUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalQueryUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryUserGroup(ctx, req.(*QueryUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupPortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_ListUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalListUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListUserGroup(ctx, req.(*ListUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupPortalListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_AllUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalAllUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllUserGroup(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupPortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_EnableOneUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalEnableOneUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableOneUserGroup(ctx, req.(*OneUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_DisableOneUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalDisableOneUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableOneUserGroup(ctx, req.(*OneUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_EnableUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalEnableUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableUserGroup(ctx, req.(*MultiUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_DisableUserGroup0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUserGroupPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalDisableUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableUserGroup(ctx, req.(*MultiUserGroupPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamPortal_GetUserGroupAllCache0_HTTP_Handler(srv BaseIamPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalGetUserGroupAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetUserGroupAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupPortalMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 type BaseIamPortalHTTPClient interface {
 	// AddDepartment 添加部门
 	AddDepartment(ctx context.Context, req *AddDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalDetailReply, err error)
-	// AddGroupRel 添加用户组员工关系
+	// AddGroup 添加员工组
+	AddGroup(ctx context.Context, req *AddGroupPortalRequest, opts ...http.CallOption) (rsp *GroupPortalDetailReply, err error)
+	// AddGroupRel 添加员工组成员关系
 	AddGroupRel(ctx context.Context, req *AddGroupRelPortalRequest, opts ...http.CallOption) (rsp *GroupRelPortalDetailReply, err error)
 	// AddPrivateRole 添加私有角色
 	AddPrivateRole(ctx context.Context, req *AddPrivateRolePortalRequest, opts ...http.CallOption) (rsp *PrivateRolePortalDetailReply, err error)
 	// AddStaff 添加人员
 	AddStaff(ctx context.Context, req *AddStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalDetailReply, err error)
-	// AddUserGroup 添加用户组
-	AddUserGroup(ctx context.Context, req *AddUserGroupPortalRequest, opts ...http.CallOption) (rsp *UserGroupPortalDetailReply, err error)
-	// AllGroupRel 获取所有用户组员工关系
-	AllGroupRel(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *GroupRelPortalMultiReply, err error)
+	// AllDepartment 获取所有部门
+	AllDepartment(ctx context.Context, req *AllDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalMultiReply, err error)
+	// AllGroup 获取所有员工组
+	AllGroup(ctx context.Context, req *AllGroupPortalRequest, opts ...http.CallOption) (rsp *GroupPortalMultiReply, err error)
+	// AllGroupRel 获取所有员工组成员关系
+	AllGroupRel(ctx context.Context, req *AllGroupRelPortalRequest, opts ...http.CallOption) (rsp *GroupRelPortalMultiReply, err error)
 	// AllPrivateRole 获取所有私有角色
-	AllPrivateRole(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *PrivateRolePortalMultiReply, err error)
-	// AllUserGroup 获取所有用户组
-	AllUserGroup(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *UserGroupPortalMultiReply, err error)
+	AllPrivateRole(ctx context.Context, req *AllPrivateRolePortalRequest, opts ...http.CallOption) (rsp *PrivateRolePortalMultiReply, err error)
+	// AllStaff 获取所有人员
+	AllStaff(ctx context.Context, req *AllStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalRowsReply, err error)
 	// BatchAddDepartment 批量添加部门
 	BatchAddDepartment(ctx context.Context, req *BatchAddDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalMultiReply, err error)
-	// BatchAddGroupRel 批量添加用户组员工关系
+	// BatchAddGroup 批量添加员工组
+	BatchAddGroup(ctx context.Context, req *BatchAddGroupPortalRequest, opts ...http.CallOption) (rsp *GroupPortalMultiReply, err error)
+	// BatchAddGroupRel 批量添加员工组成员关系
 	BatchAddGroupRel(ctx context.Context, req *BatchAddGroupRelPortalRequest, opts ...http.CallOption) (rsp *GroupRelPortalMultiReply, err error)
 	// BatchAddPrivateRole 批量添加私有角色
 	BatchAddPrivateRole(ctx context.Context, req *BatchAddPrivateRolePortalRequest, opts ...http.CallOption) (rsp *PrivateRolePortalMultiReply, err error)
 	// BatchAddStaff 批量添加人员
 	BatchAddStaff(ctx context.Context, req *BatchAddStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalMultiReply, err error)
-	// BatchAddUserGroup 批量添加用户组
-	BatchAddUserGroup(ctx context.Context, req *BatchAddUserGroupPortalRequest, opts ...http.CallOption) (rsp *UserGroupPortalMultiReply, err error)
 	// BatchEditDepartment 批量编辑部门
 	BatchEditDepartment(ctx context.Context, req *BatchEditDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalMultiReply, err error)
-	// BatchEditGroupRel 批量编辑用户组员工关系
+	// BatchEditGroup 批量编辑员工组
+	BatchEditGroup(ctx context.Context, req *BatchEditGroupPortalRequest, opts ...http.CallOption) (rsp *GroupPortalMultiReply, err error)
+	// BatchEditGroupRel 批量编辑员工组成员关系
 	BatchEditGroupRel(ctx context.Context, req *BatchEditGroupRelPortalRequest, opts ...http.CallOption) (rsp *GroupRelPortalMultiReply, err error)
 	// BatchEditPrivateRole 批量编辑私有角色
 	BatchEditPrivateRole(ctx context.Context, req *BatchEditPrivateRolePortalRequest, opts ...http.CallOption) (rsp *PrivateRolePortalMultiReply, err error)
 	// BatchEditStaff 批量编辑人员
 	BatchEditStaff(ctx context.Context, req *BatchEditStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalMultiReply, err error)
-	// BatchEditUserGroup 批量编辑用户组
-	BatchEditUserGroup(ctx context.Context, req *BatchEditUserGroupPortalRequest, opts ...http.CallOption) (rsp *UserGroupPortalMultiReply, err error)
 	// CountDepartmentCrossTenant 查询部门数量(跨租户)
 	CountDepartmentCrossTenant(ctx context.Context, req *QueryDepartmentPortalCrossTenantRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountStaff 查询人员数量
@@ -2579,29 +2169,21 @@ type BaseIamPortalHTTPClient interface {
 	CountStaffCrossTenant(ctx context.Context, req *QueryStaffPortalCrossTenantRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelDepartment 批量删除部门
 	DelDepartment(ctx context.Context, req *MultiDepartmentPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelGroupRel 批量删除用户组员工关系
+	// DelGroup 批量删除员工组
+	DelGroup(ctx context.Context, req *MultiGroupPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelGroupRel 批量删除员工组成员关系
 	DelGroupRel(ctx context.Context, req *MultiGroupRelPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneDepartment 删除部门
-	DelOneDepartment(ctx context.Context, req *OneDepartmentPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneGroupRel 删除用户组员工关系
-	DelOneGroupRel(ctx context.Context, req *OneGroupRelPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOnePrivateRole 删除私有角色
-	DelOnePrivateRole(ctx context.Context, req *OnePrivateRolePortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneStaff 删除人员
-	DelOneStaff(ctx context.Context, req *OneStaffPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneUserGroup 删除用户组
-	DelOneUserGroup(ctx context.Context, req *OneUserGroupPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelPrivateRole 批量删除私有角色
 	DelPrivateRole(ctx context.Context, req *MultiPrivateRolePortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelStaff 批量删除人员
 	DelStaff(ctx context.Context, req *MultiStaffPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelUserGroup 批量删除用户组
-	DelUserGroup(ctx context.Context, req *MultiUserGroupPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DetailDepartment 获取部门详情
 	DetailDepartment(ctx context.Context, req *OneDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalDetailReply, err error)
 	// DetailDepartmentCrossTenant 获取部门详情(跨租户)
 	DetailDepartmentCrossTenant(ctx context.Context, req *OneDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalDetailReply, err error)
-	// DetailGroupRel 获取用户组员工关系详情
+	// DetailGroup 获取员工组详情
+	DetailGroup(ctx context.Context, req *OneGroupPortalRequest, opts ...http.CallOption) (rsp *GroupPortalDetailReply, err error)
+	// DetailGroupRel 获取员工组成员关系详情
 	DetailGroupRel(ctx context.Context, req *OneGroupRelPortalRequest, opts ...http.CallOption) (rsp *GroupRelPortalDetailReply, err error)
 	// DetailPrivateRole 获取私有角色详情
 	DetailPrivateRole(ctx context.Context, req *OnePrivateRolePortalRequest, opts ...http.CallOption) (rsp *PrivateRolePortalDetailReply, err error)
@@ -2609,75 +2191,51 @@ type BaseIamPortalHTTPClient interface {
 	DetailStaff(ctx context.Context, req *OneStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalDetailReply, err error)
 	// DetailStaffCrossTenant 获取人员详情(跨租户)
 	DetailStaffCrossTenant(ctx context.Context, req *OneStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalDetailReply, err error)
-	// DetailUserGroup 获取用户组详情
-	DetailUserGroup(ctx context.Context, req *OneUserGroupPortalRequest, opts ...http.CallOption) (rsp *UserGroupPortalDetailReply, err error)
 	// DisableDepartment 批量禁用部门
 	DisableDepartment(ctx context.Context, req *MultiDepartmentPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DisableGroupRel 批量禁用用户组员工关系
+	// DisableGroup 批量禁用员工组
+	DisableGroup(ctx context.Context, req *MultiGroupPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableGroupRel 批量禁用员工组成员关系
 	DisableGroupRel(ctx context.Context, req *MultiGroupRelPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DisableOneDepartment 禁用部门
-	DisableOneDepartment(ctx context.Context, req *OneDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalDetailReply, err error)
-	// DisableOneGroupRel 禁用用户组员工关系
-	DisableOneGroupRel(ctx context.Context, req *OneGroupRelPortalRequest, opts ...http.CallOption) (rsp *GroupRelPortalDetailReply, err error)
-	// DisableOneStaff 禁用人员
-	DisableOneStaff(ctx context.Context, req *OneStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalDetailReply, err error)
-	// DisableOneUserGroup 禁用用户组
-	DisableOneUserGroup(ctx context.Context, req *OneUserGroupPortalRequest, opts ...http.CallOption) (rsp *UserGroupPortalDetailReply, err error)
 	// DisableStaff 批量禁用人员
 	DisableStaff(ctx context.Context, req *MultiStaffPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DisableUserGroup 批量禁用用户组
-	DisableUserGroup(ctx context.Context, req *MultiUserGroupPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EditDepartment 编辑部门
 	EditDepartment(ctx context.Context, req *EditDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalDetailReply, err error)
-	// EditGroupRel 编辑用户组员工关系
+	// EditGroup 编辑员工组
+	EditGroup(ctx context.Context, req *EditGroupPortalRequest, opts ...http.CallOption) (rsp *GroupPortalDetailReply, err error)
+	// EditGroupRel 编辑员工组成员关系
 	EditGroupRel(ctx context.Context, req *EditGroupRelPortalRequest, opts ...http.CallOption) (rsp *GroupRelPortalDetailReply, err error)
 	// EditPrivateRole 编辑私有角色
 	EditPrivateRole(ctx context.Context, req *EditPrivateRolePortalRequest, opts ...http.CallOption) (rsp *PrivateRolePortalDetailReply, err error)
 	// EditStaff 编辑人员
 	EditStaff(ctx context.Context, req *EditStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalDetailReply, err error)
-	// EditUserGroup 编辑用户组
-	EditUserGroup(ctx context.Context, req *EditUserGroupPortalRequest, opts ...http.CallOption) (rsp *UserGroupPortalDetailReply, err error)
 	// EnableDepartment 批量启用部门
 	EnableDepartment(ctx context.Context, req *MultiDepartmentPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// EnableGroupRel 批量启用用户组员工关系
+	// EnableGroup 批量启用员工组
+	EnableGroup(ctx context.Context, req *MultiGroupPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableGroupRel 批量启用员工组成员关系
 	EnableGroupRel(ctx context.Context, req *MultiGroupRelPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// EnableOneDepartment 启用部门
-	EnableOneDepartment(ctx context.Context, req *OneDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalDetailReply, err error)
-	// EnableOneGroupRel 启用用户组员工关系
-	EnableOneGroupRel(ctx context.Context, req *OneGroupRelPortalRequest, opts ...http.CallOption) (rsp *GroupRelPortalDetailReply, err error)
-	// EnableOneStaff 启用人员
-	EnableOneStaff(ctx context.Context, req *OneStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalDetailReply, err error)
-	// EnableOneUserGroup 启用用户组
-	EnableOneUserGroup(ctx context.Context, req *OneUserGroupPortalRequest, opts ...http.CallOption) (rsp *UserGroupPortalDetailReply, err error)
 	// EnableStaff 批量启用人员
 	EnableStaff(ctx context.Context, req *MultiStaffPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// EnableUserGroup 批量启用用户组
-	EnableUserGroup(ctx context.Context, req *MultiUserGroupPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// GetConfCacheByName 通过名称获取conf详情缓存
-	GetConfCacheByName(ctx context.Context, req *OneConfByNamePortalRequest, opts ...http.CallOption) (rsp *ConfPortalDetailReply, err error)
-	// GetDepartmentAllCache [免鉴权] 获取部门所有缓存
+	// GetDepartmentAllCache [免权限] 获取部门所有缓存
 	GetDepartmentAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *DepartmentPortalMultiReply, err error)
-	// GetGroupRelAllCache 获取用户组员工关系所有缓存
+	// GetGroupAllCache 获取员工组所有缓存
+	GetGroupAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *GroupPortalMultiReply, err error)
+	// GetGroupRelAllCache 获取员工组成员关系所有缓存
 	GetGroupRelAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *GroupRelPortalMultiReply, err error)
-	// GetPoliciesAllCache 获取策略所有缓存
-	GetPoliciesAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *PoliciesPortalMultiReply, err error)
 	// GetStaffAllCache 获取人员所有缓存
 	GetStaffAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *StaffPortalRowsReply, err error)
 	// GetStaffCache 获取人员详情缓存
 	GetStaffCache(ctx context.Context, req *OneStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalDetailReply, err error)
-	// GetTagAllCache [免鉴权] 获取标签所有缓存
-	GetTagAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
-	// GetTagCache [免鉴权] 获取标签详情缓存
-	GetTagCache(ctx context.Context, req *OneTagRequest, opts ...http.CallOption) (rsp *TagPortalDetailReply, err error)
-	// GetUserGroupAllCache 获取用户组所有缓存
-	GetUserGroupAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *UserGroupPortalMultiReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListDepartment 获取部门列表
 	ListDepartment(ctx context.Context, req *ListDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalListReply, err error)
 	// ListDepartmentCrossTenant 获取部门列表(跨租户)
 	ListDepartmentCrossTenant(ctx context.Context, req *ListDepartmentPortalCrossTenantRequest, opts ...http.CallOption) (rsp *DepartmentPortalListReply, err error)
-	// ListGroupRel 获取用户组员工关系列表
+	// ListGroup 获取员工组列表
+	ListGroup(ctx context.Context, req *ListGroupPortalRequest, opts ...http.CallOption) (rsp *GroupPortalListReply, err error)
+	// ListGroupRel 获取员工组成员关系列表
 	ListGroupRel(ctx context.Context, req *ListGroupRelPortalRequest, opts ...http.CallOption) (rsp *GroupRelPortalListReply, err error)
 	// ListPrivateRole 获取私有角色列表
 	ListPrivateRole(ctx context.Context, req *ListPrivateRolePortalRequest, opts ...http.CallOption) (rsp *PrivateRolePortalListReply, err error)
@@ -2685,21 +2243,15 @@ type BaseIamPortalHTTPClient interface {
 	ListStaff(ctx context.Context, req *ListStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalListReply, err error)
 	// ListStaffCrossTenant 获取人员列表(跨租户)
 	ListStaffCrossTenant(ctx context.Context, req *ListStaffPortalCrossTenantRequest, opts ...http.CallOption) (rsp *StaffPortalListReply, err error)
-	// ListTag 获取标签列表
-	ListTag(ctx context.Context, req *ListTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalListReply, err error)
-	// ListUserGroup 获取用户组列表
-	ListUserGroup(ctx context.Context, req *ListUserGroupPortalRequest, opts ...http.CallOption) (rsp *UserGroupPortalListReply, err error)
-	// MGetConfCacheByName 通过名称批量获取conf详情缓存
-	MGetConfCacheByName(ctx context.Context, req *MultiConfByNamePortalRequest, opts ...http.CallOption) (rsp *ConfPortalMultiReply, err error)
 	// MGetStaffCache 批量获取人员详情缓存
 	MGetStaffCache(ctx context.Context, req *MultiStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalMultiReply, err error)
-	// MGetTagCache [免鉴权] 批量获取标签详情缓存
-	MGetTagCache(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
 	// MultiDepartment 批量获取部门详情
 	MultiDepartment(ctx context.Context, req *MultiDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalMultiReply, err error)
 	// MultiDepartmentCrossTenant 获取多个部门详情(跨租户)
 	MultiDepartmentCrossTenant(ctx context.Context, req *MultiDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalMultiReply, err error)
-	// MultiGroupRel 批量获取用户组员工关系详情
+	// MultiGroup 批量获取员工组详情
+	MultiGroup(ctx context.Context, req *MultiGroupPortalRequest, opts ...http.CallOption) (rsp *GroupPortalMultiReply, err error)
+	// MultiGroupRel 批量获取员工组成员关系详情
 	MultiGroupRel(ctx context.Context, req *MultiGroupRelPortalRequest, opts ...http.CallOption) (rsp *GroupRelPortalMultiReply, err error)
 	// MultiPrivateRole 批量获取私有角色详情
 	MultiPrivateRole(ctx context.Context, req *MultiPrivateRolePortalRequest, opts ...http.CallOption) (rsp *PrivateRolePortalMultiReply, err error)
@@ -2707,29 +2259,31 @@ type BaseIamPortalHTTPClient interface {
 	MultiStaff(ctx context.Context, req *MultiStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalMultiReply, err error)
 	// MultiStaffCrossTenant 获取多个人员详情(跨租户)
 	MultiStaffCrossTenant(ctx context.Context, req *MultiStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalMultiReply, err error)
-	// MultiUserGroup 批量获取用户组详情
-	MultiUserGroup(ctx context.Context, req *MultiUserGroupPortalRequest, opts ...http.CallOption) (rsp *UserGroupPortalMultiReply, err error)
-	// PublicAllStaff [免鉴权] 获取所有人员公开
+	// PublicAllStaff [免权限] 获取所有人员公开
 	PublicAllStaff(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *StaffPortalPublicMultiReply, err error)
-	// PublicDetailStaff [免鉴权] 获取人员公开详情
+	// PublicDetailStaff [免权限] 获取人员公开详情
 	PublicDetailStaff(ctx context.Context, req *OneStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalPublicDetailReply, err error)
-	// PublicListStaff [免鉴权] 获取人员公开列表
+	// PublicListStaff [免权限] 获取人员公开列表
 	PublicListStaff(ctx context.Context, req *ListStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalPublicListReply, err error)
-	// PublicMultiStaff [免鉴权] 批量获取人员公开详情
+	// PublicMultiStaff [免权限] 批量获取人员公开详情
 	PublicMultiStaff(ctx context.Context, req *MultiStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalPublicMultiReply, err error)
-	// PublicQueryStaff [免鉴权] 查询人员公开
+	// PublicQueryStaff [免权限] 查询人员公开
 	PublicQueryStaff(ctx context.Context, req *QueryStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalPublicMultiReply, err error)
 	// QueryDepartment 查询部门
 	QueryDepartment(ctx context.Context, req *QueryDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalMultiReply, err error)
 	// QueryDepartmentCrossTenant 查询部门(跨租户)
 	QueryDepartmentCrossTenant(ctx context.Context, req *QueryDepartmentPortalCrossTenantRequest, opts ...http.CallOption) (rsp *DepartmentPortalMultiReply, err error)
-	// QueryGroupRel 查询用户组员工关系
+	// QueryGroup 查询员工组
+	QueryGroup(ctx context.Context, req *QueryGroupPortalRequest, opts ...http.CallOption) (rsp *GroupPortalMultiReply, err error)
+	// QueryGroupRel 查询员工组成员关系
 	QueryGroupRel(ctx context.Context, req *QueryGroupRelPortalRequest, opts ...http.CallOption) (rsp *GroupRelPortalMultiReply, err error)
 	// QueryOneDepartment 查询单个部门
 	QueryOneDepartment(ctx context.Context, req *QueryDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalDetailReply, err error)
 	// QueryOneDepartmentCrossTenant 查询单个部门(跨租户)
 	QueryOneDepartmentCrossTenant(ctx context.Context, req *QueryDepartmentPortalCrossTenantRequest, opts ...http.CallOption) (rsp *DepartmentPortalDetailReply, err error)
-	// QueryOneGroupRel 查询单个用户组员工关系
+	// QueryOneGroup 查询单个员工组
+	QueryOneGroup(ctx context.Context, req *QueryGroupPortalRequest, opts ...http.CallOption) (rsp *GroupPortalDetailReply, err error)
+	// QueryOneGroupRel 查询单个员工组成员关系
 	QueryOneGroupRel(ctx context.Context, req *QueryGroupRelPortalRequest, opts ...http.CallOption) (rsp *GroupRelPortalDetailReply, err error)
 	// QueryOnePrivateRole 查询单个私有角色
 	QueryOnePrivateRole(ctx context.Context, req *QueryPrivateRolePortalRequest, opts ...http.CallOption) (rsp *PrivateRolePortalDetailReply, err error)
@@ -2737,22 +2291,18 @@ type BaseIamPortalHTTPClient interface {
 	QueryOneStaff(ctx context.Context, req *QueryStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalDetailReply, err error)
 	// QueryOneStaffCrossTenant 查询单个人员(跨租户)
 	QueryOneStaffCrossTenant(ctx context.Context, req *QueryStaffPortalCrossTenantRequest, opts ...http.CallOption) (rsp *StaffPortalDetailReply, err error)
-	// QueryOneUserGroup 查询单个用户组
-	QueryOneUserGroup(ctx context.Context, req *QueryUserGroupPortalRequest, opts ...http.CallOption) (rsp *UserGroupPortalDetailReply, err error)
 	// QueryPrivateRole 查询私有角色
 	QueryPrivateRole(ctx context.Context, req *QueryPrivateRolePortalRequest, opts ...http.CallOption) (rsp *PrivateRolePortalMultiReply, err error)
 	// QueryStaff 查询人员
 	QueryStaff(ctx context.Context, req *QueryStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalRowsReply, err error)
 	// QueryStaffCrossTenant 查询人员(跨租户)
 	QueryStaffCrossTenant(ctx context.Context, req *QueryStaffPortalCrossTenantRequest, opts ...http.CallOption) (rsp *StaffPortalRowsReply, err error)
-	// QueryTag 查询标签
-	QueryTag(ctx context.Context, req *QueryTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
-	// QueryUserGroup 查询用户组
-	QueryUserGroup(ctx context.Context, req *QueryUserGroupPortalRequest, opts ...http.CallOption) (rsp *UserGroupPortalMultiReply, err error)
-	// TreeCacheRole 获取树结构缓存系统角色
-	TreeCacheRole(ctx context.Context, req *TreeRoleRequest, opts ...http.CallOption) (rsp *RolePortalTreeReply, err error)
-	// TreeRole 获取树结构系统角色
-	TreeRole(ctx context.Context, req *TreeRoleRequest, opts ...http.CallOption) (rsp *RolePortalTreeReply, err error)
+	// RestoreDepartment 恢复部门归档
+	RestoreDepartment(ctx context.Context, req *RestoreDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalDetailReply, err error)
+	// RestoreGroup 恢复员工组归档
+	RestoreGroup(ctx context.Context, req *RestoreGroupPortalRequest, opts ...http.CallOption) (rsp *GroupPortalDetailReply, err error)
+	// RestoreStaff 恢复人员归档
+	RestoreStaff(ctx context.Context, req *RestoreStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalDetailReply, err error)
 }
 
 type BaseIamPortalHTTPClientImpl struct {
@@ -2781,7 +2331,25 @@ func (c *BaseIamPortalHTTPClientImpl) AddDepartment(ctx context.Context, in *Add
 	return &out, nil
 }
 
-// AddGroupRel 添加用户组员工关系
+// AddGroup 添加员工组
+func (c *BaseIamPortalHTTPClientImpl) AddGroup(ctx context.Context, in *AddGroupPortalRequest, opts ...http.CallOption) (*GroupPortalDetailReply, error) {
+	var out GroupPortalDetailReply
+	pattern := "/api/base/iam/portal/group/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalAddGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddGroupRel 添加员工组成员关系
 func (c *BaseIamPortalHTTPClientImpl) AddGroupRel(ctx context.Context, in *AddGroupRelPortalRequest, opts ...http.CallOption) (*GroupRelPortalDetailReply, error) {
 	var out GroupRelPortalDetailReply
 	pattern := "/api/base/iam/portal/groupRel/add"
@@ -2835,15 +2403,15 @@ func (c *BaseIamPortalHTTPClientImpl) AddStaff(ctx context.Context, in *AddStaff
 	return &out, nil
 }
 
-// AddUserGroup 添加用户组
-func (c *BaseIamPortalHTTPClientImpl) AddUserGroup(ctx context.Context, in *AddUserGroupPortalRequest, opts ...http.CallOption) (*UserGroupPortalDetailReply, error) {
-	var out UserGroupPortalDetailReply
-	pattern := "/api/base/iam/portal/userGroup/add"
+// AllDepartment 获取所有部门
+func (c *BaseIamPortalHTTPClientImpl) AllDepartment(ctx context.Context, in *AllDepartmentPortalRequest, opts ...http.CallOption) (*DepartmentPortalMultiReply, error) {
+	var out DepartmentPortalMultiReply
+	pattern := "/api/base/iam/portal/department/all"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalAddUserGroup),
+		http.Operation(OperationBaseIamPortalAllDepartment),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2853,17 +2421,36 @@ func (c *BaseIamPortalHTTPClientImpl) AddUserGroup(ctx context.Context, in *AddU
 	return &out, nil
 }
 
-// AllGroupRel 获取所有用户组员工关系
-func (c *BaseIamPortalHTTPClientImpl) AllGroupRel(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*GroupRelPortalMultiReply, error) {
-	var out GroupRelPortalMultiReply
-	pattern := "/api/base/iam/portal/groupRel/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+// AllGroup 获取所有员工组
+func (c *BaseIamPortalHTTPClientImpl) AllGroup(ctx context.Context, in *AllGroupPortalRequest, opts ...http.CallOption) (*GroupPortalMultiReply, error) {
+	var out GroupPortalMultiReply
+	pattern := "/api/base/iam/portal/group/all"
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalAllGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AllGroupRel 获取所有员工组成员关系
+func (c *BaseIamPortalHTTPClientImpl) AllGroupRel(ctx context.Context, in *AllGroupRelPortalRequest, opts ...http.CallOption) (*GroupRelPortalMultiReply, error) {
+	var out GroupRelPortalMultiReply
+	pattern := "/api/base/iam/portal/groupRel/all"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamPortalAllGroupRel),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2871,33 +2458,35 @@ func (c *BaseIamPortalHTTPClientImpl) AllGroupRel(ctx context.Context, in *empty
 }
 
 // AllPrivateRole 获取所有私有角色
-func (c *BaseIamPortalHTTPClientImpl) AllPrivateRole(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*PrivateRolePortalMultiReply, error) {
+func (c *BaseIamPortalHTTPClientImpl) AllPrivateRole(ctx context.Context, in *AllPrivateRolePortalRequest, opts ...http.CallOption) (*PrivateRolePortalMultiReply, error) {
 	var out PrivateRolePortalMultiReply
 	pattern := "/api/base/iam/portal/privateRole/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamPortalAllPrivateRole),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return &out, nil
 }
 
-// AllUserGroup 获取所有用户组
-func (c *BaseIamPortalHTTPClientImpl) AllUserGroup(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*UserGroupPortalMultiReply, error) {
-	var out UserGroupPortalMultiReply
-	pattern := "/api/base/iam/portal/userGroup/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+// AllStaff 获取所有人员
+func (c *BaseIamPortalHTTPClientImpl) AllStaff(ctx context.Context, in *AllStaffPortalRequest, opts ...http.CallOption) (*StaffPortalRowsReply, error) {
+	var out StaffPortalRowsReply
+	pattern := "/api/base/iam/portal/staff/all"
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamPortalAllUserGroup),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalAllStaff),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2922,7 +2511,25 @@ func (c *BaseIamPortalHTTPClientImpl) BatchAddDepartment(ctx context.Context, in
 	return &out, nil
 }
 
-// BatchAddGroupRel 批量添加用户组员工关系
+// BatchAddGroup 批量添加员工组
+func (c *BaseIamPortalHTTPClientImpl) BatchAddGroup(ctx context.Context, in *BatchAddGroupPortalRequest, opts ...http.CallOption) (*GroupPortalMultiReply, error) {
+	var out GroupPortalMultiReply
+	pattern := "/api/base/iam/portal/group/batchAdd"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalBatchAddGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchAddGroupRel 批量添加员工组成员关系
 func (c *BaseIamPortalHTTPClientImpl) BatchAddGroupRel(ctx context.Context, in *BatchAddGroupRelPortalRequest, opts ...http.CallOption) (*GroupRelPortalMultiReply, error) {
 	var out GroupRelPortalMultiReply
 	pattern := "/api/base/iam/portal/groupRel/batchAdd"
@@ -2976,24 +2583,6 @@ func (c *BaseIamPortalHTTPClientImpl) BatchAddStaff(ctx context.Context, in *Bat
 	return &out, nil
 }
 
-// BatchAddUserGroup 批量添加用户组
-func (c *BaseIamPortalHTTPClientImpl) BatchAddUserGroup(ctx context.Context, in *BatchAddUserGroupPortalRequest, opts ...http.CallOption) (*UserGroupPortalMultiReply, error) {
-	var out UserGroupPortalMultiReply
-	pattern := "/api/base/iam/portal/userGroup/batchAdd"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalBatchAddUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // BatchEditDepartment 批量编辑部门
 func (c *BaseIamPortalHTTPClientImpl) BatchEditDepartment(ctx context.Context, in *BatchEditDepartmentPortalRequest, opts ...http.CallOption) (*DepartmentPortalMultiReply, error) {
 	var out DepartmentPortalMultiReply
@@ -3012,7 +2601,25 @@ func (c *BaseIamPortalHTTPClientImpl) BatchEditDepartment(ctx context.Context, i
 	return &out, nil
 }
 
-// BatchEditGroupRel 批量编辑用户组员工关系
+// BatchEditGroup 批量编辑员工组
+func (c *BaseIamPortalHTTPClientImpl) BatchEditGroup(ctx context.Context, in *BatchEditGroupPortalRequest, opts ...http.CallOption) (*GroupPortalMultiReply, error) {
+	var out GroupPortalMultiReply
+	pattern := "/api/base/iam/portal/group/batchEdit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalBatchEditGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchEditGroupRel 批量编辑员工组成员关系
 func (c *BaseIamPortalHTTPClientImpl) BatchEditGroupRel(ctx context.Context, in *BatchEditGroupRelPortalRequest, opts ...http.CallOption) (*GroupRelPortalMultiReply, error) {
 	var out GroupRelPortalMultiReply
 	pattern := "/api/base/iam/portal/groupRel/batchEdit"
@@ -3057,24 +2664,6 @@ func (c *BaseIamPortalHTTPClientImpl) BatchEditStaff(ctx context.Context, in *Ba
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamPortalBatchEditStaff),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// BatchEditUserGroup 批量编辑用户组
-func (c *BaseIamPortalHTTPClientImpl) BatchEditUserGroup(ctx context.Context, in *BatchEditUserGroupPortalRequest, opts ...http.CallOption) (*UserGroupPortalMultiReply, error) {
-	var out UserGroupPortalMultiReply
-	pattern := "/api/base/iam/portal/userGroup/batchEdit"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalBatchEditUserGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3156,7 +2745,25 @@ func (c *BaseIamPortalHTTPClientImpl) DelDepartment(ctx context.Context, in *Mul
 	return &out, nil
 }
 
-// DelGroupRel 批量删除用户组员工关系
+// DelGroup 批量删除员工组
+func (c *BaseIamPortalHTTPClientImpl) DelGroup(ctx context.Context, in *MultiGroupPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/base/iam/portal/group/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalDelGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelGroupRel 批量删除员工组成员关系
 func (c *BaseIamPortalHTTPClientImpl) DelGroupRel(ctx context.Context, in *MultiGroupRelPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
 	pattern := "/api/base/iam/portal/groupRel/del"
@@ -3165,96 +2772,6 @@ func (c *BaseIamPortalHTTPClientImpl) DelGroupRel(ctx context.Context, in *Multi
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamPortalDelGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneDepartment 删除部门
-func (c *BaseIamPortalHTTPClientImpl) DelOneDepartment(ctx context.Context, in *OneDepartmentPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/portal/department/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalDelOneDepartment),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneGroupRel 删除用户组员工关系
-func (c *BaseIamPortalHTTPClientImpl) DelOneGroupRel(ctx context.Context, in *OneGroupRelPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/portal/groupRel/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalDelOneGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOnePrivateRole 删除私有角色
-func (c *BaseIamPortalHTTPClientImpl) DelOnePrivateRole(ctx context.Context, in *OnePrivateRolePortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/portal/privateRole/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalDelOnePrivateRole),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneStaff 删除人员
-func (c *BaseIamPortalHTTPClientImpl) DelOneStaff(ctx context.Context, in *OneStaffPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/portal/staff/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalDelOneStaff),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneUserGroup 删除用户组
-func (c *BaseIamPortalHTTPClientImpl) DelOneUserGroup(ctx context.Context, in *OneUserGroupPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/portal/userGroup/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalDelOneUserGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3300,24 +2817,6 @@ func (c *BaseIamPortalHTTPClientImpl) DelStaff(ctx context.Context, in *MultiSta
 	return &out, nil
 }
 
-// DelUserGroup 批量删除用户组
-func (c *BaseIamPortalHTTPClientImpl) DelUserGroup(ctx context.Context, in *MultiUserGroupPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/portal/userGroup/del"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalDelUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DetailDepartment 获取部门详情
 func (c *BaseIamPortalHTTPClientImpl) DetailDepartment(ctx context.Context, in *OneDepartmentPortalRequest, opts ...http.CallOption) (*DepartmentPortalDetailReply, error) {
 	var out DepartmentPortalDetailReply
@@ -3352,7 +2851,24 @@ func (c *BaseIamPortalHTTPClientImpl) DetailDepartmentCrossTenant(ctx context.Co
 	return &out, nil
 }
 
-// DetailGroupRel 获取用户组员工关系详情
+// DetailGroup 获取员工组详情
+func (c *BaseIamPortalHTTPClientImpl) DetailGroup(ctx context.Context, in *OneGroupPortalRequest, opts ...http.CallOption) (*GroupPortalDetailReply, error) {
+	var out GroupPortalDetailReply
+	pattern := "/api/base/iam/portal/group/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseIamPortalDetailGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailGroupRel 获取员工组成员关系详情
 func (c *BaseIamPortalHTTPClientImpl) DetailGroupRel(ctx context.Context, in *OneGroupRelPortalRequest, opts ...http.CallOption) (*GroupRelPortalDetailReply, error) {
 	var out GroupRelPortalDetailReply
 	pattern := "/api/base/iam/portal/groupRel/detail"
@@ -3420,23 +2936,6 @@ func (c *BaseIamPortalHTTPClientImpl) DetailStaffCrossTenant(ctx context.Context
 	return &out, nil
 }
 
-// DetailUserGroup 获取用户组详情
-func (c *BaseIamPortalHTTPClientImpl) DetailUserGroup(ctx context.Context, in *OneUserGroupPortalRequest, opts ...http.CallOption) (*UserGroupPortalDetailReply, error) {
-	var out UserGroupPortalDetailReply
-	pattern := "/api/base/iam/portal/userGroup/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamPortalDetailUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DisableDepartment 批量禁用部门
 func (c *BaseIamPortalHTTPClientImpl) DisableDepartment(ctx context.Context, in *MultiDepartmentPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -3455,7 +2954,25 @@ func (c *BaseIamPortalHTTPClientImpl) DisableDepartment(ctx context.Context, in 
 	return &out, nil
 }
 
-// DisableGroupRel 批量禁用用户组员工关系
+// DisableGroup 批量禁用员工组
+func (c *BaseIamPortalHTTPClientImpl) DisableGroup(ctx context.Context, in *MultiGroupPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/base/iam/portal/group/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalDisableGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableGroupRel 批量禁用员工组成员关系
 func (c *BaseIamPortalHTTPClientImpl) DisableGroupRel(ctx context.Context, in *MultiGroupRelPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
 	pattern := "/api/base/iam/portal/groupRel/disable"
@@ -3464,78 +2981,6 @@ func (c *BaseIamPortalHTTPClientImpl) DisableGroupRel(ctx context.Context, in *M
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamPortalDisableGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableOneDepartment 禁用部门
-func (c *BaseIamPortalHTTPClientImpl) DisableOneDepartment(ctx context.Context, in *OneDepartmentPortalRequest, opts ...http.CallOption) (*DepartmentPortalDetailReply, error) {
-	var out DepartmentPortalDetailReply
-	pattern := "/api/base/iam/portal/department/disableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalDisableOneDepartment),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableOneGroupRel 禁用用户组员工关系
-func (c *BaseIamPortalHTTPClientImpl) DisableOneGroupRel(ctx context.Context, in *OneGroupRelPortalRequest, opts ...http.CallOption) (*GroupRelPortalDetailReply, error) {
-	var out GroupRelPortalDetailReply
-	pattern := "/api/base/iam/portal/groupRel/disableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalDisableOneGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableOneStaff 禁用人员
-func (c *BaseIamPortalHTTPClientImpl) DisableOneStaff(ctx context.Context, in *OneStaffPortalRequest, opts ...http.CallOption) (*StaffPortalDetailReply, error) {
-	var out StaffPortalDetailReply
-	pattern := "/api/base/iam/portal/staff/disableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalDisableOneStaff),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableOneUserGroup 禁用用户组
-func (c *BaseIamPortalHTTPClientImpl) DisableOneUserGroup(ctx context.Context, in *OneUserGroupPortalRequest, opts ...http.CallOption) (*UserGroupPortalDetailReply, error) {
-	var out UserGroupPortalDetailReply
-	pattern := "/api/base/iam/portal/userGroup/disableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalDisableOneUserGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3563,24 +3008,6 @@ func (c *BaseIamPortalHTTPClientImpl) DisableStaff(ctx context.Context, in *Mult
 	return &out, nil
 }
 
-// DisableUserGroup 批量禁用用户组
-func (c *BaseIamPortalHTTPClientImpl) DisableUserGroup(ctx context.Context, in *MultiUserGroupPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/portal/userGroup/disable"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalDisableUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // EditDepartment 编辑部门
 func (c *BaseIamPortalHTTPClientImpl) EditDepartment(ctx context.Context, in *EditDepartmentPortalRequest, opts ...http.CallOption) (*DepartmentPortalDetailReply, error) {
 	var out DepartmentPortalDetailReply
@@ -3599,7 +3026,25 @@ func (c *BaseIamPortalHTTPClientImpl) EditDepartment(ctx context.Context, in *Ed
 	return &out, nil
 }
 
-// EditGroupRel 编辑用户组员工关系
+// EditGroup 编辑员工组
+func (c *BaseIamPortalHTTPClientImpl) EditGroup(ctx context.Context, in *EditGroupPortalRequest, opts ...http.CallOption) (*GroupPortalDetailReply, error) {
+	var out GroupPortalDetailReply
+	pattern := "/api/base/iam/portal/group/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalEditGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditGroupRel 编辑员工组成员关系
 func (c *BaseIamPortalHTTPClientImpl) EditGroupRel(ctx context.Context, in *EditGroupRelPortalRequest, opts ...http.CallOption) (*GroupRelPortalDetailReply, error) {
 	var out GroupRelPortalDetailReply
 	pattern := "/api/base/iam/portal/groupRel/edit"
@@ -3653,24 +3098,6 @@ func (c *BaseIamPortalHTTPClientImpl) EditStaff(ctx context.Context, in *EditSta
 	return &out, nil
 }
 
-// EditUserGroup 编辑用户组
-func (c *BaseIamPortalHTTPClientImpl) EditUserGroup(ctx context.Context, in *EditUserGroupPortalRequest, opts ...http.CallOption) (*UserGroupPortalDetailReply, error) {
-	var out UserGroupPortalDetailReply
-	pattern := "/api/base/iam/portal/userGroup/edit"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalEditUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // EnableDepartment 批量启用部门
 func (c *BaseIamPortalHTTPClientImpl) EnableDepartment(ctx context.Context, in *MultiDepartmentPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -3689,7 +3116,25 @@ func (c *BaseIamPortalHTTPClientImpl) EnableDepartment(ctx context.Context, in *
 	return &out, nil
 }
 
-// EnableGroupRel 批量启用用户组员工关系
+// EnableGroup 批量启用员工组
+func (c *BaseIamPortalHTTPClientImpl) EnableGroup(ctx context.Context, in *MultiGroupPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/base/iam/portal/group/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalEnableGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableGroupRel 批量启用员工组成员关系
 func (c *BaseIamPortalHTTPClientImpl) EnableGroupRel(ctx context.Context, in *MultiGroupRelPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
 	pattern := "/api/base/iam/portal/groupRel/enable"
@@ -3698,78 +3143,6 @@ func (c *BaseIamPortalHTTPClientImpl) EnableGroupRel(ctx context.Context, in *Mu
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamPortalEnableGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableOneDepartment 启用部门
-func (c *BaseIamPortalHTTPClientImpl) EnableOneDepartment(ctx context.Context, in *OneDepartmentPortalRequest, opts ...http.CallOption) (*DepartmentPortalDetailReply, error) {
-	var out DepartmentPortalDetailReply
-	pattern := "/api/base/iam/portal/department/enableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalEnableOneDepartment),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableOneGroupRel 启用用户组员工关系
-func (c *BaseIamPortalHTTPClientImpl) EnableOneGroupRel(ctx context.Context, in *OneGroupRelPortalRequest, opts ...http.CallOption) (*GroupRelPortalDetailReply, error) {
-	var out GroupRelPortalDetailReply
-	pattern := "/api/base/iam/portal/groupRel/enableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalEnableOneGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableOneStaff 启用人员
-func (c *BaseIamPortalHTTPClientImpl) EnableOneStaff(ctx context.Context, in *OneStaffPortalRequest, opts ...http.CallOption) (*StaffPortalDetailReply, error) {
-	var out StaffPortalDetailReply
-	pattern := "/api/base/iam/portal/staff/enableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalEnableOneStaff),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableOneUserGroup 启用用户组
-func (c *BaseIamPortalHTTPClientImpl) EnableOneUserGroup(ctx context.Context, in *OneUserGroupPortalRequest, opts ...http.CallOption) (*UserGroupPortalDetailReply, error) {
-	var out UserGroupPortalDetailReply
-	pattern := "/api/base/iam/portal/userGroup/enableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalEnableOneUserGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3797,42 +3170,7 @@ func (c *BaseIamPortalHTTPClientImpl) EnableStaff(ctx context.Context, in *Multi
 	return &out, nil
 }
 
-// EnableUserGroup 批量启用用户组
-func (c *BaseIamPortalHTTPClientImpl) EnableUserGroup(ctx context.Context, in *MultiUserGroupPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/portal/userGroup/enable"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalEnableUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetConfCacheByName 通过名称获取conf详情缓存
-func (c *BaseIamPortalHTTPClientImpl) GetConfCacheByName(ctx context.Context, in *OneConfByNamePortalRequest, opts ...http.CallOption) (*ConfPortalDetailReply, error) {
-	var out ConfPortalDetailReply
-	pattern := "/api/base/iam/portal/conf/getCacheByName"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamPortalGetConfCacheByName),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetDepartmentAllCache [免鉴权] 获取部门所有缓存
+// GetDepartmentAllCache [免权限] 获取部门所有缓存
 func (c *BaseIamPortalHTTPClientImpl) GetDepartmentAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*DepartmentPortalMultiReply, error) {
 	var out DepartmentPortalMultiReply
 	pattern := "/api/base/iam/portal/department/getAllCache"
@@ -3849,14 +3187,14 @@ func (c *BaseIamPortalHTTPClientImpl) GetDepartmentAllCache(ctx context.Context,
 	return &out, nil
 }
 
-// GetGroupRelAllCache 获取用户组员工关系所有缓存
-func (c *BaseIamPortalHTTPClientImpl) GetGroupRelAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*GroupRelPortalMultiReply, error) {
-	var out GroupRelPortalMultiReply
-	pattern := "/api/base/iam/portal/groupRel/getAllCache"
+// GetGroupAllCache 获取员工组所有缓存
+func (c *BaseIamPortalHTTPClientImpl) GetGroupAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*GroupPortalMultiReply, error) {
+	var out GroupPortalMultiReply
+	pattern := "/api/base/iam/portal/group/getAllCache"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamPortalGetGroupRelAllCache),
+		http.Operation(OperationBaseIamPortalGetGroupAllCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -3866,14 +3204,14 @@ func (c *BaseIamPortalHTTPClientImpl) GetGroupRelAllCache(ctx context.Context, i
 	return &out, nil
 }
 
-// GetPoliciesAllCache 获取策略所有缓存
-func (c *BaseIamPortalHTTPClientImpl) GetPoliciesAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*PoliciesPortalMultiReply, error) {
-	var out PoliciesPortalMultiReply
-	pattern := "/api/base/iam/portal/policies/getAllCache"
+// GetGroupRelAllCache 获取员工组成员关系所有缓存
+func (c *BaseIamPortalHTTPClientImpl) GetGroupRelAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*GroupRelPortalMultiReply, error) {
+	var out GroupRelPortalMultiReply
+	pattern := "/api/base/iam/portal/groupRel/getAllCache"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamPortalGetPoliciesAllCache),
+		http.Operation(OperationBaseIamPortalGetGroupRelAllCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -3908,57 +3246,6 @@ func (c *BaseIamPortalHTTPClientImpl) GetStaffCache(ctx context.Context, in *One
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseIamPortalGetStaffCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetTagAllCache [免鉴权] 获取标签所有缓存
-func (c *BaseIamPortalHTTPClientImpl) GetTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*TagPortalMultiReply, error) {
-	var out TagPortalMultiReply
-	pattern := "/api/base/iam/portal/tag/getAllCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamPortalGetTagAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetTagCache [免鉴权] 获取标签详情缓存
-func (c *BaseIamPortalHTTPClientImpl) GetTagCache(ctx context.Context, in *OneTagRequest, opts ...http.CallOption) (*TagPortalDetailReply, error) {
-	var out TagPortalDetailReply
-	pattern := "/api/base/iam/portal/tag/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamPortalGetTagCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetUserGroupAllCache 获取用户组所有缓存
-func (c *BaseIamPortalHTTPClientImpl) GetUserGroupAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*UserGroupPortalMultiReply, error) {
-	var out UserGroupPortalMultiReply
-	pattern := "/api/base/iam/portal/userGroup/getAllCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamPortalGetUserGroupAllCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -4021,7 +3308,25 @@ func (c *BaseIamPortalHTTPClientImpl) ListDepartmentCrossTenant(ctx context.Cont
 	return &out, nil
 }
 
-// ListGroupRel 获取用户组员工关系列表
+// ListGroup 获取员工组列表
+func (c *BaseIamPortalHTTPClientImpl) ListGroup(ctx context.Context, in *ListGroupPortalRequest, opts ...http.CallOption) (*GroupPortalListReply, error) {
+	var out GroupPortalListReply
+	pattern := "/api/base/iam/portal/group/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalListGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListGroupRel 获取员工组成员关系列表
 func (c *BaseIamPortalHTTPClientImpl) ListGroupRel(ctx context.Context, in *ListGroupRelPortalRequest, opts ...http.CallOption) (*GroupRelPortalListReply, error) {
 	var out GroupRelPortalListReply
 	pattern := "/api/base/iam/portal/groupRel/list"
@@ -4093,60 +3398,6 @@ func (c *BaseIamPortalHTTPClientImpl) ListStaffCrossTenant(ctx context.Context, 
 	return &out, nil
 }
 
-// ListTag 获取标签列表
-func (c *BaseIamPortalHTTPClientImpl) ListTag(ctx context.Context, in *ListTagPortalRequest, opts ...http.CallOption) (*TagPortalListReply, error) {
-	var out TagPortalListReply
-	pattern := "/api/base/iam/portal/tag/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalListTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListUserGroup 获取用户组列表
-func (c *BaseIamPortalHTTPClientImpl) ListUserGroup(ctx context.Context, in *ListUserGroupPortalRequest, opts ...http.CallOption) (*UserGroupPortalListReply, error) {
-	var out UserGroupPortalListReply
-	pattern := "/api/base/iam/portal/userGroup/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalListUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetConfCacheByName 通过名称批量获取conf详情缓存
-func (c *BaseIamPortalHTTPClientImpl) MGetConfCacheByName(ctx context.Context, in *MultiConfByNamePortalRequest, opts ...http.CallOption) (*ConfPortalMultiReply, error) {
-	var out ConfPortalMultiReply
-	pattern := "/api/base/iam/portal/conf/mGetCacheByName"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalMGetConfCacheByName),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // MGetStaffCache 批量获取人员详情缓存
 func (c *BaseIamPortalHTTPClientImpl) MGetStaffCache(ctx context.Context, in *MultiStaffPortalRequest, opts ...http.CallOption) (*StaffPortalMultiReply, error) {
 	var out StaffPortalMultiReply
@@ -4156,24 +3407,6 @@ func (c *BaseIamPortalHTTPClientImpl) MGetStaffCache(ctx context.Context, in *Mu
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamPortalMGetStaffCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetTagCache [免鉴权] 批量获取标签详情缓存
-func (c *BaseIamPortalHTTPClientImpl) MGetTagCache(ctx context.Context, in *MultiTagRequest, opts ...http.CallOption) (*TagPortalMultiReply, error) {
-	var out TagPortalMultiReply
-	pattern := "/api/base/iam/portal/tag/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalMGetTagCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -4218,7 +3451,25 @@ func (c *BaseIamPortalHTTPClientImpl) MultiDepartmentCrossTenant(ctx context.Con
 	return &out, nil
 }
 
-// MultiGroupRel 批量获取用户组员工关系详情
+// MultiGroup 批量获取员工组详情
+func (c *BaseIamPortalHTTPClientImpl) MultiGroup(ctx context.Context, in *MultiGroupPortalRequest, opts ...http.CallOption) (*GroupPortalMultiReply, error) {
+	var out GroupPortalMultiReply
+	pattern := "/api/base/iam/portal/group/multi"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalMultiGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiGroupRel 批量获取员工组成员关系详情
 func (c *BaseIamPortalHTTPClientImpl) MultiGroupRel(ctx context.Context, in *MultiGroupRelPortalRequest, opts ...http.CallOption) (*GroupRelPortalMultiReply, error) {
 	var out GroupRelPortalMultiReply
 	pattern := "/api/base/iam/portal/groupRel/multi"
@@ -4289,25 +3540,7 @@ func (c *BaseIamPortalHTTPClientImpl) MultiStaffCrossTenant(ctx context.Context,
 	return &out, nil
 }
 
-// MultiUserGroup 批量获取用户组详情
-func (c *BaseIamPortalHTTPClientImpl) MultiUserGroup(ctx context.Context, in *MultiUserGroupPortalRequest, opts ...http.CallOption) (*UserGroupPortalMultiReply, error) {
-	var out UserGroupPortalMultiReply
-	pattern := "/api/base/iam/portal/userGroup/multi"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalMultiUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// PublicAllStaff [免鉴权] 获取所有人员公开
+// PublicAllStaff [免权限] 获取所有人员公开
 func (c *BaseIamPortalHTTPClientImpl) PublicAllStaff(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*StaffPortalPublicMultiReply, error) {
 	var out StaffPortalPublicMultiReply
 	pattern := "/api/base/iam/portal/staff/public/all"
@@ -4324,7 +3557,7 @@ func (c *BaseIamPortalHTTPClientImpl) PublicAllStaff(ctx context.Context, in *em
 	return &out, nil
 }
 
-// PublicDetailStaff [免鉴权] 获取人员公开详情
+// PublicDetailStaff [免权限] 获取人员公开详情
 func (c *BaseIamPortalHTTPClientImpl) PublicDetailStaff(ctx context.Context, in *OneStaffPortalRequest, opts ...http.CallOption) (*StaffPortalPublicDetailReply, error) {
 	var out StaffPortalPublicDetailReply
 	pattern := "/api/base/iam/portal/staff/public/detail"
@@ -4341,7 +3574,7 @@ func (c *BaseIamPortalHTTPClientImpl) PublicDetailStaff(ctx context.Context, in 
 	return &out, nil
 }
 
-// PublicListStaff [免鉴权] 获取人员公开列表
+// PublicListStaff [免权限] 获取人员公开列表
 func (c *BaseIamPortalHTTPClientImpl) PublicListStaff(ctx context.Context, in *ListStaffPortalRequest, opts ...http.CallOption) (*StaffPortalPublicListReply, error) {
 	var out StaffPortalPublicListReply
 	pattern := "/api/base/iam/portal/staff/public/list"
@@ -4359,7 +3592,7 @@ func (c *BaseIamPortalHTTPClientImpl) PublicListStaff(ctx context.Context, in *L
 	return &out, nil
 }
 
-// PublicMultiStaff [免鉴权] 批量获取人员公开详情
+// PublicMultiStaff [免权限] 批量获取人员公开详情
 func (c *BaseIamPortalHTTPClientImpl) PublicMultiStaff(ctx context.Context, in *MultiStaffPortalRequest, opts ...http.CallOption) (*StaffPortalPublicMultiReply, error) {
 	var out StaffPortalPublicMultiReply
 	pattern := "/api/base/iam/portal/staff/public/multi"
@@ -4376,7 +3609,7 @@ func (c *BaseIamPortalHTTPClientImpl) PublicMultiStaff(ctx context.Context, in *
 	return &out, nil
 }
 
-// PublicQueryStaff [免鉴权] 查询人员公开
+// PublicQueryStaff [免权限] 查询人员公开
 func (c *BaseIamPortalHTTPClientImpl) PublicQueryStaff(ctx context.Context, in *QueryStaffPortalRequest, opts ...http.CallOption) (*StaffPortalPublicMultiReply, error) {
 	var out StaffPortalPublicMultiReply
 	pattern := "/api/base/iam/portal/staff/public/query"
@@ -4430,7 +3663,25 @@ func (c *BaseIamPortalHTTPClientImpl) QueryDepartmentCrossTenant(ctx context.Con
 	return &out, nil
 }
 
-// QueryGroupRel 查询用户组员工关系
+// QueryGroup 查询员工组
+func (c *BaseIamPortalHTTPClientImpl) QueryGroup(ctx context.Context, in *QueryGroupPortalRequest, opts ...http.CallOption) (*GroupPortalMultiReply, error) {
+	var out GroupPortalMultiReply
+	pattern := "/api/base/iam/portal/group/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalQueryGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryGroupRel 查询员工组成员关系
 func (c *BaseIamPortalHTTPClientImpl) QueryGroupRel(ctx context.Context, in *QueryGroupRelPortalRequest, opts ...http.CallOption) (*GroupRelPortalMultiReply, error) {
 	var out GroupRelPortalMultiReply
 	pattern := "/api/base/iam/portal/groupRel/query"
@@ -4484,7 +3735,25 @@ func (c *BaseIamPortalHTTPClientImpl) QueryOneDepartmentCrossTenant(ctx context.
 	return &out, nil
 }
 
-// QueryOneGroupRel 查询单个用户组员工关系
+// QueryOneGroup 查询单个员工组
+func (c *BaseIamPortalHTTPClientImpl) QueryOneGroup(ctx context.Context, in *QueryGroupPortalRequest, opts ...http.CallOption) (*GroupPortalDetailReply, error) {
+	var out GroupPortalDetailReply
+	pattern := "/api/base/iam/portal/group/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalQueryOneGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneGroupRel 查询单个员工组成员关系
 func (c *BaseIamPortalHTTPClientImpl) QueryOneGroupRel(ctx context.Context, in *QueryGroupRelPortalRequest, opts ...http.CallOption) (*GroupRelPortalDetailReply, error) {
 	var out GroupRelPortalDetailReply
 	pattern := "/api/base/iam/portal/groupRel/queryOne"
@@ -4556,24 +3825,6 @@ func (c *BaseIamPortalHTTPClientImpl) QueryOneStaffCrossTenant(ctx context.Conte
 	return &out, nil
 }
 
-// QueryOneUserGroup 查询单个用户组
-func (c *BaseIamPortalHTTPClientImpl) QueryOneUserGroup(ctx context.Context, in *QueryUserGroupPortalRequest, opts ...http.CallOption) (*UserGroupPortalDetailReply, error) {
-	var out UserGroupPortalDetailReply
-	pattern := "/api/base/iam/portal/userGroup/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalQueryOneUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // QueryPrivateRole 查询私有角色
 func (c *BaseIamPortalHTTPClientImpl) QueryPrivateRole(ctx context.Context, in *QueryPrivateRolePortalRequest, opts ...http.CallOption) (*PrivateRolePortalMultiReply, error) {
 	var out PrivateRolePortalMultiReply
@@ -4628,15 +3879,15 @@ func (c *BaseIamPortalHTTPClientImpl) QueryStaffCrossTenant(ctx context.Context,
 	return &out, nil
 }
 
-// QueryTag 查询标签
-func (c *BaseIamPortalHTTPClientImpl) QueryTag(ctx context.Context, in *QueryTagPortalRequest, opts ...http.CallOption) (*TagPortalMultiReply, error) {
-	var out TagPortalMultiReply
-	pattern := "/api/base/iam/portal/tag/query"
+// RestoreDepartment 恢复部门归档
+func (c *BaseIamPortalHTTPClientImpl) RestoreDepartment(ctx context.Context, in *RestoreDepartmentPortalRequest, opts ...http.CallOption) (*DepartmentPortalDetailReply, error) {
+	var out DepartmentPortalDetailReply
+	pattern := "/api/base/iam/portal/department/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalQueryTag),
+		http.Operation(OperationBaseIamPortalRestoreDepartment),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -4646,15 +3897,15 @@ func (c *BaseIamPortalHTTPClientImpl) QueryTag(ctx context.Context, in *QueryTag
 	return &out, nil
 }
 
-// QueryUserGroup 查询用户组
-func (c *BaseIamPortalHTTPClientImpl) QueryUserGroup(ctx context.Context, in *QueryUserGroupPortalRequest, opts ...http.CallOption) (*UserGroupPortalMultiReply, error) {
-	var out UserGroupPortalMultiReply
-	pattern := "/api/base/iam/portal/userGroup/query"
+// RestoreGroup 恢复员工组归档
+func (c *BaseIamPortalHTTPClientImpl) RestoreGroup(ctx context.Context, in *RestoreGroupPortalRequest, opts ...http.CallOption) (*GroupPortalDetailReply, error) {
+	var out GroupPortalDetailReply
+	pattern := "/api/base/iam/portal/group/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalQueryUserGroup),
+		http.Operation(OperationBaseIamPortalRestoreGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -4664,34 +3915,18 @@ func (c *BaseIamPortalHTTPClientImpl) QueryUserGroup(ctx context.Context, in *Qu
 	return &out, nil
 }
 
-// TreeCacheRole 获取树结构缓存系统角色
-func (c *BaseIamPortalHTTPClientImpl) TreeCacheRole(ctx context.Context, in *TreeRoleRequest, opts ...http.CallOption) (*RolePortalTreeReply, error) {
-	var out RolePortalTreeReply
-	pattern := "/api/base/iam/portal/role/treeCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+// RestoreStaff 恢复人员归档
+func (c *BaseIamPortalHTTPClientImpl) RestoreStaff(ctx context.Context, in *RestoreStaffPortalRequest, opts ...http.CallOption) (*StaffPortalDetailReply, error) {
+	var out StaffPortalDetailReply
+	pattern := "/api/base/iam/portal/staff/restore"
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamPortalTreeCacheRole),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalRestoreStaff),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// TreeRole 获取树结构系统角色
-func (c *BaseIamPortalHTTPClientImpl) TreeRole(ctx context.Context, in *TreeRoleRequest, opts ...http.CallOption) (*RolePortalTreeReply, error) {
-	var out RolePortalTreeReply
-	pattern := "/api/base/iam/portal/role/tree"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamPortalTreeRole),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

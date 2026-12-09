@@ -8,9 +8,11 @@ package user
 
 import (
 	context "context"
+	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -19,24 +21,51 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	BaseUserManagePlus_DetailAuth_FullMethodName              = "/api.base.user.BaseUserManagePlus/DetailAuth"
+	BaseUserManagePlus_EditAuth_FullMethodName                = "/api.base.user.BaseUserManagePlus/EditAuth"
+	BaseUserManagePlus_GetAuthCache_FullMethodName            = "/api.base.user.BaseUserManagePlus/GetAuthCache"
+	BaseUserManagePlus_SetAuthCache_FullMethodName            = "/api.base.user.BaseUserManagePlus/SetAuthCache"
+	BaseUserManagePlus_DelAuthCache_FullMethodName            = "/api.base.user.BaseUserManagePlus/DelAuthCache"
+	BaseUserManagePlus_RestoreUser_FullMethodName             = "/api.base.user.BaseUserManagePlus/RestoreUser"
+	BaseUserManagePlus_RestoreApp_FullMethodName              = "/api.base.user.BaseUserManagePlus/RestoreApp"
 	BaseUserManagePlus_DeleteThirdAccountSync_FullMethodName  = "/api.base.user.BaseUserManagePlus/DeleteThirdAccountSync"
 	BaseUserManagePlus_ProcessThirdAccountSync_FullMethodName = "/api.base.user.BaseUserManagePlus/ProcessThirdAccountSync"
 	BaseUserManagePlus_StartProfileBackfill_FullMethodName    = "/api.base.user.BaseUserManagePlus/StartProfileBackfill"
 	BaseUserManagePlus_GetProfileBackfill_FullMethodName      = "/api.base.user.BaseUserManagePlus/GetProfileBackfill"
+	BaseUserManagePlus_DetailUserWithoutMask_FullMethodName   = "/api.base.user.BaseUserManagePlus/DetailUserWithoutMask"
+	BaseUserManagePlus_QueryOneUser_FullMethodName            = "/api.base.user.BaseUserManagePlus/QueryOneUser"
 )
 
 // BaseUserManagePlusClient is the client API for BaseUserManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseUserManagePlusClient interface {
+	// 获取全局认证配置详情
+	DetailAuth(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthDetailReply, error)
+	// 编辑全局认证配置
+	EditAuth(ctx context.Context, in *EditAuthRequest, opts ...grpc.CallOption) (*AuthDetailReply, error)
+	// 获取全局认证配置缓存
+	GetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthDetailReply, error)
+	// 设置全局认证配置缓存
+	SetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 删除全局认证配置缓存
+	DelAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 根据已确认归档重建停用用户，返回新的用户 ID。
+	RestoreUser(ctx context.Context, in *RestoreUserRequest, opts ...grpc.CallOption) (*v1.Str, error)
+	// 根据已确认归档重建停用应用，返回新的应用 ID。
+	RestoreApp(ctx context.Context, in *RestoreAppRequest, opts ...grpc.CallOption) (*v1.Str, error)
 	// 清理已完成批次的暂存资料，每次最多100条；不删除正式账号或操作审计。
 	DeleteThirdAccountSync(ctx context.Context, in *ThirdAccountSyncRequest, opts ...grpc.CallOption) (*ThirdAccountSyncReply, error)
 	// 默认预览并封存批次，mode=EXECUTE 才写入；每次最多100条，执行前复核目标。
 	ProcessThirdAccountSync(ctx context.Context, in *ThirdAccountSyncRequest, opts ...grpc.CallOption) (*ThirdAccountSyncReply, error)
 	// 启动单渠道用户资料补全，复用 Manage RBAC；只补空值，不创建用户或绑定。
 	StartProfileBackfill(ctx context.Context, in *StartProfileBackfillRequest, opts ...grpc.CallOption) (*ProfileBackfillReply, error)
-	// 查询当前租户最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
-	GetProfileBackfill(ctx context.Context, in *TargetTenantRequest, opts ...grpc.CallOption) (*ProfileBackfillReply, error)
+	// 查询全局最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
+	GetProfileBackfill(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ProfileBackfillReply, error)
+	// [仅内部 gRPC] 读取全局用户不脱敏资料并写入敏感读取审计，供后台管理流程调用。
+	DetailUserWithoutMask(ctx context.Context, in *OneUserRequest, opts ...grpc.CallOption) (*UserDetailReply, error)
+	// [仅内部 gRPC] 精确查询单个全局用户，供后台开通流程调用。
+	QueryOneUser(ctx context.Context, in *UserLookupRequest, opts ...grpc.CallOption) (*UserDetailReply, error)
 }
 
 type baseUserManagePlusClient struct {
@@ -45,6 +74,76 @@ type baseUserManagePlusClient struct {
 
 func NewBaseUserManagePlusClient(cc grpc.ClientConnInterface) BaseUserManagePlusClient {
 	return &baseUserManagePlusClient{cc}
+}
+
+func (c *baseUserManagePlusClient) DetailAuth(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AuthDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManagePlus_DetailAuth_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManagePlusClient) EditAuth(ctx context.Context, in *EditAuthRequest, opts ...grpc.CallOption) (*AuthDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AuthDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManagePlus_EditAuth_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManagePlusClient) GetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AuthDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManagePlus_GetAuthCache_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManagePlusClient) SetAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, BaseUserManagePlus_SetAuthCache_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManagePlusClient) DelAuthCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, BaseUserManagePlus_DelAuthCache_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManagePlusClient) RestoreUser(ctx context.Context, in *RestoreUserRequest, opts ...grpc.CallOption) (*v1.Str, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Str)
+	err := c.cc.Invoke(ctx, BaseUserManagePlus_RestoreUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManagePlusClient) RestoreApp(ctx context.Context, in *RestoreAppRequest, opts ...grpc.CallOption) (*v1.Str, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Str)
+	err := c.cc.Invoke(ctx, BaseUserManagePlus_RestoreApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *baseUserManagePlusClient) DeleteThirdAccountSync(ctx context.Context, in *ThirdAccountSyncRequest, opts ...grpc.CallOption) (*ThirdAccountSyncReply, error) {
@@ -77,10 +176,30 @@ func (c *baseUserManagePlusClient) StartProfileBackfill(ctx context.Context, in 
 	return out, nil
 }
 
-func (c *baseUserManagePlusClient) GetProfileBackfill(ctx context.Context, in *TargetTenantRequest, opts ...grpc.CallOption) (*ProfileBackfillReply, error) {
+func (c *baseUserManagePlusClient) GetProfileBackfill(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ProfileBackfillReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ProfileBackfillReply)
 	err := c.cc.Invoke(ctx, BaseUserManagePlus_GetProfileBackfill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManagePlusClient) DetailUserWithoutMask(ctx context.Context, in *OneUserRequest, opts ...grpc.CallOption) (*UserDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManagePlus_DetailUserWithoutMask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManagePlusClient) QueryOneUser(ctx context.Context, in *UserLookupRequest, opts ...grpc.CallOption) (*UserDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManagePlus_QueryOneUser_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -91,14 +210,32 @@ func (c *baseUserManagePlusClient) GetProfileBackfill(ctx context.Context, in *T
 // All implementations must embed UnimplementedBaseUserManagePlusServer
 // for forward compatibility.
 type BaseUserManagePlusServer interface {
+	// 获取全局认证配置详情
+	DetailAuth(context.Context, *emptypb.Empty) (*AuthDetailReply, error)
+	// 编辑全局认证配置
+	EditAuth(context.Context, *EditAuthRequest) (*AuthDetailReply, error)
+	// 获取全局认证配置缓存
+	GetAuthCache(context.Context, *emptypb.Empty) (*AuthDetailReply, error)
+	// 设置全局认证配置缓存
+	SetAuthCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 删除全局认证配置缓存
+	DelAuthCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 根据已确认归档重建停用用户，返回新的用户 ID。
+	RestoreUser(context.Context, *RestoreUserRequest) (*v1.Str, error)
+	// 根据已确认归档重建停用应用，返回新的应用 ID。
+	RestoreApp(context.Context, *RestoreAppRequest) (*v1.Str, error)
 	// 清理已完成批次的暂存资料，每次最多100条；不删除正式账号或操作审计。
 	DeleteThirdAccountSync(context.Context, *ThirdAccountSyncRequest) (*ThirdAccountSyncReply, error)
 	// 默认预览并封存批次，mode=EXECUTE 才写入；每次最多100条，执行前复核目标。
 	ProcessThirdAccountSync(context.Context, *ThirdAccountSyncRequest) (*ThirdAccountSyncReply, error)
 	// 启动单渠道用户资料补全，复用 Manage RBAC；只补空值，不创建用户或绑定。
 	StartProfileBackfill(context.Context, *StartProfileBackfillRequest) (*ProfileBackfillReply, error)
-	// 查询当前租户最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
-	GetProfileBackfill(context.Context, *TargetTenantRequest) (*ProfileBackfillReply, error)
+	// 查询全局最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
+	GetProfileBackfill(context.Context, *emptypb.Empty) (*ProfileBackfillReply, error)
+	// [仅内部 gRPC] 读取全局用户不脱敏资料并写入敏感读取审计，供后台管理流程调用。
+	DetailUserWithoutMask(context.Context, *OneUserRequest) (*UserDetailReply, error)
+	// [仅内部 gRPC] 精确查询单个全局用户，供后台开通流程调用。
+	QueryOneUser(context.Context, *UserLookupRequest) (*UserDetailReply, error)
 	mustEmbedUnimplementedBaseUserManagePlusServer()
 }
 
@@ -109,6 +246,27 @@ type BaseUserManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseUserManagePlusServer struct{}
 
+func (UnimplementedBaseUserManagePlusServer) DetailAuth(context.Context, *emptypb.Empty) (*AuthDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailAuth not implemented")
+}
+func (UnimplementedBaseUserManagePlusServer) EditAuth(context.Context, *EditAuthRequest) (*AuthDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditAuth not implemented")
+}
+func (UnimplementedBaseUserManagePlusServer) GetAuthCache(context.Context, *emptypb.Empty) (*AuthDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAuthCache not implemented")
+}
+func (UnimplementedBaseUserManagePlusServer) SetAuthCache(context.Context, *emptypb.Empty) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetAuthCache not implemented")
+}
+func (UnimplementedBaseUserManagePlusServer) DelAuthCache(context.Context, *emptypb.Empty) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelAuthCache not implemented")
+}
+func (UnimplementedBaseUserManagePlusServer) RestoreUser(context.Context, *RestoreUserRequest) (*v1.Str, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreUser not implemented")
+}
+func (UnimplementedBaseUserManagePlusServer) RestoreApp(context.Context, *RestoreAppRequest) (*v1.Str, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreApp not implemented")
+}
 func (UnimplementedBaseUserManagePlusServer) DeleteThirdAccountSync(context.Context, *ThirdAccountSyncRequest) (*ThirdAccountSyncReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteThirdAccountSync not implemented")
 }
@@ -118,8 +276,14 @@ func (UnimplementedBaseUserManagePlusServer) ProcessThirdAccountSync(context.Con
 func (UnimplementedBaseUserManagePlusServer) StartProfileBackfill(context.Context, *StartProfileBackfillRequest) (*ProfileBackfillReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method StartProfileBackfill not implemented")
 }
-func (UnimplementedBaseUserManagePlusServer) GetProfileBackfill(context.Context, *TargetTenantRequest) (*ProfileBackfillReply, error) {
+func (UnimplementedBaseUserManagePlusServer) GetProfileBackfill(context.Context, *emptypb.Empty) (*ProfileBackfillReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetProfileBackfill not implemented")
+}
+func (UnimplementedBaseUserManagePlusServer) DetailUserWithoutMask(context.Context, *OneUserRequest) (*UserDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailUserWithoutMask not implemented")
+}
+func (UnimplementedBaseUserManagePlusServer) QueryOneUser(context.Context, *UserLookupRequest) (*UserDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneUser not implemented")
 }
 func (UnimplementedBaseUserManagePlusServer) mustEmbedUnimplementedBaseUserManagePlusServer() {}
 func (UnimplementedBaseUserManagePlusServer) testEmbeddedByValue()                            {}
@@ -140,6 +304,132 @@ func RegisterBaseUserManagePlusServer(s grpc.ServiceRegistrar, srv BaseUserManag
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BaseUserManagePlus_ServiceDesc, srv)
+}
+
+func _BaseUserManagePlus_DetailAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManagePlusServer).DetailAuth(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManagePlus_DetailAuth_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManagePlusServer).DetailAuth(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserManagePlus_EditAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditAuthRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManagePlusServer).EditAuth(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManagePlus_EditAuth_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManagePlusServer).EditAuth(ctx, req.(*EditAuthRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserManagePlus_GetAuthCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManagePlusServer).GetAuthCache(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManagePlus_GetAuthCache_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManagePlusServer).GetAuthCache(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserManagePlus_SetAuthCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManagePlusServer).SetAuthCache(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManagePlus_SetAuthCache_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManagePlusServer).SetAuthCache(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserManagePlus_DelAuthCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManagePlusServer).DelAuthCache(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManagePlus_DelAuthCache_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManagePlusServer).DelAuthCache(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserManagePlus_RestoreUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreUserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManagePlusServer).RestoreUser(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManagePlus_RestoreUser_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManagePlusServer).RestoreUser(ctx, req.(*RestoreUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserManagePlus_RestoreApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManagePlusServer).RestoreApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManagePlus_RestoreApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManagePlusServer).RestoreApp(ctx, req.(*RestoreAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseUserManagePlus_DeleteThirdAccountSync_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -197,7 +487,7 @@ func _BaseUserManagePlus_StartProfileBackfill_Handler(srv interface{}, ctx conte
 }
 
 func _BaseUserManagePlus_GetProfileBackfill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(TargetTenantRequest)
+	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -209,7 +499,43 @@ func _BaseUserManagePlus_GetProfileBackfill_Handler(srv interface{}, ctx context
 		FullMethod: BaseUserManagePlus_GetProfileBackfill_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManagePlusServer).GetProfileBackfill(ctx, req.(*TargetTenantRequest))
+		return srv.(BaseUserManagePlusServer).GetProfileBackfill(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserManagePlus_DetailUserWithoutMask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneUserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManagePlusServer).DetailUserWithoutMask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManagePlus_DetailUserWithoutMask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManagePlusServer).DetailUserWithoutMask(ctx, req.(*OneUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserManagePlus_QueryOneUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserLookupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManagePlusServer).QueryOneUser(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManagePlus_QueryOneUser_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManagePlusServer).QueryOneUser(ctx, req.(*UserLookupRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -221,6 +547,34 @@ var BaseUserManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.user.BaseUserManagePlus",
 	HandlerType: (*BaseUserManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "DetailAuth",
+			Handler:    _BaseUserManagePlus_DetailAuth_Handler,
+		},
+		{
+			MethodName: "EditAuth",
+			Handler:    _BaseUserManagePlus_EditAuth_Handler,
+		},
+		{
+			MethodName: "GetAuthCache",
+			Handler:    _BaseUserManagePlus_GetAuthCache_Handler,
+		},
+		{
+			MethodName: "SetAuthCache",
+			Handler:    _BaseUserManagePlus_SetAuthCache_Handler,
+		},
+		{
+			MethodName: "DelAuthCache",
+			Handler:    _BaseUserManagePlus_DelAuthCache_Handler,
+		},
+		{
+			MethodName: "RestoreUser",
+			Handler:    _BaseUserManagePlus_RestoreUser_Handler,
+		},
+		{
+			MethodName: "RestoreApp",
+			Handler:    _BaseUserManagePlus_RestoreApp_Handler,
+		},
 		{
 			MethodName: "DeleteThirdAccountSync",
 			Handler:    _BaseUserManagePlus_DeleteThirdAccountSync_Handler,
@@ -236,6 +590,14 @@ var BaseUserManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetProfileBackfill",
 			Handler:    _BaseUserManagePlus_GetProfileBackfill_Handler,
+		},
+		{
+			MethodName: "DetailUserWithoutMask",
+			Handler:    _BaseUserManagePlus_DetailUserWithoutMask_Handler,
+		},
+		{
+			MethodName: "QueryOneUser",
+			Handler:    _BaseUserManagePlus_QueryOneUser_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

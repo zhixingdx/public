@@ -5,6 +5,7 @@ syntax = "proto3";
 package api.base.user;
 
 import "apicommon/v1/common.proto";
+import "base/user/v1/auto_message.proto";
 import "base/user/v1/auto_portal_message.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
@@ -20,11 +21,7 @@ service BaseUserPortal {
   }
 
   // [免权限] 通过访问域名获取应用详情缓存
-  rpc GetAppCacheByDomain(OneAppByDomainPortalRequest) returns (AppPortalDetailReply) {
+  rpc GetAppCacheByDomain(OneAppByDomainRequest) returns (AppPortalDetailReply) {
     option (google.api.http) = {get: "/api/base/user/portal/app/getCacheByDomain"};
-  }
-  // [免权限] 获取认证配置详情缓存
-  rpc GetAuthCache(google.protobuf.Empty) returns (AuthPortalDetailReply) {
-    option (google.api.http) = {get: "/api/base/user/portal/auth/getCache"};
   }
 }

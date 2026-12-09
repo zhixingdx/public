@@ -41,7 +41,9 @@ func NormalizeRealm(value string) (string, *errors.Error) {
 
 // ForceInjectRealm 在派生上下文中覆盖业务渠道，并保留原有 metadata。
 func ForceInjectRealm(ctx context.Context, realm string) context.Context {
-	if _, ok := metadata.FromServerContext(ctx); !ok {
+	if md, ok := metadata.FromServerContext(ctx); ok {
+		ctx = metadata.NewServerContext(ctx, md.Clone())
+	} else {
 		ctx = metadata.NewServerContext(ctx, metadata.Metadata{})
 	}
 	return SetValue(ctx, realmKey, strings.TrimSpace(realm))

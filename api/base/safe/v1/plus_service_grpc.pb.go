@@ -23,6 +23,8 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	BaseSafeManagePlus_GetSensitiveWordStatus_FullMethodName = "/api.base.safe.BaseSafeManagePlus/GetSensitiveWordStatus"
 	BaseSafeManagePlus_ReloadSensitiveWords_FullMethodName   = "/api.base.safe.BaseSafeManagePlus/ReloadSensitiveWords"
+	BaseSafeManagePlus_CheckTextBatch_FullMethodName         = "/api.base.safe.BaseSafeManagePlus/CheckTextBatch"
+	BaseSafeManagePlus_MaskTextBatch_FullMethodName          = "/api.base.safe.BaseSafeManagePlus/MaskTextBatch"
 )
 
 // BaseSafeManagePlusClient is the client API for BaseSafeManagePlus service.
@@ -33,6 +35,10 @@ type BaseSafeManagePlusClient interface {
 	GetSensitiveWordStatus(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*SensitiveWordStatusReply, error)
 	// 要求副本重新加载当前发布版本，保留内容及修订号。
 	ReloadSensitiveWords(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 跨租户或平台级内部内容检测，按部署声明的无租户归属留痕，仅暴露内部 gRPC。
+	CheckTextBatch(ctx context.Context, in *CheckTextBatchRequest, opts ...grpc.CallOption) (*CheckTextBatchResponse, error)
+	// 跨租户或平台级内部内容脱敏，按部署声明的无租户归属留痕，仅暴露内部 gRPC。
+	MaskTextBatch(ctx context.Context, in *MaskTextBatchRequest, opts ...grpc.CallOption) (*MaskTextBatchResponse, error)
 }
 
 type baseSafeManagePlusClient struct {
@@ -63,6 +69,26 @@ func (c *baseSafeManagePlusClient) ReloadSensitiveWords(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *baseSafeManagePlusClient) CheckTextBatch(ctx context.Context, in *CheckTextBatchRequest, opts ...grpc.CallOption) (*CheckTextBatchResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckTextBatchResponse)
+	err := c.cc.Invoke(ctx, BaseSafeManagePlus_CheckTextBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSafeManagePlusClient) MaskTextBatch(ctx context.Context, in *MaskTextBatchRequest, opts ...grpc.CallOption) (*MaskTextBatchResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MaskTextBatchResponse)
+	err := c.cc.Invoke(ctx, BaseSafeManagePlus_MaskTextBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // BaseSafeManagePlusServer is the server API for BaseSafeManagePlus service.
 // All implementations must embed UnimplementedBaseSafeManagePlusServer
 // for forward compatibility.
@@ -71,6 +97,10 @@ type BaseSafeManagePlusServer interface {
 	GetSensitiveWordStatus(context.Context, *emptypb.Empty) (*SensitiveWordStatusReply, error)
 	// 要求副本重新加载当前发布版本，保留内容及修订号。
 	ReloadSensitiveWords(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 跨租户或平台级内部内容检测，按部署声明的无租户归属留痕，仅暴露内部 gRPC。
+	CheckTextBatch(context.Context, *CheckTextBatchRequest) (*CheckTextBatchResponse, error)
+	// 跨租户或平台级内部内容脱敏，按部署声明的无租户归属留痕，仅暴露内部 gRPC。
+	MaskTextBatch(context.Context, *MaskTextBatchRequest) (*MaskTextBatchResponse, error)
 	mustEmbedUnimplementedBaseSafeManagePlusServer()
 }
 
@@ -86,6 +116,12 @@ func (UnimplementedBaseSafeManagePlusServer) GetSensitiveWordStatus(context.Cont
 }
 func (UnimplementedBaseSafeManagePlusServer) ReloadSensitiveWords(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReloadSensitiveWords not implemented")
+}
+func (UnimplementedBaseSafeManagePlusServer) CheckTextBatch(context.Context, *CheckTextBatchRequest) (*CheckTextBatchResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckTextBatch not implemented")
+}
+func (UnimplementedBaseSafeManagePlusServer) MaskTextBatch(context.Context, *MaskTextBatchRequest) (*MaskTextBatchResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method MaskTextBatch not implemented")
 }
 func (UnimplementedBaseSafeManagePlusServer) mustEmbedUnimplementedBaseSafeManagePlusServer() {}
 func (UnimplementedBaseSafeManagePlusServer) testEmbeddedByValue()                            {}
@@ -144,6 +180,42 @@ func _BaseSafeManagePlus_ReloadSensitiveWords_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseSafeManagePlus_CheckTextBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckTextBatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSafeManagePlusServer).CheckTextBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSafeManagePlus_CheckTextBatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSafeManagePlusServer).CheckTextBatch(ctx, req.(*CheckTextBatchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSafeManagePlus_MaskTextBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MaskTextBatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSafeManagePlusServer).MaskTextBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSafeManagePlus_MaskTextBatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSafeManagePlusServer).MaskTextBatch(ctx, req.(*MaskTextBatchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // BaseSafeManagePlus_ServiceDesc is the grpc.ServiceDesc for BaseSafeManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -158,6 +230,14 @@ var BaseSafeManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReloadSensitiveWords",
 			Handler:    _BaseSafeManagePlus_ReloadSensitiveWords_Handler,
+		},
+		{
+			MethodName: "CheckTextBatch",
+			Handler:    _BaseSafeManagePlus_CheckTextBatch_Handler,
+		},
+		{
+			MethodName: "MaskTextBatch",
+			Handler:    _BaseSafeManagePlus_MaskTextBatch_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

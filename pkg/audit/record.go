@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/netip"
 	"strings"
+	"sync"
 	"time"
 	"unicode"
 	"unicode/utf8"
@@ -12,9 +13,75 @@ import (
 	"github.com/google/uuid"
 	"github.com/zhixingdx/public/api/apicommon/v1"
 	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/pkg/middleware/auth"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
 	"go.opentelemetry.io/otel/trace"
 )
+
+type managePlaneKey struct{}
+
+// WithManagePlane 显式标记审计调用处于管理控制面，出站走 BaseAuditManagePlus。
+func WithManagePlane(ctx context.Context) context.Context {
+	return context.WithValue(ctx, managePlaneKey{}, true)
+}
+
+// IsManagePlane 判断当前上下文是否来自管理控制面（显式标记、受限管理租户或 Manage/ManagePlus RPC/HTTP）。
+func IsManagePlane(ctx context.Context) bool {
+	if ctx == nil {
+		return false
+	}
+	if v, _ := ctx.Value(managePlaneKey{}).(bool); v {
+		return true
+	}
+	if auth.RestrictedTenantID(ctx) != "" {
+		return true
+	}
+	if tr, ok := transport.FromServerContext(ctx); ok && isManageOperation(tr.Operation()) {
+		return true
+	}
+	return false
+}
+
+func isManageOperation(operation string) bool {
+	idx := strings.LastIndex(operation, "/")
+	if idx <= 0 {
+		return false
+	}
+	svc := operation[:idx]
+	return strings.HasSuffix(svc, "Manage") || strings.HasSuffix(svc, "ManagePlus")
+}
+
+// manageEventRing 记录由管理面 NewMetadataRecord 创建的事件 ID，供生成代码异步 TryAppend 自动识别管理面。
+var manageEventRing = struct {
+	mu    sync.Mutex
+	ring  [4096]string
+	index int
+	items map[string]struct{}
+}{items: make(map[string]struct{}, 4096)}
+
+func markManageEvent(eventID string) {
+	if eventID == "" {
+		return
+	}
+	manageEventRing.mu.Lock()
+	if old := manageEventRing.ring[manageEventRing.index]; old != "" {
+		delete(manageEventRing.items, old)
+	}
+	manageEventRing.ring[manageEventRing.index] = eventID
+	manageEventRing.index = (manageEventRing.index + 1) % len(manageEventRing.ring)
+	manageEventRing.items[eventID] = struct{}{}
+	manageEventRing.mu.Unlock()
+}
+
+func isMarkedManageEvent(eventID string) bool {
+	if eventID == "" {
+		return false
+	}
+	manageEventRing.mu.Lock()
+	_, ok := manageEventRing.items[eventID]
+	manageEventRing.mu.Unlock()
+	return ok
+}
 
 // DeploymentSource 使用稳定部署配置标识来源；同部署扩缩容、进程重启不会改变幂等命名空间。
 func DeploymentSource(c *config.Config, service string) string {
@@ -31,6 +98,9 @@ func DeploymentSource(c *config.Config, service string) string {
 // NewMetadataRecord 在交给异步出口前固定事件身份、发生时间与链路信息，重试复用该信封。
 func NewMetadataRecord(ctx context.Context, source string, call *apicommon.BizCall, category string) *Record {
 	id := uuid.NewString()
+	if IsManagePlane(ctx) {
+		markManageEvent(id)
+	}
 	record := &Record{EventID: id, OperationID: id, SourceDeploymentID: source, BizCall: call,
 		OccurredAt: time.Now().UnixMilli(), PolicyVersion: 1, SchemaVersion: 1, Category: category, CaptureMode: "metadata"}
 	clientID, _ := meta.GetClientID(ctx)

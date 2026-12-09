@@ -7,6 +7,7 @@
 package audit
 
 import (
+	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -409,6 +410,58 @@ func (x *AppendRecordsRequest) GetItems() []*RecordEnvelope {
 	return nil
 }
 
+type ManageAppendRecordsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Items         []*RecordEnvelope      `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ManageAppendRecordsRequest) Reset() {
+	*x = ManageAppendRecordsRequest{}
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManageAppendRecordsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManageAppendRecordsRequest) ProtoMessage() {}
+
+func (x *ManageAppendRecordsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManageAppendRecordsRequest.ProtoReflect.Descriptor instead.
+func (*ManageAppendRecordsRequest) Descriptor() ([]byte, []int) {
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ManageAppendRecordsRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ManageAppendRecordsRequest) GetItems() []*RecordEnvelope {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
 type RecordReceipt struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 稳定逻辑部署来源，扩缩容和重启保持不变；不是 Pod/进程实例 ID。
@@ -423,7 +476,7 @@ type RecordReceipt struct {
 
 func (x *RecordReceipt) Reset() {
 	*x = RecordReceipt{}
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[3]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -435,7 +488,7 @@ func (x *RecordReceipt) String() string {
 func (*RecordReceipt) ProtoMessage() {}
 
 func (x *RecordReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[3]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -448,7 +501,7 @@ func (x *RecordReceipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordReceipt.ProtoReflect.Descriptor instead.
 func (*RecordReceipt) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{3}
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *RecordReceipt) GetSourceDeploymentID() string {
@@ -495,7 +548,7 @@ type AppendRecordsReply struct {
 
 func (x *AppendRecordsReply) Reset() {
 	*x = AppendRecordsReply{}
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[4]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -507,7 +560,7 @@ func (x *AppendRecordsReply) String() string {
 func (*AppendRecordsReply) ProtoMessage() {}
 
 func (x *AppendRecordsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[4]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -520,7 +573,7 @@ func (x *AppendRecordsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppendRecordsReply.ProtoReflect.Descriptor instead.
 func (*AppendRecordsReply) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{4}
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *AppendRecordsReply) GetData() []*RecordReceipt {
@@ -542,7 +595,7 @@ type ConfirmSoftDeleteRequest struct {
 
 func (x *ConfirmSoftDeleteRequest) Reset() {
 	*x = ConfirmSoftDeleteRequest{}
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[5]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -554,7 +607,7 @@ func (x *ConfirmSoftDeleteRequest) String() string {
 func (*ConfirmSoftDeleteRequest) ProtoMessage() {}
 
 func (x *ConfirmSoftDeleteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[5]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -567,7 +620,7 @@ func (x *ConfirmSoftDeleteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmSoftDeleteRequest.ProtoReflect.Descriptor instead.
 func (*ConfirmSoftDeleteRequest) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{5}
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ConfirmSoftDeleteRequest) GetSourceService() string {
@@ -591,6 +644,274 @@ func (x *ConfirmSoftDeleteRequest) GetRecordIDs() []string {
 	return nil
 }
 
+// ManageConfirmSoftDeleteRequest 显式指定目标归属租户确认源库已提交的软删。
+type ManageConfirmSoftDeleteRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	TenantID           string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	SourceService      string                 `protobuf:"bytes,2,opt,name=sourceService,proto3" json:"sourceService,omitempty"`
+	SourceDeploymentID string                 `protobuf:"bytes,3,opt,name=sourceDeploymentID,proto3" json:"sourceDeploymentID,omitempty"`
+	RecordIDs          []string               `protobuf:"bytes,4,rep,name=recordIDs,proto3" json:"recordIDs,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ManageConfirmSoftDeleteRequest) Reset() {
+	*x = ManageConfirmSoftDeleteRequest{}
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManageConfirmSoftDeleteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManageConfirmSoftDeleteRequest) ProtoMessage() {}
+
+func (x *ManageConfirmSoftDeleteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManageConfirmSoftDeleteRequest.ProtoReflect.Descriptor instead.
+func (*ManageConfirmSoftDeleteRequest) Descriptor() ([]byte, []int) {
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ManageConfirmSoftDeleteRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ManageConfirmSoftDeleteRequest) GetSourceService() string {
+	if x != nil {
+		return x.SourceService
+	}
+	return ""
+}
+
+func (x *ManageConfirmSoftDeleteRequest) GetSourceDeploymentID() string {
+	if x != nil {
+		return x.SourceDeploymentID
+	}
+	return ""
+}
+
+func (x *ManageConfirmSoftDeleteRequest) GetRecordIDs() []string {
+	if x != nil {
+		return x.RecordIDs
+	}
+	return nil
+}
+
+// ArchiveRestoreItem 记录单条已确认删除快照在源库完成恢复的事实。
+type ArchiveRestoreItem struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RecordID      string                 `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	RestoredBizID string                 `protobuf:"bytes,2,opt,name=restoredBizID,proto3" json:"restoredBizID,omitempty"`
+	ActorID       string                 `protobuf:"bytes,3,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	ActorType     string                 `protobuf:"bytes,4,opt,name=actorType,proto3" json:"actorType,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArchiveRestoreItem) Reset() {
+	*x = ArchiveRestoreItem{}
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArchiveRestoreItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArchiveRestoreItem) ProtoMessage() {}
+
+func (x *ArchiveRestoreItem) ProtoReflect() protoreflect.Message {
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArchiveRestoreItem.ProtoReflect.Descriptor instead.
+func (*ArchiveRestoreItem) Descriptor() ([]byte, []int) {
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ArchiveRestoreItem) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *ArchiveRestoreItem) GetRestoredBizID() string {
+	if x != nil {
+		return x.RestoredBizID
+	}
+	return ""
+}
+
+func (x *ArchiveRestoreItem) GetActorID() string {
+	if x != nil {
+		return x.ActorID
+	}
+	return ""
+}
+
+func (x *ArchiveRestoreItem) GetActorType() string {
+	if x != nil {
+		return x.ActorType
+	}
+	return ""
+}
+
+// ConfirmArchiveRestoreRequest 仅确认同租户和同来源已经提交的归档恢复。
+type ConfirmArchiveRestoreRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	SourceService      string                 `protobuf:"bytes,1,opt,name=sourceService,proto3" json:"sourceService,omitempty"`
+	SourceDeploymentID string                 `protobuf:"bytes,2,opt,name=sourceDeploymentID,proto3" json:"sourceDeploymentID,omitempty"`
+	Items              []*ArchiveRestoreItem  `protobuf:"bytes,3,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ConfirmArchiveRestoreRequest) Reset() {
+	*x = ConfirmArchiveRestoreRequest{}
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConfirmArchiveRestoreRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConfirmArchiveRestoreRequest) ProtoMessage() {}
+
+func (x *ConfirmArchiveRestoreRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConfirmArchiveRestoreRequest.ProtoReflect.Descriptor instead.
+func (*ConfirmArchiveRestoreRequest) Descriptor() ([]byte, []int) {
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ConfirmArchiveRestoreRequest) GetSourceService() string {
+	if x != nil {
+		return x.SourceService
+	}
+	return ""
+}
+
+func (x *ConfirmArchiveRestoreRequest) GetSourceDeploymentID() string {
+	if x != nil {
+		return x.SourceDeploymentID
+	}
+	return ""
+}
+
+func (x *ConfirmArchiveRestoreRequest) GetItems() []*ArchiveRestoreItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+// ManageConfirmArchiveRestoreRequest 显式指定目标归属租户确认源库已提交的归档恢复。
+type ManageConfirmArchiveRestoreRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	TenantID           string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	SourceService      string                 `protobuf:"bytes,2,opt,name=sourceService,proto3" json:"sourceService,omitempty"`
+	SourceDeploymentID string                 `protobuf:"bytes,3,opt,name=sourceDeploymentID,proto3" json:"sourceDeploymentID,omitempty"`
+	Items              []*ArchiveRestoreItem  `protobuf:"bytes,4,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ManageConfirmArchiveRestoreRequest) Reset() {
+	*x = ManageConfirmArchiveRestoreRequest{}
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManageConfirmArchiveRestoreRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManageConfirmArchiveRestoreRequest) ProtoMessage() {}
+
+func (x *ManageConfirmArchiveRestoreRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManageConfirmArchiveRestoreRequest.ProtoReflect.Descriptor instead.
+func (*ManageConfirmArchiveRestoreRequest) Descriptor() ([]byte, []int) {
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ManageConfirmArchiveRestoreRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ManageConfirmArchiveRestoreRequest) GetSourceService() string {
+	if x != nil {
+		return x.SourceService
+	}
+	return ""
+}
+
+func (x *ManageConfirmArchiveRestoreRequest) GetSourceDeploymentID() string {
+	if x != nil {
+		return x.SourceDeploymentID
+	}
+	return ""
+}
+
+func (x *ManageConfirmArchiveRestoreRequest) GetItems() []*ArchiveRestoreItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
 // RecordFilter 只接受索引条件，避免泛化查询暴露正文。
 type RecordFilter struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
@@ -609,13 +930,17 @@ type RecordFilter struct {
 	Realm             string                 `protobuf:"bytes,13,opt,name=realm,proto3" json:"realm,omitempty"`
 	Channel           string                 `protobuf:"bytes,14,opt,name=channel,proto3" json:"channel,omitempty"`
 	SourceEnvironment string                 `protobuf:"bytes,15,opt,name=sourceEnvironment,proto3" json:"sourceEnvironment,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// 已登记的云日志目标名。省略时查询数据库归档。
+	CloudTarget string `protobuf:"bytes,16,opt,name=cloudTarget,proto3" json:"cloudTarget,omitempty"`
+	// 按删除归档状态筛选：archived、deletion_confirmed 或 restored（仅数据库归档支持）。
+	SoftDeleteStatus string `protobuf:"bytes,17,opt,name=softDeleteStatus,proto3" json:"softDeleteStatus,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *RecordFilter) Reset() {
 	*x = RecordFilter{}
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[6]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -627,7 +952,7 @@ func (x *RecordFilter) String() string {
 func (*RecordFilter) ProtoMessage() {}
 
 func (x *RecordFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[6]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -640,7 +965,7 @@ func (x *RecordFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordFilter.ProtoReflect.Descriptor instead.
 func (*RecordFilter) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{6}
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *RecordFilter) GetService() string {
@@ -748,6 +1073,20 @@ func (x *RecordFilter) GetSourceEnvironment() string {
 	return ""
 }
 
+func (x *RecordFilter) GetCloudTarget() string {
+	if x != nil {
+		return x.CloudTarget
+	}
+	return ""
+}
+
+func (x *RecordFilter) GetSoftDeleteStatus() string {
+	if x != nil {
+		return x.SoftDeleteStatus
+	}
+	return ""
+}
+
 type ManageQueryRecordsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TenantID      *string                `protobuf:"bytes,1,opt,name=tenantID,proto3,oneof" json:"tenantID,omitempty"`
@@ -758,7 +1097,7 @@ type ManageQueryRecordsRequest struct {
 
 func (x *ManageQueryRecordsRequest) Reset() {
 	*x = ManageQueryRecordsRequest{}
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[7]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -770,7 +1109,7 @@ func (x *ManageQueryRecordsRequest) String() string {
 func (*ManageQueryRecordsRequest) ProtoMessage() {}
 
 func (x *ManageQueryRecordsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[7]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -783,7 +1122,7 @@ func (x *ManageQueryRecordsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManageQueryRecordsRequest.ProtoReflect.Descriptor instead.
 func (*ManageQueryRecordsRequest) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{7}
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ManageQueryRecordsRequest) GetTenantID() string {
@@ -809,7 +1148,7 @@ type PortalQueryRecordsRequest struct {
 
 func (x *PortalQueryRecordsRequest) Reset() {
 	*x = PortalQueryRecordsRequest{}
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[8]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -821,7 +1160,7 @@ func (x *PortalQueryRecordsRequest) String() string {
 func (*PortalQueryRecordsRequest) ProtoMessage() {}
 
 func (x *PortalQueryRecordsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[8]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -834,7 +1173,7 @@ func (x *PortalQueryRecordsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PortalQueryRecordsRequest.ProtoReflect.Descriptor instead.
 func (*PortalQueryRecordsRequest) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{8}
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *PortalQueryRecordsRequest) GetFilter() *RecordFilter {
@@ -885,15 +1224,21 @@ type RecordSummary struct {
 	SourceEnvironment *string `protobuf:"bytes,26,opt,name=sourceEnvironment,proto3,oneof" json:"sourceEnvironment,omitempty"`
 	// 生产者本地配置的服务版本。
 	ServiceVersion *string `protobuf:"bytes,27,opt,name=serviceVersion,proto3,oneof" json:"serviceVersion,omitempty"`
-	// 仅删除前快照返回 archived 或 deletion_confirmed，其他事件为空。
+	// 仅删除前快照返回 archived、deletion_confirmed 或 restored，其他事件为空。
 	SoftDeleteStatus string `protobuf:"bytes,28,opt,name=softDeleteStatus,proto3" json:"softDeleteStatus,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// 已恢复记录对应的业务对象 ID（仅 restored 状态返回）。
+	RestoredBizID string `protobuf:"bytes,29,opt,name=restoredBizID,proto3" json:"restoredBizID,omitempty"`
+	// 执行归档恢复的操作人标识（仅 restored 状态返回）。
+	RestoredActorID string `protobuf:"bytes,30,opt,name=restoredActorID,proto3" json:"restoredActorID,omitempty"`
+	// 归档恢复确认时间，Unix 毫秒（仅 restored 状态返回）。
+	RestoredAt    int64 `protobuf:"varint,31,opt,name=restoredAt,proto3" json:"restoredAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RecordSummary) Reset() {
 	*x = RecordSummary{}
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[9]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -905,7 +1250,7 @@ func (x *RecordSummary) String() string {
 func (*RecordSummary) ProtoMessage() {}
 
 func (x *RecordSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[9]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -918,7 +1263,7 @@ func (x *RecordSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordSummary.ProtoReflect.Descriptor instead.
 func (*RecordSummary) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{9}
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *RecordSummary) GetRecordID() string {
@@ -1117,6 +1462,27 @@ func (x *RecordSummary) GetSoftDeleteStatus() string {
 	return ""
 }
 
+func (x *RecordSummary) GetRestoredBizID() string {
+	if x != nil {
+		return x.RestoredBizID
+	}
+	return ""
+}
+
+func (x *RecordSummary) GetRestoredActorID() string {
+	if x != nil {
+		return x.RestoredActorID
+	}
+	return ""
+}
+
+func (x *RecordSummary) GetRestoredAt() int64 {
+	if x != nil {
+		return x.RestoredAt
+	}
+	return 0
+}
+
 type QueryRecordsReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*RecordSummary       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -1128,7 +1494,7 @@ type QueryRecordsReply struct {
 
 func (x *QueryRecordsReply) Reset() {
 	*x = QueryRecordsReply{}
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1140,7 +1506,7 @@ func (x *QueryRecordsReply) String() string {
 func (*QueryRecordsReply) ProtoMessage() {}
 
 func (x *QueryRecordsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1153,7 +1519,7 @@ func (x *QueryRecordsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryRecordsReply.ProtoReflect.Descriptor instead.
 func (*QueryRecordsReply) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{10}
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *QueryRecordsReply) GetData() []*RecordSummary {
@@ -1190,7 +1556,7 @@ type GetPayloadRequest struct {
 
 func (x *GetPayloadRequest) Reset() {
 	*x = GetPayloadRequest{}
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1202,7 +1568,7 @@ func (x *GetPayloadRequest) String() string {
 func (*GetPayloadRequest) ProtoMessage() {}
 
 func (x *GetPayloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1215,7 +1581,7 @@ func (x *GetPayloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPayloadRequest.ProtoReflect.Descriptor instead.
 func (*GetPayloadRequest) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{11}
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetPayloadRequest) GetRecordID() string {
@@ -1246,6 +1612,83 @@ func (x *GetPayloadRequest) GetSourceDeploymentID() string {
 	return ""
 }
 
+type ManageGetPayloadRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	RecordID      string                 `protobuf:"bytes,2,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	Purpose       string                 `protobuf:"bytes,3,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	SourceService string                 `protobuf:"bytes,4,opt,name=sourceService,proto3" json:"sourceService,omitempty"`
+	// 稳定逻辑部署来源，扩缩容和重启保持不变；不是 Pod/进程实例 ID。
+	SourceDeploymentID string `protobuf:"bytes,5,opt,name=sourceDeploymentID,proto3" json:"sourceDeploymentID,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ManageGetPayloadRequest) Reset() {
+	*x = ManageGetPayloadRequest{}
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManageGetPayloadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManageGetPayloadRequest) ProtoMessage() {}
+
+func (x *ManageGetPayloadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManageGetPayloadRequest.ProtoReflect.Descriptor instead.
+func (*ManageGetPayloadRequest) Descriptor() ([]byte, []int) {
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ManageGetPayloadRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ManageGetPayloadRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *ManageGetPayloadRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *ManageGetPayloadRequest) GetSourceService() string {
+	if x != nil {
+		return x.SourceService
+	}
+	return ""
+}
+
+func (x *ManageGetPayloadRequest) GetSourceDeploymentID() string {
+	if x != nil {
+		return x.SourceDeploymentID
+	}
+	return ""
+}
+
 type ManageReadPayloadRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
@@ -1257,7 +1700,7 @@ type ManageReadPayloadRequest struct {
 
 func (x *ManageReadPayloadRequest) Reset() {
 	*x = ManageReadPayloadRequest{}
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1269,7 +1712,7 @@ func (x *ManageReadPayloadRequest) String() string {
 func (*ManageReadPayloadRequest) ProtoMessage() {}
 
 func (x *ManageReadPayloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1282,7 +1725,7 @@ func (x *ManageReadPayloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManageReadPayloadRequest.ProtoReflect.Descriptor instead.
 func (*ManageReadPayloadRequest) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{12}
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ManageReadPayloadRequest) GetTenantID() string {
@@ -1316,7 +1759,7 @@ type PortalReadPayloadRequest struct {
 
 func (x *PortalReadPayloadRequest) Reset() {
 	*x = PortalReadPayloadRequest{}
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1328,7 +1771,7 @@ func (x *PortalReadPayloadRequest) String() string {
 func (*PortalReadPayloadRequest) ProtoMessage() {}
 
 func (x *PortalReadPayloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1341,7 +1784,7 @@ func (x *PortalReadPayloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PortalReadPayloadRequest.ProtoReflect.Descriptor instead.
 func (*PortalReadPayloadRequest) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{13}
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *PortalReadPayloadRequest) GetRecordID() string {
@@ -1372,7 +1815,7 @@ type PayloadReply struct {
 
 func (x *PayloadReply) Reset() {
 	*x = PayloadReply{}
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[14]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1384,7 +1827,7 @@ func (x *PayloadReply) String() string {
 func (*PayloadReply) ProtoMessage() {}
 
 func (x *PayloadReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_audit_v1_plus_message_proto_msgTypes[14]
+	mi := &file_base_audit_v1_plus_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1397,7 +1840,7 @@ func (x *PayloadReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PayloadReply.ProtoReflect.Descriptor instead.
 func (*PayloadReply) Descriptor() ([]byte, []int) {
-	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{14}
+	return file_base_audit_v1_plus_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *PayloadReply) GetMetadata() *RecordSummary {
@@ -1446,48 +1889,49 @@ var File_base_audit_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_audit_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	" base/audit/v1/plus_message.proto\x12\x0eapi.base.audit\x1a\x1bapicommon/v1/biz_call.proto\"\xb3\x01\n" +
-	"\x06Change\x12\x12\n" +
-	"\x04path\x18\x01 \x01(\tR\x04path\x12$\n" +
-	"\rbeforePresent\x18\x02 \x01(\bR\rbeforePresent\x12\x1b\n" +
-	"\x06before\x18\x03 \x01(\tH\x00R\x06before\x88\x01\x01\x12\"\n" +
-	"\fafterPresent\x18\x04 \x01(\bR\fafterPresent\x12\x19\n" +
-	"\x05after\x18\x05 \x01(\tH\x01R\x05after\x88\x01\x01B\t\n" +
+	" base/audit/v1/plus_message.proto\x12\x0eapi.base.audit\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\"\xd3\x01\n" +
+	"\x06Change\x12\x1c\n" +
+	"\x04path\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x04path\x12$\n" +
+	"\rbeforePresent\x18\x02 \x01(\bR\rbeforePresent\x12&\n" +
+	"\x06before\x18\x03 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x04H\x00R\x06before\x88\x01\x01\x12\"\n" +
+	"\fafterPresent\x18\x04 \x01(\bR\fafterPresent\x12$\n" +
+	"\x05after\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x04H\x01R\x05after\x88\x01\x01B\t\n" +
 	"\a_beforeB\b\n" +
-	"\x06_after\"\x9c\b\n" +
-	"\x0eRecordEnvelope\x12\x18\n" +
-	"\aeventID\x18\x01 \x01(\tR\aeventID\x12 \n" +
-	"\voperationID\x18\x02 \x01(\tR\voperationID\x12.\n" +
-	"\x12sourceDeploymentID\x18\x03 \x01(\tR\x12sourceDeploymentID\x120\n" +
-	"\abizCall\x18\x04 \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12\x18\n" +
-	"\aactorID\x18\x05 \x01(\tR\aactorID\x12\x1c\n" +
-	"\tactorType\x18\x06 \x01(\tR\tactorType\x12\x18\n" +
-	"\aoutcome\x18\a \x01(\tR\aoutcome\x12\x1e\n" +
+	"\x06_after\"\xf0\t\n" +
+	"\x0eRecordEnvelope\x12!\n" +
+	"\aeventID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x7fR\aeventID\x12)\n" +
+	"\voperationID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\voperationID\x127\n" +
+	"\x12sourceDeploymentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x12sourceDeploymentID\x120\n" +
+	"\abizCall\x18\x04 \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12!\n" +
+	"\aactorID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\aactorID\x12%\n" +
+	"\tactorType\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\tactorType\x12!\n" +
+	"\aoutcome\x18\a \x01(\tB\a\xbaH\x04r\x02(?R\aoutcome\x12\x1e\n" +
 	"\n" +
 	"occurredAt\x18\b \x01(\x03R\n" +
-	"occurredAt\x12\x18\n" +
-	"\atraceID\x18\t \x01(\tR\atraceID\x12\x16\n" +
+	"occurredAt\x12!\n" +
+	"\atraceID\x18\t \x01(\tB\a\xbaH\x04r\x02( R\atraceID\x12\x1f\n" +
 	"\x06spanID\x18\n" +
-	" \x01(\tR\x06spanID\x12$\n" +
+	" \x01(\tB\a\xbaH\x04r\x02(\x10R\x06spanID\x12$\n" +
 	"\rpolicyVersion\x18\v \x01(\x05R\rpolicyVersion\x12$\n" +
-	"\rschemaVersion\x18\f \x01(\x05R\rschemaVersion\x12\x1a\n" +
-	"\bcategory\x18\r \x01(\tR\bcategory\x12 \n" +
-	"\vcaptureMode\x18\x0e \x01(\tR\vcaptureMode\x12\x1e\n" +
+	"\rschemaVersion\x18\f \x01(\x05R\rschemaVersion\x12#\n" +
+	"\bcategory\x18\r \x01(\tB\a\xbaH\x04r\x02(?R\bcategory\x12)\n" +
+	"\vcaptureMode\x18\x0e \x01(\tB\a\xbaH\x04r\x02(?R\vcaptureMode\x12'\n" +
 	"\n" +
-	"deleteMode\x18\x0f \x01(\tR\n" +
-	"deleteMode\x12\x16\n" +
-	"\x06detail\x18\x10 \x01(\tR\x06detail\x120\n" +
-	"\achanges\x18\x11 \x03(\v2\x16.api.base.audit.ChangeR\achanges\x12\x1a\n" +
-	"\bsnapshot\x18\x12 \x01(\tR\bsnapshot\x12$\n" +
-	"\romittedFields\x18\x13 \x03(\tR\romittedFields\x12\x1f\n" +
-	"\bclientIP\x18\x14 \x01(\tH\x00R\bclientIP\x88\x01\x01\x12!\n" +
-	"\tuserAgent\x18\x15 \x01(\tH\x01R\tuserAgent\x88\x01\x01\x12\x1f\n" +
-	"\bclientID\x18\x16 \x01(\tH\x02R\bclientID\x88\x01\x01\x12\x19\n" +
-	"\x05realm\x18\x17 \x01(\tH\x03R\x05realm\x88\x01\x01\x12\x1d\n" +
-	"\achannel\x18\x18 \x01(\tH\x04R\achannel\x88\x01\x01\x12\x1f\n" +
-	"\bplatform\x18\x19 \x01(\tH\x05R\bplatform\x88\x01\x01\x121\n" +
-	"\x11sourceEnvironment\x18\x1a \x01(\tH\x06R\x11sourceEnvironment\x88\x01\x01\x12+\n" +
-	"\x0eserviceVersion\x18\x1b \x01(\tH\aR\x0eserviceVersion\x88\x01\x01B\v\n" +
+	"deleteMode\x18\x0f \x01(\tB\a\xbaH\x04r\x02(?R\n" +
+	"deleteMode\x12!\n" +
+	"\x06detail\x18\x10 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x01R\x06detail\x12;\n" +
+	"\achanges\x18\x11 \x03(\v2\x16.api.base.audit.ChangeB\t\xbaH\x06\x92\x01\x03\x10\xc8\x01R\achanges\x12\x1a\n" +
+	"\bsnapshot\x18\x12 \x01(\tR\bsnapshot\x126\n" +
+	"\romittedFields\x18\x13 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10\xc8\x01\"\x05r\x03(\x80\x04R\romittedFields\x12(\n" +
+	"\bclientIP\x18\x14 \x01(\tB\a\xbaH\x04r\x02(@H\x00R\bclientIP\x88\x01\x01\x12+\n" +
+	"\tuserAgent\x18\x15 \x01(\tB\b\xbaH\x05r\x03(\x80\bH\x01R\tuserAgent\x88\x01\x01\x12(\n" +
+	"\bclientID\x18\x16 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x02R\bclientID\x88\x01\x01\x12\"\n" +
+	"\x05realm\x18\x17 \x01(\tB\a\xbaH\x04r\x02(?H\x03R\x05realm\x88\x01\x01\x12&\n" +
+	"\achannel\x18\x18 \x01(\tB\a\xbaH\x04r\x02(?H\x04R\achannel\x88\x01\x01\x12(\n" +
+	"\bplatform\x18\x19 \x01(\tB\a\xbaH\x04r\x02(?H\x05R\bplatform\x88\x01\x01\x12:\n" +
+	"\x11sourceEnvironment\x18\x1a \x01(\tB\a\xbaH\x04r\x02(?H\x06R\x11sourceEnvironment\x88\x01\x01\x124\n" +
+	"\x0eserviceVersion\x18\x1b \x01(\tB\a\xbaH\x04r\x02(\x7fH\aR\x0eserviceVersion\x88\x01\x01B\v\n" +
 	"\t_clientIPB\f\n" +
 	"\n" +
 	"_userAgentB\v\n" +
@@ -1497,9 +1941,14 @@ const file_base_audit_v1_plus_message_proto_rawDesc = "" +
 	"\b_channelB\v\n" +
 	"\t_platformB\x14\n" +
 	"\x12_sourceEnvironmentB\x11\n" +
-	"\x0f_serviceVersion\"L\n" +
-	"\x14AppendRecordsRequest\x124\n" +
-	"\x05items\x18\x01 \x03(\v2\x1e.api.base.audit.RecordEnvelopeR\x05items\"\xb3\x01\n" +
+	"\x0f_serviceVersion\"X\n" +
+	"\x14AppendRecordsRequest\x12@\n" +
+	"\x05items\x18\x01 \x03(\v2\x1e.api.base.audit.RecordEnvelopeB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x05items\"\x83\x01\n" +
+	"\x1aManageAppendRecordsRequest\x12#\n" +
+	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\x12@\n" +
+	"\x05items\x18\x02 \x03(\v2\x1e.api.base.audit.RecordEnvelopeB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x05items\"\xb3\x01\n" +
 	"\rRecordReceipt\x12.\n" +
 	"\x12sourceDeploymentID\x18\x01 \x01(\tR\x12sourceDeploymentID\x12\x18\n" +
 	"\aeventID\x18\x02 \x01(\tR\aeventID\x12\x1a\n" +
@@ -1507,34 +1956,59 @@ const file_base_audit_v1_plus_message_proto_rawDesc = "" +
 	"\x06status\x18\x04 \x01(\tR\x06status\x12$\n" +
 	"\rstorageTarget\x18\x05 \x01(\tR\rstorageTarget\"G\n" +
 	"\x12AppendRecordsReply\x121\n" +
-	"\x04data\x18\x01 \x03(\v2\x1d.api.base.audit.RecordReceiptR\x04data\"\x8e\x01\n" +
-	"\x18ConfirmSoftDeleteRequest\x12$\n" +
-	"\rsourceService\x18\x01 \x01(\tR\rsourceService\x12.\n" +
-	"\x12sourceDeploymentID\x18\x02 \x01(\tR\x12sourceDeploymentID\x12\x1c\n" +
-	"\trecordIDs\x18\x03 \x03(\tR\trecordIDs\"\xbc\x03\n" +
-	"\fRecordFilter\x12\x18\n" +
-	"\aservice\x18\x01 \x01(\tR\aservice\x12\x16\n" +
-	"\x06action\x18\x02 \x01(\tR\x06action\x12\x14\n" +
-	"\x05bizID\x18\x03 \x01(\tR\x05bizID\x12\x18\n" +
-	"\aactorID\x18\x04 \x01(\tR\aactorID\x12\x1a\n" +
-	"\bcategory\x18\x05 \x01(\tR\bcategory\x12 \n" +
-	"\vcaptureMode\x18\x06 \x01(\tR\vcaptureMode\x12\x18\n" +
-	"\atraceID\x18\a \x01(\tR\atraceID\x12$\n" +
-	"\roccurredAtGte\x18\b \x01(\x03R\roccurredAtGte\x12$\n" +
-	"\roccurredAtLte\x18\t \x01(\x03R\roccurredAtLte\x12\x14\n" +
+	"\x04data\x18\x01 \x03(\v2\x1d.api.base.audit.RecordReceiptR\x04data\"\xb2\x01\n" +
+	"\x18ConfirmSoftDeleteRequest\x12-\n" +
+	"\rsourceService\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rsourceService\x127\n" +
+	"\x12sourceDeploymentID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x12sourceDeploymentID\x12.\n" +
+	"\trecordIDs\x18\x03 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\b\x01\x10d\"\x04r\x02(\x7fR\trecordIDs\"\xdd\x01\n" +
+	"\x1eManageConfirmSoftDeleteRequest\x12#\n" +
+	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\x12-\n" +
+	"\rsourceService\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rsourceService\x127\n" +
+	"\x12sourceDeploymentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x12sourceDeploymentID\x12.\n" +
+	"\trecordIDs\x18\x04 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\b\x01\x10d\"\x04r\x02(\x7fR\trecordIDs\"\xb2\x01\n" +
+	"\x12ArchiveRestoreItem\x12#\n" +
+	"\brecordID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x7fR\brecordID\x12-\n" +
+	"\rrestoredBizID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rrestoredBizID\x12!\n" +
+	"\aactorID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fR\aactorID\x12%\n" +
+	"\tactorType\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\tactorType\"\xcc\x01\n" +
+	"\x1cConfirmArchiveRestoreRequest\x12-\n" +
+	"\rsourceService\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rsourceService\x127\n" +
+	"\x12sourceDeploymentID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x12sourceDeploymentID\x12D\n" +
+	"\x05items\x18\x03 \x03(\v2\".api.base.audit.ArchiveRestoreItemB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x05items\"\xf7\x01\n" +
+	"\"ManageConfirmArchiveRestoreRequest\x12#\n" +
+	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\x12-\n" +
+	"\rsourceService\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\rsourceService\x127\n" +
+	"\x12sourceDeploymentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x12sourceDeploymentID\x12D\n" +
+	"\x05items\x18\x04 \x03(\v2\".api.base.audit.ArchiveRestoreItemB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x05items\"\xab\x05\n" +
+	"\fRecordFilter\x12\"\n" +
+	"\aservice\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\aservice\x12 \n" +
+	"\x06action\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x06action\x12\x1e\n" +
+	"\x05bizID\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05bizID\x12\"\n" +
+	"\aactorID\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\aactorID\x12#\n" +
+	"\bcategory\x18\x05 \x01(\tB\a\xbaH\x04r\x02(?R\bcategory\x12)\n" +
+	"\vcaptureMode\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\vcaptureMode\x12!\n" +
+	"\atraceID\x18\a \x01(\tB\a\xbaH\x04r\x02(@R\atraceID\x12-\n" +
+	"\roccurredAtGte\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\roccurredAtGte\x12-\n" +
+	"\roccurredAtLte\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\roccurredAtLte\x12\x1f\n" +
 	"\x05limit\x18\n" +
-	" \x01(\x05R\x05limit\x12\x16\n" +
-	"\x06cursor\x18\v \x01(\tR\x06cursor\x12\x1a\n" +
-	"\bclientID\x18\f \x01(\tR\bclientID\x12\x14\n" +
-	"\x05realm\x18\r \x01(\tR\x05realm\x12\x18\n" +
-	"\achannel\x18\x0e \x01(\tR\achannel\x12,\n" +
-	"\x11sourceEnvironment\x18\x0f \x01(\tR\x11sourceEnvironment\"\x7f\n" +
-	"\x19ManageQueryRecordsRequest\x12\x1f\n" +
-	"\btenantID\x18\x01 \x01(\tH\x00R\btenantID\x88\x01\x01\x124\n" +
+	" \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\x12 \n" +
+	"\x06cursor\x18\v \x01(\tB\b\xbaH\x05r\x03(\x80 R\x06cursor\x12$\n" +
+	"\bclientID\x18\f \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\bclientID\x12\x1d\n" +
+	"\x05realm\x18\r \x01(\tB\a\xbaH\x04r\x02(?R\x05realm\x12!\n" +
+	"\achannel\x18\x0e \x01(\tB\a\xbaH\x04r\x02(?R\achannel\x125\n" +
+	"\x11sourceEnvironment\x18\x0f \x01(\tB\a\xbaH\x04r\x02(?R\x11sourceEnvironment\x12)\n" +
+	"\vcloudTarget\x18\x10 \x01(\tB\a\xbaH\x04r\x02(?R\vcloudTarget\x123\n" +
+	"\x10softDeleteStatus\x18\x11 \x01(\tB\a\xbaH\x04r\x02(?R\x10softDeleteStatus\"\x88\x01\n" +
+	"\x19ManageQueryRecordsRequest\x12(\n" +
+	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?H\x00R\btenantID\x88\x01\x01\x124\n" +
 	"\x06filter\x18\x02 \x01(\v2\x1c.api.base.audit.RecordFilterR\x06filterB\v\n" +
 	"\t_tenantID\"Q\n" +
 	"\x19PortalQueryRecordsRequest\x124\n" +
-	"\x06filter\x18\x01 \x01(\v2\x1c.api.base.audit.RecordFilterR\x06filter\"\xad\b\n" +
+	"\x06filter\x18\x01 \x01(\v2\x1c.api.base.audit.RecordFilterR\x06filter\"\x9d\t\n" +
 	"\rRecordSummary\x12\x1a\n" +
 	"\brecordID\x18\x01 \x01(\tR\brecordID\x12\x1a\n" +
 	"\btenantID\x18\x02 \x01(\tR\btenantID\x12\x18\n" +
@@ -1568,7 +2042,12 @@ const file_base_audit_v1_plus_message_proto_rawDesc = "" +
 	"\bplatform\x18\x19 \x01(\tH\x05R\bplatform\x88\x01\x01\x121\n" +
 	"\x11sourceEnvironment\x18\x1a \x01(\tH\x06R\x11sourceEnvironment\x88\x01\x01\x12+\n" +
 	"\x0eserviceVersion\x18\x1b \x01(\tH\aR\x0eserviceVersion\x88\x01\x01\x12*\n" +
-	"\x10softDeleteStatus\x18\x1c \x01(\tR\x10softDeleteStatusB\v\n" +
+	"\x10softDeleteStatus\x18\x1c \x01(\tR\x10softDeleteStatus\x12$\n" +
+	"\rrestoredBizID\x18\x1d \x01(\tR\rrestoredBizID\x12(\n" +
+	"\x0frestoredActorID\x18\x1e \x01(\tR\x0frestoredActorID\x12\x1e\n" +
+	"\n" +
+	"restoredAt\x18\x1f \x01(\x03R\n" +
+	"restoredAtB\v\n" +
 	"\t_clientIPB\f\n" +
 	"\n" +
 	"_userAgentB\v\n" +
@@ -1584,19 +2063,25 @@ const file_base_audit_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
 	"nextCursor\x12\x14\n" +
-	"\x05scope\x18\x03 \x01(\tR\x05scope\"\x9f\x01\n" +
-	"\x11GetPayloadRequest\x12\x1a\n" +
-	"\brecordID\x18\x01 \x01(\tR\brecordID\x12\x18\n" +
-	"\apurpose\x18\x02 \x01(\tR\apurpose\x12$\n" +
-	"\rsourceService\x18\x03 \x01(\tR\rsourceService\x12.\n" +
-	"\x12sourceDeploymentID\x18\x04 \x01(\tR\x12sourceDeploymentID\"l\n" +
-	"\x18ManageReadPayloadRequest\x12\x1a\n" +
-	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x1a\n" +
-	"\brecordID\x18\x02 \x01(\tR\brecordID\x12\x18\n" +
-	"\apurpose\x18\x03 \x01(\tR\apurpose\"P\n" +
-	"\x18PortalReadPayloadRequest\x12\x1a\n" +
-	"\brecordID\x18\x01 \x01(\tR\brecordID\x12\x18\n" +
-	"\apurpose\x18\x02 \x01(\tR\apurpose\"\x85\x02\n" +
+	"\x05scope\x18\x03 \x01(\tR\x05scope\"\xc7\x01\n" +
+	"\x11GetPayloadRequest\x12$\n" +
+	"\brecordID\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80 R\brecordID\x12\"\n" +
+	"\apurpose\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80 R\apurpose\x12.\n" +
+	"\rsourceService\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80 R\rsourceService\x128\n" +
+	"\x12sourceDeploymentID\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80 R\x12sourceDeploymentID\"\xf3\x01\n" +
+	"\x17ManageGetPayloadRequest\x12$\n" +
+	"\btenantID\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80 R\btenantID\x12$\n" +
+	"\brecordID\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80 R\brecordID\x12\"\n" +
+	"\apurpose\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80 R\apurpose\x12.\n" +
+	"\rsourceService\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80 R\rsourceService\x128\n" +
+	"\x12sourceDeploymentID\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\x80 R\x12sourceDeploymentID\"\x8a\x01\n" +
+	"\x18ManageReadPayloadRequest\x12$\n" +
+	"\btenantID\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80 R\btenantID\x12$\n" +
+	"\brecordID\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80 R\brecordID\x12\"\n" +
+	"\apurpose\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80 R\apurpose\"d\n" +
+	"\x18PortalReadPayloadRequest\x12$\n" +
+	"\brecordID\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80 R\brecordID\x12\"\n" +
+	"\apurpose\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80 R\apurpose\"\x85\x02\n" +
 	"\fPayloadReply\x129\n" +
 	"\bmetadata\x18\x01 \x01(\v2\x1d.api.base.audit.RecordSummaryR\bmetadata\x12\x12\n" +
 	"\x04kind\x18\x02 \x01(\tR\x04kind\x120\n" +
@@ -1618,41 +2103,50 @@ func file_base_audit_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_audit_v1_plus_message_proto_rawDescData
 }
 
-var file_base_audit_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_base_audit_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_base_audit_v1_plus_message_proto_goTypes = []any{
-	(*Change)(nil),                    // 0: api.base.audit.Change
-	(*RecordEnvelope)(nil),            // 1: api.base.audit.RecordEnvelope
-	(*AppendRecordsRequest)(nil),      // 2: api.base.audit.AppendRecordsRequest
-	(*RecordReceipt)(nil),             // 3: api.base.audit.RecordReceipt
-	(*AppendRecordsReply)(nil),        // 4: api.base.audit.AppendRecordsReply
-	(*ConfirmSoftDeleteRequest)(nil),  // 5: api.base.audit.ConfirmSoftDeleteRequest
-	(*RecordFilter)(nil),              // 6: api.base.audit.RecordFilter
-	(*ManageQueryRecordsRequest)(nil), // 7: api.base.audit.ManageQueryRecordsRequest
-	(*PortalQueryRecordsRequest)(nil), // 8: api.base.audit.PortalQueryRecordsRequest
-	(*RecordSummary)(nil),             // 9: api.base.audit.RecordSummary
-	(*QueryRecordsReply)(nil),         // 10: api.base.audit.QueryRecordsReply
-	(*GetPayloadRequest)(nil),         // 11: api.base.audit.GetPayloadRequest
-	(*ManageReadPayloadRequest)(nil),  // 12: api.base.audit.ManageReadPayloadRequest
-	(*PortalReadPayloadRequest)(nil),  // 13: api.base.audit.PortalReadPayloadRequest
-	(*PayloadReply)(nil),              // 14: api.base.audit.PayloadReply
-	(*v1.BizCall)(nil),                // 15: api.apicommon.BizCall
+	(*Change)(nil),                             // 0: api.base.audit.Change
+	(*RecordEnvelope)(nil),                     // 1: api.base.audit.RecordEnvelope
+	(*AppendRecordsRequest)(nil),               // 2: api.base.audit.AppendRecordsRequest
+	(*ManageAppendRecordsRequest)(nil),         // 3: api.base.audit.ManageAppendRecordsRequest
+	(*RecordReceipt)(nil),                      // 4: api.base.audit.RecordReceipt
+	(*AppendRecordsReply)(nil),                 // 5: api.base.audit.AppendRecordsReply
+	(*ConfirmSoftDeleteRequest)(nil),           // 6: api.base.audit.ConfirmSoftDeleteRequest
+	(*ManageConfirmSoftDeleteRequest)(nil),     // 7: api.base.audit.ManageConfirmSoftDeleteRequest
+	(*ArchiveRestoreItem)(nil),                 // 8: api.base.audit.ArchiveRestoreItem
+	(*ConfirmArchiveRestoreRequest)(nil),       // 9: api.base.audit.ConfirmArchiveRestoreRequest
+	(*ManageConfirmArchiveRestoreRequest)(nil), // 10: api.base.audit.ManageConfirmArchiveRestoreRequest
+	(*RecordFilter)(nil),                       // 11: api.base.audit.RecordFilter
+	(*ManageQueryRecordsRequest)(nil),          // 12: api.base.audit.ManageQueryRecordsRequest
+	(*PortalQueryRecordsRequest)(nil),          // 13: api.base.audit.PortalQueryRecordsRequest
+	(*RecordSummary)(nil),                      // 14: api.base.audit.RecordSummary
+	(*QueryRecordsReply)(nil),                  // 15: api.base.audit.QueryRecordsReply
+	(*GetPayloadRequest)(nil),                  // 16: api.base.audit.GetPayloadRequest
+	(*ManageGetPayloadRequest)(nil),            // 17: api.base.audit.ManageGetPayloadRequest
+	(*ManageReadPayloadRequest)(nil),           // 18: api.base.audit.ManageReadPayloadRequest
+	(*PortalReadPayloadRequest)(nil),           // 19: api.base.audit.PortalReadPayloadRequest
+	(*PayloadReply)(nil),                       // 20: api.base.audit.PayloadReply
+	(*v1.BizCall)(nil),                         // 21: api.apicommon.BizCall
 }
 var file_base_audit_v1_plus_message_proto_depIdxs = []int32{
-	15, // 0: api.base.audit.RecordEnvelope.bizCall:type_name -> api.apicommon.BizCall
+	21, // 0: api.base.audit.RecordEnvelope.bizCall:type_name -> api.apicommon.BizCall
 	0,  // 1: api.base.audit.RecordEnvelope.changes:type_name -> api.base.audit.Change
 	1,  // 2: api.base.audit.AppendRecordsRequest.items:type_name -> api.base.audit.RecordEnvelope
-	3,  // 3: api.base.audit.AppendRecordsReply.data:type_name -> api.base.audit.RecordReceipt
-	6,  // 4: api.base.audit.ManageQueryRecordsRequest.filter:type_name -> api.base.audit.RecordFilter
-	6,  // 5: api.base.audit.PortalQueryRecordsRequest.filter:type_name -> api.base.audit.RecordFilter
-	15, // 6: api.base.audit.RecordSummary.bizCall:type_name -> api.apicommon.BizCall
-	9,  // 7: api.base.audit.QueryRecordsReply.data:type_name -> api.base.audit.RecordSummary
-	9,  // 8: api.base.audit.PayloadReply.metadata:type_name -> api.base.audit.RecordSummary
-	0,  // 9: api.base.audit.PayloadReply.changes:type_name -> api.base.audit.Change
-	10, // [10:10] is the sub-list for method output_type
-	10, // [10:10] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	1,  // 3: api.base.audit.ManageAppendRecordsRequest.items:type_name -> api.base.audit.RecordEnvelope
+	4,  // 4: api.base.audit.AppendRecordsReply.data:type_name -> api.base.audit.RecordReceipt
+	8,  // 5: api.base.audit.ConfirmArchiveRestoreRequest.items:type_name -> api.base.audit.ArchiveRestoreItem
+	8,  // 6: api.base.audit.ManageConfirmArchiveRestoreRequest.items:type_name -> api.base.audit.ArchiveRestoreItem
+	11, // 7: api.base.audit.ManageQueryRecordsRequest.filter:type_name -> api.base.audit.RecordFilter
+	11, // 8: api.base.audit.PortalQueryRecordsRequest.filter:type_name -> api.base.audit.RecordFilter
+	21, // 9: api.base.audit.RecordSummary.bizCall:type_name -> api.apicommon.BizCall
+	14, // 10: api.base.audit.QueryRecordsReply.data:type_name -> api.base.audit.RecordSummary
+	14, // 11: api.base.audit.PayloadReply.metadata:type_name -> api.base.audit.RecordSummary
+	0,  // 12: api.base.audit.PayloadReply.changes:type_name -> api.base.audit.Change
+	13, // [13:13] is the sub-list for method output_type
+	13, // [13:13] is the sub-list for method input_type
+	13, // [13:13] is the sub-list for extension type_name
+	13, // [13:13] is the sub-list for extension extendee
+	0,  // [0:13] is the sub-list for field type_name
 }
 
 func init() { file_base_audit_v1_plus_message_proto_init() }
@@ -1662,15 +2156,15 @@ func file_base_audit_v1_plus_message_proto_init() {
 	}
 	file_base_audit_v1_plus_message_proto_msgTypes[0].OneofWrappers = []any{}
 	file_base_audit_v1_plus_message_proto_msgTypes[1].OneofWrappers = []any{}
-	file_base_audit_v1_plus_message_proto_msgTypes[7].OneofWrappers = []any{}
-	file_base_audit_v1_plus_message_proto_msgTypes[9].OneofWrappers = []any{}
+	file_base_audit_v1_plus_message_proto_msgTypes[12].OneofWrappers = []any{}
+	file_base_audit_v1_plus_message_proto_msgTypes[14].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_audit_v1_plus_message_proto_rawDesc), len(file_base_audit_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   15,
+			NumMessages:   21,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

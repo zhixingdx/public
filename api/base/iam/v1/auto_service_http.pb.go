@@ -20,233 +20,116 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationBaseIamManageAddDepartment = "/api.base.iam.BaseIamManage/AddDepartment"
-const OperationBaseIamManageAddDictionary = "/api.base.iam.BaseIamManage/AddDictionary"
+const OperationBaseIamManageAddGroup = "/api.base.iam.BaseIamManage/AddGroup"
 const OperationBaseIamManageAddGroupRel = "/api.base.iam.BaseIamManage/AddGroupRel"
-const OperationBaseIamManageAddMenu = "/api.base.iam.BaseIamManage/AddMenu"
 const OperationBaseIamManageAddOperation = "/api.base.iam.BaseIamManage/AddOperation"
 const OperationBaseIamManageAddPolicies = "/api.base.iam.BaseIamManage/AddPolicies"
 const OperationBaseIamManageAddPrivateRole = "/api.base.iam.BaseIamManage/AddPrivateRole"
 const OperationBaseIamManageAddRole = "/api.base.iam.BaseIamManage/AddRole"
 const OperationBaseIamManageAddStaff = "/api.base.iam.BaseIamManage/AddStaff"
-const OperationBaseIamManageAddTag = "/api.base.iam.BaseIamManage/AddTag"
-const OperationBaseIamManageAddThirdOAuthStaffAccount = "/api.base.iam.BaseIamManage/AddThirdOAuthStaffAccount"
-const OperationBaseIamManageAddUserGroup = "/api.base.iam.BaseIamManage/AddUserGroup"
-const OperationBaseIamManageAllMenu = "/api.base.iam.BaseIamManage/AllMenu"
 const OperationBaseIamManageAllOperation = "/api.base.iam.BaseIamManage/AllOperation"
 const OperationBaseIamManageAllPolicies = "/api.base.iam.BaseIamManage/AllPolicies"
 const OperationBaseIamManageAllRole = "/api.base.iam.BaseIamManage/AllRole"
-const OperationBaseIamManageBatchAddDictionary = "/api.base.iam.BaseIamManage/BatchAddDictionary"
 const OperationBaseIamManageBatchAddRole = "/api.base.iam.BaseIamManage/BatchAddRole"
-const OperationBaseIamManageBatchEditDictionary = "/api.base.iam.BaseIamManage/BatchEditDictionary"
+const OperationBaseIamManageBatchAddStaff = "/api.base.iam.BaseIamManage/BatchAddStaff"
 const OperationBaseIamManageBatchEditOperation = "/api.base.iam.BaseIamManage/BatchEditOperation"
 const OperationBaseIamManageBatchEditRole = "/api.base.iam.BaseIamManage/BatchEditRole"
-const OperationBaseIamManageCountConf = "/api.base.iam.BaseIamManage/CountConf"
 const OperationBaseIamManageCountDepartment = "/api.base.iam.BaseIamManage/CountDepartment"
-const OperationBaseIamManageCountDepartmentCrossTenant = "/api.base.iam.BaseIamManage/CountDepartmentCrossTenant"
-const OperationBaseIamManageCountDictionary = "/api.base.iam.BaseIamManage/CountDictionary"
+const OperationBaseIamManageCountGroup = "/api.base.iam.BaseIamManage/CountGroup"
 const OperationBaseIamManageCountGroupRel = "/api.base.iam.BaseIamManage/CountGroupRel"
-const OperationBaseIamManageCountMenu = "/api.base.iam.BaseIamManage/CountMenu"
 const OperationBaseIamManageCountOperation = "/api.base.iam.BaseIamManage/CountOperation"
 const OperationBaseIamManageCountPolicies = "/api.base.iam.BaseIamManage/CountPolicies"
 const OperationBaseIamManageCountPrivateRole = "/api.base.iam.BaseIamManage/CountPrivateRole"
 const OperationBaseIamManageCountRole = "/api.base.iam.BaseIamManage/CountRole"
 const OperationBaseIamManageCountStaff = "/api.base.iam.BaseIamManage/CountStaff"
-const OperationBaseIamManageCountStaffCrossTenant = "/api.base.iam.BaseIamManage/CountStaffCrossTenant"
-const OperationBaseIamManageCountTag = "/api.base.iam.BaseIamManage/CountTag"
 const OperationBaseIamManageCountThirdOAuthStaffAccount = "/api.base.iam.BaseIamManage/CountThirdOAuthStaffAccount"
-const OperationBaseIamManageCountUserGroup = "/api.base.iam.BaseIamManage/CountUserGroup"
-const OperationBaseIamManageDelConfCacheByName = "/api.base.iam.BaseIamManage/DelConfCacheByName"
 const OperationBaseIamManageDelDepartment = "/api.base.iam.BaseIamManage/DelDepartment"
-const OperationBaseIamManageDelDepartmentCache = "/api.base.iam.BaseIamManage/DelDepartmentCache"
-const OperationBaseIamManageDelDictionary = "/api.base.iam.BaseIamManage/DelDictionary"
-const OperationBaseIamManageDelDictionaryCacheByName = "/api.base.iam.BaseIamManage/DelDictionaryCacheByName"
+const OperationBaseIamManageDelGroup = "/api.base.iam.BaseIamManage/DelGroup"
 const OperationBaseIamManageDelGroupRel = "/api.base.iam.BaseIamManage/DelGroupRel"
-const OperationBaseIamManageDelGroupRelCache = "/api.base.iam.BaseIamManage/DelGroupRelCache"
-const OperationBaseIamManageDelMenu = "/api.base.iam.BaseIamManage/DelMenu"
-const OperationBaseIamManageDelMenuAllCache = "/api.base.iam.BaseIamManage/DelMenuAllCache"
-const OperationBaseIamManageDelMenuCacheByApp = "/api.base.iam.BaseIamManage/DelMenuCacheByApp"
-const OperationBaseIamManageDelOneDepartment = "/api.base.iam.BaseIamManage/DelOneDepartment"
-const OperationBaseIamManageDelOneDictionary = "/api.base.iam.BaseIamManage/DelOneDictionary"
-const OperationBaseIamManageDelOneGroupRel = "/api.base.iam.BaseIamManage/DelOneGroupRel"
-const OperationBaseIamManageDelOneMenu = "/api.base.iam.BaseIamManage/DelOneMenu"
-const OperationBaseIamManageDelOneOperation = "/api.base.iam.BaseIamManage/DelOneOperation"
-const OperationBaseIamManageDelOnePolicies = "/api.base.iam.BaseIamManage/DelOnePolicies"
-const OperationBaseIamManageDelOnePrivateRole = "/api.base.iam.BaseIamManage/DelOnePrivateRole"
-const OperationBaseIamManageDelOneRole = "/api.base.iam.BaseIamManage/DelOneRole"
-const OperationBaseIamManageDelOneStaff = "/api.base.iam.BaseIamManage/DelOneStaff"
-const OperationBaseIamManageDelOneTag = "/api.base.iam.BaseIamManage/DelOneTag"
-const OperationBaseIamManageDelOneUserGroup = "/api.base.iam.BaseIamManage/DelOneUserGroup"
 const OperationBaseIamManageDelOperation = "/api.base.iam.BaseIamManage/DelOperation"
 const OperationBaseIamManageDelOperationAllCache = "/api.base.iam.BaseIamManage/DelOperationAllCache"
 const OperationBaseIamManageDelPolicies = "/api.base.iam.BaseIamManage/DelPolicies"
 const OperationBaseIamManageDelPoliciesAllCache = "/api.base.iam.BaseIamManage/DelPoliciesAllCache"
 const OperationBaseIamManageDelPrivateRole = "/api.base.iam.BaseIamManage/DelPrivateRole"
-const OperationBaseIamManageDelPrivateRoleCache = "/api.base.iam.BaseIamManage/DelPrivateRoleCache"
 const OperationBaseIamManageDelRole = "/api.base.iam.BaseIamManage/DelRole"
 const OperationBaseIamManageDelRoleAllCache = "/api.base.iam.BaseIamManage/DelRoleAllCache"
 const OperationBaseIamManageDelRoleCache = "/api.base.iam.BaseIamManage/DelRoleCache"
 const OperationBaseIamManageDelStaff = "/api.base.iam.BaseIamManage/DelStaff"
-const OperationBaseIamManageDelStaffCache = "/api.base.iam.BaseIamManage/DelStaffCache"
-const OperationBaseIamManageDelTag = "/api.base.iam.BaseIamManage/DelTag"
-const OperationBaseIamManageDelTagAllCache = "/api.base.iam.BaseIamManage/DelTagAllCache"
-const OperationBaseIamManageDelTagCache = "/api.base.iam.BaseIamManage/DelTagCache"
-const OperationBaseIamManageDelUserGroup = "/api.base.iam.BaseIamManage/DelUserGroup"
-const OperationBaseIamManageDelUserGroupCache = "/api.base.iam.BaseIamManage/DelUserGroupCache"
-const OperationBaseIamManageDetailConf = "/api.base.iam.BaseIamManage/DetailConf"
 const OperationBaseIamManageDetailDepartment = "/api.base.iam.BaseIamManage/DetailDepartment"
-const OperationBaseIamManageDetailDepartmentCrossTenant = "/api.base.iam.BaseIamManage/DetailDepartmentCrossTenant"
-const OperationBaseIamManageDetailDictionary = "/api.base.iam.BaseIamManage/DetailDictionary"
+const OperationBaseIamManageDetailGroup = "/api.base.iam.BaseIamManage/DetailGroup"
 const OperationBaseIamManageDetailGroupRel = "/api.base.iam.BaseIamManage/DetailGroupRel"
-const OperationBaseIamManageDetailMenu = "/api.base.iam.BaseIamManage/DetailMenu"
 const OperationBaseIamManageDetailOperation = "/api.base.iam.BaseIamManage/DetailOperation"
 const OperationBaseIamManageDetailPolicies = "/api.base.iam.BaseIamManage/DetailPolicies"
 const OperationBaseIamManageDetailPrivateRole = "/api.base.iam.BaseIamManage/DetailPrivateRole"
 const OperationBaseIamManageDetailRole = "/api.base.iam.BaseIamManage/DetailRole"
 const OperationBaseIamManageDetailStaff = "/api.base.iam.BaseIamManage/DetailStaff"
-const OperationBaseIamManageDetailStaffCrossTenant = "/api.base.iam.BaseIamManage/DetailStaffCrossTenant"
-const OperationBaseIamManageDetailTag = "/api.base.iam.BaseIamManage/DetailTag"
 const OperationBaseIamManageDetailThirdOAuthStaffAccount = "/api.base.iam.BaseIamManage/DetailThirdOAuthStaffAccount"
-const OperationBaseIamManageDetailUserGroup = "/api.base.iam.BaseIamManage/DetailUserGroup"
-const OperationBaseIamManageDisableDictionary = "/api.base.iam.BaseIamManage/DisableDictionary"
-const OperationBaseIamManageDisableOneDictionary = "/api.base.iam.BaseIamManage/DisableOneDictionary"
-const OperationBaseIamManageDisableOnePolicies = "/api.base.iam.BaseIamManage/DisableOnePolicies"
-const OperationBaseIamManageDisableOneTag = "/api.base.iam.BaseIamManage/DisableOneTag"
 const OperationBaseIamManageDisablePolicies = "/api.base.iam.BaseIamManage/DisablePolicies"
-const OperationBaseIamManageDisableTag = "/api.base.iam.BaseIamManage/DisableTag"
 const OperationBaseIamManageEditDepartment = "/api.base.iam.BaseIamManage/EditDepartment"
-const OperationBaseIamManageEditDictionary = "/api.base.iam.BaseIamManage/EditDictionary"
+const OperationBaseIamManageEditGroup = "/api.base.iam.BaseIamManage/EditGroup"
 const OperationBaseIamManageEditGroupRel = "/api.base.iam.BaseIamManage/EditGroupRel"
-const OperationBaseIamManageEditMenu = "/api.base.iam.BaseIamManage/EditMenu"
 const OperationBaseIamManageEditOperation = "/api.base.iam.BaseIamManage/EditOperation"
 const OperationBaseIamManageEditPolicies = "/api.base.iam.BaseIamManage/EditPolicies"
 const OperationBaseIamManageEditPrivateRole = "/api.base.iam.BaseIamManage/EditPrivateRole"
 const OperationBaseIamManageEditRole = "/api.base.iam.BaseIamManage/EditRole"
 const OperationBaseIamManageEditStaff = "/api.base.iam.BaseIamManage/EditStaff"
-const OperationBaseIamManageEditTag = "/api.base.iam.BaseIamManage/EditTag"
-const OperationBaseIamManageEditThirdOAuthStaffAccount = "/api.base.iam.BaseIamManage/EditThirdOAuthStaffAccount"
-const OperationBaseIamManageEditUserGroup = "/api.base.iam.BaseIamManage/EditUserGroup"
-const OperationBaseIamManageEnableDictionary = "/api.base.iam.BaseIamManage/EnableDictionary"
-const OperationBaseIamManageEnableOneDictionary = "/api.base.iam.BaseIamManage/EnableOneDictionary"
-const OperationBaseIamManageEnableOnePolicies = "/api.base.iam.BaseIamManage/EnableOnePolicies"
-const OperationBaseIamManageEnableOneTag = "/api.base.iam.BaseIamManage/EnableOneTag"
 const OperationBaseIamManageEnablePolicies = "/api.base.iam.BaseIamManage/EnablePolicies"
-const OperationBaseIamManageEnableTag = "/api.base.iam.BaseIamManage/EnableTag"
-const OperationBaseIamManageGetConfCacheByName = "/api.base.iam.BaseIamManage/GetConfCacheByName"
-const OperationBaseIamManageGetDepartmentCache = "/api.base.iam.BaseIamManage/GetDepartmentCache"
-const OperationBaseIamManageGetDictionaryCacheByName = "/api.base.iam.BaseIamManage/GetDictionaryCacheByName"
-const OperationBaseIamManageGetGroupRelCache = "/api.base.iam.BaseIamManage/GetGroupRelCache"
-const OperationBaseIamManageGetMenuAllCache = "/api.base.iam.BaseIamManage/GetMenuAllCache"
-const OperationBaseIamManageGetMenuCacheByApp = "/api.base.iam.BaseIamManage/GetMenuCacheByApp"
 const OperationBaseIamManageGetOperationAllCache = "/api.base.iam.BaseIamManage/GetOperationAllCache"
 const OperationBaseIamManageGetPoliciesAllCache = "/api.base.iam.BaseIamManage/GetPoliciesAllCache"
-const OperationBaseIamManageGetPrivateRoleCache = "/api.base.iam.BaseIamManage/GetPrivateRoleCache"
 const OperationBaseIamManageGetRoleAllCache = "/api.base.iam.BaseIamManage/GetRoleAllCache"
 const OperationBaseIamManageGetRoleCache = "/api.base.iam.BaseIamManage/GetRoleCache"
 const OperationBaseIamManageGetStaffCache = "/api.base.iam.BaseIamManage/GetStaffCache"
-const OperationBaseIamManageGetTagAllCache = "/api.base.iam.BaseIamManage/GetTagAllCache"
-const OperationBaseIamManageGetTagCache = "/api.base.iam.BaseIamManage/GetTagCache"
-const OperationBaseIamManageGetUserGroupCache = "/api.base.iam.BaseIamManage/GetUserGroupCache"
 const OperationBaseIamManageHealth = "/api.base.iam.BaseIamManage/Health"
-const OperationBaseIamManageListConf = "/api.base.iam.BaseIamManage/ListConf"
 const OperationBaseIamManageListDepartment = "/api.base.iam.BaseIamManage/ListDepartment"
-const OperationBaseIamManageListDepartmentCrossTenant = "/api.base.iam.BaseIamManage/ListDepartmentCrossTenant"
-const OperationBaseIamManageListDictionary = "/api.base.iam.BaseIamManage/ListDictionary"
+const OperationBaseIamManageListGroup = "/api.base.iam.BaseIamManage/ListGroup"
 const OperationBaseIamManageListGroupRel = "/api.base.iam.BaseIamManage/ListGroupRel"
-const OperationBaseIamManageListMenu = "/api.base.iam.BaseIamManage/ListMenu"
 const OperationBaseIamManageListOperation = "/api.base.iam.BaseIamManage/ListOperation"
 const OperationBaseIamManageListPolicies = "/api.base.iam.BaseIamManage/ListPolicies"
 const OperationBaseIamManageListPrivateRole = "/api.base.iam.BaseIamManage/ListPrivateRole"
 const OperationBaseIamManageListRole = "/api.base.iam.BaseIamManage/ListRole"
 const OperationBaseIamManageListStaff = "/api.base.iam.BaseIamManage/ListStaff"
-const OperationBaseIamManageListStaffCrossTenant = "/api.base.iam.BaseIamManage/ListStaffCrossTenant"
-const OperationBaseIamManageListTag = "/api.base.iam.BaseIamManage/ListTag"
 const OperationBaseIamManageListThirdOAuthStaffAccount = "/api.base.iam.BaseIamManage/ListThirdOAuthStaffAccount"
-const OperationBaseIamManageListUserGroup = "/api.base.iam.BaseIamManage/ListUserGroup"
-const OperationBaseIamManageMGetConfCacheByName = "/api.base.iam.BaseIamManage/MGetConfCacheByName"
-const OperationBaseIamManageMGetDepartmentCache = "/api.base.iam.BaseIamManage/MGetDepartmentCache"
-const OperationBaseIamManageMGetDictionaryCacheByName = "/api.base.iam.BaseIamManage/MGetDictionaryCacheByName"
-const OperationBaseIamManageMGetGroupRelCache = "/api.base.iam.BaseIamManage/MGetGroupRelCache"
-const OperationBaseIamManageMGetMenuCacheByApp = "/api.base.iam.BaseIamManage/MGetMenuCacheByApp"
-const OperationBaseIamManageMGetPrivateRoleCache = "/api.base.iam.BaseIamManage/MGetPrivateRoleCache"
 const OperationBaseIamManageMGetRoleCache = "/api.base.iam.BaseIamManage/MGetRoleCache"
-const OperationBaseIamManageMGetStaffCache = "/api.base.iam.BaseIamManage/MGetStaffCache"
-const OperationBaseIamManageMGetTagCache = "/api.base.iam.BaseIamManage/MGetTagCache"
-const OperationBaseIamManageMGetUserGroupCache = "/api.base.iam.BaseIamManage/MGetUserGroupCache"
-const OperationBaseIamManageMSetConfCacheByName = "/api.base.iam.BaseIamManage/MSetConfCacheByName"
-const OperationBaseIamManageMSetDepartmentCache = "/api.base.iam.BaseIamManage/MSetDepartmentCache"
-const OperationBaseIamManageMSetDictionaryCacheByName = "/api.base.iam.BaseIamManage/MSetDictionaryCacheByName"
-const OperationBaseIamManageMSetGroupRelCache = "/api.base.iam.BaseIamManage/MSetGroupRelCache"
-const OperationBaseIamManageMSetMenuCacheByApp = "/api.base.iam.BaseIamManage/MSetMenuCacheByApp"
-const OperationBaseIamManageMSetPrivateRoleCache = "/api.base.iam.BaseIamManage/MSetPrivateRoleCache"
 const OperationBaseIamManageMSetRoleCache = "/api.base.iam.BaseIamManage/MSetRoleCache"
-const OperationBaseIamManageMSetStaffCache = "/api.base.iam.BaseIamManage/MSetStaffCache"
-const OperationBaseIamManageMSetTagCache = "/api.base.iam.BaseIamManage/MSetTagCache"
-const OperationBaseIamManageMSetUserGroupCache = "/api.base.iam.BaseIamManage/MSetUserGroupCache"
 const OperationBaseIamManageMovePoliciesTreeNode = "/api.base.iam.BaseIamManage/MovePoliciesTreeNode"
-const OperationBaseIamManageMultiConf = "/api.base.iam.BaseIamManage/MultiConf"
 const OperationBaseIamManageMultiDepartment = "/api.base.iam.BaseIamManage/MultiDepartment"
-const OperationBaseIamManageMultiDepartmentCrossTenant = "/api.base.iam.BaseIamManage/MultiDepartmentCrossTenant"
-const OperationBaseIamManageMultiDictionary = "/api.base.iam.BaseIamManage/MultiDictionary"
+const OperationBaseIamManageMultiGroup = "/api.base.iam.BaseIamManage/MultiGroup"
 const OperationBaseIamManageMultiGroupRel = "/api.base.iam.BaseIamManage/MultiGroupRel"
-const OperationBaseIamManageMultiMenu = "/api.base.iam.BaseIamManage/MultiMenu"
 const OperationBaseIamManageMultiOperation = "/api.base.iam.BaseIamManage/MultiOperation"
 const OperationBaseIamManageMultiPolicies = "/api.base.iam.BaseIamManage/MultiPolicies"
 const OperationBaseIamManageMultiPrivateRole = "/api.base.iam.BaseIamManage/MultiPrivateRole"
 const OperationBaseIamManageMultiRole = "/api.base.iam.BaseIamManage/MultiRole"
 const OperationBaseIamManageMultiStaff = "/api.base.iam.BaseIamManage/MultiStaff"
-const OperationBaseIamManageMultiStaffCrossTenant = "/api.base.iam.BaseIamManage/MultiStaffCrossTenant"
-const OperationBaseIamManageMultiTag = "/api.base.iam.BaseIamManage/MultiTag"
-const OperationBaseIamManageMultiUserGroup = "/api.base.iam.BaseIamManage/MultiUserGroup"
 const OperationBaseIamManagePublicDetailStaff = "/api.base.iam.BaseIamManage/PublicDetailStaff"
 const OperationBaseIamManagePublicListDepartment = "/api.base.iam.BaseIamManage/PublicListDepartment"
 const OperationBaseIamManagePublicMultiStaff = "/api.base.iam.BaseIamManage/PublicMultiStaff"
 const OperationBaseIamManagePublicQueryDepartment = "/api.base.iam.BaseIamManage/PublicQueryDepartment"
-const OperationBaseIamManageQueryConf = "/api.base.iam.BaseIamManage/QueryConf"
 const OperationBaseIamManageQueryDepartment = "/api.base.iam.BaseIamManage/QueryDepartment"
-const OperationBaseIamManageQueryDepartmentCrossTenant = "/api.base.iam.BaseIamManage/QueryDepartmentCrossTenant"
-const OperationBaseIamManageQueryDictionary = "/api.base.iam.BaseIamManage/QueryDictionary"
+const OperationBaseIamManageQueryGroup = "/api.base.iam.BaseIamManage/QueryGroup"
 const OperationBaseIamManageQueryGroupRel = "/api.base.iam.BaseIamManage/QueryGroupRel"
-const OperationBaseIamManageQueryMenu = "/api.base.iam.BaseIamManage/QueryMenu"
-const OperationBaseIamManageQueryOneConf = "/api.base.iam.BaseIamManage/QueryOneConf"
 const OperationBaseIamManageQueryOneDepartment = "/api.base.iam.BaseIamManage/QueryOneDepartment"
-const OperationBaseIamManageQueryOneDepartmentCrossTenant = "/api.base.iam.BaseIamManage/QueryOneDepartmentCrossTenant"
-const OperationBaseIamManageQueryOneDictionary = "/api.base.iam.BaseIamManage/QueryOneDictionary"
+const OperationBaseIamManageQueryOneGroup = "/api.base.iam.BaseIamManage/QueryOneGroup"
 const OperationBaseIamManageQueryOneGroupRel = "/api.base.iam.BaseIamManage/QueryOneGroupRel"
-const OperationBaseIamManageQueryOneMenu = "/api.base.iam.BaseIamManage/QueryOneMenu"
 const OperationBaseIamManageQueryOneOperation = "/api.base.iam.BaseIamManage/QueryOneOperation"
 const OperationBaseIamManageQueryOnePolicies = "/api.base.iam.BaseIamManage/QueryOnePolicies"
 const OperationBaseIamManageQueryOnePrivateRole = "/api.base.iam.BaseIamManage/QueryOnePrivateRole"
 const OperationBaseIamManageQueryOneRole = "/api.base.iam.BaseIamManage/QueryOneRole"
 const OperationBaseIamManageQueryOneStaff = "/api.base.iam.BaseIamManage/QueryOneStaff"
-const OperationBaseIamManageQueryOneStaffCrossTenant = "/api.base.iam.BaseIamManage/QueryOneStaffCrossTenant"
-const OperationBaseIamManageQueryOneTag = "/api.base.iam.BaseIamManage/QueryOneTag"
-const OperationBaseIamManageQueryOneUserGroup = "/api.base.iam.BaseIamManage/QueryOneUserGroup"
 const OperationBaseIamManageQueryOperation = "/api.base.iam.BaseIamManage/QueryOperation"
 const OperationBaseIamManageQueryPolicies = "/api.base.iam.BaseIamManage/QueryPolicies"
 const OperationBaseIamManageQueryPrivateRole = "/api.base.iam.BaseIamManage/QueryPrivateRole"
 const OperationBaseIamManageQueryRole = "/api.base.iam.BaseIamManage/QueryRole"
 const OperationBaseIamManageQueryStaff = "/api.base.iam.BaseIamManage/QueryStaff"
-const OperationBaseIamManageQueryStaffCrossTenant = "/api.base.iam.BaseIamManage/QueryStaffCrossTenant"
-const OperationBaseIamManageQueryTag = "/api.base.iam.BaseIamManage/QueryTag"
 const OperationBaseIamManageQueryThirdOAuthStaffAccount = "/api.base.iam.BaseIamManage/QueryThirdOAuthStaffAccount"
-const OperationBaseIamManageQueryUserGroup = "/api.base.iam.BaseIamManage/QueryUserGroup"
 const OperationBaseIamManageRepairPoliciesTreeRootID = "/api.base.iam.BaseIamManage/RepairPoliciesTreeRootID"
+const OperationBaseIamManageRestoreDepartment = "/api.base.iam.BaseIamManage/RestoreDepartment"
+const OperationBaseIamManageRestoreGroup = "/api.base.iam.BaseIamManage/RestoreGroup"
+const OperationBaseIamManageRestoreStaff = "/api.base.iam.BaseIamManage/RestoreStaff"
 const OperationBaseIamManageSearchStaff = "/api.base.iam.BaseIamManage/SearchStaff"
-const OperationBaseIamManageSetConfCacheByName = "/api.base.iam.BaseIamManage/SetConfCacheByName"
-const OperationBaseIamManageSetDepartmentCache = "/api.base.iam.BaseIamManage/SetDepartmentCache"
-const OperationBaseIamManageSetDictionaryCacheByName = "/api.base.iam.BaseIamManage/SetDictionaryCacheByName"
-const OperationBaseIamManageSetGroupRelCache = "/api.base.iam.BaseIamManage/SetGroupRelCache"
-const OperationBaseIamManageSetMenuAllCache = "/api.base.iam.BaseIamManage/SetMenuAllCache"
-const OperationBaseIamManageSetMenuCacheByApp = "/api.base.iam.BaseIamManage/SetMenuCacheByApp"
 const OperationBaseIamManageSetOperationAllCache = "/api.base.iam.BaseIamManage/SetOperationAllCache"
 const OperationBaseIamManageSetPoliciesAllCache = "/api.base.iam.BaseIamManage/SetPoliciesAllCache"
-const OperationBaseIamManageSetPrivateRoleCache = "/api.base.iam.BaseIamManage/SetPrivateRoleCache"
 const OperationBaseIamManageSetRoleAllCache = "/api.base.iam.BaseIamManage/SetRoleAllCache"
 const OperationBaseIamManageSetRoleCache = "/api.base.iam.BaseIamManage/SetRoleCache"
-const OperationBaseIamManageSetStaffCache = "/api.base.iam.BaseIamManage/SetStaffCache"
-const OperationBaseIamManageSetTagAllCache = "/api.base.iam.BaseIamManage/SetTagAllCache"
-const OperationBaseIamManageSetTagCache = "/api.base.iam.BaseIamManage/SetTagCache"
-const OperationBaseIamManageSetUserGroupCache = "/api.base.iam.BaseIamManage/SetUserGroupCache"
 const OperationBaseIamManageTreeCachePolicies = "/api.base.iam.BaseIamManage/TreeCachePolicies"
 const OperationBaseIamManageTreeCacheRole = "/api.base.iam.BaseIamManage/TreeCacheRole"
 const OperationBaseIamManageTreePolicies = "/api.base.iam.BaseIamManage/TreePolicies"
@@ -255,12 +138,10 @@ const OperationBaseIamManageTreeRole = "/api.base.iam.BaseIamManage/TreeRole"
 type BaseIamManageHTTPServer interface {
 	// AddDepartment 添加部门
 	AddDepartment(context.Context, *AddDepartmentRequest) (*DepartmentDetailReply, error)
-	// AddDictionary 添加字典
-	AddDictionary(context.Context, *AddDictionaryRequest) (*DictionaryDetailReply, error)
-	// AddGroupRel 添加用户组员工关系
+	// AddGroup 添加员工组
+	AddGroup(context.Context, *AddGroupRequest) (*GroupDetailReply, error)
+	// AddGroupRel 添加员工组成员关系
 	AddGroupRel(context.Context, *AddGroupRelRequest) (*GroupRelDetailReply, error)
-	// AddMenu 添加菜单
-	AddMenu(context.Context, *AddMenuRequest) (*MenuDetailReply, error)
 	// AddOperation 添加操作项
 	AddOperation(context.Context, *AddOperationRequest) (*OperationDetailReply, error)
 	// AddPolicies 添加策略
@@ -271,42 +152,26 @@ type BaseIamManageHTTPServer interface {
 	AddRole(context.Context, *AddRoleRequest) (*RoleDetailReply, error)
 	// AddStaff 添加人员
 	AddStaff(context.Context, *AddStaffRequest) (*StaffDetailReply, error)
-	// AddTag 添加标签
-	AddTag(context.Context, *AddTagRequest) (*TagDetailReply, error)
-	// AddThirdOAuthStaffAccount 添加第三方 OAuth 员工账号绑定
-	AddThirdOAuthStaffAccount(context.Context, *AddThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountDetailReply, error)
-	// AddUserGroup 添加用户组
-	AddUserGroup(context.Context, *AddUserGroupRequest) (*UserGroupDetailReply, error)
-	// AllMenu 获取所有菜单
-	AllMenu(context.Context, *emptypb.Empty) (*MenuMultiReply, error)
 	// AllOperation 获取所有操作项
-	AllOperation(context.Context, *emptypb.Empty) (*OperationMultiReply, error)
+	AllOperation(context.Context, *AllOperationRequest) (*OperationMultiReply, error)
 	// AllPolicies 获取所有策略
-	AllPolicies(context.Context, *emptypb.Empty) (*PoliciesMultiReply, error)
+	AllPolicies(context.Context, *AllPoliciesRequest) (*PoliciesMultiReply, error)
 	// AllRole 获取所有系统角色
-	AllRole(context.Context, *emptypb.Empty) (*RoleMultiReply, error)
-	// BatchAddDictionary 批量添加字典
-	BatchAddDictionary(context.Context, *BatchAddDictionaryRequest) (*DictionaryMultiReply, error)
+	AllRole(context.Context, *AllRoleRequest) (*RoleMultiReply, error)
 	// BatchAddRole 批量添加系统角色
 	BatchAddRole(context.Context, *BatchAddRoleRequest) (*RoleMultiReply, error)
-	// BatchEditDictionary 批量编辑字典
-	BatchEditDictionary(context.Context, *BatchEditDictionaryRequest) (*DictionaryMultiReply, error)
+	// BatchAddStaff 批量添加人员
+	BatchAddStaff(context.Context, *BatchAddStaffRequest) (*StaffMultiReply, error)
 	// BatchEditOperation 批量编辑操作项
 	BatchEditOperation(context.Context, *BatchEditOperationRequest) (*OperationMultiReply, error)
 	// BatchEditRole 批量编辑系统角色
 	BatchEditRole(context.Context, *BatchEditRoleRequest) (*RoleMultiReply, error)
-	// CountConf 查询conf数量
-	CountConf(context.Context, *QueryConfRequest) (*v1.BigNum, error)
 	// CountDepartment 查询部门数量
 	CountDepartment(context.Context, *QueryDepartmentRequest) (*v1.BigNum, error)
-	// CountDepartmentCrossTenant 查询部门数量(跨租户)
-	CountDepartmentCrossTenant(context.Context, *QueryDepartmentCrossTenantRequest) (*v1.BigNum, error)
-	// CountDictionary 查询字典数量
-	CountDictionary(context.Context, *QueryDictionaryRequest) (*v1.BigNum, error)
-	// CountGroupRel 查询用户组员工关系数量
+	// CountGroup 查询员工组数量
+	CountGroup(context.Context, *QueryGroupRequest) (*v1.BigNum, error)
+	// CountGroupRel 查询员工组成员关系数量
 	CountGroupRel(context.Context, *QueryGroupRelRequest) (*v1.BigNum, error)
-	// CountMenu 查询菜单数量
-	CountMenu(context.Context, *QueryMenuRequest) (*v1.BigNum, error)
 	// CountOperation 查询操作项数量
 	CountOperation(context.Context, *QueryOperationRequest) (*v1.BigNum, error)
 	// CountPolicies 查询策略数量
@@ -317,56 +182,14 @@ type BaseIamManageHTTPServer interface {
 	CountRole(context.Context, *QueryRoleRequest) (*v1.BigNum, error)
 	// CountStaff 查询人员数量
 	CountStaff(context.Context, *QueryStaffRequest) (*v1.BigNum, error)
-	// CountStaffCrossTenant 查询人员数量(跨租户)
-	CountStaffCrossTenant(context.Context, *QueryStaffCrossTenantRequest) (*v1.BigNum, error)
-	// CountTag 查询标签数量
-	CountTag(context.Context, *QueryTagRequest) (*v1.BigNum, error)
 	// CountThirdOAuthStaffAccount 查询第三方 OAuth 员工账号绑定数量
 	CountThirdOAuthStaffAccount(context.Context, *QueryThirdOAuthStaffAccountRequest) (*v1.BigNum, error)
-	// CountUserGroup 查询用户组数量
-	CountUserGroup(context.Context, *QueryUserGroupRequest) (*v1.BigNum, error)
-	// DelConfCacheByName 通过名称批量删除conf详情缓存
-	DelConfCacheByName(context.Context, *MultiConfByNameRequest) (*v1.Bool, error)
 	// DelDepartment 批量删除部门
 	DelDepartment(context.Context, *MultiDepartmentRequest) (*v1.BigNum, error)
-	// DelDepartmentCache 批量删除部门详情缓存
-	DelDepartmentCache(context.Context, *MultiDepartmentRequest) (*v1.Bool, error)
-	// DelDictionary 批量删除字典
-	DelDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error)
-	// DelDictionaryCacheByName 通过名称批量删除字典详情缓存
-	DelDictionaryCacheByName(context.Context, *MultiDictionaryByNameRequest) (*v1.Bool, error)
-	// DelGroupRel 批量删除用户组员工关系
+	// DelGroup 批量删除员工组
+	DelGroup(context.Context, *MultiGroupRequest) (*v1.BigNum, error)
+	// DelGroupRel 批量删除员工组成员关系
 	DelGroupRel(context.Context, *MultiGroupRelRequest) (*v1.BigNum, error)
-	// DelGroupRelCache 批量删除用户组员工关系详情缓存
-	DelGroupRelCache(context.Context, *MultiGroupRelRequest) (*v1.Bool, error)
-	// DelMenu 批量删除菜单
-	DelMenu(context.Context, *MultiMenuRequest) (*v1.BigNum, error)
-	// DelMenuAllCache 删除菜单所有缓存
-	DelMenuAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// DelMenuCacheByApp 通过应用批量删除菜单详情缓存
-	DelMenuCacheByApp(context.Context, *MultiMenuByAppRequest) (*v1.Bool, error)
-	// DelOneDepartment 删除部门
-	DelOneDepartment(context.Context, *OneDepartmentRequest) (*v1.BigNum, error)
-	// DelOneDictionary 删除字典
-	DelOneDictionary(context.Context, *OneDictionaryRequest) (*v1.BigNum, error)
-	// DelOneGroupRel 删除用户组员工关系
-	DelOneGroupRel(context.Context, *OneGroupRelRequest) (*v1.BigNum, error)
-	// DelOneMenu 删除菜单
-	DelOneMenu(context.Context, *OneMenuRequest) (*v1.BigNum, error)
-	// DelOneOperation 删除操作项
-	DelOneOperation(context.Context, *OneOperationRequest) (*v1.BigNum, error)
-	// DelOnePolicies 删除策略
-	DelOnePolicies(context.Context, *OnePoliciesRequest) (*v1.BigNum, error)
-	// DelOnePrivateRole 删除私有角色
-	DelOnePrivateRole(context.Context, *OnePrivateRoleRequest) (*v1.BigNum, error)
-	// DelOneRole 删除系统角色
-	DelOneRole(context.Context, *OneRoleRequest) (*v1.BigNum, error)
-	// DelOneStaff 删除人员
-	DelOneStaff(context.Context, *OneStaffRequest) (*v1.BigNum, error)
-	// DelOneTag 删除标签
-	DelOneTag(context.Context, *OneTagRequest) (*v1.BigNum, error)
-	// DelOneUserGroup 删除用户组
-	DelOneUserGroup(context.Context, *OneUserGroupRequest) (*v1.BigNum, error)
 	// DelOperation 批量删除操作项
 	DelOperation(context.Context, *MultiOperationRequest) (*v1.BigNum, error)
 	// DelOperationAllCache 删除操作项所有缓存
@@ -377,8 +200,6 @@ type BaseIamManageHTTPServer interface {
 	DelPoliciesAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// DelPrivateRole 批量删除私有角色
 	DelPrivateRole(context.Context, *MultiPrivateRoleRequest) (*v1.BigNum, error)
-	// DelPrivateRoleCache 批量删除私有角色详情缓存
-	DelPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*v1.Bool, error)
 	// DelRole 批量删除系统角色
 	DelRole(context.Context, *MultiRoleRequest) (*v1.BigNum, error)
 	// DelRoleAllCache 删除系统角色所有缓存
@@ -387,30 +208,12 @@ type BaseIamManageHTTPServer interface {
 	DelRoleCache(context.Context, *MultiRoleRequest) (*v1.Bool, error)
 	// DelStaff 批量删除人员
 	DelStaff(context.Context, *MultiStaffRequest) (*v1.BigNum, error)
-	// DelStaffCache 批量删除人员详情缓存
-	DelStaffCache(context.Context, *MultiStaffRequest) (*v1.Bool, error)
-	// DelTag 批量删除标签
-	DelTag(context.Context, *MultiTagRequest) (*v1.BigNum, error)
-	// DelTagAllCache 删除标签所有缓存
-	DelTagAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// DelTagCache 批量删除标签详情缓存
-	DelTagCache(context.Context, *MultiTagRequest) (*v1.Bool, error)
-	// DelUserGroup 批量删除用户组
-	DelUserGroup(context.Context, *MultiUserGroupRequest) (*v1.BigNum, error)
-	// DelUserGroupCache 批量删除用户组详情缓存
-	DelUserGroupCache(context.Context, *MultiUserGroupRequest) (*v1.Bool, error)
-	// DetailConf 获取conf详情
-	DetailConf(context.Context, *OneConfRequest) (*ConfDetailReply, error)
 	// DetailDepartment 获取部门详情
 	DetailDepartment(context.Context, *OneDepartmentRequest) (*DepartmentDetailReply, error)
-	// DetailDepartmentCrossTenant 获取部门详情(跨租户)
-	DetailDepartmentCrossTenant(context.Context, *OneDepartmentCrossTenantRequest) (*DepartmentDetailReply, error)
-	// DetailDictionary 获取字典详情
-	DetailDictionary(context.Context, *OneDictionaryRequest) (*DictionaryDetailReply, error)
-	// DetailGroupRel 获取用户组员工关系详情
+	// DetailGroup 获取员工组详情
+	DetailGroup(context.Context, *OneGroupRequest) (*GroupDetailReply, error)
+	// DetailGroupRel 获取员工组成员关系详情
 	DetailGroupRel(context.Context, *OneGroupRelRequest) (*GroupRelDetailReply, error)
-	// DetailMenu 获取菜单详情
-	DetailMenu(context.Context, *OneMenuRequest) (*MenuDetailReply, error)
 	// DetailOperation 获取操作项详情
 	DetailOperation(context.Context, *OneOperationRequest) (*OperationDetailReply, error)
 	// DetailPolicies 获取策略详情
@@ -421,34 +224,16 @@ type BaseIamManageHTTPServer interface {
 	DetailRole(context.Context, *OneRoleRequest) (*RoleDetailReply, error)
 	// DetailStaff 获取人员详情
 	DetailStaff(context.Context, *OneStaffRequest) (*StaffDetailReply, error)
-	// DetailStaffCrossTenant 获取人员详情(跨租户)
-	DetailStaffCrossTenant(context.Context, *OneStaffCrossTenantRequest) (*StaffDetailReply, error)
-	// DetailTag 获取标签详情
-	DetailTag(context.Context, *OneTagRequest) (*TagDetailReply, error)
 	// DetailThirdOAuthStaffAccount 获取第三方 OAuth 员工账号绑定详情
 	DetailThirdOAuthStaffAccount(context.Context, *OneThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountDetailReply, error)
-	// DetailUserGroup 获取用户组详情
-	DetailUserGroup(context.Context, *OneUserGroupRequest) (*UserGroupDetailReply, error)
-	// DisableDictionary 批量禁用字典
-	DisableDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error)
-	// DisableOneDictionary 禁用字典
-	DisableOneDictionary(context.Context, *OneDictionaryRequest) (*DictionaryDetailReply, error)
-	// DisableOnePolicies 禁用策略
-	DisableOnePolicies(context.Context, *OnePoliciesRequest) (*PoliciesDetailReply, error)
-	// DisableOneTag 禁用标签
-	DisableOneTag(context.Context, *OneTagRequest) (*TagDetailReply, error)
 	// DisablePolicies 批量禁用策略
 	DisablePolicies(context.Context, *MultiPoliciesRequest) (*v1.BigNum, error)
-	// DisableTag 批量禁用标签
-	DisableTag(context.Context, *MultiTagRequest) (*v1.BigNum, error)
 	// EditDepartment 编辑部门
 	EditDepartment(context.Context, *EditDepartmentRequest) (*DepartmentDetailReply, error)
-	// EditDictionary 编辑字典
-	EditDictionary(context.Context, *EditDictionaryRequest) (*DictionaryDetailReply, error)
-	// EditGroupRel 编辑用户组员工关系
+	// EditGroup 编辑员工组
+	EditGroup(context.Context, *EditGroupRequest) (*GroupDetailReply, error)
+	// EditGroupRel 编辑员工组成员关系
 	EditGroupRel(context.Context, *EditGroupRelRequest) (*GroupRelDetailReply, error)
-	// EditMenu 编辑菜单
-	EditMenu(context.Context, *EditMenuRequest) (*MenuDetailReply, error)
 	// EditOperation 编辑操作项
 	EditOperation(context.Context, *EditOperationRequest) (*OperationDetailReply, error)
 	// EditPolicies 编辑策略
@@ -459,68 +244,26 @@ type BaseIamManageHTTPServer interface {
 	EditRole(context.Context, *EditRoleRequest) (*RoleDetailReply, error)
 	// EditStaff 编辑人员
 	EditStaff(context.Context, *EditStaffRequest) (*StaffDetailReply, error)
-	// EditTag 编辑标签
-	EditTag(context.Context, *EditTagRequest) (*TagDetailReply, error)
-	// EditThirdOAuthStaffAccount 编辑第三方 OAuth 员工账号绑定
-	EditThirdOAuthStaffAccount(context.Context, *EditThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountDetailReply, error)
-	// EditUserGroup 编辑用户组
-	EditUserGroup(context.Context, *EditUserGroupRequest) (*UserGroupDetailReply, error)
-	// EnableDictionary 批量启用字典
-	EnableDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error)
-	// EnableOneDictionary 启用字典
-	EnableOneDictionary(context.Context, *OneDictionaryRequest) (*DictionaryDetailReply, error)
-	// EnableOnePolicies 启用策略
-	EnableOnePolicies(context.Context, *OnePoliciesRequest) (*PoliciesDetailReply, error)
-	// EnableOneTag 启用标签
-	EnableOneTag(context.Context, *OneTagRequest) (*TagDetailReply, error)
 	// EnablePolicies 批量启用策略
 	EnablePolicies(context.Context, *MultiPoliciesRequest) (*v1.BigNum, error)
-	// EnableTag 批量启用标签
-	EnableTag(context.Context, *MultiTagRequest) (*v1.BigNum, error)
-	// GetConfCacheByName 通过名称获取conf详情缓存
-	GetConfCacheByName(context.Context, *OneConfByNameRequest) (*ConfDetailReply, error)
-	// GetDepartmentCache 获取部门详情缓存
-	GetDepartmentCache(context.Context, *OneDepartmentRequest) (*DepartmentDetailReply, error)
-	// GetDictionaryCacheByName 通过名称获取字典详情缓存
-	GetDictionaryCacheByName(context.Context, *OneDictionaryByNameRequest) (*DictionaryDetailReply, error)
-	// GetGroupRelCache 获取用户组员工关系详情缓存
-	GetGroupRelCache(context.Context, *OneGroupRelRequest) (*GroupRelDetailReply, error)
-	// GetMenuAllCache 获取菜单所有缓存
-	GetMenuAllCache(context.Context, *emptypb.Empty) (*MenuMultiReply, error)
-	// GetMenuCacheByApp 通过应用获取菜单详情缓存
-	GetMenuCacheByApp(context.Context, *OneMenuByAppRequest) (*MenuDetailReply, error)
-	// GetOperationAllCache 获取操作项所有缓存
+	// GetOperationAllCache [免权限] 获取操作项所有缓存
 	GetOperationAllCache(context.Context, *emptypb.Empty) (*OperationMultiReply, error)
-	// GetPoliciesAllCache 获取策略所有缓存
+	// GetPoliciesAllCache [免权限] 获取策略所有缓存
 	GetPoliciesAllCache(context.Context, *emptypb.Empty) (*PoliciesMultiReply, error)
-	// GetPrivateRoleCache 获取私有角色详情缓存
-	GetPrivateRoleCache(context.Context, *OnePrivateRoleRequest) (*PrivateRoleDetailReply, error)
 	// GetRoleAllCache 获取系统角色所有缓存
 	GetRoleAllCache(context.Context, *emptypb.Empty) (*RoleMultiReply, error)
 	// GetRoleCache 获取系统角色详情缓存
 	GetRoleCache(context.Context, *OneRoleRequest) (*RoleDetailReply, error)
 	// GetStaffCache 获取人员详情缓存
 	GetStaffCache(context.Context, *OneStaffRequest) (*StaffDetailReply, error)
-	// GetTagAllCache [免鉴权] 获取标签所有缓存
-	GetTagAllCache(context.Context, *emptypb.Empty) (*TagMultiReply, error)
-	// GetTagCache [免鉴权] 获取标签详情缓存
-	GetTagCache(context.Context, *OneTagRequest) (*TagDetailReply, error)
-	// GetUserGroupCache 获取用户组详情缓存
-	GetUserGroupCache(context.Context, *OneUserGroupRequest) (*UserGroupDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// ListConf 获取conf列表
-	ListConf(context.Context, *ListConfRequest) (*ConfListReply, error)
 	// ListDepartment 获取部门列表
 	ListDepartment(context.Context, *ListDepartmentRequest) (*DepartmentListReply, error)
-	// ListDepartmentCrossTenant 获取部门列表(跨租户)
-	ListDepartmentCrossTenant(context.Context, *ListDepartmentCrossTenantRequest) (*DepartmentListReply, error)
-	// ListDictionary 获取字典列表
-	ListDictionary(context.Context, *ListDictionaryRequest) (*DictionaryListReply, error)
-	// ListGroupRel 获取用户组员工关系列表
+	// ListGroup 获取员工组列表
+	ListGroup(context.Context, *ListGroupRequest) (*GroupListReply, error)
+	// ListGroupRel 获取员工组成员关系列表
 	ListGroupRel(context.Context, *ListGroupRelRequest) (*GroupRelListReply, error)
-	// ListMenu 获取菜单列表
-	ListMenu(context.Context, *ListMenuRequest) (*MenuListReply, error)
 	// ListOperation 获取操作项列表
 	ListOperation(context.Context, *ListOperationRequest) (*OperationListReply, error)
 	// ListPolicies 获取策略列表
@@ -531,68 +274,20 @@ type BaseIamManageHTTPServer interface {
 	ListRole(context.Context, *ListRoleRequest) (*RoleListReply, error)
 	// ListStaff 获取人员列表
 	ListStaff(context.Context, *ListStaffRequest) (*StaffListReply, error)
-	// ListStaffCrossTenant 获取人员列表(跨租户)
-	ListStaffCrossTenant(context.Context, *ListStaffCrossTenantRequest) (*StaffListReply, error)
-	// ListTag 获取标签列表
-	ListTag(context.Context, *ListTagRequest) (*TagListReply, error)
 	// ListThirdOAuthStaffAccount 获取第三方 OAuth 员工账号绑定列表
 	ListThirdOAuthStaffAccount(context.Context, *ListThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountListReply, error)
-	// ListUserGroup 获取用户组列表
-	ListUserGroup(context.Context, *ListUserGroupRequest) (*UserGroupListReply, error)
-	// MGetConfCacheByName 通过名称批量获取conf详情缓存
-	MGetConfCacheByName(context.Context, *MultiConfByNameRequest) (*ConfMultiReply, error)
-	// MGetDepartmentCache 批量获取部门详情缓存
-	MGetDepartmentCache(context.Context, *MultiDepartmentRequest) (*DepartmentMultiReply, error)
-	// MGetDictionaryCacheByName 通过名称批量获取字典详情缓存
-	MGetDictionaryCacheByName(context.Context, *MultiDictionaryByNameRequest) (*DictionaryMultiReply, error)
-	// MGetGroupRelCache 批量获取用户组员工关系详情缓存
-	MGetGroupRelCache(context.Context, *MultiGroupRelRequest) (*GroupRelMultiReply, error)
-	// MGetMenuCacheByApp 通过应用批量获取菜单详情缓存
-	MGetMenuCacheByApp(context.Context, *MultiMenuByAppRequest) (*MenuMultiReply, error)
-	// MGetPrivateRoleCache 批量获取私有角色详情缓存
-	MGetPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*PrivateRoleMultiReply, error)
 	// MGetRoleCache 批量获取系统角色详情缓存
 	MGetRoleCache(context.Context, *MultiRoleRequest) (*RoleMultiReply, error)
-	// MGetStaffCache 批量获取人员详情缓存
-	MGetStaffCache(context.Context, *MultiStaffRequest) (*StaffMultiReply, error)
-	// MGetTagCache [免鉴权] 批量获取标签详情缓存
-	MGetTagCache(context.Context, *MultiTagRequest) (*TagMultiReply, error)
-	// MGetUserGroupCache 批量获取用户组详情缓存
-	MGetUserGroupCache(context.Context, *MultiUserGroupRequest) (*UserGroupMultiReply, error)
-	// MSetConfCacheByName 通过名称批量设置conf详情缓存
-	MSetConfCacheByName(context.Context, *MultiConfByNameRequest) (*v1.Bool, error)
-	// MSetDepartmentCache 批量设置部门详情缓存
-	MSetDepartmentCache(context.Context, *MultiDepartmentRequest) (*v1.Bool, error)
-	// MSetDictionaryCacheByName 通过名称批量设置字典详情缓存
-	MSetDictionaryCacheByName(context.Context, *MultiDictionaryByNameRequest) (*v1.Bool, error)
-	// MSetGroupRelCache 批量设置用户组员工关系详情缓存
-	MSetGroupRelCache(context.Context, *MultiGroupRelRequest) (*v1.Bool, error)
-	// MSetMenuCacheByApp 通过应用批量设置菜单详情缓存
-	MSetMenuCacheByApp(context.Context, *MultiMenuByAppRequest) (*v1.Bool, error)
-	// MSetPrivateRoleCache 批量设置私有角色详情缓存
-	MSetPrivateRoleCache(context.Context, *MultiPrivateRoleRequest) (*v1.Bool, error)
 	// MSetRoleCache 批量设置系统角色详情缓存
 	MSetRoleCache(context.Context, *MultiRoleRequest) (*v1.Bool, error)
-	// MSetStaffCache 批量设置人员详情缓存
-	MSetStaffCache(context.Context, *MultiStaffRequest) (*v1.Bool, error)
-	// MSetTagCache 批量设置标签详情缓存
-	MSetTagCache(context.Context, *MultiTagRequest) (*v1.Bool, error)
-	// MSetUserGroupCache 批量设置用户组详情缓存
-	MSetUserGroupCache(context.Context, *MultiUserGroupRequest) (*v1.Bool, error)
 	// MovePoliciesTreeNode 移动策略树节点并重排兄弟节点
 	MovePoliciesTreeNode(context.Context, *MovePoliciesTreeNodeRequest) (*PoliciesDetailReply, error)
-	// MultiConf 获取多个conf详情
-	MultiConf(context.Context, *MultiConfRequest) (*ConfMultiReply, error)
 	// MultiDepartment 获取多个部门详情
 	MultiDepartment(context.Context, *MultiDepartmentRequest) (*DepartmentMultiReply, error)
-	// MultiDepartmentCrossTenant 获取多个部门详情(跨租户)
-	MultiDepartmentCrossTenant(context.Context, *MultiDepartmentCrossTenantRequest) (*DepartmentMultiReply, error)
-	// MultiDictionary 获取多个字典详情
-	MultiDictionary(context.Context, *MultiDictionaryRequest) (*DictionaryMultiReply, error)
-	// MultiGroupRel 获取多个用户组员工关系详情
+	// MultiGroup 获取多个员工组详情
+	MultiGroup(context.Context, *MultiGroupRequest) (*GroupMultiReply, error)
+	// MultiGroupRel 获取多个员工组成员关系详情
 	MultiGroupRel(context.Context, *MultiGroupRelRequest) (*GroupRelMultiReply, error)
-	// MultiMenu 获取多个菜单详情
-	MultiMenu(context.Context, *MultiMenuRequest) (*MenuMultiReply, error)
 	// MultiOperation 获取多个操作项详情
 	MultiOperation(context.Context, *MultiOperationRequest) (*OperationMultiReply, error)
 	// MultiPolicies 获取多个策略详情
@@ -603,44 +298,26 @@ type BaseIamManageHTTPServer interface {
 	MultiRole(context.Context, *MultiRoleRequest) (*RoleMultiReply, error)
 	// MultiStaff 获取多个人员详情
 	MultiStaff(context.Context, *MultiStaffRequest) (*StaffMultiReply, error)
-	// MultiStaffCrossTenant 获取多个人员详情(跨租户)
-	MultiStaffCrossTenant(context.Context, *MultiStaffCrossTenantRequest) (*StaffMultiReply, error)
-	// MultiTag 获取多个标签详情
-	MultiTag(context.Context, *MultiTagRequest) (*TagMultiReply, error)
-	// MultiUserGroup 获取多个用户组详情
-	MultiUserGroup(context.Context, *MultiUserGroupRequest) (*UserGroupMultiReply, error)
-	// PublicDetailStaff [免鉴权] 获取人员公开详情
+	// PublicDetailStaff [免权限] 获取人员公开详情
 	PublicDetailStaff(context.Context, *OneStaffRequest) (*StaffPublicDetailReply, error)
-	// PublicListDepartment [免鉴权] 获取部门公开列表
+	// PublicListDepartment [免权限] 获取部门公开列表
 	PublicListDepartment(context.Context, *ListDepartmentRequest) (*DepartmentPublicListReply, error)
-	// PublicMultiStaff [免鉴权] 批量获取人员公开详情
+	// PublicMultiStaff [免权限] 批量获取人员公开详情
 	PublicMultiStaff(context.Context, *MultiStaffRequest) (*StaffPublicMultiReply, error)
-	// PublicQueryDepartment [免鉴权] 查询部门公开
+	// PublicQueryDepartment [免权限] 查询部门公开
 	PublicQueryDepartment(context.Context, *QueryDepartmentRequest) (*DepartmentPublicMultiReply, error)
-	// QueryConf 查询conf
-	QueryConf(context.Context, *QueryConfRequest) (*ConfMultiReply, error)
 	// QueryDepartment 查询部门
 	QueryDepartment(context.Context, *QueryDepartmentRequest) (*DepartmentMultiReply, error)
-	// QueryDepartmentCrossTenant 查询部门(跨租户)
-	QueryDepartmentCrossTenant(context.Context, *QueryDepartmentCrossTenantRequest) (*DepartmentMultiReply, error)
-	// QueryDictionary 查询字典
-	QueryDictionary(context.Context, *QueryDictionaryRequest) (*DictionaryMultiReply, error)
-	// QueryGroupRel 查询用户组员工关系
+	// QueryGroup 查询员工组
+	QueryGroup(context.Context, *QueryGroupRequest) (*GroupMultiReply, error)
+	// QueryGroupRel 查询员工组成员关系
 	QueryGroupRel(context.Context, *QueryGroupRelRequest) (*GroupRelMultiReply, error)
-	// QueryMenu 查询菜单
-	QueryMenu(context.Context, *QueryMenuRequest) (*MenuMultiReply, error)
-	// QueryOneConf 查询单个conf
-	QueryOneConf(context.Context, *QueryConfRequest) (*ConfDetailReply, error)
 	// QueryOneDepartment 查询单个部门
 	QueryOneDepartment(context.Context, *QueryDepartmentRequest) (*DepartmentDetailReply, error)
-	// QueryOneDepartmentCrossTenant 查询单个部门(跨租户)
-	QueryOneDepartmentCrossTenant(context.Context, *QueryDepartmentCrossTenantRequest) (*DepartmentDetailReply, error)
-	// QueryOneDictionary 查询单个字典
-	QueryOneDictionary(context.Context, *QueryDictionaryRequest) (*DictionaryDetailReply, error)
-	// QueryOneGroupRel 查询单个用户组员工关系
+	// QueryOneGroup 查询单个员工组
+	QueryOneGroup(context.Context, *QueryGroupRequest) (*GroupDetailReply, error)
+	// QueryOneGroupRel 查询单个员工组成员关系
 	QueryOneGroupRel(context.Context, *QueryGroupRelRequest) (*GroupRelDetailReply, error)
-	// QueryOneMenu 查询单个菜单
-	QueryOneMenu(context.Context, *QueryMenuRequest) (*MenuDetailReply, error)
 	// QueryOneOperation 查询单个操作项
 	QueryOneOperation(context.Context, *QueryOperationRequest) (*OperationDetailReply, error)
 	// QueryOnePolicies 查询单个策略
@@ -651,12 +328,6 @@ type BaseIamManageHTTPServer interface {
 	QueryOneRole(context.Context, *QueryRoleRequest) (*RoleDetailReply, error)
 	// QueryOneStaff 查询单个人员
 	QueryOneStaff(context.Context, *QueryStaffRequest) (*StaffDetailReply, error)
-	// QueryOneStaffCrossTenant 查询单个人员(跨租户)
-	QueryOneStaffCrossTenant(context.Context, *QueryStaffCrossTenantRequest) (*StaffDetailReply, error)
-	// QueryOneTag 查询单个标签
-	QueryOneTag(context.Context, *QueryTagRequest) (*TagDetailReply, error)
-	// QueryOneUserGroup 查询单个用户组
-	QueryOneUserGroup(context.Context, *QueryUserGroupRequest) (*UserGroupDetailReply, error)
 	// QueryOperation 查询操作项
 	QueryOperation(context.Context, *QueryOperationRequest) (*OperationMultiReply, error)
 	// QueryPolicies 查询策略
@@ -667,48 +338,26 @@ type BaseIamManageHTTPServer interface {
 	QueryRole(context.Context, *QueryRoleRequest) (*RoleMultiReply, error)
 	// QueryStaff 查询人员
 	QueryStaff(context.Context, *QueryStaffRequest) (*StaffRowsReply, error)
-	// QueryStaffCrossTenant 查询人员(跨租户)
-	QueryStaffCrossTenant(context.Context, *QueryStaffCrossTenantRequest) (*StaffRowsReply, error)
-	// QueryTag 查询标签
-	QueryTag(context.Context, *QueryTagRequest) (*TagMultiReply, error)
 	// QueryThirdOAuthStaffAccount 查询第三方 OAuth 员工账号绑定
 	QueryThirdOAuthStaffAccount(context.Context, *QueryThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountMultiReply, error)
-	// QueryUserGroup 查询用户组
-	QueryUserGroup(context.Context, *QueryUserGroupRequest) (*UserGroupMultiReply, error)
 	// RepairPoliciesTreeRootID 修复策略树根ID
 	RepairPoliciesTreeRootID(context.Context, *emptypb.Empty) (*v1.BigNum, error)
+	// RestoreDepartment 恢复部门归档
+	RestoreDepartment(context.Context, *RestoreDepartmentRequest) (*DepartmentDetailReply, error)
+	// RestoreGroup 恢复员工组归档
+	RestoreGroup(context.Context, *RestoreGroupRequest) (*GroupDetailReply, error)
+	// RestoreStaff 恢复人员归档
+	RestoreStaff(context.Context, *RestoreStaffRequest) (*StaffDetailReply, error)
 	// SearchStaff 搜索Staff
 	SearchStaff(context.Context, *SearchStaffRequest) (*SearchStaffReply, error)
-	// SetConfCacheByName 通过名称设置conf详情缓存
-	SetConfCacheByName(context.Context, *OneConfByNameRequest) (*v1.Bool, error)
-	// SetDepartmentCache 设置部门详情缓存
-	SetDepartmentCache(context.Context, *OneDepartmentRequest) (*v1.Bool, error)
-	// SetDictionaryCacheByName 通过名称设置字典详情缓存
-	SetDictionaryCacheByName(context.Context, *OneDictionaryByNameRequest) (*v1.Bool, error)
-	// SetGroupRelCache 设置用户组员工关系详情缓存
-	SetGroupRelCache(context.Context, *OneGroupRelRequest) (*v1.Bool, error)
-	// SetMenuAllCache 设置菜单所有缓存
-	SetMenuAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// SetMenuCacheByApp 通过应用设置菜单详情缓存
-	SetMenuCacheByApp(context.Context, *OneMenuByAppRequest) (*v1.Bool, error)
 	// SetOperationAllCache 设置操作项所有缓存
 	SetOperationAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// SetPoliciesAllCache 设置策略所有缓存
 	SetPoliciesAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// SetPrivateRoleCache 设置私有角色详情缓存
-	SetPrivateRoleCache(context.Context, *OnePrivateRoleRequest) (*v1.Bool, error)
 	// SetRoleAllCache 设置系统角色所有缓存
 	SetRoleAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// SetRoleCache 设置系统角色详情缓存
 	SetRoleCache(context.Context, *OneRoleRequest) (*v1.Bool, error)
-	// SetStaffCache 设置人员详情缓存
-	SetStaffCache(context.Context, *OneStaffRequest) (*v1.Bool, error)
-	// SetTagAllCache 设置标签所有缓存
-	SetTagAllCache(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// SetTagCache 设置标签详情缓存
-	SetTagCache(context.Context, *OneTagRequest) (*v1.Bool, error)
-	// SetUserGroupCache 设置用户组详情缓存
-	SetUserGroupCache(context.Context, *OneUserGroupRequest) (*v1.Bool, error)
 	// TreeCachePolicies 获取树结构缓存策略
 	TreeCachePolicies(context.Context, *TreePoliciesRequest) (*PoliciesTreeReply, error)
 	// TreeCacheRole 获取树结构缓存系统角色
@@ -722,107 +371,48 @@ type BaseIamManageHTTPServer interface {
 func RegisterBaseIamManageHTTPServer(s *http.Server, srv BaseIamManageHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/base/iam/manage/health", _BaseIamManage_Health1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/conf/detail", _BaseIamManage_DetailConf0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/conf/multi", _BaseIamManage_MultiConf0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/conf/queryOne", _BaseIamManage_QueryOneConf0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/conf/query", _BaseIamManage_QueryConf0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/conf/count", _BaseIamManage_CountConf0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/conf/list", _BaseIamManage_ListConf0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/conf/getCacheByName", _BaseIamManage_GetConfCacheByName1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/conf/setCacheByName", _BaseIamManage_SetConfCacheByName0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/conf/mGetCacheByName", _BaseIamManage_MGetConfCacheByName1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/conf/mSetCacheByName", _BaseIamManage_MSetConfCacheByName0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/conf/delCacheByName", _BaseIamManage_DelConfCacheByName0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/department/restore", _BaseIamManage_RestoreDepartment1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/department/add", _BaseIamManage_AddDepartment1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/department/edit", _BaseIamManage_EditDepartment1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/department/detail", _BaseIamManage_DetailDepartment1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/department/multi", _BaseIamManage_MultiDepartment1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/department/delOne", _BaseIamManage_DelOneDepartment1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/department/del", _BaseIamManage_DelDepartment1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/department/queryOne", _BaseIamManage_QueryOneDepartment1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/department/query", _BaseIamManage_QueryDepartment1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/department/count", _BaseIamManage_CountDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/department/list", _BaseIamManage_ListDepartment1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/department/getCache", _BaseIamManage_GetDepartmentCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/department/setCache", _BaseIamManage_SetDepartmentCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/department/mGetCache", _BaseIamManage_MGetDepartmentCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/department/mSetCache", _BaseIamManage_MSetDepartmentCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/department/delCache", _BaseIamManage_DelDepartmentCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/department/detailCrossTenant", _BaseIamManage_DetailDepartmentCrossTenant1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/department/multiCrossTenant", _BaseIamManage_MultiDepartmentCrossTenant1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/department/queryOneCrossTenant", _BaseIamManage_QueryOneDepartmentCrossTenant1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/department/queryCrossTenant", _BaseIamManage_QueryDepartmentCrossTenant1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/department/countCrossTenant", _BaseIamManage_CountDepartmentCrossTenant1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/department/listCrossTenant", _BaseIamManage_ListDepartmentCrossTenant1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/department/public/query", _BaseIamManage_PublicQueryDepartment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/department/public/list", _BaseIamManage_PublicListDepartment0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/add", _BaseIamManage_AddDictionary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/batchAdd", _BaseIamManage_BatchAddDictionary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/edit", _BaseIamManage_EditDictionary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/batchEdit", _BaseIamManage_BatchEditDictionary0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/dictionary/detail", _BaseIamManage_DetailDictionary0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/dictionary/multi", _BaseIamManage_MultiDictionary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/delOne", _BaseIamManage_DelOneDictionary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/del", _BaseIamManage_DelDictionary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/queryOne", _BaseIamManage_QueryOneDictionary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/query", _BaseIamManage_QueryDictionary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/count", _BaseIamManage_CountDictionary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/list", _BaseIamManage_ListDictionary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/enableOne", _BaseIamManage_EnableOneDictionary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/disableOne", _BaseIamManage_DisableOneDictionary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/enable", _BaseIamManage_EnableDictionary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/disable", _BaseIamManage_DisableDictionary0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/dictionary/getCacheByName", _BaseIamManage_GetDictionaryCacheByName0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/setCacheByName", _BaseIamManage_SetDictionaryCacheByName0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/mGetCacheByName", _BaseIamManage_MGetDictionaryCacheByName0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/mSetCacheByName", _BaseIamManage_MSetDictionaryCacheByName0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/dictionary/delCacheByName", _BaseIamManage_DelDictionaryCacheByName0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/group/restore", _BaseIamManage_RestoreGroup1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/group/add", _BaseIamManage_AddGroup1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/group/edit", _BaseIamManage_EditGroup1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/iam/manage/group/detail", _BaseIamManage_DetailGroup1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/iam/manage/group/multi", _BaseIamManage_MultiGroup1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/group/del", _BaseIamManage_DelGroup1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/group/queryOne", _BaseIamManage_QueryOneGroup1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/group/query", _BaseIamManage_QueryGroup1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/group/count", _BaseIamManage_CountGroup0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/group/list", _BaseIamManage_ListGroup1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/groupRel/add", _BaseIamManage_AddGroupRel1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/groupRel/edit", _BaseIamManage_EditGroupRel1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/groupRel/detail", _BaseIamManage_DetailGroupRel1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/groupRel/multi", _BaseIamManage_MultiGroupRel1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/groupRel/delOne", _BaseIamManage_DelOneGroupRel1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/groupRel/del", _BaseIamManage_DelGroupRel1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/groupRel/queryOne", _BaseIamManage_QueryOneGroupRel1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/groupRel/query", _BaseIamManage_QueryGroupRel1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/groupRel/count", _BaseIamManage_CountGroupRel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/groupRel/list", _BaseIamManage_ListGroupRel1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/groupRel/getCache", _BaseIamManage_GetGroupRelCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/groupRel/setCache", _BaseIamManage_SetGroupRelCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/groupRel/mGetCache", _BaseIamManage_MGetGroupRelCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/groupRel/mSetCache", _BaseIamManage_MSetGroupRelCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/groupRel/delCache", _BaseIamManage_DelGroupRelCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/add", _BaseIamManage_AddMenu0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/edit", _BaseIamManage_EditMenu0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/menu/detail", _BaseIamManage_DetailMenu0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/menu/multi", _BaseIamManage_MultiMenu0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/delOne", _BaseIamManage_DelOneMenu0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/del", _BaseIamManage_DelMenu0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/queryOne", _BaseIamManage_QueryOneMenu0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/query", _BaseIamManage_QueryMenu0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/count", _BaseIamManage_CountMenu0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/list", _BaseIamManage_ListMenu0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/menu/all", _BaseIamManage_AllMenu0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/menu/getCacheByApp", _BaseIamManage_GetMenuCacheByApp0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/setCacheByApp", _BaseIamManage_SetMenuCacheByApp0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/mGetCacheByApp", _BaseIamManage_MGetMenuCacheByApp0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/mSetCacheByApp", _BaseIamManage_MSetMenuCacheByApp0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/delCacheByApp", _BaseIamManage_DelMenuCacheByApp0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/menu/getAllCache", _BaseIamManage_GetMenuAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/setAllCache", _BaseIamManage_SetMenuAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/menu/delAllCache", _BaseIamManage_DelMenuAllCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/operation/add", _BaseIamManage_AddOperation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/operation/edit", _BaseIamManage_EditOperation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/operation/batchEdit", _BaseIamManage_BatchEditOperation0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/operation/detail", _BaseIamManage_DetailOperation0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/operation/multi", _BaseIamManage_MultiOperation0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/operation/delOne", _BaseIamManage_DelOneOperation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/operation/del", _BaseIamManage_DelOperation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/operation/queryOne", _BaseIamManage_QueryOneOperation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/operation/query", _BaseIamManage_QueryOperation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/operation/count", _BaseIamManage_CountOperation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/operation/list", _BaseIamManage_ListOperation0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/operation/all", _BaseIamManage_AllOperation0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/operation/all", _BaseIamManage_AllOperation0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/operation/getAllCache", _BaseIamManage_GetOperationAllCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/operation/setAllCache", _BaseIamManage_SetOperationAllCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/operation/delAllCache", _BaseIamManage_DelOperationAllCache0_HTTP_Handler(srv))
@@ -830,54 +420,44 @@ func RegisterBaseIamManageHTTPServer(s *http.Server, srv BaseIamManageHTTPServer
 	r.Handle("POST", "/api/base/iam/manage/policies/edit", _BaseIamManage_EditPolicies0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/policies/detail", _BaseIamManage_DetailPolicies0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/policies/multi", _BaseIamManage_MultiPolicies0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/policies/delOne", _BaseIamManage_DelOnePolicies0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/policies/del", _BaseIamManage_DelPolicies0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/policies/queryOne", _BaseIamManage_QueryOnePolicies0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/policies/query", _BaseIamManage_QueryPolicies0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/policies/count", _BaseIamManage_CountPolicies0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/policies/list", _BaseIamManage_ListPolicies0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/policies/all", _BaseIamManage_AllPolicies0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/policies/all", _BaseIamManage_AllPolicies0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/policies/tree", _BaseIamManage_TreePolicies0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/policies/treeCache", _BaseIamManage_TreeCachePolicies0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/policies/tree/move", _BaseIamManage_MovePoliciesTreeNode0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/policies/tree/repairRootID", _BaseIamManage_RepairPoliciesTreeRootID0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/policies/enableOne", _BaseIamManage_EnableOnePolicies0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/policies/disableOne", _BaseIamManage_DisableOnePolicies0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/policies/enable", _BaseIamManage_EnablePolicies0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/policies/disable", _BaseIamManage_DisablePolicies0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/policies/getAllCache", _BaseIamManage_GetPoliciesAllCache1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/iam/manage/policies/getAllCache", _BaseIamManage_GetPoliciesAllCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/policies/setAllCache", _BaseIamManage_SetPoliciesAllCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/policies/delAllCache", _BaseIamManage_DelPoliciesAllCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/privateRole/add", _BaseIamManage_AddPrivateRole1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/privateRole/edit", _BaseIamManage_EditPrivateRole1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/privateRole/detail", _BaseIamManage_DetailPrivateRole1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/privateRole/multi", _BaseIamManage_MultiPrivateRole1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/privateRole/delOne", _BaseIamManage_DelOnePrivateRole1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/privateRole/del", _BaseIamManage_DelPrivateRole1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/privateRole/queryOne", _BaseIamManage_QueryOnePrivateRole1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/privateRole/query", _BaseIamManage_QueryPrivateRole1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/privateRole/count", _BaseIamManage_CountPrivateRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/privateRole/list", _BaseIamManage_ListPrivateRole1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/privateRole/getCache", _BaseIamManage_GetPrivateRoleCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/privateRole/setCache", _BaseIamManage_SetPrivateRoleCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/privateRole/mGetCache", _BaseIamManage_MGetPrivateRoleCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/privateRole/mSetCache", _BaseIamManage_MSetPrivateRoleCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/privateRole/delCache", _BaseIamManage_DelPrivateRoleCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/role/add", _BaseIamManage_AddRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/role/batchAdd", _BaseIamManage_BatchAddRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/role/edit", _BaseIamManage_EditRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/role/batchEdit", _BaseIamManage_BatchEditRole0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/role/detail", _BaseIamManage_DetailRole0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/role/multi", _BaseIamManage_MultiRole0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/role/delOne", _BaseIamManage_DelOneRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/role/del", _BaseIamManage_DelRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/role/queryOne", _BaseIamManage_QueryOneRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/role/query", _BaseIamManage_QueryRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/role/count", _BaseIamManage_CountRole0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/role/list", _BaseIamManage_ListRole0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/role/all", _BaseIamManage_AllRole0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/role/tree", _BaseIamManage_TreeRole1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/role/treeCache", _BaseIamManage_TreeCacheRole1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/role/all", _BaseIamManage_AllRole0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/iam/manage/role/tree", _BaseIamManage_TreeRole0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/iam/manage/role/treeCache", _BaseIamManage_TreeCacheRole0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/role/getCache", _BaseIamManage_GetRoleCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/role/setCache", _BaseIamManage_SetRoleCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/role/mGetCache", _BaseIamManage_MGetRoleCache0_HTTP_Handler(srv))
@@ -886,73 +466,25 @@ func RegisterBaseIamManageHTTPServer(s *http.Server, srv BaseIamManageHTTPServer
 	r.Handle("GET", "/api/base/iam/manage/role/getAllCache", _BaseIamManage_GetRoleAllCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/role/setAllCache", _BaseIamManage_SetRoleAllCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/role/delAllCache", _BaseIamManage_DelRoleAllCache0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/staff/restore", _BaseIamManage_RestoreStaff1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/staff/add", _BaseIamManage_AddStaff1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/staff/batchAdd", _BaseIamManage_BatchAddStaff1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/staff/edit", _BaseIamManage_EditStaff1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/staff/detail", _BaseIamManage_DetailStaff1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/staff/multi", _BaseIamManage_MultiStaff1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/staff/delOne", _BaseIamManage_DelOneStaff1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/staff/del", _BaseIamManage_DelStaff1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/staff/queryOne", _BaseIamManage_QueryOneStaff1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/staff/query", _BaseIamManage_QueryStaff1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/staff/count", _BaseIamManage_CountStaff1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/staff/list", _BaseIamManage_ListStaff1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/staff/getCache", _BaseIamManage_GetStaffCache1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/staff/setCache", _BaseIamManage_SetStaffCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/staff/mGetCache", _BaseIamManage_MGetStaffCache1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/staff/mSetCache", _BaseIamManage_MSetStaffCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/staff/delCache", _BaseIamManage_DelStaffCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/staff/detailCrossTenant", _BaseIamManage_DetailStaffCrossTenant1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/staff/multiCrossTenant", _BaseIamManage_MultiStaffCrossTenant1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/staff/queryOneCrossTenant", _BaseIamManage_QueryOneStaffCrossTenant1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/staff/queryCrossTenant", _BaseIamManage_QueryStaffCrossTenant1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/staff/countCrossTenant", _BaseIamManage_CountStaffCrossTenant1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/staff/listCrossTenant", _BaseIamManage_ListStaffCrossTenant1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/staff/public/detail", _BaseIamManage_PublicDetailStaff1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/staff/public/multi", _BaseIamManage_PublicMultiStaff1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/staff/search", _BaseIamManage_SearchStaff0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/add", _BaseIamManage_AddTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/edit", _BaseIamManage_EditTag0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/tag/detail", _BaseIamManage_DetailTag0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/tag/multi", _BaseIamManage_MultiTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/delOne", _BaseIamManage_DelOneTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/del", _BaseIamManage_DelTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/queryOne", _BaseIamManage_QueryOneTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/query", _BaseIamManage_QueryTag1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/count", _BaseIamManage_CountTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/list", _BaseIamManage_ListTag1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/enableOne", _BaseIamManage_EnableOneTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/disableOne", _BaseIamManage_DisableOneTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/enable", _BaseIamManage_EnableTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/disable", _BaseIamManage_DisableTag0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/tag/getCache", _BaseIamManage_GetTagCache1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/setCache", _BaseIamManage_SetTagCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/mGetCache", _BaseIamManage_MGetTagCache1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/mSetCache", _BaseIamManage_MSetTagCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/delCache", _BaseIamManage_DelTagCache0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/tag/getAllCache", _BaseIamManage_GetTagAllCache1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/setAllCache", _BaseIamManage_SetTagAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/tag/delAllCache", _BaseIamManage_DelTagAllCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/thirdOAuthStaffAccount/add", _BaseIamManage_AddThirdOAuthStaffAccount0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/thirdOAuthStaffAccount/edit", _BaseIamManage_EditThirdOAuthStaffAccount0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/thirdOAuthStaffAccount/detail", _BaseIamManage_DetailThirdOAuthStaffAccount0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/thirdOAuthStaffAccount/query", _BaseIamManage_QueryThirdOAuthStaffAccount0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/thirdOAuthStaffAccount/count", _BaseIamManage_CountThirdOAuthStaffAccount0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/thirdOAuthStaffAccount/list", _BaseIamManage_ListThirdOAuthStaffAccount0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/userGroup/add", _BaseIamManage_AddUserGroup1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/userGroup/edit", _BaseIamManage_EditUserGroup1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/userGroup/detail", _BaseIamManage_DetailUserGroup1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/userGroup/multi", _BaseIamManage_MultiUserGroup1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/userGroup/delOne", _BaseIamManage_DelOneUserGroup1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/userGroup/del", _BaseIamManage_DelUserGroup1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/userGroup/queryOne", _BaseIamManage_QueryOneUserGroup1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/userGroup/query", _BaseIamManage_QueryUserGroup1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/userGroup/count", _BaseIamManage_CountUserGroup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/userGroup/list", _BaseIamManage_ListUserGroup1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/userGroup/getCache", _BaseIamManage_GetUserGroupCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/userGroup/setCache", _BaseIamManage_SetUserGroupCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/userGroup/mGetCache", _BaseIamManage_MGetUserGroupCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/userGroup/mSetCache", _BaseIamManage_MSetUserGroupCache0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/userGroup/delCache", _BaseIamManage_DelUserGroupCache0_HTTP_Handler(srv))
 }
 
 func _BaseIamManage_Health1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
@@ -974,211 +506,21 @@ func _BaseIamManage_Health1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx h
 	}
 }
 
-func _BaseIamManage_DetailConf0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_RestoreDepartment1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneConfRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDetailConf)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailConf(ctx, req.(*OneConfRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ConfDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MultiConf0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiConfRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMultiConf)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiConf(ctx, req.(*MultiConfRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ConfMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_QueryOneConf0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryConfRequest
+		var in RestoreDepartmentRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryOneConf)
+		http.SetOperation(ctx, OperationBaseIamManageRestoreDepartment)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneConf(ctx, req.(*QueryConfRequest))
+			return srv.RestoreDepartment(ctx, req.(*RestoreDepartmentRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ConfDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_QueryConf0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryConfRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryConf)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryConf(ctx, req.(*QueryConfRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ConfMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_CountConf0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryConfRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageCountConf)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountConf(ctx, req.(*QueryConfRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_ListConf0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListConfRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageListConf)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListConf(ctx, req.(*ListConfRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ConfListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_GetConfCacheByName1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneConfByNameRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageGetConfCacheByName)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetConfCacheByName(ctx, req.(*OneConfByNameRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ConfDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_SetConfCacheByName0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneConfByNameRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageSetConfCacheByName)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetConfCacheByName(ctx, req.(*OneConfByNameRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MGetConfCacheByName1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiConfByNameRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMGetConfCacheByName)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetConfCacheByName(ctx, req.(*MultiConfByNameRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ConfMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MSetConfCacheByName0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiConfByNameRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMSetConfCacheByName)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetConfCacheByName(ctx, req.(*MultiConfByNameRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelConfCacheByName0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiConfByNameRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelConfCacheByName)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelConfCacheByName(ctx, req.(*MultiConfByNameRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
+		reply := out.(*DepartmentDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1255,25 +597,6 @@ func _BaseIamManage_MultiDepartment1_HTTP_Handler(srv BaseIamManageHTTPServer) f
 			return err
 		}
 		reply := out.(*DepartmentMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelOneDepartment1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneDepartmentRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelOneDepartment)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneDepartment(ctx, req.(*OneDepartmentRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1373,215 +696,6 @@ func _BaseIamManage_ListDepartment1_HTTP_Handler(srv BaseIamManageHTTPServer) fu
 	}
 }
 
-func _BaseIamManage_GetDepartmentCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneDepartmentRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageGetDepartmentCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetDepartmentCache(ctx, req.(*OneDepartmentRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DepartmentDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_SetDepartmentCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneDepartmentRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageSetDepartmentCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetDepartmentCache(ctx, req.(*OneDepartmentRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MGetDepartmentCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiDepartmentRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMGetDepartmentCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetDepartmentCache(ctx, req.(*MultiDepartmentRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DepartmentMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MSetDepartmentCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiDepartmentRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMSetDepartmentCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetDepartmentCache(ctx, req.(*MultiDepartmentRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelDepartmentCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiDepartmentRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelDepartmentCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelDepartmentCache(ctx, req.(*MultiDepartmentRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DetailDepartmentCrossTenant1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneDepartmentCrossTenantRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDetailDepartmentCrossTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailDepartmentCrossTenant(ctx, req.(*OneDepartmentCrossTenantRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DepartmentDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MultiDepartmentCrossTenant1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiDepartmentCrossTenantRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMultiDepartmentCrossTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiDepartmentCrossTenant(ctx, req.(*MultiDepartmentCrossTenantRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DepartmentMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_QueryOneDepartmentCrossTenant1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryDepartmentCrossTenantRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryOneDepartmentCrossTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneDepartmentCrossTenant(ctx, req.(*QueryDepartmentCrossTenantRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DepartmentDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_QueryDepartmentCrossTenant1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryDepartmentCrossTenantRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryDepartmentCrossTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryDepartmentCrossTenant(ctx, req.(*QueryDepartmentCrossTenantRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DepartmentMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_CountDepartmentCrossTenant1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryDepartmentCrossTenantRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageCountDepartmentCrossTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountDepartmentCrossTenant(ctx, req.(*QueryDepartmentCrossTenantRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_ListDepartmentCrossTenant1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListDepartmentCrossTenantRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageListDepartmentCrossTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListDepartmentCrossTenant(ctx, req.(*ListDepartmentCrossTenantRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DepartmentListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseIamManage_PublicQueryDepartment0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryDepartmentRequest
@@ -1620,129 +734,110 @@ func _BaseIamManage_PublicListDepartment0_HTTP_Handler(srv BaseIamManageHTTPServ
 	}
 }
 
-func _BaseIamManage_AddDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_RestoreGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in AddDictionaryRequest
+		var in RestoreGroupRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamManageAddDictionary)
+		http.SetOperation(ctx, OperationBaseIamManageRestoreGroup)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddDictionary(ctx, req.(*AddDictionaryRequest))
+			return srv.RestoreGroup(ctx, req.(*RestoreGroupRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*DictionaryDetailReply)
+		reply := out.(*GroupDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseIamManage_BatchAddDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_AddGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in BatchAddDictionaryRequest
+		var in AddGroupRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamManageBatchAddDictionary)
+		http.SetOperation(ctx, OperationBaseIamManageAddGroup)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.BatchAddDictionary(ctx, req.(*BatchAddDictionaryRequest))
+			return srv.AddGroup(ctx, req.(*AddGroupRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*DictionaryMultiReply)
+		reply := out.(*GroupDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseIamManage_EditDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_EditGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in EditDictionaryRequest
+		var in EditGroupRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamManageEditDictionary)
+		http.SetOperation(ctx, OperationBaseIamManageEditGroup)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditDictionary(ctx, req.(*EditDictionaryRequest))
+			return srv.EditGroup(ctx, req.(*EditGroupRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*DictionaryDetailReply)
+		reply := out.(*GroupDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseIamManage_BatchEditDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_DetailGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in BatchEditDictionaryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageBatchEditDictionary)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.BatchEditDictionary(ctx, req.(*BatchEditDictionaryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DictionaryMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DetailDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneDictionaryRequest
+		var in OneGroupRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamManageDetailDictionary)
+		http.SetOperation(ctx, OperationBaseIamManageDetailGroup)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailDictionary(ctx, req.(*OneDictionaryRequest))
+			return srv.DetailGroup(ctx, req.(*OneGroupRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*DictionaryDetailReply)
+		reply := out.(*GroupDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseIamManage_MultiDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_MultiGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in MultiDictionaryRequest
+		var in MultiGroupRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamManageMultiDictionary)
+		http.SetOperation(ctx, OperationBaseIamManageMultiGroup)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiDictionary(ctx, req.(*MultiDictionaryRequest))
+			return srv.MultiGroup(ctx, req.(*MultiGroupRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*DictionaryMultiReply)
+		reply := out.(*GroupMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseIamManage_DelOneDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_DelGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneDictionaryRequest
+		var in MultiGroupRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamManageDelOneDictionary)
+		http.SetOperation(ctx, OperationBaseIamManageDelGroup)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneDictionary(ctx, req.(*OneDictionaryRequest))
+			return srv.DelGroup(ctx, req.(*MultiGroupRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -1753,15 +848,53 @@ func _BaseIamManage_DelOneDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) 
 	}
 }
 
-func _BaseIamManage_DelDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_QueryOneGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in MultiDictionaryRequest
+		var in QueryGroupRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamManageDelDictionary)
+		http.SetOperation(ctx, OperationBaseIamManageQueryOneGroup)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelDictionary(ctx, req.(*MultiDictionaryRequest))
+			return srv.QueryOneGroup(ctx, req.(*QueryGroupRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamManage_QueryGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryGroupRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamManageQueryGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryGroup(ctx, req.(*QueryGroupRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamManage_CountGroup0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryGroupRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamManageCountGroup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountGroup(ctx, req.(*QueryGroupRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -1772,249 +905,21 @@ func _BaseIamManage_DelDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) fun
 	}
 }
 
-func _BaseIamManage_QueryOneDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_ListGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in QueryDictionaryRequest
+		var in ListGroupRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryOneDictionary)
+		http.SetOperation(ctx, OperationBaseIamManageListGroup)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneDictionary(ctx, req.(*QueryDictionaryRequest))
+			return srv.ListGroup(ctx, req.(*ListGroupRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*DictionaryDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_QueryDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryDictionaryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryDictionary)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryDictionary(ctx, req.(*QueryDictionaryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DictionaryMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_CountDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryDictionaryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageCountDictionary)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountDictionary(ctx, req.(*QueryDictionaryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_ListDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListDictionaryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageListDictionary)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListDictionary(ctx, req.(*ListDictionaryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DictionaryListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_EnableOneDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneDictionaryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageEnableOneDictionary)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableOneDictionary(ctx, req.(*OneDictionaryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DictionaryDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DisableOneDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneDictionaryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDisableOneDictionary)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableOneDictionary(ctx, req.(*OneDictionaryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DictionaryDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_EnableDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiDictionaryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageEnableDictionary)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableDictionary(ctx, req.(*MultiDictionaryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DisableDictionary0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiDictionaryRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDisableDictionary)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableDictionary(ctx, req.(*MultiDictionaryRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_GetDictionaryCacheByName0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneDictionaryByNameRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageGetDictionaryCacheByName)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetDictionaryCacheByName(ctx, req.(*OneDictionaryByNameRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DictionaryDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_SetDictionaryCacheByName0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneDictionaryByNameRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageSetDictionaryCacheByName)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetDictionaryCacheByName(ctx, req.(*OneDictionaryByNameRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MGetDictionaryCacheByName0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiDictionaryByNameRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMGetDictionaryCacheByName)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetDictionaryCacheByName(ctx, req.(*MultiDictionaryByNameRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DictionaryMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MSetDictionaryCacheByName0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiDictionaryByNameRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMSetDictionaryCacheByName)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetDictionaryCacheByName(ctx, req.(*MultiDictionaryByNameRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelDictionaryCacheByName0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiDictionaryByNameRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelDictionaryCacheByName)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelDictionaryCacheByName(ctx, req.(*MultiDictionaryByNameRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
+		reply := out.(*GroupListReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2091,25 +996,6 @@ func _BaseIamManage_MultiGroupRel1_HTTP_Handler(srv BaseIamManageHTTPServer) fun
 			return err
 		}
 		reply := out.(*GroupRelMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelOneGroupRel1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneGroupRelRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelOneGroupRel)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneGroupRel(ctx, req.(*OneGroupRelRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2209,462 +1095,6 @@ func _BaseIamManage_ListGroupRel1_HTTP_Handler(srv BaseIamManageHTTPServer) func
 	}
 }
 
-func _BaseIamManage_GetGroupRelCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneGroupRelRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageGetGroupRelCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetGroupRelCache(ctx, req.(*OneGroupRelRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*GroupRelDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_SetGroupRelCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneGroupRelRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageSetGroupRelCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetGroupRelCache(ctx, req.(*OneGroupRelRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MGetGroupRelCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiGroupRelRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMGetGroupRelCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetGroupRelCache(ctx, req.(*MultiGroupRelRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*GroupRelMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MSetGroupRelCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiGroupRelRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMSetGroupRelCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetGroupRelCache(ctx, req.(*MultiGroupRelRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelGroupRelCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiGroupRelRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelGroupRelCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelGroupRelCache(ctx, req.(*MultiGroupRelRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_AddMenu0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AddMenuRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageAddMenu)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddMenu(ctx, req.(*AddMenuRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MenuDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_EditMenu0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EditMenuRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageEditMenu)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditMenu(ctx, req.(*EditMenuRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MenuDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DetailMenu0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneMenuRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDetailMenu)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailMenu(ctx, req.(*OneMenuRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MenuDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MultiMenu0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiMenuRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMultiMenu)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiMenu(ctx, req.(*MultiMenuRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MenuMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelOneMenu0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneMenuRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelOneMenu)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneMenu(ctx, req.(*OneMenuRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelMenu0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiMenuRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelMenu)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelMenu(ctx, req.(*MultiMenuRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_QueryOneMenu0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryMenuRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryOneMenu)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneMenu(ctx, req.(*QueryMenuRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MenuDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_QueryMenu0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryMenuRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryMenu)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryMenu(ctx, req.(*QueryMenuRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MenuMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_CountMenu0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryMenuRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageCountMenu)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountMenu(ctx, req.(*QueryMenuRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_ListMenu0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListMenuRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageListMenu)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListMenu(ctx, req.(*ListMenuRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MenuListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_AllMenu0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageAllMenu)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllMenu(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MenuMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_GetMenuCacheByApp0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneMenuByAppRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageGetMenuCacheByApp)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetMenuCacheByApp(ctx, req.(*OneMenuByAppRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MenuDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_SetMenuCacheByApp0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneMenuByAppRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageSetMenuCacheByApp)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetMenuCacheByApp(ctx, req.(*OneMenuByAppRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MGetMenuCacheByApp0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiMenuByAppRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMGetMenuCacheByApp)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetMenuCacheByApp(ctx, req.(*MultiMenuByAppRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MenuMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MSetMenuCacheByApp0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiMenuByAppRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMSetMenuCacheByApp)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetMenuCacheByApp(ctx, req.(*MultiMenuByAppRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelMenuCacheByApp0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiMenuByAppRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelMenuCacheByApp)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelMenuCacheByApp(ctx, req.(*MultiMenuByAppRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_GetMenuAllCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageGetMenuAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetMenuAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*MenuMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_SetMenuAllCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageSetMenuAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetMenuAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelMenuAllCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelMenuAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelMenuAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseIamManage_AddOperation0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddOperationRequest
@@ -2756,25 +1186,6 @@ func _BaseIamManage_MultiOperation0_HTTP_Handler(srv BaseIamManageHTTPServer) fu
 			return err
 		}
 		reply := out.(*OperationMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelOneOperation0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneOperationRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelOneOperation)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneOperation(ctx, req.(*OneOperationRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2876,13 +1287,13 @@ func _BaseIamManage_ListOperation0_HTTP_Handler(srv BaseIamManageHTTPServer) fun
 
 func _BaseIamManage_AllOperation0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllOperationRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseIamManageAllOperation)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllOperation(ctx, req.(*emptypb.Empty))
+			return srv.AllOperation(ctx, req.(*AllOperationRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -3026,25 +1437,6 @@ func _BaseIamManage_MultiPolicies0_HTTP_Handler(srv BaseIamManageHTTPServer) fun
 	}
 }
 
-func _BaseIamManage_DelOnePolicies0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OnePoliciesRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelOnePolicies)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOnePolicies(ctx, req.(*OnePoliciesRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseIamManage_DelPolicies0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiPoliciesRequest
@@ -3142,13 +1534,13 @@ func _BaseIamManage_ListPolicies0_HTTP_Handler(srv BaseIamManageHTTPServer) func
 
 func _BaseIamManage_AllPolicies0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllPoliciesRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseIamManageAllPolicies)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllPolicies(ctx, req.(*emptypb.Empty))
+			return srv.AllPolicies(ctx, req.(*AllPoliciesRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -3235,44 +1627,6 @@ func _BaseIamManage_RepairPoliciesTreeRootID0_HTTP_Handler(srv BaseIamManageHTTP
 	}
 }
 
-func _BaseIamManage_EnableOnePolicies0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OnePoliciesRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageEnableOnePolicies)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableOnePolicies(ctx, req.(*OnePoliciesRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PoliciesDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DisableOnePolicies0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OnePoliciesRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDisableOnePolicies)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableOnePolicies(ctx, req.(*OnePoliciesRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PoliciesDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseIamManage_EnablePolicies0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiPoliciesRequest
@@ -3311,7 +1665,7 @@ func _BaseIamManage_DisablePolicies0_HTTP_Handler(srv BaseIamManageHTTPServer) f
 	}
 }
 
-func _BaseIamManage_GetPoliciesAllCache1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_GetPoliciesAllCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in emptypb.Empty
 		if err := ctx.BindQuery(&in); err != nil {
@@ -3444,25 +1798,6 @@ func _BaseIamManage_MultiPrivateRole1_HTTP_Handler(srv BaseIamManageHTTPServer) 
 	}
 }
 
-func _BaseIamManage_DelOnePrivateRole1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OnePrivateRoleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelOnePrivateRole)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOnePrivateRole(ctx, req.(*OnePrivateRoleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseIamManage_DelPrivateRole1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiPrivateRoleRequest
@@ -3554,101 +1889,6 @@ func _BaseIamManage_ListPrivateRole1_HTTP_Handler(srv BaseIamManageHTTPServer) f
 			return err
 		}
 		reply := out.(*PrivateRoleListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_GetPrivateRoleCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OnePrivateRoleRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageGetPrivateRoleCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetPrivateRoleCache(ctx, req.(*OnePrivateRoleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PrivateRoleDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_SetPrivateRoleCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OnePrivateRoleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageSetPrivateRoleCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetPrivateRoleCache(ctx, req.(*OnePrivateRoleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MGetPrivateRoleCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiPrivateRoleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMGetPrivateRoleCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetPrivateRoleCache(ctx, req.(*MultiPrivateRoleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PrivateRoleMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MSetPrivateRoleCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiPrivateRoleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMSetPrivateRoleCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetPrivateRoleCache(ctx, req.(*MultiPrivateRoleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelPrivateRoleCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiPrivateRoleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelPrivateRoleCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelPrivateRoleCache(ctx, req.(*MultiPrivateRoleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -3767,25 +2007,6 @@ func _BaseIamManage_MultiRole0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ct
 	}
 }
 
-func _BaseIamManage_DelOneRole0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneRoleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelOneRole)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneRole(ctx, req.(*OneRoleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseIamManage_DelRole0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiRoleRequest
@@ -3883,13 +2104,13 @@ func _BaseIamManage_ListRole0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx
 
 func _BaseIamManage_AllRole0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
+		var in AllRoleRequest
+		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseIamManageAllRole)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AllRole(ctx, req.(*emptypb.Empty))
+			return srv.AllRole(ctx, req.(*AllRoleRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -3900,7 +2121,7 @@ func _BaseIamManage_AllRole0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx 
 	}
 }
 
-func _BaseIamManage_TreeRole1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_TreeRole0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in TreeRoleRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -3919,7 +2140,7 @@ func _BaseIamManage_TreeRole1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx
 	}
 }
 
-func _BaseIamManage_TreeCacheRole1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_TreeCacheRole0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in TreeRoleRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -4090,6 +2311,25 @@ func _BaseIamManage_DelRoleAllCache0_HTTP_Handler(srv BaseIamManageHTTPServer) f
 	}
 }
 
+func _BaseIamManage_RestoreStaff1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreStaffRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamManageRestoreStaff)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreStaff(ctx, req.(*RestoreStaffRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*StaffDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseIamManage_AddStaff1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddStaffRequest
@@ -4105,6 +2345,25 @@ func _BaseIamManage_AddStaff1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx
 			return err
 		}
 		reply := out.(*StaffDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamManage_BatchAddStaff1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchAddStaffRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamManageBatchAddStaff)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchAddStaff(ctx, req.(*BatchAddStaffRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*StaffMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -4162,25 +2421,6 @@ func _BaseIamManage_MultiStaff1_HTTP_Handler(srv BaseIamManageHTTPServer) func(c
 			return err
 		}
 		reply := out.(*StaffMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelOneStaff1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneStaffRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelOneStaff)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneStaff(ctx, req.(*OneStaffRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
 		return ctx.Result(200, reply)
 	}
 }
@@ -4299,196 +2539,6 @@ func _BaseIamManage_GetStaffCache1_HTTP_Handler(srv BaseIamManageHTTPServer) fun
 	}
 }
 
-func _BaseIamManage_SetStaffCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneStaffRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageSetStaffCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetStaffCache(ctx, req.(*OneStaffRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MGetStaffCache1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiStaffRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMGetStaffCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetStaffCache(ctx, req.(*MultiStaffRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*StaffMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MSetStaffCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiStaffRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMSetStaffCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetStaffCache(ctx, req.(*MultiStaffRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelStaffCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiStaffRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelStaffCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelStaffCache(ctx, req.(*MultiStaffRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DetailStaffCrossTenant1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneStaffCrossTenantRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDetailStaffCrossTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailStaffCrossTenant(ctx, req.(*OneStaffCrossTenantRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*StaffDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MultiStaffCrossTenant1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiStaffCrossTenantRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMultiStaffCrossTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiStaffCrossTenant(ctx, req.(*MultiStaffCrossTenantRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*StaffMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_QueryOneStaffCrossTenant1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryStaffCrossTenantRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryOneStaffCrossTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneStaffCrossTenant(ctx, req.(*QueryStaffCrossTenantRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*StaffDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_QueryStaffCrossTenant1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryStaffCrossTenantRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryStaffCrossTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryStaffCrossTenant(ctx, req.(*QueryStaffCrossTenantRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*StaffRowsReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_CountStaffCrossTenant1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryStaffCrossTenantRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageCountStaffCrossTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountStaffCrossTenant(ctx, req.(*QueryStaffCrossTenantRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_ListStaffCrossTenant1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListStaffCrossTenantRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageListStaffCrossTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListStaffCrossTenant(ctx, req.(*ListStaffCrossTenantRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*StaffListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseIamManage_PublicDetailStaff1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneStaffRequest
@@ -4542,462 +2592,6 @@ func _BaseIamManage_SearchStaff0_HTTP_Handler(srv BaseIamManageHTTPServer) func(
 			return err
 		}
 		reply := out.(*SearchStaffReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_AddTag0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AddTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageAddTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddTag(ctx, req.(*AddTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_EditTag0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EditTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageEditTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditTag(ctx, req.(*EditTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DetailTag0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneTagRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDetailTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailTag(ctx, req.(*OneTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MultiTag0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiTagRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMultiTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiTag(ctx, req.(*MultiTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelOneTag0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelOneTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneTag(ctx, req.(*OneTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelTag0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelTag(ctx, req.(*MultiTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_QueryOneTag0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryOneTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneTag(ctx, req.(*QueryTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_QueryTag1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryTag(ctx, req.(*QueryTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_CountTag0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageCountTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountTag(ctx, req.(*QueryTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_ListTag1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageListTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListTag(ctx, req.(*ListTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_EnableOneTag0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageEnableOneTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableOneTag(ctx, req.(*OneTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DisableOneTag0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDisableOneTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableOneTag(ctx, req.(*OneTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_EnableTag0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageEnableTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableTag(ctx, req.(*MultiTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DisableTag0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDisableTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableTag(ctx, req.(*MultiTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_GetTagCache1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneTagRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageGetTagCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetTagCache(ctx, req.(*OneTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_SetTagCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageSetTagCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetTagCache(ctx, req.(*OneTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MGetTagCache1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMGetTagCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetTagCache(ctx, req.(*MultiTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MSetTagCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMSetTagCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetTagCache(ctx, req.(*MultiTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelTagCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiTagRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelTagCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelTagCache(ctx, req.(*MultiTagRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_GetTagAllCache1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageGetTagAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetTagAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TagMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_SetTagAllCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageSetTagAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetTagAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelTagAllCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelTagAllCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelTagAllCache(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_AddThirdOAuthStaffAccount0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AddThirdOAuthStaffAccountRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageAddThirdOAuthStaffAccount)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddThirdOAuthStaffAccount(ctx, req.(*AddThirdOAuthStaffAccountRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ThirdOAuthStaffAccountDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_EditThirdOAuthStaffAccount0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EditThirdOAuthStaffAccountRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageEditThirdOAuthStaffAccount)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditThirdOAuthStaffAccount(ctx, req.(*EditThirdOAuthStaffAccountRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ThirdOAuthStaffAccountDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -5078,300 +2672,13 @@ func _BaseIamManage_ListThirdOAuthStaffAccount0_HTTP_Handler(srv BaseIamManageHT
 	}
 }
 
-func _BaseIamManage_AddUserGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AddUserGroupRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageAddUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddUserGroup(ctx, req.(*AddUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_EditUserGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EditUserGroupRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageEditUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditUserGroup(ctx, req.(*EditUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DetailUserGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUserGroupRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDetailUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailUserGroup(ctx, req.(*OneUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MultiUserGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUserGroupRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMultiUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiUserGroup(ctx, req.(*MultiUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelOneUserGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUserGroupRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelOneUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneUserGroup(ctx, req.(*OneUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelUserGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUserGroupRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelUserGroup(ctx, req.(*MultiUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_QueryOneUserGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryUserGroupRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryOneUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneUserGroup(ctx, req.(*QueryUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_QueryUserGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryUserGroupRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryUserGroup(ctx, req.(*QueryUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_CountUserGroup0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryUserGroupRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageCountUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountUserGroup(ctx, req.(*QueryUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_ListUserGroup1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListUserGroupRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageListUserGroup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListUserGroup(ctx, req.(*ListUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_GetUserGroupCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUserGroupRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageGetUserGroupCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetUserGroupCache(ctx, req.(*OneUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_SetUserGroupCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUserGroupRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageSetUserGroupCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetUserGroupCache(ctx, req.(*OneUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MGetUserGroupCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUserGroupRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMGetUserGroupCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MGetUserGroupCache(ctx, req.(*MultiUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UserGroupMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_MSetUserGroupCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUserGroupRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageMSetUserGroupCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MSetUserGroupCache(ctx, req.(*MultiUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseIamManage_DelUserGroupCache0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUserGroupRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamManageDelUserGroupCache)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelUserGroupCache(ctx, req.(*MultiUserGroupRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
 type BaseIamManageHTTPClient interface {
 	// AddDepartment 添加部门
 	AddDepartment(ctx context.Context, req *AddDepartmentRequest, opts ...http.CallOption) (rsp *DepartmentDetailReply, err error)
-	// AddDictionary 添加字典
-	AddDictionary(ctx context.Context, req *AddDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
-	// AddGroupRel 添加用户组员工关系
+	// AddGroup 添加员工组
+	AddGroup(ctx context.Context, req *AddGroupRequest, opts ...http.CallOption) (rsp *GroupDetailReply, err error)
+	// AddGroupRel 添加员工组成员关系
 	AddGroupRel(ctx context.Context, req *AddGroupRelRequest, opts ...http.CallOption) (rsp *GroupRelDetailReply, err error)
-	// AddMenu 添加菜单
-	AddMenu(ctx context.Context, req *AddMenuRequest, opts ...http.CallOption) (rsp *MenuDetailReply, err error)
 	// AddOperation 添加操作项
 	AddOperation(ctx context.Context, req *AddOperationRequest, opts ...http.CallOption) (rsp *OperationDetailReply, err error)
 	// AddPolicies 添加策略
@@ -5382,42 +2689,26 @@ type BaseIamManageHTTPClient interface {
 	AddRole(ctx context.Context, req *AddRoleRequest, opts ...http.CallOption) (rsp *RoleDetailReply, err error)
 	// AddStaff 添加人员
 	AddStaff(ctx context.Context, req *AddStaffRequest, opts ...http.CallOption) (rsp *StaffDetailReply, err error)
-	// AddTag 添加标签
-	AddTag(ctx context.Context, req *AddTagRequest, opts ...http.CallOption) (rsp *TagDetailReply, err error)
-	// AddThirdOAuthStaffAccount 添加第三方 OAuth 员工账号绑定
-	AddThirdOAuthStaffAccount(ctx context.Context, req *AddThirdOAuthStaffAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthStaffAccountDetailReply, err error)
-	// AddUserGroup 添加用户组
-	AddUserGroup(ctx context.Context, req *AddUserGroupRequest, opts ...http.CallOption) (rsp *UserGroupDetailReply, err error)
-	// AllMenu 获取所有菜单
-	AllMenu(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *MenuMultiReply, err error)
 	// AllOperation 获取所有操作项
-	AllOperation(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *OperationMultiReply, err error)
+	AllOperation(ctx context.Context, req *AllOperationRequest, opts ...http.CallOption) (rsp *OperationMultiReply, err error)
 	// AllPolicies 获取所有策略
-	AllPolicies(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *PoliciesMultiReply, err error)
+	AllPolicies(ctx context.Context, req *AllPoliciesRequest, opts ...http.CallOption) (rsp *PoliciesMultiReply, err error)
 	// AllRole 获取所有系统角色
-	AllRole(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *RoleMultiReply, err error)
-	// BatchAddDictionary 批量添加字典
-	BatchAddDictionary(ctx context.Context, req *BatchAddDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryMultiReply, err error)
+	AllRole(ctx context.Context, req *AllRoleRequest, opts ...http.CallOption) (rsp *RoleMultiReply, err error)
 	// BatchAddRole 批量添加系统角色
 	BatchAddRole(ctx context.Context, req *BatchAddRoleRequest, opts ...http.CallOption) (rsp *RoleMultiReply, err error)
-	// BatchEditDictionary 批量编辑字典
-	BatchEditDictionary(ctx context.Context, req *BatchEditDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryMultiReply, err error)
+	// BatchAddStaff 批量添加人员
+	BatchAddStaff(ctx context.Context, req *BatchAddStaffRequest, opts ...http.CallOption) (rsp *StaffMultiReply, err error)
 	// BatchEditOperation 批量编辑操作项
 	BatchEditOperation(ctx context.Context, req *BatchEditOperationRequest, opts ...http.CallOption) (rsp *OperationMultiReply, err error)
 	// BatchEditRole 批量编辑系统角色
 	BatchEditRole(ctx context.Context, req *BatchEditRoleRequest, opts ...http.CallOption) (rsp *RoleMultiReply, err error)
-	// CountConf 查询conf数量
-	CountConf(ctx context.Context, req *QueryConfRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountDepartment 查询部门数量
 	CountDepartment(ctx context.Context, req *QueryDepartmentRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountDepartmentCrossTenant 查询部门数量(跨租户)
-	CountDepartmentCrossTenant(ctx context.Context, req *QueryDepartmentCrossTenantRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountDictionary 查询字典数量
-	CountDictionary(ctx context.Context, req *QueryDictionaryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountGroupRel 查询用户组员工关系数量
+	// CountGroup 查询员工组数量
+	CountGroup(ctx context.Context, req *QueryGroupRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountGroupRel 查询员工组成员关系数量
 	CountGroupRel(ctx context.Context, req *QueryGroupRelRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountMenu 查询菜单数量
-	CountMenu(ctx context.Context, req *QueryMenuRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountOperation 查询操作项数量
 	CountOperation(ctx context.Context, req *QueryOperationRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountPolicies 查询策略数量
@@ -5428,56 +2719,14 @@ type BaseIamManageHTTPClient interface {
 	CountRole(ctx context.Context, req *QueryRoleRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountStaff 查询人员数量
 	CountStaff(ctx context.Context, req *QueryStaffRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountStaffCrossTenant 查询人员数量(跨租户)
-	CountStaffCrossTenant(ctx context.Context, req *QueryStaffCrossTenantRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountTag 查询标签数量
-	CountTag(ctx context.Context, req *QueryTagRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountThirdOAuthStaffAccount 查询第三方 OAuth 员工账号绑定数量
 	CountThirdOAuthStaffAccount(ctx context.Context, req *QueryThirdOAuthStaffAccountRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountUserGroup 查询用户组数量
-	CountUserGroup(ctx context.Context, req *QueryUserGroupRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelConfCacheByName 通过名称批量删除conf详情缓存
-	DelConfCacheByName(ctx context.Context, req *MultiConfByNameRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelDepartment 批量删除部门
 	DelDepartment(ctx context.Context, req *MultiDepartmentRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelDepartmentCache 批量删除部门详情缓存
-	DelDepartmentCache(ctx context.Context, req *MultiDepartmentRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelDictionary 批量删除字典
-	DelDictionary(ctx context.Context, req *MultiDictionaryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelDictionaryCacheByName 通过名称批量删除字典详情缓存
-	DelDictionaryCacheByName(ctx context.Context, req *MultiDictionaryByNameRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelGroupRel 批量删除用户组员工关系
+	// DelGroup 批量删除员工组
+	DelGroup(ctx context.Context, req *MultiGroupRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelGroupRel 批量删除员工组成员关系
 	DelGroupRel(ctx context.Context, req *MultiGroupRelRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelGroupRelCache 批量删除用户组员工关系详情缓存
-	DelGroupRelCache(ctx context.Context, req *MultiGroupRelRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelMenu 批量删除菜单
-	DelMenu(ctx context.Context, req *MultiMenuRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelMenuAllCache 删除菜单所有缓存
-	DelMenuAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelMenuCacheByApp 通过应用批量删除菜单详情缓存
-	DelMenuCacheByApp(ctx context.Context, req *MultiMenuByAppRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelOneDepartment 删除部门
-	DelOneDepartment(ctx context.Context, req *OneDepartmentRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneDictionary 删除字典
-	DelOneDictionary(ctx context.Context, req *OneDictionaryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneGroupRel 删除用户组员工关系
-	DelOneGroupRel(ctx context.Context, req *OneGroupRelRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneMenu 删除菜单
-	DelOneMenu(ctx context.Context, req *OneMenuRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneOperation 删除操作项
-	DelOneOperation(ctx context.Context, req *OneOperationRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOnePolicies 删除策略
-	DelOnePolicies(ctx context.Context, req *OnePoliciesRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOnePrivateRole 删除私有角色
-	DelOnePrivateRole(ctx context.Context, req *OnePrivateRoleRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneRole 删除系统角色
-	DelOneRole(ctx context.Context, req *OneRoleRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneStaff 删除人员
-	DelOneStaff(ctx context.Context, req *OneStaffRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneTag 删除标签
-	DelOneTag(ctx context.Context, req *OneTagRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelOneUserGroup 删除用户组
-	DelOneUserGroup(ctx context.Context, req *OneUserGroupRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelOperation 批量删除操作项
 	DelOperation(ctx context.Context, req *MultiOperationRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelOperationAllCache 删除操作项所有缓存
@@ -5488,8 +2737,6 @@ type BaseIamManageHTTPClient interface {
 	DelPoliciesAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelPrivateRole 批量删除私有角色
 	DelPrivateRole(ctx context.Context, req *MultiPrivateRoleRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelPrivateRoleCache 批量删除私有角色详情缓存
-	DelPrivateRoleCache(ctx context.Context, req *MultiPrivateRoleRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelRole 批量删除系统角色
 	DelRole(ctx context.Context, req *MultiRoleRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelRoleAllCache 删除系统角色所有缓存
@@ -5498,30 +2745,12 @@ type BaseIamManageHTTPClient interface {
 	DelRoleCache(ctx context.Context, req *MultiRoleRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelStaff 批量删除人员
 	DelStaff(ctx context.Context, req *MultiStaffRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelStaffCache 批量删除人员详情缓存
-	DelStaffCache(ctx context.Context, req *MultiStaffRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelTag 批量删除标签
-	DelTag(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelTagAllCache 删除标签所有缓存
-	DelTagAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelTagCache 批量删除标签详情缓存
-	DelTagCache(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelUserGroup 批量删除用户组
-	DelUserGroup(ctx context.Context, req *MultiUserGroupRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelUserGroupCache 批量删除用户组详情缓存
-	DelUserGroupCache(ctx context.Context, req *MultiUserGroupRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DetailConf 获取conf详情
-	DetailConf(ctx context.Context, req *OneConfRequest, opts ...http.CallOption) (rsp *ConfDetailReply, err error)
 	// DetailDepartment 获取部门详情
 	DetailDepartment(ctx context.Context, req *OneDepartmentRequest, opts ...http.CallOption) (rsp *DepartmentDetailReply, err error)
-	// DetailDepartmentCrossTenant 获取部门详情(跨租户)
-	DetailDepartmentCrossTenant(ctx context.Context, req *OneDepartmentCrossTenantRequest, opts ...http.CallOption) (rsp *DepartmentDetailReply, err error)
-	// DetailDictionary 获取字典详情
-	DetailDictionary(ctx context.Context, req *OneDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
-	// DetailGroupRel 获取用户组员工关系详情
+	// DetailGroup 获取员工组详情
+	DetailGroup(ctx context.Context, req *OneGroupRequest, opts ...http.CallOption) (rsp *GroupDetailReply, err error)
+	// DetailGroupRel 获取员工组成员关系详情
 	DetailGroupRel(ctx context.Context, req *OneGroupRelRequest, opts ...http.CallOption) (rsp *GroupRelDetailReply, err error)
-	// DetailMenu 获取菜单详情
-	DetailMenu(ctx context.Context, req *OneMenuRequest, opts ...http.CallOption) (rsp *MenuDetailReply, err error)
 	// DetailOperation 获取操作项详情
 	DetailOperation(ctx context.Context, req *OneOperationRequest, opts ...http.CallOption) (rsp *OperationDetailReply, err error)
 	// DetailPolicies 获取策略详情
@@ -5532,34 +2761,16 @@ type BaseIamManageHTTPClient interface {
 	DetailRole(ctx context.Context, req *OneRoleRequest, opts ...http.CallOption) (rsp *RoleDetailReply, err error)
 	// DetailStaff 获取人员详情
 	DetailStaff(ctx context.Context, req *OneStaffRequest, opts ...http.CallOption) (rsp *StaffDetailReply, err error)
-	// DetailStaffCrossTenant 获取人员详情(跨租户)
-	DetailStaffCrossTenant(ctx context.Context, req *OneStaffCrossTenantRequest, opts ...http.CallOption) (rsp *StaffDetailReply, err error)
-	// DetailTag 获取标签详情
-	DetailTag(ctx context.Context, req *OneTagRequest, opts ...http.CallOption) (rsp *TagDetailReply, err error)
 	// DetailThirdOAuthStaffAccount 获取第三方 OAuth 员工账号绑定详情
 	DetailThirdOAuthStaffAccount(ctx context.Context, req *OneThirdOAuthStaffAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthStaffAccountDetailReply, err error)
-	// DetailUserGroup 获取用户组详情
-	DetailUserGroup(ctx context.Context, req *OneUserGroupRequest, opts ...http.CallOption) (rsp *UserGroupDetailReply, err error)
-	// DisableDictionary 批量禁用字典
-	DisableDictionary(ctx context.Context, req *MultiDictionaryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DisableOneDictionary 禁用字典
-	DisableOneDictionary(ctx context.Context, req *OneDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
-	// DisableOnePolicies 禁用策略
-	DisableOnePolicies(ctx context.Context, req *OnePoliciesRequest, opts ...http.CallOption) (rsp *PoliciesDetailReply, err error)
-	// DisableOneTag 禁用标签
-	DisableOneTag(ctx context.Context, req *OneTagRequest, opts ...http.CallOption) (rsp *TagDetailReply, err error)
 	// DisablePolicies 批量禁用策略
 	DisablePolicies(ctx context.Context, req *MultiPoliciesRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DisableTag 批量禁用标签
-	DisableTag(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EditDepartment 编辑部门
 	EditDepartment(ctx context.Context, req *EditDepartmentRequest, opts ...http.CallOption) (rsp *DepartmentDetailReply, err error)
-	// EditDictionary 编辑字典
-	EditDictionary(ctx context.Context, req *EditDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
-	// EditGroupRel 编辑用户组员工关系
+	// EditGroup 编辑员工组
+	EditGroup(ctx context.Context, req *EditGroupRequest, opts ...http.CallOption) (rsp *GroupDetailReply, err error)
+	// EditGroupRel 编辑员工组成员关系
 	EditGroupRel(ctx context.Context, req *EditGroupRelRequest, opts ...http.CallOption) (rsp *GroupRelDetailReply, err error)
-	// EditMenu 编辑菜单
-	EditMenu(ctx context.Context, req *EditMenuRequest, opts ...http.CallOption) (rsp *MenuDetailReply, err error)
 	// EditOperation 编辑操作项
 	EditOperation(ctx context.Context, req *EditOperationRequest, opts ...http.CallOption) (rsp *OperationDetailReply, err error)
 	// EditPolicies 编辑策略
@@ -5570,68 +2781,26 @@ type BaseIamManageHTTPClient interface {
 	EditRole(ctx context.Context, req *EditRoleRequest, opts ...http.CallOption) (rsp *RoleDetailReply, err error)
 	// EditStaff 编辑人员
 	EditStaff(ctx context.Context, req *EditStaffRequest, opts ...http.CallOption) (rsp *StaffDetailReply, err error)
-	// EditTag 编辑标签
-	EditTag(ctx context.Context, req *EditTagRequest, opts ...http.CallOption) (rsp *TagDetailReply, err error)
-	// EditThirdOAuthStaffAccount 编辑第三方 OAuth 员工账号绑定
-	EditThirdOAuthStaffAccount(ctx context.Context, req *EditThirdOAuthStaffAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthStaffAccountDetailReply, err error)
-	// EditUserGroup 编辑用户组
-	EditUserGroup(ctx context.Context, req *EditUserGroupRequest, opts ...http.CallOption) (rsp *UserGroupDetailReply, err error)
-	// EnableDictionary 批量启用字典
-	EnableDictionary(ctx context.Context, req *MultiDictionaryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// EnableOneDictionary 启用字典
-	EnableOneDictionary(ctx context.Context, req *OneDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
-	// EnableOnePolicies 启用策略
-	EnableOnePolicies(ctx context.Context, req *OnePoliciesRequest, opts ...http.CallOption) (rsp *PoliciesDetailReply, err error)
-	// EnableOneTag 启用标签
-	EnableOneTag(ctx context.Context, req *OneTagRequest, opts ...http.CallOption) (rsp *TagDetailReply, err error)
 	// EnablePolicies 批量启用策略
 	EnablePolicies(ctx context.Context, req *MultiPoliciesRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// EnableTag 批量启用标签
-	EnableTag(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// GetConfCacheByName 通过名称获取conf详情缓存
-	GetConfCacheByName(ctx context.Context, req *OneConfByNameRequest, opts ...http.CallOption) (rsp *ConfDetailReply, err error)
-	// GetDepartmentCache 获取部门详情缓存
-	GetDepartmentCache(ctx context.Context, req *OneDepartmentRequest, opts ...http.CallOption) (rsp *DepartmentDetailReply, err error)
-	// GetDictionaryCacheByName 通过名称获取字典详情缓存
-	GetDictionaryCacheByName(ctx context.Context, req *OneDictionaryByNameRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
-	// GetGroupRelCache 获取用户组员工关系详情缓存
-	GetGroupRelCache(ctx context.Context, req *OneGroupRelRequest, opts ...http.CallOption) (rsp *GroupRelDetailReply, err error)
-	// GetMenuAllCache 获取菜单所有缓存
-	GetMenuAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *MenuMultiReply, err error)
-	// GetMenuCacheByApp 通过应用获取菜单详情缓存
-	GetMenuCacheByApp(ctx context.Context, req *OneMenuByAppRequest, opts ...http.CallOption) (rsp *MenuDetailReply, err error)
-	// GetOperationAllCache 获取操作项所有缓存
+	// GetOperationAllCache [免权限] 获取操作项所有缓存
 	GetOperationAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *OperationMultiReply, err error)
-	// GetPoliciesAllCache 获取策略所有缓存
+	// GetPoliciesAllCache [免权限] 获取策略所有缓存
 	GetPoliciesAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *PoliciesMultiReply, err error)
-	// GetPrivateRoleCache 获取私有角色详情缓存
-	GetPrivateRoleCache(ctx context.Context, req *OnePrivateRoleRequest, opts ...http.CallOption) (rsp *PrivateRoleDetailReply, err error)
 	// GetRoleAllCache 获取系统角色所有缓存
 	GetRoleAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *RoleMultiReply, err error)
 	// GetRoleCache 获取系统角色详情缓存
 	GetRoleCache(ctx context.Context, req *OneRoleRequest, opts ...http.CallOption) (rsp *RoleDetailReply, err error)
 	// GetStaffCache 获取人员详情缓存
 	GetStaffCache(ctx context.Context, req *OneStaffRequest, opts ...http.CallOption) (rsp *StaffDetailReply, err error)
-	// GetTagAllCache [免鉴权] 获取标签所有缓存
-	GetTagAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TagMultiReply, err error)
-	// GetTagCache [免鉴权] 获取标签详情缓存
-	GetTagCache(ctx context.Context, req *OneTagRequest, opts ...http.CallOption) (rsp *TagDetailReply, err error)
-	// GetUserGroupCache 获取用户组详情缓存
-	GetUserGroupCache(ctx context.Context, req *OneUserGroupRequest, opts ...http.CallOption) (rsp *UserGroupDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// ListConf 获取conf列表
-	ListConf(ctx context.Context, req *ListConfRequest, opts ...http.CallOption) (rsp *ConfListReply, err error)
 	// ListDepartment 获取部门列表
 	ListDepartment(ctx context.Context, req *ListDepartmentRequest, opts ...http.CallOption) (rsp *DepartmentListReply, err error)
-	// ListDepartmentCrossTenant 获取部门列表(跨租户)
-	ListDepartmentCrossTenant(ctx context.Context, req *ListDepartmentCrossTenantRequest, opts ...http.CallOption) (rsp *DepartmentListReply, err error)
-	// ListDictionary 获取字典列表
-	ListDictionary(ctx context.Context, req *ListDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryListReply, err error)
-	// ListGroupRel 获取用户组员工关系列表
+	// ListGroup 获取员工组列表
+	ListGroup(ctx context.Context, req *ListGroupRequest, opts ...http.CallOption) (rsp *GroupListReply, err error)
+	// ListGroupRel 获取员工组成员关系列表
 	ListGroupRel(ctx context.Context, req *ListGroupRelRequest, opts ...http.CallOption) (rsp *GroupRelListReply, err error)
-	// ListMenu 获取菜单列表
-	ListMenu(ctx context.Context, req *ListMenuRequest, opts ...http.CallOption) (rsp *MenuListReply, err error)
 	// ListOperation 获取操作项列表
 	ListOperation(ctx context.Context, req *ListOperationRequest, opts ...http.CallOption) (rsp *OperationListReply, err error)
 	// ListPolicies 获取策略列表
@@ -5642,68 +2811,20 @@ type BaseIamManageHTTPClient interface {
 	ListRole(ctx context.Context, req *ListRoleRequest, opts ...http.CallOption) (rsp *RoleListReply, err error)
 	// ListStaff 获取人员列表
 	ListStaff(ctx context.Context, req *ListStaffRequest, opts ...http.CallOption) (rsp *StaffListReply, err error)
-	// ListStaffCrossTenant 获取人员列表(跨租户)
-	ListStaffCrossTenant(ctx context.Context, req *ListStaffCrossTenantRequest, opts ...http.CallOption) (rsp *StaffListReply, err error)
-	// ListTag 获取标签列表
-	ListTag(ctx context.Context, req *ListTagRequest, opts ...http.CallOption) (rsp *TagListReply, err error)
 	// ListThirdOAuthStaffAccount 获取第三方 OAuth 员工账号绑定列表
 	ListThirdOAuthStaffAccount(ctx context.Context, req *ListThirdOAuthStaffAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthStaffAccountListReply, err error)
-	// ListUserGroup 获取用户组列表
-	ListUserGroup(ctx context.Context, req *ListUserGroupRequest, opts ...http.CallOption) (rsp *UserGroupListReply, err error)
-	// MGetConfCacheByName 通过名称批量获取conf详情缓存
-	MGetConfCacheByName(ctx context.Context, req *MultiConfByNameRequest, opts ...http.CallOption) (rsp *ConfMultiReply, err error)
-	// MGetDepartmentCache 批量获取部门详情缓存
-	MGetDepartmentCache(ctx context.Context, req *MultiDepartmentRequest, opts ...http.CallOption) (rsp *DepartmentMultiReply, err error)
-	// MGetDictionaryCacheByName 通过名称批量获取字典详情缓存
-	MGetDictionaryCacheByName(ctx context.Context, req *MultiDictionaryByNameRequest, opts ...http.CallOption) (rsp *DictionaryMultiReply, err error)
-	// MGetGroupRelCache 批量获取用户组员工关系详情缓存
-	MGetGroupRelCache(ctx context.Context, req *MultiGroupRelRequest, opts ...http.CallOption) (rsp *GroupRelMultiReply, err error)
-	// MGetMenuCacheByApp 通过应用批量获取菜单详情缓存
-	MGetMenuCacheByApp(ctx context.Context, req *MultiMenuByAppRequest, opts ...http.CallOption) (rsp *MenuMultiReply, err error)
-	// MGetPrivateRoleCache 批量获取私有角色详情缓存
-	MGetPrivateRoleCache(ctx context.Context, req *MultiPrivateRoleRequest, opts ...http.CallOption) (rsp *PrivateRoleMultiReply, err error)
 	// MGetRoleCache 批量获取系统角色详情缓存
 	MGetRoleCache(ctx context.Context, req *MultiRoleRequest, opts ...http.CallOption) (rsp *RoleMultiReply, err error)
-	// MGetStaffCache 批量获取人员详情缓存
-	MGetStaffCache(ctx context.Context, req *MultiStaffRequest, opts ...http.CallOption) (rsp *StaffMultiReply, err error)
-	// MGetTagCache [免鉴权] 批量获取标签详情缓存
-	MGetTagCache(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *TagMultiReply, err error)
-	// MGetUserGroupCache 批量获取用户组详情缓存
-	MGetUserGroupCache(ctx context.Context, req *MultiUserGroupRequest, opts ...http.CallOption) (rsp *UserGroupMultiReply, err error)
-	// MSetConfCacheByName 通过名称批量设置conf详情缓存
-	MSetConfCacheByName(ctx context.Context, req *MultiConfByNameRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetDepartmentCache 批量设置部门详情缓存
-	MSetDepartmentCache(ctx context.Context, req *MultiDepartmentRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetDictionaryCacheByName 通过名称批量设置字典详情缓存
-	MSetDictionaryCacheByName(ctx context.Context, req *MultiDictionaryByNameRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetGroupRelCache 批量设置用户组员工关系详情缓存
-	MSetGroupRelCache(ctx context.Context, req *MultiGroupRelRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetMenuCacheByApp 通过应用批量设置菜单详情缓存
-	MSetMenuCacheByApp(ctx context.Context, req *MultiMenuByAppRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetPrivateRoleCache 批量设置私有角色详情缓存
-	MSetPrivateRoleCache(ctx context.Context, req *MultiPrivateRoleRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MSetRoleCache 批量设置系统角色详情缓存
 	MSetRoleCache(ctx context.Context, req *MultiRoleRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetStaffCache 批量设置人员详情缓存
-	MSetStaffCache(ctx context.Context, req *MultiStaffRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetTagCache 批量设置标签详情缓存
-	MSetTagCache(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MSetUserGroupCache 批量设置用户组详情缓存
-	MSetUserGroupCache(ctx context.Context, req *MultiUserGroupRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MovePoliciesTreeNode 移动策略树节点并重排兄弟节点
 	MovePoliciesTreeNode(ctx context.Context, req *MovePoliciesTreeNodeRequest, opts ...http.CallOption) (rsp *PoliciesDetailReply, err error)
-	// MultiConf 获取多个conf详情
-	MultiConf(ctx context.Context, req *MultiConfRequest, opts ...http.CallOption) (rsp *ConfMultiReply, err error)
 	// MultiDepartment 获取多个部门详情
 	MultiDepartment(ctx context.Context, req *MultiDepartmentRequest, opts ...http.CallOption) (rsp *DepartmentMultiReply, err error)
-	// MultiDepartmentCrossTenant 获取多个部门详情(跨租户)
-	MultiDepartmentCrossTenant(ctx context.Context, req *MultiDepartmentCrossTenantRequest, opts ...http.CallOption) (rsp *DepartmentMultiReply, err error)
-	// MultiDictionary 获取多个字典详情
-	MultiDictionary(ctx context.Context, req *MultiDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryMultiReply, err error)
-	// MultiGroupRel 获取多个用户组员工关系详情
+	// MultiGroup 获取多个员工组详情
+	MultiGroup(ctx context.Context, req *MultiGroupRequest, opts ...http.CallOption) (rsp *GroupMultiReply, err error)
+	// MultiGroupRel 获取多个员工组成员关系详情
 	MultiGroupRel(ctx context.Context, req *MultiGroupRelRequest, opts ...http.CallOption) (rsp *GroupRelMultiReply, err error)
-	// MultiMenu 获取多个菜单详情
-	MultiMenu(ctx context.Context, req *MultiMenuRequest, opts ...http.CallOption) (rsp *MenuMultiReply, err error)
 	// MultiOperation 获取多个操作项详情
 	MultiOperation(ctx context.Context, req *MultiOperationRequest, opts ...http.CallOption) (rsp *OperationMultiReply, err error)
 	// MultiPolicies 获取多个策略详情
@@ -5714,44 +2835,26 @@ type BaseIamManageHTTPClient interface {
 	MultiRole(ctx context.Context, req *MultiRoleRequest, opts ...http.CallOption) (rsp *RoleMultiReply, err error)
 	// MultiStaff 获取多个人员详情
 	MultiStaff(ctx context.Context, req *MultiStaffRequest, opts ...http.CallOption) (rsp *StaffMultiReply, err error)
-	// MultiStaffCrossTenant 获取多个人员详情(跨租户)
-	MultiStaffCrossTenant(ctx context.Context, req *MultiStaffCrossTenantRequest, opts ...http.CallOption) (rsp *StaffMultiReply, err error)
-	// MultiTag 获取多个标签详情
-	MultiTag(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *TagMultiReply, err error)
-	// MultiUserGroup 获取多个用户组详情
-	MultiUserGroup(ctx context.Context, req *MultiUserGroupRequest, opts ...http.CallOption) (rsp *UserGroupMultiReply, err error)
-	// PublicDetailStaff [免鉴权] 获取人员公开详情
+	// PublicDetailStaff [免权限] 获取人员公开详情
 	PublicDetailStaff(ctx context.Context, req *OneStaffRequest, opts ...http.CallOption) (rsp *StaffPublicDetailReply, err error)
-	// PublicListDepartment [免鉴权] 获取部门公开列表
+	// PublicListDepartment [免权限] 获取部门公开列表
 	PublicListDepartment(ctx context.Context, req *ListDepartmentRequest, opts ...http.CallOption) (rsp *DepartmentPublicListReply, err error)
-	// PublicMultiStaff [免鉴权] 批量获取人员公开详情
+	// PublicMultiStaff [免权限] 批量获取人员公开详情
 	PublicMultiStaff(ctx context.Context, req *MultiStaffRequest, opts ...http.CallOption) (rsp *StaffPublicMultiReply, err error)
-	// PublicQueryDepartment [免鉴权] 查询部门公开
+	// PublicQueryDepartment [免权限] 查询部门公开
 	PublicQueryDepartment(ctx context.Context, req *QueryDepartmentRequest, opts ...http.CallOption) (rsp *DepartmentPublicMultiReply, err error)
-	// QueryConf 查询conf
-	QueryConf(ctx context.Context, req *QueryConfRequest, opts ...http.CallOption) (rsp *ConfMultiReply, err error)
 	// QueryDepartment 查询部门
 	QueryDepartment(ctx context.Context, req *QueryDepartmentRequest, opts ...http.CallOption) (rsp *DepartmentMultiReply, err error)
-	// QueryDepartmentCrossTenant 查询部门(跨租户)
-	QueryDepartmentCrossTenant(ctx context.Context, req *QueryDepartmentCrossTenantRequest, opts ...http.CallOption) (rsp *DepartmentMultiReply, err error)
-	// QueryDictionary 查询字典
-	QueryDictionary(ctx context.Context, req *QueryDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryMultiReply, err error)
-	// QueryGroupRel 查询用户组员工关系
+	// QueryGroup 查询员工组
+	QueryGroup(ctx context.Context, req *QueryGroupRequest, opts ...http.CallOption) (rsp *GroupMultiReply, err error)
+	// QueryGroupRel 查询员工组成员关系
 	QueryGroupRel(ctx context.Context, req *QueryGroupRelRequest, opts ...http.CallOption) (rsp *GroupRelMultiReply, err error)
-	// QueryMenu 查询菜单
-	QueryMenu(ctx context.Context, req *QueryMenuRequest, opts ...http.CallOption) (rsp *MenuMultiReply, err error)
-	// QueryOneConf 查询单个conf
-	QueryOneConf(ctx context.Context, req *QueryConfRequest, opts ...http.CallOption) (rsp *ConfDetailReply, err error)
 	// QueryOneDepartment 查询单个部门
 	QueryOneDepartment(ctx context.Context, req *QueryDepartmentRequest, opts ...http.CallOption) (rsp *DepartmentDetailReply, err error)
-	// QueryOneDepartmentCrossTenant 查询单个部门(跨租户)
-	QueryOneDepartmentCrossTenant(ctx context.Context, req *QueryDepartmentCrossTenantRequest, opts ...http.CallOption) (rsp *DepartmentDetailReply, err error)
-	// QueryOneDictionary 查询单个字典
-	QueryOneDictionary(ctx context.Context, req *QueryDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
-	// QueryOneGroupRel 查询单个用户组员工关系
+	// QueryOneGroup 查询单个员工组
+	QueryOneGroup(ctx context.Context, req *QueryGroupRequest, opts ...http.CallOption) (rsp *GroupDetailReply, err error)
+	// QueryOneGroupRel 查询单个员工组成员关系
 	QueryOneGroupRel(ctx context.Context, req *QueryGroupRelRequest, opts ...http.CallOption) (rsp *GroupRelDetailReply, err error)
-	// QueryOneMenu 查询单个菜单
-	QueryOneMenu(ctx context.Context, req *QueryMenuRequest, opts ...http.CallOption) (rsp *MenuDetailReply, err error)
 	// QueryOneOperation 查询单个操作项
 	QueryOneOperation(ctx context.Context, req *QueryOperationRequest, opts ...http.CallOption) (rsp *OperationDetailReply, err error)
 	// QueryOnePolicies 查询单个策略
@@ -5762,12 +2865,6 @@ type BaseIamManageHTTPClient interface {
 	QueryOneRole(ctx context.Context, req *QueryRoleRequest, opts ...http.CallOption) (rsp *RoleDetailReply, err error)
 	// QueryOneStaff 查询单个人员
 	QueryOneStaff(ctx context.Context, req *QueryStaffRequest, opts ...http.CallOption) (rsp *StaffDetailReply, err error)
-	// QueryOneStaffCrossTenant 查询单个人员(跨租户)
-	QueryOneStaffCrossTenant(ctx context.Context, req *QueryStaffCrossTenantRequest, opts ...http.CallOption) (rsp *StaffDetailReply, err error)
-	// QueryOneTag 查询单个标签
-	QueryOneTag(ctx context.Context, req *QueryTagRequest, opts ...http.CallOption) (rsp *TagDetailReply, err error)
-	// QueryOneUserGroup 查询单个用户组
-	QueryOneUserGroup(ctx context.Context, req *QueryUserGroupRequest, opts ...http.CallOption) (rsp *UserGroupDetailReply, err error)
 	// QueryOperation 查询操作项
 	QueryOperation(ctx context.Context, req *QueryOperationRequest, opts ...http.CallOption) (rsp *OperationMultiReply, err error)
 	// QueryPolicies 查询策略
@@ -5778,48 +2875,26 @@ type BaseIamManageHTTPClient interface {
 	QueryRole(ctx context.Context, req *QueryRoleRequest, opts ...http.CallOption) (rsp *RoleMultiReply, err error)
 	// QueryStaff 查询人员
 	QueryStaff(ctx context.Context, req *QueryStaffRequest, opts ...http.CallOption) (rsp *StaffRowsReply, err error)
-	// QueryStaffCrossTenant 查询人员(跨租户)
-	QueryStaffCrossTenant(ctx context.Context, req *QueryStaffCrossTenantRequest, opts ...http.CallOption) (rsp *StaffRowsReply, err error)
-	// QueryTag 查询标签
-	QueryTag(ctx context.Context, req *QueryTagRequest, opts ...http.CallOption) (rsp *TagMultiReply, err error)
 	// QueryThirdOAuthStaffAccount 查询第三方 OAuth 员工账号绑定
 	QueryThirdOAuthStaffAccount(ctx context.Context, req *QueryThirdOAuthStaffAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthStaffAccountMultiReply, err error)
-	// QueryUserGroup 查询用户组
-	QueryUserGroup(ctx context.Context, req *QueryUserGroupRequest, opts ...http.CallOption) (rsp *UserGroupMultiReply, err error)
 	// RepairPoliciesTreeRootID 修复策略树根ID
 	RepairPoliciesTreeRootID(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// RestoreDepartment 恢复部门归档
+	RestoreDepartment(ctx context.Context, req *RestoreDepartmentRequest, opts ...http.CallOption) (rsp *DepartmentDetailReply, err error)
+	// RestoreGroup 恢复员工组归档
+	RestoreGroup(ctx context.Context, req *RestoreGroupRequest, opts ...http.CallOption) (rsp *GroupDetailReply, err error)
+	// RestoreStaff 恢复人员归档
+	RestoreStaff(ctx context.Context, req *RestoreStaffRequest, opts ...http.CallOption) (rsp *StaffDetailReply, err error)
 	// SearchStaff 搜索Staff
 	SearchStaff(ctx context.Context, req *SearchStaffRequest, opts ...http.CallOption) (rsp *SearchStaffReply, err error)
-	// SetConfCacheByName 通过名称设置conf详情缓存
-	SetConfCacheByName(ctx context.Context, req *OneConfByNameRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetDepartmentCache 设置部门详情缓存
-	SetDepartmentCache(ctx context.Context, req *OneDepartmentRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetDictionaryCacheByName 通过名称设置字典详情缓存
-	SetDictionaryCacheByName(ctx context.Context, req *OneDictionaryByNameRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetGroupRelCache 设置用户组员工关系详情缓存
-	SetGroupRelCache(ctx context.Context, req *OneGroupRelRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetMenuAllCache 设置菜单所有缓存
-	SetMenuAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetMenuCacheByApp 通过应用设置菜单详情缓存
-	SetMenuCacheByApp(ctx context.Context, req *OneMenuByAppRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// SetOperationAllCache 设置操作项所有缓存
 	SetOperationAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// SetPoliciesAllCache 设置策略所有缓存
 	SetPoliciesAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetPrivateRoleCache 设置私有角色详情缓存
-	SetPrivateRoleCache(ctx context.Context, req *OnePrivateRoleRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// SetRoleAllCache 设置系统角色所有缓存
 	SetRoleAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// SetRoleCache 设置系统角色详情缓存
 	SetRoleCache(ctx context.Context, req *OneRoleRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetStaffCache 设置人员详情缓存
-	SetStaffCache(ctx context.Context, req *OneStaffRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetTagAllCache 设置标签所有缓存
-	SetTagAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetTagCache 设置标签详情缓存
-	SetTagCache(ctx context.Context, req *OneTagRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SetUserGroupCache 设置用户组详情缓存
-	SetUserGroupCache(ctx context.Context, req *OneUserGroupRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// TreeCachePolicies 获取树结构缓存策略
 	TreeCachePolicies(ctx context.Context, req *TreePoliciesRequest, opts ...http.CallOption) (rsp *PoliciesTreeReply, err error)
 	// TreeCacheRole 获取树结构缓存系统角色
@@ -5856,15 +2931,15 @@ func (c *BaseIamManageHTTPClientImpl) AddDepartment(ctx context.Context, in *Add
 	return &out, nil
 }
 
-// AddDictionary 添加字典
-func (c *BaseIamManageHTTPClientImpl) AddDictionary(ctx context.Context, in *AddDictionaryRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
-	var out DictionaryDetailReply
-	pattern := "/api/base/iam/manage/dictionary/add"
+// AddGroup 添加员工组
+func (c *BaseIamManageHTTPClientImpl) AddGroup(ctx context.Context, in *AddGroupRequest, opts ...http.CallOption) (*GroupDetailReply, error) {
+	var out GroupDetailReply
+	pattern := "/api/base/iam/manage/group/add"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageAddDictionary),
+		http.Operation(OperationBaseIamManageAddGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -5874,7 +2949,7 @@ func (c *BaseIamManageHTTPClientImpl) AddDictionary(ctx context.Context, in *Add
 	return &out, nil
 }
 
-// AddGroupRel 添加用户组员工关系
+// AddGroupRel 添加员工组成员关系
 func (c *BaseIamManageHTTPClientImpl) AddGroupRel(ctx context.Context, in *AddGroupRelRequest, opts ...http.CallOption) (*GroupRelDetailReply, error) {
 	var out GroupRelDetailReply
 	pattern := "/api/base/iam/manage/groupRel/add"
@@ -5883,24 +2958,6 @@ func (c *BaseIamManageHTTPClientImpl) AddGroupRel(ctx context.Context, in *AddGr
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageAddGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// AddMenu 添加菜单
-func (c *BaseIamManageHTTPClientImpl) AddMenu(ctx context.Context, in *AddMenuRequest, opts ...http.CallOption) (*MenuDetailReply, error) {
-	var out MenuDetailReply
-	pattern := "/api/base/iam/manage/menu/add"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageAddMenu),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -6000,88 +3057,18 @@ func (c *BaseIamManageHTTPClientImpl) AddStaff(ctx context.Context, in *AddStaff
 	return &out, nil
 }
 
-// AddTag 添加标签
-func (c *BaseIamManageHTTPClientImpl) AddTag(ctx context.Context, in *AddTagRequest, opts ...http.CallOption) (*TagDetailReply, error) {
-	var out TagDetailReply
-	pattern := "/api/base/iam/manage/tag/add"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageAddTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// AddThirdOAuthStaffAccount 添加第三方 OAuth 员工账号绑定
-func (c *BaseIamManageHTTPClientImpl) AddThirdOAuthStaffAccount(ctx context.Context, in *AddThirdOAuthStaffAccountRequest, opts ...http.CallOption) (*ThirdOAuthStaffAccountDetailReply, error) {
-	var out ThirdOAuthStaffAccountDetailReply
-	pattern := "/api/base/iam/manage/thirdOAuthStaffAccount/add"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageAddThirdOAuthStaffAccount),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// AddUserGroup 添加用户组
-func (c *BaseIamManageHTTPClientImpl) AddUserGroup(ctx context.Context, in *AddUserGroupRequest, opts ...http.CallOption) (*UserGroupDetailReply, error) {
-	var out UserGroupDetailReply
-	pattern := "/api/base/iam/manage/userGroup/add"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageAddUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// AllMenu 获取所有菜单
-func (c *BaseIamManageHTTPClientImpl) AllMenu(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*MenuMultiReply, error) {
-	var out MenuMultiReply
-	pattern := "/api/base/iam/manage/menu/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageAllMenu),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // AllOperation 获取所有操作项
-func (c *BaseIamManageHTTPClientImpl) AllOperation(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*OperationMultiReply, error) {
+func (c *BaseIamManageHTTPClientImpl) AllOperation(ctx context.Context, in *AllOperationRequest, opts ...http.CallOption) (*OperationMultiReply, error) {
 	var out OperationMultiReply
 	pattern := "/api/base/iam/manage/operation/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageAllOperation),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -6089,16 +3076,17 @@ func (c *BaseIamManageHTTPClientImpl) AllOperation(ctx context.Context, in *empt
 }
 
 // AllPolicies 获取所有策略
-func (c *BaseIamManageHTTPClientImpl) AllPolicies(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*PoliciesMultiReply, error) {
+func (c *BaseIamManageHTTPClientImpl) AllPolicies(ctx context.Context, in *AllPoliciesRequest, opts ...http.CallOption) (*PoliciesMultiReply, error) {
 	var out PoliciesMultiReply
 	pattern := "/api/base/iam/manage/policies/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageAllPolicies),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -6106,31 +3094,14 @@ func (c *BaseIamManageHTTPClientImpl) AllPolicies(ctx context.Context, in *empty
 }
 
 // AllRole 获取所有系统角色
-func (c *BaseIamManageHTTPClientImpl) AllRole(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*RoleMultiReply, error) {
+func (c *BaseIamManageHTTPClientImpl) AllRole(ctx context.Context, in *AllRoleRequest, opts ...http.CallOption) (*RoleMultiReply, error) {
 	var out RoleMultiReply
 	pattern := "/api/base/iam/manage/role/all"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageAllRole),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// BatchAddDictionary 批量添加字典
-func (c *BaseIamManageHTTPClientImpl) BatchAddDictionary(ctx context.Context, in *BatchAddDictionaryRequest, opts ...http.CallOption) (*DictionaryMultiReply, error) {
-	var out DictionaryMultiReply
-	pattern := "/api/base/iam/manage/dictionary/batchAdd"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageBatchAddDictionary),
+		http.Operation(OperationBaseIamManageAllRole),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -6158,15 +3129,15 @@ func (c *BaseIamManageHTTPClientImpl) BatchAddRole(ctx context.Context, in *Batc
 	return &out, nil
 }
 
-// BatchEditDictionary 批量编辑字典
-func (c *BaseIamManageHTTPClientImpl) BatchEditDictionary(ctx context.Context, in *BatchEditDictionaryRequest, opts ...http.CallOption) (*DictionaryMultiReply, error) {
-	var out DictionaryMultiReply
-	pattern := "/api/base/iam/manage/dictionary/batchEdit"
+// BatchAddStaff 批量添加人员
+func (c *BaseIamManageHTTPClientImpl) BatchAddStaff(ctx context.Context, in *BatchAddStaffRequest, opts ...http.CallOption) (*StaffMultiReply, error) {
+	var out StaffMultiReply
+	pattern := "/api/base/iam/manage/staff/batchAdd"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageBatchEditDictionary),
+		http.Operation(OperationBaseIamManageBatchAddStaff),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -6212,24 +3183,6 @@ func (c *BaseIamManageHTTPClientImpl) BatchEditRole(ctx context.Context, in *Bat
 	return &out, nil
 }
 
-// CountConf 查询conf数量
-func (c *BaseIamManageHTTPClientImpl) CountConf(ctx context.Context, in *QueryConfRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/conf/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageCountConf),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // CountDepartment 查询部门数量
 func (c *BaseIamManageHTTPClientImpl) CountDepartment(ctx context.Context, in *QueryDepartmentRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -6248,15 +3201,15 @@ func (c *BaseIamManageHTTPClientImpl) CountDepartment(ctx context.Context, in *Q
 	return &out, nil
 }
 
-// CountDepartmentCrossTenant 查询部门数量(跨租户)
-func (c *BaseIamManageHTTPClientImpl) CountDepartmentCrossTenant(ctx context.Context, in *QueryDepartmentCrossTenantRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// CountGroup 查询员工组数量
+func (c *BaseIamManageHTTPClientImpl) CountGroup(ctx context.Context, in *QueryGroupRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/base/iam/manage/department/countCrossTenant"
+	pattern := "/api/base/iam/manage/group/count"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageCountDepartmentCrossTenant),
+		http.Operation(OperationBaseIamManageCountGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -6266,25 +3219,7 @@ func (c *BaseIamManageHTTPClientImpl) CountDepartmentCrossTenant(ctx context.Con
 	return &out, nil
 }
 
-// CountDictionary 查询字典数量
-func (c *BaseIamManageHTTPClientImpl) CountDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/dictionary/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageCountDictionary),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// CountGroupRel 查询用户组员工关系数量
+// CountGroupRel 查询员工组成员关系数量
 func (c *BaseIamManageHTTPClientImpl) CountGroupRel(ctx context.Context, in *QueryGroupRelRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
 	pattern := "/api/base/iam/manage/groupRel/count"
@@ -6293,24 +3228,6 @@ func (c *BaseIamManageHTTPClientImpl) CountGroupRel(ctx context.Context, in *Que
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageCountGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// CountMenu 查询菜单数量
-func (c *BaseIamManageHTTPClientImpl) CountMenu(ctx context.Context, in *QueryMenuRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/menu/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageCountMenu),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -6410,42 +3327,6 @@ func (c *BaseIamManageHTTPClientImpl) CountStaff(ctx context.Context, in *QueryS
 	return &out, nil
 }
 
-// CountStaffCrossTenant 查询人员数量(跨租户)
-func (c *BaseIamManageHTTPClientImpl) CountStaffCrossTenant(ctx context.Context, in *QueryStaffCrossTenantRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/staff/countCrossTenant"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageCountStaffCrossTenant),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// CountTag 查询标签数量
-func (c *BaseIamManageHTTPClientImpl) CountTag(ctx context.Context, in *QueryTagRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/tag/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageCountTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // CountThirdOAuthStaffAccount 查询第三方 OAuth 员工账号绑定数量
 func (c *BaseIamManageHTTPClientImpl) CountThirdOAuthStaffAccount(ctx context.Context, in *QueryThirdOAuthStaffAccountRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -6455,42 +3336,6 @@ func (c *BaseIamManageHTTPClientImpl) CountThirdOAuthStaffAccount(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageCountThirdOAuthStaffAccount),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// CountUserGroup 查询用户组数量
-func (c *BaseIamManageHTTPClientImpl) CountUserGroup(ctx context.Context, in *QueryUserGroupRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/userGroup/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageCountUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelConfCacheByName 通过名称批量删除conf详情缓存
-func (c *BaseIamManageHTTPClientImpl) DelConfCacheByName(ctx context.Context, in *MultiConfByNameRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/conf/delCacheByName"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelConfCacheByName),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -6518,33 +3363,15 @@ func (c *BaseIamManageHTTPClientImpl) DelDepartment(ctx context.Context, in *Mul
 	return &out, nil
 }
 
-// DelDepartmentCache 批量删除部门详情缓存
-func (c *BaseIamManageHTTPClientImpl) DelDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/department/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelDepartmentCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelDictionary 批量删除字典
-func (c *BaseIamManageHTTPClientImpl) DelDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// DelGroup 批量删除员工组
+func (c *BaseIamManageHTTPClientImpl) DelGroup(ctx context.Context, in *MultiGroupRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/base/iam/manage/dictionary/del"
+	pattern := "/api/base/iam/manage/group/del"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelDictionary),
+		http.Operation(OperationBaseIamManageDelGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -6554,25 +3381,7 @@ func (c *BaseIamManageHTTPClientImpl) DelDictionary(ctx context.Context, in *Mul
 	return &out, nil
 }
 
-// DelDictionaryCacheByName 通过名称批量删除字典详情缓存
-func (c *BaseIamManageHTTPClientImpl) DelDictionaryCacheByName(ctx context.Context, in *MultiDictionaryByNameRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/dictionary/delCacheByName"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelDictionaryCacheByName),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelGroupRel 批量删除用户组员工关系
+// DelGroupRel 批量删除员工组成员关系
 func (c *BaseIamManageHTTPClientImpl) DelGroupRel(ctx context.Context, in *MultiGroupRelRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
 	pattern := "/api/base/iam/manage/groupRel/del"
@@ -6581,276 +3390,6 @@ func (c *BaseIamManageHTTPClientImpl) DelGroupRel(ctx context.Context, in *Multi
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageDelGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelGroupRelCache 批量删除用户组员工关系详情缓存
-func (c *BaseIamManageHTTPClientImpl) DelGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/groupRel/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelGroupRelCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelMenu 批量删除菜单
-func (c *BaseIamManageHTTPClientImpl) DelMenu(ctx context.Context, in *MultiMenuRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/menu/del"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelMenu),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelMenuAllCache 删除菜单所有缓存
-func (c *BaseIamManageHTTPClientImpl) DelMenuAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/menu/delAllCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelMenuAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelMenuCacheByApp 通过应用批量删除菜单详情缓存
-func (c *BaseIamManageHTTPClientImpl) DelMenuCacheByApp(ctx context.Context, in *MultiMenuByAppRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/menu/delCacheByApp"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelMenuCacheByApp),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneDepartment 删除部门
-func (c *BaseIamManageHTTPClientImpl) DelOneDepartment(ctx context.Context, in *OneDepartmentRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/department/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelOneDepartment),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneDictionary 删除字典
-func (c *BaseIamManageHTTPClientImpl) DelOneDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/dictionary/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelOneDictionary),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneGroupRel 删除用户组员工关系
-func (c *BaseIamManageHTTPClientImpl) DelOneGroupRel(ctx context.Context, in *OneGroupRelRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/groupRel/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelOneGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneMenu 删除菜单
-func (c *BaseIamManageHTTPClientImpl) DelOneMenu(ctx context.Context, in *OneMenuRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/menu/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelOneMenu),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneOperation 删除操作项
-func (c *BaseIamManageHTTPClientImpl) DelOneOperation(ctx context.Context, in *OneOperationRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/operation/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelOneOperation),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOnePolicies 删除策略
-func (c *BaseIamManageHTTPClientImpl) DelOnePolicies(ctx context.Context, in *OnePoliciesRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/policies/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelOnePolicies),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOnePrivateRole 删除私有角色
-func (c *BaseIamManageHTTPClientImpl) DelOnePrivateRole(ctx context.Context, in *OnePrivateRoleRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/privateRole/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelOnePrivateRole),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneRole 删除系统角色
-func (c *BaseIamManageHTTPClientImpl) DelOneRole(ctx context.Context, in *OneRoleRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/role/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelOneRole),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneStaff 删除人员
-func (c *BaseIamManageHTTPClientImpl) DelOneStaff(ctx context.Context, in *OneStaffRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/staff/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelOneStaff),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneTag 删除标签
-func (c *BaseIamManageHTTPClientImpl) DelOneTag(ctx context.Context, in *OneTagRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/tag/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelOneTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelOneUserGroup 删除用户组
-func (c *BaseIamManageHTTPClientImpl) DelOneUserGroup(ctx context.Context, in *OneUserGroupRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/userGroup/delOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelOneUserGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -6950,24 +3489,6 @@ func (c *BaseIamManageHTTPClientImpl) DelPrivateRole(ctx context.Context, in *Mu
 	return &out, nil
 }
 
-// DelPrivateRoleCache 批量删除私有角色详情缓存
-func (c *BaseIamManageHTTPClientImpl) DelPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/privateRole/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelPrivateRoleCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DelRole 批量删除系统角色
 func (c *BaseIamManageHTTPClientImpl) DelRole(ctx context.Context, in *MultiRoleRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -7040,131 +3561,6 @@ func (c *BaseIamManageHTTPClientImpl) DelStaff(ctx context.Context, in *MultiSta
 	return &out, nil
 }
 
-// DelStaffCache 批量删除人员详情缓存
-func (c *BaseIamManageHTTPClientImpl) DelStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/staff/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelStaffCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelTag 批量删除标签
-func (c *BaseIamManageHTTPClientImpl) DelTag(ctx context.Context, in *MultiTagRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/tag/del"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelTagAllCache 删除标签所有缓存
-func (c *BaseIamManageHTTPClientImpl) DelTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/tag/delAllCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelTagAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelTagCache 批量删除标签详情缓存
-func (c *BaseIamManageHTTPClientImpl) DelTagCache(ctx context.Context, in *MultiTagRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/tag/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelTagCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelUserGroup 批量删除用户组
-func (c *BaseIamManageHTTPClientImpl) DelUserGroup(ctx context.Context, in *MultiUserGroupRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/userGroup/del"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelUserGroupCache 批量删除用户组详情缓存
-func (c *BaseIamManageHTTPClientImpl) DelUserGroupCache(ctx context.Context, in *MultiUserGroupRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/userGroup/delCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDelUserGroupCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DetailConf 获取conf详情
-func (c *BaseIamManageHTTPClientImpl) DetailConf(ctx context.Context, in *OneConfRequest, opts ...http.CallOption) (*ConfDetailReply, error) {
-	var out ConfDetailReply
-	pattern := "/api/base/iam/manage/conf/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageDetailConf),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DetailDepartment 获取部门详情
 func (c *BaseIamManageHTTPClientImpl) DetailDepartment(ctx context.Context, in *OneDepartmentRequest, opts ...http.CallOption) (*DepartmentDetailReply, error) {
 	var out DepartmentDetailReply
@@ -7182,14 +3578,14 @@ func (c *BaseIamManageHTTPClientImpl) DetailDepartment(ctx context.Context, in *
 	return &out, nil
 }
 
-// DetailDepartmentCrossTenant 获取部门详情(跨租户)
-func (c *BaseIamManageHTTPClientImpl) DetailDepartmentCrossTenant(ctx context.Context, in *OneDepartmentCrossTenantRequest, opts ...http.CallOption) (*DepartmentDetailReply, error) {
-	var out DepartmentDetailReply
-	pattern := "/api/base/iam/manage/department/detailCrossTenant"
+// DetailGroup 获取员工组详情
+func (c *BaseIamManageHTTPClientImpl) DetailGroup(ctx context.Context, in *OneGroupRequest, opts ...http.CallOption) (*GroupDetailReply, error) {
+	var out GroupDetailReply
+	pattern := "/api/base/iam/manage/group/detail"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageDetailDepartmentCrossTenant),
+		http.Operation(OperationBaseIamManageDetailGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -7199,24 +3595,7 @@ func (c *BaseIamManageHTTPClientImpl) DetailDepartmentCrossTenant(ctx context.Co
 	return &out, nil
 }
 
-// DetailDictionary 获取字典详情
-func (c *BaseIamManageHTTPClientImpl) DetailDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
-	var out DictionaryDetailReply
-	pattern := "/api/base/iam/manage/dictionary/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageDetailDictionary),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DetailGroupRel 获取用户组员工关系详情
+// DetailGroupRel 获取员工组成员关系详情
 func (c *BaseIamManageHTTPClientImpl) DetailGroupRel(ctx context.Context, in *OneGroupRelRequest, opts ...http.CallOption) (*GroupRelDetailReply, error) {
 	var out GroupRelDetailReply
 	pattern := "/api/base/iam/manage/groupRel/detail"
@@ -7224,23 +3603,6 @@ func (c *BaseIamManageHTTPClientImpl) DetailGroupRel(ctx context.Context, in *On
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseIamManageDetailGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DetailMenu 获取菜单详情
-func (c *BaseIamManageHTTPClientImpl) DetailMenu(ctx context.Context, in *OneMenuRequest, opts ...http.CallOption) (*MenuDetailReply, error) {
-	var out MenuDetailReply
-	pattern := "/api/base/iam/manage/menu/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageDetailMenu),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -7335,40 +3697,6 @@ func (c *BaseIamManageHTTPClientImpl) DetailStaff(ctx context.Context, in *OneSt
 	return &out, nil
 }
 
-// DetailStaffCrossTenant 获取人员详情(跨租户)
-func (c *BaseIamManageHTTPClientImpl) DetailStaffCrossTenant(ctx context.Context, in *OneStaffCrossTenantRequest, opts ...http.CallOption) (*StaffDetailReply, error) {
-	var out StaffDetailReply
-	pattern := "/api/base/iam/manage/staff/detailCrossTenant"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageDetailStaffCrossTenant),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DetailTag 获取标签详情
-func (c *BaseIamManageHTTPClientImpl) DetailTag(ctx context.Context, in *OneTagRequest, opts ...http.CallOption) (*TagDetailReply, error) {
-	var out TagDetailReply
-	pattern := "/api/base/iam/manage/tag/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageDetailTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DetailThirdOAuthStaffAccount 获取第三方 OAuth 员工账号绑定详情
 func (c *BaseIamManageHTTPClientImpl) DetailThirdOAuthStaffAccount(ctx context.Context, in *OneThirdOAuthStaffAccountRequest, opts ...http.CallOption) (*ThirdOAuthStaffAccountDetailReply, error) {
 	var out ThirdOAuthStaffAccountDetailReply
@@ -7386,95 +3714,6 @@ func (c *BaseIamManageHTTPClientImpl) DetailThirdOAuthStaffAccount(ctx context.C
 	return &out, nil
 }
 
-// DetailUserGroup 获取用户组详情
-func (c *BaseIamManageHTTPClientImpl) DetailUserGroup(ctx context.Context, in *OneUserGroupRequest, opts ...http.CallOption) (*UserGroupDetailReply, error) {
-	var out UserGroupDetailReply
-	pattern := "/api/base/iam/manage/userGroup/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageDetailUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableDictionary 批量禁用字典
-func (c *BaseIamManageHTTPClientImpl) DisableDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/dictionary/disable"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDisableDictionary),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableOneDictionary 禁用字典
-func (c *BaseIamManageHTTPClientImpl) DisableOneDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
-	var out DictionaryDetailReply
-	pattern := "/api/base/iam/manage/dictionary/disableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDisableOneDictionary),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableOnePolicies 禁用策略
-func (c *BaseIamManageHTTPClientImpl) DisableOnePolicies(ctx context.Context, in *OnePoliciesRequest, opts ...http.CallOption) (*PoliciesDetailReply, error) {
-	var out PoliciesDetailReply
-	pattern := "/api/base/iam/manage/policies/disableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDisableOnePolicies),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableOneTag 禁用标签
-func (c *BaseIamManageHTTPClientImpl) DisableOneTag(ctx context.Context, in *OneTagRequest, opts ...http.CallOption) (*TagDetailReply, error) {
-	var out TagDetailReply
-	pattern := "/api/base/iam/manage/tag/disableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDisableOneTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DisablePolicies 批量禁用策略
 func (c *BaseIamManageHTTPClientImpl) DisablePolicies(ctx context.Context, in *MultiPoliciesRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -7484,24 +3723,6 @@ func (c *BaseIamManageHTTPClientImpl) DisablePolicies(ctx context.Context, in *M
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageDisablePolicies),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableTag 批量禁用标签
-func (c *BaseIamManageHTTPClientImpl) DisableTag(ctx context.Context, in *MultiTagRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/tag/disable"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageDisableTag),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7529,15 +3750,15 @@ func (c *BaseIamManageHTTPClientImpl) EditDepartment(ctx context.Context, in *Ed
 	return &out, nil
 }
 
-// EditDictionary 编辑字典
-func (c *BaseIamManageHTTPClientImpl) EditDictionary(ctx context.Context, in *EditDictionaryRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
-	var out DictionaryDetailReply
-	pattern := "/api/base/iam/manage/dictionary/edit"
+// EditGroup 编辑员工组
+func (c *BaseIamManageHTTPClientImpl) EditGroup(ctx context.Context, in *EditGroupRequest, opts ...http.CallOption) (*GroupDetailReply, error) {
+	var out GroupDetailReply
+	pattern := "/api/base/iam/manage/group/edit"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageEditDictionary),
+		http.Operation(OperationBaseIamManageEditGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7547,7 +3768,7 @@ func (c *BaseIamManageHTTPClientImpl) EditDictionary(ctx context.Context, in *Ed
 	return &out, nil
 }
 
-// EditGroupRel 编辑用户组员工关系
+// EditGroupRel 编辑员工组成员关系
 func (c *BaseIamManageHTTPClientImpl) EditGroupRel(ctx context.Context, in *EditGroupRelRequest, opts ...http.CallOption) (*GroupRelDetailReply, error) {
 	var out GroupRelDetailReply
 	pattern := "/api/base/iam/manage/groupRel/edit"
@@ -7556,24 +3777,6 @@ func (c *BaseIamManageHTTPClientImpl) EditGroupRel(ctx context.Context, in *Edit
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageEditGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EditMenu 编辑菜单
-func (c *BaseIamManageHTTPClientImpl) EditMenu(ctx context.Context, in *EditMenuRequest, opts ...http.CallOption) (*MenuDetailReply, error) {
-	var out MenuDetailReply
-	pattern := "/api/base/iam/manage/menu/edit"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageEditMenu),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -7673,132 +3876,6 @@ func (c *BaseIamManageHTTPClientImpl) EditStaff(ctx context.Context, in *EditSta
 	return &out, nil
 }
 
-// EditTag 编辑标签
-func (c *BaseIamManageHTTPClientImpl) EditTag(ctx context.Context, in *EditTagRequest, opts ...http.CallOption) (*TagDetailReply, error) {
-	var out TagDetailReply
-	pattern := "/api/base/iam/manage/tag/edit"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageEditTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EditThirdOAuthStaffAccount 编辑第三方 OAuth 员工账号绑定
-func (c *BaseIamManageHTTPClientImpl) EditThirdOAuthStaffAccount(ctx context.Context, in *EditThirdOAuthStaffAccountRequest, opts ...http.CallOption) (*ThirdOAuthStaffAccountDetailReply, error) {
-	var out ThirdOAuthStaffAccountDetailReply
-	pattern := "/api/base/iam/manage/thirdOAuthStaffAccount/edit"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageEditThirdOAuthStaffAccount),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EditUserGroup 编辑用户组
-func (c *BaseIamManageHTTPClientImpl) EditUserGroup(ctx context.Context, in *EditUserGroupRequest, opts ...http.CallOption) (*UserGroupDetailReply, error) {
-	var out UserGroupDetailReply
-	pattern := "/api/base/iam/manage/userGroup/edit"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageEditUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableDictionary 批量启用字典
-func (c *BaseIamManageHTTPClientImpl) EnableDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/dictionary/enable"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageEnableDictionary),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableOneDictionary 启用字典
-func (c *BaseIamManageHTTPClientImpl) EnableOneDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
-	var out DictionaryDetailReply
-	pattern := "/api/base/iam/manage/dictionary/enableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageEnableOneDictionary),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableOnePolicies 启用策略
-func (c *BaseIamManageHTTPClientImpl) EnableOnePolicies(ctx context.Context, in *OnePoliciesRequest, opts ...http.CallOption) (*PoliciesDetailReply, error) {
-	var out PoliciesDetailReply
-	pattern := "/api/base/iam/manage/policies/enableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageEnableOnePolicies),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableOneTag 启用标签
-func (c *BaseIamManageHTTPClientImpl) EnableOneTag(ctx context.Context, in *OneTagRequest, opts ...http.CallOption) (*TagDetailReply, error) {
-	var out TagDetailReply
-	pattern := "/api/base/iam/manage/tag/enableOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageEnableOneTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // EnablePolicies 批量启用策略
 func (c *BaseIamManageHTTPClientImpl) EnablePolicies(ctx context.Context, in *MultiPoliciesRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -7817,127 +3894,7 @@ func (c *BaseIamManageHTTPClientImpl) EnablePolicies(ctx context.Context, in *Mu
 	return &out, nil
 }
 
-// EnableTag 批量启用标签
-func (c *BaseIamManageHTTPClientImpl) EnableTag(ctx context.Context, in *MultiTagRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/iam/manage/tag/enable"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageEnableTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetConfCacheByName 通过名称获取conf详情缓存
-func (c *BaseIamManageHTTPClientImpl) GetConfCacheByName(ctx context.Context, in *OneConfByNameRequest, opts ...http.CallOption) (*ConfDetailReply, error) {
-	var out ConfDetailReply
-	pattern := "/api/base/iam/manage/conf/getCacheByName"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageGetConfCacheByName),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetDepartmentCache 获取部门详情缓存
-func (c *BaseIamManageHTTPClientImpl) GetDepartmentCache(ctx context.Context, in *OneDepartmentRequest, opts ...http.CallOption) (*DepartmentDetailReply, error) {
-	var out DepartmentDetailReply
-	pattern := "/api/base/iam/manage/department/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageGetDepartmentCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetDictionaryCacheByName 通过名称获取字典详情缓存
-func (c *BaseIamManageHTTPClientImpl) GetDictionaryCacheByName(ctx context.Context, in *OneDictionaryByNameRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
-	var out DictionaryDetailReply
-	pattern := "/api/base/iam/manage/dictionary/getCacheByName"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageGetDictionaryCacheByName),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetGroupRelCache 获取用户组员工关系详情缓存
-func (c *BaseIamManageHTTPClientImpl) GetGroupRelCache(ctx context.Context, in *OneGroupRelRequest, opts ...http.CallOption) (*GroupRelDetailReply, error) {
-	var out GroupRelDetailReply
-	pattern := "/api/base/iam/manage/groupRel/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageGetGroupRelCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetMenuAllCache 获取菜单所有缓存
-func (c *BaseIamManageHTTPClientImpl) GetMenuAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*MenuMultiReply, error) {
-	var out MenuMultiReply
-	pattern := "/api/base/iam/manage/menu/getAllCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageGetMenuAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetMenuCacheByApp 通过应用获取菜单详情缓存
-func (c *BaseIamManageHTTPClientImpl) GetMenuCacheByApp(ctx context.Context, in *OneMenuByAppRequest, opts ...http.CallOption) (*MenuDetailReply, error) {
-	var out MenuDetailReply
-	pattern := "/api/base/iam/manage/menu/getCacheByApp"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageGetMenuCacheByApp),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetOperationAllCache 获取操作项所有缓存
+// GetOperationAllCache [免权限] 获取操作项所有缓存
 func (c *BaseIamManageHTTPClientImpl) GetOperationAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*OperationMultiReply, error) {
 	var out OperationMultiReply
 	pattern := "/api/base/iam/manage/operation/getAllCache"
@@ -7954,7 +3911,7 @@ func (c *BaseIamManageHTTPClientImpl) GetOperationAllCache(ctx context.Context, 
 	return &out, nil
 }
 
-// GetPoliciesAllCache 获取策略所有缓存
+// GetPoliciesAllCache [免权限] 获取策略所有缓存
 func (c *BaseIamManageHTTPClientImpl) GetPoliciesAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*PoliciesMultiReply, error) {
 	var out PoliciesMultiReply
 	pattern := "/api/base/iam/manage/policies/getAllCache"
@@ -7962,23 +3919,6 @@ func (c *BaseIamManageHTTPClientImpl) GetPoliciesAllCache(ctx context.Context, i
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseIamManageGetPoliciesAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetPrivateRoleCache 获取私有角色详情缓存
-func (c *BaseIamManageHTTPClientImpl) GetPrivateRoleCache(ctx context.Context, in *OnePrivateRoleRequest, opts ...http.CallOption) (*PrivateRoleDetailReply, error) {
-	var out PrivateRoleDetailReply
-	pattern := "/api/base/iam/manage/privateRole/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageGetPrivateRoleCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -8039,57 +3979,6 @@ func (c *BaseIamManageHTTPClientImpl) GetStaffCache(ctx context.Context, in *One
 	return &out, nil
 }
 
-// GetTagAllCache [免鉴权] 获取标签所有缓存
-func (c *BaseIamManageHTTPClientImpl) GetTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*TagMultiReply, error) {
-	var out TagMultiReply
-	pattern := "/api/base/iam/manage/tag/getAllCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageGetTagAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetTagCache [免鉴权] 获取标签详情缓存
-func (c *BaseIamManageHTTPClientImpl) GetTagCache(ctx context.Context, in *OneTagRequest, opts ...http.CallOption) (*TagDetailReply, error) {
-	var out TagDetailReply
-	pattern := "/api/base/iam/manage/tag/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageGetTagCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetUserGroupCache 获取用户组详情缓存
-func (c *BaseIamManageHTTPClientImpl) GetUserGroupCache(ctx context.Context, in *OneUserGroupRequest, opts ...http.CallOption) (*UserGroupDetailReply, error) {
-	var out UserGroupDetailReply
-	pattern := "/api/base/iam/manage/userGroup/getCache"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageGetUserGroupCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // Health 健康检查 Health
 func (c *BaseIamManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
@@ -8101,24 +3990,6 @@ func (c *BaseIamManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Em
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListConf 获取conf列表
-func (c *BaseIamManageHTTPClientImpl) ListConf(ctx context.Context, in *ListConfRequest, opts ...http.CallOption) (*ConfListReply, error) {
-	var out ConfListReply
-	pattern := "/api/base/iam/manage/conf/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageListConf),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -8143,15 +4014,15 @@ func (c *BaseIamManageHTTPClientImpl) ListDepartment(ctx context.Context, in *Li
 	return &out, nil
 }
 
-// ListDepartmentCrossTenant 获取部门列表(跨租户)
-func (c *BaseIamManageHTTPClientImpl) ListDepartmentCrossTenant(ctx context.Context, in *ListDepartmentCrossTenantRequest, opts ...http.CallOption) (*DepartmentListReply, error) {
-	var out DepartmentListReply
-	pattern := "/api/base/iam/manage/department/listCrossTenant"
+// ListGroup 获取员工组列表
+func (c *BaseIamManageHTTPClientImpl) ListGroup(ctx context.Context, in *ListGroupRequest, opts ...http.CallOption) (*GroupListReply, error) {
+	var out GroupListReply
+	pattern := "/api/base/iam/manage/group/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageListDepartmentCrossTenant),
+		http.Operation(OperationBaseIamManageListGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -8161,25 +4032,7 @@ func (c *BaseIamManageHTTPClientImpl) ListDepartmentCrossTenant(ctx context.Cont
 	return &out, nil
 }
 
-// ListDictionary 获取字典列表
-func (c *BaseIamManageHTTPClientImpl) ListDictionary(ctx context.Context, in *ListDictionaryRequest, opts ...http.CallOption) (*DictionaryListReply, error) {
-	var out DictionaryListReply
-	pattern := "/api/base/iam/manage/dictionary/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageListDictionary),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListGroupRel 获取用户组员工关系列表
+// ListGroupRel 获取员工组成员关系列表
 func (c *BaseIamManageHTTPClientImpl) ListGroupRel(ctx context.Context, in *ListGroupRelRequest, opts ...http.CallOption) (*GroupRelListReply, error) {
 	var out GroupRelListReply
 	pattern := "/api/base/iam/manage/groupRel/list"
@@ -8188,24 +4041,6 @@ func (c *BaseIamManageHTTPClientImpl) ListGroupRel(ctx context.Context, in *List
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageListGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListMenu 获取菜单列表
-func (c *BaseIamManageHTTPClientImpl) ListMenu(ctx context.Context, in *ListMenuRequest, opts ...http.CallOption) (*MenuListReply, error) {
-	var out MenuListReply
-	pattern := "/api/base/iam/manage/menu/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageListMenu),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -8305,42 +4140,6 @@ func (c *BaseIamManageHTTPClientImpl) ListStaff(ctx context.Context, in *ListSta
 	return &out, nil
 }
 
-// ListStaffCrossTenant 获取人员列表(跨租户)
-func (c *BaseIamManageHTTPClientImpl) ListStaffCrossTenant(ctx context.Context, in *ListStaffCrossTenantRequest, opts ...http.CallOption) (*StaffListReply, error) {
-	var out StaffListReply
-	pattern := "/api/base/iam/manage/staff/listCrossTenant"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageListStaffCrossTenant),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListTag 获取标签列表
-func (c *BaseIamManageHTTPClientImpl) ListTag(ctx context.Context, in *ListTagRequest, opts ...http.CallOption) (*TagListReply, error) {
-	var out TagListReply
-	pattern := "/api/base/iam/manage/tag/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageListTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // ListThirdOAuthStaffAccount 获取第三方 OAuth 员工账号绑定列表
 func (c *BaseIamManageHTTPClientImpl) ListThirdOAuthStaffAccount(ctx context.Context, in *ListThirdOAuthStaffAccountRequest, opts ...http.CallOption) (*ThirdOAuthStaffAccountListReply, error) {
 	var out ThirdOAuthStaffAccountListReply
@@ -8350,132 +4149,6 @@ func (c *BaseIamManageHTTPClientImpl) ListThirdOAuthStaffAccount(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageListThirdOAuthStaffAccount),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListUserGroup 获取用户组列表
-func (c *BaseIamManageHTTPClientImpl) ListUserGroup(ctx context.Context, in *ListUserGroupRequest, opts ...http.CallOption) (*UserGroupListReply, error) {
-	var out UserGroupListReply
-	pattern := "/api/base/iam/manage/userGroup/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageListUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetConfCacheByName 通过名称批量获取conf详情缓存
-func (c *BaseIamManageHTTPClientImpl) MGetConfCacheByName(ctx context.Context, in *MultiConfByNameRequest, opts ...http.CallOption) (*ConfMultiReply, error) {
-	var out ConfMultiReply
-	pattern := "/api/base/iam/manage/conf/mGetCacheByName"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMGetConfCacheByName),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetDepartmentCache 批量获取部门详情缓存
-func (c *BaseIamManageHTTPClientImpl) MGetDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...http.CallOption) (*DepartmentMultiReply, error) {
-	var out DepartmentMultiReply
-	pattern := "/api/base/iam/manage/department/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMGetDepartmentCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetDictionaryCacheByName 通过名称批量获取字典详情缓存
-func (c *BaseIamManageHTTPClientImpl) MGetDictionaryCacheByName(ctx context.Context, in *MultiDictionaryByNameRequest, opts ...http.CallOption) (*DictionaryMultiReply, error) {
-	var out DictionaryMultiReply
-	pattern := "/api/base/iam/manage/dictionary/mGetCacheByName"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMGetDictionaryCacheByName),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetGroupRelCache 批量获取用户组员工关系详情缓存
-func (c *BaseIamManageHTTPClientImpl) MGetGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...http.CallOption) (*GroupRelMultiReply, error) {
-	var out GroupRelMultiReply
-	pattern := "/api/base/iam/manage/groupRel/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMGetGroupRelCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetMenuCacheByApp 通过应用批量获取菜单详情缓存
-func (c *BaseIamManageHTTPClientImpl) MGetMenuCacheByApp(ctx context.Context, in *MultiMenuByAppRequest, opts ...http.CallOption) (*MenuMultiReply, error) {
-	var out MenuMultiReply
-	pattern := "/api/base/iam/manage/menu/mGetCacheByApp"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMGetMenuCacheByApp),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetPrivateRoleCache 批量获取私有角色详情缓存
-func (c *BaseIamManageHTTPClientImpl) MGetPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...http.CallOption) (*PrivateRoleMultiReply, error) {
-	var out PrivateRoleMultiReply
-	pattern := "/api/base/iam/manage/privateRole/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMGetPrivateRoleCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -8503,168 +4176,6 @@ func (c *BaseIamManageHTTPClientImpl) MGetRoleCache(ctx context.Context, in *Mul
 	return &out, nil
 }
 
-// MGetStaffCache 批量获取人员详情缓存
-func (c *BaseIamManageHTTPClientImpl) MGetStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...http.CallOption) (*StaffMultiReply, error) {
-	var out StaffMultiReply
-	pattern := "/api/base/iam/manage/staff/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMGetStaffCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetTagCache [免鉴权] 批量获取标签详情缓存
-func (c *BaseIamManageHTTPClientImpl) MGetTagCache(ctx context.Context, in *MultiTagRequest, opts ...http.CallOption) (*TagMultiReply, error) {
-	var out TagMultiReply
-	pattern := "/api/base/iam/manage/tag/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMGetTagCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MGetUserGroupCache 批量获取用户组详情缓存
-func (c *BaseIamManageHTTPClientImpl) MGetUserGroupCache(ctx context.Context, in *MultiUserGroupRequest, opts ...http.CallOption) (*UserGroupMultiReply, error) {
-	var out UserGroupMultiReply
-	pattern := "/api/base/iam/manage/userGroup/mGetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMGetUserGroupCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetConfCacheByName 通过名称批量设置conf详情缓存
-func (c *BaseIamManageHTTPClientImpl) MSetConfCacheByName(ctx context.Context, in *MultiConfByNameRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/conf/mSetCacheByName"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMSetConfCacheByName),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetDepartmentCache 批量设置部门详情缓存
-func (c *BaseIamManageHTTPClientImpl) MSetDepartmentCache(ctx context.Context, in *MultiDepartmentRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/department/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMSetDepartmentCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetDictionaryCacheByName 通过名称批量设置字典详情缓存
-func (c *BaseIamManageHTTPClientImpl) MSetDictionaryCacheByName(ctx context.Context, in *MultiDictionaryByNameRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/dictionary/mSetCacheByName"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMSetDictionaryCacheByName),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetGroupRelCache 批量设置用户组员工关系详情缓存
-func (c *BaseIamManageHTTPClientImpl) MSetGroupRelCache(ctx context.Context, in *MultiGroupRelRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/groupRel/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMSetGroupRelCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetMenuCacheByApp 通过应用批量设置菜单详情缓存
-func (c *BaseIamManageHTTPClientImpl) MSetMenuCacheByApp(ctx context.Context, in *MultiMenuByAppRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/menu/mSetCacheByApp"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMSetMenuCacheByApp),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetPrivateRoleCache 批量设置私有角色详情缓存
-func (c *BaseIamManageHTTPClientImpl) MSetPrivateRoleCache(ctx context.Context, in *MultiPrivateRoleRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/privateRole/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMSetPrivateRoleCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // MSetRoleCache 批量设置系统角色详情缓存
 func (c *BaseIamManageHTTPClientImpl) MSetRoleCache(ctx context.Context, in *MultiRoleRequest, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
@@ -8674,60 +4185,6 @@ func (c *BaseIamManageHTTPClientImpl) MSetRoleCache(ctx context.Context, in *Mul
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageMSetRoleCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetStaffCache 批量设置人员详情缓存
-func (c *BaseIamManageHTTPClientImpl) MSetStaffCache(ctx context.Context, in *MultiStaffRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/staff/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMSetStaffCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetTagCache 批量设置标签详情缓存
-func (c *BaseIamManageHTTPClientImpl) MSetTagCache(ctx context.Context, in *MultiTagRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/tag/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMSetTagCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MSetUserGroupCache 批量设置用户组详情缓存
-func (c *BaseIamManageHTTPClientImpl) MSetUserGroupCache(ctx context.Context, in *MultiUserGroupRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/userGroup/mSetCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageMSetUserGroupCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -8755,23 +4212,6 @@ func (c *BaseIamManageHTTPClientImpl) MovePoliciesTreeNode(ctx context.Context, 
 	return &out, nil
 }
 
-// MultiConf 获取多个conf详情
-func (c *BaseIamManageHTTPClientImpl) MultiConf(ctx context.Context, in *MultiConfRequest, opts ...http.CallOption) (*ConfMultiReply, error) {
-	var out ConfMultiReply
-	pattern := "/api/base/iam/manage/conf/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageMultiConf),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // MultiDepartment 获取多个部门详情
 func (c *BaseIamManageHTTPClientImpl) MultiDepartment(ctx context.Context, in *MultiDepartmentRequest, opts ...http.CallOption) (*DepartmentMultiReply, error) {
 	var out DepartmentMultiReply
@@ -8789,14 +4229,14 @@ func (c *BaseIamManageHTTPClientImpl) MultiDepartment(ctx context.Context, in *M
 	return &out, nil
 }
 
-// MultiDepartmentCrossTenant 获取多个部门详情(跨租户)
-func (c *BaseIamManageHTTPClientImpl) MultiDepartmentCrossTenant(ctx context.Context, in *MultiDepartmentCrossTenantRequest, opts ...http.CallOption) (*DepartmentMultiReply, error) {
-	var out DepartmentMultiReply
-	pattern := "/api/base/iam/manage/department/multiCrossTenant"
+// MultiGroup 获取多个员工组详情
+func (c *BaseIamManageHTTPClientImpl) MultiGroup(ctx context.Context, in *MultiGroupRequest, opts ...http.CallOption) (*GroupMultiReply, error) {
+	var out GroupMultiReply
+	pattern := "/api/base/iam/manage/group/multi"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageMultiDepartmentCrossTenant),
+		http.Operation(OperationBaseIamManageMultiGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -8806,24 +4246,7 @@ func (c *BaseIamManageHTTPClientImpl) MultiDepartmentCrossTenant(ctx context.Con
 	return &out, nil
 }
 
-// MultiDictionary 获取多个字典详情
-func (c *BaseIamManageHTTPClientImpl) MultiDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...http.CallOption) (*DictionaryMultiReply, error) {
-	var out DictionaryMultiReply
-	pattern := "/api/base/iam/manage/dictionary/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageMultiDictionary),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MultiGroupRel 获取多个用户组员工关系详情
+// MultiGroupRel 获取多个员工组成员关系详情
 func (c *BaseIamManageHTTPClientImpl) MultiGroupRel(ctx context.Context, in *MultiGroupRelRequest, opts ...http.CallOption) (*GroupRelMultiReply, error) {
 	var out GroupRelMultiReply
 	pattern := "/api/base/iam/manage/groupRel/multi"
@@ -8831,23 +4254,6 @@ func (c *BaseIamManageHTTPClientImpl) MultiGroupRel(ctx context.Context, in *Mul
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseIamManageMultiGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MultiMenu 获取多个菜单详情
-func (c *BaseIamManageHTTPClientImpl) MultiMenu(ctx context.Context, in *MultiMenuRequest, opts ...http.CallOption) (*MenuMultiReply, error) {
-	var out MenuMultiReply
-	pattern := "/api/base/iam/manage/menu/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageMultiMenu),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -8942,58 +4348,7 @@ func (c *BaseIamManageHTTPClientImpl) MultiStaff(ctx context.Context, in *MultiS
 	return &out, nil
 }
 
-// MultiStaffCrossTenant 获取多个人员详情(跨租户)
-func (c *BaseIamManageHTTPClientImpl) MultiStaffCrossTenant(ctx context.Context, in *MultiStaffCrossTenantRequest, opts ...http.CallOption) (*StaffMultiReply, error) {
-	var out StaffMultiReply
-	pattern := "/api/base/iam/manage/staff/multiCrossTenant"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageMultiStaffCrossTenant),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MultiTag 获取多个标签详情
-func (c *BaseIamManageHTTPClientImpl) MultiTag(ctx context.Context, in *MultiTagRequest, opts ...http.CallOption) (*TagMultiReply, error) {
-	var out TagMultiReply
-	pattern := "/api/base/iam/manage/tag/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageMultiTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MultiUserGroup 获取多个用户组详情
-func (c *BaseIamManageHTTPClientImpl) MultiUserGroup(ctx context.Context, in *MultiUserGroupRequest, opts ...http.CallOption) (*UserGroupMultiReply, error) {
-	var out UserGroupMultiReply
-	pattern := "/api/base/iam/manage/userGroup/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageMultiUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// PublicDetailStaff [免鉴权] 获取人员公开详情
+// PublicDetailStaff [免权限] 获取人员公开详情
 func (c *BaseIamManageHTTPClientImpl) PublicDetailStaff(ctx context.Context, in *OneStaffRequest, opts ...http.CallOption) (*StaffPublicDetailReply, error) {
 	var out StaffPublicDetailReply
 	pattern := "/api/base/iam/manage/staff/public/detail"
@@ -9010,7 +4365,7 @@ func (c *BaseIamManageHTTPClientImpl) PublicDetailStaff(ctx context.Context, in 
 	return &out, nil
 }
 
-// PublicListDepartment [免鉴权] 获取部门公开列表
+// PublicListDepartment [免权限] 获取部门公开列表
 func (c *BaseIamManageHTTPClientImpl) PublicListDepartment(ctx context.Context, in *ListDepartmentRequest, opts ...http.CallOption) (*DepartmentPublicListReply, error) {
 	var out DepartmentPublicListReply
 	pattern := "/api/base/iam/manage/department/public/list"
@@ -9028,7 +4383,7 @@ func (c *BaseIamManageHTTPClientImpl) PublicListDepartment(ctx context.Context, 
 	return &out, nil
 }
 
-// PublicMultiStaff [免鉴权] 批量获取人员公开详情
+// PublicMultiStaff [免权限] 批量获取人员公开详情
 func (c *BaseIamManageHTTPClientImpl) PublicMultiStaff(ctx context.Context, in *MultiStaffRequest, opts ...http.CallOption) (*StaffPublicMultiReply, error) {
 	var out StaffPublicMultiReply
 	pattern := "/api/base/iam/manage/staff/public/multi"
@@ -9045,7 +4400,7 @@ func (c *BaseIamManageHTTPClientImpl) PublicMultiStaff(ctx context.Context, in *
 	return &out, nil
 }
 
-// PublicQueryDepartment [免鉴权] 查询部门公开
+// PublicQueryDepartment [免权限] 查询部门公开
 func (c *BaseIamManageHTTPClientImpl) PublicQueryDepartment(ctx context.Context, in *QueryDepartmentRequest, opts ...http.CallOption) (*DepartmentPublicMultiReply, error) {
 	var out DepartmentPublicMultiReply
 	pattern := "/api/base/iam/manage/department/public/query"
@@ -9054,24 +4409,6 @@ func (c *BaseIamManageHTTPClientImpl) PublicQueryDepartment(ctx context.Context,
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManagePublicQueryDepartment),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryConf 查询conf
-func (c *BaseIamManageHTTPClientImpl) QueryConf(ctx context.Context, in *QueryConfRequest, opts ...http.CallOption) (*ConfMultiReply, error) {
-	var out ConfMultiReply
-	pattern := "/api/base/iam/manage/conf/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryConf),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -9099,15 +4436,15 @@ func (c *BaseIamManageHTTPClientImpl) QueryDepartment(ctx context.Context, in *Q
 	return &out, nil
 }
 
-// QueryDepartmentCrossTenant 查询部门(跨租户)
-func (c *BaseIamManageHTTPClientImpl) QueryDepartmentCrossTenant(ctx context.Context, in *QueryDepartmentCrossTenantRequest, opts ...http.CallOption) (*DepartmentMultiReply, error) {
-	var out DepartmentMultiReply
-	pattern := "/api/base/iam/manage/department/queryCrossTenant"
+// QueryGroup 查询员工组
+func (c *BaseIamManageHTTPClientImpl) QueryGroup(ctx context.Context, in *QueryGroupRequest, opts ...http.CallOption) (*GroupMultiReply, error) {
+	var out GroupMultiReply
+	pattern := "/api/base/iam/manage/group/query"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryDepartmentCrossTenant),
+		http.Operation(OperationBaseIamManageQueryGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -9117,25 +4454,7 @@ func (c *BaseIamManageHTTPClientImpl) QueryDepartmentCrossTenant(ctx context.Con
 	return &out, nil
 }
 
-// QueryDictionary 查询字典
-func (c *BaseIamManageHTTPClientImpl) QueryDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...http.CallOption) (*DictionaryMultiReply, error) {
-	var out DictionaryMultiReply
-	pattern := "/api/base/iam/manage/dictionary/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryDictionary),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryGroupRel 查询用户组员工关系
+// QueryGroupRel 查询员工组成员关系
 func (c *BaseIamManageHTTPClientImpl) QueryGroupRel(ctx context.Context, in *QueryGroupRelRequest, opts ...http.CallOption) (*GroupRelMultiReply, error) {
 	var out GroupRelMultiReply
 	pattern := "/api/base/iam/manage/groupRel/query"
@@ -9144,42 +4463,6 @@ func (c *BaseIamManageHTTPClientImpl) QueryGroupRel(ctx context.Context, in *Que
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageQueryGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryMenu 查询菜单
-func (c *BaseIamManageHTTPClientImpl) QueryMenu(ctx context.Context, in *QueryMenuRequest, opts ...http.CallOption) (*MenuMultiReply, error) {
-	var out MenuMultiReply
-	pattern := "/api/base/iam/manage/menu/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryMenu),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryOneConf 查询单个conf
-func (c *BaseIamManageHTTPClientImpl) QueryOneConf(ctx context.Context, in *QueryConfRequest, opts ...http.CallOption) (*ConfDetailReply, error) {
-	var out ConfDetailReply
-	pattern := "/api/base/iam/manage/conf/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryOneConf),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -9207,15 +4490,15 @@ func (c *BaseIamManageHTTPClientImpl) QueryOneDepartment(ctx context.Context, in
 	return &out, nil
 }
 
-// QueryOneDepartmentCrossTenant 查询单个部门(跨租户)
-func (c *BaseIamManageHTTPClientImpl) QueryOneDepartmentCrossTenant(ctx context.Context, in *QueryDepartmentCrossTenantRequest, opts ...http.CallOption) (*DepartmentDetailReply, error) {
-	var out DepartmentDetailReply
-	pattern := "/api/base/iam/manage/department/queryOneCrossTenant"
+// QueryOneGroup 查询单个员工组
+func (c *BaseIamManageHTTPClientImpl) QueryOneGroup(ctx context.Context, in *QueryGroupRequest, opts ...http.CallOption) (*GroupDetailReply, error) {
+	var out GroupDetailReply
+	pattern := "/api/base/iam/manage/group/queryOne"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryOneDepartmentCrossTenant),
+		http.Operation(OperationBaseIamManageQueryOneGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -9225,25 +4508,7 @@ func (c *BaseIamManageHTTPClientImpl) QueryOneDepartmentCrossTenant(ctx context.
 	return &out, nil
 }
 
-// QueryOneDictionary 查询单个字典
-func (c *BaseIamManageHTTPClientImpl) QueryOneDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
-	var out DictionaryDetailReply
-	pattern := "/api/base/iam/manage/dictionary/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryOneDictionary),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryOneGroupRel 查询单个用户组员工关系
+// QueryOneGroupRel 查询单个员工组成员关系
 func (c *BaseIamManageHTTPClientImpl) QueryOneGroupRel(ctx context.Context, in *QueryGroupRelRequest, opts ...http.CallOption) (*GroupRelDetailReply, error) {
 	var out GroupRelDetailReply
 	pattern := "/api/base/iam/manage/groupRel/queryOne"
@@ -9252,24 +4517,6 @@ func (c *BaseIamManageHTTPClientImpl) QueryOneGroupRel(ctx context.Context, in *
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageQueryOneGroupRel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryOneMenu 查询单个菜单
-func (c *BaseIamManageHTTPClientImpl) QueryOneMenu(ctx context.Context, in *QueryMenuRequest, opts ...http.CallOption) (*MenuDetailReply, error) {
-	var out MenuDetailReply
-	pattern := "/api/base/iam/manage/menu/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryOneMenu),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -9369,60 +4616,6 @@ func (c *BaseIamManageHTTPClientImpl) QueryOneStaff(ctx context.Context, in *Que
 	return &out, nil
 }
 
-// QueryOneStaffCrossTenant 查询单个人员(跨租户)
-func (c *BaseIamManageHTTPClientImpl) QueryOneStaffCrossTenant(ctx context.Context, in *QueryStaffCrossTenantRequest, opts ...http.CallOption) (*StaffDetailReply, error) {
-	var out StaffDetailReply
-	pattern := "/api/base/iam/manage/staff/queryOneCrossTenant"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryOneStaffCrossTenant),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryOneTag 查询单个标签
-func (c *BaseIamManageHTTPClientImpl) QueryOneTag(ctx context.Context, in *QueryTagRequest, opts ...http.CallOption) (*TagDetailReply, error) {
-	var out TagDetailReply
-	pattern := "/api/base/iam/manage/tag/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryOneTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryOneUserGroup 查询单个用户组
-func (c *BaseIamManageHTTPClientImpl) QueryOneUserGroup(ctx context.Context, in *QueryUserGroupRequest, opts ...http.CallOption) (*UserGroupDetailReply, error) {
-	var out UserGroupDetailReply
-	pattern := "/api/base/iam/manage/userGroup/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryOneUserGroup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // QueryOperation 查询操作项
 func (c *BaseIamManageHTTPClientImpl) QueryOperation(ctx context.Context, in *QueryOperationRequest, opts ...http.CallOption) (*OperationMultiReply, error) {
 	var out OperationMultiReply
@@ -9513,42 +4706,6 @@ func (c *BaseIamManageHTTPClientImpl) QueryStaff(ctx context.Context, in *QueryS
 	return &out, nil
 }
 
-// QueryStaffCrossTenant 查询人员(跨租户)
-func (c *BaseIamManageHTTPClientImpl) QueryStaffCrossTenant(ctx context.Context, in *QueryStaffCrossTenantRequest, opts ...http.CallOption) (*StaffRowsReply, error) {
-	var out StaffRowsReply
-	pattern := "/api/base/iam/manage/staff/queryCrossTenant"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryStaffCrossTenant),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryTag 查询标签
-func (c *BaseIamManageHTTPClientImpl) QueryTag(ctx context.Context, in *QueryTagRequest, opts ...http.CallOption) (*TagMultiReply, error) {
-	var out TagMultiReply
-	pattern := "/api/base/iam/manage/tag/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // QueryThirdOAuthStaffAccount 查询第三方 OAuth 员工账号绑定
 func (c *BaseIamManageHTTPClientImpl) QueryThirdOAuthStaffAccount(ctx context.Context, in *QueryThirdOAuthStaffAccountRequest, opts ...http.CallOption) (*ThirdOAuthStaffAccountMultiReply, error) {
 	var out ThirdOAuthStaffAccountMultiReply
@@ -9558,24 +4715,6 @@ func (c *BaseIamManageHTTPClientImpl) QueryThirdOAuthStaffAccount(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageQueryThirdOAuthStaffAccount),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryUserGroup 查询用户组
-func (c *BaseIamManageHTTPClientImpl) QueryUserGroup(ctx context.Context, in *QueryUserGroupRequest, opts ...http.CallOption) (*UserGroupMultiReply, error) {
-	var out UserGroupMultiReply
-	pattern := "/api/base/iam/manage/userGroup/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryUserGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -9603,6 +4742,60 @@ func (c *BaseIamManageHTTPClientImpl) RepairPoliciesTreeRootID(ctx context.Conte
 	return &out, nil
 }
 
+// RestoreDepartment 恢复部门归档
+func (c *BaseIamManageHTTPClientImpl) RestoreDepartment(ctx context.Context, in *RestoreDepartmentRequest, opts ...http.CallOption) (*DepartmentDetailReply, error) {
+	var out DepartmentDetailReply
+	pattern := "/api/base/iam/manage/department/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamManageRestoreDepartment),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreGroup 恢复员工组归档
+func (c *BaseIamManageHTTPClientImpl) RestoreGroup(ctx context.Context, in *RestoreGroupRequest, opts ...http.CallOption) (*GroupDetailReply, error) {
+	var out GroupDetailReply
+	pattern := "/api/base/iam/manage/group/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamManageRestoreGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreStaff 恢复人员归档
+func (c *BaseIamManageHTTPClientImpl) RestoreStaff(ctx context.Context, in *RestoreStaffRequest, opts ...http.CallOption) (*StaffDetailReply, error) {
+	var out StaffDetailReply
+	pattern := "/api/base/iam/manage/staff/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamManageRestoreStaff),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // SearchStaff 搜索Staff
 func (c *BaseIamManageHTTPClientImpl) SearchStaff(ctx context.Context, in *SearchStaffRequest, opts ...http.CallOption) (*SearchStaffReply, error) {
 	var out SearchStaffReply
@@ -9612,114 +4805,6 @@ func (c *BaseIamManageHTTPClientImpl) SearchStaff(ctx context.Context, in *Searc
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageSearchStaff),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetConfCacheByName 通过名称设置conf详情缓存
-func (c *BaseIamManageHTTPClientImpl) SetConfCacheByName(ctx context.Context, in *OneConfByNameRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/conf/setCacheByName"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageSetConfCacheByName),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetDepartmentCache 设置部门详情缓存
-func (c *BaseIamManageHTTPClientImpl) SetDepartmentCache(ctx context.Context, in *OneDepartmentRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/department/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageSetDepartmentCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetDictionaryCacheByName 通过名称设置字典详情缓存
-func (c *BaseIamManageHTTPClientImpl) SetDictionaryCacheByName(ctx context.Context, in *OneDictionaryByNameRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/dictionary/setCacheByName"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageSetDictionaryCacheByName),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetGroupRelCache 设置用户组员工关系详情缓存
-func (c *BaseIamManageHTTPClientImpl) SetGroupRelCache(ctx context.Context, in *OneGroupRelRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/groupRel/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageSetGroupRelCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetMenuAllCache 设置菜单所有缓存
-func (c *BaseIamManageHTTPClientImpl) SetMenuAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/menu/setAllCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageSetMenuAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetMenuCacheByApp 通过应用设置菜单详情缓存
-func (c *BaseIamManageHTTPClientImpl) SetMenuCacheByApp(ctx context.Context, in *OneMenuByAppRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/menu/setCacheByApp"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageSetMenuCacheByApp),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -9765,24 +4850,6 @@ func (c *BaseIamManageHTTPClientImpl) SetPoliciesAllCache(ctx context.Context, i
 	return &out, nil
 }
 
-// SetPrivateRoleCache 设置私有角色详情缓存
-func (c *BaseIamManageHTTPClientImpl) SetPrivateRoleCache(ctx context.Context, in *OnePrivateRoleRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/privateRole/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageSetPrivateRoleCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // SetRoleAllCache 设置系统角色所有缓存
 func (c *BaseIamManageHTTPClientImpl) SetRoleAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
@@ -9810,78 +4877,6 @@ func (c *BaseIamManageHTTPClientImpl) SetRoleCache(ctx context.Context, in *OneR
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManageSetRoleCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetStaffCache 设置人员详情缓存
-func (c *BaseIamManageHTTPClientImpl) SetStaffCache(ctx context.Context, in *OneStaffRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/staff/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageSetStaffCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetTagAllCache 设置标签所有缓存
-func (c *BaseIamManageHTTPClientImpl) SetTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/tag/setAllCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageSetTagAllCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetTagCache 设置标签详情缓存
-func (c *BaseIamManageHTTPClientImpl) SetTagCache(ctx context.Context, in *OneTagRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/tag/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageSetTagCache),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetUserGroupCache 设置用户组详情缓存
-func (c *BaseIamManageHTTPClientImpl) SetUserGroupCache(ctx context.Context, in *OneUserGroupRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/iam/manage/userGroup/setCache"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageSetUserGroupCache),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

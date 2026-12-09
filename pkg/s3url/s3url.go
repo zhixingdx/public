@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"net/url"
 	"regexp"
-	"sort"
 	"strings"
 )
 
@@ -117,7 +116,19 @@ func StripAuthParams(rawURL string) string {
 
 // ExtractURLs 从文本中提取所有匹配的 URL
 func ExtractURLs(text string) []string {
-	return urlRegexp.FindAllString(text, -1)
+	urls := urlRegexp.FindAllString(text, -1)
+	for i, raw := range urls {
+		urls[i] = trimURLClosingParenthesis(raw)
+	}
+	return urls
+}
+
+// 保留 Markdown 链接的右括号，同时允许 URL 本身含有成对括号。
+func trimURLClosingParenthesis(raw string) string {
+	for extra := strings.Count(raw, ")") - strings.Count(raw, "("); extra > 0 && strings.HasSuffix(raw, ")"); extra-- {
+		raw = strings.TrimSuffix(raw, ")")
+	}
+	return raw
 }
 
 // MatchPrefix 检查 URL 是否匹配指定的域名/路径前缀列表
@@ -208,29 +219,17 @@ func ReplaceURLs(text string, urlMap map[string]string) string {
 	if len(urlMap) == 0 {
 		return text
 	}
-	urls := ExtractURLs(text)
-	seen := make(map[string]bool, len(urls))
-	unique := make([]string, 0, len(urls))
-	for _, u := range urls {
-		if !seen[u] {
-			seen[u] = true
-			unique = append(unique, u)
-		}
-	}
-	sort.Slice(unique, func(i, j int) bool {
-		return len(unique[i]) > len(unique[j])
-	})
-	for _, u := range unique {
+	return urlRegexp.ReplaceAllStringFunc(text, func(token string) string {
+		u := trimURLClosingParenthesis(token)
 		repl, ok := urlMap[u]
 		if !ok {
 			repl, ok = urlMap[StripAuthParams(u)]
 		}
-		if !ok || repl == "" || u == repl {
-			continue
+		if !ok || repl == "" {
+			return token
 		}
-		text = strings.ReplaceAll(text, u, repl)
-	}
-	return text
+		return repl + token[len(u):]
+	})
 }
 
 // StripAllAuthParams 清除文本中所有 URL 的 S3 授权参数

@@ -25,10 +25,11 @@ var File_base_audit_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_audit_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"'base/audit/v1/plus_portal_service.proto\x12\x0eapi.base.audit\x1a\x1cgoogle/api/annotations.proto\x1a base/audit/v1/plus_message.proto2\xc9\x04\n" +
+	"'base/audit/v1/plus_portal_service.proto\x12\x0eapi.base.audit\x1a\x1cgoogle/api/annotations.proto\x1a base/audit/v1/plus_message.proto2\xb4\x05\n" +
 	"\x13BaseAuditPortalPlus\x12Y\n" +
 	"\rAppendRecords\x12$.api.base.audit.AppendRecordsRequest\x1a\".api.base.audit.AppendRecordsReply\x12a\n" +
-	"\x11ConfirmSoftDelete\x12(.api.base.audit.ConfirmSoftDeleteRequest\x1a\".api.base.audit.AppendRecordsReply\x12M\n" +
+	"\x11ConfirmSoftDelete\x12(.api.base.audit.ConfirmSoftDeleteRequest\x1a\".api.base.audit.AppendRecordsReply\x12i\n" +
+	"\x15ConfirmArchiveRestore\x12,.api.base.audit.ConfirmArchiveRestoreRequest\x1a\".api.base.audit.AppendRecordsReply\x12M\n" +
 	"\n" +
 	"GetPayload\x12!.api.base.audit.GetPayloadRequest\x1a\x1c.api.base.audit.PayloadReply\x12\x91\x01\n" +
 	"\fQueryRecords\x12).api.base.audit.PortalQueryRecordsRequest\x1a!.api.base.audit.QueryRecordsReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/audit/portal/plus/record/query\x12\x90\x01\n" +
@@ -36,28 +37,31 @@ const file_base_audit_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x0eapi.base.auditP\x01Z3github.com/zhixingdx/public/api/base/audit/v1;auditb\x06proto3"
 
 var file_base_audit_v1_plus_portal_service_proto_goTypes = []any{
-	(*AppendRecordsRequest)(nil),      // 0: api.base.audit.AppendRecordsRequest
-	(*ConfirmSoftDeleteRequest)(nil),  // 1: api.base.audit.ConfirmSoftDeleteRequest
-	(*GetPayloadRequest)(nil),         // 2: api.base.audit.GetPayloadRequest
-	(*PortalQueryRecordsRequest)(nil), // 3: api.base.audit.PortalQueryRecordsRequest
-	(*PortalReadPayloadRequest)(nil),  // 4: api.base.audit.PortalReadPayloadRequest
-	(*AppendRecordsReply)(nil),        // 5: api.base.audit.AppendRecordsReply
-	(*PayloadReply)(nil),              // 6: api.base.audit.PayloadReply
-	(*QueryRecordsReply)(nil),         // 7: api.base.audit.QueryRecordsReply
+	(*AppendRecordsRequest)(nil),         // 0: api.base.audit.AppendRecordsRequest
+	(*ConfirmSoftDeleteRequest)(nil),     // 1: api.base.audit.ConfirmSoftDeleteRequest
+	(*ConfirmArchiveRestoreRequest)(nil), // 2: api.base.audit.ConfirmArchiveRestoreRequest
+	(*GetPayloadRequest)(nil),            // 3: api.base.audit.GetPayloadRequest
+	(*PortalQueryRecordsRequest)(nil),    // 4: api.base.audit.PortalQueryRecordsRequest
+	(*PortalReadPayloadRequest)(nil),     // 5: api.base.audit.PortalReadPayloadRequest
+	(*AppendRecordsReply)(nil),           // 6: api.base.audit.AppendRecordsReply
+	(*PayloadReply)(nil),                 // 7: api.base.audit.PayloadReply
+	(*QueryRecordsReply)(nil),            // 8: api.base.audit.QueryRecordsReply
 }
 var file_base_audit_v1_plus_portal_service_proto_depIdxs = []int32{
 	0, // 0: api.base.audit.BaseAuditPortalPlus.AppendRecords:input_type -> api.base.audit.AppendRecordsRequest
 	1, // 1: api.base.audit.BaseAuditPortalPlus.ConfirmSoftDelete:input_type -> api.base.audit.ConfirmSoftDeleteRequest
-	2, // 2: api.base.audit.BaseAuditPortalPlus.GetPayload:input_type -> api.base.audit.GetPayloadRequest
-	3, // 3: api.base.audit.BaseAuditPortalPlus.QueryRecords:input_type -> api.base.audit.PortalQueryRecordsRequest
-	4, // 4: api.base.audit.BaseAuditPortalPlus.ReadPayload:input_type -> api.base.audit.PortalReadPayloadRequest
-	5, // 5: api.base.audit.BaseAuditPortalPlus.AppendRecords:output_type -> api.base.audit.AppendRecordsReply
-	5, // 6: api.base.audit.BaseAuditPortalPlus.ConfirmSoftDelete:output_type -> api.base.audit.AppendRecordsReply
-	6, // 7: api.base.audit.BaseAuditPortalPlus.GetPayload:output_type -> api.base.audit.PayloadReply
-	7, // 8: api.base.audit.BaseAuditPortalPlus.QueryRecords:output_type -> api.base.audit.QueryRecordsReply
-	6, // 9: api.base.audit.BaseAuditPortalPlus.ReadPayload:output_type -> api.base.audit.PayloadReply
-	5, // [5:10] is the sub-list for method output_type
-	0, // [0:5] is the sub-list for method input_type
+	2, // 2: api.base.audit.BaseAuditPortalPlus.ConfirmArchiveRestore:input_type -> api.base.audit.ConfirmArchiveRestoreRequest
+	3, // 3: api.base.audit.BaseAuditPortalPlus.GetPayload:input_type -> api.base.audit.GetPayloadRequest
+	4, // 4: api.base.audit.BaseAuditPortalPlus.QueryRecords:input_type -> api.base.audit.PortalQueryRecordsRequest
+	5, // 5: api.base.audit.BaseAuditPortalPlus.ReadPayload:input_type -> api.base.audit.PortalReadPayloadRequest
+	6, // 6: api.base.audit.BaseAuditPortalPlus.AppendRecords:output_type -> api.base.audit.AppendRecordsReply
+	6, // 7: api.base.audit.BaseAuditPortalPlus.ConfirmSoftDelete:output_type -> api.base.audit.AppendRecordsReply
+	6, // 8: api.base.audit.BaseAuditPortalPlus.ConfirmArchiveRestore:output_type -> api.base.audit.AppendRecordsReply
+	7, // 9: api.base.audit.BaseAuditPortalPlus.GetPayload:output_type -> api.base.audit.PayloadReply
+	8, // 10: api.base.audit.BaseAuditPortalPlus.QueryRecords:output_type -> api.base.audit.QueryRecordsReply
+	7, // 11: api.base.audit.BaseAuditPortalPlus.ReadPayload:output_type -> api.base.audit.PayloadReply
+	6, // [6:12] is the sub-list for method output_type
+	0, // [0:6] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

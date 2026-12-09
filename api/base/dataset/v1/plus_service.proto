@@ -1,0 +1,15 @@
+syntax = "proto3";
+package api.base.dataset;
+import "apicommon/v1/common.proto";
+import "base/dataset/v1/plus_message.proto";
+import "google/api/annotations.proto";
+option java_multiple_files = true;
+option java_package = "api.base.dataset";
+option go_package = "github.com/zhixingdx/public/api/base/dataset/v1;dataset";
+
+service BaseDatasetManagePlus {
+  // 设置当前 Realm 的公共数据开放范围
+  rpc SetVisibility(SetVisibilityRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {post: "/api/base/dataset/manage/visibility" body: "*"};
+  }
+}

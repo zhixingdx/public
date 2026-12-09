@@ -1,0 +1,40 @@
+syntax = "proto3";
+package api.base.ontology;
+option go_package = "github.com/zhixingdx/public/api/base/ontology/v1;ontology";
+option java_multiple_files = true;
+option java_package = "api.base.ontology";
+import "google/api/annotations.proto";
+import "base/ontology/v1/plus_message.proto";
+// BaseOntologyPortalPlus 通过认证 HTTP 入口提供已发布且启用的只读动作。
+service BaseOntologyPortalPlus {
+  // [免权限] 查询租户可浏览的目录或领域安全摘要，不授予动作执行权限。
+  rpc ListAgentScopes(ListAgentScopesRequest) returns (ListAgentScopesReply) {
+    option (google.api.http) = {
+      post : "/api/base/ontology/portal/agentScope/list"
+      body : "*"
+    };
+  }
+
+  // [免权限] 发现指定领域中已启用且可执行的发布动作。
+  rpc DiscoverReadActions(DiscoverReadActionsRequest)
+      returns (DiscoverReadActionsReply) {
+    option (google.api.http) = {
+      post : "/api/base/ontology/portal/action/read/discover"
+      body : "*"
+    };
+  }
+  // [免权限] 获取精确发布版本的受控工具描述。
+  rpc GetReadAction(ReadActionRequest) returns (ReadActionReply) {
+    option (google.api.http) = {
+      get : "/api/base/ontology/portal/action/read/detail"
+    };
+  }
+  // [免权限] 以认证后的租户员工身份执行只读动作，业务 owner 继续校验数据范围。
+  rpc ExecuteReadAction(ExecuteReadActionRequest)
+      returns (ExecuteReadActionReply) {
+    option (google.api.http) = {
+      post : "/api/base/ontology/portal/action/read/execute"
+      body : "*"
+    };
+  }
+}

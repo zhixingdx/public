@@ -3,13 +3,16 @@ package audit
 import (
 	"context"
 	"errors"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
 
 	"github.com/zhixingdx/public/api/apicommon/v1"
+	pb "github.com/zhixingdx/public/api/base/audit/v1"
 	"github.com/zhixingdx/public/api/config"
 	log "github.com/zhixingdx/public/pkg/logger/kratoslog"
+	"github.com/zhixingdx/public/pkg/middleware/auth"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
@@ -29,8 +32,9 @@ type DataPolicy struct {
 
 // TenantRecord 冻结真实对象归属；出站租户不从后台 worker 上下文推断。
 type TenantRecord struct {
-	TenantID string
-	Record   *Record
+	TenantID    string
+	Record      *Record
+	ManagePlane bool
 }
 
 // PreparedRecord 保存中央已确认的原存档身份，供源事务提交后确认。
@@ -39,19 +43,33 @@ type PreparedRecord struct {
 	SourceService      string
 	SourceDeploymentID string
 	RecordID           string
+	ManagePlane        bool
+}
+
+// PreparedRestore 保存源库事务已落地的归档恢复事实，供提交后向 base-audit 确认。
+type PreparedRestore struct {
+	TenantID           string
+	SourceService      string
+	SourceDeploymentID string
+	RecordID           string
+	RestoredBizID      string
+	ActorID            string
+	ActorType          string
+	ManagePlane        bool
 }
 
 // Runtime 统一同步存档和有界尽力发送，由接入服务的生命周期管理。
 type Runtime struct {
-	producer *ProducerClient
-	logger   *log.Helper
-	mu       sync.Mutex
-	queue    chan TenantRecord
-	bytes    int
-	closed   bool
-	wg       sync.WaitGroup
-	stop     context.CancelFunc
-	dropped  atomic.Uint64
+	producer         *ProducerClient
+	logger           *log.Helper
+	mu               sync.Mutex
+	queue            chan TenantRecord
+	bytes            int
+	closed           bool
+	wg               sync.WaitGroup
+	stop             context.CancelFunc
+	stopConfirmation context.CancelFunc
+	dropped          atomic.Uint64
 }
 
 // NewRuntime 仅在显式接入服务创建发送 worker，缺少稳定来源时拒绝启动。
@@ -75,6 +93,56 @@ func (r *Runtime) UnscopedTenant() string {
 		return ""
 	}
 	return r.producer.unscopedTenant
+}
+
+// ResolveTenant 按业务资源租户优先、已认证上下文租户次之、无租户配置兜底的顺序解析事件归属租户。
+// 当操作未绑定业务租户（如平台级直传签名或平台级工作流调度）时，可信内网模式优先归属到当前已认证的平台/调用租户；
+// mTLS 证书模式下若当前上下文租户未单独配置工作负载证书，则回退到已绑定证书的 unscopedTenant。
+func (r *Runtime) ResolveTenant(ctx context.Context, resourceTenantID string) string {
+	resourceTenantID = strings.TrimSpace(resourceTenantID)
+	if meta.ValidTenantID(resourceTenantID) {
+		return resourceTenantID
+	}
+	if r == nil {
+		return ""
+	}
+	ctxTenant := auth.StaffTenantID(ctx)
+	if ctxTenant == "" && ctx != nil && !IsManagePlane(ctx) {
+		if tenantID, err := meta.GetTenantID(ctx); err == nil {
+			ctxTenant = strings.TrimSpace(tenantID)
+		}
+	}
+	if meta.ValidTenantID(ctxTenant) && (r.producer == nil || r.producer.routeManage(ctxTenant) != nil) {
+		return ctxTenant
+	}
+	return r.UnscopedTenant()
+}
+
+// ReadOwnPayload 通过生产者既有的连接回读审计正文，按管理面或门户面路由并由 base-audit 校验来源和记录访问。
+func (r *Runtime) ReadOwnPayload(ctx context.Context, tenantID, service, recordID, purpose string) (*pb.PayloadReply, error) {
+	if r.producer.useManage(tenantID, IsManagePlane(ctx)) {
+		client, callCtx, err := r.producer.manageClient(ctx, tenantID)
+		if err != nil {
+			return nil, err
+		}
+		return client.GetPayload(callCtx, &pb.ManageGetPayloadRequest{
+			TenantID: tenantID, RecordID: recordID, Purpose: purpose, SourceService: service, SourceDeploymentID: r.producer.SourceDeploymentID,
+		})
+	}
+	client, callCtx, err := r.producer.tenantClient(ctx, tenantID)
+	if err != nil {
+		return nil, err
+	}
+	return client.GetPayload(callCtx, &pb.GetPayloadRequest{
+		RecordID: recordID, Purpose: purpose, SourceService: service, SourceDeploymentID: r.producer.SourceDeploymentID,
+	})
+}
+
+type serviceActorKey struct{}
+
+// WithServiceActor 由完成调用方鉴权的业务入口设置。生成的实体审计与领域事件共用此服务主体。
+func WithServiceActor(ctx context.Context, service string) context.Context {
+	return context.WithValue(ctx, serviceActorKey{}, service)
 }
 
 // Record 根据源服务上下文冻结事件，不读取或解密业务 DTO。
@@ -105,22 +173,45 @@ func (r *Runtime) Record(ctx context.Context, policy DataPolicy, id, operation s
 		record.CaptureMode = "change_set"
 	}
 	record.Outcome = "success"
-	if actor, err := meta.GetStaffID(ctx); err == nil && actor != "" {
-		record.ActorID = actor
-		record.ActorType = "staff"
-	} else if actor, err := meta.GetUserID(ctx); err == nil && actor != "" {
-		record.ActorID = actor
-		record.ActorType = "user"
-	} else if actor, err := meta.GetStudentID(ctx); err == nil && actor != "" {
-		// 学生入口拥有独立可信身份，不能将其写入误记为后台服务操作；保留已有员工与用户优先级。
-		record.ActorID = actor
-		record.ActorType = "student"
-	} else {
-		record.ActorID = policy.Service
-		record.ActorType = "service"
-	}
+	record.ActorID, record.ActorType = ResolveActor(ctx, policy.Service)
 	SetSourceMetadata(record, r.producer.SourceEnvironment, r.producer.ServiceVersion)
 	return record
+}
+
+// ResolveActor 从可信调用上下文提取操作人标识与类型。
+func ResolveActor(ctx context.Context, fallbackService string) (string, string) {
+	if caller, _ := ctx.Value(serviceActorKey{}).(string); caller != "" {
+		return caller, "service"
+	}
+	if actor, err := meta.GetStaffID(ctx); err == nil && actor != "" {
+		return actor, "staff"
+	}
+	if actor, err := meta.GetUserID(ctx); err == nil && actor != "" {
+		return actor, "user"
+	}
+	if actor, err := meta.GetStudentID(ctx); err == nil && actor != "" {
+		return actor, "student"
+	}
+	return fallbackService, "service"
+}
+
+// NewPreparedRestore 根据当前运行时部署来源与操作人上下文构造恢复确认待办。
+func (r *Runtime) NewPreparedRestore(ctx context.Context, tenantID, service, recordID, restoredBizID string) PreparedRestore {
+	actorID, actorType := ResolveActor(ctx, service)
+	deployment := service + "/default"
+	if r != nil && r.producer != nil && r.producer.SourceDeploymentID != "" {
+		deployment = r.producer.SourceDeploymentID
+	}
+	return PreparedRestore{
+		TenantID:           tenantID,
+		SourceService:      service,
+		SourceDeploymentID: deployment,
+		RecordID:           recordID,
+		RestoredBizID:      restoredBizID,
+		ActorID:            actorID,
+		ActorType:          actorType,
+		ManagePlane:        IsManagePlane(ctx),
+	}
 }
 
 // RecordBytes 在入队和 RPC 前校验实际信封预算；规范化尺寸以单条硬上限保守约束。
@@ -149,6 +240,9 @@ func (r *Runtime) TryAppend(event TenantRecord) {
 	if err != nil || event.TenantID == "" {
 		r.Diagnose("projection")
 		return
+	}
+	if !event.ManagePlane && isMarkedManageEvent(event.Record.EventID) {
+		event.ManagePlane = true
 	}
 	event.Record = proto.Clone(event.Record).(*Record)
 	stage := ""
@@ -179,6 +273,10 @@ func (r *Runtime) Diagnose(stage string) {
 		return
 	}
 	r.dropped.Add(1)
+	r.logDiagnostic(stage)
+}
+
+func (r *Runtime) logDiagnostic(stage string) {
 	if r.logger != nil {
 		r.logger.Warnw("audit_stage", stage)
 	}
@@ -208,7 +306,7 @@ func (r *Runtime) sendLoop(parent context.Context) {
 			r.bytes -= size
 			r.mu.Unlock()
 			ctx, cancel := context.WithTimeout(parent, 4*time.Second)
-			_, err := r.producer.BatchAppend(ctx, event.TenantID, []*Record{event.Record})
+			_, err := r.producer.BatchAppendWithScope(ctx, event.TenantID, event.ManagePlane, []*Record{event.Record})
 			cancel()
 			if err != nil {
 				r.Diagnose("append")
@@ -228,6 +326,9 @@ func (r *Runtime) Close() {
 		return
 	}
 	r.closed = true
+	if r.stopConfirmation != nil {
+		r.stopConfirmation()
+	}
 	close(r.queue)
 	r.mu.Unlock()
 	done := make(chan struct{})
@@ -257,7 +358,11 @@ func (r *Runtime) PrepareSoftDelete(parent context.Context, events []TenantRecor
 		stopCancel()
 		cancel()
 	}()
-	type groupKey struct{ tenant, action string }
+	parentManage := IsManagePlane(parent)
+	type groupKey struct {
+		tenant, action string
+		manage         bool
+	}
 	groups := map[groupKey][]TenantRecord{}
 	order := []groupKey{}
 	for _, event := range events {
@@ -267,10 +372,16 @@ func (r *Runtime) PrepareSoftDelete(parent context.Context, events []TenantRecor
 		if _, err := RecordBytes(event.Record); err != nil {
 			return nil, err
 		}
-		if r.producer.route(event.TenantID) == nil {
+		manage := parentManage || event.ManagePlane || isMarkedManageEvent(event.Record.EventID)
+		if r.producer.useManage(event.TenantID, manage) {
+			if r.producer.routeManage(event.TenantID) == nil {
+				return nil, ErrUnavailable
+			}
+		} else if r.producer.route(event.TenantID) == nil {
 			return nil, ErrUnavailable
 		}
-		key := groupKey{event.TenantID, event.Record.BizCall.GetAction()}
+		event.ManagePlane = manage
+		key := groupKey{event.TenantID, event.Record.BizCall.GetAction(), manage}
 		if _, ok := groups[key]; !ok {
 			order = append(order, key)
 		}
@@ -286,7 +397,7 @@ func (r *Runtime) PrepareSoftDelete(parent context.Context, events []TenantRecor
 			for i, item := range batch {
 				records[i] = item.Record
 			}
-			receipts, err := r.producer.BatchAppend(ctx, batch[0].TenantID, records)
+			receipts, err := r.producer.BatchAppendWithScope(ctx, batch[0].TenantID, key.manage, records)
 			if err != nil || !validReceipts(records, receipts) {
 				return nil, ErrUnavailable
 			}
@@ -299,7 +410,11 @@ func (r *Runtime) PrepareSoftDelete(parent context.Context, events []TenantRecor
 					return nil, ErrInvalidReceipt
 				}
 				record := byEvent[receipt.EventID]
-				prepared = append(prepared, PreparedRecord{TenantID: batch[0].TenantID, SourceService: record.BizCall.Service, SourceDeploymentID: record.SourceDeploymentID, RecordID: receipt.RecordID})
+				prepared = append(prepared, PreparedRecord{
+					TenantID: batch[0].TenantID, SourceService: record.BizCall.Service,
+					SourceDeploymentID: record.SourceDeploymentID, RecordID: receipt.RecordID,
+					ManagePlane: key.manage,
+				})
 			}
 		}
 	}

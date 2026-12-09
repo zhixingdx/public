@@ -1,0 +1,104 @@
+syntax = "proto3";
+package api.base.im;
+
+import "apicommon/v1/biz_call.proto";
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+
+option go_package = "github.com/zhixingdx/public/api/base/im/v1;im";
+option java_multiple_files = true;
+option java_package = "api.base.im";
+
+message Notice {
+  string title = 1 [(buf.validate.field).string.max_len = 255];
+  string content = 2 [(buf.validate.field).string.max_bytes = 16384];
+  string noticeType = 3 [(buf.validate.field).string.max_len = 31];
+  optional string noticeURL = 4 [(buf.validate.field).string.max_len = 2048];
+  google.protobuf.Struct extra = 5;
+  optional string senderName = 6 [(buf.validate.field).string.max_len = 63];
+}
+
+message SystemTenantNotifyRequest {
+  // 助手归属的调用服务由内网 metadata 确定。
+  string svcRole = 2 [(buf.validate.field).string = {min_len: 1, max_len: 31}];
+  repeated string staffIDs = 3 [(buf.validate.field).repeated = {min_items: 1, max_items: 100, unique: true, items: {string: {min_len: 1, max_len: 15}}}];
+  Notice notice = 4 [(buf.validate.field).required = true];
+  string userName = 5 [(buf.validate.field).string.max_len = 63];
+  optional string idempotencyKey = 6 [(buf.validate.field).string.max_len = 128];
+  // 标注通知所属业务，业务对象尚未创建时允许省略 bizId。
+  api.apicommon.BizCall bizCall = 7 [(buf.validate.field).required = true];
+}
+message SystemTenantNotifyReply { repeated string messageIDs = 1; }
+
+message MyStaffIMTokenRequest {
+  // 缺省使用 Web 平台 5。iOS 与 Android 必须使用各自的平台值。
+  optional int32 platformID = 1 [(buf.validate.field).int32 = {in: [1, 2, 5]}];
+}
+message MyStaffIMTokenReply {
+  string imToken = 1;
+  string uid = 2;
+}
+
+message CreateGroupChatConversationRequest {
+  string staffID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string staffTenantID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string name = 3 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+  optional string avatarURL = 4 [(buf.validate.field).string.max_len = 2048];
+  optional string description = 5 [(buf.validate.field).string.max_len = 2048];
+  optional string notice = 6 [(buf.validate.field).string.max_len = 4096];
+  google.protobuf.Struct ext = 7;
+  // 同一群的操作共用 service、action 和 bizId，action 表示群用途。
+  api.apicommon.BizCallRequest bizCall = 10 [(buf.validate.field).required = true];
+}
+message CreateGroupChatConversationReply { bool result = 1; string groupID = 2; }
+
+message DestroyGroupChatConversationRequest {
+  string staffID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string staffTenantID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  api.apicommon.BizCallRequest bizCall = 4 [(buf.validate.field).required = true];
+}
+message DestroyGroupChatConversationReply { bool result = 1; }
+
+message ListConversationMessagesRequest {
+  api.apicommon.BizCallRequest bizCall = 5 [(buf.validate.field).required = true];
+  uint32 pageSize = 2 [(buf.validate.field).uint32.lte = 100];
+  string cursor = 3 [(buf.validate.field).string.max_len = 4096];
+  optional string staffID = 4 [(buf.validate.field).string.max_len = 15];
+}
+message ConversationMessage {
+  string id = 1;
+  string content = 2;
+  int64 sendTimeUnixMS = 3;
+  string staffID = 4;
+}
+message ListConversationMessagesReply {
+  repeated ConversationMessage data = 1;
+  string nextCursor = 2;
+}
+message LookupGroupConversationsRequest {
+  repeated api.apicommon.BizCallRequest bizCalls = 2 [(buf.validate.field).repeated = {min_items: 1, max_items: 100}];
+}
+message GroupConversation {
+  string conversationID = 2;
+  api.apicommon.BizCall bizCall = 3;
+}
+message LookupGroupConversationsReply { repeated GroupConversation data = 1; }
+
+message LookupNotificationRequest {
+  string messageID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 128}];
+  string senderUID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 80}];
+  string receiverUID = 3 [(buf.validate.field).string = {min_len: 1, max_len: 80}];
+  api.apicommon.BizCall bizCall = 4 [(buf.validate.field).required = true];
+}
+message LookupNotificationReply {
+  Notice notice = 1;
+  string sender = 2;
+  string receiver = 3;
+}
+
+message AddGroupMemberRequest {
+  string staffID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string staffTenantID = 3 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  api.apicommon.BizCallRequest bizCall = 4 [(buf.validate.field).required = true];
+}
+message AddGroupMemberReply { string groupID = 1; }

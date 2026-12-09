@@ -1,0 +1,34 @@
+syntax = "proto3";
+package api.base.workflow;
+
+import "base/workflow/v1/auto_message.proto";
+import "base/workflow/v1/plus_message.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/zhixingdx/public/api/base/workflow/v1;workflow";
+option java_multiple_files = true;
+option java_package = "api.base.workflow";
+
+// InstanceRuntimeReply 聚合实例精确快照、节点投影和脱敏事件时间线。
+message InstanceRuntimeReply {
+  InstanceDetailReply instance = 1;
+  repeated InstanceEventDetailReply events = 2;
+  bool temporalReachable = 3;
+  string warning = 4;
+  int64 eventCount = 5;
+  bool eventsHasMore = 6;
+}
+
+// InstanceRuntimeEventListReply 返回稳定页码和事件总量。
+message InstanceRuntimeEventListReply {
+  repeated InstanceEventDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message StartManagedInstanceRequest {
+  string businessTenantID = 1 [(buf.validate.field).string.max_len = 63];
+  StartInstanceRequest instance = 2 [(buf.validate.field).required = true];
+}

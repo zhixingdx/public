@@ -1,0 +1,46 @@
+syntax = "proto3";
+package api.base.dataset;
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+option java_multiple_files = true;
+option java_package = "api.base.dataset";
+option go_package = "github.com/zhixingdx/public/api/base/dataset/v1;dataset";
+
+// 范围属于稳定资源，同一 Realm 的所有版本共享一次授权决定。
+message SetVisibilityRequest {
+  string kind = 1 [(buf.validate.field).string = {in: ["dictionary", "object", "schema", "region"]}];
+  string id = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string visibilityScope = 3 [(buf.validate.field).string = {in: ["internal", "tenants", "cross", "public"]}];
+  repeated string visibleTenants = 4 [(buf.validate.field).repeated = {max_items: 1000, items: {string: {min_len: 1, max_len: 63}}}];
+}
+message ReadDatasetRequest {
+  string kind = 1 [(buf.validate.field).string = {in: ["dictionary", "object", "schema"]}];
+  string name = 2 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
+  optional string versionID = 3 [(buf.validate.field).string = {max_len: 31}];
+}
+message PublishedDatasetReply {
+  string kind = 1;
+  string name = 2;
+  string title = 3;
+  string versionID = 4;
+  int64 revision = 5;
+  repeated google.protobuf.Struct options = 6;
+  google.protobuf.Struct content = 7;
+  google.protobuf.Struct schema = 8;
+}
+message RegionChildrenRequest {
+  // 空父编码仅查询国家和地区；非空时仅查询该编码的直接下级。
+  string parentCode = 1 [(buf.validate.field).string = {max_len: 31}];
+  int32 limit = 2 [(buf.validate.field).int32 = {gte: 0, lte: 250}];
+  int32 offset = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100000}];
+}
+message RegionCodesRequest {
+  repeated string codes = 1 [(buf.validate.field).repeated = {min_items: 1, max_items: 200, items: {string: {min_len: 1, max_len: 31}}}];
+}
+message RegionItem {
+  string code = 1;
+  string parentCode = 2;
+  string level = 3;
+  string title = 4;
+}
+message RegionItemsReply { repeated RegionItem data = 1; bool hasMore = 2; }

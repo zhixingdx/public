@@ -17,7 +17,7 @@ message MailCaptchaDetailReply {
   string id = 1;
   // 脱敏收件目标
   string target = 5;
-  //
+  // 验证码挑战标识
   string challengeID = 6;
   // 发起者类型：user、staff 或认证服务 service
   string actorType = 10;
@@ -65,67 +65,10 @@ message MultiMailCaptchaRequest {
   string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
-message QueryMailCaptchaRequest {
-  // ID
-  optional string id = 1;
-  // 脱敏收件目标
-  optional string target = 5;
-  //
-  optional string challengeID = 6;
-  // 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
-  optional string actorType = 10 [(buf.validate.field).string = {
-    in: [
-      "user",
-      "staff",
-      "service"
-    ]
-  }];
-  // 发起人员或认证服务的 ID
-  optional string actorID = 11;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 租户 ID
-  string tenantID = 205;
-  // 服务
-  optional string service = 227;
-  // 操作
-  optional string action = 228;
-  // 业务 ID
-  optional string bizID = 229;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 业务 ID 包含
-  repeated string bizIDIn = 5081;
-  // 业务 ID 不包含
-  repeated string bizIDNotIn = 5082;
-
-  // 条数
-  optional int32 limit = 101;
-  // 偏移数
-  optional int64 offset = 102;
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
 message ListMailCaptchaRequest {
   // ID
   optional string id = 1;
-  // 脱敏收件目标
-  optional string target = 5;
-  //
+  // 验证码挑战标识
   optional string challengeID = 6;
   // 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
   optional string actorType = 10 [(buf.validate.field).string = {
@@ -168,9 +111,12 @@ message ListMailCaptchaRequest {
   repeated string bizIDNotIn = 5082;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -180,7 +126,7 @@ message PhoneCaptchaDetailReply {
   string id = 1;
   // 脱敏收件目标
   string target = 5;
-  //
+  // 验证码挑战标识
   string challengeID = 6;
   // 发起者类型：user、staff 或认证服务 service
   string actorType = 10;
@@ -228,67 +174,10 @@ message MultiPhoneCaptchaRequest {
   string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
-message QueryPhoneCaptchaRequest {
-  // ID
-  optional string id = 1;
-  // 脱敏收件目标
-  optional string target = 5;
-  //
-  optional string challengeID = 6;
-  // 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
-  optional string actorType = 10 [(buf.validate.field).string = {
-    in: [
-      "user",
-      "staff",
-      "service"
-    ]
-  }];
-  // 发起人员或认证服务的 ID
-  optional string actorID = 11;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 租户 ID
-  string tenantID = 205;
-  // 服务
-  optional string service = 227;
-  // 操作
-  optional string action = 228;
-  // 业务 ID
-  optional string bizID = 229;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 业务 ID 包含
-  repeated string bizIDIn = 5081;
-  // 业务 ID 不包含
-  repeated string bizIDNotIn = 5082;
-
-  // 条数
-  optional int32 limit = 101;
-  // 偏移数
-  optional int64 offset = 102;
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
 message ListPhoneCaptchaRequest {
   // ID
   optional string id = 1;
-  // 脱敏收件目标
-  optional string target = 5;
-  //
+  // 验证码挑战标识
   optional string challengeID = 6;
   // 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
   optional string actorType = 10 [(buf.validate.field).string = {
@@ -331,9 +220,12 @@ message ListPhoneCaptchaRequest {
   repeated string bizIDNotIn = 5082;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
@@ -341,9 +233,9 @@ message ListPhoneCaptchaRequest {
 message SensitiveWordDetailReply {
   // ID
   string id = 1;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 6;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 7;
   // 创建时间
   int64 createTime = 201;
@@ -369,9 +261,9 @@ message SensitiveWordMultiReply {
 message SensitiveWordRowsItem {
   // ID
   string id = 1;
-  //
+  // 当前草稿版本 ID
   optional string draftVersionID = 6;
-  //
+  // 当前生效发布版本 ID
   optional string publishedVersionID = 7;
   // 创建时间
   int64 createTime = 201;
@@ -416,132 +308,9 @@ message MultiSensitiveWordRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
-message QuerySensitiveWordRequest {
-  // ID
-  optional string id = 1;
-  //
-  optional string draftVersionID = 6;
-  //
-  optional string publishedVersionID = 7;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-  // 创建人
-  optional string creatorByStaff = 220;
-  // 更新人
-  optional string updaterByStaff = 221;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-  // 创建人 不等于
-  optional string creatorByStaffNot = 4900;
-  // 创建人 包含
-  repeated string creatorByStaffIn = 4901;
-  // 创建人 不包含
-  repeated string creatorByStaffNotIn = 4902;
-  // 更新人 不等于
-  optional string updaterByStaffNot = 4920;
-  // 更新人 包含
-  repeated string updaterByStaffIn = 4921;
-  // 更新人 不包含
-  repeated string updaterByStaffNotIn = 4922;
-
-  // 条数
-  optional int32 limit = 101;
-  // 偏移数
-  optional int64 offset = 102;
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message ListSensitiveWordRequest {
-  // ID
-  optional string id = 1;
-  //
-  optional string draftVersionID = 6;
-  //
-  optional string publishedVersionID = 7;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-  // 创建人
-  optional string creatorByStaff = 220;
-  // 更新人
-  optional string updaterByStaff = 221;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-  // 创建人 不等于
-  optional string creatorByStaffNot = 4900;
-  // 创建人 包含
-  repeated string creatorByStaffIn = 4901;
-  // 创建人 不包含
-  repeated string creatorByStaffNotIn = 4902;
-  // 更新人 不等于
-  optional string updaterByStaffNot = 4920;
-  // 更新人 包含
-  repeated string updaterByStaffIn = 4921;
-  // 更新人 不包含
-  repeated string updaterByStaffNotIn = 4922;
-
-  // 页码
-  optional int32 page = 103;
-  // 每页条数
-  optional int32 pageSize = 104;
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
 message SensitiveWordDraftInput {
   // [必填] 完整词条列表，含 word、scene、enabled 及可选 remark
   repeated google.protobuf.Struct entries = 3 [(buf.validate.field).required = true];
-}
-
-message AddSensitiveWordRequest {
-  // 首个草稿完整 payload
-  SensitiveWordDraftInput draft = 20 [(buf.validate.field).required = true];
 }
 
 message AddSensitiveWordDraftRequest {
@@ -576,7 +345,7 @@ message ActivateSensitiveWordVersionRequest {
 message SensitiveWordVersionDetailReply {
   // ID
   string id = 1;
-  //
+  // 所属词库标识
   string sensitiveWordID = 2;
   // 完整词条列表，含 word、scene、enabled 及可选 remark
   repeated google.protobuf.Struct entries = 3;
@@ -609,7 +378,7 @@ message SensitiveWordVersionMultiReply {
 message SensitiveWordVersionRowsItem {
   // ID
   string id = 1;
-  //
+  // 所属词库标识
   string sensitiveWordID = 2;
   // 创建时间
   int64 createTime = 201;
@@ -659,111 +428,10 @@ message MultiSensitiveWordVersionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
-message QuerySensitiveWordVersionRequest {
-  // ID
-  optional string id = 1;
-  //
-  optional string sensitiveWordID = 2;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-  // 创建人
-  optional string creatorByStaff = 220;
-  // 更新人
-  optional string updaterByStaff = 221;
-  // 资源内单调递增修订号
-  optional int64 revision = 239;
-  // 版本生命周期 取值:draft,published,deprecated
-  optional string status = 240 [(buf.validate.field).string = {
-    in: [
-      "draft",
-      "published",
-      "deprecated"
-    ]
-  }];
-  // 完整 payload 规范化 SHA-256
-  optional string contentHash = 241;
-  // 发布时间
-  optional int64 publishedTime = 242;
-  // 发布员工 ID
-  optional string publishedByStaff = 243;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  //  包含
-  repeated string sensitiveWordIDIn = 541;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-  // 创建人 不等于
-  optional string creatorByStaffNot = 4900;
-  // 创建人 包含
-  repeated string creatorByStaffIn = 4901;
-  // 创建人 不包含
-  repeated string creatorByStaffNotIn = 4902;
-  // 更新人 不等于
-  optional string updaterByStaffNot = 4920;
-  // 更新人 包含
-  repeated string updaterByStaffIn = 4921;
-  // 更新人 不包含
-  repeated string updaterByStaffNotIn = 4922;
-  // 资源内单调递增修订号 包含
-  repeated int64 revisionIn = 5281;
-  // 资源内单调递增修订号 不包含
-  repeated int64 revisionNotIn = 5282;
-  // 资源内单调递增修订号 大于
-  optional int64 revisionGt = 5283;
-  // 资源内单调递增修订号 大于等于
-  optional int64 revisionGte = 5284;
-  // 资源内单调递增修订号 小于
-  optional int64 revisionLt = 5285;
-  // 资源内单调递增修订号 小于等于
-  optional int64 revisionLte = 5286;
-  // 版本生命周期 包含 单项取值:draft,published,deprecated
-  repeated string statusIn = 5301;
-  // 版本生命周期 不包含 单项取值:draft,published,deprecated
-  repeated string statusNotIn = 5302;
-  // 完整 payload 规范化 SHA-256 包含
-  repeated string contentHashIn = 5321;
-  // 发布时间 大于
-  optional int64 publishedTimeGt = 5343;
-  // 发布时间 大于等于
-  optional int64 publishedTimeGte = 5344;
-  // 发布时间 小于
-  optional int64 publishedTimeLt = 5345;
-  // 发布时间 小于等于
-  optional int64 publishedTimeLte = 5346;
-
-  // 条数
-  optional int32 limit = 101;
-  // 偏移数
-  optional int64 offset = 102;
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
 message ListSensitiveWordVersionRequest {
   // ID
   optional string id = 1;
-  //
+  // 所属词库标识
   optional string sensitiveWordID = 2;
   // 创建时间
   optional int64 createTime = 201;
@@ -796,7 +464,7 @@ message ListSensitiveWordVersionRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  //  包含
+  // 所属词库标识 包含
   repeated string sensitiveWordIDIn = 541;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -854,14 +522,12 @@ message ListSensitiveWordVersionRequest {
   optional int64 publishedTimeLte = 5346;
 
   // 页码
-  optional int32 page = 103;
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
   // 每页条数
-  optional int32 pageSize = 104;
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message EditSensitiveWordVersionMetadataRequest {
-  // Version ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
 }

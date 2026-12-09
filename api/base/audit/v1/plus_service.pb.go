@@ -25,25 +25,43 @@ var File_base_audit_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_audit_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	" base/audit/v1/plus_service.proto\x12\x0eapi.base.audit\x1a\x1cgoogle/api/annotations.proto\x1a base/audit/v1/plus_message.proto2\xbc\x02\n" +
-	"\x13BaseAuditManagePlus\x12\x91\x01\n" +
+	" base/audit/v1/plus_service.proto\x12\x0eapi.base.audit\x1a\x1cgoogle/api/annotations.proto\x1a base/audit/v1/plus_message.proto2\xcc\x05\n" +
+	"\x13BaseAuditManagePlus\x12_\n" +
+	"\rAppendRecords\x12*.api.base.audit.ManageAppendRecordsRequest\x1a\".api.base.audit.AppendRecordsReply\x12g\n" +
+	"\x11ConfirmSoftDelete\x12..api.base.audit.ManageConfirmSoftDeleteRequest\x1a\".api.base.audit.AppendRecordsReply\x12o\n" +
+	"\x15ConfirmArchiveRestore\x122.api.base.audit.ManageConfirmArchiveRestoreRequest\x1a\".api.base.audit.AppendRecordsReply\x12S\n" +
+	"\n" +
+	"GetPayload\x12'.api.base.audit.ManageGetPayloadRequest\x1a\x1c.api.base.audit.PayloadReply\x12\x91\x01\n" +
 	"\fQueryRecords\x12).api.base.audit.ManageQueryRecordsRequest\x1a!.api.base.audit.QueryRecordsReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/audit/manage/plus/record/query\x12\x90\x01\n" +
 	"\vReadPayload\x12(.api.base.audit.ManageReadPayloadRequest\x1a\x1c.api.base.audit.PayloadReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/audit/manage/plus/record/readPayloadBG\n" +
 	"\x0eapi.base.auditP\x01Z3github.com/zhixingdx/public/api/base/audit/v1;auditb\x06proto3"
 
 var file_base_audit_v1_plus_service_proto_goTypes = []any{
-	(*ManageQueryRecordsRequest)(nil), // 0: api.base.audit.ManageQueryRecordsRequest
-	(*ManageReadPayloadRequest)(nil),  // 1: api.base.audit.ManageReadPayloadRequest
-	(*QueryRecordsReply)(nil),         // 2: api.base.audit.QueryRecordsReply
-	(*PayloadReply)(nil),              // 3: api.base.audit.PayloadReply
+	(*ManageAppendRecordsRequest)(nil),         // 0: api.base.audit.ManageAppendRecordsRequest
+	(*ManageConfirmSoftDeleteRequest)(nil),     // 1: api.base.audit.ManageConfirmSoftDeleteRequest
+	(*ManageConfirmArchiveRestoreRequest)(nil), // 2: api.base.audit.ManageConfirmArchiveRestoreRequest
+	(*ManageGetPayloadRequest)(nil),            // 3: api.base.audit.ManageGetPayloadRequest
+	(*ManageQueryRecordsRequest)(nil),          // 4: api.base.audit.ManageQueryRecordsRequest
+	(*ManageReadPayloadRequest)(nil),           // 5: api.base.audit.ManageReadPayloadRequest
+	(*AppendRecordsReply)(nil),                 // 6: api.base.audit.AppendRecordsReply
+	(*PayloadReply)(nil),                       // 7: api.base.audit.PayloadReply
+	(*QueryRecordsReply)(nil),                  // 8: api.base.audit.QueryRecordsReply
 }
 var file_base_audit_v1_plus_service_proto_depIdxs = []int32{
-	0, // 0: api.base.audit.BaseAuditManagePlus.QueryRecords:input_type -> api.base.audit.ManageQueryRecordsRequest
-	1, // 1: api.base.audit.BaseAuditManagePlus.ReadPayload:input_type -> api.base.audit.ManageReadPayloadRequest
-	2, // 2: api.base.audit.BaseAuditManagePlus.QueryRecords:output_type -> api.base.audit.QueryRecordsReply
-	3, // 3: api.base.audit.BaseAuditManagePlus.ReadPayload:output_type -> api.base.audit.PayloadReply
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	0, // 0: api.base.audit.BaseAuditManagePlus.AppendRecords:input_type -> api.base.audit.ManageAppendRecordsRequest
+	1, // 1: api.base.audit.BaseAuditManagePlus.ConfirmSoftDelete:input_type -> api.base.audit.ManageConfirmSoftDeleteRequest
+	2, // 2: api.base.audit.BaseAuditManagePlus.ConfirmArchiveRestore:input_type -> api.base.audit.ManageConfirmArchiveRestoreRequest
+	3, // 3: api.base.audit.BaseAuditManagePlus.GetPayload:input_type -> api.base.audit.ManageGetPayloadRequest
+	4, // 4: api.base.audit.BaseAuditManagePlus.QueryRecords:input_type -> api.base.audit.ManageQueryRecordsRequest
+	5, // 5: api.base.audit.BaseAuditManagePlus.ReadPayload:input_type -> api.base.audit.ManageReadPayloadRequest
+	6, // 6: api.base.audit.BaseAuditManagePlus.AppendRecords:output_type -> api.base.audit.AppendRecordsReply
+	6, // 7: api.base.audit.BaseAuditManagePlus.ConfirmSoftDelete:output_type -> api.base.audit.AppendRecordsReply
+	6, // 8: api.base.audit.BaseAuditManagePlus.ConfirmArchiveRestore:output_type -> api.base.audit.AppendRecordsReply
+	7, // 9: api.base.audit.BaseAuditManagePlus.GetPayload:output_type -> api.base.audit.PayloadReply
+	8, // 10: api.base.audit.BaseAuditManagePlus.QueryRecords:output_type -> api.base.audit.QueryRecordsReply
+	7, // 11: api.base.audit.BaseAuditManagePlus.ReadPayload:output_type -> api.base.audit.PayloadReply
+	6, // [6:12] is the sub-list for method output_type
+	0, // [0:6] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

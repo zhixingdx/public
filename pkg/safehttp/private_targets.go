@@ -1,6 +1,7 @@
 package safehttp
 
 import (
+	"context"
 	"fmt"
 	"net"
 	"net/http"
@@ -20,6 +21,18 @@ func NewPublicClientWithPrivateTargets(timeout time.Duration, targets map[string
 	}
 	dialer := &net.Dialer{Timeout: publicHTTPDialTimeout, KeepAlive: publicHTTPKeepAlive}
 	return newPublicClientWithNetwork(timeout, net.DefaultResolver, dialer, policy), nil
+}
+
+// NewPublicDialContextWithPrivateTargets 构造带公网 DNS 重绑定阻断与私网白名单校验的安全拨号函数（供 WSS 出站连接复用）。
+func NewPublicDialContextWithPrivateTargets(targets map[string][]string) (func(ctx context.Context, network, address string) (net.Conn, error), error) {
+	policy, err := parsePrivateTargets(targets)
+	if err != nil {
+		return nil, err
+	}
+	dialer := &net.Dialer{Timeout: publicHTTPDialTimeout, KeepAlive: publicHTTPKeepAlive}
+	return func(ctx context.Context, network, address string) (net.Conn, error) {
+		return dialPublicAddress(ctx, network, address, net.DefaultResolver, dialer, policy)
+	}, nil
 }
 
 // parsePrivateTargets 拒绝通配域名和非私网范围，避免误配置扩大出站访问边界。

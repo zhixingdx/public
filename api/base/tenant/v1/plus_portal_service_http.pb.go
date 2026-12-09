@@ -21,11 +21,10 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationBaseTenantPortalPlusAddJoin = "/api.base.tenant.BaseTenantPortalPlus/AddJoin"
 const OperationBaseTenantPortalPlusApproveCoopRelation = "/api.base.tenant.BaseTenantPortalPlus/ApproveCoopRelation"
-const OperationBaseTenantPortalPlusDelOneJoin = "/api.base.tenant.BaseTenantPortalPlus/DelOneJoin"
+const OperationBaseTenantPortalPlusDelJoin = "/api.base.tenant.BaseTenantPortalPlus/DelJoin"
 const OperationBaseTenantPortalPlusDetailJoin = "/api.base.tenant.BaseTenantPortalPlus/DetailJoin"
 const OperationBaseTenantPortalPlusDetailMyCoopRelationApproval = "/api.base.tenant.BaseTenantPortalPlus/DetailMyCoopRelationApproval"
 const OperationBaseTenantPortalPlusDetailMyInitiatedCoopRelation = "/api.base.tenant.BaseTenantPortalPlus/DetailMyInitiatedCoopRelation"
-const OperationBaseTenantPortalPlusDetailPublicTenant = "/api.base.tenant.BaseTenantPortalPlus/DetailPublicTenant"
 const OperationBaseTenantPortalPlusDetailTenantProfile = "/api.base.tenant.BaseTenantPortalPlus/DetailTenantProfile"
 const OperationBaseTenantPortalPlusEditJoin = "/api.base.tenant.BaseTenantPortalPlus/EditJoin"
 const OperationBaseTenantPortalPlusEditTenantInfo = "/api.base.tenant.BaseTenantPortalPlus/EditTenantInfo"
@@ -37,16 +36,14 @@ const OperationBaseTenantPortalPlusGetMyDirectParentTenants = "/api.base.tenant.
 const OperationBaseTenantPortalPlusGetPartnerTenants = "/api.base.tenant.BaseTenantPortalPlus/GetPartnerTenants"
 const OperationBaseTenantPortalPlusGetSelectableCoopTenants = "/api.base.tenant.BaseTenantPortalPlus/GetSelectableCoopTenants"
 const OperationBaseTenantPortalPlusGetTenantInfo = "/api.base.tenant.BaseTenantPortalPlus/GetTenantInfo"
-const OperationBaseTenantPortalPlusGetTenantTimeZone = "/api.base.tenant.BaseTenantPortalPlus/GetTenantTimeZone"
 const OperationBaseTenantPortalPlusInitiateCoopRelation = "/api.base.tenant.BaseTenantPortalPlus/InitiateCoopRelation"
 const OperationBaseTenantPortalPlusListCrossTenant = "/api.base.tenant.BaseTenantPortalPlus/ListCrossTenant"
 const OperationBaseTenantPortalPlusListJoin = "/api.base.tenant.BaseTenantPortalPlus/ListJoin"
-const OperationBaseTenantPortalPlusListMyTenantHierarchy = "/api.base.tenant.BaseTenantPortalPlus/ListMyTenantHierarchy"
-const OperationBaseTenantPortalPlusListPublicTenant = "/api.base.tenant.BaseTenantPortalPlus/ListPublicTenant"
+const OperationBaseTenantPortalPlusListMyHierarchy = "/api.base.tenant.BaseTenantPortalPlus/ListMyHierarchy"
 const OperationBaseTenantPortalPlusQueryCoopRelationAndParent = "/api.base.tenant.BaseTenantPortalPlus/QueryCoopRelationAndParent"
 const OperationBaseTenantPortalPlusQueryCrossTenant = "/api.base.tenant.BaseTenantPortalPlus/QueryCrossTenant"
-const OperationBaseTenantPortalPlusQueryPublicTenant = "/api.base.tenant.BaseTenantPortalPlus/QueryPublicTenant"
 const OperationBaseTenantPortalPlusReadTenantContact = "/api.base.tenant.BaseTenantPortalPlus/ReadTenantContact"
+const OperationBaseTenantPortalPlusSearchTenants = "/api.base.tenant.BaseTenantPortalPlus/SearchTenants"
 const OperationBaseTenantPortalPlusWithdrawCoopRelation = "/api.base.tenant.BaseTenantPortalPlus/WithdrawCoopRelation"
 
 type BaseTenantPortalPlusHTTPServer interface {
@@ -54,77 +51,68 @@ type BaseTenantPortalPlusHTTPServer interface {
 	AddJoin(context.Context, *AddTenantPortalRequest) (*JoinPortalDetailReply, error)
 	// ApproveCoopRelation 审批协作关系申请
 	ApproveCoopRelation(context.Context, *ApproveCoopRelationRequest) (*v1.Bool, error)
-	// DelOneJoin [免鉴权] 删除租户注册信息
-	DelOneJoin(context.Context, *OneJoinRequest) (*v1.BigNum, error)
+	// DelJoin [免鉴权] 按 ID 集合归档删除本人申请，返回实际删除数
+	DelJoin(context.Context, *MultiJoinRequest) (*v1.BigNum, error)
 	// DetailJoin [免鉴权] 获取租户注册信息
 	DetailJoin(context.Context, *OneJoinRequest) (*JoinPortalDetailReply, error)
 	// DetailMyCoopRelationApproval 查看分配给当前租户的审批详情和所属侧审批链
 	DetailMyCoopRelationApproval(context.Context, *OneCoopRelationApprovalRequest) (*MyCoopRelationApprovalDetailReply, error)
 	// DetailMyInitiatedCoopRelation 查看当前租户发起的协作关系申请详情和双侧审批链
 	DetailMyInitiatedCoopRelation(context.Context, *OneCoopRelationRequestRequest) (*MyInitiatedCoopRelationDetailReply, error)
-	// DetailPublicTenant [免鉴权] 公开租户详情
-	DetailPublicTenant(context.Context, *OneTenantRequest) (*TenantPortalPublicDetailReply, error)
-	// DetailTenantProfile 已登录员工查询权限范围内的单位资料。
+	// DetailTenantProfile [免权限] 已登录员工查询权限范围内的单位资料。
 	DetailTenantProfile(context.Context, *OneTenantRequest) (*TenantProfileDetailReply, error)
 	// EditJoin [免鉴权] 编辑租户注册信息
 	EditJoin(context.Context, *EditJoinPortalRequest) (*JoinPortalDetailReply, error)
 	// EditTenantInfo 修改租户信息
 	EditTenantInfo(context.Context, *EditTenantPortalRequest) (*TenantPortalDetailReply, error)
-	// GetAccessibleTenants [免鉴权] 获取所有可访问的租户公开信息
-	GetAccessibleTenants(context.Context, *emptypb.Empty) (*TenantPublicMultiReply, error)
+	// GetAccessibleTenants [免权限] 获取所有可访问的租户公开信息
+	GetAccessibleTenants(context.Context, *emptypb.Empty) (*AccessibleTenantsReply, error)
 	// GetAllowTenants 查询当前+下级+协作租户（可选参数 action 当 action
 	// 不为空时，进一步判断具体的权限)
 	GetAllowTenants(context.Context, *QueryTenantRangeRequest) (*QueryTenantRangeResponse, error)
-	// GetChildrenTenants 查询下级租户 （上级租户默认拥有所有租户的权限）
+	// GetChildrenTenants [免权限] 查询下级租户 （上级租户默认拥有所有租户的权限）
 	GetChildrenTenants(context.Context, *emptypb.Empty) (*QueryTenantRangeResponse, error)
-	// GetKindsMap 获取租户类型
+	// GetKindsMap [免权限] 获取租户类型
 	GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error)
-	// GetMyDirectParentTenants 查询我的直接上级单位
+	// GetMyDirectParentTenants [免权限] 查询我的直接上级单位
 	GetMyDirectParentTenants(context.Context, *emptypb.Empty) (*TenantRelationBriefMultiReply, error)
 	// GetPartnerTenants 查询协作租户 （可选参数 action 当 action 不为空时，进一步判断具体的权限)
 	GetPartnerTenants(context.Context, *QueryTenantRangeRequest) (*QueryTenantRangeResponse, error)
 	// GetSelectableCoopTenants 查询当前租户可选择的协作单位
 	GetSelectableCoopTenants(context.Context, *emptypb.Empty) (*SelectableCoopTenantMultiReply, error)
-	// GetTenantInfo 获取当前租户的普通资料，联系方式只返回掩码。
+	// GetTenantInfo [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
 	GetTenantInfo(context.Context, *emptypb.Empty) (*TenantPortalDetailReply, error)
-	// GetTenantTimeZone 获取租户时区
-	GetTenantTimeZone(context.Context, *TenantTimeZoneRequest) (*TenantTimeZoneResponse, error)
 	// InitiateCoopRelation 发起建立或解除协作关系申请
 	InitiateCoopRelation(context.Context, *InitiateCoopRelationRequest) (*v1.Str, error)
 	// ListCrossTenant 获取跨租户租户列表
-	ListCrossTenant(context.Context, *ListTenantRequest) (*TenantCrossListReply, error)
+	ListCrossTenant(context.Context, *ListCrossTenantPortalRequest) (*TenantCrossListReply, error)
 	// ListJoin [免鉴权] 获取租户注册列表
 	ListJoin(context.Context, *ListJoinRequest) (*JoinPortalListReply, error)
-	// ListMyTenantHierarchy 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
-	ListMyTenantHierarchy(context.Context, *ListMyTenantHierarchyRequest) (*TenantHierarchyReply, error)
-	// ListPublicTenant [免鉴权] 获取公开租户列表
-	ListPublicTenant(context.Context, *ListTenantPortalRequest) (*TenantPortalPublicListReply, error)
+	// ListMyHierarchy 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
+	ListMyHierarchy(context.Context, *ListMyHierarchyRequest) (*HierarchyReply, error)
 	// QueryCoopRelationAndParent 查询当前租户下的上级单位、协作单位、下级单位
 	QueryCoopRelationAndParent(context.Context, *emptypb.Empty) (*RelationPortalMultiReply, error)
 	// QueryCrossTenant 查询跨租户租户
-	QueryCrossTenant(context.Context, *QueryTenantRequest) (*QueryTenantRangeResponse, error)
-	// QueryPublicTenant [免鉴权] 查询公开租户
-	QueryPublicTenant(context.Context, *QueryTenantPortalRequest) (*TenantPortalPublicMultiReply, error)
+	QueryCrossTenant(context.Context, *QueryCrossTenantPortalRequest) (*QueryTenantRangeResponse, error)
 	// ReadTenantContact 当前单位联系方式原值，单独授权并同步审计。
 	ReadTenantContact(context.Context, *emptypb.Empty) (*TenantContactReply, error)
+	// SearchTenants [免鉴权] 登录前按名称查找允许发现的租户。
+	SearchTenants(context.Context, *SearchTenantsRequest) (*SearchTenantsReply, error)
 	// WithdrawCoopRelation 撤回协作关系申请
 	WithdrawCoopRelation(context.Context, *WithdrawCoopRelationRequest) (*v1.Bool, error)
 }
 
 func RegisterBaseTenantPortalPlusHTTPServer(s *http.Server, srv BaseTenantPortalPlusHTTPServer) {
 	r := s.Route("/")
-	r.Handle("POST", "/api/base/tenant/portal/tenant/hierarchy/list", _BaseTenantPortalPlus_ListMyTenantHierarchy0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/tenant/portal/tenant/timeZone", _BaseTenantPortalPlus_GetTenantTimeZone0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/portal/tenant/hierarchy/list", _BaseTenantPortalPlus_ListMyHierarchy0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/portal/kinds", _BaseTenantPortalPlus_GetKindsMap0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/portal/tenant/profile/detail", _BaseTenantPortalPlus_DetailTenantProfile0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/tenant/portal/tenant/public/detail", _BaseTenantPortalPlus_DetailPublicTenant0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/tenant/portal/tenant/public/query", _BaseTenantPortalPlus_QueryPublicTenant0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/tenant/portal/tenant/public/list", _BaseTenantPortalPlus_ListPublicTenant0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/portal/tenant/search", _BaseTenantPortalPlus_SearchTenants0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/portal/tenant/join/add", _BaseTenantPortalPlus_AddJoin0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/portal/tenant/join/edit", _BaseTenantPortalPlus_EditJoin1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/portal/tenant/join/detail", _BaseTenantPortalPlus_DetailJoin1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/portal/tenant/join/list", _BaseTenantPortalPlus_ListJoin1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/tenant/portal/tenant/join/delOne", _BaseTenantPortalPlus_DelOneJoin1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/portal/tenant/join/del", _BaseTenantPortalPlus_DelJoin1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/portal/tenant/contact", _BaseTenantPortalPlus_ReadTenantContact0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/portal/tenant/info", _BaseTenantPortalPlus_GetTenantInfo0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/portal/tenant/edit", _BaseTenantPortalPlus_EditTenantInfo0_HTTP_Handler(srv))
@@ -144,40 +132,21 @@ func RegisterBaseTenantPortalPlusHTTPServer(s *http.Server, srv BaseTenantPortal
 	r.Handle("GET", "/api/base/tenant/portal/coop/relation/approval/detail", _BaseTenantPortalPlus_DetailMyCoopRelationApproval0_HTTP_Handler(srv))
 }
 
-func _BaseTenantPortalPlus_ListMyTenantHierarchy0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BaseTenantPortalPlus_ListMyHierarchy0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in ListMyTenantHierarchyRequest
+		var in ListMyHierarchyRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseTenantPortalPlusListMyTenantHierarchy)
+		http.SetOperation(ctx, OperationBaseTenantPortalPlusListMyHierarchy)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListMyTenantHierarchy(ctx, req.(*ListMyTenantHierarchyRequest))
+			return srv.ListMyHierarchy(ctx, req.(*ListMyHierarchyRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TenantHierarchyReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseTenantPortalPlus_GetTenantTimeZone0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in TenantTimeZoneRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantPortalPlusGetTenantTimeZone)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetTenantTimeZone(ctx, req.(*TenantTimeZoneRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TenantTimeZoneResponse)
+		reply := out.(*HierarchyReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -220,59 +189,21 @@ func _BaseTenantPortalPlus_DetailTenantProfile0_HTTP_Handler(srv BaseTenantPorta
 	}
 }
 
-func _BaseTenantPortalPlus_DetailPublicTenant0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BaseTenantPortalPlus_SearchTenants0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneTenantRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantPortalPlusDetailPublicTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailPublicTenant(ctx, req.(*OneTenantRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TenantPortalPublicDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseTenantPortalPlus_QueryPublicTenant0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryTenantPortalRequest
+		var in SearchTenantsRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseTenantPortalPlusQueryPublicTenant)
+		http.SetOperation(ctx, OperationBaseTenantPortalPlusSearchTenants)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryPublicTenant(ctx, req.(*QueryTenantPortalRequest))
+			return srv.SearchTenants(ctx, req.(*SearchTenantsRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TenantPortalPublicMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseTenantPortalPlus_ListPublicTenant0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListTenantPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseTenantPortalPlusListPublicTenant)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListPublicTenant(ctx, req.(*ListTenantPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TenantPortalPublicListReply)
+		reply := out.(*SearchTenantsReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -353,15 +284,15 @@ func _BaseTenantPortalPlus_ListJoin1_HTTP_Handler(srv BaseTenantPortalPlusHTTPSe
 	}
 }
 
-func _BaseTenantPortalPlus_DelOneJoin1_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BaseTenantPortalPlus_DelJoin1_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneJoinRequest
+		var in MultiJoinRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseTenantPortalPlusDelOneJoin)
+		http.SetOperation(ctx, OperationBaseTenantPortalPlusDelJoin)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelOneJoin(ctx, req.(*OneJoinRequest))
+			return srv.DelJoin(ctx, req.(*MultiJoinRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -519,20 +450,20 @@ func _BaseTenantPortalPlus_GetAccessibleTenants0_HTTP_Handler(srv BaseTenantPort
 		if err != nil {
 			return err
 		}
-		reply := out.(*TenantPublicMultiReply)
+		reply := out.(*AccessibleTenantsReply)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _BaseTenantPortalPlus_QueryCrossTenant0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in QueryTenantRequest
+		var in QueryCrossTenantPortalRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseTenantPortalPlusQueryCrossTenant)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryCrossTenant(ctx, req.(*QueryTenantRequest))
+			return srv.QueryCrossTenant(ctx, req.(*QueryCrossTenantPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -545,13 +476,13 @@ func _BaseTenantPortalPlus_QueryCrossTenant0_HTTP_Handler(srv BaseTenantPortalPl
 
 func _BaseTenantPortalPlus_ListCrossTenant0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in ListTenantRequest
+		var in ListCrossTenantPortalRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseTenantPortalPlusListCrossTenant)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListCrossTenant(ctx, req.(*ListTenantRequest))
+			return srv.ListCrossTenant(ctx, req.(*ListCrossTenantPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -700,59 +631,53 @@ type BaseTenantPortalPlusHTTPClient interface {
 	AddJoin(ctx context.Context, req *AddTenantPortalRequest, opts ...http.CallOption) (rsp *JoinPortalDetailReply, err error)
 	// ApproveCoopRelation 审批协作关系申请
 	ApproveCoopRelation(ctx context.Context, req *ApproveCoopRelationRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelOneJoin [免鉴权] 删除租户注册信息
-	DelOneJoin(ctx context.Context, req *OneJoinRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelJoin [免鉴权] 按 ID 集合归档删除本人申请，返回实际删除数
+	DelJoin(ctx context.Context, req *MultiJoinRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DetailJoin [免鉴权] 获取租户注册信息
 	DetailJoin(ctx context.Context, req *OneJoinRequest, opts ...http.CallOption) (rsp *JoinPortalDetailReply, err error)
 	// DetailMyCoopRelationApproval 查看分配给当前租户的审批详情和所属侧审批链
 	DetailMyCoopRelationApproval(ctx context.Context, req *OneCoopRelationApprovalRequest, opts ...http.CallOption) (rsp *MyCoopRelationApprovalDetailReply, err error)
 	// DetailMyInitiatedCoopRelation 查看当前租户发起的协作关系申请详情和双侧审批链
 	DetailMyInitiatedCoopRelation(ctx context.Context, req *OneCoopRelationRequestRequest, opts ...http.CallOption) (rsp *MyInitiatedCoopRelationDetailReply, err error)
-	// DetailPublicTenant [免鉴权] 公开租户详情
-	DetailPublicTenant(ctx context.Context, req *OneTenantRequest, opts ...http.CallOption) (rsp *TenantPortalPublicDetailReply, err error)
-	// DetailTenantProfile 已登录员工查询权限范围内的单位资料。
+	// DetailTenantProfile [免权限] 已登录员工查询权限范围内的单位资料。
 	DetailTenantProfile(ctx context.Context, req *OneTenantRequest, opts ...http.CallOption) (rsp *TenantProfileDetailReply, err error)
 	// EditJoin [免鉴权] 编辑租户注册信息
 	EditJoin(ctx context.Context, req *EditJoinPortalRequest, opts ...http.CallOption) (rsp *JoinPortalDetailReply, err error)
 	// EditTenantInfo 修改租户信息
 	EditTenantInfo(ctx context.Context, req *EditTenantPortalRequest, opts ...http.CallOption) (rsp *TenantPortalDetailReply, err error)
-	// GetAccessibleTenants [免鉴权] 获取所有可访问的租户公开信息
-	GetAccessibleTenants(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TenantPublicMultiReply, err error)
+	// GetAccessibleTenants [免权限] 获取所有可访问的租户公开信息
+	GetAccessibleTenants(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AccessibleTenantsReply, err error)
 	// GetAllowTenants 查询当前+下级+协作租户（可选参数 action 当 action
 	// 不为空时，进一步判断具体的权限)
 	GetAllowTenants(ctx context.Context, req *QueryTenantRangeRequest, opts ...http.CallOption) (rsp *QueryTenantRangeResponse, err error)
-	// GetChildrenTenants 查询下级租户 （上级租户默认拥有所有租户的权限）
+	// GetChildrenTenants [免权限] 查询下级租户 （上级租户默认拥有所有租户的权限）
 	GetChildrenTenants(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *QueryTenantRangeResponse, err error)
-	// GetKindsMap 获取租户类型
+	// GetKindsMap [免权限] 获取租户类型
 	GetKindsMap(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.StrMap, err error)
-	// GetMyDirectParentTenants 查询我的直接上级单位
+	// GetMyDirectParentTenants [免权限] 查询我的直接上级单位
 	GetMyDirectParentTenants(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TenantRelationBriefMultiReply, err error)
 	// GetPartnerTenants 查询协作租户 （可选参数 action 当 action 不为空时，进一步判断具体的权限)
 	GetPartnerTenants(ctx context.Context, req *QueryTenantRangeRequest, opts ...http.CallOption) (rsp *QueryTenantRangeResponse, err error)
 	// GetSelectableCoopTenants 查询当前租户可选择的协作单位
 	GetSelectableCoopTenants(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *SelectableCoopTenantMultiReply, err error)
-	// GetTenantInfo 获取当前租户的普通资料，联系方式只返回掩码。
+	// GetTenantInfo [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
 	GetTenantInfo(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TenantPortalDetailReply, err error)
-	// GetTenantTimeZone 获取租户时区
-	GetTenantTimeZone(ctx context.Context, req *TenantTimeZoneRequest, opts ...http.CallOption) (rsp *TenantTimeZoneResponse, err error)
 	// InitiateCoopRelation 发起建立或解除协作关系申请
 	InitiateCoopRelation(ctx context.Context, req *InitiateCoopRelationRequest, opts ...http.CallOption) (rsp *v1.Str, err error)
 	// ListCrossTenant 获取跨租户租户列表
-	ListCrossTenant(ctx context.Context, req *ListTenantRequest, opts ...http.CallOption) (rsp *TenantCrossListReply, err error)
+	ListCrossTenant(ctx context.Context, req *ListCrossTenantPortalRequest, opts ...http.CallOption) (rsp *TenantCrossListReply, err error)
 	// ListJoin [免鉴权] 获取租户注册列表
 	ListJoin(ctx context.Context, req *ListJoinRequest, opts ...http.CallOption) (rsp *JoinPortalListReply, err error)
-	// ListMyTenantHierarchy 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
-	ListMyTenantHierarchy(ctx context.Context, req *ListMyTenantHierarchyRequest, opts ...http.CallOption) (rsp *TenantHierarchyReply, err error)
-	// ListPublicTenant [免鉴权] 获取公开租户列表
-	ListPublicTenant(ctx context.Context, req *ListTenantPortalRequest, opts ...http.CallOption) (rsp *TenantPortalPublicListReply, err error)
+	// ListMyHierarchy 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
+	ListMyHierarchy(ctx context.Context, req *ListMyHierarchyRequest, opts ...http.CallOption) (rsp *HierarchyReply, err error)
 	// QueryCoopRelationAndParent 查询当前租户下的上级单位、协作单位、下级单位
 	QueryCoopRelationAndParent(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *RelationPortalMultiReply, err error)
 	// QueryCrossTenant 查询跨租户租户
-	QueryCrossTenant(ctx context.Context, req *QueryTenantRequest, opts ...http.CallOption) (rsp *QueryTenantRangeResponse, err error)
-	// QueryPublicTenant [免鉴权] 查询公开租户
-	QueryPublicTenant(ctx context.Context, req *QueryTenantPortalRequest, opts ...http.CallOption) (rsp *TenantPortalPublicMultiReply, err error)
+	QueryCrossTenant(ctx context.Context, req *QueryCrossTenantPortalRequest, opts ...http.CallOption) (rsp *QueryTenantRangeResponse, err error)
 	// ReadTenantContact 当前单位联系方式原值，单独授权并同步审计。
 	ReadTenantContact(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TenantContactReply, err error)
+	// SearchTenants [免鉴权] 登录前按名称查找允许发现的租户。
+	SearchTenants(ctx context.Context, req *SearchTenantsRequest, opts ...http.CallOption) (rsp *SearchTenantsReply, err error)
 	// WithdrawCoopRelation 撤回协作关系申请
 	WithdrawCoopRelation(ctx context.Context, req *WithdrawCoopRelationRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
@@ -801,15 +726,15 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) ApproveCoopRelation(ctx context.Con
 	return &out, nil
 }
 
-// DelOneJoin [免鉴权] 删除租户注册信息
-func (c *BaseTenantPortalPlusHTTPClientImpl) DelOneJoin(ctx context.Context, in *OneJoinRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// DelJoin [免鉴权] 按 ID 集合归档删除本人申请，返回实际删除数
+func (c *BaseTenantPortalPlusHTTPClientImpl) DelJoin(ctx context.Context, in *MultiJoinRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/base/tenant/portal/tenant/join/delOne"
+	pattern := "/api/base/tenant/portal/tenant/join/del"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseTenantPortalPlusDelOneJoin),
+		http.Operation(OperationBaseTenantPortalPlusDelJoin),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -870,24 +795,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) DetailMyInitiatedCoopRelation(ctx c
 	return &out, nil
 }
 
-// DetailPublicTenant [免鉴权] 公开租户详情
-func (c *BaseTenantPortalPlusHTTPClientImpl) DetailPublicTenant(ctx context.Context, in *OneTenantRequest, opts ...http.CallOption) (*TenantPortalPublicDetailReply, error) {
-	var out TenantPortalPublicDetailReply
-	pattern := "/api/base/tenant/portal/tenant/public/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseTenantPortalPlusDetailPublicTenant),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DetailTenantProfile 已登录员工查询权限范围内的单位资料。
+// DetailTenantProfile [免权限] 已登录员工查询权限范围内的单位资料。
 func (c *BaseTenantPortalPlusHTTPClientImpl) DetailTenantProfile(ctx context.Context, in *OneTenantRequest, opts ...http.CallOption) (*TenantProfileDetailReply, error) {
 	var out TenantProfileDetailReply
 	pattern := "/api/base/tenant/portal/tenant/profile/detail"
@@ -940,9 +848,9 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) EditTenantInfo(ctx context.Context,
 	return &out, nil
 }
 
-// GetAccessibleTenants [免鉴权] 获取所有可访问的租户公开信息
-func (c *BaseTenantPortalPlusHTTPClientImpl) GetAccessibleTenants(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*TenantPublicMultiReply, error) {
-	var out TenantPublicMultiReply
+// GetAccessibleTenants [免权限] 获取所有可访问的租户公开信息
+func (c *BaseTenantPortalPlusHTTPClientImpl) GetAccessibleTenants(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*AccessibleTenantsReply, error) {
+	var out AccessibleTenantsReply
 	pattern := "/api/base/tenant/portal/tenant/accessible/all"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
@@ -975,7 +883,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) GetAllowTenants(ctx context.Context
 	return &out, nil
 }
 
-// GetChildrenTenants 查询下级租户 （上级租户默认拥有所有租户的权限）
+// GetChildrenTenants [免权限] 查询下级租户 （上级租户默认拥有所有租户的权限）
 func (c *BaseTenantPortalPlusHTTPClientImpl) GetChildrenTenants(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*QueryTenantRangeResponse, error) {
 	var out QueryTenantRangeResponse
 	pattern := "/api/base/tenant/portal/tenant/children"
@@ -992,7 +900,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) GetChildrenTenants(ctx context.Cont
 	return &out, nil
 }
 
-// GetKindsMap 获取租户类型
+// GetKindsMap [免权限] 获取租户类型
 func (c *BaseTenantPortalPlusHTTPClientImpl) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.StrMap, error) {
 	var out v1.StrMap
 	pattern := "/api/base/tenant/portal/kinds"
@@ -1009,7 +917,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) GetKindsMap(ctx context.Context, in
 	return &out, nil
 }
 
-// GetMyDirectParentTenants 查询我的直接上级单位
+// GetMyDirectParentTenants [免权限] 查询我的直接上级单位
 func (c *BaseTenantPortalPlusHTTPClientImpl) GetMyDirectParentTenants(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*TenantRelationBriefMultiReply, error) {
 	var out TenantRelationBriefMultiReply
 	pattern := "/api/base/tenant/portal/tenant/my/directParents"
@@ -1060,7 +968,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) GetSelectableCoopTenants(ctx contex
 	return &out, nil
 }
 
-// GetTenantInfo 获取当前租户的普通资料，联系方式只返回掩码。
+// GetTenantInfo [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
 func (c *BaseTenantPortalPlusHTTPClientImpl) GetTenantInfo(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*TenantPortalDetailReply, error) {
 	var out TenantPortalDetailReply
 	pattern := "/api/base/tenant/portal/tenant/info"
@@ -1068,23 +976,6 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) GetTenantInfo(ctx context.Context, 
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseTenantPortalPlusGetTenantInfo),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetTenantTimeZone 获取租户时区
-func (c *BaseTenantPortalPlusHTTPClientImpl) GetTenantTimeZone(ctx context.Context, in *TenantTimeZoneRequest, opts ...http.CallOption) (*TenantTimeZoneResponse, error) {
-	var out TenantTimeZoneResponse
-	pattern := "/api/base/tenant/portal/tenant/timeZone"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseTenantPortalPlusGetTenantTimeZone),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -1113,7 +1004,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) InitiateCoopRelation(ctx context.Co
 }
 
 // ListCrossTenant 获取跨租户租户列表
-func (c *BaseTenantPortalPlusHTTPClientImpl) ListCrossTenant(ctx context.Context, in *ListTenantRequest, opts ...http.CallOption) (*TenantCrossListReply, error) {
+func (c *BaseTenantPortalPlusHTTPClientImpl) ListCrossTenant(ctx context.Context, in *ListCrossTenantPortalRequest, opts ...http.CallOption) (*TenantCrossListReply, error) {
 	var out TenantCrossListReply
 	pattern := "/api/base/tenant/portal/crossTenant/list"
 	path := http.BuildPath(pattern, in)
@@ -1148,33 +1039,15 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) ListJoin(ctx context.Context, in *L
 	return &out, nil
 }
 
-// ListMyTenantHierarchy 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
-func (c *BaseTenantPortalPlusHTTPClientImpl) ListMyTenantHierarchy(ctx context.Context, in *ListMyTenantHierarchyRequest, opts ...http.CallOption) (*TenantHierarchyReply, error) {
-	var out TenantHierarchyReply
+// ListMyHierarchy 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
+func (c *BaseTenantPortalPlusHTTPClientImpl) ListMyHierarchy(ctx context.Context, in *ListMyHierarchyRequest, opts ...http.CallOption) (*HierarchyReply, error) {
+	var out HierarchyReply
 	pattern := "/api/base/tenant/portal/tenant/hierarchy/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseTenantPortalPlusListMyTenantHierarchy),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListPublicTenant [免鉴权] 获取公开租户列表
-func (c *BaseTenantPortalPlusHTTPClientImpl) ListPublicTenant(ctx context.Context, in *ListTenantPortalRequest, opts ...http.CallOption) (*TenantPortalPublicListReply, error) {
-	var out TenantPortalPublicListReply
-	pattern := "/api/base/tenant/portal/tenant/public/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseTenantPortalPlusListPublicTenant),
+		http.Operation(OperationBaseTenantPortalPlusListMyHierarchy),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1202,7 +1075,7 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) QueryCoopRelationAndParent(ctx cont
 }
 
 // QueryCrossTenant 查询跨租户租户
-func (c *BaseTenantPortalPlusHTTPClientImpl) QueryCrossTenant(ctx context.Context, in *QueryTenantRequest, opts ...http.CallOption) (*QueryTenantRangeResponse, error) {
+func (c *BaseTenantPortalPlusHTTPClientImpl) QueryCrossTenant(ctx context.Context, in *QueryCrossTenantPortalRequest, opts ...http.CallOption) (*QueryTenantRangeResponse, error) {
 	var out QueryTenantRangeResponse
 	pattern := "/api/base/tenant/portal/crossTenant/query"
 	path := http.BuildPath(pattern, in)
@@ -1210,24 +1083,6 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) QueryCrossTenant(ctx context.Contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseTenantPortalPlusQueryCrossTenant),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryPublicTenant [免鉴权] 查询公开租户
-func (c *BaseTenantPortalPlusHTTPClientImpl) QueryPublicTenant(ctx context.Context, in *QueryTenantPortalRequest, opts ...http.CallOption) (*TenantPortalPublicMultiReply, error) {
-	var out TenantPortalPublicMultiReply
-	pattern := "/api/base/tenant/portal/tenant/public/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseTenantPortalPlusQueryPublicTenant),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1248,6 +1103,24 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) ReadTenantContact(ctx context.Conte
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SearchTenants [免鉴权] 登录前按名称查找允许发现的租户。
+func (c *BaseTenantPortalPlusHTTPClientImpl) SearchTenants(ctx context.Context, in *SearchTenantsRequest, opts ...http.CallOption) (*SearchTenantsReply, error) {
+	var out SearchTenantsReply
+	pattern := "/api/base/tenant/portal/tenant/search"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantPortalPlusSearchTenants),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

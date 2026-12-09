@@ -4,7 +4,6 @@ package mixin
 import (
 	"entgo.io/ent"
 	"entgo.io/ent/schema/field"
-	"entgo.io/ent/schema/index"
 	"entgo.io/ent/schema/mixin"
 	"github.com/zhixingdx/public/ent/ann"
 )
@@ -40,13 +39,6 @@ func (Creator) Fields() []ent.Field {
 					NotIn: true,
 				},
 			}),
-	}
-}
-
-// Index _
-func (Creator) Index() []ent.Index {
-	return []ent.Index{
-		index.Fields("creator"),
 	}
 }
 
@@ -87,12 +79,5 @@ func (Updater) Fields() []ent.Field {
 					NotIn: true,
 				},
 			}),
-	}
-}
-
-// Index _
-func (Updater) Index() []ent.Index {
-	return []ent.Index{
-		index.Fields("updater"),
 	}
 }

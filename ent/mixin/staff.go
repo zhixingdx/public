@@ -4,7 +4,6 @@ package mixin
 import (
 	"entgo.io/ent"
 	"entgo.io/ent/schema/field"
-	"entgo.io/ent/schema/index"
 	"entgo.io/ent/schema/mixin"
 	"github.com/zhixingdx/public/ent/ann"
 )
@@ -36,8 +35,6 @@ func (CreatorByStaff) Fields() []ent.Field {
 					Place:   ann.PlaceService,
 					GetStr:  "staffID,_:=meta.GetStaffID(ctx)",
 					SetStr:  `if b.CreatorByStaff==nil && staffID != "" {b.CreatorByStaff = &staffID}`,
-					// 员工不在 Portal 层获取
-					Portal: ann.FnPortalTypeNot,
 				},
 				Query: ann.FieldQuery{
 					NotEq: true,
@@ -45,13 +42,6 @@ func (CreatorByStaff) Fields() []ent.Field {
 					NotIn: true,
 				},
 			}),
-	}
-}
-
-// Index _
-func (CreatorByStaff) Index() []ent.Index {
-	return []ent.Index{
-		index.Fields("creatorByStaff"),
 	}
 }
 
@@ -82,8 +72,6 @@ func (UpdaterByStaff) Fields() []ent.Field {
 					Place:   ann.PlaceService,
 					GetStr:  "staffID,_:=meta.GetStaffID(ctx)",
 					SetStr:  `if b.UpdaterByStaff==nil && staffID != "" {b.UpdaterByStaff = &staffID}`,
-					// 员工不在 Portal 层获取
-					Portal: ann.FnPortalTypeNot,
 				},
 				Query: ann.FieldQuery{
 					NotEq: true,
@@ -91,12 +79,5 @@ func (UpdaterByStaff) Fields() []ent.Field {
 					NotIn: true,
 				},
 			}),
-	}
-}
-
-// Index _
-func (UpdaterByStaff) Index() []ent.Index {
-	return []ent.Index{
-		index.Fields("updaterByStaff"),
 	}
 }

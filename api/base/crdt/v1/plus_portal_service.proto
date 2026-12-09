@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package api.base.crdt;
+
+import "base/crdt/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/base/crdt/v1;crdt";
+
+// BaseCrdtPortalPlus 由文档所属业务服务实现，仅供内网 base-crdt 调用。
+service BaseCrdtPortalPlus {
+  // 核验协同凭证、文档归属及用户读写权限。
+  rpc AuthorizeDocument(AuthorizeDocumentRequest) returns (AuthorizeDocumentReply);
+
+  // 读取业务持有的完整 Yjs 状态和提交版本。
+  rpc LoadDocument(LoadDocumentRequest) returns (LoadDocumentReply);
+
+  // 按版本条件保存完整 Yjs 状态，并幂等处理同一正文的重试。
+  rpc SaveDocument(SaveDocumentRequest) returns (SaveDocumentReply);
+}

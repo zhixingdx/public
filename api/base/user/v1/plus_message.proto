@@ -9,6 +9,39 @@ option java_package = "api.base.user";
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
 
+message RestoreUserRequest {
+  string recordID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
+  string purpose = 2 [(buf.validate.field).string = {min_len: 1, max_len: 256}];
+  // 管理员重新确认的登录名。
+  string name = 3 [(buf.validate.field).string = {min_len: 6, max_len: 63}];
+}
+
+message RestoreAppRequest {
+  string recordID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
+  string purpose = 2 [(buf.validate.field).string = {min_len: 1, max_len: 256}];
+  // 管理员重新登记的授权码回调地址。
+  repeated string redirectURIs = 3 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 20
+    items: {string: {uri: true, max_len: 1023}}
+  }];
+  repeated string allowedSupplierCodes = 4 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {string: {min_len: 1, max_len: 63}}
+  }];
+  // 管理员在凭据管理系统生成的新密钥，用于授权码换票。
+  string clientSecret = 5 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{32,128}$"}];
+}
+
+message EditAuthRequest {
+  // 注册配置
+  JoinConfig join = 2;
+  // 登录配置
+  LoginConfig login = 3;
+  // 备注
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+}
+
 message JoinConfig {
   bool isAllow = 1;
   bool enablePassword = 2;
@@ -30,26 +63,26 @@ message LoginConfig {
 
 // ThirdOAuthPaths 描述第三方 OAuth 服务的路径或请求方法映射。
 message ThirdOAuthPaths {
-  string authorize = 1;
-  string accessToken = 2;
-  string refreshToken = 3;
-  string user = 4;
-  string realUser = 5;
+  string authorize = 1 [(buf.validate.field).string = {max_len: 2047}];
+  string accessToken = 2 [(buf.validate.field).string = {max_len: 2047}];
+  string refreshToken = 3 [(buf.validate.field).string = {max_len: 2047}];
+  string user = 4 [(buf.validate.field).string = {max_len: 2047}];
+  string realUser = 5 [(buf.validate.field).string = {max_len: 2047}];
 }
 
 // ThirdOAuthUserFields 定义第三方用户响应到本地账号快照的固定字段映射。
 message ThirdOAuthUserFields {
-  string providerUserID = 1;
-  string providerAccountID = 2;
-  string providerUserName = 3;
-  string providerUserAvatar = 4;
-  string unionID = 5;
-  string organizationID = 6;
-  string organizationName = 7;
-  string phonePrefix = 8;
-  string phone = 9;
-  string mail = 10;
-  string idCard = 11;
+  string providerUserID = 1 [(buf.validate.field).string = {max_len: 127}];
+  string providerAccountID = 2 [(buf.validate.field).string = {max_len: 127}];
+  string providerUserName = 3 [(buf.validate.field).string = {max_len: 127}];
+  string providerUserAvatar = 4 [(buf.validate.field).string = {max_len: 127}];
+  string unionID = 5 [(buf.validate.field).string = {max_len: 127}];
+  string organizationID = 6 [(buf.validate.field).string = {max_len: 127}];
+  string organizationName = 7 [(buf.validate.field).string = {max_len: 127}];
+  string phonePrefix = 8 [(buf.validate.field).string = {max_len: 127}];
+  string phone = 9 [(buf.validate.field).string = {max_len: 127}];
+  string mail = 10 [(buf.validate.field).string = {max_len: 127}];
+  string idCard = 11 [(buf.validate.field).string = {max_len: 127}];
 }
 
 // ThirdOAuthProviderItem 是允许匿名返回给登录页的第三方 OAuth 公共投影。
@@ -72,155 +105,154 @@ message AuthConfigReply {
 message LoginRequest {
   // 账号名称/手机/邮箱 根据数据格式判断 优先手机 当格式为手机时
   // 可传phonePrefix如 86 不传默认为 86
-  string name = 1 [ (buf.validate.field).string = {min_len : 6, max_len : 32} ];
-  string password = 2 [ (buf.validate.field).string = {min_len : 8} ];
-  optional string captchaID = 3 [ (buf.validate.field).string = {min_len : 4} ];
-  optional string captchaCode = 4
-      [ (buf.validate.field).string = {min_len : 4} ];
+  string name = 1 [(buf.validate.field).string = {min_len: 6, max_len: 320}];
+  string password = 2 [(buf.validate.field).string = {min_len: 8, max_len: 4096}];
+  optional string captchaID = 3 [(buf.validate.field).string = {min_len: 4, max_len: 128}];
+  optional string captchaCode = 4 [(buf.validate.field).string = {min_len: 4, max_len: 32}];
   // 当 name 为手机格式时 可传 phonePrefix 不传默认为 86
-  optional string phonePrefix = 5;
+  optional string phonePrefix = 5 [(buf.validate.field).string = {max_len: 8}];
 }
 
 message JoinRequest {
-  string name = 1 [ (buf.validate.field).string = {min_len : 6, max_len : 32} ];
-  string password = 2 [ (buf.validate.field).string = {min_len : 8} ];
-  optional string captchaID = 3 [ (buf.validate.field).string = {min_len : 4} ];
-  optional string captchaCode = 4
-      [ (buf.validate.field).string = {min_len : 4} ];
+  string name = 1 [(buf.validate.field).string = {min_len: 6, max_len: 63}];
+  string password = 2 [(buf.validate.field).string = {min_len: 8, max_len: 4096}];
+  optional string captchaID = 3 [(buf.validate.field).string = {min_len: 4, max_len: 128}];
+  optional string captchaCode = 4 [(buf.validate.field).string = {min_len: 4, max_len: 32}];
 }
 
 message PhoneCaptchaRequest {
-  string purpose = 12; // login、bind 或 reset-password；服务端按入口核验。
-  string phonePrefix = 1;
-  string phone = 2 [ (buf.validate.field).string = {min_len : 8} ];
-  optional string captchaID = 3 [ (buf.validate.field).string = {min_len : 4} ];
-  optional string captchaCode = 4
-      [ (buf.validate.field).string = {min_len : 4} ];
+  string purpose = 12 [(buf.validate.field).string = {max_len: 32}]; // login、bind 或 reset-password；服务端按入口核验。
+  string phonePrefix = 1 [(buf.validate.field).string = {max_len: 8}];
+  string phone = 2 [(buf.validate.field).string = {min_len: 8, max_len: 32}];
+  optional string captchaID = 3 [(buf.validate.field).string = {min_len: 4, max_len: 128}];
+  optional string captchaCode = 4 [(buf.validate.field).string = {min_len: 4, max_len: 32}];
 }
 
 // 获取当前登录用户绑定手机号的验证码（手机号从登录态读取，无需传手机号）
 message MyPhoneCaptchaRequest {
-  optional string captchaID = 1 [ (buf.validate.field).string = {min_len : 4} ];
-  optional string captchaCode = 2
-      [ (buf.validate.field).string = {min_len : 4} ];
+  optional string captchaID = 1 [(buf.validate.field).string = {min_len: 4, max_len: 128}];
+  optional string captchaCode = 2 [(buf.validate.field).string = {min_len: 4, max_len: 32}];
 }
 
 // 校验当前登录用户绑定手机号的验证码（手机号从登录态读取）
 message VerifyMyPhoneCaptchaRequest {
-  string challenge_id = 12; // 使用验证码时提交，成功后消费。
-  string code = 1 [ (buf.validate.field).string = {min_len : 4} ];
+  string challenge_id = 12 [(buf.validate.field).string = {max_len: 128}]; // 使用验证码时提交，成功后消费。
+  string code = 1 [(buf.validate.field).string = {min_len: 4, max_len: 32}];
 }
 
 message MailCaptchaRequest {
-  string purpose = 12; // login、bind 或 reset-password；服务端按入口核验。
-  string mail = 1 [ (buf.validate.field).string.email = true ];
-  optional string captchaID = 2 [ (buf.validate.field).string = {min_len : 4} ];
-  optional string captchaCode = 3
-      [ (buf.validate.field).string = {min_len : 4} ];
+  string purpose = 12 [(buf.validate.field).string = {max_len: 32}]; // login、bind 或 reset-password；服务端按入口核验。
+  string mail = 1 [(buf.validate.field).string = {email: true, max_len: 320}];
+  optional string captchaID = 2 [(buf.validate.field).string = {min_len: 4, max_len: 128}];
+  optional string captchaCode = 3 [(buf.validate.field).string = {min_len: 4, max_len: 32}];
 }
 
 message MyInfoRequest {
   // http 时可不传 grpc 时必传
-  string token = 1;
+  string token = 1 [(buf.validate.field).string = {max_len: 4096}];
   // http 时可不传 grpc 时必传
-  string userAgent = 2;
+  string userAgent = 2 [(buf.validate.field).string = {max_len: 1024}];
 }
 
 message PhoneRequest {
-  string challenge_id = 12; // 使用验证码时提交，成功后消费。
-  string phonePrefix = 1;
-  string phone = 2 [ (buf.validate.field).string = {min_len : 8} ];
+  string challenge_id = 12 [(buf.validate.field).string = {max_len: 128}]; // 使用验证码时提交，成功后消费。
+  string phonePrefix = 1 [(buf.validate.field).string = {max_len: 8}];
+  string phone = 2 [(buf.validate.field).string = {min_len: 8, max_len: 32}];
   // 手机验证码
-  string code = 3 [ (buf.validate.field).string = {min_len : 4} ];
+  string code = 3 [(buf.validate.field).string = {min_len: 4, max_len: 32}];
   // 可选 绑定账号使用的 code, 如在小程序里使用时传递 js code 可绑定该小程序
-  optional string bindCode = 4;
+  optional string bindCode = 4 [(buf.validate.field).string = {max_len: 256}];
 }
 
 message MailRequest {
-  string challenge_id = 12; // 使用验证码时提交，成功后消费。
-  string mail = 1 [ (buf.validate.field).string.email = true ];
+  string challenge_id = 12 [(buf.validate.field).string = {max_len: 128}]; // 使用验证码时提交，成功后消费。
+  string mail = 1 [(buf.validate.field).string = {email: true, max_len: 320}];
   // 手机验证码
-  string code = 2 [ (buf.validate.field).string = {min_len : 4} ];
+  string code = 2 [(buf.validate.field).string = {min_len: 4, max_len: 32}];
   // 可选 绑定账号使用的 code, 如在小程序里使用时传递 js code 可绑定该小程序
-  optional string bindCode = 3;
+  optional string bindCode = 3 [(buf.validate.field).string = {max_len: 256}];
 }
 
-message UpdateMyAvatarRequest { string avatar = 1; }
+message UpdateMyAvatarRequest {
+  string avatar = 1 [(buf.validate.field).string = {max_len: 1023}];
+}
 
 message UpdateMyInfoRequest {
-  optional string name = 1;
-  optional string actualName = 2;
+  optional string name = 1 [(buf.validate.field).string = {min_len: 6, max_len: 63}];
+  optional string actualName = 2 [(buf.validate.field).string = {max_len: 63}];
   optional int64 birthDate = 3;
 }
 
 message InitPasswordRequest {
-  string password = 1 [ (buf.validate.field).string = {min_len : 8} ];
+  string password = 1 [(buf.validate.field).string = {min_len: 8, max_len: 4096}];
 }
 
 message UpdatePasswordRequest {
-  string challenge_id = 12; // 使用验证码时提交，成功后消费。
+  string challenge_id = 12 [(buf.validate.field).string = {max_len: 128}]; // 使用验证码时提交，成功后消费。
   // 未传 code 时必填：原密码（加密传输）
-  optional string oldPassword = 1
-      [ (buf.validate.field).string = {min_len : 8} ];
-  string newPassword = 2 [ (buf.validate.field).string = {min_len : 8} ];
+  optional string oldPassword = 1 [(buf.validate.field).string = {min_len: 8, max_len: 4096}];
+  string newPassword = 2 [(buf.validate.field).string = {min_len: 8, max_len: 4096}];
   // 手机验证码：传则经 base-safe 校验当前绑定手机号后，可直接用 newPassword
   // 修改，无需原密码
-  optional string code = 3 [ (buf.validate.field).string = {min_len : 4} ];
+  optional string code = 3 [(buf.validate.field).string = {min_len: 4, max_len: 32}];
 }
 
 message ResetPasswordRequest {
-  string challenge_id = 12; // 使用验证码时提交，成功后消费。
-  string phonePrefix = 1;
-  string phone = 2;
-  string code = 3 [ (buf.validate.field).string = {min_len : 4} ];
-  string password = 4 [ (buf.validate.field).string = {min_len : 8} ];
-  string mail = 5 [ (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE, (buf.validate.field).string.email = true ];
+  string challenge_id = 12 [(buf.validate.field).string = {max_len: 128}]; // 使用验证码时提交，成功后消费。
+  string phonePrefix = 1 [(buf.validate.field).string = {max_len: 8}];
+  string phone = 2 [(buf.validate.field).string = {max_len: 32}];
+  string code = 3 [(buf.validate.field).string = {min_len: 4, max_len: 32}];
+  string password = 4 [(buf.validate.field).string = {min_len: 8, max_len: 4096}];
+  string mail = 5 [(buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE, (buf.validate.field).string = {email: true, max_len: 320}];
 }
 
 message OAuthLoginRequest {
   // 必填
-  string challenge = 1 [ (buf.validate.field).string = {min_len : 16} ];
+  string challenge = 1 [(buf.validate.field).string = {min_len: 16, max_len: 2048}];
 }
 
 message OAuthConsentRequest {
   // 必填
-  string challenge = 1 [ (buf.validate.field).string = {min_len : 16} ];
+  string challenge = 1 [(buf.validate.field).string = {min_len: 16, max_len: 2048}];
   // 必填
-  repeated string scope = 2;
+  repeated string scope = 2 [(buf.validate.field).repeated = {
+    max_items: 64
+    items: {string: {min_len: 1, max_len: 128}}
+  }];
   // 必填
   bool remember = 3;
 }
 
 message OAuthLogoutRequest {
   // 必填
-  string challenge = 1 [ (buf.validate.field).string = {min_len : 16} ];
+  string challenge = 1 [(buf.validate.field).string = {min_len: 16, max_len: 2048}];
 }
 
 message OAuthRedirectResponse { string redirect = 1; }
 
 // OAuth2Token
 message OAuth2TokenRequest {
-  string token = 1;
-  optional string scope = 2;
+  string token = 1 [(buf.validate.field).string = {min_len: 1, max_len: 4096}];
+  optional string scope = 2 [(buf.validate.field).string = {max_len: 1023}];
 }
 
 message OAuthCodeRequest {
-  string code = 1;
-  string appid = 2;
-  string redirectURL = 3;
+  string code = 1 [(buf.validate.field).string = {min_len: 1, max_len: 2048}];
+  string appid = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string redirectURL = 3 [(buf.validate.field).string = {max_len: 1023}];
 }
 
 // 第三方 OAuth 获取 access token 请求
 message ThirdOAuthAccessTokenRequest {
   // 第三方提供商名称，如: github, google, wechat, qq 等
-  string provider = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  string clientID = 2 [ (buf.validate.field).string = {min_len : 1} ];
+  string provider = 1 [(buf.validate.field).string = {min_len: 1, max_len: 31}];
+  string clientID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
   // 授权码
-  string code = 3 [ (buf.validate.field).string = {min_len : 1} ];
+  string code = 3 [(buf.validate.field).string = {min_len: 1, max_len: 2048}];
   // 重定向地址
-  optional string redirectURL = 4;
+  optional string redirectURL = 4 [(buf.validate.field).string = {max_len: 1023}];
   // 可选：状态参数
-  optional string state = 5;
+  optional string state = 5 [(buf.validate.field).string = {max_len: 512}];
 }
 
 // 第三方 OAuth token 响应
@@ -240,28 +272,28 @@ message ThirdOAuthTokenResponse {
 // 第三方 OAuth 刷新 token 请求
 message ThirdOAuthRefreshTokenRequest {
   // 第三方提供商名称，如: github, google, wechat, qq 等
-  string provider = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  string clientID = 2 [ (buf.validate.field).string = {min_len : 1} ];
+  string provider = 1 [(buf.validate.field).string = {min_len: 1, max_len: 31}];
+  string clientID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
   // refresh token
-  string refreshToken = 3 [ (buf.validate.field).string = {min_len : 1} ];
+  string refreshToken = 3 [(buf.validate.field).string = {min_len: 1, max_len: 4096}];
   // 可选：作用域
-  optional string scope = 4;
+  optional string scope = 4 [(buf.validate.field).string = {max_len: 1023}];
 }
 
 // 第三方 OAuth 获取用户信息请求
 message ThirdOAuthUserRequest {
   // 第三方提供商名称，如: github, google, wechat, qq 等
-  string provider = 1 [ (buf.validate.field).string = {min_len : 1} ];
-  string clientID = 2 [ (buf.validate.field).string = {min_len : 1} ];
+  string provider = 1 [(buf.validate.field).string = {min_len: 1, max_len: 31}];
+  string clientID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
   // access token（可选，如果不提供则从 Authorization header 中读取）
-  optional string token = 3;
+  optional string token = 3 [(buf.validate.field).string = {max_len: 4096}];
 }
 
 message OAuthTokenRequest {
-  string code = 1;
-  string appid = 2;
-  string appSecret = 3;
-  string redirectURL = 4;
+  string code = 1 [(buf.validate.field).string = {min_len: 1, max_len: 2048}];
+  string appid = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string appSecret = 3 [(buf.validate.field).string = {max_len: 255}];
+  string redirectURL = 4 [(buf.validate.field).string = {max_len: 1023}];
 }
 
 message OAuthTokenReply {
@@ -292,25 +324,27 @@ message OAuthTokenReply {
 // OAuth 用户访问令牌
 message OAuthAccessTokenParamsRequest {
   // 省略时读取请求头，支持 Authorization: Bearer。
-  optional string accessToken = 1;
+  optional string accessToken = 1 [(buf.validate.field).string = {max_len: 4096}];
   // 可省略，显式传入时必须匹配令牌的 client_id。
-  string appid = 2;
+  string appid = 2 [(buf.validate.field).string = {max_len: 63}];
 }
 
 // 独立批处理命令，标准 User CRUD 无法表达渠道、一致性预检与运行报告。
 message StartProfileBackfillRequest {
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
   string provider = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+      [(buf.validate.field).string = {min_len: 1, max_len: 31}];
   string clientID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
-  repeated string fields = 3
-      [ (buf.validate.field).repeated = {min_items : 1, max_items : 3} ];
+      [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  repeated string fields = 3 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 3
+    items: {string: {min_len: 1, max_len: 63}}
+  }];
   // 缺省 PREVIEW；EXECUTE 才会修改用户，预检也占用互斥锁。
   string mode = 4
-      [ (buf.validate.field).string = {in : [ "", "PREVIEW", "EXECUTE" ]} ];
+      [(buf.validate.field).string = {in: ["", "PREVIEW", "EXECUTE"]}];
   // 缺省 10000；限制本轮扫描用户数而非成功数，内部每批最多 100 人。
-  optional int64 limit = 5 [ (buf.validate.field).int64.gt = 0 ];
+  optional int64 limit = 5 [(buf.validate.field).int64 = {gt: 0, lte: 1000000}];
 }
 
 // 缓存中的临时汇总，不存用户明细；计数仅属于本轮，扫描游标仅在后台内存中使用。
@@ -335,19 +369,18 @@ message ProfileBackfillReply {
   map<string, int64> problemReasons = 18;
 }
 
-// 批次命令跨多条暂存记录，生成单对象请求无法表达连接范围；租户和操作人只取可信上下文。
+// 批次命令跨多条暂存记录，生成单对象请求无法表达连接范围；操作人只取可信上下文。
 message ThirdAccountSyncRequest {
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
   string batchID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [(buf.validate.field).string = {min_len: 1, max_len: 63}];
   string provider = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+      [(buf.validate.field).string = {min_len: 1, max_len: 31}];
   string clientID = 3
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [(buf.validate.field).string = {min_len: 1, max_len: 63}];
   // 仅处理接口使用：缺省或 PREVIEW 只预览，显式 EXECUTE
   // 才写入；清理接口忽略此字段。
   string mode = 4
-      [ (buf.validate.field).string = {in : [ "", "PREVIEW", "EXECUTE" ]} ];
+      [(buf.validate.field).string = {in: ["", "PREVIEW", "EXECUTE"]}];
 }
 
 // 单次最多处理100条；hasMore=true时继续调用相同动作，预览计数表示拟执行数量。
@@ -361,7 +394,9 @@ message ThirdAccountSyncReply {
 }
 
 // 每次加密申请独立挑战，action 区分操作以及改密时的新旧口令。
-message PasswordKeyRequest { string action = 1; }
+message PasswordKeyRequest {
+  string action = 1 [(buf.validate.field).string = {max_len: 64}];
+}
 message PasswordKeyReply {
   string kid = 1;
   string x = 2;
@@ -369,36 +404,31 @@ message PasswordKeyReply {
   string challenge = 4;
 }
 
-message EncryptRequest {
-  string id = 1;
-  string value = 2;
+message ImageRequest {
+  string purpose = 1 [(buf.validate.field).string = {max_len: 64}];
 }
 
-message ImageRequest {string purpose = 1;}
-
-// 平台管理调用显式选择资源租户。
-message TargetTenantRequest {
-  string tenantID = 205 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
-}
-
-// 内部读取从 metadata 取得租户。
+// 按资源主键读取全局对象。
 message ResourceIDRequest {
-  string id = 1 [(buf.validate.field).string.min_len = 1];
+  string id = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
 }
 
 message UserLookupRequest {
-  optional string id = 1;
-  optional string phone = 2;
-  optional string phonePrefix = 3;
+  optional string id = 1 [(buf.validate.field).string = {max_len: 63}];
+  optional string phone = 2 [(buf.validate.field).string = {max_len: 32}];
+  optional string phonePrefix = 3 [(buf.validate.field).string = {max_len: 8}];
 }
 
 message AccountLookupRequest {
-  string provider = 1 [(buf.validate.field).string.min_len = 1];
-  string clientID = 2 [(buf.validate.field).string.min_len = 1];
-  optional string id = 3;
-  optional string userID = 4;
-  repeated string userIDIn = 5;
-  optional int32 limit = 6 [(buf.validate.field).int32.gte = 0];
+  string provider = 1 [(buf.validate.field).string = {min_len: 1, max_len: 31}];
+  string clientID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  optional string id = 3 [(buf.validate.field).string = {max_len: 63}];
+  optional string userID = 4 [(buf.validate.field).string = {max_len: 63}];
+  repeated string userIDIn = 5 [(buf.validate.field).repeated = {
+    max_items: 1000
+    items: {string: {min_len: 1, max_len: 63}}
+  }];
+  optional int32 limit = 6 [(buf.validate.field).int32 = {gte: 1, lte: 1000}];
 }
 
 message AppDisplayReply {

@@ -1,0 +1,352 @@
+syntax = "proto3";
+
+package api.shared.payment;
+
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/payment/v1;payment";
+option java_multiple_files = true;
+option java_package = "api.shared.payment";
+
+// Payer 声明由受信业务服务核验的付款主体类型与标识。
+message Payer {
+  string type = 1 [(buf.validate.field).string = {
+    in: [
+      "staff",
+      "user"
+    ]
+  }];
+  string id = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+}
+
+// Key 按单对象主键定位本租户支付资源。
+message Key {
+  string id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+}
+
+// OwnerKey 组合付款主体与对象主键供受信业务服务读写归属对象。
+message OwnerKey {
+  Payer payer = 1 [(buf.validate.field).required = true];
+  string id = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+}
+
+// Page 定义订单、退款、计费订阅与渠道的分页查询参数（兼容 0 默认值并限制单页与深偏移上限）。
+message Page {
+  int32 page = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string status = 3 [(buf.validate.field).string = {max_len: 31}];
+  string orderID = 4 [(buf.validate.field).string = {max_len: 63}];
+}
+
+// WorkflowTarget 声明支付状态变更后通知业务服务的可选 Temporal 目标。
+message WorkflowTarget {
+  string id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  string signal = 2 [(buf.validate.field).string = {max_len: 127}];
+  string type = 3 [(buf.validate.field).string = {max_len: 127}];
+  string queue = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+}
+
+// CreateOrderRequest 由受信业务服务按已确认报价幂等创建支付单并申请调起参数。
+message CreateOrderRequest {
+  string requestID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  Payer payer = 2 [(buf.validate.field).required = true];
+  string productID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  string subject = 4 [(buf.validate.field).string = {max_bytes: 255}];
+  int64 amount = 5 [(buf.validate.field).int64 = {gt: 0}];
+  string currency = 6 [(buf.validate.field).string = {
+    len: 3
+    pattern: "^[A-Z]{3}$"
+  }];
+  int32 quantity = 7 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  string channelID = 8 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+  string subscriptionID = 9 [(buf.validate.field).string = {max_len: 63}];
+  WorkflowTarget workflow = 10;
+  string openID = 11 [(buf.validate.field).string = {max_len: 128}];
+  string clientIP = 12 [(buf.validate.field).string = {max_len: 64}];
+}
+
+// OrderView 返回脱敏后的支付订单状态与结算信息。
+message OrderView {
+  string id = 1;
+  string orderNo = 2;
+  string productID = 3;
+  string subject = 4;
+  int64 amount = 5;
+  string currency = 6;
+  int32 quantity = 7;
+  string status = 8;
+  int64 paidAt = 9;
+  int64 expiresAt = 10;
+  int64 refundedAmount = 11;
+  string subscriptionID = 12;
+  string channelID = 13;
+  string reconcile = 14;
+}
+
+// CreatedOrder 返回建单结果与端型调起参数。
+message CreatedOrder {
+  OrderView order = 1;
+  map<string, string> payParams = 2;
+}
+
+// OrderPage 返回支付订单分页结果。
+message OrderPage {
+  repeated OrderView data = 1;
+  bool hasMore = 2;
+}
+
+// RefundApplication 提交本人或付款人订单的部分/全额退款申请。
+message RefundApplication {
+  string orderID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+  string requestID = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  int64 amount = 3 [(buf.validate.field).int64 = {gt: 0}];
+  string reason = 4 [(buf.validate.field).string = {max_bytes: 511}];
+}
+
+// OwnerRefundRequest 由受信业务服务代表付款人发起退款申请。
+message OwnerRefundRequest {
+  Payer payer = 1 [(buf.validate.field).required = true];
+  RefundApplication refund = 2 [(buf.validate.field).required = true];
+}
+
+// RefundReview 由租户财务员工审批退款申请。
+message RefundReview {
+  string id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+  bool approved = 2;
+  string comment = 3 [(buf.validate.field).string = {max_bytes: 255}];
+}
+
+// RefundView 返回脱敏后的退款单视图。
+message RefundView {
+  string id = 1;
+  string refundNo = 2;
+  string orderID = 3;
+  int64 amount = 4;
+  string currency = 5;
+  string status = 6;
+  int64 refundedAt = 7;
+  string reconcile = 8;
+}
+
+// RefundPage 返回退款单分页结果。
+message RefundPage {
+  repeated RefundView data = 1;
+  bool hasMore = 2;
+}
+
+// OpenSubscriptionRequest 由受信业务服务幂等开立付款人计费订阅。
+message OpenSubscriptionRequest {
+  string requestID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  Payer payer = 2 [(buf.validate.field).required = true];
+  string productID = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 127
+  }];
+  string productName = 4 [(buf.validate.field).string = {max_bytes: 127}];
+  string billingCycle = 5 [(buf.validate.field).string = {
+    in: [
+      "monthly",
+      "quarterly",
+      "yearly"
+    ]
+  }];
+  int64 startAt = 6 [(buf.validate.field).int64 = {gt: 0}];
+  int64 endAt = 7 [(buf.validate.field).int64 = {gt: 0}];
+  bool autoRenew = 8;
+}
+
+// SubscriptionView 返回付款人计费订阅视图。
+message SubscriptionView {
+  string id = 1;
+  string productID = 2;
+  string productName = 3;
+  string status = 4;
+  int64 startAt = 5;
+  int64 endAt = 6;
+  string billingCycle = 7;
+  bool autoRenew = 8;
+  int64 renewCount = 9;
+  string latestOrderID = 10;
+  int64 nextRenewAt = 11;
+}
+
+// SubscriptionPage 返回计费订阅分页结果。
+message SubscriptionPage {
+  repeated SubscriptionView data = 1;
+  bool hasMore = 2;
+}
+
+// SubscriptionChoice 更新本人计费订阅续期意愿。
+message SubscriptionChoice {
+  string id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+  bool autoRenew = 2;
+}
+
+// OwnerChoice 由受信业务服务更新付款人计费订阅续期意愿。
+message OwnerChoice {
+  Payer payer = 1 [(buf.validate.field).required = true];
+  SubscriptionChoice choice = 2 [(buf.validate.field).required = true];
+}
+
+// ChannelCredentials 提交仅写不回显的商户渠道密钥与证书材料。
+message ChannelCredentials {
+  string apiKey = 1 [(buf.validate.field).string = {max_bytes: 512}];
+  string secretKey = 2 [(buf.validate.field).string = {max_bytes: 512}];
+  string webhookSecret = 3 [(buf.validate.field).string = {max_bytes: 512}];
+  string appID = 4 [(buf.validate.field).string = {max_bytes: 128}];
+  string privateKeyPEM = 5 [(buf.validate.field).string = {max_bytes: 16384}];
+  string platformPublicKeyPEM = 6 [(buf.validate.field).string = {max_bytes: 16384}];
+  string certSerialNo = 7 [(buf.validate.field).string = {max_bytes: 128}];
+  string platformKeyID = 8 [(buf.validate.field).string = {max_bytes: 128}];
+}
+
+// ChannelInput 新增或轮换本租户支付渠道配置。
+message ChannelInput {
+  string id = 1 [(buf.validate.field).string = {max_len: 63}];
+  string channelType = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 31
+  }];
+  string channelName = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_bytes: 63
+  }];
+  string merchantID = 4 [(buf.validate.field).string = {max_len: 127}];
+  repeated string currencies = 5 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 32
+    items: {
+      string: {
+        len: 3
+        pattern: "^[A-Z]{3}$"
+      }
+    }
+  }];
+  int64 feeRateBps = 6 [(buf.validate.field).int64 = {
+    gte: 0
+    lte: 10000
+  }];
+  int64 priority = 7 [(buf.validate.field).int64 = {
+    gte: 0
+    lte: 1000000
+  }];
+  bool testMode = 8;
+  ChannelCredentials credentials = 9;
+  int64 expectedVersion = 10 [(buf.validate.field).int64 = {gte: 0}];
+}
+
+// ChannelView 返回不含商户号与凭据密文的支付渠道公开视图。
+message ChannelView {
+  string id = 1;
+  string channelType = 2;
+  string channelName = 3;
+  repeated string currencies = 4;
+  int64 feeRateBps = 5;
+  int64 priority = 6;
+  bool testMode = 7;
+  bool enabled = 8;
+  int64 configVersion = 9;
+}
+
+// ChannelPage 返回支付渠道分页结果。
+message ChannelPage {
+  repeated ChannelView data = 1;
+  bool hasMore = 2;
+}
+
+// ChannelSwitch 启停本租户支付渠道。
+message ChannelSwitch {
+  string id = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+  bool enabled = 2;
+}
+
+// StatsWindow 定义财务收支统计的起止秒级时间窗口。
+message StatsWindow {
+  int64 from = 1 [(buf.validate.field).int64 = {gt: 0}];
+  int64 until = 2 [(buf.validate.field).int64 = {
+    gt: 0
+    lte: 253402300798
+  }];
+}
+
+// CurrencyStats 返回单个币种的订单、实收与已退汇总。
+message CurrencyStats {
+  string currency = 1;
+  int64 orderCount = 2;
+  int64 paidCount = 3;
+  int64 received = 4;
+  int64 refunded = 5;
+}
+
+// StatsReply 返回分币种收支汇总与当前有效计费订阅数。
+message StatsReply {
+  repeated CurrencyStats data = 1;
+  int64 activeSubscriptions = 2;
+}
+
+// SupportQuery 由授权平台员工按显式目标租户与排障用途查询脱敏订单。
+message SupportQuery {
+  string tenantID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+  string orderNo = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 63
+  }];
+  string purpose = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_bytes: 255
+  }];
+}

@@ -28,6 +28,70 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// 恢复音频归档请求
+type RestoreAudioRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	// 资源所属租户 ID
+	TenantID      string `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreAudioRequest) Reset() {
+	*x = RestoreAudioRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreAudioRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreAudioRequest) ProtoMessage() {}
+
+func (x *RestoreAudioRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreAudioRequest.ProtoReflect.Descriptor instead.
+func (*RestoreAudioRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *RestoreAudioRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreAudioRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *RestoreAudioRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type AudioDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -40,12 +104,12 @@ type AudioDetailReply struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -58,13 +122,15 @@ type AudioDetailReply struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 标签
+	TagIDs        []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AudioDetailReply) Reset() {
 	*x = AudioDetailReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[0]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -76,7 +142,7 @@ func (x *AudioDetailReply) String() string {
 func (*AudioDetailReply) ProtoMessage() {}
 
 func (x *AudioDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[0]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -89,7 +155,7 @@ func (x *AudioDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudioDetailReply.ProtoReflect.Descriptor instead.
 func (*AudioDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{0}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *AudioDetailReply) GetId() string {
@@ -127,13 +193,6 @@ func (x *AudioDetailReply) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *AudioDetailReply) GetTagIDs() []string {
-	if x != nil {
-		return x.TagIDs
-	}
-	return nil
-}
-
 func (x *AudioDetailReply) GetCreateTime() int64 {
 	if x != nil {
 		return x.CreateTime
@@ -146,6 +205,13 @@ func (x *AudioDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *AudioDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *AudioDetailReply) GetRemark() string {
@@ -190,6 +256,13 @@ func (x *AudioDetailReply) GetUpdaterByStaff() string {
 	return ""
 }
 
+func (x *AudioDetailReply) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
+}
+
 type AudioMultiReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*AudioDetailReply    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -199,7 +272,7 @@ type AudioMultiReply struct {
 
 func (x *AudioMultiReply) Reset() {
 	*x = AudioMultiReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[1]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -211,7 +284,7 @@ func (x *AudioMultiReply) String() string {
 func (*AudioMultiReply) ProtoMessage() {}
 
 func (x *AudioMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[1]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -224,7 +297,7 @@ func (x *AudioMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudioMultiReply.ProtoReflect.Descriptor instead.
 func (*AudioMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{1}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *AudioMultiReply) GetData() []*AudioDetailReply {
@@ -252,7 +325,7 @@ type AudioListReply struct {
 
 func (x *AudioListReply) Reset() {
 	*x = AudioListReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[2]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -264,7 +337,7 @@ func (x *AudioListReply) String() string {
 func (*AudioListReply) ProtoMessage() {}
 
 func (x *AudioListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[2]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -277,7 +350,7 @@ func (x *AudioListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudioListReply.ProtoReflect.Descriptor instead.
 func (*AudioListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{2}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *AudioListReply) GetData() []*AudioDetailReply {
@@ -319,13 +392,14 @@ type OneAudioRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneAudioRequest) Reset() {
 	*x = OneAudioRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[3]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -337,7 +411,7 @@ func (x *OneAudioRequest) String() string {
 func (*OneAudioRequest) ProtoMessage() {}
 
 func (x *OneAudioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[3]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -350,7 +424,7 @@ func (x *OneAudioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAudioRequest.ProtoReflect.Descriptor instead.
 func (*OneAudioRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{3}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *OneAudioRequest) GetId() string {
@@ -360,16 +434,24 @@ func (x *OneAudioRequest) GetId() string {
 	return ""
 }
 
+func (x *OneAudioRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiAudioRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiAudioRequest) Reset() {
 	*x = MultiAudioRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[4]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -381,7 +463,7 @@ func (x *MultiAudioRequest) String() string {
 func (*MultiAudioRequest) ProtoMessage() {}
 
 func (x *MultiAudioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[4]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -394,7 +476,7 @@ func (x *MultiAudioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAudioRequest.ProtoReflect.Descriptor instead.
 func (*MultiAudioRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{4}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *MultiAudioRequest) GetIds() []string {
@@ -402,6 +484,13 @@ func (x *MultiAudioRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
+}
+
+func (x *MultiAudioRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type AddAudioRequest struct {
@@ -414,8 +503,8 @@ type AddAudioRequest struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -423,14 +512,16 @@ type AddAudioRequest struct {
 	// 简介
 	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
 	// 封面
-	Cover         *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	Cover *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	// 标签
+	TagIDs        []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AddAudioRequest) Reset() {
 	*x = AddAudioRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[5]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -442,7 +533,7 @@ func (x *AddAudioRequest) String() string {
 func (*AddAudioRequest) ProtoMessage() {}
 
 func (x *AddAudioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[5]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -455,7 +546,7 @@ func (x *AddAudioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddAudioRequest.ProtoReflect.Descriptor instead.
 func (*AddAudioRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{5}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *AddAudioRequest) GetName() string {
@@ -486,11 +577,11 @@ func (x *AddAudioRequest) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *AddAudioRequest) GetTagIDs() []string {
+func (x *AddAudioRequest) GetTenantID() string {
 	if x != nil {
-		return x.TagIDs
+		return x.TenantID
 	}
-	return nil
+	return ""
 }
 
 func (x *AddAudioRequest) GetRemark() string {
@@ -521,16 +612,25 @@ func (x *AddAudioRequest) GetCover() string {
 	return ""
 }
 
+func (x *AddAudioRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
+}
+
 type BatchAddAudioRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*AddAudioRequest     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Data  []*AddAudioRequest     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddAudioRequest) Reset() {
 	*x = BatchAddAudioRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[6]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -542,7 +642,7 @@ func (x *BatchAddAudioRequest) String() string {
 func (*BatchAddAudioRequest) ProtoMessage() {}
 
 func (x *BatchAddAudioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[6]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -555,7 +655,7 @@ func (x *BatchAddAudioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddAudioRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddAudioRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{6}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *BatchAddAudioRequest) GetData() []*AddAudioRequest {
@@ -563,6 +663,13 @@ func (x *BatchAddAudioRequest) GetData() []*AddAudioRequest {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *BatchAddAudioRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type EditAudioRequest struct {
@@ -579,10 +686,8 @@ type EditAudioRequest struct {
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
 	// 分类 为空时忽略更新
 	CategoryIDsIgnoreUpdateIfEmpty bool `protobuf:"varint,601,opt,name=categoryIDsIgnoreUpdateIfEmpty,proto3" json:"categoryIDsIgnoreUpdateIfEmpty,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
-	// 标签 为空时忽略更新
-	TagIDsIgnoreUpdateIfEmpty bool `protobuf:"varint,621,opt,name=tagIDsIgnoreUpdateIfEmpty,proto3" json:"tagIDsIgnoreUpdateIfEmpty,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -590,14 +695,18 @@ type EditAudioRequest struct {
 	// 简介
 	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
 	// 封面
-	Cover         *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Cover *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	// 标签
+	TagIDs []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
+	// 标签 为空时忽略更新
+	TagIDsIgnoreUpdateIfEmpty bool `protobuf:"varint,5501,opt,name=tagIDsIgnoreUpdateIfEmpty,proto3" json:"tagIDsIgnoreUpdateIfEmpty,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *EditAudioRequest) Reset() {
 	*x = EditAudioRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[7]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -609,7 +718,7 @@ func (x *EditAudioRequest) String() string {
 func (*EditAudioRequest) ProtoMessage() {}
 
 func (x *EditAudioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[7]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -622,7 +731,7 @@ func (x *EditAudioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditAudioRequest.ProtoReflect.Descriptor instead.
 func (*EditAudioRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{7}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *EditAudioRequest) GetId() string {
@@ -667,18 +776,11 @@ func (x *EditAudioRequest) GetCategoryIDsIgnoreUpdateIfEmpty() bool {
 	return false
 }
 
-func (x *EditAudioRequest) GetTagIDs() []string {
+func (x *EditAudioRequest) GetTenantID() string {
 	if x != nil {
-		return x.TagIDs
+		return x.TenantID
 	}
-	return nil
-}
-
-func (x *EditAudioRequest) GetTagIDsIgnoreUpdateIfEmpty() bool {
-	if x != nil {
-		return x.TagIDsIgnoreUpdateIfEmpty
-	}
-	return false
+	return ""
 }
 
 func (x *EditAudioRequest) GetRemark() string {
@@ -709,16 +811,32 @@ func (x *EditAudioRequest) GetCover() string {
 	return ""
 }
 
+func (x *EditAudioRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
+}
+
+func (x *EditAudioRequest) GetTagIDsIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.TagIDsIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
 type BatchEditAudioRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*EditAudioRequest    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Data  []*EditAudioRequest    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchEditAudioRequest) Reset() {
 	*x = BatchEditAudioRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[8]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -730,7 +848,7 @@ func (x *BatchEditAudioRequest) String() string {
 func (*BatchEditAudioRequest) ProtoMessage() {}
 
 func (x *BatchEditAudioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[8]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -743,7 +861,7 @@ func (x *BatchEditAudioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditAudioRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditAudioRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{8}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *BatchEditAudioRequest) GetData() []*EditAudioRequest {
@@ -751,6 +869,13 @@ func (x *BatchEditAudioRequest) GetData() []*EditAudioRequest {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *BatchEditAudioRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type QueryAudioRequest struct {
@@ -765,18 +890,20 @@ type QueryAudioRequest struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 标签
+	TagIDs []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -795,8 +922,6 @@ type QueryAudioRequest struct {
 	FormatNotIn []string `protobuf:"bytes,582,rep,name=formatNotIn,proto3" json:"formatNotIn,omitempty"`
 	// 分类 包含且
 	CategoryIDsAnd []string `protobuf:"bytes,609,rep,name=categoryIDsAnd,proto3" json:"categoryIDsAnd,omitempty"`
-	// 标签 包含且
-	TagIDsAnd []string `protobuf:"bytes,629,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
 	// 创建时间 大于等于
@@ -827,6 +952,8 @@ type QueryAudioRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 标签 包含且
+	TagIDsAnd []string `protobuf:"bytes,5509,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 条数
 	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
 	// 偏移数
@@ -839,7 +966,7 @@ type QueryAudioRequest struct {
 
 func (x *QueryAudioRequest) Reset() {
 	*x = QueryAudioRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[9]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -851,7 +978,7 @@ func (x *QueryAudioRequest) String() string {
 func (*QueryAudioRequest) ProtoMessage() {}
 
 func (x *QueryAudioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[9]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -864,7 +991,7 @@ func (x *QueryAudioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryAudioRequest.ProtoReflect.Descriptor instead.
 func (*QueryAudioRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{9}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *QueryAudioRequest) GetId() string {
@@ -902,13 +1029,6 @@ func (x *QueryAudioRequest) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *QueryAudioRequest) GetTagIDs() []string {
-	if x != nil {
-		return x.TagIDs
-	}
-	return nil
-}
-
 func (x *QueryAudioRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -921,6 +1041,13 @@ func (x *QueryAudioRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *QueryAudioRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *QueryAudioRequest) GetRemark() string {
@@ -942,6 +1069,13 @@ func (x *QueryAudioRequest) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *QueryAudioRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
 }
 
 func (x *QueryAudioRequest) GetIdNot() string {
@@ -1003,13 +1137,6 @@ func (x *QueryAudioRequest) GetFormatNotIn() []string {
 func (x *QueryAudioRequest) GetCategoryIDsAnd() []string {
 	if x != nil {
 		return x.CategoryIDsAnd
-	}
-	return nil
-}
-
-func (x *QueryAudioRequest) GetTagIDsAnd() []string {
-	if x != nil {
-		return x.TagIDsAnd
 	}
 	return nil
 }
@@ -1119,6 +1246,13 @@ func (x *QueryAudioRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *QueryAudioRequest) GetTagIDsAnd() []string {
+	if x != nil {
+		return x.TagIDsAnd
+	}
+	return nil
+}
+
 func (x *QueryAudioRequest) GetLimit() int32 {
 	if x != nil && x.Limit != nil {
 		return *x.Limit
@@ -1152,18 +1286,20 @@ type ListAudioRequest struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 标签
+	TagIDs []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -1182,8 +1318,6 @@ type ListAudioRequest struct {
 	FormatNotIn []string `protobuf:"bytes,582,rep,name=formatNotIn,proto3" json:"formatNotIn,omitempty"`
 	// 分类 包含且
 	CategoryIDsAnd []string `protobuf:"bytes,609,rep,name=categoryIDsAnd,proto3" json:"categoryIDsAnd,omitempty"`
-	// 标签 包含且
-	TagIDsAnd []string `protobuf:"bytes,629,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
 	// 创建时间 大于等于
@@ -1214,6 +1348,8 @@ type ListAudioRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 标签 包含且
+	TagIDsAnd []string `protobuf:"bytes,5509,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 页码
 	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
 	// 每页条数
@@ -1226,7 +1362,7 @@ type ListAudioRequest struct {
 
 func (x *ListAudioRequest) Reset() {
 	*x = ListAudioRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[10]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1238,7 +1374,7 @@ func (x *ListAudioRequest) String() string {
 func (*ListAudioRequest) ProtoMessage() {}
 
 func (x *ListAudioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[10]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1251,7 +1387,7 @@ func (x *ListAudioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAudioRequest.ProtoReflect.Descriptor instead.
 func (*ListAudioRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{10}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListAudioRequest) GetId() string {
@@ -1289,13 +1425,6 @@ func (x *ListAudioRequest) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *ListAudioRequest) GetTagIDs() []string {
-	if x != nil {
-		return x.TagIDs
-	}
-	return nil
-}
-
 func (x *ListAudioRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -1308,6 +1437,13 @@ func (x *ListAudioRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ListAudioRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ListAudioRequest) GetRemark() string {
@@ -1329,6 +1465,13 @@ func (x *ListAudioRequest) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *ListAudioRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
 }
 
 func (x *ListAudioRequest) GetIdNot() string {
@@ -1390,13 +1533,6 @@ func (x *ListAudioRequest) GetFormatNotIn() []string {
 func (x *ListAudioRequest) GetCategoryIDsAnd() []string {
 	if x != nil {
 		return x.CategoryIDsAnd
-	}
-	return nil
-}
-
-func (x *ListAudioRequest) GetTagIDsAnd() []string {
-	if x != nil {
-		return x.TagIDsAnd
 	}
 	return nil
 }
@@ -1506,6 +1642,13 @@ func (x *ListAudioRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *ListAudioRequest) GetTagIDsAnd() []string {
+	if x != nil {
+		return x.TagIDsAnd
+	}
+	return nil
+}
+
 func (x *ListAudioRequest) GetPage() int32 {
 	if x != nil && x.Page != nil {
 		return *x.Page
@@ -1527,6 +1670,70 @@ func (x *ListAudioRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+// 恢复音频分类归档请求
+type RestoreAudioCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	// 资源所属租户 ID
+	TenantID      string `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreAudioCategoryRequest) Reset() {
+	*x = RestoreAudioCategoryRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreAudioCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreAudioCategoryRequest) ProtoMessage() {}
+
+func (x *RestoreAudioCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreAudioCategoryRequest.ProtoReflect.Descriptor instead.
+func (*RestoreAudioCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *RestoreAudioCategoryRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreAudioCategoryRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *RestoreAudioCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type AudioCategoryDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -1537,6 +1744,8 @@ type AudioCategoryDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -1555,7 +1764,7 @@ type AudioCategoryDetailReply struct {
 
 func (x *AudioCategoryDetailReply) Reset() {
 	*x = AudioCategoryDetailReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[11]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1567,7 +1776,7 @@ func (x *AudioCategoryDetailReply) String() string {
 func (*AudioCategoryDetailReply) ProtoMessage() {}
 
 func (x *AudioCategoryDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[11]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1580,7 +1789,7 @@ func (x *AudioCategoryDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudioCategoryDetailReply.ProtoReflect.Descriptor instead.
 func (*AudioCategoryDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{11}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *AudioCategoryDetailReply) GetId() string {
@@ -1609,6 +1818,13 @@ func (x *AudioCategoryDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *AudioCategoryDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *AudioCategoryDetailReply) GetRemark() string {
@@ -1662,7 +1878,7 @@ type AudioCategoryMultiReply struct {
 
 func (x *AudioCategoryMultiReply) Reset() {
 	*x = AudioCategoryMultiReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[12]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1674,7 +1890,7 @@ func (x *AudioCategoryMultiReply) String() string {
 func (*AudioCategoryMultiReply) ProtoMessage() {}
 
 func (x *AudioCategoryMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[12]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1687,7 +1903,7 @@ func (x *AudioCategoryMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudioCategoryMultiReply.ProtoReflect.Descriptor instead.
 func (*AudioCategoryMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{12}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *AudioCategoryMultiReply) GetData() []*AudioCategoryDetailReply {
@@ -1715,7 +1931,7 @@ type AudioCategoryListReply struct {
 
 func (x *AudioCategoryListReply) Reset() {
 	*x = AudioCategoryListReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[13]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1727,7 +1943,7 @@ func (x *AudioCategoryListReply) String() string {
 func (*AudioCategoryListReply) ProtoMessage() {}
 
 func (x *AudioCategoryListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[13]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1740,7 +1956,7 @@ func (x *AudioCategoryListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AudioCategoryListReply.ProtoReflect.Descriptor instead.
 func (*AudioCategoryListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{13}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *AudioCategoryListReply) GetData() []*AudioCategoryDetailReply {
@@ -1782,13 +1998,14 @@ type OneAudioCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneAudioCategoryRequest) Reset() {
 	*x = OneAudioCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[14]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1800,7 +2017,7 @@ func (x *OneAudioCategoryRequest) String() string {
 func (*OneAudioCategoryRequest) ProtoMessage() {}
 
 func (x *OneAudioCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[14]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1813,7 +2030,7 @@ func (x *OneAudioCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAudioCategoryRequest.ProtoReflect.Descriptor instead.
 func (*OneAudioCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{14}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *OneAudioCategoryRequest) GetId() string {
@@ -1823,16 +2040,24 @@ func (x *OneAudioCategoryRequest) GetId() string {
 	return ""
 }
 
+func (x *OneAudioCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiAudioCategoryRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiAudioCategoryRequest) Reset() {
 	*x = MultiAudioCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[15]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1844,7 +2069,7 @@ func (x *MultiAudioCategoryRequest) String() string {
 func (*MultiAudioCategoryRequest) ProtoMessage() {}
 
 func (x *MultiAudioCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[15]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1857,7 +2082,7 @@ func (x *MultiAudioCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAudioCategoryRequest.ProtoReflect.Descriptor instead.
 func (*MultiAudioCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{15}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *MultiAudioCategoryRequest) GetIds() []string {
@@ -1867,10 +2092,19 @@ func (x *MultiAudioCategoryRequest) GetIds() []string {
 	return nil
 }
 
+func (x *MultiAudioCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type AddAudioCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// [必填] 名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -1885,7 +2119,7 @@ type AddAudioCategoryRequest struct {
 
 func (x *AddAudioCategoryRequest) Reset() {
 	*x = AddAudioCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[16]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1897,7 +2131,7 @@ func (x *AddAudioCategoryRequest) String() string {
 func (*AddAudioCategoryRequest) ProtoMessage() {}
 
 func (x *AddAudioCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[16]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1910,12 +2144,19 @@ func (x *AddAudioCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddAudioCategoryRequest.ProtoReflect.Descriptor instead.
 func (*AddAudioCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{16}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *AddAudioCategoryRequest) GetName() string {
 	if x != nil {
 		return x.Name
+	}
+	return ""
+}
+
+func (x *AddAudioCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -1949,15 +2190,17 @@ func (x *AddAudioCategoryRequest) GetCover() string {
 }
 
 type BatchAddAudioCategoryRequest struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Data          []*AddAudioCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState     `protogen:"open.v1"`
+	Data  []*AddAudioCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddAudioCategoryRequest) Reset() {
 	*x = BatchAddAudioCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[17]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1969,7 +2212,7 @@ func (x *BatchAddAudioCategoryRequest) String() string {
 func (*BatchAddAudioCategoryRequest) ProtoMessage() {}
 
 func (x *BatchAddAudioCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[17]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1982,7 +2225,7 @@ func (x *BatchAddAudioCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddAudioCategoryRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddAudioCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{17}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *BatchAddAudioCategoryRequest) GetData() []*AddAudioCategoryRequest {
@@ -1992,12 +2235,21 @@ func (x *BatchAddAudioCategoryRequest) GetData() []*AddAudioCategoryRequest {
 	return nil
 }
 
+func (x *BatchAddAudioCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type EditAudioCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 名称
 	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -2012,7 +2264,7 @@ type EditAudioCategoryRequest struct {
 
 func (x *EditAudioCategoryRequest) Reset() {
 	*x = EditAudioCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[18]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2024,7 +2276,7 @@ func (x *EditAudioCategoryRequest) String() string {
 func (*EditAudioCategoryRequest) ProtoMessage() {}
 
 func (x *EditAudioCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[18]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2037,7 +2289,7 @@ func (x *EditAudioCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditAudioCategoryRequest.ProtoReflect.Descriptor instead.
 func (*EditAudioCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{18}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *EditAudioCategoryRequest) GetId() string {
@@ -2050,6 +2302,13 @@ func (x *EditAudioCategoryRequest) GetId() string {
 func (x *EditAudioCategoryRequest) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
+	}
+	return ""
+}
+
+func (x *EditAudioCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -2083,15 +2342,17 @@ func (x *EditAudioCategoryRequest) GetCover() string {
 }
 
 type BatchEditAudioCategoryRequest struct {
-	state         protoimpl.MessageState      `protogen:"open.v1"`
-	Data          []*EditAudioCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState      `protogen:"open.v1"`
+	Data  []*EditAudioCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchEditAudioCategoryRequest) Reset() {
 	*x = BatchEditAudioCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[19]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2103,7 +2364,7 @@ func (x *BatchEditAudioCategoryRequest) String() string {
 func (*BatchEditAudioCategoryRequest) ProtoMessage() {}
 
 func (x *BatchEditAudioCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[19]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2116,7 +2377,7 @@ func (x *BatchEditAudioCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditAudioCategoryRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditAudioCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{19}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *BatchEditAudioCategoryRequest) GetData() []*EditAudioCategoryRequest {
@@ -2124,6 +2385,13 @@ func (x *BatchEditAudioCategoryRequest) GetData() []*EditAudioCategoryRequest {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *BatchEditAudioCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type QueryAudioCategoryRequest struct {
@@ -2136,6 +2404,8 @@ type QueryAudioCategoryRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
@@ -2194,7 +2464,7 @@ type QueryAudioCategoryRequest struct {
 
 func (x *QueryAudioCategoryRequest) Reset() {
 	*x = QueryAudioCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[20]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2206,7 +2476,7 @@ func (x *QueryAudioCategoryRequest) String() string {
 func (*QueryAudioCategoryRequest) ProtoMessage() {}
 
 func (x *QueryAudioCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[20]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2219,7 +2489,7 @@ func (x *QueryAudioCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryAudioCategoryRequest.ProtoReflect.Descriptor instead.
 func (*QueryAudioCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *QueryAudioCategoryRequest) GetId() string {
@@ -2248,6 +2518,13 @@ func (x *QueryAudioCategoryRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *QueryAudioCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *QueryAudioCategoryRequest) GetRemark() string {
@@ -2442,6 +2719,8 @@ type ListAudioCategoryRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
@@ -2500,7 +2779,7 @@ type ListAudioCategoryRequest struct {
 
 func (x *ListAudioCategoryRequest) Reset() {
 	*x = ListAudioCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[21]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2512,7 +2791,7 @@ func (x *ListAudioCategoryRequest) String() string {
 func (*ListAudioCategoryRequest) ProtoMessage() {}
 
 func (x *ListAudioCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[21]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2525,7 +2804,7 @@ func (x *ListAudioCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAudioCategoryRequest.ProtoReflect.Descriptor instead.
 func (*ListAudioCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{21}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ListAudioCategoryRequest) GetId() string {
@@ -2554,6 +2833,13 @@ func (x *ListAudioCategoryRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ListAudioCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ListAudioCategoryRequest) GetRemark() string {
@@ -2738,6 +3024,367 @@ func (x *ListAudioCategoryRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+type AllAudioCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 名称 模糊匹配
+	NameLike *string `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 名称 模糊不匹配
+	NameNotLike *string `protobuf:"bytes,548,opt,name=nameNotLike,proto3,oneof" json:"nameNotLike,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllAudioCategoryRequest) Reset() {
+	*x = AllAudioCategoryRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllAudioCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllAudioCategoryRequest) ProtoMessage() {}
+
+func (x *AllAudioCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllAudioCategoryRequest.ProtoReflect.Descriptor instead.
+func (*AllAudioCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *AllAudioCategoryRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AllAudioCategoryRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *AllAudioCategoryRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *AllAudioCategoryRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AllAudioCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *AllAudioCategoryRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *AllAudioCategoryRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *AllAudioCategoryRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *AllAudioCategoryRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *AllAudioCategoryRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *AllAudioCategoryRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *AllAudioCategoryRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *AllAudioCategoryRequest) GetNameNotLike() string {
+	if x != nil && x.NameNotLike != nil {
+		return *x.NameNotLike
+	}
+	return ""
+}
+
+func (x *AllAudioCategoryRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *AllAudioCategoryRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *AllAudioCategoryRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *AllAudioCategoryRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *AllAudioCategoryRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *AllAudioCategoryRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *AllAudioCategoryRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *AllAudioCategoryRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *AllAudioCategoryRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *AllAudioCategoryRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *AllAudioCategoryRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *AllAudioCategoryRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllAudioCategoryRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *AllAudioCategoryRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *AllAudioCategoryRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllAudioCategoryRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+// 恢复文件归档请求
+type RestoreFileRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	// 资源所属租户 ID
+	TenantID      string `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreFileRequest) Reset() {
+	*x = RestoreFileRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreFileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreFileRequest) ProtoMessage() {}
+
+func (x *RestoreFileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreFileRequest.ProtoReflect.Descriptor instead.
+func (*RestoreFileRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *RestoreFileRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreFileRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *RestoreFileRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type FileDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -2750,12 +3397,12 @@ type FileDetailReply struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -2768,13 +3415,15 @@ type FileDetailReply struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 标签
+	TagIDs        []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *FileDetailReply) Reset() {
 	*x = FileDetailReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[22]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2786,7 +3435,7 @@ func (x *FileDetailReply) String() string {
 func (*FileDetailReply) ProtoMessage() {}
 
 func (x *FileDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[22]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2799,7 +3448,7 @@ func (x *FileDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FileDetailReply.ProtoReflect.Descriptor instead.
 func (*FileDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *FileDetailReply) GetId() string {
@@ -2837,13 +3486,6 @@ func (x *FileDetailReply) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *FileDetailReply) GetTagIDs() []string {
-	if x != nil {
-		return x.TagIDs
-	}
-	return nil
-}
-
 func (x *FileDetailReply) GetCreateTime() int64 {
 	if x != nil {
 		return x.CreateTime
@@ -2856,6 +3498,13 @@ func (x *FileDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *FileDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *FileDetailReply) GetRemark() string {
@@ -2900,6 +3549,13 @@ func (x *FileDetailReply) GetUpdaterByStaff() string {
 	return ""
 }
 
+func (x *FileDetailReply) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
+}
+
 type FileMultiReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*FileDetailReply     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -2909,7 +3565,7 @@ type FileMultiReply struct {
 
 func (x *FileMultiReply) Reset() {
 	*x = FileMultiReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[23]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2921,7 +3577,7 @@ func (x *FileMultiReply) String() string {
 func (*FileMultiReply) ProtoMessage() {}
 
 func (x *FileMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[23]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2934,7 +3590,7 @@ func (x *FileMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FileMultiReply.ProtoReflect.Descriptor instead.
 func (*FileMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *FileMultiReply) GetData() []*FileDetailReply {
@@ -2962,7 +3618,7 @@ type FileListReply struct {
 
 func (x *FileListReply) Reset() {
 	*x = FileListReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[24]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2974,7 +3630,7 @@ func (x *FileListReply) String() string {
 func (*FileListReply) ProtoMessage() {}
 
 func (x *FileListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[24]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2987,7 +3643,7 @@ func (x *FileListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FileListReply.ProtoReflect.Descriptor instead.
 func (*FileListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *FileListReply) GetData() []*FileDetailReply {
@@ -3029,13 +3685,14 @@ type OneFileRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneFileRequest) Reset() {
 	*x = OneFileRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[25]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3047,7 +3704,7 @@ func (x *OneFileRequest) String() string {
 func (*OneFileRequest) ProtoMessage() {}
 
 func (x *OneFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[25]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3060,7 +3717,7 @@ func (x *OneFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneFileRequest.ProtoReflect.Descriptor instead.
 func (*OneFileRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *OneFileRequest) GetId() string {
@@ -3070,16 +3727,24 @@ func (x *OneFileRequest) GetId() string {
 	return ""
 }
 
+func (x *OneFileRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiFileRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiFileRequest) Reset() {
 	*x = MultiFileRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3091,7 +3756,7 @@ func (x *MultiFileRequest) String() string {
 func (*MultiFileRequest) ProtoMessage() {}
 
 func (x *MultiFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3104,7 +3769,7 @@ func (x *MultiFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiFileRequest.ProtoReflect.Descriptor instead.
 func (*MultiFileRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *MultiFileRequest) GetIds() []string {
@@ -3112,6 +3777,13 @@ func (x *MultiFileRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
+}
+
+func (x *MultiFileRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type AddFileRequest struct {
@@ -3124,8 +3796,8 @@ type AddFileRequest struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -3133,14 +3805,16 @@ type AddFileRequest struct {
 	// 简介
 	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
 	// 封面
-	Cover         *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	Cover *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	// 标签
+	TagIDs        []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AddFileRequest) Reset() {
 	*x = AddFileRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3152,7 +3826,7 @@ func (x *AddFileRequest) String() string {
 func (*AddFileRequest) ProtoMessage() {}
 
 func (x *AddFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3165,7 +3839,7 @@ func (x *AddFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddFileRequest.ProtoReflect.Descriptor instead.
 func (*AddFileRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *AddFileRequest) GetName() string {
@@ -3196,11 +3870,11 @@ func (x *AddFileRequest) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *AddFileRequest) GetTagIDs() []string {
+func (x *AddFileRequest) GetTenantID() string {
 	if x != nil {
-		return x.TagIDs
+		return x.TenantID
 	}
-	return nil
+	return ""
 }
 
 func (x *AddFileRequest) GetRemark() string {
@@ -3231,16 +3905,25 @@ func (x *AddFileRequest) GetCover() string {
 	return ""
 }
 
+func (x *AddFileRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
+}
+
 type BatchAddFileRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*AddFileRequest      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Data  []*AddFileRequest      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddFileRequest) Reset() {
 	*x = BatchAddFileRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3252,7 +3935,7 @@ func (x *BatchAddFileRequest) String() string {
 func (*BatchAddFileRequest) ProtoMessage() {}
 
 func (x *BatchAddFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3265,7 +3948,7 @@ func (x *BatchAddFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddFileRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddFileRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *BatchAddFileRequest) GetData() []*AddFileRequest {
@@ -3273,6 +3956,13 @@ func (x *BatchAddFileRequest) GetData() []*AddFileRequest {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *BatchAddFileRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type EditFileRequest struct {
@@ -3289,10 +3979,8 @@ type EditFileRequest struct {
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
 	// 分类 为空时忽略更新
 	CategoryIDsIgnoreUpdateIfEmpty bool `protobuf:"varint,601,opt,name=categoryIDsIgnoreUpdateIfEmpty,proto3" json:"categoryIDsIgnoreUpdateIfEmpty,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
-	// 标签 为空时忽略更新
-	TagIDsIgnoreUpdateIfEmpty bool `protobuf:"varint,621,opt,name=tagIDsIgnoreUpdateIfEmpty,proto3" json:"tagIDsIgnoreUpdateIfEmpty,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -3300,14 +3988,18 @@ type EditFileRequest struct {
 	// 简介
 	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
 	// 封面
-	Cover         *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Cover *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	// 标签
+	TagIDs []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
+	// 标签 为空时忽略更新
+	TagIDsIgnoreUpdateIfEmpty bool `protobuf:"varint,5501,opt,name=tagIDsIgnoreUpdateIfEmpty,proto3" json:"tagIDsIgnoreUpdateIfEmpty,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *EditFileRequest) Reset() {
 	*x = EditFileRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3319,7 +4011,7 @@ func (x *EditFileRequest) String() string {
 func (*EditFileRequest) ProtoMessage() {}
 
 func (x *EditFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3332,7 +4024,7 @@ func (x *EditFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditFileRequest.ProtoReflect.Descriptor instead.
 func (*EditFileRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *EditFileRequest) GetId() string {
@@ -3377,18 +4069,11 @@ func (x *EditFileRequest) GetCategoryIDsIgnoreUpdateIfEmpty() bool {
 	return false
 }
 
-func (x *EditFileRequest) GetTagIDs() []string {
+func (x *EditFileRequest) GetTenantID() string {
 	if x != nil {
-		return x.TagIDs
+		return x.TenantID
 	}
-	return nil
-}
-
-func (x *EditFileRequest) GetTagIDsIgnoreUpdateIfEmpty() bool {
-	if x != nil {
-		return x.TagIDsIgnoreUpdateIfEmpty
-	}
-	return false
+	return ""
 }
 
 func (x *EditFileRequest) GetRemark() string {
@@ -3419,16 +4104,32 @@ func (x *EditFileRequest) GetCover() string {
 	return ""
 }
 
+func (x *EditFileRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
+}
+
+func (x *EditFileRequest) GetTagIDsIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.TagIDsIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
 type BatchEditFileRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*EditFileRequest     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Data  []*EditFileRequest     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchEditFileRequest) Reset() {
 	*x = BatchEditFileRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3440,7 +4141,7 @@ func (x *BatchEditFileRequest) String() string {
 func (*BatchEditFileRequest) ProtoMessage() {}
 
 func (x *BatchEditFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3453,7 +4154,7 @@ func (x *BatchEditFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditFileRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditFileRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *BatchEditFileRequest) GetData() []*EditFileRequest {
@@ -3461,6 +4162,13 @@ func (x *BatchEditFileRequest) GetData() []*EditFileRequest {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *BatchEditFileRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type QueryFileRequest struct {
@@ -3475,18 +4183,20 @@ type QueryFileRequest struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 标签
+	TagIDs []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -3505,8 +4215,6 @@ type QueryFileRequest struct {
 	FormatNotIn []string `protobuf:"bytes,582,rep,name=formatNotIn,proto3" json:"formatNotIn,omitempty"`
 	// 分类 包含且
 	CategoryIDsAnd []string `protobuf:"bytes,609,rep,name=categoryIDsAnd,proto3" json:"categoryIDsAnd,omitempty"`
-	// 标签 包含且
-	TagIDsAnd []string `protobuf:"bytes,629,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
 	// 创建时间 大于等于
@@ -3537,6 +4245,8 @@ type QueryFileRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 标签 包含且
+	TagIDsAnd []string `protobuf:"bytes,5509,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 条数
 	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
 	// 偏移数
@@ -3549,7 +4259,7 @@ type QueryFileRequest struct {
 
 func (x *QueryFileRequest) Reset() {
 	*x = QueryFileRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3561,7 +4271,7 @@ func (x *QueryFileRequest) String() string {
 func (*QueryFileRequest) ProtoMessage() {}
 
 func (x *QueryFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3574,7 +4284,7 @@ func (x *QueryFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryFileRequest.ProtoReflect.Descriptor instead.
 func (*QueryFileRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *QueryFileRequest) GetId() string {
@@ -3612,13 +4322,6 @@ func (x *QueryFileRequest) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *QueryFileRequest) GetTagIDs() []string {
-	if x != nil {
-		return x.TagIDs
-	}
-	return nil
-}
-
 func (x *QueryFileRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -3631,6 +4334,13 @@ func (x *QueryFileRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *QueryFileRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *QueryFileRequest) GetRemark() string {
@@ -3652,6 +4362,13 @@ func (x *QueryFileRequest) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *QueryFileRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
 }
 
 func (x *QueryFileRequest) GetIdNot() string {
@@ -3713,13 +4430,6 @@ func (x *QueryFileRequest) GetFormatNotIn() []string {
 func (x *QueryFileRequest) GetCategoryIDsAnd() []string {
 	if x != nil {
 		return x.CategoryIDsAnd
-	}
-	return nil
-}
-
-func (x *QueryFileRequest) GetTagIDsAnd() []string {
-	if x != nil {
-		return x.TagIDsAnd
 	}
 	return nil
 }
@@ -3829,6 +4539,13 @@ func (x *QueryFileRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *QueryFileRequest) GetTagIDsAnd() []string {
+	if x != nil {
+		return x.TagIDsAnd
+	}
+	return nil
+}
+
 func (x *QueryFileRequest) GetLimit() int32 {
 	if x != nil && x.Limit != nil {
 		return *x.Limit
@@ -3862,18 +4579,20 @@ type ListFileRequest struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 标签
+	TagIDs []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -3892,8 +4611,6 @@ type ListFileRequest struct {
 	FormatNotIn []string `protobuf:"bytes,582,rep,name=formatNotIn,proto3" json:"formatNotIn,omitempty"`
 	// 分类 包含且
 	CategoryIDsAnd []string `protobuf:"bytes,609,rep,name=categoryIDsAnd,proto3" json:"categoryIDsAnd,omitempty"`
-	// 标签 包含且
-	TagIDsAnd []string `protobuf:"bytes,629,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
 	// 创建时间 大于等于
@@ -3924,6 +4641,8 @@ type ListFileRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 标签 包含且
+	TagIDsAnd []string `protobuf:"bytes,5509,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 页码
 	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
 	// 每页条数
@@ -3936,7 +4655,7 @@ type ListFileRequest struct {
 
 func (x *ListFileRequest) Reset() {
 	*x = ListFileRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3948,7 +4667,7 @@ func (x *ListFileRequest) String() string {
 func (*ListFileRequest) ProtoMessage() {}
 
 func (x *ListFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3961,7 +4680,7 @@ func (x *ListFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFileRequest.ProtoReflect.Descriptor instead.
 func (*ListFileRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ListFileRequest) GetId() string {
@@ -3999,13 +4718,6 @@ func (x *ListFileRequest) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *ListFileRequest) GetTagIDs() []string {
-	if x != nil {
-		return x.TagIDs
-	}
-	return nil
-}
-
 func (x *ListFileRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -4018,6 +4730,13 @@ func (x *ListFileRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ListFileRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ListFileRequest) GetRemark() string {
@@ -4039,6 +4758,13 @@ func (x *ListFileRequest) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *ListFileRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
 }
 
 func (x *ListFileRequest) GetIdNot() string {
@@ -4100,13 +4826,6 @@ func (x *ListFileRequest) GetFormatNotIn() []string {
 func (x *ListFileRequest) GetCategoryIDsAnd() []string {
 	if x != nil {
 		return x.CategoryIDsAnd
-	}
-	return nil
-}
-
-func (x *ListFileRequest) GetTagIDsAnd() []string {
-	if x != nil {
-		return x.TagIDsAnd
 	}
 	return nil
 }
@@ -4216,6 +4935,13 @@ func (x *ListFileRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *ListFileRequest) GetTagIDsAnd() []string {
+	if x != nil {
+		return x.TagIDsAnd
+	}
+	return nil
+}
+
 func (x *ListFileRequest) GetPage() int32 {
 	if x != nil && x.Page != nil {
 		return *x.Page
@@ -4237,6 +4963,70 @@ func (x *ListFileRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+// 恢复文件分类归档请求
+type RestoreFileCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	// 资源所属租户 ID
+	TenantID      string `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreFileCategoryRequest) Reset() {
+	*x = RestoreFileCategoryRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreFileCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreFileCategoryRequest) ProtoMessage() {}
+
+func (x *RestoreFileCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreFileCategoryRequest.ProtoReflect.Descriptor instead.
+func (*RestoreFileCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *RestoreFileCategoryRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreFileCategoryRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *RestoreFileCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type FileCategoryDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -4247,6 +5037,8 @@ type FileCategoryDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -4265,7 +5057,7 @@ type FileCategoryDetailReply struct {
 
 func (x *FileCategoryDetailReply) Reset() {
 	*x = FileCategoryDetailReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4277,7 +5069,7 @@ func (x *FileCategoryDetailReply) String() string {
 func (*FileCategoryDetailReply) ProtoMessage() {}
 
 func (x *FileCategoryDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4290,7 +5082,7 @@ func (x *FileCategoryDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FileCategoryDetailReply.ProtoReflect.Descriptor instead.
 func (*FileCategoryDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *FileCategoryDetailReply) GetId() string {
@@ -4319,6 +5111,13 @@ func (x *FileCategoryDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *FileCategoryDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *FileCategoryDetailReply) GetRemark() string {
@@ -4372,7 +5171,7 @@ type FileCategoryMultiReply struct {
 
 func (x *FileCategoryMultiReply) Reset() {
 	*x = FileCategoryMultiReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4384,7 +5183,7 @@ func (x *FileCategoryMultiReply) String() string {
 func (*FileCategoryMultiReply) ProtoMessage() {}
 
 func (x *FileCategoryMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4397,7 +5196,7 @@ func (x *FileCategoryMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FileCategoryMultiReply.ProtoReflect.Descriptor instead.
 func (*FileCategoryMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *FileCategoryMultiReply) GetData() []*FileCategoryDetailReply {
@@ -4425,7 +5224,7 @@ type FileCategoryListReply struct {
 
 func (x *FileCategoryListReply) Reset() {
 	*x = FileCategoryListReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4437,7 +5236,7 @@ func (x *FileCategoryListReply) String() string {
 func (*FileCategoryListReply) ProtoMessage() {}
 
 func (x *FileCategoryListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4450,7 +5249,7 @@ func (x *FileCategoryListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FileCategoryListReply.ProtoReflect.Descriptor instead.
 func (*FileCategoryListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *FileCategoryListReply) GetData() []*FileCategoryDetailReply {
@@ -4492,13 +5291,14 @@ type OneFileCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneFileCategoryRequest) Reset() {
 	*x = OneFileCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4510,7 +5310,7 @@ func (x *OneFileCategoryRequest) String() string {
 func (*OneFileCategoryRequest) ProtoMessage() {}
 
 func (x *OneFileCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4523,7 +5323,7 @@ func (x *OneFileCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneFileCategoryRequest.ProtoReflect.Descriptor instead.
 func (*OneFileCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{36}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *OneFileCategoryRequest) GetId() string {
@@ -4533,16 +5333,24 @@ func (x *OneFileCategoryRequest) GetId() string {
 	return ""
 }
 
+func (x *OneFileCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiFileCategoryRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiFileCategoryRequest) Reset() {
 	*x = MultiFileCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4554,7 +5362,7 @@ func (x *MultiFileCategoryRequest) String() string {
 func (*MultiFileCategoryRequest) ProtoMessage() {}
 
 func (x *MultiFileCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4567,7 +5375,7 @@ func (x *MultiFileCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiFileCategoryRequest.ProtoReflect.Descriptor instead.
 func (*MultiFileCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *MultiFileCategoryRequest) GetIds() []string {
@@ -4577,10 +5385,19 @@ func (x *MultiFileCategoryRequest) GetIds() []string {
 	return nil
 }
 
+func (x *MultiFileCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type AddFileCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// [必填] 名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -4595,7 +5412,7 @@ type AddFileCategoryRequest struct {
 
 func (x *AddFileCategoryRequest) Reset() {
 	*x = AddFileCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4607,7 +5424,7 @@ func (x *AddFileCategoryRequest) String() string {
 func (*AddFileCategoryRequest) ProtoMessage() {}
 
 func (x *AddFileCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4620,12 +5437,19 @@ func (x *AddFileCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddFileCategoryRequest.ProtoReflect.Descriptor instead.
 func (*AddFileCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{38}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *AddFileCategoryRequest) GetName() string {
 	if x != nil {
 		return x.Name
+	}
+	return ""
+}
+
+func (x *AddFileCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -4659,15 +5483,17 @@ func (x *AddFileCategoryRequest) GetCover() string {
 }
 
 type BatchAddFileCategoryRequest struct {
-	state         protoimpl.MessageState    `protogen:"open.v1"`
-	Data          []*AddFileCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState    `protogen:"open.v1"`
+	Data  []*AddFileCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddFileCategoryRequest) Reset() {
 	*x = BatchAddFileCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[39]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4679,7 +5505,7 @@ func (x *BatchAddFileCategoryRequest) String() string {
 func (*BatchAddFileCategoryRequest) ProtoMessage() {}
 
 func (x *BatchAddFileCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[39]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4692,7 +5518,7 @@ func (x *BatchAddFileCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddFileCategoryRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddFileCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{39}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *BatchAddFileCategoryRequest) GetData() []*AddFileCategoryRequest {
@@ -4702,12 +5528,21 @@ func (x *BatchAddFileCategoryRequest) GetData() []*AddFileCategoryRequest {
 	return nil
 }
 
+func (x *BatchAddFileCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type EditFileCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 名称
 	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -4722,7 +5557,7 @@ type EditFileCategoryRequest struct {
 
 func (x *EditFileCategoryRequest) Reset() {
 	*x = EditFileCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[40]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4734,7 +5569,7 @@ func (x *EditFileCategoryRequest) String() string {
 func (*EditFileCategoryRequest) ProtoMessage() {}
 
 func (x *EditFileCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[40]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4747,7 +5582,7 @@ func (x *EditFileCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditFileCategoryRequest.ProtoReflect.Descriptor instead.
 func (*EditFileCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{40}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *EditFileCategoryRequest) GetId() string {
@@ -4760,6 +5595,13 @@ func (x *EditFileCategoryRequest) GetId() string {
 func (x *EditFileCategoryRequest) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
+	}
+	return ""
+}
+
+func (x *EditFileCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -4793,15 +5635,17 @@ func (x *EditFileCategoryRequest) GetCover() string {
 }
 
 type BatchEditFileCategoryRequest struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Data          []*EditFileCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState     `protogen:"open.v1"`
+	Data  []*EditFileCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchEditFileCategoryRequest) Reset() {
 	*x = BatchEditFileCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[41]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4813,7 +5657,7 @@ func (x *BatchEditFileCategoryRequest) String() string {
 func (*BatchEditFileCategoryRequest) ProtoMessage() {}
 
 func (x *BatchEditFileCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[41]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4826,7 +5670,7 @@ func (x *BatchEditFileCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditFileCategoryRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditFileCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{41}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *BatchEditFileCategoryRequest) GetData() []*EditFileCategoryRequest {
@@ -4834,6 +5678,13 @@ func (x *BatchEditFileCategoryRequest) GetData() []*EditFileCategoryRequest {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *BatchEditFileCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type QueryFileCategoryRequest struct {
@@ -4846,6 +5697,8 @@ type QueryFileCategoryRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
@@ -4904,7 +5757,7 @@ type QueryFileCategoryRequest struct {
 
 func (x *QueryFileCategoryRequest) Reset() {
 	*x = QueryFileCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[42]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4916,7 +5769,7 @@ func (x *QueryFileCategoryRequest) String() string {
 func (*QueryFileCategoryRequest) ProtoMessage() {}
 
 func (x *QueryFileCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[42]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4929,7 +5782,7 @@ func (x *QueryFileCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryFileCategoryRequest.ProtoReflect.Descriptor instead.
 func (*QueryFileCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{42}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *QueryFileCategoryRequest) GetId() string {
@@ -4958,6 +5811,13 @@ func (x *QueryFileCategoryRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *QueryFileCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *QueryFileCategoryRequest) GetRemark() string {
@@ -5152,6 +6012,8 @@ type ListFileCategoryRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
@@ -5210,7 +6072,7 @@ type ListFileCategoryRequest struct {
 
 func (x *ListFileCategoryRequest) Reset() {
 	*x = ListFileCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[43]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5222,7 +6084,7 @@ func (x *ListFileCategoryRequest) String() string {
 func (*ListFileCategoryRequest) ProtoMessage() {}
 
 func (x *ListFileCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[43]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5235,7 +6097,7 @@ func (x *ListFileCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFileCategoryRequest.ProtoReflect.Descriptor instead.
 func (*ListFileCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{43}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ListFileCategoryRequest) GetId() string {
@@ -5264,6 +6126,13 @@ func (x *ListFileCategoryRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ListFileCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ListFileCategoryRequest) GetRemark() string {
@@ -5448,6 +6317,367 @@ func (x *ListFileCategoryRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+type AllFileCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 名称 模糊匹配
+	NameLike *string `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 名称 模糊不匹配
+	NameNotLike *string `protobuf:"bytes,548,opt,name=nameNotLike,proto3,oneof" json:"nameNotLike,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllFileCategoryRequest) Reset() {
+	*x = AllFileCategoryRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllFileCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllFileCategoryRequest) ProtoMessage() {}
+
+func (x *AllFileCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllFileCategoryRequest.ProtoReflect.Descriptor instead.
+func (*AllFileCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *AllFileCategoryRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AllFileCategoryRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *AllFileCategoryRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *AllFileCategoryRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AllFileCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *AllFileCategoryRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *AllFileCategoryRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *AllFileCategoryRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *AllFileCategoryRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *AllFileCategoryRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *AllFileCategoryRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *AllFileCategoryRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *AllFileCategoryRequest) GetNameNotLike() string {
+	if x != nil && x.NameNotLike != nil {
+		return *x.NameNotLike
+	}
+	return ""
+}
+
+func (x *AllFileCategoryRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *AllFileCategoryRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *AllFileCategoryRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *AllFileCategoryRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *AllFileCategoryRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *AllFileCategoryRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *AllFileCategoryRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *AllFileCategoryRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *AllFileCategoryRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *AllFileCategoryRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *AllFileCategoryRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *AllFileCategoryRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllFileCategoryRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *AllFileCategoryRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *AllFileCategoryRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllFileCategoryRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+// 恢复图片归档请求
+type RestoreImageRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	// 资源所属租户 ID
+	TenantID      string `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreImageRequest) Reset() {
+	*x = RestoreImageRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreImageRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreImageRequest) ProtoMessage() {}
+
+func (x *RestoreImageRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreImageRequest.ProtoReflect.Descriptor instead.
+func (*RestoreImageRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *RestoreImageRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreImageRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *RestoreImageRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type ImageDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -5460,12 +6690,12 @@ type ImageDetailReply struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -5478,13 +6708,15 @@ type ImageDetailReply struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 标签
+	TagIDs        []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ImageDetailReply) Reset() {
 	*x = ImageDetailReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[44]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5496,7 +6728,7 @@ func (x *ImageDetailReply) String() string {
 func (*ImageDetailReply) ProtoMessage() {}
 
 func (x *ImageDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[44]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5509,7 +6741,7 @@ func (x *ImageDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImageDetailReply.ProtoReflect.Descriptor instead.
 func (*ImageDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{44}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *ImageDetailReply) GetId() string {
@@ -5547,13 +6779,6 @@ func (x *ImageDetailReply) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *ImageDetailReply) GetTagIDs() []string {
-	if x != nil {
-		return x.TagIDs
-	}
-	return nil
-}
-
 func (x *ImageDetailReply) GetCreateTime() int64 {
 	if x != nil {
 		return x.CreateTime
@@ -5566,6 +6791,13 @@ func (x *ImageDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ImageDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ImageDetailReply) GetRemark() string {
@@ -5610,6 +6842,13 @@ func (x *ImageDetailReply) GetUpdaterByStaff() string {
 	return ""
 }
 
+func (x *ImageDetailReply) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
+}
+
 type ImageMultiReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*ImageDetailReply    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -5619,7 +6858,7 @@ type ImageMultiReply struct {
 
 func (x *ImageMultiReply) Reset() {
 	*x = ImageMultiReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[45]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5631,7 +6870,7 @@ func (x *ImageMultiReply) String() string {
 func (*ImageMultiReply) ProtoMessage() {}
 
 func (x *ImageMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[45]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5644,7 +6883,7 @@ func (x *ImageMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImageMultiReply.ProtoReflect.Descriptor instead.
 func (*ImageMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{45}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ImageMultiReply) GetData() []*ImageDetailReply {
@@ -5672,7 +6911,7 @@ type ImageListReply struct {
 
 func (x *ImageListReply) Reset() {
 	*x = ImageListReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[46]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5684,7 +6923,7 @@ func (x *ImageListReply) String() string {
 func (*ImageListReply) ProtoMessage() {}
 
 func (x *ImageListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[46]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5697,7 +6936,7 @@ func (x *ImageListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImageListReply.ProtoReflect.Descriptor instead.
 func (*ImageListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{46}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ImageListReply) GetData() []*ImageDetailReply {
@@ -5739,13 +6978,14 @@ type OneImageRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneImageRequest) Reset() {
 	*x = OneImageRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[47]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5757,7 +6997,7 @@ func (x *OneImageRequest) String() string {
 func (*OneImageRequest) ProtoMessage() {}
 
 func (x *OneImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[47]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5770,7 +7010,7 @@ func (x *OneImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneImageRequest.ProtoReflect.Descriptor instead.
 func (*OneImageRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{47}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *OneImageRequest) GetId() string {
@@ -5780,16 +7020,24 @@ func (x *OneImageRequest) GetId() string {
 	return ""
 }
 
+func (x *OneImageRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiImageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiImageRequest) Reset() {
 	*x = MultiImageRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[48]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5801,7 +7049,7 @@ func (x *MultiImageRequest) String() string {
 func (*MultiImageRequest) ProtoMessage() {}
 
 func (x *MultiImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[48]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5814,7 +7062,7 @@ func (x *MultiImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiImageRequest.ProtoReflect.Descriptor instead.
 func (*MultiImageRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{48}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *MultiImageRequest) GetIds() []string {
@@ -5822,6 +7070,13 @@ func (x *MultiImageRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
+}
+
+func (x *MultiImageRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type AddImageRequest struct {
@@ -5834,8 +7089,8 @@ type AddImageRequest struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -5843,14 +7098,16 @@ type AddImageRequest struct {
 	// 简介
 	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
 	// 封面
-	Cover         *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	Cover *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	// 标签
+	TagIDs        []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AddImageRequest) Reset() {
 	*x = AddImageRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[49]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5862,7 +7119,7 @@ func (x *AddImageRequest) String() string {
 func (*AddImageRequest) ProtoMessage() {}
 
 func (x *AddImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[49]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5875,7 +7132,7 @@ func (x *AddImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddImageRequest.ProtoReflect.Descriptor instead.
 func (*AddImageRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{49}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *AddImageRequest) GetName() string {
@@ -5906,11 +7163,11 @@ func (x *AddImageRequest) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *AddImageRequest) GetTagIDs() []string {
+func (x *AddImageRequest) GetTenantID() string {
 	if x != nil {
-		return x.TagIDs
+		return x.TenantID
 	}
-	return nil
+	return ""
 }
 
 func (x *AddImageRequest) GetRemark() string {
@@ -5941,16 +7198,25 @@ func (x *AddImageRequest) GetCover() string {
 	return ""
 }
 
+func (x *AddImageRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
+}
+
 type BatchAddImageRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*AddImageRequest     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Data  []*AddImageRequest     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddImageRequest) Reset() {
 	*x = BatchAddImageRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[50]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5962,7 +7228,7 @@ func (x *BatchAddImageRequest) String() string {
 func (*BatchAddImageRequest) ProtoMessage() {}
 
 func (x *BatchAddImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[50]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5975,7 +7241,7 @@ func (x *BatchAddImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddImageRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddImageRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{50}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *BatchAddImageRequest) GetData() []*AddImageRequest {
@@ -5983,6 +7249,13 @@ func (x *BatchAddImageRequest) GetData() []*AddImageRequest {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *BatchAddImageRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type EditImageRequest struct {
@@ -5999,10 +7272,8 @@ type EditImageRequest struct {
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
 	// 分类 为空时忽略更新
 	CategoryIDsIgnoreUpdateIfEmpty bool `protobuf:"varint,601,opt,name=categoryIDsIgnoreUpdateIfEmpty,proto3" json:"categoryIDsIgnoreUpdateIfEmpty,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
-	// 标签 为空时忽略更新
-	TagIDsIgnoreUpdateIfEmpty bool `protobuf:"varint,621,opt,name=tagIDsIgnoreUpdateIfEmpty,proto3" json:"tagIDsIgnoreUpdateIfEmpty,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -6010,14 +7281,18 @@ type EditImageRequest struct {
 	// 简介
 	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
 	// 封面
-	Cover         *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Cover *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	// 标签
+	TagIDs []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
+	// 标签 为空时忽略更新
+	TagIDsIgnoreUpdateIfEmpty bool `protobuf:"varint,5501,opt,name=tagIDsIgnoreUpdateIfEmpty,proto3" json:"tagIDsIgnoreUpdateIfEmpty,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *EditImageRequest) Reset() {
 	*x = EditImageRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[51]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6029,7 +7304,7 @@ func (x *EditImageRequest) String() string {
 func (*EditImageRequest) ProtoMessage() {}
 
 func (x *EditImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[51]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6042,7 +7317,7 @@ func (x *EditImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditImageRequest.ProtoReflect.Descriptor instead.
 func (*EditImageRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{51}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *EditImageRequest) GetId() string {
@@ -6087,18 +7362,11 @@ func (x *EditImageRequest) GetCategoryIDsIgnoreUpdateIfEmpty() bool {
 	return false
 }
 
-func (x *EditImageRequest) GetTagIDs() []string {
+func (x *EditImageRequest) GetTenantID() string {
 	if x != nil {
-		return x.TagIDs
+		return x.TenantID
 	}
-	return nil
-}
-
-func (x *EditImageRequest) GetTagIDsIgnoreUpdateIfEmpty() bool {
-	if x != nil {
-		return x.TagIDsIgnoreUpdateIfEmpty
-	}
-	return false
+	return ""
 }
 
 func (x *EditImageRequest) GetRemark() string {
@@ -6129,16 +7397,32 @@ func (x *EditImageRequest) GetCover() string {
 	return ""
 }
 
+func (x *EditImageRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
+}
+
+func (x *EditImageRequest) GetTagIDsIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.TagIDsIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
 type BatchEditImageRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*EditImageRequest    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Data  []*EditImageRequest    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchEditImageRequest) Reset() {
 	*x = BatchEditImageRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[52]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6150,7 +7434,7 @@ func (x *BatchEditImageRequest) String() string {
 func (*BatchEditImageRequest) ProtoMessage() {}
 
 func (x *BatchEditImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[52]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6163,7 +7447,7 @@ func (x *BatchEditImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditImageRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditImageRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{52}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *BatchEditImageRequest) GetData() []*EditImageRequest {
@@ -6171,6 +7455,13 @@ func (x *BatchEditImageRequest) GetData() []*EditImageRequest {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *BatchEditImageRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type QueryImageRequest struct {
@@ -6185,18 +7476,20 @@ type QueryImageRequest struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 标签
+	TagIDs []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -6215,8 +7508,6 @@ type QueryImageRequest struct {
 	FormatNotIn []string `protobuf:"bytes,582,rep,name=formatNotIn,proto3" json:"formatNotIn,omitempty"`
 	// 分类 包含且
 	CategoryIDsAnd []string `protobuf:"bytes,609,rep,name=categoryIDsAnd,proto3" json:"categoryIDsAnd,omitempty"`
-	// 标签 包含且
-	TagIDsAnd []string `protobuf:"bytes,629,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
 	// 创建时间 大于等于
@@ -6247,6 +7538,8 @@ type QueryImageRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 标签 包含且
+	TagIDsAnd []string `protobuf:"bytes,5509,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 条数
 	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
 	// 偏移数
@@ -6259,7 +7552,7 @@ type QueryImageRequest struct {
 
 func (x *QueryImageRequest) Reset() {
 	*x = QueryImageRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[53]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6271,7 +7564,7 @@ func (x *QueryImageRequest) String() string {
 func (*QueryImageRequest) ProtoMessage() {}
 
 func (x *QueryImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[53]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6284,7 +7577,7 @@ func (x *QueryImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryImageRequest.ProtoReflect.Descriptor instead.
 func (*QueryImageRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{53}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *QueryImageRequest) GetId() string {
@@ -6322,13 +7615,6 @@ func (x *QueryImageRequest) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *QueryImageRequest) GetTagIDs() []string {
-	if x != nil {
-		return x.TagIDs
-	}
-	return nil
-}
-
 func (x *QueryImageRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -6341,6 +7627,13 @@ func (x *QueryImageRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *QueryImageRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *QueryImageRequest) GetRemark() string {
@@ -6362,6 +7655,13 @@ func (x *QueryImageRequest) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *QueryImageRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
 }
 
 func (x *QueryImageRequest) GetIdNot() string {
@@ -6423,13 +7723,6 @@ func (x *QueryImageRequest) GetFormatNotIn() []string {
 func (x *QueryImageRequest) GetCategoryIDsAnd() []string {
 	if x != nil {
 		return x.CategoryIDsAnd
-	}
-	return nil
-}
-
-func (x *QueryImageRequest) GetTagIDsAnd() []string {
-	if x != nil {
-		return x.TagIDsAnd
 	}
 	return nil
 }
@@ -6539,6 +7832,13 @@ func (x *QueryImageRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *QueryImageRequest) GetTagIDsAnd() []string {
+	if x != nil {
+		return x.TagIDsAnd
+	}
+	return nil
+}
+
 func (x *QueryImageRequest) GetLimit() int32 {
 	if x != nil && x.Limit != nil {
 		return *x.Limit
@@ -6572,18 +7872,20 @@ type ListImageRequest struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 标签
+	TagIDs []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -6602,8 +7904,6 @@ type ListImageRequest struct {
 	FormatNotIn []string `protobuf:"bytes,582,rep,name=formatNotIn,proto3" json:"formatNotIn,omitempty"`
 	// 分类 包含且
 	CategoryIDsAnd []string `protobuf:"bytes,609,rep,name=categoryIDsAnd,proto3" json:"categoryIDsAnd,omitempty"`
-	// 标签 包含且
-	TagIDsAnd []string `protobuf:"bytes,629,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
 	// 创建时间 大于等于
@@ -6634,6 +7934,8 @@ type ListImageRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 标签 包含且
+	TagIDsAnd []string `protobuf:"bytes,5509,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 页码
 	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
 	// 每页条数
@@ -6646,7 +7948,7 @@ type ListImageRequest struct {
 
 func (x *ListImageRequest) Reset() {
 	*x = ListImageRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[54]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6658,7 +7960,7 @@ func (x *ListImageRequest) String() string {
 func (*ListImageRequest) ProtoMessage() {}
 
 func (x *ListImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[54]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6671,7 +7973,7 @@ func (x *ListImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListImageRequest.ProtoReflect.Descriptor instead.
 func (*ListImageRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{54}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ListImageRequest) GetId() string {
@@ -6709,13 +8011,6 @@ func (x *ListImageRequest) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *ListImageRequest) GetTagIDs() []string {
-	if x != nil {
-		return x.TagIDs
-	}
-	return nil
-}
-
 func (x *ListImageRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -6728,6 +8023,13 @@ func (x *ListImageRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ListImageRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ListImageRequest) GetRemark() string {
@@ -6749,6 +8051,13 @@ func (x *ListImageRequest) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *ListImageRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
 }
 
 func (x *ListImageRequest) GetIdNot() string {
@@ -6810,13 +8119,6 @@ func (x *ListImageRequest) GetFormatNotIn() []string {
 func (x *ListImageRequest) GetCategoryIDsAnd() []string {
 	if x != nil {
 		return x.CategoryIDsAnd
-	}
-	return nil
-}
-
-func (x *ListImageRequest) GetTagIDsAnd() []string {
-	if x != nil {
-		return x.TagIDsAnd
 	}
 	return nil
 }
@@ -6926,6 +8228,13 @@ func (x *ListImageRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *ListImageRequest) GetTagIDsAnd() []string {
+	if x != nil {
+		return x.TagIDsAnd
+	}
+	return nil
+}
+
 func (x *ListImageRequest) GetPage() int32 {
 	if x != nil && x.Page != nil {
 		return *x.Page
@@ -6947,6 +8256,70 @@ func (x *ListImageRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+// 恢复图片分类归档请求
+type RestoreImageCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	// 资源所属租户 ID
+	TenantID      string `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreImageCategoryRequest) Reset() {
+	*x = RestoreImageCategoryRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreImageCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreImageCategoryRequest) ProtoMessage() {}
+
+func (x *RestoreImageCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreImageCategoryRequest.ProtoReflect.Descriptor instead.
+func (*RestoreImageCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *RestoreImageCategoryRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreImageCategoryRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *RestoreImageCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type ImageCategoryDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -6957,6 +8330,8 @@ type ImageCategoryDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -6975,7 +8350,7 @@ type ImageCategoryDetailReply struct {
 
 func (x *ImageCategoryDetailReply) Reset() {
 	*x = ImageCategoryDetailReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[55]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6987,7 +8362,7 @@ func (x *ImageCategoryDetailReply) String() string {
 func (*ImageCategoryDetailReply) ProtoMessage() {}
 
 func (x *ImageCategoryDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[55]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7000,7 +8375,7 @@ func (x *ImageCategoryDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImageCategoryDetailReply.ProtoReflect.Descriptor instead.
 func (*ImageCategoryDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{55}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ImageCategoryDetailReply) GetId() string {
@@ -7029,6 +8404,13 @@ func (x *ImageCategoryDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ImageCategoryDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ImageCategoryDetailReply) GetRemark() string {
@@ -7082,7 +8464,7 @@ type ImageCategoryMultiReply struct {
 
 func (x *ImageCategoryMultiReply) Reset() {
 	*x = ImageCategoryMultiReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[56]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7094,7 +8476,7 @@ func (x *ImageCategoryMultiReply) String() string {
 func (*ImageCategoryMultiReply) ProtoMessage() {}
 
 func (x *ImageCategoryMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[56]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7107,7 +8489,7 @@ func (x *ImageCategoryMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImageCategoryMultiReply.ProtoReflect.Descriptor instead.
 func (*ImageCategoryMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{56}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ImageCategoryMultiReply) GetData() []*ImageCategoryDetailReply {
@@ -7135,7 +8517,7 @@ type ImageCategoryListReply struct {
 
 func (x *ImageCategoryListReply) Reset() {
 	*x = ImageCategoryListReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[57]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7147,7 +8529,7 @@ func (x *ImageCategoryListReply) String() string {
 func (*ImageCategoryListReply) ProtoMessage() {}
 
 func (x *ImageCategoryListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[57]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7160,7 +8542,7 @@ func (x *ImageCategoryListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImageCategoryListReply.ProtoReflect.Descriptor instead.
 func (*ImageCategoryListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{57}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ImageCategoryListReply) GetData() []*ImageCategoryDetailReply {
@@ -7202,13 +8584,14 @@ type OneImageCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneImageCategoryRequest) Reset() {
 	*x = OneImageCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[58]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7220,7 +8603,7 @@ func (x *OneImageCategoryRequest) String() string {
 func (*OneImageCategoryRequest) ProtoMessage() {}
 
 func (x *OneImageCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[58]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7233,7 +8616,7 @@ func (x *OneImageCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneImageCategoryRequest.ProtoReflect.Descriptor instead.
 func (*OneImageCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{58}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *OneImageCategoryRequest) GetId() string {
@@ -7243,16 +8626,24 @@ func (x *OneImageCategoryRequest) GetId() string {
 	return ""
 }
 
+func (x *OneImageCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiImageCategoryRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiImageCategoryRequest) Reset() {
 	*x = MultiImageCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[59]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7264,7 +8655,7 @@ func (x *MultiImageCategoryRequest) String() string {
 func (*MultiImageCategoryRequest) ProtoMessage() {}
 
 func (x *MultiImageCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[59]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7277,7 +8668,7 @@ func (x *MultiImageCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiImageCategoryRequest.ProtoReflect.Descriptor instead.
 func (*MultiImageCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{59}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *MultiImageCategoryRequest) GetIds() []string {
@@ -7287,10 +8678,19 @@ func (x *MultiImageCategoryRequest) GetIds() []string {
 	return nil
 }
 
+func (x *MultiImageCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type AddImageCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// [必填] 名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -7305,7 +8705,7 @@ type AddImageCategoryRequest struct {
 
 func (x *AddImageCategoryRequest) Reset() {
 	*x = AddImageCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[60]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7317,7 +8717,7 @@ func (x *AddImageCategoryRequest) String() string {
 func (*AddImageCategoryRequest) ProtoMessage() {}
 
 func (x *AddImageCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[60]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7330,12 +8730,19 @@ func (x *AddImageCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddImageCategoryRequest.ProtoReflect.Descriptor instead.
 func (*AddImageCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{60}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *AddImageCategoryRequest) GetName() string {
 	if x != nil {
 		return x.Name
+	}
+	return ""
+}
+
+func (x *AddImageCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -7369,15 +8776,17 @@ func (x *AddImageCategoryRequest) GetCover() string {
 }
 
 type BatchAddImageCategoryRequest struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Data          []*AddImageCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState     `protogen:"open.v1"`
+	Data  []*AddImageCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddImageCategoryRequest) Reset() {
 	*x = BatchAddImageCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7389,7 +8798,7 @@ func (x *BatchAddImageCategoryRequest) String() string {
 func (*BatchAddImageCategoryRequest) ProtoMessage() {}
 
 func (x *BatchAddImageCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7402,7 +8811,7 @@ func (x *BatchAddImageCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddImageCategoryRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddImageCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{61}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *BatchAddImageCategoryRequest) GetData() []*AddImageCategoryRequest {
@@ -7412,12 +8821,21 @@ func (x *BatchAddImageCategoryRequest) GetData() []*AddImageCategoryRequest {
 	return nil
 }
 
+func (x *BatchAddImageCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type EditImageCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 名称
 	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -7432,7 +8850,7 @@ type EditImageCategoryRequest struct {
 
 func (x *EditImageCategoryRequest) Reset() {
 	*x = EditImageCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7444,7 +8862,7 @@ func (x *EditImageCategoryRequest) String() string {
 func (*EditImageCategoryRequest) ProtoMessage() {}
 
 func (x *EditImageCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7457,7 +8875,7 @@ func (x *EditImageCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditImageCategoryRequest.ProtoReflect.Descriptor instead.
 func (*EditImageCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{62}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *EditImageCategoryRequest) GetId() string {
@@ -7470,6 +8888,13 @@ func (x *EditImageCategoryRequest) GetId() string {
 func (x *EditImageCategoryRequest) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
+	}
+	return ""
+}
+
+func (x *EditImageCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -7503,15 +8928,17 @@ func (x *EditImageCategoryRequest) GetCover() string {
 }
 
 type BatchEditImageCategoryRequest struct {
-	state         protoimpl.MessageState      `protogen:"open.v1"`
-	Data          []*EditImageCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState      `protogen:"open.v1"`
+	Data  []*EditImageCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchEditImageCategoryRequest) Reset() {
 	*x = BatchEditImageCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7523,7 +8950,7 @@ func (x *BatchEditImageCategoryRequest) String() string {
 func (*BatchEditImageCategoryRequest) ProtoMessage() {}
 
 func (x *BatchEditImageCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7536,7 +8963,7 @@ func (x *BatchEditImageCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditImageCategoryRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditImageCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{63}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *BatchEditImageCategoryRequest) GetData() []*EditImageCategoryRequest {
@@ -7544,6 +8971,13 @@ func (x *BatchEditImageCategoryRequest) GetData() []*EditImageCategoryRequest {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *BatchEditImageCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type QueryImageCategoryRequest struct {
@@ -7556,6 +8990,8 @@ type QueryImageCategoryRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
@@ -7614,7 +9050,7 @@ type QueryImageCategoryRequest struct {
 
 func (x *QueryImageCategoryRequest) Reset() {
 	*x = QueryImageCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7626,7 +9062,7 @@ func (x *QueryImageCategoryRequest) String() string {
 func (*QueryImageCategoryRequest) ProtoMessage() {}
 
 func (x *QueryImageCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7639,7 +9075,7 @@ func (x *QueryImageCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryImageCategoryRequest.ProtoReflect.Descriptor instead.
 func (*QueryImageCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{64}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *QueryImageCategoryRequest) GetId() string {
@@ -7668,6 +9104,13 @@ func (x *QueryImageCategoryRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *QueryImageCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *QueryImageCategoryRequest) GetRemark() string {
@@ -7862,6 +9305,8 @@ type ListImageCategoryRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
@@ -7920,7 +9365,7 @@ type ListImageCategoryRequest struct {
 
 func (x *ListImageCategoryRequest) Reset() {
 	*x = ListImageCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7932,7 +9377,7 @@ func (x *ListImageCategoryRequest) String() string {
 func (*ListImageCategoryRequest) ProtoMessage() {}
 
 func (x *ListImageCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7945,7 +9390,7 @@ func (x *ListImageCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListImageCategoryRequest.ProtoReflect.Descriptor instead.
 func (*ListImageCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{65}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ListImageCategoryRequest) GetId() string {
@@ -7974,6 +9419,13 @@ func (x *ListImageCategoryRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ListImageCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ListImageCategoryRequest) GetRemark() string {
@@ -8158,6 +9610,303 @@ func (x *ListImageCategoryRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+type AllImageCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 名称 模糊匹配
+	NameLike *string `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 名称 模糊不匹配
+	NameNotLike *string `protobuf:"bytes,548,opt,name=nameNotLike,proto3,oneof" json:"nameNotLike,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllImageCategoryRequest) Reset() {
+	*x = AllImageCategoryRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllImageCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllImageCategoryRequest) ProtoMessage() {}
+
+func (x *AllImageCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllImageCategoryRequest.ProtoReflect.Descriptor instead.
+func (*AllImageCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *AllImageCategoryRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AllImageCategoryRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *AllImageCategoryRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *AllImageCategoryRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AllImageCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *AllImageCategoryRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *AllImageCategoryRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *AllImageCategoryRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *AllImageCategoryRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *AllImageCategoryRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *AllImageCategoryRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *AllImageCategoryRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *AllImageCategoryRequest) GetNameNotLike() string {
+	if x != nil && x.NameNotLike != nil {
+		return *x.NameNotLike
+	}
+	return ""
+}
+
+func (x *AllImageCategoryRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *AllImageCategoryRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *AllImageCategoryRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *AllImageCategoryRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *AllImageCategoryRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *AllImageCategoryRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *AllImageCategoryRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *AllImageCategoryRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *AllImageCategoryRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *AllImageCategoryRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *AllImageCategoryRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *AllImageCategoryRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllImageCategoryRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *AllImageCategoryRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *AllImageCategoryRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllImageCategoryRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
 type SecretDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -8174,8 +9923,8 @@ type SecretDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	// 密钥ID
-	SecretID string `protobuf:"bytes,211,opt,name=secretID,proto3" json:"secretID,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 备注
@@ -8190,7 +9939,7 @@ type SecretDetailReply struct {
 
 func (x *SecretDetailReply) Reset() {
 	*x = SecretDetailReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[66]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8202,7 +9951,7 @@ func (x *SecretDetailReply) String() string {
 func (*SecretDetailReply) ProtoMessage() {}
 
 func (x *SecretDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[66]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8215,7 +9964,7 @@ func (x *SecretDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SecretDetailReply.ProtoReflect.Descriptor instead.
 func (*SecretDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{66}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *SecretDetailReply) GetId() string {
@@ -8267,9 +10016,9 @@ func (x *SecretDetailReply) GetUpdateTime() int64 {
 	return 0
 }
 
-func (x *SecretDetailReply) GetSecretID() string {
+func (x *SecretDetailReply) GetTenantID() string {
 	if x != nil {
-		return x.SecretID
+		return x.TenantID
 	}
 	return ""
 }
@@ -8311,7 +10060,7 @@ type SecretMultiReply struct {
 
 func (x *SecretMultiReply) Reset() {
 	*x = SecretMultiReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[67]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8323,7 +10072,7 @@ func (x *SecretMultiReply) String() string {
 func (*SecretMultiReply) ProtoMessage() {}
 
 func (x *SecretMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[67]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8336,7 +10085,7 @@ func (x *SecretMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SecretMultiReply.ProtoReflect.Descriptor instead.
 func (*SecretMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{67}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *SecretMultiReply) GetData() []*SecretDetailReply {
@@ -8364,7 +10113,7 @@ type SecretListReply struct {
 
 func (x *SecretListReply) Reset() {
 	*x = SecretListReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[68]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8376,7 +10125,7 @@ func (x *SecretListReply) String() string {
 func (*SecretListReply) ProtoMessage() {}
 
 func (x *SecretListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[68]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8389,7 +10138,7 @@ func (x *SecretListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SecretListReply.ProtoReflect.Descriptor instead.
 func (*SecretListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{68}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *SecretListReply) GetData() []*SecretDetailReply {
@@ -8431,13 +10180,14 @@ type OneSecretRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneSecretRequest) Reset() {
 	*x = OneSecretRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[69]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8449,7 +10199,7 @@ func (x *OneSecretRequest) String() string {
 func (*OneSecretRequest) ProtoMessage() {}
 
 func (x *OneSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[69]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8462,7 +10212,7 @@ func (x *OneSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSecretRequest.ProtoReflect.Descriptor instead.
 func (*OneSecretRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{69}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *OneSecretRequest) GetId() string {
@@ -8472,16 +10222,24 @@ func (x *OneSecretRequest) GetId() string {
 	return ""
 }
 
+func (x *OneSecretRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiSecretRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiSecretRequest) Reset() {
 	*x = MultiSecretRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[70]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8493,7 +10251,7 @@ func (x *MultiSecretRequest) String() string {
 func (*MultiSecretRequest) ProtoMessage() {}
 
 func (x *MultiSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[70]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8506,7 +10264,7 @@ func (x *MultiSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSecretRequest.ProtoReflect.Descriptor instead.
 func (*MultiSecretRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{70}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *MultiSecretRequest) GetIds() []string {
@@ -8516,326 +10274,11 @@ func (x *MultiSecretRequest) GetIds() []string {
 	return nil
 }
 
-type AddSecretRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填] 名称
-	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	// [必填] 服务商
-	Provider string `protobuf:"bytes,3,opt,name=provider,proto3" json:"provider,omitempty"`
-	// [必填] 默认配置
-	Default *BucketConfig `protobuf:"bytes,4,opt,name=default,proto3" json:"default,omitempty"`
-	// [必填] 配置列表
-	Configs []*BucketConfig `protobuf:"bytes,5,rep,name=configs,proto3" json:"configs,omitempty"`
-	// [必填] 密钥ID
-	SecretID string `protobuf:"bytes,211,opt,name=secretID,proto3" json:"secretID,omitempty"`
-	// 密钥Key
-	SecretKey *string `protobuf:"bytes,212,opt,name=secretKey,proto3,oneof" json:"secretKey,omitempty"`
-	// 开关
-	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 备注
-	Remark        *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AddSecretRequest) Reset() {
-	*x = AddSecretRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[71]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddSecretRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddSecretRequest) ProtoMessage() {}
-
-func (x *AddSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[71]
+func (x *MultiSecretRequest) GetTenantID() string {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddSecretRequest.ProtoReflect.Descriptor instead.
-func (*AddSecretRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{71}
-}
-
-func (x *AddSecretRequest) GetName() string {
-	if x != nil {
-		return x.Name
+		return x.TenantID
 	}
 	return ""
-}
-
-func (x *AddSecretRequest) GetProvider() string {
-	if x != nil {
-		return x.Provider
-	}
-	return ""
-}
-
-func (x *AddSecretRequest) GetDefault() *BucketConfig {
-	if x != nil {
-		return x.Default
-	}
-	return nil
-}
-
-func (x *AddSecretRequest) GetConfigs() []*BucketConfig {
-	if x != nil {
-		return x.Configs
-	}
-	return nil
-}
-
-func (x *AddSecretRequest) GetSecretID() string {
-	if x != nil {
-		return x.SecretID
-	}
-	return ""
-}
-
-func (x *AddSecretRequest) GetSecretKey() string {
-	if x != nil && x.SecretKey != nil {
-		return *x.SecretKey
-	}
-	return ""
-}
-
-func (x *AddSecretRequest) GetSwitch() bool {
-	if x != nil {
-		return x.Switch
-	}
-	return false
-}
-
-func (x *AddSecretRequest) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
-}
-
-type BatchAddSecretRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*AddSecretRequest    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BatchAddSecretRequest) Reset() {
-	*x = BatchAddSecretRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[72]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BatchAddSecretRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BatchAddSecretRequest) ProtoMessage() {}
-
-func (x *BatchAddSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[72]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BatchAddSecretRequest.ProtoReflect.Descriptor instead.
-func (*BatchAddSecretRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{72}
-}
-
-func (x *BatchAddSecretRequest) GetData() []*AddSecretRequest {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type EditSecretRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 名称
-	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	// 服务商
-	Provider *string `protobuf:"bytes,3,opt,name=provider,proto3,oneof" json:"provider,omitempty"`
-	// 默认配置
-	Default *BucketConfig `protobuf:"bytes,4,opt,name=default,proto3" json:"default,omitempty"`
-	// 配置列表
-	Configs []*BucketConfig `protobuf:"bytes,5,rep,name=configs,proto3" json:"configs,omitempty"`
-	// 配置列表 为空时忽略更新
-	ConfigsIgnoreUpdateIfEmpty bool `protobuf:"varint,601,opt,name=configsIgnoreUpdateIfEmpty,proto3" json:"configsIgnoreUpdateIfEmpty,omitempty"`
-	// 密钥ID
-	SecretID *string `protobuf:"bytes,211,opt,name=secretID,proto3,oneof" json:"secretID,omitempty"`
-	// 密钥Key
-	SecretKey *string `protobuf:"bytes,212,opt,name=secretKey,proto3,oneof" json:"secretKey,omitempty"`
-	// 开关
-	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
-	// 备注
-	Remark        *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *EditSecretRequest) Reset() {
-	*x = EditSecretRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[73]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EditSecretRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EditSecretRequest) ProtoMessage() {}
-
-func (x *EditSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[73]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EditSecretRequest.ProtoReflect.Descriptor instead.
-func (*EditSecretRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{73}
-}
-
-func (x *EditSecretRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *EditSecretRequest) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *EditSecretRequest) GetProvider() string {
-	if x != nil && x.Provider != nil {
-		return *x.Provider
-	}
-	return ""
-}
-
-func (x *EditSecretRequest) GetDefault() *BucketConfig {
-	if x != nil {
-		return x.Default
-	}
-	return nil
-}
-
-func (x *EditSecretRequest) GetConfigs() []*BucketConfig {
-	if x != nil {
-		return x.Configs
-	}
-	return nil
-}
-
-func (x *EditSecretRequest) GetConfigsIgnoreUpdateIfEmpty() bool {
-	if x != nil {
-		return x.ConfigsIgnoreUpdateIfEmpty
-	}
-	return false
-}
-
-func (x *EditSecretRequest) GetSecretID() string {
-	if x != nil && x.SecretID != nil {
-		return *x.SecretID
-	}
-	return ""
-}
-
-func (x *EditSecretRequest) GetSecretKey() string {
-	if x != nil && x.SecretKey != nil {
-		return *x.SecretKey
-	}
-	return ""
-}
-
-func (x *EditSecretRequest) GetSwitch() bool {
-	if x != nil && x.Switch != nil {
-		return *x.Switch
-	}
-	return false
-}
-
-func (x *EditSecretRequest) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
-}
-
-type BatchEditSecretRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*EditSecretRequest   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BatchEditSecretRequest) Reset() {
-	*x = BatchEditSecretRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[74]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BatchEditSecretRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BatchEditSecretRequest) ProtoMessage() {}
-
-func (x *BatchEditSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[74]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BatchEditSecretRequest.ProtoReflect.Descriptor instead.
-func (*BatchEditSecretRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{74}
-}
-
-func (x *BatchEditSecretRequest) GetData() []*EditSecretRequest {
-	if x != nil {
-		return x.Data
-	}
-	return nil
 }
 
 type QuerySecretRequest struct {
@@ -8846,18 +10289,12 @@ type QuerySecretRequest struct {
 	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	// 服务商
 	Provider *string `protobuf:"bytes,3,opt,name=provider,proto3,oneof" json:"provider,omitempty"`
-	// 默认配置
-	Default *BucketConfig `protobuf:"bytes,4,opt,name=default,proto3" json:"default,omitempty"`
-	// 配置列表
-	Configs []*BucketConfig `protobuf:"bytes,5,rep,name=configs,proto3" json:"configs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 密钥ID
-	SecretID *string `protobuf:"bytes,211,opt,name=secretID,proto3,oneof" json:"secretID,omitempty"`
-	// 密钥Key
-	SecretKey *string `protobuf:"bytes,212,opt,name=secretKey,proto3,oneof" json:"secretKey,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -8892,12 +10329,6 @@ type QuerySecretRequest struct {
 	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
 	// 更新时间 小于等于
 	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	// 密钥ID 不等于
-	SecretIDNot *string `protobuf:"bytes,4720,opt,name=secretIDNot,proto3,oneof" json:"secretIDNot,omitempty"`
-	// 密钥ID 包含
-	SecretIDIn []string `protobuf:"bytes,4721,rep,name=secretIDIn,proto3" json:"secretIDIn,omitempty"`
-	// 密钥ID 不包含
-	SecretIDNotIn []string `protobuf:"bytes,4722,rep,name=secretIDNotIn,proto3" json:"secretIDNotIn,omitempty"`
 	// 备注 模糊匹配
 	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
 	// 创建人 不等于
@@ -8924,7 +10355,7 @@ type QuerySecretRequest struct {
 
 func (x *QuerySecretRequest) Reset() {
 	*x = QuerySecretRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[75]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8936,7 +10367,7 @@ func (x *QuerySecretRequest) String() string {
 func (*QuerySecretRequest) ProtoMessage() {}
 
 func (x *QuerySecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[75]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8949,7 +10380,7 @@ func (x *QuerySecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuerySecretRequest.ProtoReflect.Descriptor instead.
 func (*QuerySecretRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{75}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *QuerySecretRequest) GetId() string {
@@ -8973,20 +10404,6 @@ func (x *QuerySecretRequest) GetProvider() string {
 	return ""
 }
 
-func (x *QuerySecretRequest) GetDefault() *BucketConfig {
-	if x != nil {
-		return x.Default
-	}
-	return nil
-}
-
-func (x *QuerySecretRequest) GetConfigs() []*BucketConfig {
-	if x != nil {
-		return x.Configs
-	}
-	return nil
-}
-
 func (x *QuerySecretRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -9001,16 +10418,9 @@ func (x *QuerySecretRequest) GetUpdateTime() int64 {
 	return 0
 }
 
-func (x *QuerySecretRequest) GetSecretID() string {
-	if x != nil && x.SecretID != nil {
-		return *x.SecretID
-	}
-	return ""
-}
-
-func (x *QuerySecretRequest) GetSecretKey() string {
-	if x != nil && x.SecretKey != nil {
-		return *x.SecretKey
+func (x *QuerySecretRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -9134,27 +10544,6 @@ func (x *QuerySecretRequest) GetUpdateTimeLte() int64 {
 	return 0
 }
 
-func (x *QuerySecretRequest) GetSecretIDNot() string {
-	if x != nil && x.SecretIDNot != nil {
-		return *x.SecretIDNot
-	}
-	return ""
-}
-
-func (x *QuerySecretRequest) GetSecretIDIn() []string {
-	if x != nil {
-		return x.SecretIDIn
-	}
-	return nil
-}
-
-func (x *QuerySecretRequest) GetSecretIDNotIn() []string {
-	if x != nil {
-		return x.SecretIDNotIn
-	}
-	return nil
-}
-
 func (x *QuerySecretRequest) GetRemarkLike() string {
 	if x != nil && x.RemarkLike != nil {
 		return *x.RemarkLike
@@ -9233,18 +10622,12 @@ type ListSecretRequest struct {
 	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	// 服务商
 	Provider *string `protobuf:"bytes,3,opt,name=provider,proto3,oneof" json:"provider,omitempty"`
-	// 默认配置
-	Default *BucketConfig `protobuf:"bytes,4,opt,name=default,proto3" json:"default,omitempty"`
-	// 配置列表
-	Configs []*BucketConfig `protobuf:"bytes,5,rep,name=configs,proto3" json:"configs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 密钥ID
-	SecretID *string `protobuf:"bytes,211,opt,name=secretID,proto3,oneof" json:"secretID,omitempty"`
-	// 密钥Key
-	SecretKey *string `protobuf:"bytes,212,opt,name=secretKey,proto3,oneof" json:"secretKey,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -9279,12 +10662,6 @@ type ListSecretRequest struct {
 	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
 	// 更新时间 小于等于
 	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	// 密钥ID 不等于
-	SecretIDNot *string `protobuf:"bytes,4720,opt,name=secretIDNot,proto3,oneof" json:"secretIDNot,omitempty"`
-	// 密钥ID 包含
-	SecretIDIn []string `protobuf:"bytes,4721,rep,name=secretIDIn,proto3" json:"secretIDIn,omitempty"`
-	// 密钥ID 不包含
-	SecretIDNotIn []string `protobuf:"bytes,4722,rep,name=secretIDNotIn,proto3" json:"secretIDNotIn,omitempty"`
 	// 备注 模糊匹配
 	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
 	// 创建人 不等于
@@ -9311,7 +10688,7 @@ type ListSecretRequest struct {
 
 func (x *ListSecretRequest) Reset() {
 	*x = ListSecretRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[76]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9323,7 +10700,7 @@ func (x *ListSecretRequest) String() string {
 func (*ListSecretRequest) ProtoMessage() {}
 
 func (x *ListSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[76]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9336,7 +10713,7 @@ func (x *ListSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSecretRequest.ProtoReflect.Descriptor instead.
 func (*ListSecretRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{76}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *ListSecretRequest) GetId() string {
@@ -9360,20 +10737,6 @@ func (x *ListSecretRequest) GetProvider() string {
 	return ""
 }
 
-func (x *ListSecretRequest) GetDefault() *BucketConfig {
-	if x != nil {
-		return x.Default
-	}
-	return nil
-}
-
-func (x *ListSecretRequest) GetConfigs() []*BucketConfig {
-	if x != nil {
-		return x.Configs
-	}
-	return nil
-}
-
 func (x *ListSecretRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -9388,16 +10751,9 @@ func (x *ListSecretRequest) GetUpdateTime() int64 {
 	return 0
 }
 
-func (x *ListSecretRequest) GetSecretID() string {
-	if x != nil && x.SecretID != nil {
-		return *x.SecretID
-	}
-	return ""
-}
-
-func (x *ListSecretRequest) GetSecretKey() string {
-	if x != nil && x.SecretKey != nil {
-		return *x.SecretKey
+func (x *ListSecretRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -9521,27 +10877,6 @@ func (x *ListSecretRequest) GetUpdateTimeLte() int64 {
 	return 0
 }
 
-func (x *ListSecretRequest) GetSecretIDNot() string {
-	if x != nil && x.SecretIDNot != nil {
-		return *x.SecretIDNot
-	}
-	return ""
-}
-
-func (x *ListSecretRequest) GetSecretIDIn() []string {
-	if x != nil {
-		return x.SecretIDIn
-	}
-	return nil
-}
-
-func (x *ListSecretRequest) GetSecretIDNotIn() []string {
-	if x != nil {
-		return x.SecretIDNotIn
-	}
-	return nil
-}
-
 func (x *ListSecretRequest) GetRemarkLike() string {
 	if x != nil && x.RemarkLike != nil {
 		return *x.RemarkLike
@@ -9612,6 +10947,429 @@ func (x *ListSecretRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+type AllSecretRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 服务商
+	Provider *string `protobuf:"bytes,3,opt,name=provider,proto3,oneof" json:"provider,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	// 开关
+	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 名称 模糊匹配
+	NameLike *string `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 名称 模糊不匹配
+	NameNotLike *string `protobuf:"bytes,548,opt,name=nameNotLike,proto3,oneof" json:"nameNotLike,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllSecretRequest) Reset() {
+	*x = AllSecretRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllSecretRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllSecretRequest) ProtoMessage() {}
+
+func (x *AllSecretRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllSecretRequest.ProtoReflect.Descriptor instead.
+func (*AllSecretRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{82}
+}
+
+func (x *AllSecretRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AllSecretRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *AllSecretRequest) GetProvider() string {
+	if x != nil && x.Provider != nil {
+		return *x.Provider
+	}
+	return ""
+}
+
+func (x *AllSecretRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *AllSecretRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AllSecretRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *AllSecretRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *AllSecretRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *AllSecretRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *AllSecretRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *AllSecretRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *AllSecretRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *AllSecretRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *AllSecretRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *AllSecretRequest) GetNameNotLike() string {
+	if x != nil && x.NameNotLike != nil {
+		return *x.NameNotLike
+	}
+	return ""
+}
+
+func (x *AllSecretRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *AllSecretRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *AllSecretRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *AllSecretRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *AllSecretRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *AllSecretRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *AllSecretRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *AllSecretRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *AllSecretRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *AllSecretRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *AllSecretRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *AllSecretRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllSecretRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *AllSecretRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *AllSecretRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllSecretRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+type SecretPortalSwitchRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Switch        *bool                  `protobuf:"varint,1,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SecretPortalSwitchRequest) Reset() {
+	*x = SecretPortalSwitchRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[83]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SecretPortalSwitchRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SecretPortalSwitchRequest) ProtoMessage() {}
+
+func (x *SecretPortalSwitchRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[83]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SecretPortalSwitchRequest.ProtoReflect.Descriptor instead.
+func (*SecretPortalSwitchRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{83}
+}
+
+func (x *SecretPortalSwitchRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+// 恢复标签归档请求
+type RestoreTagRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	// 资源所属租户 ID
+	TenantID      string `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreTagRequest) Reset() {
+	*x = RestoreTagRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[84]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreTagRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreTagRequest) ProtoMessage() {}
+
+func (x *RestoreTagRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[84]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreTagRequest.ProtoReflect.Descriptor instead.
+func (*RestoreTagRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{84}
+}
+
+func (x *RestoreTagRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreTagRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *RestoreTagRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type TagDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -9622,6 +11380,8 @@ type TagDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -9640,7 +11400,7 @@ type TagDetailReply struct {
 
 func (x *TagDetailReply) Reset() {
 	*x = TagDetailReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[77]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9652,7 +11412,7 @@ func (x *TagDetailReply) String() string {
 func (*TagDetailReply) ProtoMessage() {}
 
 func (x *TagDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[77]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9665,7 +11425,7 @@ func (x *TagDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TagDetailReply.ProtoReflect.Descriptor instead.
 func (*TagDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{77}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *TagDetailReply) GetId() string {
@@ -9694,6 +11454,13 @@ func (x *TagDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *TagDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *TagDetailReply) GetRemark() string {
@@ -9747,7 +11514,7 @@ type TagMultiReply struct {
 
 func (x *TagMultiReply) Reset() {
 	*x = TagMultiReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[78]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9759,7 +11526,7 @@ func (x *TagMultiReply) String() string {
 func (*TagMultiReply) ProtoMessage() {}
 
 func (x *TagMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[78]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9772,7 +11539,7 @@ func (x *TagMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TagMultiReply.ProtoReflect.Descriptor instead.
 func (*TagMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{78}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *TagMultiReply) GetData() []*TagDetailReply {
@@ -9800,7 +11567,7 @@ type TagListReply struct {
 
 func (x *TagListReply) Reset() {
 	*x = TagListReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[79]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9812,7 +11579,7 @@ func (x *TagListReply) String() string {
 func (*TagListReply) ProtoMessage() {}
 
 func (x *TagListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[79]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9825,7 +11592,7 @@ func (x *TagListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TagListReply.ProtoReflect.Descriptor instead.
 func (*TagListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{79}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *TagListReply) GetData() []*TagDetailReply {
@@ -9867,13 +11634,14 @@ type OneTagRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneTagRequest) Reset() {
 	*x = OneTagRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[80]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9885,7 +11653,7 @@ func (x *OneTagRequest) String() string {
 func (*OneTagRequest) ProtoMessage() {}
 
 func (x *OneTagRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[80]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9898,7 +11666,7 @@ func (x *OneTagRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneTagRequest.ProtoReflect.Descriptor instead.
 func (*OneTagRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{80}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *OneTagRequest) GetId() string {
@@ -9908,16 +11676,24 @@ func (x *OneTagRequest) GetId() string {
 	return ""
 }
 
+func (x *OneTagRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiTagRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiTagRequest) Reset() {
 	*x = MultiTagRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[81]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9929,7 +11705,7 @@ func (x *MultiTagRequest) String() string {
 func (*MultiTagRequest) ProtoMessage() {}
 
 func (x *MultiTagRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[81]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9942,7 +11718,7 @@ func (x *MultiTagRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiTagRequest.ProtoReflect.Descriptor instead.
 func (*MultiTagRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{81}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *MultiTagRequest) GetIds() []string {
@@ -9952,10 +11728,19 @@ func (x *MultiTagRequest) GetIds() []string {
 	return nil
 }
 
+func (x *MultiTagRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type AddTagRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// [必填] 名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -9970,7 +11755,7 @@ type AddTagRequest struct {
 
 func (x *AddTagRequest) Reset() {
 	*x = AddTagRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[82]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9982,7 +11767,7 @@ func (x *AddTagRequest) String() string {
 func (*AddTagRequest) ProtoMessage() {}
 
 func (x *AddTagRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[82]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9995,12 +11780,19 @@ func (x *AddTagRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddTagRequest.ProtoReflect.Descriptor instead.
 func (*AddTagRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{82}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *AddTagRequest) GetName() string {
 	if x != nil {
 		return x.Name
+	}
+	return ""
+}
+
+func (x *AddTagRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -10034,15 +11826,17 @@ func (x *AddTagRequest) GetCover() string {
 }
 
 type BatchAddTagRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*AddTagRequest       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Data  []*AddTagRequest       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddTagRequest) Reset() {
 	*x = BatchAddTagRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[83]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10054,7 +11848,7 @@ func (x *BatchAddTagRequest) String() string {
 func (*BatchAddTagRequest) ProtoMessage() {}
 
 func (x *BatchAddTagRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[83]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10067,7 +11861,7 @@ func (x *BatchAddTagRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddTagRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddTagRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{83}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *BatchAddTagRequest) GetData() []*AddTagRequest {
@@ -10077,12 +11871,21 @@ func (x *BatchAddTagRequest) GetData() []*AddTagRequest {
 	return nil
 }
 
+func (x *BatchAddTagRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type EditTagRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 名称
 	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -10097,7 +11900,7 @@ type EditTagRequest struct {
 
 func (x *EditTagRequest) Reset() {
 	*x = EditTagRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[84]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10109,7 +11912,7 @@ func (x *EditTagRequest) String() string {
 func (*EditTagRequest) ProtoMessage() {}
 
 func (x *EditTagRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[84]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10122,7 +11925,7 @@ func (x *EditTagRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditTagRequest.ProtoReflect.Descriptor instead.
 func (*EditTagRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{84}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *EditTagRequest) GetId() string {
@@ -10135,6 +11938,13 @@ func (x *EditTagRequest) GetId() string {
 func (x *EditTagRequest) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
+	}
+	return ""
+}
+
+func (x *EditTagRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -10168,15 +11978,17 @@ func (x *EditTagRequest) GetCover() string {
 }
 
 type BatchEditTagRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*EditTagRequest      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Data  []*EditTagRequest      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchEditTagRequest) Reset() {
 	*x = BatchEditTagRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[85]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10188,7 +12000,7 @@ func (x *BatchEditTagRequest) String() string {
 func (*BatchEditTagRequest) ProtoMessage() {}
 
 func (x *BatchEditTagRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[85]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10201,7 +12013,7 @@ func (x *BatchEditTagRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditTagRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditTagRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{85}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *BatchEditTagRequest) GetData() []*EditTagRequest {
@@ -10209,6 +12021,13 @@ func (x *BatchEditTagRequest) GetData() []*EditTagRequest {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *BatchEditTagRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type QueryTagRequest struct {
@@ -10221,6 +12040,8 @@ type QueryTagRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
@@ -10279,7 +12100,7 @@ type QueryTagRequest struct {
 
 func (x *QueryTagRequest) Reset() {
 	*x = QueryTagRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[86]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10291,7 +12112,7 @@ func (x *QueryTagRequest) String() string {
 func (*QueryTagRequest) ProtoMessage() {}
 
 func (x *QueryTagRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[86]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10304,7 +12125,7 @@ func (x *QueryTagRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTagRequest.ProtoReflect.Descriptor instead.
 func (*QueryTagRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{86}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *QueryTagRequest) GetId() string {
@@ -10333,6 +12154,13 @@ func (x *QueryTagRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *QueryTagRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *QueryTagRequest) GetRemark() string {
@@ -10527,6 +12355,8 @@ type ListTagRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
@@ -10585,7 +12415,7 @@ type ListTagRequest struct {
 
 func (x *ListTagRequest) Reset() {
 	*x = ListTagRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[87]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10597,7 +12427,7 @@ func (x *ListTagRequest) String() string {
 func (*ListTagRequest) ProtoMessage() {}
 
 func (x *ListTagRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[87]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10610,7 +12440,7 @@ func (x *ListTagRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTagRequest.ProtoReflect.Descriptor instead.
 func (*ListTagRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{87}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *ListTagRequest) GetId() string {
@@ -10639,6 +12469,13 @@ func (x *ListTagRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ListTagRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ListTagRequest) GetRemark() string {
@@ -10823,6 +12660,303 @@ func (x *ListTagRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+type AllTagRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 名称 模糊匹配
+	NameLike *string `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 名称 模糊不匹配
+	NameNotLike *string `protobuf:"bytes,548,opt,name=nameNotLike,proto3,oneof" json:"nameNotLike,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllTagRequest) Reset() {
+	*x = AllTagRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[96]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllTagRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllTagRequest) ProtoMessage() {}
+
+func (x *AllTagRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[96]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllTagRequest.ProtoReflect.Descriptor instead.
+func (*AllTagRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{96}
+}
+
+func (x *AllTagRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AllTagRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *AllTagRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *AllTagRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AllTagRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *AllTagRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *AllTagRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *AllTagRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *AllTagRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *AllTagRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *AllTagRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *AllTagRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *AllTagRequest) GetNameNotLike() string {
+	if x != nil && x.NameNotLike != nil {
+		return *x.NameNotLike
+	}
+	return ""
+}
+
+func (x *AllTagRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *AllTagRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *AllTagRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *AllTagRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *AllTagRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *AllTagRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *AllTagRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *AllTagRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *AllTagRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *AllTagRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *AllTagRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *AllTagRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllTagRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *AllTagRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *AllTagRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllTagRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
 type UploadTaskDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -10871,7 +13005,7 @@ type UploadTaskDetailReply struct {
 
 func (x *UploadTaskDetailReply) Reset() {
 	*x = UploadTaskDetailReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[88]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10883,7 +13017,7 @@ func (x *UploadTaskDetailReply) String() string {
 func (*UploadTaskDetailReply) ProtoMessage() {}
 
 func (x *UploadTaskDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[88]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10896,7 +13030,7 @@ func (x *UploadTaskDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadTaskDetailReply.ProtoReflect.Descriptor instead.
 func (*UploadTaskDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{88}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *UploadTaskDetailReply) GetId() string {
@@ -11048,7 +13182,7 @@ type UploadTaskMultiReply struct {
 
 func (x *UploadTaskMultiReply) Reset() {
 	*x = UploadTaskMultiReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[89]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11060,7 +13194,7 @@ func (x *UploadTaskMultiReply) String() string {
 func (*UploadTaskMultiReply) ProtoMessage() {}
 
 func (x *UploadTaskMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[89]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11073,7 +13207,7 @@ func (x *UploadTaskMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadTaskMultiReply.ProtoReflect.Descriptor instead.
 func (*UploadTaskMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{89}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *UploadTaskMultiReply) GetData() []*UploadTaskDetailReply {
@@ -11101,7 +13235,7 @@ type UploadTaskListReply struct {
 
 func (x *UploadTaskListReply) Reset() {
 	*x = UploadTaskListReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[90]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11113,7 +13247,7 @@ func (x *UploadTaskListReply) String() string {
 func (*UploadTaskListReply) ProtoMessage() {}
 
 func (x *UploadTaskListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[90]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11126,7 +13260,7 @@ func (x *UploadTaskListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadTaskListReply.ProtoReflect.Descriptor instead.
 func (*UploadTaskListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{90}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *UploadTaskListReply) GetData() []*UploadTaskDetailReply {
@@ -11168,13 +13302,14 @@ type OneUploadTaskRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneUploadTaskRequest) Reset() {
 	*x = OneUploadTaskRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[91]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11186,7 +13321,7 @@ func (x *OneUploadTaskRequest) String() string {
 func (*OneUploadTaskRequest) ProtoMessage() {}
 
 func (x *OneUploadTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[91]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11199,7 +13334,7 @@ func (x *OneUploadTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneUploadTaskRequest.ProtoReflect.Descriptor instead.
 func (*OneUploadTaskRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{91}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *OneUploadTaskRequest) GetId() string {
@@ -11209,16 +13344,24 @@ func (x *OneUploadTaskRequest) GetId() string {
 	return ""
 }
 
+func (x *OneUploadTaskRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiUploadTaskRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiUploadTaskRequest) Reset() {
 	*x = MultiUploadTaskRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[92]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11230,7 +13373,7 @@ func (x *MultiUploadTaskRequest) String() string {
 func (*MultiUploadTaskRequest) ProtoMessage() {}
 
 func (x *MultiUploadTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[92]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11243,7 +13386,7 @@ func (x *MultiUploadTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiUploadTaskRequest.ProtoReflect.Descriptor instead.
 func (*MultiUploadTaskRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{92}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *MultiUploadTaskRequest) GetIds() []string {
@@ -11251,6 +13394,13 @@ func (x *MultiUploadTaskRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
+}
+
+func (x *MultiUploadTaskRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type AddUploadTaskRequest struct {
@@ -11269,6 +13419,8 @@ type AddUploadTaskRequest struct {
 	MaxSize *int64 `protobuf:"varint,8,opt,name=maxSize,proto3,oneof" json:"maxSize,omitempty"`
 	// 是否临时上传（对象写入临时目录前缀）
 	Temporary *bool `protobuf:"varint,13,opt,name=temporary,proto3,oneof" json:"temporary,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// workflow 配置
 	WorkflowOptions *v11.StartWorkflowExecutionRequest `protobuf:"bytes,224,opt,name=workflowOptions,proto3" json:"workflowOptions,omitempty"`
 	unknownFields   protoimpl.UnknownFields
@@ -11277,7 +13429,7 @@ type AddUploadTaskRequest struct {
 
 func (x *AddUploadTaskRequest) Reset() {
 	*x = AddUploadTaskRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[93]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11289,7 +13441,7 @@ func (x *AddUploadTaskRequest) String() string {
 func (*AddUploadTaskRequest) ProtoMessage() {}
 
 func (x *AddUploadTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[93]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11302,7 +13454,7 @@ func (x *AddUploadTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddUploadTaskRequest.ProtoReflect.Descriptor instead.
 func (*AddUploadTaskRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{93}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *AddUploadTaskRequest) GetSourceURL() string {
@@ -11354,6 +13506,13 @@ func (x *AddUploadTaskRequest) GetTemporary() bool {
 	return false
 }
 
+func (x *AddUploadTaskRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 func (x *AddUploadTaskRequest) GetWorkflowOptions() *v11.StartWorkflowExecutionRequest {
 	if x != nil {
 		return x.WorkflowOptions
@@ -11362,15 +13521,17 @@ func (x *AddUploadTaskRequest) GetWorkflowOptions() *v11.StartWorkflowExecutionR
 }
 
 type BatchAddUploadTaskRequest struct {
-	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Data          []*AddUploadTaskRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState  `protogen:"open.v1"`
+	Data  []*AddUploadTaskRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddUploadTaskRequest) Reset() {
 	*x = BatchAddUploadTaskRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[94]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11382,7 +13543,7 @@ func (x *BatchAddUploadTaskRequest) String() string {
 func (*BatchAddUploadTaskRequest) ProtoMessage() {}
 
 func (x *BatchAddUploadTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[94]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11395,7 +13556,7 @@ func (x *BatchAddUploadTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddUploadTaskRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddUploadTaskRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{94}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *BatchAddUploadTaskRequest) GetData() []*AddUploadTaskRequest {
@@ -11405,12 +13566,18 @@ func (x *BatchAddUploadTaskRequest) GetData() []*AddUploadTaskRequest {
 	return nil
 }
 
+func (x *BatchAddUploadTaskRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type QueryUploadTaskRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// 任务状态
-	// 取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+	// 任务状态 取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
 	Status *string `protobuf:"bytes,2,opt,name=status,proto3,oneof" json:"status,omitempty"`
 	// 源文件 URL
 	SourceURL *string `protobuf:"bytes,3,opt,name=sourceURL,proto3,oneof" json:"sourceURL,omitempty"`
@@ -11440,6 +13607,8 @@ type QueryUploadTaskRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 创建人
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// ID 不等于
@@ -11448,11 +13617,9 @@ type QueryUploadTaskRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 任务状态 包含
-	// 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+	// 任务状态 包含 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
 	StatusIn []string `protobuf:"bytes,541,rep,name=statusIn,proto3" json:"statusIn,omitempty"`
-	// 任务状态 不包含
-	// 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+	// 任务状态 不包含 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
 	StatusNotIn []string `protobuf:"bytes,542,rep,name=statusNotIn,proto3" json:"statusNotIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -11488,7 +13655,7 @@ type QueryUploadTaskRequest struct {
 
 func (x *QueryUploadTaskRequest) Reset() {
 	*x = QueryUploadTaskRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[95]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11500,7 +13667,7 @@ func (x *QueryUploadTaskRequest) String() string {
 func (*QueryUploadTaskRequest) ProtoMessage() {}
 
 func (x *QueryUploadTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[95]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11513,7 +13680,7 @@ func (x *QueryUploadTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryUploadTaskRequest.ProtoReflect.Descriptor instead.
 func (*QueryUploadTaskRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{95}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *QueryUploadTaskRequest) GetId() string {
@@ -11626,6 +13793,13 @@ func (x *QueryUploadTaskRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *QueryUploadTaskRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *QueryUploadTaskRequest) GetCreatorByStaff() string {
@@ -11772,8 +13946,7 @@ type ListUploadTaskRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// 任务状态
-	// 取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+	// 任务状态 取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
 	Status *string `protobuf:"bytes,2,opt,name=status,proto3,oneof" json:"status,omitempty"`
 	// 源文件 URL
 	SourceURL *string `protobuf:"bytes,3,opt,name=sourceURL,proto3,oneof" json:"sourceURL,omitempty"`
@@ -11803,6 +13976,8 @@ type ListUploadTaskRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 创建人
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// ID 不等于
@@ -11811,11 +13986,9 @@ type ListUploadTaskRequest struct {
 	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
 	// ID 不包含
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 任务状态 包含
-	// 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+	// 任务状态 包含 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
 	StatusIn []string `protobuf:"bytes,541,rep,name=statusIn,proto3" json:"statusIn,omitempty"`
-	// 任务状态 不包含
-	// 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
+	// 任务状态 不包含 单项取值:pending,assigned,inProgress,completed,cancelled,overdue,failed
 	StatusNotIn []string `protobuf:"bytes,542,rep,name=statusNotIn,proto3" json:"statusNotIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -11851,7 +14024,7 @@ type ListUploadTaskRequest struct {
 
 func (x *ListUploadTaskRequest) Reset() {
 	*x = ListUploadTaskRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[96]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11863,7 +14036,7 @@ func (x *ListUploadTaskRequest) String() string {
 func (*ListUploadTaskRequest) ProtoMessage() {}
 
 func (x *ListUploadTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[96]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11876,7 +14049,7 @@ func (x *ListUploadTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUploadTaskRequest.ProtoReflect.Descriptor instead.
 func (*ListUploadTaskRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{96}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *ListUploadTaskRequest) GetId() string {
@@ -11989,6 +14162,13 @@ func (x *ListUploadTaskRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ListUploadTaskRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ListUploadTaskRequest) GetCreatorByStaff() string {
@@ -12131,6 +14311,70 @@ func (x *ListUploadTaskRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+// 恢复视频归档请求
+type RestoreVideoRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	// 资源所属租户 ID
+	TenantID      string `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreVideoRequest) Reset() {
+	*x = RestoreVideoRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[106]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreVideoRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreVideoRequest) ProtoMessage() {}
+
+func (x *RestoreVideoRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[106]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreVideoRequest.ProtoReflect.Descriptor instead.
+func (*RestoreVideoRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{106}
+}
+
+func (x *RestoreVideoRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreVideoRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *RestoreVideoRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type VideoDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -12143,12 +14387,12 @@ type VideoDetailReply struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -12161,13 +14405,15 @@ type VideoDetailReply struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 标签
+	TagIDs        []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *VideoDetailReply) Reset() {
 	*x = VideoDetailReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[97]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12179,7 +14425,7 @@ func (x *VideoDetailReply) String() string {
 func (*VideoDetailReply) ProtoMessage() {}
 
 func (x *VideoDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[97]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12192,7 +14438,7 @@ func (x *VideoDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoDetailReply.ProtoReflect.Descriptor instead.
 func (*VideoDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{97}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *VideoDetailReply) GetId() string {
@@ -12230,13 +14476,6 @@ func (x *VideoDetailReply) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *VideoDetailReply) GetTagIDs() []string {
-	if x != nil {
-		return x.TagIDs
-	}
-	return nil
-}
-
 func (x *VideoDetailReply) GetCreateTime() int64 {
 	if x != nil {
 		return x.CreateTime
@@ -12249,6 +14488,13 @@ func (x *VideoDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *VideoDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *VideoDetailReply) GetRemark() string {
@@ -12293,6 +14539,13 @@ func (x *VideoDetailReply) GetUpdaterByStaff() string {
 	return ""
 }
 
+func (x *VideoDetailReply) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
+}
+
 type VideoMultiReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*VideoDetailReply    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -12302,7 +14555,7 @@ type VideoMultiReply struct {
 
 func (x *VideoMultiReply) Reset() {
 	*x = VideoMultiReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[98]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12314,7 +14567,7 @@ func (x *VideoMultiReply) String() string {
 func (*VideoMultiReply) ProtoMessage() {}
 
 func (x *VideoMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[98]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12327,7 +14580,7 @@ func (x *VideoMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoMultiReply.ProtoReflect.Descriptor instead.
 func (*VideoMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{98}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *VideoMultiReply) GetData() []*VideoDetailReply {
@@ -12355,7 +14608,7 @@ type VideoListReply struct {
 
 func (x *VideoListReply) Reset() {
 	*x = VideoListReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[99]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12367,7 +14620,7 @@ func (x *VideoListReply) String() string {
 func (*VideoListReply) ProtoMessage() {}
 
 func (x *VideoListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[99]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12380,7 +14633,7 @@ func (x *VideoListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoListReply.ProtoReflect.Descriptor instead.
 func (*VideoListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{99}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *VideoListReply) GetData() []*VideoDetailReply {
@@ -12422,13 +14675,14 @@ type OneVideoRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneVideoRequest) Reset() {
 	*x = OneVideoRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[100]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12440,7 +14694,7 @@ func (x *OneVideoRequest) String() string {
 func (*OneVideoRequest) ProtoMessage() {}
 
 func (x *OneVideoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[100]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12453,7 +14707,7 @@ func (x *OneVideoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneVideoRequest.ProtoReflect.Descriptor instead.
 func (*OneVideoRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{100}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *OneVideoRequest) GetId() string {
@@ -12463,16 +14717,24 @@ func (x *OneVideoRequest) GetId() string {
 	return ""
 }
 
+func (x *OneVideoRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiVideoRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiVideoRequest) Reset() {
 	*x = MultiVideoRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[101]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12484,7 +14746,7 @@ func (x *MultiVideoRequest) String() string {
 func (*MultiVideoRequest) ProtoMessage() {}
 
 func (x *MultiVideoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[101]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12497,7 +14759,7 @@ func (x *MultiVideoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiVideoRequest.ProtoReflect.Descriptor instead.
 func (*MultiVideoRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{101}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *MultiVideoRequest) GetIds() []string {
@@ -12505,6 +14767,13 @@ func (x *MultiVideoRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
+}
+
+func (x *MultiVideoRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type AddVideoRequest struct {
@@ -12517,8 +14786,8 @@ type AddVideoRequest struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -12526,14 +14795,16 @@ type AddVideoRequest struct {
 	// 简介
 	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
 	// 封面
-	Cover         *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	Cover *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	// 标签
+	TagIDs        []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AddVideoRequest) Reset() {
 	*x = AddVideoRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[102]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12545,7 +14816,7 @@ func (x *AddVideoRequest) String() string {
 func (*AddVideoRequest) ProtoMessage() {}
 
 func (x *AddVideoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[102]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12558,7 +14829,7 @@ func (x *AddVideoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddVideoRequest.ProtoReflect.Descriptor instead.
 func (*AddVideoRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{102}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *AddVideoRequest) GetName() string {
@@ -12589,11 +14860,11 @@ func (x *AddVideoRequest) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *AddVideoRequest) GetTagIDs() []string {
+func (x *AddVideoRequest) GetTenantID() string {
 	if x != nil {
-		return x.TagIDs
+		return x.TenantID
 	}
-	return nil
+	return ""
 }
 
 func (x *AddVideoRequest) GetRemark() string {
@@ -12624,16 +14895,25 @@ func (x *AddVideoRequest) GetCover() string {
 	return ""
 }
 
+func (x *AddVideoRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
+}
+
 type BatchAddVideoRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*AddVideoRequest     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Data  []*AddVideoRequest     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddVideoRequest) Reset() {
 	*x = BatchAddVideoRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[103]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12645,7 +14925,7 @@ func (x *BatchAddVideoRequest) String() string {
 func (*BatchAddVideoRequest) ProtoMessage() {}
 
 func (x *BatchAddVideoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[103]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12658,7 +14938,7 @@ func (x *BatchAddVideoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddVideoRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddVideoRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{103}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *BatchAddVideoRequest) GetData() []*AddVideoRequest {
@@ -12666,6 +14946,13 @@ func (x *BatchAddVideoRequest) GetData() []*AddVideoRequest {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *BatchAddVideoRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type EditVideoRequest struct {
@@ -12682,10 +14969,8 @@ type EditVideoRequest struct {
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
 	// 分类 为空时忽略更新
 	CategoryIDsIgnoreUpdateIfEmpty bool `protobuf:"varint,601,opt,name=categoryIDsIgnoreUpdateIfEmpty,proto3" json:"categoryIDsIgnoreUpdateIfEmpty,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
-	// 标签 为空时忽略更新
-	TagIDsIgnoreUpdateIfEmpty bool `protobuf:"varint,621,opt,name=tagIDsIgnoreUpdateIfEmpty,proto3" json:"tagIDsIgnoreUpdateIfEmpty,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -12693,14 +14978,18 @@ type EditVideoRequest struct {
 	// 简介
 	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
 	// 封面
-	Cover         *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Cover *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	// 标签
+	TagIDs []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
+	// 标签 为空时忽略更新
+	TagIDsIgnoreUpdateIfEmpty bool `protobuf:"varint,5501,opt,name=tagIDsIgnoreUpdateIfEmpty,proto3" json:"tagIDsIgnoreUpdateIfEmpty,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *EditVideoRequest) Reset() {
 	*x = EditVideoRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[104]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12712,7 +15001,7 @@ func (x *EditVideoRequest) String() string {
 func (*EditVideoRequest) ProtoMessage() {}
 
 func (x *EditVideoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[104]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12725,7 +15014,7 @@ func (x *EditVideoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditVideoRequest.ProtoReflect.Descriptor instead.
 func (*EditVideoRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{104}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *EditVideoRequest) GetId() string {
@@ -12770,18 +15059,11 @@ func (x *EditVideoRequest) GetCategoryIDsIgnoreUpdateIfEmpty() bool {
 	return false
 }
 
-func (x *EditVideoRequest) GetTagIDs() []string {
+func (x *EditVideoRequest) GetTenantID() string {
 	if x != nil {
-		return x.TagIDs
+		return x.TenantID
 	}
-	return nil
-}
-
-func (x *EditVideoRequest) GetTagIDsIgnoreUpdateIfEmpty() bool {
-	if x != nil {
-		return x.TagIDsIgnoreUpdateIfEmpty
-	}
-	return false
+	return ""
 }
 
 func (x *EditVideoRequest) GetRemark() string {
@@ -12812,16 +15094,32 @@ func (x *EditVideoRequest) GetCover() string {
 	return ""
 }
 
+func (x *EditVideoRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
+}
+
+func (x *EditVideoRequest) GetTagIDsIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.TagIDsIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
 type BatchEditVideoRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*EditVideoRequest    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Data  []*EditVideoRequest    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchEditVideoRequest) Reset() {
 	*x = BatchEditVideoRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[105]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12833,7 +15131,7 @@ func (x *BatchEditVideoRequest) String() string {
 func (*BatchEditVideoRequest) ProtoMessage() {}
 
 func (x *BatchEditVideoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[105]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12846,7 +15144,7 @@ func (x *BatchEditVideoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditVideoRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditVideoRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{105}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *BatchEditVideoRequest) GetData() []*EditVideoRequest {
@@ -12854,6 +15152,13 @@ func (x *BatchEditVideoRequest) GetData() []*EditVideoRequest {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *BatchEditVideoRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type QueryVideoRequest struct {
@@ -12868,18 +15173,20 @@ type QueryVideoRequest struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 标签
+	TagIDs []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -12898,8 +15205,6 @@ type QueryVideoRequest struct {
 	FormatNotIn []string `protobuf:"bytes,582,rep,name=formatNotIn,proto3" json:"formatNotIn,omitempty"`
 	// 分类 包含且
 	CategoryIDsAnd []string `protobuf:"bytes,609,rep,name=categoryIDsAnd,proto3" json:"categoryIDsAnd,omitempty"`
-	// 标签 包含且
-	TagIDsAnd []string `protobuf:"bytes,629,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
 	// 创建时间 大于等于
@@ -12930,6 +15235,8 @@ type QueryVideoRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 标签 包含且
+	TagIDsAnd []string `protobuf:"bytes,5509,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 条数
 	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
 	// 偏移数
@@ -12942,7 +15249,7 @@ type QueryVideoRequest struct {
 
 func (x *QueryVideoRequest) Reset() {
 	*x = QueryVideoRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[106]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12954,7 +15261,7 @@ func (x *QueryVideoRequest) String() string {
 func (*QueryVideoRequest) ProtoMessage() {}
 
 func (x *QueryVideoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[106]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12967,7 +15274,7 @@ func (x *QueryVideoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryVideoRequest.ProtoReflect.Descriptor instead.
 func (*QueryVideoRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{106}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *QueryVideoRequest) GetId() string {
@@ -13005,13 +15312,6 @@ func (x *QueryVideoRequest) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *QueryVideoRequest) GetTagIDs() []string {
-	if x != nil {
-		return x.TagIDs
-	}
-	return nil
-}
-
 func (x *QueryVideoRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -13024,6 +15324,13 @@ func (x *QueryVideoRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *QueryVideoRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *QueryVideoRequest) GetRemark() string {
@@ -13045,6 +15352,13 @@ func (x *QueryVideoRequest) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *QueryVideoRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
 }
 
 func (x *QueryVideoRequest) GetIdNot() string {
@@ -13106,13 +15420,6 @@ func (x *QueryVideoRequest) GetFormatNotIn() []string {
 func (x *QueryVideoRequest) GetCategoryIDsAnd() []string {
 	if x != nil {
 		return x.CategoryIDsAnd
-	}
-	return nil
-}
-
-func (x *QueryVideoRequest) GetTagIDsAnd() []string {
-	if x != nil {
-		return x.TagIDsAnd
 	}
 	return nil
 }
@@ -13222,6 +15529,13 @@ func (x *QueryVideoRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *QueryVideoRequest) GetTagIDsAnd() []string {
+	if x != nil {
+		return x.TagIDsAnd
+	}
+	return nil
+}
+
 func (x *QueryVideoRequest) GetLimit() int32 {
 	if x != nil && x.Limit != nil {
 		return *x.Limit
@@ -13255,18 +15569,20 @@ type ListVideoRequest struct {
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// 分类
 	CategoryIDs []string `protobuf:"bytes,5,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	// 标签
-	TagIDs []string `protobuf:"bytes,6,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 标签
+	TagIDs []string `protobuf:"bytes,250,rep,name=tagIDs,proto3" json:"tagIDs,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -13285,8 +15601,6 @@ type ListVideoRequest struct {
 	FormatNotIn []string `protobuf:"bytes,582,rep,name=formatNotIn,proto3" json:"formatNotIn,omitempty"`
 	// 分类 包含且
 	CategoryIDsAnd []string `protobuf:"bytes,609,rep,name=categoryIDsAnd,proto3" json:"categoryIDsAnd,omitempty"`
-	// 标签 包含且
-	TagIDsAnd []string `protobuf:"bytes,629,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
 	// 创建时间 大于等于
@@ -13317,6 +15631,8 @@ type ListVideoRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 标签 包含且
+	TagIDsAnd []string `protobuf:"bytes,5509,rep,name=tagIDsAnd,proto3" json:"tagIDsAnd,omitempty"`
 	// 页码
 	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
 	// 每页条数
@@ -13329,7 +15645,7 @@ type ListVideoRequest struct {
 
 func (x *ListVideoRequest) Reset() {
 	*x = ListVideoRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[107]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13341,7 +15657,7 @@ func (x *ListVideoRequest) String() string {
 func (*ListVideoRequest) ProtoMessage() {}
 
 func (x *ListVideoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[107]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13354,7 +15670,7 @@ func (x *ListVideoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVideoRequest.ProtoReflect.Descriptor instead.
 func (*ListVideoRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{107}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *ListVideoRequest) GetId() string {
@@ -13392,13 +15708,6 @@ func (x *ListVideoRequest) GetCategoryIDs() []string {
 	return nil
 }
 
-func (x *ListVideoRequest) GetTagIDs() []string {
-	if x != nil {
-		return x.TagIDs
-	}
-	return nil
-}
-
 func (x *ListVideoRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -13411,6 +15720,13 @@ func (x *ListVideoRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ListVideoRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ListVideoRequest) GetRemark() string {
@@ -13432,6 +15748,13 @@ func (x *ListVideoRequest) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *ListVideoRequest) GetTagIDs() []string {
+	if x != nil {
+		return x.TagIDs
+	}
+	return nil
 }
 
 func (x *ListVideoRequest) GetIdNot() string {
@@ -13493,13 +15816,6 @@ func (x *ListVideoRequest) GetFormatNotIn() []string {
 func (x *ListVideoRequest) GetCategoryIDsAnd() []string {
 	if x != nil {
 		return x.CategoryIDsAnd
-	}
-	return nil
-}
-
-func (x *ListVideoRequest) GetTagIDsAnd() []string {
-	if x != nil {
-		return x.TagIDsAnd
 	}
 	return nil
 }
@@ -13609,6 +15925,13 @@ func (x *ListVideoRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *ListVideoRequest) GetTagIDsAnd() []string {
+	if x != nil {
+		return x.TagIDsAnd
+	}
+	return nil
+}
+
 func (x *ListVideoRequest) GetPage() int32 {
 	if x != nil && x.Page != nil {
 		return *x.Page
@@ -13630,6 +15953,70 @@ func (x *ListVideoRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+// 恢复视频分类归档请求
+type RestoreVideoCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	// 资源所属租户 ID
+	TenantID      string `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreVideoCategoryRequest) Reset() {
+	*x = RestoreVideoCategoryRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[118]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreVideoCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreVideoCategoryRequest) ProtoMessage() {}
+
+func (x *RestoreVideoCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[118]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreVideoCategoryRequest.ProtoReflect.Descriptor instead.
+func (*RestoreVideoCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{118}
+}
+
+func (x *RestoreVideoCategoryRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreVideoCategoryRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *RestoreVideoCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type VideoCategoryDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -13640,6 +16027,8 @@ type VideoCategoryDetailReply struct {
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -13658,7 +16047,7 @@ type VideoCategoryDetailReply struct {
 
 func (x *VideoCategoryDetailReply) Reset() {
 	*x = VideoCategoryDetailReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[108]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13670,7 +16059,7 @@ func (x *VideoCategoryDetailReply) String() string {
 func (*VideoCategoryDetailReply) ProtoMessage() {}
 
 func (x *VideoCategoryDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[108]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13683,7 +16072,7 @@ func (x *VideoCategoryDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoCategoryDetailReply.ProtoReflect.Descriptor instead.
 func (*VideoCategoryDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{108}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *VideoCategoryDetailReply) GetId() string {
@@ -13712,6 +16101,13 @@ func (x *VideoCategoryDetailReply) GetUpdateTime() int64 {
 		return x.UpdateTime
 	}
 	return 0
+}
+
+func (x *VideoCategoryDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *VideoCategoryDetailReply) GetRemark() string {
@@ -13765,7 +16161,7 @@ type VideoCategoryMultiReply struct {
 
 func (x *VideoCategoryMultiReply) Reset() {
 	*x = VideoCategoryMultiReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[109]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13777,7 +16173,7 @@ func (x *VideoCategoryMultiReply) String() string {
 func (*VideoCategoryMultiReply) ProtoMessage() {}
 
 func (x *VideoCategoryMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[109]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13790,7 +16186,7 @@ func (x *VideoCategoryMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoCategoryMultiReply.ProtoReflect.Descriptor instead.
 func (*VideoCategoryMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{109}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *VideoCategoryMultiReply) GetData() []*VideoCategoryDetailReply {
@@ -13818,7 +16214,7 @@ type VideoCategoryListReply struct {
 
 func (x *VideoCategoryListReply) Reset() {
 	*x = VideoCategoryListReply{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[110]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13830,7 +16226,7 @@ func (x *VideoCategoryListReply) String() string {
 func (*VideoCategoryListReply) ProtoMessage() {}
 
 func (x *VideoCategoryListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[110]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13843,7 +16239,7 @@ func (x *VideoCategoryListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoCategoryListReply.ProtoReflect.Descriptor instead.
 func (*VideoCategoryListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{110}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *VideoCategoryListReply) GetData() []*VideoCategoryDetailReply {
@@ -13885,13 +16281,14 @@ type OneVideoCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OneVideoCategoryRequest) Reset() {
 	*x = OneVideoCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[111]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13903,7 +16300,7 @@ func (x *OneVideoCategoryRequest) String() string {
 func (*OneVideoCategoryRequest) ProtoMessage() {}
 
 func (x *OneVideoCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[111]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13916,7 +16313,7 @@ func (x *OneVideoCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneVideoCategoryRequest.ProtoReflect.Descriptor instead.
 func (*OneVideoCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{111}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *OneVideoCategoryRequest) GetId() string {
@@ -13926,16 +16323,24 @@ func (x *OneVideoCategoryRequest) GetId() string {
 	return ""
 }
 
+func (x *OneVideoCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type MultiVideoCategoryRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MultiVideoCategoryRequest) Reset() {
 	*x = MultiVideoCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[112]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13947,7 +16352,7 @@ func (x *MultiVideoCategoryRequest) String() string {
 func (*MultiVideoCategoryRequest) ProtoMessage() {}
 
 func (x *MultiVideoCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[112]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13960,7 +16365,7 @@ func (x *MultiVideoCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiVideoCategoryRequest.ProtoReflect.Descriptor instead.
 func (*MultiVideoCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{112}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *MultiVideoCategoryRequest) GetIds() []string {
@@ -13970,10 +16375,19 @@ func (x *MultiVideoCategoryRequest) GetIds() []string {
 	return nil
 }
 
+func (x *MultiVideoCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type AddVideoCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// [必填] 名称
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// [必填] 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -13988,7 +16402,7 @@ type AddVideoCategoryRequest struct {
 
 func (x *AddVideoCategoryRequest) Reset() {
 	*x = AddVideoCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[113]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14000,7 +16414,7 @@ func (x *AddVideoCategoryRequest) String() string {
 func (*AddVideoCategoryRequest) ProtoMessage() {}
 
 func (x *AddVideoCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[113]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14013,12 +16427,19 @@ func (x *AddVideoCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddVideoCategoryRequest.ProtoReflect.Descriptor instead.
 func (*AddVideoCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{113}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *AddVideoCategoryRequest) GetName() string {
 	if x != nil {
 		return x.Name
+	}
+	return ""
+}
+
+func (x *AddVideoCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -14052,15 +16473,17 @@ func (x *AddVideoCategoryRequest) GetCover() string {
 }
 
 type BatchAddVideoCategoryRequest struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Data          []*AddVideoCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState     `protogen:"open.v1"`
+	Data  []*AddVideoCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchAddVideoCategoryRequest) Reset() {
 	*x = BatchAddVideoCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[114]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14072,7 +16495,7 @@ func (x *BatchAddVideoCategoryRequest) String() string {
 func (*BatchAddVideoCategoryRequest) ProtoMessage() {}
 
 func (x *BatchAddVideoCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[114]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14085,7 +16508,7 @@ func (x *BatchAddVideoCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddVideoCategoryRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddVideoCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{114}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *BatchAddVideoCategoryRequest) GetData() []*AddVideoCategoryRequest {
@@ -14095,12 +16518,21 @@ func (x *BatchAddVideoCategoryRequest) GetData() []*AddVideoCategoryRequest {
 	return nil
 }
 
+func (x *BatchAddVideoCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type EditVideoCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 名称
 	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 扩展信息
@@ -14115,7 +16547,7 @@ type EditVideoCategoryRequest struct {
 
 func (x *EditVideoCategoryRequest) Reset() {
 	*x = EditVideoCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[115]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14127,7 +16559,7 @@ func (x *EditVideoCategoryRequest) String() string {
 func (*EditVideoCategoryRequest) ProtoMessage() {}
 
 func (x *EditVideoCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[115]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14140,7 +16572,7 @@ func (x *EditVideoCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditVideoCategoryRequest.ProtoReflect.Descriptor instead.
 func (*EditVideoCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{115}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *EditVideoCategoryRequest) GetId() string {
@@ -14153,6 +16585,13 @@ func (x *EditVideoCategoryRequest) GetId() string {
 func (x *EditVideoCategoryRequest) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
+	}
+	return ""
+}
+
+func (x *EditVideoCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -14186,15 +16625,17 @@ func (x *EditVideoCategoryRequest) GetCover() string {
 }
 
 type BatchEditVideoCategoryRequest struct {
-	state         protoimpl.MessageState      `protogen:"open.v1"`
-	Data          []*EditVideoCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	state protoimpl.MessageState      `protogen:"open.v1"`
+	Data  []*EditVideoCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// [必填] 租户 ID
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchEditVideoCategoryRequest) Reset() {
 	*x = BatchEditVideoCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[116]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14206,7 +16647,7 @@ func (x *BatchEditVideoCategoryRequest) String() string {
 func (*BatchEditVideoCategoryRequest) ProtoMessage() {}
 
 func (x *BatchEditVideoCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[116]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14219,7 +16660,7 @@ func (x *BatchEditVideoCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditVideoCategoryRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditVideoCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{116}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *BatchEditVideoCategoryRequest) GetData() []*EditVideoCategoryRequest {
@@ -14227,6 +16668,13 @@ func (x *BatchEditVideoCategoryRequest) GetData() []*EditVideoCategoryRequest {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *BatchEditVideoCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 type QueryVideoCategoryRequest struct {
@@ -14239,6 +16687,8 @@ type QueryVideoCategoryRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
@@ -14297,7 +16747,7 @@ type QueryVideoCategoryRequest struct {
 
 func (x *QueryVideoCategoryRequest) Reset() {
 	*x = QueryVideoCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[117]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14309,7 +16759,7 @@ func (x *QueryVideoCategoryRequest) String() string {
 func (*QueryVideoCategoryRequest) ProtoMessage() {}
 
 func (x *QueryVideoCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[117]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14322,7 +16772,7 @@ func (x *QueryVideoCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryVideoCategoryRequest.ProtoReflect.Descriptor instead.
 func (*QueryVideoCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{117}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *QueryVideoCategoryRequest) GetId() string {
@@ -14351,6 +16801,13 @@ func (x *QueryVideoCategoryRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *QueryVideoCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *QueryVideoCategoryRequest) GetRemark() string {
@@ -14545,6 +17002,8 @@ type ListVideoCategoryRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
 	// 创建人
@@ -14603,7 +17062,7 @@ type ListVideoCategoryRequest struct {
 
 func (x *ListVideoCategoryRequest) Reset() {
 	*x = ListVideoCategoryRequest{}
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[118]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14615,7 +17074,7 @@ func (x *ListVideoCategoryRequest) String() string {
 func (*ListVideoCategoryRequest) ProtoMessage() {}
 
 func (x *ListVideoCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_message_proto_msgTypes[118]
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14628,7 +17087,7 @@ func (x *ListVideoCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVideoCategoryRequest.ProtoReflect.Descriptor instead.
 func (*ListVideoCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{118}
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *ListVideoCategoryRequest) GetId() string {
@@ -14657,6 +17116,13 @@ func (x *ListVideoCategoryRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
+}
+
+func (x *ListVideoCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
 }
 
 func (x *ListVideoCategoryRequest) GetRemark() string {
@@ -14841,30 +17307,334 @@ func (x *ListVideoCategoryRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+type AllVideoCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 名称 模糊匹配
+	NameLike *string `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 名称 模糊不匹配
+	NameNotLike *string `protobuf:"bytes,548,opt,name=nameNotLike,proto3,oneof" json:"nameNotLike,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllVideoCategoryRequest) Reset() {
+	*x = AllVideoCategoryRequest{}
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[130]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllVideoCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllVideoCategoryRequest) ProtoMessage() {}
+
+func (x *AllVideoCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_message_proto_msgTypes[130]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllVideoCategoryRequest.ProtoReflect.Descriptor instead.
+func (*AllVideoCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_message_proto_rawDescGZIP(), []int{130}
+}
+
+func (x *AllVideoCategoryRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AllVideoCategoryRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *AllVideoCategoryRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *AllVideoCategoryRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AllVideoCategoryRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *AllVideoCategoryRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *AllVideoCategoryRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *AllVideoCategoryRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *AllVideoCategoryRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *AllVideoCategoryRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *AllVideoCategoryRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *AllVideoCategoryRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *AllVideoCategoryRequest) GetNameNotLike() string {
+	if x != nil && x.NameNotLike != nil {
+		return *x.NameNotLike
+	}
+	return ""
+}
+
+func (x *AllVideoCategoryRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *AllVideoCategoryRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *AllVideoCategoryRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *AllVideoCategoryRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *AllVideoCategoryRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *AllVideoCategoryRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *AllVideoCategoryRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *AllVideoCategoryRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *AllVideoCategoryRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *AllVideoCategoryRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *AllVideoCategoryRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *AllVideoCategoryRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllVideoCategoryRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *AllVideoCategoryRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *AllVideoCategoryRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllVideoCategoryRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
 var File_base_static_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"!base/static/v1/auto_message.proto\x12\x0fapi.base.static\x1a\x1bbuf/validate/validate.proto\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\x1a!base/static/v1/plus_message.proto\"\x99\x04\n" +
+	"!base/static/v1/auto_message.proto\x12\x0fapi.base.static\x1a\x19apicommon/v1/common.proto\x1a!base/static/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"\x8a\x01\n" +
+	"\x13RestoreAudioRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\x12%\n" +
+	"\btenantID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\"\xb7\x04\n" +
 	"\x10AudioDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x10\n" +
 	"\x03src\x18\x03 \x01(\tR\x03src\x12\x1b\n" +
 	"\x06format\x18\x04 \x01(\tH\x00R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12\x1f\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1c\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x01R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x02R\asummary\x88\x01\x01\x12\x1a\n" +
 	"\x05cover\x18\xda\x01 \x01(\tH\x03R\x05cover\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x04R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x05R\x0eupdaterByStaff\x88\x01\x01B\t\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x05R\x0eupdaterByStaff\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDsB\t\n" +
 	"\a_formatB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
@@ -14881,66 +17651,76 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"*\n" +
+	"totalPages\"P\n" +
 	"\x0fOneAudioRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"/\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"U\n" +
 	"\x11MultiAudioRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xfb\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xa5\x03\n" +
 	"\x0fAddAudioRequest\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12\x1d\n" +
 	"\x03src\x18\x03 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x1fR\x03src\x12$\n" +
 	"\x06format\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12&\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x02R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x03R\x05cover\x88\x01\x01B\t\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x03R\x05cover\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDsB\t\n" +
 	"\a_formatB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"V\n" +
+	"\x06_cover\"\x7f\n" +
 	"\x14BatchAddAudioRequest\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2 .api.base.static.AddAudioRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xa9\x04\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.base.static.AddAudioRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xd0\x04\n" +
 	"\x10EditAudioRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12\x1f\n" +
 	"\x03src\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x1fH\x01R\x03src\x88\x01\x01\x12$\n" +
 	"\x06format\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x02R\x06format\x88\x01\x01\x12 \n" +
 	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12G\n" +
-	"\x1ecategoryIDsIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR\x1ecategoryIDsIgnoreUpdateIfEmpty\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12=\n" +
-	"\x19tagIDsIgnoreUpdateIfEmpty\x18\xed\x04 \x01(\bR\x19tagIDsIgnoreUpdateIfEmpty\x12&\n" +
+	"\x1ecategoryIDsIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR\x1ecategoryIDsIgnoreUpdateIfEmpty\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x03R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x04R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x05R\x05cover\x88\x01\x01B\a\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x05R\x05cover\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDs\x12=\n" +
+	"\x19tagIDsIgnoreUpdateIfEmpty\x18\xfd* \x01(\bR\x19tagIDsIgnoreUpdateIfEmptyB\a\n" +
 	"\x05_nameB\x06\n" +
 	"\x04_srcB\t\n" +
 	"\a_formatB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"X\n" +
+	"\x06_cover\"\x81\x01\n" +
 	"\x15BatchEditAudioRequest\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.base.static.EditAudioRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xd0\x0e\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.base.static.EditAudioRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\x83\x0f\n" +
 	"\x11QueryAudioRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x15\n" +
 	"\x03src\x18\x03 \x01(\tH\x02R\x03src\x88\x01\x01\x12\x1b\n" +
 	"\x06format\x18\x04 \x01(\tH\x03R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12$\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x06R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDs\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
@@ -14950,8 +17730,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\tformatNot\x18\xc4\x04 \x01(\tH\fR\tformatNot\x88\x01\x01\x12\x1b\n" +
 	"\bformatIn\x18\xc5\x04 \x03(\tR\bformatIn\x12!\n" +
 	"\vformatNotIn\x18\xc6\x04 \x03(\tR\vformatNotIn\x12'\n" +
-	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12\x1d\n" +
-	"\ttagIDsAnd\x18\xf5\x04 \x03(\tR\ttagIDsAnd\x12(\n" +
+	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12(\n" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0eR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
@@ -14968,9 +17747,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x17R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x18R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x19R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x1d\n" +
+	"\ttagIDsAnd\x18\x85+ \x03(\tR\ttagIDsAnd\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x19R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x06\n" +
@@ -14998,23 +17779,24 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd2\x0e\n" +
+	"\a_offset\"\x85\x0f\n" +
 	"\x10ListAudioRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x15\n" +
 	"\x03src\x18\x03 \x01(\tH\x02R\x03src\x88\x01\x01\x12\x1b\n" +
 	"\x06format\x18\x04 \x01(\tH\x03R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12$\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x06R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDs\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
@@ -15024,8 +17806,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\tformatNot\x18\xc4\x04 \x01(\tH\fR\tformatNot\x88\x01\x01\x12\x1b\n" +
 	"\bformatIn\x18\xc5\x04 \x03(\tR\bformatIn\x12!\n" +
 	"\vformatNotIn\x18\xc6\x04 \x03(\tR\vformatNotIn\x12'\n" +
-	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12\x1d\n" +
-	"\ttagIDsAnd\x18\xf5\x04 \x03(\tR\ttagIDsAnd\x12(\n" +
+	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12(\n" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0eR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
@@ -15042,9 +17823,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x17R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x18R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x19R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x1d\n" +
+	"\ttagIDsAnd\x18\x85+ \x03(\tR\ttagIDsAnd\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x18R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x19R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x06\n" +
@@ -15072,7 +17855,13 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xad\x03\n" +
+	"\t_pageSize\"\x92\x01\n" +
+	"\x1bRestoreAudioCategoryRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\x12%\n" +
+	"\btenantID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\"\xca\x03\n" +
 	"\x18AudioCategoryDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
@@ -15081,7 +17870,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1c\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x00R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x01R\asummary\x88\x01\x01\x12\x1a\n" +
@@ -15103,13 +17893,17 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"2\n" +
+	"totalPages\"X\n" +
 	"\x17OneAudioCategoryRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"]\n" +
 	"\x19MultiAudioCategoryRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf9\x01\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xa2\x02\n" +
 	"\x17AddAudioCategoryRequest\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12&\n" +
+	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x01R\asummary\x88\x01\x01\x12$\n" +
@@ -15117,12 +17911,15 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"f\n" +
+	"\x06_cover\"\x8f\x01\n" +
 	"\x1cBatchAddAudioCategoryRequest\x12F\n" +
-	"\x04data\x18\x01 \x03(\v2(.api.base.static.AddAudioCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x95\x02\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.base.static.AddAudioCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xbb\x02\n" +
 	"\x18EditAudioCategoryRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
-	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12&\n" +
+	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x02R\asummary\x88\x01\x01\x12$\n" +
@@ -15131,9 +17928,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"h\n" +
+	"\x06_cover\"\x91\x01\n" +
 	"\x1dBatchEditAudioCategoryRequest\x12G\n" +
-	"\x04data\x18\x01 \x03(\v2).api.base.static.EditAudioCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x9d\f\n" +
+	"\x04data\x18\x01 \x03(\v2).api.base.static.EditAudioCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xcf\f\n" +
 	"\x19QueryAudioCategoryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
@@ -15142,7 +17941,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
@@ -15168,9 +17968,10 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -15194,7 +17995,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x9f\f\n" +
+	"\a_offset\"\xd1\f\n" +
 	"\x18ListAudioCategoryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
@@ -15203,7 +18004,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
@@ -15229,9 +18031,10 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -15255,26 +18058,91 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x98\x04\n" +
+	"\t_pageSize\"\xeb\v\n" +
+	"\x17AllAudioCategoryRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x02R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\aR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\bR\bnameLike\x88\x01\x01\x12&\n" +
+	"\vnameNotLike\x18\xa4\x04 \x01(\tH\tR\vnameNotLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
+	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x12R\n" +
+	"remarkLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x13R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_remarkB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0e\n" +
+	"\f_nameNotLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNot\"\x89\x01\n" +
+	"\x12RestoreFileRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\x12%\n" +
+	"\btenantID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\"\xb6\x04\n" +
 	"\x0fFileDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x10\n" +
 	"\x03src\x18\x03 \x01(\tR\x03src\x12\x1b\n" +
 	"\x06format\x18\x04 \x01(\tH\x00R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12\x1f\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1c\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x01R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x02R\asummary\x88\x01\x01\x12\x1a\n" +
 	"\x05cover\x18\xda\x01 \x01(\tH\x03R\x05cover\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x04R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x05R\x0eupdaterByStaff\x88\x01\x01B\t\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x05R\x0eupdaterByStaff\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDsB\t\n" +
 	"\a_formatB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
@@ -15291,66 +18159,76 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\")\n" +
+	"totalPages\"O\n" +
 	"\x0eOneFileRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\".\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"T\n" +
 	"\x10MultiFileRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xfa\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xa4\x03\n" +
 	"\x0eAddFileRequest\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12\x1d\n" +
 	"\x03src\x18\x03 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x1fR\x03src\x12$\n" +
 	"\x06format\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12&\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x02R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x03R\x05cover\x88\x01\x01B\t\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x03R\x05cover\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDsB\t\n" +
 	"\a_formatB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"T\n" +
+	"\x06_cover\"}\n" +
 	"\x13BatchAddFileRequest\x12=\n" +
-	"\x04data\x18\x01 \x03(\v2\x1f.api.base.static.AddFileRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xa8\x04\n" +
+	"\x04data\x18\x01 \x03(\v2\x1f.api.base.static.AddFileRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xcf\x04\n" +
 	"\x0fEditFileRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12\x1f\n" +
 	"\x03src\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x1fH\x01R\x03src\x88\x01\x01\x12$\n" +
 	"\x06format\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x02R\x06format\x88\x01\x01\x12 \n" +
 	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12G\n" +
-	"\x1ecategoryIDsIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR\x1ecategoryIDsIgnoreUpdateIfEmpty\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12=\n" +
-	"\x19tagIDsIgnoreUpdateIfEmpty\x18\xed\x04 \x01(\bR\x19tagIDsIgnoreUpdateIfEmpty\x12&\n" +
+	"\x1ecategoryIDsIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR\x1ecategoryIDsIgnoreUpdateIfEmpty\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x03R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x04R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x05R\x05cover\x88\x01\x01B\a\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x05R\x05cover\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDs\x12=\n" +
+	"\x19tagIDsIgnoreUpdateIfEmpty\x18\xfd* \x01(\bR\x19tagIDsIgnoreUpdateIfEmptyB\a\n" +
 	"\x05_nameB\x06\n" +
 	"\x04_srcB\t\n" +
 	"\a_formatB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"V\n" +
+	"\x06_cover\"\x7f\n" +
 	"\x14BatchEditFileRequest\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2 .api.base.static.EditFileRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xcf\x0e\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.base.static.EditFileRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\x82\x0f\n" +
 	"\x10QueryFileRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x15\n" +
 	"\x03src\x18\x03 \x01(\tH\x02R\x03src\x88\x01\x01\x12\x1b\n" +
 	"\x06format\x18\x04 \x01(\tH\x03R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12$\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x06R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDs\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
@@ -15360,8 +18238,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\tformatNot\x18\xc4\x04 \x01(\tH\fR\tformatNot\x88\x01\x01\x12\x1b\n" +
 	"\bformatIn\x18\xc5\x04 \x03(\tR\bformatIn\x12!\n" +
 	"\vformatNotIn\x18\xc6\x04 \x03(\tR\vformatNotIn\x12'\n" +
-	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12\x1d\n" +
-	"\ttagIDsAnd\x18\xf5\x04 \x03(\tR\ttagIDsAnd\x12(\n" +
+	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12(\n" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0eR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
@@ -15378,9 +18255,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x17R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x18R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x19R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x1d\n" +
+	"\ttagIDsAnd\x18\x85+ \x03(\tR\ttagIDsAnd\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x19R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x06\n" +
@@ -15408,23 +18287,24 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd1\x0e\n" +
+	"\a_offset\"\x84\x0f\n" +
 	"\x0fListFileRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x15\n" +
 	"\x03src\x18\x03 \x01(\tH\x02R\x03src\x88\x01\x01\x12\x1b\n" +
 	"\x06format\x18\x04 \x01(\tH\x03R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12$\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x06R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDs\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
@@ -15434,8 +18314,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\tformatNot\x18\xc4\x04 \x01(\tH\fR\tformatNot\x88\x01\x01\x12\x1b\n" +
 	"\bformatIn\x18\xc5\x04 \x03(\tR\bformatIn\x12!\n" +
 	"\vformatNotIn\x18\xc6\x04 \x03(\tR\vformatNotIn\x12'\n" +
-	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12\x1d\n" +
-	"\ttagIDsAnd\x18\xf5\x04 \x03(\tR\ttagIDsAnd\x12(\n" +
+	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12(\n" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0eR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
@@ -15452,9 +18331,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x17R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x18R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x19R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x1d\n" +
+	"\ttagIDsAnd\x18\x85+ \x03(\tR\ttagIDsAnd\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x18R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x19R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x06\n" +
@@ -15482,7 +18363,13 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xac\x03\n" +
+	"\t_pageSize\"\x91\x01\n" +
+	"\x1aRestoreFileCategoryRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\x12%\n" +
+	"\btenantID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\"\xc9\x03\n" +
 	"\x17FileCategoryDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
@@ -15491,7 +18378,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1c\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x00R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x01R\asummary\x88\x01\x01\x12\x1a\n" +
@@ -15513,13 +18401,17 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"1\n" +
+	"totalPages\"W\n" +
 	"\x16OneFileCategoryRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\\\n" +
 	"\x18MultiFileCategoryRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf8\x01\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xa1\x02\n" +
 	"\x16AddFileCategoryRequest\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12&\n" +
+	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x01R\asummary\x88\x01\x01\x12$\n" +
@@ -15527,12 +18419,15 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"d\n" +
+	"\x06_cover\"\x8d\x01\n" +
 	"\x1bBatchAddFileCategoryRequest\x12E\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.base.static.AddFileCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x94\x02\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.base.static.AddFileCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xba\x02\n" +
 	"\x17EditFileCategoryRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
-	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12&\n" +
+	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x02R\asummary\x88\x01\x01\x12$\n" +
@@ -15541,9 +18436,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"f\n" +
+	"\x06_cover\"\x8f\x01\n" +
 	"\x1cBatchEditFileCategoryRequest\x12F\n" +
-	"\x04data\x18\x01 \x03(\v2(.api.base.static.EditFileCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x9c\f\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.base.static.EditFileCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xce\f\n" +
 	"\x18QueryFileCategoryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
@@ -15552,7 +18449,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
@@ -15578,9 +18476,10 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -15604,7 +18503,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x9e\f\n" +
+	"\a_offset\"\xd0\f\n" +
 	"\x17ListFileCategoryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
@@ -15613,7 +18512,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
@@ -15639,9 +18539,10 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -15665,26 +18566,91 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x99\x04\n" +
+	"\t_pageSize\"\xea\v\n" +
+	"\x16AllFileCategoryRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x02R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\aR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\bR\bnameLike\x88\x01\x01\x12&\n" +
+	"\vnameNotLike\x18\xa4\x04 \x01(\tH\tR\vnameNotLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
+	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x12R\n" +
+	"remarkLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x13R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_remarkB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0e\n" +
+	"\f_nameNotLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNot\"\x8a\x01\n" +
+	"\x13RestoreImageRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\x12%\n" +
+	"\btenantID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\"\xb7\x04\n" +
 	"\x10ImageDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x10\n" +
 	"\x03src\x18\x03 \x01(\tR\x03src\x12\x1b\n" +
 	"\x06format\x18\x04 \x01(\tH\x00R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12\x1f\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1c\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x01R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x02R\asummary\x88\x01\x01\x12\x1a\n" +
 	"\x05cover\x18\xda\x01 \x01(\tH\x03R\x05cover\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x04R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x05R\x0eupdaterByStaff\x88\x01\x01B\t\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x05R\x0eupdaterByStaff\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDsB\t\n" +
 	"\a_formatB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
@@ -15701,66 +18667,76 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"*\n" +
+	"totalPages\"P\n" +
 	"\x0fOneImageRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"/\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"U\n" +
 	"\x11MultiImageRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xfb\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xa5\x03\n" +
 	"\x0fAddImageRequest\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12\x1d\n" +
 	"\x03src\x18\x03 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x1fR\x03src\x12$\n" +
 	"\x06format\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12&\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x02R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x03R\x05cover\x88\x01\x01B\t\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x03R\x05cover\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDsB\t\n" +
 	"\a_formatB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"V\n" +
+	"\x06_cover\"\x7f\n" +
 	"\x14BatchAddImageRequest\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2 .api.base.static.AddImageRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xa9\x04\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.base.static.AddImageRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xd0\x04\n" +
 	"\x10EditImageRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12\x1f\n" +
 	"\x03src\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x1fH\x01R\x03src\x88\x01\x01\x12$\n" +
 	"\x06format\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x02R\x06format\x88\x01\x01\x12 \n" +
 	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12G\n" +
-	"\x1ecategoryIDsIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR\x1ecategoryIDsIgnoreUpdateIfEmpty\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12=\n" +
-	"\x19tagIDsIgnoreUpdateIfEmpty\x18\xed\x04 \x01(\bR\x19tagIDsIgnoreUpdateIfEmpty\x12&\n" +
+	"\x1ecategoryIDsIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR\x1ecategoryIDsIgnoreUpdateIfEmpty\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x03R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x04R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x05R\x05cover\x88\x01\x01B\a\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x05R\x05cover\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDs\x12=\n" +
+	"\x19tagIDsIgnoreUpdateIfEmpty\x18\xfd* \x01(\bR\x19tagIDsIgnoreUpdateIfEmptyB\a\n" +
 	"\x05_nameB\x06\n" +
 	"\x04_srcB\t\n" +
 	"\a_formatB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"X\n" +
+	"\x06_cover\"\x81\x01\n" +
 	"\x15BatchEditImageRequest\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.base.static.EditImageRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xd0\x0e\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.base.static.EditImageRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\x83\x0f\n" +
 	"\x11QueryImageRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x15\n" +
 	"\x03src\x18\x03 \x01(\tH\x02R\x03src\x88\x01\x01\x12\x1b\n" +
 	"\x06format\x18\x04 \x01(\tH\x03R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12$\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x06R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDs\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
@@ -15770,8 +18746,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\tformatNot\x18\xc4\x04 \x01(\tH\fR\tformatNot\x88\x01\x01\x12\x1b\n" +
 	"\bformatIn\x18\xc5\x04 \x03(\tR\bformatIn\x12!\n" +
 	"\vformatNotIn\x18\xc6\x04 \x03(\tR\vformatNotIn\x12'\n" +
-	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12\x1d\n" +
-	"\ttagIDsAnd\x18\xf5\x04 \x03(\tR\ttagIDsAnd\x12(\n" +
+	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12(\n" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0eR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
@@ -15788,9 +18763,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x17R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x18R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x19R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x1d\n" +
+	"\ttagIDsAnd\x18\x85+ \x03(\tR\ttagIDsAnd\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x19R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x06\n" +
@@ -15818,23 +18795,24 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd2\x0e\n" +
+	"\a_offset\"\x85\x0f\n" +
 	"\x10ListImageRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x15\n" +
 	"\x03src\x18\x03 \x01(\tH\x02R\x03src\x88\x01\x01\x12\x1b\n" +
 	"\x06format\x18\x04 \x01(\tH\x03R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12$\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x06R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDs\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
@@ -15844,8 +18822,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\tformatNot\x18\xc4\x04 \x01(\tH\fR\tformatNot\x88\x01\x01\x12\x1b\n" +
 	"\bformatIn\x18\xc5\x04 \x03(\tR\bformatIn\x12!\n" +
 	"\vformatNotIn\x18\xc6\x04 \x03(\tR\vformatNotIn\x12'\n" +
-	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12\x1d\n" +
-	"\ttagIDsAnd\x18\xf5\x04 \x03(\tR\ttagIDsAnd\x12(\n" +
+	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12(\n" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0eR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
@@ -15862,9 +18839,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x17R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x18R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x19R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x1d\n" +
+	"\ttagIDsAnd\x18\x85+ \x03(\tR\ttagIDsAnd\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x18R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x19R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x06\n" +
@@ -15892,7 +18871,13 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xad\x03\n" +
+	"\t_pageSize\"\x92\x01\n" +
+	"\x1bRestoreImageCategoryRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\x12%\n" +
+	"\btenantID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\"\xca\x03\n" +
 	"\x18ImageCategoryDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
@@ -15901,7 +18886,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1c\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x00R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x01R\asummary\x88\x01\x01\x12\x1a\n" +
@@ -15923,13 +18909,17 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"2\n" +
+	"totalPages\"X\n" +
 	"\x17OneImageCategoryRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"]\n" +
 	"\x19MultiImageCategoryRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf9\x01\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xa2\x02\n" +
 	"\x17AddImageCategoryRequest\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12&\n" +
+	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x01R\asummary\x88\x01\x01\x12$\n" +
@@ -15937,12 +18927,15 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"f\n" +
+	"\x06_cover\"\x8f\x01\n" +
 	"\x1cBatchAddImageCategoryRequest\x12F\n" +
-	"\x04data\x18\x01 \x03(\v2(.api.base.static.AddImageCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x95\x02\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.base.static.AddImageCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xbb\x02\n" +
 	"\x18EditImageCategoryRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
-	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12&\n" +
+	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x02R\asummary\x88\x01\x01\x12$\n" +
@@ -15951,9 +18944,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"h\n" +
+	"\x06_cover\"\x91\x01\n" +
 	"\x1dBatchEditImageCategoryRequest\x12G\n" +
-	"\x04data\x18\x01 \x03(\v2).api.base.static.EditImageCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x9d\f\n" +
+	"\x04data\x18\x01 \x03(\v2).api.base.static.EditImageCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xcf\f\n" +
 	"\x19QueryImageCategoryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
@@ -15962,7 +18957,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
@@ -15988,9 +18984,10 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -16014,7 +19011,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x9f\f\n" +
+	"\a_offset\"\xd1\f\n" +
 	"\x18ListImageCategoryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
@@ -16023,7 +19020,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
@@ -16049,9 +19047,10 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -16075,7 +19074,65 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xe8\x03\n" +
+	"\t_pageSize\"\xeb\v\n" +
+	"\x17AllImageCategoryRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x02R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\aR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\bR\bnameLike\x88\x01\x01\x12&\n" +
+	"\vnameNotLike\x18\xa4\x04 \x01(\tH\tR\vnameNotLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
+	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x12R\n" +
+	"remarkLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x13R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_remarkB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0e\n" +
+	"\f_nameNotLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNot\"\xe8\x03\n" +
 	"\x11SecretDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
@@ -16088,7 +19145,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTime\x12\x1b\n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tR\bsecretID\x12\x17\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x00R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x01R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
@@ -16105,104 +19162,60 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"+\n" +
+	"totalPages\"Q\n" +
 	"\x10OneSecretRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"V\n" +
 	"\x12MultiSecretRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8e\x03\n" +
-	"\x10AddSecretRequest\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12&\n" +
-	"\bprovider\x18\x03 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\bprovider\x12?\n" +
-	"\adefault\x18\x04 \x01(\v2\x1d.api.base.static.BucketConfigB\x06\xbaH\x03\xc8\x01\x01R\adefault\x12?\n" +
-	"\aconfigs\x18\x05 \x03(\v2\x1d.api.base.static.BucketConfigB\x06\xbaH\x03\xc8\x01\x01R\aconfigs\x12'\n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\bsecretID\x12,\n" +
-	"\tsecretKey\x18\xd4\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\tsecretKey\x88\x01\x01\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01B\f\n" +
-	"\n" +
-	"_secretKeyB\t\n" +
-	"\a_remark\"X\n" +
-	"\x15BatchAddSecretRequest\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.base.static.AddSecretRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x89\x04\n" +
-	"\x11EditSecretRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
-	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12(\n" +
-	"\bprovider\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18?H\x01R\bprovider\x88\x01\x01\x127\n" +
-	"\adefault\x18\x04 \x01(\v2\x1d.api.base.static.BucketConfigR\adefault\x127\n" +
-	"\aconfigs\x18\x05 \x03(\v2\x1d.api.base.static.BucketConfigR\aconfigs\x12?\n" +
-	"\x1aconfigsIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR\x1aconfigsIgnoreUpdateIfEmpty\x12)\n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x02R\bsecretID\x88\x01\x01\x12,\n" +
-	"\tsecretKey\x18\xd4\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x03R\tsecretKey\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\x04R\x06switch\x88\x01\x01\x12&\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x05R\x06remark\x88\x01\x01B\a\n" +
-	"\x05_nameB\v\n" +
-	"\t_providerB\v\n" +
-	"\t_secretIDB\f\n" +
-	"\n" +
-	"_secretKeyB\t\n" +
-	"\a_switchB\t\n" +
-	"\a_remark\"Z\n" +
-	"\x16BatchEditSecretRequest\x12@\n" +
-	"\x04data\x18\x01 \x03(\v2\".api.base.static.EditSecretRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xc0\x0f\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x9f\r\n" +
 	"\x12QuerySecretRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
-	"\bprovider\x18\x03 \x01(\tH\x02R\bprovider\x88\x01\x01\x127\n" +
-	"\adefault\x18\x04 \x01(\v2\x1d.api.base.static.BucketConfigR\adefault\x127\n" +
-	"\aconfigs\x18\x05 \x03(\v2\x1d.api.base.static.BucketConfigR\aconfigs\x12$\n" +
+	"\bprovider\x18\x03 \x01(\tH\x02R\bprovider\x88\x01\x01\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x03R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x04R\n" +
-	"updateTime\x88\x01\x01\x12 \n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tH\x05R\bsecretID\x88\x01\x01\x12\"\n" +
-	"\tsecretKey\x18\xd4\x01 \x01(\tH\x06R\tsecretKey\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\aR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\bR\x06remark\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\tR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\n" +
-	"R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\vR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x05R\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\x06R\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\fR\bnameLike\x88\x01\x01\x12&\n" +
-	"\vnameNotLike\x18\xa4\x04 \x01(\tH\rR\vnameNotLike\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x11R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12&\n" +
-	"\vsecretIDNot\x18\xf0$ \x01(\tH\x16R\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\n" +
+	"R\bnameLike\x88\x01\x01\x12&\n" +
+	"\vnameNotLike\x18\xa4\x04 \x01(\tH\vR\vnameNotLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x10R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x11R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x12R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x13R\rupdateTimeLte\x88\x01\x01\x12$\n" +
 	"\n" +
-	"secretIDIn\x18\xf1$ \x03(\tR\n" +
-	"secretIDIn\x12%\n" +
-	"\rsecretIDNotIn\x18\xf2$ \x03(\tR\rsecretIDNotIn\x12$\n" +
-	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x17R\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x14R\n" +
 	"remarkLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x18R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x15R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x19R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x16R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1aR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x1bR\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x17R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x18R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +
 	"\t_providerB\r\n" +
 	"\v_createTimeB\r\n" +
-	"\v_updateTimeB\v\n" +
-	"\t_secretIDB\f\n" +
-	"\n" +
-	"_secretKeyB\t\n" +
+	"\v_updateTimeB\t\n" +
 	"\a_switchB\t\n" +
 	"\a_remarkB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
@@ -16217,70 +19230,59 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeGtB\x10\n" +
 	"\x0e_updateTimeGteB\x0f\n" +
 	"\r_updateTimeLtB\x10\n" +
-	"\x0e_updateTimeLteB\x0e\n" +
-	"\f_secretIDNotB\r\n" +
+	"\x0e_updateTimeLteB\r\n" +
 	"\v_remarkLikeB\x14\n" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xc2\x0f\n" +
+	"\a_offset\"\xa1\r\n" +
 	"\x11ListSecretRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
-	"\bprovider\x18\x03 \x01(\tH\x02R\bprovider\x88\x01\x01\x127\n" +
-	"\adefault\x18\x04 \x01(\v2\x1d.api.base.static.BucketConfigR\adefault\x127\n" +
-	"\aconfigs\x18\x05 \x03(\v2\x1d.api.base.static.BucketConfigR\aconfigs\x12$\n" +
+	"\bprovider\x18\x03 \x01(\tH\x02R\bprovider\x88\x01\x01\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x03R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x04R\n" +
-	"updateTime\x88\x01\x01\x12 \n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tH\x05R\bsecretID\x88\x01\x01\x12\"\n" +
-	"\tsecretKey\x18\xd4\x01 \x01(\tH\x06R\tsecretKey\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\aR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\bR\x06remark\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\tR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\n" +
-	"R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\vR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x05R\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\x06R\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\fR\bnameLike\x88\x01\x01\x12&\n" +
-	"\vnameNotLike\x18\xa4\x04 \x01(\tH\rR\vnameNotLike\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x11R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12&\n" +
-	"\vsecretIDNot\x18\xf0$ \x01(\tH\x16R\vsecretIDNot\x88\x01\x01\x12\x1f\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\n" +
+	"R\bnameLike\x88\x01\x01\x12&\n" +
+	"\vnameNotLike\x18\xa4\x04 \x01(\tH\vR\vnameNotLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x10R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x11R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x12R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x13R\rupdateTimeLte\x88\x01\x01\x12$\n" +
 	"\n" +
-	"secretIDIn\x18\xf1$ \x03(\tR\n" +
-	"secretIDIn\x12%\n" +
-	"\rsecretIDNotIn\x18\xf2$ \x03(\tR\rsecretIDNotIn\x12$\n" +
-	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x17R\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x14R\n" +
 	"remarkLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x18R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x15R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x19R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x16R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1aR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x1bR\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x17R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +
 	"\t_providerB\r\n" +
 	"\v_createTimeB\r\n" +
-	"\v_updateTimeB\v\n" +
-	"\t_secretIDB\f\n" +
-	"\n" +
-	"_secretKeyB\t\n" +
+	"\v_updateTimeB\t\n" +
 	"\a_switchB\t\n" +
 	"\a_remarkB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
@@ -16295,13 +19297,83 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeGtB\x10\n" +
 	"\x0e_updateTimeGteB\x0f\n" +
 	"\r_updateTimeLtB\x10\n" +
-	"\x0e_updateTimeLteB\x0e\n" +
-	"\f_secretIDNotB\r\n" +
+	"\x0e_updateTimeLteB\r\n" +
 	"\v_remarkLikeB\x14\n" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xa3\x03\n" +
+	"\t_pageSize\"\xbb\f\n" +
+	"\x10AllSecretRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
+	"\bprovider\x18\x03 \x01(\tH\x02R\bprovider\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x03R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x04R\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x05R\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\x06R\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\n" +
+	"R\bnameLike\x88\x01\x01\x12&\n" +
+	"\vnameNotLike\x18\xa4\x04 \x01(\tH\vR\vnameNotLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x10R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x11R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x12R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x13R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x14R\n" +
+	"remarkLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x15R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x16R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\v\n" +
+	"\t_providerB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_switchB\t\n" +
+	"\a_remarkB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0e\n" +
+	"\f_nameNotLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNot\"C\n" +
+	"\x19SecretPortalSwitchRequest\x12\x1b\n" +
+	"\x06switch\x18\x01 \x01(\bH\x00R\x06switch\x88\x01\x01B\t\n" +
+	"\a_switch\"\x88\x01\n" +
+	"\x11RestoreTagRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\x12%\n" +
+	"\btenantID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\"\xc0\x03\n" +
 	"\x0eTagDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
@@ -16310,7 +19382,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1c\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x00R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x01R\asummary\x88\x01\x01\x12\x1a\n" +
@@ -16332,13 +19405,17 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"(\n" +
+	"totalPages\"N\n" +
 	"\rOneTagRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"-\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"S\n" +
 	"\x0fMultiTagRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xef\x01\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x98\x02\n" +
 	"\rAddTagRequest\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12&\n" +
+	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x01R\asummary\x88\x01\x01\x12$\n" +
@@ -16346,12 +19423,15 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"R\n" +
+	"\x06_cover\"{\n" +
 	"\x12BatchAddTagRequest\x12<\n" +
-	"\x04data\x18\x01 \x03(\v2\x1e.api.base.static.AddTagRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x8b\x02\n" +
+	"\x04data\x18\x01 \x03(\v2\x1e.api.base.static.AddTagRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xb1\x02\n" +
 	"\x0eEditTagRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
-	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12&\n" +
+	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x02R\asummary\x88\x01\x01\x12$\n" +
@@ -16360,9 +19440,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"T\n" +
+	"\x06_cover\"}\n" +
 	"\x13BatchEditTagRequest\x12=\n" +
-	"\x04data\x18\x01 \x03(\v2\x1f.api.base.static.EditTagRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x93\f\n" +
+	"\x04data\x18\x01 \x03(\v2\x1f.api.base.static.EditTagRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xc5\f\n" +
 	"\x0fQueryTagRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
@@ -16371,7 +19453,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
@@ -16397,9 +19480,10 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -16423,7 +19507,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x95\f\n" +
+	"\a_offset\"\xc7\f\n" +
 	"\x0eListTagRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
@@ -16432,7 +19516,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
@@ -16458,9 +19543,10 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -16484,7 +19570,65 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xe7\x06\n" +
+	"\t_pageSize\"\xe1\v\n" +
+	"\rAllTagRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x02R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\aR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\bR\bnameLike\x88\x01\x01\x12&\n" +
+	"\vnameNotLike\x18\xa4\x04 \x01(\tH\tR\vnameNotLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
+	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x12R\n" +
+	"remarkLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x13R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_remarkB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0e\n" +
+	"\f_nameNotLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNot\"\xe7\x06\n" +
 	"\x15UploadTaskDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12\x1c\n" +
@@ -16536,19 +19680,24 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"/\n" +
+	"totalPages\"U\n" +
 	"\x14OneUploadTaskRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"Z\n" +
 	"\x16MultiUploadTaskRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb4\x03\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xdb\x03\n" +
 	"\x14AddUploadTaskRequest\x12)\n" +
-	"\tsourceURL\x18\x03 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\aR\tsourceURL\x12%\n" +
-	"\x06bucket\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x06bucket\x88\x01\x01\x12%\n" +
-	"\aservice\x18\x05 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\aservice\x12\x1e\n" +
+	"\tsourceURL\x18\x03 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x1fR\tsourceURL\x12$\n" +
+	"\x06bucket\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\x06bucket\x88\x01\x01\x12$\n" +
+	"\aservice\x18\x05 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\aservice\x12\x1e\n" +
 	"\x03dir\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x01R\x03dir\x88\x01\x01\x12\x1d\n" +
 	"\aprivate\x18\a \x01(\bH\x02R\aprivate\x88\x01\x01\x12\x1d\n" +
 	"\amaxSize\x18\b \x01(\x03H\x03R\amaxSize\x88\x01\x01\x12!\n" +
-	"\ttemporary\x18\r \x01(\bH\x04R\ttemporary\x88\x01\x01\x12i\n" +
+	"\ttemporary\x18\r \x01(\bH\x04R\ttemporary\x88\x01\x01\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12i\n" +
 	"\x0fworkflowOptions\x18\xe0\x01 \x01(\v2>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequestR\x0fworkflowOptionsB\t\n" +
 	"\a_bucketB\x06\n" +
 	"\x04_dirB\n" +
@@ -16557,9 +19706,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"\b_maxSizeB\f\n" +
 	"\n" +
-	"_temporary\"`\n" +
+	"_temporary\"\x89\x01\n" +
 	"\x19BatchAddUploadTaskRequest\x12C\n" +
-	"\x04data\x18\x01 \x03(\v2%.api.base.static.AddUploadTaskRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xa2\x0e\n" +
+	"\x04data\x18\x01 \x03(\v2%.api.base.static.AddUploadTaskRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xd4\x0e\n" +
 	"\x16QueryUploadTaskRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12h\n" +
 	"\x06status\x18\x02 \x01(\tBK\xbaHHrFR\apendingR\bassignedR\n" +
@@ -16583,7 +19734,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x0fR\n" +
-	"updateTime\x88\x01\x01\x12,\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x10R\x0ecreatorByStaff\x88\x01\x01\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x11R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
@@ -16600,9 +19752,10 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x122\n" +
 	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1aR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
-	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x1bR\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x1cR\x06offset\x88\x01\x01\x126\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1bR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1cR\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_statusB\f\n" +
@@ -16638,7 +19791,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x0e_updateTimeLteB\x14\n" +
 	"\x12_creatorByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xa4\x0e\n" +
+	"\a_offset\"\xd6\x0e\n" +
 	"\x15ListUploadTaskRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12h\n" +
 	"\x06status\x18\x02 \x01(\tBK\xbaHHrFR\apendingR\bassignedR\n" +
@@ -16662,7 +19815,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x0fR\n" +
-	"updateTime\x88\x01\x01\x12,\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x10R\x0ecreatorByStaff\x88\x01\x01\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x11R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
@@ -16679,9 +19833,10 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x122\n" +
 	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x1aR\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
-	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x1bR\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x1cR\bpageSize\x88\x01\x01\x126\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1bR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1cR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_statusB\f\n" +
@@ -16717,26 +19872,33 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x0e_updateTimeLteB\x14\n" +
 	"\x12_creatorByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x99\x04\n" +
+	"\t_pageSize\"\x8a\x01\n" +
+	"\x13RestoreVideoRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\x12%\n" +
+	"\btenantID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\"\xb7\x04\n" +
 	"\x10VideoDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x10\n" +
 	"\x03src\x18\x03 \x01(\tR\x03src\x12\x1b\n" +
 	"\x06format\x18\x04 \x01(\tH\x00R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12\x1f\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1c\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x01R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x02R\asummary\x88\x01\x01\x12\x1a\n" +
 	"\x05cover\x18\xda\x01 \x01(\tH\x03R\x05cover\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x04R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x05R\x0eupdaterByStaff\x88\x01\x01B\t\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x05R\x0eupdaterByStaff\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDsB\t\n" +
 	"\a_formatB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
@@ -16753,66 +19915,76 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"*\n" +
+	"totalPages\"P\n" +
 	"\x0fOneVideoRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"/\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"U\n" +
 	"\x11MultiVideoRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xfb\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xa5\x03\n" +
 	"\x0fAddVideoRequest\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12\x1d\n" +
 	"\x03src\x18\x03 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x1fR\x03src\x12$\n" +
 	"\x06format\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12&\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x02R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x03R\x05cover\x88\x01\x01B\t\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x03R\x05cover\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDsB\t\n" +
 	"\a_formatB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"V\n" +
+	"\x06_cover\"\x7f\n" +
 	"\x14BatchAddVideoRequest\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2 .api.base.static.AddVideoRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xa9\x04\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.base.static.AddVideoRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xd0\x04\n" +
 	"\x10EditVideoRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12\x1f\n" +
 	"\x03src\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x1fH\x01R\x03src\x88\x01\x01\x12$\n" +
 	"\x06format\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x02R\x06format\x88\x01\x01\x12 \n" +
 	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12G\n" +
-	"\x1ecategoryIDsIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR\x1ecategoryIDsIgnoreUpdateIfEmpty\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12=\n" +
-	"\x19tagIDsIgnoreUpdateIfEmpty\x18\xed\x04 \x01(\bR\x19tagIDsIgnoreUpdateIfEmpty\x12&\n" +
+	"\x1ecategoryIDsIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR\x1ecategoryIDsIgnoreUpdateIfEmpty\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x03R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x04R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x05R\x05cover\x88\x01\x01B\a\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x05R\x05cover\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDs\x12=\n" +
+	"\x19tagIDsIgnoreUpdateIfEmpty\x18\xfd* \x01(\bR\x19tagIDsIgnoreUpdateIfEmptyB\a\n" +
 	"\x05_nameB\x06\n" +
 	"\x04_srcB\t\n" +
 	"\a_formatB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"X\n" +
+	"\x06_cover\"\x81\x01\n" +
 	"\x15BatchEditVideoRequest\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.base.static.EditVideoRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xd0\x0e\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.base.static.EditVideoRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\x83\x0f\n" +
 	"\x11QueryVideoRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x15\n" +
 	"\x03src\x18\x03 \x01(\tH\x02R\x03src\x88\x01\x01\x12\x1b\n" +
 	"\x06format\x18\x04 \x01(\tH\x03R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12$\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x06R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDs\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
@@ -16822,8 +19994,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\tformatNot\x18\xc4\x04 \x01(\tH\fR\tformatNot\x88\x01\x01\x12\x1b\n" +
 	"\bformatIn\x18\xc5\x04 \x03(\tR\bformatIn\x12!\n" +
 	"\vformatNotIn\x18\xc6\x04 \x03(\tR\vformatNotIn\x12'\n" +
-	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12\x1d\n" +
-	"\ttagIDsAnd\x18\xf5\x04 \x03(\tR\ttagIDsAnd\x12(\n" +
+	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12(\n" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0eR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
@@ -16840,9 +20011,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x17R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x18R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x19R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x1d\n" +
+	"\ttagIDsAnd\x18\x85+ \x03(\tR\ttagIDsAnd\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x19R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x06\n" +
@@ -16870,23 +20043,24 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd2\x0e\n" +
+	"\a_offset\"\x85\x0f\n" +
 	"\x10ListVideoRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x15\n" +
 	"\x03src\x18\x03 \x01(\tH\x02R\x03src\x88\x01\x01\x12\x1b\n" +
 	"\x06format\x18\x04 \x01(\tH\x03R\x06format\x88\x01\x01\x12 \n" +
-	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12\x16\n" +
-	"\x06tagIDs\x18\x06 \x03(\tR\x06tagIDs\x12$\n" +
+	"\vcategoryIDs\x18\x05 \x03(\tR\vcategoryIDs\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x06R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x17\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tR\x06tagIDs\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
@@ -16896,8 +20070,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\tformatNot\x18\xc4\x04 \x01(\tH\fR\tformatNot\x88\x01\x01\x12\x1b\n" +
 	"\bformatIn\x18\xc5\x04 \x03(\tR\bformatIn\x12!\n" +
 	"\vformatNotIn\x18\xc6\x04 \x03(\tR\vformatNotIn\x12'\n" +
-	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12\x1d\n" +
-	"\ttagIDsAnd\x18\xf5\x04 \x03(\tR\ttagIDsAnd\x12(\n" +
+	"\x0ecategoryIDsAnd\x18\xe1\x04 \x03(\tR\x0ecategoryIDsAnd\x12(\n" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0eR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
@@ -16914,9 +20087,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x17R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x18R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x19R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x1d\n" +
+	"\ttagIDsAnd\x18\x85+ \x03(\tR\ttagIDsAnd\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x18R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x19R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x06\n" +
@@ -16944,7 +20119,13 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xad\x03\n" +
+	"\t_pageSize\"\x92\x01\n" +
+	"\x1bRestoreVideoCategoryRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\x12%\n" +
+	"\btenantID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\btenantID\"\xca\x03\n" +
 	"\x18VideoCategoryDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
@@ -16953,7 +20134,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1c\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x00R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x01R\asummary\x88\x01\x01\x12\x1a\n" +
@@ -16975,13 +20157,17 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"2\n" +
+	"totalPages\"X\n" +
 	"\x17OneVideoCategoryRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"]\n" +
 	"\x19MultiVideoCategoryRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf9\x01\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xa2\x02\n" +
 	"\x17AddVideoCategoryRequest\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12&\n" +
+	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x01R\asummary\x88\x01\x01\x12$\n" +
@@ -16989,12 +20175,15 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"f\n" +
+	"\x06_cover\"\x8f\x01\n" +
 	"\x1cBatchAddVideoCategoryRequest\x12F\n" +
-	"\x04data\x18\x01 \x03(\v2(.api.base.static.AddVideoCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x95\x02\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.base.static.AddVideoCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xbb\x02\n" +
 	"\x18EditVideoCategoryRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
-	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12&\n" +
+	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x02R\asummary\x88\x01\x01\x12$\n" +
@@ -17003,9 +20192,11 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"h\n" +
+	"\x06_cover\"\x91\x01\n" +
 	"\x1dBatchEditVideoCategoryRequest\x12G\n" +
-	"\x04data\x18\x01 \x03(\v2).api.base.static.EditVideoCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x9d\f\n" +
+	"\x04data\x18\x01 \x03(\v2).api.base.static.EditVideoCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\x12'\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18?R\btenantID\"\xcf\f\n" +
 	"\x19QueryVideoCategoryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
@@ -17014,7 +20205,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
@@ -17040,9 +20232,10 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x19\n" +
-	"\x05limit\x18e \x01(\x05H\x15R\x05limit\x88\x01\x01\x12\x1b\n" +
-	"\x06offset\x18f \x01(\x03H\x16R\x06offset\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x15R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x16R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -17066,7 +20259,7 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x9f\f\n" +
+	"\a_offset\"\xd1\f\n" +
 	"\x18ListVideoCategoryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
@@ -17075,7 +20268,8 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
-	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
@@ -17101,9 +20295,10 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x17\n" +
-	"\x04page\x18g \x01(\x05H\x15R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18h \x01(\x05H\x16R\bpageSize\x88\x01\x01\x126\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x15R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x16R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\r\n" +
@@ -17127,7 +20322,65 @@ const file_base_static_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSizeBJ\n" +
+	"\t_pageSize\"\xeb\v\n" +
+	"\x17AllVideoCategoryRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x02R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
+	"updateTime\x88\x01\x01\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\aR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\bR\bnameLike\x88\x01\x01\x12&\n" +
+	"\vnameNotLike\x18\xa4\x04 \x01(\tH\tR\vnameNotLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
+	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x12R\n" +
+	"remarkLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x13R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x14R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_remarkB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0e\n" +
+	"\f_nameNotLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotBJ\n" +
 	"\x0fapi.base.staticP\x01Z5github.com/zhixingdx/public/api/base/static/v1;staticb\x06proto3"
 
 var (
@@ -17142,242 +20395,250 @@ func file_base_static_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_base_static_v1_auto_message_proto_rawDescData
 }
 
-var file_base_static_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 119)
+var file_base_static_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 131)
 var file_base_static_v1_auto_message_proto_goTypes = []any{
-	(*AudioDetailReply)(nil),                  // 0: api.base.static.AudioDetailReply
-	(*AudioMultiReply)(nil),                   // 1: api.base.static.AudioMultiReply
-	(*AudioListReply)(nil),                    // 2: api.base.static.AudioListReply
-	(*OneAudioRequest)(nil),                   // 3: api.base.static.OneAudioRequest
-	(*MultiAudioRequest)(nil),                 // 4: api.base.static.MultiAudioRequest
-	(*AddAudioRequest)(nil),                   // 5: api.base.static.AddAudioRequest
-	(*BatchAddAudioRequest)(nil),              // 6: api.base.static.BatchAddAudioRequest
-	(*EditAudioRequest)(nil),                  // 7: api.base.static.EditAudioRequest
-	(*BatchEditAudioRequest)(nil),             // 8: api.base.static.BatchEditAudioRequest
-	(*QueryAudioRequest)(nil),                 // 9: api.base.static.QueryAudioRequest
-	(*ListAudioRequest)(nil),                  // 10: api.base.static.ListAudioRequest
-	(*AudioCategoryDetailReply)(nil),          // 11: api.base.static.AudioCategoryDetailReply
-	(*AudioCategoryMultiReply)(nil),           // 12: api.base.static.AudioCategoryMultiReply
-	(*AudioCategoryListReply)(nil),            // 13: api.base.static.AudioCategoryListReply
-	(*OneAudioCategoryRequest)(nil),           // 14: api.base.static.OneAudioCategoryRequest
-	(*MultiAudioCategoryRequest)(nil),         // 15: api.base.static.MultiAudioCategoryRequest
-	(*AddAudioCategoryRequest)(nil),           // 16: api.base.static.AddAudioCategoryRequest
-	(*BatchAddAudioCategoryRequest)(nil),      // 17: api.base.static.BatchAddAudioCategoryRequest
-	(*EditAudioCategoryRequest)(nil),          // 18: api.base.static.EditAudioCategoryRequest
-	(*BatchEditAudioCategoryRequest)(nil),     // 19: api.base.static.BatchEditAudioCategoryRequest
-	(*QueryAudioCategoryRequest)(nil),         // 20: api.base.static.QueryAudioCategoryRequest
-	(*ListAudioCategoryRequest)(nil),          // 21: api.base.static.ListAudioCategoryRequest
-	(*FileDetailReply)(nil),                   // 22: api.base.static.FileDetailReply
-	(*FileMultiReply)(nil),                    // 23: api.base.static.FileMultiReply
-	(*FileListReply)(nil),                     // 24: api.base.static.FileListReply
-	(*OneFileRequest)(nil),                    // 25: api.base.static.OneFileRequest
-	(*MultiFileRequest)(nil),                  // 26: api.base.static.MultiFileRequest
-	(*AddFileRequest)(nil),                    // 27: api.base.static.AddFileRequest
-	(*BatchAddFileRequest)(nil),               // 28: api.base.static.BatchAddFileRequest
-	(*EditFileRequest)(nil),                   // 29: api.base.static.EditFileRequest
-	(*BatchEditFileRequest)(nil),              // 30: api.base.static.BatchEditFileRequest
-	(*QueryFileRequest)(nil),                  // 31: api.base.static.QueryFileRequest
-	(*ListFileRequest)(nil),                   // 32: api.base.static.ListFileRequest
-	(*FileCategoryDetailReply)(nil),           // 33: api.base.static.FileCategoryDetailReply
-	(*FileCategoryMultiReply)(nil),            // 34: api.base.static.FileCategoryMultiReply
-	(*FileCategoryListReply)(nil),             // 35: api.base.static.FileCategoryListReply
-	(*OneFileCategoryRequest)(nil),            // 36: api.base.static.OneFileCategoryRequest
-	(*MultiFileCategoryRequest)(nil),          // 37: api.base.static.MultiFileCategoryRequest
-	(*AddFileCategoryRequest)(nil),            // 38: api.base.static.AddFileCategoryRequest
-	(*BatchAddFileCategoryRequest)(nil),       // 39: api.base.static.BatchAddFileCategoryRequest
-	(*EditFileCategoryRequest)(nil),           // 40: api.base.static.EditFileCategoryRequest
-	(*BatchEditFileCategoryRequest)(nil),      // 41: api.base.static.BatchEditFileCategoryRequest
-	(*QueryFileCategoryRequest)(nil),          // 42: api.base.static.QueryFileCategoryRequest
-	(*ListFileCategoryRequest)(nil),           // 43: api.base.static.ListFileCategoryRequest
-	(*ImageDetailReply)(nil),                  // 44: api.base.static.ImageDetailReply
-	(*ImageMultiReply)(nil),                   // 45: api.base.static.ImageMultiReply
-	(*ImageListReply)(nil),                    // 46: api.base.static.ImageListReply
-	(*OneImageRequest)(nil),                   // 47: api.base.static.OneImageRequest
-	(*MultiImageRequest)(nil),                 // 48: api.base.static.MultiImageRequest
-	(*AddImageRequest)(nil),                   // 49: api.base.static.AddImageRequest
-	(*BatchAddImageRequest)(nil),              // 50: api.base.static.BatchAddImageRequest
-	(*EditImageRequest)(nil),                  // 51: api.base.static.EditImageRequest
-	(*BatchEditImageRequest)(nil),             // 52: api.base.static.BatchEditImageRequest
-	(*QueryImageRequest)(nil),                 // 53: api.base.static.QueryImageRequest
-	(*ListImageRequest)(nil),                  // 54: api.base.static.ListImageRequest
-	(*ImageCategoryDetailReply)(nil),          // 55: api.base.static.ImageCategoryDetailReply
-	(*ImageCategoryMultiReply)(nil),           // 56: api.base.static.ImageCategoryMultiReply
-	(*ImageCategoryListReply)(nil),            // 57: api.base.static.ImageCategoryListReply
-	(*OneImageCategoryRequest)(nil),           // 58: api.base.static.OneImageCategoryRequest
-	(*MultiImageCategoryRequest)(nil),         // 59: api.base.static.MultiImageCategoryRequest
-	(*AddImageCategoryRequest)(nil),           // 60: api.base.static.AddImageCategoryRequest
-	(*BatchAddImageCategoryRequest)(nil),      // 61: api.base.static.BatchAddImageCategoryRequest
-	(*EditImageCategoryRequest)(nil),          // 62: api.base.static.EditImageCategoryRequest
-	(*BatchEditImageCategoryRequest)(nil),     // 63: api.base.static.BatchEditImageCategoryRequest
-	(*QueryImageCategoryRequest)(nil),         // 64: api.base.static.QueryImageCategoryRequest
-	(*ListImageCategoryRequest)(nil),          // 65: api.base.static.ListImageCategoryRequest
-	(*SecretDetailReply)(nil),                 // 66: api.base.static.SecretDetailReply
-	(*SecretMultiReply)(nil),                  // 67: api.base.static.SecretMultiReply
-	(*SecretListReply)(nil),                   // 68: api.base.static.SecretListReply
-	(*OneSecretRequest)(nil),                  // 69: api.base.static.OneSecretRequest
-	(*MultiSecretRequest)(nil),                // 70: api.base.static.MultiSecretRequest
-	(*AddSecretRequest)(nil),                  // 71: api.base.static.AddSecretRequest
-	(*BatchAddSecretRequest)(nil),             // 72: api.base.static.BatchAddSecretRequest
-	(*EditSecretRequest)(nil),                 // 73: api.base.static.EditSecretRequest
-	(*BatchEditSecretRequest)(nil),            // 74: api.base.static.BatchEditSecretRequest
-	(*QuerySecretRequest)(nil),                // 75: api.base.static.QuerySecretRequest
-	(*ListSecretRequest)(nil),                 // 76: api.base.static.ListSecretRequest
-	(*TagDetailReply)(nil),                    // 77: api.base.static.TagDetailReply
-	(*TagMultiReply)(nil),                     // 78: api.base.static.TagMultiReply
-	(*TagListReply)(nil),                      // 79: api.base.static.TagListReply
-	(*OneTagRequest)(nil),                     // 80: api.base.static.OneTagRequest
-	(*MultiTagRequest)(nil),                   // 81: api.base.static.MultiTagRequest
-	(*AddTagRequest)(nil),                     // 82: api.base.static.AddTagRequest
-	(*BatchAddTagRequest)(nil),                // 83: api.base.static.BatchAddTagRequest
-	(*EditTagRequest)(nil),                    // 84: api.base.static.EditTagRequest
-	(*BatchEditTagRequest)(nil),               // 85: api.base.static.BatchEditTagRequest
-	(*QueryTagRequest)(nil),                   // 86: api.base.static.QueryTagRequest
-	(*ListTagRequest)(nil),                    // 87: api.base.static.ListTagRequest
-	(*UploadTaskDetailReply)(nil),             // 88: api.base.static.UploadTaskDetailReply
-	(*UploadTaskMultiReply)(nil),              // 89: api.base.static.UploadTaskMultiReply
-	(*UploadTaskListReply)(nil),               // 90: api.base.static.UploadTaskListReply
-	(*OneUploadTaskRequest)(nil),              // 91: api.base.static.OneUploadTaskRequest
-	(*MultiUploadTaskRequest)(nil),            // 92: api.base.static.MultiUploadTaskRequest
-	(*AddUploadTaskRequest)(nil),              // 93: api.base.static.AddUploadTaskRequest
-	(*BatchAddUploadTaskRequest)(nil),         // 94: api.base.static.BatchAddUploadTaskRequest
-	(*QueryUploadTaskRequest)(nil),            // 95: api.base.static.QueryUploadTaskRequest
-	(*ListUploadTaskRequest)(nil),             // 96: api.base.static.ListUploadTaskRequest
-	(*VideoDetailReply)(nil),                  // 97: api.base.static.VideoDetailReply
-	(*VideoMultiReply)(nil),                   // 98: api.base.static.VideoMultiReply
-	(*VideoListReply)(nil),                    // 99: api.base.static.VideoListReply
-	(*OneVideoRequest)(nil),                   // 100: api.base.static.OneVideoRequest
-	(*MultiVideoRequest)(nil),                 // 101: api.base.static.MultiVideoRequest
-	(*AddVideoRequest)(nil),                   // 102: api.base.static.AddVideoRequest
-	(*BatchAddVideoRequest)(nil),              // 103: api.base.static.BatchAddVideoRequest
-	(*EditVideoRequest)(nil),                  // 104: api.base.static.EditVideoRequest
-	(*BatchEditVideoRequest)(nil),             // 105: api.base.static.BatchEditVideoRequest
-	(*QueryVideoRequest)(nil),                 // 106: api.base.static.QueryVideoRequest
-	(*ListVideoRequest)(nil),                  // 107: api.base.static.ListVideoRequest
-	(*VideoCategoryDetailReply)(nil),          // 108: api.base.static.VideoCategoryDetailReply
-	(*VideoCategoryMultiReply)(nil),           // 109: api.base.static.VideoCategoryMultiReply
-	(*VideoCategoryListReply)(nil),            // 110: api.base.static.VideoCategoryListReply
-	(*OneVideoCategoryRequest)(nil),           // 111: api.base.static.OneVideoCategoryRequest
-	(*MultiVideoCategoryRequest)(nil),         // 112: api.base.static.MultiVideoCategoryRequest
-	(*AddVideoCategoryRequest)(nil),           // 113: api.base.static.AddVideoCategoryRequest
-	(*BatchAddVideoCategoryRequest)(nil),      // 114: api.base.static.BatchAddVideoCategoryRequest
-	(*EditVideoCategoryRequest)(nil),          // 115: api.base.static.EditVideoCategoryRequest
-	(*BatchEditVideoCategoryRequest)(nil),     // 116: api.base.static.BatchEditVideoCategoryRequest
-	(*QueryVideoCategoryRequest)(nil),         // 117: api.base.static.QueryVideoCategoryRequest
-	(*ListVideoCategoryRequest)(nil),          // 118: api.base.static.ListVideoCategoryRequest
-	(*structpb.Struct)(nil),                   // 119: google.protobuf.Struct
-	(*v1.SortOrder)(nil),                      // 120: api.apicommon.SortOrder
-	(*BucketConfig)(nil),                      // 121: api.base.static.BucketConfig
-	(*v11.StartWorkflowExecutionRequest)(nil), // 122: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	(*RestoreAudioRequest)(nil),               // 0: api.base.static.RestoreAudioRequest
+	(*AudioDetailReply)(nil),                  // 1: api.base.static.AudioDetailReply
+	(*AudioMultiReply)(nil),                   // 2: api.base.static.AudioMultiReply
+	(*AudioListReply)(nil),                    // 3: api.base.static.AudioListReply
+	(*OneAudioRequest)(nil),                   // 4: api.base.static.OneAudioRequest
+	(*MultiAudioRequest)(nil),                 // 5: api.base.static.MultiAudioRequest
+	(*AddAudioRequest)(nil),                   // 6: api.base.static.AddAudioRequest
+	(*BatchAddAudioRequest)(nil),              // 7: api.base.static.BatchAddAudioRequest
+	(*EditAudioRequest)(nil),                  // 8: api.base.static.EditAudioRequest
+	(*BatchEditAudioRequest)(nil),             // 9: api.base.static.BatchEditAudioRequest
+	(*QueryAudioRequest)(nil),                 // 10: api.base.static.QueryAudioRequest
+	(*ListAudioRequest)(nil),                  // 11: api.base.static.ListAudioRequest
+	(*RestoreAudioCategoryRequest)(nil),       // 12: api.base.static.RestoreAudioCategoryRequest
+	(*AudioCategoryDetailReply)(nil),          // 13: api.base.static.AudioCategoryDetailReply
+	(*AudioCategoryMultiReply)(nil),           // 14: api.base.static.AudioCategoryMultiReply
+	(*AudioCategoryListReply)(nil),            // 15: api.base.static.AudioCategoryListReply
+	(*OneAudioCategoryRequest)(nil),           // 16: api.base.static.OneAudioCategoryRequest
+	(*MultiAudioCategoryRequest)(nil),         // 17: api.base.static.MultiAudioCategoryRequest
+	(*AddAudioCategoryRequest)(nil),           // 18: api.base.static.AddAudioCategoryRequest
+	(*BatchAddAudioCategoryRequest)(nil),      // 19: api.base.static.BatchAddAudioCategoryRequest
+	(*EditAudioCategoryRequest)(nil),          // 20: api.base.static.EditAudioCategoryRequest
+	(*BatchEditAudioCategoryRequest)(nil),     // 21: api.base.static.BatchEditAudioCategoryRequest
+	(*QueryAudioCategoryRequest)(nil),         // 22: api.base.static.QueryAudioCategoryRequest
+	(*ListAudioCategoryRequest)(nil),          // 23: api.base.static.ListAudioCategoryRequest
+	(*AllAudioCategoryRequest)(nil),           // 24: api.base.static.AllAudioCategoryRequest
+	(*RestoreFileRequest)(nil),                // 25: api.base.static.RestoreFileRequest
+	(*FileDetailReply)(nil),                   // 26: api.base.static.FileDetailReply
+	(*FileMultiReply)(nil),                    // 27: api.base.static.FileMultiReply
+	(*FileListReply)(nil),                     // 28: api.base.static.FileListReply
+	(*OneFileRequest)(nil),                    // 29: api.base.static.OneFileRequest
+	(*MultiFileRequest)(nil),                  // 30: api.base.static.MultiFileRequest
+	(*AddFileRequest)(nil),                    // 31: api.base.static.AddFileRequest
+	(*BatchAddFileRequest)(nil),               // 32: api.base.static.BatchAddFileRequest
+	(*EditFileRequest)(nil),                   // 33: api.base.static.EditFileRequest
+	(*BatchEditFileRequest)(nil),              // 34: api.base.static.BatchEditFileRequest
+	(*QueryFileRequest)(nil),                  // 35: api.base.static.QueryFileRequest
+	(*ListFileRequest)(nil),                   // 36: api.base.static.ListFileRequest
+	(*RestoreFileCategoryRequest)(nil),        // 37: api.base.static.RestoreFileCategoryRequest
+	(*FileCategoryDetailReply)(nil),           // 38: api.base.static.FileCategoryDetailReply
+	(*FileCategoryMultiReply)(nil),            // 39: api.base.static.FileCategoryMultiReply
+	(*FileCategoryListReply)(nil),             // 40: api.base.static.FileCategoryListReply
+	(*OneFileCategoryRequest)(nil),            // 41: api.base.static.OneFileCategoryRequest
+	(*MultiFileCategoryRequest)(nil),          // 42: api.base.static.MultiFileCategoryRequest
+	(*AddFileCategoryRequest)(nil),            // 43: api.base.static.AddFileCategoryRequest
+	(*BatchAddFileCategoryRequest)(nil),       // 44: api.base.static.BatchAddFileCategoryRequest
+	(*EditFileCategoryRequest)(nil),           // 45: api.base.static.EditFileCategoryRequest
+	(*BatchEditFileCategoryRequest)(nil),      // 46: api.base.static.BatchEditFileCategoryRequest
+	(*QueryFileCategoryRequest)(nil),          // 47: api.base.static.QueryFileCategoryRequest
+	(*ListFileCategoryRequest)(nil),           // 48: api.base.static.ListFileCategoryRequest
+	(*AllFileCategoryRequest)(nil),            // 49: api.base.static.AllFileCategoryRequest
+	(*RestoreImageRequest)(nil),               // 50: api.base.static.RestoreImageRequest
+	(*ImageDetailReply)(nil),                  // 51: api.base.static.ImageDetailReply
+	(*ImageMultiReply)(nil),                   // 52: api.base.static.ImageMultiReply
+	(*ImageListReply)(nil),                    // 53: api.base.static.ImageListReply
+	(*OneImageRequest)(nil),                   // 54: api.base.static.OneImageRequest
+	(*MultiImageRequest)(nil),                 // 55: api.base.static.MultiImageRequest
+	(*AddImageRequest)(nil),                   // 56: api.base.static.AddImageRequest
+	(*BatchAddImageRequest)(nil),              // 57: api.base.static.BatchAddImageRequest
+	(*EditImageRequest)(nil),                  // 58: api.base.static.EditImageRequest
+	(*BatchEditImageRequest)(nil),             // 59: api.base.static.BatchEditImageRequest
+	(*QueryImageRequest)(nil),                 // 60: api.base.static.QueryImageRequest
+	(*ListImageRequest)(nil),                  // 61: api.base.static.ListImageRequest
+	(*RestoreImageCategoryRequest)(nil),       // 62: api.base.static.RestoreImageCategoryRequest
+	(*ImageCategoryDetailReply)(nil),          // 63: api.base.static.ImageCategoryDetailReply
+	(*ImageCategoryMultiReply)(nil),           // 64: api.base.static.ImageCategoryMultiReply
+	(*ImageCategoryListReply)(nil),            // 65: api.base.static.ImageCategoryListReply
+	(*OneImageCategoryRequest)(nil),           // 66: api.base.static.OneImageCategoryRequest
+	(*MultiImageCategoryRequest)(nil),         // 67: api.base.static.MultiImageCategoryRequest
+	(*AddImageCategoryRequest)(nil),           // 68: api.base.static.AddImageCategoryRequest
+	(*BatchAddImageCategoryRequest)(nil),      // 69: api.base.static.BatchAddImageCategoryRequest
+	(*EditImageCategoryRequest)(nil),          // 70: api.base.static.EditImageCategoryRequest
+	(*BatchEditImageCategoryRequest)(nil),     // 71: api.base.static.BatchEditImageCategoryRequest
+	(*QueryImageCategoryRequest)(nil),         // 72: api.base.static.QueryImageCategoryRequest
+	(*ListImageCategoryRequest)(nil),          // 73: api.base.static.ListImageCategoryRequest
+	(*AllImageCategoryRequest)(nil),           // 74: api.base.static.AllImageCategoryRequest
+	(*SecretDetailReply)(nil),                 // 75: api.base.static.SecretDetailReply
+	(*SecretMultiReply)(nil),                  // 76: api.base.static.SecretMultiReply
+	(*SecretListReply)(nil),                   // 77: api.base.static.SecretListReply
+	(*OneSecretRequest)(nil),                  // 78: api.base.static.OneSecretRequest
+	(*MultiSecretRequest)(nil),                // 79: api.base.static.MultiSecretRequest
+	(*QuerySecretRequest)(nil),                // 80: api.base.static.QuerySecretRequest
+	(*ListSecretRequest)(nil),                 // 81: api.base.static.ListSecretRequest
+	(*AllSecretRequest)(nil),                  // 82: api.base.static.AllSecretRequest
+	(*SecretPortalSwitchRequest)(nil),         // 83: api.base.static.SecretPortalSwitchRequest
+	(*RestoreTagRequest)(nil),                 // 84: api.base.static.RestoreTagRequest
+	(*TagDetailReply)(nil),                    // 85: api.base.static.TagDetailReply
+	(*TagMultiReply)(nil),                     // 86: api.base.static.TagMultiReply
+	(*TagListReply)(nil),                      // 87: api.base.static.TagListReply
+	(*OneTagRequest)(nil),                     // 88: api.base.static.OneTagRequest
+	(*MultiTagRequest)(nil),                   // 89: api.base.static.MultiTagRequest
+	(*AddTagRequest)(nil),                     // 90: api.base.static.AddTagRequest
+	(*BatchAddTagRequest)(nil),                // 91: api.base.static.BatchAddTagRequest
+	(*EditTagRequest)(nil),                    // 92: api.base.static.EditTagRequest
+	(*BatchEditTagRequest)(nil),               // 93: api.base.static.BatchEditTagRequest
+	(*QueryTagRequest)(nil),                   // 94: api.base.static.QueryTagRequest
+	(*ListTagRequest)(nil),                    // 95: api.base.static.ListTagRequest
+	(*AllTagRequest)(nil),                     // 96: api.base.static.AllTagRequest
+	(*UploadTaskDetailReply)(nil),             // 97: api.base.static.UploadTaskDetailReply
+	(*UploadTaskMultiReply)(nil),              // 98: api.base.static.UploadTaskMultiReply
+	(*UploadTaskListReply)(nil),               // 99: api.base.static.UploadTaskListReply
+	(*OneUploadTaskRequest)(nil),              // 100: api.base.static.OneUploadTaskRequest
+	(*MultiUploadTaskRequest)(nil),            // 101: api.base.static.MultiUploadTaskRequest
+	(*AddUploadTaskRequest)(nil),              // 102: api.base.static.AddUploadTaskRequest
+	(*BatchAddUploadTaskRequest)(nil),         // 103: api.base.static.BatchAddUploadTaskRequest
+	(*QueryUploadTaskRequest)(nil),            // 104: api.base.static.QueryUploadTaskRequest
+	(*ListUploadTaskRequest)(nil),             // 105: api.base.static.ListUploadTaskRequest
+	(*RestoreVideoRequest)(nil),               // 106: api.base.static.RestoreVideoRequest
+	(*VideoDetailReply)(nil),                  // 107: api.base.static.VideoDetailReply
+	(*VideoMultiReply)(nil),                   // 108: api.base.static.VideoMultiReply
+	(*VideoListReply)(nil),                    // 109: api.base.static.VideoListReply
+	(*OneVideoRequest)(nil),                   // 110: api.base.static.OneVideoRequest
+	(*MultiVideoRequest)(nil),                 // 111: api.base.static.MultiVideoRequest
+	(*AddVideoRequest)(nil),                   // 112: api.base.static.AddVideoRequest
+	(*BatchAddVideoRequest)(nil),              // 113: api.base.static.BatchAddVideoRequest
+	(*EditVideoRequest)(nil),                  // 114: api.base.static.EditVideoRequest
+	(*BatchEditVideoRequest)(nil),             // 115: api.base.static.BatchEditVideoRequest
+	(*QueryVideoRequest)(nil),                 // 116: api.base.static.QueryVideoRequest
+	(*ListVideoRequest)(nil),                  // 117: api.base.static.ListVideoRequest
+	(*RestoreVideoCategoryRequest)(nil),       // 118: api.base.static.RestoreVideoCategoryRequest
+	(*VideoCategoryDetailReply)(nil),          // 119: api.base.static.VideoCategoryDetailReply
+	(*VideoCategoryMultiReply)(nil),           // 120: api.base.static.VideoCategoryMultiReply
+	(*VideoCategoryListReply)(nil),            // 121: api.base.static.VideoCategoryListReply
+	(*OneVideoCategoryRequest)(nil),           // 122: api.base.static.OneVideoCategoryRequest
+	(*MultiVideoCategoryRequest)(nil),         // 123: api.base.static.MultiVideoCategoryRequest
+	(*AddVideoCategoryRequest)(nil),           // 124: api.base.static.AddVideoCategoryRequest
+	(*BatchAddVideoCategoryRequest)(nil),      // 125: api.base.static.BatchAddVideoCategoryRequest
+	(*EditVideoCategoryRequest)(nil),          // 126: api.base.static.EditVideoCategoryRequest
+	(*BatchEditVideoCategoryRequest)(nil),     // 127: api.base.static.BatchEditVideoCategoryRequest
+	(*QueryVideoCategoryRequest)(nil),         // 128: api.base.static.QueryVideoCategoryRequest
+	(*ListVideoCategoryRequest)(nil),          // 129: api.base.static.ListVideoCategoryRequest
+	(*AllVideoCategoryRequest)(nil),           // 130: api.base.static.AllVideoCategoryRequest
+	(*structpb.Struct)(nil),                   // 131: google.protobuf.Struct
+	(*v1.SortOrder)(nil),                      // 132: api.apicommon.SortOrder
+	(*BucketConfig)(nil),                      // 133: api.base.static.BucketConfig
+	(*v11.StartWorkflowExecutionRequest)(nil), // 134: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
 }
 var file_base_static_v1_auto_message_proto_depIdxs = []int32{
-	119, // 0: api.base.static.AudioDetailReply.extra:type_name -> google.protobuf.Struct
-	0,   // 1: api.base.static.AudioMultiReply.data:type_name -> api.base.static.AudioDetailReply
-	0,   // 2: api.base.static.AudioListReply.data:type_name -> api.base.static.AudioDetailReply
-	119, // 3: api.base.static.AddAudioRequest.extra:type_name -> google.protobuf.Struct
-	5,   // 4: api.base.static.BatchAddAudioRequest.data:type_name -> api.base.static.AddAudioRequest
-	119, // 5: api.base.static.EditAudioRequest.extra:type_name -> google.protobuf.Struct
-	7,   // 6: api.base.static.BatchEditAudioRequest.data:type_name -> api.base.static.EditAudioRequest
-	120, // 7: api.base.static.QueryAudioRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	120, // 8: api.base.static.ListAudioRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	119, // 9: api.base.static.AudioCategoryDetailReply.extra:type_name -> google.protobuf.Struct
-	11,  // 10: api.base.static.AudioCategoryMultiReply.data:type_name -> api.base.static.AudioCategoryDetailReply
-	11,  // 11: api.base.static.AudioCategoryListReply.data:type_name -> api.base.static.AudioCategoryDetailReply
-	119, // 12: api.base.static.AddAudioCategoryRequest.extra:type_name -> google.protobuf.Struct
-	16,  // 13: api.base.static.BatchAddAudioCategoryRequest.data:type_name -> api.base.static.AddAudioCategoryRequest
-	119, // 14: api.base.static.EditAudioCategoryRequest.extra:type_name -> google.protobuf.Struct
-	18,  // 15: api.base.static.BatchEditAudioCategoryRequest.data:type_name -> api.base.static.EditAudioCategoryRequest
-	120, // 16: api.base.static.QueryAudioCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	120, // 17: api.base.static.ListAudioCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	119, // 18: api.base.static.FileDetailReply.extra:type_name -> google.protobuf.Struct
-	22,  // 19: api.base.static.FileMultiReply.data:type_name -> api.base.static.FileDetailReply
-	22,  // 20: api.base.static.FileListReply.data:type_name -> api.base.static.FileDetailReply
-	119, // 21: api.base.static.AddFileRequest.extra:type_name -> google.protobuf.Struct
-	27,  // 22: api.base.static.BatchAddFileRequest.data:type_name -> api.base.static.AddFileRequest
-	119, // 23: api.base.static.EditFileRequest.extra:type_name -> google.protobuf.Struct
-	29,  // 24: api.base.static.BatchEditFileRequest.data:type_name -> api.base.static.EditFileRequest
-	120, // 25: api.base.static.QueryFileRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	120, // 26: api.base.static.ListFileRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	119, // 27: api.base.static.FileCategoryDetailReply.extra:type_name -> google.protobuf.Struct
-	33,  // 28: api.base.static.FileCategoryMultiReply.data:type_name -> api.base.static.FileCategoryDetailReply
-	33,  // 29: api.base.static.FileCategoryListReply.data:type_name -> api.base.static.FileCategoryDetailReply
-	119, // 30: api.base.static.AddFileCategoryRequest.extra:type_name -> google.protobuf.Struct
-	38,  // 31: api.base.static.BatchAddFileCategoryRequest.data:type_name -> api.base.static.AddFileCategoryRequest
-	119, // 32: api.base.static.EditFileCategoryRequest.extra:type_name -> google.protobuf.Struct
-	40,  // 33: api.base.static.BatchEditFileCategoryRequest.data:type_name -> api.base.static.EditFileCategoryRequest
-	120, // 34: api.base.static.QueryFileCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	120, // 35: api.base.static.ListFileCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	119, // 36: api.base.static.ImageDetailReply.extra:type_name -> google.protobuf.Struct
-	44,  // 37: api.base.static.ImageMultiReply.data:type_name -> api.base.static.ImageDetailReply
-	44,  // 38: api.base.static.ImageListReply.data:type_name -> api.base.static.ImageDetailReply
-	119, // 39: api.base.static.AddImageRequest.extra:type_name -> google.protobuf.Struct
-	49,  // 40: api.base.static.BatchAddImageRequest.data:type_name -> api.base.static.AddImageRequest
-	119, // 41: api.base.static.EditImageRequest.extra:type_name -> google.protobuf.Struct
-	51,  // 42: api.base.static.BatchEditImageRequest.data:type_name -> api.base.static.EditImageRequest
-	120, // 43: api.base.static.QueryImageRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	120, // 44: api.base.static.ListImageRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	119, // 45: api.base.static.ImageCategoryDetailReply.extra:type_name -> google.protobuf.Struct
-	55,  // 46: api.base.static.ImageCategoryMultiReply.data:type_name -> api.base.static.ImageCategoryDetailReply
-	55,  // 47: api.base.static.ImageCategoryListReply.data:type_name -> api.base.static.ImageCategoryDetailReply
-	119, // 48: api.base.static.AddImageCategoryRequest.extra:type_name -> google.protobuf.Struct
-	60,  // 49: api.base.static.BatchAddImageCategoryRequest.data:type_name -> api.base.static.AddImageCategoryRequest
-	119, // 50: api.base.static.EditImageCategoryRequest.extra:type_name -> google.protobuf.Struct
-	62,  // 51: api.base.static.BatchEditImageCategoryRequest.data:type_name -> api.base.static.EditImageCategoryRequest
-	120, // 52: api.base.static.QueryImageCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	120, // 53: api.base.static.ListImageCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	121, // 54: api.base.static.SecretDetailReply.default:type_name -> api.base.static.BucketConfig
-	121, // 55: api.base.static.SecretDetailReply.configs:type_name -> api.base.static.BucketConfig
-	66,  // 56: api.base.static.SecretMultiReply.data:type_name -> api.base.static.SecretDetailReply
-	66,  // 57: api.base.static.SecretListReply.data:type_name -> api.base.static.SecretDetailReply
-	121, // 58: api.base.static.AddSecretRequest.default:type_name -> api.base.static.BucketConfig
-	121, // 59: api.base.static.AddSecretRequest.configs:type_name -> api.base.static.BucketConfig
-	71,  // 60: api.base.static.BatchAddSecretRequest.data:type_name -> api.base.static.AddSecretRequest
-	121, // 61: api.base.static.EditSecretRequest.default:type_name -> api.base.static.BucketConfig
-	121, // 62: api.base.static.EditSecretRequest.configs:type_name -> api.base.static.BucketConfig
-	73,  // 63: api.base.static.BatchEditSecretRequest.data:type_name -> api.base.static.EditSecretRequest
-	121, // 64: api.base.static.QuerySecretRequest.default:type_name -> api.base.static.BucketConfig
-	121, // 65: api.base.static.QuerySecretRequest.configs:type_name -> api.base.static.BucketConfig
-	120, // 66: api.base.static.QuerySecretRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	121, // 67: api.base.static.ListSecretRequest.default:type_name -> api.base.static.BucketConfig
-	121, // 68: api.base.static.ListSecretRequest.configs:type_name -> api.base.static.BucketConfig
-	120, // 69: api.base.static.ListSecretRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	119, // 70: api.base.static.TagDetailReply.extra:type_name -> google.protobuf.Struct
-	77,  // 71: api.base.static.TagMultiReply.data:type_name -> api.base.static.TagDetailReply
-	77,  // 72: api.base.static.TagListReply.data:type_name -> api.base.static.TagDetailReply
-	119, // 73: api.base.static.AddTagRequest.extra:type_name -> google.protobuf.Struct
-	82,  // 74: api.base.static.BatchAddTagRequest.data:type_name -> api.base.static.AddTagRequest
-	119, // 75: api.base.static.EditTagRequest.extra:type_name -> google.protobuf.Struct
-	84,  // 76: api.base.static.BatchEditTagRequest.data:type_name -> api.base.static.EditTagRequest
-	120, // 77: api.base.static.QueryTagRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	120, // 78: api.base.static.ListTagRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	122, // 79: api.base.static.UploadTaskDetailReply.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	88,  // 80: api.base.static.UploadTaskMultiReply.data:type_name -> api.base.static.UploadTaskDetailReply
-	88,  // 81: api.base.static.UploadTaskListReply.data:type_name -> api.base.static.UploadTaskDetailReply
-	122, // 82: api.base.static.AddUploadTaskRequest.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	93,  // 83: api.base.static.BatchAddUploadTaskRequest.data:type_name -> api.base.static.AddUploadTaskRequest
-	120, // 84: api.base.static.QueryUploadTaskRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	120, // 85: api.base.static.ListUploadTaskRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	119, // 86: api.base.static.VideoDetailReply.extra:type_name -> google.protobuf.Struct
-	97,  // 87: api.base.static.VideoMultiReply.data:type_name -> api.base.static.VideoDetailReply
-	97,  // 88: api.base.static.VideoListReply.data:type_name -> api.base.static.VideoDetailReply
-	119, // 89: api.base.static.AddVideoRequest.extra:type_name -> google.protobuf.Struct
-	102, // 90: api.base.static.BatchAddVideoRequest.data:type_name -> api.base.static.AddVideoRequest
-	119, // 91: api.base.static.EditVideoRequest.extra:type_name -> google.protobuf.Struct
-	104, // 92: api.base.static.BatchEditVideoRequest.data:type_name -> api.base.static.EditVideoRequest
-	120, // 93: api.base.static.QueryVideoRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	120, // 94: api.base.static.ListVideoRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	119, // 95: api.base.static.VideoCategoryDetailReply.extra:type_name -> google.protobuf.Struct
-	108, // 96: api.base.static.VideoCategoryMultiReply.data:type_name -> api.base.static.VideoCategoryDetailReply
-	108, // 97: api.base.static.VideoCategoryListReply.data:type_name -> api.base.static.VideoCategoryDetailReply
-	119, // 98: api.base.static.AddVideoCategoryRequest.extra:type_name -> google.protobuf.Struct
-	113, // 99: api.base.static.BatchAddVideoCategoryRequest.data:type_name -> api.base.static.AddVideoCategoryRequest
-	119, // 100: api.base.static.EditVideoCategoryRequest.extra:type_name -> google.protobuf.Struct
-	115, // 101: api.base.static.BatchEditVideoCategoryRequest.data:type_name -> api.base.static.EditVideoCategoryRequest
-	120, // 102: api.base.static.QueryVideoCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	120, // 103: api.base.static.ListVideoCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	104, // [104:104] is the sub-list for method output_type
-	104, // [104:104] is the sub-list for method input_type
-	104, // [104:104] is the sub-list for extension type_name
-	104, // [104:104] is the sub-list for extension extendee
-	0,   // [0:104] is the sub-list for field type_name
+	131, // 0: api.base.static.AudioDetailReply.extra:type_name -> google.protobuf.Struct
+	1,   // 1: api.base.static.AudioMultiReply.data:type_name -> api.base.static.AudioDetailReply
+	1,   // 2: api.base.static.AudioListReply.data:type_name -> api.base.static.AudioDetailReply
+	131, // 3: api.base.static.AddAudioRequest.extra:type_name -> google.protobuf.Struct
+	6,   // 4: api.base.static.BatchAddAudioRequest.data:type_name -> api.base.static.AddAudioRequest
+	131, // 5: api.base.static.EditAudioRequest.extra:type_name -> google.protobuf.Struct
+	8,   // 6: api.base.static.BatchEditAudioRequest.data:type_name -> api.base.static.EditAudioRequest
+	132, // 7: api.base.static.QueryAudioRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 8: api.base.static.ListAudioRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	131, // 9: api.base.static.AudioCategoryDetailReply.extra:type_name -> google.protobuf.Struct
+	13,  // 10: api.base.static.AudioCategoryMultiReply.data:type_name -> api.base.static.AudioCategoryDetailReply
+	13,  // 11: api.base.static.AudioCategoryListReply.data:type_name -> api.base.static.AudioCategoryDetailReply
+	131, // 12: api.base.static.AddAudioCategoryRequest.extra:type_name -> google.protobuf.Struct
+	18,  // 13: api.base.static.BatchAddAudioCategoryRequest.data:type_name -> api.base.static.AddAudioCategoryRequest
+	131, // 14: api.base.static.EditAudioCategoryRequest.extra:type_name -> google.protobuf.Struct
+	20,  // 15: api.base.static.BatchEditAudioCategoryRequest.data:type_name -> api.base.static.EditAudioCategoryRequest
+	132, // 16: api.base.static.QueryAudioCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 17: api.base.static.ListAudioCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 18: api.base.static.AllAudioCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	131, // 19: api.base.static.FileDetailReply.extra:type_name -> google.protobuf.Struct
+	26,  // 20: api.base.static.FileMultiReply.data:type_name -> api.base.static.FileDetailReply
+	26,  // 21: api.base.static.FileListReply.data:type_name -> api.base.static.FileDetailReply
+	131, // 22: api.base.static.AddFileRequest.extra:type_name -> google.protobuf.Struct
+	31,  // 23: api.base.static.BatchAddFileRequest.data:type_name -> api.base.static.AddFileRequest
+	131, // 24: api.base.static.EditFileRequest.extra:type_name -> google.protobuf.Struct
+	33,  // 25: api.base.static.BatchEditFileRequest.data:type_name -> api.base.static.EditFileRequest
+	132, // 26: api.base.static.QueryFileRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 27: api.base.static.ListFileRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	131, // 28: api.base.static.FileCategoryDetailReply.extra:type_name -> google.protobuf.Struct
+	38,  // 29: api.base.static.FileCategoryMultiReply.data:type_name -> api.base.static.FileCategoryDetailReply
+	38,  // 30: api.base.static.FileCategoryListReply.data:type_name -> api.base.static.FileCategoryDetailReply
+	131, // 31: api.base.static.AddFileCategoryRequest.extra:type_name -> google.protobuf.Struct
+	43,  // 32: api.base.static.BatchAddFileCategoryRequest.data:type_name -> api.base.static.AddFileCategoryRequest
+	131, // 33: api.base.static.EditFileCategoryRequest.extra:type_name -> google.protobuf.Struct
+	45,  // 34: api.base.static.BatchEditFileCategoryRequest.data:type_name -> api.base.static.EditFileCategoryRequest
+	132, // 35: api.base.static.QueryFileCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 36: api.base.static.ListFileCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 37: api.base.static.AllFileCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	131, // 38: api.base.static.ImageDetailReply.extra:type_name -> google.protobuf.Struct
+	51,  // 39: api.base.static.ImageMultiReply.data:type_name -> api.base.static.ImageDetailReply
+	51,  // 40: api.base.static.ImageListReply.data:type_name -> api.base.static.ImageDetailReply
+	131, // 41: api.base.static.AddImageRequest.extra:type_name -> google.protobuf.Struct
+	56,  // 42: api.base.static.BatchAddImageRequest.data:type_name -> api.base.static.AddImageRequest
+	131, // 43: api.base.static.EditImageRequest.extra:type_name -> google.protobuf.Struct
+	58,  // 44: api.base.static.BatchEditImageRequest.data:type_name -> api.base.static.EditImageRequest
+	132, // 45: api.base.static.QueryImageRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 46: api.base.static.ListImageRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	131, // 47: api.base.static.ImageCategoryDetailReply.extra:type_name -> google.protobuf.Struct
+	63,  // 48: api.base.static.ImageCategoryMultiReply.data:type_name -> api.base.static.ImageCategoryDetailReply
+	63,  // 49: api.base.static.ImageCategoryListReply.data:type_name -> api.base.static.ImageCategoryDetailReply
+	131, // 50: api.base.static.AddImageCategoryRequest.extra:type_name -> google.protobuf.Struct
+	68,  // 51: api.base.static.BatchAddImageCategoryRequest.data:type_name -> api.base.static.AddImageCategoryRequest
+	131, // 52: api.base.static.EditImageCategoryRequest.extra:type_name -> google.protobuf.Struct
+	70,  // 53: api.base.static.BatchEditImageCategoryRequest.data:type_name -> api.base.static.EditImageCategoryRequest
+	132, // 54: api.base.static.QueryImageCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 55: api.base.static.ListImageCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 56: api.base.static.AllImageCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	133, // 57: api.base.static.SecretDetailReply.default:type_name -> api.base.static.BucketConfig
+	133, // 58: api.base.static.SecretDetailReply.configs:type_name -> api.base.static.BucketConfig
+	75,  // 59: api.base.static.SecretMultiReply.data:type_name -> api.base.static.SecretDetailReply
+	75,  // 60: api.base.static.SecretListReply.data:type_name -> api.base.static.SecretDetailReply
+	132, // 61: api.base.static.QuerySecretRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 62: api.base.static.ListSecretRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 63: api.base.static.AllSecretRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	131, // 64: api.base.static.TagDetailReply.extra:type_name -> google.protobuf.Struct
+	85,  // 65: api.base.static.TagMultiReply.data:type_name -> api.base.static.TagDetailReply
+	85,  // 66: api.base.static.TagListReply.data:type_name -> api.base.static.TagDetailReply
+	131, // 67: api.base.static.AddTagRequest.extra:type_name -> google.protobuf.Struct
+	90,  // 68: api.base.static.BatchAddTagRequest.data:type_name -> api.base.static.AddTagRequest
+	131, // 69: api.base.static.EditTagRequest.extra:type_name -> google.protobuf.Struct
+	92,  // 70: api.base.static.BatchEditTagRequest.data:type_name -> api.base.static.EditTagRequest
+	132, // 71: api.base.static.QueryTagRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 72: api.base.static.ListTagRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 73: api.base.static.AllTagRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 74: api.base.static.UploadTaskDetailReply.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	97,  // 75: api.base.static.UploadTaskMultiReply.data:type_name -> api.base.static.UploadTaskDetailReply
+	97,  // 76: api.base.static.UploadTaskListReply.data:type_name -> api.base.static.UploadTaskDetailReply
+	134, // 77: api.base.static.AddUploadTaskRequest.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	102, // 78: api.base.static.BatchAddUploadTaskRequest.data:type_name -> api.base.static.AddUploadTaskRequest
+	132, // 79: api.base.static.QueryUploadTaskRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 80: api.base.static.ListUploadTaskRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	131, // 81: api.base.static.VideoDetailReply.extra:type_name -> google.protobuf.Struct
+	107, // 82: api.base.static.VideoMultiReply.data:type_name -> api.base.static.VideoDetailReply
+	107, // 83: api.base.static.VideoListReply.data:type_name -> api.base.static.VideoDetailReply
+	131, // 84: api.base.static.AddVideoRequest.extra:type_name -> google.protobuf.Struct
+	112, // 85: api.base.static.BatchAddVideoRequest.data:type_name -> api.base.static.AddVideoRequest
+	131, // 86: api.base.static.EditVideoRequest.extra:type_name -> google.protobuf.Struct
+	114, // 87: api.base.static.BatchEditVideoRequest.data:type_name -> api.base.static.EditVideoRequest
+	132, // 88: api.base.static.QueryVideoRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 89: api.base.static.ListVideoRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	131, // 90: api.base.static.VideoCategoryDetailReply.extra:type_name -> google.protobuf.Struct
+	119, // 91: api.base.static.VideoCategoryMultiReply.data:type_name -> api.base.static.VideoCategoryDetailReply
+	119, // 92: api.base.static.VideoCategoryListReply.data:type_name -> api.base.static.VideoCategoryDetailReply
+	131, // 93: api.base.static.AddVideoCategoryRequest.extra:type_name -> google.protobuf.Struct
+	124, // 94: api.base.static.BatchAddVideoCategoryRequest.data:type_name -> api.base.static.AddVideoCategoryRequest
+	131, // 95: api.base.static.EditVideoCategoryRequest.extra:type_name -> google.protobuf.Struct
+	126, // 96: api.base.static.BatchEditVideoCategoryRequest.data:type_name -> api.base.static.EditVideoCategoryRequest
+	132, // 97: api.base.static.QueryVideoCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 98: api.base.static.ListVideoCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	132, // 99: api.base.static.AllVideoCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	100, // [100:100] is the sub-list for method output_type
+	100, // [100:100] is the sub-list for method input_type
+	100, // [100:100] is the sub-list for extension type_name
+	100, // [100:100] is the sub-list for extension extendee
+	0,   // [0:100] is the sub-list for field type_name
 }
 
 func init() { file_base_static_v1_auto_message_proto_init() }
@@ -17386,67 +20647,72 @@ func file_base_static_v1_auto_message_proto_init() {
 		return
 	}
 	file_base_static_v1_plus_message_proto_init()
-	file_base_static_v1_auto_message_proto_msgTypes[0].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[5].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[7].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[9].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[1].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[6].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[8].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[10].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[11].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[16].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[13].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[18].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[20].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[21].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[22].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[27].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[29].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[23].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[24].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[26].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[31].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[32].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[33].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[35].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[36].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[38].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[40].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[42].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[43].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[44].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[45].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[47].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[48].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[49].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[51].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[53].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[54].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[55].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[56].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[58].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[60].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[62].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[64].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[65].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[66].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[71].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[61].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[63].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[68].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[70].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[72].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[73].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[74].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[75].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[76].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[77].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[80].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[81].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[82].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[84].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[86].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[87].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[88].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[93].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[83].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[85].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[90].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[92].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[94].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[95].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[96].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[97].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[102].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[104].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[106].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[105].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[107].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[108].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[113].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[115].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[112].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[114].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[116].OneofWrappers = []any{}
 	file_base_static_v1_auto_message_proto_msgTypes[117].OneofWrappers = []any{}
-	file_base_static_v1_auto_message_proto_msgTypes[118].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[119].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[124].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[126].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[128].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[129].OneofWrappers = []any{}
+	file_base_static_v1_auto_message_proto_msgTypes[130].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_static_v1_auto_message_proto_rawDesc), len(file_base_static_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   119,
+			NumMessages:   131,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

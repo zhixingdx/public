@@ -17,21 +17,10 @@ import (
 
 // ContentHash 对持久化后的 payload 字段信封做规范化编码并返回小写 SHA-256。
 func ContentHash(payload map[string]any) (string, error) {
-	normalized := make(map[string]any, len(payload))
-	for key, value := range payload {
-		if marked, ok := value.(optionalObject); ok {
-			raw, err := CanonicalJSON(marked.value)
-			if err != nil {
-				return "", err
-			}
-			if string(raw) == "null" || string(raw) == "{}" {
-				continue
-			}
-			value = marked.value
-		}
-		normalized[key] = value
+	if payload == nil {
+		payload = map[string]any{}
 	}
-	canonical, err := CanonicalJSON(normalized)
+	canonical, err := CanonicalJSON(payload)
 	if err != nil {
 		return "", err
 	}
@@ -149,9 +138,3 @@ func decodeCanonicalJSON(raw []byte) (any, error) {
 	}
 	return value, nil
 }
-
-// optionalObject 标记显式允许忽略缺省 JSON 对象的单个版本字段。
-type optionalObject struct{ value any }
-
-// OmitEmptyObject 只在正文摘要中省略 nil 或空对象；数组和标量保持原值。
-func OmitEmptyObject(value any) any { return optionalObject{value: value} }
