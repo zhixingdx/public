@@ -27,6 +27,17 @@ FTR 交付版新建平台时，管理员用初始口令登录后，页面会要�
 
 两个门户的登录页均可打开随包提供的《启云组织智能中枢个人信息处理说明》。部署单位发布自己的隐私政策后，可在两个宿主的 `env.json` 中设置 `privacyPolicyURL`，指向登录前可读取的正式政策。
 
+## 查看内置数据来源
+
+初装的国家地区、字典和年度日历随 `base-dataset` 镜像交付。部署后，在包根目录执行以下命令，即可从本部署的数据集容器复制该版本的来源说明及许可正文。
+
+```sh
+mkdir -p dataset-sources
+docker compose --env-file base/.env.local -f base/compose.yaml cp base-dataset:/usr/share/oipivot/licenses/dataset/. dataset-sources/
+```
+
+打开 `dataset-sources/README.md` 核对需要的条目。核查客户自行发布的字典时，以客户发布记录、数据提供方和生效日期为准。
+
 ## 办理员工资料请求
 
 部署单位在隐私政策中公布实际受理渠道。员工申请查阅、更正、复制或删除资料时，经办人先核验申请人的身份、所属单位和请求范围。单位成员档案、自然人登录账号以及审批等业务记录由不同服务维护，应按申请范围分别核对。
