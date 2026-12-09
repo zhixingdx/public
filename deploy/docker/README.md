@@ -25,6 +25,9 @@ FTR 交付版新建平台时，管理员用初始口令登录后，页面会要�
 
 平台宿主读取 `base/.local/platform-web/env.json`。租户宿主读取 `base/.local/tenant-web/env.json`，并从同目录的 `modules.json` 加载扩展模块。首次启动会创建这两个目录。文件使用可供浏览器读取的 JSON，省略时使用镜像默认配置。修改 `env.json` 后重启对应的 `web` 或 `tenant-web` 容器，再刷新页面。本地 HTTPS 网关按 Compose 服务名路由 API。
 
+两个门户的登录页均可打开随包提供的《启云组织智能中枢个人信息处理说明》。部署单位发布自己的隐私政策后，可在两个宿主的 `env.json` 中设置 `privacyPolicyURL`，指向登录前可读取的正式政策。
+
+
 ## 内网 gRPC
 
 默认部署使用当前 Compose 项目的受信网络，后端 gRPC 端口仅在项目网络内访问。只将受信容器加入该网络。服务镜像负责发送调用方身份；平台和租户页面仍通过 HTTPS 与 IAM 登录。需要强工作负载身份的环境可单独配置接收端 `server.grpc.mtls` 和调用端 `grpcClientTLS`，并为各工作负载签发匹配其服务身份的 SPIFFE 证书。
