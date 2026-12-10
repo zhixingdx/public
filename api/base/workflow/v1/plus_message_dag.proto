@@ -29,6 +29,6 @@ message InstanceRuntimeEventListReply {
 }
 
 message StartManagedInstanceRequest {
-  string businessTenantID = 1 [(buf.validate.field).string.max_len = 63];
+  string businessTenantID = 1 [(buf.validate.field).string.max_bytes = 63];
   StartInstanceRequest instance = 2 [(buf.validate.field).required = true];
 }

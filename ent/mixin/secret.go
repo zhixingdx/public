@@ -28,7 +28,7 @@ func (s Secret) Fields() []ent.Field {
 			MaxLen(127).
 			Annotations(ann.Field{
 				PbIndex:  211,
-				Validate: "{max_len:127}",
+				Validate: "{max_bytes:127}",
 				Query: ann.FieldQuery{
 					NotEq: true,
 					In:    true,
@@ -38,7 +38,8 @@ func (s Secret) Fields() []ent.Field {
 
 		field.String("secretKey").
 			Optional().
-			MaxLen(512).
+			// 255 个四字节码点加 28 字节 nonce/tag，Raw Base64 编码后再加 sec1: 前缀。
+			MaxLen(1403).
 			Default("").
 			Comment("密钥Key").
 			Annotations(ann.Field{

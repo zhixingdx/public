@@ -52,14 +52,14 @@ message CountKeyOpItem {
 message CountOpRequest {
   //  服务
   string service = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
   // 操作
   string action = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
   // ops
@@ -87,14 +87,14 @@ message CountMapKeyOpItem {
 message CountMapOpRequest {
   //  服务
   string service = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
   // 操作
   string action = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
   // keys
@@ -110,14 +110,14 @@ message CountMapOpRequest {
 message GetCountRequest {
   //  服务
   string service = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
   // 操作
   string action = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
   // keys
@@ -139,14 +139,14 @@ message GetCountRequest {
 message GetCountMapRequest {
   //  服务
   string service = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
   // 操作
   string action = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
   // keys
@@ -197,8 +197,8 @@ message ClearStatQueryCacheRequest {
 
 message SetQueryTemplateVisibilityRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string visibilityScope = 2 [(buf.validate.field).string = {
     in: ["internal", "tenants", "cross", "public"]
@@ -217,16 +217,16 @@ message SetQueryTemplateVisibilityRequest {
 // 投影配置
 message ProjectionConfig {
   string service = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
   string action = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
-  string sourceType = 3 [(buf.validate.field).string = {max_len: 31}];
+  string sourceType = 3 [(buf.validate.field).string = {max_bytes: 31}];
   string targetType = 4 [(buf.validate.field).string = {max_len: 31}];
   string targetIndex = 5 [(buf.validate.field).string = {
     min_len: 1
@@ -272,17 +272,17 @@ message EnsureProjectionRequest {
 // 查询投影配置
 message GetProjectionRequest {
   string service = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
   string action = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
   string targetType = 3 [(buf.validate.field).string = {max_len: 31}];
-  string sourceType = 4 [(buf.validate.field).string = {max_len: 31}];
+  string sourceType = 4 [(buf.validate.field).string = {max_bytes: 31}];
 }
 
 // 投影配置响应
@@ -291,13 +291,13 @@ message ProjectionReply { ProjectionConfig projection = 1; }
 // 显式校准投影请求
 message SyncProjectionRequest {
   string service = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
   string action = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
     pattern: "^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$"
   }];
   string targetType = 3 [(buf.validate.field).string = {max_len: 31}];
@@ -315,7 +315,7 @@ message SyncProjectionRequest {
     gte: 0
     lte: 10000
   }];
-  string sourceType = 6 [(buf.validate.field).string = {max_len: 31}];
+  string sourceType = 6 [(buf.validate.field).string = {max_bytes: 31}];
 }
 
 // 显式校准投影响应

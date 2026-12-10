@@ -17,7 +17,7 @@ type TitlePublicReadable struct {
 func (TitlePublicReadable) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("title").
-			MaxLen(511).
+			MaxRuneLen(511).
 			Comment("标题").
 			Annotations(ann.Field{
 				PbIndex:  219,
@@ -41,7 +41,7 @@ type SubTitlePublicReadable struct {
 func (SubTitlePublicReadable) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("subTitle").
-			MaxLen(511).
+			MaxRuneLen(511).
 			Optional().
 			Default("").
 			Comment("副标题").

@@ -116,18 +116,26 @@ message AddDepartmentRequest {
     }
   ];
   // 上级部门编码
-  optional string parentID = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // [必填] 主负责人员工编码
   string primaryManager = 4 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 15}
+    (buf.validate.field).string = {max_bytes: 15}
   ];
   // 其他负责人
-  repeated string assistantManagers = 5;
+  repeated string assistantManagers = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 开关
   bool switch = 213;
@@ -138,7 +146,11 @@ message BatchAddDepartmentRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -151,15 +163,23 @@ message EditDepartmentRequest {
     max_len: 50
   }];
   // 上级部门编码
-  optional string parentID = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // 主负责人员工编码
-  optional string primaryManager = 4 [(buf.validate.field).string = {max_len: 15}];
+  optional string primaryManager = 4 [(buf.validate.field).string = {max_bytes: 15}];
   // 其他负责人
-  repeated string assistantManagers = 5;
+  repeated string assistantManagers = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 其他负责人 为空时忽略更新
   bool assistantManagersIgnoreUpdateIfEmpty = 601;
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 开关
   optional bool switch = 213;
 }
@@ -169,7 +189,11 @@ message BatchEditDepartmentRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -413,14 +437,22 @@ message AddGroupRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 开关
   bool switch = 213;
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_len: 63}
+    }
+  }];
 }
 
 message BatchAddGroupRequest {
@@ -428,7 +460,11 @@ message BatchAddGroupRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -441,13 +477,21 @@ message EditGroupRequest {
     max_len: 63
   }];
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 开关
   optional bool switch = 213;
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_len: 63}
+    }
+  }];
   // 标签 为空时忽略更新
   bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
@@ -457,7 +501,11 @@ message BatchEditGroupRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -672,17 +720,21 @@ message AddGroupRelRequest {
   // [必填] 员工组编码
   string groupID = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 15}
+    (buf.validate.field).string = {max_bytes: 15}
   ];
   // [必填] 员工编码
   string staffID = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 15}
+    (buf.validate.field).string = {max_bytes: 15}
   ];
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 开关
   bool switch = 213;
@@ -693,7 +745,11 @@ message BatchAddGroupRelRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -701,11 +757,15 @@ message EditGroupRelRequest {
   // ID
   string id = 1;
   // 员工组编码
-  optional string groupID = 2 [(buf.validate.field).string = {max_len: 15}];
+  optional string groupID = 2 [(buf.validate.field).string = {max_bytes: 15}];
   // 员工编码
-  optional string staffID = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string staffID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 开关
   optional bool switch = 213;
 }
@@ -715,7 +775,11 @@ message BatchEditGroupRelRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -929,19 +993,19 @@ message AddOperationRequest {
   string name = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 511
+      min_bytes: 1
+      max_bytes: 511
     }
   ];
   // [必填] 包
   string package = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
   // [必填] 服务
   string service = 4 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
@@ -951,7 +1015,11 @@ message AddOperationRequest {
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
 }
 
 message BatchAddOperationRequest {
@@ -963,19 +1031,23 @@ message EditOperationRequest {
   string id = 1;
   // 操作项
   optional string name = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 511
+    min_bytes: 1
+    max_bytes: 511
   }];
   // 包
-  optional string package = 3 [(buf.validate.field).string = {max_len: 127}];
+  optional string package = 3 [(buf.validate.field).string = {max_bytes: 127}];
   // 服务
-  optional string service = 4 [(buf.validate.field).string = {max_len: 127}];
+  optional string service = 4 [(buf.validate.field).string = {max_bytes: 127}];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 标题
   optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 国际化标题 为空时忽略更新
   bool titleI18nIgnoreUpdateIfEmpty = 6581;
 }
@@ -1375,19 +1447,19 @@ message AddPoliciesRequest {
   // [必填] 级别
   string level = 4 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 31}
+    (buf.validate.field).string = {max_bytes: 31}
   ];
   // [必填] 所属服务
   string service = 5 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
   // 父级策略ID
-  optional string parentID = 6 [(buf.validate.field).string = {max_len: 31}];
+  optional string parentID = 6 [(buf.validate.field).string = {max_bytes: 31}];
   // 菜单路径
-  optional string path = 7 [(buf.validate.field).string = {max_len: 511}];
+  optional string path = 7 [(buf.validate.field).string = {max_bytes: 511}];
   // 菜单图标
-  optional string icon = 8 [(buf.validate.field).string = {max_len: 127}];
+  optional string icon = 8 [(buf.validate.field).string = {max_bytes: 127}];
   // 开关
   bool switch = 213;
   // 备注
@@ -1402,7 +1474,11 @@ message AddPoliciesRequest {
   // 排序
   optional int32 sort = 238;
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
 }
 
 message BatchAddPoliciesRequest {
@@ -1418,15 +1494,15 @@ message EditPoliciesRequest {
     max_len: 255
   }];
   // 级别
-  optional string level = 4 [(buf.validate.field).string = {max_len: 31}];
+  optional string level = 4 [(buf.validate.field).string = {max_bytes: 31}];
   // 所属服务
-  optional string service = 5 [(buf.validate.field).string = {max_len: 127}];
+  optional string service = 5 [(buf.validate.field).string = {max_bytes: 127}];
   // 父级策略ID
-  optional string parentID = 6 [(buf.validate.field).string = {max_len: 31}];
+  optional string parentID = 6 [(buf.validate.field).string = {max_bytes: 31}];
   // 菜单路径
-  optional string path = 7 [(buf.validate.field).string = {max_len: 511}];
+  optional string path = 7 [(buf.validate.field).string = {max_bytes: 511}];
   // 菜单图标
-  optional string icon = 8 [(buf.validate.field).string = {max_len: 127}];
+  optional string icon = 8 [(buf.validate.field).string = {max_bytes: 127}];
   // 开关
   optional bool switch = 213;
   // 备注
@@ -1438,7 +1514,11 @@ message EditPoliciesRequest {
   // 排序
   optional int32 sort = 238;
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 国际化标题 为空时忽略更新
   bool titleI18nIgnoreUpdateIfEmpty = 6581;
 }
@@ -1820,7 +1900,11 @@ message AddPrivateRoleRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
@@ -1830,7 +1914,11 @@ message AddPrivateRoleRequest {
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
 }
 
 message BatchAddPrivateRoleRequest {
@@ -1838,7 +1926,11 @@ message BatchAddPrivateRoleRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -1846,13 +1938,21 @@ message EditPrivateRoleRequest {
   // ID
   string id = 1;
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 标题
   optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 国际化标题 为空时忽略更新
   bool titleI18nIgnoreUpdateIfEmpty = 6581;
 }
@@ -1862,7 +1962,11 @@ message BatchEditPrivateRoleRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -2117,11 +2221,11 @@ message AddRoleRequest {
     (buf.validate.field).string = {max_len: 31}
   ];
   // 父级ID
-  optional string parentID = 4 [(buf.validate.field).string = {max_len: 15}];
+  optional string parentID = 4 [(buf.validate.field).string = {max_bytes: 15}];
   // 排序
   optional int32 sort = 5;
   // 作用范围
-  optional string scope = 6 [(buf.validate.field).string = {max_len: 31}];
+  optional string scope = 6 [(buf.validate.field).string = {max_bytes: 31}];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // [必填] 标题
@@ -2130,7 +2234,11 @@ message AddRoleRequest {
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
 }
 
 message BatchAddRoleRequest {
@@ -2141,17 +2249,21 @@ message EditRoleRequest {
   // ID
   string id = 1;
   // 父级ID
-  optional string parentID = 4 [(buf.validate.field).string = {max_len: 15}];
+  optional string parentID = 4 [(buf.validate.field).string = {max_bytes: 15}];
   // 排序
   optional int32 sort = 5;
   // 作用范围
-  optional string scope = 6 [(buf.validate.field).string = {max_len: 31}];
+  optional string scope = 6 [(buf.validate.field).string = {max_bytes: 31}];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 标题
   optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 国际化标题 为空时忽略更新
   bool titleI18nIgnoreUpdateIfEmpty = 6581;
 }
@@ -2606,11 +2718,15 @@ message AddStaffRequest {
   // 是否需要修改密码
   optional bool isChangePassword = 5;
   // 用户 ID
-  optional string userID = 6 [(buf.validate.field).string = {max_len: 15}];
+  optional string userID = 6 [(buf.validate.field).string = {max_bytes: 15}];
   // 工号
-  optional string employeeNo = 8 [(buf.validate.field).string = {max_len: 31}];
+  optional string employeeNo = 8 [(buf.validate.field).string = {max_bytes: 31}];
   // 所属部门编码列表
-  repeated string departmentIDs = 9;
+  repeated string departmentIDs = 9 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 是否自动绑定用户
   bool isBind = 10;
   // 员工状态 取值:active,terminated,onLeave,pending
@@ -2625,15 +2741,19 @@ message AddStaffRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 区号
-  optional string phonePrefix = 207 [(buf.validate.field).string = {max_len: 7}];
+  optional string phonePrefix = 207 [(buf.validate.field).string = {max_bytes: 7}];
   // 手机号码
-  optional string phone = 208 [(buf.validate.field).string = {max_len: 15}];
+  optional string phone = 208 [(buf.validate.field).string = {max_bytes: 15}];
   // 邮箱
   optional string mail = 209 [(buf.validate.field).string = {
-    max_len: 63
+    max_bytes: 63
     email: true
   }];
   // 密码
@@ -2641,9 +2761,9 @@ message AddStaffRequest {
   // 开关
   bool switch = 213;
   // 头像
-  optional string avatar = 233 [(buf.validate.field).string = {max_len: 1023}];
+  optional string avatar = 233 [(buf.validate.field).string = {max_bytes: 1023}];
   // 身份证号
-  optional string idCard = 249 [(buf.validate.field).string = {max_len: 18}];
+  optional string idCard = 249 [(buf.validate.field).string = {max_bytes: 18}];
 }
 
 message BatchAddStaffRequest {
@@ -2651,7 +2771,11 @@ message BatchAddStaffRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -2668,11 +2792,15 @@ message EditStaffRequest {
   // 是否需要修改密码
   optional bool isChangePassword = 5;
   // 用户 ID
-  optional string userID = 6 [(buf.validate.field).string = {max_len: 15}];
+  optional string userID = 6 [(buf.validate.field).string = {max_bytes: 15}];
   // 工号
-  optional string employeeNo = 8 [(buf.validate.field).string = {max_len: 31}];
+  optional string employeeNo = 8 [(buf.validate.field).string = {max_bytes: 31}];
   // 所属部门编码列表
-  repeated string departmentIDs = 9;
+  repeated string departmentIDs = 9 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 所属部门编码列表 为空时忽略更新
   bool departmentIDsIgnoreUpdateIfEmpty = 681;
   // 是否自动绑定用户
@@ -2687,14 +2815,18 @@ message EditStaffRequest {
     ]
   }];
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 区号
-  optional string phonePrefix = 207 [(buf.validate.field).string = {max_len: 7}];
+  optional string phonePrefix = 207 [(buf.validate.field).string = {max_bytes: 7}];
   // 手机号码
-  optional string phone = 208 [(buf.validate.field).string = {max_len: 15}];
+  optional string phone = 208 [(buf.validate.field).string = {max_bytes: 15}];
   // 邮箱
   optional string mail = 209 [(buf.validate.field).string = {
-    max_len: 63
+    max_bytes: 63
     email: true
   }];
   // 密码
@@ -2702,9 +2834,9 @@ message EditStaffRequest {
   // 开关
   optional bool switch = 213;
   // 头像
-  optional string avatar = 233 [(buf.validate.field).string = {max_len: 1023}];
+  optional string avatar = 233 [(buf.validate.field).string = {max_bytes: 1023}];
   // 身份证号
-  optional string idCard = 249 [(buf.validate.field).string = {max_len: 18}];
+  optional string idCard = 249 [(buf.validate.field).string = {max_bytes: 18}];
 }
 
 message BatchEditStaffRequest {
@@ -2712,7 +2844,11 @@ message BatchEditStaffRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 

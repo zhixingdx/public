@@ -16,6 +16,8 @@ func ClearHTTPIdentity(ctx context.Context) context.Context {
 		for k := range clean {
 			if strings.EqualFold(k, "x-md-global-staff-id") ||
 				strings.EqualFold(k, "x-md-global-user-id") ||
+				strings.EqualFold(k, "x-md-global-member-id") ||
+				strings.EqualFold(k, "x-md-global-identity") ||
 				strings.EqualFold(k, "x-md-global-student-id") ||
 				strings.EqualFold(k, "x-md-global-service-id") {
 				delete(clean, k)

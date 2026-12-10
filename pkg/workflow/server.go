@@ -1,0 +1,224 @@
+package workflow
+
+import (
+	"context"
+	"fmt"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/go-kratos/kratos/v3/transport"
+	"github.com/zhixingdx/public/api/config"
+	log "github.com/zhixingdx/public/pkg/logger/kratoslog"
+	"go.temporal.io/sdk/client"
+	"go.temporal.io/sdk/contrib/opentelemetry"
+	"go.temporal.io/sdk/worker"
+)
+
+// DefaultDialTimeout 是连接 Temporal Frontend 的默认启动握手超时。
+const DefaultDialTimeout = 15 * time.Second
+
+var (
+	_ transport.Server = (*WorkerServer)(nil)
+	_ transport.Server = (*BackgroundServer)(nil)
+)
+
+// BuildClientOptions 构造包含服务配置、统一结构化日志与 OpenTelemetry 追踪拦截器的 Temporal Client 选项。
+func BuildClientOptions(c *config.Config, logger log.Logger) (client.Options, error) {
+	opts := GetTemporalClientOptions(c)
+	if logger != nil {
+		opts.Logger = GetTemporalLogger(log.NewHelper(log.With(logger, "layer", "temporal")))
+	}
+	tracingInterceptor, err := opentelemetry.NewTracingInterceptor(opentelemetry.TracerOptions{})
+	if err != nil {
+		return client.Options{}, fmt.Errorf("初始化 Temporal OpenTelemetry 拦截器失败: %w", err)
+	}
+	opts.Interceptors = append(opts.Interceptors, tracingInterceptor)
+	return opts, nil
+}
+
+// DialTemporalClient 使用默认 15s 超时建立带追踪与统一日志的 Temporal Client，避免无超时 client.Dial 卡死启动。
+func DialTemporalClient(ctx context.Context, c *config.Config, logger log.Logger) (client.Client, func(), error) {
+	opts, err := BuildClientOptions(c, logger)
+	if err != nil {
+		return nil, nil, err
+	}
+	dialCtx := ctx
+	var cancel context.CancelFunc
+	if _, hasDeadline := dialCtx.Deadline(); !hasDeadline {
+		dialCtx, cancel = context.WithTimeout(dialCtx, DefaultDialTimeout)
+		defer cancel()
+	}
+	conn, err := client.DialContext(dialCtx, opts)
+	if err != nil {
+		return nil, nil, fmt.Errorf("连接 Temporal 失败: %w", err)
+	}
+	var closeOnce sync.Once
+	cleanup := func() {
+		closeOnce.Do(conn.Close)
+	}
+	return conn, cleanup, nil
+}
+
+// NewLazyTemporalClient 创建惰性建连的带追踪 Temporal Client（适用于允许无 Temporal 降级启动的服务）。
+func NewLazyTemporalClient(c *config.Config, logger log.Logger) (client.Client, func(), error) {
+	opts, err := BuildClientOptions(c, logger)
+	if err != nil {
+		return nil, nil, err
+	}
+	conn, err := client.NewLazyClient(opts)
+	if err != nil {
+		return nil, nil, fmt.Errorf("创建惰性 Temporal 客户端失败: %w", err)
+	}
+	var closeOnce sync.Once
+	cleanup := func() {
+		closeOnce.Do(conn.Close)
+	}
+	return conn, cleanup, nil
+}
+
+// ResolveTaskQueue 解析服务的 Temporal 任务队列名，未显式配置 server.name 时回退到 fallbackQueue。
+func ResolveTaskQueue(c *config.Config, fallbackQueue string) string {
+	if name := strings.TrimSpace(c.GetServer().GetName()); name != "" {
+		return name
+	}
+	return strings.TrimSpace(fallbackQueue)
+}
+
+// WorkerServer 实现 Kratos 原生 transport.Server，由 Kratos App 统一托管 Temporal Worker 的启动、信号监听与优雅排水停机。
+type WorkerServer struct {
+	worker      worker.Worker
+	beforeStart func(context.Context) error
+	afterStop   []func()
+	stopOnce    sync.Once
+}
+
+// WorkerServerOption 配置 WorkerServer 的附加生命周期动作。
+type WorkerServerOption func(*WorkerServer)
+
+// WithWorkerBeforeStart 在 Worker.Start 之前执行带超时的前置钩子（如 EnsureSchedulesContext）。
+func WithWorkerBeforeStart(fn func(context.Context) error) WorkerServerOption {
+	return func(s *WorkerServer) {
+		s.beforeStart = fn
+	}
+}
+
+// WithWorkerAfterStop 在 Worker.Stop 排水完成后顺序执行的清理回调（如关闭专用 Temporal Client，保证先停 Worker 再关 Client）。
+func WithWorkerAfterStop(fns ...func()) WorkerServerOption {
+	return func(s *WorkerServer) {
+		s.afterStop = append(s.afterStop, fns...)
+	}
+}
+
+// NewWorkerServer 创建实现 Kratos transport.Server 的 Temporal Worker 托管实例。
+func NewWorkerServer(
+	temporalClient client.Client,
+	taskQueue string,
+	workerOpts worker.Options,
+	register func(worker.Worker),
+	opts ...WorkerServerOption,
+) *WorkerServer {
+	w := worker.New(temporalClient, taskQueue, workerOpts)
+	if register != nil {
+		register(w)
+	}
+	srv := &WorkerServer{worker: w}
+	for _, opt := range opts {
+		if opt != nil {
+			opt(srv)
+		}
+	}
+	return srv
+}
+
+// Start 启动 Temporal Worker 并阻塞至 Kratos App 下发取消信号。
+func (s *WorkerServer) Start(ctx context.Context) error {
+	if s == nil || s.worker == nil {
+		return nil
+	}
+	if s.beforeStart != nil {
+		if err := s.beforeStart(ctx); err != nil {
+			return err
+		}
+	}
+	if err := s.worker.Start(); err != nil {
+		return err
+	}
+	<-ctx.Done()
+	return nil
+}
+
+// Stop 幂等停止 Temporal Worker，并在排水完成后执行后置资源回收。
+func (s *WorkerServer) Stop(_ context.Context) error {
+	if s == nil {
+		return nil
+	}
+	s.stopOnce.Do(func() {
+		if s.worker != nil {
+			s.worker.Stop()
+		}
+		for _, fn := range s.afterStop {
+			if fn != nil {
+				fn()
+			}
+		}
+	})
+	return nil
+}
+
+// BackgroundServer 将任意遵循 Context 退出的常驻后台协程封装为原生 Kratos transport.Server。
+type BackgroundServer struct {
+	run       func(context.Context) error
+	afterStop []func()
+	cancel    context.CancelFunc
+	done      chan struct{}
+	mu        sync.Mutex
+	stopOnce  sync.Once
+}
+
+// NewBackgroundServer 创建由 Kratos App 托管生命周期的后台协程服务。
+func NewBackgroundServer(run func(context.Context) error, afterStop ...func()) *BackgroundServer {
+	return &BackgroundServer{
+		run:       run,
+		afterStop: afterStop,
+		done:      make(chan struct{}),
+	}
+}
+
+// Start 运行后台循环直至上下文取消或返回致命错误。
+func (b *BackgroundServer) Start(ctx context.Context) error {
+	if b == nil || b.run == nil {
+		return nil
+	}
+	runCtx, cancel := context.WithCancel(ctx)
+	b.mu.Lock()
+	b.cancel = cancel
+	b.mu.Unlock()
+	defer close(b.done)
+	return b.run(runCtx)
+}
+
+// Stop 触发后台循环退出并等待其完全结束后再执行资源回收。
+func (b *BackgroundServer) Stop(ctx context.Context) error {
+	if b == nil {
+		return nil
+	}
+	b.stopOnce.Do(func() {
+		b.mu.Lock()
+		cancel := b.cancel
+		b.mu.Unlock()
+		if cancel != nil {
+			cancel()
+			select {
+			case <-b.done:
+			case <-ctx.Done():
+			}
+		}
+		for _, fn := range b.afterStop {
+			if fn != nil {
+				fn()
+			}
+		}
+	})
+	return nil
+}

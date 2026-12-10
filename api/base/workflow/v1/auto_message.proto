@@ -250,9 +250,9 @@ message DefinitionDraftInput {
   // 工作流说明
   optional string description = 35;
   // 定义归属服务，仅用于治理展示
-  optional string ownerService = 38 [(buf.validate.field).string = {max_len: 127}];
+  optional string ownerService = 38 [(buf.validate.field).string = {max_bytes: 127}];
   // 编排器 Temporal Task Queue
-  optional string taskQueue = 39 [(buf.validate.field).string = {max_len: 127}];
+  optional string taskQueue = 39 [(buf.validate.field).string = {max_bytes: 127}];
   // [必填] 标题
   string title = 219 [
     (buf.validate.field).required = true,
@@ -267,16 +267,16 @@ message AddDefinitionRequest {
   string namespace = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // [必填] 工作流稳定名称
   string name = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关
@@ -1724,9 +1724,9 @@ message NodeDraftInput {
     ]
   }];
   // 子工作流精确发布版本 ID
-  optional string childDefinitionVersionID = 53 [(buf.validate.field).string = {max_len: 15}];
+  optional string childDefinitionVersionID = 53 [(buf.validate.field).string = {max_bytes: 15}];
   // 画布主题色
-  optional string color = 37 [(buf.validate.field).string = {max_len: 31}];
+  optional string color = 37 [(buf.validate.field).string = {max_bytes: 31}];
   // 拖入画布时的默认输入
   google.protobuf.Struct defaultInput = 42;
   // 节点用途和使用说明
@@ -1734,9 +1734,9 @@ message NodeDraftInput {
   // 编排者不可覆盖的固定输入
   google.protobuf.Struct fixedInput = 54;
   // 画布节点分组
-  optional string group = 47 [(buf.validate.field).string = {max_len: 63}];
+  optional string group = 47 [(buf.validate.field).string = {max_bytes: 63}];
   // 安全的图标文本或图标标识
-  optional string icon = 36 [(buf.validate.field).string = {max_len: 63}];
+  optional string icon = 36 [(buf.validate.field).string = {max_bytes: 63}];
   // 输入 JSON Schema 子集
   google.protobuf.Struct inputSchema = 40;
   // 节点编译目标类型
@@ -1749,7 +1749,7 @@ message NodeDraftInput {
   // 节点输出 JSON Schema 子集
   google.protobuf.Struct outputSchema = 43;
   // 节点提供方服务
-  optional string ownerService = 38 [(buf.validate.field).string = {max_len: 127}];
+  optional string ownerService = 38 [(buf.validate.field).string = {max_bytes: 127}];
   // 超时、重试、权限、脱敏和试运行策略
   google.protobuf.Struct policy = 55;
   // 节点副作用等级快照
@@ -1762,11 +1762,15 @@ message NodeDraftInput {
     ]
   }];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_len: 63}
+    }
+  }];
   // 能力所在 Task Queue
-  optional string taskQueue = 49 [(buf.validate.field).string = {max_len: 127}];
+  optional string taskQueue = 49 [(buf.validate.field).string = {max_bytes: 127}];
   // 任务节点运行时已注册的 taskType
-  optional string taskType = 39 [(buf.validate.field).string = {max_len: 255}];
+  optional string taskType = 39 [(buf.validate.field).string = {max_bytes: 255}];
   // [必填] 标题
   string title = 219 [
     (buf.validate.field).required = true,
@@ -1781,8 +1785,8 @@ message AddNodeRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关

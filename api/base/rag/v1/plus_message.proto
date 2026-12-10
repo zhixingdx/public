@@ -30,7 +30,7 @@ message SetModelDefaultRequest {
     }
   ];
   string modelConfigID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
 }
 
 // ResolveModelRequest 按显式模型编码或类别默认值解析可调用模型。
@@ -60,9 +60,9 @@ message ResolvedModelReply {
 // ResolveConfigReferencesRequest 批量解析 Library 保存的精确 RAG 配置引用。
 message ResolveConfigReferencesRequest {
   optional string pipelineVersionID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   optional string retrievalProfileVersionID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
 }
 
 // ResolveConfigReferencesReply 返回可安全写入业务快照的 ID、版本和摘要。
@@ -80,7 +80,7 @@ message RagSourceRef {
   string resourceID = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
   string revision = 4 [ (buf.validate.field).string = {max_len : 127} ];
-  string contentHash = 5 [ (buf.validate.field).string = {max_len : 128} ];
+  string contentHash = 5 [ (buf.validate.field).string = {max_bytes : 128} ];
   string title = 6 [ (buf.validate.field).string = {max_len : 255} ];
 }
 
@@ -130,7 +130,7 @@ message RagNormalizedArtifactRef {
   // sourceRevision 是 base-analysis 产物中的输入修订，用于防止 Output 串用。
   string sourceRevision = 9 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {min_len : 1, max_len : 127}
+    (buf.validate.field).string = {min_bytes : 1, max_bytes : 127}
   ];
 }
 
@@ -138,13 +138,13 @@ message RagNormalizedArtifactRef {
 message PipelineSelector {
   string mode = 1
       [ (buf.validate.field).string = {in : [ "", "auto", "version" ]} ];
-  string pipelineVersionID = 2 [ (buf.validate.field).string = {max_len : 15} ];
+  string pipelineVersionID = 2 [ (buf.validate.field).string = {max_bytes : 15} ];
   string businessScene = 3 [ (buf.validate.field).string = {max_len : 127} ];
-  string sourceKindID = 4 [ (buf.validate.field).string = {max_len : 127} ];
+  string sourceKindID = 4 [ (buf.validate.field).string = {max_bytes : 127} ];
   repeated string sourceTagIDs = 5 [ (buf.validate.field).repeated = {
     unique : true,
     max_items : 100,
-    items : {string : {min_len : 1, max_len : 127}}
+    items : {string : {min_bytes : 1, max_bytes : 127}}
   } ];
   reserved 6, 7;
   string mimeType = 8 [ (buf.validate.field).string = {max_len : 255} ];
@@ -153,7 +153,7 @@ message PipelineSelector {
 // ResolvePipelineRequest 解释一次 Pipeline 匹配但不产生写入。
 message ResolvePipelineRequest {
   string tenantID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   PipelineSelector selector = 2 [ (buf.validate.field).required = true ];
 }
 
@@ -179,14 +179,14 @@ message EnsureIndexCollectionRequest {
   PipelineSelector pipelineSelector = 3
       [ (buf.validate.field).required = true ];
   string retrievalProfileVersionID = 4
-      [ (buf.validate.field).string = {max_len : 15} ];
+      [ (buf.validate.field).string = {max_bytes : 15} ];
   repeated string collectionTagIDs = 5 [ (buf.validate.field).repeated = {
     unique : true,
     max_items : 200,
-    items : {string : {min_len : 1, max_len : 127}}
+    items : {string : {min_bytes : 1, max_bytes : 127}}
   } ];
   string collectionFilterHash = 6
-      [ (buf.validate.field).string = {max_len : 64} ];
+      [ (buf.validate.field).string = {max_bytes : 64} ];
   ProjectionVersionRef metadataSchema = 7;
   ProjectionVersionRef ragPipeline = 8;
   ProjectionVersionRef retrievalProfile = 9;
@@ -194,7 +194,7 @@ message EnsureIndexCollectionRequest {
 
 // ProjectionVersionRef 固化业务方已解析的不可变配置身份。
 message ProjectionVersionRef {
-  string id = 1 [ (buf.validate.field).string = {max_len : 127} ];
+  string id = 1 [ (buf.validate.field).string = {max_bytes : 127} ];
   string version = 2 [ (buf.validate.field).string = {max_len : 31} ];
   string hash = 3 [ (buf.validate.field).string = {max_len : 64} ];
 }
@@ -216,11 +216,11 @@ message UpsertIndexedSourceRequest {
   // artifact 承载文档和图片；音视频使用 normalizedArtifact。
   // 两者必须且只能提供一个，避免同一 revision 重复解析。
   RagArtifactRef artifact = 4;
-  string sourceKindID = 5 [ (buf.validate.field).string = {max_len : 127} ];
+  string sourceKindID = 5 [ (buf.validate.field).string = {max_bytes : 127} ];
   repeated string sourceTagIDs = 6 [ (buf.validate.field).repeated = {
     unique : true,
     max_items : 200,
-    items : {string : {min_len : 1, max_len : 127}}
+    items : {string : {min_bytes : 1, max_bytes : 127}}
   } ];
   string filterHash = 7 [
     (buf.validate.field).required = true,
@@ -232,7 +232,7 @@ message UpsertIndexedSourceRequest {
   ];
   string mimeType = 9
       [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
-  string traceID = 10 [ (buf.validate.field).string = {max_len : 127} ];
+  string traceID = 10 [ (buf.validate.field).string = {max_bytes : 127} ];
   RagNormalizedArtifactRef normalizedArtifact = 11;
 }
 
@@ -246,11 +246,11 @@ message PatchIndexedSourceMetadataRequest {
     (buf.validate.field).required = true,
     (buf.validate.field).string = {min_len : 1, max_len : 127}
   ];
-  string sourceKindID = 5 [ (buf.validate.field).string = {max_len : 127} ];
+  string sourceKindID = 5 [ (buf.validate.field).string = {max_bytes : 127} ];
   repeated string sourceTagIDs = 6 [ (buf.validate.field).repeated = {
     unique : true,
     max_items : 200,
-    items : {string : {min_len : 1, max_len : 127}}
+    items : {string : {min_bytes : 1, max_bytes : 127}}
   } ];
   string mimeType = 7
       [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
@@ -258,14 +258,14 @@ message PatchIndexedSourceMetadataRequest {
     (buf.validate.field).required = true,
     (buf.validate.field).string = {len : 64}
   ];
-  string traceID = 9 [ (buf.validate.field).string = {max_len : 127} ];
+  string traceID = 9 [ (buf.validate.field).string = {max_bytes : 127} ];
 }
 
 // DeleteIndexedSourceRequest 幂等删除文档当前索引，不删除业务文档。
 message DeleteIndexedSourceRequest {
   RagSourceRef collectionSource = 2 [ (buf.validate.field).required = true ];
   RagSourceRef source = 3 [ (buf.validate.field).required = true ];
-  string traceID = 4 [ (buf.validate.field).string = {max_len : 127} ];
+  string traceID = 4 [ (buf.validate.field).string = {max_bytes : 127} ];
 }
 
 // GetIndexedSourceRuntimeRequest 按业务 source ref 查询文档索引状态。
@@ -285,15 +285,15 @@ message RetryIndexedSourceRequest {
 // GetIndexJobRequest 查询一个索引任务和全部阶段。
 message GetIndexJobRequest {
   string tenantID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
-  string id = 2 [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+  string id = 2 [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
 }
 
 // RetryIndexJobRequest 对失败或取消任务创建一个新尝试。
 message RetryIndexJobRequest {
   string tenantID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
-  string id = 2 [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+  string id = 2 [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   string requestID = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
 }
@@ -301,8 +301,8 @@ message RetryIndexJobRequest {
 // CancelIndexJobRequest 请求协作式取消任务。
 message CancelIndexJobRequest {
   string tenantID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
-  string id = 2 [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+  string id = 2 [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
 }
 
 // RetrievalCollectionRef 是业务层授权后允许访问的知识库 source ref。
@@ -312,7 +312,7 @@ message RetrievalCollectionRef {
   string sourceResourceType = 2
       [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
   string sourceResourceID = 3
-      [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 127} ];
 }
 
 // StringSetFilter 定义标签集合的至少一个、全部和排除语义。
@@ -448,48 +448,48 @@ message KnowledgeLibraryConfigCatalogReply {
 
 // ManageDeleteIndexCollectionRequest 为平台操作指定资源租户。
 message ManageDeleteIndexCollectionRequest {
-  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
   DeleteIndexCollectionRequest request = 2 [(buf.validate.field).required = true];
 }
 
 // ManageDeleteIndexedSourceRequest 为平台操作指定资源租户。
 message ManageDeleteIndexedSourceRequest {
-  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
   DeleteIndexedSourceRequest request = 2 [(buf.validate.field).required = true];
 }
 
 // ManageEnsureIndexCollectionRequest 为平台操作指定资源租户。
 message ManageEnsureIndexCollectionRequest {
-  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
   EnsureIndexCollectionRequest request = 2 [(buf.validate.field).required = true];
 }
 
 // ManageGetIndexCollectionRuntimeRequest 为平台操作指定资源租户。
 message ManageGetIndexCollectionRuntimeRequest {
-  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
   GetIndexCollectionRuntimeRequest request = 2 [(buf.validate.field).required = true];
 }
 
 // ManageGetIndexedSourceRuntimeRequest 为平台操作指定资源租户。
 message ManageGetIndexedSourceRuntimeRequest {
-  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
   GetIndexedSourceRuntimeRequest request = 2 [(buf.validate.field).required = true];
 }
 
 // ManageRetrieveChunksRequest 为平台操作指定资源租户。
 message ManageRetrieveChunksRequest {
-  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
   RetrieveChunksRequest request = 2 [(buf.validate.field).required = true];
 }
 
 // ManageRetryIndexedSourceRequest 为平台操作指定资源租户。
 message ManageRetryIndexedSourceRequest {
-  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
   RetryIndexedSourceRequest request = 2 [(buf.validate.field).required = true];
 }
 
 // ManageUpsertIndexedSourceRequest 为平台操作指定资源租户。
 message ManageUpsertIndexedSourceRequest {
-  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
   UpsertIndexedSourceRequest request = 2 [(buf.validate.field).required = true];
 }

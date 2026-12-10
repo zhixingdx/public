@@ -233,13 +233,13 @@ message AppDraftInput {
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // favicon
-  optional string favicon = 235 [(buf.validate.field).string = {max_len: 1023}];
+  optional string favicon = 235 [(buf.validate.field).string = {max_bytes: 1023}];
   // icp
-  optional string icp = 8 [(buf.validate.field).string = {max_len: 63}];
+  optional string icp = 8 [(buf.validate.field).string = {max_bytes: 63}];
   // 布局
   google.protobuf.Struct layout = 13;
   // logo
-  optional string logo = 234 [(buf.validate.field).string = {max_len: 1023}];
+  optional string logo = 234 [(buf.validate.field).string = {max_bytes: 1023}];
   // 小程序平台
   optional string miniPlatform = 5 [(buf.validate.field).string = {
     in: [
@@ -278,20 +278,24 @@ message AppDraftInput {
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // ui库
-  optional string uiLib = 11 [(buf.validate.field).string = {max_len: 127}];
+  optional string uiLib = 11 [(buf.validate.field).string = {max_bytes: 127}];
 }
 
 message AddAppRequest {
   // 可选的全局唯一访问域名绑定
-  optional string domain = 10 [(buf.validate.field).string = {max_len: 253}];
+  optional string domain = 10 [(buf.validate.field).string = {max_bytes: 253}];
   // [必填] 租户内应用稳定标识
   string key = 16 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关
@@ -305,7 +309,15 @@ message AddAppRequest {
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
 
   // 首个草稿完整 payload
   AppDraftInput draft = 20 [(buf.validate.field).required = true];
@@ -842,7 +854,11 @@ message DataSchemaDraftInput {
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
 }
 
 message AddDataSchemaRequest {
@@ -1080,7 +1096,11 @@ message DictionaryDraftInput {
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
 }
 
 message AddDictionaryRequest {
@@ -1088,8 +1108,8 @@ message AddDictionaryRequest {
   string name = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关
@@ -1103,7 +1123,15 @@ message AddDictionaryRequest {
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
 
   // 首个草稿完整 payload
   DictionaryDraftInput draft = 20 [(buf.validate.field).required = true];
@@ -1547,7 +1575,7 @@ message EntityDraftInput {
   // [必填] 基础路径
   string basePath = 6 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 255}
+    (buf.validate.field).string = {max_bytes: 255}
   ];
   // 面包屑
   repeated BreadcrumbItem breadcrumb = 8;
@@ -1570,13 +1598,17 @@ message EntityDraftInput {
   // OutSchema
   google.protobuf.Struct i18nOutSchema = 16;
   // ID键
-  optional string idKey = 3 [(buf.validate.field).string = {max_len: 127}];
+  optional string idKey = 3 [(buf.validate.field).string = {max_bytes: 127}];
   // IDs键
-  optional string idsKey = 4 [(buf.validate.field).string = {max_len: 127}];
+  optional string idsKey = 4 [(buf.validate.field).string = {max_bytes: 127}];
   // 标签键
-  optional string labelKey = 5 [(buf.validate.field).string = {max_len: 127}];
+  optional string labelKey = 5 [(buf.validate.field).string = {max_bytes: 127}];
   // 国际化名称
-  map<string, string> nameI18n = 21;
+  map<string, string> nameI18n = 21 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 127}
+    }
+  }];
   // 路径
   map<string, string> path = 7;
 }
@@ -1586,8 +1618,8 @@ message AddEntityRequest {
   string name = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关
@@ -2083,14 +2115,18 @@ message ObjectDraftInput {
   // 是否常用收藏
   bool favorite = 7;
   // 精确绑定的 Schema 版本 ID
-  string schemaVersionID = 6 [(buf.validate.field).string = {max_len: 15}];
+  string schemaVersionID = 6 [(buf.validate.field).string = {max_bytes: 15}];
   // [必填] 标题
   string title = 219 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
 }
 
 message AddObjectRequest {
@@ -2098,8 +2134,8 @@ message AddObjectRequest {
   string name = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关
@@ -2113,7 +2149,15 @@ message AddObjectRequest {
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
 
   // 首个草稿完整 payload
   ObjectDraftInput draft = 20 [(buf.validate.field).required = true];
@@ -2833,11 +2877,11 @@ message ViewDraftInput {
   // 详情Store
   google.protobuf.Struct detailStore = 10;
   // 关联的实体
-  optional string entityID = 7 [(buf.validate.field).string = {max_len: 15}];
+  optional string entityID = 7 [(buf.validate.field).string = {max_bytes: 15}];
   // 实体操作类型
   optional string entityOp = 8;
   // 固定引用的已发布实体版本 ID
-  optional string entityVersionID = 19 [(buf.validate.field).string = {max_len: 15}];
+  optional string entityVersionID = 19 [(buf.validate.field).string = {max_bytes: 15}];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 国际化扩展信息
@@ -2860,7 +2904,11 @@ message ViewDraftInput {
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 值
   google.protobuf.Struct values = 11;
 }
@@ -2870,16 +2918,16 @@ message AddViewRequest {
   string path = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 256
+      min_bytes: 1
+      max_bytes: 256
     }
   ];
   // [必填] 所属应用稳定 ID
   string appID = 18 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // 开关
@@ -2893,7 +2941,15 @@ message AddViewRequest {
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
 
   // 首个草稿完整 payload
   ViewDraftInput draft = 20 [(buf.validate.field).required = true];

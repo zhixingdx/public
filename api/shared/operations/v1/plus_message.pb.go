@@ -863,7 +863,7 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\apurpose\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"B\n" +
 	"\bEntryKey\x12\x18\n" +
-	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\x02id\x12\x1c\n" +
+	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\x02id\x12\x1c\n" +
 	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\x04name\"|\n" +
 	"\tEntryPage\x12\x1e\n" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
@@ -905,7 +905,7 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\bsubTitle\x18\x13 \x01(\tR\bsubTitle\"\x84\x02\n" +
 	"\vAnswerInput\x12\x1a\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\x02id\x12B\n" +
+	"\xbaH\ar\x05 \x01(\x80\x01R\x02id\x12B\n" +
 	"\x17expectedSchemaVersionID\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\x17expectedSchemaVersionID\x12\x94\x01\n" +
 	"\acontent\x18\x03 \x01(\v2\x17.google.protobuf.StructBa\xbaH^\xba\x01X\n" +
 	"\x1fanswer_input.content_max_fields\x12\"content fields must not exceed 256\x1a\x11size(this) <= 256\xc8\x01\x01R\acontent\"\xc4\x01\n" +

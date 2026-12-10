@@ -186,6 +186,9 @@ func ResolveActor(ctx context.Context, fallbackService string) (string, string) 
 	if actor, err := meta.GetStaffID(ctx); err == nil && actor != "" {
 		return actor, "staff"
 	}
+	if actor, err := meta.GetMemberID(ctx); err == nil && actor != "" {
+		return actor, "member"
+	}
 	if actor, err := meta.GetUserID(ctx); err == nil && actor != "" {
 		return actor, "user"
 	}

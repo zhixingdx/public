@@ -19,6 +19,6 @@ message AuthReply {
 }
 
 message GroupRelPortalRequest {
-  string groupID = 1 [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string groupID = 1 [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   ListStaffPortalRequest staffs = 2;
 }

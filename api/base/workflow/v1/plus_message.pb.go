@@ -2357,10 +2357,10 @@ const file_base_workflow_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"#base/workflow/v1/plus_message.proto\x12\x11api.base.workflow\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"T\n" +
 	"\x15InstanceActionRequest\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x02id\x12 \n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12 \n" +
 	"\x06reason\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x06reason\"\x82\x01\n" +
 	" ListInstanceRuntimeEventsRequest\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x02id\x12\x1b\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12\x1b\n" +
 	"\x04page\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x04page\x12&\n" +
 	"\bpageSize\x18\x03 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xf4\x03(\x00R\bpageSize\"\xbf\x01\n" +
@@ -2455,10 +2455,10 @@ const file_base_workflow_v1_plus_message_proto_rawDesc = "" +
 	"\x04note\x18\f \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x04note\"8\n" +
 	"\x1aOneWorkflowScheduleRequest\x12\x1a\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x02id\"\\\n" +
+	"\xbaH\ar\x05 \x01(\xff\x01R\x02id\"\\\n" +
 	" WorkflowScheduleOperationRequest\x12\x1a\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x02id\x12\x1c\n" +
+	"\xbaH\ar\x05 \x01(\xff\x01R\x02id\x12\x1c\n" +
 	"\x04note\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x04note\"\x97\x01\n" +
 	"\x1cListWorkflowSchedulesRequest\x12&\n" +
 	"\bpageSize\x18\x01 \x01(\x05B\n" +
@@ -2548,8 +2548,8 @@ const file_base_workflow_v1_plus_message_proto_rawDesc = "" +
 	"\x1bInstanceInputDocIDRowsReply\x12A\n" +
 	"\x04data\x18\x01 \x03(\v2-.api.base.workflow.InstanceInputDocIDRowsItemR\x04data\"\xb7\x02\n" +
 	"\x18ResolveDefinitionRequest\x129\n" +
-	"\x13definitionVersionID\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x13definitionVersionID\x12+\n" +
-	"\fdefinitionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\fdefinitionID\x12%\n" +
+	"\x13definitionVersionID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x13definitionVersionID\x12+\n" +
+	"\fdefinitionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\fdefinitionID\x12%\n" +
 	"\tnamespace\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\tnamespace\x12\x1b\n" +
 	"\x04name\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04name\x12#\n" +
 	"\brevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\brevision\x12J\n" +
@@ -2570,12 +2570,12 @@ const file_base_workflow_v1_plus_message_proto_rawDesc = "" +
 	"definition\x12-\n" +
 	"\x05input\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05input\x120\n" +
 	"\abizCall\x18\x03 \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12/\n" +
-	"\x0eidempotencyKey\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x0eidempotencyKey\x12h\n" +
+	"\x0eidempotencyKey\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x0eidempotencyKey\x12h\n" +
 	"\x0fworkflowOptions\x18\x05 \x01(\v2>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequestR\x0fworkflowOptions\x12Z\n" +
 	"\bcallback\x18\x06 \x01(\v2>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequestR\bcallback\x12%\n" +
-	"\ttriggerID\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\ttriggerID\x12H\n" +
+	"\ttriggerID\x18\a \x01(\tB\a\xbaH\x04r\x02(\x7fR\ttriggerID\x12H\n" +
 	"\vtriggerType\x18\b \x01(\tB&\xbaH#r!R\x00R\x03apiR\x06manualR\bscheduleR\x06systemR\vtriggerType\x12!\n" +
-	"\atraceID\x18\t \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\atraceIDBP\n" +
+	"\atraceID\x18\t \x01(\tB\a\xbaH\x04r\x02(\x7fR\atraceIDBP\n" +
 	"\x11api.base.workflowP\x01Z9github.com/zhixingdx/public/api/base/workflow/v1;workflowb\x06proto3"
 
 var (

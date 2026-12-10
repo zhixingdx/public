@@ -135,6 +135,16 @@ services:
       base-audit: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/crdt/config.yaml:/etc/oipivot/crdt/zz.local.yaml:ro
+  base-device:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-device:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      object-bucket: {condition: service_completed_successfully}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/device/config.yaml:/etc/oipivot/device/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/management/object-store.yaml:/etc/oipivot/device/zz.storage.yaml:ro
   base-im:
     <<: *service
     profiles: [extended]
@@ -221,6 +231,142 @@ services:
       temporal: {condition: service_healthy}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/workflow/config.yaml:/etc/oipivot/workflow/zz.local.yaml:ro
+  shared-ai:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-ai:${OIPIVOT_TAG:-dev}
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_started}
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-ai/config.yaml:/etc/oipivot/ai/zz.local.yaml:ro
+  shared-approval:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-approval:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-im: {condition: service_started}
+      temporal: {condition: service_healthy}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-approval/config.yaml:/etc/oipivot/approval/zz.local.yaml:ro
+  shared-calendar:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-calendar:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-calendar/config.yaml:/etc/oipivot/calendar/zz.local.yaml:ro
+  shared-comment:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-comment:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-safe: {condition: service_started}
+      temporal: {condition: service_healthy}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-comment/config.yaml:/etc/oipivot/comment/zz.local.yaml:ro
+  shared-content:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-content:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      platform-base-iam: {condition: service_started}
+      base-user: {condition: service_started}
+      base-stat: {condition: service_started}
+      shared-comment: {condition: service_started}
+      object-bucket: {condition: service_completed_successfully}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-content/config.yaml:/etc/oipivot/content/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/management/object-store.yaml:/etc/oipivot/content/zz.storage.yaml:ro
+  shared-facility:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-facility:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-safe: {condition: service_started}
+      base-device: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-facility/config.yaml:/etc/oipivot/facility/zz.local.yaml:ro
+  shared-frontend:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-frontend:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-frontend/config.yaml:/etc/oipivot/frontend/zz.local.yaml:ro
+  shared-operations:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-operations:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-user: {condition: service_started}
+      base-stat: {condition: service_started}
+      object-bucket: {condition: service_completed_successfully}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-operations/config.yaml:/etc/oipivot/operations/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/management/object-store.yaml:/etc/oipivot/operations/zz.storage.yaml:ro
+  shared-payment:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-payment:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      platform-base-iam: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-payment/config.yaml:/etc/oipivot/payment/zz.local.yaml:ro
+  shared-member:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-member:${OIPIVOT_TAG:-dev}
+    depends_on:
+      redis: {condition: service_started}
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-safe: {condition: service_started}
+      base-static: {condition: service_started}
+      base-user: {condition: service_started}
+      base-wechat: {condition: service_started}
+    environment: *keys
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/config.yaml:/etc/oipivot/member/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/fields.json:/run/fields.json:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/password.pem:/run/password.pem:ro
+  shared-resource:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-resource:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-static: {condition: service_started}
+      shared-approval: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-resource/config.yaml:/etc/oipivot/resource/zz.local.yaml:ro
+  shared-task:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-task:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-task/config.yaml:/etc/oipivot/task/zz.local.yaml:ro
   web:
     platform: linux/amd64
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/web-platform:${OIPIVOT_TAG:-dev}

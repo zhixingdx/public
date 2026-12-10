@@ -33,6 +33,8 @@ type Service struct {
 	DisableAutoPortal bool `yaml:"disableAutoPortal"`
 	// ConfirmTemporaryS3Uploads 使写入 S3Presign 字段时确认临时直传对象。
 	ConfirmTemporaryS3Uploads bool `yaml:"confirmTemporaryS3Uploads"`
+	// DefaultMaxBatchSize 指定本服务表级批量请求默认最大元素数；0 表示沿用全仓硬上限，正数不能超过 BatchMaximumSize。
+	DefaultMaxBatchSize int `yaml:"defaultMaxBatchSize"`
 }
 
 const serviceNameKey = "Service"

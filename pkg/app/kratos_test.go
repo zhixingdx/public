@@ -27,15 +27,26 @@ func TestGRPCListenerConfig(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			path := filepath.Join(t.TempDir(), "config.yaml")
 			require.NoError(t, os.WriteFile(path, []byte("server:\n  grpc:\n    addr: 127.0.0.1:0\n    "+tc.setting+"\n"), 0600))
-			start := func() {
+			run := func() (err error) {
+				defer func() {
+					if r := recover(); r != nil {
+						err = os.ErrInvalid
+					}
+				}()
 				source, cfg := app.LoadFileConf(path)
 				defer source.Close()
-				require.NotNil(t, server.CreateGRPCServer(cfg.Server.Grpc, nil))
+				srv, gErr := server.NewGRPCServer(cfg.Server.Grpc, nil, nil)
+				if gErr != nil {
+					return gErr
+				}
+				require.NotNil(t, srv)
+				return nil
 			}
+			err := run()
 			if tc.invalid {
-				require.Panics(t, start)
+				require.Error(t, err)
 			} else {
-				require.NotPanics(t, start)
+				require.NoError(t, err)
 			}
 		})
 	}

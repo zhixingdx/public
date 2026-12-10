@@ -24,7 +24,7 @@ func (Favicon) Fields() []ent.Field {
 				PbIndex:        235,
 				S3Presign:      true,
 				PublicReadable: true,
-				Validate:       "{max_len:1023}",
+				Validate:       "{max_bytes:1023}",
 				Query: ann.FieldQuery{
 					Disabled: true,
 				},

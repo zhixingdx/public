@@ -1,0 +1,1804 @@
+syntax = "proto3";
+package api.shared.ai;
+
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;ai";
+option java_multiple_files = true;
+option java_package = "api.shared.ai";
+
+message ConfigCatalogRequest {
+  string executionMode = 1 [(buf.validate.field).string = {
+    in: [
+      "model_direct",
+      "external_agent",
+      "agent"
+    ]
+  }];
+  string kind = 2 [(buf.validate.field).string = {max_len: 64}];
+  string after = 3 [(buf.validate.field).string = {max_len: 64}];
+  int32 limit = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message ConfigOption {
+  string source = 1;
+  string resourceID = 2;
+  string shareID = 3;
+  string versionID = 4;
+  string title = 5;
+  string kind = 6;
+  string application = 7;
+}
+
+message ConfigCatalogReply {
+  repeated ConfigOption data = 1;
+  string next = 2;
+}
+
+message PublishShareRequest {
+  string executionMode = 1 [(buf.validate.field).string = {
+    in: [
+      "model_direct",
+      "external_agent"
+    ]
+  }];
+  string resourceID = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  string versionID = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  string application = 4 [(buf.validate.field).string = {max_len: 255}];
+  string title = 5 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  bool allTenants = 6;
+  repeated string tenantIDs = 7 [(buf.validate.field).repeated = {
+    max_items: 200
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+  int32 maxConcurrentPerTenant = 8 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int64 dailyRequestLimitPerTenant = 9 [(buf.validate.field).int64 = {
+    gte: 0
+    lte: 1000000000
+  }];
+  int64 dailyTokenLimitPerTenant = 10 [(buf.validate.field).int64 = {
+    gte: 0
+    lte: 1000000000000
+  }];
+}
+
+message ConfigID {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+}
+
+message ConfigControlRequest {
+  string executionMode = 1 [(buf.validate.field).string = {
+    in: [
+      "model_direct",
+      "external_agent",
+      "agent"
+    ]
+  }];
+  string id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  optional string credential = 3 [(buf.validate.field).string = {max_len: 16384}];
+  optional bool enabled = 4;
+  optional string discoveryCredential = 5 [(buf.validate.field).string = {max_len: 65536}];
+}
+
+message DiscoverApplicationsRequest {
+  string providerID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message RemoteApplication {
+  string id = 1;
+  string name = 2;
+  bool bindable = 3;
+}
+
+message DiscoverApplicationsReply {
+  string source = 1;
+  repeated RemoteApplication data = 2;
+  bool hasMore = 3;
+  string versionID = 4;
+}
+
+message TestProviderRequest {
+  string providerID = 1 [(buf.validate.field).string = {max_bytes: 191}];
+  string kind = 2 [(buf.validate.field).string = {
+    in: [
+      "",
+      "hiagent",
+      "dify",
+      "tencent_adp",
+      "huawei_agentarts"
+    ]
+  }];
+  string endpoint = 3 [(buf.validate.field).string = {max_bytes: 512}];
+  string account = 4 [(buf.validate.field).string = {max_len: 128}];
+  optional string credential = 5 [(buf.validate.field).string = {max_len: 16384}];
+  optional string discoveryCredential = 6 [(buf.validate.field).string = {max_len: 65536}];
+  string application = 7 [(buf.validate.field).string = {max_len: 255}];
+  string mode = 8 [(buf.validate.field).string = {
+    in: [
+      "",
+      "chat",
+      "agent-chat"
+    ]
+  }];
+}
+
+message TestProviderReply {
+  bool ok = 1;
+  string mode = 2;
+  int64 latencyMs = 3;
+  int32 discoveredCount = 4;
+  string message = 5;
+}
+
+message ConsolePageRequest {
+  string after = 1 [(buf.validate.field).string = {max_len: 191}];
+  int32 limit = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message ResourceSummary {
+  string id = 1;
+  string code = 2;
+  string title = 3;
+  bool enabled = 4;
+  string draftVersionID = 5;
+  string publishedVersionID = 6;
+}
+
+message ResourcePage {
+  repeated ResourceSummary data = 1;
+  string next = 2;
+}
+
+message ConfigShareSummary {
+  string id = 1;
+  string executionMode = 2;
+  string resourceID = 3;
+  string versionID = 4;
+  string application = 5;
+  string title = 6;
+  bool enabled = 7;
+  bool allTenants = 8;
+  repeated string tenantIDs = 9;
+  int32 maxConcurrentPerTenant = 10;
+  int64 dailyRequestLimitPerTenant = 11;
+  int64 dailyTokenLimitPerTenant = 12;
+}
+
+message ConfigSharePage {
+  repeated ConfigShareSummary data = 1;
+  string next = 2;
+}
+
+message MyConversationListRequest {
+  string agentID = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string contextID = 4 [(buf.validate.field).string = {max_bytes: 191}];
+  string scene = 5 [(buf.validate.field).string = {
+    in: [
+      "",
+      "normal",
+      "plaza",
+      "debug"
+    ]
+  }];
+  string publicationID = 6 [(buf.validate.field).string = {max_bytes: 63}];
+}
+
+message MyConversationRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+}
+
+message MyConversationInfo {
+  string id = 1;
+  string agentID = 2;
+  string contextID = 3;
+  string updatedAt = 4;
+  string name = 5;
+  bool favorite = 6;
+  string scene = 7;
+  string publicationID = 8;
+}
+
+message MyConversationList {
+  repeated MyConversationInfo data = 1;
+  bool hasMore = 2;
+}
+
+message MyMessageListRequest {
+  string conversationID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message MyMessageAttachment {
+  string name = 1;
+  string mimeType = 2;
+  string url = 3;
+  int64 sizeBytes = 4;
+}
+
+message MyKnowledgeReference {
+  string docID = 1;
+  string mode = 2;
+  string title = 3;
+}
+
+message MyArtifactSummary {
+  string id = 1;
+  string kind = 2;
+  string title = 3;
+  string mimeType = 4;
+  string contentHash = 5;
+  int64 sizeBytes = 6;
+  int64 revision = 7;
+  string sourceAgentID = 8;
+  string sourceConversationID = 9;
+  string sourceMessageID = 10;
+  string sourceTaskID = 11;
+  string updatedAt = 12;
+}
+
+message MyArtifactDetail {
+  string id = 1;
+  string kind = 2;
+  string title = 3;
+  string mimeType = 4;
+  string content = 5;
+  string contentHash = 6;
+  int64 sizeBytes = 7;
+  int64 revision = 8;
+  string sourceAgentID = 9;
+  string sourceConversationID = 10;
+  string sourceMessageID = 11;
+  string sourceTaskID = 12;
+  string createdAt = 13;
+  string updatedAt = 14;
+}
+
+message MyOntologyReference {
+  int32 version = 1;
+  string objectID = 2;
+  string domainID = 3;
+  string actionVersionID = 4;
+  string actionName = 5;
+  string label = 6;
+  string target = 7;
+  map<string, string> params = 8;
+}
+
+message MyMessageInfo {
+  string id = 1;
+  string prompt = 2;
+  string answer = 3;
+  string state = 4;
+  string feedback = 5;
+  repeated MyMessageAttachment attachments = 6;
+  repeated MyKnowledgeReference knowledgeReferences = 7;
+  repeated MyArtifactSummary artifacts = 8;
+  repeated MyOntologyReference ontologyReferences = 9;
+}
+
+message MyMessageList {
+  repeated MyMessageInfo data = 1;
+  bool hasMore = 2;
+}
+
+message RenameMyConversationRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  string name = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 4096
+  }];
+}
+
+message SetMyConversationFavoriteRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  optional bool favorite = 2;
+}
+
+message FeedbackMyMessageRequest {
+  string conversationID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  string id = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  string feedback = 3 [(buf.validate.field).string = {
+    in: [
+      "",
+      "like",
+      "unlike"
+    ]
+  }];
+}
+
+message IssueAccessTokenRequest {
+  string tenantID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string subjectType = 2 [(buf.validate.field).string = {
+    in: [
+      "staff",
+      "device",
+      "app"
+    ]
+  }];
+  string subjectID = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string sourceService = 4 [(buf.validate.field).string = {max_len: 63}];
+  string sourceBizID = 5 [(buf.validate.field).string = {max_len: 191}];
+  string agentID = 6 [(buf.validate.field).string = {max_bytes: 63}];
+  repeated string scopes = 7 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 5
+    items: {
+      string: {
+        in: [
+          "agent:run",
+          "translate:run",
+          "speech:tts",
+          "speech:asr",
+          "speech:realtime"
+        ]
+      }
+    }
+  }];
+  int32 ttlSeconds = 8 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1800
+  }];
+  repeated string allowedLibraryIDs = 9 [(buf.validate.field).repeated = {
+    max_items: 64
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+  repeated string allowedDocIDs = 10 [(buf.validate.field).repeated = {
+    max_items: 128
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+}
+
+message CreateAccessTokenRequest {
+  string subjectType = 1 [(buf.validate.field).string = {
+    in: [
+      "staff",
+      "device",
+      "app"
+    ]
+  }];
+  string subjectID = 2 [(buf.validate.field).string = {max_bytes: 63}];
+  string sourceBizID = 3 [(buf.validate.field).string = {max_len: 191}];
+  string agentID = 4 [(buf.validate.field).string = {max_bytes: 63}];
+  repeated string scopes = 5 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 5
+    items: {
+      string: {
+        in: [
+          "agent:run",
+          "translate:run",
+          "speech:tts",
+          "speech:asr",
+          "speech:realtime"
+        ]
+      }
+    }
+  }];
+  int32 ttlSeconds = 6 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1800
+  }];
+  repeated string allowedLibraryIDs = 7 [(buf.validate.field).repeated = {
+    max_items: 64
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+  repeated string allowedDocIDs = 8 [(buf.validate.field).repeated = {
+    max_items: 128
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+}
+
+message AccessTokenReply {
+  string accessToken = 1;
+  string jti = 2;
+  int64 expiresAtSec = 3;
+  int32 ttlSeconds = 4;
+  string tenantID = 5;
+  string subjectType = 6;
+  string subjectID = 7;
+  string agentID = 8;
+  repeated string scopes = 9;
+}
+
+message SetTenantSettingRequest {
+  string defaultModelSource = 1 [(buf.validate.field).string = {
+    in: [
+      "",
+      "owned",
+      "shared"
+    ]
+  }];
+  string defaultModelID = 2 [(buf.validate.field).string = {max_bytes: 191}];
+  string defaultShareID = 3 [(buf.validate.field).string = {max_bytes: 191}];
+}
+
+message TenantSettingReply {
+  string defaultModelSource = 1;
+  string defaultModelID = 2;
+  string defaultShareID = 3;
+  string versionID = 4;
+  string title = 5;
+  string kind = 6;
+  bool effective = 7;
+}
+
+message TranslateTextRequest {
+  string sourceLanguage = 1 [(buf.validate.field).string = {max_len: 32}];
+  string targetLanguage = 2 [(buf.validate.field).string = {
+    min_len: 2
+    max_len: 32
+  }];
+  map<string, string> texts = 3 [(buf.validate.field).map = {
+    min_pairs: 1
+    max_pairs: 32
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 128
+      }
+    }
+    values: {
+      string: {
+        min_len: 1
+        max_len: 4096
+      }
+    }
+  }];
+  string modelID = 4 [(buf.validate.field).string = {max_bytes: 191}];
+  string shareID = 5 [(buf.validate.field).string = {max_bytes: 191}];
+}
+
+message TranslateTextReply {
+  map<string, string> translations = 1;
+}
+
+message UpdateShareQuotaRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  int32 maxConcurrentPerTenant = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 10000
+  }];
+  int64 dailyRequestLimitPerTenant = 3 [(buf.validate.field).int64 = {
+    gte: 0
+    lte: 1000000000
+  }];
+  int64 dailyTokenLimitPerTenant = 4 [(buf.validate.field).int64 = {
+    gte: 0
+    lte: 1000000000000
+  }];
+}
+
+message UsageSummaryRequest {
+  string scope = 1 [(buf.validate.field).string = {
+    in: [
+      "",
+      "consumer",
+      "provided_shares"
+    ]
+  }];
+  string startTime = 2 [(buf.validate.field).string = {max_len: 64}];
+  string endTime = 3 [(buf.validate.field).string = {max_len: 64}];
+  string scene = 4 [(buf.validate.field).string = {
+    in: [
+      "",
+      "agent_chat",
+      "agent_plaza",
+      "agent_debug",
+      "translate"
+    ]
+  }];
+  string agentID = 5 [(buf.validate.field).string = {max_bytes: 63}];
+  string shareID = 6 [(buf.validate.field).string = {max_bytes: 63}];
+  string consumerTenantID = 7 [(buf.validate.field).string = {max_len: 63}];
+}
+
+message UsageBreakdownItem {
+  string key = 1;
+  int64 totalRequests = 2;
+  int64 completedRequests = 3;
+  int64 failedRequests = 4;
+  int64 canceledRequests = 5;
+  int64 knownUsageRequests = 6;
+  int64 unknownUsageRequests = 7;
+  int64 inputTokens = 8;
+  int64 outputTokens = 9;
+  int64 totalTokens = 10;
+}
+
+message UsageSummaryReply {
+  int64 totalRequests = 1;
+  int64 completedRequests = 2;
+  int64 failedRequests = 3;
+  int64 canceledRequests = 4;
+  int64 knownUsageRequests = 5;
+  int64 unknownUsageRequests = 6;
+  int64 inputTokens = 7;
+  int64 outputTokens = 8;
+  int64 totalTokens = 9;
+  repeated UsageBreakdownItem byScene = 10;
+  repeated UsageBreakdownItem bySource = 11;
+  repeated UsageBreakdownItem byAgent = 12;
+  repeated UsageBreakdownItem byShare = 13;
+  repeated UsageBreakdownItem byConsumerTenant = 14;
+}
+
+message PublishAgentPublicationRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string agentVersionID = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string category = 3 [(buf.validate.field).string = {max_len: 64}];
+  repeated string tags = 4 [(buf.validate.field).repeated = {
+    max_items: 16
+    items: {
+      string: {
+        min_len: 1
+        max_len: 32
+      }
+    }
+  }];
+  bool featured = 5;
+  bool allTenants = 6;
+  repeated string tenantIDs = 7 [(buf.validate.field).repeated = {
+    max_items: 200
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+}
+
+message UnpublishAgentPublicationRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+message ListAgentPublicationsRequest {
+  string agentID = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string status = 2 [(buf.validate.field).string = {
+    in: [
+      "",
+      "published",
+      "unpublished"
+    ]
+  }];
+  string after = 3 [(buf.validate.field).string = {max_len: 191}];
+  int32 limit = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message AgentPublicationSummary {
+  string id = 1;
+  string agentID = 2;
+  string agentVersionID = 3;
+  string status = 4;
+  string title = 5;
+  string description = 6;
+  string avatar = 7;
+  string category = 8;
+  repeated string tags = 9;
+  bool featured = 10;
+  bool allTenants = 11;
+  repeated string tenantIDs = 12;
+  int64 usageCount = 13;
+  string updatedAt = 14;
+}
+
+message ListAgentPublicationsReply {
+  repeated AgentPublicationSummary data = 1;
+  string next = 2;
+}
+
+message ListPlazaAgentsRequest {
+  string category = 1 [(buf.validate.field).string = {max_len: 64}];
+  string keyword = 2 [(buf.validate.field).string = {max_len: 128}];
+  bool favoriteOnly = 3;
+  string after = 4 [(buf.validate.field).string = {max_len: 256}];
+  int32 limit = 5 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message GetPlazaAgentRequest {
+  string publicationID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+message SetMyAgentFavoriteRequest {
+  string publicationID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  bool favorite = 2;
+}
+
+message PlazaAgentItem {
+  string publicationID = 1;
+  string agentID = 2;
+  string agentVersionID = 3;
+  string title = 4;
+  string description = 5;
+  string avatar = 6;
+  string category = 7;
+  repeated string tags = 8;
+  bool featured = 9;
+  bool official = 10;
+  int64 usageCount = 11;
+  bool favorited = 12;
+  string openingMessage = 13;
+  string placeholder = 14;
+  repeated string suggestedQuestions = 15;
+  string updatedAt = 16;
+  bool enableA2UI = 17;
+}
+
+message ListPlazaAgentsReply {
+  repeated PlazaAgentItem data = 1;
+  string next = 2;
+}
+
+message GetAgentDebugReportRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string taskID = 2 [(buf.validate.field).string = {max_bytes: 191}];
+  string conversationID = 3 [(buf.validate.field).string = {max_bytes: 191}];
+  string contextID = 4 [(buf.validate.field).string = {max_bytes: 191}];
+  int32 limit = 5 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 50
+  }];
+}
+
+message AgentDebugTurnReport {
+  string taskID = 1;
+  string conversationID = 2;
+  string contextID = 3;
+  string messageID = 4;
+  string resolvedVersionID = 5;
+  int64 revision = 6;
+  string versionStatus = 7;
+  string executionMode = 8;
+  string providerKind = 9;
+  string configSource = 10;
+  string state = 11;
+  int64 firstTokenLatencyMs = 12;
+  int64 latencyMs = 13;
+  int64 inputTokens = 14;
+  int64 outputTokens = 15;
+  int64 totalTokens = 16;
+  bool usageKnown = 17;
+  string errorCode = 18;
+  string createdAt = 19;
+}
+
+message GetAgentDebugReportReply {
+  repeated AgentDebugTurnReport data = 1;
+}
+
+message PublishMyMessageArtifactRequest {
+  string conversationID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  string messageID = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 191
+  }];
+  string kind = 3 [(buf.validate.field).string = {
+    in: [
+      "",
+      "markdown",
+      "ppt",
+      "json",
+      "text"
+    ]
+  }];
+  string title = 4 [(buf.validate.field).string = {max_len: 255}];
+  string idempotencyKey = 5 [(buf.validate.field).string = {max_bytes: 191}];
+}
+
+message ListMyArtifactsRequest {
+  string kind = 1 [(buf.validate.field).string = {
+    in: [
+      "",
+      "markdown",
+      "ppt",
+      "json",
+      "text"
+    ]
+  }];
+  string conversationID = 2 [(buf.validate.field).string = {max_bytes: 191}];
+  string after = 3 [(buf.validate.field).string = {max_len: 256}];
+  int32 limit = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message ListMyArtifactsReply {
+  repeated MyArtifactSummary data = 1;
+  string next = 2;
+}
+
+message GetMyArtifactRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+message SaveMyArtifactRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
+  optional string title = 3 [(buf.validate.field).string = {max_len: 255}];
+  string content = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 1048576
+  }];
+}
+
+message UpsertLibraryDocRequest {
+  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string libraryID = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string title = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  string mimeType = 4 [(buf.validate.field).string = {max_len: 127}];
+  string sourceURI = 5 [(buf.validate.field).string = {max_bytes: 1023}];
+  string content = 6 [(buf.validate.field).string = {max_len: 1048576}];
+  map<string, string> metadata = 7 [(buf.validate.field).map = {
+    max_pairs: 64
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 64
+      }
+    }
+    values: {
+      string: {
+        max_len: 256
+      }
+    }
+  }];
+  optional bool enabled = 8;
+}
+
+message RetryDocIndexRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+message LibraryDocSummary {
+  string id = 1;
+  string libraryID = 2;
+  string title = 3;
+  string mimeType = 4;
+  string contentHash = 5;
+  int64 sizeBytes = 6;
+  map<string, string> metadata = 7;
+  string indexStatus = 8;
+  string indexJobID = 9;
+  string indexError = 10;
+  int32 chunkCount = 11;
+  int64 revision = 12;
+  bool enabled = 13;
+  string updatedAt = 14;
+}
+
+message AccessibleLibrarySummary {
+  string id = 1;
+  string code = 2;
+  string title = 3;
+  string description = 4;
+  string categoryID = 5;
+  string metadataSchemaCode = 6;
+  string ragCollectionID = 7;
+  string retrievalProfileID = 8;
+  int32 docCount = 9;
+  bool official = 10;
+  bool enabled = 11;
+  string visibilityScope = 12;
+  string updatedAt = 13;
+}
+
+message ListAccessibleLibrariesRequest {
+  string categoryID = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string keyword = 2 [(buf.validate.field).string = {max_len: 128}];
+  string after = 3 [(buf.validate.field).string = {max_len: 256}];
+  int32 limit = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message ListAccessibleLibrariesReply {
+  repeated AccessibleLibrarySummary data = 1;
+  string next = 2;
+}
+
+message BindAgentLibraryRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string libraryID = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  int32 topK = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 30
+  }];
+  double minScore = 4 [(buf.validate.field).double = {
+    gte: 0
+    lte: 1
+  }];
+}
+
+message UnbindAgentLibraryRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string libraryID = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+message ListAgentLibrariesRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+message AgentLibrarySummary {
+  string id = 1;
+  string agentID = 2;
+  string libraryID = 3;
+  string libraryCode = 4;
+  string libraryTitle = 5;
+  bool official = 6;
+  bool libraryEnabled = 7;
+  int32 docCount = 8;
+  int32 topK = 9;
+  double minScore = 10;
+  string updatedAt = 11;
+}
+
+message ListAgentLibrariesReply {
+  repeated AgentLibrarySummary data = 1;
+}
+
+message KnowledgeTagSetFilter {
+  repeated string any = 1 [(buf.validate.field).repeated = {
+    max_items: 64
+    items: {
+      string: {
+        min_len: 1
+        max_len: 127
+      }
+    }
+  }];
+  repeated string all = 2 [(buf.validate.field).repeated = {
+    max_items: 64
+    items: {
+      string: {
+        min_len: 1
+        max_len: 127
+      }
+    }
+  }];
+  repeated string none = 3 [(buf.validate.field).repeated = {
+    max_items: 64
+    items: {
+      string: {
+        min_len: 1
+        max_len: 127
+      }
+    }
+  }];
+}
+
+message RetrieveAccessibleLibraryChunksRequest {
+  repeated string libraryIDs = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 20
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+  string query = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 4096
+  }];
+  int32 topK = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 30
+  }];
+  double minScore = 4 [(buf.validate.field).double = {
+    gte: 0
+    lte: 1
+  }];
+  KnowledgeTagSetFilter tagFilter = 5;
+}
+
+message RetrievedKnowledgeChunkItem {
+  string chunkID = 1;
+  string libraryID = 2;
+  string docID = 3;
+  string title = 4;
+  string content = 5;
+  double score = 6;
+  string citationMode = 7;
+}
+
+message RetrieveAccessibleLibraryChunksReply {
+  repeated RetrievedKnowledgeChunkItem data = 1;
+}
+
+message SetSkillVisibilityRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+  string visibilityScope = 2 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public"
+    ]
+  }];
+  repeated string visibleTenants = 3 [(buf.validate.field).repeated = {
+    max_items: 200
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+}
+
+message SkillVisibilityReply {
+  string id = 1;
+  string visibilityScope = 2;
+  repeated string visibleTenants = 3;
+}
+
+message AccessibleSkillSummary {
+  string id = 1;
+  string code = 2;
+  string versionID = 3;
+  string title = 4;
+  string description = 5;
+  string category = 6;
+  bool official = 7;
+  bool enabled = 8;
+  string visibilityScope = 9;
+  string updatedAt = 10;
+}
+
+message ListAccessibleSkillsRequest {
+  string category = 1 [(buf.validate.field).string = {max_len: 64}];
+  string keyword = 2 [(buf.validate.field).string = {max_len: 128}];
+  string after = 3 [(buf.validate.field).string = {max_len: 256}];
+  int32 limit = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message ListAccessibleSkillsReply {
+  repeated AccessibleSkillSummary data = 1;
+  string next = 2;
+}
+
+message BindAgentSkillRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string skillID = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  int32 sort = 3 [(buf.validate.field).int32 = {
+    gte: -10000
+    lte: 10000
+  }];
+}
+
+message UnbindAgentSkillRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string skillID = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+message ListAgentSkillsRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+message AgentSkillSummary {
+  string id = 1;
+  string agentID = 2;
+  string skillID = 3;
+  string skillCode = 4;
+  string skillTitle = 5;
+  string skillCategory = 6;
+  bool official = 7;
+  bool skillEnabled = 8;
+  int32 sort = 9;
+  string updatedAt = 10;
+}
+
+message ListAgentSkillsReply {
+  repeated AgentSkillSummary data = 1;
+}
+
+message UpsertOntologyAgentBindingRequest {
+  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string scopeType = 2 [(buf.validate.field).string = {
+    in: [
+      "catalog",
+      "domain"
+    ]
+  }];
+  string scopeID = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 64
+  }];
+  string agentID = 4 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string description = 5 [(buf.validate.field).string = {max_len: 255}];
+  optional bool enabled = 6;
+}
+
+message OntologyAgentBindingSummary {
+  string id = 1;
+  string scopeType = 2;
+  string scopeID = 3;
+  string agentID = 4;
+  string agentCode = 5;
+  string agentTitle = 6;
+  bool agentEnabled = 7;
+  string description = 8;
+  bool enabled = 9;
+  string updatedAt = 10;
+}
+
+message ListOntologyAgentBindingsRequest {
+  string scopeType = 1 [(buf.validate.field).string = {
+    in: [
+      "",
+      "catalog",
+      "domain"
+    ]
+  }];
+  string agentID = 2 [(buf.validate.field).string = {max_bytes: 63}];
+  string after = 3 [(buf.validate.field).string = {max_len: 191}];
+  int32 limit = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message ListOntologyAgentBindingsReply {
+  repeated OntologyAgentBindingSummary data = 1;
+  string next = 2;
+}
+
+message ListMyAgentCatalogRequest {
+  int32 limit = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message ListMyAgentCatalogReply {
+  repeated ConfigOption models = 1;
+  repeated AccessibleLibrarySummary libraries = 2;
+  repeated AccessibleSkillSummary skills = 3;
+  repeated AccessibleVoiceToneSummary voiceTones = 4;
+  repeated AccessibleDigitalHumanSummary digitalHumans = 5;
+}
+
+message MyAgentIDRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+message ListMyAgentsRequest {
+  string keyword = 1 [(buf.validate.field).string = {max_len: 128}];
+  string after = 2 [(buf.validate.field).string = {max_len: 191}];
+  int32 limit = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message MyAgentSummary {
+  string id = 1;
+  string code = 2;
+  string title = 3;
+  string description = 4;
+  string avatar = 5;
+  string category = 6;
+  string executionMode = 7;
+  bool enableA2UI = 8;
+  bool enabled = 9;
+  string publishedVersionID = 10;
+  string updatedAt = 11;
+}
+
+message ListMyAgentsReply {
+  repeated MyAgentSummary data = 1;
+  string next = 2;
+}
+
+message MyAgentDetail {
+  string id = 1;
+  string code = 2;
+  string title = 3;
+  string description = 4;
+  string avatar = 5;
+  string category = 6;
+  string openingMessage = 7;
+  string placeholder = 8;
+  repeated string suggestedQuestions = 9;
+  string executionMode = 10;
+  string modelID = 11;
+  string shareID = 12;
+  string configVersionID = 13;
+  string instruction = 14;
+  string agentsMD = 15;
+  bool enableA2UI = 16;
+  bool enabled = 17;
+  string publishedVersionID = 18;
+  repeated string libraryIDs = 19;
+  repeated string skillIDs = 20;
+  string updatedAt = 21;
+  repeated string voiceToneIDs = 22;
+  repeated string digitalHumanIDs = 23;
+}
+
+message SaveMyAgentRequest {
+  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string code = 2 [(buf.validate.field).string = {max_len: 127}];
+  string title = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+  string description = 4 [(buf.validate.field).string = {max_len: 500}];
+  string avatar = 5 [(buf.validate.field).string = {max_len: 512}];
+  string category = 6 [(buf.validate.field).string = {max_len: 64}];
+  string openingMessage = 7 [(buf.validate.field).string = {max_len: 2000}];
+  string placeholder = 8 [(buf.validate.field).string = {max_len: 255}];
+  repeated string suggestedQuestions = 9 [(buf.validate.field).repeated = {
+    max_items: 8
+    items: {
+      string: {max_len: 200}
+    }
+  }];
+  string executionMode = 10 [(buf.validate.field).string = {
+    in: [
+      "",
+      "model_direct",
+      "agent"
+    ]
+  }];
+  string modelID = 11 [(buf.validate.field).string = {max_bytes: 191}];
+  string shareID = 12 [(buf.validate.field).string = {max_bytes: 191}];
+  string configVersionID = 13 [(buf.validate.field).string = {max_bytes: 191}];
+  string instruction = 14 [(buf.validate.field).string = {max_len: 65536}];
+  string agentsMD = 15 [(buf.validate.field).string = {max_len: 65536}];
+  bool enableA2UI = 16;
+  optional bool enabled = 17;
+  repeated string libraryIDs = 18 [(buf.validate.field).repeated = {
+    max_items: 20
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+  repeated string skillIDs = 19 [(buf.validate.field).repeated = {
+    max_items: 20
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+  repeated string voiceToneIDs = 20 [(buf.validate.field).repeated = {
+    max_items: 20
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+  repeated string digitalHumanIDs = 21 [(buf.validate.field).repeated = {
+    max_items: 20
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+}
+
+message TestSpeechConfigRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string providerVoice = 2 [(buf.validate.field).string = {max_len: 191}];
+  string text = 3 [(buf.validate.field).string = {max_len: 200}];
+}
+
+message TestSpeechConfigReply {
+  bool ok = 1;
+  string kind = 2;
+  int64 latencyMs = 3;
+  int64 audioBytes = 4;
+  string message = 5;
+}
+
+message SetVoiceToneVisibilityRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string visibilityScope = 2 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public"
+    ]
+  }];
+  repeated string visibleTenants = 3 [(buf.validate.field).repeated = {
+    max_items: 200
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+}
+
+message VoiceToneVisibilityReply {
+  string id = 1;
+  string visibilityScope = 2;
+  repeated string visibleTenants = 3;
+}
+
+message ListAccessibleVoiceTonesRequest {
+  string language = 1 [(buf.validate.field).string = {max_len: 32}];
+  string gender = 2 [(buf.validate.field).string = {
+    in: [
+      "",
+      "female",
+      "male",
+      "neutral"
+    ]
+  }];
+  string keyword = 3 [(buf.validate.field).string = {max_len: 128}];
+  string after = 4 [(buf.validate.field).string = {max_len: 191}];
+  int32 limit = 5 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message AccessibleVoiceToneSummary {
+  string id = 1;
+  string code = 2;
+  string title = 3;
+  string description = 4;
+  string language = 5;
+  string gender = 6;
+  string encoding = 7;
+  int32 sampleRate = 8;
+  double speedRatio = 9;
+  double volumeRatio = 10;
+  double pitchRatio = 11;
+  string sampleAudioURL = 12;
+  bool official = 13;
+  string ownerTenantID = 14;
+  string updatedAt = 15;
+}
+
+message ListAccessibleVoiceTonesReply {
+  repeated AccessibleVoiceToneSummary data = 1;
+  string next = 2;
+}
+
+message BindAgentVoiceToneRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string voiceToneID = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  bool isDefault = 3;
+  int32 sort = 4 [(buf.validate.field).int32 = {
+    gte: -10000
+    lte: 10000
+  }];
+}
+
+message UnbindAgentVoiceToneRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string voiceToneID = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+message ListAgentVoiceTonesRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+message AgentVoiceToneSummary {
+  string id = 1;
+  string agentID = 2;
+  string voiceToneID = 3;
+  string voiceToneCode = 4;
+  string voiceToneTitle = 5;
+  string language = 6;
+  string gender = 7;
+  string encoding = 8;
+  int32 sampleRate = 9;
+  string sampleAudioURL = 10;
+  bool official = 11;
+  bool voiceToneEnabled = 12;
+  bool isDefault = 13;
+  int32 sort = 14;
+  string updatedAt = 15;
+}
+
+message ListAgentVoiceTonesReply {
+  repeated AgentVoiceToneSummary data = 1;
+}
+
+message SetDigitalHumanVisibilityRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string visibilityScope = 2 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public"
+    ]
+  }];
+  repeated string visibleTenants = 3 [(buf.validate.field).repeated = {
+    max_items: 200
+    items: {
+      string: {
+        min_len: 1
+        max_len: 63
+      }
+    }
+  }];
+}
+
+message DigitalHumanVisibilityReply {
+  string id = 1;
+  string visibilityScope = 2;
+  repeated string visibleTenants = 3;
+}
+
+message ListAccessibleDigitalHumansRequest {
+  string kind = 1 [(buf.validate.field).string = {
+    in: [
+      "",
+      "2d",
+      "glb",
+      "vrm"
+    ]
+  }];
+  string keyword = 2 [(buf.validate.field).string = {max_len: 128}];
+  string after = 3 [(buf.validate.field).string = {max_len: 191}];
+  int32 limit = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+
+message AccessibleDigitalHumanSummary {
+  string id = 1;
+  string code = 2;
+  string title = 3;
+  string description = 4;
+  string kind = 5;
+  string coverURL = 6;
+  string backgroundURL = 7;
+  string modelURL = 8;
+  string thinkingModelURL = 9;
+  string speakingModelURL = 10;
+  string defaultVoiceToneID = 11;
+  bool official = 12;
+  string ownerTenantID = 13;
+  string updatedAt = 14;
+}
+
+message ListAccessibleDigitalHumansReply {
+  repeated AccessibleDigitalHumanSummary data = 1;
+  string next = 2;
+}
+
+message BindAgentDigitalHumanRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string digitalHumanID = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  bool isDefault = 3;
+  int32 sort = 4 [(buf.validate.field).int32 = {
+    gte: -10000
+    lte: 10000
+  }];
+}
+
+message UnbindAgentDigitalHumanRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string digitalHumanID = 2 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+message ListAgentDigitalHumansRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+}
+
+message AgentDigitalHumanSummary {
+  string id = 1;
+  string agentID = 2;
+  string digitalHumanID = 3;
+  string digitalHumanCode = 4;
+  string digitalHumanTitle = 5;
+  string kind = 6;
+  string coverURL = 7;
+  string backgroundURL = 8;
+  string modelURL = 9;
+  string thinkingModelURL = 10;
+  string speakingModelURL = 11;
+  string defaultVoiceToneID = 12;
+  bool official = 13;
+  bool digitalHumanEnabled = 14;
+  bool isDefault = 15;
+  int32 sort = 16;
+  string updatedAt = 17;
+}
+
+message ListAgentDigitalHumansReply {
+  repeated AgentDigitalHumanSummary data = 1;
+}
+
+message AgentSpeechVoiceToneItem {
+  string voiceToneID = 1;
+  string code = 2;
+  string title = 3;
+  string language = 4;
+  string gender = 5;
+  string encoding = 6;
+  int32 sampleRate = 7;
+  double speedRatio = 8;
+  double volumeRatio = 9;
+  double pitchRatio = 10;
+  string sampleAudioURL = 11;
+  bool isDefault = 12;
+}
+
+message AgentSpeechDigitalHumanItem {
+  string digitalHumanID = 1;
+  string code = 2;
+  string title = 3;
+  string description = 4;
+  string kind = 5;
+  string coverURL = 6;
+  string backgroundURL = 7;
+  string modelURL = 8;
+  string thinkingModelURL = 9;
+  string speakingModelURL = 10;
+  string defaultVoiceToneID = 11;
+  bool isDefault = 12;
+}
+
+message GetMySpeechProfileRequest {
+  string publicationID = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string personalAgentID = 2 [(buf.validate.field).string = {max_len: 63}];
+}
+
+message AgentSpeechProfileReply {
+  string agentID = 1;
+  string publicationID = 2;
+  string defaultVoiceToneID = 3;
+  string defaultDigitalHumanID = 4;
+  bool ttsAvailable = 5;
+  bool asrAvailable = 6;
+  bool realtimeAvailable = 7;
+  repeated AgentSpeechVoiceToneItem voiceTones = 8;
+  repeated AgentSpeechDigitalHumanItem digitalHumans = 9;
+}
+
+message TextToSpeechRequest {
+  string agentID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+  }];
+  string voiceToneID = 2 [(buf.validate.field).string = {max_bytes: 63}];
+  string text = 3 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 16000
+  }];
+  string encoding = 4 [(buf.validate.field).string = {
+    in: [
+      "",
+      "mp3",
+      "wav",
+      "pcm",
+      "ogg_opus"
+    ]
+  }];
+  int32 sampleRate = 5 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 48000
+  }];
+  double speedRatio = 6 [(buf.validate.field).double = {
+    gte: 0
+    lte: 4
+  }];
+  double volumeRatio = 7 [(buf.validate.field).double = {
+    gte: 0
+    lte: 3
+  }];
+  double pitchRatio = 8 [(buf.validate.field).double = {
+    gte: 0
+    lte: 3
+  }];
+}
+
+message MyTextToSpeechRequest {
+  string publicationID = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string personalAgentID = 2 [(buf.validate.field).string = {max_len: 63}];
+  string voiceToneID = 3 [(buf.validate.field).string = {max_bytes: 63}];
+  string text = 4 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 16000
+  }];
+  string encoding = 5 [(buf.validate.field).string = {
+    in: [
+      "",
+      "mp3",
+      "wav",
+      "pcm",
+      "ogg_opus"
+    ]
+  }];
+  int32 sampleRate = 6 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 48000
+  }];
+  double speedRatio = 7 [(buf.validate.field).double = {
+    gte: 0
+    lte: 4
+  }];
+  double volumeRatio = 8 [(buf.validate.field).double = {
+    gte: 0
+    lte: 3
+  }];
+  double pitchRatio = 9 [(buf.validate.field).double = {
+    gte: 0
+    lte: 3
+  }];
+}
+
+message TextToSpeechReply {
+  string reqID = 1;
+  string voiceToneID = 2;
+  string encoding = 3;
+  string mimeType = 4;
+  int32 sampleRate = 5;
+  bytes audio = 6;
+  int64 durationMs = 7;
+}
+
+message CreateMySpeechSessionRequest {
+  string publicationID = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string personalAgentID = 2 [(buf.validate.field).string = {max_len: 63}];
+  repeated string scopes = 3 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 3
+    unique: true
+    items: {
+      string: {
+        in: [
+          "speech:tts",
+          "speech:asr",
+          "speech:realtime"
+        ]
+      }
+    }
+  }];
+  int32 ttlSeconds = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 300
+  }];
+}
+
+message CreateMySpeechSessionReply {
+  string accessToken = 1;
+  string jti = 2;
+  int64 expiresAt = 3;
+  int32 ttlSeconds = 4;
+  repeated string scopes = 5;
+}

@@ -1,0 +1,202 @@
+syntax = "proto3";
+package api.base.device;
+
+import "apicommon/v1/biz_call.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/zhixingdx/public/api/base/device/v1;device";
+option java_multiple_files = true;
+option java_package = "api.base.device";
+
+enum RecordingSource {
+  RECORDING_SOURCE_UNSPECIFIED = 0;
+  RECORDING_SOURCE_DEVICE = 1;
+  RECORDING_SOURCE_CLOUD = 2;
+}
+
+enum CameraAccessProtocol {
+  CAMERA_ACCESS_PROTOCOL_UNSPECIFIED = 0;
+  CAMERA_ACCESS_PROTOCOL_GB28181 = 1;
+  reserved 2;
+}
+
+message RegisterCameraRequest {
+  string deviceCode = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+  string name = 2 [(buf.validate.field).string = {min_len: 1, max_len: 64}];
+  string kind = 3 [(buf.validate.field).string = {in: ["", "ipc", "nvr"]}];
+  int32 channelCount = 4 [(buf.validate.field).int32 = {gte: 0, lte: 256}];
+  // 省略时沿用 GB/T 28181。
+  CameraAccessProtocol accessProtocol = 5 [(buf.validate.field).enum.defined_only = true];
+  reserved 6;
+}
+
+message CameraReference {
+  string deviceID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 32}];
+}
+
+message RegistrationReply {
+  string deviceID = 1;
+  string sipServerID = 2;
+  string sipDomain = 3;
+  string sipHost = 4;
+  uint32 sipPort = 5;
+  string sipDeviceID = 6;
+  string username = 7;
+  string password = 8;
+  // 云端已分配的 GB28181 通道，供 NVR 逐通道配置。
+  repeated RegistrationChannel channels = 9;
+  // 云端指定信令传输方式时返回 tcp 或 udp。
+  string sipTransport = 10;
+  CameraAccessProtocol accessProtocol = 11;
+  reserved 12;
+}
+
+message RegistrationChannel {
+  string sipChannelID = 1;
+  string name = 2;
+  int32 number = 3;
+}
+
+message CameraChannel {
+  string channelID = 1;
+  string name = 2;
+  bool online = 3;
+  bool supportsDeviceExport = 4;
+  bool supportsDevicePlayback = 5;
+}
+
+message CameraStatusReply {
+  string state = 1;
+  repeated CameraChannel channels = 2;
+}
+
+message CameraStreamRequest {
+  string deviceID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 32}];
+  string channelID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
+}
+
+message RecordingWindow {
+  string deviceID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 32}];
+  string channelID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
+  RecordingSource source = 3 [(buf.validate.field).enum = {defined_only: true, not_in: [0]}];
+  int64 startSec = 4 [(buf.validate.field).int64.gt = 0];
+  int64 endSec = 5 [(buf.validate.field).int64.gt = 0];
+}
+
+message RecordedInterval {
+  int64 startSec = 1;
+  int64 endSec = 2;
+}
+
+message RecordingTimeline {
+  repeated RecordedInterval data = 1;
+}
+
+message MediaSegment {
+  string url = 1;
+  string protocol = 2;
+  int64 startSec = 3;
+  int64 endSec = 4;
+  int64 offsetSec = 5;
+}
+
+message PlaybackReply {
+  repeated MediaSegment data = 1;
+}
+
+message ExportReference {
+  string taskID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 32}];
+}
+
+message ExportReply {
+  string taskID = 1;
+  string state = 2;
+  reserved 3;
+  reserved "objectKey";
+  repeated RecordedInterval coverage = 4;
+  string downloadURL = 5;
+}
+
+// 终端使用 terminal:<稳定终端标识>，云摄像头使用 RegisterCamera 返回的 deviceID。
+message ReportTerminalHeartbeatRequest {
+  string deviceID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 73}];
+}
+
+enum DevicePresenceState {
+  DEVICE_PRESENCE_STATE_UNSPECIFIED = 0;
+  DEVICE_PRESENCE_STATE_ONLINE = 1;
+  DEVICE_PRESENCE_STATE_OFFLINE = 2;
+  DEVICE_PRESENCE_STATE_UNKNOWN = 3;
+}
+
+message DevicePresence {
+  string deviceID = 1;
+  DevicePresenceState state = 2;
+  // 最后成功观测的 Unix 秒。尚未观测为 0。
+  int64 observedAtSec = 3;
+}
+
+message BatchGetDevicePresenceRequest {
+  repeated string deviceIDs = 1 [(buf.validate.field).repeated = {
+    min_items: 1,
+    max_items: 500,
+    items: {
+      string: {min_len: 1, max_len: 73}
+    }
+  }];
+}
+
+message BatchGetDevicePresenceReply {
+  repeated DevicePresence devices = 1;
+}
+
+// 省略范围时查询租户。service 统计整个服务；bizCall 统计 action，可进一步限定 biz_id。
+message CountOnlineDevicesRequest {
+  oneof scope {
+    string service = 1 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
+    api.apicommon.BizCall bizCall = 2;
+  }
+  // 仅分组统计可指定。每一页必须来自此令牌对应的快照，否则返回冲突。
+  optional string expectedSnapshotToken = 3 [(buf.validate.field).string = {min_len: 1, max_len: 64}];
+}
+
+message CountOnlineDevicesReply {
+  int64 onlineCount = 1;
+  int64 unknownCount = 2;
+  int64 asOfSec = 3;
+}
+
+message GetDevicePresenceReplayStateRequest {
+  string service = 1 [(buf.validate.field).string = {min_len: 1, max_len: 127}];
+}
+
+message DevicePresenceReplayState {
+  // 尚未建立分组时为空，重放中为正在构建的快照令牌。
+  string token = 1;
+  bool ready = 2;
+}
+
+// BEGIN 和 COMPLETE 按服务操作，ROW 重放一条完整归属；普通增量省略 replay。
+enum PresenceReplayPhase {
+  PRESENCE_REPLAY_PHASE_UNSPECIFIED = 0;
+  PRESENCE_REPLAY_PHASE_BEGIN = 1;
+  PRESENCE_REPLAY_PHASE_ROW = 2;
+  PRESENCE_REPLAY_PHASE_COMPLETE = 3;
+}
+
+message PresenceReplay {
+  PresenceReplayPhase phase = 1 [(buf.validate.field).enum = {defined_only: true, not_in: [0]}];
+  string token = 2 [(buf.validate.field).string = {min_len: 1, max_len: 64}];
+  // 替换已存在的快照或中断的恢复时，须指定原令牌。
+  string previousToken = 3 [(buf.validate.field).string.max_len = 64];
+}
+
+message SetDevicePresenceMembershipRequest {
+  string deviceID = 1 [(buf.validate.field).string.max_len = 73];
+  api.apicommon.BizCall bizCall = 2 [(buf.validate.field).required = true];
+  // 必须显式传入 true（绑定）或 false（解除）。
+  optional bool attached = 3;
+  PresenceReplay replay = 4;
+}
+
+message SetDevicePresenceMembershipReply {}

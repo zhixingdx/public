@@ -24,7 +24,7 @@ func (Cover) Fields() []ent.Field {
 			Annotations(ann.Field{
 				PbIndex:   218,
 				S3Presign: true,
-				Validate:  "{max_len:2047}",
+				Validate:  "{max_bytes:2047}",
 				Query: ann.FieldQuery{
 					Disabled: true,
 				},

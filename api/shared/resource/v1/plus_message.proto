@@ -18,8 +18,8 @@ message PersonalKey {
     ]
   }];
   string id = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
 }
 message PersonalSelection {
@@ -31,7 +31,7 @@ message PersonalSelection {
       "tag"
     ]
   }];
-  string parentID = 2 [(buf.validate.field).string.max_len = 15];
+  string parentID = 2 [(buf.validate.field).string.max_bytes = 15];
   bool trash = 3;
   int32 page = 4 [(buf.validate.field).int32 = {
     gte: 0
@@ -54,15 +54,15 @@ message PersonalWrite {
     min_len: 1
     max_len: 191
   }];
-  optional string parentID = 3 [(buf.validate.field).string.max_len = 15];
+  optional string parentID = 3 [(buf.validate.field).string.max_bytes = 15];
   optional string markdown = 4 [(buf.validate.field).string.max_bytes = 1048576];
   optional bool staffReadable = 5;
   optional string color = 6 [(buf.validate.field).string.max_len = 32];
 }
 message EditPersonalRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
   int64 expectedRevision = 2 [(buf.validate.field).int64.gt = 0];
   PersonalWrite value = 3 [(buf.validate.field).required = true];
@@ -88,10 +88,10 @@ message PersonalPage {
 }
 message FileCopyRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
-  string folderID = 2 [(buf.validate.field).string.max_len = 15];
+  string folderID = 2 [(buf.validate.field).string.max_bytes = 15];
   string name = 3 [(buf.validate.field).string = {
     min_len: 1
     max_len: 191
@@ -104,8 +104,8 @@ message FileTagRequest {
     unique: true
     items: {
       string: {
-        min_len: 1
-        max_len: 15
+        min_bytes: 1
+        max_bytes: 15
       }
     }
   }];
@@ -125,7 +125,7 @@ message StartUploadRequest {
     min_len: 1
     max_len: 191
   }];
-  string folderID = 2 [(buf.validate.field).string.max_len = 15];
+  string folderID = 2 [(buf.validate.field).string.max_bytes = 15];
 }
 message UploadPermit {
   string ticketID = 1;
@@ -134,8 +134,8 @@ message UploadPermit {
 }
 message ResourceKey {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
 }
 message DownloadPermit {
@@ -151,7 +151,7 @@ message NoteSession {
   bool canWrite = 5;
 }
 message CategoryInput {
-  string id = 1 [(buf.validate.field).string.max_len = 15];
+  string id = 1 [(buf.validate.field).string.max_bytes = 15];
   string name = 2 [(buf.validate.field).string = {
     min_len: 1
     max_len: 191
@@ -169,7 +169,7 @@ message CategoryPage {
   bool hasMore = 2;
 }
 message LibrarySelection {
-  string categoryID = 1 [(buf.validate.field).string.max_len = 15];
+  string categoryID = 1 [(buf.validate.field).string.max_bytes = 15];
   int32 page = 2 [(buf.validate.field).int32 = {
     gte: 0
     lte: 10000
@@ -177,13 +177,13 @@ message LibrarySelection {
 }
 message SubmitFileRequest {
   string fileID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
   int64 expectedRevision = 2 [(buf.validate.field).int64.gt = 0];
   string categoryID = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
   string audience = 4 [(buf.validate.field).string = {
     in: [
@@ -230,8 +230,8 @@ message LibraryPage {
 }
 message WithdrawRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
   int64 expectedRevision = 2 [(buf.validate.field).int64.gt = 0];
 }

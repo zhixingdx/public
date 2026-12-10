@@ -5,6 +5,7 @@ module github.com/zhixingdx/public/ent
 go 1.26.0
 
 require (
+	ariga.io/atlas v1.0.0
 	entgo.io/ent v0.14.6
 	github.com/go-sql-driver/mysql v1.10.0
 	github.com/lib/pq v1.12.3
@@ -40,7 +41,6 @@ require (
 )
 
 require (
-	ariga.io/atlas v1.0.0 // indirect
 	cel.dev/expr v0.25.2 // indirect
 	filippo.io/edwards25519 v1.2.0 // indirect
 	github.com/agext/levenshtein v1.2.3 // indirect

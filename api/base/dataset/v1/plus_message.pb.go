@@ -485,7 +485,7 @@ const file_base_dataset_v1_plus_message_proto_rawDesc = "" +
 	"\x14SetVisibilityRequest\x12=\n" +
 	"\x04kind\x18\x01 \x01(\tB)\xbaH&r$R\n" +
 	"dictionaryR\x06objectR\x06schemaR\x06regionR\x04kind\x12\x19\n" +
-	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x02id\x12Q\n" +
+	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12Q\n" +
 	"\x0fvisibilityScope\x18\x03 \x01(\tB'\xbaH$r\"R\binternalR\atenantsR\x05crossR\x06publicR\x0fvisibilityScope\x129\n" +
 	"\x0evisibleTenants\x18\x04 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xe8\a\"\x06r\x04\x10\x01\x18?R\x0evisibleTenants\"\xa4\x01\n" +
 	"\x12ReadDatasetRequest\x125\n" +
@@ -506,7 +506,7 @@ const file_base_dataset_v1_plus_message_proto_rawDesc = "" +
 	"\x06schema\x18\b \x01(\v2\x17.google.protobuf.StructR\x06schema\"\x87\x01\n" +
 	"\x15RegionChildrenRequest\x12'\n" +
 	"\n" +
-	"parentCode\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\n" +
+	"parentCode\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x1fR\n" +
 	"parentCode\x12 \n" +
 	"\x05limit\x18\x02 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xfa\x01(\x00R\x05limit\x12#\n" +

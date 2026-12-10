@@ -53,7 +53,7 @@ message RestoreFormConfRequest {
 
 // EntryKey 按稳定 ID 或租户内唯一名称定位门户公开或参与记录。
 message EntryKey {
-  string id = 1 [(buf.validate.field).string = {max_len: 128}];
+  string id = 1 [(buf.validate.field).string = {max_bytes: 128}];
   string name = 2 [(buf.validate.field).string = {max_len: 128}];
 }
 
@@ -115,8 +115,8 @@ message EntryView {
 // AnswerInput 提交或修改活动报名与收集答卷载荷。
 message AnswerInput {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 128
+    min_bytes: 1
+    max_bytes: 128
   }];
   string expectedSchemaVersionID = 2 [(buf.validate.field).string = {max_len: 128}];
   google.protobuf.Struct content = 3 [

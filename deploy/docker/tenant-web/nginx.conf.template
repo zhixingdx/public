@@ -2,6 +2,23 @@ map $uri $calendar_request_key {
     default "";
     ~^/api/shared/calendar/portal/ $http_idempotency_key;
 }
+# 仅 A2A 入口转发协议协商头；其他业务继续使用各自的头白名单。
+map $uri $ai_accept {
+    default "";
+    ~^/api/shared/ai/portal/(?:agent|agentPublication)/ $http_accept;
+}
+map $uri $ai_version {
+    default "";
+    ~^/api/shared/ai/portal/(?:agent|agentPublication)/ $http_a2a_version;
+}
+map $uri $ai_extensions {
+    default "";
+    ~^/api/shared/ai/portal/(?:agent|agentPublication)/ $http_a2a_extensions;
+}
+map $uri $ai_access_token {
+    default "";
+    ~^/api/shared/ai/portal/ $http_x_md_global_shared_ai_access_token;
+}
 map $uri $upstream_host {
     default $proxy_host;
     ~^/api/shared/frontend/portal/public/ $host;
@@ -15,8 +32,9 @@ map $uri $resource_tenant {
     default "";
     # 仅员工态业务 Portal 转发当前单位；平台用户与选单位前入口不注入租户标识。
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
+    ~^/api/shared/facility/portal/(?:pairing/(?:begin|poll)|preRegistration/claim|terminal/(?:heartbeat|aiToken))$ "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:approval|task|calendar|payment|frontend|content|resource|operations)/portal/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|approval|task|calendar|payment|frontend|content|resource|operations|facility)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/tenant/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
 # 渠道读取使用部署的站点身份，宿主可显式读取 default 作为回退。
@@ -26,7 +44,7 @@ map $arg_name $profile_realm {
 }
 map $uri $resource_realm {
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:approval|task|calendar|payment|frontend|content|resource|operations)/portal/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|approval|task|calendar|payment|frontend|content|resource|operations|facility)/portal/ $http_x_md_global_realm;
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
     /api/base/stat/portal/statQuery/exec "${TENANT_WEB_REALM}";
@@ -49,6 +67,10 @@ server {
     proxy_pass_request_headers off;
     proxy_set_header Host $upstream_host;
     proxy_set_header Content-Type $http_content_type;
+    proxy_set_header Accept $ai_accept;
+    proxy_set_header A2A-Version $ai_version;
+    proxy_set_header A2A-Extensions $ai_extensions;
+    proxy_set_header X-Md-Global-Shared-Ai-Access-Token $ai_access_token;
     proxy_set_header Authorization $http_authorization;
     proxy_set_header User-Agent $http_user_agent;
     proxy_set_header Idempotency-Key $calendar_request_key;
@@ -169,6 +191,32 @@ server {
         set $service shared-operations:12103;
         proxy_pass http://$service;
     }
+    location ~ ^/api/shared/ai/portal/speech/(?:tts|asr|realtime)/ws$ {
+        set $service shared-ai:12105;
+        proxy_http_version 1.1;
+        proxy_set_header Host $upstream_host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Sec-WebSocket-Key $http_sec_websocket_key;
+        proxy_set_header Sec-WebSocket-Version $http_sec_websocket_version;
+        proxy_set_header Sec-WebSocket-Protocol $http_sec_websocket_protocol;
+        proxy_set_header Origin $http_origin;
+        proxy_set_header Authorization $http_authorization;
+        proxy_set_header X-Md-Global-Shared-Ai-Access-Token $ai_access_token;
+        proxy_set_header X-Md-Global-Language $http_x_md_global_language;
+        proxy_set_header X-Md-Global-Realm $resource_realm;
+        proxy_set_header X-Md-Global-Tenantid $resource_tenant;
+        proxy_set_header X-Md-Global-App $menu_app;
+        proxy_buffering off;
+        proxy_read_timeout 10m;
+        proxy_pass http://$service;
+    }
+    location /api/shared/ai/portal/ {
+        set $service shared-ai:12105;
+        proxy_buffering off;
+        proxy_read_timeout 10m;
+        proxy_pass http://$service;
+    }
     location /api/shared/resource/portal/ {
         set $service shared-resource:12108;
         proxy_pass http://$service;
@@ -183,6 +231,10 @@ server {
     }
     location /api/shared/approval/portal/ {
         set $service shared-approval:12106;
+        proxy_pass http://$service;
+    }
+    location /api/shared/facility/portal/ {
+        set $service shared-facility:12113;
         proxy_pass http://$service;
     }
     location /api/ { return 404; }

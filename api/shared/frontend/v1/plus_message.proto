@@ -32,7 +32,7 @@ message GenerateQRCodeRequest {
 
 // AppViewContentRequest 按应用内稳定路径读取当前发布或显式指定的页面版本。
 message AppViewContentRequest {
-  string appID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string appID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   optional string viewVersionID = 2 [(buf.validate.field).string = {max_len: 15}];
   string path = 3 [(buf.validate.field).string = {min_len: 1, max_len: 256}];
 }
@@ -88,21 +88,21 @@ message ObjectContentReply {
 // ResourceAccessRequest 切换租户资源的私有/公开可见范围。
 message ResourceAccessRequest {
   string resource = 1 [(buf.validate.field).string = {min_len: 1, max_len: 32}];
-  string id = 2 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   bool public = 3;
 }
 
 // ResourceStateRequest 切换租户资源的启停状态。
 message ResourceStateRequest {
   string resource = 1 [(buf.validate.field).string = {min_len: 1, max_len: 32}];
-  string id = 2 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   bool enabled = 3;
 }
 
 // ResourceRequest 标识待归档删除的空资源 ID 或待恢复的中央归档记录 ID。
 message ResourceRequest {
   string resource = 1 [(buf.validate.field).string = {min_len: 1, max_len: 32}];
-  string id = 2 [(buf.validate.field).string = {min_len: 1, max_len: 128}];
+  string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
 }
 
 // PortalEntityAPIConfig 只公开同源 Portal 操作，不携带请求头或传输覆盖选项。
@@ -140,7 +140,7 @@ message ViewEntityContentReply {
 
 // BindableSchemaVersionRequest 查询当前租户可用于新绑定的已发布 Schema 版本（兼容 0 默认值并限制深偏移）。
 message BindableSchemaVersionRequest {
-  string dataSchemaID = 1 [(buf.validate.field).string = {max_len: 15}];
+  string dataSchemaID = 1 [(buf.validate.field).string = {max_bytes: 15}];
   string keyword = 2 [(buf.validate.field).string = {max_len: 127}];
   int32 page = 3 [(buf.validate.field).int32 = {gte: 0, lte: 1000}];
   int32 pageSize = 4 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
@@ -177,7 +177,7 @@ message ObjectDataReply {
 message SaveObjectDataRequest {
   string versionID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
   string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
-  string schemaVersionID = 3 [(buf.validate.field).string = {max_len: 15}];
+  string schemaVersionID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   google.protobuf.Struct content = 4 [(buf.validate.field).required = true];
   map<string, google.protobuf.Struct> contentI18n = 5 [(buf.validate.field).map = {
     max_pairs: 32,

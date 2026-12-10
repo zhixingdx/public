@@ -1444,7 +1444,7 @@ const file_base_rtc_v1_plus_message_proto_rawDesc = "" +
 	"\xbaH\ar\x05\x10\x01(\xff\x01R\x04name\x12+\n" +
 	"\fvisitorLimit\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\fvisitorLimit\"\x8c\x03\n" +
 	"\x1aIssueRoomCredentialRequest\x12!\n" +
-	"\x06roomID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x06roomID\x12;\n" +
+	"\x06roomID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06roomID\x12;\n" +
 	"\x13participantTenantID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01(?R\x13participantTenantID\x123\n" +
 	"\x0fparticipantType\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01(\x1fR\x0fparticipantType\x12/\n" +
 	"\rparticipantID\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01(\x7fR\rparticipantID\x12\x18\n" +
@@ -1457,7 +1457,7 @@ const file_base_rtc_v1_plus_message_proto_rawDesc = "" +
 	"exemptSeat\x18\b \x01(\bR\n" +
 	"exemptSeat\x12'\n" +
 	"\n" +
-	"sessionKey\x18\t \x01(\tB\a\xbaH\x04r\x02\x18?R\n" +
+	"sessionKey\x18\t \x01(\tB\a\xbaH\x04r\x02(?R\n" +
 	"sessionKey\"r\n" +
 	"\x14VolcengineCredential\x12\x14\n" +
 	"\x05appID\x18\x01 \x01(\tR\x05appID\x12\x16\n" +
@@ -1485,12 +1485,12 @@ const file_base_rtc_v1_plus_message_proto_rawDesc = "" +
 	"ttlSeconds\x18\x04 \x01(\rB\a\xbaH\x04*\x02 \x00R\n" +
 	"ttlSeconds\"]\n" +
 	"\x11RoomMemberRequest\x12!\n" +
-	"\x06roomID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x06roomID\x12%\n" +
+	"\x06roomID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06roomID\x12%\n" +
 	"\bmemberID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\bmemberID\"\xe6\x02\n" +
 	"\x13RoomPresenceRequest\x12?\n" +
 	"\x06member\x18\x01 \x01(\v2\x1f.api.base.rtc.RoomMemberRequestB\x06\xbaH\x03\xc8\x01\x01R\x06member\x12)\n" +
 	"\n" +
-	"sessionKey\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\n" +
+	"sessionKey\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
 	"sessionKey\x12#\n" +
 	"\bsequence\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\bsequence\x12\x16\n" +
 	"\x06online\x18\x04 \x01(\bR\x06online\x12%\n" +
@@ -1507,8 +1507,8 @@ const file_base_rtc_v1_plus_message_proto_rawDesc = "" +
 	"\acommand\x18\x03 \x01(\tB\xa7\x01\xbaH\xa3\x01r\xa0\x01R\x0erequestPublishR\rcancelPublishR\fallowPublishR\vdenyPublishR\frequestShareR\vcancelShareR\n" +
 	"allowShareR\tdenyShareR\x04muteR\x06unmuteR\tcameraOffR\bcameraOnR\x06removeR\areadmitR\acommand\"{\n" +
 	"\x12RoomMembersRequest\x12!\n" +
-	"\x06roomID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x06roomID\x12!\n" +
-	"\aafterID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\aafterID\x12\x1f\n" +
+	"\x06roomID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06roomID\x12!\n" +
+	"\aafterID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\aafterID\x12\x1f\n" +
 	"\x05limit\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01R\x05limit\"\xe7\x03\n" +
 	"\x0fRoomMemberState\x12\x1a\n" +
 	"\bmemberID\x18\x01 \x01(\tR\bmemberID\x12 \n" +
@@ -1533,7 +1533,7 @@ const file_base_rtc_v1_plus_message_proto_rawDesc = "" +
 	"\amembers\x18\x01 \x03(\v2\x1d.api.base.rtc.RoomMemberStateR\amembers\x12 \n" +
 	"\vnextAfterID\x18\x02 \x01(\tR\vnextAfterID\"\x89\x01\n" +
 	"\x1aListPublishRequestsRequest\x12!\n" +
-	"\x06roomID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x06roomID\x12'\n" +
+	"\x06roomID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06roomID\x12'\n" +
 	"\n" +
 	"afterOrder\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\n" +
 	"afterOrder\x12\x1f\n" +
@@ -1542,16 +1542,16 @@ const file_base_rtc_v1_plus_message_proto_rawDesc = "" +
 	"\amembers\x18\x01 \x03(\v2\x1d.api.base.rtc.RoomMemberStateR\amembers\x12&\n" +
 	"\x0enextAfterOrder\x18\x02 \x01(\x03R\x0enextAfterOrder\"\xbb\x02\n" +
 	"\x13LeavePublishRequest\x12!\n" +
-	"\x06roomID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x06roomID\x12;\n" +
+	"\x06roomID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06roomID\x12;\n" +
 	"\x13participantTenantID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01(?R\x13participantTenantID\x123\n" +
 	"\x0fparticipantType\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01(\x1fR\x0fparticipantType\x12/\n" +
 	"\rparticipantID\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01(\x7fR\rparticipantID\x12)\n" +
 	"\n" +
-	"sessionKey\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01(?R\n" +
+	"sessionKey\x18\x05 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
 	"sessionKey\x123\n" +
 	"\x10expectedRevision\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\"{\n" +
 	"\x15StartRecordingRequest\x12!\n" +
-	"\x06roomID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\x06roomID\x12?\n" +
+	"\x06roomID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06roomID\x12?\n" +
 	"\abizCall\x18\x02 \x01(\v2\x1d.api.apicommon.BizCallRequestB\x06\xbaH\x03\xc8\x01\x01R\abizCall\"F\n" +
 	"\x17RecordingCommandRequest\x12+\n" +
 	"\vrecordingID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\vrecordingID\"e\n" +

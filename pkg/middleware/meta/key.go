@@ -8,7 +8,15 @@ const (
 
 const staffIDKey = "staff-id"
 const userIDKey = "user-id"
+const memberIDKey = "member-id"
+const identityKey = "identity"
 const studentIDKey = "student-id"
+
+// MemberIDHeader 是跨服务传递租户成员 ID 的标准 gRPC metadata 键。
+const MemberIDHeader = globalPrefix + memberIDKey
+
+// IdentityHeader 是前端指定或跨服务传递当前成员身份代码的请求头与 metadata 键。
+const IdentityHeader = globalPrefix + identityKey
 
 // 租户 ID
 const tenantIDKey = "tenantid"

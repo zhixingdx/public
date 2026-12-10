@@ -26,7 +26,7 @@ func (IDCard) Fields() []ent.Field {
 				ann.Field{
 					PbIndex:     249,
 					MaskEncrypt: utils.MaskTypeIDCard,
-					Validate:    "{max_len:18}",
+					Validate:    "{max_bytes:18}",
 					Query: ann.FieldQuery{
 						NotEq: true,
 						In:    true,

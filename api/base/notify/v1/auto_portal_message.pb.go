@@ -1558,7 +1558,7 @@ type QueryMailRecordPortalRequest struct {
 	Destination []string `protobuf:"bytes,6,rep,name=destination,proto3" json:"destination,omitempty"`
 	// 响应
 	Response *string `protobuf:"bytes,7,opt,name=response,proto3,oneof" json:"response,omitempty"`
-	// 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
+	// 发起者类型：user、staff 或认证服务 service 取值:user,member,staff,service
 	ActorType *string `protobuf:"bytes,10,opt,name=actorType,proto3,oneof" json:"actorType,omitempty"`
 	// 发起人员或认证服务的 ID
 	ActorID *string `protobuf:"bytes,11,opt,name=actorID,proto3,oneof" json:"actorID,omitempty"`
@@ -1810,7 +1810,7 @@ type ListMailRecordPortalRequest struct {
 	Destination []string `protobuf:"bytes,6,rep,name=destination,proto3" json:"destination,omitempty"`
 	// 响应
 	Response *string `protobuf:"bytes,7,opt,name=response,proto3,oneof" json:"response,omitempty"`
-	// 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
+	// 发起者类型：user、staff 或认证服务 service 取值:user,member,staff,service
 	ActorType *string `protobuf:"bytes,10,opt,name=actorType,proto3,oneof" json:"actorType,omitempty"`
 	// 发起人员或认证服务的 ID
 	ActorID *string `protobuf:"bytes,11,opt,name=actorID,proto3,oneof" json:"actorID,omitempty"`
@@ -3564,7 +3564,7 @@ type QuerySmsRecordPortalRequest struct {
 	Receiver *string `protobuf:"bytes,8,opt,name=receiver,proto3,oneof" json:"receiver,omitempty"`
 	// 响应
 	Response *string `protobuf:"bytes,9,opt,name=response,proto3,oneof" json:"response,omitempty"`
-	// 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
+	// 发起者类型：user、staff 或认证服务 service 取值:user,member,staff,service
 	ActorType *string `protobuf:"bytes,10,opt,name=actorType,proto3,oneof" json:"actorType,omitempty"`
 	// 发起人员或认证服务的 ID
 	ActorID *string `protobuf:"bytes,11,opt,name=actorID,proto3,oneof" json:"actorID,omitempty"`
@@ -3852,7 +3852,7 @@ type ListSmsRecordPortalRequest struct {
 	Receiver *string `protobuf:"bytes,8,opt,name=receiver,proto3,oneof" json:"receiver,omitempty"`
 	// 响应
 	Response *string `protobuf:"bytes,9,opt,name=response,proto3,oneof" json:"response,omitempty"`
-	// 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
+	// 发起者类型：user、staff 或认证服务 service 取值:user,member,staff,service
 	ActorType *string `protobuf:"bytes,10,opt,name=actorType,proto3,oneof" json:"actorType,omitempty"`
 	// 发起人员或认证服务的 ID
 	ActorID *string `protobuf:"bytes,11,opt,name=actorID,proto3,oneof" json:"actorID,omitempty"`
@@ -4394,24 +4394,22 @@ const file_base_notify_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x1aOneMailConfigPortalRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
 	"\x1cMultiMailConfigPortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa0\a\n" +
-	"\x1aAddMailConfigPortalRequest\x12\x1e\n" +
-	"\x04name\x18\x02 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\x04name\x12\x1e\n" +
-	"\x04kind\x18\x03 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18\x0fR\x04kind\x12(\n" +
-	"\bprovider\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\bprovider\x88\x01\x01\x12(\n" +
-	"\bendpoint\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x01R\bendpoint\x88\x01\x01\x12$\n" +
-	"\x06region\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x02R\x06region\x88\x01\x01\x12 \n" +
-	"\x04host\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x03R\x04host\x88\x01\x01\x12$\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xca\a\n" +
+	"\x1aAddMailConfigPortalRequest\x12F\n" +
+	"\x04name\x18\x02 \x01(\tB2\xbaH/\xc8\x01\x01r*\x10\x01\x18?2$[^\t-\r \u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]R\x04name\x12 \n" +
+	"\x04kind\x18\x03 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x0fR\x04kind\x12(\n" +
+	"\bprovider\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?H\x00R\bprovider\x88\x01\x01\x12(\n" +
+	"\bendpoint\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x01R\bendpoint\x88\x01\x01\x12$\n" +
+	"\x06region\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x02R\x06region\x88\x01\x01\x12 \n" +
+	"\x04host\x18\a \x01(\tB\a\xbaH\x04r\x02(\x7fH\x03R\x04host\x88\x01\x01\x12$\n" +
 	"\x04port\x18\b \x01(\x05B\v\xbaH\b\x1a\x06\x18\xff\xff\x03(\x01H\x04R\x04port\x88\x01\x01\x12 \n" +
-	"\x04user\x18\t \x01(\tB\a\xbaH\x04r\x02\x18?H\x05R\x04user\x88\x01\x01\x12(\n" +
+	"\x04user\x18\t \x01(\tB\a\xbaH\x04r\x02(?H\x05R\x04user\x88\x01\x01\x12(\n" +
 	"\bpassword\x18\n" +
 	" \x01(\tB\a\xbaH\x04r\x02\x18?H\x06R\bpassword\x88\x01\x01\x12$\n" +
-	"\x06sender\x18\v \x01(\tB\a\xbaH\x04r\x02\x18?H\aR\x06sender\x88\x01\x01\x12U\n" +
+	"\x06sender\x18\v \x01(\tB\a\xbaH\x04r\x02(?H\aR\x06sender\x88\x01\x01\x12U\n" +
 	"\btemplate\x18\f \x03(\v29.api.base.notify.AddMailConfigPortalRequest.TemplateEntryR\btemplate\x12j\n" +
 	"\x0ftemplateContent\x18\r \x03(\v2@.api.base.notify.AddMailConfigPortalRequest.TemplateContentEntryR\x0ftemplateContent\x12)\n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\bR\bsecretID\x88\x01\x01\x12,\n" +
+	"\bsecretID\x18\xd3\x01 \x01(\tB\a\xbaH\x04r\x02(\x7fH\bR\bsecretID\x88\x01\x01\x12,\n" +
 	"\tsecretKey\x18\xd4\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\tR\tsecretKey\x88\x01\x01\x1a;\n" +
 	"\rTemplateEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -4431,25 +4429,25 @@ const file_base_notify_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"_secretKey\"l\n" +
 	"\x1fBatchAddMailConfigPortalRequest\x12I\n" +
-	"\x04data\x18\x01 \x03(\v2+.api.base.notify.AddMailConfigPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xdd\b\n" +
+	"\x04data\x18\x01 \x03(\v2+.api.base.notify.AddMailConfigPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x87\t\n" +
 	"\x1bEditMailConfigPortalRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
-	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x04name\x88\x01\x01\x12 \n" +
-	"\x04kind\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x01R\x04kind\x88\x01\x01\x12(\n" +
-	"\bprovider\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?H\x02R\bprovider\x88\x01\x01\x12(\n" +
-	"\bendpoint\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x03R\bendpoint\x88\x01\x01\x12$\n" +
-	"\x06region\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x04R\x06region\x88\x01\x01\x12 \n" +
-	"\x04host\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x05R\x04host\x88\x01\x01\x12$\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12H\n" +
+	"\x04name\x18\x02 \x01(\tB/\xbaH,r*\x10\x01\x18?2$[^\t-\r \u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]H\x00R\x04name\x88\x01\x01\x12\"\n" +
+	"\x04kind\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fH\x01R\x04kind\x88\x01\x01\x12(\n" +
+	"\bprovider\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?H\x02R\bprovider\x88\x01\x01\x12(\n" +
+	"\bendpoint\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x03R\bendpoint\x88\x01\x01\x12$\n" +
+	"\x06region\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x04R\x06region\x88\x01\x01\x12 \n" +
+	"\x04host\x18\a \x01(\tB\a\xbaH\x04r\x02(\x7fH\x05R\x04host\x88\x01\x01\x12$\n" +
 	"\x04port\x18\b \x01(\x05B\v\xbaH\b\x1a\x06\x18\xff\xff\x03(\x01H\x06R\x04port\x88\x01\x01\x12 \n" +
-	"\x04user\x18\t \x01(\tB\a\xbaH\x04r\x02\x18?H\aR\x04user\x88\x01\x01\x12(\n" +
+	"\x04user\x18\t \x01(\tB\a\xbaH\x04r\x02(?H\aR\x04user\x88\x01\x01\x12(\n" +
 	"\bpassword\x18\n" +
 	" \x01(\tB\a\xbaH\x04r\x02\x18?H\bR\bpassword\x88\x01\x01\x12$\n" +
-	"\x06sender\x18\v \x01(\tB\a\xbaH\x04r\x02\x18?H\tR\x06sender\x88\x01\x01\x12V\n" +
+	"\x06sender\x18\v \x01(\tB\a\xbaH\x04r\x02(?H\tR\x06sender\x88\x01\x01\x12V\n" +
 	"\btemplate\x18\f \x03(\v2:.api.base.notify.EditMailConfigPortalRequest.TemplateEntryR\btemplate\x12A\n" +
 	"\x1btemplateIgnoreUpdateIfEmpty\x18\xe5\x05 \x01(\bR\x1btemplateIgnoreUpdateIfEmpty\x12k\n" +
 	"\x0ftemplateContent\x18\r \x03(\v2A.api.base.notify.EditMailConfigPortalRequest.TemplateContentEntryR\x0ftemplateContent\x12O\n" +
 	"\"templateContentIgnoreUpdateIfEmpty\x18\xf9\x05 \x01(\bR\"templateContentIgnoreUpdateIfEmpty\x12)\n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\n" +
+	"\bsecretID\x18\xd3\x01 \x01(\tB\a\xbaH\x04r\x02(\x7fH\n" +
 	"R\bsecretID\x88\x01\x01\x12,\n" +
 	"\tsecretKey\x18\xd4\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\vR\tsecretKey\x88\x01\x01\x1a;\n" +
 	"\rTemplateEntry\x12\x10\n" +
@@ -4648,15 +4646,15 @@ const file_base_notify_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x1aOneMailRecordPortalRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\":\n" +
 	"\x1cMultiMailRecordPortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xcd\b\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xd5\b\n" +
 	"\x1cQueryMailRecordPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06config\x18\x02 \x01(\tH\x01R\x06config\x88\x01\x01\x12\x1f\n" +
 	"\btemplate\x18\x04 \x01(\tH\x02R\btemplate\x88\x01\x01\x12 \n" +
 	"\vdestination\x18\x06 \x03(\tR\vdestination\x12\x1f\n" +
-	"\bresponse\x18\a \x01(\tH\x03R\bresponse\x88\x01\x01\x12>\n" +
+	"\bresponse\x18\a \x01(\tH\x03R\bresponse\x88\x01\x01\x12F\n" +
 	"\tactorType\x18\n" +
-	" \x01(\tB\x1b\xbaH\x18r\x16R\x04userR\x05staffR\aserviceH\x04R\tactorType\x88\x01\x01\x12\x1d\n" +
+	" \x01(\tB#\xbaH r\x1eR\x04userR\x06memberR\x05staffR\aserviceH\x04R\tactorType\x88\x01\x01\x12\x1d\n" +
 	"\aactorID\x18\v \x01(\tH\x05R\aactorID\x88\x01\x01\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x06R\n" +
@@ -4700,15 +4698,15 @@ const file_base_notify_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_createTimeLtB\x10\n" +
 	"\x0e_createTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xcf\b\n" +
+	"\a_offset\"\xd7\b\n" +
 	"\x1bListMailRecordPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06config\x18\x02 \x01(\tH\x01R\x06config\x88\x01\x01\x12\x1f\n" +
 	"\btemplate\x18\x04 \x01(\tH\x02R\btemplate\x88\x01\x01\x12 \n" +
 	"\vdestination\x18\x06 \x03(\tR\vdestination\x12\x1f\n" +
-	"\bresponse\x18\a \x01(\tH\x03R\bresponse\x88\x01\x01\x12>\n" +
+	"\bresponse\x18\a \x01(\tH\x03R\bresponse\x88\x01\x01\x12F\n" +
 	"\tactorType\x18\n" +
-	" \x01(\tB\x1b\xbaH\x18r\x16R\x04userR\x05staffR\aserviceH\x04R\tactorType\x88\x01\x01\x12\x1d\n" +
+	" \x01(\tB#\xbaH r\x1eR\x04userR\x06memberR\x05staffR\aserviceH\x04R\tactorType\x88\x01\x01\x12\x1d\n" +
 	"\aactorID\x18\v \x01(\tH\x05R\aactorID\x88\x01\x01\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x06R\n" +
@@ -4783,33 +4781,32 @@ const file_base_notify_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x19OneSmsConfigPortalRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
 	"\x1bMultiSmsConfigPortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe6\x02\n" +
-	"\x19AddSmsConfigPortalRequest\x12\x1e\n" +
-	"\x04name\x18\x02 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\x04name\x12&\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8e\x03\n" +
+	"\x19AddSmsConfigPortalRequest\x12F\n" +
+	"\x04name\x18\x02 \x01(\tB2\xbaH/\xc8\x01\x01r*\x10\x01\x18?2$[^\t-\r \u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]R\x04name\x12&\n" +
 	"\bprovider\x18\x03 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18?R\bprovider\x12(\n" +
-	"\bendpoint\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\bendpoint\x88\x01\x01\x12$\n" +
-	"\x06region\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x01R\x06region\x88\x01\x01\x124\n" +
+	"\xbaH\a\xc8\x01\x01r\x02(?R\bprovider\x12(\n" +
+	"\bendpoint\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x00R\bendpoint\x88\x01\x01\x12$\n" +
+	"\x06region\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x01R\x06region\x88\x01\x01\x124\n" +
 	"\aconfigs\x18\x06 \x03(\v2\x1a.api.base.notify.SmsConfigR\aconfigs\x12'\n" +
 	"\bsecretID\x18\xd3\x01 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\bsecretID\x12,\n" +
+	"\xbaH\a\xc8\x01\x01r\x02(\x7fR\bsecretID\x12,\n" +
 	"\tsecretKey\x18\xd4\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x02R\tsecretKey\x88\x01\x01B\v\n" +
 	"\t_endpointB\t\n" +
 	"\a_regionB\f\n" +
 	"\n" +
 	"_secretKey\"j\n" +
 	"\x1eBatchAddSmsConfigPortalRequest\x12H\n" +
-	"\x04data\x18\x01 \x03(\v2*.api.base.notify.AddSmsConfigPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xe1\x03\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.base.notify.AddSmsConfigPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x89\x04\n" +
 	"\x1aEditSmsConfigPortalRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
-	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?H\x00R\x04name\x88\x01\x01\x12(\n" +
-	"\bprovider\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18?H\x01R\bprovider\x88\x01\x01\x12(\n" +
-	"\bendpoint\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x02R\bendpoint\x88\x01\x01\x12$\n" +
-	"\x06region\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x03R\x06region\x88\x01\x01\x124\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12H\n" +
+	"\x04name\x18\x02 \x01(\tB/\xbaH,r*\x10\x01\x18?2$[^\t-\r \u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]H\x00R\x04name\x88\x01\x01\x12(\n" +
+	"\bprovider\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?H\x01R\bprovider\x88\x01\x01\x12(\n" +
+	"\bendpoint\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x02R\bendpoint\x88\x01\x01\x12$\n" +
+	"\x06region\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x03R\x06region\x88\x01\x01\x124\n" +
 	"\aconfigs\x18\x06 \x03(\v2\x1a.api.base.notify.SmsConfigR\aconfigs\x12?\n" +
 	"\x1aconfigsIgnoreUpdateIfEmpty\x18\xed\x04 \x01(\bR\x1aconfigsIgnoreUpdateIfEmpty\x12)\n" +
-	"\bsecretID\x18\xd3\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x04R\bsecretID\x88\x01\x01\x12,\n" +
+	"\bsecretID\x18\xd3\x01 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x04R\bsecretID\x88\x01\x01\x12,\n" +
 	"\tsecretKey\x18\xd4\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x05R\tsecretKey\x88\x01\x01B\a\n" +
 	"\x05_nameB\v\n" +
 	"\t_providerB\v\n" +
@@ -4961,7 +4958,7 @@ const file_base_notify_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x19OneSmsRecordPortalRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
 	"\x1bMultiSmsRecordPortalRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf1\t\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xf9\t\n" +
 	"\x1bQuerySmsRecordPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1d\n" +
@@ -4970,9 +4967,9 @@ const file_base_notify_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x04sign\x18\x05 \x01(\tH\x04R\x04sign\x88\x01\x01\x12\x1f\n" +
 	"\btemplate\x18\x06 \x01(\tH\x05R\btemplate\x88\x01\x01\x12\x1f\n" +
 	"\breceiver\x18\b \x01(\tH\x06R\breceiver\x88\x01\x01\x12\x1f\n" +
-	"\bresponse\x18\t \x01(\tH\aR\bresponse\x88\x01\x01\x12>\n" +
+	"\bresponse\x18\t \x01(\tH\aR\bresponse\x88\x01\x01\x12F\n" +
 	"\tactorType\x18\n" +
-	" \x01(\tB\x1b\xbaH\x18r\x16R\x04userR\x05staffR\aserviceH\bR\tactorType\x88\x01\x01\x12\x1d\n" +
+	" \x01(\tB#\xbaH r\x1eR\x04userR\x06memberR\x05staffR\aserviceH\bR\tactorType\x88\x01\x01\x12\x1d\n" +
 	"\aactorID\x18\v \x01(\tH\tR\aactorID\x88\x01\x01\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\n" +
@@ -5021,7 +5018,7 @@ const file_base_notify_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_createTimeLtB\x10\n" +
 	"\x0e_createTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xf3\t\n" +
+	"\a_offset\"\xfb\t\n" +
 	"\x1aListSmsRecordPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1d\n" +
@@ -5030,9 +5027,9 @@ const file_base_notify_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x04sign\x18\x05 \x01(\tH\x04R\x04sign\x88\x01\x01\x12\x1f\n" +
 	"\btemplate\x18\x06 \x01(\tH\x05R\btemplate\x88\x01\x01\x12\x1f\n" +
 	"\breceiver\x18\b \x01(\tH\x06R\breceiver\x88\x01\x01\x12\x1f\n" +
-	"\bresponse\x18\t \x01(\tH\aR\bresponse\x88\x01\x01\x12>\n" +
+	"\bresponse\x18\t \x01(\tH\aR\bresponse\x88\x01\x01\x12F\n" +
 	"\tactorType\x18\n" +
-	" \x01(\tB\x1b\xbaH\x18r\x16R\x04userR\x05staffR\aserviceH\bR\tactorType\x88\x01\x01\x12\x1d\n" +
+	" \x01(\tB#\xbaH r\x1eR\x04userR\x06memberR\x05staffR\aserviceH\bR\tactorType\x88\x01\x01\x12\x1d\n" +
 	"\aactorID\x18\v \x01(\tH\tR\aactorID\x88\x01\x01\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\n" +

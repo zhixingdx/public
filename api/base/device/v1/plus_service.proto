@@ -1,0 +1,9 @@
+
+syntax = "proto3";
+package api.base.device;
+
+option go_package = "github.com/zhixingdx/public/api/base/device/v1;device";
+option java_multiple_files = true;
+option java_package = "api.base.device";
+
+service BaseDeviceManagePlus {}

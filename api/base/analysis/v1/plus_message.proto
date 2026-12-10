@@ -15,19 +15,19 @@ message SubmitAnalysisRequest {
   reserved 1;
   string idempotencyKey = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {min_len : 1, max_len : 255}
+    (buf.validate.field).string = {min_bytes : 1, max_bytes : 255}
   ];
   string sourceType = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {min_len : 1, max_len : 63}
+    (buf.validate.field).string = {min_bytes : 1, max_bytes : 63}
   ];
   string sourceID = 4 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {min_len : 1, max_len : 255}
+    (buf.validate.field).string = {min_bytes : 1, max_bytes : 255}
   ];
   string sourceRevision = 5 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {min_len : 1, max_len : 127}
+    (buf.validate.field).string = {min_bytes : 1, max_bytes : 127}
   ];
   reserved 6, 7;
   reserved "pipelineCode", "pipelineVersion";
@@ -41,9 +41,9 @@ message SubmitAnalysisRequest {
 message SubmitManagedAnalysisRequest {
   string callerService = 1 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {min_len : 1, max_len : 127}
+    (buf.validate.field).string = {min_bytes : 1, max_bytes : 63}
   ];
-  string tenantID = 3 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string tenantID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
   SubmitAnalysisRequest job = 2 [ (buf.validate.field).required = true ];
 }
 
@@ -52,7 +52,7 @@ message GetAnalysisRequest {
   reserved 1;
   string id = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {min_len : 1, max_len : 15}
+    (buf.validate.field).string = {min_bytes : 1, max_bytes : 15}
   ];
 }
 
@@ -67,11 +67,11 @@ message BatchGetAnalysisRequest {
 message RetryAnalysisRequest {
   string id = 1 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {min_len : 1, max_len : 15}
+    (buf.validate.field).string = {min_bytes : 1, max_bytes : 15}
   ];
   string idempotencyKey = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {min_len : 1, max_len : 255}
+    (buf.validate.field).string = {min_bytes : 1, max_bytes : 255}
   ];
   reserved 3;
 }
@@ -80,7 +80,7 @@ message RetryAnalysisRequest {
 message ListAnalysisJobOutputsRequest {
   string jobID = 1 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {min_len : 1, max_len : 15}
+    (buf.validate.field).string = {min_bytes : 1, max_bytes : 15}
   ];
   repeated string outputTypes = 2
       [ (buf.validate.field).repeated = {max_items : 50} ];
@@ -156,7 +156,7 @@ message CreateAnalysisModelProfileRequest {
     in : [ "asr", "vad", "diarization", "alignment", "ocr", "vlm", "llm" ]
   } ];
   string provider = 6
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   string protocol = 7 [ (buf.validate.field).string = {
     in : [ "openai", "openai_async", "http_json", "grpc" ]
   } ];
@@ -174,7 +174,7 @@ message CreateAnalysisModelProfileRequest {
 message AnalysisModelProfileActionRequest {
   string id = 1 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {min_len : 1, max_len : 15}
+    (buf.validate.field).string = {min_bytes : 1, max_bytes : 15}
   ];
 }
 

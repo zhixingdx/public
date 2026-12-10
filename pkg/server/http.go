@@ -2,8 +2,11 @@
 package server
 
 import (
+	"context"
+	"encoding/json"
 	"errors"
 	stdhttp "net/http"
+	"strings"
 
 	kratosjson "github.com/go-kratos/kratos/contrib/encoding/json/v3"
 	"github.com/go-kratos/kratos/contrib/otel/v3/metrics"
@@ -18,14 +21,41 @@ import (
 	"github.com/zhixingdx/public/api/config"
 	"github.com/zhixingdx/public/api/fault"
 	"github.com/zhixingdx/public/pkg/lang"
-	"github.com/zhixingdx/public/pkg/logger/kratoslog"
+	log "github.com/zhixingdx/public/pkg/logger/kratoslog"
 	ymetrics "github.com/zhixingdx/public/pkg/middleware/metrics"
 	"github.com/zhixingdx/public/pkg/middleware/trace"
 	"google.golang.org/grpc/status"
 )
 
+// DefaultMaxRequestBodyBytes 是管理端与门户 HTTP 单次请求体的默认最大字节数（4 MiB）。
+const DefaultMaxRequestBodyBytes int64 = 4 << 20
+
 func init() {
 	kratosjson.MarshalOptions.UseProtoNames = true
+}
+
+// SanitizeTransportLogger 使用原生 FilterKey 过滤传输层日志中的 args、request 与 panic 字段，防止凭据或业务载荷落盘。
+func SanitizeTransportLogger(logger log.Logger) log.Logger {
+	if logger == nil {
+		return nil
+	}
+	return log.NewFilter(logger, log.FilterKey("args", "request", "panic"))
+}
+
+// RequestLangs 提取 HTTP 请求头中的多语言偏好，供鉴权/元数据中间件执行前的早期错误响应选择译文。
+func RequestLangs(r *stdhttp.Request) []string {
+	if r == nil {
+		return nil
+	}
+	var langs []string
+	for _, key := range []string{"x-md-global-language", "Accept-Language"} {
+		for _, part := range strings.Split(r.Header.Get(key), ",") {
+			if tag := strings.TrimSpace(strings.SplitN(part, ";", 2)[0]); tag != "" {
+				langs = append(langs, tag)
+			}
+		}
+	}
+	return langs
 }
 
 // LocalizedHTTPErrorEncoder 统一收敛 HTTP 解码阶段（CODEC）与未分类内部错误的响应文本，防止底层反序列化、SQL 或 SDK 原文泄露。
@@ -37,20 +67,20 @@ func LocalizedHTTPErrorEncoder(commonLang *lang.CommonLang) http.EncodeErrorFunc
 			case errors.As(err, &ke):
 				if ke.Code == stdhttp.StatusBadRequest && ke.Reason == "CODEC" {
 					cloned := kerrors.Clone(ke)
-					cloned.Message = commonLang.GetParameterErrorMsg(req.Context())
+					cloned.Message = commonLang.GetParameterErrorMsg(req.Context(), RequestLangs(req)...)
 					err = cloned
 				}
 			case isGRPCStatusError(err):
 				classified := kerrors.FromError(err)
 				if classified.Code >= stdhttp.StatusInternalServerError && classified.Code != stdhttp.StatusServiceUnavailable {
 					cloned := kerrors.Clone(classified)
-					cloned.Message = commonLang.GetRequestErrorMsg(req.Context())
+					cloned.Message = commonLang.GetRequestErrorMsg(req.Context(), RequestLangs(req)...)
 					err = cloned
 				} else {
 					err = classified
 				}
 			default:
-				err = fault.ErrorInternalServerError("%s", commonLang.GetRequestErrorMsg(req.Context()))
+				err = fault.ErrorInternalServerError("%s", commonLang.GetRequestErrorMsg(req.Context(), RequestLangs(req)...))
 			}
 		}
 		http.DefaultErrorEncoder(w, req, err)
@@ -67,41 +97,201 @@ func WithLocalizedErrors(commonLang *lang.CommonLang) http.ServerOption {
 	return http.ErrorEncoder(LocalizedHTTPErrorEncoder(commonLang))
 }
 
-// CreateHTTPServer 创建采用统一中间件与默认选项的 HTTP 服务。
-func CreateHTTPServer(conf *config.ServerItem, traceConf *config.Trace, logger log.Logger, ms ...middleware.Middleware) *http.Server {
-	return CreateHTTPServerWithOptions(conf, traceConf, logger, nil, ms...)
+type httpBuildOptions struct {
+	maxBodyBytes     int64
+	disableBodyLimit bool
+	tooLargeReason   string
+	tooLargeMetadata map[string]string
+	tooLargeMsgFn    func(context.Context, ...string) string
+	filters          []http.FilterFunc
+	serverOptions    []http.ServerOption
+	middlewares      []middleware.Middleware
 }
 
-// CreateHTTPServerWithOptions 在统一中间件基线之上注入服务级 HTTP 选项。
-func CreateHTTPServerWithOptions(conf *config.ServerItem, traceConf *config.Trace, logger log.Logger, extraOptions []http.ServerOption, ms ...middleware.Middleware) *http.Server {
-	if conf == nil || conf.Addr == "" {
-		return nil
+// HTTPOption 配置平台标准 HTTP Server 装配参数。
+type HTTPOption func(*httpBuildOptions)
+
+// WithMaxBodyBytes 覆盖默认 4 MiB 单次 HTTP 请求体上限。
+func WithMaxBodyBytes(maxBytes int64) HTTPOption {
+	return func(o *httpBuildOptions) {
+		o.maxBodyBytes = maxBytes
+	}
+}
+
+// WithDisableBodyLimit 显式关闭内置 HTTP 请求体大小限制（仅用于自行流式消费特大请求体的端点）。
+func WithDisableBodyLimit() HTTPOption {
+	return func(o *httpBuildOptions) {
+		o.disableBodyLimit = true
+	}
+}
+
+// WithPayloadTooLargeReason 自定义 413 响应的业务错误原因码（默认 PAYLOAD_TOO_LARGE）。
+func WithPayloadTooLargeReason(reason string) HTTPOption {
+	return func(o *httpBuildOptions) {
+		if trimmed := strings.TrimSpace(reason); trimmed != "" {
+			o.tooLargeReason = trimmed
+		}
+	}
+}
+
+// WithPayloadTooLargeMetadata 为 413 响应附加结构化错误 metadata。
+func WithPayloadTooLargeMetadata(md map[string]string) HTTPOption {
+	return func(o *httpBuildOptions) {
+		o.tooLargeMetadata = md
+	}
+}
+
+// WithPayloadTooLargeMessageFunc 自定义 413 响应的多语言消息构造函数（默认使用 CommonLang.GetPayloadTooLargeMsg）。
+func WithPayloadTooLargeMessageFunc(fn func(context.Context, ...string) string) HTTPOption {
+	return func(o *httpBuildOptions) {
+		o.tooLargeMsgFn = fn
+	}
+}
+
+// WithHTTPFilters 追加原生 Kratos HTTP Filter，与内置请求体限流 Filter 按顺序串联而不互相覆盖。
+func WithHTTPFilters(filters ...http.FilterFunc) HTTPOption {
+	return func(o *httpBuildOptions) {
+		o.filters = append(o.filters, filters...)
+	}
+}
+
+// WithHTTPServerOptions 追加底层 Kratos HTTP ServerOption。
+func WithHTTPServerOptions(opts ...http.ServerOption) HTTPOption {
+	return func(o *httpBuildOptions) {
+		o.serverOptions = append(o.serverOptions, opts...)
+	}
+}
+
+// WithHTTPMiddlewares 追加服务级 Kratos 中间件（按声明顺序挂在恢复、追踪、日志、指标与元数据中间件之后）。
+func WithHTTPMiddlewares(ms ...middleware.Middleware) HTTPOption {
+	return func(o *httpBuildOptions) {
+		o.middlewares = append(o.middlewares, ms...)
+	}
+}
+
+// NewHTTPServer 使用 Kratos 原生 Filter/RequestDecoder 与标准库 MaxBytesReader 创建零 panic、带脱敏恢复和默认 4 MiB 四语种 413 限流的 HTTP 服务。
+func NewHTTPServer(
+	conf *config.ServerItem,
+	traceConf *config.Trace,
+	logger log.Logger,
+	commonLang *lang.CommonLang,
+	opts ...HTTPOption,
+) (*http.Server, error) {
+	if conf == nil || strings.TrimSpace(conf.Addr) == "" {
+		return nil, nil
 	}
 	if conf.GetMtls() != nil {
-		panic("mtls 仅用于 server.grpc")
+		return nil, errors.New("mtls 仅用于内网 server.grpc")
 	}
-	opts := []http.ServerOption{}
-	opts = append(opts, http.Address(conf.Addr))
+
+	cfg := httpBuildOptions{
+		maxBodyBytes:   DefaultMaxRequestBodyBytes,
+		tooLargeReason: fault.ErrorReason_PAYLOAD_TOO_LARGE.String(),
+	}
+	for _, opt := range opts {
+		if opt != nil {
+			opt(&cfg)
+		}
+	}
+
+	resolveTooLargeMsg := func(r *stdhttp.Request) string {
+		langs := RequestLangs(r)
+		if cfg.tooLargeMsgFn != nil {
+			return cfg.tooLargeMsgFn(r.Context(), langs...)
+		}
+		if commonLang != nil {
+			return commonLang.GetPayloadTooLargeMsg(r.Context(), langs...)
+		}
+		return "Request body exceeds the maximum allowed size"
+	}
+
+	var filters []http.FilterFunc
+	if !cfg.disableBodyLimit && cfg.maxBodyBytes > 0 {
+		maxBytes := cfg.maxBodyBytes
+		reason := cfg.tooLargeReason
+		md := cfg.tooLargeMetadata
+		filters = append(filters, func(next stdhttp.Handler) stdhttp.Handler {
+			return stdhttp.HandlerFunc(func(w stdhttp.ResponseWriter, r *stdhttp.Request) {
+				// WebSocket 升级请求不包裹请求流且不替换 ResponseWriter，确保原生 http.Hijacker 可用。
+				if strings.EqualFold(r.Header.Get("Upgrade"), "websocket") {
+					next.ServeHTTP(w, r)
+					return
+				}
+				if r.ContentLength > maxBytes {
+					w.Header().Set("Content-Type", "application/json; charset=utf-8")
+					w.WriteHeader(stdhttp.StatusRequestEntityTooLarge)
+					body := map[string]any{
+						"code":    stdhttp.StatusRequestEntityTooLarge,
+						"reason":  reason,
+						"message": resolveTooLargeMsg(r),
+					}
+					if len(md) > 0 {
+						body["metadata"] = md
+					}
+					_ = json.NewEncoder(w).Encode(body)
+					return
+				}
+				if r.Body != nil && r.Body != stdhttp.NoBody {
+					r.Body = stdhttp.MaxBytesReader(w, r.Body, maxBytes)
+				}
+				next.ServeHTTP(w, r)
+			})
+		})
+	}
+	filters = append(filters, cfg.filters...)
+
+	serverOpts := make([]http.ServerOption, 0, 6+len(cfg.serverOptions))
+	if len(filters) > 0 {
+		serverOpts = append(serverOpts, http.Filter(filters...))
+	}
+	if !cfg.disableBodyLimit && cfg.maxBodyBytes > 0 {
+		reason := cfg.tooLargeReason
+		md := cfg.tooLargeMetadata
+		serverOpts = append(serverOpts, http.RequestDecoder(func(r *stdhttp.Request, v any) error {
+			err := http.DefaultRequestDecoder(r, v)
+			if err == nil {
+				return nil
+			}
+			var maxBytesErr *stdhttp.MaxBytesError
+			if errors.As(err, &maxBytesErr) || strings.Contains(err.Error(), "http: request body too large") {
+				ke := kerrors.New(stdhttp.StatusRequestEntityTooLarge, reason, resolveTooLargeMsg(r))
+				if len(md) > 0 {
+					ke = ke.WithMetadata(md)
+				}
+				return ke
+			}
+			return err
+		}))
+	}
+	if commonLang != nil {
+		serverOpts = append(serverOpts, WithLocalizedErrors(commonLang))
+	}
+	serverOpts = append(serverOpts, cfg.serverOptions...)
+
+	return buildKratosHTTPServer(conf, traceConf, logger, serverOpts, cfg.middlewares...), nil
+}
+
+func buildKratosHTTPServer(conf *config.ServerItem, traceConf *config.Trace, logger log.Logger, extraOptions []http.ServerOption, ms ...middleware.Middleware) *http.Server {
+	filteredLogger := SanitizeTransportLogger(logger)
+	slogLogger := log.AsSlog(filteredLogger)
+
+	opts := []http.ServerOption{http.Address(conf.Addr)}
 	if conf.Network != "" {
 		opts = append(opts, http.Network(conf.Network))
 	}
-
 	if conf.Timeout != nil {
 		opts = append(opts, http.Timeout(conf.Timeout.AsDuration()))
 	}
 
-	use := []middleware.Middleware{}
-
-	use = append(use, recovery.Recovery())
-
+	use := []middleware.Middleware{
+		recovery.Recovery(recovery.WithLogger(slogLogger)),
+	}
 	if conf.IsTrace {
 		use = append(use, trace.CreateMiddleware(conf, traceConf)...)
 	}
-
 	if conf.IsLog {
-		use = append(use, logging.Server(log.AsSlog(logger)))
+		use = append(use, logging.Server(slogLogger))
 	}
-
 	if conf.IsMetrics {
 		metricRequests, metricSeconds := ymetrics.GetDefaultMetrics(nil)
 		use = append(use, metrics.Server(
@@ -109,9 +299,7 @@ func CreateHTTPServerWithOptions(conf *config.ServerItem, traceConf *config.Trac
 			metrics.WithRequests(metricRequests),
 		))
 	}
-
 	use = append(use, metadata.Server())
-
 	if len(ms) > 0 {
 		use = append(use, ms...)
 	}

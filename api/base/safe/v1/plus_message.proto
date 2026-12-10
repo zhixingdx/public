@@ -11,7 +11,7 @@ message ImageCaptchaReply {
   // 图片 base64
   string image = 1 [(buf.validate.field).string = {min_len: 1}];
   // 图片 ID
-  string id = 2 [(buf.validate.field).string = {min_len: 1}];
+  string id = 2 [(buf.validate.field).string = {min_bytes: 1}];
 }
 
 // SensitiveWordReplica 仅公开副本加载状态，不返回词库内容。
@@ -79,7 +79,7 @@ message VerifyChallengeResponse {}
 // subject 是业务方的稳定对象标识，namespace 和 action 限定用途。
 message GuardKey {
   string namespace = 1 [(buf.validate.field).string = {max_len: 128}];
-  string action = 2 [(buf.validate.field).string = {max_len: 128}];
+  string action = 2 [(buf.validate.field).string = {max_bytes: 128}];
   string subject = 3 [(buf.validate.field).string = {max_len: 1024}];
 }
 
@@ -204,7 +204,7 @@ message OpenValueResponse {
 }
 
 message TextItem {
-  string id = 1 [(buf.validate.field).string = {max_len: 128}];
+  string id = 1 [(buf.validate.field).string = {max_bytes: 128}];
   string text = 2 [(buf.validate.field).string = {max_bytes: 32768}];
   string scene = 3 [(buf.validate.field).string = {max_len: 128}];
 }

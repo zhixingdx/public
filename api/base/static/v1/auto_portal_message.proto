@@ -45,20 +45,28 @@ message AddAudioPortalRequest {
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 4095}
+    (buf.validate.field).string = {max_bytes: 4095}
   ];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
 }
 
 message BatchAddAudioPortalRequest {
@@ -71,11 +79,15 @@ message EditAudioPortalRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
+  optional string src = 3 [(buf.validate.field).string = {max_bytes: 4095}];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
   // 扩展信息
@@ -83,9 +95,13 @@ message EditAudioPortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 标签 为空时忽略更新
   bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
@@ -299,7 +315,7 @@ message AddAudioCategoryPortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchAddAudioCategoryPortalRequest {
@@ -316,7 +332,7 @@ message EditAudioCategoryPortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchEditAudioCategoryPortalRequest {
@@ -523,20 +539,28 @@ message AddFilePortalRequest {
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 4095}
+    (buf.validate.field).string = {max_bytes: 4095}
   ];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
 }
 
 message BatchAddFilePortalRequest {
@@ -549,11 +573,15 @@ message EditFilePortalRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
+  optional string src = 3 [(buf.validate.field).string = {max_bytes: 4095}];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
   // 扩展信息
@@ -561,9 +589,13 @@ message EditFilePortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 标签 为空时忽略更新
   bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
@@ -777,7 +809,7 @@ message AddFileCategoryPortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchAddFileCategoryPortalRequest {
@@ -794,7 +826,7 @@ message EditFileCategoryPortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchEditFileCategoryPortalRequest {
@@ -1001,20 +1033,28 @@ message AddImagePortalRequest {
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 4095}
+    (buf.validate.field).string = {max_bytes: 4095}
   ];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
 }
 
 message BatchAddImagePortalRequest {
@@ -1027,11 +1067,15 @@ message EditImagePortalRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
+  optional string src = 3 [(buf.validate.field).string = {max_bytes: 4095}];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
   // 扩展信息
@@ -1039,9 +1083,13 @@ message EditImagePortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 标签 为空时忽略更新
   bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
@@ -1255,7 +1303,7 @@ message AddImageCategoryPortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchAddImageCategoryPortalRequest {
@@ -1272,7 +1320,7 @@ message EditImageCategoryPortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchEditImageCategoryPortalRequest {
@@ -1479,7 +1527,7 @@ message AddSecretPortalRequest {
   // [必填] 服务商
   string provider = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {max_bytes: 63}
   ];
   // [必填] 默认配置
   BucketConfig default = 4 [(buf.validate.field).required = true];
@@ -1488,7 +1536,7 @@ message AddSecretPortalRequest {
   // [必填] 加密存储的访问密钥 ID
   string secretID = 211 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
   // 加密存储的访问密钥
   optional string secretKey = 212 [(buf.validate.field).string = {max_len: 255}];
@@ -1502,7 +1550,7 @@ message EditSecretPortalRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 服务商
-  optional string provider = 3 [(buf.validate.field).string = {max_len: 63}];
+  optional string provider = 3 [(buf.validate.field).string = {max_bytes: 63}];
   // 默认配置
   BucketConfig default = 4;
   // 配置列表
@@ -1510,7 +1558,7 @@ message EditSecretPortalRequest {
   // 配置列表 为空时忽略更新
   bool configsIgnoreUpdateIfEmpty = 601;
   // 加密存储的访问密钥 ID
-  optional string secretID = 211 [(buf.validate.field).string = {max_len: 127}];
+  optional string secretID = 211 [(buf.validate.field).string = {max_bytes: 127}];
   // 加密存储的访问密钥
   optional string secretKey = 212 [(buf.validate.field).string = {max_len: 255}];
   // 开关
@@ -1733,7 +1781,7 @@ message AddTagPortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchAddTagPortalRequest {
@@ -1750,7 +1798,7 @@ message EditTagPortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchEditTagPortalRequest {
@@ -2179,20 +2227,28 @@ message AddVideoPortalRequest {
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 4095}
+    (buf.validate.field).string = {max_bytes: 4095}
   ];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
 }
 
 message BatchAddVideoPortalRequest {
@@ -2205,11 +2261,15 @@ message EditVideoPortalRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
+  optional string src = 3 [(buf.validate.field).string = {max_bytes: 4095}];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
   // 扩展信息
@@ -2217,9 +2277,13 @@ message EditVideoPortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 标签 为空时忽略更新
   bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
@@ -2433,7 +2497,7 @@ message AddVideoCategoryPortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchAddVideoCategoryPortalRequest {
@@ -2450,7 +2514,7 @@ message EditVideoCategoryPortalRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchEditVideoCategoryPortalRequest {

@@ -21,10 +21,10 @@ message Notice {
 message SystemTenantNotifyRequest {
   // 助手归属的调用服务由内网 metadata 确定。
   string svcRole = 2 [(buf.validate.field).string = {min_len: 1, max_len: 31}];
-  repeated string staffIDs = 3 [(buf.validate.field).repeated = {min_items: 1, max_items: 100, unique: true, items: {string: {min_len: 1, max_len: 15}}}];
+  repeated string staffIDs = 3 [(buf.validate.field).repeated = {min_items: 1, max_items: 100, unique: true, items: {string: {min_bytes: 1, max_bytes: 15}}}];
   Notice notice = 4 [(buf.validate.field).required = true];
   string userName = 5 [(buf.validate.field).string.max_len = 63];
-  optional string idempotencyKey = 6 [(buf.validate.field).string.max_len = 128];
+  optional string idempotencyKey = 6 [(buf.validate.field).string.max_bytes = 128];
   // 标注通知所属业务，业务对象尚未创建时允许省略 bizId。
   api.apicommon.BizCall bizCall = 7 [(buf.validate.field).required = true];
 }
@@ -40,7 +40,7 @@ message MyStaffIMTokenReply {
 }
 
 message CreateGroupChatConversationRequest {
-  string staffID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string staffID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   string staffTenantID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
   string name = 3 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
   optional string avatarURL = 4 [(buf.validate.field).string.max_len = 2048];
@@ -53,7 +53,7 @@ message CreateGroupChatConversationRequest {
 message CreateGroupChatConversationReply { bool result = 1; string groupID = 2; }
 
 message DestroyGroupChatConversationRequest {
-  string staffID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string staffID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   string staffTenantID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
   api.apicommon.BizCallRequest bizCall = 4 [(buf.validate.field).required = true];
 }
@@ -63,7 +63,7 @@ message ListConversationMessagesRequest {
   api.apicommon.BizCallRequest bizCall = 5 [(buf.validate.field).required = true];
   uint32 pageSize = 2 [(buf.validate.field).uint32.lte = 100];
   string cursor = 3 [(buf.validate.field).string.max_len = 4096];
-  optional string staffID = 4 [(buf.validate.field).string.max_len = 15];
+  optional string staffID = 4 [(buf.validate.field).string.max_bytes = 15];
 }
 message ConversationMessage {
   string id = 1;
@@ -97,7 +97,7 @@ message LookupNotificationReply {
 }
 
 message AddGroupMemberRequest {
-  string staffID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string staffID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   string staffTenantID = 3 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
   api.apicommon.BizCallRequest bizCall = 4 [(buf.validate.field).required = true];
 }

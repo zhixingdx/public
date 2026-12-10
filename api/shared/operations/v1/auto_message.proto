@@ -166,21 +166,29 @@ message MultiActivityRequest {
 
 message AddActivityRequest {
   // 分类
-  repeated string categoryIDs = 2;
+  repeated string categoryIDs = 2 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 开始日期
   optional int64 startDate = 3;
   // 结束日期
   optional int64 endDate = 4;
   // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5;
+  optional string schemaVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
   // 活动地点
-  optional string place = 6;
+  optional string place = 6 [(buf.validate.field).string = {max_len: 255}];
   // 国际化地点
-  map<string, string> placeI18n = 7;
+  map<string, string> placeI18n = 7 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 255}
+    }
+  }];
   // 是否可报名
   optional bool canSignup = 8;
   // 跳转链接
-  optional string jumpURL = 9;
+  optional string jumpURL = 9 [(buf.validate.field).string = {max_bytes: 2047}];
   // 开关
   bool switch = 213;
   // 备注
@@ -192,7 +200,7 @@ message AddActivityRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // [必填] 标题
   string title = 219 [
     (buf.validate.field).required = true,
@@ -209,11 +217,23 @@ message AddActivityRequest {
   // 国际化简介
   map<string, string> summaryI18n = 302;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 国际化副标题
-  map<string, string> subTitleI18n = 305;
+  map<string, string> subTitleI18n = 305 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 国际化附件
   google.protobuf.Struct attachmentsI18n = 307;
 }
@@ -229,7 +249,11 @@ message EditActivityRequest {
   // ID
   string id = 1;
   // 分类
-  repeated string categoryIDs = 2;
+  repeated string categoryIDs = 2 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 541;
   // 开始日期
@@ -237,17 +261,21 @@ message EditActivityRequest {
   // 结束日期
   optional int64 endDate = 4;
   // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5;
+  optional string schemaVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
   // 活动地点
-  optional string place = 6;
+  optional string place = 6 [(buf.validate.field).string = {max_len: 255}];
   // 国际化地点
-  map<string, string> placeI18n = 7;
+  map<string, string> placeI18n = 7 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 255}
+    }
+  }];
   // 国际化地点 为空时忽略更新
   bool placeI18nIgnoreUpdateIfEmpty = 641;
   // 是否可报名
   optional bool canSignup = 8;
   // 跳转链接
-  optional string jumpURL = 9;
+  optional string jumpURL = 9 [(buf.validate.field).string = {max_bytes: 2047}];
   // 开关
   optional bool switch = 213;
   // 备注
@@ -259,7 +287,7 @@ message EditActivityRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标题
   optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
   // 副标题
@@ -281,15 +309,27 @@ message EditActivityRequest {
   // 国际化简介 为空时忽略更新
   bool summaryI18nIgnoreUpdateIfEmpty = 6541;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
   // 国际化封面 为空时忽略更新
   bool coverI18nIgnoreUpdateIfEmpty = 6561;
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 国际化标题 为空时忽略更新
   bool titleI18nIgnoreUpdateIfEmpty = 6581;
   // 国际化副标题
-  map<string, string> subTitleI18n = 305;
+  map<string, string> subTitleI18n = 305 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 国际化副标题 为空时忽略更新
   bool subTitleI18nIgnoreUpdateIfEmpty = 6601;
   // 国际化附件
@@ -490,11 +530,15 @@ message AddActivityCategoryRequest {
     (buf.validate.field).string = {max_len: 255}
   ];
   // 父级ID
-  optional string parentID = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // 排序
   optional int32 sort = 4;
   // 国际化名称
-  map<string, string> nameI18n = 21;
+  map<string, string> nameI18n = 21 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 255}
+    }
+  }];
   // 开关
   bool switch = 213;
   // 备注
@@ -504,13 +548,17 @@ message AddActivityCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化简介
   map<string, string> summaryI18n = 302;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
 }
 
 message BatchAddActivityCategoryRequest {
@@ -526,11 +574,15 @@ message EditActivityCategoryRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 父级ID
-  optional string parentID = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // 排序
   optional int32 sort = 4;
   // 国际化名称
-  map<string, string> nameI18n = 21;
+  map<string, string> nameI18n = 21 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 255}
+    }
+  }];
   // 国际化名称 为空时忽略更新
   bool nameI18nIgnoreUpdateIfEmpty = 921;
   // 开关
@@ -542,7 +594,7 @@ message EditActivityCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化扩展信息 为空时忽略更新
@@ -552,7 +604,11 @@ message EditActivityCategoryRequest {
   // 国际化简介 为空时忽略更新
   bool summaryI18nIgnoreUpdateIfEmpty = 6541;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
   // 国际化封面 为空时忽略更新
   bool coverI18nIgnoreUpdateIfEmpty = 6561;
 }
@@ -925,7 +981,11 @@ message DataSchemaDraftInput {
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
 }
 
 message AddDataSchemaRequest {
@@ -1121,7 +1181,7 @@ message AddFormConfRequest {
   // 结束日期
   optional int64 endDate = 4;
   // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5;
+  optional string schemaVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
   // 允许提交次数 0 为不限制
   optional int32 submitLimit = 6;
   // 是否需要登录
@@ -1129,7 +1189,7 @@ message AddFormConfRequest {
   // 是否允许修改
   optional bool allowEdit = 8;
   // 跳转链接
-  optional string jumpURL = 9;
+  optional string jumpURL = 9 [(buf.validate.field).string = {max_bytes: 2047}];
   // 开关
   bool switch = 213;
   // 备注
@@ -1139,7 +1199,7 @@ message AddFormConfRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // [必填] 标题
   string title = 219 [
     (buf.validate.field).required = true,
@@ -1152,9 +1212,17 @@ message AddFormConfRequest {
   // 国际化简介
   map<string, string> summaryI18n = 302;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 国际化附件
   google.protobuf.Struct attachmentsI18n = 307;
 }
@@ -1176,7 +1244,7 @@ message EditFormConfRequest {
   // 结束日期
   optional int64 endDate = 4;
   // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5;
+  optional string schemaVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
   // 允许提交次数 0 为不限制
   optional int32 submitLimit = 6;
   // 是否需要登录
@@ -1184,7 +1252,7 @@ message EditFormConfRequest {
   // 是否允许修改
   optional bool allowEdit = 8;
   // 跳转链接
-  optional string jumpURL = 9;
+  optional string jumpURL = 9 [(buf.validate.field).string = {max_bytes: 2047}];
   // 开关
   optional bool switch = 213;
   // 备注
@@ -1194,7 +1262,7 @@ message EditFormConfRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标题
   optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
   // 附件
@@ -1210,11 +1278,19 @@ message EditFormConfRequest {
   // 国际化简介 为空时忽略更新
   bool summaryI18nIgnoreUpdateIfEmpty = 6541;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
   // 国际化封面 为空时忽略更新
   bool coverI18nIgnoreUpdateIfEmpty = 6561;
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 国际化标题 为空时忽略更新
   bool titleI18nIgnoreUpdateIfEmpty = 6581;
   // 国际化附件

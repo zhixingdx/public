@@ -17,16 +17,16 @@ message Payer {
     ]
   }];
   string id = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
 // Key 按单对象主键定位本租户支付资源。
 message Key {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
@@ -34,8 +34,8 @@ message Key {
 message OwnerKey {
   Payer payer = 1 [(buf.validate.field).required = true];
   string id = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
@@ -50,14 +50,14 @@ message Page {
     lte: 100
   }];
   string status = 3 [(buf.validate.field).string = {max_len: 31}];
-  string orderID = 4 [(buf.validate.field).string = {max_len: 63}];
+  string orderID = 4 [(buf.validate.field).string = {max_bytes: 63}];
 }
 
 // WorkflowTarget 声明支付状态变更后通知业务服务的可选 Temporal 目标。
 message WorkflowTarget {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
+    min_bytes: 1
+    max_bytes: 127
   }];
   string signal = 2 [(buf.validate.field).string = {max_len: 127}];
   string type = 3 [(buf.validate.field).string = {max_len: 127}];
@@ -70,13 +70,13 @@ message WorkflowTarget {
 // CreateOrderRequest 由受信业务服务按已确认报价幂等创建支付单并申请调起参数。
 message CreateOrderRequest {
   string requestID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
+    min_bytes: 1
+    max_bytes: 127
   }];
   Payer payer = 2 [(buf.validate.field).required = true];
   string productID = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
+    min_bytes: 1
+    max_bytes: 127
   }];
   string subject = 4 [(buf.validate.field).string = {max_bytes: 255}];
   int64 amount = 5 [(buf.validate.field).int64 = {gt: 0}];
@@ -89,10 +89,10 @@ message CreateOrderRequest {
     lte: 1000000
   }];
   string channelID = 8 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
-  string subscriptionID = 9 [(buf.validate.field).string = {max_len: 63}];
+  string subscriptionID = 9 [(buf.validate.field).string = {max_bytes: 63}];
   WorkflowTarget workflow = 10;
   string openID = 11 [(buf.validate.field).string = {max_len: 128}];
   string clientIP = 12 [(buf.validate.field).string = {max_len: 64}];
@@ -131,12 +131,12 @@ message OrderPage {
 // RefundApplication 提交本人或付款人订单的部分/全额退款申请。
 message RefundApplication {
   string orderID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string requestID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
+    min_bytes: 1
+    max_bytes: 127
   }];
   int64 amount = 3 [(buf.validate.field).int64 = {gt: 0}];
   string reason = 4 [(buf.validate.field).string = {max_bytes: 511}];
@@ -151,8 +151,8 @@ message OwnerRefundRequest {
 // RefundReview 由租户财务员工审批退款申请。
 message RefundReview {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   bool approved = 2;
   string comment = 3 [(buf.validate.field).string = {max_bytes: 255}];
@@ -179,13 +179,13 @@ message RefundPage {
 // OpenSubscriptionRequest 由受信业务服务幂等开立付款人计费订阅。
 message OpenSubscriptionRequest {
   string requestID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
+    min_bytes: 1
+    max_bytes: 127
   }];
   Payer payer = 2 [(buf.validate.field).required = true];
   string productID = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
+    min_bytes: 1
+    max_bytes: 127
   }];
   string productName = 4 [(buf.validate.field).string = {max_bytes: 127}];
   string billingCycle = 5 [(buf.validate.field).string = {
@@ -224,8 +224,8 @@ message SubscriptionPage {
 // SubscriptionChoice 更新本人计费订阅续期意愿。
 message SubscriptionChoice {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   bool autoRenew = 2;
 }
@@ -250,7 +250,7 @@ message ChannelCredentials {
 
 // ChannelInput 新增或轮换本租户支付渠道配置。
 message ChannelInput {
-  string id = 1 [(buf.validate.field).string = {max_len: 63}];
+  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string channelType = 2 [(buf.validate.field).string = {
     min_len: 1
     max_len: 31
@@ -259,7 +259,7 @@ message ChannelInput {
     min_len: 1
     max_bytes: 63
   }];
-  string merchantID = 4 [(buf.validate.field).string = {max_len: 127}];
+  string merchantID = 4 [(buf.validate.field).string = {max_bytes: 127}];
   repeated string currencies = 5 [(buf.validate.field).repeated = {
     min_items: 1
     max_items: 32
@@ -305,8 +305,8 @@ message ChannelPage {
 // ChannelSwitch 启停本租户支付渠道。
 message ChannelSwitch {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   bool enabled = 2;
 }
@@ -338,12 +338,12 @@ message StatsReply {
 // SupportQuery 由授权平台员工按显式目标租户与排障用途查询脱敏订单。
 message SupportQuery {
   string tenantID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string orderNo = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string purpose = 3 [(buf.validate.field).string = {
     min_len: 1

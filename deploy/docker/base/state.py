@@ -138,7 +138,44 @@ def replace_config(path, config):
 
 
 CORE_SERVICES = ("audit", "safe", "user", "tenant", "iam")
-EXTENDED_SERVICES = ("analysis", "crdt", "im", "notify", "ontology", "rag", "rtc", "stat", "subscription", "wechat", "workflow")
+EXTENDED_SERVICES = (
+    "analysis", "crdt", "device", "im", "notify", "ontology", "rag", "rtc", "stat", "subscription", "wechat", "workflow",
+    "shared-ai", "shared-approval", "shared-calendar", "shared-comment", "shared-content", "shared-facility",
+    "shared-frontend", "shared-member", "shared-operations", "shared-payment", "shared-resource", "shared-task",
+)
+PROJECT_EXTENDED_SERVICES = ("notify", "shared-payment", "shared-task")
+REDIS_OVERRIDE_EXTENDED_SERVICES = ("ontology", "subscription", "shared-ai", "shared-member")
+
+
+def strip_legacy_project(path):
+    """移除旧版自动写入但服务严格 extra 解码不再接受的顶层 project 字段，并归一化 static 旧键名。"""
+    if not path.is_file():
+        return
+    content = path.read_text()
+    if not content.lstrip().startswith("{"):
+        return
+    config = json.loads(content)
+    extra = config.get("extra")
+    if not isinstance(extra, dict):
+        return
+    changed = False
+    if extra.get("project") == "oipivot-local":
+        del extra["project"]
+        changed = True
+    bucket = extra.get("storage", {}).get("platform", {}).get("bucket") if isinstance(extra.get("storage"), dict) else None
+    if isinstance(bucket, dict):
+        for old_key, new_key in (("internal_endpoint", "internalEndpoint"),
+                                 ("internal_endpoint_path_style", "internalEndpointPathStyle")):
+            if old_key in bucket and new_key not in bucket:
+                bucket[new_key] = bucket.pop(old_key)
+                changed = True
+    if not changed:
+        return
+    with tempfile.NamedTemporaryFile(dir=path.parent, mode="w", delete=False) as out:
+        json.dump(config, out, ensure_ascii=False, indent=2)
+    replacement = Path(out.name)
+    replacement.chmod(stat.S_IMODE(path.stat().st_mode))
+    replacement.replace(path)
 
 
 def check_material(root, has_volumes, extended_services=EXTENDED_SERVICES):
@@ -159,13 +196,16 @@ def check_material(root, has_volumes, extended_services=EXTENDED_SERVICES):
         files = ["config.yaml"]
         if name != "crdt":
             files.append("setup.sql")
-        if name == "wechat":
+        if name in ("wechat", "shared-member"):
             files.append("fields.json")
+        if name == "shared-member":
+            files.append("password.pem")
         groups[f"extended/{name}"] = files
     invalid = []
+    has_core_root = (root / "db-root").is_file()
     for group, files in groups.items():
         folder = root / group
-        if not has_volumes and not folder.exists():
+        if not folder.exists() and (not has_volumes or (group.startswith("extended/") and has_core_root)):
             continue
         for name in files:
             path = folder / name

@@ -130,7 +130,11 @@ message EditArticleRequest {
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 隐藏语言
-  repeated string hiddenLanguages = 299;
+  repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 隐藏语言 为空时忽略更新
   bool hiddenLanguagesIgnoreUpdateIfEmpty = 6481;
 }
@@ -289,42 +293,66 @@ message ArticleDraftInput {
   // 国际化附件
   google.protobuf.Struct attachmentsI18n = 307;
   // 作者
-  repeated string authorIDs = 6;
+  repeated string authorIDs = 6 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 分类
-  repeated string categoryIDs = 4;
+  repeated string categoryIDs = 4 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 内容
   optional string content = 216;
   // 国际化内容
   map<string, string> contentI18n = 301;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 跳转链接
-  optional string jumpURL = 7 [(buf.validate.field).string = {max_len: 2047}];
+  optional string jumpURL = 7 [(buf.validate.field).string = {max_bytes: 2047}];
   // 发布时间
   optional int64 publishTime = 18;
   // 副标题
   optional string subTitle = 222 [(buf.validate.field).string = {max_len: 511}];
   // 国际化副标题
-  map<string, string> subTitleI18n = 305;
+  map<string, string> subTitleI18n = 305 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 简介
   optional string summary = 217;
   // 国际化简介
   map<string, string> summaryI18n = 302;
   // 标签
-  repeated string tagIDs = 5;
+  repeated string tagIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // [必填] 标题
   string title = 219 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 视频
   repeated Video videos = 9;
 }
@@ -341,7 +369,11 @@ message AddArticleRequest {
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 隐藏语言
-  repeated string hiddenLanguages = 299;
+  repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
 
   // 首个草稿完整 payload
   ArticleDraftInput draft = 20 [(buf.validate.field).required = true];
@@ -508,11 +540,15 @@ message AddArticleCategoryRequest {
     (buf.validate.field).string = {max_len: 255}
   ];
   // 父级ID
-  optional string parentID = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // 排序
   optional int32 sort = 4;
   // 国际化名称
-  map<string, string> nameI18n = 5;
+  map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 255}
+    }
+  }];
   // 开关
   bool switch = 213;
   // 备注
@@ -522,15 +558,23 @@ message AddArticleCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 隐藏语言
-  repeated string hiddenLanguages = 299;
+  repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化简介
   map<string, string> summaryI18n = 302;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
 }
 
 message BatchAddArticleCategoryRequest {
@@ -543,11 +587,15 @@ message EditArticleCategoryRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 父级ID
-  optional string parentID = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // 排序
   optional int32 sort = 4;
   // 国际化名称
-  map<string, string> nameI18n = 5;
+  map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 255}
+    }
+  }];
   // 国际化名称 为空时忽略更新
   bool nameI18nIgnoreUpdateIfEmpty = 601;
   // 开关
@@ -559,9 +607,13 @@ message EditArticleCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 隐藏语言
-  repeated string hiddenLanguages = 299;
+  repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 隐藏语言 为空时忽略更新
   bool hiddenLanguagesIgnoreUpdateIfEmpty = 6481;
   // 国际化扩展信息
@@ -573,7 +625,11 @@ message EditArticleCategoryRequest {
   // 国际化简介 为空时忽略更新
   bool summaryI18nIgnoreUpdateIfEmpty = 6541;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
   // 国际化封面 为空时忽略更新
   bool coverI18nIgnoreUpdateIfEmpty = 6561;
 }
@@ -1558,7 +1614,11 @@ message AddAuthorRequest {
     (buf.validate.field).string = {max_len: 127}
   ];
   // 国际化名称
-  map<string, string> nameI18n = 3;
+  map<string, string> nameI18n = 3 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 127}
+    }
+  }];
   // 开关
   bool switch = 213;
   // 备注
@@ -1568,15 +1628,23 @@ message AddAuthorRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 隐藏语言
-  repeated string hiddenLanguages = 299;
+  repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化简介
   map<string, string> summaryI18n = 302;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
 }
 
 message BatchAddAuthorRequest {
@@ -1589,7 +1657,11 @@ message EditAuthorRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 127}];
   // 国际化名称
-  map<string, string> nameI18n = 3;
+  map<string, string> nameI18n = 3 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 127}
+    }
+  }];
   // 国际化名称 为空时忽略更新
   bool nameI18nIgnoreUpdateIfEmpty = 561;
   // 开关
@@ -1601,9 +1673,13 @@ message EditAuthorRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 隐藏语言
-  repeated string hiddenLanguages = 299;
+  repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 隐藏语言 为空时忽略更新
   bool hiddenLanguagesIgnoreUpdateIfEmpty = 6481;
   // 国际化扩展信息
@@ -1615,7 +1691,11 @@ message EditAuthorRequest {
   // 国际化简介 为空时忽略更新
   bool summaryI18nIgnoreUpdateIfEmpty = 6541;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
   // 国际化封面 为空时忽略更新
   bool coverI18nIgnoreUpdateIfEmpty = 6561;
 }
@@ -1880,7 +1960,11 @@ message EditPageRequest {
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 隐藏语言
-  repeated string hiddenLanguages = 299;
+  repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 隐藏语言 为空时忽略更新
   bool hiddenLanguagesIgnoreUpdateIfEmpty = 6481;
 }
@@ -2035,45 +2119,69 @@ message PageDraftInput {
   // 国际化附件
   google.protobuf.Struct attachmentsI18n = 307;
   // 作者
-  repeated string authorIDs = 6;
+  repeated string authorIDs = 6 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 分类
-  repeated string categoryIDs = 4;
+  repeated string categoryIDs = 4 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 内容
   optional string content = 216;
   // 国际化内容
   map<string, string> contentI18n = 301;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 跳转链接
-  optional string jumpURL = 3 [(buf.validate.field).string = {max_len: 2047}];
+  optional string jumpURL = 3 [(buf.validate.field).string = {max_bytes: 2047}];
   // 副标题
   optional string subTitle = 222 [(buf.validate.field).string = {max_len: 511}];
   // 国际化副标题
-  map<string, string> subTitleI18n = 305;
+  map<string, string> subTitleI18n = 305 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 简介
   optional string summary = 217;
   // 国际化简介
   map<string, string> summaryI18n = 302;
   // 标签
-  repeated string tagIDs = 5;
+  repeated string tagIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // [必填] 标题
   string title = 219 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
 }
 
 message AddPageRequest {
   // 访问标识
-  optional string path = 2 [(buf.validate.field).string = {max_len: 255}];
+  optional string path = 2 [(buf.validate.field).string = {max_bytes: 255}];
   // 允许评论
   bool allowComments = 7;
   // 开关
@@ -2081,7 +2189,11 @@ message AddPageRequest {
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 隐藏语言
-  repeated string hiddenLanguages = 299;
+  repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
 
   // 首个草稿完整 payload
   PageDraftInput draft = 20 [(buf.validate.field).required = true];
@@ -2248,11 +2360,15 @@ message AddPageCategoryRequest {
     (buf.validate.field).string = {max_len: 255}
   ];
   // 父级ID
-  optional string parentID = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // 排序
   optional int32 sort = 4;
   // 国际化名称
-  map<string, string> nameI18n = 5;
+  map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 255}
+    }
+  }];
   // 开关
   bool switch = 213;
   // 备注
@@ -2262,15 +2378,23 @@ message AddPageCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 隐藏语言
-  repeated string hiddenLanguages = 299;
+  repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化简介
   map<string, string> summaryI18n = 302;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
 }
 
 message BatchAddPageCategoryRequest {
@@ -2283,11 +2407,15 @@ message EditPageCategoryRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 父级ID
-  optional string parentID = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // 排序
   optional int32 sort = 4;
   // 国际化名称
-  map<string, string> nameI18n = 5;
+  map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 255}
+    }
+  }];
   // 国际化名称 为空时忽略更新
   bool nameI18nIgnoreUpdateIfEmpty = 601;
   // 开关
@@ -2299,9 +2427,13 @@ message EditPageCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 隐藏语言
-  repeated string hiddenLanguages = 299;
+  repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 隐藏语言 为空时忽略更新
   bool hiddenLanguagesIgnoreUpdateIfEmpty = 6481;
   // 国际化扩展信息
@@ -2313,7 +2445,11 @@ message EditPageCategoryRequest {
   // 国际化简介 为空时忽略更新
   bool summaryI18nIgnoreUpdateIfEmpty = 6541;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
   // 国际化封面 为空时忽略更新
   bool coverI18nIgnoreUpdateIfEmpty = 6561;
 }
@@ -3032,7 +3168,11 @@ message AddTagRequest {
     (buf.validate.field).string = {max_len: 255}
   ];
   // 国际化名称
-  map<string, string> nameI18n = 3;
+  map<string, string> nameI18n = 3 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 255}
+    }
+  }];
   // 开关
   bool switch = 213;
   // 备注
@@ -3042,15 +3182,23 @@ message AddTagRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 隐藏语言
-  repeated string hiddenLanguages = 299;
+  repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化简介
   map<string, string> summaryI18n = 302;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
 }
 
 message BatchAddTagRequest {
@@ -3063,7 +3211,11 @@ message EditTagRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 国际化名称
-  map<string, string> nameI18n = 3;
+  map<string, string> nameI18n = 3 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 255}
+    }
+  }];
   // 国际化名称 为空时忽略更新
   bool nameI18nIgnoreUpdateIfEmpty = 561;
   // 开关
@@ -3075,9 +3227,13 @@ message EditTagRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 隐藏语言
-  repeated string hiddenLanguages = 299;
+  repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 隐藏语言 为空时忽略更新
   bool hiddenLanguagesIgnoreUpdateIfEmpty = 6481;
   // 国际化扩展信息
@@ -3089,7 +3245,11 @@ message EditTagRequest {
   // 国际化简介 为空时忽略更新
   bool summaryI18nIgnoreUpdateIfEmpty = 6541;
   // 国际化封面
-  map<string, string> coverI18n = 303;
+  map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    values: {
+      string: {max_bytes: 2047}
+    }
+  }];
   // 国际化封面 为空时忽略更新
   bool coverI18nIgnoreUpdateIfEmpty = 6561;
 }

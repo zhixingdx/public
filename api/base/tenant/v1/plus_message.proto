@@ -65,7 +65,7 @@ message ListJoinOpeningsReply {
 
 message ConfirmJoinOpeningRequest {
   int32 id = 1 [(buf.validate.field).int32.gt = 0];
-  string tenantID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string tenantID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   string applicant = 3 [(buf.validate.field).string = {min_len: 1, max_len: 31}];
   int32 attempt = 4 [(buf.validate.field).int32.gt = 0];
 }
@@ -115,7 +115,7 @@ message OptionsReply { repeated Option data = 1; }
 
 // 根据当前租户过滤租户可查询列表范围
 message QueryTenantRangeRequest {
-  optional string action = 1 [(buf.validate.field).string = {max_len: 63}];
+  optional string action = 1 [(buf.validate.field).string = {max_bytes: 63}];
 }
 
 message QueryTenantRangeResponse {
@@ -131,7 +131,7 @@ message TenantBriefDetail {
 // 查询可选择上级单位请求。
 message SelectableParentTenantsRequest {
   // 编辑租户 ID；新增场景不传。
-  optional string tenantID = 1 [ (buf.validate.field).string = {max_len : 15} ];
+  optional string tenantID = 1 [ (buf.validate.field).string = {max_bytes : 15} ];
   // 渠道名称，对应 Tenant.realm。
   string realm = 2
       [ (buf.validate.field).string =
@@ -205,7 +205,7 @@ message ApproveCoopRelationRequest {
 message WithdrawCoopRelationRequest {
   // 待撤回的申请编码。
   string requestID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
 }
 
 // CoopRelationApprovalStep 是详情页允许展示的单个审批环节投影。
@@ -288,11 +288,11 @@ message TenantCrossListReply {
 // 租户管理判断只接受目标和业务能力，来源租户取认证 metadata。
 message TenantAccessRequest {
   string targetTenantID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   string resource = 2
       [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
   string action = 3
-      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 31} ];
   repeated string fields = 4 [ (buf.validate.field).repeated = {
     max_items : 100,
     items : {string : {min_len : 1, max_len : 63}}
@@ -364,7 +364,7 @@ message TenantCrossListRow {
 
 // QueryCrossTenantPortalRequest 限定门户跨租户目录查询仅允许公开目录筛选条件，剥离联系方式盲索引枚举。
 message QueryCrossTenantPortalRequest {
-  optional string id = 1 [(buf.validate.field).string = {max_len: 15}];
+  optional string id = 1 [(buf.validate.field).string = {max_bytes: 15}];
   optional string name = 2 [(buf.validate.field).string = {max_len: 63}];
   optional string company = 4 [(buf.validate.field).string = {max_len: 127}];
   optional string kind = 7 [(buf.validate.field).string = {max_len: 31}];
@@ -372,8 +372,8 @@ message QueryCrossTenantPortalRequest {
   optional string province = 9 [(buf.validate.field).string = {max_len: 31}];
   optional string city = 10 [(buf.validate.field).string = {max_len: 31}];
   optional bool isVerified = 12;
-  optional string unitTypeID = 13 [(buf.validate.field).string = {max_len: 63}];
-  optional string regionID = 15 [(buf.validate.field).string = {max_len: 15}];
+  optional string unitTypeID = 13 [(buf.validate.field).string = {max_bytes: 63}];
+  optional string regionID = 15 [(buf.validate.field).string = {max_bytes: 15}];
 
   optional string idNot = 520 [(buf.validate.field).string = {max_len: 15}];
   repeated string idIn = 521 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_len: 1, max_len: 15}}}];
@@ -392,7 +392,7 @@ message QueryCrossTenantPortalRequest {
 
 // ListCrossTenantPortalRequest 限定门户跨租户目录分页查询仅允许公开目录筛选条件。
 message ListCrossTenantPortalRequest {
-  optional string id = 1 [(buf.validate.field).string = {max_len: 15}];
+  optional string id = 1 [(buf.validate.field).string = {max_bytes: 15}];
   optional string name = 2 [(buf.validate.field).string = {max_len: 63}];
   optional string company = 4 [(buf.validate.field).string = {max_len: 127}];
   optional string kind = 7 [(buf.validate.field).string = {max_len: 31}];
@@ -400,8 +400,8 @@ message ListCrossTenantPortalRequest {
   optional string province = 9 [(buf.validate.field).string = {max_len: 31}];
   optional string city = 10 [(buf.validate.field).string = {max_len: 31}];
   optional bool isVerified = 12;
-  optional string unitTypeID = 13 [(buf.validate.field).string = {max_len: 63}];
-  optional string regionID = 15 [(buf.validate.field).string = {max_len: 15}];
+  optional string unitTypeID = 13 [(buf.validate.field).string = {max_bytes: 63}];
+  optional string regionID = 15 [(buf.validate.field).string = {max_bytes: 15}];
 
   optional string idNot = 520 [(buf.validate.field).string = {max_len: 15}];
   repeated string idIn = 521 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_len: 1, max_len: 15}}}];
@@ -423,7 +423,7 @@ message ActiveTenantPageRequest {
   string after = 1 [(buf.validate.field).string.max_len = 15];
   repeated string ids = 2 [(buf.validate.field).repeated = {
     max_items: 1000
-    items: {string: {min_len: 1, max_len: 15}}
+    items: {string: {min_bytes: 1, max_bytes: 15}}
   }];
   bool controlled_only = 3;
 }
@@ -459,7 +459,7 @@ message LookupSupplierBindingsRequest {
 
 // 固定 ID 用于部署初始化，普通新增仍由租户服务分配 ID。
 message InitTenantRequest {
-  string id = 1 [(buf.validate.field).string = {min_len:1,max_len:15}];
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
   AddTenantRequest tenant = 2 [(buf.validate.field).required = true];
   // 仅检查固定 ID 与渠道归属，返回是否需要创建。
   bool validate_only = 3;

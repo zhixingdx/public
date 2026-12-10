@@ -20,3 +20,9 @@ services:
   base-stat:
     depends_on:
       temporal-namespace: {condition: service_completed_successfully}
+  shared-approval:
+    depends_on:
+      temporal-namespace: {condition: service_completed_successfully}
+  shared-comment:
+    depends_on:
+      temporal-namespace: {condition: service_completed_successfully}

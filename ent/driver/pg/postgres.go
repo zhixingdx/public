@@ -1,14 +1,16 @@
-// Package pg ent postgres driver
+// Package pg 提供带统一连接预算、连通性校验与可选追踪的 PostgreSQL Ent 驱动构造。
 package pg
 
 import (
 	"context"
+	stdsql "database/sql"
+	"errors"
 	"fmt"
-	"log"
-
-	"entgo.io/ent/dialect/sql"
+	"strings"
+	"time"
 
 	"entgo.io/ent/dialect"
+	entsql "entgo.io/ent/dialect/sql"
 	"github.com/zhixingdx/public/api/config"
 	"github.com/zhixingdx/public/ent/driver/pool"
 	"go.opentelemetry.io/otel"
@@ -19,29 +21,57 @@ import (
 	_ "github.com/lib/pq"
 )
 
-// GetPostgreSQLDriver 创建采用公共连接预算和可选 tracing 的 PostgreSQL Ent driver。
-func GetPostgreSQLDriver(conf *config.Database) dialect.Driver {
-	drv, err := sql.Open(conf.Driver, conf.Source)
+type tracedDriver struct {
+	dialect.Driver
+	db *stdsql.DB
+}
+
+func (d *tracedDriver) DB() *stdsql.DB { return d.db }
+
+// OpenPostgreSQLDriver 创建采用公共连接预算、连通性探针与可选追踪的 PostgreSQL Ent driver，失败时返回可恢复错误。
+func OpenPostgreSQLDriver(conf *config.Database) (dialect.Driver, func(), error) {
+	if conf == nil {
+		return nil, nil, errors.New("database 配置不能为空")
+	}
+	if strings.TrimSpace(conf.Source) == "" {
+		return nil, nil, errors.New("database.source 不能为空")
+	}
+	driverName := strings.ToLower(strings.TrimSpace(conf.Driver))
+	if driverName == "" {
+		driverName = dialect.Postgres
+	}
+	if driverName != dialect.Postgres {
+		return nil, nil, fmt.Errorf("不支持的 PostgreSQL 驱动类型 %q", conf.Driver)
+	}
+	drv, err := entsql.Open(dialect.Postgres, conf.Source)
 	if err != nil {
-		log.Fatalf("连接数据库失败: %v", err)
+		return nil, nil, fmt.Errorf("连接 PostgreSQL 失败: %w", err)
 	}
 	if err := pool.Apply(drv.DB(), conf); err != nil {
-		log.Fatalf("数据库连接池配置失败: %v", err)
+		_ = drv.Close()
+		return nil, nil, fmt.Errorf("配置 PostgreSQL 连接池失败: %w", err)
 	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if err := drv.DB().PingContext(ctx); err != nil {
+		_ = drv.Close()
+		return nil, nil, fmt.Errorf("探活 PostgreSQL 失败: %w", err)
+	}
+	cleanup := func() { _ = drv.Close() }
 	if !conf.IsTrace {
-		return dialect.Driver(drv)
+		return drv, cleanup, nil
 	}
-	return dialect.DebugWithContext(drv, func(ctx context.Context, i ...interface{}) {
+	wrapped := dialect.DebugWithContext(drv, func(ctx context.Context, i ...any) {
 		tracer := otel.Tracer("ent")
-		kind := trace.SpanKindServer
 		_, span := tracer.Start(ctx,
 			"postgres",
 			trace.WithAttributes(
 				attribute.String("db.statement", fmt.Sprint(i...)),
 				attribute.String("db.system", "postgres"),
 			),
-			trace.WithSpanKind(kind),
+			trace.WithSpanKind(trace.SpanKindClient),
 		)
 		span.End()
 	})
+	return &tracedDriver{Driver: wrapped, db: drv.DB()}, cleanup, nil
 }

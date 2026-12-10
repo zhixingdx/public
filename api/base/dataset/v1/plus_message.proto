@@ -9,7 +9,7 @@ option go_package = "github.com/zhixingdx/public/api/base/dataset/v1;dataset";
 // 范围属于稳定资源，同一 Realm 的所有版本共享一次授权决定。
 message SetVisibilityRequest {
   string kind = 1 [(buf.validate.field).string = {in: ["dictionary", "object", "schema", "region"]}];
-  string id = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
   string visibilityScope = 3 [(buf.validate.field).string = {in: ["internal", "tenants", "cross", "public"]}];
   repeated string visibleTenants = 4 [(buf.validate.field).repeated = {max_items: 1000, items: {string: {min_len: 1, max_len: 63}}}];
 }
@@ -30,7 +30,7 @@ message PublishedDatasetReply {
 }
 message RegionChildrenRequest {
   // 空父编码仅查询国家和地区；非空时仅查询该编码的直接下级。
-  string parentCode = 1 [(buf.validate.field).string = {max_len: 31}];
+  string parentCode = 1 [(buf.validate.field).string = {max_bytes: 31}];
   int32 limit = 2 [(buf.validate.field).int32 = {gte: 0, lte: 250}];
   int32 offset = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100000}];
 }

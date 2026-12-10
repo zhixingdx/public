@@ -19,22 +19,22 @@ message Subject {
     max_len : 63,
     pattern : "^[a-z][a-z0-9_.-]{0,62}$"
   } ];
-  string id = 2 [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+  string id = 2 [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 128} ];
 }
 
 // BizCall 是调用服务内稳定的业务对象键；Portal 入口省略 service 时由受信中间件补齐。
 message BizCall {
   string service = 1 [ (buf.validate.field) = {
     ignore : IGNORE_IF_ZERO_VALUE,
-    string : {max_len : 63, pattern : "^[a-z][a-z0-9_.-]{0,62}$"}
+    string : {max_bytes : 63, pattern : "^[a-z][a-z0-9_.-]{0,62}$"}
   } ];
   string action = 2 [ (buf.validate.field).string = {
-    min_len : 1,
-    max_len : 63,
+    min_bytes : 1,
+    max_bytes : 63,
     pattern : "^[a-z][a-z0-9_.-]{0,62}$"
   } ];
   string bizID = 3
-      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 255} ];
 }
 
 // Date 是不经过 UTC 转换的公历日期。
@@ -76,7 +76,7 @@ message RecurrenceDate {
   }
   string sourceType = 4 [ (buf.validate.field) = {
     ignore : IGNORE_IF_ZERO_VALUE,
-    string : {max_len : 63, pattern : "^[a-z][a-z0-9_.-]{0,62}$"}
+    string : {max_bytes : 63, pattern : "^[a-z][a-z0-9_.-]{0,62}$"}
   } ];
   string sourceID = 5 [ (buf.validate.field).string.max_len = 128 ];
   string sourceVersion = 6 [ (buf.validate.field).string.max_len = 128 ];
@@ -105,7 +105,7 @@ message EventSchedule {
 
 // EventSchedulePhase 表达结构变化后一个身份命名空间的真实排程阶段。
 message EventSchedulePhase {
-  string firstOccurrenceID = 1 [ (buf.validate.field).string.max_len = 72 ];
+  string firstOccurrenceID = 1 [ (buf.validate.field).string.max_bytes = 72 ];
   int64 occurrenceCount = 2
       [ (buf.validate.field).int64 = {gte : 0, lte : 10000} ];
   EventSchedule schedule = 3;
@@ -163,10 +163,10 @@ message Reminder {
 
 // FileAttachment 是受控对象定位描述，不保存文件正文。
 message FileAttachment {
-  string title = 1 [ (buf.validate.field).string.max_len = 511 ];
+  string title = 1 [ (buf.validate.field).string.max_bytes = 511 ];
   string summary = 2 [ (buf.validate.field).string.max_bytes = 65535 ];
-  string icon = 3 [ (buf.validate.field).string.max_len = 1023 ];
-  string mimeType = 4 [ (buf.validate.field).string.max_len = 255 ];
+  string icon = 3 [ (buf.validate.field).string.max_bytes = 1023 ];
+  string mimeType = 4 [ (buf.validate.field).string.max_bytes = 255 ];
   int64 size = 5 [ (buf.validate.field).int64.gte = 0 ];
   string storageType = 6 [ (buf.validate.field).string = {
     min_len : 1,
@@ -174,49 +174,49 @@ message FileAttachment {
     pattern : "^[a-z][a-z0-9_.-]{0,62}$"
   } ];
   string path = 7
-      [ (buf.validate.field).string = {min_len : 1, max_len : 1023} ];
-  string hash = 8 [ (buf.validate.field).string.max_len = 255 ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 1023} ];
+  string hash = 8 [ (buf.validate.field).string.max_bytes = 255 ];
   int32 sort = 9 [ (buf.validate.field).int32.gte = 0 ];
 }
 
 // EmbeddedAttachment 是有版本和容量限制的小型 JSON 资料卡。
 message EmbeddedAttachment {
-  string title = 1 [ (buf.validate.field).string.max_len = 511 ];
+  string title = 1 [ (buf.validate.field).string.max_bytes = 511 ];
   string summary = 2 [ (buf.validate.field).string.max_bytes = 65535 ];
-  string icon = 3 [ (buf.validate.field).string.max_len = 1023 ];
+  string icon = 3 [ (buf.validate.field).string.max_bytes = 1023 ];
   string embeddedType = 4 [ (buf.validate.field).string = {
     min_len : 1,
     max_len : 63,
     pattern : "^[a-z][a-z0-9_.-]{0,62}$"
   } ];
   string payloadVersion = 5
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   google.protobuf.Struct payload = 6 [ (buf.validate.field).required = true ];
   int32 sort = 7 [ (buf.validate.field).int32.gte = 0 ];
 }
 
 // ReferenceAttachment 是其他业务对象引用及可陈旧安全快照。
 message ReferenceAttachment {
-  string title = 1 [ (buf.validate.field).string.max_len = 511 ];
+  string title = 1 [ (buf.validate.field).string.max_bytes = 511 ];
   string summary = 2 [ (buf.validate.field).string.max_bytes = 65535 ];
-  string icon = 3 [ (buf.validate.field).string.max_len = 1023 ];
+  string icon = 3 [ (buf.validate.field).string.max_bytes = 1023 ];
   string referenceType = 4 [ (buf.validate.field).string = {
     min_len : 1,
     max_len : 63,
     pattern : "^[a-z][a-z0-9_.-]{0,62}$"
   } ];
   string referenceID = 5
-      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
-  string payloadVersion = 6 [ (buf.validate.field).string.max_len = 63 ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 128} ];
+  string payloadVersion = 6 [ (buf.validate.field).string.max_bytes = 63 ];
   google.protobuf.Struct snapshot = 7;
   int32 sort = 8 [ (buf.validate.field).int32.gte = 0 ];
 }
 
 // Attachment 使用强类型联合，调用方不能组合 kind 与任意字段。
 message Attachment {
-  string id = 1 [ (buf.validate.field).string.max_len = 15 ];
-  string eventID = 2 [ (buf.validate.field).string.max_len = 15 ];
-  string occurrenceID = 3 [ (buf.validate.field).string.max_len = 72 ];
+  string id = 1 [ (buf.validate.field).string.max_bytes = 15 ];
+  string eventID = 2 [ (buf.validate.field).string.max_bytes = 15 ];
+  string occurrenceID = 3 [ (buf.validate.field).string.max_bytes = 72 ];
   oneof attachment {
     option (buf.validate.oneof).required = true;
     FileAttachment file = 10;
@@ -298,12 +298,12 @@ message FreeBusyCondition {
   oneof condition {
     option (buf.validate.oneof).required = true;
     string calendarID = 1
-        [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+        [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
     Subject subject = 2;
     string eventID = 3
-        [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+        [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
     string occurrenceID = 4
-        [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+        [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 72} ];
     api.apicommon.ResourceMetadataPredicate metadata = 5;
   }
 }
@@ -368,9 +368,9 @@ message CalendarWrite {
 
 // EventWrite 是创建或显式结构提交的完整 family 输入。
 message EventWrite {
-  string id = 1 [ (buf.validate.field).string.max_len = 15 ];
+  string id = 1 [ (buf.validate.field).string.max_bytes = 15 ];
   string calendarID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   string title = 3 [ (buf.validate.field).string.max_len = 511 ];
   string content = 4 [ (buf.validate.field).string.max_bytes = 65535 ];
   string location = 5 [ (buf.validate.field).string.max_len = 511 ];
@@ -532,7 +532,7 @@ message CreateMyCalendarRequest {
 
 message UpdateCalendarRequest {
   string calendarID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
   CalendarWrite calendar = 3 [ (buf.validate.field).required = true ];
   google.protobuf.FieldMask updateMask = 4
@@ -541,7 +541,7 @@ message UpdateCalendarRequest {
 
 message CalendarIDRequest {
   string calendarID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 0 ];
 }
 
@@ -568,11 +568,11 @@ message SaveEventDraftRequest {
 message StageOccurrenceDraftRequest {
   BizCall bizCall = 1 [ (buf.validate.field).required = true ];
   string calendarID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   string eventID = 3
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   string occurrenceID = 4
-      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 72} ];
   int64 expectedEventVersion = 5 [ (buf.validate.field).int64.gte = 1 ];
   int64 expectedDraftVersion = 6 [ (buf.validate.field).int64.gte = 0 ];
   // 当前支持 reschedule 与 cancel；后续类型必须有明确的类型化输入。
@@ -585,9 +585,9 @@ message StageOccurrenceDraftRequest {
 message StageFollowingDraftRequest {
   BizCall bizCall = 1 [ (buf.validate.field).required = true ];
   string calendarID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   string eventID = 3
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   string fromOccurrenceID = 4
       [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
   int64 expectedEventVersion = 5 [ (buf.validate.field).int64.gte = 1 ];
@@ -607,22 +607,22 @@ message StageFollowingDraftRequest {
 message StageCancelFutureDraftRequest {
   BizCall bizCall = 1 [ (buf.validate.field).required = true ];
   string calendarID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   string eventID = 3
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   int64 expectedEventVersion = 4 [ (buf.validate.field).int64.gte = 1 ];
   int64 expectedDraftVersion = 5 [ (buf.validate.field).int64.gte = 0 ];
 }
 
 message ListEventDraftsRequest {
   string calendarID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   Page page = 2;
 }
 
 message ListDraftOccurrencesRequest {
   string calendarID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   Window window = 2 [ (buf.validate.field).required = true ];
   Page page = 3;
   api.apicommon.ResourceMetadataExpression metadata = 4;
@@ -642,7 +642,7 @@ message EventDraftPublishItem {
 // BatchPublishEventDraftsRequest 固定同一日历内全部待发布修订与版本。
 message BatchPublishEventDraftsRequest {
   string calendarID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   repeated EventDraftPublishItem data = 2
       [ (buf.validate.field).repeated = {min_items : 1, max_items : 2000} ];
 }
@@ -650,7 +650,7 @@ message BatchPublishEventDraftsRequest {
 // PublishAllEventDraftsRequest 由 Calendar 读取并原子发布日历中的完整草稿集合。
 message PublishAllEventDraftsRequest {
   string calendarID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   string bizCallService = 2 [ (buf.validate.field) = {
     ignore : IGNORE_IF_ZERO_VALUE,
     string : {max_len : 63, pattern : "^[a-z][a-z0-9_.-]{0,62}$"}
@@ -669,13 +669,13 @@ message DiscardEventDraftRequest {
 
 message EventIDRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 0 ];
 }
 
 message ListEventsRequest {
   string calendarID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   Page page = 2;
 }
 
@@ -689,7 +689,7 @@ message BatchGetEventsRequest {
 
 message UpdateEventContentRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
   string title = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 511} ];
@@ -705,22 +705,22 @@ message UpdateEventContentRequest {
 
 message UpdateEventScheduleRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
   NonStructuralSchedule schedule = 3 [ (buf.validate.field).required = true ];
 }
 
 message MoveEventToCalendarRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
   string calendarID = 3
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
 }
 
 message PreviewConvertEventRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
   EventSchedule schedule = 3 [ (buf.validate.field).required = true ];
   IdentityPolicy identityPolicy = 4 [ (buf.validate.field).enum = {
@@ -728,13 +728,13 @@ message PreviewConvertEventRequest {
     not_in : [ 0 ]
   } ];
   string effectiveFromOccurrenceID = 5
-      [ (buf.validate.field).string.max_len = 72 ];
-  string keepOccurrenceID = 6 [ (buf.validate.field).string.max_len = 72 ];
+      [ (buf.validate.field).string.max_bytes = 72 ];
+  string keepOccurrenceID = 6 [ (buf.validate.field).string.max_bytes = 72 ];
 }
 
 message CommitConvertEventRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
   EventSchedule schedule = 3 [ (buf.validate.field).required = true ];
   IdentityPolicy identityPolicy = 4 [ (buf.validate.field).enum = {
@@ -742,15 +742,15 @@ message CommitConvertEventRequest {
     not_in : [ 0 ]
   } ];
   string effectiveFromOccurrenceID = 5
-      [ (buf.validate.field).string.max_len = 72 ];
-  string keepOccurrenceID = 6 [ (buf.validate.field).string.max_len = 72 ];
+      [ (buf.validate.field).string.max_bytes = 72 ];
+  string keepOccurrenceID = 6 [ (buf.validate.field).string.max_bytes = 72 ];
   string previewVersion = 7
       [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
 }
 
 message PreviewFollowingRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
   string fromOccurrenceID = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
@@ -767,7 +767,7 @@ message PreviewFollowingRequest {
 
 message CommitFollowingRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
   string fromOccurrenceID = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
@@ -786,8 +786,8 @@ message CommitFollowingRequest {
 
 message ReplaceAttendeesRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
-  string occurrenceID = 2 [ (buf.validate.field).string.max_len = 72 ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
+  string occurrenceID = 2 [ (buf.validate.field).string.max_bytes = 72 ];
   int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 1 ];
   repeated Attendee attendees = 4
       [ (buf.validate.field).repeated.max_items = 500 ];
@@ -795,8 +795,8 @@ message ReplaceAttendeesRequest {
 
 message ReplaceRemindersRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
-  string occurrenceID = 2 [ (buf.validate.field).string.max_len = 72 ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
+  string occurrenceID = 2 [ (buf.validate.field).string.max_bytes = 72 ];
   int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 1 ];
   repeated Reminder reminders = 4
       [ (buf.validate.field).repeated.max_items = 20 ];
@@ -804,8 +804,8 @@ message ReplaceRemindersRequest {
 
 message OccurrenceIDRequest {
   string occurrenceID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
-  string eventID = 2 [ (buf.validate.field).string.max_len = 15 ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 72} ];
+  string eventID = 2 [ (buf.validate.field).string.max_bytes = 15 ];
   int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 0 ];
 }
 
@@ -822,7 +822,7 @@ message OccurrenceSession {
 // OccurrenceSessionRequest 以稳定发生项身份定位唯一执行会话。
 message OccurrenceSessionRequest {
   string occurrenceID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 72} ];
 }
 
 // OccurrenceSessionReply 的 session 缺失表示该发生项尚未开始。
@@ -854,7 +854,7 @@ message ListOccurrencesRequest {
   Page page = 2;
   api.apicommon.ResourceMetadataExpression metadata = 3;
   bool includeCancelled = 4;
-  string calendarID = 5 [ (buf.validate.field).string.max_len = 15 ];
+  string calendarID = 5 [ (buf.validate.field).string.max_bytes = 15 ];
   // 仅裁剪返回的可检索元数据；空列表保留全部 space，不改变 metadata 筛选。
   repeated string metadataSpaces = 6 [ (buf.validate.field).repeated = {
     max_items : 64,
@@ -869,7 +869,7 @@ message ListOccurrencesByAttendeeRequest {
   bool includeCancelled = 4;
   // 仅 Manageable 查询支持元数据筛选；Accessible 的忙闲裁剪不暴露该条件。
   api.apicommon.ResourceMetadataExpression metadata = 5;
-  string calendarID = 6 [ (buf.validate.field).string.max_len = 15 ];
+  string calendarID = 6 [ (buf.validate.field).string.max_bytes = 15 ];
   // 仅裁剪返回的可检索元数据；空列表保留全部 space，不改变 metadata 筛选。
   repeated string metadataSpaces = 7 [ (buf.validate.field).repeated = {
     max_items : 64,
@@ -879,7 +879,7 @@ message ListOccurrencesByAttendeeRequest {
 
 message FreeBusyRequest {
   Window window = 1 [ (buf.validate.field).required = true ];
-  string calendarID = 2 [ (buf.validate.field).string.max_len = 15 ];
+  string calendarID = 2 [ (buf.validate.field).string.max_bytes = 15 ];
   Subject subject = 3;
 }
 
@@ -897,18 +897,18 @@ message FindFreeSlotsRequest {
 
 message RescheduleOccurrenceRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   string occurrenceID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 72} ];
   int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 1 ];
   EventTime time = 4 [ (buf.validate.field).required = true ];
 }
 
 message UpdateOccurrenceContentRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   string occurrenceID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 72} ];
   int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 1 ];
   string title = 4
       [ (buf.validate.field).string = {min_len : 1, max_len : 511} ];
@@ -924,8 +924,8 @@ message UpdateOccurrenceContentRequest {
 
 message RespondInvitationRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
-  string occurrenceID = 2 [ (buf.validate.field).string.max_len = 72 ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
+  string occurrenceID = 2 [ (buf.validate.field).string.max_bytes = 72 ];
   int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 1 ];
   string responseStatus = 4 [ (buf.validate.field).string = {
     in : [ "accepted", "declined", "tentative" ]
@@ -956,24 +956,24 @@ message UpsertEventByBizCallRequest {
 
 message AddEventAttachmentRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   int64 expectedVersion = 2 [ (buf.validate.field).int64.gte = 1 ];
   Attachment attachment = 3 [ (buf.validate.field).required = true ];
 }
 
 message AddOccurrenceAttachmentRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
   string occurrenceID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 72} ];
   int64 expectedVersion = 3 [ (buf.validate.field).int64.gte = 1 ];
   Attachment attachment = 4 [ (buf.validate.field).required = true ];
 }
 
 message RemoveAttachmentRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
-  string occurrenceID = 2 [ (buf.validate.field).string.max_len = 72 ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
+  string occurrenceID = 2 [ (buf.validate.field).string.max_bytes = 72 ];
   string attachmentID = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
   int64 expectedVersion = 4 [ (buf.validate.field).int64.gte = 1 ];
@@ -981,10 +981,10 @@ message RemoveAttachmentRequest {
 
 message ListEventAttachmentsRequest {
   string eventID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 15} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 15} ];
 }
 
 message ListOccurrenceAttachmentsRequest {
   string occurrenceID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 72} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 72} ];
 }

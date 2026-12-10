@@ -61,7 +61,8 @@ var sliceTestDesc = googlegrpc.ServiceDesc{
 func TestRegisterGRPCMethodsSlicesAndRejectsUnknownMethod(t *testing.T) {
 	lis, err := net.Listen("tcp", "127.0.0.1:0")
 	require.NoError(t, err)
-	srv := CreateGRPCServer(&config.ServerItem{Addr: lis.Addr().String()}, log.NewStdLogger(io.Discard))
+	srv, err := NewGRPCServer(&config.ServerItem{Addr: lis.Addr().String()}, log.NewStdLogger(io.Discard), nil)
+	require.NoError(t, err)
 
 	require.PanicsWithValue(t, `test.SliceService: 未知的 gRPC 白名单方法 "TypoMethod"`, func() {
 		RegisterGRPCMethods(srv, &sliceTestDesc, sliceTestImpl{}, "Allowed", "TypoMethod")

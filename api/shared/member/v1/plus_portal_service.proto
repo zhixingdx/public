@@ -1,0 +1,229 @@
+syntax = "proto3";
+
+package api.shared.member;
+
+option go_package = "github.com/zhixingdx/public/api/shared/member/v1;member";
+option java_multiple_files = true;
+option java_package = "api.shared.member";
+
+import "apicommon/v1/common.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "shared/member/v1/plus_message.proto";
+
+// SharedMemberPortalPlus 提供面向租户使用者的注册登录、多身份详情与第三方账号绑定门户接口。
+service SharedMemberPortalPlus {
+  // [免鉴权] 获取租户门户公开认证配置与已启用第三方认证源
+  rpc GetAuthConfig(google.protobuf.Empty) returns (PublicAuthConfigReply) {
+    option (google.api.http) = {
+      get : "/api/shared/member/portal/auth/config"
+    };
+  }
+
+  // [免鉴权] 签发客户端设备标识
+  rpc CreateClientID(google.protobuf.Empty) returns (api.apicommon.Str) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/id/create"
+      body : "*"
+    };
+  }
+
+  // [免鉴权] 获取门户密码加密公钥与单次挑战
+  rpc GetPasswordKey(PasswordKeyRequest) returns (PasswordKeyReply) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/password/key"
+      body : "*"
+    };
+  }
+
+  // [免鉴权] 获取图形验证码
+  rpc GetImageCaptcha(google.protobuf.Empty) returns (ImageCaptchaReply) {
+    option (google.api.http) = {
+      get : "/api/shared/member/portal/captcha/image"
+    };
+  }
+
+  // 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
+  rpc SendVerifyCode(SendVerifyCodeRequest) returns (SendVerifyCodeReply) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/code/send"
+      body : "*"
+    };
+  }
+
+  // [免鉴权] 注册本租户成员账号并自动创建默认身份
+  rpc Register(RegisterRequest) returns (MemberAuthReply) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/register"
+      body : "*"
+    };
+  }
+
+  // [免鉴权] 账号口令登录
+  rpc LoginByPassword(LoginByPasswordRequest) returns (MemberAuthReply) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/login/password"
+      body : "*"
+    };
+  }
+
+  // [免鉴权] 手机或邮箱验证码登录
+  rpc LoginByCode(LoginByCodeRequest) returns (MemberAuthReply) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/login/code"
+      body : "*"
+    };
+  }
+
+  // [免鉴权] 通过验证码重置登录口令
+  rpc ResetPassword(ResetPasswordRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/password/reset"
+      body : "*"
+    };
+  }
+
+  // [免鉴权] 使用平台用户通行证登录本租户
+  rpc LoginByPassport(LoginByPassportRequest) returns (MemberAuthReply) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/login/passport"
+      body : "*"
+    };
+  }
+
+  // [免鉴权] 微信小程序登录
+  rpc LoginByWechatMini(LoginByWechatMiniRequest) returns (ThirdLoginReply) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/login/wechat/mini"
+      body : "*"
+    };
+  }
+
+  // [免鉴权] 微信小程序手机号快捷登录
+  rpc LoginByWechatMiniPhone(LoginByWechatMiniPhoneRequest)
+      returns (MemberAuthReply) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/login/wechat/mini/phone"
+      body : "*"
+    };
+  }
+
+  // [免鉴权] 获取第三方认证授权跳转地址
+  rpc GetThirdAuthURL(GetThirdAuthURLRequest) returns (GetThirdAuthURLReply) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/login/third/url"
+      body : "*"
+    };
+  }
+
+  // [免鉴权] 第三方授权码回调登录
+  rpc LoginByThirdCode(LoginByThirdCodeRequest) returns (ThirdLoginReply) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/login/third/code"
+      body : "*"
+    };
+  }
+
+  // [免权限] 获取当前登录成员及生效身份详情
+  rpc GetMyInfo(google.protobuf.Empty) returns (MemberAuthReply) {
+    option (google.api.http) = {
+      get : "/api/shared/member/portal/my/info"
+    };
+  }
+
+  // [免权限] 退出当前成员会话
+  rpc Logout(google.protobuf.Empty) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/my/logout"
+      body : "*"
+    };
+  }
+
+  // [免权限] 编辑本人指定身份或当前生效身份的头像昵称等展示详情
+  rpc UpdateMyIdentity(UpdateMyIdentityRequest) returns (IdentityView) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/my/identity/edit"
+      body : "*"
+    };
+  }
+
+  // [免权限] 获取本人头像直传凭证
+  rpc GetMyAvatarUploadCredential(AvatarUploadCredentialRequest)
+      returns (AvatarUploadCredentialReply) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/my/avatar/uploadCredential"
+      body : "*"
+    };
+  }
+
+  // [免权限] 为尚未设置口令的本人账号首次设置口令
+  rpc InitMyPassword(InitMyPasswordRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/my/password/init"
+      body : "*"
+    };
+  }
+
+  // [免权限] 修改本人登录口令并吊销其他旧会话
+  rpc UpdateMyPassword(UpdateMyPasswordRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/my/password/update"
+      body : "*"
+    };
+  }
+
+  // [免权限] 绑定或更换本人手机或邮箱
+  rpc BindMyContact(BindMyContactRequest) returns (MemberView) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/my/contact/bind"
+      body : "*"
+    };
+  }
+
+  // [免权限] 双向验证绑定平台用户通行证
+  rpc BindMyPassport(BindMyPassportRequest) returns (MemberView) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/my/passport/bind"
+      body : "*"
+    };
+  }
+
+  // [免权限] 解绑平台用户通行证
+  rpc UnbindMyPassport(google.protobuf.Empty) returns (MemberView) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/my/passport/unbind"
+      body : "*"
+    };
+  }
+
+  // [免权限] 查询本人已绑定的第三方账号列表
+  rpc ListMyBindings(google.protobuf.Empty) returns (ListMyBindingsReply) {
+    option (google.api.http) = {
+      get : "/api/shared/member/portal/my/binding/list"
+    };
+  }
+
+  // [免权限] 绑定第三方账号到当前成员
+  rpc BindMyThird(BindMyThirdRequest) returns (MyBindingView) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/my/binding/bind"
+      body : "*"
+    };
+  }
+
+  // [免权限] 解绑本人指定的第三方账号
+  rpc UnbindMyThird(UnbindMyThirdRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/my/binding/unbind"
+      body : "*"
+    };
+  }
+
+  // [免权限] 自助注销并归档本租户成员账号
+  rpc DestroyMyAccount(google.protobuf.Empty) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post : "/api/shared/member/portal/my/destroy"
+      body : "*"
+    };
+  }
+}

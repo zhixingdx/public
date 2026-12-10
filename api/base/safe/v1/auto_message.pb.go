@@ -389,7 +389,7 @@ type ListMailCaptchaRequest struct {
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
 	// 验证码挑战标识
 	ChallengeID *string `protobuf:"bytes,6,opt,name=challengeID,proto3,oneof" json:"challengeID,omitempty"`
-	// 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
+	// 发起者类型：user、staff 或认证服务 service 取值:user,member,staff,service
 	ActorType *string `protobuf:"bytes,10,opt,name=actorType,proto3,oneof" json:"actorType,omitempty"`
 	// 发起人员或认证服务的 ID
 	ActorID *string `protobuf:"bytes,11,opt,name=actorID,proto3,oneof" json:"actorID,omitempty"`
@@ -970,7 +970,7 @@ type ListPhoneCaptchaRequest struct {
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
 	// 验证码挑战标识
 	ChallengeID *string `protobuf:"bytes,6,opt,name=challengeID,proto3,oneof" json:"challengeID,omitempty"`
-	// 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
+	// 发起者类型：user、staff 或认证服务 service 取值:user,member,staff,service
 	ActorType *string `protobuf:"bytes,10,opt,name=actorType,proto3,oneof" json:"actorType,omitempty"`
 	// 发起人员或认证服务的 ID
 	ActorID *string `protobuf:"bytes,11,opt,name=actorID,proto3,oneof" json:"actorID,omitempty"`
@@ -3017,12 +3017,12 @@ const file_base_safe_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"[\n" +
 	"\x17MultiMailCaptchaRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xd2\a\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xda\a\n" +
 	"\x16ListMailCaptchaRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12%\n" +
-	"\vchallengeID\x18\x06 \x01(\tH\x01R\vchallengeID\x88\x01\x01\x12>\n" +
+	"\vchallengeID\x18\x06 \x01(\tH\x01R\vchallengeID\x88\x01\x01\x12F\n" +
 	"\tactorType\x18\n" +
-	" \x01(\tB\x1b\xbaH\x18r\x16R\x04userR\x05staffR\aserviceH\x02R\tactorType\x88\x01\x01\x12\x1d\n" +
+	" \x01(\tB#\xbaH r\x1eR\x04userR\x06memberR\x05staffR\aserviceH\x02R\tactorType\x88\x01\x01\x12\x1d\n" +
 	"\aactorID\x18\v \x01(\tH\x03R\aactorID\x88\x01\x01\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
@@ -3095,12 +3095,12 @@ const file_base_safe_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\\\n" +
 	"\x18MultiPhoneCaptchaRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xd3\a\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xdb\a\n" +
 	"\x17ListPhoneCaptchaRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12%\n" +
-	"\vchallengeID\x18\x06 \x01(\tH\x01R\vchallengeID\x88\x01\x01\x12>\n" +
+	"\vchallengeID\x18\x06 \x01(\tH\x01R\vchallengeID\x88\x01\x01\x12F\n" +
 	"\tactorType\x18\n" +
-	" \x01(\tB\x1b\xbaH\x18r\x16R\x04userR\x05staffR\aserviceH\x02R\tactorType\x88\x01\x01\x12\x1d\n" +
+	" \x01(\tB#\xbaH r\x1eR\x04userR\x06memberR\x05staffR\aserviceH\x02R\tactorType\x88\x01\x01\x12\x1d\n" +
 	"\aactorID\x18\v \x01(\tH\x03R\aactorID\x88\x01\x01\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +

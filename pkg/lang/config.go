@@ -59,6 +59,7 @@ const (
 	paramCanNotEmptyKey          MsgKey = "param_can_not_empty"          // 参数不能为空
 	notEditableKey               MsgKey = "not_editable"                 // 数据不可编辑
 	requestErrorKey              MsgKey = "request_error"                // 请求错误
+	payloadTooLargeKey           MsgKey = "payload_too_large"            // 请求体过大
 	pleaseLoginKey               MsgKey = "please_login"                 // 请先登录
 	needReLoginKey               MsgKey = "need_re_login"                // 需要重新登录
 	accountDisabledKey           MsgKey = "account_disabled"             // 账号已禁用
@@ -354,6 +355,7 @@ var dfMsgMap = map[MsgKey]*i18n.Message{
 	paramCanNotEmptyKey:     {ID: paramCanNotEmptyKey.String(), Other: "Parameter {{.Name}} cannot be empty"},
 	notEditableKey:          {ID: notEditableKey.String(), Other: "The data is not editable"},
 	requestErrorKey:         {ID: requestErrorKey.String(), Other: "Request error"},
+	payloadTooLargeKey:      {ID: payloadTooLargeKey.String(), Other: "Request body exceeds the maximum allowed size"},
 	pleaseLoginKey:          {ID: pleaseLoginKey.String(), Other: "Please login first"},
 	needReLoginKey:          {ID: needReLoginKey.String(), Other: "Need to re login"},
 	accountDisabledKey:      {ID: accountDisabledKey.String(), Other: "Account has been disabled"},
@@ -641,18 +643,19 @@ var zhMsgMap = map[MsgKey]*i18n.Message{
 	paramCanNotEmptyKey:          {ID: paramCanNotEmptyKey.String(), Other: "参数 {{.Name}} 不能为空"},
 	notEditableKey:               {ID: notEditableKey.String(), Other: "数据不可编辑"},
 	requestErrorKey:              {ID: requestErrorKey.String(), Other: "请求出错了"},
+	payloadTooLargeKey:           {ID: payloadTooLargeKey.String(), Other: "请求体超过允许的大小上限"},
 	pleaseLoginKey:               {ID: pleaseLoginKey.String(), Other: "请先登录"},
 	needReLoginKey:               {ID: needReLoginKey.String(), Other: "需要重新登录"},
 	accountDisabledKey:           {ID: accountDisabledKey.String(), Other: "账号已被禁用"},
 	pleaseChangePasswordKey:      {ID: pleaseChangePasswordKey.String(), Other: "请先修改密码"},
-	passwordTooShort:             {ID: passwordTooShort.String(), Other: "口令至少需要 8 个字符。"},
-	passwordClasses:              {ID: passwordClasses.String(), Other: "口令须包含小写字母、大写字母、数字、特殊字符中的至少两类。"},
-	passwordMatchesAccount:       {ID: passwordMatchesAccount.String(), Other: "口令不能与登录账号相同。"},
 	passwordErrorKey:             {ID: passwordErrorKey.String(), Other: "密码错误"},
 	noPermissionKey:              {ID: noPermissionKey.String(), Other: "没有权限"},
 	notConfiguredKey:             {ID: notConfiguredKey.String(), Other: "{{.Name}} 未配置"},
 	canNotEmptyKey:               {ID: canNotEmptyKey.String(), Other: "{{.Name}} 不能为空"},
 	expiredKey:                   {ID: expiredKey.String(), Other: "{{.Name}} 已过期"},
+	passwordTooShort:             {ID: passwordTooShort.String(), Other: "口令至少需要 8 个字符。"},
+	passwordClasses:              {ID: passwordClasses.String(), Other: "口令须包含小写字母、大写字母、数字、特殊字符中的至少两类。"},
+	passwordMatchesAccount:       {ID: passwordMatchesAccount.String(), Other: "口令不能与登录账号相同。"},
 
 	dataAbnormalKey:        {ID: dataAbnormalKey.String(), Other: "{{.Name}} 数据异常"},
 	dataNotFoundKey:        {ID: dataNotFoundKey.String(), Other: "找不到数据"},
@@ -929,6 +932,7 @@ var zhHKMsgMap = map[MsgKey]*i18n.Message{
 	paramCanNotEmptyKey:          {ID: paramCanNotEmptyKey.String(), Other: "參數 {{.Name}} 不能為空"},
 	notEditableKey:               {ID: notEditableKey.String(), Other: "資料不可編輯"},
 	requestErrorKey:              {ID: requestErrorKey.String(), Other: "請求出錯了"},
+	payloadTooLargeKey:           {ID: payloadTooLargeKey.String(), Other: "請求體超過允許的大小上限"},
 	pleaseLoginKey:               {ID: pleaseLoginKey.String(), Other: "請先登入"},
 	needReLoginKey:               {ID: needReLoginKey.String(), Other: "需要重新登入"},
 	accountDisabledKey:           {ID: accountDisabledKey.String(), Other: "帳號已被停用"},
@@ -1219,6 +1223,7 @@ var ruMsgMap = map[MsgKey]*i18n.Message{
 	paramCanNotEmptyKey:     {ID: paramCanNotEmptyKey.String(), Other: "Параметр {{.Name}} не может быть пустым"},
 	notEditableKey:          {ID: notEditableKey.String(), Other: "Данные нельзя редактировать"},
 	requestErrorKey:         {ID: requestErrorKey.String(), Other: "Ошибка запроса"},
+	payloadTooLargeKey:      {ID: payloadTooLargeKey.String(), Other: "Размер тела запроса превышает допустимый предел"},
 	pleaseLoginKey:          {ID: pleaseLoginKey.String(), Other: "Пожалуйста, сначала войдите"},
 	needReLoginKey:          {ID: needReLoginKey.String(), Other: "Нужно перелогиниться"},
 	accountDisabledKey:      {ID: accountDisabledKey.String(), Other: "Учетная запись отключена"},
@@ -1509,6 +1514,7 @@ var frMsgMap = map[MsgKey]*i18n.Message{
 	paramCanNotEmptyKey:     {ID: paramCanNotEmptyKey.String(), Other: "Le paramètre {{.Name}} ne peut pas être vide"},
 	notEditableKey:          {ID: notEditableKey.String(), Other: "Les données ne sont pas modifiables"},
 	requestErrorKey:         {ID: requestErrorKey.String(), Other: "Erreur de requête"},
+	payloadTooLargeKey:      {ID: payloadTooLargeKey.String(), Other: "La taille du corps de la requête dépasse la limite autorisée"},
 	pleaseLoginKey:          {ID: pleaseLoginKey.String(), Other: "Veuillez vous connecter d'abord"},
 	needReLoginKey:          {ID: needReLoginKey.String(), Other: "Besoin de se reconnecter"},
 	accountDisabledKey:      {ID: accountDisabledKey.String(), Other: "Le compte a été désactivé"},

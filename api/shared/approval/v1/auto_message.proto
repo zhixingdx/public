@@ -350,7 +350,11 @@ message ListProcessRequest {
 
 message ProcessDraftInput {
   // 按当前角色校验存量审批
-  repeated string approverRoles = 6;
+  repeated string approverRoles = 6 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 63}
+    }
+  }];
   // [必填] 详情展示
   google.protobuf.Struct detailSchema = 5 [(buf.validate.field).required = true];
   // [必填] 列表展示
@@ -369,8 +373,8 @@ message AddProcessRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关
@@ -384,7 +388,15 @@ message AddProcessRequest {
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
 
   // 首个草稿完整 payload
   ProcessDraftInput draft = 20 [(buf.validate.field).required = true];

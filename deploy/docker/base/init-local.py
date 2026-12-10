@@ -11,8 +11,9 @@ import subprocess
 import tempfile
 import sys
 
-from state import (CORE_SERVICES, EXTENDED_SERVICES, REMOTE_TRANSFER_PROCESSOR, STATIC_TRANSFER_POLICY,
-                   TRANSFER_PROCESSOR, check_material, configure_login, existing_volumes, layout, prepare_audit_events,
+from state import (CORE_SERVICES, EXTENDED_SERVICES, PROJECT_EXTENDED_SERVICES, REDIS_OVERRIDE_EXTENDED_SERVICES,
+                   REMOTE_TRANSFER_PROCESSOR, STATIC_TRANSFER_POLICY, TRANSFER_PROCESSOR, check_material,
+                   configure_login, existing_volumes, layout, prepare_audit_events, strip_legacy_project,
                    upgrade_artifact_seeds, upgrade_local_service_config)
 
 here = Path(__file__).resolve().parent
@@ -178,39 +179,91 @@ def prepare_dataset(root):
     write(root / "config.local.yaml", json.dumps(config, indent=2))
 
 
+def tenant_web_origin():
+    return os.getenv("TENANT_WEB_ORIGIN", f"https://localhost:{os.getenv('TENANT_WEB_PORT', '8011')}")
+
+
 def prepare_extended(folder, name):
     """单独分配账号和加密材料，已有配置由本机维护。"""
     if name == "crdt":
+        origins = [os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002")]
+        tenant_origin = tenant_web_origin()
+        if tenant_origin not in origins:
+            origins.append(tenant_origin)
         config = {
             "services": {"shared-resource": "shared-resource:10108"},
-            "extra": {"crdt": {
-                "owners": ["shared-resource"], "allowedOrigins": [os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002")]}},
+            "extra": {"crdt": {"owners": ["shared-resource"], "allowedOrigins": origins}},
             "data": {"redis": {"isSingle": True, "addr": "redis:6379"}},
         }
     else:
         password = secrets.token_hex(24)
-        config = {
-            "extra": {"project": "oipivot-local", "auditProducer": {"unscopedTenant": "1000"}},
-            "data": {"noCreateSchema": False, "secret": secrets.token_hex(16), "database": {
-                "driver": "mysql", "source": f"{name}:{password}@tcp(mysql:3306)/{name}?parseTime=true"}},
-        }
+        db_name = name.replace("-", "_")
+        dsn_params = "parseTime=true&loc=UTC" if name == "shared-calendar" else "parseTime=true"
+        extra = {"auditProducer": {"unscopedTenant": "1000"}}
+        if name in PROJECT_EXTENDED_SERVICES:
+            extra["project"] = "oipivot-local"
         if name == "analysis":
-            config["extra"]["artifact"] = {"targetProfileCode": "platform-files", "targetKeyPrefix": "base-analysis"}
+            extra["artifact"] = {"targetProfileCode": "platform-files", "targetKeyPrefix": "base-analysis"}
+        if name == "device":
+            extra["callers"] = ["shared-facility"]
         if name == "rtc":
-            del config["extra"]["project"]
-        sql = [f"CREATE DATABASE IF NOT EXISTS `{name}`;",
-               f"CREATE USER IF NOT EXISTS '{name}'@'%' IDENTIFIED BY '{password}';",
-               f"GRANT ALL ON `{name}`.* TO '{name}'@'%';"]
+            extra["callers"] = {
+                "shared-facility": {"shared-facility": ["terminal.endpoint", "terminal.whiteboard"]},
+            }
+            extra["capabilities"] = {
+                "shared-facility": {
+                    "shared-facility": {
+                        "terminal.endpoint": ["endpoint"],
+                        "terminal.whiteboard": ["collaboration", "capacity.exempt"],
+                    }
+                },
+            }
+        if name == "shared-ai":
+            storage_origin = os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002").rstrip("/")
+            extra["publicBaseURL"] = tenant_web_origin()
+            extra["officialTenantID"] = "1000"
+            extra["baseStaticAddr"] = "base-static:10004"
+            extra["privateTargets"] = {"object-store": ["9000"]}
+            extra["trustedAttachmentURLPrefixes"] = [
+                storage_origin + "/platform-files",
+                "http://object-store:9000/platform-files",
+            ]
+        if name == "shared-facility":
+            extra["sharedAIAddr"] = "shared-ai:10105"
+            extra["baseStaticAddr"] = "base-static:10004"
+            extra["baseRtcAddr"] = "base-rtc:10008"
+        if name == "shared-resource":
+            extra["trustedStorageHosts"] = ["object-store", "localhost", "127.0.0.1"]
+            extra["noteWebSocketURL"] = tenant_web_origin().replace("https://", "wss://", 1).replace("http://", "ws://", 1) + "/api/base/crdt/portal/ws"
+        data = {
+            "noCreateSchema": False,
+            "secret": secrets.token_hex(16),
+            "database": {"driver": "mysql", "source": f"{db_name}:{password}@tcp(mysql:3306)/{db_name}?{dsn_params}"},
+        }
+        if name in REDIS_OVERRIDE_EXTENDED_SERVICES:
+            data["redis"] = {"isSingle": True, "addr": "redis:6379"}
+        config = {"extra": extra, "data": data}
+        sql = [f"CREATE DATABASE IF NOT EXISTS `{db_name}`;",
+               f"CREATE USER IF NOT EXISTS '{db_name}'@'%' IDENTIFIED BY '{password}';",
+               f"GRANT ALL ON `{db_name}`.* TO '{db_name}'@'%';"]
         write(folder / "setup.sql", "\n".join(sql) + "\n", 0o600)
-        if name == "wechat":
+        if name in ("wechat", "shared-member"):
             write(folder / "fields.json", json.dumps({"active": "v1", "encryption": {
                 "v1": b64(secrets.token_bytes(32))}, "index": b64(secrets.token_bytes(32))}))
+        if name == "shared-member":
+            run("openssl", "genpkey", "-algorithm", "EC", "-pkeyopt", "ec_paramgen_curve:P-256",
+                "-out", folder / "password.pem")
+            (folder / "password.pem").chmod(0o444)
     write(folder / "config.yaml", json.dumps(config, ensure_ascii=False, indent=2), 0o644)
 
 
-def initialize_extended(target):
+def initialize_extended(target, extended_services=EXTENDED_SERVICES):
     extended = target / "extended"
-    missing = [name for name in EXTENDED_SERVICES if not (extended / name).exists()]
+    if extended.exists():
+        for name in extended_services:
+            if name not in PROJECT_EXTENDED_SERVICES and name != "crdt":
+                strip_legacy_project(extended / name / "config.yaml")
+    missing = [name for name in extended_services if not (extended / name).exists()]
     if not missing:
         return
     with tempfile.TemporaryDirectory(dir=target) as staging:
@@ -228,71 +281,78 @@ def initialize_extended(target):
             root.rename(extended)
 
 
-# 串行化同一部署目录的首次初始化，临时文件与最终文件位于同一文件系统。
-lock = os.open(here, os.O_RDONLY)
-fcntl.flock(lock, fcntl.LOCK_EX)
-target, _, volumes, image = layout(init_origin=True)
-has_volumes = bool(existing_volumes(volumes))
-if target.is_dir() and not any(target.iterdir()) and not has_volumes:
-    target.rmdir()
-check_material(target, has_volumes)
-phone = os.getenv("OIPIVOT_ADMIN_PHONE", "")
-if phone and not re.fullmatch(r"[0-9]{6,15}", phone):
-    raise SystemExit("OIPIVOT_ADMIN_PHONE 需填写 6 至 15 位数字。")
-if not target.exists():
-    os.umask(0o077)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=target.parent) as staging:
-        root = Path(staging) / ".local"
-        root.mkdir()
-        prepare(root, image)
-        root.rename(target)
-elif not (target / "audit-events").exists() or (target / "audit-events").stat().st_mode & 0o002:
-    # 已收紧的部署保留自定义权限，只升级旧安装产生的公共写目录。
-    prepare_audit_events(target, image)
-configure_login(target / "iam/login.local.yaml", login_template((target / "staff-password").read_text()), phone)
-tenant_identity = target / "tenant-identity"
-if not tenant_identity.exists():
-    os.umask(0o077)
-    with tempfile.TemporaryDirectory(dir=target) as staging:
-        root = Path(staging) / "tenant-identity"
-        root.mkdir()
-        prepare_tenant_identity(root)
-        root.rename(tenant_identity)
-if not (target / "management").exists():
-    os.umask(0o077)
-    with tempfile.TemporaryDirectory(dir=target) as staging:
-        root = Path(staging) / "management"
-        root.mkdir()
-        prepare_management(root)
-        root.rename(target / "management")
-else:
-    upgrade_artifact_seeds(target / "management/artifact.yaml")
-if not (target / "dataset").exists():
-    os.umask(0o077)
-    with tempfile.TemporaryDirectory(dir=target) as staging:
-        root = Path(staging) / "dataset"
-        root.mkdir()
-        prepare_dataset(root)
-        root.rename(target / "dataset")
-for config_file in ("dataset/config.local.yaml", "management/artifact.yaml", "management/static.yaml"):
-    upgrade_local_service_config(target / config_file)
-# 复用已有工作台的本机桶和账号，旧版 .local 也能补齐该挂载文件。
-store_config = target / "management/object-store.yaml"
-if not store_config.exists():
-    credentials = json.loads((target / "management/credentials.json").read_text())
-    endpoint = "http://object-store:9000"
-    host = endpoint + "/platform-files"
-    write(store_config, json.dumps({"data": {"objectStore": {
-        "mode": "s3", "endpoint": endpoint, "host": host, "region": "us-east-1",
-        "bucket": "platform-files", "secretID": credentials["accessKeyID"],
-        "secretKey": credentials["secretAccessKey"], "s3Presign": {"matchPrefixes": [host + "/"]},
-    }}}))
-# 只把各宿主自己的公开配置目录挂入 Nginx。本机密钥保存在上级私有目录。
-for site in ("platform-web", "tenant-web"):
-    folder = target / site
-    if not folder.exists():
-        folder.mkdir()
-        folder.chmod(0o755)
-initialize_extended(target)
-print(target if sys.argv[1:] == ["--print-dir"] else f"本地配置位于 {target}。")
+def main():
+    # 串行化同一部署目录的首次初始化，临时文件与最终文件位于同一文件系统。
+    lock = os.open(here, os.O_RDONLY)
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    target, _, volumes, image = layout(init_origin=True)
+    has_volumes = bool(existing_volumes(volumes))
+    if target.is_dir() and not any(target.iterdir()) and not has_volumes:
+        target.rmdir()
+    check_material(target, has_volumes)
+    phone = os.getenv("OIPIVOT_ADMIN_PHONE", "")
+    if phone and not re.fullmatch(r"[0-9]{6,15}", phone):
+        raise SystemExit("OIPIVOT_ADMIN_PHONE 需填写 6 至 15 位数字。")
+    if not target.exists():
+        os.umask(0o077)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=target.parent) as staging:
+            root = Path(staging) / ".local"
+            root.mkdir()
+            prepare(root, image)
+            root.rename(target)
+    elif not (target / "audit-events").exists() or (target / "audit-events").stat().st_mode & 0o002:
+        prepare_audit_events(target, image)
+    configure_login(target / "iam/login.local.yaml", login_template((target / "staff-password").read_text()), phone)
+    tenant_identity = target / "tenant-identity"
+    if not tenant_identity.exists():
+        os.umask(0o077)
+        with tempfile.TemporaryDirectory(dir=target) as staging:
+            root = Path(staging) / "tenant-identity"
+            root.mkdir()
+            prepare_tenant_identity(root)
+            root.rename(tenant_identity)
+    if not (target / "management").exists():
+        os.umask(0o077)
+        with tempfile.TemporaryDirectory(dir=target) as staging:
+            root = Path(staging) / "management"
+            root.mkdir()
+            prepare_management(root)
+            root.rename(target / "management")
+    else:
+        upgrade_artifact_seeds(target / "management/artifact.yaml")
+        upgrade_local_service_config(target / "management/artifact.yaml")
+        upgrade_local_service_config(target / "management/static.yaml")
+    if not (target / "dataset").exists():
+        os.umask(0o077)
+        with tempfile.TemporaryDirectory(dir=target) as staging:
+            root = Path(staging) / "dataset"
+            root.mkdir()
+            prepare_dataset(root)
+            root.rename(target / "dataset")
+    else:
+        upgrade_local_service_config(target / "dataset/config.local.yaml")
+    # 复用已有工作台的本机桶和账号，旧版 .local 也能补齐该挂载文件。
+    store_config = target / "management/object-store.yaml"
+    if not store_config.exists():
+        credentials = json.loads((target / "management/credentials.json").read_text())
+        endpoint = "http://object-store:9000"
+        host = endpoint + "/platform-files"
+        write(store_config, json.dumps({"data": {"objectStore": {
+            "mode": "s3", "endpoint": endpoint, "host": host, "region": "us-east-1",
+            "bucket": "platform-files", "secretID": credentials["accessKeyID"],
+            "secretKey": credentials["secretAccessKey"], "s3Presign": {"matchPrefixes": [host + "/"]},
+        }}}))
+    # 只把各宿主自己的公开配置目录挂入 Nginx。本机密钥保存在上级私有目录。
+    for site in ("platform-web", "tenant-web"):
+        folder = target / site
+        if not folder.exists():
+            folder.mkdir()
+            folder.chmod(0o755)
+    initialize_extended(target)
+    check_material(target, True)
+    print(target if sys.argv[1:] == ["--print-dir"] else f"本地配置位于 {target}。")
+
+
+if __name__ == "__main__":
+    main()

@@ -82,7 +82,7 @@ message AddArtifactCallerPolicyRequest {
   // [必填] 可信调用服务名
   string callerService = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
   // 允许使用的存储配置编码
   repeated string allowedProfileCodes = 3;
@@ -384,7 +384,7 @@ message AddArtifactPresetRequest {
   // [必填] 稳定预设编码
   string code = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
   // [必填] 预设名称
   string name = 3 [
@@ -394,12 +394,12 @@ message AddArtifactPresetRequest {
   // [必填] 处理器编码
   string processorCode = 4 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
   // [必填] 精确处理器版本
   string processorVersion = 5 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 31}
+    (buf.validate.field).string = {max_bytes: 31}
   ];
   // 结构化处理参数
   google.protobuf.Struct parameters = 6;
@@ -427,9 +427,9 @@ message EditArtifactPresetRequest {
   // 预设名称
   optional string name = 3 [(buf.validate.field).string = {max_len: 255}];
   // 处理器编码
-  optional string processorCode = 4 [(buf.validate.field).string = {max_len: 127}];
+  optional string processorCode = 4 [(buf.validate.field).string = {max_bytes: 127}];
   // 精确处理器版本
-  optional string processorVersion = 5 [(buf.validate.field).string = {max_len: 31}];
+  optional string processorVersion = 5 [(buf.validate.field).string = {max_bytes: 31}];
   // 结构化处理参数
   google.protobuf.Struct parameters = 6;
   // 发布状态 取值:draft,active,deprecated
@@ -657,12 +657,12 @@ message AddArtifactProcessorDefinitionRequest {
   // [必填] 稳定处理器编码
   string code = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
   // [必填] 语义化版本
   string version = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 31}
+    (buf.validate.field).string = {max_bytes: 31}
   ];
   // [必填] 处理器标题
   string title = 4 [
@@ -689,7 +689,7 @@ message AddArtifactProcessorDefinitionRequest {
   // [必填] 内置实现标识
   string implementation = 6 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 255}
+    (buf.validate.field).string = {max_bytes: 255}
   ];
   // 任务参数 JSON Schema
   google.protobuf.Struct inputSchema = 8;
@@ -1024,7 +1024,7 @@ message AddArtifactStorageProfileRequest {
   // [必填] 稳定配置编码
   string code = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {max_bytes: 63}
   ];
   // [必填] 配置名称
   string name = 3 [
@@ -1032,21 +1032,21 @@ message AddArtifactStorageProfileRequest {
     (buf.validate.field).string = {max_len: 127}
   ];
   // S3 兼容服务商
-  optional string provider = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string provider = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 存储区域
-  optional string region = 5 [(buf.validate.field).string = {max_len: 127}];
+  optional string region = 5 [(buf.validate.field).string = {max_bytes: 127}];
   // [必填] 固定 Bucket
   string bucket = 6 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 255}
+    (buf.validate.field).string = {max_bytes: 255}
   ];
   // [必填] S3 API Endpoint
   string endpoint = 7 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 511}
+    (buf.validate.field).string = {max_bytes: 511}
   ];
   // 公开或 CDN 访问根地址
-  optional string publicBaseURL = 8 [(buf.validate.field).string = {max_len: 511}];
+  optional string publicBaseURL = 8 [(buf.validate.field).string = {max_bytes: 511}];
   // 可直接映射为 S3 Object 的精确 Host
   repeated string matchHosts = 9;
   // 可直接映射为 S3 Object 的 Host+Path 前缀
@@ -1054,7 +1054,7 @@ message AddArtifactStorageProfileRequest {
   // 是否使用 S3 Path Style
   optional bool usePathStyle = 11;
   // 默认产物对象前缀
-  optional string defaultOutputPrefix = 12 [(buf.validate.field).string = {max_len: 511}];
+  optional string defaultOutputPrefix = 12 [(buf.validate.field).string = {max_bytes: 511}];
   // [必填] 外置凭据引用
   string credentialRef = 13 [
     (buf.validate.field).required = true,
@@ -1084,13 +1084,13 @@ message EditArtifactStorageProfileRequest {
   // 配置名称
   optional string name = 3 [(buf.validate.field).string = {max_len: 127}];
   // S3 兼容服务商
-  optional string provider = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string provider = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 存储区域
-  optional string region = 5 [(buf.validate.field).string = {max_len: 127}];
+  optional string region = 5 [(buf.validate.field).string = {max_bytes: 127}];
   // S3 API Endpoint
-  optional string endpoint = 7 [(buf.validate.field).string = {max_len: 511}];
+  optional string endpoint = 7 [(buf.validate.field).string = {max_bytes: 511}];
   // 公开或 CDN 访问根地址
-  optional string publicBaseURL = 8 [(buf.validate.field).string = {max_len: 511}];
+  optional string publicBaseURL = 8 [(buf.validate.field).string = {max_bytes: 511}];
   // 可直接映射为 S3 Object 的精确 Host
   repeated string matchHosts = 9;
   // 可直接映射为 S3 Object 的精确 Host 为空时忽略更新
@@ -1102,7 +1102,7 @@ message EditArtifactStorageProfileRequest {
   // 是否使用 S3 Path Style
   optional bool usePathStyle = 11;
   // 默认产物对象前缀
-  optional string defaultOutputPrefix = 12 [(buf.validate.field).string = {max_len: 511}];
+  optional string defaultOutputPrefix = 12 [(buf.validate.field).string = {max_bytes: 511}];
   // 外置凭据引用
   optional string credentialRef = 13 [(buf.validate.field).string = {max_len: 1023}];
   // 连接状态 取值:active,inactive,invalid

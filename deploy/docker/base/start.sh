@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 无参数启动工作台，指定 base-* 只启动所选服务及其依赖。
+# 无参数启动工作台，指定 base-* 或 shared-* 只启动所选服务及其依赖。
 set -euo pipefail
 cd "$(dirname "$0")"
 compose=(docker compose --env-file .env.local -f compose.yaml)
@@ -18,8 +18,8 @@ fi
 services_known=$(docker compose --env-file .env.example -f compose.yaml --profile extended config --no-env-resolution --services)
 for service in "$@"; do
   [[ $service == platform-base-iam ]] && continue
-  if [[ $service =~ ^base-[a-z][a-z0-9-]*$ ]] && grep -Fxq "$service" <<< "$services_known"; then continue; fi
-  echo "用法：$0 [--paas-trial] [all | base-服务 ... | platform-base-iam]" >&2
+  if [[ $service =~ ^(base|shared)-[a-z][a-z0-9-]*$ ]] && grep -Fxq "$service" <<< "$services_known"; then continue; fi
+  echo "用法：$0 [--paas-trial] [all | base-服务 ... | shared-服务 ... | platform-base-iam]" >&2
   exit 2
 done
 if [[ -n ${OIPIVOT_LOCAL_DIR:-} && $OIPIVOT_LOCAL_DIR != /* ]]; then export OIPIVOT_LOCAL_DIR="$PWD/$OIPIVOT_LOCAL_DIR"; fi
@@ -50,12 +50,12 @@ for name in $services; do
   [[ -f "$folder/setup.sql" ]] || continue
   mysql_root < "$folder/setup.sql"
 done
-"${compose[@]}" up -d --no-build "$@"
+"${selection[@]}" up -d --no-build "$@"
 # 镜像公开的最低 TCP 端口是服务主入口，在项目网络内等待其就绪。
 endpoints=()
 for service in $services; do
-  case "$service" in base-*|platform-base-iam) ;; *) continue ;; esac
-  id=$("${compose[@]}" ps -q "$service")
+  case "$service" in base-*|shared-*|platform-base-iam) ;; *) continue ;; esac
+  id=$("${selection[@]}" ps -q "$service")
   port=$(docker inspect "$id" --format '{{json .Config.ExposedPorts}}' | python3 -c 'import json,sys; print(min(int(k.split("/")[0]) for k in json.load(sys.stdin) if k.endswith("/tcp")))')
   endpoints+=("$service:${port:?缺少服务监听端口}")
 done

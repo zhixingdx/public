@@ -1414,8 +1414,8 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"%shared/approval/v1/plus_message.proto\x12\x13api.shared.approval\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"\xfa\x03\n" +
 	"\x15SubmitApprovalRequest\x12'\n" +
-	"\tcommandID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\tcommandID\x12'\n" +
-	"\tprocessID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\tprocessID\x12?\n" +
+	"\tcommandID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\tcommandID\x12'\n" +
+	"\tprocessID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tprocessID\x12?\n" +
 	"\abizCall\x18\x03 \x01(\v2\x1d.api.apicommon.BizCallRequestB\x06\xbaH\x03\xc8\x01\x01R\abizCall\x12 \n" +
 	"\x05title\x18\x04 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x03R\x05title\x12;\n" +
@@ -1426,11 +1426,11 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\x10expectedSequence\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedSequence\"\xe1\x01\n" +
 	"\x0fApprovalCommand\x12)\n" +
 	"\n" +
-	"instanceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\n" +
+	"instanceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
 	"instanceID\x12'\n" +
-	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\tcommandID\x123\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\tcommandID\x123\n" +
 	"\x10expectedSequence\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedSequence\x12!\n" +
-	"\x06action\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\x06action\x12\"\n" +
+	"\x06action\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\x06action\x12\"\n" +
 	"\aopinion\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x10R\aopinion\"\x95\x01\n" +
 	"\x0fApprovalReceipt\x12\x1e\n" +
 	"\n" +
@@ -1444,11 +1444,11 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\x03tab\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\x03tab\x12\x1f\n" +
 	"\x04page\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00R\x04page\x12%\n" +
 	"\bpageSize\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12%\n" +
-	"\tprocessID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?R\tprocessID\x12\x1d\n" +
+	"\tprocessID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\tprocessID\x12\x1d\n" +
 	"\x05state\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\x05state\"B\n" +
 	"\x15ApprovalDetailRequest\x12)\n" +
 	"\n" +
-	"instanceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\n" +
+	"instanceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
 	"instanceID\"\xdf\x02\n" +
 	"\fApprovalView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
@@ -1489,7 +1489,7 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\x15SourceApprovalRequest\x127\n" +
 	"\abizCall\x18\x01 \x01(\v2\x1d.api.apicommon.BizCallRequestR\abizCall\x12'\n" +
 	"\n" +
-	"instanceID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18?R\n" +
+	"instanceID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\n" +
 	"instanceID\x12\x1f\n" +
 	"\x04page\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00R\x04page\x12%\n" +
 	"\bpageSize\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"\xe7\x01\n" +
@@ -1522,7 +1522,7 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2%.api.shared.approval.PublishedProcessR\x04data\x12\x18\n" +
 	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\xba\x01\n" +
 	"\x18ProcessVisibilityRequest\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x02id\x12H\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12H\n" +
 	"\x0fvisibilityScope\x18\x02 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicR\x0fvisibilityScope\x129\n" +
 	"\x0evisibleTenants\x18\x03 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18?R\x0evisibleTenants\"l\n" +
 	"\x1dRestoreApprovalProcessRequest\x12%\n" +
@@ -1531,9 +1531,9 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x04R\apurpose\"\xcb\x01\n" +
 	"\x19ApprovalAttachmentRequest\x12)\n" +
 	"\n" +
-	"instanceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\n" +
+	"instanceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
 	"instanceID\x125\n" +
-	"\x10processVersionID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x10processVersionID\x12\x1d\n" +
+	"\x10processVersionID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x10processVersionID\x12\x1d\n" +
 	"\x05round\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x05round\x12-\n" +
 	"\fattachmentID\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\fattachmentID\"K\n" +
 	"\x19ApprovalAttachmentPreview\x12\x10\n" +

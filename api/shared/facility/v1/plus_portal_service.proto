@@ -1,0 +1,251 @@
+syntax = "proto3";
+package api.shared.facility;
+
+import "base/device/v1/plus_message.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "shared/facility/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/facility/v1;facility";
+option java_multiple_files = true;
+option java_package = "api.shared.facility";
+service SharedFacilityPortalPlus {
+  // 维护本租户的终端台账
+  rpc SaveTerminal(SaveTerminalRequest) returns (TerminalKey) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/device/save"
+      body: "*"
+    };
+  }
+  // 删除终端台账与关联预登记
+  rpc DeleteTerminal(TerminalKey) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/device/delete"
+      body: "*"
+    };
+  }
+  // 按品牌和硬件标识预登记
+  rpc PreRegister(PreRegisterRequest) returns (TerminalKey) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/preRegistration/create"
+      body: "*"
+    };
+  }
+  // 移除本租户的预登记
+  rpc CancelPreRegistration(TerminalKey) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/preRegistration/cancel"
+      body: "*"
+    };
+  }
+  // [免鉴权] 终端发起短时扫码申请
+  rpc BeginPairing(google.protobuf.Empty) returns (PairingCode) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/pairing/begin"
+      body: "*"
+    };
+  }
+  // 员工扫码并选择本租户终端
+  rpc ApprovePairing(ApprovePairingRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/pairing/approve"
+      body: "*"
+    };
+  }
+  // [免鉴权] 终端凭私有轮询密钥领取会话
+  rpc PollPairing(PollPairingRequest) returns (TerminalSession) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/pairing/poll"
+      body: "*"
+    };
+  }
+  // [免鉴权] 终端凭出厂证明认领
+  rpc ClaimPreRegistration(ClaimRequest) returns (TerminalSession) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/preRegistration/claim"
+      body: "*"
+    };
+  }
+  // [免鉴权] 用终端会话续期在线状态
+  rpc Heartbeat(HeartbeatRequest) returns (api.base.device.DevicePresence) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/terminal/heartbeat"
+      body: "*"
+    };
+  }
+  // 按租户或业务归属去重统计
+  rpc CountOnline(OnlineSelection) returns (api.base.device.CountOnlineDevicesReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/online/count"
+      body: "*"
+    };
+  }
+  // 批量查台账终端在线状态
+  rpc BatchPresence(DeviceSelection) returns (api.base.device.BatchGetDevicePresenceReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/online/batch"
+      body: "*"
+    };
+  }
+  // 登记摄像头或重新领取同一设备的接入凭据
+  rpc EnrollCamera(EnrollCameraRequest) returns (CameraAccess) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/camera/enroll"
+      body: "*"
+    };
+  }
+  // 查询本租户摄像头台账
+  rpc ListCameras(FacilityPage) returns (CameraPage) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/camera/list"
+      body: "*"
+    };
+  }
+  // 管理摄像头并查看所有供应商通道
+  rpc InspectCamera(TerminalKey) returns (CameraInventory) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/camera/inspect"
+      body: "*"
+    };
+  }
+  // 退役并解绑摄像头
+  rpc RetireCamera(TerminalKey) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/camera/retire"
+      body: "*"
+    };
+  }
+  // 分配通道到房间或解除分配
+  rpc AssignRoomChannel(AssignChannelRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/camera/assign"
+      body: "*"
+    };
+  }
+  // 查询房间已分配的视频通道
+  rpc ListRoomChannels(RoomChannelsRequest) returns (RoomChannelPage) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/room/channels"
+      body: "*"
+    };
+  }
+  // 巡查房间实时画面
+  rpc OpenRoomLive(RoomChannelSelection) returns (api.base.device.PlaybackReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/room/live"
+      body: "*"
+    };
+  }
+  // 查询房间通道录像时间线
+  rpc ListRoomRecordings(RoomVideoWindow) returns (api.base.device.RecordingTimeline) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/room/recordings"
+      body: "*"
+    };
+  }
+  // 播放房间通道的指定时段
+  rpc OpenRoomPlayback(RoomVideoWindow) returns (api.base.device.PlaybackReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/room/playback"
+      body: "*"
+    };
+  }
+  // 预约或导出房间录像
+  rpc ReserveRoomRecord(ReserveRoomRecordRequest) returns (RoomRecordInfo) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/record/reserve"
+      body: "*"
+    };
+  }
+  // 查询录像结果并领取临时下载地址
+  rpc GetRoomRecord(TerminalKey) returns (RoomRecordInfo) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/record/detail"
+      body: "*"
+    };
+  }
+  // 查询房间录像任务
+  rpc ListRoomRecords(RoomRecordQuery) returns (RoomRecordPage) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/record/list"
+      body: "*"
+    };
+  }
+  // 查询可访问单位的已启用场地
+  rpc ListAccessibleRooms(LocationQuery) returns (LocationPage) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/room/accessible"
+      body: "*"
+    };
+  }
+  // 查询可访问单位的已启用建筑
+  rpc ListAccessibleBuildings(LocationQuery) returns (LocationPage) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/building/accessible"
+      body: "*"
+    };
+  }
+  // [免鉴权] 凭设备会话读取本机台账与房间
+  rpc GetTerminalInfo(HeartbeatRequest) returns (TerminalInfo) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/terminal/self"
+      body: "*"
+    };
+  }
+  // [免鉴权] 凭设备会话查询直接协作单位场地
+  rpc ListPartnerRooms(PartnerRoomRequest) returns (LocationPage) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/terminal/partnerRooms"
+      body: "*"
+    };
+  }
+  // 查询房间设备明细及在线状态
+  rpc ListRoomDevices(InventoryQuery) returns (InventoryPage) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/room/devices"
+      body: "*"
+    };
+  }
+  // 按台账筛选条件统计设备状态
+  rpc GetDeviceOverview(InventoryFilter) returns (InventoryStats) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/device/overview"
+      body: "*"
+    };
+  }
+  // [免鉴权] 凭设备会话换取受限 AI 运行令牌
+  rpc IssueTerminalAiToken(TerminalAiTokenRequest) returns (TerminalAiTokenReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/terminal/aiToken"
+      body: "*"
+    };
+  }
+  // [免鉴权] 凭设备会话换取隔离目录短期私有上传凭证
+  rpc IssueTerminalUploadCredential(TerminalUploadCredentialRequest) returns (TerminalUploadCredentialReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/terminal/uploadCredential"
+      body: "*"
+    };
+  }
+  // [免鉴权] 凭设备会话换取租户独占房外 RTC 信令短期凭证
+  rpc IssueTerminalRtcEndpoint(TerminalRtcEndpointRequest) returns (TerminalRtcEndpointReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/terminal/rtcEndpoint"
+      body: "*"
+    };
+  }
+  // [免鉴权] 凭设备会话开启或续签本机独立白板协作房短期凭证
+  rpc IssueTerminalWhiteboard(TerminalWhiteboardRequest) returns (TerminalWhiteboardReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/terminal/whiteboard/issue"
+      body: "*"
+    };
+  }
+  // [免鉴权] 凭设备会话关闭本机独立白板协作房后续签发
+  rpc CloseTerminalWhiteboard(CloseTerminalWhiteboardRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/portal/terminal/whiteboard/close"
+      body: "*"
+    };
+  }
+}

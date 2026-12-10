@@ -1,0 +1,31 @@
+syntax = "proto3";
+package api.shared.facility;
+
+import "base/device/v1/plus_message.proto";
+import "google/protobuf/empty.proto";
+import "shared/facility/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/facility/v1;facility";
+option java_multiple_files = true;
+option java_package = "api.shared.facility";
+
+service SharedFacilityManagePlus {
+  // 受信业务按自己的 BizCall 预约设备端或云端录像。
+  rpc ReserveRoomRecord(ReserveRoomRecordRequest) returns (RoomRecordInfo);
+  // 受信业务查询自己提交的录像及临时下载地址。
+  rpc GetRoomRecord(TerminalKey) returns (RoomRecordInfo);
+  // 受信业务按业务对象分页找回录像任务。
+  rpc ListRoomRecords(RoomRecordQuery) returns (RoomRecordPage);
+  // 受信业务查询当前租户可访问的房间目录。
+  rpc ListAccessibleRooms(LocationQuery) returns (LocationPage);
+  // 受信业务查询当前租户可访问的建筑目录。
+  rpc ListAccessibleBuildings(LocationQuery) returns (LocationPage);
+  // 受信业务按可访问单位查询指定房间内的设备明细及在线状态。
+  rpc ListRoomDevices(InventoryQuery) returns (InventoryPage);
+  // 受信业务按可访问单位打开指定房间通道的实时直播流。
+  rpc OpenRoomLive(RoomChannelSelection) returns (api.base.device.PlaybackReply);
+  // 受信业务按可访问单位查询指定房间已分配的视频通道目录。
+  rpc ListRoomChannels(RoomChannelsRequest) returns (RoomChannelPage);
+  // 订阅方实现并在自己的 gRPC 地址注册本方法，按租户与 recordID 幂等接收终态。
+  rpc RoomRecordFinished(RoomRecordNotice) returns (google.protobuf.Empty);
+}

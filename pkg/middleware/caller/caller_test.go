@@ -70,7 +70,8 @@ func TestPlaintextAndSPIFFEMutualTLSWorkloadIdentity(t *testing.T) {
 	plainAddr := freeLocalAddr(t)
 	plainEcho := &echoServer{}
 	plainCfg := &config.ServerItem{Addr: plainAddr}
-	plainSrv := server.CreateGRPCServer(plainCfg, log.NewStdLogger(io.Discard), caller.Server(plainCfg, caller.WithAllowed("base-static", "base-rag")))
+	plainSrv, err := server.NewGRPCServer(plainCfg, log.NewStdLogger(io.Discard), nil, server.WithGRPCMiddlewares(caller.Server(plainCfg, caller.WithAllowed("base-static", "base-rag"))))
+	require.NoError(t, err)
 	plainSrv.RegisterService(&echoServiceDesc, plainEcho)
 	plainCtx, plainCancel := context.WithCancel(context.Background())
 	t.Cleanup(plainCancel)
@@ -103,7 +104,8 @@ func TestPlaintextAndSPIFFEMutualTLSWorkloadIdentity(t *testing.T) {
 		Addr: mtlsAddr,
 		Mtls: &config.MutualTLS{CertFile: srvCert, KeyFile: srvKey, ClientCAFile: caFile},
 	}
-	mtlsSrv := server.CreateGRPCServer(mtlsCfg, log.NewStdLogger(io.Discard), caller.Server(mtlsCfg, caller.WithAllowed("base-rag", "base-static")))
+	mtlsSrv, err := server.NewGRPCServer(mtlsCfg, log.NewStdLogger(io.Discard), nil, server.WithGRPCMiddlewares(caller.Server(mtlsCfg, caller.WithAllowed("base-rag", "base-static"))))
+	require.NoError(t, err)
 	mtlsSrv.RegisterService(&echoServiceDesc, mtlsEcho)
 	mtlsCtx, mtlsCancel := context.WithCancel(context.Background())
 	t.Cleanup(mtlsCancel)

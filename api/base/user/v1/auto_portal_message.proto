@@ -58,15 +58,15 @@ message AddAppPortalRequest {
     ]
   }];
   // icp
-  optional string icp = 9 [(buf.validate.field).string = {max_len: 63}];
+  optional string icp = 9 [(buf.validate.field).string = {max_bytes: 63}];
   // 主题
   google.protobuf.Struct theme = 10;
   // 内部应用
   bool isInternal = 11;
   // 负责人
-  optional string ownerID = 12 [(buf.validate.field).string = {max_len: 15}];
+  optional string ownerID = 12 [(buf.validate.field).string = {max_bytes: 15}];
   // 访问域名
-  optional string domain = 13 [(buf.validate.field).string = {max_len: 511}];
+  optional string domain = 13 [(buf.validate.field).string = {max_bytes: 511}];
   // 回调域名
   repeated string redirectUris = 14;
   // 授权类型 取值:authorization_code,implicit,password,client_credentials,device_code
@@ -91,9 +91,9 @@ message AddAppPortalRequest {
     (buf.validate.field).string = {max_len: 511}
   ];
   // logo
-  optional string logo = 234 [(buf.validate.field).string = {max_len: 1023}];
+  optional string logo = 234 [(buf.validate.field).string = {max_bytes: 1023}];
   // favicon
-  optional string favicon = 235 [(buf.validate.field).string = {max_len: 1023}];
+  optional string favicon = 235 [(buf.validate.field).string = {max_bytes: 1023}];
 }
 
 message EditAppPortalRequest {
@@ -143,15 +143,15 @@ message EditAppPortalRequest {
     ]
   }];
   // icp
-  optional string icp = 9 [(buf.validate.field).string = {max_len: 63}];
+  optional string icp = 9 [(buf.validate.field).string = {max_bytes: 63}];
   // 主题
   google.protobuf.Struct theme = 10;
   // 内部应用
   optional bool isInternal = 11;
   // 负责人
-  optional string ownerID = 12 [(buf.validate.field).string = {max_len: 15}];
+  optional string ownerID = 12 [(buf.validate.field).string = {max_bytes: 15}];
   // 访问域名
-  optional string domain = 13 [(buf.validate.field).string = {max_len: 511}];
+  optional string domain = 13 [(buf.validate.field).string = {max_bytes: 511}];
   // 回调域名
   repeated string redirectUris = 14;
   // 回调域名 为空时忽略更新
@@ -177,9 +177,9 @@ message EditAppPortalRequest {
   // 标题
   optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
   // logo
-  optional string logo = 234 [(buf.validate.field).string = {max_len: 1023}];
+  optional string logo = 234 [(buf.validate.field).string = {max_bytes: 1023}];
   // favicon
-  optional string favicon = 235 [(buf.validate.field).string = {max_len: 1023}];
+  optional string favicon = 235 [(buf.validate.field).string = {max_bytes: 1023}];
 }
 
 message BatchEditAppPortalRequest {
@@ -533,24 +533,24 @@ message AddAuthThirdOAuthPortalRequest {
   // [必填] 提供商
   string provider = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 31}
+    (buf.validate.field).string = {max_bytes: 31}
   ];
   // [必填] 客户端 ID
   string clientID = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {max_bytes: 63}
   ];
   // [必填] OAuth 服务基础 URL
   string baseURL = 5 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 1023}
+    (buf.validate.field).string = {max_bytes: 1023}
   ];
   // 登录入口名称
   optional string name = 6 [(buf.validate.field).string = {max_len: 127}];
   // 登录入口 Logo URL
-  optional string logo = 7 [(buf.validate.field).string = {max_len: 1023}];
+  optional string logo = 7 [(buf.validate.field).string = {max_bytes: 1023}];
   // 授权范围
-  optional string scope = 8 [(buf.validate.field).string = {max_len: 1023}];
+  optional string scope = 8 [(buf.validate.field).string = {max_bytes: 1023}];
   // 允许的回调地址
   repeated string redirectURLs = 9;
   // OAuth API 路径映射
@@ -573,17 +573,17 @@ message EditAuthThirdOAuthPortalRequest {
   // ID
   string id = 1;
   // 提供商
-  optional string provider = 2 [(buf.validate.field).string = {max_len: 31}];
+  optional string provider = 2 [(buf.validate.field).string = {max_bytes: 31}];
   // 客户端 ID
-  optional string clientID = 3 [(buf.validate.field).string = {max_len: 63}];
+  optional string clientID = 3 [(buf.validate.field).string = {max_bytes: 63}];
   // OAuth 服务基础 URL
-  optional string baseURL = 5 [(buf.validate.field).string = {max_len: 1023}];
+  optional string baseURL = 5 [(buf.validate.field).string = {max_bytes: 1023}];
   // 登录入口名称
   optional string name = 6 [(buf.validate.field).string = {max_len: 127}];
   // 登录入口 Logo URL
-  optional string logo = 7 [(buf.validate.field).string = {max_len: 1023}];
+  optional string logo = 7 [(buf.validate.field).string = {max_bytes: 1023}];
   // 授权范围
-  optional string scope = 8 [(buf.validate.field).string = {max_len: 1023}];
+  optional string scope = 8 [(buf.validate.field).string = {max_bytes: 1023}];
   // 允许的回调地址
   repeated string redirectURLs = 9;
   // 允许的回调地址 为空时忽略更新
@@ -811,20 +811,20 @@ message AddUserPortalRequest {
   // 已实名认证
   bool realNameVerified = 7;
   // 区号
-  optional string phonePrefix = 207 [(buf.validate.field).string = {max_len: 7}];
+  optional string phonePrefix = 207 [(buf.validate.field).string = {max_bytes: 7}];
   // 手机号码
-  optional string phone = 208 [(buf.validate.field).string = {max_len: 15}];
+  optional string phone = 208 [(buf.validate.field).string = {max_bytes: 15}];
   // 邮箱
   optional string mail = 209 [(buf.validate.field).string = {
-    max_len: 63
+    max_bytes: 63
     email: true
   }];
   // 密码
   optional string password = 210 [(buf.validate.field).string = {max_len: 255}];
   // 头像
-  optional string avatar = 233 [(buf.validate.field).string = {max_len: 1023}];
+  optional string avatar = 233 [(buf.validate.field).string = {max_bytes: 1023}];
   // 身份证号
-  optional string idCard = 249 [(buf.validate.field).string = {max_len: 18}];
+  optional string idCard = 249 [(buf.validate.field).string = {max_bytes: 18}];
 }
 
 message BatchAddUserPortalRequest {
@@ -848,20 +848,20 @@ message EditUserPortalRequest {
   // 已实名认证
   optional bool realNameVerified = 7;
   // 区号
-  optional string phonePrefix = 207 [(buf.validate.field).string = {max_len: 7}];
+  optional string phonePrefix = 207 [(buf.validate.field).string = {max_bytes: 7}];
   // 手机号码
-  optional string phone = 208 [(buf.validate.field).string = {max_len: 15}];
+  optional string phone = 208 [(buf.validate.field).string = {max_bytes: 15}];
   // 邮箱
   optional string mail = 209 [(buf.validate.field).string = {
-    max_len: 63
+    max_bytes: 63
     email: true
   }];
   // 密码
   optional string password = 210 [(buf.validate.field).string = {max_len: 255}];
   // 头像
-  optional string avatar = 233 [(buf.validate.field).string = {max_len: 1023}];
+  optional string avatar = 233 [(buf.validate.field).string = {max_bytes: 1023}];
   // 身份证号
-  optional string idCard = 249 [(buf.validate.field).string = {max_len: 18}];
+  optional string idCard = 249 [(buf.validate.field).string = {max_bytes: 18}];
 }
 
 message BatchEditUserPortalRequest {

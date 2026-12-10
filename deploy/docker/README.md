@@ -19,7 +19,7 @@ docker compose --env-file .env.local -f compose.yaml up -d --no-deps --force-rec
 
 FTR 交付版新建平台时，管理员用初始口令登录后，页面会要求输入当前口令和不同的新口令。保存后使用新口令重新登录工作台。重启服务会沿用已设置的口令。部署工具仍需读取 `base/.local/staff-password`，请按部署凭据的权限保管该文件及其备份。升级已有平台时，由管理员自行完成原有账号的口令交接。
 
-再次执行相同的启动命令即可复用密码、加密密钥和数据卷。单项示例为 `./base/start.sh base-notify`，`./base/start.sh all` 启动全部 19 个后端。扩展服务所需的短信、RTC、模型或其他外部供应商凭据由业务方填写。部署包按 digest 固定本次打包的后端和基础镜像，升级前保留当前部署包和配套备份。
+再次执行相同的启动命令即可复用密码、加密密钥和数据卷。单项示例为 `./base/start.sh base-notify` 或 `./base/start.sh shared-ai`，`./base/start.sh all` 启动全部 32 个已接入后端（20 个 `base-*` 与 12 个 `shared-*`）。租户宿主无参数调用 `./tenant-web/start.sh` 仅快速拉起默认核心依赖与 `tenant-web`；联调扩展或共享业务时可传入 `./tenant-web/start.sh shared-ai shared-facility` 或 `./tenant-web/start.sh --extended`（等价于 `all`），自动初始化对应 MySQL 库账号并拉起所选后端与 `tenant-web`。扩展服务所需的短信、RTC、设备云、支付渠道、模型或其他外部供应商凭据由业务方填写。部署包按 digest 固定本次打包的后端和基础镜像，升级前保留当前部署包和配套备份。
 
 ## 前端运行配置
 

@@ -259,7 +259,7 @@ const file_base_workflow_v1_plus_message_dag_proto_rawDesc = "" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"\x9f\x01\n" +
 	"\x1bStartManagedInstanceRequest\x123\n" +
-	"\x10businessTenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\x10businessTenantID\x12K\n" +
+	"\x10businessTenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x10businessTenantID\x12K\n" +
 	"\binstance\x18\x02 \x01(\v2'.api.base.workflow.StartInstanceRequestB\x06\xbaH\x03\xc8\x01\x01R\binstanceBP\n" +
 	"\x11api.base.workflowP\x01Z9github.com/zhixingdx/public/api/base/workflow/v1;workflowb\x06proto3"
 

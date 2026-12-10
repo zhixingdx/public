@@ -1981,7 +1981,7 @@ message AddModelConfigRequest {
   // [必填] 稳定配置编码，供 Workflow DSL 引用
   string code = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {max_bytes: 63}
   ];
   // [必填] 模型类别 取值:llm,embedding,vlm,asr,rerank,tts
   string category = 3 [
@@ -1998,16 +1998,16 @@ message AddModelConfigRequest {
     }
   ];
   // 模型服务商或部署平台
-  optional string provider = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string provider = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // [必填] 模型名称
   string model = 5 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
   // 自部署或兼容 API 的基础 URL
-  optional string baseURL = 6 [(buf.validate.field).string = {max_len: 511}];
+  optional string baseURL = 6 [(buf.validate.field).string = {max_bytes: 511}];
   // 已在部署配置中登记的凭据引用
-  optional string credentialRef = 8 [(buf.validate.field).string = {max_len: 255}];
+  optional string credentialRef = 8 [(buf.validate.field).string = {max_bytes: 255}];
   // 向量维度，仅 Embedding 类模型使用
   optional int32 dimension = 9;
   // 调用超时时间（秒）
@@ -2036,7 +2036,7 @@ message EditModelConfigRequest {
   // ID
   string id = 1;
   // 稳定配置编码，供 Workflow DSL 引用
-  optional string code = 2 [(buf.validate.field).string = {max_len: 63}];
+  optional string code = 2 [(buf.validate.field).string = {max_bytes: 63}];
   // 模型类别 取值:llm,embedding,vlm,asr,rerank,tts
   optional string category = 3 [(buf.validate.field).string = {
     in: [
@@ -2049,13 +2049,13 @@ message EditModelConfigRequest {
     ]
   }];
   // 模型服务商或部署平台
-  optional string provider = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string provider = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 模型名称
-  optional string model = 5 [(buf.validate.field).string = {max_len: 127}];
+  optional string model = 5 [(buf.validate.field).string = {max_bytes: 127}];
   // 自部署或兼容 API 的基础 URL
-  optional string baseURL = 6 [(buf.validate.field).string = {max_len: 511}];
+  optional string baseURL = 6 [(buf.validate.field).string = {max_bytes: 511}];
   // 已在部署配置中登记的凭据引用
-  optional string credentialRef = 8 [(buf.validate.field).string = {max_len: 255}];
+  optional string credentialRef = 8 [(buf.validate.field).string = {max_bytes: 255}];
   // 向量维度，仅 Embedding 类模型使用
   optional int32 dimension = 9;
   // 调用超时时间（秒）
@@ -2345,7 +2345,7 @@ message AddModelDefaultRequest {
   // [必填] 默认模型配置 ID
   string modelConfigID = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 15}
+    (buf.validate.field).string = {max_bytes: 15}
   ];
 }
 
@@ -2371,7 +2371,7 @@ message EditModelDefaultRequest {
     ]
   }];
   // 默认模型配置 ID
-  optional string modelConfigID = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string modelConfigID = 3 [(buf.validate.field).string = {max_bytes: 15}];
 }
 
 message BatchEditModelDefaultRequest {
@@ -2758,18 +2758,18 @@ message ListPipelineRequest {
 
 message PipelineDraftInput {
   // 主要业务场景
-  optional string businessScene = 3 [(buf.validate.field).string = {max_len: 127}];
+  optional string businessScene = 3 [(buf.validate.field).string = {max_bytes: 127}];
   // 分块、定位和成本预算等领域配置
   google.protobuf.Struct config = 6;
   // [必填] Embedding 模型稳定编码
   string embeddingModelCode = 12 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {max_bytes: 63}
   ];
   // 支持的 MIME 类型
   repeated string mimeTypes = 5;
   // Rerank 模型稳定编码
-  optional string rerankModelCode = 13 [(buf.validate.field).string = {max_len: 63}];
+  optional string rerankModelCode = 13 [(buf.validate.field).string = {max_bytes: 63}];
   // 支持的通用文档类型
   repeated string sourceKindIDs = 4;
   // 简介
@@ -2782,31 +2782,34 @@ message PipelineDraftInput {
   // [必填] 向量后端稳定编码
   string vectorProviderCode = 15 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {max_bytes: 63}
   ];
   // VLM 模型稳定编码
-  optional string vlmModelCode = 14 [(buf.validate.field).string = {max_len: 63}];
+  optional string vlmModelCode = 14 [(buf.validate.field).string = {max_bytes: 63}];
   // [必填] Definition 规范化内容摘要
   string workflowDefinitionHash = 9 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 64}
+    (buf.validate.field).string = {max_bytes: 64}
   ];
   // [必填] Workflow 定义修订号
-  int64 workflowDefinitionRevision = 8 [(buf.validate.field).required = true];
+  int64 workflowDefinitionRevision = 8 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).int64 = {gt: 0}
+  ];
   // [必填] base-workflow Definition 版本 ID
   string workflowDefinitionVersionID = 7 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 15}
+    (buf.validate.field).string = {max_bytes: 15}
   ];
   // [必填] Definition 命名空间快照
   string workflowNamespace = 10 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
   // [必填] 执行队列快照
   string workflowTaskQueue = 11 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
 }
 
@@ -2815,8 +2818,8 @@ message AddPipelineRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
 
@@ -2927,7 +2930,7 @@ message AddPipelineMatchRuleRequest {
   // [必填] 规则稳定编码
   string code = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
   // 规则作用域 取值:platform,tenant,scene
   string scope = 3 [(buf.validate.field).string = {
@@ -2938,21 +2941,25 @@ message AddPipelineMatchRuleRequest {
     ]
   }];
   // 不透明租户分区 ID，仅 tenant 作用域使用
-  optional string tenantID = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string tenantID = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 业务场景
-  optional string businessScene = 5 [(buf.validate.field).string = {max_len: 127}];
+  optional string businessScene = 5 [(buf.validate.field).string = {max_bytes: 127}];
   // 通用文档类型匹配集
   repeated string sourceKindIDs = 6;
   // MIME 类型匹配集
   repeated string mimeTypes = 7;
   // 通用文档标签任一匹配集
-  repeated string sourceTagIDs = 8;
+  repeated string sourceTagIDs = 8 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 127}
+    }
+  }];
   // 匹配优先级，数值越大越优先
   int32 priority = 11;
   // [必填] 目标 Pipeline ID，按当前发布版本解析
   string pipelineID = 12 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 15}
+    (buf.validate.field).string = {max_bytes: 15}
   ];
   // 是否为全局兜底规则
   bool platformDefault = 13;
@@ -2978,7 +2985,7 @@ message EditPipelineMatchRuleRequest {
   // ID
   string id = 1;
   // 规则稳定编码
-  optional string code = 2 [(buf.validate.field).string = {max_len: 127}];
+  optional string code = 2 [(buf.validate.field).string = {max_bytes: 127}];
   // 规则作用域 取值:platform,tenant,scene
   optional string scope = 3 [(buf.validate.field).string = {
     in: [
@@ -2988,9 +2995,9 @@ message EditPipelineMatchRuleRequest {
     ]
   }];
   // 不透明租户分区 ID，仅 tenant 作用域使用
-  optional string tenantID = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string tenantID = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 业务场景
-  optional string businessScene = 5 [(buf.validate.field).string = {max_len: 127}];
+  optional string businessScene = 5 [(buf.validate.field).string = {max_bytes: 127}];
   // 通用文档类型匹配集
   repeated string sourceKindIDs = 6;
   // 通用文档类型匹配集 为空时忽略更新
@@ -3000,13 +3007,17 @@ message EditPipelineMatchRuleRequest {
   // MIME 类型匹配集 为空时忽略更新
   bool mimeTypesIgnoreUpdateIfEmpty = 641;
   // 通用文档标签任一匹配集
-  repeated string sourceTagIDs = 8;
+  repeated string sourceTagIDs = 8 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 127}
+    }
+  }];
   // 通用文档标签任一匹配集 为空时忽略更新
   bool sourceTagIDsIgnoreUpdateIfEmpty = 661;
   // 匹配优先级，数值越大越优先
   optional int32 priority = 11;
   // 目标 Pipeline ID，按当前发布版本解析
-  optional string pipelineID = 12 [(buf.validate.field).string = {max_len: 15}];
+  optional string pipelineID = 12 [(buf.validate.field).string = {max_bytes: 15}];
   // 是否为全局兜底规则
   optional bool platformDefault = 13;
   // 开关
@@ -3741,20 +3752,20 @@ message AddProcessorDefinitionRequest {
   // [必填] 处理器稳定编码
   string code = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
   // [必填] 处理器契约版本
   string version = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 31}
+    (buf.validate.field).string = {max_bytes: 31}
   ];
   // [必填] 注册到 Worker 的 taskType
   string taskType = 4 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 255}
+    (buf.validate.field).string = {max_bytes: 255}
   ];
   // 处理器所在 Temporal Task Queue
-  string taskQueue = 5 [(buf.validate.field).string = {max_len: 127}];
+  string taskQueue = 5 [(buf.validate.field).string = {max_bytes: 127}];
   // [必填] 处理器阶段类别 取值:extract,normalize,chunk,enrich,embed,index,delete,validate
   string category = 6 [
     (buf.validate.field).required = true,
@@ -3772,7 +3783,7 @@ message AddProcessorDefinitionRequest {
     }
   ];
   // 后端实现标识，只用于发布治理
-  optional string implementation = 7 [(buf.validate.field).string = {max_len: 127}];
+  optional string implementation = 7 [(buf.validate.field).string = {max_bytes: 127}];
   // 输入 JSON Schema
   google.protobuf.Struct inputSchema = 8;
   // 输出 JSON Schema
@@ -3815,13 +3826,13 @@ message EditProcessorDefinitionRequest {
   // ID
   string id = 1;
   // 处理器稳定编码
-  optional string code = 2 [(buf.validate.field).string = {max_len: 127}];
+  optional string code = 2 [(buf.validate.field).string = {max_bytes: 127}];
   // 处理器契约版本
-  optional string version = 3 [(buf.validate.field).string = {max_len: 31}];
+  optional string version = 3 [(buf.validate.field).string = {max_bytes: 31}];
   // 注册到 Worker 的 taskType
-  optional string taskType = 4 [(buf.validate.field).string = {max_len: 255}];
+  optional string taskType = 4 [(buf.validate.field).string = {max_bytes: 255}];
   // 处理器所在 Temporal Task Queue
-  optional string taskQueue = 5 [(buf.validate.field).string = {max_len: 127}];
+  optional string taskQueue = 5 [(buf.validate.field).string = {max_bytes: 127}];
   // 处理器阶段类别 取值:extract,normalize,chunk,enrich,embed,index,delete,validate
   optional string category = 6 [(buf.validate.field).string = {
     in: [
@@ -3836,7 +3847,7 @@ message EditProcessorDefinitionRequest {
     ]
   }];
   // 后端实现标识，只用于发布治理
-  optional string implementation = 7 [(buf.validate.field).string = {max_len: 127}];
+  optional string implementation = 7 [(buf.validate.field).string = {max_bytes: 127}];
   // 输入 JSON Schema
   google.protobuf.Struct inputSchema = 8;
   // 输出 JSON Schema
@@ -4333,13 +4344,24 @@ message ListRetrievalProfileRequest {
 
 message RetrievalProfileDraftInput {
   // BM25 文本分析器预设
-  optional string analyzer = 16 [(buf.validate.field).string = {max_len: 63}];
+  optional string analyzer = 16 [(buf.validate.field).string = {max_bytes: 63}];
   // BM25 文档长度归一化参数
-  optional double bm25B = 18;
+  optional double bm25B = 18 [(buf.validate.field).double = {
+    finite: true
+    gte: 0
+    lte: 1
+  }];
   // BM25 词频饱和参数
-  optional double bm25K1 = 17;
+  optional double bm25K1 = 17 [(buf.validate.field).double = {
+    finite: true
+    gte: 1.2
+    lte: 2
+  }];
   // 融合前候选数
-  optional int32 candidateK = 8;
+  optional int32 candidateK = 8 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
   // 超时、过滤、重排预算等扩展配置
   google.protobuf.Struct config = 14;
   // Milvus 检索一致性级别，缺省使用 bounded
@@ -4350,11 +4372,14 @@ message RetrievalProfileDraftInput {
     ]
   }];
   // Dense 融合权重
-  optional double denseWeight = 10;
+  optional double denseWeight = 10 [(buf.validate.field).double = {
+    finite: true
+    gte: 0
+  }];
   // [必填] Embedding 模型编码
   string embeddingModelCode = 4 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {max_bytes: 63}
   ];
   // 词法召回模式
   optional string lexicalMode = 15 [(buf.validate.field).string = {
@@ -4365,9 +4390,12 @@ message RetrievalProfileDraftInput {
     ]
   }];
   // 词法索引结构版本
-  optional string lexicalSchemaVersion = 19 [(buf.validate.field).string = {max_len: 31}];
+  optional string lexicalSchemaVersion = 19 [(buf.validate.field).string = {max_bytes: 31}];
   // 最低接受得分
-  optional double minScore = 9;
+  optional double minScore = 9 [(buf.validate.field).double = {
+    finite: true
+    gte: 0
+  }];
   // 检索模式
   optional string mode = 3 [(buf.validate.field).string = {
     in: [
@@ -4378,11 +4406,17 @@ message RetrievalProfileDraftInput {
   // 是否为平台默认检索配置
   optional bool platformDefault = 13;
   // Rerank 模型编码
-  optional string rerankModelCode = 5 [(buf.validate.field).string = {max_len: 63}];
+  optional string rerankModelCode = 5 [(buf.validate.field).string = {max_bytes: 63}];
   // RRF 常数
-  optional int32 rrfK = 12;
+  optional int32 rrfK = 12 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 10000
+  }];
   // Sparse 融合权重
-  optional double sparseWeight = 11;
+  optional double sparseWeight = 11 [(buf.validate.field).double = {
+    finite: true
+    gte: 0
+  }];
   // 简介
   optional string summary = 217;
   // [必填] 标题
@@ -4391,9 +4425,12 @@ message RetrievalProfileDraftInput {
     (buf.validate.field).string = {max_len: 511}
   ];
   // 最终返回片段数
-  optional int32 topK = 7;
+  optional int32 topK = 7 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 100
+  }];
   // 向量后端编码
-  optional string vectorProviderCode = 6 [(buf.validate.field).string = {max_len: 63}];
+  optional string vectorProviderCode = 6 [(buf.validate.field).string = {max_bytes: 63}];
 }
 
 message AddRetrievalProfileRequest {
@@ -4401,8 +4438,8 @@ message AddRetrievalProfileRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
 

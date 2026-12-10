@@ -1,10 +1,68 @@
+import base64
+import importlib.util
 import json
+import secrets
 import stat
 import tempfile
 import unittest
 from pathlib import Path
 
-from state import TRANSFER_PROCESSOR, configure_login, upgrade_artifact_seeds, upgrade_local_service_config
+from state import (CORE_SERVICES, EXTENDED_SERVICES, PROJECT_EXTENDED_SERVICES, REDIS_OVERRIDE_EXTENDED_SERVICES,
+                   TRANSFER_PROCESSOR, check_material, configure_login, strip_legacy_project, upgrade_artifact_seeds, upgrade_local_service_config)
+
+
+def load_init_local():
+    path = Path(__file__).with_name("init-local.py")
+    spec = importlib.util.spec_from_file_location("init_local", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+INIT_LOCAL = load_init_local()
+LEGACY_EXTENDED_SERVICES = (
+    "analysis", "crdt", "im", "notify", "ontology", "rag", "rtc", "stat", "subscription", "wechat", "workflow",
+)
+
+
+def create_minimal_core_material(root):
+    """构造满足 check_material 核心组的最小本地凭据目录，模拟存量部署环境。"""
+    def write(rel, content="fixture\n"):
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(content)
+
+    def fields_json():
+        key = base64.b64encode(secrets.token_bytes(32)).decode()
+        return json.dumps({"active": "v1", "encryption": {"v1": key}, "index": key})
+
+    def db_config(name):
+        return json.dumps({"data": {"secret": secrets.token_hex(16),
+                                    "database": {"driver": "mysql", "source": f"{name}:pw@tcp(mysql:3306)/{name}?parseTime=true"}}})
+
+    for rel in ("db-root", "init.sql", "staff-password", "iam/login.local.yaml",
+                "ca/key", "ca/cert", "web-tls/key.pem", "web-tls/cert.pem",
+                "iam/password.pem", "user/password.pem",
+                "tenant-identity/db-root", "tenant-identity/init.sql", "tenant-identity/iam/password.pem",
+                "management/setup.sql", "dataset/setup.sql"):
+        write(rel)
+    for name in ("audit", "collector"):
+        for file in ("key.pem", "cert.pem", "ca.pem"):
+            write(f"{name}-tls/{file}")
+    for name in CORE_SERVICES:
+        write(f"{name}/config.local.yaml", db_config(name))
+    for name in ("iam", "user", "tenant"):
+        write(f"{name}/fields.json", fields_json())
+    write("tenant-identity/iam/config.local.yaml", db_config("iam"))
+    write("tenant-identity/iam/fields.json", fields_json())
+    write("management/hydra.env", "DSN=mysql://hydra:pw@tcp(mysql:3306)/hydra\nSECRETS_SYSTEM=secret\n")
+    write("management/temporal.env", "MYSQL_PWD=pw\n")
+    write("management/storage.env", "MINIO_ROOT_USER=u\nMINIO_ROOT_PASSWORD=p\n")
+    write("management/credentials.json", json.dumps({"accessKeyID": "u", "secretAccessKey": "p"}))
+    write("management/fields.json", fields_json())
+    write("management/artifact.yaml", db_config("artifact"))
+    write("management/static.yaml", db_config("static"))
+    write("dataset/config.local.yaml", db_config("dataset"))
 
 
 class LoginPermissionsTest(unittest.TestCase):
@@ -103,6 +161,100 @@ class LocalServiceConfigTest(unittest.TestCase):
             path.write_text(original)
             upgrade_local_service_config(path)
             self.assertEqual(path.read_text(), original)
+
+
+class ExtendedServicesUpgradeTest(unittest.TestCase):
+    def test_fresh_initialize_extended_generates_all_device_and_shared_services(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            create_minimal_core_material(root)
+            INIT_LOCAL.initialize_extended(root)
+            check_material(root, True)
+
+            seen_dbs = set()
+            for name in EXTENDED_SERVICES:
+                folder = root / "extended" / name
+                self.assertTrue(folder.is_dir(), name)
+                cfg = json.loads((folder / "config.yaml").read_text())
+                if name == "crdt":
+                    self.assertIn("https://localhost:8011", cfg["extra"]["crdt"]["allowedOrigins"])
+                    self.assertFalse((folder / "setup.sql").exists())
+                    continue
+
+                self.assertEqual(len(cfg["data"]["secret"]), 32, name)
+                dsn = cfg["data"]["database"]["source"]
+                db_name = name.replace("-", "_")
+                self.assertNotIn(db_name, seen_dbs)
+                seen_dbs.add(db_name)
+                self.assertIn(f"/{db_name}?parseTime=true", dsn)
+                if name == "shared-calendar":
+                    self.assertIn("loc=UTC", dsn)
+
+                sql = (folder / "setup.sql").read_text()
+                self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}`;", sql)
+                if name in PROJECT_EXTENDED_SERVICES:
+                    self.assertEqual(cfg["extra"].get("project"), "oipivot-local", name)
+                else:
+                    self.assertNotIn("project", cfg["extra"], name)
+                if name in REDIS_OVERRIDE_EXTENDED_SERVICES:
+                    self.assertEqual(cfg["data"]["redis"], {"isSingle": True, "addr": "redis:6379"}, name)
+
+            device_cfg = json.loads((root / "extended/device/config.yaml").read_text())
+            self.assertEqual(device_cfg["extra"]["callers"], ["shared-facility"])
+            ai_cfg = json.loads((root / "extended/shared-ai/config.yaml").read_text())
+            self.assertEqual(ai_cfg["extra"]["publicBaseURL"], "https://localhost:8011")
+            self.assertEqual(ai_cfg["extra"]["officialTenantID"], "1000")
+            self.assertEqual(ai_cfg["extra"]["baseStaticAddr"], "base-static:10004")
+            self.assertIn("http://object-store:9000/platform-files", ai_cfg["extra"]["trustedAttachmentURLPrefixes"])
+            fac_cfg = json.loads((root / "extended/shared-facility/config.yaml").read_text())
+            self.assertEqual(fac_cfg["extra"]["sharedAIAddr"], "shared-ai:10105")
+            res_cfg = json.loads((root / "extended/shared-resource/config.yaml").read_text())
+            self.assertIn("object-store", res_cfg["extra"]["trustedStorageHosts"])
+            self.assertEqual(res_cfg["extra"]["noteWebSocketURL"], "wss://localhost:8011/api/base/crdt/portal/ws")
+
+    def test_incremental_upgrade_preserves_legacy_credentials_with_existing_volumes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            create_minimal_core_material(root)
+            INIT_LOCAL.initialize_extended(root, extended_services=LEGACY_EXTENDED_SERVICES)
+
+            # 模拟 Batch 1 之前的存量自动生成配置（带顶层 extra.project）与用户自定义 YAML。
+            legacy_im = root / "extended/im/config.yaml"
+            im_payload = json.loads(legacy_im.read_text())
+            im_payload["extra"]["project"] = "oipivot-local"
+            im_secret = im_payload["data"]["secret"]
+            legacy_im.write_text(json.dumps(im_payload))
+            legacy_im.chmod(0o444)
+
+            custom_ontology = root / "extended/ontology/config.yaml"
+            custom_yaml = "extra:\n  ontologyHTTPOrigins: {}\n"
+            custom_ontology.write_text(custom_yaml)
+
+            # 存量有卷部署在增量补齐新扩展服务前不应因新增目录尚未创建而中断。
+            check_material(root, True)
+            INIT_LOCAL.initialize_extended(root)
+            check_material(root, True)
+
+            upgraded_im = json.loads(legacy_im.read_text())
+            self.assertEqual(upgraded_im["data"]["secret"], im_secret)
+            self.assertNotIn("project", upgraded_im["extra"])
+            self.assertEqual(stat.S_IMODE(legacy_im.stat().st_mode), 0o444)
+            self.assertEqual(custom_ontology.read_text(), custom_yaml)
+
+            for added in ("device", "shared-ai", "shared-approval", "shared-calendar", "shared-comment",
+                          "shared-content", "shared-facility", "shared-frontend", "shared-member", "shared-operations",
+                          "shared-payment", "shared-resource", "shared-task"):
+                self.assertTrue((root / "extended" / added / "config.yaml").is_file(), added)
+
+            # 已初始化扩展目录内的关键文件若损坏或缺失，有卷启动仍须阻断。
+            (root / "extended/shared-ai/config.yaml").write_text("")
+            with self.assertRaises(SystemExit):
+                check_material(root, True)
+
+            # 核心凭据丢失而仅剩空目录时，有卷检查必须立即阻断。
+            with tempfile.TemporaryDirectory() as empty_dir:
+                with self.assertRaises(SystemExit):
+                    check_material(Path(empty_dir), True)
 
 
 if __name__ == "__main__":

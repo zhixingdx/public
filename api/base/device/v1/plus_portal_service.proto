@@ -1,0 +1,37 @@
+syntax = "proto3";
+package api.base.device;
+
+import "base/device/v1/plus_message.proto";
+import "google/protobuf/empty.proto";
+
+option go_package = "github.com/zhixingdx/public/api/base/device/v1;device";
+option java_multiple_files = true;
+option java_package = "api.base.device";
+service BaseDevicePortalPlus {
+  // 可信设备业务服务为当前租户领取独占注册信息。
+  rpc RegisterCamera(RegisterCameraRequest) returns (RegistrationReply);
+  // 可信业务服务退役当前租户的摄像头，云端解绑确认后释放设备码。
+  rpc RetireCamera(CameraReference) returns (google.protobuf.Empty);
+  // 同步设备和视频通道状态。
+  rpc GetCameraStatus(CameraReference) returns (CameraStatusReply);
+  // 为已授权的巡查打开实时画面。
+  rpc OpenLive(CameraStreamRequest) returns (PlaybackReply);
+  // 查询指定来源与时段的实际录像区间。
+  rpc ListRecordings(RecordingWindow) returns (RecordingTimeline);
+  // 打开指定来源的录像，按时间顺序返回播放分段。
+  rpc OpenPlayback(RecordingWindow) returns (PlaybackReply);
+  // 异步导出当前租户指定通道的一段录像。
+  rpc ExportRecording(RecordingWindow) returns (ExportReply);
+  // 查询导出进度并取得私有文件的短期下载地址。
+  rpc GetExport(ExportReference) returns (ExportReply);
+  // 可信业务服务为已验证的终端身份续期。
+  rpc ReportTerminalHeartbeat(ReportTerminalHeartbeatRequest) returns (DevicePresence);
+  // 按首次出现的顺序返回当前租户的去重设备状态。
+  rpc BatchGetDevicePresence(BatchGetDevicePresenceRequest) returns (BatchGetDevicePresenceReply);
+  // 按租户、服务、action 或具体业务对象统计去重在线设备和未知摄像头。
+  rpc CountOnlineDevices(CountOnlineDevicesRequest) returns (CountOnlineDevicesReply);
+  // 可信业务服务读取当前租户下本服务分组的快照令牌与就绪状态。
+  rpc GetDevicePresenceReplayState(GetDevicePresenceReplayStateRequest) returns (DevicePresenceReplayState);
+  // 调用方幂等绑定或解除本服务的业务设备归属。
+  rpc SetDevicePresenceMembership(SetDevicePresenceMembershipRequest) returns (SetDevicePresenceMembershipReply);
+}

@@ -11,12 +11,12 @@ import "temporal/api/workflowservice/v1/request_response.proto";
 
 message SubmitApprovalRequest {
   string commandID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
+    min_bytes: 1
+    max_bytes: 127
   }];
   string processID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   api.apicommon.BizCallRequest bizCall = 3 [(buf.validate.field).required = true];
   string title = 4 [(buf.validate.field).string = {
@@ -34,17 +34,17 @@ message SubmitApprovalRequest {
 
 message ApprovalCommand {
   string instanceID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string commandID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
+    min_bytes: 1
+    max_bytes: 127
   }];
   int64 expectedSequence = 3 [(buf.validate.field).int64 = {gte: 1}];
   string action = 4 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 31
+    min_bytes: 1
+    max_bytes: 31
   }];
   string opinion = 5 [(buf.validate.field).string = {max_len: 2048}];
 }
@@ -70,14 +70,14 @@ message ApprovalListRequest {
     gte: 0
     lte: 100
   }];
-  string processID = 4 [(buf.validate.field).string = {max_len: 63}];
+  string processID = 4 [(buf.validate.field).string = {max_bytes: 63}];
   string state = 5 [(buf.validate.field).string = {max_len: 31}];
 }
 
 message ApprovalDetailRequest {
   string instanceID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
@@ -121,7 +121,7 @@ message ApprovalDetailView {
 
 message SourceApprovalRequest {
   api.apicommon.BizCallRequest bizCall = 1;
-  string instanceID = 2 [(buf.validate.field).string = {max_len: 63}];
+  string instanceID = 2 [(buf.validate.field).string = {max_bytes: 63}];
   int32 page = 3 [(buf.validate.field).int32 = {
     gte: 0
     lte: 1000000
@@ -176,8 +176,8 @@ message ProcessCatalogReply {
 
 message ProcessVisibilityRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string visibilityScope = 2 [(buf.validate.field).string = {
     in: [
@@ -210,12 +210,12 @@ message RestoreApprovalProcessRequest {
 
 message ApprovalAttachmentRequest {
   string instanceID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string processVersionID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   int64 round = 3 [(buf.validate.field).int64 = {gte: 1}];
   string attachmentID = 4 [(buf.validate.field).string = {

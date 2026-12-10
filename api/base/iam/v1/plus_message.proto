@@ -17,12 +17,12 @@ message TaskRecipientsRequest {
 
 message TenantRequest {
   string tenantID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
 }
 
 message UpdateTenantModuleRequest {
   string tenantID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   repeated string modules = 2 [ (buf.validate.field).repeated = {
     max_items : 256,
     items : {string : {min_len : 1, max_len : 63}}
@@ -38,7 +38,7 @@ message LoginRequest {
   } ];
   optional string phonePrefix = 7
       [ (buf.validate.field).string = {pattern : "^\\+[1-9][0-9]{0,2}$"} ];
-  string name = 1 [ (buf.validate.field).string = {max_len : 63} ];
+  string name = 1 [ (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE, (buf.validate.field).string = {min_len: 2, max_len: 63} ];
   string password = 2
       [ (buf.validate.field).string = {min_len : 8, max_len : 4096} ];
   optional string captchaID = 3
@@ -57,7 +57,7 @@ message ChangePasswordRequest {
 
 message ResetStaffPasswordRequest {
   string staffID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   string password = 2
       [ (buf.validate.field).string = {min_len : 8, max_len : 4096} ];
   // 受控下级的数据归属，省略时使用当前单位。
@@ -74,23 +74,23 @@ message StaffInfoRequest {
 
 message CheckStaffPermissionRequest {
   string staffID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   string path = 2
       [ (buf.validate.field).string = {min_len : 1, max_len : 511} ];
 }
 
 message StaffRequest {
   string staffID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   // 受控下级的数据归属，省略时使用当前单位。
   optional string childTenantID = 2
       [ (buf.validate.field).string = {max_len : 63} ];
 }
 
 message TenantStaffRequest {
-  string staffID = 1 [ (buf.validate.field).string = {max_len : 63} ];
+  string staffID = 1 [ (buf.validate.field).string = {max_bytes : 63} ];
   string tenantID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
 }
 
 message PoliciesOperationsRequest {
@@ -122,7 +122,7 @@ message CheckRolePermissionRequest {
 
 message UpdateStaffRoleRequest {
   string staffID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   repeated string roles = 2 [ (buf.validate.field).repeated = {
     max_items : 256,
     items : {string : {min_len : 1, max_len : 64}}
@@ -133,13 +133,13 @@ message UpdateStaffRoleRequest {
 
 message UpdateTenantStaffRoleRequest {
   string staffID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   repeated string roles = 2 [ (buf.validate.field).repeated = {
     max_items : 256,
     items : {string : {min_len : 1, max_len : 64}}
   } ];
   string tenantID = 3
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
 }
 
 message UpdateRolePermissionRequest {
@@ -157,7 +157,7 @@ message UpdateTenantRolePermissionRequest {
     items : {string : {min_len : 1, max_len : 511}}
   } ];
   string tenantID = 3
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
 }
 
 message RoleRequest {
@@ -172,7 +172,7 @@ message PoliciesRequest {
 message TenantRoleRequest {
   string role = 1 [ (buf.validate.field).string = {min_len : 1, max_len : 64} ];
   string tenantID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
 }
 
 message RoleStaffRequest {
@@ -190,7 +190,7 @@ message TenantRoleStaffRequest {
     items : {string : {min_len : 1, max_len : 63}}
   } ];
   string tenantID = 3
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
 }
 
 message PermissionRequest {
@@ -211,7 +211,7 @@ message VerifyLinkRequest {
       [ (buf.validate.field).string = {min_len : 1, max_len : 8} ];
   string phone = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 32} ];
-  string tenantID = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  string tenantID = 4 [ (buf.validate.field).string = {max_bytes : 63} ];
 }
 
 // 应用菜单项内容
@@ -239,7 +239,7 @@ message MenusReply { repeated MenuItem data = 1; }
 // 根据组ID和员工ID删除对应教研组下的老师
 message DelGroupRelPortalRequest {
   string groupID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   repeated string staffIDs = 2 [ (buf.validate.field).repeated = {
     max_items : 1000,
     items : {string : {min_len : 1, max_len : 63}}
@@ -311,9 +311,9 @@ message OAuthGetUserTenantsReply { repeated OAuthGetUserTenant data = 1; }
 message ThirdOAuthAccessTokenRequest {
   // 第三方提供商名称，如 github、wechat、qdedu 等
   string provider = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 31} ];
   string clientID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   // 授权码
   string code = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 2048} ];
@@ -336,9 +336,9 @@ message ThirdOAuthTokenResponse {
 // 第三方 OAuth 刷新 token 请求
 message ThirdOAuthRefreshTokenRequest {
   string provider = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 31} ];
   string clientID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   string refreshToken = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 2048} ];
   optional string scope = 4 [ (buf.validate.field).string = {max_len : 511} ];
@@ -347,9 +347,9 @@ message ThirdOAuthRefreshTokenRequest {
 // 第三方 OAuth 获取账号信息请求
 message ThirdOAuthProviderAccountRequest {
   string provider = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 31} ];
   string clientID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   // access token；不传时从 Authorization header 读取
   optional string token = 3 [ (buf.validate.field).string = {max_len : 4096} ];
 }
@@ -376,10 +376,10 @@ message ThirdOAuthProviderListReply {
 message PlatformUserAutoCreateStaffRequest {
   // 本次平台用户登录使用的第三方提供商，不允许使用服务端默认值。
   string provider = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 31} ];
   // 本次平台用户登录使用的客户端 ID，必须命中配置和用户绑定。
   string clientID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   // 本次 OAuth 登录命中的第三方账号绑定 ID，必须与 base-user 用户会话一致。
   string oauthAccountID = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
@@ -447,7 +447,7 @@ message UpsertOperationByNameItem {
   // [必填] 服务
   string service = 4 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len : 127}
+    (buf.validate.field).string = {max_bytes : 127}
   ];
   // 备注
   optional string remark = 214
@@ -482,7 +482,7 @@ message ChildTenantScopeRequest {
 
 message AssignTenantAdminRequest {
   string tenantID = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   string phonePrefix = 2
       [ (buf.validate.field).string.pattern = "^\\+[1-9][0-9]{0,2}$" ];
   string phone = 3 [ (buf.validate.field).string = {

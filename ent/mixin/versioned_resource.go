@@ -90,7 +90,7 @@ func versionedResourceVersionFields() []ent.Field {
 			Comment("完整 payload 规范化 SHA-256").
 			Annotations(ann.Field{
 				PbIndex:    VersionedResourceContentHashPBIndex,
-				Validate:   "{len:64}",
+				Validate:   `{len_bytes:64,pattern:"^[0-9a-f]{64}$"}`,
 				AutoCreate: true,
 				AutoUpdate: true,
 				Query:      ann.FieldQuery{In: true},
@@ -122,7 +122,7 @@ func publishedByField(name, comment string) ent.Field {
 			NotPortalQueryReply:  true,
 			NotPortalDetailReply: true,
 			PbIndex:              VersionedResourcePublishedByPBIndex,
-			Validate:             "{max_len:15}",
+			Validate:             "{max_bytes:15}",
 			AutoCreate:           true,
 			AutoUpdate:           true,
 		})

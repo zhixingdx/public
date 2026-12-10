@@ -19,7 +19,9 @@ type BizCall struct {
 func (b BizCall) Fields() []ent.Field {
 	service := field.String("service").MaxLen(127)
 	action := field.String("action").MaxLen(127)
+	sourceRule := "{max_bytes:127}"
 	if b.RequireSource {
+		sourceRule = "{min_bytes:1,max_bytes:127}"
 		service.NotEmpty().Immutable()
 		action.NotEmpty().Immutable()
 	} else {
@@ -31,7 +33,7 @@ func (b BizCall) Fields() []ent.Field {
 			Comment("服务").
 			Annotations(ann.Field{
 				PbIndex:              227,
-				Validate:             "{max_len:127}",
+				Validate:             sourceRule,
 				NotPortalAdd:         true,
 				NotPortalEdit:        true,
 				NotPortalQuery:       true,
@@ -42,7 +44,7 @@ func (b BizCall) Fields() []ent.Field {
 			Comment("操作").
 			Annotations(ann.Field{
 				PbIndex:              228,
-				Validate:             "{max_len:127}",
+				Validate:             sourceRule,
 				NotPortalAdd:         true,
 				NotPortalEdit:        true,
 				NotPortalQuery:       true,
@@ -57,7 +59,7 @@ func (b BizCall) Fields() []ent.Field {
 			Comment("业务 ID").
 			Annotations(ann.Field{
 				PbIndex:       229,
-				Validate:      "{max_len:127}",
+				Validate:      "{max_bytes:127}",
 				NotPortalAdd:  true,
 				NotPortalEdit: true,
 				Query: ann.FieldQuery{

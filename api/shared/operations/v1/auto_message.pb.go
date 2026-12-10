@@ -8990,32 +8990,36 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x14MultiActivityRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x92\x0f\n" +
-	"\x12AddActivityRequest\x12 \n" +
-	"\vcategoryIDs\x18\x02 \x03(\tR\vcategoryIDs\x12!\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xf9\x0f\n" +
+	"\x12AddActivityRequest\x12.\n" +
+	"\vcategoryIDs\x18\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\vcategoryIDs\x12!\n" +
 	"\tstartDate\x18\x03 \x01(\x03H\x00R\tstartDate\x88\x01\x01\x12\x1d\n" +
-	"\aendDate\x18\x04 \x01(\x03H\x01R\aendDate\x88\x01\x01\x12-\n" +
-	"\x0fschemaVersionID\x18\x05 \x01(\tH\x02R\x0fschemaVersionID\x88\x01\x01\x12\x19\n" +
-	"\x05place\x18\x06 \x01(\tH\x03R\x05place\x88\x01\x01\x12V\n" +
-	"\tplaceI18n\x18\a \x03(\v28.api.shared.operations.AddActivityRequest.PlaceI18nEntryR\tplaceI18n\x12!\n" +
-	"\tcanSignup\x18\b \x01(\bH\x04R\tcanSignup\x88\x01\x01\x12\x1d\n" +
-	"\ajumpURL\x18\t \x01(\tH\x05R\ajumpURL\x88\x01\x01\x12\x17\n" +
+	"\aendDate\x18\x04 \x01(\x03H\x01R\aendDate\x88\x01\x01\x126\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x02R\x0fschemaVersionID\x88\x01\x01\x12#\n" +
+	"\x05place\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x03R\x05place\x88\x01\x01\x12e\n" +
+	"\tplaceI18n\x18\a \x03(\v28.api.shared.operations.AddActivityRequest.PlaceI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\tplaceI18n\x12!\n" +
+	"\tcanSignup\x18\b \x01(\bH\x04R\tcanSignup\x88\x01\x01\x12'\n" +
+	"\ajumpURL\x18\t \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x05R\ajumpURL\x88\x01\x01\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x06R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\acontent\x18\xd8\x01 \x01(\tH\aR\acontent\x88\x01\x01\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\bR\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\tR\x05cover\x88\x01\x01\x12\"\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\tR\x05cover\x88\x01\x01\x12\"\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12*\n" +
 	"\bsubTitle\x18\xde\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\n" +
 	"R\bsubTitle\x88\x01\x01\x12@\n" +
 	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12W\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v28.api.shared.operations.AddActivityRequest.ExtraI18nEntryR\textraI18n\x12]\n" +
 	"\vcontentI18n\x18\xad\x02 \x03(\v2:.api.shared.operations.AddActivityRequest.ContentI18nEntryR\vcontentI18n\x12]\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v2:.api.shared.operations.AddActivityRequest.SummaryI18nEntryR\vsummaryI18n\x12W\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v28.api.shared.operations.AddActivityRequest.CoverI18nEntryR\tcoverI18n\x12W\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.operations.AddActivityRequest.TitleI18nEntryR\ttitleI18n\x12`\n" +
-	"\fsubTitleI18n\x18\xb1\x02 \x03(\v2;.api.shared.operations.AddActivityRequest.SubTitleI18nEntryR\fsubTitleI18n\x12B\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v2:.api.shared.operations.AddActivityRequest.SummaryI18nEntryR\vsummaryI18n\x12f\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v28.api.shared.operations.AddActivityRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12f\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.operations.AddActivityRequest.TitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12o\n" +
+	"\fsubTitleI18n\x18\xb1\x02 \x03(\v2;.api.shared.operations.AddActivityRequest.SubTitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\fsubTitleI18n\x12B\n" +
 	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x1a<\n" +
 	"\x0ePlaceI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -9057,25 +9061,26 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\t_subTitle\"d\n" +
 	"\x17BatchAddActivityRequest\x12I\n" +
 	"\x04data\x18\x01 \x03(\v2).api.shared.operations.AddActivityRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x9a\x15\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x81\x16\n" +
 	"\x13EditActivityRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
-	"\vcategoryIDs\x18\x02 \x03(\tR\vcategoryIDs\x12G\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12.\n" +
+	"\vcategoryIDs\x18\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\vcategoryIDs\x12G\n" +
 	"\x1ecategoryIDsIgnoreUpdateIfEmpty\x18\x9d\x04 \x01(\bR\x1ecategoryIDsIgnoreUpdateIfEmpty\x12!\n" +
 	"\tstartDate\x18\x03 \x01(\x03H\x00R\tstartDate\x88\x01\x01\x12\x1d\n" +
-	"\aendDate\x18\x04 \x01(\x03H\x01R\aendDate\x88\x01\x01\x12-\n" +
-	"\x0fschemaVersionID\x18\x05 \x01(\tH\x02R\x0fschemaVersionID\x88\x01\x01\x12\x19\n" +
-	"\x05place\x18\x06 \x01(\tH\x03R\x05place\x88\x01\x01\x12W\n" +
-	"\tplaceI18n\x18\a \x03(\v29.api.shared.operations.EditActivityRequest.PlaceI18nEntryR\tplaceI18n\x12C\n" +
+	"\aendDate\x18\x04 \x01(\x03H\x01R\aendDate\x88\x01\x01\x126\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x02R\x0fschemaVersionID\x88\x01\x01\x12#\n" +
+	"\x05place\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x03R\x05place\x88\x01\x01\x12f\n" +
+	"\tplaceI18n\x18\a \x03(\v29.api.shared.operations.EditActivityRequest.PlaceI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\tplaceI18n\x12C\n" +
 	"\x1cplaceI18nIgnoreUpdateIfEmpty\x18\x81\x05 \x01(\bR\x1cplaceI18nIgnoreUpdateIfEmpty\x12!\n" +
-	"\tcanSignup\x18\b \x01(\bH\x04R\tcanSignup\x88\x01\x01\x12\x1d\n" +
-	"\ajumpURL\x18\t \x01(\tH\x05R\ajumpURL\x88\x01\x01\x12\x1c\n" +
+	"\tcanSignup\x18\b \x01(\bH\x04R\tcanSignup\x88\x01\x01\x12'\n" +
+	"\ajumpURL\x18\t \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x05R\ajumpURL\x88\x01\x01\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\aR\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\acontent\x18\xd8\x01 \x01(\tH\bR\acontent\x88\x01\x01\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\tR\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\n" +
 	"R\x05cover\x88\x01\x01\x12$\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\vR\x05title\x88\x01\x01\x12*\n" +
 	"\bsubTitle\x18\xde\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\fR\bsubTitle\x88\x01\x01\x12@\n" +
@@ -9086,12 +9091,15 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\vcontentI18n\x18\xad\x02 \x03(\v2;.api.shared.operations.EditActivityRequest.ContentI18nEntryR\vcontentI18n\x12G\n" +
 	"\x1econtentI18nIgnoreUpdateIfEmpty\x18\xf92 \x01(\bR\x1econtentI18nIgnoreUpdateIfEmpty\x12^\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2;.api.shared.operations.EditActivityRequest.SummaryI18nEntryR\vsummaryI18n\x12G\n" +
-	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12X\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v29.api.shared.operations.EditActivityRequest.CoverI18nEntryR\tcoverI18n\x12C\n" +
-	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x12X\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.EditActivityRequest.TitleI18nEntryR\ttitleI18n\x12C\n" +
-	"\x1ctitleI18nIgnoreUpdateIfEmpty\x18\xb53 \x01(\bR\x1ctitleI18nIgnoreUpdateIfEmpty\x12a\n" +
-	"\fsubTitleI18n\x18\xb1\x02 \x03(\v2<.api.shared.operations.EditActivityRequest.SubTitleI18nEntryR\fsubTitleI18n\x12I\n" +
+	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12g\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v29.api.shared.operations.EditActivityRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12C\n" +
+	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x12g\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.EditActivityRequest.TitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12C\n" +
+	"\x1ctitleI18nIgnoreUpdateIfEmpty\x18\xb53 \x01(\bR\x1ctitleI18nIgnoreUpdateIfEmpty\x12p\n" +
+	"\fsubTitleI18n\x18\xb1\x02 \x03(\v2<.api.shared.operations.EditActivityRequest.SubTitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\fsubTitleI18n\x12I\n" +
 	"\x1fsubTitleI18nIgnoreUpdateIfEmpty\x18\xc93 \x01(\bR\x1fsubTitleI18nIgnoreUpdateIfEmpty\x12B\n" +
 	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x12O\n" +
 	"\"attachmentsI18nIgnoreUpdateIfEmpty\x18\xf13 \x01(\bR\"attachmentsI18nIgnoreUpdateIfEmpty\x1a<\n" +
@@ -9315,20 +9323,22 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"<\n" +
 	"\x1cMultiActivityCategoryRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x86\b\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xa4\b\n" +
 	"\x1aAddActivityCategoryRequest\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12(\n" +
-	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\bparentID\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x04 \x01(\x05H\x01R\x04sort\x88\x01\x01\x12[\n" +
-	"\bnameI18n\x18\x15 \x03(\v2?.api.shared.operations.AddActivityCategoryRequest.NameI18nEntryR\bnameI18n\x12\x17\n" +
+	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x00R\bparentID\x88\x01\x01\x12\x17\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x01R\x04sort\x88\x01\x01\x12j\n" +
+	"\bnameI18n\x18\x15 \x03(\v2?.api.shared.operations.AddActivityCategoryRequest.NameI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\bnameI18n\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x03R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x04R\x05cover\x88\x01\x01\x12_\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x04R\x05cover\x88\x01\x01\x12_\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v2@.api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntryR\textraI18n\x12e\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v2B.api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12_\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v2@.api.shared.operations.AddActivityCategoryRequest.CoverI18nEntryR\tcoverI18n\x1a;\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v2B.api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12n\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v2@.api.shared.operations.AddActivityCategoryRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aU\n" +
@@ -9349,25 +9359,27 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x06_cover\"t\n" +
 	"\x1fBatchAddActivityCategoryRequest\x12Q\n" +
 	"\x04data\x18\x01 \x03(\v21.api.shared.operations.AddActivityCategoryRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xcc\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xea\n" +
 	"\n" +
 	"\x1bEditActivityCategoryRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12(\n" +
-	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x01R\bparentID\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x04 \x01(\x05H\x02R\x04sort\x88\x01\x01\x12\\\n" +
-	"\bnameI18n\x18\x15 \x03(\v2@.api.shared.operations.EditActivityCategoryRequest.NameI18nEntryR\bnameI18n\x12A\n" +
+	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x01R\bparentID\x88\x01\x01\x12\x17\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x02R\x04sort\x88\x01\x01\x12k\n" +
+	"\bnameI18n\x18\x15 \x03(\v2@.api.shared.operations.EditActivityCategoryRequest.NameI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\bnameI18n\x12A\n" +
 	"\x1bnameI18nIgnoreUpdateIfEmpty\x18\x99\a \x01(\bR\x1bnameI18nIgnoreUpdateIfEmpty\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x03R\x06switch\x88\x01\x01\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x04R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x05R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x06R\x05cover\x88\x01\x01\x12`\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x06R\x05cover\x88\x01\x01\x12`\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v2A.api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
 	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12f\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2C.api.shared.operations.EditActivityCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12G\n" +
-	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12`\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v2A.api.shared.operations.EditActivityCategoryRequest.CoverI18nEntryR\tcoverI18n\x12C\n" +
+	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12o\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v2A.api.shared.operations.EditActivityCategoryRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12C\n" +
 	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -9669,11 +9681,12 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x84\x02\n" +
+	"\t_pageSize\"\x93\x02\n" +
 	"\x14DataSchemaDraftInput\x12/\n" +
 	"\x06schema\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x06schema\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12Y\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.operations.DataSchemaDraftInput.TitleI18nEntryR\ttitleI18n\x1a<\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12h\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.operations.DataSchemaDraftInput.TitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xad\x01\n" +
@@ -9840,27 +9853,29 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x14MultiFormConfRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x97\v\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xc8\v\n" +
 	"\x12AddFormConfRequest\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12!\n" +
 	"\tstartDate\x18\x03 \x01(\x03H\x00R\tstartDate\x88\x01\x01\x12\x1d\n" +
-	"\aendDate\x18\x04 \x01(\x03H\x01R\aendDate\x88\x01\x01\x12-\n" +
-	"\x0fschemaVersionID\x18\x05 \x01(\tH\x02R\x0fschemaVersionID\x88\x01\x01\x12%\n" +
+	"\aendDate\x18\x04 \x01(\x03H\x01R\aendDate\x88\x01\x01\x126\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x02R\x0fschemaVersionID\x88\x01\x01\x12%\n" +
 	"\vsubmitLimit\x18\x06 \x01(\x05H\x03R\vsubmitLimit\x88\x01\x01\x12!\n" +
 	"\tneedLogin\x18\a \x01(\bH\x04R\tneedLogin\x88\x01\x01\x12!\n" +
-	"\tallowEdit\x18\b \x01(\bH\x05R\tallowEdit\x88\x01\x01\x12\x1d\n" +
-	"\ajumpURL\x18\t \x01(\tH\x06R\ajumpURL\x88\x01\x01\x12\x17\n" +
+	"\tallowEdit\x18\b \x01(\bH\x05R\tallowEdit\x88\x01\x01\x12'\n" +
+	"\ajumpURL\x18\t \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x06R\ajumpURL\x88\x01\x01\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\aR\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\bR\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\tR\x05cover\x88\x01\x01\x12\"\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\tR\x05cover\x88\x01\x01\x12\"\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12@\n" +
 	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12W\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.ExtraI18nEntryR\textraI18n\x12]\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v2:.api.shared.operations.AddFormConfRequest.SummaryI18nEntryR\vsummaryI18n\x12W\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.CoverI18nEntryR\tcoverI18n\x12W\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.TitleI18nEntryR\ttitleI18n\x12B\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v2:.api.shared.operations.AddFormConfRequest.SummaryI18nEntryR\vsummaryI18n\x12f\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12f\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.TitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12B\n" +
 	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x1aU\n" +
 	"\x0eExtraI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
@@ -9892,33 +9907,35 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x06_cover\"d\n" +
 	"\x17BatchAddFormConfRequest\x12I\n" +
 	"\x04data\x18\x01 \x03(\v2).api.shared.operations.AddFormConfRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x85\x0f\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xb6\x0f\n" +
 	"\x13EditFormConfRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12!\n" +
 	"\tstartDate\x18\x03 \x01(\x03H\x01R\tstartDate\x88\x01\x01\x12\x1d\n" +
-	"\aendDate\x18\x04 \x01(\x03H\x02R\aendDate\x88\x01\x01\x12-\n" +
-	"\x0fschemaVersionID\x18\x05 \x01(\tH\x03R\x0fschemaVersionID\x88\x01\x01\x12%\n" +
+	"\aendDate\x18\x04 \x01(\x03H\x02R\aendDate\x88\x01\x01\x126\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x03R\x0fschemaVersionID\x88\x01\x01\x12%\n" +
 	"\vsubmitLimit\x18\x06 \x01(\x05H\x04R\vsubmitLimit\x88\x01\x01\x12!\n" +
 	"\tneedLogin\x18\a \x01(\bH\x05R\tneedLogin\x88\x01\x01\x12!\n" +
-	"\tallowEdit\x18\b \x01(\bH\x06R\tallowEdit\x88\x01\x01\x12\x1d\n" +
-	"\ajumpURL\x18\t \x01(\tH\aR\ajumpURL\x88\x01\x01\x12\x1c\n" +
+	"\tallowEdit\x18\b \x01(\bH\x06R\tallowEdit\x88\x01\x01\x12'\n" +
+	"\ajumpURL\x18\t \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\aR\ajumpURL\x88\x01\x01\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\bR\x06switch\x88\x01\x01\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\tR\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\n" +
 	"R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\vR\x05cover\x88\x01\x01\x12$\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\vR\x05cover\x88\x01\x01\x12$\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\fR\x05title\x88\x01\x01\x12@\n" +
 	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12G\n" +
 	"\x1eattachmentsIgnoreUpdateIfEmpty\x18\xe1& \x01(\bR\x1eattachmentsIgnoreUpdateIfEmpty\x12X\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v29.api.shared.operations.EditFormConfRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
 	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12^\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2;.api.shared.operations.EditFormConfRequest.SummaryI18nEntryR\vsummaryI18n\x12G\n" +
-	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12X\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v29.api.shared.operations.EditFormConfRequest.CoverI18nEntryR\tcoverI18n\x12C\n" +
-	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x12X\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.EditFormConfRequest.TitleI18nEntryR\ttitleI18n\x12C\n" +
+	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12g\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v29.api.shared.operations.EditFormConfRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12C\n" +
+	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x12g\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.EditFormConfRequest.TitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12C\n" +
 	"\x1ctitleI18nIgnoreUpdateIfEmpty\x18\xb53 \x01(\bR\x1ctitleI18nIgnoreUpdateIfEmpty\x12B\n" +
 	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x12O\n" +
 	"\"attachmentsI18nIgnoreUpdateIfEmpty\x18\xf13 \x01(\bR\"attachmentsI18nIgnoreUpdateIfEmpty\x1aU\n" +

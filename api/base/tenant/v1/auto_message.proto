@@ -597,16 +597,16 @@ message AddHierarchyRequest {
   string parentID = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 直接下级租户
   string childID = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // controlled 受控或 autonomous 自主
@@ -991,7 +991,7 @@ message EditJoinRequest {
     max_len: 63
   }];
   // 类型
-  optional string kind = 7 [(buf.validate.field).string = {max_len: 31}];
+  optional string kind = 7 [(buf.validate.field).string = {max_bytes: 31}];
   // 国家
   optional string country = 8 [(buf.validate.field).string = {max_len: 31}];
   // 省份
@@ -999,15 +999,15 @@ message EditJoinRequest {
   // 城市
   optional string city = 10 [(buf.validate.field).string = {max_len: 31}];
   // 申请状态
-  optional string status = 21 [(buf.validate.field).string = {max_len: 31}];
+  optional string status = 21 [(buf.validate.field).string = {max_bytes: 31}];
   // 申请人
   optional string applicant = 22 [(buf.validate.field).string = {max_len: 31}];
   // 拒绝原因
   optional string reason = 23 [(buf.validate.field).string = {max_len: 511}];
   // 区号
-  optional string phonePrefix = 207 [(buf.validate.field).string = {max_len: 7}];
+  optional string phonePrefix = 207 [(buf.validate.field).string = {max_bytes: 7}];
   // 手机号码
-  optional string phone = 208 [(buf.validate.field).string = {max_len: 15}];
+  optional string phone = 208 [(buf.validate.field).string = {max_bytes: 15}];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
@@ -1015,9 +1015,13 @@ message EditJoinRequest {
   // 简介
   optional string summary = 217;
   // logo
-  optional string logo = 234 [(buf.validate.field).string = {max_len: 1023}];
+  optional string logo = 234 [(buf.validate.field).string = {max_bytes: 1023}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_len: 63}
+    }
+  }];
   // 标签 为空时忽略更新
   bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
@@ -1564,7 +1568,11 @@ message RealmDraftInput {
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // [必填] 完整渠道 Web Profile V1
   google.protobuf.Struct webProfile = 3 [(buf.validate.field).required = true];
 }
@@ -1574,8 +1582,8 @@ message AddRealmRequest {
   string name = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 2
-      max_len: 31
+      min_bytes: 2
+      max_bytes: 31
       pattern: "^[a-z][a-z0-9-]{1,30}$"
     }
   ];
@@ -2016,22 +2024,22 @@ message AddSupplierRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 63
+      min_bytes: 1
+      max_bytes: 63
     }
   ];
   // [必填] 供应商值
   string value = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 255
+      min_bytes: 1
+      max_bytes: 255
     }
   ];
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 15}
+    (buf.validate.field).string = {max_bytes: 15}
   ];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
@@ -2044,16 +2052,16 @@ message EditSupplierRequest {
   string id = 1;
   // 供应商编码
   optional string code = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   // 供应商值
   optional string value = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 255
+    min_bytes: 1
+    max_bytes: 255
   }];
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 15}];
+  string tenantID = 205 [(buf.validate.field).string = {max_bytes: 15}];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
@@ -2362,8 +2370,8 @@ message AddTenantRequest {
   ];
   // 所属业务渠道
   string realm = 3 [(buf.validate.field).string = {
-    min_len: 2
-    max_len: 31
+    min_bytes: 2
+    max_bytes: 31
     pattern: "^[a-z][a-z0-9-]{1,30}$"
   }];
   // 公司名称
@@ -2373,7 +2381,7 @@ message AddTenantRequest {
   // 联系人
   optional string contact = 6 [(buf.validate.field).string = {max_len: 63}];
   // 类型
-  optional string kind = 7 [(buf.validate.field).string = {max_len: 31}];
+  optional string kind = 7 [(buf.validate.field).string = {max_bytes: 31}];
   // 国家
   optional string country = 8 [(buf.validate.field).string = {max_len: 31}];
   // 省份
@@ -2383,28 +2391,44 @@ message AddTenantRequest {
   // 已认证
   bool isVerified = 12;
   // 单位类型ID
-  optional string unitTypeID = 13 [(buf.validate.field).string = {max_len: 63}];
+  optional string unitTypeID = 13 [(buf.validate.field).string = {max_bytes: 63}];
   // 所在区域ID
-  optional string regionID = 15 [(buf.validate.field).string = {max_len: 15}];
+  optional string regionID = 15 [(buf.validate.field).string = {max_bytes: 15}];
   // 国际化名称
-  map<string, string> nameI18n = 21;
+  map<string, string> nameI18n = 21 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 63}
+    }
+  }];
   // 国际化公司名称
-  map<string, string> companyI18n = 22;
+  map<string, string> companyI18n = 22 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 127}
+    }
+  }];
   // 国际化公司地址
-  map<string, string> addressI18n = 23;
+  map<string, string> addressI18n = 23 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 国际化联系人
-  map<string, string> contactI18n = 24;
+  map<string, string> contactI18n = 24 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 63}
+    }
+  }];
   // 联系人邮箱
   optional string contactMail = 26 [(buf.validate.field).string = {
-    max_len: 63
+    max_bytes: 63
     email: true
   }];
   // 联系人手机号码
-  optional string contactPhone = 27 [(buf.validate.field).string = {max_len: 15}];
+  optional string contactPhone = 27 [(buf.validate.field).string = {max_bytes: 15}];
   // 联系人手机号码前缀
-  optional string contactPhonePrefix = 28 [(buf.validate.field).string = {max_len: 15}];
+  optional string contactPhonePrefix = 28 [(buf.validate.field).string = {max_bytes: 15}];
   // 联系人座机号
-  optional string contactLandLine = 29 [(buf.validate.field).string = {max_len: 31}];
+  optional string contactLandLine = 29 [(buf.validate.field).string = {max_bytes: 31}];
   // 管理关系审批规则
   string coopRule = 34 [(buf.validate.field).string = {
     in: [
@@ -2420,11 +2444,14 @@ message AddTenantRequest {
   // 允许登录前按名称搜索
   bool discoverable = 37;
   // 租户业务时区（IANA 名称）
-  string timezone = 38;
+  string timezone = 38 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 255
+  }];
   // 区号
-  optional string phonePrefix = 207 [(buf.validate.field).string = {max_len: 7}];
+  optional string phonePrefix = 207 [(buf.validate.field).string = {max_bytes: 7}];
   // 手机号码
-  optional string phone = 208 [(buf.validate.field).string = {max_len: 15}];
+  optional string phone = 208 [(buf.validate.field).string = {max_bytes: 15}];
   // 开关
   bool switch = 213;
   // 备注
@@ -2434,9 +2461,13 @@ message AddTenantRequest {
   // 简介
   optional string summary = 217;
   // logo
-  optional string logo = 234 [(buf.validate.field).string = {max_len: 1023}];
+  optional string logo = 234 [(buf.validate.field).string = {max_bytes: 1023}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_len: 63}
+    }
+  }];
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化简介
@@ -2462,7 +2493,7 @@ message EditTenantRequest {
   // 联系人
   optional string contact = 6 [(buf.validate.field).string = {max_len: 63}];
   // 类型
-  optional string kind = 7 [(buf.validate.field).string = {max_len: 31}];
+  optional string kind = 7 [(buf.validate.field).string = {max_bytes: 31}];
   // 国家
   optional string country = 8 [(buf.validate.field).string = {max_len: 31}];
   // 省份
@@ -2472,33 +2503,56 @@ message EditTenantRequest {
   // 已认证
   optional bool isVerified = 12;
   // 单位类型ID
-  optional string unitTypeID = 13 [(buf.validate.field).string = {max_len: 63}];
+  optional string unitTypeID = 13 [(buf.validate.field).string = {max_bytes: 63}];
   // 所在区域ID
-  optional string regionID = 15 [(buf.validate.field).string = {max_len: 15}];
+  optional string regionID = 15 [(buf.validate.field).string = {max_bytes: 15}];
   // 国际化名称
-  map<string, string> nameI18n = 21;
+  map<string, string> nameI18n = 21 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 63}
+    }
+  }];
   // 国际化名称 为空时忽略更新
   bool nameI18nIgnoreUpdateIfEmpty = 921;
   // 国际化公司名称
-  map<string, string> companyI18n = 22;
+  map<string, string> companyI18n = 22 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 127}
+    }
+  }];
   // 国际化公司名称 为空时忽略更新
   bool companyI18nIgnoreUpdateIfEmpty = 941;
   // 国际化公司地址
-  map<string, string> addressI18n = 23;
+  map<string, string> addressI18n = 23 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 国际化公司地址 为空时忽略更新
   bool addressI18nIgnoreUpdateIfEmpty = 961;
   // 国际化联系人
-  map<string, string> contactI18n = 24;
+  map<string, string> contactI18n = 24 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 63}
+    }
+  }];
   // 国际化联系人 为空时忽略更新
   bool contactI18nIgnoreUpdateIfEmpty = 981;
   // 联系人邮箱
-  optional string contactMail = 26 [(buf.validate.field).string = {max_len: 63}];
+  optional string contactMail = 26 [
+    (buf.validate.field).string = {max_bytes: 63},
+    (buf.validate.field).cel = {
+      id: "tenant.contact_mail"
+      message: "须为空或有效邮箱"
+      expression: "this == '' || this.isEmail()"
+    }
+  ];
   // 联系人手机号码
-  optional string contactPhone = 27 [(buf.validate.field).string = {max_len: 15}];
+  optional string contactPhone = 27 [(buf.validate.field).string = {max_bytes: 15}];
   // 联系人手机号码前缀
-  optional string contactPhonePrefix = 28 [(buf.validate.field).string = {max_len: 15}];
+  optional string contactPhonePrefix = 28 [(buf.validate.field).string = {max_bytes: 15}];
   // 联系人座机号
-  optional string contactLandLine = 29 [(buf.validate.field).string = {max_len: 31}];
+  optional string contactLandLine = 29 [(buf.validate.field).string = {max_bytes: 31}];
   // 管理关系审批规则
   optional string coopRule = 34 [(buf.validate.field).string = {
     in: [
@@ -2517,11 +2571,14 @@ message EditTenantRequest {
   // 允许登录前按名称搜索
   optional bool discoverable = 37;
   // 租户业务时区（IANA 名称）
-  optional string timezone = 38;
+  optional string timezone = 38 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 255
+  }];
   // 区号
-  optional string phonePrefix = 207 [(buf.validate.field).string = {max_len: 7}];
+  optional string phonePrefix = 207 [(buf.validate.field).string = {max_bytes: 7}];
   // 手机号码
-  optional string phone = 208 [(buf.validate.field).string = {max_len: 15}];
+  optional string phone = 208 [(buf.validate.field).string = {max_bytes: 15}];
   // 开关
   optional bool switch = 213;
   // 备注
@@ -2531,9 +2588,13 @@ message EditTenantRequest {
   // 简介
   optional string summary = 217;
   // logo
-  optional string logo = 234 [(buf.validate.field).string = {max_len: 1023}];
+  optional string logo = 234 [(buf.validate.field).string = {max_bytes: 1023}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_len: 63}
+    }
+  }];
   // 标签 为空时忽略更新
   bool tagIDsIgnoreUpdateIfEmpty = 5501;
   // 国际化扩展信息

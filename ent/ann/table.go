@@ -117,6 +117,8 @@ type Table struct {
 	Custom TableCustom `json:"custom"`
 	// ServiceOnlyCustom 只关闭自动 Service/Proto/权限入口，保留生成的 Biz/Data 供受控入口复用。
 	ServiceOnlyCustom TableFn `json:"serviceOnlyCustom"`
+	// DisableManageAutoService 一键关闭自动生成的标准 Manage Service/Proto CRUD 入口，保留 Biz/Data 与显式声明的 ManageRestore、PortalAPI、SwitchPortal、Hierarchy、BizCall。
+	DisableManageAutoService bool `json:"disableManageAutoService,omitempty"`
 	// ManagePlusListRequest 为手写 ManagePlus 列表保留标准分页请求和领域转换。
 	ManagePlusListRequest bool `json:"managePlusListRequest,omitempty"`
 	// ManageBatchAPI 显式控制 Manage 批量新增、批量编辑接口；默认关闭以收窄高放大写入口。
@@ -425,6 +427,10 @@ type VersionedResourceConfig struct {
 	PublishBefore bool `json:"publishBefore,omitempty"`
 	// PortalCurrentNoAuth 声明 Portal 当前发布版本读取接口无需登录鉴权。
 	PortalCurrentNoAuth bool `json:"portalCurrentNoAuth,omitempty"`
+	// Portal 控制是否在 Portal 自动服务（auto_portal_service.proto 与 <Repo>PortalService）暴露版本聚合生命周期 RPC。
+	Portal bool `json:"portal,omitempty"`
+	// DisableManage 关闭在 Manage 自动服务（auto_service.proto 与 <Repo>ManageService）暴露版本聚合生命周期 RPC，保留 Biz/Data 聚合实现。
+	DisableManage bool `json:"disableManage,omitempty"`
 }
 
 // IsExcluded 检查字段是否被排除

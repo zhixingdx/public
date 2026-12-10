@@ -16519,7 +16519,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xcd\b\n" +
+	"\t_pageSize\"\xdc\b\n" +
 	"\rAppDraftInput\x12O\n" +
 	"\achannel\x18\x03 \x01(\tB0\xbaH-r+R\x03webR\x02h5R\x03appR\vminiprogramR\adesktopR\x05embedH\x00R\achannel\x88\x01\x01\x127\n" +
 	"\n" +
@@ -16527,16 +16527,17 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"components\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12P\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v21.api.shared.frontend.AppDraftInput.ExtraI18nEntryR\textraI18n\x12(\n" +
-	"\afavicon\x18\xeb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\afavicon\x88\x01\x01\x12\x1e\n" +
-	"\x03icp\x18\b \x01(\tB\a\xbaH\x04r\x02\x18?H\x02R\x03icp\x88\x01\x01\x12/\n" +
+	"\afavicon\x18\xeb\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\aH\x01R\afavicon\x88\x01\x01\x12\x1e\n" +
+	"\x03icp\x18\b \x01(\tB\a\xbaH\x04r\x02(?H\x02R\x03icp\x88\x01\x01\x12/\n" +
 	"\x06layout\x18\r \x01(\v2\x17.google.protobuf.StructR\x06layout\x12\"\n" +
-	"\x04logo\x18\xea\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x03R\x04logo\x88\x01\x01\x12\x80\x01\n" +
+	"\x04logo\x18\xea\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\aH\x03R\x04logo\x88\x01\x01\x12\x80\x01\n" +
 	"\fminiPlatform\x18\x05 \x01(\tBW\xbaHTrRR\x06wechatR\x02jdR\x05baiduR\x06alipayR\x06douyinR\x02qqR\bdingtalkR\x05wecomR\talipayiotR\x06feishuR\x05otherH\x04R\fminiPlatform\x88\x01\x01\x12_\n" +
 	"\bplatform\x18\x04 \x01(\tB>\xbaH;r9R\aandroidR\x03iosR\x03macR\awindowsR\x05linuxR\x03PadR\x03POSR\x03PDAR\x05otherH\x05R\bplatform\x88\x01\x01\x12-\n" +
 	"\x05theme\x18\t \x01(\v2\x17.google.protobuf.StructR\x05theme\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12P\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v21.api.shared.frontend.AppDraftInput.TitleI18nEntryR\ttitleI18n\x12\"\n" +
-	"\x05uiLib\x18\v \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x06R\x05uiLib\x88\x01\x01\x1aU\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12_\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v21.api.shared.frontend.AppDraftInput.TitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12\"\n" +
+	"\x05uiLib\x18\v \x01(\tB\a\xbaH\x04r\x02(\x7fH\x06R\x05uiLib\x88\x01\x01\x1aU\n" +
 	"\x0eExtraI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
 	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01\x1a<\n" +
@@ -16551,14 +16552,14 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x05_logoB\x0f\n" +
 	"\r_miniPlatformB\v\n" +
 	"\t_platformB\b\n" +
-	"\x06_uiLib\"\xfc\x02\n" +
+	"\x06_uiLib\"\xa3\x03\n" +
 	"\rAddAppRequest\x12%\n" +
 	"\x06domain\x18\n" +
-	" \x01(\tB\b\xbaH\x05r\x03\x18\xfd\x01H\x00R\x06domain\x88\x01\x01\x12\x1e\n" +
-	"\x03key\x18\x10 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\x03key\x12\x17\n" +
+	" \x01(\tB\b\xbaH\x05r\x03(\xfd\x01H\x00R\x06domain\x88\x01\x01\x12\x1e\n" +
+	"\x03key\x18\x10 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x7fR\x03key\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x01R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
-	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12@\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x01R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12@\n" +
 	"\x05draft\x18\x14 \x01(\v2\".api.shared.frontend.AppDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01B\t\n" +
 	"\a_domainB\x12\n" +
@@ -16971,11 +16972,12 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x82\x02\n" +
+	"\t_pageSize\"\x91\x02\n" +
 	"\x14DataSchemaDraftInput\x12/\n" +
 	"\x06schema\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x06schema\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12W\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.frontend.DataSchemaDraftInput.TitleI18nEntryR\ttitleI18n\x1a<\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12f\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.frontend.DataSchemaDraftInput.TitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xab\x01\n" +
@@ -17137,20 +17139,21 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xbf\x02\n" +
+	"\t_pageSize\"\xce\x02\n" +
 	"\x14DictionaryDraftInput\x121\n" +
 	"\aoptions\x18\x03 \x03(\v2\x17.google.protobuf.StructR\aoptions\x129\n" +
 	"\voptionsI18n\x18\x04 \x01(\v2\x17.google.protobuf.StructR\voptionsI18n\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12W\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.frontend.DictionaryDraftInput.TitleI18nEntryR\ttitleI18n\x1a<\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12f\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.frontend.DictionaryDraftInput.TitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xda\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x81\x03\n" +
 	"\x14AddDictionaryRequest\x12 \n" +
-	"\x04name\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\x04name\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x7fR\x04name\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x00R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
-	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12G\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12G\n" +
 	"\x05draft\x18\x14 \x01(\v2).api.shared.frontend.DictionaryDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01B\x12\n" +
 	"\x10_visibilityScopeB\t\n" +
@@ -17496,11 +17499,11 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xcb\f\n" +
+	"\t_pageSize\"\xd9\f\n" +
 	"\x10EntityDraftInput\x12@\n" +
 	"\x03api\x18\n" +
 	" \x03(\v2..api.shared.frontend.EntityDraftInput.ApiEntryR\x03api\x12'\n" +
-	"\bbasePath\x18\x06 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\bbasePath\x12C\n" +
+	"\bbasePath\x18\x06 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03(\xff\x01R\bbasePath\x12C\n" +
 	"\n" +
 	"breadcrumb\x18\b \x03(\v2#.api.shared.frontend.BreadcrumbItemR\n" +
 	"breadcrumb\x12I\n" +
@@ -17513,10 +17516,10 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\fi18nFieldMap\x18\x0e \x03(\v27.api.shared.frontend.EntityDraftInput.I18nFieldMapEntryR\fi18nFieldMap\x12;\n" +
 	"\fi18nInSchema\x18\x0f \x01(\v2\x17.google.protobuf.StructR\fi18nInSchema\x12=\n" +
 	"\ri18nOutSchema\x18\x10 \x01(\v2\x17.google.protobuf.StructR\ri18nOutSchema\x12\"\n" +
-	"\x05idKey\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\x05idKey\x88\x01\x01\x12$\n" +
-	"\x06idsKey\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x01R\x06idsKey\x88\x01\x01\x12(\n" +
-	"\blabelKey\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x02R\blabelKey\x88\x01\x01\x12O\n" +
-	"\bnameI18n\x18\x15 \x03(\v23.api.shared.frontend.EntityDraftInput.NameI18nEntryR\bnameI18n\x12C\n" +
+	"\x05idKey\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x00R\x05idKey\x88\x01\x01\x12$\n" +
+	"\x06idsKey\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x01R\x06idsKey\x88\x01\x01\x12(\n" +
+	"\blabelKey\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x02R\blabelKey\x88\x01\x01\x12]\n" +
+	"\bnameI18n\x18\x15 \x03(\v23.api.shared.frontend.EntityDraftInput.NameI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18\x7fR\bnameI18n\x12C\n" +
 	"\x04path\x18\a \x03(\v2/.api.shared.frontend.EntityDraftInput.PathEntryR\x04path\x1a]\n" +
 	"\bApiEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12;\n" +
@@ -17540,7 +17543,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\a_idsKeyB\v\n" +
 	"\t_labelKey\"\xc5\x01\n" +
 	"\x10AddEntityRequest\x12 \n" +
-	"\x04name\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\x04name\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x7fR\x04name\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12C\n" +
 	"\x05draft\x18\x14 \x01(\v2%.api.shared.frontend.EntityDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01B\t\n" +
@@ -17923,26 +17926,27 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xaf\x04\n" +
+	"\t_pageSize\"\xbe\x04\n" +
 	"\x10ObjectDraftInput\x12/\n" +
 	"\x06config\x18\x03 \x01(\v2\x17.google.protobuf.StructR\x06config\x121\n" +
 	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructR\acontent\x12X\n" +
 	"\vcontentI18n\x18\x05 \x03(\v26.api.shared.frontend.ObjectDraftInput.ContentI18nEntryR\vcontentI18n\x12\x1a\n" +
 	"\bfavorite\x18\a \x01(\bR\bfavorite\x121\n" +
-	"\x0fschemaVersionID\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x0fschemaVersionID\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12S\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v24.api.shared.frontend.ObjectDraftInput.TitleI18nEntryR\ttitleI18n\x1aW\n" +
+	"\x0fschemaVersionID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0fschemaVersionID\x12\"\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12b\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v24.api.shared.frontend.ObjectDraftInput.TitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x1aW\n" +
 	"\x10ContentI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
 	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xd2\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xf9\x02\n" +
 	"\x10AddObjectRequest\x12 \n" +
-	"\x04name\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\x04name\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x7fR\x04name\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x00R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
-	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12C\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12C\n" +
 	"\x05draft\x18\x14 \x01(\v2%.api.shared.frontend.ObjectDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01B\x12\n" +
 	"\x10_visibilityScopeB\t\n" +
@@ -18511,14 +18515,14 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x94\b\n" +
+	"\t_pageSize\"\xa3\b\n" +
 	"\x0eViewDraftInput\x12=\n" +
 	"\rdefaultValues\x18\t \x01(\v2\x17.google.protobuf.StructR\rdefaultValues\x129\n" +
 	"\vdetailStore\x18\n" +
 	" \x01(\v2\x17.google.protobuf.StructR\vdetailStore\x12(\n" +
-	"\bentityID\x18\a \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\bentityID\x88\x01\x01\x12\x1f\n" +
+	"\bentityID\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fH\x00R\bentityID\x88\x01\x01\x12\x1f\n" +
 	"\bentityOp\x18\b \x01(\tH\x01R\bentityOp\x88\x01\x01\x126\n" +
-	"\x0fentityVersionID\x18\x13 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x02R\x0fentityVersionID\x88\x01\x01\x12.\n" +
+	"\x0fentityVersionID\x18\x13 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x02R\x0fentityVersionID\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12Q\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v22.api.shared.frontend.ViewDraftInput.ExtraI18nEntryR\textraI18n\x12)\n" +
 	"\rnotPickValues\x18\f \x01(\bH\x03R\rnotPickValues\x88\x01\x01\x12\x1a\n" +
@@ -18527,8 +18531,9 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x06schema\x18\x04 \x01(\v2\x17.google.protobuf.StructR\x06schema\x12-\n" +
 	"\x05scope\x18\x06 \x01(\v2\x17.google.protobuf.StructR\x05scope\x12-\n" +
 	"\x05store\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x05store\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12Q\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v22.api.shared.frontend.ViewDraftInput.TitleI18nEntryR\ttitleI18n\x12/\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12`\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v22.api.shared.frontend.ViewDraftInput.TitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12/\n" +
 	"\x06values\x18\v \x01(\v2\x17.google.protobuf.StructR\x06values\x1aU\n" +
 	"\x0eExtraI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
@@ -18541,14 +18546,14 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x10_entityVersionIDB\x10\n" +
 	"\x0e_notPickValuesB\f\n" +
 	"\n" +
-	"_operation\"\xf3\x02\n" +
+	"_operation\"\x9a\x03\n" +
 	"\x0eAddViewRequest\x12!\n" +
 	"\x04path\x18\x03 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x01\x18\x80\x02R\x04path\x12\"\n" +
-	"\x05appID\x18\x12 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x0fR\x05appID\x12\x17\n" +
+	"\xc8\x01\x01r\x05 \x01(\x80\x02R\x04path\x12\"\n" +
+	"\x05appID\x18\x12 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x0fR\x05appID\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x00R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
-	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12A\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12A\n" +
 	"\x05draft\x18\x14 \x01(\v2#.api.shared.frontend.ViewDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01B\x12\n" +
 	"\x10_visibilityScopeB\t\n" +

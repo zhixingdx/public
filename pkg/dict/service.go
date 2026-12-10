@@ -74,6 +74,8 @@ const (
 	ServiceSharedPayment Service = "shared-payment"
 	// ServiceSharedComment 通用评论服务
 	ServiceSharedComment Service = "shared-comment"
+	// ServiceSharedMember 租户成员服务
+	ServiceSharedMember Service = "shared-member"
 
 	// 平台复用内容服务
 	ServicePlatformSharedContent Service = "platform-shared-content"
@@ -138,6 +140,7 @@ func ServiceValues() []string {
 		string(ServiceSharedReview),
 		string(ServiceSharedPayment),
 		string(ServiceSharedComment),
+		string(ServiceSharedMember),
 
 		string(ServicePlatformSharedContent),
 		string(ServicePlatformSharedFrontend),
@@ -189,6 +192,7 @@ func ServiceLabels() map[string]string {
 		"shared-review":     "shared-review",
 		"shared-payment":    "shared-payment",
 		"shared-comment":    "shared-comment",
+		"shared-member":     "shared-member",
 
 		"platform-shared-content":    "platform-shared-content",
 		"platform-shared-frontend":   "platform-shared-frontend",
@@ -238,6 +242,7 @@ var serviceLangMap = map[string]map[string]string{
 		"shared-review":     "审核服务",
 		"shared-payment":    "支付服务",
 		"shared-comment":    "评论服务",
+		"shared-member":     "成员服务",
 
 		"platform-shared-content":    "平台-内容服务",
 		"platform-shared-frontend":   "平台-前端服务",
@@ -283,6 +288,7 @@ var serviceLangMap = map[string]map[string]string{
 		"shared-review":     "проверка-сервис",
 		"shared-payment":    "платежный-сервис",
 		"shared-comment":    "сервис-комментариев",
+		"shared-member":     "сервис-участников",
 
 		"platform-shared-content":    "платформа-контент-сервис",
 		"platform-shared-frontend":   "платформа-фронтенд-сервис",

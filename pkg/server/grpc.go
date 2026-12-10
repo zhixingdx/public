@@ -1,11 +1,10 @@
-// Package server grpc.go
+// Package server 提供平台统一的 HTTP 与内网 gRPC 服务装配。
 package server
 
 import (
-	"crypto/tls"
-	"crypto/x509"
+	"context"
 	"fmt"
-	"os"
+	"strings"
 
 	"github.com/go-kratos/kratos/contrib/otel/v3/metrics"
 	"github.com/go-kratos/kratos/contrib/otel/v3/tracing"
@@ -15,61 +14,125 @@ import (
 	"github.com/go-kratos/kratos/v3/middleware/recovery"
 	"github.com/go-kratos/kratos/v3/transport/grpc"
 	"github.com/zhixingdx/public/api/config"
-	"github.com/zhixingdx/public/pkg/logger/kratoslog"
+	"github.com/zhixingdx/public/pkg/lang"
+	log "github.com/zhixingdx/public/pkg/logger/kratoslog"
 	ymetrics "github.com/zhixingdx/public/pkg/middleware/metrics"
 	"github.com/zhixingdx/public/pkg/utils"
 	"go.opentelemetry.io/otel"
 	googlegrpc "google.golang.org/grpc"
 )
 
-// CreateGRPCServer 使用仓库统一中间件创建默认 gRPC Server。
-func CreateGRPCServer(conf *config.ServerItem, logger log.Logger, ms ...middleware.Middleware) *grpc.Server {
-	return CreateGRPCServerWithOptions(conf, logger, nil, ms...)
+// LocalizedGRPCErrorMiddleware 统一脱敏 gRPC 未分类内部错误与下游原始调试文本，保留已分类 *kerrors.Error 与结构化 ErrorInfo。
+func LocalizedGRPCErrorMiddleware(commonLang *lang.CommonLang) middleware.Middleware {
+	return func(next middleware.Handler) middleware.Handler {
+		return func(ctx context.Context, req any) (any, error) {
+			reply, err := next(ctx, req)
+			if err != nil {
+				return nil, lang.LocalizeOrSanitizeError(ctx, err, commonLang, nil)
+			}
+			return reply, nil
+		}
+	}
 }
 
-// CreateGRPCServerWithOptions 创建支持显式 Kratos ServerOption 的 gRPC Server。
-func CreateGRPCServerWithOptions(
+type grpcBuildOptions struct {
+	serverOptions    []grpc.ServerOption
+	middlewares      []middleware.Middleware
+	errorMiddleware  middleware.Middleware
+	disableErrorMW   bool
+}
+
+// GRPCOption 配置平台标准 gRPC Server 装配参数。
+type GRPCOption func(*grpcBuildOptions)
+
+// WithGRPCServerOptions 追加底层 Kratos gRPC ServerOption。
+func WithGRPCServerOptions(opts ...grpc.ServerOption) GRPCOption {
+	return func(o *grpcBuildOptions) {
+		o.serverOptions = append(o.serverOptions, opts...)
+	}
+}
+
+// WithGRPCMiddlewares 追加服务级 Kratos 中间件（挂在恢复、追踪、日志、指标、元数据与错误脱敏中间件之后）。
+func WithGRPCMiddlewares(ms ...middleware.Middleware) GRPCOption {
+	return func(o *grpcBuildOptions) {
+		o.middlewares = append(o.middlewares, ms...)
+	}
+}
+
+// WithGRPCErrorMiddleware 使用自定义错误本地化/脱敏中间件替代默认的 LocalizedGRPCErrorMiddleware。
+func WithGRPCErrorMiddleware(mw middleware.Middleware) GRPCOption {
+	return func(o *grpcBuildOptions) {
+		o.errorMiddleware = mw
+		o.disableErrorMW = mw == nil
+	}
+}
+
+// NewGRPCServer 创建零 panic、默认绑定脱敏单层恢复与四语种错误脱敏中间件的内网 gRPC Server。
+func NewGRPCServer(
+	conf *config.ServerItem,
+	logger log.Logger,
+	commonLang *lang.CommonLang,
+	opts ...GRPCOption,
+) (*grpc.Server, error) {
+	if conf == nil || strings.TrimSpace(conf.Addr) == "" {
+		return nil, nil
+	}
+	cfg := grpcBuildOptions{}
+	for _, opt := range opts {
+		if opt != nil {
+			opt(&cfg)
+		}
+	}
+	serverOpts := append([]grpc.ServerOption(nil), cfg.serverOptions...)
+	if files := conf.GetMtls(); files != nil {
+		tlsConfig, err := loadGRPCMutualTLS(files)
+		if err != nil {
+			return nil, fmt.Errorf("server.grpc.mtls: %w", err)
+		}
+		serverOpts = append(serverOpts, grpc.TLSConfig(tlsConfig))
+	}
+
+	var ms []middleware.Middleware
+	if !cfg.disableErrorMW {
+		if cfg.errorMiddleware != nil {
+			ms = append(ms, cfg.errorMiddleware)
+		} else if commonLang != nil {
+			ms = append(ms, LocalizedGRPCErrorMiddleware(commonLang))
+		}
+	}
+	ms = append(ms, cfg.middlewares...)
+	return buildKratosGRPCServer(conf, logger, serverOpts, ms...), nil
+}
+
+func buildKratosGRPCServer(
 	conf *config.ServerItem,
 	logger log.Logger,
 	serverOptions []grpc.ServerOption,
 	ms ...middleware.Middleware,
 ) *grpc.Server {
-	if conf == nil || conf.Addr == "" {
-		return nil
-	}
+	filteredLogger := SanitizeTransportLogger(logger)
+	slogLogger := log.AsSlog(filteredLogger)
 
 	opts := append([]grpc.ServerOption(nil), serverOptions...)
-	if files := conf.GetMtls(); files != nil {
-		tlsConfig, err := loadGRPCMutualTLS(files)
-		if err != nil {
-			panic(fmt.Errorf("server.grpc.mtls: %w", err))
-		}
-		opts = append(opts, grpc.TLSConfig(tlsConfig))
-	}
 	if conf.Network != "" {
 		opts = append(opts, grpc.Network(conf.Network))
 	}
-
 	if conf.Addr != "" {
 		opts = append(opts, grpc.Address(conf.Addr))
 	}
-
 	if conf.Timeout != nil {
 		opts = append(opts, grpc.Timeout(conf.Timeout.AsDuration()))
 	}
 
-	use := []middleware.Middleware{}
-
-	use = append(use, recovery.Recovery())
-
+	use := []middleware.Middleware{
+		recovery.Recovery(recovery.WithLogger(slogLogger)),
+	}
 	if conf.IsTrace {
 		use = append(use, tracing.Server(tracing.WithTracerProvider(otel.GetTracerProvider())))
 	}
-
 	if conf.IsLog {
-		use = append(use, logging.Server(log.AsSlog(logger)))
+		use = append(use, logging.Server(slogLogger))
 	}
-
 	if conf.IsMetrics {
 		metricRequests, metricSeconds := ymetrics.GetDefaultMetrics(nil)
 		use = append(use, metrics.Server(
@@ -77,41 +140,15 @@ func CreateGRPCServerWithOptions(
 			metrics.WithRequests(metricRequests),
 		))
 	}
-
-	//  validate.Validator()
 	use = append(use, metadata.Server())
 	if len(ms) > 0 {
 		use = append(use, ms...)
 	}
 
 	opts = append(opts, grpc.Middleware(use...))
-
 	// 添加服务端 keepalive 配置，允许客户端发送 ping，避免 "too_many_pings" 错误
-	// 使用 grpc.Options 传递底层的 google.golang.org/grpc.ServerOption
 	opts = append(opts, grpc.Options(utils.GRPCServerKeepaliveOptions()...))
-
-	srv := grpc.NewServer(opts...)
-
-	return srv
-}
-
-func loadGRPCMutualTLS(files *config.MutualTLS) (*tls.Config, error) {
-	if files.CertFile == "" || files.KeyFile == "" || files.ClientCAFile == "" {
-		return nil, fmt.Errorf("需要 certFile、keyFile 和 clientCAFile")
-	}
-	cert, err := tls.LoadX509KeyPair(files.CertFile, files.KeyFile)
-	if err != nil {
-		return nil, err
-	}
-	pem, err := os.ReadFile(files.ClientCAFile)
-	if err != nil {
-		return nil, err
-	}
-	roots := x509.NewCertPool()
-	if !roots.AppendCertsFromPEM(pem) {
-		return nil, fmt.Errorf("无效的客户端 CA")
-	}
-	return &tls.Config{MinVersion: tls.VersionTLS13, Certificates: []tls.Certificate{cert}, ClientCAs: roots, ClientAuth: tls.RequireAndVerifyClientCert}, nil
+	return grpc.NewServer(opts...)
 }
 
 // RegisterGRPCMethods 按显式方法名白名单裁剪 google.golang.org/grpc.ServiceDesc 并注册到内网 gRPC Server。

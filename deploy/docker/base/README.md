@@ -14,6 +14,7 @@
 
 ```sh
 deploy/docker/base/start.sh base-notify
+deploy/docker/base/start.sh shared-ai shared-facility
 deploy/docker/base/start.sh base-rag base-analysis
 deploy/docker/base/start.sh
 deploy/docker/base/start.sh all
@@ -21,13 +22,13 @@ deploy/docker/base/start.sh all
 
 | 入口 | 启动范围 |
 | --- | --- |
-| 指定 `base-*` 或 `platform-base-iam` | 所选服务与 Compose 声明的依赖 |
+| 指定 `base-*`、`shared-*` 或 `platform-base-iam` | 所选服务与 Compose 声明的依赖 |
 | 无参数 | 平台管理门户、audit、safe、user、tenant、iam、dataset、static、artifact |
-| `all` | 工作台及全部 19 个后端。扩展服务为 analysis、crdt、im、notify、ontology、rag、rtc、stat、subscription、wechat、workflow |
+| `all` | 工作台及全部 32 个后端。扩展 `base-*` 为 analysis、crdt、device、im、notify、ontology、rag、rtc、stat、subscription、wechat、workflow；扩展 `shared-*` 为 ai、approval、calendar、comment、content、facility、frontend、member、operations、payment、resource、task |
 
-`deploy/docker/base/.env.local` 可设置 `OIPIVOT_TAG`、`OIPIVOT_REGISTRY` 和 `PLATFORM_PORT`。使用与目标镜像版本对应的仓库配置和迁移。单个服务的 release 标签仅对该服务有效。开发机只向回环地址发布工作台端口，其他服务可从同一 Compose 网络按服务名及各自 README 中的端口访问。管理和租户 HTTP 接口需要对应的 IAM，在单服务联调时按需同时启动工作台。
+`deploy/docker/base/.env.local` 可设置 `OIPIVOT_TAG`、`OIPIVOT_REGISTRY` 和 `PLATFORM_PORT`。使用与目标镜像版本对应的仓库配置和迁移。单个服务的 release 标签仅对该服务有效。开发机只向回环地址发布工作台端口，其他服务可从同一 Compose 网络按服务名及各自 README 中的端口访问。管理和租户 HTTP 接口需要对应的 IAM，在单服务联调时按需同时启动工作台或通过 `deploy/docker/tenant-web/start.sh [--extended | all | base-* | shared-* ...]` 一并拉起租户宿主。
 
-扩展服务的覆盖配置位于 `.local/extended/<服务>/config.yaml`。各数据库账号和微信字段密钥首次随机生成并保留。CRDT 默认沿用 Qiyun 的文档归属服务名 `shared-resource:10108`，真实协同需要将它指向实现文档读写协议的业务服务并设置浏览器来源。RTC 音视频、OpenIM、微信、短信、模型推理、向量检索及统计查询源，按对应功能填写自己的服务地址与授权。媒体处理任务还需在 Artifact 登记处理器及限于 `base-analysis` 前缀的调用策略。编辑后从相同入口重新启动，必要时执行 `docker compose restart base-服务` 以重新加载配置。
+扩展服务的覆盖配置位于 `.local/extended/<服务>/config.yaml`（`base-*` 使用短名如 `device`，`shared-*` 使用部署名如 `shared-ai`）。各数据库账号和微信字段密钥首次随机生成并保留。`base-device` 仅开放内网 gRPC（`:10020`）并默认允许 `shared-facility` 调用，租户终端台账与在线统计经由 `shared-facility`（`:12113`）提供。CRDT 默认沿用文档归属服务名 `shared-resource:10108`，同时放行平台与租户本机来源。RTC 音视频、OpenIM、微信、短信、设备云、支付渠道、模型推理、向量检索及统计查询源，按对应功能填写自己的服务地址与授权。媒体处理任务还需在 Artifact 登记处理器及限于 `base-analysis` 前缀的调用策略。编辑后从相同入口重新启动，必要时执行 `docker compose restart <服务>` 以重新加载配置。
 
 ## 独立卷试验
 

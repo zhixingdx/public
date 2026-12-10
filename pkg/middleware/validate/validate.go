@@ -96,13 +96,12 @@ func ProtoValidate(opts ...Option) middleware.Middleware {
 					// 处理每个验证违规
 					metadata := make(map[string]string)
 					for _, v := range valErr.Violations {
-						elements := v.Proto.Field.Elements
-						field := ""
-						eLen := len(elements)
-						if eLen > 0 {
-							field = *elements[eLen-1].FieldName
-						}
 						constraintID := v.Proto.GetRuleId()
+						// 跨字段 CEL 违规没有字段路径，使用规则 ID 标识整条消息的错误。
+						field := constraintID
+						if elements := v.Proto.GetField().GetElements(); len(elements) > 0 {
+							field = elements[len(elements)-1].GetFieldName()
+						}
 						// 如果约束ID为空，则使用默认的错误消息
 						if constraintID == "" {
 							metadata[field] = getDefaultErrorMsg(v)

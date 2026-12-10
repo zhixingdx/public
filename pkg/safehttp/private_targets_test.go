@@ -110,3 +110,17 @@ func TestPrivateTargetsRedirectPolicy(t *testing.T) {
 	same, _ := url.Parse("https://www.qdedu.net/next")
 	require.NoError(t, client.CheckRedirect(&http.Request{URL: same}, []*http.Request{{URL: base}}))
 }
+
+func TestNewPublicDialContextWithPrivateTargets(t *testing.T) {
+	_, err := NewPublicDialContextWithPrivateTargets(map[string][]string{"*.bad.test": {"172.16.1.0/24"}})
+	require.Error(t, err)
+
+	dialFn, err := NewPublicDialContextWithPrivateTargets(map[string][]string{"supplier.test": {"172.16.21.80/32"}})
+	require.NoError(t, err)
+	require.NotNil(t, dialFn)
+
+	_, err = dialFn(context.Background(), "tcp", "127.0.0.1:443")
+	require.Error(t, err)
+	_, err = dialFn(context.Background(), "tcp", "169.254.169.254:443")
+	require.Error(t, err)
+}

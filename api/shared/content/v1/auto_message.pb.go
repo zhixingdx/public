@@ -16720,7 +16720,7 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	"\x11OneArticleRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"1\n" +
 	"\x13MultiArticleRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8c\x03\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x9a\x03\n" +
 	"\x12EditArticleRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12)\n" +
 	"\rallowComments\x18\x03 \x01(\bH\x00R\rallowComments\x88\x01\x01\x12\x19\n" +
@@ -16728,8 +16728,8 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	" \x01(\bH\x01R\x05isTop\x88\x01\x01\x12\x1f\n" +
 	"\btopLevel\x18\v \x01(\x05H\x02R\btopLevel\x88\x01\x01\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x03R\x06switch\x88\x01\x01\x12&\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x04R\x06remark\x88\x01\x01\x12)\n" +
-	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tR\x0fhiddenLanguages\x12O\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x04R\x06remark\x88\x01\x01\x127\n" +
+	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x0fhiddenLanguages\x12O\n" +
 	"\"hiddenLanguagesIgnoreUpdateIfEmpty\x18\xd12 \x01(\bR\"hiddenLanguagesIgnoreUpdateIfEmptyB\x10\n" +
 	"\x0e_allowCommentsB\b\n" +
 	"\x06_isTopB\v\n" +
@@ -16873,27 +16873,30 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xcc\f\n" +
+	"\t_pageSize\"\xa3\r\n" +
 	"\x11ArticleDraftInput\x12@\n" +
 	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12B\n" +
-	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x12\x1c\n" +
-	"\tauthorIDs\x18\x06 \x03(\tR\tauthorIDs\x12 \n" +
-	"\vcategoryIDs\x18\x04 \x03(\tR\vcategoryIDs\x12\x1e\n" +
+	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x12*\n" +
+	"\tauthorIDs\x18\x06 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\tauthorIDs\x12.\n" +
+	"\vcategoryIDs\x18\x04 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\vcategoryIDs\x12\x1e\n" +
 	"\acontent\x18\xd8\x01 \x01(\tH\x00R\acontent\x88\x01\x01\x12Y\n" +
 	"\vcontentI18n\x18\xad\x02 \x03(\v26.api.shared.content.ArticleDraftInput.ContentI18nEntryR\vcontentI18n\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x01R\x05cover\x88\x01\x01\x12S\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v24.api.shared.content.ArticleDraftInput.CoverI18nEntryR\tcoverI18n\x12.\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x01R\x05cover\x88\x01\x01\x12b\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v24.api.shared.content.ArticleDraftInput.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12S\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v24.api.shared.content.ArticleDraftInput.ExtraI18nEntryR\textraI18n\x12'\n" +
-	"\ajumpURL\x18\a \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x02R\ajumpURL\x88\x01\x01\x12%\n" +
+	"\ajumpURL\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x02R\ajumpURL\x88\x01\x01\x12%\n" +
 	"\vpublishTime\x18\x12 \x01(\x03H\x03R\vpublishTime\x88\x01\x01\x12*\n" +
-	"\bsubTitle\x18\xde\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x04R\bsubTitle\x88\x01\x01\x12\\\n" +
-	"\fsubTitleI18n\x18\xb1\x02 \x03(\v27.api.shared.content.ArticleDraftInput.SubTitleI18nEntryR\fsubTitleI18n\x12\x1e\n" +
+	"\bsubTitle\x18\xde\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x04R\bsubTitle\x88\x01\x01\x12k\n" +
+	"\fsubTitleI18n\x18\xb1\x02 \x03(\v27.api.shared.content.ArticleDraftInput.SubTitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\fsubTitleI18n\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x05R\asummary\x88\x01\x01\x12Y\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v26.api.shared.content.ArticleDraftInput.SummaryI18nEntryR\vsummaryI18n\x12\x16\n" +
-	"\x06tagIDs\x18\x05 \x03(\tR\x06tagIDs\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12S\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v24.api.shared.content.ArticleDraftInput.TitleI18nEntryR\ttitleI18n\x121\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v26.api.shared.content.ArticleDraftInput.SummaryI18nEntryR\vsummaryI18n\x12$\n" +
+	"\x06tagIDs\x18\x05 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x06tagIDs\x12\"\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12b\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v24.api.shared.content.ArticleDraftInput.TitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x121\n" +
 	"\x06videos\x18\t \x03(\v2\x19.api.shared.content.VideoR\x06videos\x1a>\n" +
 	"\x10ContentI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -16921,15 +16924,15 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	"\f_publishTimeB\v\n" +
 	"\t_subTitleB\n" +
 	"\n" +
-	"\b_summary\"\xa7\x02\n" +
+	"\b_summary\"\xb5\x02\n" +
 	"\x11AddArticleRequest\x12$\n" +
 	"\rallowComments\x18\x03 \x01(\bR\rallowComments\x12\x14\n" +
 	"\x05isTop\x18\n" +
 	" \x01(\bR\x05isTop\x12\x1a\n" +
 	"\btopLevel\x18\v \x01(\x05R\btopLevel\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01\x12)\n" +
-	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tR\x0fhiddenLanguages\x12C\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01\x127\n" +
+	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x0fhiddenLanguages\x12C\n" +
 	"\x05draft\x18\x14 \x01(\v2%.api.shared.content.ArticleDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draftB\t\n" +
 	"\a_remark\"\xba\x01\n" +
 	"\x16AddArticleDraftRequest\x12\x17\n" +
@@ -17057,21 +17060,23 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	"#OneArticleCategoryByParentIDRequest\x12#\n" +
 	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bparentID\"O\n" +
 	"%MultiArticleCategoryByParentIDRequest\x12&\n" +
-	"\tparentIDs\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\tparentIDs\"\xa0\b\n" +
+	"\tparentIDs\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\tparentIDs\"\xcc\b\n" +
 	"\x19AddArticleCategoryRequest\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12(\n" +
-	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\bparentID\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x04 \x01(\x05H\x01R\x04sort\x88\x01\x01\x12W\n" +
-	"\bnameI18n\x18\x05 \x03(\v2;.api.shared.content.AddArticleCategoryRequest.NameI18nEntryR\bnameI18n\x12\x17\n" +
+	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x00R\bparentID\x88\x01\x01\x12\x17\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x01R\x04sort\x88\x01\x01\x12f\n" +
+	"\bnameI18n\x18\x05 \x03(\v2;.api.shared.content.AddArticleCategoryRequest.NameI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\bnameI18n\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x03R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x04R\x05cover\x88\x01\x01\x12)\n" +
-	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tR\x0fhiddenLanguages\x12[\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x04R\x05cover\x88\x01\x01\x127\n" +
+	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x0fhiddenLanguages\x12[\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v2<.api.shared.content.AddArticleCategoryRequest.ExtraI18nEntryR\textraI18n\x12a\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v2>.api.shared.content.AddArticleCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12[\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v2<.api.shared.content.AddArticleCategoryRequest.CoverI18nEntryR\tcoverI18n\x1a;\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v2>.api.shared.content.AddArticleCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12j\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v2<.api.shared.content.AddArticleCategoryRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aU\n" +
@@ -17091,26 +17096,28 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	"\b_summaryB\b\n" +
 	"\x06_cover\"m\n" +
 	"\x1eBatchAddArticleCategoryRequest\x12K\n" +
-	"\x04data\x18\x01 \x03(\v2-.api.shared.content.AddArticleCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xb7\v\n" +
+	"\x04data\x18\x01 \x03(\v2-.api.shared.content.AddArticleCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xe3\v\n" +
 	"\x1aEditArticleCategoryRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12(\n" +
-	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x01R\bparentID\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x04 \x01(\x05H\x02R\x04sort\x88\x01\x01\x12X\n" +
-	"\bnameI18n\x18\x05 \x03(\v2<.api.shared.content.EditArticleCategoryRequest.NameI18nEntryR\bnameI18n\x12A\n" +
+	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x01R\bparentID\x88\x01\x01\x12\x17\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x02R\x04sort\x88\x01\x01\x12g\n" +
+	"\bnameI18n\x18\x05 \x03(\v2<.api.shared.content.EditArticleCategoryRequest.NameI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\bnameI18n\x12A\n" +
 	"\x1bnameI18nIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR\x1bnameI18nIgnoreUpdateIfEmpty\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x03R\x06switch\x88\x01\x01\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x04R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x05R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x06R\x05cover\x88\x01\x01\x12)\n" +
-	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tR\x0fhiddenLanguages\x12O\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x06R\x05cover\x88\x01\x01\x127\n" +
+	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x0fhiddenLanguages\x12O\n" +
 	"\"hiddenLanguagesIgnoreUpdateIfEmpty\x18\xd12 \x01(\bR\"hiddenLanguagesIgnoreUpdateIfEmpty\x12\\\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v2=.api.shared.content.EditArticleCategoryRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
 	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12b\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2?.api.shared.content.EditArticleCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12G\n" +
-	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12\\\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v2=.api.shared.content.EditArticleCategoryRequest.CoverI18nEntryR\tcoverI18n\x12C\n" +
+	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12k\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v2=.api.shared.content.EditArticleCategoryRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12C\n" +
 	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -17992,20 +17999,21 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	"\x10OneAuthorRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
 	"\x12MultiAuthorRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x99\a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc4\a\n" +
 	"\x10AddAuthorRequest\x12\x1e\n" +
 	"\x04name\x18\x02 \x01(\tB\n" +
-	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\x04name\x12N\n" +
-	"\bnameI18n\x18\x03 \x03(\v22.api.shared.content.AddAuthorRequest.NameI18nEntryR\bnameI18n\x12\x17\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\x04name\x12\\\n" +
+	"\bnameI18n\x18\x03 \x03(\v22.api.shared.content.AddAuthorRequest.NameI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18\x7fR\bnameI18n\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x01R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x02R\x05cover\x88\x01\x01\x12)\n" +
-	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tR\x0fhiddenLanguages\x12R\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x02R\x05cover\x88\x01\x01\x127\n" +
+	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x0fhiddenLanguages\x12R\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v23.api.shared.content.AddAuthorRequest.ExtraI18nEntryR\textraI18n\x12X\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v25.api.shared.content.AddAuthorRequest.SummaryI18nEntryR\vsummaryI18n\x12R\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v23.api.shared.content.AddAuthorRequest.CoverI18nEntryR\tcoverI18n\x1a;\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v25.api.shared.content.AddAuthorRequest.SummaryI18nEntryR\vsummaryI18n\x12a\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v23.api.shared.content.AddAuthorRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aU\n" +
@@ -18023,25 +18031,26 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	"\b_summaryB\b\n" +
 	"\x06_cover\"[\n" +
 	"\x15BatchAddAuthorRequest\x12B\n" +
-	"\x04data\x18\x01 \x03(\v2$.api.shared.content.AddAuthorRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xb0\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.shared.content.AddAuthorRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xdb\n" +
 	"\n" +
 	"\x11EditAuthorRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
-	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\x04name\x88\x01\x01\x12O\n" +
-	"\bnameI18n\x18\x03 \x03(\v23.api.shared.content.EditAuthorRequest.NameI18nEntryR\bnameI18n\x12A\n" +
+	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\x04name\x88\x01\x01\x12]\n" +
+	"\bnameI18n\x18\x03 \x03(\v23.api.shared.content.EditAuthorRequest.NameI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18\x7fR\bnameI18n\x12A\n" +
 	"\x1bnameI18nIgnoreUpdateIfEmpty\x18\xb1\x04 \x01(\bR\x1bnameI18nIgnoreUpdateIfEmpty\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x01R\x06switch\x88\x01\x01\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x03R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x04R\x05cover\x88\x01\x01\x12)\n" +
-	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tR\x0fhiddenLanguages\x12O\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x04R\x05cover\x88\x01\x01\x127\n" +
+	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x0fhiddenLanguages\x12O\n" +
 	"\"hiddenLanguagesIgnoreUpdateIfEmpty\x18\xd12 \x01(\bR\"hiddenLanguagesIgnoreUpdateIfEmpty\x12S\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v24.api.shared.content.EditAuthorRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
 	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12Y\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v26.api.shared.content.EditAuthorRequest.SummaryI18nEntryR\vsummaryI18n\x12G\n" +
-	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12S\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v24.api.shared.content.EditAuthorRequest.CoverI18nEntryR\tcoverI18n\x12C\n" +
+	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12b\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v24.api.shared.content.EditAuthorRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12C\n" +
 	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -18280,13 +18289,13 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	"\x0eOnePageRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\".\n" +
 	"\x10MultiPageRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb6\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc4\x02\n" +
 	"\x0fEditPageRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12)\n" +
 	"\rallowComments\x18\a \x01(\bH\x00R\rallowComments\x88\x01\x01\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x01R\x06switch\x88\x01\x01\x12&\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01\x12)\n" +
-	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tR\x0fhiddenLanguages\x12O\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01\x127\n" +
+	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x0fhiddenLanguages\x12O\n" +
 	"\"hiddenLanguagesIgnoreUpdateIfEmpty\x18\xd12 \x01(\bR\"hiddenLanguagesIgnoreUpdateIfEmptyB\x10\n" +
 	"\x0e_allowCommentsB\t\n" +
 	"\a_switchB\t\n" +
@@ -18422,26 +18431,29 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xcd\v\n" +
+	"\t_pageSize\"\xa4\f\n" +
 	"\x0ePageDraftInput\x12@\n" +
 	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12B\n" +
-	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x12\x1c\n" +
-	"\tauthorIDs\x18\x06 \x03(\tR\tauthorIDs\x12 \n" +
-	"\vcategoryIDs\x18\x04 \x03(\tR\vcategoryIDs\x12\x1e\n" +
+	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x12*\n" +
+	"\tauthorIDs\x18\x06 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\tauthorIDs\x12.\n" +
+	"\vcategoryIDs\x18\x04 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\vcategoryIDs\x12\x1e\n" +
 	"\acontent\x18\xd8\x01 \x01(\tH\x00R\acontent\x88\x01\x01\x12V\n" +
 	"\vcontentI18n\x18\xad\x02 \x03(\v23.api.shared.content.PageDraftInput.ContentI18nEntryR\vcontentI18n\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x01R\x05cover\x88\x01\x01\x12P\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v21.api.shared.content.PageDraftInput.CoverI18nEntryR\tcoverI18n\x12.\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x01R\x05cover\x88\x01\x01\x12_\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v21.api.shared.content.PageDraftInput.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12P\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v21.api.shared.content.PageDraftInput.ExtraI18nEntryR\textraI18n\x12'\n" +
-	"\ajumpURL\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x02R\ajumpURL\x88\x01\x01\x12*\n" +
-	"\bsubTitle\x18\xde\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x03R\bsubTitle\x88\x01\x01\x12Y\n" +
-	"\fsubTitleI18n\x18\xb1\x02 \x03(\v24.api.shared.content.PageDraftInput.SubTitleI18nEntryR\fsubTitleI18n\x12\x1e\n" +
+	"\ajumpURL\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x02R\ajumpURL\x88\x01\x01\x12*\n" +
+	"\bsubTitle\x18\xde\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x03R\bsubTitle\x88\x01\x01\x12h\n" +
+	"\fsubTitleI18n\x18\xb1\x02 \x03(\v24.api.shared.content.PageDraftInput.SubTitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\fsubTitleI18n\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x04R\asummary\x88\x01\x01\x12V\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v23.api.shared.content.PageDraftInput.SummaryI18nEntryR\vsummaryI18n\x12\x16\n" +
-	"\x06tagIDs\x18\x05 \x03(\tR\x06tagIDs\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12P\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v21.api.shared.content.PageDraftInput.TitleI18nEntryR\ttitleI18n\x1a>\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v23.api.shared.content.PageDraftInput.SummaryI18nEntryR\vsummaryI18n\x12$\n" +
+	"\x06tagIDs\x18\x05 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x06tagIDs\x12\"\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12_\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v21.api.shared.content.PageDraftInput.TitleI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x1a>\n" +
 	"\x10ContentI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a<\n" +
@@ -18467,13 +18479,13 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	"\b_jumpURLB\v\n" +
 	"\t_subTitleB\n" +
 	"\n" +
-	"\b_summary\"\x9b\x02\n" +
+	"\b_summary\"\xa9\x02\n" +
 	"\x0eAddPageRequest\x12!\n" +
-	"\x04path\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04path\x88\x01\x01\x12$\n" +
+	"\x04path\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01H\x00R\x04path\x88\x01\x01\x12$\n" +
 	"\rallowComments\x18\a \x01(\bR\rallowComments\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01\x12)\n" +
-	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tR\x0fhiddenLanguages\x12@\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01\x127\n" +
+	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x0fhiddenLanguages\x12@\n" +
 	"\x05draft\x18\x14 \x01(\v2\".api.shared.content.PageDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draftB\a\n" +
 	"\x05_pathB\t\n" +
 	"\a_remark\"\xb4\x01\n" +
@@ -18601,21 +18613,23 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	" OnePageCategoryByParentIDRequest\x12#\n" +
 	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\bparentID\"L\n" +
 	"\"MultiPageCategoryByParentIDRequest\x12&\n" +
-	"\tparentIDs\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\tparentIDs\"\x91\b\n" +
+	"\tparentIDs\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\tparentIDs\"\xbd\b\n" +
 	"\x16AddPageCategoryRequest\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12(\n" +
-	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\bparentID\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x04 \x01(\x05H\x01R\x04sort\x88\x01\x01\x12T\n" +
-	"\bnameI18n\x18\x05 \x03(\v28.api.shared.content.AddPageCategoryRequest.NameI18nEntryR\bnameI18n\x12\x17\n" +
+	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x00R\bparentID\x88\x01\x01\x12\x17\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x01R\x04sort\x88\x01\x01\x12c\n" +
+	"\bnameI18n\x18\x05 \x03(\v28.api.shared.content.AddPageCategoryRequest.NameI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\bnameI18n\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x03R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x04R\x05cover\x88\x01\x01\x12)\n" +
-	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tR\x0fhiddenLanguages\x12X\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x04R\x05cover\x88\x01\x01\x127\n" +
+	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x0fhiddenLanguages\x12X\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v29.api.shared.content.AddPageCategoryRequest.ExtraI18nEntryR\textraI18n\x12^\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v2;.api.shared.content.AddPageCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12X\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v29.api.shared.content.AddPageCategoryRequest.CoverI18nEntryR\tcoverI18n\x1a;\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v2;.api.shared.content.AddPageCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12g\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v29.api.shared.content.AddPageCategoryRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aU\n" +
@@ -18635,26 +18649,28 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	"\b_summaryB\b\n" +
 	"\x06_cover\"g\n" +
 	"\x1bBatchAddPageCategoryRequest\x12H\n" +
-	"\x04data\x18\x01 \x03(\v2*.api.shared.content.AddPageCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xa8\v\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.content.AddPageCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xd4\v\n" +
 	"\x17EditPageCategoryRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12(\n" +
-	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x01R\bparentID\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x04 \x01(\x05H\x02R\x04sort\x88\x01\x01\x12U\n" +
-	"\bnameI18n\x18\x05 \x03(\v29.api.shared.content.EditPageCategoryRequest.NameI18nEntryR\bnameI18n\x12A\n" +
+	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x01R\bparentID\x88\x01\x01\x12\x17\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x02R\x04sort\x88\x01\x01\x12d\n" +
+	"\bnameI18n\x18\x05 \x03(\v29.api.shared.content.EditPageCategoryRequest.NameI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\bnameI18n\x12A\n" +
 	"\x1bnameI18nIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR\x1bnameI18nIgnoreUpdateIfEmpty\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x03R\x06switch\x88\x01\x01\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x04R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x05R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x06R\x05cover\x88\x01\x01\x12)\n" +
-	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tR\x0fhiddenLanguages\x12O\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x06R\x05cover\x88\x01\x01\x127\n" +
+	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x0fhiddenLanguages\x12O\n" +
 	"\"hiddenLanguagesIgnoreUpdateIfEmpty\x18\xd12 \x01(\bR\"hiddenLanguagesIgnoreUpdateIfEmpty\x12Y\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v2:.api.shared.content.EditPageCategoryRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
 	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12_\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2<.api.shared.content.EditPageCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12G\n" +
-	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12Y\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v2:.api.shared.content.EditPageCategoryRequest.CoverI18nEntryR\tcoverI18n\x12C\n" +
+	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12h\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v2:.api.shared.content.EditPageCategoryRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12C\n" +
 	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -19334,19 +19350,21 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	"\rOneTagRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"-\n" +
 	"\x0fMultiTagRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8b\a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb7\a\n" +
 	"\rAddTagRequest\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12K\n" +
-	"\bnameI18n\x18\x03 \x03(\v2/.api.shared.content.AddTagRequest.NameI18nEntryR\bnameI18n\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12Z\n" +
+	"\bnameI18n\x18\x03 \x03(\v2/.api.shared.content.AddTagRequest.NameI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\bnameI18n\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x01R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x02R\x05cover\x88\x01\x01\x12)\n" +
-	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tR\x0fhiddenLanguages\x12O\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x02R\x05cover\x88\x01\x01\x127\n" +
+	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x0fhiddenLanguages\x12O\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v20.api.shared.content.AddTagRequest.ExtraI18nEntryR\textraI18n\x12U\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v22.api.shared.content.AddTagRequest.SummaryI18nEntryR\vsummaryI18n\x12O\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v20.api.shared.content.AddTagRequest.CoverI18nEntryR\tcoverI18n\x1a;\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v22.api.shared.content.AddTagRequest.SummaryI18nEntryR\vsummaryI18n\x12^\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v20.api.shared.content.AddTagRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aU\n" +
@@ -19364,25 +19382,27 @@ const file_shared_content_v1_auto_message_proto_rawDesc = "" +
 	"\b_summaryB\b\n" +
 	"\x06_cover\"U\n" +
 	"\x12BatchAddTagRequest\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.shared.content.AddTagRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xa2\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.shared.content.AddTagRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xce\n" +
 	"\n" +
 	"\x0eEditTagRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
-	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12L\n" +
-	"\bnameI18n\x18\x03 \x03(\v20.api.shared.content.EditTagRequest.NameI18nEntryR\bnameI18n\x12A\n" +
+	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12[\n" +
+	"\bnameI18n\x18\x03 \x03(\v20.api.shared.content.EditTagRequest.NameI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\bnameI18n\x12A\n" +
 	"\x1bnameI18nIgnoreUpdateIfEmpty\x18\xb1\x04 \x01(\bR\x1bnameI18nIgnoreUpdateIfEmpty\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x01R\x06switch\x88\x01\x01\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x03R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x0fH\x04R\x05cover\x88\x01\x01\x12)\n" +
-	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tR\x0fhiddenLanguages\x12O\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x04R\x05cover\x88\x01\x01\x127\n" +
+	"\x0fhiddenLanguages\x18\xab\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x0fhiddenLanguages\x12O\n" +
 	"\"hiddenLanguagesIgnoreUpdateIfEmpty\x18\xd12 \x01(\bR\"hiddenLanguagesIgnoreUpdateIfEmpty\x12P\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v21.api.shared.content.EditTagRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
 	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12V\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v23.api.shared.content.EditTagRequest.SummaryI18nEntryR\vsummaryI18n\x12G\n" +
-	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12P\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v21.api.shared.content.EditTagRequest.CoverI18nEntryR\tcoverI18n\x12C\n" +
+	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12_\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v21.api.shared.content.EditTagRequest.CoverI18nEntryB\r\xbaH\n" +
+	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12C\n" +
 	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
