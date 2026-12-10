@@ -39,9 +39,9 @@ args.output.parent.mkdir(parents=True, exist_ok=True)
 with tempfile.TemporaryDirectory(dir=args.output.parent) as tmp:
     root = Path(tmp) / "oipivot-docker"
     for folder, files in {
-        "base": "compose.yaml start.sh init-local.py state.py login.example.yaml manage-auth.yaml manage-audit.yaml manage-notify.yaml nginx.conf paas-trial.yaml platform-menu.yaml safe-manage.yaml tenant-iam.yaml user-hydra.yaml",
+        "base": "compose.yaml compose.domain.yaml start.sh domain.sh domain.py init-local.py state.py login.example.yaml manage-auth.yaml manage-audit.yaml manage-notify.yaml nginx.conf paas-trial.yaml platform-menu.yaml safe-manage.yaml tenant-iam.yaml user-hydra.yaml",
         "paas": "compose.yaml trial.yaml collector.yaml temporal-dynamic.yaml temporal-schema.sh",
-        "tenant-web": "compose.yaml start.sh nginx.conf.template .env.example",
+        "tenant-web": "compose.yaml compose.domain.yaml start.sh nginx.conf.template domain.conf.template .env.example",
     }.items():
         (root / folder).mkdir(parents=True)
         for file in files.split():

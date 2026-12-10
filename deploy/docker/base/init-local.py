@@ -349,6 +349,9 @@ def main():
             folder.mkdir()
             folder.chmod(0o755)
     initialize_extended(target)
+    if domain := os.getenv("OIPIVOT_LOCAL_DOMAIN"):
+        from domain import configure
+        configure(target, domain)
     check_material(target, True)
     print(target if sys.argv[1:] == ["--print-dir"] else f"本地配置位于 {target}。")
 

@@ -5,8 +5,17 @@ cd "$(dirname "$0")"
 [[ -e .env.local ]] || cp .env.example .env.local
 [[ -e ../base/.env.local ]] || { echo "请先运行 base/start.sh" >&2; exit 1; }
 compose=(docker compose --env-file ../base/.env.local --env-file .env.local -f ../base/compose.yaml -f compose.yaml)
+source ../base/domain.sh
+enable_local_domain ../base .
+prepare_local() {
+  local_dir=$(python3 ../base/init-local.py --print-dir)
+  if [[ -n $OIPIVOT_LOCAL_DOMAIN ]]; then
+    OIPIVOT_DOMAIN_CERT_ID=$(openssl x509 -in "$local_dir/domains/$OIPIVOT_LOCAL_DOMAIN/tls/cert.pem" -noout -fingerprint -sha256)
+    export OIPIVOT_DOMAIN_CERT_ID
+  fi
+}
 if [[ $# -eq 0 ]]; then
-  python3 ../base/init-local.py
+  prepare_local
   exec "${compose[@]}" up -d --no-build tenant-web
 fi
 
@@ -24,7 +33,7 @@ else
   set -- "$@" tenant-web
 fi
 
-local_dir=$(python3 ../base/init-local.py --print-dir)
+prepare_local
 selection=("${compose[@]}" --profile extended)
 services=$("${selection[@]}" config --format json "$@" | python3 -c 'import json, sys; print(*json.load(sys.stdin)["services"], sep="\n")')
 mysql_root() {

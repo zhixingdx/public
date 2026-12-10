@@ -6,6 +6,9 @@ import stat
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+import domain
 
 from state import (CORE_SERVICES, EXTENDED_SERVICES, PROJECT_EXTENDED_SERVICES, REDIS_OVERRIDE_EXTENDED_SERVICES,
                    TRANSFER_PROCESSOR, check_material, configure_login, strip_legacy_project, upgrade_artifact_seeds, upgrade_local_service_config)
@@ -268,6 +271,37 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             with tempfile.TemporaryDirectory() as empty_dir:
                 with self.assertRaises(SystemExit):
                     check_material(Path(empty_dir), True)
+
+
+class LocalDomainTest(unittest.TestCase):
+    def test_domain_rejects_urls_and_invalid_host_labels(self):
+        for name in ("https://localhost", "a..test", "*.example.test", "abc-.test", "x." + "a" * 64):
+            with self.subTest(name=name), self.assertRaises(SystemExit):
+                domain.domain_names(name)
+
+    def test_domain_overrides_keep_custom_origins_and_original_settings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for service, extra in [
+                ("crdt", {"crdt": {"allowedOrigins": ["https://staff.example.test"]}}),
+                ("shared-ai", {"trustedAttachmentURLPrefixes": ["http://object-store:9000/platform-files"]}),
+                ("shared-resource", {"trustedStorageHosts": ["object-store"]}),
+            ]:
+                path = root / "extended" / service / "config.yaml"
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps({"extra": extra, "data": {"secret": "fixture"}}))
+            with patch.object(domain, "ensure_hosts"), patch.object(domain, "ensure_cert"):
+                domain.configure(root, "local.example.test")
+                domain.configure(root, "local.example.test")
+            output = root / "domains/local.example.test"
+            for path in output.glob("*.yaml"):
+                self.assertNotIn("data", json.loads(path.read_text()))
+            crdt = json.loads((output / "crdt.yaml").read_text())["extra"]["crdt"]
+            self.assertEqual(crdt["allowedOrigins"], ["https://staff.example.test", "https://local.example.test",
+                                                      "https://platform.local.example.test"])
+            self.assertEqual(json.loads((output / "resource.yaml").read_text())["extra"]["noteWebSocketURL"],
+                             "wss://local.example.test/api/base/crdt/portal/ws")
+            self.assertNotIn("local.example.test", (root / "extended/crdt/config.yaml").read_text())
 
 
 if __name__ == "__main__":

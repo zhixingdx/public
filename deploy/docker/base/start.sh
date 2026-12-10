@@ -2,6 +2,7 @@
 # 无参数启动工作台，指定 base-* 或 shared-* 只启动所选服务及其依赖。
 set -euo pipefail
 cd "$(dirname "$0")"
+[[ -e .env.local ]] || cp .env.example .env.local
 compose=(docker compose --env-file .env.local -f compose.yaml)
 if [[ ${1:-} == --paas-trial ]]; then
   shift
@@ -10,6 +11,10 @@ if [[ ${1:-} == --paas-trial ]]; then
   export PLATFORM_PORT=${PAAS_TRIAL_PORT:-18002}
   export PLATFORM_STORAGE_ORIGIN="https://localhost:$PLATFORM_PORT"
   compose+=(-p oipivot-paas-trial -f paas-trial.yaml)
+  unset OIPIVOT_LOCAL_DOMAIN
+else
+  source ./domain.sh
+  enable_local_domain .
 fi
 if [[ ${1:-} == all && $# == 1 ]]; then
   shift
@@ -24,7 +29,6 @@ for service in "$@"; do
 done
 if [[ -n ${OIPIVOT_LOCAL_DIR:-} && $OIPIVOT_LOCAL_DIR != /* ]]; then export OIPIVOT_LOCAL_DIR="$PWD/$OIPIVOT_LOCAL_DIR"; fi
 local_dir=$(python3 init-local.py --print-dir)
-[[ -e .env.local ]] || cp .env.example .env.local
 workbench=false
 if [[ $# == 0 ]]; then
   workbench=true

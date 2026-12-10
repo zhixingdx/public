@@ -10,6 +10,13 @@ OIPIVOT_ADMIN_PHONE=13800000000 ./base/start.sh
 
 平台管理员在本机打开 `https://localhost:8002/staff/login` 登录，初始用户名为 `admin-1000`，首次密码保存在 `base/.local/staff-password`。员工从租户门户 `https://localhost:8011` 登录并选择单位。两个地址默认只监听本机回环，公网部署时由网关分别提供客户域名。启动会自动创建缺少的 `.env.local`。如需自定义，可在首次启动前按 `.env.example` 创建它，在 `base/.env.local` 设置 `PLATFORM_PORT` 和固定的 `COMPOSE_PROJECT_NAME`，租户端口在 `tenant-web/.env.local` 设置 `TENANT_WEB_PORT`。请在首次启动前确定项目名，Docker 按该名称识别数据卷。手机号仅用于初始化原始登录模板，已有管理员和自定义登录配置会继续沿用。
 
+### 使用本机 HTTPS 域名
+
+在 `base/.env.local` 设置 `OIPIVOT_LOCAL_DOMAIN=local.example.test`，然后运行 `./deploy/docker/tenant-web/start.sh --extended`（部署包中运行 `./tenant-web/start.sh --extended`）。租户使用 `https://local.example.test/`，平台使用 `https://platform.local.example.test/staff/login`。首次部署仍按上面的步骤初始化管理员。两个门户复用租户 Nginx 的回环 80/443，HTTP 自动跳转到 HTTPS，原来的端口也可用。
+
+启动脚本检查两个域名的系统解析，必要时申请管理员权限追加本机 hosts，同时调用 mkcert 安装本机 CA、签发域名证书。证书到期前 30 天会重新签发。每个域名的门户证书和扩展配置保存在运行目录的 `domains/<域名>/`，Compose 将对应的文件挂载给存储、AI、协作和资源服务。使用自定义 YAML 配置的部署需要 PyYAML，默认生成的 JSON 配置只需 Python 标准库。清除 `OIPIVOT_LOCAL_DOMAIN` 后重新全量启动即可切回端口访问；如需释放域名，移除本机 hosts 中相应的映射。
+
+
 旧版工作台升级后，重新运行初始化会纠正数据集、制品和文件服务旧模板中的默认字段。若这三个容器已经存在，在原部署的 `base` 目录、沿用原 Compose 项目和环境变量执行以下命令，让容器重新挂载更新后的配置。自定义的存储地址或存在新旧键冲突时，请按当前配置核对 `internalEndpoint` 和 `internalEndpointPathStyle`。
 
 ```sh

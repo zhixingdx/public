@@ -1,0 +1,15 @@
+services:
+  base-static:
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/domains/${OIPIVOT_LOCAL_DOMAIN}/static.yaml:/etc/oipivot/static/zzz-domain.yaml:ro
+  base-crdt:
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/domains/${OIPIVOT_LOCAL_DOMAIN}/crdt.yaml:/etc/oipivot/crdt/zzz-domain.yaml:ro
+  shared-ai:
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/domains/${OIPIVOT_LOCAL_DOMAIN}/ai.yaml:/etc/oipivot/ai/zzz-domain.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/domains/${OIPIVOT_LOCAL_DOMAIN}/tls/rootCA.pem:/etc/ssl/certs/oipivot-local.pem:ro
+  shared-resource:
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/domains/${OIPIVOT_LOCAL_DOMAIN}/resource.yaml:/etc/oipivot/resource/zzz-domain.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/domains/${OIPIVOT_LOCAL_DOMAIN}/tls/rootCA.pem:/etc/ssl/certs/oipivot-local.pem:ro

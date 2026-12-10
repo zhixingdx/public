@@ -1,0 +1,15 @@
+services:
+  tenant-web:
+    depends_on: [web]
+    environment:
+      OIPIVOT_LOCAL_DOMAIN: ${OIPIVOT_LOCAL_DOMAIN:?}
+    ports: ["127.0.0.1:80:80", "127.0.0.1:443:443"]
+    networks:
+      default:
+        aliases: ["${OIPIVOT_LOCAL_DOMAIN}", "platform.${OIPIVOT_LOCAL_DOMAIN}"]
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/domains/${OIPIVOT_LOCAL_DOMAIN}/tls:/tls:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/web-tls/rootCA.pem:/etc/nginx/platform-ca.pem:ro
+      - ../tenant-web/domain.conf.template:/etc/nginx/templates/zz-domain.conf.template:ro
+    labels:
+      com.oipivot.domain-cert: ${OIPIVOT_DOMAIN_CERT_ID:-}
