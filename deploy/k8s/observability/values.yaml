@@ -1,0 +1,26 @@
+retentionDays: 30
+persistence:
+  size: 50Gi
+  storageClass: ""
+  # TSDB 数据块上限，WAL、压缩临时空间与其他后端共用 PVC。
+  prometheusMaxSize: 10GB
+  warnPercent: 75
+  intakeStopPercent: 85
+resources:
+  requests: {cpu: 500m, memory: 2Gi, ephemeral-storage: 512Mi}
+  limits: {cpu: "3", memory: 6Gi, ephemeral-storage: 2Gi}
+clusterDomain: cluster.local
+gateway:
+  managed: true
+  enabled: true
+  # 仅初始化 <release>-access 时使用；显式留空则从网关规则发现。
+  host: observe.example.com
+  namespace: gateway
+  adminService: apisix-admin
+  adminPort: 9180
+  rulesConfigMap: gateway-rules
+  # 网关来源 Secret；本空间存在同名 Secret 时优先引用它。
+  secret: apisix-admin-credentials
+  # 已由运维提供的本空间 Secret（字段 admin）。指定后直接挂载。
+  existingSecret: ""
+  image: registry.cn-gdgz1.ctyun.cn/zhixingdx/gateway-tools@sha256:e52b8dfc415409d3e05737e144ceffcf034c91c137a0235065a0d538ca34b7b6

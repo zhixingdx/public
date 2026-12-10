@@ -1,0 +1,32 @@
+{{- if or (lt (.Values.retentionDays | int) 1) (lt (.Values.persistence.warnPercent | int) 1) (le (.Values.persistence.intakeStopPercent | int) (.Values.persistence.warnPercent | int)) (gt (.Values.persistence.intakeStopPercent | int) 99) }}
+{{- fail "retentionDays 须为正数，容量阈值须满足 0 < warnPercent < intakeStopPercent < 100" }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+data:
+  tempo.yaml: |
+{{ .Files.Get "config/tempo.yaml" | indent 4 }}
+    backend_scheduler:
+      provider:
+        compaction:
+          compaction:
+            block_retention: {{ mul .Values.retentionDays 24 }}h
+    backend_worker:
+      compaction:
+        block_retention: {{ mul .Values.retentionDays 24 }}h
+  collector.yaml: |
+{{ .Files.Get "config/collector.yaml" | indent 4 }}
+  prometheus.yaml: |
+{{ .Files.Get "config/prometheus.yaml" | indent 4 }}
+    rule_files: ["/otel-lgtm/volume-rules.yaml"]
+  volume-rules.yaml: |
+    groups:
+      - name: observability-volume
+        rules:
+          - alert: ObservabilityVolumeFilling
+            expr: sum(system_filesystem_usage_bytes{mountpoint="/data",state="used"}) / sum(system_filesystem_usage_bytes{mountpoint="/data"}) * 100 >= {{ .Values.persistence.warnPercent }}
+            for: 5m
+            annotations:
+              summary: "观测卷使用率超过 {{ .Values.persistence.warnPercent }}%"

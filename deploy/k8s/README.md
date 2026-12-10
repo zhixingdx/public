@@ -129,3 +129,7 @@ Job 挂载配置到 `/rules/rules.json`，将 Admin Key 挂载到 `/credentials/
 旧版 `gateway-controller` 会覆盖从 Admin API 管理的配置。先核对使用该控制器的业务资源，将控制器副本数设为零、关闭其 webhook，等待控制器 Pod 退出，再运行网关安装器。验证新路由后可移除旧 `gateway-public-access` release，并清理它原先在 APISIX 中生成的运维路由、Service 和 Upstream。已存在的线上证书继续服务，待 Certimate 的替代证书覆盖全部域名后由证书管理方切换。停用后，业务的 ApisixRoute 资源也将停止自动同步。
 
 曾用 `access.py` 写入入口的环境，旧 ID 为 `oipivot-gateway-admin`。切换前从 Admin API 读取该路由，核对归属标签、域名及 Admin Service 上游；新入口验证通过后，通过 Admin API 删除已核实的旧路由。随后检查旧 ID 返回 404，并验证撤下域名的 HTTPS 管理路径。
+
+## 应用观测
+
+[非生产观测部署](observability/README.md) 提供集群内 OTLP 接收、Grafana HTTPS 入口、数据保留和卷水位保护。

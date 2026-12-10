@@ -1,0 +1,94 @@
+{{- if .Values.gateway.managed }}
+{{- $g := .Values.gateway }}
+{{- $id := .Release.Name }}
+{{- if gt (len $id) 32 }}{{ $id = printf "%.23s-%.8s" $id (sha256sum $id) }}{{ end }}
+{{- $name := printf "%s-routes" $id }}
+{{- $disabled := dict "id" $id "enabled" false }}
+{{- $rule := $disabled }}
+{{- if $g.enabled }}
+{{- $node := printf "%s-grafana.%s.svc.%s:3000" .Release.Name .Release.Namespace .Values.clusterDomain }}
+{{- $route := dict "hosts" (list (dict "$env" "OBSERVE_HOST")) "uri" "/*" "vars" (list (list "scheme" "==" "https")) "enable_websocket" true "upstream" (dict "type" "roundrobin" "nodes" (dict $node 1)) }}
+{{- $rule = dict "id" $id "enabled" true "resource" "routes" "value" $route }}
+{{- end }}
+{{- $mirror := printf "%s-route-admin" .Release.Name }}
+{{- if or (eq ($g.existingSecret | default "") $mirror) (eq $g.secret $mirror) }}
+{{- fail (printf "%s 为自动同步保留的 Secret 名称；请为外部凭证使用其他名称" $mirror) }}
+{{- end }}
+{{- $credential := $g.existingSecret }}
+{{- if not $credential }}
+{{- $local := lookup "v1" "Secret" .Release.Namespace $g.secret }}
+{{- if $local }}
+{{- $_ := required (printf "本空间 Secret %s/%s 缺少 admin，请补充有效的 APISIX Admin Key" .Release.Namespace $g.secret) (get ($local.data | default dict) "admin") }}
+{{- $credential = $g.secret }}
+{{- else }}
+{{- $source := lookup "v1" "Secret" $g.namespace $g.secret }}
+{{- $hint := printf "未取得 %s/%s 的 admin 字段。请在 %s 空间提供含 admin 字段的 Secret 并设置 gateway.existingSecret，或授权安装者 get 网关来源 Secret。" $g.namespace $g.secret .Release.Namespace }}
+{{- $admin := required $hint (dig "data" "admin" "" ($source | default dict)) }}
+{{- $credential = $mirror }}
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ $credential }}
+  namespace: {{ .Release.Namespace }}
+type: Opaque
+data:
+  admin: {{ $admin | quote }}
+---
+{{- end }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: {{ $.Release.Namespace }}
+  name: {{ $name }}
+data:
+  apply.json: {{ dict "rules" (list $rule) | toJson | quote }}
+  remove.json: {{ dict "rules" (list $disabled) | toJson | quote }}
+{{- range $action := list "apply" "remove" }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  namespace: {{ $.Release.Namespace }}
+  name: {{ $name }}-{{ $action }}
+  annotations:
+    helm.sh/hook: {{ ternary "pre-delete" "post-install,post-upgrade,post-rollback" (eq $action "remove") | quote }}
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  activeDeadlineSeconds: 120
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      nodeSelector: {kubernetes.io/arch: amd64}
+      containers:
+        - name: sync
+          image: {{ $g.image | quote }}
+          args: [sync]
+          env:
+            {{- if and $g.enabled (eq $action "apply") }}
+            - name: OBSERVE_HOST
+              valueFrom: {configMapKeyRef: {name: {{ $.Release.Name }}-access, key: host}}
+            {{- end }}
+            - {name: GATEWAY_NAMESPACE, value: {{ $.Release.Namespace | quote }}}
+            - {name: GATEWAY_ADMIN_URL, value: {{ printf "http://%s.%s.svc.%s:%v" $g.adminService $g.namespace $.Values.clusterDomain $g.adminPort | quote }}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources: {requests: {cpu: 10m, memory: 16Mi}, limits: {cpu: 100m, memory: 64Mi}}
+          volumeMounts:
+            - {name: rules, mountPath: /rules, readOnly: true}
+            - {name: credentials, mountPath: /credentials, readOnly: true}
+      volumes:
+        - name: rules
+          configMap:
+            name: {{ $name }}
+            items: [{key: {{ $action }}.json, path: rules.json}]
+        - name: credentials
+          secret:
+            secretName: {{ $credential | quote }}
+            items: [{key: admin, path: admin}]
+{{- end }}
+{{- end }}

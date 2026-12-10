@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  serviceName: {{ .Release.Name }}-otlp
+  replicas: 1
+  selector: {matchLabels: {app.kubernetes.io/instance: {{ .Release.Name }}}}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/instance: {{ .Release.Name }}}
+      annotations:
+        {{- if and .Values.gateway.managed .Values.gateway.enabled }}
+        checksum/access-host: {{ include "observability.routeHost" . | sha256sum }}
+        {{- end }}
+        checksum/config: {{ include (print $.Template.BasePath "/config.yaml") . | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector: {kubernetes.io/arch: amd64}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 0
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: lgtm
+          image: {{ $lock := regexSplit "\\s+" (.Files.Get "images.lock" | trim) -1 }}{{ printf "%s@%s" (index $lock 1) (index $lock 2) | quote }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          resources: {{ .Values.resources | toJson }}
+          env:
+            - {name: GF_AUTH_ANONYMOUS_ENABLED, value: "false"}
+            - {name: GF_USERS_ALLOW_SIGN_UP, value: "false"}
+            - {name: GF_SECURITY_COOKIE_SECURE, value: "true"}
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom: {secretKeyRef: {name: {{ .Release.Name }}-grafana, key: password}}
+            - name: GF_SECURITY_SECRET_KEY
+              valueFrom: {secretKeyRef: {name: {{ .Release.Name }}-grafana, key: secret-key}}
+            {{- if and .Values.gateway.managed .Values.gateway.enabled }}
+            - name: GF_SERVER_DOMAIN
+              valueFrom: {configMapKeyRef: {name: {{ .Release.Name }}-access, key: host}}
+            - {name: GF_SERVER_ROOT_URL, value: "https://$(GF_SERVER_DOMAIN)/"}
+            {{- end }}
+            - {name: PROMETHEUS_EXTRA_ARGS, value: "--storage.tsdb.retention.time={{ .Values.retentionDays }}d --storage.tsdb.retention.size={{ .Values.persistence.prometheusMaxSize }}"}
+            - {name: LOKI_EXTRA_ARGS, value: "-store.retention={{ mul .Values.retentionDays 24 }}h -compactor.retention-enabled=true -compactor.delete-request-store=filesystem -compactor.working-directory=/data/loki/compactor"}
+            - {name: PYROSCOPE_EXTRA_ARGS, value: "-retention-period={{ mul .Values.retentionDays 24 }}h"}
+          startupProbe:
+            exec: {command: ["test", "-f", "/tmp/ready"]}
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -ec
+                - |
+                  test -f /tmp/ready
+                  used=$(df -P /data | awk 'NR==2 {gsub(/%/, "", $5); print $5}')
+                  test "$used" -lt {{ .Values.persistence.intakeStopPercent }} || { echo "观测卷使用率 $used%"; exit 1; }
+            periodSeconds: 10
+            failureThreshold: 1
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: data, mountPath: /data}
+            - {name: data, mountPath: /var/tempo, subPath: tempo-runtime}
+            - {name: config, mountPath: /otel-lgtm/tempo-config.yaml, subPath: tempo.yaml, readOnly: true}
+            - {name: config, mountPath: /otel-lgtm/otelcol-config.yaml, subPath: collector.yaml, readOnly: true}
+            - {name: config, mountPath: /otel-lgtm/prometheus.yaml, subPath: prometheus.yaml, readOnly: true}
+            - {name: config, mountPath: /otel-lgtm/volume-rules.yaml, subPath: volume-rules.yaml, readOnly: true}
+      volumes:
+        - {name: tmp, emptyDir: {sizeLimit: 1Gi}}
+        - name: config
+          configMap: {name: {{ .Release.Name }}-config}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        {{- with .Values.persistence.storageClass }}
+        storageClassName: {{ . | quote }}
+        {{- end }}
+        resources: {requests: {storage: {{ .Values.persistence.size }}}}

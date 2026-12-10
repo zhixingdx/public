@@ -1,0 +1,6 @@
+apiVersion: v2
+name: observability
+description: 非生产环境 OpenTelemetry 采集与 Grafana 查询
+type: application
+version: 0.2.0
+appVersion: "0.42.0"
