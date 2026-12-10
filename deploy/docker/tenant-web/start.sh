@@ -10,25 +10,23 @@ if [[ $# -eq 0 ]]; then
   exec "${compose[@]}" up -d --no-build tenant-web
 fi
 
-targets=()
 if [[ $# -eq 1 && ( $1 == --extended || $1 == all ) ]]; then
-  :
+  shift
 else
   services_known=$(docker compose --env-file ../base/.env.example -f ../base/compose.yaml --profile extended config --no-env-resolution --services)
   for service in "$@"; do
     if [[ $service == platform-base-iam ]] || { [[ $service =~ ^(base|shared)-[a-z][a-z0-9-]*$ ]] && grep -Fxq "$service" <<< "$services_known"; }; then
-      targets+=("$service")
       continue
     fi
     echo "用法：$0 [--extended | all | base-服务 ... | shared-服务 ... | platform-base-iam]" >&2
     exit 2
   done
-  targets+=(tenant-web)
+  set -- "$@" tenant-web
 fi
 
 local_dir=$(python3 ../base/init-local.py --print-dir)
 selection=("${compose[@]}" --profile extended)
-services=$("${selection[@]}" config --format json "${targets[@]}" | python3 -c 'import json, sys; print(*json.load(sys.stdin)["services"], sep="\n")')
+services=$("${selection[@]}" config --format json "$@" | python3 -c 'import json, sys; print(*json.load(sys.stdin)["services"], sep="\n")')
 mysql_root() {
   "${compose[@]}" exec -T mysql sh -c 'MYSQL_PWD="$(cat /run/db-root)" exec mysql -uroot "$@"' sh "$@"
 }
@@ -42,4 +40,4 @@ for name in $services; do
   [[ -f "$folder/setup.sql" ]] || continue
   mysql_root < "$folder/setup.sql"
 done
-"${selection[@]}" up -d --no-build "${targets[@]}"
+"${selection[@]}" up -d --no-build "$@"
