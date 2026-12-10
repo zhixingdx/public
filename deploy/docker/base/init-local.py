@@ -223,7 +223,6 @@ def prepare_extended(folder, name):
             extra["publicBaseURL"] = tenant_web_origin()
             extra["officialTenantID"] = "1000"
             extra["baseStaticAddr"] = "base-static:10004"
-            extra["privateTargets"] = {"object-store": ["9000"]}
             extra["trustedAttachmentURLPrefixes"] = [
                 storage_origin + "/platform-files",
                 "http://object-store:9000/platform-files",

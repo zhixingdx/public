@@ -5,6 +5,7 @@ extra:
     - id: '1000'
       name: OIPivot
       realm: default
+      timezone: Asia/Shanghai
       adminPhone: ''
       tenantModules:
       - admin

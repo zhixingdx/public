@@ -67,7 +67,7 @@ def create_minimal_core_material(root):
 
 class LoginPermissionsTest(unittest.TestCase):
     def test_generated_and_legacy_login_remain_readable_to_container(self):
-        template = Path(__file__).with_name("login.example.yaml").read_text()
+        template = INIT_LOCAL.login_template("fixture-password")
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "login.local.yaml"
             path.write_text(template)
@@ -75,11 +75,23 @@ class LoginPermissionsTest(unittest.TestCase):
             configure_login(path, template, "13800000000")
             generated = path.read_text()
             self.assertIn("adminPhone: '13800000000'", generated)
+            self.assertIn("      timezone: Asia/Shanghai\n", generated)
             self.assertTrue(path.stat().st_mode & stat.S_IROTH)
 
             path.chmod(0o600)
             configure_login(path, template, "")
             self.assertEqual(path.read_text(), generated)
+            self.assertTrue(path.stat().st_mode & stat.S_IROTH)
+
+            path.write_text(template.replace("      timezone: Asia/Shanghai\n", ""))
+            configure_login(path, template, "13800000000")
+            self.assertEqual(path.read_text(), generated)
+
+            legacy = generated.replace("      timezone: Asia/Shanghai\n", "")
+            path.write_text(legacy)
+            path.chmod(0o600)
+            configure_login(path, template, "")
+            self.assertEqual(path.read_text(), legacy)
             self.assertTrue(path.stat().st_mode & stat.S_IROTH)
 
             custom = generated + "  third_oauth: {}\n"
@@ -203,6 +215,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             self.assertEqual(device_cfg["extra"]["callers"], ["shared-facility"])
             ai_cfg = json.loads((root / "extended/shared-ai/config.yaml").read_text())
             self.assertEqual(ai_cfg["extra"]["publicBaseURL"], "https://localhost:8011")
+            self.assertNotIn("privateTargets", ai_cfg["extra"])
             self.assertEqual(ai_cfg["extra"]["officialTenantID"], "1000")
             self.assertEqual(ai_cfg["extra"]["baseStaticAddr"], "base-static:10004")
             self.assertIn("http://object-store:9000/platform-files", ai_cfg["extra"]["trustedAttachmentURLPrefixes"])

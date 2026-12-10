@@ -64,13 +64,15 @@ def prepare_audit_events(root, image):
 def configure_login(path, template, phone):
     current = path.read_text()
     password_only = template.split("  third_oauth:", 1)[0]
-    if phone and current == template:
+    # 兼容尚未填写手机号的旧模板，以及旧版生成的 0600 口令登录文件。
+    timezone_line = "      timezone: Asia/Shanghai\n"
+    if phone and current in (template, template.replace(timezone_line, "", 1)):
         current = password_only.replace("adminPhone: ''", f"adminPhone: '{phone}'")
         path.write_text(current)
     # 旧版将自动生成的文件设为 0600。只修复这种文件，自定义 OAuth 配置沿用原权限。
     if stat.S_IMODE(path.stat().st_mode) == 0o600 and re.sub(
         r"adminPhone: '[0-9]{6,15}'", "adminPhone: ''", current, count=1
-    ) == password_only:
+    ) in (password_only, password_only.replace(timezone_line, "", 1)):
         path.chmod(0o644)
 
 
