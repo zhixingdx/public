@@ -1,0 +1,51 @@
+temporal:
+  web:
+    enabled: false
+  admintools:
+    enabled: false
+    image:
+      repository: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-admin-tools
+      tag: "1.32.3@sha256:9f0d4a578e440332e57c4425dc69d29c99462436a7188c20641be62d896dbd42"
+  schema:
+    backoffLimit: 4
+    activeDeadlineSeconds: 600
+  server:
+    image:
+      repository: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-server
+      tag: "1.32.3@sha256:820fe10e7ccac2e4dd556b85bb715f5a4892bfd2876e252357f4f83de50b67d3"
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    frontend:
+      service:
+        type: ClusterIP
+      ingress:
+        enabled: false
+    config:
+      persistence:
+        datastores:
+          default:
+            sql: &mysql
+              pluginName: mysql8
+              databaseName: temporal
+              # 部署时分别覆盖两个 store 的 connectAddr。
+              connectAddr: ""
+              connectProtocol: tcp
+              user: temporal
+              existingSecret: temporal-db
+              secretKey: password
+              createDatabase: false
+              manageSchema: true
+              maxConns: 10
+              maxIdleConns: 5
+              maxConnLifetime: 1h
+          visibility:
+            sql:
+              <<: *mysql
+              databaseName: temporal_visibility
+      namespaces:
+        create: true
+        namespace:
+          - name: default
+            retention: 30d

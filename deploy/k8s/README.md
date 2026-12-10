@@ -133,3 +133,7 @@ Job 挂载配置到 `/rules/rules.json`，将 Admin Key 挂载到 `/credentials/
 ## 应用观测
 
 [非生产观测部署](observability/README.md) 提供集群内 OTLP 接收、Grafana HTTPS 入口、数据保留和卷水位保护。
+
+## 安装 Temporal
+
+[Temporal 安装与升级](temporal/README.md)使用外部 MySQL 提供集群内工作流服务，业务 Namespace 默认保留已关闭工作流 30 天。

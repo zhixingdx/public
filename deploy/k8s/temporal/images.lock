@@ -1,0 +1,2 @@
+docker.io/temporalio/server:1.32.3 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-server:1.32.3 sha256:820fe10e7ccac2e4dd556b85bb715f5a4892bfd2876e252357f4f83de50b67d3
+docker.io/temporalio/admin-tools:1.32.3 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-temporal-admin-tools:1.32.3 sha256:9f0d4a578e440332e57c4425dc69d29c99462436a7188c20641be62d896dbd42
