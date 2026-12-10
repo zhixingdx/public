@@ -1,0 +1,60 @@
+{
+  "resource": "routes",
+  "parameters": {
+    "hosts": [
+      "gateway.example.com"
+    ]
+  },
+  "value": {
+    "uris": [
+      "/apisix/admin/*",
+      "/ui",
+      "/ui/*",
+      "/"
+    ],
+    "vars": [
+      [
+        "scheme",
+        "==",
+        "https"
+      ],
+      [
+        "OR",
+        [
+          "uri",
+          "~=",
+          "/"
+        ],
+        [
+          "request_method",
+          "in",
+          [
+            "GET",
+            "HEAD"
+          ]
+        ]
+      ]
+    ],
+    "plugins": {
+      "redirect": {
+        "uri": "$scheme://$http_host/ui/",
+        "ret_code": 302,
+        "_meta": {
+          "filter": [
+            [
+              "uri",
+              "==",
+              "/"
+            ]
+          ]
+        }
+      }
+    },
+    "hosts": {
+      "$ref": "parameters.hosts"
+    },
+    "upstream": {
+      "$ref": "runtime.adminUpstream"
+    }
+  }
+}

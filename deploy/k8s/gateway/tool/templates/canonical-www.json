@@ -1,0 +1,26 @@
+{
+  "resource": "routes",
+  "parameters": {
+    "hosts": [
+      "example.com"
+    ],
+    "canonicalUrl": "https://www.$host$request_uri"
+  },
+  "value": {
+    "priority": 99999,
+    "plugins": {
+      "redirect": {
+        "uri": {
+          "$ref": "parameters.canonicalUrl"
+        },
+        "ret_code": 301
+      }
+    },
+    "hosts": {
+      "$ref": "parameters.hosts"
+    },
+    "uris": [
+      "/*"
+    ]
+  }
+}

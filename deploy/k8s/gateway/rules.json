@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {"id": "admin", "enabled": false, "template": "gateway-admin"},
+    {"id": "security", "enabled": false, "template": "security"},
+    {"id": "cors", "enabled": false, "template": "cors"},
+    {"id": "options-204", "enabled": false, "template": "options-204"},
+    {"id": "force-https", "enabled": false, "template": "force-https"},
+    {"id": "canonical-www", "enabled": false, "template": "canonical-www"}
+  ]
+}

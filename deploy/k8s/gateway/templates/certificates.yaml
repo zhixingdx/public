@@ -1,0 +1,55 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: gateway-bootstrap
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: gateway-etcd-ca
+spec:
+  isCA: true
+  commonName: gateway-etcd-ca
+  duration: 87600h
+  secretName: gateway-etcd-ca
+  privateKey: {algorithm: ECDSA, size: 256, rotationPolicy: Never}
+  issuerRef: {name: gateway-bootstrap, kind: Issuer}
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: gateway-etcd-issuer
+spec:
+  ca: {secretName: gateway-etcd-ca}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: gateway-etcd-members
+spec:
+  secretName: gateway-etcd-members
+  commonName: gateway-etcd-member
+  privateKey: {algorithm: ECDSA, size: 256}
+  usages: [server auth, client auth]
+  dnsNames:
+    - gateway-etcd
+    - gateway-etcd.{{ .Release.Namespace }}.svc.{{ .Values.clusterDomain }}
+    - localhost
+    {{- range $n := until 3 }}
+    - gateway-etcd-{{ $n }}.gateway-etcd-peers.{{ $.Release.Namespace }}.svc.{{ $.Values.clusterDomain }}
+    {{- end }}
+  ipAddresses: ["127.0.0.1"]
+  issuerRef: {name: gateway-etcd-issuer, kind: Issuer}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: gateway-apisix-client
+spec:
+  secretName: gateway-apisix-client
+  commonName: gateway-apisix
+  privateKey: {algorithm: ECDSA, size: 256}
+  usages: [client auth]
+  issuerRef: {name: gateway-etcd-issuer, kind: Issuer}

@@ -1,0 +1,25 @@
+{
+  "resource": "global_rules",
+  "parameters": {
+    "headers": {
+      "Strict-Transport-Security": "max-age=86400; includeSubDomains",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "X-Frame-Options": "SAMEORIGIN",
+      "X-XSS-Protection": "1; mode=block",
+      "X-Content-Type-Options": "nosniff",
+      "X-Permitted-Cross-Domain-Policies": "none",
+      "X-Download-Options": "noopen"
+    }
+  },
+  "value": {
+    "plugins": {
+      "response-rewrite": {
+        "headers": {
+          "set": {
+            "$ref": "parameters.headers"
+          }
+        }
+      }
+    }
+  }
+}

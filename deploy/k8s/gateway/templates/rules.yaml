@@ -1,0 +1,80 @@
+{{- if .Values.rules.existingConfigMap }}
+{{- $adminService := printf "%s-admin" (include "apisix.fullname" .Subcharts.apisix) }}
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: gateway-rules}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: gateway-rule-owners}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: gateway-rules}
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["gateway-rule-owners"]
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: gateway-rules}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: gateway-rules}
+subjects:
+  - {kind: ServiceAccount, name: gateway-rules}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: gateway-rules
+spec:
+  suspend: true
+  schedule: "0 0 1 1 *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 120
+      template:
+        spec:
+          restartPolicy: Never
+          serviceAccountName: gateway-rules
+          enableServiceLinks: true
+          nodeSelector: {{ .Values.apisix.nodeSelector | toJson }}
+          {{- with .Values.apisix.global.imagePullSecrets }}
+          imagePullSecrets:
+            {{- range . }}
+            - name: {{ . }}
+            {{- end }}
+          {{- end }}
+          containers:
+            - name: apply
+              image: {{ required "rules.image 需要指定已发布的 gateway 工具镜像" .Values.rules.image | quote }}
+              args: ["sync"]
+              env:
+                - name: GATEWAY_NAMESPACE
+                  valueFrom: {fieldRef: {fieldPath: metadata.namespace}}
+                - name: ADMIN_HOST
+                  value: "{{ $adminService }}.$(GATEWAY_NAMESPACE).svc.{{ .Values.clusterDomain }}"
+                - name: ADMIN_PORT
+                  value: "$({{ $adminService | replace "-" "_" | upper }}_SERVICE_PORT)"
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: ["ALL"]}
+              resources:
+                requests: {cpu: 10m, memory: 16Mi}
+                limits: {cpu: 100m, memory: 64Mi}
+              volumeMounts:
+                - {name: rules, mountPath: /rules, readOnly: true}
+                - {name: credentials, mountPath: /credentials, readOnly: true}
+          volumes:
+            - name: rules
+              configMap: {name: {{ .Values.rules.existingConfigMap | quote }}}
+            - name: credentials
+              secret:
+                secretName: {{ .Values.apisix.apisix.admin.credentials.secretName }}
+                items:
+                  - {key: admin, path: admin}
+{{- end }}

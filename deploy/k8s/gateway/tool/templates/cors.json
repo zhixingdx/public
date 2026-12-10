@@ -1,0 +1,40 @@
+{
+  "resource": "global_rules",
+  "parameters": {
+    "allow_origins_by_regex": [
+      "^https://portal\\.example\\.com$"
+    ],
+    "allow_methods": "*",
+    "allow_headers": "*",
+    "expose_headers": "*",
+    "allow_credential": false,
+    "max_age": 5
+  },
+  "value": {
+    "plugins": {
+      "cors": {
+        "allow_methods": {
+          "$ref": "parameters.allow_methods"
+        },
+        "allow_headers": {
+          "$ref": "parameters.allow_headers"
+        },
+        "expose_headers": {
+          "$ref": "parameters.expose_headers"
+        },
+        "allow_credential": {
+          "$ref": "parameters.allow_credential"
+        },
+        "max_age": {
+          "$ref": "parameters.max_age"
+        },
+        "allow_origins_by_regex": {
+          "$ref": "parameters.allow_origins_by_regex"
+        },
+        "_meta": {
+          "disable": false
+        }
+      }
+    }
+  }
+}

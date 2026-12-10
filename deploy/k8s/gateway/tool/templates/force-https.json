@@ -1,0 +1,27 @@
+{
+  "resource": "routes",
+  "parameters": {
+    "hosts": [
+      "api.example.com"
+    ]
+  },
+  "value": {
+    "uri": "/*",
+    "priority": 1000000,
+    "vars": [
+      [
+        "scheme",
+        "==",
+        "http"
+      ]
+    ],
+    "plugins": {
+      "redirect": {
+        "http_to_https": true
+      }
+    },
+    "hosts": {
+      "$ref": "parameters.hosts"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "resource": "routes",
+  "parameters": {
+    "hosts": [
+      "api.example.com"
+    ]
+  },
+  "value": {
+    "uri": "/*",
+    "priority": 1000,
+    "methods": [
+      "OPTIONS"
+    ],
+    "plugins": {
+      "response-rewrite": {
+        "status_code": 204,
+        "_meta": {
+          "disable": false
+        }
+      }
+    },
+    "hosts": {
+      "$ref": "parameters.hosts"
+    },
+    "status": 1
+  }
+}

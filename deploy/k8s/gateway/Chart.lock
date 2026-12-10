@@ -1,0 +1,6 @@
+dependencies:
+- name: apisix
+  repository: https://charts.apiseven.com
+  version: 3.1.0
+digest: sha256:3445ef5af709e167bb58a170db0ccd8280be1f510f4b853d0381ed68226aa6d0
+generated: "2026-12-10T20:54:03.798786+08:00"

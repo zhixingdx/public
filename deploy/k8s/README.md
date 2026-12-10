@@ -1,0 +1,131 @@
+# Kubernetes 部署
+
+每个模块各自维护 Helm Chart、默认 values 和安装入口。交付包适用于不同集群，部署者可以在自己的仓库维护 values，并用 `-f` 传给安装入口。
+
+## 安装网关
+
+本机安装使用 Helm、kubectl 和 Go 工具，目标集群要有就绪的 cert-manager、可调度的 Linux/amd64 节点，以及可动态分配文件系统卷的 StorageClass。默认命名空间为 `gateway`。
+
+```bash
+go -C deploy/k8s/gateway/tool build -o "$PWD/gateway" .
+K=/path/to/kubeconfig
+./gateway install "$K"
+```
+
+首次安装时，安装器读取集群标为默认的 StorageClass。集群只有一个类时也可自动选用。若有多个类且没有唯一默认值，入口列出可选项。可按下列方式指定任意云上已有的类。默认容量为每个成员 10 GiB。
+
+```bash
+kubectl --kubeconfig "$K" get storageclass
+./gateway install "$K" --set-string store.storageClass=my-block-storage
+```
+
+安装器按可调度节点的可用区和机型分组，逐组创建与正式卷同容量的临时 RWO 卷，以 etcd 的用户身份写入、同步并读回。全部通过后才安装 Helm release。无公网的集群可以通过 `GATEWAY_PROBE_IMAGE` 指定节点可拉取的 BusyBox 镜像。试盘可能产生短时云盘费用。试盘 Pod 和 PVC 在检查结束后回收。如果所选类采用 Retain 或存在待绑定的预置卷，安装器用相同 CSI 参数创建临时 Delete 类，验证后删除。该路径需要创建和删除临时 StorageClass 的权限。
+
+升级仍使用同一条安装命令。安装器继承上次部署传入的 values，本次显式传入的参数优先。安装器读取 StatefulSet 和已有 PVC 的存储类。显式指定不同类会中止升级。更换既有 etcd 存储需要备份、迁移和恢复。若部署使用静态 PV，可事先绑定 `data-gateway-etcd-0` 到 `data-gateway-etcd-2` 三个 RWO PVC。直接运行 Helm 会跳过安装器的试挂与已有卷检查。
+
+## 网关入口和凭据
+
+默认运行两个 APISIX 副本和三个 etcd 成员。每个成员独占一个 PVC。Admin API 和 etcd 使用 ClusterIP，网关数据端口使用 NodePort。对外接入方式可通过 `apisix.service.type` 调整。三个 etcd 成员分散在至少三个独立节点上时，集群可承受任一节点失效。
+
+安装时生成 admin、viewer 密钥并保存在命名空间的 `apisix-admin-credentials`，升级时沿用原值。cert-manager 签发 etcd CA、成员证书和 APISIX 客户端证书，etcd 的客户端和成员连接均使用双向 TLS。默认 Admin API 仅接受回环来源，可用 `kubectl port-forward` 访问。备份时应同时保存 etcd 快照及所需的 Secret。
+
+```bash
+kubectl --kubeconfig "$K" -n gateway get pods,pvc,svc,certificate
+kubectl --kubeconfig "$K" -n gateway exec gateway-etcd-0 -- \
+  /usr/local/bin/etcdctl --endpoints=https://127.0.0.1:2379 --cacert=/tls/ca.crt \
+  --cert=/tls/tls.crt --key=/tls/tls.key endpoint health --cluster
+kubectl --kubeconfig "$K" -n gateway port-forward service/apisix-admin 9180:9180
+```
+
+默认镜像由 main 分支的流水线根据 [镜像锁文件](gateway/images.lock) 同步至天翼云，按 linux/amd64 digest 拉取。每次升级镜像需同步更新锁文件和 [Helm values](gateway/values.yaml)。隔离网络可通过 values 指定可达的 `store.image`、`apisix.image.repository` 和 `apisix.image.tag`。使用私有仓时，可在同一命名空间创建只读拉取 Secret，将名称加入 `apisix.global.imagePullSecrets` 字符串列表。设置 `GATEWAY_NAMESPACE` 可更改命名空间。
+
+## 用 Go Job 发布网关和应用路由
+
+每个环境在 ConfigMap 中维护一个键 `rules.json`。从[网关配置样例](gateway/rules.json)复制，填写本环境的域名，然后启用需要的条目。六份[网关 JSON 模板](gateway/tool/templates/)随工具镜像发布，文件名去掉 `.json` 就是模板名。
+
+### 配置和删除
+
+- `rules` 是列表。每项填写唯一 `id` 和布尔值 `enabled`。ID 为最长 32 个字符的小写字母、数字和短横线，首尾用字母或数字。实际 ID 带命名空间，例如命名空间 `gateway` 的 `admin` 对应 `gateway.admin`。
+- `template` 选模板，`parameters` 填该次实例的变量。模板名留空或省略时，填写 `resource`（`routes` 或 `global_rules`）及原生 APISIX 对象 `value`。同一个路由模板可配多个 ID。
+- `enabled: false` 会先 GET 指定类型和 ID，存在即 DELETE，已不存在即成功。即使该 ID 由人工创建，显式关闭也会删除它。关闭时可以省略参数；仅含 `{"id":"old-web","enabled":false}` 的条目默认指向路由。关闭全局规则应保留模板名，或填写 `"resource":"global_rules"`。从列表移除条目会让同步跳过该 ID；要下线，请先关闭并成功同步，再移除。
+- `settings` 可选，用于多处共用的值。`{"$ref":"hosts.business"}` 引用本文件 `settings.hosts.business`，保留 JSON 类型。`{"$env":"SERVICE_NAME"}` 读取 Job 注入的字符串。APISIX 自己展开 `$host`、`$http_host` 和 `$request_uri`，可以直接写在重定向地址中。
+
+### 网关模板的 parameters
+
+六个内置网关模板都可以省略 `parameters`。工具按字段采用显式配置或模板默认值；域名默认使用演示域名。部署时可以像这样只指定实际域名：`{"id":"admin","enabled":true,"template":"gateway-admin","parameters":{"hosts":["gateway.dev.example.com"]}}`。全局规则启用后作用于这套 APISIX 的全部域名。公网证书由 Certimate 直接管理。
+
+| 模板 | 可配置的 parameters 及默认值 | 默认行为 |
+| --- | --- | --- |
+| `gateway-admin` | `hosts` 为管理域名数组，默认 `["gateway.example.com"]`。 | Job 从 Helm 的 Admin Service 名、Pod 命名空间和 `clusterDomain` 生成 `ADMIN_HOST`，从 Kubernetes Service 环境变量取得 `ADMIN_PORT`。节点权重为 1。HTTPS 首页跳转 Dashboard，Admin API 继续校验密钥。 |
+| `security` | `headers` 为头名到字符串值的对象，默认采用[安全模板中的七项响应头](gateway/tool/templates/security.json)。传入对象时替换整组。 | 全局设置 HSTS、Referrer-Policy、X-Frame-Options 等安全响应头。 |
+| `cors` | `allow_origins_by_regex` 为非空正则数组，默认仅匹配完整 Origin `https://portal.example.com`。`allow_methods`、`allow_headers`、`expose_headers` 均默认 `"*"`；`allow_credential` 默认 `false`；`max_age` 默认 5 秒。 | 来源匹配时才发送允许跨域的响应头。 |
+| `options-204` | `hosts` 为预检域名数组，默认 `["api.example.com"]`。 | OPTIONS 返回 204，优先级 1000。和 CORS 一起启用时携带匹配来源的响应头。 |
+| `force-https` | `hosts` 为来源域名数组，默认 `["api.example.com"]`。 | 优先级 1000000。使用 APISIX 原生 `http_to_https`，GET、HEAD 返回 301，其他方法返回 308。公网 HTTPS 端口默认 443，可通过 `apisix.apisix.pluginAttrs.redirect.https_port` 调整。 |
+| `canonical-www` | `hosts` 为来源域名数组，默认 `["example.com"]`；`canonicalUrl` 为目标字符串，默认 `https://www.$host$request_uri`。 | 优先级 99999。例如 `example.com/a?x=1` 跳转到 `https://www.example.com/a?x=1`，返回 301。 |
+
+例如下面的清单使用一个业务域名组，启用 CORS 和 OPTIONS 204，同时撤下一个旧的跳转路由。
+
+```json
+{
+  "settings": {"hosts": {"business": ["api.example.com"]}},
+  "rules": [
+    {"id": "cors", "enabled": true, "template": "cors", "parameters": {
+      "allow_origins_by_regex": ["^https://portal\\.example\\.com$"],
+      "allow_methods": "GET,POST,PUT,OPTIONS", "max_age": 600
+    }},
+    {"id": "options-204", "enabled": true, "template": "options-204",
+      "parameters": {"hosts": {"$ref": "hosts.business"}}},
+    {"id": "old-redirect", "enabled": false}
+  ]
+}
+```
+
+### 安装与日常更新
+
+准备环境配置文件，在 `gateway-values.yaml` 填写 `apisix.apisix.admin.allow.ipList`。保留回环来源，同时允许网关和规则 Job 到 Admin Service 的实际集群来源 CIDR。
+
+```bash
+K=/path/to/kubeconfig
+N=gateway
+kubectl --kubeconfig "$K" get namespace "$N" || kubectl --kubeconfig "$K" create namespace "$N"
+cp deploy/k8s/gateway/rules.json ./rules.json
+# 编辑 rules.json，再创建 ConfigMap
+kubectl --kubeconfig "$K" -n "$N" create configmap gateway-rules --from-file=rules.json
+GATEWAY_NAMESPACE="$N" ./gateway install "$K" -f gateway-values.yaml --set-string rules.existingConfigMap=gateway-rules
+```
+
+安装器会在网关就绪后执行一次 Job。日常在 Kubernetes 控制台编辑 ConfigMap 的 `rules.json` 并保存，再运行 `GATEWAY_NAMESPACE="$N" ./gateway apply "$K"`。预览使用 `./gateway render --dir . --namespace "$N"`；启用了运维入口时，为本地预览提供实际 Admin Service 的 DNS 和端口，例如 `ADMIN_HOST=apisix-admin.gateway.svc.cluster.local ADMIN_PORT=9180 ./gateway render --dir . --namespace gateway`。自定义集群 DNS 后缀时，在网关 values 中配置 `clusterDomain`。预览中的 DELETE 表示期望资源不存在。
+
+### 业务发布
+
+每个业务 Helm release 用同一个工具镜像和自己的 ConfigMap。将[一次性 Job 模板](examples/service-routes-job.yaml)放入业务 Chart 的 `templates/`，安装、升级和回滚后各执行一次。若使用 initContainer，每个新 Pod 会执行注册，Admin API 故障会阻塞 Pod 启动。
+
+| Web、Micro 的 parameters | 类型和用途 |
+| --- | --- |
+| `hosts`、`service`、`port` | 必填。域名字符串数组、Kubernetes Service 名字符串、1 至 65535 的整数端口。短服务名自动展开为本命名空间的 DNS 名；集群域可通过 `settings.clusterDomain` 指定，默认 `cluster.local`。 |
+| `uri` | 路径字符串。`web` 默认 `/*`；`micro` 必填，例如 `/api/member/*`。 |
+| `scheme`、`websocket` | 上游协议默认 `"http"`，WebSocket 默认关闭。设 `"websocket":true` 后，连接、发送和读取超时从 36/36/60 秒调整为 36/60/3600 秒。 |
+
+```json
+{
+  "rules": [
+    {"id": "member-api", "enabled": true, "template": "micro", "parameters": {
+      "hosts": ["api.dev.example.com"], "service": {"$env":"SERVICE_NAME"},
+      "port": 8000, "uri": "/api/member/*"
+    }},
+    {"id": "site", "enabled": true, "template": "web", "parameters": {
+      "hosts": ["portal.dev.example.com"], "service": "portal-nginx", "port": 80
+    }}
+  ]
+}
+```
+
+使用 `value` 覆盖模板的原生字段时，对象逐字段合并，数组整体替换。PaaS 应用可按独占域名、API 路径分别选 Web 或 Micro。特殊场景可直接声明原生路由，例如 `{"id":"docs","enabled":true,"resource":"routes","value":{"hosts":["docs.example.com"],"uri":"/*","upstream_id":"docs"}}`。
+
+Job 挂载配置到 `/rules/rules.json`，将 Admin Key 挂载到 `/credentials/admin`，执行 `sync`。业务 Job 的 `GATEWAY_ADMIN_URL` 指向管理服务根地址，`GATEWAY_NAMESPACE` 取规则所属命名空间。命名空间前缀用于标识资源，Admin Key 仍具有网关级权限，应由受信任的发布者使用。只有普通路由的 Job 可关闭 ServiceAccount token 挂载。全局规则的写入归属由网关的 `gateway-rule-owners` ConfigMap 记录。
+
+### 从旧的控制器部署迁移
+
+旧版 `gateway-controller` 会覆盖从 Admin API 管理的配置。先核对使用该控制器的业务资源，将控制器副本数设为零、关闭其 webhook，等待控制器 Pod 退出，再运行网关安装器。验证新路由后可移除旧 `gateway-public-access` release，并清理它原先在 APISIX 中生成的运维路由、Service 和 Upstream。已存在的线上证书继续服务，待 Certimate 的替代证书覆盖全部域名后由证书管理方切换。停用后，业务的 ApisixRoute 资源也将停止自动同步。
+
+曾用 `access.py` 写入入口的环境，旧 ID 为 `oipivot-gateway-admin`。切换前从 Admin API 读取该路由，核对归属标签、域名及 Admin Service 上游；新入口验证通过后，通过 Admin API 删除已核实的旧路由。随后检查旧 ID 返回 404，并验证撤下域名的 HTTPS 管理路径。

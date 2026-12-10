@@ -1,0 +1,2 @@
+docker.io/apache/apisix:3.21.0-debian registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-apisix:3.21.0-debian sha256:c5c84e1457f48a1fab9d1e01d9e8c268553efe30b5c54a6a4d2835ee86300367
+gcr.io/etcd-development/etcd:v3.7.4 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-etcd:v3.7.4 sha256:10547c8120e9d954bb992e59cc33466c23321ec284096be87538a431bcc629ff

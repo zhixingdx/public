@@ -1,0 +1,57 @@
+clusterDomain: cluster.local
+store:
+  image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-etcd:v3.7.4@sha256:10547c8120e9d954bb992e59cc33466c23321ec284096be87538a431bcc629ff
+  size: 10Gi
+  # 留空时安装入口从集群选择并试挂；也可指定已有 StorageClass。
+  storageClass: ""
+  resources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {cpu: "2", memory: 1Gi}
+apisix:
+  fullnameOverride: apisix
+  replicaCount: 2
+  nodeSelector:
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+  image:
+    repository: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-apisix
+    tag: 3.21.0-debian@sha256:c5c84e1457f48a1fab9d1e01d9e8c268553efe30b5c54a6a4d2835ee86300367
+  service:
+    type: NodePort
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "2", memory: 1Gi}
+  apisix:
+    enableServerTokens: false
+    # 公网入口的 HTTPS 端口；redirect 插件需使用对外端口。
+    pluginAttrs:
+      redirect: {https_port: 443}
+    ssl:
+      enabled: true
+      existingCASecret: gateway-apisix-client
+      certCAFilename: ca.crt
+    admin:
+      type: ClusterIP
+      enable_admin_ui: true
+      allow:
+        ipList: ["127.0.0.1/32"]
+      credentials:
+        secretName: apisix-admin-credentials
+  externalEtcd:
+    host: ["https://gateway-etcd:2379"]
+    user: ""
+  etcd:
+    enabled: false
+    auth:
+      tls:
+        enabled: true
+        existingSecret: gateway-apisix-client
+        certFilename: tls.crt
+        certKeyFilename: tls.key
+        verify: true
+        sni: gateway-etcd
+
+# 引用本命名空间独立维护的 rules.json 配置，首次安装和升级时运行规则 Job。
+rules:
+  existingConfigMap: ""
+  image: registry.cn-gdgz1.ctyun.cn/zhixingdx/gateway-tools@sha256:e52b8dfc415409d3e05737e144ceffcf034c91c137a0235065a0d538ca34b7b6

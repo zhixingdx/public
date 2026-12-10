@@ -1,0 +1,38 @@
+# 放在业务 Chart 的 templates 内。ConfigMap 使用单个 rules.json。
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-routes
+  annotations:
+    helm.sh/hook: post-install,post-upgrade,post-rollback
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: sync
+          image: {{ required "请配置网关工具镜像的 digest" .Values.routes.image | quote }}
+          args: ["sync"]
+          env:
+            - name: GATEWAY_NAMESPACE
+              valueFrom: {fieldRef: {fieldPath: metadata.namespace}}
+            - {name: GATEWAY_ADMIN_URL, value: {{ .Values.routes.adminURL | quote }}}
+            - {name: SERVICE_NAME, value: {{ .Values.routes.service | quote }}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: rules, mountPath: /rules, readOnly: true}
+            - {name: credentials, mountPath: /credentials, readOnly: true}
+      volumes:
+        - name: rules
+          configMap: {name: {{ .Values.routes.configMap | quote }}}
+        - name: credentials
+          secret:
+            secretName: {{ .Values.routes.adminSecret | quote }}
+            items: [{key: admin, path: admin}]
