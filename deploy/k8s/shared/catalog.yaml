@@ -1,0 +1,7 @@
+member:
+  redis: true
+  ports: {grpc: 10114, manage: 11114, portal: 12114}
+  dependencies: {base-audit: 10012, base-safe: 10003, base-static: 10004, base-wechat: 10001, base-user: 10007, base-iam: 10006}
+task:
+  ports: {grpc: 10107, manage: 11107}
+  dependencies: {base-audit: 10012, base-iam: 10006}

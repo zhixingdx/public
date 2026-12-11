@@ -1,0 +1,25 @@
+environment: "" # 留空时由 <环境>-shared 命名空间推导
+baseNamespace: ""
+clusterDomain: cluster.local
+redis:
+  address: ""
+  db: null # dev/test/poc 的 shared 默认使用 1/6/11
+otlp: lgtm-otlp.observability.svc:4317
+gateway:
+  managed: true
+  manageHost: ""
+  portalHost: ""
+  namespace: gateway
+  adminService: apisix-admin
+  adminPort: 9180
+  existingSecret: shared-route-admin
+  image: registry.cn-gdgz1.ctyun.cn/zhixingdx/gateway-tools@sha256:e52b8dfc415409d3e05737e144ceffcf034c91c137a0235065a0d538ca34b7b6
+services:
+  member:
+    enabled: false
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-member@sha256:024cfc04208046aadd2415c8beb1d694682e972711c41f2b9def2b82a2617b19
+    config: {}
+  task:
+    enabled: false
+    image: "" # 使用已迁移到 Manage 的服务镜像摘要
+    config: {}

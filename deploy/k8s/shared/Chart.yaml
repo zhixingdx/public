@@ -1,0 +1,5 @@
+apiVersion: v2
+name: shared
+description: 按租户身份入口部署共享业务服务
+type: application
+version: 0.1.0

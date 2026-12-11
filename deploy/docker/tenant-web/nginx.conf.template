@@ -30,11 +30,12 @@ map $uri $content_accept_language {
 }
 map $uri $resource_tenant {
     default "";
-    # 仅员工态业务 Portal 转发当前单位；平台用户与选单位前入口不注入租户标识。
+    # 员工态业务接口转发当前单位；平台用户与选单位前入口不注入租户标识。
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
     ~^/api/shared/facility/portal/(?:pairing/(?:begin|poll)|preRegistration/claim|terminal/(?:heartbeat|aiToken))$ "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:ai|approval|task|calendar|payment|frontend|content|resource|operations|facility)/portal/ $http_x_md_global_tenantid;
+    ~^/api/shared/task/manage/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|approval|calendar|payment|frontend|content|resource|operations|facility)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/tenant/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
 # 渠道读取使用部署的站点身份，宿主可显式读取 default 作为回退。
@@ -44,7 +45,8 @@ map $arg_name $profile_realm {
 }
 map $uri $resource_realm {
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:ai|approval|task|calendar|payment|frontend|content|resource|operations|facility)/portal/ $http_x_md_global_realm;
+    ~^/api/shared/task/manage/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|approval|calendar|payment|frontend|content|resource|operations|facility)/portal/ $http_x_md_global_realm;
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
     /api/base/stat/portal/statQuery/exec "${TENANT_WEB_REALM}";
@@ -225,8 +227,8 @@ server {
         set $service shared-frontend:12101;
         proxy_pass http://$service;
     }
-    location /api/shared/task/portal/ {
-        set $service shared-task:12107;
+    location /api/shared/task/manage/ {
+        set $service shared-task:11107;
         proxy_pass http://$service;
     }
     location /api/shared/approval/portal/ {

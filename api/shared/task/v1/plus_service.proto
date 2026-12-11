@@ -6,9 +6,10 @@ option java_multiple_files = true;
 option java_package = "api.shared.task";
 
 import "apicommon/v1/common.proto";
+import "google/api/annotations.proto";
 import "shared/task/v1/plus_message.proto";
 
-// SharedTaskManagePlus 仅在内网 gRPC 对白名单业务来源服务开放，按 caller 服务身份与可信租户/员工上下文隔离。
+// SharedTaskManagePlus 的内网方法按来源服务授权，HTTP 方法按租户员工身份授权。
 service SharedTaskManagePlus {
   // 受信业务来源服务在原归属租户按操作员工身份恢复整组已确认归档任务
   rpc RestoreSourceTasks(TaskRestore) returns (TaskViews);
@@ -38,4 +39,131 @@ service SharedTaskManagePlus {
   rpc BatchPatchAssignedTaskCrossTenant(TaskPatch) returns (TaskViews);
   // 受信业务来源服务为已核验的受邀员工建立跨租户定向任务待办
   rpc AcceptAssignedTaskCrossTenant(AcceptTaskRequest) returns (TaskViews);
+
+  // [免权限] 查询我的任务列表
+  rpc ListMyTasks(TaskSelection) returns (TaskPage) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/my/list"
+      body: "*"
+    };
+  }
+  // [免权限] 查询本人任务详情
+  rpc ReadMyTask(TaskKey) returns (TaskView) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 本人完成原生任务
+  rpc CompleteMyTask(TaskCommand) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/my/complete"
+      body: "*"
+    };
+  }
+  // 派发原生任务给一个或多个员工
+  rpc AssignTasks(DispatchRequest) returns (TaskViews) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/assigned/assign"
+      body: "*"
+    };
+  }
+  // 查询我分配的任务列表
+  rpc ListAssignedTasks(TaskSelection) returns (TaskPage) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/assigned/list"
+      body: "*"
+    };
+  }
+  // 查询我分配的任务详情
+  rpc ReadAssignedTask(TaskKey) returns (TaskView) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/assigned/detail"
+      body: "*"
+    };
+  }
+  // 编辑我分配的任务及调整同批处理人
+  rpc EditAssignedTask(TaskEdit) returns (TaskViews) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/assigned/edit"
+      body: "*"
+    };
+  }
+  // 撤回我分配的单个任务
+  rpc WithdrawAssignedTask(TaskCommand) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/assigned/withdraw"
+      body: "*"
+    };
+  }
+  // 归档删除我分配的任务
+  rpc DeleteAssignedTasks(TaskDelete) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/assigned/delete"
+      body: "*"
+    };
+  }
+  // 从已确认归档恢复我分配的任务
+  rpc RestoreAssignedTasks(TaskRestore) returns (TaskViews) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/assigned/restore"
+      body: "*"
+    };
+  }
+  // 查询本租户任务模板列表
+  rpc ListTemplates(TemplateSelection) returns (TaskTemplates) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/templates/list"
+      body: "*"
+    };
+  }
+  // 查询本租户任务模板详情
+  rpc ReadTemplate(TemplateSelection) returns (TaskTemplateView) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/templates/detail"
+      body: "*"
+    };
+  }
+  // 新增本租户任务模板
+  rpc AddTemplate(TaskTemplateInput) returns (TaskTemplateView) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/templates/add"
+      body: "*"
+    };
+  }
+  // 编辑本租户任务模板
+  rpc EditTemplate(TaskTemplateInput) returns (TaskTemplateView) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/templates/edit"
+      body: "*"
+    };
+  }
+  // 启用本租户任务模板
+  rpc EnableTemplates(TemplateSelection) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/templates/enable"
+      body: "*"
+    };
+  }
+  // 停用本租户任务模板
+  rpc DisableTemplates(TemplateSelection) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/templates/disable"
+      body: "*"
+    };
+  }
+  // 归档删除本租户任务模板
+  rpc DeleteTemplates(TemplateSelection) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/templates/delete"
+      body: "*"
+    };
+  }
+  // 从已确认归档恢复停用任务模板
+  rpc RestoreTemplates(TaskRestore) returns (TaskTemplates) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/templates/restore"
+      body: "*"
+    };
+  }
 }

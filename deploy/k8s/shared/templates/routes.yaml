@@ -1,0 +1,76 @@
+{{- if .Values.gateway.managed }}
+{{- $g := .Values.gateway }}
+{{- if and $g.manageHost (eq $g.manageHost $g.portalHost) }}{{ fail "员工与成员入口需要不同域名" }}{{ end }}
+{{- $catalog := .Files.Get "catalog.yaml" | fromYaml }}
+{{- $name := "shared-routes" }}
+{{- $apply := list }}
+{{- $remove := list }}
+{{- range $service, $spec := $catalog }}
+{{- $item := index $.Values.services $service }}
+{{- range $role, $port := $spec.ports }}
+{{- if ne $role "grpc" }}
+{{- $id := printf "shared-%s-%s" $service $role }}
+{{- $disabled := dict "id" $id "enabled" false "resource" "routes" }}
+{{- $rule := $disabled }}
+{{- $host := index $g (printf "%sHost" $role) }}
+{{- if and $item.enabled $host (dig "routes" $role true $item) }}
+{{- $params := dict "service" (printf "shared-%s" $service) "port" $port "uri" (printf "/api/shared/%s/%s/*" $service $role) "hosts" (list $host) }}
+{{- $headers := list "X-Md-Global-Staff-Id" "X-Md-Global-User-Id" "X-Md-Global-Student-Id" "X-Md-Global-Member-Id" "X-Md-Global-Service-Id" "X-Md-Global-Auth" "X-Md-Global-Sign" }}
+{{- if eq $role "manage" }}{{ $headers = append $headers "X-Md-Global-Identity" }}{{ end }}
+{{- $value := dict "plugins" (dict "proxy-rewrite" (dict "headers" (dict "remove" $headers))) }}
+{{- $rule = dict "id" $id "enabled" true "template" "micro" "parameters" $params "value" $value }}
+{{- end }}
+{{- $apply = append $apply $rule }}
+{{- $remove = append $remove $disabled }}
+{{- end }}{{- end }}{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}
+data:
+  apply.json: {{ dict "settings" (dict "clusterDomain" .Values.clusterDomain) "rules" $apply | toJson | quote }}
+  remove.json: {{ dict "rules" $remove | toJson | quote }}
+{{- range $action := list "apply" "remove" }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  namespace: {{ $.Release.Namespace }}
+  name: {{ $name }}-{{ $action }}
+  annotations:
+    helm.sh/hook: {{ ternary "pre-delete" "post-install,post-upgrade,post-rollback" (eq $action "remove") | quote }}
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  activeDeadlineSeconds: 120
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      nodeSelector: {kubernetes.io/arch: amd64}
+      containers:
+        - name: sync
+          image: {{ $g.image | quote }}
+          args: [sync]
+          env:
+            - {name: GATEWAY_NAMESPACE, valueFrom: {fieldRef: {fieldPath: metadata.namespace}}}
+            - {name: GATEWAY_ADMIN_URL, value: {{ printf "http://%s.%s.svc.%s:%v" $g.adminService $g.namespace $.Values.clusterDomain $g.adminPort | quote }}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources: {requests: {cpu: 10m, memory: 16Mi}, limits: {cpu: 100m, memory: 64Mi}}
+          volumeMounts:
+            - {name: rules, mountPath: /rules, readOnly: true}
+            - {name: credentials, mountPath: /credentials, readOnly: true}
+      volumes:
+        - name: rules
+          configMap:
+            name: {{ $name }}
+            items: [{key: {{ $action }}.json, path: rules.json}]
+        - name: credentials
+          secret:
+            secretName: {{ $g.existingSecret | quote }}
+            items: [{key: admin, path: admin}]
+{{- end }}
+{{- end }}

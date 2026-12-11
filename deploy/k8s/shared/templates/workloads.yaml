@@ -1,0 +1,85 @@
+{{- $env := default (trimSuffix "-shared" .Release.Namespace) .Values.environment }}
+{{- $base := default (printf "%s-base" $env) .Values.baseNamespace }}
+{{- $catalog := .Files.Get "catalog.yaml" | fromYaml }}
+{{- range $key, $item := .Values.services }}
+{{- $spec := required (printf "未知 shared 服务 %s" $key) (index $catalog $key) }}
+{{- if $item.enabled }}
+{{- $name := printf "shared-%s" $key }}
+{{- $services := dict }}
+{{- range $dep, $port := $spec.dependencies }}
+{{- $_ := set $services $dep (printf "%s.%s.svc.%s:%v" $dep $base $.Values.clusterDomain $port) }}
+{{- end }}
+{{- $cfg := dict "server" (dict "env" $.Release.Namespace) "services" $services "manageAuth" (dict "addr" (index $services "base-iam") "type" "iam") }}
+{{- if $spec.redis }}
+{{- $redisDB := $.Values.redis.db }}
+{{- if eq $redisDB nil }}
+{{- $defaults := dict "dev" 1 "test" 6 "poc" 11 }}
+{{- if not (hasKey $defaults $env) }}{{ fail "请为该环境设置 redis.db" }}{{ end }}
+{{- $redisDB = index $defaults $env }}
+{{- end }}
+{{- $redis := dict "addr" (required "请配置 redis.address" $.Values.redis.address) "isSingle" true "db" $redisDB }}
+{{- $_ := set $cfg "data" (dict "redis" $redis "cache" (dict "prefix" (printf "%s:%s:" $.Release.Namespace $name))) }}
+{{- end }}
+{{- with $.Values.otlp }}
+{{- $_ := set $cfg "trace" (dict "service" $name "env" $.Release.Namespace "insecure" false "endpoint" . "samplingRate" 0.1) }}
+{{- $_ := set $cfg "logger" (dict "provider" "otel" "alsoStd" true "insecure" false "endpoint" .) }}
+{{- $_ := set $cfg "metrics" (dict "service" $name "env" $.Release.Namespace "insecure" false "endpoint" .) }}
+{{- end }}
+{{- $conf := mustMergeOverwrite $cfg (deepCopy ($item.config | default dict)) | toYaml }}
+{{- $labels := dict "app.kubernetes.io/instance" $.Release.Name "app.kubernetes.io/name" $name }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: {{ $name }}-config}
+data:
+  config.yaml: |
+    {{- $conf | nindent 4 }}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: {{ $name }}}
+spec:
+  selector: {{ $labels | toJson }}
+  ports:
+    {{- range $role, $port := $spec.ports }}
+    - {name: {{ $role }}, port: {{ $port }}, targetPort: {{ $role }}}
+    {{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: {{ $name }}}
+spec:
+  replicas: {{ $item.replicas | default 1 }}
+  selector: {matchLabels: {{ $labels | toJson }}}
+  template:
+    metadata:
+      labels: {{ $labels | toJson }}
+      annotations: {checksum/config: {{ $conf | sha256sum }}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 65532, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: app
+          image: {{ required "请指定服务镜像" $item.image | quote }}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
+          resources: {requests: {cpu: 25m, memory: 64Mi}, limits: {memory: 256Mi}}
+          {{- if eq $key "member" }}
+          env:
+            - {name: OIPIVOT_FIELD_KEYS_FILE, value: /run/service-secret/fields.json}
+            - {name: OIPIVOT_PASSWORD_KEYS_FILE, value: /run/service-secret/password.pem}
+          {{- end }}
+          ports:
+            {{- range $role, $port := $spec.ports }}
+            - {name: {{ $role }}, containerPort: {{ $port }}}
+            {{- end }}
+          startupProbe: {tcpSocket: {port: grpc}, periodSeconds: 3, failureThreshold: 80}
+          readinessProbe: {tcpSocket: {port: grpc}, periodSeconds: 5}
+          volumeMounts:
+            - {name: config, mountPath: /etc/oipivot/{{ $key }}/zz-10-deploy.yaml, subPath: config.yaml, readOnly: true}
+            - {name: credentials, mountPath: /etc/oipivot/{{ $key }}/zz-90-secret.yaml, subPath: config.yaml, readOnly: true}
+            - {name: credentials, mountPath: /run/service-secret, readOnly: true}
+      volumes:
+        - {name: config, configMap: {name: {{ $name }}-config}}
+        - {name: credentials, secret: {secretName: {{ default (printf "%s-runtime" $name) $item.existingSecret }}}}
+{{- end }}
+{{- end }}

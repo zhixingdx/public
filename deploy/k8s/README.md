@@ -6,6 +6,10 @@
 
 [OpenIM Helm Chart](openim/README.md) 在各环境独立命名空间中提供内网 API、消息网关和持久化组件。
 
+## 部署 Shared 后端
+
+[Shared Helm Chart](shared/README.md) 在各环境独立部署租户员工和成员入口。
+
 ## 部署 Base 后端
 
 [Base Helm Chart](base/README.md) 支持按环境部署 20 个基础服务、按依赖启动及自动注册 HTTP 路由。
