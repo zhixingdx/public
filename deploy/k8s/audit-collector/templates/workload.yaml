@@ -1,0 +1,112 @@
+{{- $project := required "请设置 audit.project，与 base-audit 的项目一致" .Values.audit.project }}
+{{- $destination := required "请设置 audit.destination" .Values.audit.destination }}
+{{- $lts := eq .Values.output "ctyun" }}
+{{- $target := list .Values.output $project $destination }}
+{{- $config := "/etc/otelcol/config.lgtm.yaml" }}
+{{- if $lts }}
+{{- $config = "/etc/otelcol/config.yaml" }}
+{{- $target = concat $target (list
+    (required "请设置 lts.endpoint" .Values.lts.endpoint)
+    (required "请设置 lts.region" .Values.lts.region)
+    (required "请设置 lts.logProject" .Values.lts.logProject)
+    (required "请设置 lts.topic" .Values.lts.topic)
+    .Values.lts.unitCode) }}
+{{- else if eq .Values.output "lgtm" }}
+{{- if or (gt (regexFind `[0-9]+$` .Values.lgtm.endpoint | atoi) 65535) (not (regexMatch `^[a-z0-9][-a-z0-9]*[.][a-z0-9][-a-z0-9]*[.]svc([.][a-z0-9][-a-z0-9]*)*:[1-9][0-9]{0,4}$` .Values.lgtm.endpoint)) }}
+{{- fail "请设置 lgtm.endpoint 为集群内 service.namespace.svc:port 地址" }}
+{{- end }}
+{{- $target = append $target .Values.lgtm.endpoint }}
+{{- else }}{{ fail "output 仅支持 lgtm 或 ctyun" }}
+{{- end }}
+{{- /* 独立子目录绑定持久队列与出口，切换出口前应先排空现用队列。 */}}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  replicas: 1
+  serviceName: {{ .Release.Name }}
+  selector:
+    matchLabels: {app.kubernetes.io/instance: {{ .Release.Name }}}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/instance: {{ .Release.Name }}}
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector: {kubernetes.io/arch: amd64}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: collector
+          image: {{ required "请配置已发布的审计 Collector 镜像" .Values.image | quote }}
+          args:
+            - --config={{ $config }}
+            {{- if and $lts .Values.lts.unitCode }}
+            - {{ printf "--set=exporters::ctyun_lts/audit::log_unit=%s" (.Values.lts.unitCode | toJson) | quote }}
+            - '--set=exporters::ctyun_lts/audit::topic_name=""'
+            - --set=exporters::ctyun_lts/audit::retention_days=0
+            {{- end }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources: {{ .Values.resources | toJson }}
+          ports:
+            - {name: otlp-grpc, containerPort: 4317}
+            - {name: health, containerPort: 13133}
+          readinessProbe:
+            httpGet: {path: /, port: health}
+          env:
+            - {name: AUDIT_PROJECT_ID, value: {{ $project | quote }}}
+            - {name: AUDIT_DESTINATION, value: {{ $destination | quote }}}
+            {{- if $lts }}
+            - {name: AUDIT_TOPIC_NAME, value: {{ .Values.lts.topic | quote }}}
+            - {name: AUDIT_RETENTION_DAYS, value: {{ .Values.lts.retentionDays | quote }}}
+            - {name: CTYUN_LTS_ENDPOINT, value: {{ .Values.lts.endpoint | quote }}}
+            - {name: CTYUN_LTS_REGION_ID, value: {{ .Values.lts.region | quote }}}
+            - {name: CTYUN_LTS_PROJECT, value: {{ .Values.lts.logProject | quote }}}
+            {{- else }}
+            - {name: AUDIT_LGTM_ENDPOINT, value: {{ .Values.lgtm.endpoint | quote }}}
+            {{- end }}
+          volumeMounts:
+            - name: queue
+              mountPath: /var/lib/otelcol
+              subPath: target-{{ $target | toJson | sha256sum | trunc 20 }}
+            {{- if $lts }}
+            - {name: credentials, mountPath: /etc/otelcol/credentials, readOnly: true}
+            {{- end }}
+            - {name: tls, mountPath: /etc/otelcol-tls, readOnly: true}
+      volumes:
+        {{- with .Values.persistence.existingClaim }}
+        - name: queue
+          persistentVolumeClaim: {claimName: {{ . | quote }}}
+        {{- end }}
+        {{- if $lts }}
+        - name: credentials
+          secret:
+            secretName: {{ .Values.lts.existingSecret }}
+            defaultMode: 0440
+            items: [{key: credentials.json, path: credentials.json}]
+        {{- end }}
+        - name: tls
+          secret:
+            secretName: {{ .Release.Name }}-server
+            defaultMode: 0440
+            items:
+              - {key: tls.crt, path: tls.crt}
+              - {key: tls.key, path: tls.key}
+              - {key: ca.crt, path: audit-client-ca.crt}
+  {{- if not .Values.persistence.existingClaim }}
+  volumeClaimTemplates:
+    - metadata: {name: queue}
+      spec:
+        accessModes: [ReadWriteOnce]
+        {{- with .Values.persistence.storageClass }}
+        storageClassName: {{ . | quote }}
+        {{- end }}
+        resources: {requests: {storage: {{ .Values.persistence.size }}}}
+  {{- end }}

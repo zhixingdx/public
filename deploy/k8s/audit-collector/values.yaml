@@ -1,0 +1,25 @@
+# image 随发布固定为已验收的广州仓摘要。
+image: registry.cn-gdgz1.ctyun.cn/zhixingdx/audit-collector@sha256:9dc2f63bb7f01363e9341323e18551417b2dcbe0b74cb8cd1ce398c78f0940ea
+clusterDomain: cluster.local
+output: lgtm
+lgtm:
+  endpoint: lgtm-otlp.observability.svc:4317
+audit:
+  project: ""
+  destination: general-30d
+lts:
+  endpoint: ""
+  region: ""
+  logProject: ""
+  topic: business-audit
+  # 填写前在目标项目核实单元 ID、名称和保留期。留空时由 Collector 按名称初始化。
+  unitCode: ""
+  retentionDays: 90
+  existingSecret: audit-lts
+persistence:
+  existingClaim: ""
+  storageClass: ""
+  size: 20Gi
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {memory: 512Mi}

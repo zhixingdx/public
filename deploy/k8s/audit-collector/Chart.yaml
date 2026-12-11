@@ -1,0 +1,5 @@
+apiVersion: v2
+name: audit-collector
+description: 通过专用 mTLS 端点接收业务审计并持久投递至 LGTM 或天翼云 LTS
+version: 0.1.0
+appVersion: "0.1.0"

@@ -137,3 +137,7 @@ Job 挂载配置到 `/rules/rules.json`，将 Admin Key 挂载到 `/credentials/
 ## 安装 Temporal
 
 [Temporal 安装与升级](temporal/README.md)使用外部 MySQL 提供集群内工作流服务，业务 Namespace 默认保留已关闭工作流 30 天。
+
+## 业务审计
+
+[业务审计 Collector](audit-collector/README.md) 通过集群内 mTLS 接收 base-audit 事件，用持久队列投递完整审计事件，默认通过集群内 Service 写入 LGTM，也可选用天翼云 LTS。
