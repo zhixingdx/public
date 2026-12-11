@@ -1,0 +1,34 @@
+clusterDomain: cluster.local
+persistence:
+  size: 30Gi
+  storageClass: ""
+search:
+  javaOpts: "-Xms1g -Xmx1g"
+  resources:
+    requests: {cpu: 500m, memory: 2Gi}
+    limits: {memory: 3Gi}
+dashboards:
+  oidc:
+    # 已配置的环境启用后，浏览器默认使用 OIDC。人员授权通过 Security 角色映射管理。
+    enabled: false
+    issuer: ""
+    clientId: ""
+    existingSecret: "" # 本空间 Secret，字段 client-secret
+    publicOrigin: "" # 浏览器可访问的 HTTPS 源，须与身份源登记的回调一致
+  resources:
+    requests: {cpu: 200m, memory: 512Mi}
+    limits: {memory: 1Gi}
+gateway:
+  managed: true
+  enabled: true
+  # 仅初始化 <release>-access 时使用；显式留空则从网关规则发现。
+  host: search.example.com
+  namespace: gateway
+  adminService: apisix-admin
+  adminPort: 9180
+  rulesConfigMap: gateway-rules
+  # 网关来源 Secret；本空间存在同名 Secret 时优先引用它。
+  secret: apisix-admin-credentials
+  # 已由运维提供的本空间 Secret（字段 admin）。指定后直接挂载。
+  existingSecret: ""
+  image: registry.cn-gdgz1.ctyun.cn/zhixingdx/gateway-tools@sha256:e52b8dfc415409d3e05737e144ceffcf034c91c137a0235065a0d538ca34b7b6

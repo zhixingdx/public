@@ -1,0 +1,5 @@
+apiVersion: v2
+name: opensearch
+description: 非生产单节点搜索与需登录的 OpenSearch Dashboards
+version: 0.1.0
+appVersion: "2.19.7"

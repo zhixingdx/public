@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: {{ .Release.Name }}-config}
+data:
+  opensearch.yml: |
+    cluster.name: {{ .Release.Name | quote }}
+    network.host: 0.0.0.0
+    discovery.type: single-node
+    cluster.default_number_of_replicas: 0
+    plugins.security.ssl.transport.pemcert_filepath: tls/tls.crt
+    plugins.security.ssl.transport.pemkey_filepath: tls/tls.key
+    plugins.security.ssl.transport.pemtrustedcas_filepath: tls/ca.crt
+    plugins.security.ssl.http.enabled: true
+    plugins.security.ssl.http.pemcert_filepath: tls/tls.crt
+    plugins.security.ssl.http.pemkey_filepath: tls/tls.key
+    plugins.security.ssl.http.pemtrustedcas_filepath: tls/ca.crt
+    plugins.security.nodes_dn: ["CN={{ .Release.Name }}-node"]
+    {{- if .Values.dashboards.oidc.enabled }}
+    plugins.security.authcz.admin_dn: ["CN={{ .Release.Name }}-security-admin"]
+    {{- end }}
+    plugins.security.allow_default_init_securityindex: true
+    plugins.security.restapi.roles_enabled: ["all_access", "security_rest_api_access"]
+  opensearch_dashboards.yml: |
+    server.host: "0.0.0.0"
+    opensearch.hosts: ["https://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.{{ .Values.clusterDomain }}:9200"]
+    opensearch.username: kibanaserver
+    opensearch.password: "${DASHBOARDS_PASSWORD}"
+    opensearch.ssl.certificateAuthorities: ["/usr/share/opensearch-dashboards/config/ca/ca.crt"]
+    opensearch.ssl.verificationMode: full
+    opensearch.requestHeadersAllowlist: [authorization, securitytenant]
+    {{- if .Values.dashboards.oidc.enabled }}
+    {{- $oidc := .Values.dashboards.oidc }}
+    {{- if not (regexMatch "^https://[a-zA-Z0-9.-]+(:[0-9]+)?$" $oidc.publicOrigin) }}{{ fail "请设置 dashboards.oidc.publicOrigin 为 Dashboards 的 HTTPS 源" }}{{ end }}
+    opensearch_security.auth.type: openid
+    opensearch_security.multitenancy.enabled: true
+    opensearch_security.multitenancy.tenants.enable_private: false
+    opensearch_security.multitenancy.tenants.preferred: ["Global"]
+    opensearch_security.readonly_mode.roles: ["feishu_dashboards_reader"]
+    opensearch_security.openid.connect_url: {{ printf "%s/.well-known/openid-configuration" $oidc.issuer | quote }}
+    opensearch_security.openid.client_id: {{ $oidc.clientId | quote }}
+    opensearch_security.openid.client_secret: "${OIDC_CLIENT_SECRET}"
+    opensearch_security.openid.base_redirect_url: {{ $oidc.publicOrigin | quote }}
+    opensearch_security.openid.scope: "openid phone"
+    opensearch_security.openid.refresh_tokens: false
+    {{- else }}
+    opensearch_security.auth.type: basicauth
+    {{- end }}
+    opensearch_security.cookie.secure: true
+    opensearch_security.cookie.password: "${COOKIE_PASSWORD}"

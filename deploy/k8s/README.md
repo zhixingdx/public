@@ -141,3 +141,7 @@ Job 挂载配置到 `/rules/rules.json`，将 Admin Key 挂载到 `/credentials/
 ## 业务审计
 
 [业务审计 Collector](audit-collector/README.md) 通过集群内 mTLS 接收 base-audit 事件，用持久队列投递完整审计事件，默认通过集群内 Service 写入 LGTM，也可选用天翼云 LTS。
+
+## 搜索
+
+[OpenSearch 与 Dashboards](opensearch/README.md) 提供集群内搜索 API，并通过 APISIX 为 Dashboards 注册各环境的 HTTPS 域名。

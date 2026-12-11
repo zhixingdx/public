@@ -1,0 +1,39 @@
+{{- if .Values.dashboards.oidc.enabled }}
+{{- $oidc := .Values.dashboards.oidc }}
+{{- $issuer := required "请设置 dashboards.oidc.issuer" $oidc.issuer }}
+{{- if not (regexMatch "^https://[^?#[:space:]]+[^/?#[:space:]]$" $issuer) }}{{ fail "OIDC issuer 应为无尾斜杠的 HTTPS 地址" }}{{ end }}
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: {{ .Release.Name }}-oidc-bootstrap}
+data:
+  config.yml: |
+    _meta: {type: config, config_version: 2}
+    config:
+      dynamic:
+        http: {anonymous_auth_enabled: false}
+        authc:
+          basic_internal_auth_domain:
+            http_enabled: true
+            transport_enabled: true
+            order: 0
+            http_authenticator: {type: basic, challenge: false}
+            authentication_backend: {type: intern}
+          dashboards_openid:
+            http_enabled: true
+            transport_enabled: false
+            order: 1
+            http_authenticator:
+              type: openid
+              challenge: false
+              config:
+                subject_key: sub
+                roles_key: phone_number
+                required_issuer: {{ $issuer | quote }}
+                required_audience: {{ required "请设置 dashboards.oidc.clientId" $oidc.clientId | quote }}
+                openid_connect_url: {{ printf "%s/.well-known/openid-configuration" $issuer | quote }}
+            authentication_backend: {type: noop}
+  roles_mapping.yml: |
+    _meta: {type: rolesmapping, config_version: 2}
+    all_access: {backend_roles: [admin]}
+    kibana_server: {reserved: true, users: [kibanaserver]}
+{{- end }}

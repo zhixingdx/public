@@ -1,0 +1,2 @@
+public.ecr.aws/opensearchproject/opensearch:2.19.7 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-opensearch:2.19.7 sha256:3b79d759eac92d54231384975bb3accc4bf74a7a57245c7545b0de1c3c266ece
+public.ecr.aws/opensearchproject/opensearch-dashboards:2.19.7 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-opensearch-dashboards:2.19.7 sha256:5880abc46394414ca382bdf122210f45b00fd418ab52fd5ab2d448af90a80721
