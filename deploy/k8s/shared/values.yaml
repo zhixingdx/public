@@ -1,6 +1,10 @@
 environment: "" # 留空时由 <环境>-shared 命名空间推导
 baseNamespace: ""
 clusterDomain: cluster.local
+temporal:
+  address: temporal-frontend.temporal.svc:7233
+search:
+  address: https://opensearch.search.svc:9200
 redis:
   address: ""
   db: null # dev/test/poc 的 shared 默认使用 1/6/11
@@ -22,4 +26,12 @@ services:
   task:
     enabled: false
     image: "" # 使用已迁移到 Manage 的服务镜像摘要
+    config: {}
+  comment:
+    enabled: false
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-comment@sha256:0e26718515d10a7b56bdcbf199f78f636b3ca8af0df66aa448b3adf71dfa2e3e
+    config: {}
+  approval:
+    enabled: false
+    image: "" # 使用提供员工 Manage 接口的审批镜像摘要
     config: {}

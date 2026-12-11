@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-http v3.0.0
 // - protoc             (unknown)
-// source: shared/approval/v1/plus_portal_service.proto
+// source: shared/approval/v1/plus_service.proto
 
 package approval
 
@@ -18,28 +18,28 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
-const OperationSharedApprovalPortalPlusActOnApproval = "/api.shared.approval.SharedApprovalPortalPlus/ActOnApproval"
-const OperationSharedApprovalPortalPlusActivateProcessVersion = "/api.shared.approval.SharedApprovalPortalPlus/ActivateProcessVersion"
-const OperationSharedApprovalPortalPlusAddProcess = "/api.shared.approval.SharedApprovalPortalPlus/AddProcess"
-const OperationSharedApprovalPortalPlusAddProcessDraft = "/api.shared.approval.SharedApprovalPortalPlus/AddProcessDraft"
-const OperationSharedApprovalPortalPlusArchiveProcess = "/api.shared.approval.SharedApprovalPortalPlus/ArchiveProcess"
-const OperationSharedApprovalPortalPlusDelProcessDraft = "/api.shared.approval.SharedApprovalPortalPlus/DelProcessDraft"
-const OperationSharedApprovalPortalPlusDeprecateProcessVersion = "/api.shared.approval.SharedApprovalPortalPlus/DeprecateProcessVersion"
-const OperationSharedApprovalPortalPlusDetailProcess = "/api.shared.approval.SharedApprovalPortalPlus/DetailProcess"
-const OperationSharedApprovalPortalPlusDisableProcess = "/api.shared.approval.SharedApprovalPortalPlus/DisableProcess"
-const OperationSharedApprovalPortalPlusEditProcessDraft = "/api.shared.approval.SharedApprovalPortalPlus/EditProcessDraft"
-const OperationSharedApprovalPortalPlusEnableProcess = "/api.shared.approval.SharedApprovalPortalPlus/EnableProcess"
-const OperationSharedApprovalPortalPlusListMyApprovals = "/api.shared.approval.SharedApprovalPortalPlus/ListMyApprovals"
-const OperationSharedApprovalPortalPlusListProcess = "/api.shared.approval.SharedApprovalPortalPlus/ListProcess"
-const OperationSharedApprovalPortalPlusListProcessVersion = "/api.shared.approval.SharedApprovalPortalPlus/ListProcessVersion"
-const OperationSharedApprovalPortalPlusListPublishedProcesses = "/api.shared.approval.SharedApprovalPortalPlus/ListPublishedProcesses"
-const OperationSharedApprovalPortalPlusPreviewAttachment = "/api.shared.approval.SharedApprovalPortalPlus/PreviewAttachment"
-const OperationSharedApprovalPortalPlusPublishProcessDraft = "/api.shared.approval.SharedApprovalPortalPlus/PublishProcessDraft"
-const OperationSharedApprovalPortalPlusReadMyApproval = "/api.shared.approval.SharedApprovalPortalPlus/ReadMyApproval"
-const OperationSharedApprovalPortalPlusRestoreProcess = "/api.shared.approval.SharedApprovalPortalPlus/RestoreProcess"
-const OperationSharedApprovalPortalPlusSetProcessVisibility = "/api.shared.approval.SharedApprovalPortalPlus/SetProcessVisibility"
+const OperationSharedApprovalManagePlusActOnApproval = "/api.shared.approval.SharedApprovalManagePlus/ActOnApproval"
+const OperationSharedApprovalManagePlusActivateProcessVersion = "/api.shared.approval.SharedApprovalManagePlus/ActivateProcessVersion"
+const OperationSharedApprovalManagePlusAddProcess = "/api.shared.approval.SharedApprovalManagePlus/AddProcess"
+const OperationSharedApprovalManagePlusAddProcessDraft = "/api.shared.approval.SharedApprovalManagePlus/AddProcessDraft"
+const OperationSharedApprovalManagePlusArchiveProcess = "/api.shared.approval.SharedApprovalManagePlus/ArchiveProcess"
+const OperationSharedApprovalManagePlusDelProcessDraft = "/api.shared.approval.SharedApprovalManagePlus/DelProcessDraft"
+const OperationSharedApprovalManagePlusDeprecateProcessVersion = "/api.shared.approval.SharedApprovalManagePlus/DeprecateProcessVersion"
+const OperationSharedApprovalManagePlusDetailProcess = "/api.shared.approval.SharedApprovalManagePlus/DetailProcess"
+const OperationSharedApprovalManagePlusDisableProcess = "/api.shared.approval.SharedApprovalManagePlus/DisableProcess"
+const OperationSharedApprovalManagePlusEditProcessDraft = "/api.shared.approval.SharedApprovalManagePlus/EditProcessDraft"
+const OperationSharedApprovalManagePlusEnableProcess = "/api.shared.approval.SharedApprovalManagePlus/EnableProcess"
+const OperationSharedApprovalManagePlusListMyApprovals = "/api.shared.approval.SharedApprovalManagePlus/ListMyApprovals"
+const OperationSharedApprovalManagePlusListProcess = "/api.shared.approval.SharedApprovalManagePlus/ListProcess"
+const OperationSharedApprovalManagePlusListProcessVersion = "/api.shared.approval.SharedApprovalManagePlus/ListProcessVersion"
+const OperationSharedApprovalManagePlusListPublishedProcesses = "/api.shared.approval.SharedApprovalManagePlus/ListPublishedProcesses"
+const OperationSharedApprovalManagePlusPreviewAttachment = "/api.shared.approval.SharedApprovalManagePlus/PreviewAttachment"
+const OperationSharedApprovalManagePlusPublishProcessDraft = "/api.shared.approval.SharedApprovalManagePlus/PublishProcessDraft"
+const OperationSharedApprovalManagePlusReadMyApproval = "/api.shared.approval.SharedApprovalManagePlus/ReadMyApproval"
+const OperationSharedApprovalManagePlusRestoreProcess = "/api.shared.approval.SharedApprovalManagePlus/RestoreProcess"
+const OperationSharedApprovalManagePlusSetProcessVisibility = "/api.shared.approval.SharedApprovalManagePlus/SetProcessVisibility"
 
-type SharedApprovalPortalPlusHTTPServer interface {
+type SharedApprovalManagePlusHTTPServer interface {
 	// ActOnApproval [免权限] 处理本人申请或审核任务
 	ActOnApproval(context.Context, *ApprovalCommand) (*ApprovalReceipt, error)
 	// ActivateProcessVersion 激活历史发布版本，保留原修订号和当前草稿（本租户）
@@ -82,37 +82,37 @@ type SharedApprovalPortalPlusHTTPServer interface {
 	SetProcessVisibility(context.Context, *ProcessVisibilityRequest) (*ProcessDetailReply, error)
 }
 
-func RegisterSharedApprovalPortalPlusHTTPServer(s *http.Server, srv SharedApprovalPortalPlusHTTPServer) {
+func RegisterSharedApprovalManagePlusHTTPServer(s *http.Server, srv SharedApprovalManagePlusHTTPServer) {
 	r := s.Route("/")
-	r.Handle("POST", "/api/shared/approval/portal/my/list", _SharedApprovalPortalPlus_ListMyApprovals0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/my/detail", _SharedApprovalPortalPlus_ReadMyApproval0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/my/action", _SharedApprovalPortalPlus_ActOnApproval0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/processes", _SharedApprovalPortalPlus_ListPublishedProcesses0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/addProcess", _SharedApprovalPortalPlus_AddProcess0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/addProcessDraft", _SharedApprovalPortalPlus_AddProcessDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/editProcessDraft", _SharedApprovalPortalPlus_EditProcessDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/publishProcessDraft", _SharedApprovalPortalPlus_PublishProcessDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/delProcessDraft", _SharedApprovalPortalPlus_DelProcessDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/deprecateProcessVersion", _SharedApprovalPortalPlus_DeprecateProcessVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/activateProcessVersion", _SharedApprovalPortalPlus_ActivateProcessVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/detailProcess", _SharedApprovalPortalPlus_DetailProcess0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/listProcess", _SharedApprovalPortalPlus_ListProcess0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/listProcessVersion", _SharedApprovalPortalPlus_ListProcessVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/enableProcess", _SharedApprovalPortalPlus_EnableProcess0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/disableProcess", _SharedApprovalPortalPlus_DisableProcess0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/visibility", _SharedApprovalPortalPlus_SetProcessVisibility0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/archive", _SharedApprovalPortalPlus_ArchiveProcess0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/templates/restore", _SharedApprovalPortalPlus_RestoreProcess0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/portal/my/attachment", _SharedApprovalPortalPlus_PreviewAttachment0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/my/list", _SharedApprovalManagePlus_ListMyApprovals0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/my/detail", _SharedApprovalManagePlus_ReadMyApproval0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/my/action", _SharedApprovalManagePlus_ActOnApproval0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/processes", _SharedApprovalManagePlus_ListPublishedProcesses0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/addProcess", _SharedApprovalManagePlus_AddProcess0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/addProcessDraft", _SharedApprovalManagePlus_AddProcessDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/editProcessDraft", _SharedApprovalManagePlus_EditProcessDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/publishProcessDraft", _SharedApprovalManagePlus_PublishProcessDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/delProcessDraft", _SharedApprovalManagePlus_DelProcessDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/deprecateProcessVersion", _SharedApprovalManagePlus_DeprecateProcessVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/activateProcessVersion", _SharedApprovalManagePlus_ActivateProcessVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/detailProcess", _SharedApprovalManagePlus_DetailProcess0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/listProcess", _SharedApprovalManagePlus_ListProcess0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/listProcessVersion", _SharedApprovalManagePlus_ListProcessVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/enableProcess", _SharedApprovalManagePlus_EnableProcess0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/disableProcess", _SharedApprovalManagePlus_DisableProcess0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/visibility", _SharedApprovalManagePlus_SetProcessVisibility0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/archive", _SharedApprovalManagePlus_ArchiveProcess0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/restore", _SharedApprovalManagePlus_RestoreProcess0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/my/attachment", _SharedApprovalManagePlus_PreviewAttachment0_HTTP_Handler(srv))
 }
 
-func _SharedApprovalPortalPlus_ListMyApprovals0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_ListMyApprovals0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ApprovalListRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusListMyApprovals)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusListMyApprovals)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListMyApprovals(ctx, req.(*ApprovalListRequest))
 		})
@@ -125,13 +125,13 @@ func _SharedApprovalPortalPlus_ListMyApprovals0_HTTP_Handler(srv SharedApprovalP
 	}
 }
 
-func _SharedApprovalPortalPlus_ReadMyApproval0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_ReadMyApproval0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ApprovalDetailRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusReadMyApproval)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusReadMyApproval)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ReadMyApproval(ctx, req.(*ApprovalDetailRequest))
 		})
@@ -144,13 +144,13 @@ func _SharedApprovalPortalPlus_ReadMyApproval0_HTTP_Handler(srv SharedApprovalPo
 	}
 }
 
-func _SharedApprovalPortalPlus_ActOnApproval0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_ActOnApproval0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ApprovalCommand
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusActOnApproval)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusActOnApproval)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ActOnApproval(ctx, req.(*ApprovalCommand))
 		})
@@ -163,13 +163,13 @@ func _SharedApprovalPortalPlus_ActOnApproval0_HTTP_Handler(srv SharedApprovalPor
 	}
 }
 
-func _SharedApprovalPortalPlus_ListPublishedProcesses0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_ListPublishedProcesses0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ProcessCatalogRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusListPublishedProcesses)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusListPublishedProcesses)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListPublishedProcesses(ctx, req.(*ProcessCatalogRequest))
 		})
@@ -182,13 +182,13 @@ func _SharedApprovalPortalPlus_ListPublishedProcesses0_HTTP_Handler(srv SharedAp
 	}
 }
 
-func _SharedApprovalPortalPlus_AddProcess0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_AddProcess0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddProcessRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusAddProcess)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusAddProcess)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.AddProcess(ctx, req.(*AddProcessRequest))
 		})
@@ -201,13 +201,13 @@ func _SharedApprovalPortalPlus_AddProcess0_HTTP_Handler(srv SharedApprovalPortal
 	}
 }
 
-func _SharedApprovalPortalPlus_AddProcessDraft0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_AddProcessDraft0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddProcessDraftRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusAddProcessDraft)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusAddProcessDraft)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.AddProcessDraft(ctx, req.(*AddProcessDraftRequest))
 		})
@@ -220,13 +220,13 @@ func _SharedApprovalPortalPlus_AddProcessDraft0_HTTP_Handler(srv SharedApprovalP
 	}
 }
 
-func _SharedApprovalPortalPlus_EditProcessDraft0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_EditProcessDraft0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditProcessDraftRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusEditProcessDraft)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusEditProcessDraft)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.EditProcessDraft(ctx, req.(*EditProcessDraftRequest))
 		})
@@ -239,13 +239,13 @@ func _SharedApprovalPortalPlus_EditProcessDraft0_HTTP_Handler(srv SharedApproval
 	}
 }
 
-func _SharedApprovalPortalPlus_PublishProcessDraft0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_PublishProcessDraft0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PublishProcessDraftRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusPublishProcessDraft)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusPublishProcessDraft)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.PublishProcessDraft(ctx, req.(*PublishProcessDraftRequest))
 		})
@@ -258,13 +258,13 @@ func _SharedApprovalPortalPlus_PublishProcessDraft0_HTTP_Handler(srv SharedAppro
 	}
 }
 
-func _SharedApprovalPortalPlus_DelProcessDraft0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_DelProcessDraft0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in DelProcessDraftRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusDelProcessDraft)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusDelProcessDraft)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.DelProcessDraft(ctx, req.(*DelProcessDraftRequest))
 		})
@@ -277,13 +277,13 @@ func _SharedApprovalPortalPlus_DelProcessDraft0_HTTP_Handler(srv SharedApprovalP
 	}
 }
 
-func _SharedApprovalPortalPlus_DeprecateProcessVersion0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_DeprecateProcessVersion0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneProcessVersionRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusDeprecateProcessVersion)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusDeprecateProcessVersion)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.DeprecateProcessVersion(ctx, req.(*OneProcessVersionRequest))
 		})
@@ -296,13 +296,13 @@ func _SharedApprovalPortalPlus_DeprecateProcessVersion0_HTTP_Handler(srv SharedA
 	}
 }
 
-func _SharedApprovalPortalPlus_ActivateProcessVersion0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_ActivateProcessVersion0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ActivateProcessVersionRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusActivateProcessVersion)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusActivateProcessVersion)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ActivateProcessVersion(ctx, req.(*ActivateProcessVersionRequest))
 		})
@@ -315,13 +315,13 @@ func _SharedApprovalPortalPlus_ActivateProcessVersion0_HTTP_Handler(srv SharedAp
 	}
 }
 
-func _SharedApprovalPortalPlus_DetailProcess0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_DetailProcess0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneProcessRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusDetailProcess)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusDetailProcess)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.DetailProcess(ctx, req.(*OneProcessRequest))
 		})
@@ -334,13 +334,13 @@ func _SharedApprovalPortalPlus_DetailProcess0_HTTP_Handler(srv SharedApprovalPor
 	}
 }
 
-func _SharedApprovalPortalPlus_ListProcess0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_ListProcess0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListProcessRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusListProcess)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusListProcess)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListProcess(ctx, req.(*ListProcessRequest))
 		})
@@ -353,13 +353,13 @@ func _SharedApprovalPortalPlus_ListProcess0_HTTP_Handler(srv SharedApprovalPorta
 	}
 }
 
-func _SharedApprovalPortalPlus_ListProcessVersion0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_ListProcessVersion0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListProcessVersionRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusListProcessVersion)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusListProcessVersion)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListProcessVersion(ctx, req.(*ListProcessVersionRequest))
 		})
@@ -372,13 +372,13 @@ func _SharedApprovalPortalPlus_ListProcessVersion0_HTTP_Handler(srv SharedApprov
 	}
 }
 
-func _SharedApprovalPortalPlus_EnableProcess0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_EnableProcess0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiProcessRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusEnableProcess)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusEnableProcess)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.EnableProcess(ctx, req.(*MultiProcessRequest))
 		})
@@ -391,13 +391,13 @@ func _SharedApprovalPortalPlus_EnableProcess0_HTTP_Handler(srv SharedApprovalPor
 	}
 }
 
-func _SharedApprovalPortalPlus_DisableProcess0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_DisableProcess0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiProcessRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusDisableProcess)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusDisableProcess)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.DisableProcess(ctx, req.(*MultiProcessRequest))
 		})
@@ -410,13 +410,13 @@ func _SharedApprovalPortalPlus_DisableProcess0_HTTP_Handler(srv SharedApprovalPo
 	}
 }
 
-func _SharedApprovalPortalPlus_SetProcessVisibility0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_SetProcessVisibility0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ProcessVisibilityRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusSetProcessVisibility)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusSetProcessVisibility)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.SetProcessVisibility(ctx, req.(*ProcessVisibilityRequest))
 		})
@@ -429,13 +429,13 @@ func _SharedApprovalPortalPlus_SetProcessVisibility0_HTTP_Handler(srv SharedAppr
 	}
 }
 
-func _SharedApprovalPortalPlus_ArchiveProcess0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_ArchiveProcess0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneProcessRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusArchiveProcess)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusArchiveProcess)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ArchiveProcess(ctx, req.(*OneProcessRequest))
 		})
@@ -448,13 +448,13 @@ func _SharedApprovalPortalPlus_ArchiveProcess0_HTTP_Handler(srv SharedApprovalPo
 	}
 }
 
-func _SharedApprovalPortalPlus_RestoreProcess0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_RestoreProcess0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in RestoreApprovalProcessRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusRestoreProcess)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusRestoreProcess)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.RestoreProcess(ctx, req.(*RestoreApprovalProcessRequest))
 		})
@@ -467,13 +467,13 @@ func _SharedApprovalPortalPlus_RestoreProcess0_HTTP_Handler(srv SharedApprovalPo
 	}
 }
 
-func _SharedApprovalPortalPlus_PreviewAttachment0_HTTP_Handler(srv SharedApprovalPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_PreviewAttachment0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ApprovalAttachmentRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedApprovalPortalPlusPreviewAttachment)
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusPreviewAttachment)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.PreviewAttachment(ctx, req.(*ApprovalAttachmentRequest))
 		})
@@ -486,7 +486,7 @@ func _SharedApprovalPortalPlus_PreviewAttachment0_HTTP_Handler(srv SharedApprova
 	}
 }
 
-type SharedApprovalPortalPlusHTTPClient interface {
+type SharedApprovalManagePlusHTTPClient interface {
 	// ActOnApproval [免权限] 处理本人申请或审核任务
 	ActOnApproval(ctx context.Context, req *ApprovalCommand, opts ...http.CallOption) (rsp *ApprovalReceipt, err error)
 	// ActivateProcessVersion 激活历史发布版本，保留原修订号和当前草稿（本租户）
@@ -529,23 +529,23 @@ type SharedApprovalPortalPlusHTTPClient interface {
 	SetProcessVisibility(ctx context.Context, req *ProcessVisibilityRequest, opts ...http.CallOption) (rsp *ProcessDetailReply, err error)
 }
 
-type SharedApprovalPortalPlusHTTPClientImpl struct {
+type SharedApprovalManagePlusHTTPClientImpl struct {
 	cc *http.Client
 }
 
-func NewSharedApprovalPortalPlusHTTPClient(client *http.Client) SharedApprovalPortalPlusHTTPClient {
-	return &SharedApprovalPortalPlusHTTPClientImpl{client}
+func NewSharedApprovalManagePlusHTTPClient(client *http.Client) SharedApprovalManagePlusHTTPClient {
+	return &SharedApprovalManagePlusHTTPClientImpl{client}
 }
 
 // ActOnApproval [免权限] 处理本人申请或审核任务
-func (c *SharedApprovalPortalPlusHTTPClientImpl) ActOnApproval(ctx context.Context, in *ApprovalCommand, opts ...http.CallOption) (*ApprovalReceipt, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) ActOnApproval(ctx context.Context, in *ApprovalCommand, opts ...http.CallOption) (*ApprovalReceipt, error) {
 	var out ApprovalReceipt
-	pattern := "/api/shared/approval/portal/my/action"
+	pattern := "/api/shared/approval/manage/my/action"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusActOnApproval),
+		http.Operation(OperationSharedApprovalManagePlusActOnApproval),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -556,14 +556,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) ActOnApproval(ctx context.Conte
 }
 
 // ActivateProcessVersion 激活历史发布版本，保留原修订号和当前草稿（本租户）
-func (c *SharedApprovalPortalPlusHTTPClientImpl) ActivateProcessVersion(ctx context.Context, in *ActivateProcessVersionRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) ActivateProcessVersion(ctx context.Context, in *ActivateProcessVersionRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
 	var out ProcessDetailReply
-	pattern := "/api/shared/approval/portal/templates/activateProcessVersion"
+	pattern := "/api/shared/approval/manage/templates/activateProcessVersion"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusActivateProcessVersion),
+		http.Operation(OperationSharedApprovalManagePlusActivateProcessVersion),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -574,14 +574,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) ActivateProcessVersion(ctx cont
 }
 
 // AddProcess 创建资源及首个草稿（本租户）
-func (c *SharedApprovalPortalPlusHTTPClientImpl) AddProcess(ctx context.Context, in *AddProcessRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) AddProcess(ctx context.Context, in *AddProcessRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
 	var out ProcessDetailReply
-	pattern := "/api/shared/approval/portal/templates/addProcess"
+	pattern := "/api/shared/approval/manage/templates/addProcess"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusAddProcess),
+		http.Operation(OperationSharedApprovalManagePlusAddProcess),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -592,14 +592,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) AddProcess(ctx context.Context,
 }
 
 // AddProcessDraft 创建或克隆新草稿（本租户）
-func (c *SharedApprovalPortalPlusHTTPClientImpl) AddProcessDraft(ctx context.Context, in *AddProcessDraftRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) AddProcessDraft(ctx context.Context, in *AddProcessDraftRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
 	var out ProcessDetailReply
-	pattern := "/api/shared/approval/portal/templates/addProcessDraft"
+	pattern := "/api/shared/approval/manage/templates/addProcessDraft"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusAddProcessDraft),
+		http.Operation(OperationSharedApprovalManagePlusAddProcessDraft),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -610,14 +610,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) AddProcessDraft(ctx context.Con
 }
 
 // ArchiveProcess 归档并删除本租户流程。已提交轮次保留其引用的版本。
-func (c *SharedApprovalPortalPlusHTTPClientImpl) ArchiveProcess(ctx context.Context, in *OneProcessRequest, opts ...http.CallOption) (*v1.Bool, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) ArchiveProcess(ctx context.Context, in *OneProcessRequest, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
-	pattern := "/api/shared/approval/portal/templates/archive"
+	pattern := "/api/shared/approval/manage/templates/archive"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusArchiveProcess),
+		http.Operation(OperationSharedApprovalManagePlusArchiveProcess),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -628,14 +628,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) ArchiveProcess(ctx context.Cont
 }
 
 // DelProcessDraft 删除当前草稿（本租户）
-func (c *SharedApprovalPortalPlusHTTPClientImpl) DelProcessDraft(ctx context.Context, in *DelProcessDraftRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) DelProcessDraft(ctx context.Context, in *DelProcessDraftRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
 	var out ProcessDetailReply
-	pattern := "/api/shared/approval/portal/templates/delProcessDraft"
+	pattern := "/api/shared/approval/manage/templates/delProcessDraft"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusDelProcessDraft),
+		http.Operation(OperationSharedApprovalManagePlusDelProcessDraft),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -646,14 +646,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) DelProcessDraft(ctx context.Con
 }
 
 // DeprecateProcessVersion 废弃历史发布版本（本租户）
-func (c *SharedApprovalPortalPlusHTTPClientImpl) DeprecateProcessVersion(ctx context.Context, in *OneProcessVersionRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) DeprecateProcessVersion(ctx context.Context, in *OneProcessVersionRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
 	var out ProcessDetailReply
-	pattern := "/api/shared/approval/portal/templates/deprecateProcessVersion"
+	pattern := "/api/shared/approval/manage/templates/deprecateProcessVersion"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusDeprecateProcessVersion),
+		http.Operation(OperationSharedApprovalManagePlusDeprecateProcessVersion),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -664,14 +664,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) DeprecateProcessVersion(ctx con
 }
 
 // DetailProcess 获取审批流程详情（本租户）
-func (c *SharedApprovalPortalPlusHTTPClientImpl) DetailProcess(ctx context.Context, in *OneProcessRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) DetailProcess(ctx context.Context, in *OneProcessRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
 	var out ProcessDetailReply
-	pattern := "/api/shared/approval/portal/templates/detailProcess"
+	pattern := "/api/shared/approval/manage/templates/detailProcess"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusDetailProcess),
+		http.Operation(OperationSharedApprovalManagePlusDetailProcess),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -682,14 +682,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) DetailProcess(ctx context.Conte
 }
 
 // DisableProcess 批量禁用审批流程（本租户）
-func (c *SharedApprovalPortalPlusHTTPClientImpl) DisableProcess(ctx context.Context, in *MultiProcessRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) DisableProcess(ctx context.Context, in *MultiProcessRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/shared/approval/portal/templates/disableProcess"
+	pattern := "/api/shared/approval/manage/templates/disableProcess"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusDisableProcess),
+		http.Operation(OperationSharedApprovalManagePlusDisableProcess),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -700,14 +700,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) DisableProcess(ctx context.Cont
 }
 
 // EditProcessDraft 完整编辑当前草稿（本租户）
-func (c *SharedApprovalPortalPlusHTTPClientImpl) EditProcessDraft(ctx context.Context, in *EditProcessDraftRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) EditProcessDraft(ctx context.Context, in *EditProcessDraftRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
 	var out ProcessDetailReply
-	pattern := "/api/shared/approval/portal/templates/editProcessDraft"
+	pattern := "/api/shared/approval/manage/templates/editProcessDraft"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusEditProcessDraft),
+		http.Operation(OperationSharedApprovalManagePlusEditProcessDraft),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -718,14 +718,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) EditProcessDraft(ctx context.Co
 }
 
 // EnableProcess 批量启用审批流程（本租户）
-func (c *SharedApprovalPortalPlusHTTPClientImpl) EnableProcess(ctx context.Context, in *MultiProcessRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) EnableProcess(ctx context.Context, in *MultiProcessRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/shared/approval/portal/templates/enableProcess"
+	pattern := "/api/shared/approval/manage/templates/enableProcess"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusEnableProcess),
+		http.Operation(OperationSharedApprovalManagePlusEnableProcess),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -736,14 +736,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) EnableProcess(ctx context.Conte
 }
 
 // ListMyApprovals [免权限] 我的审批列表
-func (c *SharedApprovalPortalPlusHTTPClientImpl) ListMyApprovals(ctx context.Context, in *ApprovalListRequest, opts ...http.CallOption) (*ApprovalListReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) ListMyApprovals(ctx context.Context, in *ApprovalListRequest, opts ...http.CallOption) (*ApprovalListReply, error) {
 	var out ApprovalListReply
-	pattern := "/api/shared/approval/portal/my/list"
+	pattern := "/api/shared/approval/manage/my/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusListMyApprovals),
+		http.Operation(OperationSharedApprovalManagePlusListMyApprovals),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -754,14 +754,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) ListMyApprovals(ctx context.Con
 }
 
 // ListProcess 获取审批流程列表（本租户）
-func (c *SharedApprovalPortalPlusHTTPClientImpl) ListProcess(ctx context.Context, in *ListProcessRequest, opts ...http.CallOption) (*ProcessListReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) ListProcess(ctx context.Context, in *ListProcessRequest, opts ...http.CallOption) (*ProcessListReply, error) {
 	var out ProcessListReply
-	pattern := "/api/shared/approval/portal/templates/listProcess"
+	pattern := "/api/shared/approval/manage/templates/listProcess"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusListProcess),
+		http.Operation(OperationSharedApprovalManagePlusListProcess),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -772,14 +772,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) ListProcess(ctx context.Context
 }
 
 // ListProcessVersion 获取审批流程版本列表（本租户）
-func (c *SharedApprovalPortalPlusHTTPClientImpl) ListProcessVersion(ctx context.Context, in *ListProcessVersionRequest, opts ...http.CallOption) (*ProcessVersionListReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) ListProcessVersion(ctx context.Context, in *ListProcessVersionRequest, opts ...http.CallOption) (*ProcessVersionListReply, error) {
 	var out ProcessVersionListReply
-	pattern := "/api/shared/approval/portal/templates/listProcessVersion"
+	pattern := "/api/shared/approval/manage/templates/listProcessVersion"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusListProcessVersion),
+		http.Operation(OperationSharedApprovalManagePlusListProcessVersion),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -790,14 +790,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) ListProcessVersion(ctx context.
 }
 
 // ListPublishedProcesses [免权限] 查询本租户可见的已发布审批模板
-func (c *SharedApprovalPortalPlusHTTPClientImpl) ListPublishedProcesses(ctx context.Context, in *ProcessCatalogRequest, opts ...http.CallOption) (*ProcessCatalogReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) ListPublishedProcesses(ctx context.Context, in *ProcessCatalogRequest, opts ...http.CallOption) (*ProcessCatalogReply, error) {
 	var out ProcessCatalogReply
-	pattern := "/api/shared/approval/portal/processes"
+	pattern := "/api/shared/approval/manage/processes"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusListPublishedProcesses),
+		http.Operation(OperationSharedApprovalManagePlusListPublishedProcesses),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -808,14 +808,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) ListPublishedProcesses(ctx cont
 }
 
 // PreviewAttachment [免权限] 对当前轮次详情中的受控附件重新鉴权，再向来源请求短时预览。
-func (c *SharedApprovalPortalPlusHTTPClientImpl) PreviewAttachment(ctx context.Context, in *ApprovalAttachmentRequest, opts ...http.CallOption) (*ApprovalAttachmentPreview, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) PreviewAttachment(ctx context.Context, in *ApprovalAttachmentRequest, opts ...http.CallOption) (*ApprovalAttachmentPreview, error) {
 	var out ApprovalAttachmentPreview
-	pattern := "/api/shared/approval/portal/my/attachment"
+	pattern := "/api/shared/approval/manage/my/attachment"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusPreviewAttachment),
+		http.Operation(OperationSharedApprovalManagePlusPreviewAttachment),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -826,14 +826,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) PreviewAttachment(ctx context.C
 }
 
 // PublishProcessDraft 发布当前草稿（本租户）
-func (c *SharedApprovalPortalPlusHTTPClientImpl) PublishProcessDraft(ctx context.Context, in *PublishProcessDraftRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) PublishProcessDraft(ctx context.Context, in *PublishProcessDraftRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
 	var out ProcessDetailReply
-	pattern := "/api/shared/approval/portal/templates/publishProcessDraft"
+	pattern := "/api/shared/approval/manage/templates/publishProcessDraft"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusPublishProcessDraft),
+		http.Operation(OperationSharedApprovalManagePlusPublishProcessDraft),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -844,14 +844,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) PublishProcessDraft(ctx context
 }
 
 // ReadMyApproval [免权限] 查阅审批与动作历史
-func (c *SharedApprovalPortalPlusHTTPClientImpl) ReadMyApproval(ctx context.Context, in *ApprovalDetailRequest, opts ...http.CallOption) (*ApprovalDetailView, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) ReadMyApproval(ctx context.Context, in *ApprovalDetailRequest, opts ...http.CallOption) (*ApprovalDetailView, error) {
 	var out ApprovalDetailView
-	pattern := "/api/shared/approval/portal/my/detail"
+	pattern := "/api/shared/approval/manage/my/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusReadMyApproval),
+		http.Operation(OperationSharedApprovalManagePlusReadMyApproval),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -862,14 +862,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) ReadMyApproval(ctx context.Cont
 }
 
 // RestoreProcess 从已确认的中央删除归档恢复原流程。
-func (c *SharedApprovalPortalPlusHTTPClientImpl) RestoreProcess(ctx context.Context, in *RestoreApprovalProcessRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) RestoreProcess(ctx context.Context, in *RestoreApprovalProcessRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
 	var out ProcessDetailReply
-	pattern := "/api/shared/approval/portal/templates/restore"
+	pattern := "/api/shared/approval/manage/templates/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusRestoreProcess),
+		http.Operation(OperationSharedApprovalManagePlusRestoreProcess),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -880,14 +880,14 @@ func (c *SharedApprovalPortalPlusHTTPClientImpl) RestoreProcess(ctx context.Cont
 }
 
 // SetProcessVisibility 修改本租户流程共享范围，立即应用于所有版本的目录可见性。
-func (c *SharedApprovalPortalPlusHTTPClientImpl) SetProcessVisibility(ctx context.Context, in *ProcessVisibilityRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
+func (c *SharedApprovalManagePlusHTTPClientImpl) SetProcessVisibility(ctx context.Context, in *ProcessVisibilityRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
 	var out ProcessDetailReply
-	pattern := "/api/shared/approval/portal/templates/visibility"
+	pattern := "/api/shared/approval/manage/templates/visibility"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedApprovalPortalPlusSetProcessVisibility),
+		http.Operation(OperationSharedApprovalManagePlusSetProcessVisibility),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

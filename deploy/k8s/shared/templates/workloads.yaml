@@ -9,7 +9,13 @@
 {{- range $dep, $port := $spec.dependencies }}
 {{- $_ := set $services $dep (printf "%s.%s.svc.%s:%v" $dep $base $.Values.clusterDomain $port) }}
 {{- end }}
-{{- $cfg := dict "server" (dict "env" $.Release.Namespace) "services" $services "manageAuth" (dict "addr" (index $services "base-iam") "type" "iam") }}
+{{- $cfg := dict "server" (dict "env" $.Release.Namespace) "services" $services }}
+{{- if hasKey $services "base-iam" }}
+{{- $_ := set $cfg "manageAuth" (dict "addr" (index $services "base-iam") "type" "iam") }}
+{{- end }}
+{{- if $spec.temporal }}
+{{- $_ := set $cfg "workflow" (dict "hostPort" $.Values.temporal.address "namespace" $.Release.Namespace) }}
+{{- end }}
 {{- if $spec.redis }}
 {{- $redisDB := $.Values.redis.db }}
 {{- if eq $redisDB nil }}
@@ -19,6 +25,11 @@
 {{- end }}
 {{- $redis := dict "addr" (required "请配置 redis.address" $.Values.redis.address) "isSingle" true "db" $redisDB }}
 {{- $_ := set $cfg "data" (dict "redis" $redis "cache" (dict "prefix" (printf "%s:%s:" $.Release.Namespace $name))) }}
+{{- end }}
+{{- if $spec.search }}
+{{- $data := $cfg.data | default dict }}
+{{- $_ := set $data "search" (dict "addr" $.Values.search.address "prefix" (printf "%s_" $.Release.Namespace)) }}
+{{- $_ := set $cfg "data" $data }}
 {{- end }}
 {{- with $.Values.otlp }}
 {{- $_ := set $cfg "trace" (dict "service" $name "env" $.Release.Namespace "insecure" false "endpoint" . "samplingRate" 0.1) }}
@@ -63,10 +74,15 @@ spec:
           image: {{ required "请指定服务镜像" $item.image | quote }}
           securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
           resources: {requests: {cpu: 25m, memory: 64Mi}, limits: {memory: 256Mi}}
-          {{- if eq $key "member" }}
+          {{- if or $spec.search (eq $key "member") }}
           env:
+            {{- if $spec.search }}
+            - {name: SSL_CERT_FILE, value: /run/service-secret/search-ca.crt}
+            {{- end }}
+            {{- if eq $key "member" }}
             - {name: OIPIVOT_FIELD_KEYS_FILE, value: /run/service-secret/fields.json}
             - {name: OIPIVOT_PASSWORD_KEYS_FILE, value: /run/service-secret/password.pem}
+            {{- end }}
           {{- end }}
           ports:
             {{- range $role, $port := $spec.ports }}

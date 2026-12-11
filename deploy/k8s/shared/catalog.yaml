@@ -5,3 +5,12 @@ member:
 task:
   ports: {grpc: 10107, manage: 11107}
   dependencies: {base-audit: 10012, base-iam: 10006}
+comment:
+  ports: {grpc: 10112}
+  temporal: true
+  search: true
+  dependencies: {base-audit: 10012, base-safe: 10003}
+approval:
+  ports: {grpc: 10106, manage: 11106}
+  temporal: true
+  dependencies: {base-audit: 10012, base-im: 10018, base-iam: 10006}
