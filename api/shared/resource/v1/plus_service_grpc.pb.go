@@ -19,9 +19,34 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedResourceManagePlus_ListUserLibrary_FullMethodName     = "/api.shared.resource.SharedResourceManagePlus/ListUserLibrary"
-	SharedResourceManagePlus_ReadUserLibrary_FullMethodName     = "/api.shared.resource.SharedResourceManagePlus/ReadUserLibrary"
-	SharedResourceManagePlus_DownloadUserLibrary_FullMethodName = "/api.shared.resource.SharedResourceManagePlus/DownloadUserLibrary"
+	SharedResourceManagePlus_ListUserLibrary_FullMethodName        = "/api.shared.resource.SharedResourceManagePlus/ListUserLibrary"
+	SharedResourceManagePlus_ReadUserLibrary_FullMethodName        = "/api.shared.resource.SharedResourceManagePlus/ReadUserLibrary"
+	SharedResourceManagePlus_DownloadUserLibrary_FullMethodName    = "/api.shared.resource.SharedResourceManagePlus/DownloadUserLibrary"
+	SharedResourceManagePlus_CreatePersonal_FullMethodName         = "/api.shared.resource.SharedResourceManagePlus/CreatePersonal"
+	SharedResourceManagePlus_EditPersonal_FullMethodName           = "/api.shared.resource.SharedResourceManagePlus/EditPersonal"
+	SharedResourceManagePlus_ReadPersonal_FullMethodName           = "/api.shared.resource.SharedResourceManagePlus/ReadPersonal"
+	SharedResourceManagePlus_ListPersonal_FullMethodName           = "/api.shared.resource.SharedResourceManagePlus/ListPersonal"
+	SharedResourceManagePlus_TrashPersonal_FullMethodName          = "/api.shared.resource.SharedResourceManagePlus/TrashPersonal"
+	SharedResourceManagePlus_RestorePersonal_FullMethodName        = "/api.shared.resource.SharedResourceManagePlus/RestorePersonal"
+	SharedResourceManagePlus_CopyPersonalFile_FullMethodName       = "/api.shared.resource.SharedResourceManagePlus/CopyPersonalFile"
+	SharedResourceManagePlus_SetPersonalFileTags_FullMethodName    = "/api.shared.resource.SharedResourceManagePlus/SetPersonalFileTags"
+	SharedResourceManagePlus_StartFileUpload_FullMethodName        = "/api.shared.resource.SharedResourceManagePlus/StartFileUpload"
+	SharedResourceManagePlus_FinishFileUpload_FullMethodName       = "/api.shared.resource.SharedResourceManagePlus/FinishFileUpload"
+	SharedResourceManagePlus_DownloadPersonalFile_FullMethodName   = "/api.shared.resource.SharedResourceManagePlus/DownloadPersonalFile"
+	SharedResourceManagePlus_DownloadFolder_FullMethodName         = "/api.shared.resource.SharedResourceManagePlus/DownloadFolder"
+	SharedResourceManagePlus_OpenNoteSession_FullMethodName        = "/api.shared.resource.SharedResourceManagePlus/OpenNoteSession"
+	SharedResourceManagePlus_ListCategories_FullMethodName         = "/api.shared.resource.SharedResourceManagePlus/ListCategories"
+	SharedResourceManagePlus_SaveCategory_FullMethodName           = "/api.shared.resource.SharedResourceManagePlus/SaveCategory"
+	SharedResourceManagePlus_TrashCategory_FullMethodName          = "/api.shared.resource.SharedResourceManagePlus/TrashCategory"
+	SharedResourceManagePlus_RestoreCategory_FullMethodName        = "/api.shared.resource.SharedResourceManagePlus/RestoreCategory"
+	SharedResourceManagePlus_SubmitFile_FullMethodName             = "/api.shared.resource.SharedResourceManagePlus/SubmitFile"
+	SharedResourceManagePlus_ListMySubmissions_FullMethodName      = "/api.shared.resource.SharedResourceManagePlus/ListMySubmissions"
+	SharedResourceManagePlus_ListLibrary_FullMethodName            = "/api.shared.resource.SharedResourceManagePlus/ListLibrary"
+	SharedResourceManagePlus_ReadLibrary_FullMethodName            = "/api.shared.resource.SharedResourceManagePlus/ReadLibrary"
+	SharedResourceManagePlus_DownloadLibrary_FullMethodName        = "/api.shared.resource.SharedResourceManagePlus/DownloadLibrary"
+	SharedResourceManagePlus_ListManagedLibrary_FullMethodName     = "/api.shared.resource.SharedResourceManagePlus/ListManagedLibrary"
+	SharedResourceManagePlus_ListArchivedCategories_FullMethodName = "/api.shared.resource.SharedResourceManagePlus/ListArchivedCategories"
+	SharedResourceManagePlus_WithdrawLibrary_FullMethodName        = "/api.shared.resource.SharedResourceManagePlus/WithdrawLibrary"
 )
 
 // SharedResourceManagePlusClient is the client API for SharedResourceManagePlus service.
@@ -34,6 +59,56 @@ type SharedResourceManagePlusClient interface {
 	ReadUserLibrary(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*LibraryItem, error)
 	// 重新核对已发布状态及受众后签发用户下载地址。
 	DownloadUserLibrary(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*DownloadPermit, error)
+	// 创建本人目录、笔记本、笔记或标签。
+	CreatePersonal(ctx context.Context, in *PersonalWrite, opts ...grpc.CallOption) (*PersonalItem, error)
+	// 本人修改名称、父目录或正文，携带所见版本；可选属性省略即保持原值。
+	EditPersonal(ctx context.Context, in *EditPersonalRequest, opts ...grpc.CallOption) (*PersonalItem, error)
+	// 读取本人资源或授权可读的员工笔记。
+	ReadPersonal(ctx context.Context, in *PersonalKey, opts ...grpc.CallOption) (*PersonalItem, error)
+	// 分页读取本人空间、最近记录或回收站。
+	ListPersonal(ctx context.Context, in *PersonalSelection, opts ...grpc.CallOption) (*PersonalPage, error)
+	// 将本人资源连同子目录或笔记本内笔记移入回收站（业务软回收，不物理删除）。
+	TrashPersonal(ctx context.Context, in *PersonalKey, opts ...grpc.CallOption) (*CommandResult, error)
+	// 按原归属恢复并校验父资源和名称。
+	RestorePersonal(ctx context.Context, in *PersonalKey, opts ...grpc.CallOption) (*PersonalItem, error)
+	// 复制本人文件或目录树。
+	CopyPersonalFile(ctx context.Context, in *FileCopyRequest, opts ...grpc.CallOption) (*PersonalItem, error)
+	// 整批校验本人文件和私有标签。
+	SetPersonalFileTags(ctx context.Context, in *FileTagRequest, opts ...grpc.CallOption) (*CommandResult, error)
+	// 创建本人私有上传回执。
+	StartFileUpload(ctx context.Context, in *StartUploadRequest, opts ...grpc.CallOption) (*UploadPermit, error)
+	// 按回执确认文件并幂等入库。
+	FinishFileUpload(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*PersonalItem, error)
+	// 授权后签发本人文件下载地址。
+	DownloadPersonalFile(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*DownloadPermit, error)
+	// 授权后打包本人目录。
+	DownloadFolder(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*DownloadPermit, error)
+	// 签发当前主体的协同会话。
+	OpenNoteSession(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*NoteSession, error)
+	// 分页查阅本租户资料分类。
+	ListCategories(ctx context.Context, in *LibrarySelection, opts ...grpc.CallOption) (*CategoryPage, error)
+	// 管理员维护组织资料分类。
+	SaveCategory(ctx context.Context, in *CategoryInput, opts ...grpc.CallOption) (*CategoryItem, error)
+	// 管理员归档空分类。
+	TrashCategory(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*CommandResult, error)
+	// 管理员找回资料分类。
+	RestoreCategory(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*CategoryItem, error)
+	// 固定本人文件并送审。
+	SubmitFile(ctx context.Context, in *SubmitFileRequest, opts ...grpc.CallOption) (*SubmissionItem, error)
+	// 读取本人的投稿进度。
+	ListMySubmissions(ctx context.Context, in *LibrarySelection, opts ...grpc.CallOption) (*SubmissionPage, error)
+	// 读取显式对员工开放的在架资料。
+	ListLibrary(ctx context.Context, in *LibrarySelection, opts ...grpc.CallOption) (*LibraryPage, error)
+	// 读取员工有权查看的确定发布版。
+	ReadLibrary(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*LibraryItem, error)
+	// 按当前员工授权重新签发下载。
+	DownloadLibrary(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*DownloadPermit, error)
+	// 治理所有受众的已上架资料，需要独立的租户管理权限。
+	ListManagedLibrary(ctx context.Context, in *LibrarySelection, opts ...grpc.CallOption) (*LibraryPage, error)
+	// 供分类恢复页面选择已归档的分类。
+	ListArchivedCategories(ctx context.Context, in *LibrarySelection, opts ...grpc.CallOption) (*CategoryPage, error)
+	// 管理员按当前条目版本下架资料。
+	WithdrawLibrary(ctx context.Context, in *WithdrawRequest, opts ...grpc.CallOption) (*CommandResult, error)
 }
 
 type sharedResourceManagePlusClient struct {
@@ -74,6 +149,256 @@ func (c *sharedResourceManagePlusClient) DownloadUserLibrary(ctx context.Context
 	return out, nil
 }
 
+func (c *sharedResourceManagePlusClient) CreatePersonal(ctx context.Context, in *PersonalWrite, opts ...grpc.CallOption) (*PersonalItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PersonalItem)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_CreatePersonal_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) EditPersonal(ctx context.Context, in *EditPersonalRequest, opts ...grpc.CallOption) (*PersonalItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PersonalItem)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_EditPersonal_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) ReadPersonal(ctx context.Context, in *PersonalKey, opts ...grpc.CallOption) (*PersonalItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PersonalItem)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_ReadPersonal_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) ListPersonal(ctx context.Context, in *PersonalSelection, opts ...grpc.CallOption) (*PersonalPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PersonalPage)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_ListPersonal_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) TrashPersonal(ctx context.Context, in *PersonalKey, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_TrashPersonal_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) RestorePersonal(ctx context.Context, in *PersonalKey, opts ...grpc.CallOption) (*PersonalItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PersonalItem)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_RestorePersonal_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) CopyPersonalFile(ctx context.Context, in *FileCopyRequest, opts ...grpc.CallOption) (*PersonalItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PersonalItem)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_CopyPersonalFile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) SetPersonalFileTags(ctx context.Context, in *FileTagRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_SetPersonalFileTags_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) StartFileUpload(ctx context.Context, in *StartUploadRequest, opts ...grpc.CallOption) (*UploadPermit, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UploadPermit)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_StartFileUpload_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) FinishFileUpload(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*PersonalItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PersonalItem)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_FinishFileUpload_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) DownloadPersonalFile(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*DownloadPermit, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DownloadPermit)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_DownloadPersonalFile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) DownloadFolder(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*DownloadPermit, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DownloadPermit)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_DownloadFolder_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) OpenNoteSession(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*NoteSession, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(NoteSession)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_OpenNoteSession_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) ListCategories(ctx context.Context, in *LibrarySelection, opts ...grpc.CallOption) (*CategoryPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CategoryPage)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_ListCategories_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) SaveCategory(ctx context.Context, in *CategoryInput, opts ...grpc.CallOption) (*CategoryItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CategoryItem)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_SaveCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) TrashCategory(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_TrashCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) RestoreCategory(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*CategoryItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CategoryItem)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_RestoreCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) SubmitFile(ctx context.Context, in *SubmitFileRequest, opts ...grpc.CallOption) (*SubmissionItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubmissionItem)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_SubmitFile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) ListMySubmissions(ctx context.Context, in *LibrarySelection, opts ...grpc.CallOption) (*SubmissionPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubmissionPage)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_ListMySubmissions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) ListLibrary(ctx context.Context, in *LibrarySelection, opts ...grpc.CallOption) (*LibraryPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LibraryPage)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_ListLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) ReadLibrary(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*LibraryItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LibraryItem)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_ReadLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) DownloadLibrary(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*DownloadPermit, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DownloadPermit)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_DownloadLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) ListManagedLibrary(ctx context.Context, in *LibrarySelection, opts ...grpc.CallOption) (*LibraryPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LibraryPage)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_ListManagedLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) ListArchivedCategories(ctx context.Context, in *LibrarySelection, opts ...grpc.CallOption) (*CategoryPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CategoryPage)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_ListArchivedCategories_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManagePlusClient) WithdrawLibrary(ctx context.Context, in *WithdrawRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedResourceManagePlus_WithdrawLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedResourceManagePlusServer is the server API for SharedResourceManagePlus service.
 // All implementations must embed UnimplementedSharedResourceManagePlusServer
 // for forward compatibility.
@@ -84,6 +409,56 @@ type SharedResourceManagePlusServer interface {
 	ReadUserLibrary(context.Context, *ResourceKey) (*LibraryItem, error)
 	// 重新核对已发布状态及受众后签发用户下载地址。
 	DownloadUserLibrary(context.Context, *ResourceKey) (*DownloadPermit, error)
+	// 创建本人目录、笔记本、笔记或标签。
+	CreatePersonal(context.Context, *PersonalWrite) (*PersonalItem, error)
+	// 本人修改名称、父目录或正文，携带所见版本；可选属性省略即保持原值。
+	EditPersonal(context.Context, *EditPersonalRequest) (*PersonalItem, error)
+	// 读取本人资源或授权可读的员工笔记。
+	ReadPersonal(context.Context, *PersonalKey) (*PersonalItem, error)
+	// 分页读取本人空间、最近记录或回收站。
+	ListPersonal(context.Context, *PersonalSelection) (*PersonalPage, error)
+	// 将本人资源连同子目录或笔记本内笔记移入回收站（业务软回收，不物理删除）。
+	TrashPersonal(context.Context, *PersonalKey) (*CommandResult, error)
+	// 按原归属恢复并校验父资源和名称。
+	RestorePersonal(context.Context, *PersonalKey) (*PersonalItem, error)
+	// 复制本人文件或目录树。
+	CopyPersonalFile(context.Context, *FileCopyRequest) (*PersonalItem, error)
+	// 整批校验本人文件和私有标签。
+	SetPersonalFileTags(context.Context, *FileTagRequest) (*CommandResult, error)
+	// 创建本人私有上传回执。
+	StartFileUpload(context.Context, *StartUploadRequest) (*UploadPermit, error)
+	// 按回执确认文件并幂等入库。
+	FinishFileUpload(context.Context, *ResourceKey) (*PersonalItem, error)
+	// 授权后签发本人文件下载地址。
+	DownloadPersonalFile(context.Context, *ResourceKey) (*DownloadPermit, error)
+	// 授权后打包本人目录。
+	DownloadFolder(context.Context, *ResourceKey) (*DownloadPermit, error)
+	// 签发当前主体的协同会话。
+	OpenNoteSession(context.Context, *ResourceKey) (*NoteSession, error)
+	// 分页查阅本租户资料分类。
+	ListCategories(context.Context, *LibrarySelection) (*CategoryPage, error)
+	// 管理员维护组织资料分类。
+	SaveCategory(context.Context, *CategoryInput) (*CategoryItem, error)
+	// 管理员归档空分类。
+	TrashCategory(context.Context, *ResourceKey) (*CommandResult, error)
+	// 管理员找回资料分类。
+	RestoreCategory(context.Context, *ResourceKey) (*CategoryItem, error)
+	// 固定本人文件并送审。
+	SubmitFile(context.Context, *SubmitFileRequest) (*SubmissionItem, error)
+	// 读取本人的投稿进度。
+	ListMySubmissions(context.Context, *LibrarySelection) (*SubmissionPage, error)
+	// 读取显式对员工开放的在架资料。
+	ListLibrary(context.Context, *LibrarySelection) (*LibraryPage, error)
+	// 读取员工有权查看的确定发布版。
+	ReadLibrary(context.Context, *ResourceKey) (*LibraryItem, error)
+	// 按当前员工授权重新签发下载。
+	DownloadLibrary(context.Context, *ResourceKey) (*DownloadPermit, error)
+	// 治理所有受众的已上架资料，需要独立的租户管理权限。
+	ListManagedLibrary(context.Context, *LibrarySelection) (*LibraryPage, error)
+	// 供分类恢复页面选择已归档的分类。
+	ListArchivedCategories(context.Context, *LibrarySelection) (*CategoryPage, error)
+	// 管理员按当前条目版本下架资料。
+	WithdrawLibrary(context.Context, *WithdrawRequest) (*CommandResult, error)
 	mustEmbedUnimplementedSharedResourceManagePlusServer()
 }
 
@@ -102,6 +477,81 @@ func (UnimplementedSharedResourceManagePlusServer) ReadUserLibrary(context.Conte
 }
 func (UnimplementedSharedResourceManagePlusServer) DownloadUserLibrary(context.Context, *ResourceKey) (*DownloadPermit, error) {
 	return nil, status.Error(codes.Unimplemented, "method DownloadUserLibrary not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) CreatePersonal(context.Context, *PersonalWrite) (*PersonalItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreatePersonal not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) EditPersonal(context.Context, *EditPersonalRequest) (*PersonalItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditPersonal not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) ReadPersonal(context.Context, *PersonalKey) (*PersonalItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadPersonal not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) ListPersonal(context.Context, *PersonalSelection) (*PersonalPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPersonal not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) TrashPersonal(context.Context, *PersonalKey) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method TrashPersonal not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) RestorePersonal(context.Context, *PersonalKey) (*PersonalItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestorePersonal not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) CopyPersonalFile(context.Context, *FileCopyRequest) (*PersonalItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method CopyPersonalFile not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) SetPersonalFileTags(context.Context, *FileTagRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetPersonalFileTags not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) StartFileUpload(context.Context, *StartUploadRequest) (*UploadPermit, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartFileUpload not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) FinishFileUpload(context.Context, *ResourceKey) (*PersonalItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method FinishFileUpload not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) DownloadPersonalFile(context.Context, *ResourceKey) (*DownloadPermit, error) {
+	return nil, status.Error(codes.Unimplemented, "method DownloadPersonalFile not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) DownloadFolder(context.Context, *ResourceKey) (*DownloadPermit, error) {
+	return nil, status.Error(codes.Unimplemented, "method DownloadFolder not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) OpenNoteSession(context.Context, *ResourceKey) (*NoteSession, error) {
+	return nil, status.Error(codes.Unimplemented, "method OpenNoteSession not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) ListCategories(context.Context, *LibrarySelection) (*CategoryPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListCategories not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) SaveCategory(context.Context, *CategoryInput) (*CategoryItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveCategory not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) TrashCategory(context.Context, *ResourceKey) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method TrashCategory not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) RestoreCategory(context.Context, *ResourceKey) (*CategoryItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreCategory not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) SubmitFile(context.Context, *SubmitFileRequest) (*SubmissionItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitFile not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) ListMySubmissions(context.Context, *LibrarySelection) (*SubmissionPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMySubmissions not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) ListLibrary(context.Context, *LibrarySelection) (*LibraryPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListLibrary not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) ReadLibrary(context.Context, *ResourceKey) (*LibraryItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadLibrary not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) DownloadLibrary(context.Context, *ResourceKey) (*DownloadPermit, error) {
+	return nil, status.Error(codes.Unimplemented, "method DownloadLibrary not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) ListManagedLibrary(context.Context, *LibrarySelection) (*LibraryPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListManagedLibrary not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) ListArchivedCategories(context.Context, *LibrarySelection) (*CategoryPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListArchivedCategories not implemented")
+}
+func (UnimplementedSharedResourceManagePlusServer) WithdrawLibrary(context.Context, *WithdrawRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawLibrary not implemented")
 }
 func (UnimplementedSharedResourceManagePlusServer) mustEmbedUnimplementedSharedResourceManagePlusServer() {
 }
@@ -179,6 +629,456 @@ func _SharedResourceManagePlus_DownloadUserLibrary_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedResourceManagePlus_CreatePersonal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PersonalWrite)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).CreatePersonal(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_CreatePersonal_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).CreatePersonal(ctx, req.(*PersonalWrite))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_EditPersonal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditPersonalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).EditPersonal(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_EditPersonal_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).EditPersonal(ctx, req.(*EditPersonalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_ReadPersonal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PersonalKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).ReadPersonal(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_ReadPersonal_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).ReadPersonal(ctx, req.(*PersonalKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_ListPersonal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PersonalSelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).ListPersonal(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_ListPersonal_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).ListPersonal(ctx, req.(*PersonalSelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_TrashPersonal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PersonalKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).TrashPersonal(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_TrashPersonal_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).TrashPersonal(ctx, req.(*PersonalKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_RestorePersonal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PersonalKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).RestorePersonal(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_RestorePersonal_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).RestorePersonal(ctx, req.(*PersonalKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_CopyPersonalFile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FileCopyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).CopyPersonalFile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_CopyPersonalFile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).CopyPersonalFile(ctx, req.(*FileCopyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_SetPersonalFileTags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FileTagRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).SetPersonalFileTags(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_SetPersonalFileTags_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).SetPersonalFileTags(ctx, req.(*FileTagRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_StartFileUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartUploadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).StartFileUpload(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_StartFileUpload_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).StartFileUpload(ctx, req.(*StartUploadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_FinishFileUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).FinishFileUpload(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_FinishFileUpload_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).FinishFileUpload(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_DownloadPersonalFile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).DownloadPersonalFile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_DownloadPersonalFile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).DownloadPersonalFile(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_DownloadFolder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).DownloadFolder(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_DownloadFolder_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).DownloadFolder(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_OpenNoteSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).OpenNoteSession(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_OpenNoteSession_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).OpenNoteSession(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_ListCategories_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LibrarySelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).ListCategories(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_ListCategories_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).ListCategories(ctx, req.(*LibrarySelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_SaveCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CategoryInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).SaveCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_SaveCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).SaveCategory(ctx, req.(*CategoryInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_TrashCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).TrashCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_TrashCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).TrashCategory(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_RestoreCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).RestoreCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_RestoreCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).RestoreCategory(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_SubmitFile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitFileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).SubmitFile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_SubmitFile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).SubmitFile(ctx, req.(*SubmitFileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_ListMySubmissions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LibrarySelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).ListMySubmissions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_ListMySubmissions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).ListMySubmissions(ctx, req.(*LibrarySelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_ListLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LibrarySelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).ListLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_ListLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).ListLibrary(ctx, req.(*LibrarySelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_ReadLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).ReadLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_ReadLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).ReadLibrary(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_DownloadLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).DownloadLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_DownloadLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).DownloadLibrary(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_ListManagedLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LibrarySelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).ListManagedLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_ListManagedLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).ListManagedLibrary(ctx, req.(*LibrarySelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_ListArchivedCategories_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LibrarySelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).ListArchivedCategories(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_ListArchivedCategories_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).ListArchivedCategories(ctx, req.(*LibrarySelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManagePlus_WithdrawLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WithdrawRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManagePlusServer).WithdrawLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManagePlus_WithdrawLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManagePlusServer).WithdrawLibrary(ctx, req.(*WithdrawRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedResourceManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedResourceManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -197,6 +1097,106 @@ var SharedResourceManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DownloadUserLibrary",
 			Handler:    _SharedResourceManagePlus_DownloadUserLibrary_Handler,
+		},
+		{
+			MethodName: "CreatePersonal",
+			Handler:    _SharedResourceManagePlus_CreatePersonal_Handler,
+		},
+		{
+			MethodName: "EditPersonal",
+			Handler:    _SharedResourceManagePlus_EditPersonal_Handler,
+		},
+		{
+			MethodName: "ReadPersonal",
+			Handler:    _SharedResourceManagePlus_ReadPersonal_Handler,
+		},
+		{
+			MethodName: "ListPersonal",
+			Handler:    _SharedResourceManagePlus_ListPersonal_Handler,
+		},
+		{
+			MethodName: "TrashPersonal",
+			Handler:    _SharedResourceManagePlus_TrashPersonal_Handler,
+		},
+		{
+			MethodName: "RestorePersonal",
+			Handler:    _SharedResourceManagePlus_RestorePersonal_Handler,
+		},
+		{
+			MethodName: "CopyPersonalFile",
+			Handler:    _SharedResourceManagePlus_CopyPersonalFile_Handler,
+		},
+		{
+			MethodName: "SetPersonalFileTags",
+			Handler:    _SharedResourceManagePlus_SetPersonalFileTags_Handler,
+		},
+		{
+			MethodName: "StartFileUpload",
+			Handler:    _SharedResourceManagePlus_StartFileUpload_Handler,
+		},
+		{
+			MethodName: "FinishFileUpload",
+			Handler:    _SharedResourceManagePlus_FinishFileUpload_Handler,
+		},
+		{
+			MethodName: "DownloadPersonalFile",
+			Handler:    _SharedResourceManagePlus_DownloadPersonalFile_Handler,
+		},
+		{
+			MethodName: "DownloadFolder",
+			Handler:    _SharedResourceManagePlus_DownloadFolder_Handler,
+		},
+		{
+			MethodName: "OpenNoteSession",
+			Handler:    _SharedResourceManagePlus_OpenNoteSession_Handler,
+		},
+		{
+			MethodName: "ListCategories",
+			Handler:    _SharedResourceManagePlus_ListCategories_Handler,
+		},
+		{
+			MethodName: "SaveCategory",
+			Handler:    _SharedResourceManagePlus_SaveCategory_Handler,
+		},
+		{
+			MethodName: "TrashCategory",
+			Handler:    _SharedResourceManagePlus_TrashCategory_Handler,
+		},
+		{
+			MethodName: "RestoreCategory",
+			Handler:    _SharedResourceManagePlus_RestoreCategory_Handler,
+		},
+		{
+			MethodName: "SubmitFile",
+			Handler:    _SharedResourceManagePlus_SubmitFile_Handler,
+		},
+		{
+			MethodName: "ListMySubmissions",
+			Handler:    _SharedResourceManagePlus_ListMySubmissions_Handler,
+		},
+		{
+			MethodName: "ListLibrary",
+			Handler:    _SharedResourceManagePlus_ListLibrary_Handler,
+		},
+		{
+			MethodName: "ReadLibrary",
+			Handler:    _SharedResourceManagePlus_ReadLibrary_Handler,
+		},
+		{
+			MethodName: "DownloadLibrary",
+			Handler:    _SharedResourceManagePlus_DownloadLibrary_Handler,
+		},
+		{
+			MethodName: "ListManagedLibrary",
+			Handler:    _SharedResourceManagePlus_ListManagedLibrary_Handler,
+		},
+		{
+			MethodName: "ListArchivedCategories",
+			Handler:    _SharedResourceManagePlus_ListArchivedCategories_Handler,
+		},
+		{
+			MethodName: "WithdrawLibrary",
+			Handler:    _SharedResourceManagePlus_WithdrawLibrary_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

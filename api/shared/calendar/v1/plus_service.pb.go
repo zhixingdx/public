@@ -7,6 +7,7 @@
 package calendar
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -24,33 +25,33 @@ var File_shared_calendar_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_calendar_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"%shared/calendar/v1/plus_service.proto\x12\x13api.shared.calendar\x1a%shared/calendar/v1/plus_message.proto2\xbeL\n" +
-	"\x18SharedCalendarManagePlus\x12_\n" +
-	"\x0eCreateCalendar\x12*.api.shared.calendar.CreateCalendarRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12_\n" +
-	"\x0eUpdateCalendar\x12*.api.shared.calendar.UpdateCalendarRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12\\\n" +
-	"\x0fArchiveCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12]\n" +
-	"\x10ActivateCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12n\n" +
-	"\x17ListManageableCalendars\x12).api.shared.calendar.ListCalendarsRequest\x1a&.api.shared.calendar.CalendarPageReply\"\x00\x12e\n" +
-	"\x15GetManageableCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\".api.shared.calendar.CalendarReply\"\x00\x12e\n" +
-	"\x14ListManageableEvents\x12&.api.shared.calendar.ListEventsRequest\x1a#.api.shared.calendar.EventPageReply\"\x00\x12\\\n" +
-	"\x12GetManageableEvent\x12#.api.shared.calendar.EventIDRequest\x1a\x1f.api.shared.calendar.EventReply\"\x00\x12r\n" +
+	"%shared/calendar/v1/plus_service.proto\x12\x13api.shared.calendar\x1a\x1cgoogle/api/annotations.proto\x1a%shared/calendar/v1/plus_message.proto2\xa4c\n" +
+	"\x18SharedCalendarManagePlus\x12\x9b\x01\n" +
+	"\x0eCreateCalendar\x12*.api.shared.calendar.CreateCalendarRequest\x1a\x1f.api.shared.calendar.WriteReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/calendar/manage/admin/calendar/create\x12\x9b\x01\n" +
+	"\x0eUpdateCalendar\x12*.api.shared.calendar.UpdateCalendarRequest\x1a\x1f.api.shared.calendar.WriteReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/calendar/manage/admin/calendar/update\x12\x99\x01\n" +
+	"\x0fArchiveCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\x1f.api.shared.calendar.WriteReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/calendar/manage/admin/calendar/archive\x12\x9b\x01\n" +
+	"\x10ActivateCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\x1f.api.shared.calendar.WriteReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/calendar/manage/admin/calendar/activate\x12\xa4\x01\n" +
+	"\x17ListManageableCalendars\x12).api.shared.calendar.ListCalendarsRequest\x1a&.api.shared.calendar.CalendarPageReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/calendar/manage/admin/calendars\x12\xa1\x01\n" +
+	"\x15GetManageableCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\".api.shared.calendar.CalendarReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/calendar/manage/admin/calendar/detail\x12\x98\x01\n" +
+	"\x14ListManageableEvents\x12&.api.shared.calendar.ListEventsRequest\x1a#.api.shared.calendar.EventPageReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/calendar/manage/admin/events\x12\x95\x01\n" +
+	"\x12GetManageableEvent\x12#.api.shared.calendar.EventIDRequest\x1a\x1f.api.shared.calendar.EventReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/calendar/manage/admin/event/detail\x12r\n" +
 	"\x18BatchGetManageableEvents\x12*.api.shared.calendar.BatchGetEventsRequest\x1a(.api.shared.calendar.BatchGetEventsReply\"\x00\x12p\n" +
 	"\x14ReplaySaveEventDraft\x12*.api.shared.calendar.SaveEventDraftRequest\x1a*.api.shared.calendar.ReplayEventDraftReply\"\x00\x12|\n" +
 	"\x1aReplayStageOccurrenceDraft\x120.api.shared.calendar.StageOccurrenceDraftRequest\x1a*.api.shared.calendar.ReplayEventDraftReply\"\x00\x12z\n" +
-	"\x19ReplayStageFollowingDraft\x12/.api.shared.calendar.StageFollowingDraftRequest\x1a*.api.shared.calendar.ReplayEventDraftReply\"\x00\x12d\n" +
-	"\x0eSaveEventDraft\x12*.api.shared.calendar.SaveEventDraftRequest\x1a$.api.shared.calendar.EventDraftReply\"\x00\x12p\n" +
-	"\x14StageOccurrenceDraft\x120.api.shared.calendar.StageOccurrenceDraftRequest\x1a$.api.shared.calendar.EventDraftReply\"\x00\x12n\n" +
-	"\x13StageFollowingDraft\x12/.api.shared.calendar.StageFollowingDraftRequest\x1a$.api.shared.calendar.EventDraftReply\"\x00\x12t\n" +
-	"\x16StageCancelFutureDraft\x122.api.shared.calendar.StageCancelFutureDraftRequest\x1a$.api.shared.calendar.EventDraftReply\"\x00\x12e\n" +
-	"\x16GetEventDraftByBizCall\x12#.api.shared.calendar.BizCallRequest\x1a$.api.shared.calendar.EventDraftReply\"\x00\x12t\n" +
-	"\x19ListManageableEventDrafts\x12+.api.shared.calendar.ListEventDraftsRequest\x1a(.api.shared.calendar.EventDraftPageReply\"\x00\x12\x83\x01\n" +
-	"\x1eListManageableDraftOccurrences\x120.api.shared.calendar.ListDraftOccurrencesRequest\x1a-.api.shared.calendar.DraftOccurrenceListReply\"\x00\x12e\n" +
+	"\x19ReplayStageFollowingDraft\x12/.api.shared.calendar.StageFollowingDraftRequest\x1a*.api.shared.calendar.ReplayEventDraftReply\"\x00\x12\x9b\x01\n" +
+	"\x0eSaveEventDraft\x12*.api.shared.calendar.SaveEventDraftRequest\x1a$.api.shared.calendar.EventDraftReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/calendar/manage/admin/draft/save\x12\xb2\x01\n" +
+	"\x14StageOccurrenceDraft\x120.api.shared.calendar.StageOccurrenceDraftRequest\x1a$.api.shared.calendar.EventDraftReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/calendar/manage/admin/draft/stageOccurrence\x12\xaf\x01\n" +
+	"\x13StageFollowingDraft\x12/.api.shared.calendar.StageFollowingDraftRequest\x1a$.api.shared.calendar.EventDraftReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/calendar/manage/admin/draft/stageFollowing\x12\xb8\x01\n" +
+	"\x16StageCancelFutureDraft\x122.api.shared.calendar.StageCancelFutureDraftRequest\x1a$.api.shared.calendar.EventDraftReply\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/calendar/manage/admin/draft/stageCancelFuture\x12\x9e\x01\n" +
+	"\x16GetEventDraftByBizCall\x12#.api.shared.calendar.BizCallRequest\x1a$.api.shared.calendar.EventDraftReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/calendar/manage/admin/draft/detail\x12\xa7\x01\n" +
+	"\x19ListManageableEventDrafts\x12+.api.shared.calendar.ListEventDraftsRequest\x1a(.api.shared.calendar.EventDraftPageReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/calendar/manage/admin/drafts\x12\xc1\x01\n" +
+	"\x1eListManageableDraftOccurrences\x120.api.shared.calendar.ListDraftOccurrencesRequest\x1a-.api.shared.calendar.DraftOccurrenceListReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/calendar/manage/admin/draft/occurrences\x12e\n" +
 	"\x11PublishEventDraft\x12-.api.shared.calendar.PublishEventDraftRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12q\n" +
-	"\x17BatchPublishEventDrafts\x123.api.shared.calendar.BatchPublishEventDraftsRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12m\n" +
-	"\x15PublishAllEventDrafts\x121.api.shared.calendar.PublishAllEventDraftsRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12e\n" +
-	"\x11DiscardEventDraft\x12-.api.shared.calendar.DiscardEventDraftRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12t\n" +
-	"\x19ListManageableOccurrences\x12+.api.shared.calendar.ListOccurrencesRequest\x1a(.api.shared.calendar.OccurrenceListReply\"\x00\x12k\n" +
-	"\x17GetManageableOccurrence\x12(.api.shared.calendar.OccurrenceIDRequest\x1a$.api.shared.calendar.OccurrenceReply\"\x00\x12t\n" +
+	"\x17BatchPublishEventDrafts\x123.api.shared.calendar.BatchPublishEventDraftsRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12\xaa\x01\n" +
+	"\x15PublishAllEventDrafts\x121.api.shared.calendar.PublishAllEventDraftsRequest\x1a\x1f.api.shared.calendar.WriteReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/calendar/manage/admin/draft/publishAll\x12\x9f\x01\n" +
+	"\x11DiscardEventDraft\x12-.api.shared.calendar.DiscardEventDraftRequest\x1a\x1f.api.shared.calendar.WriteReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/calendar/manage/admin/draft/discard\x12\xac\x01\n" +
+	"\x19ListManageableOccurrences\x12+.api.shared.calendar.ListOccurrencesRequest\x1a(.api.shared.calendar.OccurrenceListReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/calendar/manage/admin/occurrences\x12\xa9\x01\n" +
+	"\x17GetManageableOccurrence\x12(.api.shared.calendar.OccurrenceIDRequest\x1a$.api.shared.calendar.OccurrenceReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/calendar/manage/admin/occurrence/detail\x12t\n" +
 	"\x14GetOccurrenceSession\x12-.api.shared.calendar.OccurrenceSessionRequest\x1a+.api.shared.calendar.OccurrenceSessionReply\"\x00\x12\x8c\x01\n" +
 	"\x1aBatchGetOccurrenceSessions\x126.api.shared.calendar.BatchGetOccurrenceSessionsRequest\x1a4.api.shared.calendar.BatchGetOccurrenceSessionsReply\"\x00\x12v\n" +
 	"\x16StartOccurrenceSession\x12-.api.shared.calendar.OccurrenceSessionRequest\x1a+.api.shared.calendar.OccurrenceSessionReply\"\x00\x12t\n" +
@@ -60,43 +61,43 @@ const file_shared_calendar_v1_plus_service_proto_rawDesc = "" +
 	"\vCreateEvent\x12'.api.shared.calendar.CreateEventRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12g\n" +
 	"\x12UpdateEventContent\x12..api.shared.calendar.UpdateEventContentRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12i\n" +
 	"\x13UpdateEventSchedule\x12/.api.shared.calendar.UpdateEventScheduleRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12i\n" +
-	"\x13MoveEventToCalendar\x12/.api.shared.calendar.MoveEventToCalendarRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12U\n" +
-	"\vCancelEvent\x12#.api.shared.calendar.EventIDRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12V\n" +
-	"\fRestoreEvent\x12#.api.shared.calendar.EventIDRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12k\n" +
+	"\x13MoveEventToCalendar\x12/.api.shared.calendar.MoveEventToCalendarRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12\x8e\x01\n" +
+	"\vCancelEvent\x12#.api.shared.calendar.EventIDRequest\x1a\x1f.api.shared.calendar.WriteReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/calendar/manage/admin/event/cancel\x12\x90\x01\n" +
+	"\fRestoreEvent\x12#.api.shared.calendar.EventIDRequest\x1a\x1f.api.shared.calendar.WriteReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/calendar/manage/admin/event/restore\x12k\n" +
 	"\x13PreviewConvertEvent\x12/.api.shared.calendar.PreviewConvertEventRequest\x1a!.api.shared.calendar.PreviewReply\"\x00\x12m\n" +
 	"\x18ConvertSingleToRecurring\x12..api.shared.calendar.CommitConvertEventRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12m\n" +
 	"\x18ConvertRecurringToSingle\x12..api.shared.calendar.CommitConvertEventRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12v\n" +
 	"!PreviewChangeFollowingOccurrences\x12,.api.shared.calendar.PreviewFollowingRequest\x1a!.api.shared.calendar.PreviewReply\"\x00\x12l\n" +
 	"\x1aChangeFollowingOccurrences\x12+.api.shared.calendar.CommitFollowingRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12h\n" +
 	"\x15ReplaceEventAttendees\x12,.api.shared.calendar.ReplaceAttendeesRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12h\n" +
-	"\x15ReplaceEventReminders\x12,.api.shared.calendar.ReplaceRemindersRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12p\n" +
-	"\x18CheckManageableConflicts\x12..api.shared.calendar.ManageableFreeBusyRequest\x1a\".api.shared.calendar.ConflictReply\"\x00\x12r\n" +
-	"\x1aEvaluateManageableFreeBusy\x12..api.shared.calendar.ManageableFreeBusyRequest\x1a\".api.shared.calendar.FreeBusyReply\"\x00\x12k\n" +
-	"\x17FindManageableFreeSlots\x12).api.shared.calendar.FindFreeSlotsRequest\x1a#.api.shared.calendar.FreeSlotsReply\"\x00\x12c\n" +
-	"\x10CreateMyCalendar\x12,.api.shared.calendar.CreateMyCalendarRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12f\n" +
-	"\x0fListMyCalendars\x12).api.shared.calendar.ListCalendarsRequest\x1a&.api.shared.calendar.CalendarPageReply\"\x00\x12]\n" +
-	"\rGetMyCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\".api.shared.calendar.CalendarReply\"\x00\x12a\n" +
-	"\x10UpdateMyCalendar\x12*.api.shared.calendar.UpdateCalendarRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12^\n" +
-	"\x11ArchiveMyCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12_\n" +
-	"\x12ActivateMyCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12n\n" +
+	"\x15ReplaceEventReminders\x12,.api.shared.calendar.ReplaceRemindersRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12\xa6\x01\n" +
+	"\x18CheckManageableConflicts\x12..api.shared.calendar.ManageableFreeBusyRequest\x1a\".api.shared.calendar.ConflictReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/calendar/manage/admin/conflicts\x12\xa7\x01\n" +
+	"\x1aEvaluateManageableFreeBusy\x12..api.shared.calendar.ManageableFreeBusyRequest\x1a\".api.shared.calendar.FreeBusyReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/calendar/manage/admin/freeBusy\x12\xa1\x01\n" +
+	"\x17FindManageableFreeSlots\x12).api.shared.calendar.FindFreeSlotsRequest\x1a#.api.shared.calendar.FreeSlotsReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/calendar/manage/admin/freeSlots\x12\x9c\x01\n" +
+	"\x10CreateMyCalendar\x12,.api.shared.calendar.CreateMyCalendarRequest\x1a\x1f.api.shared.calendar.WriteReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/calendar/manage/my/calendar/create\x12\x99\x01\n" +
+	"\x0fListMyCalendars\x12).api.shared.calendar.ListCalendarsRequest\x1a&.api.shared.calendar.CalendarPageReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/calendar/manage/my/calendars\x12\x96\x01\n" +
+	"\rGetMyCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\".api.shared.calendar.CalendarReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/calendar/manage/my/calendar/detail\x12\x9a\x01\n" +
+	"\x10UpdateMyCalendar\x12*.api.shared.calendar.UpdateCalendarRequest\x1a\x1f.api.shared.calendar.WriteReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/calendar/manage/my/calendar/update\x12\x98\x01\n" +
+	"\x11ArchiveMyCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\x1f.api.shared.calendar.WriteReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/calendar/manage/my/calendar/archive\x12\x9a\x01\n" +
+	"\x12ActivateMyCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\x1f.api.shared.calendar.WriteReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/calendar/manage/my/calendar/activate\x12n\n" +
 	"\x17ListAccessibleCalendars\x12).api.shared.calendar.ListCalendarsRequest\x1a&.api.shared.calendar.CalendarPageReply\"\x00\x12e\n" +
-	"\x15GetAccessibleCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\".api.shared.calendar.CalendarReply\"\x00\x12l\n" +
-	"\x11ListMyOccurrences\x12+.api.shared.calendar.ListOccurrencesRequest\x1a(.api.shared.calendar.OccurrenceListReply\"\x00\x12c\n" +
-	"\x0fGetMyOccurrence\x12(.api.shared.calendar.OccurrenceIDRequest\x1a$.api.shared.calendar.OccurrenceReply\"\x00\x12y\n" +
-	"\x15BatchGetMyOccurrences\x12/.api.shared.calendar.BatchGetOccurrencesRequest\x1a-.api.shared.calendar.BatchGetOccurrencesReply\"\x00\x12t\n" +
-	"\x19ListAccessibleOccurrences\x12+.api.shared.calendar.ListOccurrencesRequest\x1a(.api.shared.calendar.OccurrenceListReply\"\x00\x12k\n" +
-	"\x17GetAccessibleOccurrence\x12(.api.shared.calendar.OccurrenceIDRequest\x1a$.api.shared.calendar.OccurrenceReply\"\x00\x12\x81\x01\n" +
+	"\x15GetAccessibleCalendar\x12&.api.shared.calendar.CalendarIDRequest\x1a\".api.shared.calendar.CalendarReply\"\x00\x12\xa1\x01\n" +
+	"\x11ListMyOccurrences\x12+.api.shared.calendar.ListOccurrencesRequest\x1a(.api.shared.calendar.OccurrenceListReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/calendar/manage/my/occurrences\x12\x9e\x01\n" +
+	"\x0fGetMyOccurrence\x12(.api.shared.calendar.OccurrenceIDRequest\x1a$.api.shared.calendar.OccurrenceReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/calendar/manage/my/occurrence/detail\x12y\n" +
+	"\x15BatchGetMyOccurrences\x12/.api.shared.calendar.BatchGetOccurrencesRequest\x1a-.api.shared.calendar.BatchGetOccurrencesReply\"\x00\x12\xb1\x01\n" +
+	"\x19ListAccessibleOccurrences\x12+.api.shared.calendar.ListOccurrencesRequest\x1a(.api.shared.calendar.OccurrenceListReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/calendar/manage/accessible/occurrences\x12\xae\x01\n" +
+	"\x17GetAccessibleOccurrence\x12(.api.shared.calendar.OccurrenceIDRequest\x1a$.api.shared.calendar.OccurrenceReply\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/calendar/manage/accessible/occurrence/detail\x12\x81\x01\n" +
 	"\x1dBatchGetAccessibleOccurrences\x12/.api.shared.calendar.BatchGetOccurrencesRequest\x1a-.api.shared.calendar.BatchGetOccurrencesReply\"\x00\x12\x88\x01\n" +
-	"#ListAccessibleOccurrencesByAttendee\x125.api.shared.calendar.ListOccurrencesByAttendeeRequest\x1a(.api.shared.calendar.OccurrenceListReply\"\x00\x12[\n" +
-	"\rGetMyFreeBusy\x12$.api.shared.calendar.FreeBusyRequest\x1a\".api.shared.calendar.FreeBusyReply\"\x00\x12k\n" +
+	"#ListAccessibleOccurrencesByAttendee\x125.api.shared.calendar.ListOccurrencesByAttendeeRequest\x1a(.api.shared.calendar.OccurrenceListReply\"\x00\x12\x8d\x01\n" +
+	"\rGetMyFreeBusy\x12$.api.shared.calendar.FreeBusyRequest\x1a\".api.shared.calendar.FreeBusyReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/calendar/manage/my/freeBusy\x12k\n" +
 	"\x1dGetAccessibleCalendarFreeBusy\x12$.api.shared.calendar.FreeBusyRequest\x1a\".api.shared.calendar.FreeBusyReply\"\x00\x12k\n" +
 	"\x1dGetAccessibleAttendeeFreeBusy\x12$.api.shared.calendar.FreeBusyRequest\x1a\".api.shared.calendar.FreeBusyReply\"\x00\x12f\n" +
-	"\x18CheckAccessibleConflicts\x12$.api.shared.calendar.FreeBusyRequest\x1a\".api.shared.calendar.ConflictReply\"\x00\x12n\n" +
-	"\x1aRespondToMyEventInvitation\x12-.api.shared.calendar.RespondInvitationRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12s\n" +
-	"\x1fRespondToMyOccurrenceInvitation\x12-.api.shared.calendar.RespondInvitationRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12k\n" +
-	"\x14RescheduleOccurrence\x120.api.shared.calendar.RescheduleOccurrenceRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12_\n" +
-	"\x10CancelOccurrence\x12(.api.shared.calendar.OccurrenceIDRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12`\n" +
-	"\x11RestoreOccurrence\x12(.api.shared.calendar.OccurrenceIDRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12q\n" +
+	"\x18CheckAccessibleConflicts\x12$.api.shared.calendar.FreeBusyRequest\x1a\".api.shared.calendar.ConflictReply\"\x00\x12\xb0\x01\n" +
+	"\x1aRespondToMyEventInvitation\x12-.api.shared.calendar.RespondInvitationRequest\x1a\x1f.api.shared.calendar.WriteReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/calendar/manage/my/invitation/event/respond\x12\xba\x01\n" +
+	"\x1fRespondToMyOccurrenceInvitation\x12-.api.shared.calendar.RespondInvitationRequest\x1a\x1f.api.shared.calendar.WriteReply\"G\x82\xd3\xe4\x93\x02A:\x01*\"</api/shared/calendar/manage/my/invitation/occurrence/respond\x12k\n" +
+	"\x14RescheduleOccurrence\x120.api.shared.calendar.RescheduleOccurrenceRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12\x9d\x01\n" +
+	"\x10CancelOccurrence\x12(.api.shared.calendar.OccurrenceIDRequest\x1a\x1f.api.shared.calendar.WriteReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/calendar/manage/admin/occurrence/cancel\x12\x9f\x01\n" +
+	"\x11RestoreOccurrence\x12(.api.shared.calendar.OccurrenceIDRequest\x1a\x1f.api.shared.calendar.WriteReply\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/calendar/manage/admin/occurrence/restore\x12q\n" +
 	"\x17UpdateOccurrenceContent\x123.api.shared.calendar.UpdateOccurrenceContentRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12m\n" +
 	"\x1aReplaceOccurrenceAttendees\x12,.api.shared.calendar.ReplaceAttendeesRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12m\n" +
 	"\x1aReplaceOccurrenceReminders\x12,.api.shared.calendar.ReplaceRemindersRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12a\n" +
@@ -109,11 +110,13 @@ const file_shared_calendar_v1_plus_service_proto_rawDesc = "" +
 	"\x15RemoveEventAttachment\x12,.api.shared.calendar.RemoveAttachmentRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12m\n" +
 	"\x1aRemoveOccurrenceAttachment\x12,.api.shared.calendar.RemoveAttachmentRequest\x1a\x1f.api.shared.calendar.WriteReply\"\x00\x12~\n" +
 	"\x1eListManageableEventAttachments\x120.api.shared.calendar.ListEventAttachmentsRequest\x1a(.api.shared.calendar.AttachmentListReply\"\x00\x12\x88\x01\n" +
-	"#ListManageableOccurrenceAttachments\x125.api.shared.calendar.ListOccurrenceAttachmentsRequest\x1a(.api.shared.calendar.AttachmentListReply\"\x00\x12v\n" +
-	"\x16ListMyEventAttachments\x120.api.shared.calendar.ListEventAttachmentsRequest\x1a(.api.shared.calendar.AttachmentListReply\"\x00\x12\x80\x01\n" +
-	"\x1bListMyOccurrenceAttachments\x125.api.shared.calendar.ListOccurrenceAttachmentsRequest\x1a(.api.shared.calendar.AttachmentListReply\"\x00\x12~\n" +
-	"\x1eListAccessibleEventAttachments\x120.api.shared.calendar.ListEventAttachmentsRequest\x1a(.api.shared.calendar.AttachmentListReply\"\x00\x12\x88\x01\n" +
-	"#ListAccessibleOccurrenceAttachments\x125.api.shared.calendar.ListOccurrenceAttachmentsRequest\x1a(.api.shared.calendar.AttachmentListReply\"\x00BT\n" +
+	"#ListManageableOccurrenceAttachments\x125.api.shared.calendar.ListOccurrenceAttachmentsRequest\x1a(.api.shared.calendar.AttachmentListReply\"\x00\x12\xb1\x01\n" +
+	"\x16ListMyEventAttachments\x120.api.shared.calendar.ListEventAttachmentsRequest\x1a(.api.shared.calendar.AttachmentListReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/calendar/manage/my/event/attachments\x12\xc0\x01\n" +
+	"\x1bListMyOccurrenceAttachments\x125.api.shared.calendar.ListOccurrenceAttachmentsRequest\x1a(.api.shared.calendar.AttachmentListReply\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/calendar/manage/my/occurrence/attachments\x12\xc1\x01\n" +
+	"\x1eListAccessibleEventAttachments\x120.api.shared.calendar.ListEventAttachmentsRequest\x1a(.api.shared.calendar.AttachmentListReply\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/calendar/manage/accessible/event/attachments\x12\xd0\x01\n" +
+	"#ListAccessibleOccurrenceAttachments\x125.api.shared.calendar.ListOccurrenceAttachmentsRequest\x1a(.api.shared.calendar.AttachmentListReply\"H\x82\xd3\xe4\x93\x02B:\x01*\"=/api/shared/calendar/manage/accessible/occurrence/attachments\x12\x91\x01\n" +
+	"\rCreateMyEvent\x12'.api.shared.calendar.CreateEventRequest\x1a\x1f.api.shared.calendar.WriteReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/calendar/manage/my/event/create\x12\xac\x01\n" +
+	"\x16RescheduleMyOccurrence\x120.api.shared.calendar.RescheduleOccurrenceRequest\x1a\x1f.api.shared.calendar.WriteReply\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/calendar/manage/my/occurrence/rescheduleBT\n" +
 	"\x13api.shared.calendarP\x01Z;github.com/zhixingdx/public/api/shared/calendar/v1;calendarb\x06proto3"
 
 var file_shared_calendar_v1_plus_service_proto_goTypes = []any{
@@ -275,96 +278,100 @@ var file_shared_calendar_v1_plus_service_proto_depIdxs = []int32{
 	47, // 85: api.shared.calendar.SharedCalendarManagePlus.ListMyOccurrenceAttachments:input_type -> api.shared.calendar.ListOccurrenceAttachmentsRequest
 	46, // 86: api.shared.calendar.SharedCalendarManagePlus.ListAccessibleEventAttachments:input_type -> api.shared.calendar.ListEventAttachmentsRequest
 	47, // 87: api.shared.calendar.SharedCalendarManagePlus.ListAccessibleOccurrenceAttachments:input_type -> api.shared.calendar.ListOccurrenceAttachmentsRequest
-	48, // 88: api.shared.calendar.SharedCalendarManagePlus.CreateCalendar:output_type -> api.shared.calendar.WriteReply
-	48, // 89: api.shared.calendar.SharedCalendarManagePlus.UpdateCalendar:output_type -> api.shared.calendar.WriteReply
-	48, // 90: api.shared.calendar.SharedCalendarManagePlus.ArchiveCalendar:output_type -> api.shared.calendar.WriteReply
-	48, // 91: api.shared.calendar.SharedCalendarManagePlus.ActivateCalendar:output_type -> api.shared.calendar.WriteReply
-	49, // 92: api.shared.calendar.SharedCalendarManagePlus.ListManageableCalendars:output_type -> api.shared.calendar.CalendarPageReply
-	50, // 93: api.shared.calendar.SharedCalendarManagePlus.GetManageableCalendar:output_type -> api.shared.calendar.CalendarReply
-	51, // 94: api.shared.calendar.SharedCalendarManagePlus.ListManageableEvents:output_type -> api.shared.calendar.EventPageReply
-	52, // 95: api.shared.calendar.SharedCalendarManagePlus.GetManageableEvent:output_type -> api.shared.calendar.EventReply
-	53, // 96: api.shared.calendar.SharedCalendarManagePlus.BatchGetManageableEvents:output_type -> api.shared.calendar.BatchGetEventsReply
-	54, // 97: api.shared.calendar.SharedCalendarManagePlus.ReplaySaveEventDraft:output_type -> api.shared.calendar.ReplayEventDraftReply
-	54, // 98: api.shared.calendar.SharedCalendarManagePlus.ReplayStageOccurrenceDraft:output_type -> api.shared.calendar.ReplayEventDraftReply
-	54, // 99: api.shared.calendar.SharedCalendarManagePlus.ReplayStageFollowingDraft:output_type -> api.shared.calendar.ReplayEventDraftReply
-	55, // 100: api.shared.calendar.SharedCalendarManagePlus.SaveEventDraft:output_type -> api.shared.calendar.EventDraftReply
-	55, // 101: api.shared.calendar.SharedCalendarManagePlus.StageOccurrenceDraft:output_type -> api.shared.calendar.EventDraftReply
-	55, // 102: api.shared.calendar.SharedCalendarManagePlus.StageFollowingDraft:output_type -> api.shared.calendar.EventDraftReply
-	55, // 103: api.shared.calendar.SharedCalendarManagePlus.StageCancelFutureDraft:output_type -> api.shared.calendar.EventDraftReply
-	55, // 104: api.shared.calendar.SharedCalendarManagePlus.GetEventDraftByBizCall:output_type -> api.shared.calendar.EventDraftReply
-	56, // 105: api.shared.calendar.SharedCalendarManagePlus.ListManageableEventDrafts:output_type -> api.shared.calendar.EventDraftPageReply
-	57, // 106: api.shared.calendar.SharedCalendarManagePlus.ListManageableDraftOccurrences:output_type -> api.shared.calendar.DraftOccurrenceListReply
-	48, // 107: api.shared.calendar.SharedCalendarManagePlus.PublishEventDraft:output_type -> api.shared.calendar.WriteReply
-	48, // 108: api.shared.calendar.SharedCalendarManagePlus.BatchPublishEventDrafts:output_type -> api.shared.calendar.WriteReply
-	48, // 109: api.shared.calendar.SharedCalendarManagePlus.PublishAllEventDrafts:output_type -> api.shared.calendar.WriteReply
-	48, // 110: api.shared.calendar.SharedCalendarManagePlus.DiscardEventDraft:output_type -> api.shared.calendar.WriteReply
-	58, // 111: api.shared.calendar.SharedCalendarManagePlus.ListManageableOccurrences:output_type -> api.shared.calendar.OccurrenceListReply
-	59, // 112: api.shared.calendar.SharedCalendarManagePlus.GetManageableOccurrence:output_type -> api.shared.calendar.OccurrenceReply
-	60, // 113: api.shared.calendar.SharedCalendarManagePlus.GetOccurrenceSession:output_type -> api.shared.calendar.OccurrenceSessionReply
-	61, // 114: api.shared.calendar.SharedCalendarManagePlus.BatchGetOccurrenceSessions:output_type -> api.shared.calendar.BatchGetOccurrenceSessionsReply
-	60, // 115: api.shared.calendar.SharedCalendarManagePlus.StartOccurrenceSession:output_type -> api.shared.calendar.OccurrenceSessionReply
-	60, // 116: api.shared.calendar.SharedCalendarManagePlus.EndOccurrenceSession:output_type -> api.shared.calendar.OccurrenceSessionReply
-	62, // 117: api.shared.calendar.SharedCalendarManagePlus.BatchGetManageableOccurrences:output_type -> api.shared.calendar.BatchGetOccurrencesReply
-	58, // 118: api.shared.calendar.SharedCalendarManagePlus.ListManageableOccurrencesByAttendee:output_type -> api.shared.calendar.OccurrenceListReply
-	48, // 119: api.shared.calendar.SharedCalendarManagePlus.CreateEvent:output_type -> api.shared.calendar.WriteReply
-	48, // 120: api.shared.calendar.SharedCalendarManagePlus.UpdateEventContent:output_type -> api.shared.calendar.WriteReply
-	48, // 121: api.shared.calendar.SharedCalendarManagePlus.UpdateEventSchedule:output_type -> api.shared.calendar.WriteReply
-	48, // 122: api.shared.calendar.SharedCalendarManagePlus.MoveEventToCalendar:output_type -> api.shared.calendar.WriteReply
-	48, // 123: api.shared.calendar.SharedCalendarManagePlus.CancelEvent:output_type -> api.shared.calendar.WriteReply
-	48, // 124: api.shared.calendar.SharedCalendarManagePlus.RestoreEvent:output_type -> api.shared.calendar.WriteReply
-	63, // 125: api.shared.calendar.SharedCalendarManagePlus.PreviewConvertEvent:output_type -> api.shared.calendar.PreviewReply
-	48, // 126: api.shared.calendar.SharedCalendarManagePlus.ConvertSingleToRecurring:output_type -> api.shared.calendar.WriteReply
-	48, // 127: api.shared.calendar.SharedCalendarManagePlus.ConvertRecurringToSingle:output_type -> api.shared.calendar.WriteReply
-	63, // 128: api.shared.calendar.SharedCalendarManagePlus.PreviewChangeFollowingOccurrences:output_type -> api.shared.calendar.PreviewReply
-	48, // 129: api.shared.calendar.SharedCalendarManagePlus.ChangeFollowingOccurrences:output_type -> api.shared.calendar.WriteReply
-	48, // 130: api.shared.calendar.SharedCalendarManagePlus.ReplaceEventAttendees:output_type -> api.shared.calendar.WriteReply
-	48, // 131: api.shared.calendar.SharedCalendarManagePlus.ReplaceEventReminders:output_type -> api.shared.calendar.WriteReply
-	64, // 132: api.shared.calendar.SharedCalendarManagePlus.CheckManageableConflicts:output_type -> api.shared.calendar.ConflictReply
-	65, // 133: api.shared.calendar.SharedCalendarManagePlus.EvaluateManageableFreeBusy:output_type -> api.shared.calendar.FreeBusyReply
-	66, // 134: api.shared.calendar.SharedCalendarManagePlus.FindManageableFreeSlots:output_type -> api.shared.calendar.FreeSlotsReply
-	48, // 135: api.shared.calendar.SharedCalendarManagePlus.CreateMyCalendar:output_type -> api.shared.calendar.WriteReply
-	49, // 136: api.shared.calendar.SharedCalendarManagePlus.ListMyCalendars:output_type -> api.shared.calendar.CalendarPageReply
-	50, // 137: api.shared.calendar.SharedCalendarManagePlus.GetMyCalendar:output_type -> api.shared.calendar.CalendarReply
-	48, // 138: api.shared.calendar.SharedCalendarManagePlus.UpdateMyCalendar:output_type -> api.shared.calendar.WriteReply
-	48, // 139: api.shared.calendar.SharedCalendarManagePlus.ArchiveMyCalendar:output_type -> api.shared.calendar.WriteReply
-	48, // 140: api.shared.calendar.SharedCalendarManagePlus.ActivateMyCalendar:output_type -> api.shared.calendar.WriteReply
-	49, // 141: api.shared.calendar.SharedCalendarManagePlus.ListAccessibleCalendars:output_type -> api.shared.calendar.CalendarPageReply
-	50, // 142: api.shared.calendar.SharedCalendarManagePlus.GetAccessibleCalendar:output_type -> api.shared.calendar.CalendarReply
-	58, // 143: api.shared.calendar.SharedCalendarManagePlus.ListMyOccurrences:output_type -> api.shared.calendar.OccurrenceListReply
-	59, // 144: api.shared.calendar.SharedCalendarManagePlus.GetMyOccurrence:output_type -> api.shared.calendar.OccurrenceReply
-	62, // 145: api.shared.calendar.SharedCalendarManagePlus.BatchGetMyOccurrences:output_type -> api.shared.calendar.BatchGetOccurrencesReply
-	58, // 146: api.shared.calendar.SharedCalendarManagePlus.ListAccessibleOccurrences:output_type -> api.shared.calendar.OccurrenceListReply
-	59, // 147: api.shared.calendar.SharedCalendarManagePlus.GetAccessibleOccurrence:output_type -> api.shared.calendar.OccurrenceReply
-	62, // 148: api.shared.calendar.SharedCalendarManagePlus.BatchGetAccessibleOccurrences:output_type -> api.shared.calendar.BatchGetOccurrencesReply
-	58, // 149: api.shared.calendar.SharedCalendarManagePlus.ListAccessibleOccurrencesByAttendee:output_type -> api.shared.calendar.OccurrenceListReply
-	65, // 150: api.shared.calendar.SharedCalendarManagePlus.GetMyFreeBusy:output_type -> api.shared.calendar.FreeBusyReply
-	65, // 151: api.shared.calendar.SharedCalendarManagePlus.GetAccessibleCalendarFreeBusy:output_type -> api.shared.calendar.FreeBusyReply
-	65, // 152: api.shared.calendar.SharedCalendarManagePlus.GetAccessibleAttendeeFreeBusy:output_type -> api.shared.calendar.FreeBusyReply
-	64, // 153: api.shared.calendar.SharedCalendarManagePlus.CheckAccessibleConflicts:output_type -> api.shared.calendar.ConflictReply
-	48, // 154: api.shared.calendar.SharedCalendarManagePlus.RespondToMyEventInvitation:output_type -> api.shared.calendar.WriteReply
-	48, // 155: api.shared.calendar.SharedCalendarManagePlus.RespondToMyOccurrenceInvitation:output_type -> api.shared.calendar.WriteReply
-	48, // 156: api.shared.calendar.SharedCalendarManagePlus.RescheduleOccurrence:output_type -> api.shared.calendar.WriteReply
-	48, // 157: api.shared.calendar.SharedCalendarManagePlus.CancelOccurrence:output_type -> api.shared.calendar.WriteReply
-	48, // 158: api.shared.calendar.SharedCalendarManagePlus.RestoreOccurrence:output_type -> api.shared.calendar.WriteReply
-	48, // 159: api.shared.calendar.SharedCalendarManagePlus.UpdateOccurrenceContent:output_type -> api.shared.calendar.WriteReply
-	48, // 160: api.shared.calendar.SharedCalendarManagePlus.ReplaceOccurrenceAttendees:output_type -> api.shared.calendar.WriteReply
-	48, // 161: api.shared.calendar.SharedCalendarManagePlus.ReplaceOccurrenceReminders:output_type -> api.shared.calendar.WriteReply
-	50, // 162: api.shared.calendar.SharedCalendarManagePlus.GetCalendarByBizCall:output_type -> api.shared.calendar.CalendarReply
-	48, // 163: api.shared.calendar.SharedCalendarManagePlus.UpsertCalendarByBizCall:output_type -> api.shared.calendar.WriteReply
-	52, // 164: api.shared.calendar.SharedCalendarManagePlus.GetEventByBizCall:output_type -> api.shared.calendar.EventReply
-	48, // 165: api.shared.calendar.SharedCalendarManagePlus.UpsertEventByBizCall:output_type -> api.shared.calendar.WriteReply
-	48, // 166: api.shared.calendar.SharedCalendarManagePlus.AddEventAttachment:output_type -> api.shared.calendar.WriteReply
-	48, // 167: api.shared.calendar.SharedCalendarManagePlus.AddOccurrenceAttachment:output_type -> api.shared.calendar.WriteReply
-	48, // 168: api.shared.calendar.SharedCalendarManagePlus.RemoveEventAttachment:output_type -> api.shared.calendar.WriteReply
-	48, // 169: api.shared.calendar.SharedCalendarManagePlus.RemoveOccurrenceAttachment:output_type -> api.shared.calendar.WriteReply
-	67, // 170: api.shared.calendar.SharedCalendarManagePlus.ListManageableEventAttachments:output_type -> api.shared.calendar.AttachmentListReply
-	67, // 171: api.shared.calendar.SharedCalendarManagePlus.ListManageableOccurrenceAttachments:output_type -> api.shared.calendar.AttachmentListReply
-	67, // 172: api.shared.calendar.SharedCalendarManagePlus.ListMyEventAttachments:output_type -> api.shared.calendar.AttachmentListReply
-	67, // 173: api.shared.calendar.SharedCalendarManagePlus.ListMyOccurrenceAttachments:output_type -> api.shared.calendar.AttachmentListReply
-	67, // 174: api.shared.calendar.SharedCalendarManagePlus.ListAccessibleEventAttachments:output_type -> api.shared.calendar.AttachmentListReply
-	67, // 175: api.shared.calendar.SharedCalendarManagePlus.ListAccessibleOccurrenceAttachments:output_type -> api.shared.calendar.AttachmentListReply
-	88, // [88:176] is the sub-list for method output_type
-	0,  // [0:88] is the sub-list for method input_type
+	24, // 88: api.shared.calendar.SharedCalendarManagePlus.CreateMyEvent:input_type -> api.shared.calendar.CreateEventRequest
+	39, // 89: api.shared.calendar.SharedCalendarManagePlus.RescheduleMyOccurrence:input_type -> api.shared.calendar.RescheduleOccurrenceRequest
+	48, // 90: api.shared.calendar.SharedCalendarManagePlus.CreateCalendar:output_type -> api.shared.calendar.WriteReply
+	48, // 91: api.shared.calendar.SharedCalendarManagePlus.UpdateCalendar:output_type -> api.shared.calendar.WriteReply
+	48, // 92: api.shared.calendar.SharedCalendarManagePlus.ArchiveCalendar:output_type -> api.shared.calendar.WriteReply
+	48, // 93: api.shared.calendar.SharedCalendarManagePlus.ActivateCalendar:output_type -> api.shared.calendar.WriteReply
+	49, // 94: api.shared.calendar.SharedCalendarManagePlus.ListManageableCalendars:output_type -> api.shared.calendar.CalendarPageReply
+	50, // 95: api.shared.calendar.SharedCalendarManagePlus.GetManageableCalendar:output_type -> api.shared.calendar.CalendarReply
+	51, // 96: api.shared.calendar.SharedCalendarManagePlus.ListManageableEvents:output_type -> api.shared.calendar.EventPageReply
+	52, // 97: api.shared.calendar.SharedCalendarManagePlus.GetManageableEvent:output_type -> api.shared.calendar.EventReply
+	53, // 98: api.shared.calendar.SharedCalendarManagePlus.BatchGetManageableEvents:output_type -> api.shared.calendar.BatchGetEventsReply
+	54, // 99: api.shared.calendar.SharedCalendarManagePlus.ReplaySaveEventDraft:output_type -> api.shared.calendar.ReplayEventDraftReply
+	54, // 100: api.shared.calendar.SharedCalendarManagePlus.ReplayStageOccurrenceDraft:output_type -> api.shared.calendar.ReplayEventDraftReply
+	54, // 101: api.shared.calendar.SharedCalendarManagePlus.ReplayStageFollowingDraft:output_type -> api.shared.calendar.ReplayEventDraftReply
+	55, // 102: api.shared.calendar.SharedCalendarManagePlus.SaveEventDraft:output_type -> api.shared.calendar.EventDraftReply
+	55, // 103: api.shared.calendar.SharedCalendarManagePlus.StageOccurrenceDraft:output_type -> api.shared.calendar.EventDraftReply
+	55, // 104: api.shared.calendar.SharedCalendarManagePlus.StageFollowingDraft:output_type -> api.shared.calendar.EventDraftReply
+	55, // 105: api.shared.calendar.SharedCalendarManagePlus.StageCancelFutureDraft:output_type -> api.shared.calendar.EventDraftReply
+	55, // 106: api.shared.calendar.SharedCalendarManagePlus.GetEventDraftByBizCall:output_type -> api.shared.calendar.EventDraftReply
+	56, // 107: api.shared.calendar.SharedCalendarManagePlus.ListManageableEventDrafts:output_type -> api.shared.calendar.EventDraftPageReply
+	57, // 108: api.shared.calendar.SharedCalendarManagePlus.ListManageableDraftOccurrences:output_type -> api.shared.calendar.DraftOccurrenceListReply
+	48, // 109: api.shared.calendar.SharedCalendarManagePlus.PublishEventDraft:output_type -> api.shared.calendar.WriteReply
+	48, // 110: api.shared.calendar.SharedCalendarManagePlus.BatchPublishEventDrafts:output_type -> api.shared.calendar.WriteReply
+	48, // 111: api.shared.calendar.SharedCalendarManagePlus.PublishAllEventDrafts:output_type -> api.shared.calendar.WriteReply
+	48, // 112: api.shared.calendar.SharedCalendarManagePlus.DiscardEventDraft:output_type -> api.shared.calendar.WriteReply
+	58, // 113: api.shared.calendar.SharedCalendarManagePlus.ListManageableOccurrences:output_type -> api.shared.calendar.OccurrenceListReply
+	59, // 114: api.shared.calendar.SharedCalendarManagePlus.GetManageableOccurrence:output_type -> api.shared.calendar.OccurrenceReply
+	60, // 115: api.shared.calendar.SharedCalendarManagePlus.GetOccurrenceSession:output_type -> api.shared.calendar.OccurrenceSessionReply
+	61, // 116: api.shared.calendar.SharedCalendarManagePlus.BatchGetOccurrenceSessions:output_type -> api.shared.calendar.BatchGetOccurrenceSessionsReply
+	60, // 117: api.shared.calendar.SharedCalendarManagePlus.StartOccurrenceSession:output_type -> api.shared.calendar.OccurrenceSessionReply
+	60, // 118: api.shared.calendar.SharedCalendarManagePlus.EndOccurrenceSession:output_type -> api.shared.calendar.OccurrenceSessionReply
+	62, // 119: api.shared.calendar.SharedCalendarManagePlus.BatchGetManageableOccurrences:output_type -> api.shared.calendar.BatchGetOccurrencesReply
+	58, // 120: api.shared.calendar.SharedCalendarManagePlus.ListManageableOccurrencesByAttendee:output_type -> api.shared.calendar.OccurrenceListReply
+	48, // 121: api.shared.calendar.SharedCalendarManagePlus.CreateEvent:output_type -> api.shared.calendar.WriteReply
+	48, // 122: api.shared.calendar.SharedCalendarManagePlus.UpdateEventContent:output_type -> api.shared.calendar.WriteReply
+	48, // 123: api.shared.calendar.SharedCalendarManagePlus.UpdateEventSchedule:output_type -> api.shared.calendar.WriteReply
+	48, // 124: api.shared.calendar.SharedCalendarManagePlus.MoveEventToCalendar:output_type -> api.shared.calendar.WriteReply
+	48, // 125: api.shared.calendar.SharedCalendarManagePlus.CancelEvent:output_type -> api.shared.calendar.WriteReply
+	48, // 126: api.shared.calendar.SharedCalendarManagePlus.RestoreEvent:output_type -> api.shared.calendar.WriteReply
+	63, // 127: api.shared.calendar.SharedCalendarManagePlus.PreviewConvertEvent:output_type -> api.shared.calendar.PreviewReply
+	48, // 128: api.shared.calendar.SharedCalendarManagePlus.ConvertSingleToRecurring:output_type -> api.shared.calendar.WriteReply
+	48, // 129: api.shared.calendar.SharedCalendarManagePlus.ConvertRecurringToSingle:output_type -> api.shared.calendar.WriteReply
+	63, // 130: api.shared.calendar.SharedCalendarManagePlus.PreviewChangeFollowingOccurrences:output_type -> api.shared.calendar.PreviewReply
+	48, // 131: api.shared.calendar.SharedCalendarManagePlus.ChangeFollowingOccurrences:output_type -> api.shared.calendar.WriteReply
+	48, // 132: api.shared.calendar.SharedCalendarManagePlus.ReplaceEventAttendees:output_type -> api.shared.calendar.WriteReply
+	48, // 133: api.shared.calendar.SharedCalendarManagePlus.ReplaceEventReminders:output_type -> api.shared.calendar.WriteReply
+	64, // 134: api.shared.calendar.SharedCalendarManagePlus.CheckManageableConflicts:output_type -> api.shared.calendar.ConflictReply
+	65, // 135: api.shared.calendar.SharedCalendarManagePlus.EvaluateManageableFreeBusy:output_type -> api.shared.calendar.FreeBusyReply
+	66, // 136: api.shared.calendar.SharedCalendarManagePlus.FindManageableFreeSlots:output_type -> api.shared.calendar.FreeSlotsReply
+	48, // 137: api.shared.calendar.SharedCalendarManagePlus.CreateMyCalendar:output_type -> api.shared.calendar.WriteReply
+	49, // 138: api.shared.calendar.SharedCalendarManagePlus.ListMyCalendars:output_type -> api.shared.calendar.CalendarPageReply
+	50, // 139: api.shared.calendar.SharedCalendarManagePlus.GetMyCalendar:output_type -> api.shared.calendar.CalendarReply
+	48, // 140: api.shared.calendar.SharedCalendarManagePlus.UpdateMyCalendar:output_type -> api.shared.calendar.WriteReply
+	48, // 141: api.shared.calendar.SharedCalendarManagePlus.ArchiveMyCalendar:output_type -> api.shared.calendar.WriteReply
+	48, // 142: api.shared.calendar.SharedCalendarManagePlus.ActivateMyCalendar:output_type -> api.shared.calendar.WriteReply
+	49, // 143: api.shared.calendar.SharedCalendarManagePlus.ListAccessibleCalendars:output_type -> api.shared.calendar.CalendarPageReply
+	50, // 144: api.shared.calendar.SharedCalendarManagePlus.GetAccessibleCalendar:output_type -> api.shared.calendar.CalendarReply
+	58, // 145: api.shared.calendar.SharedCalendarManagePlus.ListMyOccurrences:output_type -> api.shared.calendar.OccurrenceListReply
+	59, // 146: api.shared.calendar.SharedCalendarManagePlus.GetMyOccurrence:output_type -> api.shared.calendar.OccurrenceReply
+	62, // 147: api.shared.calendar.SharedCalendarManagePlus.BatchGetMyOccurrences:output_type -> api.shared.calendar.BatchGetOccurrencesReply
+	58, // 148: api.shared.calendar.SharedCalendarManagePlus.ListAccessibleOccurrences:output_type -> api.shared.calendar.OccurrenceListReply
+	59, // 149: api.shared.calendar.SharedCalendarManagePlus.GetAccessibleOccurrence:output_type -> api.shared.calendar.OccurrenceReply
+	62, // 150: api.shared.calendar.SharedCalendarManagePlus.BatchGetAccessibleOccurrences:output_type -> api.shared.calendar.BatchGetOccurrencesReply
+	58, // 151: api.shared.calendar.SharedCalendarManagePlus.ListAccessibleOccurrencesByAttendee:output_type -> api.shared.calendar.OccurrenceListReply
+	65, // 152: api.shared.calendar.SharedCalendarManagePlus.GetMyFreeBusy:output_type -> api.shared.calendar.FreeBusyReply
+	65, // 153: api.shared.calendar.SharedCalendarManagePlus.GetAccessibleCalendarFreeBusy:output_type -> api.shared.calendar.FreeBusyReply
+	65, // 154: api.shared.calendar.SharedCalendarManagePlus.GetAccessibleAttendeeFreeBusy:output_type -> api.shared.calendar.FreeBusyReply
+	64, // 155: api.shared.calendar.SharedCalendarManagePlus.CheckAccessibleConflicts:output_type -> api.shared.calendar.ConflictReply
+	48, // 156: api.shared.calendar.SharedCalendarManagePlus.RespondToMyEventInvitation:output_type -> api.shared.calendar.WriteReply
+	48, // 157: api.shared.calendar.SharedCalendarManagePlus.RespondToMyOccurrenceInvitation:output_type -> api.shared.calendar.WriteReply
+	48, // 158: api.shared.calendar.SharedCalendarManagePlus.RescheduleOccurrence:output_type -> api.shared.calendar.WriteReply
+	48, // 159: api.shared.calendar.SharedCalendarManagePlus.CancelOccurrence:output_type -> api.shared.calendar.WriteReply
+	48, // 160: api.shared.calendar.SharedCalendarManagePlus.RestoreOccurrence:output_type -> api.shared.calendar.WriteReply
+	48, // 161: api.shared.calendar.SharedCalendarManagePlus.UpdateOccurrenceContent:output_type -> api.shared.calendar.WriteReply
+	48, // 162: api.shared.calendar.SharedCalendarManagePlus.ReplaceOccurrenceAttendees:output_type -> api.shared.calendar.WriteReply
+	48, // 163: api.shared.calendar.SharedCalendarManagePlus.ReplaceOccurrenceReminders:output_type -> api.shared.calendar.WriteReply
+	50, // 164: api.shared.calendar.SharedCalendarManagePlus.GetCalendarByBizCall:output_type -> api.shared.calendar.CalendarReply
+	48, // 165: api.shared.calendar.SharedCalendarManagePlus.UpsertCalendarByBizCall:output_type -> api.shared.calendar.WriteReply
+	52, // 166: api.shared.calendar.SharedCalendarManagePlus.GetEventByBizCall:output_type -> api.shared.calendar.EventReply
+	48, // 167: api.shared.calendar.SharedCalendarManagePlus.UpsertEventByBizCall:output_type -> api.shared.calendar.WriteReply
+	48, // 168: api.shared.calendar.SharedCalendarManagePlus.AddEventAttachment:output_type -> api.shared.calendar.WriteReply
+	48, // 169: api.shared.calendar.SharedCalendarManagePlus.AddOccurrenceAttachment:output_type -> api.shared.calendar.WriteReply
+	48, // 170: api.shared.calendar.SharedCalendarManagePlus.RemoveEventAttachment:output_type -> api.shared.calendar.WriteReply
+	48, // 171: api.shared.calendar.SharedCalendarManagePlus.RemoveOccurrenceAttachment:output_type -> api.shared.calendar.WriteReply
+	67, // 172: api.shared.calendar.SharedCalendarManagePlus.ListManageableEventAttachments:output_type -> api.shared.calendar.AttachmentListReply
+	67, // 173: api.shared.calendar.SharedCalendarManagePlus.ListManageableOccurrenceAttachments:output_type -> api.shared.calendar.AttachmentListReply
+	67, // 174: api.shared.calendar.SharedCalendarManagePlus.ListMyEventAttachments:output_type -> api.shared.calendar.AttachmentListReply
+	67, // 175: api.shared.calendar.SharedCalendarManagePlus.ListMyOccurrenceAttachments:output_type -> api.shared.calendar.AttachmentListReply
+	67, // 176: api.shared.calendar.SharedCalendarManagePlus.ListAccessibleEventAttachments:output_type -> api.shared.calendar.AttachmentListReply
+	67, // 177: api.shared.calendar.SharedCalendarManagePlus.ListAccessibleOccurrenceAttachments:output_type -> api.shared.calendar.AttachmentListReply
+	48, // 178: api.shared.calendar.SharedCalendarManagePlus.CreateMyEvent:output_type -> api.shared.calendar.WriteReply
+	48, // 179: api.shared.calendar.SharedCalendarManagePlus.RescheduleMyOccurrence:output_type -> api.shared.calendar.WriteReply
+	90, // [90:180] is the sub-list for method output_type
+	0,  // [0:90] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

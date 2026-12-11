@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-http v3.0.0
 // - protoc             (unknown)
-// source: shared/resource/v1/plus_portal_service.proto
+// source: shared/resource/v1/plus_service.proto
 
 package resource
 
@@ -17,33 +17,33 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
-const OperationSharedResourcePortalPlusCopyPersonalFile = "/api.shared.resource.SharedResourcePortalPlus/CopyPersonalFile"
-const OperationSharedResourcePortalPlusCreatePersonal = "/api.shared.resource.SharedResourcePortalPlus/CreatePersonal"
-const OperationSharedResourcePortalPlusDownloadFolder = "/api.shared.resource.SharedResourcePortalPlus/DownloadFolder"
-const OperationSharedResourcePortalPlusDownloadLibrary = "/api.shared.resource.SharedResourcePortalPlus/DownloadLibrary"
-const OperationSharedResourcePortalPlusDownloadPersonalFile = "/api.shared.resource.SharedResourcePortalPlus/DownloadPersonalFile"
-const OperationSharedResourcePortalPlusEditPersonal = "/api.shared.resource.SharedResourcePortalPlus/EditPersonal"
-const OperationSharedResourcePortalPlusFinishFileUpload = "/api.shared.resource.SharedResourcePortalPlus/FinishFileUpload"
-const OperationSharedResourcePortalPlusListArchivedCategories = "/api.shared.resource.SharedResourcePortalPlus/ListArchivedCategories"
-const OperationSharedResourcePortalPlusListCategories = "/api.shared.resource.SharedResourcePortalPlus/ListCategories"
-const OperationSharedResourcePortalPlusListLibrary = "/api.shared.resource.SharedResourcePortalPlus/ListLibrary"
-const OperationSharedResourcePortalPlusListManagedLibrary = "/api.shared.resource.SharedResourcePortalPlus/ListManagedLibrary"
-const OperationSharedResourcePortalPlusListMySubmissions = "/api.shared.resource.SharedResourcePortalPlus/ListMySubmissions"
-const OperationSharedResourcePortalPlusListPersonal = "/api.shared.resource.SharedResourcePortalPlus/ListPersonal"
-const OperationSharedResourcePortalPlusOpenNoteSession = "/api.shared.resource.SharedResourcePortalPlus/OpenNoteSession"
-const OperationSharedResourcePortalPlusReadLibrary = "/api.shared.resource.SharedResourcePortalPlus/ReadLibrary"
-const OperationSharedResourcePortalPlusReadPersonal = "/api.shared.resource.SharedResourcePortalPlus/ReadPersonal"
-const OperationSharedResourcePortalPlusRestoreCategory = "/api.shared.resource.SharedResourcePortalPlus/RestoreCategory"
-const OperationSharedResourcePortalPlusRestorePersonal = "/api.shared.resource.SharedResourcePortalPlus/RestorePersonal"
-const OperationSharedResourcePortalPlusSaveCategory = "/api.shared.resource.SharedResourcePortalPlus/SaveCategory"
-const OperationSharedResourcePortalPlusSetPersonalFileTags = "/api.shared.resource.SharedResourcePortalPlus/SetPersonalFileTags"
-const OperationSharedResourcePortalPlusStartFileUpload = "/api.shared.resource.SharedResourcePortalPlus/StartFileUpload"
-const OperationSharedResourcePortalPlusSubmitFile = "/api.shared.resource.SharedResourcePortalPlus/SubmitFile"
-const OperationSharedResourcePortalPlusTrashCategory = "/api.shared.resource.SharedResourcePortalPlus/TrashCategory"
-const OperationSharedResourcePortalPlusTrashPersonal = "/api.shared.resource.SharedResourcePortalPlus/TrashPersonal"
-const OperationSharedResourcePortalPlusWithdrawLibrary = "/api.shared.resource.SharedResourcePortalPlus/WithdrawLibrary"
+const OperationSharedResourceManagePlusCopyPersonalFile = "/api.shared.resource.SharedResourceManagePlus/CopyPersonalFile"
+const OperationSharedResourceManagePlusCreatePersonal = "/api.shared.resource.SharedResourceManagePlus/CreatePersonal"
+const OperationSharedResourceManagePlusDownloadFolder = "/api.shared.resource.SharedResourceManagePlus/DownloadFolder"
+const OperationSharedResourceManagePlusDownloadLibrary = "/api.shared.resource.SharedResourceManagePlus/DownloadLibrary"
+const OperationSharedResourceManagePlusDownloadPersonalFile = "/api.shared.resource.SharedResourceManagePlus/DownloadPersonalFile"
+const OperationSharedResourceManagePlusEditPersonal = "/api.shared.resource.SharedResourceManagePlus/EditPersonal"
+const OperationSharedResourceManagePlusFinishFileUpload = "/api.shared.resource.SharedResourceManagePlus/FinishFileUpload"
+const OperationSharedResourceManagePlusListArchivedCategories = "/api.shared.resource.SharedResourceManagePlus/ListArchivedCategories"
+const OperationSharedResourceManagePlusListCategories = "/api.shared.resource.SharedResourceManagePlus/ListCategories"
+const OperationSharedResourceManagePlusListLibrary = "/api.shared.resource.SharedResourceManagePlus/ListLibrary"
+const OperationSharedResourceManagePlusListManagedLibrary = "/api.shared.resource.SharedResourceManagePlus/ListManagedLibrary"
+const OperationSharedResourceManagePlusListMySubmissions = "/api.shared.resource.SharedResourceManagePlus/ListMySubmissions"
+const OperationSharedResourceManagePlusListPersonal = "/api.shared.resource.SharedResourceManagePlus/ListPersonal"
+const OperationSharedResourceManagePlusOpenNoteSession = "/api.shared.resource.SharedResourceManagePlus/OpenNoteSession"
+const OperationSharedResourceManagePlusReadLibrary = "/api.shared.resource.SharedResourceManagePlus/ReadLibrary"
+const OperationSharedResourceManagePlusReadPersonal = "/api.shared.resource.SharedResourceManagePlus/ReadPersonal"
+const OperationSharedResourceManagePlusRestoreCategory = "/api.shared.resource.SharedResourceManagePlus/RestoreCategory"
+const OperationSharedResourceManagePlusRestorePersonal = "/api.shared.resource.SharedResourceManagePlus/RestorePersonal"
+const OperationSharedResourceManagePlusSaveCategory = "/api.shared.resource.SharedResourceManagePlus/SaveCategory"
+const OperationSharedResourceManagePlusSetPersonalFileTags = "/api.shared.resource.SharedResourceManagePlus/SetPersonalFileTags"
+const OperationSharedResourceManagePlusStartFileUpload = "/api.shared.resource.SharedResourceManagePlus/StartFileUpload"
+const OperationSharedResourceManagePlusSubmitFile = "/api.shared.resource.SharedResourceManagePlus/SubmitFile"
+const OperationSharedResourceManagePlusTrashCategory = "/api.shared.resource.SharedResourceManagePlus/TrashCategory"
+const OperationSharedResourceManagePlusTrashPersonal = "/api.shared.resource.SharedResourceManagePlus/TrashPersonal"
+const OperationSharedResourceManagePlusWithdrawLibrary = "/api.shared.resource.SharedResourceManagePlus/WithdrawLibrary"
 
-type SharedResourcePortalPlusHTTPServer interface {
+type SharedResourceManagePlusHTTPServer interface {
 	// CopyPersonalFile 复制本人文件或目录树。
 	CopyPersonalFile(context.Context, *FileCopyRequest) (*PersonalItem, error)
 	// CreatePersonal 创建本人目录、笔记本、笔记或标签。
@@ -96,42 +96,42 @@ type SharedResourcePortalPlusHTTPServer interface {
 	WithdrawLibrary(context.Context, *WithdrawRequest) (*CommandResult, error)
 }
 
-func RegisterSharedResourcePortalPlusHTTPServer(s *http.Server, srv SharedResourcePortalPlusHTTPServer) {
+func RegisterSharedResourceManagePlusHTTPServer(s *http.Server, srv SharedResourceManagePlusHTTPServer) {
 	r := s.Route("/")
-	r.Handle("POST", "/api/shared/resource/portal/personal/create", _SharedResourcePortalPlus_CreatePersonal0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/personal/edit", _SharedResourcePortalPlus_EditPersonal0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/personal/detail", _SharedResourcePortalPlus_ReadPersonal0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/personal/list", _SharedResourcePortalPlus_ListPersonal0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/personal/trash", _SharedResourcePortalPlus_TrashPersonal0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/personal/restore", _SharedResourcePortalPlus_RestorePersonal0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/file/copy", _SharedResourcePortalPlus_CopyPersonalFile0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/file/tags", _SharedResourcePortalPlus_SetPersonalFileTags0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/file/upload", _SharedResourcePortalPlus_StartFileUpload0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/file/confirm", _SharedResourcePortalPlus_FinishFileUpload0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/file/download", _SharedResourcePortalPlus_DownloadPersonalFile0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/folder/download", _SharedResourcePortalPlus_DownloadFolder0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/note/session", _SharedResourcePortalPlus_OpenNoteSession0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/category/list", _SharedResourcePortalPlus_ListCategories0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/category/save", _SharedResourcePortalPlus_SaveCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/category/trash", _SharedResourcePortalPlus_TrashCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/category/restore", _SharedResourcePortalPlus_RestoreCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/submission/submit", _SharedResourcePortalPlus_SubmitFile0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/submission/list", _SharedResourcePortalPlus_ListMySubmissions0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/library/list", _SharedResourcePortalPlus_ListLibrary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/library/detail", _SharedResourcePortalPlus_ReadLibrary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/library/download", _SharedResourcePortalPlus_DownloadLibrary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/library/manage", _SharedResourcePortalPlus_ListManagedLibrary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/category/archived", _SharedResourcePortalPlus_ListArchivedCategories0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/portal/library/withdraw", _SharedResourcePortalPlus_WithdrawLibrary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/personal/create", _SharedResourceManagePlus_CreatePersonal0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/personal/edit", _SharedResourceManagePlus_EditPersonal0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/personal/detail", _SharedResourceManagePlus_ReadPersonal0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/personal/list", _SharedResourceManagePlus_ListPersonal0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/personal/trash", _SharedResourceManagePlus_TrashPersonal0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/personal/restore", _SharedResourceManagePlus_RestorePersonal0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/file/copy", _SharedResourceManagePlus_CopyPersonalFile0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/file/tags", _SharedResourceManagePlus_SetPersonalFileTags0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/file/upload", _SharedResourceManagePlus_StartFileUpload0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/file/confirm", _SharedResourceManagePlus_FinishFileUpload0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/file/download", _SharedResourceManagePlus_DownloadPersonalFile0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/folder/download", _SharedResourceManagePlus_DownloadFolder0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/note/session", _SharedResourceManagePlus_OpenNoteSession0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/category/list", _SharedResourceManagePlus_ListCategories0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/category/save", _SharedResourceManagePlus_SaveCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/category/trash", _SharedResourceManagePlus_TrashCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/category/restore", _SharedResourceManagePlus_RestoreCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/submission/submit", _SharedResourceManagePlus_SubmitFile0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/submission/list", _SharedResourceManagePlus_ListMySubmissions0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/library/list", _SharedResourceManagePlus_ListLibrary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/library/detail", _SharedResourceManagePlus_ReadLibrary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/library/download", _SharedResourceManagePlus_DownloadLibrary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/library/manage", _SharedResourceManagePlus_ListManagedLibrary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/category/archived", _SharedResourceManagePlus_ListArchivedCategories0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/library/withdraw", _SharedResourceManagePlus_WithdrawLibrary0_HTTP_Handler(srv))
 }
 
-func _SharedResourcePortalPlus_CreatePersonal0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_CreatePersonal0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PersonalWrite
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusCreatePersonal)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusCreatePersonal)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.CreatePersonal(ctx, req.(*PersonalWrite))
 		})
@@ -144,13 +144,13 @@ func _SharedResourcePortalPlus_CreatePersonal0_HTTP_Handler(srv SharedResourcePo
 	}
 }
 
-func _SharedResourcePortalPlus_EditPersonal0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_EditPersonal0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditPersonalRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusEditPersonal)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusEditPersonal)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.EditPersonal(ctx, req.(*EditPersonalRequest))
 		})
@@ -163,13 +163,13 @@ func _SharedResourcePortalPlus_EditPersonal0_HTTP_Handler(srv SharedResourcePort
 	}
 }
 
-func _SharedResourcePortalPlus_ReadPersonal0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_ReadPersonal0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PersonalKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusReadPersonal)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusReadPersonal)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ReadPersonal(ctx, req.(*PersonalKey))
 		})
@@ -182,13 +182,13 @@ func _SharedResourcePortalPlus_ReadPersonal0_HTTP_Handler(srv SharedResourcePort
 	}
 }
 
-func _SharedResourcePortalPlus_ListPersonal0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_ListPersonal0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PersonalSelection
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusListPersonal)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusListPersonal)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListPersonal(ctx, req.(*PersonalSelection))
 		})
@@ -201,13 +201,13 @@ func _SharedResourcePortalPlus_ListPersonal0_HTTP_Handler(srv SharedResourcePort
 	}
 }
 
-func _SharedResourcePortalPlus_TrashPersonal0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_TrashPersonal0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PersonalKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusTrashPersonal)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusTrashPersonal)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.TrashPersonal(ctx, req.(*PersonalKey))
 		})
@@ -220,13 +220,13 @@ func _SharedResourcePortalPlus_TrashPersonal0_HTTP_Handler(srv SharedResourcePor
 	}
 }
 
-func _SharedResourcePortalPlus_RestorePersonal0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_RestorePersonal0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PersonalKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusRestorePersonal)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusRestorePersonal)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.RestorePersonal(ctx, req.(*PersonalKey))
 		})
@@ -239,13 +239,13 @@ func _SharedResourcePortalPlus_RestorePersonal0_HTTP_Handler(srv SharedResourceP
 	}
 }
 
-func _SharedResourcePortalPlus_CopyPersonalFile0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_CopyPersonalFile0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in FileCopyRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusCopyPersonalFile)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusCopyPersonalFile)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.CopyPersonalFile(ctx, req.(*FileCopyRequest))
 		})
@@ -258,13 +258,13 @@ func _SharedResourcePortalPlus_CopyPersonalFile0_HTTP_Handler(srv SharedResource
 	}
 }
 
-func _SharedResourcePortalPlus_SetPersonalFileTags0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_SetPersonalFileTags0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in FileTagRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusSetPersonalFileTags)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusSetPersonalFileTags)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.SetPersonalFileTags(ctx, req.(*FileTagRequest))
 		})
@@ -277,13 +277,13 @@ func _SharedResourcePortalPlus_SetPersonalFileTags0_HTTP_Handler(srv SharedResou
 	}
 }
 
-func _SharedResourcePortalPlus_StartFileUpload0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_StartFileUpload0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in StartUploadRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusStartFileUpload)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusStartFileUpload)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.StartFileUpload(ctx, req.(*StartUploadRequest))
 		})
@@ -296,13 +296,13 @@ func _SharedResourcePortalPlus_StartFileUpload0_HTTP_Handler(srv SharedResourceP
 	}
 }
 
-func _SharedResourcePortalPlus_FinishFileUpload0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_FinishFileUpload0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ResourceKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusFinishFileUpload)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusFinishFileUpload)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.FinishFileUpload(ctx, req.(*ResourceKey))
 		})
@@ -315,13 +315,13 @@ func _SharedResourcePortalPlus_FinishFileUpload0_HTTP_Handler(srv SharedResource
 	}
 }
 
-func _SharedResourcePortalPlus_DownloadPersonalFile0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_DownloadPersonalFile0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ResourceKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusDownloadPersonalFile)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusDownloadPersonalFile)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.DownloadPersonalFile(ctx, req.(*ResourceKey))
 		})
@@ -334,13 +334,13 @@ func _SharedResourcePortalPlus_DownloadPersonalFile0_HTTP_Handler(srv SharedReso
 	}
 }
 
-func _SharedResourcePortalPlus_DownloadFolder0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_DownloadFolder0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ResourceKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusDownloadFolder)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusDownloadFolder)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.DownloadFolder(ctx, req.(*ResourceKey))
 		})
@@ -353,13 +353,13 @@ func _SharedResourcePortalPlus_DownloadFolder0_HTTP_Handler(srv SharedResourcePo
 	}
 }
 
-func _SharedResourcePortalPlus_OpenNoteSession0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_OpenNoteSession0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ResourceKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusOpenNoteSession)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusOpenNoteSession)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.OpenNoteSession(ctx, req.(*ResourceKey))
 		})
@@ -372,13 +372,13 @@ func _SharedResourcePortalPlus_OpenNoteSession0_HTTP_Handler(srv SharedResourceP
 	}
 }
 
-func _SharedResourcePortalPlus_ListCategories0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_ListCategories0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in LibrarySelection
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusListCategories)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusListCategories)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListCategories(ctx, req.(*LibrarySelection))
 		})
@@ -391,13 +391,13 @@ func _SharedResourcePortalPlus_ListCategories0_HTTP_Handler(srv SharedResourcePo
 	}
 }
 
-func _SharedResourcePortalPlus_SaveCategory0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_SaveCategory0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in CategoryInput
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusSaveCategory)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusSaveCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.SaveCategory(ctx, req.(*CategoryInput))
 		})
@@ -410,13 +410,13 @@ func _SharedResourcePortalPlus_SaveCategory0_HTTP_Handler(srv SharedResourcePort
 	}
 }
 
-func _SharedResourcePortalPlus_TrashCategory0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_TrashCategory0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ResourceKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusTrashCategory)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusTrashCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.TrashCategory(ctx, req.(*ResourceKey))
 		})
@@ -429,13 +429,13 @@ func _SharedResourcePortalPlus_TrashCategory0_HTTP_Handler(srv SharedResourcePor
 	}
 }
 
-func _SharedResourcePortalPlus_RestoreCategory0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_RestoreCategory0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ResourceKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusRestoreCategory)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusRestoreCategory)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.RestoreCategory(ctx, req.(*ResourceKey))
 		})
@@ -448,13 +448,13 @@ func _SharedResourcePortalPlus_RestoreCategory0_HTTP_Handler(srv SharedResourceP
 	}
 }
 
-func _SharedResourcePortalPlus_SubmitFile0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_SubmitFile0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in SubmitFileRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusSubmitFile)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusSubmitFile)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.SubmitFile(ctx, req.(*SubmitFileRequest))
 		})
@@ -467,13 +467,13 @@ func _SharedResourcePortalPlus_SubmitFile0_HTTP_Handler(srv SharedResourcePortal
 	}
 }
 
-func _SharedResourcePortalPlus_ListMySubmissions0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_ListMySubmissions0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in LibrarySelection
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusListMySubmissions)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusListMySubmissions)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListMySubmissions(ctx, req.(*LibrarySelection))
 		})
@@ -486,13 +486,13 @@ func _SharedResourcePortalPlus_ListMySubmissions0_HTTP_Handler(srv SharedResourc
 	}
 }
 
-func _SharedResourcePortalPlus_ListLibrary0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_ListLibrary0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in LibrarySelection
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusListLibrary)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusListLibrary)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListLibrary(ctx, req.(*LibrarySelection))
 		})
@@ -505,13 +505,13 @@ func _SharedResourcePortalPlus_ListLibrary0_HTTP_Handler(srv SharedResourcePorta
 	}
 }
 
-func _SharedResourcePortalPlus_ReadLibrary0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_ReadLibrary0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ResourceKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusReadLibrary)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusReadLibrary)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ReadLibrary(ctx, req.(*ResourceKey))
 		})
@@ -524,13 +524,13 @@ func _SharedResourcePortalPlus_ReadLibrary0_HTTP_Handler(srv SharedResourcePorta
 	}
 }
 
-func _SharedResourcePortalPlus_DownloadLibrary0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_DownloadLibrary0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ResourceKey
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusDownloadLibrary)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusDownloadLibrary)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.DownloadLibrary(ctx, req.(*ResourceKey))
 		})
@@ -543,13 +543,13 @@ func _SharedResourcePortalPlus_DownloadLibrary0_HTTP_Handler(srv SharedResourceP
 	}
 }
 
-func _SharedResourcePortalPlus_ListManagedLibrary0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_ListManagedLibrary0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in LibrarySelection
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusListManagedLibrary)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusListManagedLibrary)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListManagedLibrary(ctx, req.(*LibrarySelection))
 		})
@@ -562,13 +562,13 @@ func _SharedResourcePortalPlus_ListManagedLibrary0_HTTP_Handler(srv SharedResour
 	}
 }
 
-func _SharedResourcePortalPlus_ListArchivedCategories0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_ListArchivedCategories0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in LibrarySelection
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusListArchivedCategories)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusListArchivedCategories)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListArchivedCategories(ctx, req.(*LibrarySelection))
 		})
@@ -581,13 +581,13 @@ func _SharedResourcePortalPlus_ListArchivedCategories0_HTTP_Handler(srv SharedRe
 	}
 }
 
-func _SharedResourcePortalPlus_WithdrawLibrary0_HTTP_Handler(srv SharedResourcePortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedResourceManagePlus_WithdrawLibrary0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in WithdrawRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedResourcePortalPlusWithdrawLibrary)
+		http.SetOperation(ctx, OperationSharedResourceManagePlusWithdrawLibrary)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.WithdrawLibrary(ctx, req.(*WithdrawRequest))
 		})
@@ -600,7 +600,7 @@ func _SharedResourcePortalPlus_WithdrawLibrary0_HTTP_Handler(srv SharedResourceP
 	}
 }
 
-type SharedResourcePortalPlusHTTPClient interface {
+type SharedResourceManagePlusHTTPClient interface {
 	// CopyPersonalFile 复制本人文件或目录树。
 	CopyPersonalFile(ctx context.Context, req *FileCopyRequest, opts ...http.CallOption) (rsp *PersonalItem, err error)
 	// CreatePersonal 创建本人目录、笔记本、笔记或标签。
@@ -653,23 +653,23 @@ type SharedResourcePortalPlusHTTPClient interface {
 	WithdrawLibrary(ctx context.Context, req *WithdrawRequest, opts ...http.CallOption) (rsp *CommandResult, err error)
 }
 
-type SharedResourcePortalPlusHTTPClientImpl struct {
+type SharedResourceManagePlusHTTPClientImpl struct {
 	cc *http.Client
 }
 
-func NewSharedResourcePortalPlusHTTPClient(client *http.Client) SharedResourcePortalPlusHTTPClient {
-	return &SharedResourcePortalPlusHTTPClientImpl{client}
+func NewSharedResourceManagePlusHTTPClient(client *http.Client) SharedResourceManagePlusHTTPClient {
+	return &SharedResourceManagePlusHTTPClientImpl{client}
 }
 
 // CopyPersonalFile 复制本人文件或目录树。
-func (c *SharedResourcePortalPlusHTTPClientImpl) CopyPersonalFile(ctx context.Context, in *FileCopyRequest, opts ...http.CallOption) (*PersonalItem, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) CopyPersonalFile(ctx context.Context, in *FileCopyRequest, opts ...http.CallOption) (*PersonalItem, error) {
 	var out PersonalItem
-	pattern := "/api/shared/resource/portal/file/copy"
+	pattern := "/api/shared/resource/manage/file/copy"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusCopyPersonalFile),
+		http.Operation(OperationSharedResourceManagePlusCopyPersonalFile),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -680,14 +680,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) CopyPersonalFile(ctx context.Co
 }
 
 // CreatePersonal 创建本人目录、笔记本、笔记或标签。
-func (c *SharedResourcePortalPlusHTTPClientImpl) CreatePersonal(ctx context.Context, in *PersonalWrite, opts ...http.CallOption) (*PersonalItem, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) CreatePersonal(ctx context.Context, in *PersonalWrite, opts ...http.CallOption) (*PersonalItem, error) {
 	var out PersonalItem
-	pattern := "/api/shared/resource/portal/personal/create"
+	pattern := "/api/shared/resource/manage/personal/create"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusCreatePersonal),
+		http.Operation(OperationSharedResourceManagePlusCreatePersonal),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -698,14 +698,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) CreatePersonal(ctx context.Cont
 }
 
 // DownloadFolder 授权后打包本人目录。
-func (c *SharedResourcePortalPlusHTTPClientImpl) DownloadFolder(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*DownloadPermit, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) DownloadFolder(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*DownloadPermit, error) {
 	var out DownloadPermit
-	pattern := "/api/shared/resource/portal/folder/download"
+	pattern := "/api/shared/resource/manage/folder/download"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusDownloadFolder),
+		http.Operation(OperationSharedResourceManagePlusDownloadFolder),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -716,14 +716,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) DownloadFolder(ctx context.Cont
 }
 
 // DownloadLibrary 按当前员工授权重新签发下载。
-func (c *SharedResourcePortalPlusHTTPClientImpl) DownloadLibrary(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*DownloadPermit, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) DownloadLibrary(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*DownloadPermit, error) {
 	var out DownloadPermit
-	pattern := "/api/shared/resource/portal/library/download"
+	pattern := "/api/shared/resource/manage/library/download"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusDownloadLibrary),
+		http.Operation(OperationSharedResourceManagePlusDownloadLibrary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -734,14 +734,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) DownloadLibrary(ctx context.Con
 }
 
 // DownloadPersonalFile 授权后签发本人文件下载地址。
-func (c *SharedResourcePortalPlusHTTPClientImpl) DownloadPersonalFile(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*DownloadPermit, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) DownloadPersonalFile(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*DownloadPermit, error) {
 	var out DownloadPermit
-	pattern := "/api/shared/resource/portal/file/download"
+	pattern := "/api/shared/resource/manage/file/download"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusDownloadPersonalFile),
+		http.Operation(OperationSharedResourceManagePlusDownloadPersonalFile),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -752,14 +752,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) DownloadPersonalFile(ctx contex
 }
 
 // EditPersonal 本人修改名称、父目录或正文，携带所见版本；可选属性省略即保持原值。
-func (c *SharedResourcePortalPlusHTTPClientImpl) EditPersonal(ctx context.Context, in *EditPersonalRequest, opts ...http.CallOption) (*PersonalItem, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) EditPersonal(ctx context.Context, in *EditPersonalRequest, opts ...http.CallOption) (*PersonalItem, error) {
 	var out PersonalItem
-	pattern := "/api/shared/resource/portal/personal/edit"
+	pattern := "/api/shared/resource/manage/personal/edit"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusEditPersonal),
+		http.Operation(OperationSharedResourceManagePlusEditPersonal),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -770,14 +770,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) EditPersonal(ctx context.Contex
 }
 
 // FinishFileUpload 按回执确认文件并幂等入库。
-func (c *SharedResourcePortalPlusHTTPClientImpl) FinishFileUpload(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*PersonalItem, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) FinishFileUpload(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*PersonalItem, error) {
 	var out PersonalItem
-	pattern := "/api/shared/resource/portal/file/confirm"
+	pattern := "/api/shared/resource/manage/file/confirm"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusFinishFileUpload),
+		http.Operation(OperationSharedResourceManagePlusFinishFileUpload),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -788,14 +788,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) FinishFileUpload(ctx context.Co
 }
 
 // ListArchivedCategories 供分类恢复页面选择已归档的分类。
-func (c *SharedResourcePortalPlusHTTPClientImpl) ListArchivedCategories(ctx context.Context, in *LibrarySelection, opts ...http.CallOption) (*CategoryPage, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) ListArchivedCategories(ctx context.Context, in *LibrarySelection, opts ...http.CallOption) (*CategoryPage, error) {
 	var out CategoryPage
-	pattern := "/api/shared/resource/portal/category/archived"
+	pattern := "/api/shared/resource/manage/category/archived"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusListArchivedCategories),
+		http.Operation(OperationSharedResourceManagePlusListArchivedCategories),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -806,14 +806,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) ListArchivedCategories(ctx cont
 }
 
 // ListCategories 分页查阅本租户资料分类。
-func (c *SharedResourcePortalPlusHTTPClientImpl) ListCategories(ctx context.Context, in *LibrarySelection, opts ...http.CallOption) (*CategoryPage, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) ListCategories(ctx context.Context, in *LibrarySelection, opts ...http.CallOption) (*CategoryPage, error) {
 	var out CategoryPage
-	pattern := "/api/shared/resource/portal/category/list"
+	pattern := "/api/shared/resource/manage/category/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusListCategories),
+		http.Operation(OperationSharedResourceManagePlusListCategories),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -824,14 +824,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) ListCategories(ctx context.Cont
 }
 
 // ListLibrary 读取显式对员工开放的在架资料。
-func (c *SharedResourcePortalPlusHTTPClientImpl) ListLibrary(ctx context.Context, in *LibrarySelection, opts ...http.CallOption) (*LibraryPage, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) ListLibrary(ctx context.Context, in *LibrarySelection, opts ...http.CallOption) (*LibraryPage, error) {
 	var out LibraryPage
-	pattern := "/api/shared/resource/portal/library/list"
+	pattern := "/api/shared/resource/manage/library/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusListLibrary),
+		http.Operation(OperationSharedResourceManagePlusListLibrary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -842,14 +842,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) ListLibrary(ctx context.Context
 }
 
 // ListManagedLibrary 治理所有受众的已上架资料，需要独立的租户管理权限。
-func (c *SharedResourcePortalPlusHTTPClientImpl) ListManagedLibrary(ctx context.Context, in *LibrarySelection, opts ...http.CallOption) (*LibraryPage, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) ListManagedLibrary(ctx context.Context, in *LibrarySelection, opts ...http.CallOption) (*LibraryPage, error) {
 	var out LibraryPage
-	pattern := "/api/shared/resource/portal/library/manage"
+	pattern := "/api/shared/resource/manage/library/manage"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusListManagedLibrary),
+		http.Operation(OperationSharedResourceManagePlusListManagedLibrary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -860,14 +860,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) ListManagedLibrary(ctx context.
 }
 
 // ListMySubmissions 读取本人的投稿进度。
-func (c *SharedResourcePortalPlusHTTPClientImpl) ListMySubmissions(ctx context.Context, in *LibrarySelection, opts ...http.CallOption) (*SubmissionPage, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) ListMySubmissions(ctx context.Context, in *LibrarySelection, opts ...http.CallOption) (*SubmissionPage, error) {
 	var out SubmissionPage
-	pattern := "/api/shared/resource/portal/submission/list"
+	pattern := "/api/shared/resource/manage/submission/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusListMySubmissions),
+		http.Operation(OperationSharedResourceManagePlusListMySubmissions),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -878,14 +878,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) ListMySubmissions(ctx context.C
 }
 
 // ListPersonal 分页读取本人空间、最近记录或回收站。
-func (c *SharedResourcePortalPlusHTTPClientImpl) ListPersonal(ctx context.Context, in *PersonalSelection, opts ...http.CallOption) (*PersonalPage, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) ListPersonal(ctx context.Context, in *PersonalSelection, opts ...http.CallOption) (*PersonalPage, error) {
 	var out PersonalPage
-	pattern := "/api/shared/resource/portal/personal/list"
+	pattern := "/api/shared/resource/manage/personal/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusListPersonal),
+		http.Operation(OperationSharedResourceManagePlusListPersonal),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -896,14 +896,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) ListPersonal(ctx context.Contex
 }
 
 // OpenNoteSession 签发当前主体的协同会话。
-func (c *SharedResourcePortalPlusHTTPClientImpl) OpenNoteSession(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*NoteSession, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) OpenNoteSession(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*NoteSession, error) {
 	var out NoteSession
-	pattern := "/api/shared/resource/portal/note/session"
+	pattern := "/api/shared/resource/manage/note/session"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusOpenNoteSession),
+		http.Operation(OperationSharedResourceManagePlusOpenNoteSession),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -914,14 +914,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) OpenNoteSession(ctx context.Con
 }
 
 // ReadLibrary 读取员工有权查看的确定发布版。
-func (c *SharedResourcePortalPlusHTTPClientImpl) ReadLibrary(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*LibraryItem, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) ReadLibrary(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*LibraryItem, error) {
 	var out LibraryItem
-	pattern := "/api/shared/resource/portal/library/detail"
+	pattern := "/api/shared/resource/manage/library/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusReadLibrary),
+		http.Operation(OperationSharedResourceManagePlusReadLibrary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -932,14 +932,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) ReadLibrary(ctx context.Context
 }
 
 // ReadPersonal 读取本人资源或授权可读的员工笔记。
-func (c *SharedResourcePortalPlusHTTPClientImpl) ReadPersonal(ctx context.Context, in *PersonalKey, opts ...http.CallOption) (*PersonalItem, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) ReadPersonal(ctx context.Context, in *PersonalKey, opts ...http.CallOption) (*PersonalItem, error) {
 	var out PersonalItem
-	pattern := "/api/shared/resource/portal/personal/detail"
+	pattern := "/api/shared/resource/manage/personal/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusReadPersonal),
+		http.Operation(OperationSharedResourceManagePlusReadPersonal),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -950,14 +950,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) ReadPersonal(ctx context.Contex
 }
 
 // RestoreCategory 管理员找回资料分类。
-func (c *SharedResourcePortalPlusHTTPClientImpl) RestoreCategory(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*CategoryItem, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) RestoreCategory(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*CategoryItem, error) {
 	var out CategoryItem
-	pattern := "/api/shared/resource/portal/category/restore"
+	pattern := "/api/shared/resource/manage/category/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusRestoreCategory),
+		http.Operation(OperationSharedResourceManagePlusRestoreCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -968,14 +968,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) RestoreCategory(ctx context.Con
 }
 
 // RestorePersonal 按原归属恢复并校验父资源和名称。
-func (c *SharedResourcePortalPlusHTTPClientImpl) RestorePersonal(ctx context.Context, in *PersonalKey, opts ...http.CallOption) (*PersonalItem, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) RestorePersonal(ctx context.Context, in *PersonalKey, opts ...http.CallOption) (*PersonalItem, error) {
 	var out PersonalItem
-	pattern := "/api/shared/resource/portal/personal/restore"
+	pattern := "/api/shared/resource/manage/personal/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusRestorePersonal),
+		http.Operation(OperationSharedResourceManagePlusRestorePersonal),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -986,14 +986,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) RestorePersonal(ctx context.Con
 }
 
 // SaveCategory 管理员维护组织资料分类。
-func (c *SharedResourcePortalPlusHTTPClientImpl) SaveCategory(ctx context.Context, in *CategoryInput, opts ...http.CallOption) (*CategoryItem, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) SaveCategory(ctx context.Context, in *CategoryInput, opts ...http.CallOption) (*CategoryItem, error) {
 	var out CategoryItem
-	pattern := "/api/shared/resource/portal/category/save"
+	pattern := "/api/shared/resource/manage/category/save"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusSaveCategory),
+		http.Operation(OperationSharedResourceManagePlusSaveCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1004,14 +1004,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) SaveCategory(ctx context.Contex
 }
 
 // SetPersonalFileTags 整批校验本人文件和私有标签。
-func (c *SharedResourcePortalPlusHTTPClientImpl) SetPersonalFileTags(ctx context.Context, in *FileTagRequest, opts ...http.CallOption) (*CommandResult, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) SetPersonalFileTags(ctx context.Context, in *FileTagRequest, opts ...http.CallOption) (*CommandResult, error) {
 	var out CommandResult
-	pattern := "/api/shared/resource/portal/file/tags"
+	pattern := "/api/shared/resource/manage/file/tags"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusSetPersonalFileTags),
+		http.Operation(OperationSharedResourceManagePlusSetPersonalFileTags),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1022,14 +1022,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) SetPersonalFileTags(ctx context
 }
 
 // StartFileUpload 创建本人私有上传回执。
-func (c *SharedResourcePortalPlusHTTPClientImpl) StartFileUpload(ctx context.Context, in *StartUploadRequest, opts ...http.CallOption) (*UploadPermit, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) StartFileUpload(ctx context.Context, in *StartUploadRequest, opts ...http.CallOption) (*UploadPermit, error) {
 	var out UploadPermit
-	pattern := "/api/shared/resource/portal/file/upload"
+	pattern := "/api/shared/resource/manage/file/upload"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusStartFileUpload),
+		http.Operation(OperationSharedResourceManagePlusStartFileUpload),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1040,14 +1040,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) StartFileUpload(ctx context.Con
 }
 
 // SubmitFile 固定本人文件并送审。
-func (c *SharedResourcePortalPlusHTTPClientImpl) SubmitFile(ctx context.Context, in *SubmitFileRequest, opts ...http.CallOption) (*SubmissionItem, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) SubmitFile(ctx context.Context, in *SubmitFileRequest, opts ...http.CallOption) (*SubmissionItem, error) {
 	var out SubmissionItem
-	pattern := "/api/shared/resource/portal/submission/submit"
+	pattern := "/api/shared/resource/manage/submission/submit"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusSubmitFile),
+		http.Operation(OperationSharedResourceManagePlusSubmitFile),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1058,14 +1058,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) SubmitFile(ctx context.Context,
 }
 
 // TrashCategory 管理员归档空分类。
-func (c *SharedResourcePortalPlusHTTPClientImpl) TrashCategory(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*CommandResult, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) TrashCategory(ctx context.Context, in *ResourceKey, opts ...http.CallOption) (*CommandResult, error) {
 	var out CommandResult
-	pattern := "/api/shared/resource/portal/category/trash"
+	pattern := "/api/shared/resource/manage/category/trash"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusTrashCategory),
+		http.Operation(OperationSharedResourceManagePlusTrashCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1076,14 +1076,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) TrashCategory(ctx context.Conte
 }
 
 // TrashPersonal 将本人资源连同子目录或笔记本内笔记移入回收站（业务软回收，不物理删除）。
-func (c *SharedResourcePortalPlusHTTPClientImpl) TrashPersonal(ctx context.Context, in *PersonalKey, opts ...http.CallOption) (*CommandResult, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) TrashPersonal(ctx context.Context, in *PersonalKey, opts ...http.CallOption) (*CommandResult, error) {
 	var out CommandResult
-	pattern := "/api/shared/resource/portal/personal/trash"
+	pattern := "/api/shared/resource/manage/personal/trash"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusTrashPersonal),
+		http.Operation(OperationSharedResourceManagePlusTrashPersonal),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1094,14 +1094,14 @@ func (c *SharedResourcePortalPlusHTTPClientImpl) TrashPersonal(ctx context.Conte
 }
 
 // WithdrawLibrary 管理员按当前条目版本下架资料。
-func (c *SharedResourcePortalPlusHTTPClientImpl) WithdrawLibrary(ctx context.Context, in *WithdrawRequest, opts ...http.CallOption) (*CommandResult, error) {
+func (c *SharedResourceManagePlusHTTPClientImpl) WithdrawLibrary(ctx context.Context, in *WithdrawRequest, opts ...http.CallOption) (*CommandResult, error) {
 	var out CommandResult
-	pattern := "/api/shared/resource/portal/library/withdraw"
+	pattern := "/api/shared/resource/manage/library/withdraw"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourcePortalPlusWithdrawLibrary),
+		http.Operation(OperationSharedResourceManagePlusWithdrawLibrary),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

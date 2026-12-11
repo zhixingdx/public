@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-http v3.0.0
 // - protoc             (unknown)
-// source: shared/calendar/v1/plus_portal_service.proto
+// source: shared/calendar/v1/plus_service.proto
 
 package calendar
 
@@ -17,53 +17,53 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
-const OperationSharedCalendarPortalPlusActivateCalendar = "/api.shared.calendar.SharedCalendarPortalPlus/ActivateCalendar"
-const OperationSharedCalendarPortalPlusActivateMyCalendar = "/api.shared.calendar.SharedCalendarPortalPlus/ActivateMyCalendar"
-const OperationSharedCalendarPortalPlusArchiveCalendar = "/api.shared.calendar.SharedCalendarPortalPlus/ArchiveCalendar"
-const OperationSharedCalendarPortalPlusArchiveMyCalendar = "/api.shared.calendar.SharedCalendarPortalPlus/ArchiveMyCalendar"
-const OperationSharedCalendarPortalPlusCancelEvent = "/api.shared.calendar.SharedCalendarPortalPlus/CancelEvent"
-const OperationSharedCalendarPortalPlusCancelOccurrence = "/api.shared.calendar.SharedCalendarPortalPlus/CancelOccurrence"
-const OperationSharedCalendarPortalPlusCheckManageableConflicts = "/api.shared.calendar.SharedCalendarPortalPlus/CheckManageableConflicts"
-const OperationSharedCalendarPortalPlusCreateCalendar = "/api.shared.calendar.SharedCalendarPortalPlus/CreateCalendar"
-const OperationSharedCalendarPortalPlusCreateMyCalendar = "/api.shared.calendar.SharedCalendarPortalPlus/CreateMyCalendar"
-const OperationSharedCalendarPortalPlusCreateMyEvent = "/api.shared.calendar.SharedCalendarPortalPlus/CreateMyEvent"
-const OperationSharedCalendarPortalPlusDiscardEventDraft = "/api.shared.calendar.SharedCalendarPortalPlus/DiscardEventDraft"
-const OperationSharedCalendarPortalPlusEvaluateManageableFreeBusy = "/api.shared.calendar.SharedCalendarPortalPlus/EvaluateManageableFreeBusy"
-const OperationSharedCalendarPortalPlusFindManageableFreeSlots = "/api.shared.calendar.SharedCalendarPortalPlus/FindManageableFreeSlots"
-const OperationSharedCalendarPortalPlusGetAccessibleOccurrence = "/api.shared.calendar.SharedCalendarPortalPlus/GetAccessibleOccurrence"
-const OperationSharedCalendarPortalPlusGetEventDraftByBizCall = "/api.shared.calendar.SharedCalendarPortalPlus/GetEventDraftByBizCall"
-const OperationSharedCalendarPortalPlusGetManageableCalendar = "/api.shared.calendar.SharedCalendarPortalPlus/GetManageableCalendar"
-const OperationSharedCalendarPortalPlusGetManageableEvent = "/api.shared.calendar.SharedCalendarPortalPlus/GetManageableEvent"
-const OperationSharedCalendarPortalPlusGetManageableOccurrence = "/api.shared.calendar.SharedCalendarPortalPlus/GetManageableOccurrence"
-const OperationSharedCalendarPortalPlusGetMyCalendar = "/api.shared.calendar.SharedCalendarPortalPlus/GetMyCalendar"
-const OperationSharedCalendarPortalPlusGetMyFreeBusy = "/api.shared.calendar.SharedCalendarPortalPlus/GetMyFreeBusy"
-const OperationSharedCalendarPortalPlusGetMyOccurrence = "/api.shared.calendar.SharedCalendarPortalPlus/GetMyOccurrence"
-const OperationSharedCalendarPortalPlusListAccessibleEventAttachments = "/api.shared.calendar.SharedCalendarPortalPlus/ListAccessibleEventAttachments"
-const OperationSharedCalendarPortalPlusListAccessibleOccurrenceAttachments = "/api.shared.calendar.SharedCalendarPortalPlus/ListAccessibleOccurrenceAttachments"
-const OperationSharedCalendarPortalPlusListAccessibleOccurrences = "/api.shared.calendar.SharedCalendarPortalPlus/ListAccessibleOccurrences"
-const OperationSharedCalendarPortalPlusListManageableCalendars = "/api.shared.calendar.SharedCalendarPortalPlus/ListManageableCalendars"
-const OperationSharedCalendarPortalPlusListManageableDraftOccurrences = "/api.shared.calendar.SharedCalendarPortalPlus/ListManageableDraftOccurrences"
-const OperationSharedCalendarPortalPlusListManageableEventDrafts = "/api.shared.calendar.SharedCalendarPortalPlus/ListManageableEventDrafts"
-const OperationSharedCalendarPortalPlusListManageableEvents = "/api.shared.calendar.SharedCalendarPortalPlus/ListManageableEvents"
-const OperationSharedCalendarPortalPlusListManageableOccurrences = "/api.shared.calendar.SharedCalendarPortalPlus/ListManageableOccurrences"
-const OperationSharedCalendarPortalPlusListMyCalendars = "/api.shared.calendar.SharedCalendarPortalPlus/ListMyCalendars"
-const OperationSharedCalendarPortalPlusListMyEventAttachments = "/api.shared.calendar.SharedCalendarPortalPlus/ListMyEventAttachments"
-const OperationSharedCalendarPortalPlusListMyOccurrenceAttachments = "/api.shared.calendar.SharedCalendarPortalPlus/ListMyOccurrenceAttachments"
-const OperationSharedCalendarPortalPlusListMyOccurrences = "/api.shared.calendar.SharedCalendarPortalPlus/ListMyOccurrences"
-const OperationSharedCalendarPortalPlusPublishAllEventDrafts = "/api.shared.calendar.SharedCalendarPortalPlus/PublishAllEventDrafts"
-const OperationSharedCalendarPortalPlusRescheduleMyOccurrence = "/api.shared.calendar.SharedCalendarPortalPlus/RescheduleMyOccurrence"
-const OperationSharedCalendarPortalPlusRespondToMyEventInvitation = "/api.shared.calendar.SharedCalendarPortalPlus/RespondToMyEventInvitation"
-const OperationSharedCalendarPortalPlusRespondToMyOccurrenceInvitation = "/api.shared.calendar.SharedCalendarPortalPlus/RespondToMyOccurrenceInvitation"
-const OperationSharedCalendarPortalPlusRestoreEvent = "/api.shared.calendar.SharedCalendarPortalPlus/RestoreEvent"
-const OperationSharedCalendarPortalPlusRestoreOccurrence = "/api.shared.calendar.SharedCalendarPortalPlus/RestoreOccurrence"
-const OperationSharedCalendarPortalPlusSaveEventDraft = "/api.shared.calendar.SharedCalendarPortalPlus/SaveEventDraft"
-const OperationSharedCalendarPortalPlusStageCancelFutureDraft = "/api.shared.calendar.SharedCalendarPortalPlus/StageCancelFutureDraft"
-const OperationSharedCalendarPortalPlusStageFollowingDraft = "/api.shared.calendar.SharedCalendarPortalPlus/StageFollowingDraft"
-const OperationSharedCalendarPortalPlusStageOccurrenceDraft = "/api.shared.calendar.SharedCalendarPortalPlus/StageOccurrenceDraft"
-const OperationSharedCalendarPortalPlusUpdateCalendar = "/api.shared.calendar.SharedCalendarPortalPlus/UpdateCalendar"
-const OperationSharedCalendarPortalPlusUpdateMyCalendar = "/api.shared.calendar.SharedCalendarPortalPlus/UpdateMyCalendar"
+const OperationSharedCalendarManagePlusActivateCalendar = "/api.shared.calendar.SharedCalendarManagePlus/ActivateCalendar"
+const OperationSharedCalendarManagePlusActivateMyCalendar = "/api.shared.calendar.SharedCalendarManagePlus/ActivateMyCalendar"
+const OperationSharedCalendarManagePlusArchiveCalendar = "/api.shared.calendar.SharedCalendarManagePlus/ArchiveCalendar"
+const OperationSharedCalendarManagePlusArchiveMyCalendar = "/api.shared.calendar.SharedCalendarManagePlus/ArchiveMyCalendar"
+const OperationSharedCalendarManagePlusCancelEvent = "/api.shared.calendar.SharedCalendarManagePlus/CancelEvent"
+const OperationSharedCalendarManagePlusCancelOccurrence = "/api.shared.calendar.SharedCalendarManagePlus/CancelOccurrence"
+const OperationSharedCalendarManagePlusCheckManageableConflicts = "/api.shared.calendar.SharedCalendarManagePlus/CheckManageableConflicts"
+const OperationSharedCalendarManagePlusCreateCalendar = "/api.shared.calendar.SharedCalendarManagePlus/CreateCalendar"
+const OperationSharedCalendarManagePlusCreateMyCalendar = "/api.shared.calendar.SharedCalendarManagePlus/CreateMyCalendar"
+const OperationSharedCalendarManagePlusCreateMyEvent = "/api.shared.calendar.SharedCalendarManagePlus/CreateMyEvent"
+const OperationSharedCalendarManagePlusDiscardEventDraft = "/api.shared.calendar.SharedCalendarManagePlus/DiscardEventDraft"
+const OperationSharedCalendarManagePlusEvaluateManageableFreeBusy = "/api.shared.calendar.SharedCalendarManagePlus/EvaluateManageableFreeBusy"
+const OperationSharedCalendarManagePlusFindManageableFreeSlots = "/api.shared.calendar.SharedCalendarManagePlus/FindManageableFreeSlots"
+const OperationSharedCalendarManagePlusGetAccessibleOccurrence = "/api.shared.calendar.SharedCalendarManagePlus/GetAccessibleOccurrence"
+const OperationSharedCalendarManagePlusGetEventDraftByBizCall = "/api.shared.calendar.SharedCalendarManagePlus/GetEventDraftByBizCall"
+const OperationSharedCalendarManagePlusGetManageableCalendar = "/api.shared.calendar.SharedCalendarManagePlus/GetManageableCalendar"
+const OperationSharedCalendarManagePlusGetManageableEvent = "/api.shared.calendar.SharedCalendarManagePlus/GetManageableEvent"
+const OperationSharedCalendarManagePlusGetManageableOccurrence = "/api.shared.calendar.SharedCalendarManagePlus/GetManageableOccurrence"
+const OperationSharedCalendarManagePlusGetMyCalendar = "/api.shared.calendar.SharedCalendarManagePlus/GetMyCalendar"
+const OperationSharedCalendarManagePlusGetMyFreeBusy = "/api.shared.calendar.SharedCalendarManagePlus/GetMyFreeBusy"
+const OperationSharedCalendarManagePlusGetMyOccurrence = "/api.shared.calendar.SharedCalendarManagePlus/GetMyOccurrence"
+const OperationSharedCalendarManagePlusListAccessibleEventAttachments = "/api.shared.calendar.SharedCalendarManagePlus/ListAccessibleEventAttachments"
+const OperationSharedCalendarManagePlusListAccessibleOccurrenceAttachments = "/api.shared.calendar.SharedCalendarManagePlus/ListAccessibleOccurrenceAttachments"
+const OperationSharedCalendarManagePlusListAccessibleOccurrences = "/api.shared.calendar.SharedCalendarManagePlus/ListAccessibleOccurrences"
+const OperationSharedCalendarManagePlusListManageableCalendars = "/api.shared.calendar.SharedCalendarManagePlus/ListManageableCalendars"
+const OperationSharedCalendarManagePlusListManageableDraftOccurrences = "/api.shared.calendar.SharedCalendarManagePlus/ListManageableDraftOccurrences"
+const OperationSharedCalendarManagePlusListManageableEventDrafts = "/api.shared.calendar.SharedCalendarManagePlus/ListManageableEventDrafts"
+const OperationSharedCalendarManagePlusListManageableEvents = "/api.shared.calendar.SharedCalendarManagePlus/ListManageableEvents"
+const OperationSharedCalendarManagePlusListManageableOccurrences = "/api.shared.calendar.SharedCalendarManagePlus/ListManageableOccurrences"
+const OperationSharedCalendarManagePlusListMyCalendars = "/api.shared.calendar.SharedCalendarManagePlus/ListMyCalendars"
+const OperationSharedCalendarManagePlusListMyEventAttachments = "/api.shared.calendar.SharedCalendarManagePlus/ListMyEventAttachments"
+const OperationSharedCalendarManagePlusListMyOccurrenceAttachments = "/api.shared.calendar.SharedCalendarManagePlus/ListMyOccurrenceAttachments"
+const OperationSharedCalendarManagePlusListMyOccurrences = "/api.shared.calendar.SharedCalendarManagePlus/ListMyOccurrences"
+const OperationSharedCalendarManagePlusPublishAllEventDrafts = "/api.shared.calendar.SharedCalendarManagePlus/PublishAllEventDrafts"
+const OperationSharedCalendarManagePlusRescheduleMyOccurrence = "/api.shared.calendar.SharedCalendarManagePlus/RescheduleMyOccurrence"
+const OperationSharedCalendarManagePlusRespondToMyEventInvitation = "/api.shared.calendar.SharedCalendarManagePlus/RespondToMyEventInvitation"
+const OperationSharedCalendarManagePlusRespondToMyOccurrenceInvitation = "/api.shared.calendar.SharedCalendarManagePlus/RespondToMyOccurrenceInvitation"
+const OperationSharedCalendarManagePlusRestoreEvent = "/api.shared.calendar.SharedCalendarManagePlus/RestoreEvent"
+const OperationSharedCalendarManagePlusRestoreOccurrence = "/api.shared.calendar.SharedCalendarManagePlus/RestoreOccurrence"
+const OperationSharedCalendarManagePlusSaveEventDraft = "/api.shared.calendar.SharedCalendarManagePlus/SaveEventDraft"
+const OperationSharedCalendarManagePlusStageCancelFutureDraft = "/api.shared.calendar.SharedCalendarManagePlus/StageCancelFutureDraft"
+const OperationSharedCalendarManagePlusStageFollowingDraft = "/api.shared.calendar.SharedCalendarManagePlus/StageFollowingDraft"
+const OperationSharedCalendarManagePlusStageOccurrenceDraft = "/api.shared.calendar.SharedCalendarManagePlus/StageOccurrenceDraft"
+const OperationSharedCalendarManagePlusUpdateCalendar = "/api.shared.calendar.SharedCalendarManagePlus/UpdateCalendar"
+const OperationSharedCalendarManagePlusUpdateMyCalendar = "/api.shared.calendar.SharedCalendarManagePlus/UpdateMyCalendar"
 
-type SharedCalendarPortalPlusHTTPServer interface {
+type SharedCalendarManagePlusHTTPServer interface {
 	// ActivateCalendar 重新启用管理范围内已归档的日历。
 	ActivateCalendar(context.Context, *CalendarIDRequest) (*WriteReply, error)
 	// ActivateMyCalendar 重新启用当前登录主体拥有的已归档日历。
@@ -157,651 +157,62 @@ type SharedCalendarPortalPlusHTTPServer interface {
 	UpdateMyCalendar(context.Context, *UpdateCalendarRequest) (*WriteReply, error)
 }
 
-func RegisterSharedCalendarPortalPlusHTTPServer(s *http.Server, srv SharedCalendarPortalPlusHTTPServer) {
+func RegisterSharedCalendarManagePlusHTTPServer(s *http.Server, srv SharedCalendarManagePlusHTTPServer) {
 	r := s.Route("/")
-	r.Handle("POST", "/api/shared/calendar/portal/my/calendars", _SharedCalendarPortalPlus_ListMyCalendars0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/calendar/detail", _SharedCalendarPortalPlus_GetMyCalendar0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/occurrences", _SharedCalendarPortalPlus_ListMyOccurrences0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/occurrence/detail", _SharedCalendarPortalPlus_GetMyOccurrence0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/freeBusy", _SharedCalendarPortalPlus_GetMyFreeBusy0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/accessible/occurrences", _SharedCalendarPortalPlus_ListAccessibleOccurrences0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/accessible/occurrence/detail", _SharedCalendarPortalPlus_GetAccessibleOccurrence0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/event/attachments", _SharedCalendarPortalPlus_ListMyEventAttachments0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/occurrence/attachments", _SharedCalendarPortalPlus_ListMyOccurrenceAttachments0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/accessible/event/attachments", _SharedCalendarPortalPlus_ListAccessibleEventAttachments0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/accessible/occurrence/attachments", _SharedCalendarPortalPlus_ListAccessibleOccurrenceAttachments0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/calendar/create", _SharedCalendarPortalPlus_CreateMyCalendar0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/calendar/update", _SharedCalendarPortalPlus_UpdateMyCalendar0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/calendar/archive", _SharedCalendarPortalPlus_ArchiveMyCalendar0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/calendar/activate", _SharedCalendarPortalPlus_ActivateMyCalendar0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/event/create", _SharedCalendarPortalPlus_CreateMyEvent0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/occurrence/reschedule", _SharedCalendarPortalPlus_RescheduleMyOccurrence0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/invitation/event/respond", _SharedCalendarPortalPlus_RespondToMyEventInvitation0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/my/invitation/occurrence/respond", _SharedCalendarPortalPlus_RespondToMyOccurrenceInvitation0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/calendars", _SharedCalendarPortalPlus_ListManageableCalendars0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/calendar/detail", _SharedCalendarPortalPlus_GetManageableCalendar0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/events", _SharedCalendarPortalPlus_ListManageableEvents0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/event/detail", _SharedCalendarPortalPlus_GetManageableEvent0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/occurrences", _SharedCalendarPortalPlus_ListManageableOccurrences0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/occurrence/detail", _SharedCalendarPortalPlus_GetManageableOccurrence0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/draft/detail", _SharedCalendarPortalPlus_GetEventDraftByBizCall0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/drafts", _SharedCalendarPortalPlus_ListManageableEventDrafts0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/draft/occurrences", _SharedCalendarPortalPlus_ListManageableDraftOccurrences0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/freeBusy", _SharedCalendarPortalPlus_EvaluateManageableFreeBusy0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/freeSlots", _SharedCalendarPortalPlus_FindManageableFreeSlots0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/conflicts", _SharedCalendarPortalPlus_CheckManageableConflicts0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/calendar/create", _SharedCalendarPortalPlus_CreateCalendar0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/calendar/update", _SharedCalendarPortalPlus_UpdateCalendar0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/calendar/archive", _SharedCalendarPortalPlus_ArchiveCalendar0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/calendar/activate", _SharedCalendarPortalPlus_ActivateCalendar0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/draft/save", _SharedCalendarPortalPlus_SaveEventDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/draft/stageOccurrence", _SharedCalendarPortalPlus_StageOccurrenceDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/draft/stageFollowing", _SharedCalendarPortalPlus_StageFollowingDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/draft/stageCancelFuture", _SharedCalendarPortalPlus_StageCancelFutureDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/draft/discard", _SharedCalendarPortalPlus_DiscardEventDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/event/cancel", _SharedCalendarPortalPlus_CancelEvent0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/occurrence/cancel", _SharedCalendarPortalPlus_CancelOccurrence0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/draft/publishAll", _SharedCalendarPortalPlus_PublishAllEventDrafts0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/event/restore", _SharedCalendarPortalPlus_RestoreEvent0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/calendar/portal/admin/occurrence/restore", _SharedCalendarPortalPlus_RestoreOccurrence0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/calendar/create", _SharedCalendarManagePlus_CreateCalendar0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/calendar/update", _SharedCalendarManagePlus_UpdateCalendar0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/calendar/archive", _SharedCalendarManagePlus_ArchiveCalendar0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/calendar/activate", _SharedCalendarManagePlus_ActivateCalendar0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/calendars", _SharedCalendarManagePlus_ListManageableCalendars0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/calendar/detail", _SharedCalendarManagePlus_GetManageableCalendar0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/events", _SharedCalendarManagePlus_ListManageableEvents0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/event/detail", _SharedCalendarManagePlus_GetManageableEvent0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/draft/save", _SharedCalendarManagePlus_SaveEventDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/draft/stageOccurrence", _SharedCalendarManagePlus_StageOccurrenceDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/draft/stageFollowing", _SharedCalendarManagePlus_StageFollowingDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/draft/stageCancelFuture", _SharedCalendarManagePlus_StageCancelFutureDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/draft/detail", _SharedCalendarManagePlus_GetEventDraftByBizCall0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/drafts", _SharedCalendarManagePlus_ListManageableEventDrafts0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/draft/occurrences", _SharedCalendarManagePlus_ListManageableDraftOccurrences0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/draft/publishAll", _SharedCalendarManagePlus_PublishAllEventDrafts0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/draft/discard", _SharedCalendarManagePlus_DiscardEventDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/occurrences", _SharedCalendarManagePlus_ListManageableOccurrences0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/occurrence/detail", _SharedCalendarManagePlus_GetManageableOccurrence0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/event/cancel", _SharedCalendarManagePlus_CancelEvent0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/event/restore", _SharedCalendarManagePlus_RestoreEvent0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/conflicts", _SharedCalendarManagePlus_CheckManageableConflicts0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/freeBusy", _SharedCalendarManagePlus_EvaluateManageableFreeBusy0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/freeSlots", _SharedCalendarManagePlus_FindManageableFreeSlots0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/calendar/create", _SharedCalendarManagePlus_CreateMyCalendar0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/calendars", _SharedCalendarManagePlus_ListMyCalendars0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/calendar/detail", _SharedCalendarManagePlus_GetMyCalendar0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/calendar/update", _SharedCalendarManagePlus_UpdateMyCalendar0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/calendar/archive", _SharedCalendarManagePlus_ArchiveMyCalendar0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/calendar/activate", _SharedCalendarManagePlus_ActivateMyCalendar0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/occurrences", _SharedCalendarManagePlus_ListMyOccurrences0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/occurrence/detail", _SharedCalendarManagePlus_GetMyOccurrence0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/accessible/occurrences", _SharedCalendarManagePlus_ListAccessibleOccurrences0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/accessible/occurrence/detail", _SharedCalendarManagePlus_GetAccessibleOccurrence0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/freeBusy", _SharedCalendarManagePlus_GetMyFreeBusy0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/invitation/event/respond", _SharedCalendarManagePlus_RespondToMyEventInvitation0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/invitation/occurrence/respond", _SharedCalendarManagePlus_RespondToMyOccurrenceInvitation0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/occurrence/cancel", _SharedCalendarManagePlus_CancelOccurrence0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/admin/occurrence/restore", _SharedCalendarManagePlus_RestoreOccurrence0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/event/attachments", _SharedCalendarManagePlus_ListMyEventAttachments0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/occurrence/attachments", _SharedCalendarManagePlus_ListMyOccurrenceAttachments0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/accessible/event/attachments", _SharedCalendarManagePlus_ListAccessibleEventAttachments0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/accessible/occurrence/attachments", _SharedCalendarManagePlus_ListAccessibleOccurrenceAttachments0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/event/create", _SharedCalendarManagePlus_CreateMyEvent0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/calendar/manage/my/occurrence/reschedule", _SharedCalendarManagePlus_RescheduleMyOccurrence0_HTTP_Handler(srv))
 }
 
-func _SharedCalendarPortalPlus_ListMyCalendars0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListCalendarsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusListMyCalendars)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListMyCalendars(ctx, req.(*ListCalendarsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CalendarPageReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_GetMyCalendar0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in CalendarIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusGetMyCalendar)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetMyCalendar(ctx, req.(*CalendarIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CalendarReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_ListMyOccurrences0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListOccurrencesRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusListMyOccurrences)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListMyOccurrences(ctx, req.(*ListOccurrencesRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*OccurrenceListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_GetMyOccurrence0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OccurrenceIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusGetMyOccurrence)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetMyOccurrence(ctx, req.(*OccurrenceIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*OccurrenceReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_GetMyFreeBusy0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in FreeBusyRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusGetMyFreeBusy)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetMyFreeBusy(ctx, req.(*FreeBusyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*FreeBusyReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_ListAccessibleOccurrences0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListOccurrencesRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusListAccessibleOccurrences)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListAccessibleOccurrences(ctx, req.(*ListOccurrencesRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*OccurrenceListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_GetAccessibleOccurrence0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OccurrenceIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusGetAccessibleOccurrence)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetAccessibleOccurrence(ctx, req.(*OccurrenceIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*OccurrenceReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_ListMyEventAttachments0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListEventAttachmentsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusListMyEventAttachments)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListMyEventAttachments(ctx, req.(*ListEventAttachmentsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AttachmentListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_ListMyOccurrenceAttachments0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListOccurrenceAttachmentsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusListMyOccurrenceAttachments)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListMyOccurrenceAttachments(ctx, req.(*ListOccurrenceAttachmentsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AttachmentListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_ListAccessibleEventAttachments0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListEventAttachmentsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusListAccessibleEventAttachments)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListAccessibleEventAttachments(ctx, req.(*ListEventAttachmentsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AttachmentListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_ListAccessibleOccurrenceAttachments0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListOccurrenceAttachmentsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusListAccessibleOccurrenceAttachments)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListAccessibleOccurrenceAttachments(ctx, req.(*ListOccurrenceAttachmentsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AttachmentListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_CreateMyCalendar0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in CreateMyCalendarRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusCreateMyCalendar)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CreateMyCalendar(ctx, req.(*CreateMyCalendarRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*WriteReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_UpdateMyCalendar0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in UpdateCalendarRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusUpdateMyCalendar)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.UpdateMyCalendar(ctx, req.(*UpdateCalendarRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*WriteReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_ArchiveMyCalendar0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in CalendarIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusArchiveMyCalendar)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ArchiveMyCalendar(ctx, req.(*CalendarIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*WriteReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_ActivateMyCalendar0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in CalendarIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusActivateMyCalendar)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ActivateMyCalendar(ctx, req.(*CalendarIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*WriteReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_CreateMyEvent0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in CreateEventRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusCreateMyEvent)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CreateMyEvent(ctx, req.(*CreateEventRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*WriteReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_RescheduleMyOccurrence0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RescheduleOccurrenceRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusRescheduleMyOccurrence)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RescheduleMyOccurrence(ctx, req.(*RescheduleOccurrenceRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*WriteReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_RespondToMyEventInvitation0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RespondInvitationRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusRespondToMyEventInvitation)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RespondToMyEventInvitation(ctx, req.(*RespondInvitationRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*WriteReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_RespondToMyOccurrenceInvitation0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RespondInvitationRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusRespondToMyOccurrenceInvitation)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RespondToMyOccurrenceInvitation(ctx, req.(*RespondInvitationRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*WriteReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_ListManageableCalendars0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListCalendarsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusListManageableCalendars)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListManageableCalendars(ctx, req.(*ListCalendarsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CalendarPageReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_GetManageableCalendar0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in CalendarIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusGetManageableCalendar)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetManageableCalendar(ctx, req.(*CalendarIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CalendarReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_ListManageableEvents0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListEventsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusListManageableEvents)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListManageableEvents(ctx, req.(*ListEventsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*EventPageReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_GetManageableEvent0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EventIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusGetManageableEvent)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetManageableEvent(ctx, req.(*EventIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*EventReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_ListManageableOccurrences0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListOccurrencesRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusListManageableOccurrences)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListManageableOccurrences(ctx, req.(*ListOccurrencesRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*OccurrenceListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_GetManageableOccurrence0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OccurrenceIDRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusGetManageableOccurrence)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetManageableOccurrence(ctx, req.(*OccurrenceIDRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*OccurrenceReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_GetEventDraftByBizCall0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in BizCallRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusGetEventDraftByBizCall)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetEventDraftByBizCall(ctx, req.(*BizCallRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*EventDraftReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_ListManageableEventDrafts0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListEventDraftsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusListManageableEventDrafts)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListManageableEventDrafts(ctx, req.(*ListEventDraftsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*EventDraftPageReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_ListManageableDraftOccurrences0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListDraftOccurrencesRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusListManageableDraftOccurrences)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListManageableDraftOccurrences(ctx, req.(*ListDraftOccurrencesRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*DraftOccurrenceListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_EvaluateManageableFreeBusy0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ManageableFreeBusyRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusEvaluateManageableFreeBusy)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EvaluateManageableFreeBusy(ctx, req.(*ManageableFreeBusyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*FreeBusyReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_FindManageableFreeSlots0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in FindFreeSlotsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusFindManageableFreeSlots)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.FindManageableFreeSlots(ctx, req.(*FindFreeSlotsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*FreeSlotsReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_CheckManageableConflicts0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ManageableFreeBusyRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusCheckManageableConflicts)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CheckManageableConflicts(ctx, req.(*ManageableFreeBusyRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ConflictReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedCalendarPortalPlus_CreateCalendar0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_CreateCalendar0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in CreateCalendarRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusCreateCalendar)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusCreateCalendar)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.CreateCalendar(ctx, req.(*CreateCalendarRequest))
 		})
@@ -814,13 +225,13 @@ func _SharedCalendarPortalPlus_CreateCalendar0_HTTP_Handler(srv SharedCalendarPo
 	}
 }
 
-func _SharedCalendarPortalPlus_UpdateCalendar0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_UpdateCalendar0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in UpdateCalendarRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusUpdateCalendar)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusUpdateCalendar)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.UpdateCalendar(ctx, req.(*UpdateCalendarRequest))
 		})
@@ -833,13 +244,13 @@ func _SharedCalendarPortalPlus_UpdateCalendar0_HTTP_Handler(srv SharedCalendarPo
 	}
 }
 
-func _SharedCalendarPortalPlus_ArchiveCalendar0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_ArchiveCalendar0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in CalendarIDRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusArchiveCalendar)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusArchiveCalendar)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ArchiveCalendar(ctx, req.(*CalendarIDRequest))
 		})
@@ -852,13 +263,13 @@ func _SharedCalendarPortalPlus_ArchiveCalendar0_HTTP_Handler(srv SharedCalendarP
 	}
 }
 
-func _SharedCalendarPortalPlus_ActivateCalendar0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_ActivateCalendar0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in CalendarIDRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusActivateCalendar)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusActivateCalendar)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ActivateCalendar(ctx, req.(*CalendarIDRequest))
 		})
@@ -871,13 +282,89 @@ func _SharedCalendarPortalPlus_ActivateCalendar0_HTTP_Handler(srv SharedCalendar
 	}
 }
 
-func _SharedCalendarPortalPlus_SaveEventDraft0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_ListManageableCalendars0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListCalendarsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusListManageableCalendars)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListManageableCalendars(ctx, req.(*ListCalendarsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CalendarPageReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_GetManageableCalendar0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CalendarIDRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusGetManageableCalendar)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetManageableCalendar(ctx, req.(*CalendarIDRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CalendarReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_ListManageableEvents0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListEventsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusListManageableEvents)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListManageableEvents(ctx, req.(*ListEventsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EventPageReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_GetManageableEvent0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EventIDRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusGetManageableEvent)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetManageableEvent(ctx, req.(*EventIDRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EventReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_SaveEventDraft0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in SaveEventDraftRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusSaveEventDraft)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusSaveEventDraft)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.SaveEventDraft(ctx, req.(*SaveEventDraftRequest))
 		})
@@ -890,13 +377,13 @@ func _SharedCalendarPortalPlus_SaveEventDraft0_HTTP_Handler(srv SharedCalendarPo
 	}
 }
 
-func _SharedCalendarPortalPlus_StageOccurrenceDraft0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_StageOccurrenceDraft0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in StageOccurrenceDraftRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusStageOccurrenceDraft)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusStageOccurrenceDraft)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.StageOccurrenceDraft(ctx, req.(*StageOccurrenceDraftRequest))
 		})
@@ -909,13 +396,13 @@ func _SharedCalendarPortalPlus_StageOccurrenceDraft0_HTTP_Handler(srv SharedCale
 	}
 }
 
-func _SharedCalendarPortalPlus_StageFollowingDraft0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_StageFollowingDraft0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in StageFollowingDraftRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusStageFollowingDraft)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusStageFollowingDraft)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.StageFollowingDraft(ctx, req.(*StageFollowingDraftRequest))
 		})
@@ -928,13 +415,13 @@ func _SharedCalendarPortalPlus_StageFollowingDraft0_HTTP_Handler(srv SharedCalen
 	}
 }
 
-func _SharedCalendarPortalPlus_StageCancelFutureDraft0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_StageCancelFutureDraft0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in StageCancelFutureDraftRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusStageCancelFutureDraft)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusStageCancelFutureDraft)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.StageCancelFutureDraft(ctx, req.(*StageCancelFutureDraftRequest))
 		})
@@ -947,70 +434,70 @@ func _SharedCalendarPortalPlus_StageCancelFutureDraft0_HTTP_Handler(srv SharedCa
 	}
 }
 
-func _SharedCalendarPortalPlus_DiscardEventDraft0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_GetEventDraftByBizCall0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in DiscardEventDraftRequest
+		var in BizCallRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusDiscardEventDraft)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusGetEventDraftByBizCall)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DiscardEventDraft(ctx, req.(*DiscardEventDraftRequest))
+			return srv.GetEventDraftByBizCall(ctx, req.(*BizCallRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*WriteReply)
+		reply := out.(*EventDraftReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedCalendarPortalPlus_CancelEvent0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_ListManageableEventDrafts0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in EventIDRequest
+		var in ListEventDraftsRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusCancelEvent)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusListManageableEventDrafts)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CancelEvent(ctx, req.(*EventIDRequest))
+			return srv.ListManageableEventDrafts(ctx, req.(*ListEventDraftsRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*WriteReply)
+		reply := out.(*EventDraftPageReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedCalendarPortalPlus_CancelOccurrence0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_ListManageableDraftOccurrences0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OccurrenceIDRequest
+		var in ListDraftOccurrencesRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusCancelOccurrence)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusListManageableDraftOccurrences)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CancelOccurrence(ctx, req.(*OccurrenceIDRequest))
+			return srv.ListManageableDraftOccurrences(ctx, req.(*ListDraftOccurrencesRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*WriteReply)
+		reply := out.(*DraftOccurrenceListReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedCalendarPortalPlus_PublishAllEventDrafts0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_PublishAllEventDrafts0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PublishAllEventDraftsRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusPublishAllEventDrafts)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusPublishAllEventDrafts)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.PublishAllEventDrafts(ctx, req.(*PublishAllEventDraftsRequest))
 		})
@@ -1023,13 +510,89 @@ func _SharedCalendarPortalPlus_PublishAllEventDrafts0_HTTP_Handler(srv SharedCal
 	}
 }
 
-func _SharedCalendarPortalPlus_RestoreEvent0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_DiscardEventDraft0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DiscardEventDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusDiscardEventDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DiscardEventDraft(ctx, req.(*DiscardEventDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WriteReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_ListManageableOccurrences0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListOccurrencesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusListManageableOccurrences)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListManageableOccurrences(ctx, req.(*ListOccurrencesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OccurrenceListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_GetManageableOccurrence0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OccurrenceIDRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusGetManageableOccurrence)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetManageableOccurrence(ctx, req.(*OccurrenceIDRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OccurrenceReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_CancelEvent0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EventIDRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusRestoreEvent)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusCancelEvent)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CancelEvent(ctx, req.(*EventIDRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WriteReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_RestoreEvent0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EventIDRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusRestoreEvent)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.RestoreEvent(ctx, req.(*EventIDRequest))
 		})
@@ -1042,13 +605,336 @@ func _SharedCalendarPortalPlus_RestoreEvent0_HTTP_Handler(srv SharedCalendarPort
 	}
 }
 
-func _SharedCalendarPortalPlus_RestoreOccurrence0_HTTP_Handler(srv SharedCalendarPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedCalendarManagePlus_CheckManageableConflicts0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ManageableFreeBusyRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusCheckManageableConflicts)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CheckManageableConflicts(ctx, req.(*ManageableFreeBusyRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ConflictReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_EvaluateManageableFreeBusy0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ManageableFreeBusyRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusEvaluateManageableFreeBusy)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EvaluateManageableFreeBusy(ctx, req.(*ManageableFreeBusyRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FreeBusyReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_FindManageableFreeSlots0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in FindFreeSlotsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusFindManageableFreeSlots)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.FindManageableFreeSlots(ctx, req.(*FindFreeSlotsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FreeSlotsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_CreateMyCalendar0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CreateMyCalendarRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusCreateMyCalendar)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CreateMyCalendar(ctx, req.(*CreateMyCalendarRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WriteReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_ListMyCalendars0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListCalendarsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusListMyCalendars)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyCalendars(ctx, req.(*ListCalendarsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CalendarPageReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_GetMyCalendar0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CalendarIDRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusGetMyCalendar)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyCalendar(ctx, req.(*CalendarIDRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CalendarReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_UpdateMyCalendar0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UpdateCalendarRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusUpdateMyCalendar)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UpdateMyCalendar(ctx, req.(*UpdateCalendarRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WriteReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_ArchiveMyCalendar0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CalendarIDRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusArchiveMyCalendar)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ArchiveMyCalendar(ctx, req.(*CalendarIDRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WriteReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_ActivateMyCalendar0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CalendarIDRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusActivateMyCalendar)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateMyCalendar(ctx, req.(*CalendarIDRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WriteReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_ListMyOccurrences0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListOccurrencesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusListMyOccurrences)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyOccurrences(ctx, req.(*ListOccurrencesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OccurrenceListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_GetMyOccurrence0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OccurrenceIDRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedCalendarPortalPlusRestoreOccurrence)
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusGetMyOccurrence)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyOccurrence(ctx, req.(*OccurrenceIDRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OccurrenceReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_ListAccessibleOccurrences0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListOccurrencesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusListAccessibleOccurrences)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListAccessibleOccurrences(ctx, req.(*ListOccurrencesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OccurrenceListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_GetAccessibleOccurrence0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OccurrenceIDRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusGetAccessibleOccurrence)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetAccessibleOccurrence(ctx, req.(*OccurrenceIDRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OccurrenceReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_GetMyFreeBusy0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in FreeBusyRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusGetMyFreeBusy)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyFreeBusy(ctx, req.(*FreeBusyRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FreeBusyReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_RespondToMyEventInvitation0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RespondInvitationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusRespondToMyEventInvitation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RespondToMyEventInvitation(ctx, req.(*RespondInvitationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WriteReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_RespondToMyOccurrenceInvitation0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RespondInvitationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusRespondToMyOccurrenceInvitation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RespondToMyOccurrenceInvitation(ctx, req.(*RespondInvitationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WriteReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_CancelOccurrence0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OccurrenceIDRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusCancelOccurrence)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CancelOccurrence(ctx, req.(*OccurrenceIDRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WriteReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_RestoreOccurrence0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OccurrenceIDRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusRestoreOccurrence)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.RestoreOccurrence(ctx, req.(*OccurrenceIDRequest))
 		})
@@ -1061,7 +947,121 @@ func _SharedCalendarPortalPlus_RestoreOccurrence0_HTTP_Handler(srv SharedCalenda
 	}
 }
 
-type SharedCalendarPortalPlusHTTPClient interface {
+func _SharedCalendarManagePlus_ListMyEventAttachments0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListEventAttachmentsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusListMyEventAttachments)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyEventAttachments(ctx, req.(*ListEventAttachmentsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AttachmentListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_ListMyOccurrenceAttachments0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListOccurrenceAttachmentsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusListMyOccurrenceAttachments)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyOccurrenceAttachments(ctx, req.(*ListOccurrenceAttachmentsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AttachmentListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_ListAccessibleEventAttachments0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListEventAttachmentsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusListAccessibleEventAttachments)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListAccessibleEventAttachments(ctx, req.(*ListEventAttachmentsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AttachmentListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_ListAccessibleOccurrenceAttachments0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListOccurrenceAttachmentsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusListAccessibleOccurrenceAttachments)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListAccessibleOccurrenceAttachments(ctx, req.(*ListOccurrenceAttachmentsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AttachmentListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_CreateMyEvent0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CreateEventRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusCreateMyEvent)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CreateMyEvent(ctx, req.(*CreateEventRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WriteReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCalendarManagePlus_RescheduleMyOccurrence0_HTTP_Handler(srv SharedCalendarManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RescheduleOccurrenceRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCalendarManagePlusRescheduleMyOccurrence)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RescheduleMyOccurrence(ctx, req.(*RescheduleOccurrenceRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WriteReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+type SharedCalendarManagePlusHTTPClient interface {
 	// ActivateCalendar 重新启用管理范围内已归档的日历。
 	ActivateCalendar(ctx context.Context, req *CalendarIDRequest, opts ...http.CallOption) (rsp *WriteReply, err error)
 	// ActivateMyCalendar 重新启用当前登录主体拥有的已归档日历。
@@ -1155,23 +1155,23 @@ type SharedCalendarPortalPlusHTTPClient interface {
 	UpdateMyCalendar(ctx context.Context, req *UpdateCalendarRequest, opts ...http.CallOption) (rsp *WriteReply, err error)
 }
 
-type SharedCalendarPortalPlusHTTPClientImpl struct {
+type SharedCalendarManagePlusHTTPClientImpl struct {
 	cc *http.Client
 }
 
-func NewSharedCalendarPortalPlusHTTPClient(client *http.Client) SharedCalendarPortalPlusHTTPClient {
-	return &SharedCalendarPortalPlusHTTPClientImpl{client}
+func NewSharedCalendarManagePlusHTTPClient(client *http.Client) SharedCalendarManagePlusHTTPClient {
+	return &SharedCalendarManagePlusHTTPClientImpl{client}
 }
 
 // ActivateCalendar 重新启用管理范围内已归档的日历。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ActivateCalendar(ctx context.Context, in *CalendarIDRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ActivateCalendar(ctx context.Context, in *CalendarIDRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/admin/calendar/activate"
+	pattern := "/api/shared/calendar/manage/admin/calendar/activate"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusActivateCalendar),
+		http.Operation(OperationSharedCalendarManagePlusActivateCalendar),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1182,14 +1182,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ActivateCalendar(ctx context.Co
 }
 
 // ActivateMyCalendar 重新启用当前登录主体拥有的已归档日历。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ActivateMyCalendar(ctx context.Context, in *CalendarIDRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ActivateMyCalendar(ctx context.Context, in *CalendarIDRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/my/calendar/activate"
+	pattern := "/api/shared/calendar/manage/my/calendar/activate"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusActivateMyCalendar),
+		http.Operation(OperationSharedCalendarManagePlusActivateMyCalendar),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1200,14 +1200,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ActivateMyCalendar(ctx context.
 }
 
 // ArchiveCalendar 归档管理范围内的日历，使其退出正常使用状态。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ArchiveCalendar(ctx context.Context, in *CalendarIDRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ArchiveCalendar(ctx context.Context, in *CalendarIDRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/admin/calendar/archive"
+	pattern := "/api/shared/calendar/manage/admin/calendar/archive"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusArchiveCalendar),
+		http.Operation(OperationSharedCalendarManagePlusArchiveCalendar),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1218,14 +1218,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ArchiveCalendar(ctx context.Con
 }
 
 // ArchiveMyCalendar 归档当前登录主体拥有的个人日历。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ArchiveMyCalendar(ctx context.Context, in *CalendarIDRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ArchiveMyCalendar(ctx context.Context, in *CalendarIDRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/my/calendar/archive"
+	pattern := "/api/shared/calendar/manage/my/calendar/archive"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusArchiveMyCalendar),
+		http.Operation(OperationSharedCalendarManagePlusArchiveMyCalendar),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1236,14 +1236,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ArchiveMyCalendar(ctx context.C
 }
 
 // CancelEvent 取消整个 Event family 及其后续可见实例。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) CancelEvent(ctx context.Context, in *EventIDRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) CancelEvent(ctx context.Context, in *EventIDRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/admin/event/cancel"
+	pattern := "/api/shared/calendar/manage/admin/event/cancel"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusCancelEvent),
+		http.Operation(OperationSharedCalendarManagePlusCancelEvent),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1254,14 +1254,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) CancelEvent(ctx context.Context
 }
 
 // CancelOccurrence 仅取消指定日程实例并保留系列其他实例。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) CancelOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) CancelOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/admin/occurrence/cancel"
+	pattern := "/api/shared/calendar/manage/admin/occurrence/cancel"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusCancelOccurrence),
+		http.Operation(OperationSharedCalendarManagePlusCancelOccurrence),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1272,14 +1272,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) CancelOccurrence(ctx context.Co
 }
 
 // CheckManageableConflicts 检查管理范围内资源和参与者的时间冲突。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) CheckManageableConflicts(ctx context.Context, in *ManageableFreeBusyRequest, opts ...http.CallOption) (*ConflictReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) CheckManageableConflicts(ctx context.Context, in *ManageableFreeBusyRequest, opts ...http.CallOption) (*ConflictReply, error) {
 	var out ConflictReply
-	pattern := "/api/shared/calendar/portal/admin/conflicts"
+	pattern := "/api/shared/calendar/manage/admin/conflicts"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusCheckManageableConflicts),
+		http.Operation(OperationSharedCalendarManagePlusCheckManageableConflicts),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1290,14 +1290,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) CheckManageableConflicts(ctx co
 }
 
 // CreateCalendar 在管理范围内创建一个日历。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) CreateCalendar(ctx context.Context, in *CreateCalendarRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) CreateCalendar(ctx context.Context, in *CreateCalendarRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/admin/calendar/create"
+	pattern := "/api/shared/calendar/manage/admin/calendar/create"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusCreateCalendar),
+		http.Operation(OperationSharedCalendarManagePlusCreateCalendar),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1308,14 +1308,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) CreateCalendar(ctx context.Cont
 }
 
 // CreateMyCalendar 为当前登录主体创建个人日历。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) CreateMyCalendar(ctx context.Context, in *CreateMyCalendarRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) CreateMyCalendar(ctx context.Context, in *CreateMyCalendarRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/my/calendar/create"
+	pattern := "/api/shared/calendar/manage/my/calendar/create"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusCreateMyCalendar),
+		http.Operation(OperationSharedCalendarManagePlusCreateMyCalendar),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1326,14 +1326,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) CreateMyCalendar(ctx context.Co
 }
 
 // CreateMyEvent 在指定日历中创建单次或重复 Event family。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) CreateMyEvent(ctx context.Context, in *CreateEventRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) CreateMyEvent(ctx context.Context, in *CreateEventRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/my/event/create"
+	pattern := "/api/shared/calendar/manage/my/event/create"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusCreateMyEvent),
+		http.Operation(OperationSharedCalendarManagePlusCreateMyEvent),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1344,14 +1344,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) CreateMyEvent(ctx context.Conte
 }
 
 // DiscardEventDraft 丢弃待发布修订，保持正式 Event 原样。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) DiscardEventDraft(ctx context.Context, in *DiscardEventDraftRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) DiscardEventDraft(ctx context.Context, in *DiscardEventDraftRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/admin/draft/discard"
+	pattern := "/api/shared/calendar/manage/admin/draft/discard"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusDiscardEventDraft),
+		http.Operation(OperationSharedCalendarManagePlusDiscardEventDraft),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1362,14 +1362,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) DiscardEventDraft(ctx context.C
 }
 
 // EvaluateManageableFreeBusy 计算管理范围内资源和参与者的忙闲区间。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) EvaluateManageableFreeBusy(ctx context.Context, in *ManageableFreeBusyRequest, opts ...http.CallOption) (*FreeBusyReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) EvaluateManageableFreeBusy(ctx context.Context, in *ManageableFreeBusyRequest, opts ...http.CallOption) (*FreeBusyReply, error) {
 	var out FreeBusyReply
-	pattern := "/api/shared/calendar/portal/admin/freeBusy"
+	pattern := "/api/shared/calendar/manage/admin/freeBusy"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusEvaluateManageableFreeBusy),
+		http.Operation(OperationSharedCalendarManagePlusEvaluateManageableFreeBusy),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1380,14 +1380,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) EvaluateManageableFreeBusy(ctx 
 }
 
 // FindManageableFreeSlots 在管理范围和给定约束内查找可用时间段。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) FindManageableFreeSlots(ctx context.Context, in *FindFreeSlotsRequest, opts ...http.CallOption) (*FreeSlotsReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) FindManageableFreeSlots(ctx context.Context, in *FindFreeSlotsRequest, opts ...http.CallOption) (*FreeSlotsReply, error) {
 	var out FreeSlotsReply
-	pattern := "/api/shared/calendar/portal/admin/freeSlots"
+	pattern := "/api/shared/calendar/manage/admin/freeSlots"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusFindManageableFreeSlots),
+		http.Operation(OperationSharedCalendarManagePlusFindManageableFreeSlots),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1398,14 +1398,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) FindManageableFreeSlots(ctx con
 }
 
 // GetAccessibleOccurrence 获取当前登录主体有权访问的单个日程实例。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) GetAccessibleOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...http.CallOption) (*OccurrenceReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) GetAccessibleOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...http.CallOption) (*OccurrenceReply, error) {
 	var out OccurrenceReply
-	pattern := "/api/shared/calendar/portal/accessible/occurrence/detail"
+	pattern := "/api/shared/calendar/manage/accessible/occurrence/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusGetAccessibleOccurrence),
+		http.Operation(OperationSharedCalendarManagePlusGetAccessibleOccurrence),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1416,14 +1416,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) GetAccessibleOccurrence(ctx con
 }
 
 // GetEventDraftByBizCall 按稳定业务键读取待发布修订。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) GetEventDraftByBizCall(ctx context.Context, in *BizCallRequest, opts ...http.CallOption) (*EventDraftReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) GetEventDraftByBizCall(ctx context.Context, in *BizCallRequest, opts ...http.CallOption) (*EventDraftReply, error) {
 	var out EventDraftReply
-	pattern := "/api/shared/calendar/portal/admin/draft/detail"
+	pattern := "/api/shared/calendar/manage/admin/draft/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusGetEventDraftByBizCall),
+		http.Operation(OperationSharedCalendarManagePlusGetEventDraftByBizCall),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1434,14 +1434,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) GetEventDraftByBizCall(ctx cont
 }
 
 // GetManageableCalendar 获取当前调用者具有管理权限的单个日历。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) GetManageableCalendar(ctx context.Context, in *CalendarIDRequest, opts ...http.CallOption) (*CalendarReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) GetManageableCalendar(ctx context.Context, in *CalendarIDRequest, opts ...http.CallOption) (*CalendarReply, error) {
 	var out CalendarReply
-	pattern := "/api/shared/calendar/portal/admin/calendar/detail"
+	pattern := "/api/shared/calendar/manage/admin/calendar/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusGetManageableCalendar),
+		http.Operation(OperationSharedCalendarManagePlusGetManageableCalendar),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1452,14 +1452,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) GetManageableCalendar(ctx conte
 }
 
 // GetManageableEvent 获取当前调用者具有管理权限的单个 Event family。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) GetManageableEvent(ctx context.Context, in *EventIDRequest, opts ...http.CallOption) (*EventReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) GetManageableEvent(ctx context.Context, in *EventIDRequest, opts ...http.CallOption) (*EventReply, error) {
 	var out EventReply
-	pattern := "/api/shared/calendar/portal/admin/event/detail"
+	pattern := "/api/shared/calendar/manage/admin/event/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusGetManageableEvent),
+		http.Operation(OperationSharedCalendarManagePlusGetManageableEvent),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1470,14 +1470,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) GetManageableEvent(ctx context.
 }
 
 // GetManageableOccurrence 获取管理范围内由 occurrenceID 标识的日程实例。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) GetManageableOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...http.CallOption) (*OccurrenceReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) GetManageableOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...http.CallOption) (*OccurrenceReply, error) {
 	var out OccurrenceReply
-	pattern := "/api/shared/calendar/portal/admin/occurrence/detail"
+	pattern := "/api/shared/calendar/manage/admin/occurrence/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusGetManageableOccurrence),
+		http.Operation(OperationSharedCalendarManagePlusGetManageableOccurrence),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1488,14 +1488,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) GetManageableOccurrence(ctx con
 }
 
 // GetMyCalendar 获取当前登录主体拥有的单个个人日历。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) GetMyCalendar(ctx context.Context, in *CalendarIDRequest, opts ...http.CallOption) (*CalendarReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) GetMyCalendar(ctx context.Context, in *CalendarIDRequest, opts ...http.CallOption) (*CalendarReply, error) {
 	var out CalendarReply
-	pattern := "/api/shared/calendar/portal/my/calendar/detail"
+	pattern := "/api/shared/calendar/manage/my/calendar/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusGetMyCalendar),
+		http.Operation(OperationSharedCalendarManagePlusGetMyCalendar),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1506,14 +1506,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) GetMyCalendar(ctx context.Conte
 }
 
 // GetMyFreeBusy 计算当前登录主体在指定窗口内的忙闲状态。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) GetMyFreeBusy(ctx context.Context, in *FreeBusyRequest, opts ...http.CallOption) (*FreeBusyReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) GetMyFreeBusy(ctx context.Context, in *FreeBusyRequest, opts ...http.CallOption) (*FreeBusyReply, error) {
 	var out FreeBusyReply
-	pattern := "/api/shared/calendar/portal/my/freeBusy"
+	pattern := "/api/shared/calendar/manage/my/freeBusy"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusGetMyFreeBusy),
+		http.Operation(OperationSharedCalendarManagePlusGetMyFreeBusy),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1524,14 +1524,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) GetMyFreeBusy(ctx context.Conte
 }
 
 // GetMyOccurrence 获取当前登录主体拥有日历中的单个日程实例。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) GetMyOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...http.CallOption) (*OccurrenceReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) GetMyOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...http.CallOption) (*OccurrenceReply, error) {
 	var out OccurrenceReply
-	pattern := "/api/shared/calendar/portal/my/occurrence/detail"
+	pattern := "/api/shared/calendar/manage/my/occurrence/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusGetMyOccurrence),
+		http.Operation(OperationSharedCalendarManagePlusGetMyOccurrence),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1542,14 +1542,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) GetMyOccurrence(ctx context.Con
 }
 
 // ListAccessibleEventAttachments 查询当前登录主体可访问 Event family 的附件。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ListAccessibleEventAttachments(ctx context.Context, in *ListEventAttachmentsRequest, opts ...http.CallOption) (*AttachmentListReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ListAccessibleEventAttachments(ctx context.Context, in *ListEventAttachmentsRequest, opts ...http.CallOption) (*AttachmentListReply, error) {
 	var out AttachmentListReply
-	pattern := "/api/shared/calendar/portal/accessible/event/attachments"
+	pattern := "/api/shared/calendar/manage/accessible/event/attachments"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusListAccessibleEventAttachments),
+		http.Operation(OperationSharedCalendarManagePlusListAccessibleEventAttachments),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1560,14 +1560,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ListAccessibleEventAttachments(
 }
 
 // ListAccessibleOccurrenceAttachments 查询当前登录主体可访问实例的合并附件视图。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ListAccessibleOccurrenceAttachments(ctx context.Context, in *ListOccurrenceAttachmentsRequest, opts ...http.CallOption) (*AttachmentListReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ListAccessibleOccurrenceAttachments(ctx context.Context, in *ListOccurrenceAttachmentsRequest, opts ...http.CallOption) (*AttachmentListReply, error) {
 	var out AttachmentListReply
-	pattern := "/api/shared/calendar/portal/accessible/occurrence/attachments"
+	pattern := "/api/shared/calendar/manage/accessible/occurrence/attachments"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusListAccessibleOccurrenceAttachments),
+		http.Operation(OperationSharedCalendarManagePlusListAccessibleOccurrenceAttachments),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1578,14 +1578,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ListAccessibleOccurrenceAttachm
 }
 
 // ListAccessibleOccurrences 查询当前登录主体有权访问的日程实例。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ListAccessibleOccurrences(ctx context.Context, in *ListOccurrencesRequest, opts ...http.CallOption) (*OccurrenceListReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ListAccessibleOccurrences(ctx context.Context, in *ListOccurrencesRequest, opts ...http.CallOption) (*OccurrenceListReply, error) {
 	var out OccurrenceListReply
-	pattern := "/api/shared/calendar/portal/accessible/occurrences"
+	pattern := "/api/shared/calendar/manage/accessible/occurrences"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusListAccessibleOccurrences),
+		http.Operation(OperationSharedCalendarManagePlusListAccessibleOccurrences),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1596,14 +1596,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ListAccessibleOccurrences(ctx c
 }
 
 // ListManageableCalendars 分页查询当前调用者具有管理权限的日历。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ListManageableCalendars(ctx context.Context, in *ListCalendarsRequest, opts ...http.CallOption) (*CalendarPageReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ListManageableCalendars(ctx context.Context, in *ListCalendarsRequest, opts ...http.CallOption) (*CalendarPageReply, error) {
 	var out CalendarPageReply
-	pattern := "/api/shared/calendar/portal/admin/calendars"
+	pattern := "/api/shared/calendar/manage/admin/calendars"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusListManageableCalendars),
+		http.Operation(OperationSharedCalendarManagePlusListManageableCalendars),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1614,14 +1614,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ListManageableCalendars(ctx con
 }
 
 // ListManageableDraftOccurrences 在有限窗口投影候选日程。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ListManageableDraftOccurrences(ctx context.Context, in *ListDraftOccurrencesRequest, opts ...http.CallOption) (*DraftOccurrenceListReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ListManageableDraftOccurrences(ctx context.Context, in *ListDraftOccurrencesRequest, opts ...http.CallOption) (*DraftOccurrenceListReply, error) {
 	var out DraftOccurrenceListReply
-	pattern := "/api/shared/calendar/portal/admin/draft/occurrences"
+	pattern := "/api/shared/calendar/manage/admin/draft/occurrences"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusListManageableDraftOccurrences),
+		http.Operation(OperationSharedCalendarManagePlusListManageableDraftOccurrences),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1632,14 +1632,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ListManageableDraftOccurrences(
 }
 
 // ListManageableEventDrafts 按日历分页读取待发布修订。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ListManageableEventDrafts(ctx context.Context, in *ListEventDraftsRequest, opts ...http.CallOption) (*EventDraftPageReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ListManageableEventDrafts(ctx context.Context, in *ListEventDraftsRequest, opts ...http.CallOption) (*EventDraftPageReply, error) {
 	var out EventDraftPageReply
-	pattern := "/api/shared/calendar/portal/admin/drafts"
+	pattern := "/api/shared/calendar/manage/admin/drafts"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusListManageableEventDrafts),
+		http.Operation(OperationSharedCalendarManagePlusListManageableEventDrafts),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1650,14 +1650,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ListManageableEventDrafts(ctx c
 }
 
 // ListManageableEvents 分页查询当前调用者可管理日历中的 Event family。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ListManageableEvents(ctx context.Context, in *ListEventsRequest, opts ...http.CallOption) (*EventPageReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ListManageableEvents(ctx context.Context, in *ListEventsRequest, opts ...http.CallOption) (*EventPageReply, error) {
 	var out EventPageReply
-	pattern := "/api/shared/calendar/portal/admin/events"
+	pattern := "/api/shared/calendar/manage/admin/events"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusListManageableEvents),
+		http.Operation(OperationSharedCalendarManagePlusListManageableEvents),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1668,14 +1668,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ListManageableEvents(ctx contex
 }
 
 // ListManageableOccurrences 查询管理范围内指定窗口的日程实例。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ListManageableOccurrences(ctx context.Context, in *ListOccurrencesRequest, opts ...http.CallOption) (*OccurrenceListReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ListManageableOccurrences(ctx context.Context, in *ListOccurrencesRequest, opts ...http.CallOption) (*OccurrenceListReply, error) {
 	var out OccurrenceListReply
-	pattern := "/api/shared/calendar/portal/admin/occurrences"
+	pattern := "/api/shared/calendar/manage/admin/occurrences"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusListManageableOccurrences),
+		http.Operation(OperationSharedCalendarManagePlusListManageableOccurrences),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1686,14 +1686,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ListManageableOccurrences(ctx c
 }
 
 // ListMyCalendars 分页查询当前登录主体拥有的个人日历。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ListMyCalendars(ctx context.Context, in *ListCalendarsRequest, opts ...http.CallOption) (*CalendarPageReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ListMyCalendars(ctx context.Context, in *ListCalendarsRequest, opts ...http.CallOption) (*CalendarPageReply, error) {
 	var out CalendarPageReply
-	pattern := "/api/shared/calendar/portal/my/calendars"
+	pattern := "/api/shared/calendar/manage/my/calendars"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusListMyCalendars),
+		http.Operation(OperationSharedCalendarManagePlusListMyCalendars),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1704,14 +1704,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ListMyCalendars(ctx context.Con
 }
 
 // ListMyEventAttachments 查询当前登录主体拥有 Event family 的附件。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ListMyEventAttachments(ctx context.Context, in *ListEventAttachmentsRequest, opts ...http.CallOption) (*AttachmentListReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ListMyEventAttachments(ctx context.Context, in *ListEventAttachmentsRequest, opts ...http.CallOption) (*AttachmentListReply, error) {
 	var out AttachmentListReply
-	pattern := "/api/shared/calendar/portal/my/event/attachments"
+	pattern := "/api/shared/calendar/manage/my/event/attachments"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusListMyEventAttachments),
+		http.Operation(OperationSharedCalendarManagePlusListMyEventAttachments),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1722,14 +1722,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ListMyEventAttachments(ctx cont
 }
 
 // ListMyOccurrenceAttachments 查询当前登录主体拥有实例的合并附件视图。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ListMyOccurrenceAttachments(ctx context.Context, in *ListOccurrenceAttachmentsRequest, opts ...http.CallOption) (*AttachmentListReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ListMyOccurrenceAttachments(ctx context.Context, in *ListOccurrenceAttachmentsRequest, opts ...http.CallOption) (*AttachmentListReply, error) {
 	var out AttachmentListReply
-	pattern := "/api/shared/calendar/portal/my/occurrence/attachments"
+	pattern := "/api/shared/calendar/manage/my/occurrence/attachments"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusListMyOccurrenceAttachments),
+		http.Operation(OperationSharedCalendarManagePlusListMyOccurrenceAttachments),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1740,14 +1740,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ListMyOccurrenceAttachments(ctx
 }
 
 // ListMyOccurrences 查询当前登录主体拥有日历中的日程实例。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) ListMyOccurrences(ctx context.Context, in *ListOccurrencesRequest, opts ...http.CallOption) (*OccurrenceListReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) ListMyOccurrences(ctx context.Context, in *ListOccurrencesRequest, opts ...http.CallOption) (*OccurrenceListReply, error) {
 	var out OccurrenceListReply
-	pattern := "/api/shared/calendar/portal/my/occurrences"
+	pattern := "/api/shared/calendar/manage/my/occurrences"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusListMyOccurrences),
+		http.Operation(OperationSharedCalendarManagePlusListMyOccurrences),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1758,14 +1758,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) ListMyOccurrences(ctx context.C
 }
 
 // PublishAllEventDrafts 在一个事务内提交当前日历的全部草稿；超出安全预算则整单拒绝。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) PublishAllEventDrafts(ctx context.Context, in *PublishAllEventDraftsRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) PublishAllEventDrafts(ctx context.Context, in *PublishAllEventDraftsRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/admin/draft/publishAll"
+	pattern := "/api/shared/calendar/manage/admin/draft/publishAll"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusPublishAllEventDrafts),
+		http.Operation(OperationSharedCalendarManagePlusPublishAllEventDrafts),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1776,14 +1776,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) PublishAllEventDrafts(ctx conte
 }
 
 // RescheduleMyOccurrence 仅调整指定日程实例的时间并保留系列其他实例。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) RescheduleMyOccurrence(ctx context.Context, in *RescheduleOccurrenceRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) RescheduleMyOccurrence(ctx context.Context, in *RescheduleOccurrenceRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/my/occurrence/reschedule"
+	pattern := "/api/shared/calendar/manage/my/occurrence/reschedule"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusRescheduleMyOccurrence),
+		http.Operation(OperationSharedCalendarManagePlusRescheduleMyOccurrence),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1794,14 +1794,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) RescheduleMyOccurrence(ctx cont
 }
 
 // RespondToMyEventInvitation 更新当前登录主体对整个 Event family 的邀请响应。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) RespondToMyEventInvitation(ctx context.Context, in *RespondInvitationRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) RespondToMyEventInvitation(ctx context.Context, in *RespondInvitationRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/my/invitation/event/respond"
+	pattern := "/api/shared/calendar/manage/my/invitation/event/respond"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusRespondToMyEventInvitation),
+		http.Operation(OperationSharedCalendarManagePlusRespondToMyEventInvitation),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1812,14 +1812,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) RespondToMyEventInvitation(ctx 
 }
 
 // RespondToMyOccurrenceInvitation 更新当前登录主体对单个日程实例的邀请响应。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) RespondToMyOccurrenceInvitation(ctx context.Context, in *RespondInvitationRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) RespondToMyOccurrenceInvitation(ctx context.Context, in *RespondInvitationRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/my/invitation/occurrence/respond"
+	pattern := "/api/shared/calendar/manage/my/invitation/occurrence/respond"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusRespondToMyOccurrenceInvitation),
+		http.Operation(OperationSharedCalendarManagePlusRespondToMyOccurrenceInvitation),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1830,14 +1830,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) RespondToMyOccurrenceInvitation
 }
 
 // RestoreEvent 恢复已取消的 Event family。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) RestoreEvent(ctx context.Context, in *EventIDRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) RestoreEvent(ctx context.Context, in *EventIDRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/admin/event/restore"
+	pattern := "/api/shared/calendar/manage/admin/event/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusRestoreEvent),
+		http.Operation(OperationSharedCalendarManagePlusRestoreEvent),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1848,14 +1848,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) RestoreEvent(ctx context.Contex
 }
 
 // RestoreOccurrence 恢复系列中已单独取消的指定日程实例。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) RestoreOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) RestoreOccurrence(ctx context.Context, in *OccurrenceIDRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/admin/occurrence/restore"
+	pattern := "/api/shared/calendar/manage/admin/occurrence/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusRestoreOccurrence),
+		http.Operation(OperationSharedCalendarManagePlusRestoreOccurrence),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1866,14 +1866,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) RestoreOccurrence(ctx context.C
 }
 
 // SaveEventDraft 保存完整候选修订，不改变正式 Event、忙闲或提醒。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) SaveEventDraft(ctx context.Context, in *SaveEventDraftRequest, opts ...http.CallOption) (*EventDraftReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) SaveEventDraft(ctx context.Context, in *SaveEventDraftRequest, opts ...http.CallOption) (*EventDraftReply, error) {
 	var out EventDraftReply
-	pattern := "/api/shared/calendar/portal/admin/draft/save"
+	pattern := "/api/shared/calendar/manage/admin/draft/save"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusSaveEventDraft),
+		http.Operation(OperationSharedCalendarManagePlusSaveEventDraft),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1884,14 +1884,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) SaveEventDraft(ctx context.Cont
 }
 
 // StageCancelFutureDraft 保留历史，只把未开始的定时发生项写入候选草稿。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) StageCancelFutureDraft(ctx context.Context, in *StageCancelFutureDraftRequest, opts ...http.CallOption) (*EventDraftReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) StageCancelFutureDraft(ctx context.Context, in *StageCancelFutureDraftRequest, opts ...http.CallOption) (*EventDraftReply, error) {
 	var out EventDraftReply
-	pattern := "/api/shared/calendar/portal/admin/draft/stageCancelFuture"
+	pattern := "/api/shared/calendar/manage/admin/draft/stageCancelFuture"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusStageCancelFutureDraft),
+		http.Operation(OperationSharedCalendarManagePlusStageCancelFutureDraft),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1902,14 +1902,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) StageCancelFutureDraft(ctx cont
 }
 
 // StageFollowingDraft 复用原生结构规划器暂存本次及以后变更。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) StageFollowingDraft(ctx context.Context, in *StageFollowingDraftRequest, opts ...http.CallOption) (*EventDraftReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) StageFollowingDraft(ctx context.Context, in *StageFollowingDraftRequest, opts ...http.CallOption) (*EventDraftReply, error) {
 	var out EventDraftReply
-	pattern := "/api/shared/calendar/portal/admin/draft/stageFollowing"
+	pattern := "/api/shared/calendar/manage/admin/draft/stageFollowing"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusStageFollowingDraft),
+		http.Operation(OperationSharedCalendarManagePlusStageFollowingDraft),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1921,14 +1921,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) StageFollowingDraft(ctx context
 
 // StageOccurrenceDraft 使用 Calendar 原生 identity range
 // 规划器保存单次变化草稿。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) StageOccurrenceDraft(ctx context.Context, in *StageOccurrenceDraftRequest, opts ...http.CallOption) (*EventDraftReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) StageOccurrenceDraft(ctx context.Context, in *StageOccurrenceDraftRequest, opts ...http.CallOption) (*EventDraftReply, error) {
 	var out EventDraftReply
-	pattern := "/api/shared/calendar/portal/admin/draft/stageOccurrence"
+	pattern := "/api/shared/calendar/manage/admin/draft/stageOccurrence"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusStageOccurrenceDraft),
+		http.Operation(OperationSharedCalendarManagePlusStageOccurrenceDraft),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1939,14 +1939,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) StageOccurrenceDraft(ctx contex
 }
 
 // UpdateCalendar 更新管理范围内日历的基础信息。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) UpdateCalendar(ctx context.Context, in *UpdateCalendarRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) UpdateCalendar(ctx context.Context, in *UpdateCalendarRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/admin/calendar/update"
+	pattern := "/api/shared/calendar/manage/admin/calendar/update"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusUpdateCalendar),
+		http.Operation(OperationSharedCalendarManagePlusUpdateCalendar),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1957,14 +1957,14 @@ func (c *SharedCalendarPortalPlusHTTPClientImpl) UpdateCalendar(ctx context.Cont
 }
 
 // UpdateMyCalendar 更新当前登录主体拥有的个人日历。
-func (c *SharedCalendarPortalPlusHTTPClientImpl) UpdateMyCalendar(ctx context.Context, in *UpdateCalendarRequest, opts ...http.CallOption) (*WriteReply, error) {
+func (c *SharedCalendarManagePlusHTTPClientImpl) UpdateMyCalendar(ctx context.Context, in *UpdateCalendarRequest, opts ...http.CallOption) (*WriteReply, error) {
 	var out WriteReply
-	pattern := "/api/shared/calendar/portal/my/calendar/update"
+	pattern := "/api/shared/calendar/manage/my/calendar/update"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedCalendarPortalPlusUpdateMyCalendar),
+		http.Operation(OperationSharedCalendarManagePlusUpdateMyCalendar),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -1,6 +1,6 @@
 map $uri $calendar_request_key {
     default "";
-    ~^/api/shared/calendar/portal/ $http_idempotency_key;
+    ~^/api/shared/calendar/manage/ $http_idempotency_key;
 }
 # 仅 A2A 入口转发协议协商头；其他业务继续使用各自的头白名单。
 map $uri $ai_accept {
@@ -34,8 +34,8 @@ map $uri $resource_tenant {
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
     ~^/api/shared/facility/portal/(?:pairing/(?:begin|poll)|preRegistration/claim|terminal/(?:heartbeat|aiToken))$ "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:approval|operations|task)/manage/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:ai|calendar|payment|frontend|content|resource|operations|facility)/portal/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:approval|calendar|operations|resource|task)/manage/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|payment|frontend|content|operations|facility)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/tenant/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
 # 渠道读取使用部署的站点身份，宿主可显式读取 default 作为回退。
@@ -45,8 +45,8 @@ map $arg_name $profile_realm {
 }
 map $uri $resource_realm {
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:approval|operations|task)/manage/ $http_x_md_global_realm;
-    ~^/api/shared/(?:ai|calendar|payment|frontend|content|resource|operations|facility)/portal/ $http_x_md_global_realm;
+    ~^/api/shared/(?:approval|calendar|operations|resource|task)/manage/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|payment|frontend|content|operations|facility)/portal/ $http_x_md_global_realm;
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
     /api/base/stat/portal/statQuery/exec "${TENANT_WEB_REALM}";
@@ -185,8 +185,8 @@ server {
         set $service shared-payment:12111;
         proxy_pass http://$service;
     }
-    location /api/shared/calendar/portal/ {
-        set $service shared-calendar:12109;
+    location /api/shared/calendar/manage/ {
+        set $service shared-calendar:11109;
         proxy_pass http://$service;
     }
     location /api/shared/operations/manage/ {
@@ -223,8 +223,8 @@ server {
         proxy_read_timeout 10m;
         proxy_pass http://$service;
     }
-    location /api/shared/resource/portal/ {
-        set $service shared-resource:12108;
+    location /api/shared/resource/manage/ {
+        set $service shared-resource:11108;
         proxy_pass http://$service;
     }
     location /api/shared/frontend/portal/ {

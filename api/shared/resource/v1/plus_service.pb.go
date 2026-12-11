@@ -7,6 +7,7 @@
 package resource
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -24,32 +25,127 @@ var File_shared_resource_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_resource_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"%shared/resource/v1/plus_service.proto\x12\x13api.shared.resource\x1a%shared/resource/v1/plus_message.proto2\xb1\x02\n" +
+	"%shared/resource/v1/plus_service.proto\x12\x13api.shared.resource\x1a\x1cgoogle/api/annotations.proto\x1a%shared/resource/v1/plus_message.proto2\xff\x1e\n" +
 	"\x18SharedResourceManagePlus\x12\\\n" +
 	"\x0fListUserLibrary\x12%.api.shared.resource.LibrarySelection\x1a .api.shared.resource.LibraryPage\"\x00\x12W\n" +
 	"\x0fReadUserLibrary\x12 .api.shared.resource.ResourceKey\x1a .api.shared.resource.LibraryItem\"\x00\x12^\n" +
-	"\x13DownloadUserLibrary\x12 .api.shared.resource.ResourceKey\x1a#.api.shared.resource.DownloadPermit\"\x00BT\n" +
+	"\x13DownloadUserLibrary\x12 .api.shared.resource.ResourceKey\x1a#.api.shared.resource.DownloadPermit\"\x00\x12\x8f\x01\n" +
+	"\x0eCreatePersonal\x12\".api.shared.resource.PersonalWrite\x1a!.api.shared.resource.PersonalItem\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/resource/manage/personal/create\x12\x91\x01\n" +
+	"\fEditPersonal\x12(.api.shared.resource.EditPersonalRequest\x1a!.api.shared.resource.PersonalItem\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/resource/manage/personal/edit\x12\x8b\x01\n" +
+	"\fReadPersonal\x12 .api.shared.resource.PersonalKey\x1a!.api.shared.resource.PersonalItem\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/resource/manage/personal/detail\x12\x8f\x01\n" +
+	"\fListPersonal\x12&.api.shared.resource.PersonalSelection\x1a!.api.shared.resource.PersonalPage\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/resource/manage/personal/list\x12\x8c\x01\n" +
+	"\rTrashPersonal\x12 .api.shared.resource.PersonalKey\x1a\".api.shared.resource.CommandResult\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/resource/manage/personal/trash\x12\x8f\x01\n" +
+	"\x0fRestorePersonal\x12 .api.shared.resource.PersonalKey\x1a!.api.shared.resource.PersonalItem\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/resource/manage/personal/restore\x12\x8d\x01\n" +
+	"\x10CopyPersonalFile\x12$.api.shared.resource.FileCopyRequest\x1a!.api.shared.resource.PersonalItem\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/resource/manage/file/copy\x12\x90\x01\n" +
+	"\x13SetPersonalFileTags\x12#.api.shared.resource.FileTagRequest\x1a\".api.shared.resource.CommandResult\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/resource/manage/file/tags\x12\x91\x01\n" +
+	"\x0fStartFileUpload\x12'.api.shared.resource.StartUploadRequest\x1a!.api.shared.resource.UploadPermit\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/resource/manage/file/upload\x12\x8c\x01\n" +
+	"\x10FinishFileUpload\x12 .api.shared.resource.ResourceKey\x1a!.api.shared.resource.PersonalItem\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/resource/manage/file/confirm\x12\x93\x01\n" +
+	"\x14DownloadPersonalFile\x12 .api.shared.resource.ResourceKey\x1a#.api.shared.resource.DownloadPermit\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/resource/manage/file/download\x12\x8f\x01\n" +
+	"\x0eDownloadFolder\x12 .api.shared.resource.ResourceKey\x1a#.api.shared.resource.DownloadPermit\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/resource/manage/folder/download\x12\x8a\x01\n" +
+	"\x0fOpenNoteSession\x12 .api.shared.resource.ResourceKey\x1a .api.shared.resource.NoteSession\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/resource/manage/note/session\x12\x90\x01\n" +
+	"\x0eListCategories\x12%.api.shared.resource.LibrarySelection\x1a!.api.shared.resource.CategoryPage\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/resource/manage/category/list\x12\x8b\x01\n" +
+	"\fSaveCategory\x12\".api.shared.resource.CategoryInput\x1a!.api.shared.resource.CategoryItem\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/resource/manage/category/save\x12\x8c\x01\n" +
+	"\rTrashCategory\x12 .api.shared.resource.ResourceKey\x1a\".api.shared.resource.CommandResult\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/resource/manage/category/trash\x12\x8f\x01\n" +
+	"\x0fRestoreCategory\x12 .api.shared.resource.ResourceKey\x1a!.api.shared.resource.CategoryItem\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/resource/manage/category/restore\x12\x93\x01\n" +
+	"\n" +
+	"SubmitFile\x12&.api.shared.resource.SubmitFileRequest\x1a#.api.shared.resource.SubmissionItem\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/resource/manage/submission/submit\x12\x97\x01\n" +
+	"\x11ListMySubmissions\x12%.api.shared.resource.LibrarySelection\x1a#.api.shared.resource.SubmissionPage\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/resource/manage/submission/list\x12\x8b\x01\n" +
+	"\vListLibrary\x12%.api.shared.resource.LibrarySelection\x1a .api.shared.resource.LibraryPage\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/resource/manage/library/list\x12\x88\x01\n" +
+	"\vReadLibrary\x12 .api.shared.resource.ResourceKey\x1a .api.shared.resource.LibraryItem\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/resource/manage/library/detail\x12\x91\x01\n" +
+	"\x0fDownloadLibrary\x12 .api.shared.resource.ResourceKey\x1a#.api.shared.resource.DownloadPermit\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/resource/manage/library/download\x12\x94\x01\n" +
+	"\x12ListManagedLibrary\x12%.api.shared.resource.LibrarySelection\x1a .api.shared.resource.LibraryPage\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/resource/manage/library/manage\x12\x9c\x01\n" +
+	"\x16ListArchivedCategories\x12%.api.shared.resource.LibrarySelection\x1a!.api.shared.resource.CategoryPage\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/resource/manage/category/archived\x12\x94\x01\n" +
+	"\x0fWithdrawLibrary\x12$.api.shared.resource.WithdrawRequest\x1a\".api.shared.resource.CommandResult\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/resource/manage/library/withdrawBT\n" +
 	"\x13api.shared.resourceP\x01Z;github.com/zhixingdx/public/api/shared/resource/v1;resourceb\x06proto3"
 
 var file_shared_resource_v1_plus_service_proto_goTypes = []any{
-	(*LibrarySelection)(nil), // 0: api.shared.resource.LibrarySelection
-	(*ResourceKey)(nil),      // 1: api.shared.resource.ResourceKey
-	(*LibraryPage)(nil),      // 2: api.shared.resource.LibraryPage
-	(*LibraryItem)(nil),      // 3: api.shared.resource.LibraryItem
-	(*DownloadPermit)(nil),   // 4: api.shared.resource.DownloadPermit
+	(*LibrarySelection)(nil),    // 0: api.shared.resource.LibrarySelection
+	(*ResourceKey)(nil),         // 1: api.shared.resource.ResourceKey
+	(*PersonalWrite)(nil),       // 2: api.shared.resource.PersonalWrite
+	(*EditPersonalRequest)(nil), // 3: api.shared.resource.EditPersonalRequest
+	(*PersonalKey)(nil),         // 4: api.shared.resource.PersonalKey
+	(*PersonalSelection)(nil),   // 5: api.shared.resource.PersonalSelection
+	(*FileCopyRequest)(nil),     // 6: api.shared.resource.FileCopyRequest
+	(*FileTagRequest)(nil),      // 7: api.shared.resource.FileTagRequest
+	(*StartUploadRequest)(nil),  // 8: api.shared.resource.StartUploadRequest
+	(*CategoryInput)(nil),       // 9: api.shared.resource.CategoryInput
+	(*SubmitFileRequest)(nil),   // 10: api.shared.resource.SubmitFileRequest
+	(*WithdrawRequest)(nil),     // 11: api.shared.resource.WithdrawRequest
+	(*LibraryPage)(nil),         // 12: api.shared.resource.LibraryPage
+	(*LibraryItem)(nil),         // 13: api.shared.resource.LibraryItem
+	(*DownloadPermit)(nil),      // 14: api.shared.resource.DownloadPermit
+	(*PersonalItem)(nil),        // 15: api.shared.resource.PersonalItem
+	(*PersonalPage)(nil),        // 16: api.shared.resource.PersonalPage
+	(*CommandResult)(nil),       // 17: api.shared.resource.CommandResult
+	(*UploadPermit)(nil),        // 18: api.shared.resource.UploadPermit
+	(*NoteSession)(nil),         // 19: api.shared.resource.NoteSession
+	(*CategoryPage)(nil),        // 20: api.shared.resource.CategoryPage
+	(*CategoryItem)(nil),        // 21: api.shared.resource.CategoryItem
+	(*SubmissionItem)(nil),      // 22: api.shared.resource.SubmissionItem
+	(*SubmissionPage)(nil),      // 23: api.shared.resource.SubmissionPage
 }
 var file_shared_resource_v1_plus_service_proto_depIdxs = []int32{
-	0, // 0: api.shared.resource.SharedResourceManagePlus.ListUserLibrary:input_type -> api.shared.resource.LibrarySelection
-	1, // 1: api.shared.resource.SharedResourceManagePlus.ReadUserLibrary:input_type -> api.shared.resource.ResourceKey
-	1, // 2: api.shared.resource.SharedResourceManagePlus.DownloadUserLibrary:input_type -> api.shared.resource.ResourceKey
-	2, // 3: api.shared.resource.SharedResourceManagePlus.ListUserLibrary:output_type -> api.shared.resource.LibraryPage
-	3, // 4: api.shared.resource.SharedResourceManagePlus.ReadUserLibrary:output_type -> api.shared.resource.LibraryItem
-	4, // 5: api.shared.resource.SharedResourceManagePlus.DownloadUserLibrary:output_type -> api.shared.resource.DownloadPermit
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: api.shared.resource.SharedResourceManagePlus.ListUserLibrary:input_type -> api.shared.resource.LibrarySelection
+	1,  // 1: api.shared.resource.SharedResourceManagePlus.ReadUserLibrary:input_type -> api.shared.resource.ResourceKey
+	1,  // 2: api.shared.resource.SharedResourceManagePlus.DownloadUserLibrary:input_type -> api.shared.resource.ResourceKey
+	2,  // 3: api.shared.resource.SharedResourceManagePlus.CreatePersonal:input_type -> api.shared.resource.PersonalWrite
+	3,  // 4: api.shared.resource.SharedResourceManagePlus.EditPersonal:input_type -> api.shared.resource.EditPersonalRequest
+	4,  // 5: api.shared.resource.SharedResourceManagePlus.ReadPersonal:input_type -> api.shared.resource.PersonalKey
+	5,  // 6: api.shared.resource.SharedResourceManagePlus.ListPersonal:input_type -> api.shared.resource.PersonalSelection
+	4,  // 7: api.shared.resource.SharedResourceManagePlus.TrashPersonal:input_type -> api.shared.resource.PersonalKey
+	4,  // 8: api.shared.resource.SharedResourceManagePlus.RestorePersonal:input_type -> api.shared.resource.PersonalKey
+	6,  // 9: api.shared.resource.SharedResourceManagePlus.CopyPersonalFile:input_type -> api.shared.resource.FileCopyRequest
+	7,  // 10: api.shared.resource.SharedResourceManagePlus.SetPersonalFileTags:input_type -> api.shared.resource.FileTagRequest
+	8,  // 11: api.shared.resource.SharedResourceManagePlus.StartFileUpload:input_type -> api.shared.resource.StartUploadRequest
+	1,  // 12: api.shared.resource.SharedResourceManagePlus.FinishFileUpload:input_type -> api.shared.resource.ResourceKey
+	1,  // 13: api.shared.resource.SharedResourceManagePlus.DownloadPersonalFile:input_type -> api.shared.resource.ResourceKey
+	1,  // 14: api.shared.resource.SharedResourceManagePlus.DownloadFolder:input_type -> api.shared.resource.ResourceKey
+	1,  // 15: api.shared.resource.SharedResourceManagePlus.OpenNoteSession:input_type -> api.shared.resource.ResourceKey
+	0,  // 16: api.shared.resource.SharedResourceManagePlus.ListCategories:input_type -> api.shared.resource.LibrarySelection
+	9,  // 17: api.shared.resource.SharedResourceManagePlus.SaveCategory:input_type -> api.shared.resource.CategoryInput
+	1,  // 18: api.shared.resource.SharedResourceManagePlus.TrashCategory:input_type -> api.shared.resource.ResourceKey
+	1,  // 19: api.shared.resource.SharedResourceManagePlus.RestoreCategory:input_type -> api.shared.resource.ResourceKey
+	10, // 20: api.shared.resource.SharedResourceManagePlus.SubmitFile:input_type -> api.shared.resource.SubmitFileRequest
+	0,  // 21: api.shared.resource.SharedResourceManagePlus.ListMySubmissions:input_type -> api.shared.resource.LibrarySelection
+	0,  // 22: api.shared.resource.SharedResourceManagePlus.ListLibrary:input_type -> api.shared.resource.LibrarySelection
+	1,  // 23: api.shared.resource.SharedResourceManagePlus.ReadLibrary:input_type -> api.shared.resource.ResourceKey
+	1,  // 24: api.shared.resource.SharedResourceManagePlus.DownloadLibrary:input_type -> api.shared.resource.ResourceKey
+	0,  // 25: api.shared.resource.SharedResourceManagePlus.ListManagedLibrary:input_type -> api.shared.resource.LibrarySelection
+	0,  // 26: api.shared.resource.SharedResourceManagePlus.ListArchivedCategories:input_type -> api.shared.resource.LibrarySelection
+	11, // 27: api.shared.resource.SharedResourceManagePlus.WithdrawLibrary:input_type -> api.shared.resource.WithdrawRequest
+	12, // 28: api.shared.resource.SharedResourceManagePlus.ListUserLibrary:output_type -> api.shared.resource.LibraryPage
+	13, // 29: api.shared.resource.SharedResourceManagePlus.ReadUserLibrary:output_type -> api.shared.resource.LibraryItem
+	14, // 30: api.shared.resource.SharedResourceManagePlus.DownloadUserLibrary:output_type -> api.shared.resource.DownloadPermit
+	15, // 31: api.shared.resource.SharedResourceManagePlus.CreatePersonal:output_type -> api.shared.resource.PersonalItem
+	15, // 32: api.shared.resource.SharedResourceManagePlus.EditPersonal:output_type -> api.shared.resource.PersonalItem
+	15, // 33: api.shared.resource.SharedResourceManagePlus.ReadPersonal:output_type -> api.shared.resource.PersonalItem
+	16, // 34: api.shared.resource.SharedResourceManagePlus.ListPersonal:output_type -> api.shared.resource.PersonalPage
+	17, // 35: api.shared.resource.SharedResourceManagePlus.TrashPersonal:output_type -> api.shared.resource.CommandResult
+	15, // 36: api.shared.resource.SharedResourceManagePlus.RestorePersonal:output_type -> api.shared.resource.PersonalItem
+	15, // 37: api.shared.resource.SharedResourceManagePlus.CopyPersonalFile:output_type -> api.shared.resource.PersonalItem
+	17, // 38: api.shared.resource.SharedResourceManagePlus.SetPersonalFileTags:output_type -> api.shared.resource.CommandResult
+	18, // 39: api.shared.resource.SharedResourceManagePlus.StartFileUpload:output_type -> api.shared.resource.UploadPermit
+	15, // 40: api.shared.resource.SharedResourceManagePlus.FinishFileUpload:output_type -> api.shared.resource.PersonalItem
+	14, // 41: api.shared.resource.SharedResourceManagePlus.DownloadPersonalFile:output_type -> api.shared.resource.DownloadPermit
+	14, // 42: api.shared.resource.SharedResourceManagePlus.DownloadFolder:output_type -> api.shared.resource.DownloadPermit
+	19, // 43: api.shared.resource.SharedResourceManagePlus.OpenNoteSession:output_type -> api.shared.resource.NoteSession
+	20, // 44: api.shared.resource.SharedResourceManagePlus.ListCategories:output_type -> api.shared.resource.CategoryPage
+	21, // 45: api.shared.resource.SharedResourceManagePlus.SaveCategory:output_type -> api.shared.resource.CategoryItem
+	17, // 46: api.shared.resource.SharedResourceManagePlus.TrashCategory:output_type -> api.shared.resource.CommandResult
+	21, // 47: api.shared.resource.SharedResourceManagePlus.RestoreCategory:output_type -> api.shared.resource.CategoryItem
+	22, // 48: api.shared.resource.SharedResourceManagePlus.SubmitFile:output_type -> api.shared.resource.SubmissionItem
+	23, // 49: api.shared.resource.SharedResourceManagePlus.ListMySubmissions:output_type -> api.shared.resource.SubmissionPage
+	12, // 50: api.shared.resource.SharedResourceManagePlus.ListLibrary:output_type -> api.shared.resource.LibraryPage
+	13, // 51: api.shared.resource.SharedResourceManagePlus.ReadLibrary:output_type -> api.shared.resource.LibraryItem
+	14, // 52: api.shared.resource.SharedResourceManagePlus.DownloadLibrary:output_type -> api.shared.resource.DownloadPermit
+	12, // 53: api.shared.resource.SharedResourceManagePlus.ListManagedLibrary:output_type -> api.shared.resource.LibraryPage
+	20, // 54: api.shared.resource.SharedResourceManagePlus.ListArchivedCategories:output_type -> api.shared.resource.CategoryPage
+	17, // 55: api.shared.resource.SharedResourceManagePlus.WithdrawLibrary:output_type -> api.shared.resource.CommandResult
+	28, // [28:56] is the sub-list for method output_type
+	0,  // [0:28] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_shared_resource_v1_plus_service_proto_init() }

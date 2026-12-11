@@ -107,6 +107,8 @@ const (
 	SharedCalendarManagePlus_ListMyOccurrenceAttachments_FullMethodName         = "/api.shared.calendar.SharedCalendarManagePlus/ListMyOccurrenceAttachments"
 	SharedCalendarManagePlus_ListAccessibleEventAttachments_FullMethodName      = "/api.shared.calendar.SharedCalendarManagePlus/ListAccessibleEventAttachments"
 	SharedCalendarManagePlus_ListAccessibleOccurrenceAttachments_FullMethodName = "/api.shared.calendar.SharedCalendarManagePlus/ListAccessibleOccurrenceAttachments"
+	SharedCalendarManagePlus_CreateMyEvent_FullMethodName                       = "/api.shared.calendar.SharedCalendarManagePlus/CreateMyEvent"
+	SharedCalendarManagePlus_RescheduleMyOccurrence_FullMethodName              = "/api.shared.calendar.SharedCalendarManagePlus/RescheduleMyOccurrence"
 )
 
 // SharedCalendarManagePlusClient is the client API for SharedCalendarManagePlus service.
@@ -292,6 +294,10 @@ type SharedCalendarManagePlusClient interface {
 	ListAccessibleEventAttachments(ctx context.Context, in *ListEventAttachmentsRequest, opts ...grpc.CallOption) (*AttachmentListReply, error)
 	// 查询当前登录主体可访问实例的合并附件视图。
 	ListAccessibleOccurrenceAttachments(ctx context.Context, in *ListOccurrenceAttachmentsRequest, opts ...grpc.CallOption) (*AttachmentListReply, error)
+	// 在指定日历中创建单次或重复 Event family。
+	CreateMyEvent(ctx context.Context, in *CreateEventRequest, opts ...grpc.CallOption) (*WriteReply, error)
+	// 仅调整指定日程实例的时间并保留系列其他实例。
+	RescheduleMyOccurrence(ctx context.Context, in *RescheduleOccurrenceRequest, opts ...grpc.CallOption) (*WriteReply, error)
 }
 
 type sharedCalendarManagePlusClient struct {
@@ -1182,6 +1188,26 @@ func (c *sharedCalendarManagePlusClient) ListAccessibleOccurrenceAttachments(ctx
 	return out, nil
 }
 
+func (c *sharedCalendarManagePlusClient) CreateMyEvent(ctx context.Context, in *CreateEventRequest, opts ...grpc.CallOption) (*WriteReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WriteReply)
+	err := c.cc.Invoke(ctx, SharedCalendarManagePlus_CreateMyEvent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCalendarManagePlusClient) RescheduleMyOccurrence(ctx context.Context, in *RescheduleOccurrenceRequest, opts ...grpc.CallOption) (*WriteReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WriteReply)
+	err := c.cc.Invoke(ctx, SharedCalendarManagePlus_RescheduleMyOccurrence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedCalendarManagePlusServer is the server API for SharedCalendarManagePlus service.
 // All implementations must embed UnimplementedSharedCalendarManagePlusServer
 // for forward compatibility.
@@ -1365,6 +1391,10 @@ type SharedCalendarManagePlusServer interface {
 	ListAccessibleEventAttachments(context.Context, *ListEventAttachmentsRequest) (*AttachmentListReply, error)
 	// 查询当前登录主体可访问实例的合并附件视图。
 	ListAccessibleOccurrenceAttachments(context.Context, *ListOccurrenceAttachmentsRequest) (*AttachmentListReply, error)
+	// 在指定日历中创建单次或重复 Event family。
+	CreateMyEvent(context.Context, *CreateEventRequest) (*WriteReply, error)
+	// 仅调整指定日程实例的时间并保留系列其他实例。
+	RescheduleMyOccurrence(context.Context, *RescheduleOccurrenceRequest) (*WriteReply, error)
 	mustEmbedUnimplementedSharedCalendarManagePlusServer()
 }
 
@@ -1638,6 +1668,12 @@ func (UnimplementedSharedCalendarManagePlusServer) ListAccessibleEventAttachment
 }
 func (UnimplementedSharedCalendarManagePlusServer) ListAccessibleOccurrenceAttachments(context.Context, *ListOccurrenceAttachmentsRequest) (*AttachmentListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAccessibleOccurrenceAttachments not implemented")
+}
+func (UnimplementedSharedCalendarManagePlusServer) CreateMyEvent(context.Context, *CreateEventRequest) (*WriteReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateMyEvent not implemented")
+}
+func (UnimplementedSharedCalendarManagePlusServer) RescheduleMyOccurrence(context.Context, *RescheduleOccurrenceRequest) (*WriteReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RescheduleMyOccurrence not implemented")
 }
 func (UnimplementedSharedCalendarManagePlusServer) mustEmbedUnimplementedSharedCalendarManagePlusServer() {
 }
@@ -3245,6 +3281,42 @@ func _SharedCalendarManagePlus_ListAccessibleOccurrenceAttachments_Handler(srv i
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedCalendarManagePlus_CreateMyEvent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateEventRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCalendarManagePlusServer).CreateMyEvent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCalendarManagePlus_CreateMyEvent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCalendarManagePlusServer).CreateMyEvent(ctx, req.(*CreateEventRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCalendarManagePlus_RescheduleMyOccurrence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RescheduleOccurrenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCalendarManagePlusServer).RescheduleMyOccurrence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCalendarManagePlus_RescheduleMyOccurrence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCalendarManagePlusServer).RescheduleMyOccurrence(ctx, req.(*RescheduleOccurrenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedCalendarManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedCalendarManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3603,6 +3675,14 @@ var SharedCalendarManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListAccessibleOccurrenceAttachments",
 			Handler:    _SharedCalendarManagePlus_ListAccessibleOccurrenceAttachments_Handler,
+		},
+		{
+			MethodName: "CreateMyEvent",
+			Handler:    _SharedCalendarManagePlus_CreateMyEvent_Handler,
+		},
+		{
+			MethodName: "RescheduleMyOccurrence",
+			Handler:    _SharedCalendarManagePlus_RescheduleMyOccurrence_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
