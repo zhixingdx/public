@@ -1291,12 +1291,13 @@ message AddDigitalHumanRequest {
   optional string defaultVoiceToneID = 11 [(buf.validate.field).string = {max_bytes: 15}];
   // 开关
   bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -1344,12 +1345,13 @@ message EditDigitalHumanRequest {
   optional string defaultVoiceToneID = 11 [(buf.validate.field).string = {max_bytes: 15}];
   // 开关
   optional bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -1582,12 +1584,13 @@ message AddLibraryRequest {
   optional string retrievalProfileID = 8 [(buf.validate.field).string = {max_bytes: 15}];
   // 开关
   bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -1620,12 +1623,13 @@ message EditLibraryRequest {
   optional string retrievalProfileID = 8 [(buf.validate.field).string = {max_bytes: 15}];
   // 开关
   optional bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -2809,12 +2813,13 @@ message AddSkillRequest {
   ];
   // 开关
   bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -3412,12 +3417,13 @@ message AddVoiceToneRequest {
   optional string sampleAudioURL = 14 [(buf.validate.field).string = {max_bytes: 1023}];
   // 开关
   bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -3500,12 +3506,13 @@ message EditVoiceToneRequest {
   optional string sampleAudioURL = 14 [(buf.validate.field).string = {max_bytes: 1023}];
   // 开关
   optional bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户

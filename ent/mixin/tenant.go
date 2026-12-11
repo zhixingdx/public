@@ -79,18 +79,18 @@ func (TenantIDOnlyPortal) Indexes() []ent.Index {
 	}
 }
 
-// TenantVisibilityScope 定义租户可见性；个人范围须显式启用且配合唯一 MyOwner 字段。
-type TenantVisibilityScope struct {
+// StaffSVisibilityScope 定义员工消费范围（none 关闭）；个人范围须显式启用且配合唯一 MyOwner 字段。
+type StaffSVisibilityScope struct {
 	mixin.Schema
 	AllowSelf bool
 }
 
 // Fields 定义租户可见范围、可见租户与不可变 Realm 字段。
-func (m TenantVisibilityScope) Fields() []ent.Field {
-	scope := field.Enum("visibilityScope").Comment("租户可见范围").Optional().GoType(dict.TenantVisibilityScope(dict.TenantVisibilityScopeInternal)).Default(dict.TenantVisibilityScopeInternal.String()).Annotations(ann.Field{PbIndex: 231, Query: ann.FieldQuery{In: true, NotIn: true}})
+func (m StaffSVisibilityScope) Fields() []ent.Field {
+	scope := field.Enum("visibilityScope").Comment("租户可见范围").Optional().GoType(dict.StaffSVisibilityScopeInternal).Default(dict.StaffSVisibilityScopeInternal.String()).Annotations(ann.Field{PbIndex: 231, Query: ann.FieldQuery{In: true, NotIn: true}})
 	if m.AllowSelf {
-		// 保留未接入表的三种枚举和既有生成结果，防止缺少本人鉴权的表提前接受 self。
-		scope.Values(dict.TenantVisibilityScopeSelf.String())
+		// 仅为具备本人鉴权的表增加 self。
+		scope.Values(dict.StaffSVisibilityScopeSelf.String())
 	}
 	return []ent.Field{
 		scope,
@@ -117,19 +117,28 @@ if realmErr != nil { return nil, realmErr }`,
 }
 
 // Indexes 为 Realm 与可见范围组合查询提供 Ent 可识别的索引。
-func (TenantVisibilityScope) Indexes() []ent.Index {
+func (StaffSVisibilityScope) Indexes() []ent.Index {
 	return []ent.Index{
 		index.Fields("realm", "visibilityScope"),
 	}
 }
 
 // PlatformVisibilityScope 为平台维护的无租户归属资源提供四档范围，沿用既有 Realm 写入规则和索引。
-type PlatformVisibilityScope struct{ TenantVisibilityScope }
+type PlatformVisibilityScope struct{ StaffSVisibilityScope }
 
 func (v PlatformVisibilityScope) Fields() []ent.Field {
-	fields := v.TenantVisibilityScope.Fields()
-	fields[0] = field.Enum("visibilityScope").GoType(dict.TenantVisibilityScope("")).Values(dict.TenantVisibilityScopeTenants.String()).
-		Optional().Default("internal").Comment("平台、指定租户、全部已登录租户或公开").
-		Annotations(ann.Field{PbIndex: 231, Query: ann.FieldQuery{In: true, NotIn: true}})
+	fields := v.StaffSVisibilityScope.Fields()
+	fields[0] = PlatformVisibilityField(ann.Field{PbIndex: 231, Query: ann.FieldQuery{In: true, NotIn: true}})
 	return fields
+}
+
+// PlatformVisibilityField 提供平台专属四档枚举，调用方按资源的治理动作设置写入注解。
+func PlatformVisibilityField(annotation ann.Field) ent.Field {
+	scope := field.Enum("visibilityScope").GoType(dict.StaffSVisibilityScopeInternal).
+		Optional().Default("internal").Comment("平台、指定租户、全部已登录租户或公开").
+		Annotations(annotation)
+	// GoType 会注册员工侧全部枚举。平台可见性使用独立的四档集合。
+	scope.Descriptor().Enums = nil
+	return scope.Values(dict.StaffSVisibilityScopeInternal.String(), dict.StaffSVisibilityScopeCross.String(),
+		dict.StaffSVisibilityScopePublic.String(), dict.StaffSVisibilityScopeTenants.String())
 }

@@ -631,7 +631,7 @@ type ListAppRequest struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -679,9 +679,9 @@ type ListAppRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
-	// 租户可见范围 包含 单项取值:internal,cross,public
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
 	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
-	// 租户可见范围 不包含 单项取值:internal,cross,public
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
 	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
 	// 可见租户 包含且
 	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
@@ -1175,7 +1175,7 @@ type AddAppRequest struct {
 	Key string `protobuf:"bytes,16,opt,name=key,proto3" json:"key,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -4950,7 +4950,7 @@ type ListDictionaryRequest struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -4990,9 +4990,9 @@ type ListDictionaryRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
-	// 租户可见范围 包含 单项取值:internal,cross,public
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
 	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
-	// 租户可见范围 不包含 单项取值:internal,cross,public
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
 	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
 	// 可见租户 包含且
 	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
@@ -5359,7 +5359,7 @@ type AddDictionaryRequest struct {
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -10201,7 +10201,7 @@ type ListObjectRequest struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -10241,9 +10241,9 @@ type ListObjectRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
-	// 租户可见范围 包含 单项取值:internal,cross,public
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
 	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
-	// 租户可见范围 不包含 单项取值:internal,cross,public
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
 	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
 	// 可见租户 包含且
 	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
@@ -10637,7 +10637,7 @@ type AddObjectRequest struct {
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -14018,7 +14018,7 @@ type ListViewRequest struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -14064,9 +14064,9 @@ type ListViewRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
-	// 租户可见范围 包含 单项取值:internal,cross,public
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
 	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
-	// 租户可见范围 不包含 单项取值:internal,cross,public
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
 	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
 	// 可见租户 包含且
 	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
@@ -14571,7 +14571,7 @@ type AddViewRequest struct {
 	AppID string `protobuf:"bytes,18,opt,name=appID,proto3" json:"appID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -16447,7 +16447,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"/\n" +
 	"\x0fMultiAppRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x98\x10\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x9e\x10\n" +
 	"\x0eListAppRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06domain\x18\n" +
@@ -16463,8 +16463,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\aR\x06switch\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\bR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\tR\x0eupdaterByStaff\x88\x01\x01\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\tR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\n" +
 	"R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\vR\x05idNot\x88\x01\x01\x12\x13\n" +
@@ -16552,13 +16552,13 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x05_logoB\x0f\n" +
 	"\r_miniPlatformB\v\n" +
 	"\t_platformB\b\n" +
-	"\x06_uiLib\"\xa3\x03\n" +
+	"\x06_uiLib\"\xa9\x03\n" +
 	"\rAddAppRequest\x12%\n" +
 	"\x06domain\x18\n" +
 	" \x01(\tB\b\xbaH\x05r\x03(\xfd\x01H\x00R\x06domain\x88\x01\x01\x12\x1e\n" +
 	"\x03key\x18\x10 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x7fR\x03key\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x01R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x01R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12@\n" +
 	"\x05draft\x18\x14 \x01(\v2\".api.shared.frontend.AppDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01B\t\n" +
@@ -17074,7 +17074,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
 	"\x16MultiDictionaryRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xda\x0e\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xe0\x0e\n" +
 	"\x15ListDictionaryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12+\n" +
@@ -17088,8 +17088,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\tR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\tR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\n" +
 	"R\x05idNot\x88\x01\x01\x12\x13\n" +
@@ -17148,11 +17148,11 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x81\x03\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x87\x03\n" +
 	"\x14AddDictionaryRequest\x12 \n" +
 	"\x04name\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x7fR\x04name\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12G\n" +
 	"\x05draft\x18\x14 \x01(\v2).api.shared.frontend.DictionaryDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01B\x12\n" +
@@ -17861,7 +17861,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"2\n" +
 	"\x12MultiObjectRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xd6\x0e\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xdc\x0e\n" +
 	"\x11ListObjectRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12+\n" +
@@ -17875,8 +17875,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\tR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\tR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\n" +
 	"R\x05idNot\x88\x01\x01\x12\x13\n" +
@@ -17941,11 +17941,11 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xf9\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xff\x02\n" +
 	"\x10AddObjectRequest\x12 \n" +
 	"\x04name\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x7fR\x04name\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12C\n" +
 	"\x05draft\x18\x14 \x01(\v2%.api.shared.frontend.ObjectDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01B\x12\n" +
@@ -18445,7 +18445,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
 	"\x10MultiViewRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xf6\x0f\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xfc\x0f\n" +
 	"\x0fListViewRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04path\x18\x03 \x01(\tH\x01R\x04path\x88\x01\x01\x12\x19\n" +
@@ -18460,8 +18460,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\aR\x06switch\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\bR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\tR\x0eupdaterByStaff\x88\x01\x01\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\tR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\n" +
 	"R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\vR\x05idNot\x88\x01\x01\x12\x13\n" +
@@ -18546,13 +18546,13 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x10_entityVersionIDB\x10\n" +
 	"\x0e_notPickValuesB\f\n" +
 	"\n" +
-	"_operation\"\x9a\x03\n" +
+	"_operation\"\xa0\x03\n" +
 	"\x0eAddViewRequest\x12!\n" +
 	"\x04path\x18\x03 \x01(\tB\r\xbaH\n" +
 	"\xc8\x01\x01r\x05 \x01(\x80\x02R\x04path\x12\"\n" +
 	"\x05appID\x18\x12 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x0fR\x05appID\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12A\n" +
 	"\x05draft\x18\x14 \x01(\v2#.api.shared.frontend.ViewDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\x06remark\x88\x01\x01B\x12\n" +

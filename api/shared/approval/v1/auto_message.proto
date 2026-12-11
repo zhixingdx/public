@@ -195,12 +195,13 @@ message QueryProcessRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -244,9 +245,9 @@ message QueryProcessRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
-  // 租户可见范围 包含 单项取值:internal,cross,public
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeIn = 5121;
-  // 租户可见范围 不包含 单项取值:internal,cross,public
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeNotIn = 5122;
   // 可见租户 包含且
   repeated string visibleTenantsAnd = 5149;
@@ -281,12 +282,13 @@ message ListProcessRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -330,9 +332,9 @@ message ListProcessRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
-  // 租户可见范围 包含 单项取值:internal,cross,public
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeIn = 5121;
-  // 租户可见范围 不包含 单项取值:internal,cross,public
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeNotIn = 5122;
   // 可见租户 包含且
   repeated string visibleTenantsAnd = 5149;
@@ -379,12 +381,13 @@ message AddProcessRequest {
   ];
   // 开关
   bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户

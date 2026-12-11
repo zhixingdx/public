@@ -34,7 +34,7 @@ func TestStringCollectionBoundaries(t *testing.T) {
 		require.NoError(t, check([]string{tc.limit}))
 		require.Error(t, check([]string{tc.limit, tc.limit + "a"}))
 	}
-	require.Error(t, TenantVisibilityScope{}.Fields()[1].Descriptor().Validators[0].(func([]string) error)([]string{" a"}))
+	require.Error(t, StaffSVisibilityScope{}.Fields()[1].Descriptor().Validators[0].(func([]string) error)([]string{" a"}))
 }
 
 func TestMaskedMailFitsColumn(t *testing.T) {

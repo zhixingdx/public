@@ -10936,10 +10936,10 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\x05score\x18\x06 \x01(\x01R\x05score\x12\"\n" +
 	"\fcitationMode\x18\a \x01(\tR\fcitationMode\"f\n" +
 	"$RetrieveAccessibleLibraryChunksReply\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2*.api.shared.ai.RetrievedKnowledgeChunkItemR\x04data\"\xbb\x01\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.ai.RetrievedKnowledgeChunkItemR\x04data\"\xc1\x01\n" +
 	"\x19SetSkillVisibilityRequest\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12H\n" +
-	"\x0fvisibilityScope\x18\x02 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicR\x0fvisibilityScope\x129\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12N\n" +
+	"\x0fvisibilityScope\x18\x02 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneR\x0fvisibilityScope\x129\n" +
 	"\x0evisibleTenants\x18\x03 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18?R\x0evisibleTenants\"x\n" +
 	"\x14SkillVisibilityReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12(\n" +
@@ -11129,10 +11129,10 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"audioBytes\x18\x04 \x01(\x03R\n" +
 	"audioBytes\x12\x18\n" +
-	"\amessage\x18\x05 \x01(\tR\amessage\"\xbf\x01\n" +
+	"\amessage\x18\x05 \x01(\tR\amessage\"\xc5\x01\n" +
 	"\x1dSetVoiceToneVisibilityRequest\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12H\n" +
-	"\x0fvisibilityScope\x18\x02 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicR\x0fvisibilityScope\x129\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12N\n" +
+	"\x0fvisibilityScope\x18\x02 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneR\x0fvisibilityScope\x129\n" +
 	"\x0evisibleTenants\x18\x03 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18?R\x0evisibleTenants\"|\n" +
 	"\x18VoiceToneVisibilityReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12(\n" +
@@ -11200,10 +11200,10 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\x04sort\x18\x0e \x01(\x05R\x04sort\x12\x1c\n" +
 	"\tupdatedAt\x18\x0f \x01(\tR\tupdatedAt\"T\n" +
 	"\x18ListAgentVoiceTonesReply\x128\n" +
-	"\x04data\x18\x01 \x03(\v2$.api.shared.ai.AgentVoiceToneSummaryR\x04data\"\xc2\x01\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.shared.ai.AgentVoiceToneSummaryR\x04data\"\xc8\x01\n" +
 	" SetDigitalHumanVisibilityRequest\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12H\n" +
-	"\x0fvisibilityScope\x18\x02 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicR\x0fvisibilityScope\x129\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12N\n" +
+	"\x0fvisibilityScope\x18\x02 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneR\x0fvisibilityScope\x129\n" +
 	"\x0evisibleTenants\x18\x03 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18?R\x0evisibleTenants\"\x7f\n" +
 	"\x1bDigitalHumanVisibilityReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12(\n" +

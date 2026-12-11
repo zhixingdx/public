@@ -7669,7 +7669,7 @@ type AddDigitalHumanRequest struct {
 	DefaultVoiceToneID *string `protobuf:"bytes,11,opt,name=defaultVoiceToneID,proto3,oneof" json:"defaultVoiceToneID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -7822,7 +7822,7 @@ type EditDigitalHumanRequest struct {
 	DefaultVoiceToneID *string `protobuf:"bytes,11,opt,name=defaultVoiceToneID,proto3,oneof" json:"defaultVoiceToneID,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -9112,7 +9112,7 @@ type AddLibraryRequest struct {
 	RetrievalProfileID *string `protobuf:"bytes,8,opt,name=retrievalProfileID,proto3,oneof" json:"retrievalProfileID,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -9229,7 +9229,7 @@ type EditLibraryRequest struct {
 	RetrievalProfileID *string `protobuf:"bytes,8,opt,name=retrievalProfileID,proto3,oneof" json:"retrievalProfileID,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -16077,7 +16077,7 @@ type AddSkillRequest struct {
 	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -18941,7 +18941,7 @@ type AddVoiceToneRequest struct {
 	SampleAudioURL *string `protobuf:"bytes,14,opt,name=sampleAudioURL,proto3,oneof" json:"sampleAudioURL,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -19121,7 +19121,7 @@ type EditVoiceToneRequest struct {
 	SampleAudioURL *string `protobuf:"bytes,14,opt,name=sampleAudioURL,proto3,oneof" json:"sampleAudioURL,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -20159,7 +20159,7 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x18MultiDigitalHumanRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xc7\x06\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xcd\x06\n" +
 	"\x16AddDigitalHumanRequest\x12 \n" +
 	"\x04code\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x7fR\x04code\x12#\n" +
 	"\x05title\x18\x03 \x01(\tB\r\xbaH\n" +
@@ -20173,8 +20173,8 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\x10speakingModelURL\x18\n" +
 	" \x01(\tB\b\xbaH\x05r\x03(\xff\aH\x05R\x10speakingModelURL\x88\x01\x01\x12<\n" +
 	"\x12defaultVoiceToneID\x18\v \x01(\tB\a\xbaH\x04r\x02(\x0fH\x06R\x12defaultVoiceToneID\x88\x01\x01\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\aR\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\aR\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenantsB\x0e\n" +
 	"\f_descriptionB\v\n" +
 	"\t_coverURLB\x10\n" +
@@ -20183,7 +20183,7 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\x11_thinkingModelURLB\x13\n" +
 	"\x11_speakingModelURLB\x15\n" +
 	"\x13_defaultVoiceToneIDB\x12\n" +
-	"\x10_visibilityScope\"\xac\a\n" +
+	"\x10_visibilityScope\"\xb2\a\n" +
 	"\x17EditDigitalHumanRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12%\n" +
 	"\x05title\x18\x03 \x01(\tB\n" +
@@ -20197,8 +20197,8 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\x10speakingModelURL\x18\n" +
 	" \x01(\tB\b\xbaH\x05r\x03(\xff\aH\aR\x10speakingModelURL\x88\x01\x01\x12<\n" +
 	"\x12defaultVoiceToneID\x18\v \x01(\tB\a\xbaH\x04r\x02(\x0fH\bR\x12defaultVoiceToneID\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\tR\x06switch\x88\x01\x01\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\tR\x06switch\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\n" +
 	"R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12M\n" +
 	"!visibleTenantsIgnoreUpdateIfEmpty\x18\x95( \x01(\bR!visibleTenantsIgnoreUpdateIfEmptyB\b\n" +
@@ -20352,7 +20352,7 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"3\n" +
 	"\x13MultiLibraryRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xcf\x04\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xd5\x04\n" +
 	"\x11AddLibraryRequest\x12 \n" +
 	"\x04code\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x7fR\x04code\x12#\n" +
 	"\x05title\x18\x03 \x01(\tB\r\xbaH\n" +
@@ -20363,14 +20363,14 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"categoryID\x88\x01\x01\x12<\n" +
 	"\x12metadataSchemaCode\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@H\x02R\x12metadataSchemaCode\x88\x01\x01\x12<\n" +
 	"\x12retrievalProfileID\x18\b \x01(\tB\a\xbaH\x04r\x02(\x0fH\x03R\x12retrievalProfileID\x88\x01\x01\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x04R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x04R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenantsB\x0e\n" +
 	"\f_descriptionB\r\n" +
 	"\v_categoryIDB\x15\n" +
 	"\x13_metadataSchemaCodeB\x15\n" +
 	"\x13_retrievalProfileIDB\x12\n" +
-	"\x10_visibilityScope\"\xa9\x05\n" +
+	"\x10_visibilityScope\"\xaf\x05\n" +
 	"\x12EditLibraryRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12%\n" +
 	"\x05title\x18\x03 \x01(\tB\n" +
@@ -20381,8 +20381,8 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"categoryID\x88\x01\x01\x12<\n" +
 	"\x12metadataSchemaCode\x18\x06 \x01(\tB\a\xbaH\x04r\x02(@H\x03R\x12metadataSchemaCode\x88\x01\x01\x12<\n" +
 	"\x12retrievalProfileID\x18\b \x01(\tB\a\xbaH\x04r\x02(\x0fH\x04R\x12retrievalProfileID\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\x05R\x06switch\x88\x01\x01\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x06R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x05R\x06switch\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x06R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12M\n" +
 	"!visibleTenantsIgnoreUpdateIfEmpty\x18\x95( \x01(\bR!visibleTenantsIgnoreUpdateIfEmptyB\b\n" +
 	"\x06_titleB\x0e\n" +
@@ -21113,11 +21113,11 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\t_categoryB\n" +
 	"\n" +
 	"\b_contentB\x0e\n" +
-	"\f_description\"\xbe\x02\n" +
+	"\f_description\"\xc4\x02\n" +
 	"\x0fAddSkillRequest\x12 \n" +
 	"\x04code\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x7fR\x04code\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12<\n" +
 	"\x05draft\x18\x14 \x01(\v2\x1e.api.shared.ai.SkillDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draftB\x12\n" +
 	"\x10_visibilityScope\"\xb1\x01\n" +
@@ -21445,7 +21445,7 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
 	"\x15MultiVoiceToneRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xca\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xd0\n" +
 	"\n" +
 	"\x13AddVoiceToneRequest\x12 \n" +
 	"\x04code\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x7fR\x04code\x12#\n" +
@@ -21474,8 +21474,8 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\x10voice.pitchRatio\x12\x1e须为零或在允许范围内\x1a\x1athis == 0.0 || this >= 0.1\x12\v@\x01\x19\x00\x00\x00\x00\x00\x00\b@H\aR\n" +
 	"pitchRatio\x88\x01\x01\x125\n" +
 	"\x0esampleAudioURL\x18\x0e \x01(\tB\b\xbaH\x05r\x03(\xff\aH\bR\x0esampleAudioURL\x88\x01\x01\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\tR\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\tR\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenantsB\x0e\n" +
 	"\f_descriptionB\v\n" +
 	"\t_languageB\t\n" +
@@ -21486,7 +21486,7 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"\f_volumeRatioB\r\n" +
 	"\v_pitchRatioB\x11\n" +
 	"\x0f_sampleAudioURLB\x12\n" +
-	"\x10_visibilityScope\"\xa3\t\n" +
+	"\x10_visibilityScope\"\xa9\t\n" +
 	"\x14EditVoiceToneRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12%\n" +
 	"\x05title\x18\x03 \x01(\tB\n" +
@@ -21511,8 +21511,8 @@ const file_shared_ai_v1_auto_message_proto_rawDesc = "" +
 	"R\n" +
 	"pitchRatio\x88\x01\x01\x125\n" +
 	"\x0esampleAudioURL\x18\x0e \x01(\tB\b\xbaH\x05r\x03(\xff\aH\vR\x0esampleAudioURL\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\fR\x06switch\x88\x01\x01\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\rR\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\fR\x06switch\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\rR\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12M\n" +
 	"!visibleTenantsIgnoreUpdateIfEmpty\x18\x95( \x01(\bR!visibleTenantsIgnoreUpdateIfEmptyB\b\n" +
 	"\x06_titleB\x0e\n" +

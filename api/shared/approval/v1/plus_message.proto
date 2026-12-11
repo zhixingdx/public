@@ -183,7 +183,8 @@ message ProcessVisibilityRequest {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   repeated string visibleTenants = 3 [(buf.validate.field).repeated = {

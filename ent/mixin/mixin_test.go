@@ -54,7 +54,7 @@ func TestStaffMixinsInjectOnBothManageAndPortal(t *testing.T) {
 }
 
 func TestVisibilityMixinsUse63CharTenantArrayIndex(t *testing.T) {
-	tenantAnn := (TenantVisibilityScope{}).Fields()[1].Descriptor().Annotations[0].(ann.Field)
+	tenantAnn := (StaffSVisibilityScope{}).Fields()[1].Descriptor().Annotations[0].(ann.Field)
 	platformAnn := (PlatformVisibilityScope{}).Fields()[1].Descriptor().Annotations[0].(ann.Field)
 	require.Equal(t, 63, tenantAnn.IndexJSONArrItemLen)
 	require.Equal(t, 63, platformAnn.IndexJSONArrItemLen)

@@ -863,12 +863,13 @@ message ListDigitalHumanPortalRequest {
   optional int64 updateTime = 202;
   // 开关
   optional bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -906,9 +907,9 @@ message ListDigitalHumanPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
-  // 租户可见范围 包含 单项取值:internal,cross,public
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeIn = 5121;
-  // 租户可见范围 不包含 单项取值:internal,cross,public
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeNotIn = 5122;
   // 可见租户 包含且
   repeated string visibleTenantsAnd = 5149;
@@ -1178,12 +1179,13 @@ message ListLibraryPortalRequest {
   optional int64 updateTime = 202;
   // 开关
   optional bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -1221,9 +1223,9 @@ message ListLibraryPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
-  // 租户可见范围 包含 单项取值:internal,cross,public
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeIn = 5121;
-  // 租户可见范围 不包含 单项取值:internal,cross,public
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeNotIn = 5122;
   // 可见租户 包含且
   repeated string visibleTenantsAnd = 5149;
@@ -2207,12 +2209,13 @@ message ListSkillPortalRequest {
   optional int64 updateTime = 202;
   // 开关
   optional bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -2244,9 +2247,9 @@ message ListSkillPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
-  // 租户可见范围 包含 单项取值:internal,cross,public
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeIn = 5121;
-  // 租户可见范围 不包含 单项取值:internal,cross,public
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeNotIn = 5122;
   // 可见租户 包含且
   repeated string visibleTenantsAnd = 5149;
@@ -2731,12 +2734,13 @@ message ListVoiceTonePortalRequest {
   optional int64 updateTime = 202;
   // 开关
   optional bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -2776,9 +2780,9 @@ message ListVoiceTonePortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
-  // 租户可见范围 包含 单项取值:internal,cross,public
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeIn = 5121;
-  // 租户可见范围 不包含 单项取值:internal,cross,public
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeNotIn = 5122;
   // 可见租户 包含且
   repeated string visibleTenantsAnd = 5149;

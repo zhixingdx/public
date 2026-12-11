@@ -1023,7 +1023,7 @@ type QueryProcessRequest struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -1065,9 +1065,9 @@ type QueryProcessRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
-	// 租户可见范围 包含 单项取值:internal,cross,public
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
 	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
-	// 租户可见范围 不包含 单项取值:internal,cross,public
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
 	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
 	// 可见租户 包含且
 	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
@@ -1383,7 +1383,7 @@ type ListProcessRequest struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -1425,9 +1425,9 @@ type ListProcessRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
-	// 租户可见范围 包含 单项取值:internal,cross,public
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
 	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
-	// 租户可见范围 不包含 单项取值:internal,cross,public
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
 	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
 	// 可见租户 包含且
 	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
@@ -1810,7 +1810,7 @@ type AddProcessRequest struct {
 	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -3788,7 +3788,7 @@ const file_shared_approval_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"3\n" +
 	"\x13MultiProcessRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x84\x0f\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x8a\x0f\n" +
 	"\x13QueryProcessRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -3802,8 +3802,8 @@ const file_shared_approval_v1_auto_message_proto_rawDesc = "" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\tR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\tR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\n" +
 	"R\x05idNot\x88\x01\x01\x12\x13\n" +
@@ -3855,7 +3855,7 @@ const file_shared_approval_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x86\x0f\n" +
+	"\a_offset\"\x8c\x0f\n" +
 	"\x12ListProcessRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -3869,8 +3869,8 @@ const file_shared_approval_v1_auto_message_proto_rawDesc = "" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\tR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\tR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\n" +
 	"R\x05idNot\x88\x01\x01\x12\x13\n" +
@@ -3930,11 +3930,11 @@ const file_shared_approval_v1_auto_message_proto_rawDesc = "" +
 	"listSchema\x18\x04 \x01(\v2\x17.google.protobuf.StructB\x06\xbaH\x03\xc8\x01\x01R\n" +
 	"listSchema\x12G\n" +
 	"\x0ematerialSchema\x18\x03 \x01(\v2\x17.google.protobuf.StructB\x06\xbaH\x03\xc8\x01\x01R\x0ematerialSchema\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\"\xc8\x02\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\"\xce\x02\n" +
 	"\x11AddProcessRequest\x12 \n" +
 	"\x04code\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(\x7fR\x04code\x12\x17\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x00R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12D\n" +
 	"\x05draft\x18\x14 \x01(\v2&.api.shared.approval.ProcessDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draftB\x12\n" +
 	"\x10_visibilityScope\"\xbb\x01\n" +

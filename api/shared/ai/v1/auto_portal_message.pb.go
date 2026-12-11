@@ -4394,7 +4394,7 @@ type ListDigitalHumanPortalRequest struct {
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -4430,9 +4430,9 @@ type ListDigitalHumanPortalRequest struct {
 	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
 	// 更新时间 小于等于
 	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	// 租户可见范围 包含 单项取值:internal,cross,public
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
 	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
-	// 租户可见范围 不包含 单项取值:internal,cross,public
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
 	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
 	// 可见租户 包含且
 	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
@@ -5971,7 +5971,7 @@ type ListLibraryPortalRequest struct {
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -6007,9 +6007,9 @@ type ListLibraryPortalRequest struct {
 	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
 	// 更新时间 小于等于
 	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	// 租户可见范围 包含 单项取值:internal,cross,public
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
 	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
-	// 租户可见范围 不包含 单项取值:internal,cross,public
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
 	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
 	// 可见租户 包含且
 	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
@@ -11272,7 +11272,7 @@ type ListSkillPortalRequest struct {
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -11302,9 +11302,9 @@ type ListSkillPortalRequest struct {
 	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
 	// 更新时间 小于等于
 	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	// 租户可见范围 包含 单项取值:internal,cross,public
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
 	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
-	// 租户可见范围 不包含 单项取值:internal,cross,public
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
 	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
 	// 可见租户 包含且
 	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
@@ -13824,7 +13824,7 @@ type ListVoiceTonePortalRequest struct {
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
-	// 租户可见范围 取值:internal,cross,public
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
 	// 可见租户
 	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
@@ -13862,9 +13862,9 @@ type ListVoiceTonePortalRequest struct {
 	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
 	// 更新时间 小于等于
 	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	// 租户可见范围 包含 单项取值:internal,cross,public
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
 	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
-	// 租户可见范围 不包含 单项取值:internal,cross,public
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
 	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
 	// 可见租户 包含且
 	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
@@ -15202,7 +15202,7 @@ const file_shared_ai_v1_auto_portal_message_proto_rawDesc = "" +
 	"\brecordID\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
 	"\apurpose\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\x9e\x0f\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\xa4\x0f\n" +
 	"\x1dListDigitalHumanPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x19\n" +
@@ -15223,8 +15223,8 @@ const file_shared_ai_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\fR\n" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\rR\x06switch\x88\x01\x01\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x0eR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\rR\x06switch\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x0eR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x0fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
@@ -15473,7 +15473,7 @@ const file_shared_ai_v1_auto_portal_message_proto_rawDesc = "" +
 	"\brecordID\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
 	"\apurpose\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\xcf\x0e\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\xd5\x0e\n" +
 	"\x18ListLibraryPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x19\n" +
@@ -15493,8 +15493,8 @@ const file_shared_ai_v1_auto_portal_message_proto_rawDesc = "" +
 	"updateTime\x18\xca\x01 \x01(\x03H\n" +
 	"R\n" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\vR\x06switch\x88\x01\x01\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\fR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\vR\x06switch\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\fR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
@@ -16332,7 +16332,7 @@ const file_shared_ai_v1_auto_portal_message_proto_rawDesc = "" +
 	"\brecordID\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
 	"\apurpose\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\xb4\v\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\xba\v\n" +
 	"\x16ListSkillPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12+\n" +
@@ -16344,8 +16344,8 @@ const file_shared_ai_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\aR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\aR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
@@ -16732,7 +16732,7 @@ const file_shared_ai_v1_auto_portal_message_proto_rawDesc = "" +
 	"\brecordID\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
 	"\apurpose\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\xb9\x10\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\xbf\x10\n" +
 	"\x1aListVoiceTonePortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x19\n" +
@@ -16762,8 +16762,8 @@ const file_shared_ai_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\x0fR\n" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\x10R\x06switch\x88\x01\x01\x12N\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x11R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x10R\x06switch\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x11R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x12R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +

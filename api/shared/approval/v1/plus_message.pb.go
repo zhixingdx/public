@@ -1520,10 +1520,10 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\rownerTenantID\x18\t \x01(\tR\rownerTenantID\"j\n" +
 	"\x13ProcessCatalogReply\x129\n" +
 	"\x04data\x18\x01 \x03(\v2%.api.shared.approval.PublishedProcessR\x04data\x12\x18\n" +
-	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\xba\x01\n" +
+	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\xc0\x01\n" +
 	"\x18ProcessVisibilityRequest\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12H\n" +
-	"\x0fvisibilityScope\x18\x02 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicR\x0fvisibilityScope\x129\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12N\n" +
+	"\x0fvisibilityScope\x18\x02 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneR\x0fvisibilityScope\x129\n" +
 	"\x0evisibleTenants\x18\x03 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04\x10\x01\x18?R\x0evisibleTenants\"l\n" +
 	"\x1dRestoreApprovalProcessRequest\x12%\n" +
 	"\brecordID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\brecordID\x12$\n" +
