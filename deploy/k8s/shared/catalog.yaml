@@ -18,9 +18,9 @@ operations:
   ports: {grpc: 10103, manage: 11103, portal: 12103}
   dependencies: {base-audit: 10012, base-iam: 10006, base-stat: 10005, base-static: 10004, base-tenant: 10017, shared-member: 10114}
 frontend:
-  ports: {grpc: 10101, portal: 12101}
-  employeeListener: portal
-  dependencies: {base-audit: 10012, base-iam: 10006}
+  ports: {grpc: 10101, manage: 11101, portal: 12101}
+  employeeListener: manage
+  dependencies: {base-audit: 10012, base-iam: 10006, shared-member: 10114}
 calendar:
   ports: {grpc: 10109, portal: 12109}
   employeeListener: portal

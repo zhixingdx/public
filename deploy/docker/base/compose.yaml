@@ -304,6 +304,7 @@ services:
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-frontend:${OIPIVOT_TAG:-dev}
     depends_on:
+      shared-member: {condition: service_started}
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
     volumes:

@@ -85,24 +85,14 @@ message ObjectContentReply {
   google.protobuf.Struct content = 3;
 }
 
-// ResourceAccessRequest 切换租户资源的私有/公开可见范围。
+// ResourceAccessRequest 替换租户资源的成员范围和身份名单。
 message ResourceAccessRequest {
+  reserved 3;
+  reserved "public";
   string resource = 1 [(buf.validate.field).string = {min_len: 1, max_len: 32}];
   string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
-  bool public = 3;
-}
-
-// ResourceStateRequest 切换租户资源的启停状态。
-message ResourceStateRequest {
-  string resource = 1 [(buf.validate.field).string = {min_len: 1, max_len: 32}];
-  string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
-  bool enabled = 3;
-}
-
-// ResourceRequest 标识待归档删除的空资源 ID 或待恢复的中央归档记录 ID。
-message ResourceRequest {
-  string resource = 1 [(buf.validate.field).string = {min_len: 1, max_len: 32}];
-  string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
+  string memberScope = 251 [(buf.validate.field).string = {in: ["none", "public", "internal", "identity"]}];
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {max_items: 64, unique: true, items: {string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}}}];
 }
 
 // PortalEntityAPIConfig 只公开同源 Portal 操作，不携带请求头或传输覆盖选项。

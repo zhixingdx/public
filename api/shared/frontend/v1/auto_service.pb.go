@@ -30,227 +30,606 @@ var File_shared_frontend_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_shared_frontend_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"%shared/frontend/v1/auto_service.proto\x12\x13api.shared.frontend\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a%shared/frontend/v1/auto_message.proto2\xf5*\n" +
+	"%shared/frontend/v1/auto_service.proto\x12\x13api.shared.frontend\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a%shared/frontend/v1/auto_message.proto2\x93\xb5\x01\n" +
 	"\x14SharedFrontendManage\x12a\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"*\x82\xd3\xe4\x93\x02$\x12\"/api/shared/frontend/manage/health\x12S\n" +
-	"\x06AddApp\x12\".api.shared.frontend.AddAppRequest\x1a#.api.shared.frontend.AppDetailReply\"\x00\x12]\n" +
-	"\vAddAppDraft\x12'.api.shared.frontend.AddAppDraftRequest\x1a#.api.shared.frontend.AppDetailReply\"\x00\x12_\n" +
-	"\fEditAppDraft\x12(.api.shared.frontend.EditAppDraftRequest\x1a#.api.shared.frontend.AppDetailReply\"\x00\x12e\n" +
-	"\x0fPublishAppDraft\x12+.api.shared.frontend.PublishAppDraftRequest\x1a#.api.shared.frontend.AppDetailReply\"\x00\x12]\n" +
-	"\vDelAppDraft\x12'.api.shared.frontend.DelAppDraftRequest\x1a#.api.shared.frontend.AppDetailReply\"\x00\x12g\n" +
-	"\x13DeprecateAppVersion\x12).api.shared.frontend.OneAppVersionRequest\x1a#.api.shared.frontend.AppDetailReply\"\x00\x12k\n" +
-	"\x12ActivateAppVersion\x12..api.shared.frontend.ActivateAppVersionRequest\x1a#.api.shared.frontend.AppDetailReply\"\x00\x12z\n" +
-	"\x16EditAppVersionMetadata\x122.api.shared.frontend.EditAppVersionMetadataRequest\x1a*.api.shared.frontend.AppVersionDetailReply\"\x00\x12h\n" +
-	"\rAddDataSchema\x12).api.shared.frontend.AddDataSchemaRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\"\x00\x12r\n" +
-	"\x12AddDataSchemaDraft\x12..api.shared.frontend.AddDataSchemaDraftRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\"\x00\x12t\n" +
-	"\x13EditDataSchemaDraft\x12/.api.shared.frontend.EditDataSchemaDraftRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\"\x00\x12z\n" +
-	"\x16PublishDataSchemaDraft\x122.api.shared.frontend.PublishDataSchemaDraftRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\"\x00\x12r\n" +
-	"\x12DelDataSchemaDraft\x12..api.shared.frontend.DelDataSchemaDraftRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\"\x00\x12x\n" +
-	"\x1aDeprecateDataSchemaVersion\x12,.api.shared.frontend.OneSchemaVersionRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\"\x00\x12\x80\x01\n" +
-	"\x19ActivateDataSchemaVersion\x125.api.shared.frontend.ActivateDataSchemaVersionRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\"\x00\x12h\n" +
-	"\rAddDictionary\x12).api.shared.frontend.AddDictionaryRequest\x1a*.api.shared.frontend.DictionaryDetailReply\"\x00\x12r\n" +
-	"\x12AddDictionaryDraft\x12..api.shared.frontend.AddDictionaryDraftRequest\x1a*.api.shared.frontend.DictionaryDetailReply\"\x00\x12t\n" +
-	"\x13EditDictionaryDraft\x12/.api.shared.frontend.EditDictionaryDraftRequest\x1a*.api.shared.frontend.DictionaryDetailReply\"\x00\x12z\n" +
-	"\x16PublishDictionaryDraft\x122.api.shared.frontend.PublishDictionaryDraftRequest\x1a*.api.shared.frontend.DictionaryDetailReply\"\x00\x12r\n" +
-	"\x12DelDictionaryDraft\x12..api.shared.frontend.DelDictionaryDraftRequest\x1a*.api.shared.frontend.DictionaryDetailReply\"\x00\x12|\n" +
-	"\x1aDeprecateDictionaryVersion\x120.api.shared.frontend.OneDictionaryVersionRequest\x1a*.api.shared.frontend.DictionaryDetailReply\"\x00\x12\x80\x01\n" +
-	"\x19ActivateDictionaryVersion\x125.api.shared.frontend.ActivateDictionaryVersionRequest\x1a*.api.shared.frontend.DictionaryDetailReply\"\x00\x12\x8f\x01\n" +
-	"\x1dEditDictionaryVersionMetadata\x129.api.shared.frontend.EditDictionaryVersionMetadataRequest\x1a1.api.shared.frontend.DictionaryVersionDetailReply\"\x00\x12\\\n" +
-	"\tAddEntity\x12%.api.shared.frontend.AddEntityRequest\x1a&.api.shared.frontend.EntityDetailReply\"\x00\x12f\n" +
-	"\x0eAddEntityDraft\x12*.api.shared.frontend.AddEntityDraftRequest\x1a&.api.shared.frontend.EntityDetailReply\"\x00\x12h\n" +
-	"\x0fEditEntityDraft\x12+.api.shared.frontend.EditEntityDraftRequest\x1a&.api.shared.frontend.EntityDetailReply\"\x00\x12n\n" +
-	"\x12PublishEntityDraft\x12..api.shared.frontend.PublishEntityDraftRequest\x1a&.api.shared.frontend.EntityDetailReply\"\x00\x12f\n" +
-	"\x0eDelEntityDraft\x12*.api.shared.frontend.DelEntityDraftRequest\x1a&.api.shared.frontend.EntityDetailReply\"\x00\x12p\n" +
-	"\x16DeprecateEntityVersion\x12,.api.shared.frontend.OneEntityVersionRequest\x1a&.api.shared.frontend.EntityDetailReply\"\x00\x12t\n" +
-	"\x15ActivateEntityVersion\x121.api.shared.frontend.ActivateEntityVersionRequest\x1a&.api.shared.frontend.EntityDetailReply\"\x00\x12\x83\x01\n" +
-	"\x19EditEntityVersionMetadata\x125.api.shared.frontend.EditEntityVersionMetadataRequest\x1a-.api.shared.frontend.EntityVersionDetailReply\"\x00\x12\\\n" +
-	"\tAddObject\x12%.api.shared.frontend.AddObjectRequest\x1a&.api.shared.frontend.ObjectDetailReply\"\x00\x12f\n" +
-	"\x0eAddObjectDraft\x12*.api.shared.frontend.AddObjectDraftRequest\x1a&.api.shared.frontend.ObjectDetailReply\"\x00\x12h\n" +
-	"\x0fEditObjectDraft\x12+.api.shared.frontend.EditObjectDraftRequest\x1a&.api.shared.frontend.ObjectDetailReply\"\x00\x12n\n" +
-	"\x12PublishObjectDraft\x12..api.shared.frontend.PublishObjectDraftRequest\x1a&.api.shared.frontend.ObjectDetailReply\"\x00\x12f\n" +
-	"\x0eDelObjectDraft\x12*.api.shared.frontend.DelObjectDraftRequest\x1a&.api.shared.frontend.ObjectDetailReply\"\x00\x12p\n" +
-	"\x16DeprecateObjectVersion\x12,.api.shared.frontend.OneObjectVersionRequest\x1a&.api.shared.frontend.ObjectDetailReply\"\x00\x12t\n" +
-	"\x15ActivateObjectVersion\x121.api.shared.frontend.ActivateObjectVersionRequest\x1a&.api.shared.frontend.ObjectDetailReply\"\x00\x12\x83\x01\n" +
-	"\x19EditObjectVersionMetadata\x125.api.shared.frontend.EditObjectVersionMetadataRequest\x1a-.api.shared.frontend.ObjectVersionDetailReply\"\x00\x12\x83\x01\n" +
-	"\x19EditSchemaVersionMetadata\x125.api.shared.frontend.EditSchemaVersionMetadataRequest\x1a-.api.shared.frontend.SchemaVersionDetailReply\"\x00\x12V\n" +
-	"\aAddView\x12#.api.shared.frontend.AddViewRequest\x1a$.api.shared.frontend.ViewDetailReply\"\x00\x12`\n" +
-	"\fAddViewDraft\x12(.api.shared.frontend.AddViewDraftRequest\x1a$.api.shared.frontend.ViewDetailReply\"\x00\x12b\n" +
-	"\rEditViewDraft\x12).api.shared.frontend.EditViewDraftRequest\x1a$.api.shared.frontend.ViewDetailReply\"\x00\x12h\n" +
-	"\x10PublishViewDraft\x12,.api.shared.frontend.PublishViewDraftRequest\x1a$.api.shared.frontend.ViewDetailReply\"\x00\x12`\n" +
-	"\fDelViewDraft\x12(.api.shared.frontend.DelViewDraftRequest\x1a$.api.shared.frontend.ViewDetailReply\"\x00\x12j\n" +
-	"\x14DeprecateViewVersion\x12*.api.shared.frontend.OneViewVersionRequest\x1a$.api.shared.frontend.ViewDetailReply\"\x00\x12n\n" +
-	"\x13ActivateViewVersion\x12/.api.shared.frontend.ActivateViewVersionRequest\x1a$.api.shared.frontend.ViewDetailReply\"\x00\x12}\n" +
-	"\x17EditViewVersionMetadata\x123.api.shared.frontend.EditViewVersionMetadataRequest\x1a+.api.shared.frontend.ViewVersionDetailReply\"\x00BT\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"*\x82\xd3\xe4\x93\x02$\x12\"/api/shared/frontend/manage/health\x12\x8d\x01\n" +
+	"\n" +
+	"RestoreApp\x12&.api.shared.frontend.RestoreAppRequest\x1a#.api.shared.frontend.AppDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/frontend/manage/app/restore\x12\x84\x01\n" +
+	"\tDetailApp\x12\".api.shared.frontend.OneAppRequest\x1a#.api.shared.frontend.AppDetailReply\".\x82\xd3\xe4\x93\x02(\x12&/api/shared/frontend/manage/app/detail\x12\x83\x01\n" +
+	"\bMultiApp\x12$.api.shared.frontend.MultiAppRequest\x1a\".api.shared.frontend.AppMultiReply\"-\x82\xd3\xe4\x93\x02'\x12%/api/shared/frontend/manage/app/multi\x12u\n" +
+	"\x06DelApp\x12$.api.shared.frontend.MultiAppRequest\x1a\x15.api.apicommon.BigNum\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/shared/frontend/manage/app/del\x12\x8d\x01\n" +
+	"\vQueryOneApp\x12$.api.shared.frontend.QueryAppRequest\x1a#.api.shared.frontend.AppDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/frontend/manage/app/queryOne\x12\x85\x01\n" +
+	"\bQueryApp\x12$.api.shared.frontend.QueryAppRequest\x1a!.api.shared.frontend.AppRowsReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/frontend/manage/app/query\x12y\n" +
+	"\bCountApp\x12$.api.shared.frontend.QueryAppRequest\x1a\x15.api.apicommon.BigNum\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/frontend/manage/app/count\x12\x82\x01\n" +
+	"\aListApp\x12#.api.shared.frontend.ListAppRequest\x1a!.api.shared.frontend.AppListReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/shared/frontend/manage/app/list\x12{\n" +
+	"\tEnableApp\x12$.api.shared.frontend.MultiAppRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/frontend/manage/app/enable\x12}\n" +
+	"\n" +
+	"DisableApp\x12$.api.shared.frontend.MultiAppRequest\x1a\x15.api.apicommon.BigNum\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/frontend/manage/app/disable\x12\x81\x01\n" +
+	"\x06AddApp\x12\".api.shared.frontend.AddAppRequest\x1a#.api.shared.frontend.AppDetailReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/shared/frontend/manage/app/add\x12\x90\x01\n" +
+	"\vAddAppDraft\x12'.api.shared.frontend.AddAppDraftRequest\x1a#.api.shared.frontend.AppDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/frontend/manage/app/addDraft\x12\x93\x01\n" +
+	"\fEditAppDraft\x12(.api.shared.frontend.EditAppDraftRequest\x1a#.api.shared.frontend.AppDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/frontend/manage/app/editDraft\x12\x9c\x01\n" +
+	"\x0fPublishAppDraft\x12+.api.shared.frontend.PublishAppDraftRequest\x1a#.api.shared.frontend.AppDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/frontend/manage/app/publishDraft\x12\x90\x01\n" +
+	"\vDelAppDraft\x12'.api.shared.frontend.DelAppDraftRequest\x1a#.api.shared.frontend.AppDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/frontend/manage/app/delDraft\x12\xa2\x01\n" +
+	"\x13DeprecateAppVersion\x12).api.shared.frontend.OneAppVersionRequest\x1a#.api.shared.frontend.AppDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/frontend/manage/app/deprecateVersion\x12\xa5\x01\n" +
+	"\x12ActivateAppVersion\x12..api.shared.frontend.ActivateAppVersionRequest\x1a#.api.shared.frontend.AppDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/app/activateVersion\x12\xa0\x01\n" +
+	"\x10DetailAppVersion\x12).api.shared.frontend.OneAppVersionRequest\x1a*.api.shared.frontend.AppVersionDetailReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/shared/frontend/manage/appVersion/detail\x12\x9f\x01\n" +
+	"\x0fMultiAppVersion\x12+.api.shared.frontend.MultiAppVersionRequest\x1a).api.shared.frontend.AppVersionMultiReply\"4\x82\xd3\xe4\x93\x02.\x12,/api/shared/frontend/manage/appVersion/multi\x12\xa9\x01\n" +
+	"\x12QueryOneAppVersion\x12+.api.shared.frontend.QueryAppVersionRequest\x1a*.api.shared.frontend.AppVersionDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/appVersion/queryOne\x12\xa1\x01\n" +
+	"\x0fQueryAppVersion\x12+.api.shared.frontend.QueryAppVersionRequest\x1a(.api.shared.frontend.AppVersionRowsReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/frontend/manage/appVersion/query\x12\x8e\x01\n" +
+	"\x0fCountAppVersion\x12+.api.shared.frontend.QueryAppVersionRequest\x1a\x15.api.apicommon.BigNum\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/frontend/manage/appVersion/count\x12\x9e\x01\n" +
+	"\x0eListAppVersion\x12*.api.shared.frontend.ListAppVersionRequest\x1a(.api.shared.frontend.AppVersionListReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/frontend/manage/appVersion/list\x12\xb8\x01\n" +
+	"\x16EditAppVersionMetadata\x122.api.shared.frontend.EditAppVersionMetadataRequest\x1a*.api.shared.frontend.AppVersionDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/frontend/manage/appVersion/editMetadata\x12\xa9\x01\n" +
+	"\x11RestoreDataSchema\x12-.api.shared.frontend.RestoreDataSchemaRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/frontend/manage/dataSchema/restore\x12\xa0\x01\n" +
+	"\x10DetailDataSchema\x12).api.shared.frontend.OneDataSchemaRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/shared/frontend/manage/dataSchema/detail\x12\x9f\x01\n" +
+	"\x0fMultiDataSchema\x12+.api.shared.frontend.MultiDataSchemaRequest\x1a).api.shared.frontend.DataSchemaMultiReply\"4\x82\xd3\xe4\x93\x02.\x12,/api/shared/frontend/manage/dataSchema/multi\x12\x8a\x01\n" +
+	"\rDelDataSchema\x12+.api.shared.frontend.MultiDataSchemaRequest\x1a\x15.api.apicommon.BigNum\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/frontend/manage/dataSchema/del\x12\xa9\x01\n" +
+	"\x12QueryOneDataSchema\x12+.api.shared.frontend.QueryDataSchemaRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/dataSchema/queryOne\x12\xa1\x01\n" +
+	"\x0fQueryDataSchema\x12+.api.shared.frontend.QueryDataSchemaRequest\x1a(.api.shared.frontend.DataSchemaRowsReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/frontend/manage/dataSchema/query\x12\x8e\x01\n" +
+	"\x0fCountDataSchema\x12+.api.shared.frontend.QueryDataSchemaRequest\x1a\x15.api.apicommon.BigNum\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/frontend/manage/dataSchema/count\x12\x9e\x01\n" +
+	"\x0eListDataSchema\x12*.api.shared.frontend.ListDataSchemaRequest\x1a(.api.shared.frontend.DataSchemaListReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/frontend/manage/dataSchema/list\x12\x90\x01\n" +
+	"\x10EnableDataSchema\x12+.api.shared.frontend.MultiDataSchemaRequest\x1a\x15.api.apicommon.BigNum\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/frontend/manage/dataSchema/enable\x12\x92\x01\n" +
+	"\x11DisableDataSchema\x12+.api.shared.frontend.MultiDataSchemaRequest\x1a\x15.api.apicommon.BigNum\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/frontend/manage/dataSchema/disable\x12\x9d\x01\n" +
+	"\rAddDataSchema\x12).api.shared.frontend.AddDataSchemaRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/frontend/manage/dataSchema/add\x12\xac\x01\n" +
+	"\x12AddDataSchemaDraft\x12..api.shared.frontend.AddDataSchemaDraftRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/dataSchema/addDraft\x12\xaf\x01\n" +
+	"\x13EditDataSchemaDraft\x12/.api.shared.frontend.EditDataSchemaDraftRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/frontend/manage/dataSchema/editDraft\x12\xb8\x01\n" +
+	"\x16PublishDataSchemaDraft\x122.api.shared.frontend.PublishDataSchemaDraftRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/frontend/manage/dataSchema/publishDraft\x12\xac\x01\n" +
+	"\x12DelDataSchemaDraft\x12..api.shared.frontend.DelDataSchemaDraftRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/dataSchema/delDraft\x12\xba\x01\n" +
+	"\x1aDeprecateDataSchemaVersion\x12,.api.shared.frontend.OneSchemaVersionRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/frontend/manage/dataSchema/deprecateVersion\x12\xc1\x01\n" +
+	"\x19ActivateDataSchemaVersion\x125.api.shared.frontend.ActivateDataSchemaVersionRequest\x1a*.api.shared.frontend.DataSchemaDetailReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/frontend/manage/dataSchema/activateVersion\x12\xa9\x01\n" +
+	"\x11RestoreDictionary\x12-.api.shared.frontend.RestoreDictionaryRequest\x1a*.api.shared.frontend.DictionaryDetailReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/frontend/manage/dictionary/restore\x12\xa0\x01\n" +
+	"\x10DetailDictionary\x12).api.shared.frontend.OneDictionaryRequest\x1a*.api.shared.frontend.DictionaryDetailReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/shared/frontend/manage/dictionary/detail\x12\x9f\x01\n" +
+	"\x0fMultiDictionary\x12+.api.shared.frontend.MultiDictionaryRequest\x1a).api.shared.frontend.DictionaryMultiReply\"4\x82\xd3\xe4\x93\x02.\x12,/api/shared/frontend/manage/dictionary/multi\x12\x8a\x01\n" +
+	"\rDelDictionary\x12+.api.shared.frontend.MultiDictionaryRequest\x1a\x15.api.apicommon.BigNum\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/frontend/manage/dictionary/del\x12\xa9\x01\n" +
+	"\x12QueryOneDictionary\x12+.api.shared.frontend.QueryDictionaryRequest\x1a*.api.shared.frontend.DictionaryDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/dictionary/queryOne\x12\xa1\x01\n" +
+	"\x0fQueryDictionary\x12+.api.shared.frontend.QueryDictionaryRequest\x1a(.api.shared.frontend.DictionaryRowsReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/frontend/manage/dictionary/query\x12\x8e\x01\n" +
+	"\x0fCountDictionary\x12+.api.shared.frontend.QueryDictionaryRequest\x1a\x15.api.apicommon.BigNum\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/frontend/manage/dictionary/count\x12\x9e\x01\n" +
+	"\x0eListDictionary\x12*.api.shared.frontend.ListDictionaryRequest\x1a(.api.shared.frontend.DictionaryListReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/frontend/manage/dictionary/list\x12\x90\x01\n" +
+	"\x10EnableDictionary\x12+.api.shared.frontend.MultiDictionaryRequest\x1a\x15.api.apicommon.BigNum\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/frontend/manage/dictionary/enable\x12\x92\x01\n" +
+	"\x11DisableDictionary\x12+.api.shared.frontend.MultiDictionaryRequest\x1a\x15.api.apicommon.BigNum\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/frontend/manage/dictionary/disable\x12\x9d\x01\n" +
+	"\rAddDictionary\x12).api.shared.frontend.AddDictionaryRequest\x1a*.api.shared.frontend.DictionaryDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/frontend/manage/dictionary/add\x12\xac\x01\n" +
+	"\x12AddDictionaryDraft\x12..api.shared.frontend.AddDictionaryDraftRequest\x1a*.api.shared.frontend.DictionaryDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/dictionary/addDraft\x12\xaf\x01\n" +
+	"\x13EditDictionaryDraft\x12/.api.shared.frontend.EditDictionaryDraftRequest\x1a*.api.shared.frontend.DictionaryDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/frontend/manage/dictionary/editDraft\x12\xb8\x01\n" +
+	"\x16PublishDictionaryDraft\x122.api.shared.frontend.PublishDictionaryDraftRequest\x1a*.api.shared.frontend.DictionaryDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/frontend/manage/dictionary/publishDraft\x12\xac\x01\n" +
+	"\x12DelDictionaryDraft\x12..api.shared.frontend.DelDictionaryDraftRequest\x1a*.api.shared.frontend.DictionaryDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/dictionary/delDraft\x12\xbe\x01\n" +
+	"\x1aDeprecateDictionaryVersion\x120.api.shared.frontend.OneDictionaryVersionRequest\x1a*.api.shared.frontend.DictionaryDetailReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/frontend/manage/dictionary/deprecateVersion\x12\xc1\x01\n" +
+	"\x19ActivateDictionaryVersion\x125.api.shared.frontend.ActivateDictionaryVersionRequest\x1a*.api.shared.frontend.DictionaryDetailReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/frontend/manage/dictionary/activateVersion\x12\xbc\x01\n" +
+	"\x17DetailDictionaryVersion\x120.api.shared.frontend.OneDictionaryVersionRequest\x1a1.api.shared.frontend.DictionaryVersionDetailReply\"<\x82\xd3\xe4\x93\x026\x124/api/shared/frontend/manage/dictionaryVersion/detail\x12\xbb\x01\n" +
+	"\x16MultiDictionaryVersion\x122.api.shared.frontend.MultiDictionaryVersionRequest\x1a0.api.shared.frontend.DictionaryVersionMultiReply\";\x82\xd3\xe4\x93\x025\x123/api/shared/frontend/manage/dictionaryVersion/multi\x12\xc5\x01\n" +
+	"\x19QueryOneDictionaryVersion\x122.api.shared.frontend.QueryDictionaryVersionRequest\x1a1.api.shared.frontend.DictionaryVersionDetailReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/frontend/manage/dictionaryVersion/queryOne\x12\xbd\x01\n" +
+	"\x16QueryDictionaryVersion\x122.api.shared.frontend.QueryDictionaryVersionRequest\x1a/.api.shared.frontend.DictionaryVersionRowsReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/frontend/manage/dictionaryVersion/query\x12\xa3\x01\n" +
+	"\x16CountDictionaryVersion\x122.api.shared.frontend.QueryDictionaryVersionRequest\x1a\x15.api.apicommon.BigNum\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/frontend/manage/dictionaryVersion/count\x12\xba\x01\n" +
+	"\x15ListDictionaryVersion\x121.api.shared.frontend.ListDictionaryVersionRequest\x1a/.api.shared.frontend.DictionaryVersionListReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/frontend/manage/dictionaryVersion/list\x12\xd4\x01\n" +
+	"\x1dEditDictionaryVersionMetadata\x129.api.shared.frontend.EditDictionaryVersionMetadataRequest\x1a1.api.shared.frontend.DictionaryVersionDetailReply\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/frontend/manage/dictionaryVersion/editMetadata\x12\x99\x01\n" +
+	"\rRestoreEntity\x12).api.shared.frontend.RestoreEntityRequest\x1a&.api.shared.frontend.EntityDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/frontend/manage/entity/restore\x12\x90\x01\n" +
+	"\fDetailEntity\x12%.api.shared.frontend.OneEntityRequest\x1a&.api.shared.frontend.EntityDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/shared/frontend/manage/entity/detail\x12\x8f\x01\n" +
+	"\vMultiEntity\x12'.api.shared.frontend.MultiEntityRequest\x1a%.api.shared.frontend.EntityMultiReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/shared/frontend/manage/entity/multi\x12~\n" +
+	"\tDelEntity\x12'.api.shared.frontend.MultiEntityRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/frontend/manage/entity/del\x12\x99\x01\n" +
+	"\x0eQueryOneEntity\x12'.api.shared.frontend.QueryEntityRequest\x1a&.api.shared.frontend.EntityDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/frontend/manage/entity/queryOne\x12\x91\x01\n" +
+	"\vQueryEntity\x12'.api.shared.frontend.QueryEntityRequest\x1a$.api.shared.frontend.EntityRowsReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/frontend/manage/entity/query\x12\x82\x01\n" +
+	"\vCountEntity\x12'.api.shared.frontend.QueryEntityRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/frontend/manage/entity/count\x12\x8e\x01\n" +
+	"\n" +
+	"ListEntity\x12&.api.shared.frontend.ListEntityRequest\x1a$.api.shared.frontend.EntityListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/frontend/manage/entity/list\x12\x84\x01\n" +
+	"\fEnableEntity\x12'.api.shared.frontend.MultiEntityRequest\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/frontend/manage/entity/enable\x12\x86\x01\n" +
+	"\rDisableEntity\x12'.api.shared.frontend.MultiEntityRequest\x1a\x15.api.apicommon.BigNum\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/frontend/manage/entity/disable\x12\x8d\x01\n" +
+	"\tAddEntity\x12%.api.shared.frontend.AddEntityRequest\x1a&.api.shared.frontend.EntityDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/frontend/manage/entity/add\x12\x9c\x01\n" +
+	"\x0eAddEntityDraft\x12*.api.shared.frontend.AddEntityDraftRequest\x1a&.api.shared.frontend.EntityDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/frontend/manage/entity/addDraft\x12\x9f\x01\n" +
+	"\x0fEditEntityDraft\x12+.api.shared.frontend.EditEntityDraftRequest\x1a&.api.shared.frontend.EntityDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/frontend/manage/entity/editDraft\x12\xa8\x01\n" +
+	"\x12PublishEntityDraft\x12..api.shared.frontend.PublishEntityDraftRequest\x1a&.api.shared.frontend.EntityDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/entity/publishDraft\x12\x9c\x01\n" +
+	"\x0eDelEntityDraft\x12*.api.shared.frontend.DelEntityDraftRequest\x1a&.api.shared.frontend.EntityDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/frontend/manage/entity/delDraft\x12\xae\x01\n" +
+	"\x16DeprecateEntityVersion\x12,.api.shared.frontend.OneEntityVersionRequest\x1a&.api.shared.frontend.EntityDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/frontend/manage/entity/deprecateVersion\x12\xb1\x01\n" +
+	"\x15ActivateEntityVersion\x121.api.shared.frontend.ActivateEntityVersionRequest\x1a&.api.shared.frontend.EntityDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/frontend/manage/entity/activateVersion\x12\xac\x01\n" +
+	"\x13DetailEntityVersion\x12,.api.shared.frontend.OneEntityVersionRequest\x1a-.api.shared.frontend.EntityVersionDetailReply\"8\x82\xd3\xe4\x93\x022\x120/api/shared/frontend/manage/entityVersion/detail\x12\xab\x01\n" +
+	"\x12MultiEntityVersion\x12..api.shared.frontend.MultiEntityVersionRequest\x1a,.api.shared.frontend.EntityVersionMultiReply\"7\x82\xd3\xe4\x93\x021\x12//api/shared/frontend/manage/entityVersion/multi\x12\xb5\x01\n" +
+	"\x15QueryOneEntityVersion\x12..api.shared.frontend.QueryEntityVersionRequest\x1a-.api.shared.frontend.EntityVersionDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/frontend/manage/entityVersion/queryOne\x12\xad\x01\n" +
+	"\x12QueryEntityVersion\x12..api.shared.frontend.QueryEntityVersionRequest\x1a+.api.shared.frontend.EntityVersionRowsReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/entityVersion/query\x12\x97\x01\n" +
+	"\x12CountEntityVersion\x12..api.shared.frontend.QueryEntityVersionRequest\x1a\x15.api.apicommon.BigNum\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/entityVersion/count\x12\xaa\x01\n" +
+	"\x11ListEntityVersion\x12-.api.shared.frontend.ListEntityVersionRequest\x1a+.api.shared.frontend.EntityVersionListReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/frontend/manage/entityVersion/list\x12\xc4\x01\n" +
+	"\x19EditEntityVersionMetadata\x125.api.shared.frontend.EditEntityVersionMetadataRequest\x1a-.api.shared.frontend.EntityVersionDetailReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/frontend/manage/entityVersion/editMetadata\x12\x99\x01\n" +
+	"\rRestoreObject\x12).api.shared.frontend.RestoreObjectRequest\x1a&.api.shared.frontend.ObjectDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/frontend/manage/object/restore\x12\x90\x01\n" +
+	"\fDetailObject\x12%.api.shared.frontend.OneObjectRequest\x1a&.api.shared.frontend.ObjectDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/shared/frontend/manage/object/detail\x12\x8f\x01\n" +
+	"\vMultiObject\x12'.api.shared.frontend.MultiObjectRequest\x1a%.api.shared.frontend.ObjectMultiReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/shared/frontend/manage/object/multi\x12~\n" +
+	"\tDelObject\x12'.api.shared.frontend.MultiObjectRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/frontend/manage/object/del\x12\x99\x01\n" +
+	"\x0eQueryOneObject\x12'.api.shared.frontend.QueryObjectRequest\x1a&.api.shared.frontend.ObjectDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/frontend/manage/object/queryOne\x12\x91\x01\n" +
+	"\vQueryObject\x12'.api.shared.frontend.QueryObjectRequest\x1a$.api.shared.frontend.ObjectRowsReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/frontend/manage/object/query\x12\x82\x01\n" +
+	"\vCountObject\x12'.api.shared.frontend.QueryObjectRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/frontend/manage/object/count\x12\x8e\x01\n" +
+	"\n" +
+	"ListObject\x12&.api.shared.frontend.ListObjectRequest\x1a$.api.shared.frontend.ObjectListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/frontend/manage/object/list\x12\x84\x01\n" +
+	"\fEnableObject\x12'.api.shared.frontend.MultiObjectRequest\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/frontend/manage/object/enable\x12\x86\x01\n" +
+	"\rDisableObject\x12'.api.shared.frontend.MultiObjectRequest\x1a\x15.api.apicommon.BigNum\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/frontend/manage/object/disable\x12\x8d\x01\n" +
+	"\tAddObject\x12%.api.shared.frontend.AddObjectRequest\x1a&.api.shared.frontend.ObjectDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/frontend/manage/object/add\x12\x9c\x01\n" +
+	"\x0eAddObjectDraft\x12*.api.shared.frontend.AddObjectDraftRequest\x1a&.api.shared.frontend.ObjectDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/frontend/manage/object/addDraft\x12\x9f\x01\n" +
+	"\x0fEditObjectDraft\x12+.api.shared.frontend.EditObjectDraftRequest\x1a&.api.shared.frontend.ObjectDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/frontend/manage/object/editDraft\x12\xa8\x01\n" +
+	"\x12PublishObjectDraft\x12..api.shared.frontend.PublishObjectDraftRequest\x1a&.api.shared.frontend.ObjectDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/object/publishDraft\x12\x9c\x01\n" +
+	"\x0eDelObjectDraft\x12*.api.shared.frontend.DelObjectDraftRequest\x1a&.api.shared.frontend.ObjectDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/frontend/manage/object/delDraft\x12\xae\x01\n" +
+	"\x16DeprecateObjectVersion\x12,.api.shared.frontend.OneObjectVersionRequest\x1a&.api.shared.frontend.ObjectDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/frontend/manage/object/deprecateVersion\x12\xb1\x01\n" +
+	"\x15ActivateObjectVersion\x121.api.shared.frontend.ActivateObjectVersionRequest\x1a&.api.shared.frontend.ObjectDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/frontend/manage/object/activateVersion\x12\xac\x01\n" +
+	"\x13DetailObjectVersion\x12,.api.shared.frontend.OneObjectVersionRequest\x1a-.api.shared.frontend.ObjectVersionDetailReply\"8\x82\xd3\xe4\x93\x022\x120/api/shared/frontend/manage/objectVersion/detail\x12\xab\x01\n" +
+	"\x12MultiObjectVersion\x12..api.shared.frontend.MultiObjectVersionRequest\x1a,.api.shared.frontend.ObjectVersionMultiReply\"7\x82\xd3\xe4\x93\x021\x12//api/shared/frontend/manage/objectVersion/multi\x12\xb5\x01\n" +
+	"\x15QueryOneObjectVersion\x12..api.shared.frontend.QueryObjectVersionRequest\x1a-.api.shared.frontend.ObjectVersionDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/frontend/manage/objectVersion/queryOne\x12\xad\x01\n" +
+	"\x12QueryObjectVersion\x12..api.shared.frontend.QueryObjectVersionRequest\x1a+.api.shared.frontend.ObjectVersionRowsReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/objectVersion/query\x12\x97\x01\n" +
+	"\x12CountObjectVersion\x12..api.shared.frontend.QueryObjectVersionRequest\x1a\x15.api.apicommon.BigNum\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/objectVersion/count\x12\xaa\x01\n" +
+	"\x11ListObjectVersion\x12-.api.shared.frontend.ListObjectVersionRequest\x1a+.api.shared.frontend.ObjectVersionListReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/frontend/manage/objectVersion/list\x12\xc4\x01\n" +
+	"\x19EditObjectVersionMetadata\x125.api.shared.frontend.EditObjectVersionMetadataRequest\x1a-.api.shared.frontend.ObjectVersionDetailReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/frontend/manage/objectVersion/editMetadata\x12\xac\x01\n" +
+	"\x13DetailSchemaVersion\x12,.api.shared.frontend.OneSchemaVersionRequest\x1a-.api.shared.frontend.SchemaVersionDetailReply\"8\x82\xd3\xe4\x93\x022\x120/api/shared/frontend/manage/schemaVersion/detail\x12\xab\x01\n" +
+	"\x12MultiSchemaVersion\x12..api.shared.frontend.MultiSchemaVersionRequest\x1a,.api.shared.frontend.SchemaVersionMultiReply\"7\x82\xd3\xe4\x93\x021\x12//api/shared/frontend/manage/schemaVersion/multi\x12\xb5\x01\n" +
+	"\x15QueryOneSchemaVersion\x12..api.shared.frontend.QuerySchemaVersionRequest\x1a-.api.shared.frontend.SchemaVersionDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/frontend/manage/schemaVersion/queryOne\x12\xad\x01\n" +
+	"\x12QuerySchemaVersion\x12..api.shared.frontend.QuerySchemaVersionRequest\x1a+.api.shared.frontend.SchemaVersionRowsReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/schemaVersion/query\x12\x97\x01\n" +
+	"\x12CountSchemaVersion\x12..api.shared.frontend.QuerySchemaVersionRequest\x1a\x15.api.apicommon.BigNum\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/frontend/manage/schemaVersion/count\x12\xaa\x01\n" +
+	"\x11ListSchemaVersion\x12-.api.shared.frontend.ListSchemaVersionRequest\x1a+.api.shared.frontend.SchemaVersionListReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/frontend/manage/schemaVersion/list\x12\xc4\x01\n" +
+	"\x19EditSchemaVersionMetadata\x125.api.shared.frontend.EditSchemaVersionMetadataRequest\x1a-.api.shared.frontend.SchemaVersionDetailReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/frontend/manage/schemaVersion/editMetadata\x12\x91\x01\n" +
+	"\vRestoreView\x12'.api.shared.frontend.RestoreViewRequest\x1a$.api.shared.frontend.ViewDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/frontend/manage/view/restore\x12\x88\x01\n" +
+	"\n" +
+	"DetailView\x12#.api.shared.frontend.OneViewRequest\x1a$.api.shared.frontend.ViewDetailReply\"/\x82\xd3\xe4\x93\x02)\x12'/api/shared/frontend/manage/view/detail\x12\x87\x01\n" +
+	"\tMultiView\x12%.api.shared.frontend.MultiViewRequest\x1a#.api.shared.frontend.ViewMultiReply\".\x82\xd3\xe4\x93\x02(\x12&/api/shared/frontend/manage/view/multi\x12x\n" +
+	"\aDelView\x12%.api.shared.frontend.MultiViewRequest\x1a\x15.api.apicommon.BigNum\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/shared/frontend/manage/view/del\x12\x91\x01\n" +
+	"\fQueryOneView\x12%.api.shared.frontend.QueryViewRequest\x1a$.api.shared.frontend.ViewDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/frontend/manage/view/queryOne\x12\x89\x01\n" +
+	"\tQueryView\x12%.api.shared.frontend.QueryViewRequest\x1a\".api.shared.frontend.ViewRowsReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/frontend/manage/view/query\x12|\n" +
+	"\tCountView\x12%.api.shared.frontend.QueryViewRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/frontend/manage/view/count\x12\x86\x01\n" +
+	"\bListView\x12$.api.shared.frontend.ListViewRequest\x1a\".api.shared.frontend.ViewListReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/frontend/manage/view/list\x12~\n" +
+	"\n" +
+	"EnableView\x12%.api.shared.frontend.MultiViewRequest\x1a\x15.api.apicommon.BigNum\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/frontend/manage/view/enable\x12\x80\x01\n" +
+	"\vDisableView\x12%.api.shared.frontend.MultiViewRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/frontend/manage/view/disable\x12\x85\x01\n" +
+	"\aAddView\x12#.api.shared.frontend.AddViewRequest\x1a$.api.shared.frontend.ViewDetailReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/shared/frontend/manage/view/add\x12\x94\x01\n" +
+	"\fAddViewDraft\x12(.api.shared.frontend.AddViewDraftRequest\x1a$.api.shared.frontend.ViewDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/frontend/manage/view/addDraft\x12\x97\x01\n" +
+	"\rEditViewDraft\x12).api.shared.frontend.EditViewDraftRequest\x1a$.api.shared.frontend.ViewDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/frontend/manage/view/editDraft\x12\xa0\x01\n" +
+	"\x10PublishViewDraft\x12,.api.shared.frontend.PublishViewDraftRequest\x1a$.api.shared.frontend.ViewDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/frontend/manage/view/publishDraft\x12\x94\x01\n" +
+	"\fDelViewDraft\x12(.api.shared.frontend.DelViewDraftRequest\x1a$.api.shared.frontend.ViewDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/frontend/manage/view/delDraft\x12\xa6\x01\n" +
+	"\x14DeprecateViewVersion\x12*.api.shared.frontend.OneViewVersionRequest\x1a$.api.shared.frontend.ViewDetailReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/frontend/manage/view/deprecateVersion\x12\xa9\x01\n" +
+	"\x13ActivateViewVersion\x12/.api.shared.frontend.ActivateViewVersionRequest\x1a$.api.shared.frontend.ViewDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/frontend/manage/view/activateVersion\x12\xa4\x01\n" +
+	"\x11DetailViewVersion\x12*.api.shared.frontend.OneViewVersionRequest\x1a+.api.shared.frontend.ViewVersionDetailReply\"6\x82\xd3\xe4\x93\x020\x12./api/shared/frontend/manage/viewVersion/detail\x12\xa3\x01\n" +
+	"\x10MultiViewVersion\x12,.api.shared.frontend.MultiViewVersionRequest\x1a*.api.shared.frontend.ViewVersionMultiReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/shared/frontend/manage/viewVersion/multi\x12\xad\x01\n" +
+	"\x13QueryOneViewVersion\x12,.api.shared.frontend.QueryViewVersionRequest\x1a+.api.shared.frontend.ViewVersionDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/frontend/manage/viewVersion/queryOne\x12\xa5\x01\n" +
+	"\x10QueryViewVersion\x12,.api.shared.frontend.QueryViewVersionRequest\x1a).api.shared.frontend.ViewVersionRowsReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/frontend/manage/viewVersion/query\x12\x91\x01\n" +
+	"\x10CountViewVersion\x12,.api.shared.frontend.QueryViewVersionRequest\x1a\x15.api.apicommon.BigNum\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/frontend/manage/viewVersion/count\x12\xa2\x01\n" +
+	"\x0fListViewVersion\x12+.api.shared.frontend.ListViewVersionRequest\x1a).api.shared.frontend.ViewVersionListReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/frontend/manage/viewVersion/list\x12\xbc\x01\n" +
+	"\x17EditViewVersionMetadata\x123.api.shared.frontend.EditViewVersionMetadataRequest\x1a+.api.shared.frontend.ViewVersionDetailReply\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/frontend/manage/viewVersion/editMetadataBT\n" +
 	"\x13api.shared.frontendP\x01Z;github.com/zhixingdx/public/api/shared/frontend/v1;frontendb\x06proto3"
 
 var file_shared_frontend_v1_auto_service_proto_goTypes = []any{
 	(*emptypb.Empty)(nil),                        // 0: google.protobuf.Empty
-	(*AddAppRequest)(nil),                        // 1: api.shared.frontend.AddAppRequest
-	(*AddAppDraftRequest)(nil),                   // 2: api.shared.frontend.AddAppDraftRequest
-	(*EditAppDraftRequest)(nil),                  // 3: api.shared.frontend.EditAppDraftRequest
-	(*PublishAppDraftRequest)(nil),               // 4: api.shared.frontend.PublishAppDraftRequest
-	(*DelAppDraftRequest)(nil),                   // 5: api.shared.frontend.DelAppDraftRequest
-	(*OneAppVersionRequest)(nil),                 // 6: api.shared.frontend.OneAppVersionRequest
-	(*ActivateAppVersionRequest)(nil),            // 7: api.shared.frontend.ActivateAppVersionRequest
-	(*EditAppVersionMetadataRequest)(nil),        // 8: api.shared.frontend.EditAppVersionMetadataRequest
-	(*AddDataSchemaRequest)(nil),                 // 9: api.shared.frontend.AddDataSchemaRequest
-	(*AddDataSchemaDraftRequest)(nil),            // 10: api.shared.frontend.AddDataSchemaDraftRequest
-	(*EditDataSchemaDraftRequest)(nil),           // 11: api.shared.frontend.EditDataSchemaDraftRequest
-	(*PublishDataSchemaDraftRequest)(nil),        // 12: api.shared.frontend.PublishDataSchemaDraftRequest
-	(*DelDataSchemaDraftRequest)(nil),            // 13: api.shared.frontend.DelDataSchemaDraftRequest
-	(*OneSchemaVersionRequest)(nil),              // 14: api.shared.frontend.OneSchemaVersionRequest
-	(*ActivateDataSchemaVersionRequest)(nil),     // 15: api.shared.frontend.ActivateDataSchemaVersionRequest
-	(*AddDictionaryRequest)(nil),                 // 16: api.shared.frontend.AddDictionaryRequest
-	(*AddDictionaryDraftRequest)(nil),            // 17: api.shared.frontend.AddDictionaryDraftRequest
-	(*EditDictionaryDraftRequest)(nil),           // 18: api.shared.frontend.EditDictionaryDraftRequest
-	(*PublishDictionaryDraftRequest)(nil),        // 19: api.shared.frontend.PublishDictionaryDraftRequest
-	(*DelDictionaryDraftRequest)(nil),            // 20: api.shared.frontend.DelDictionaryDraftRequest
-	(*OneDictionaryVersionRequest)(nil),          // 21: api.shared.frontend.OneDictionaryVersionRequest
-	(*ActivateDictionaryVersionRequest)(nil),     // 22: api.shared.frontend.ActivateDictionaryVersionRequest
-	(*EditDictionaryVersionMetadataRequest)(nil), // 23: api.shared.frontend.EditDictionaryVersionMetadataRequest
-	(*AddEntityRequest)(nil),                     // 24: api.shared.frontend.AddEntityRequest
-	(*AddEntityDraftRequest)(nil),                // 25: api.shared.frontend.AddEntityDraftRequest
-	(*EditEntityDraftRequest)(nil),               // 26: api.shared.frontend.EditEntityDraftRequest
-	(*PublishEntityDraftRequest)(nil),            // 27: api.shared.frontend.PublishEntityDraftRequest
-	(*DelEntityDraftRequest)(nil),                // 28: api.shared.frontend.DelEntityDraftRequest
-	(*OneEntityVersionRequest)(nil),              // 29: api.shared.frontend.OneEntityVersionRequest
-	(*ActivateEntityVersionRequest)(nil),         // 30: api.shared.frontend.ActivateEntityVersionRequest
-	(*EditEntityVersionMetadataRequest)(nil),     // 31: api.shared.frontend.EditEntityVersionMetadataRequest
-	(*AddObjectRequest)(nil),                     // 32: api.shared.frontend.AddObjectRequest
-	(*AddObjectDraftRequest)(nil),                // 33: api.shared.frontend.AddObjectDraftRequest
-	(*EditObjectDraftRequest)(nil),               // 34: api.shared.frontend.EditObjectDraftRequest
-	(*PublishObjectDraftRequest)(nil),            // 35: api.shared.frontend.PublishObjectDraftRequest
-	(*DelObjectDraftRequest)(nil),                // 36: api.shared.frontend.DelObjectDraftRequest
-	(*OneObjectVersionRequest)(nil),              // 37: api.shared.frontend.OneObjectVersionRequest
-	(*ActivateObjectVersionRequest)(nil),         // 38: api.shared.frontend.ActivateObjectVersionRequest
-	(*EditObjectVersionMetadataRequest)(nil),     // 39: api.shared.frontend.EditObjectVersionMetadataRequest
-	(*EditSchemaVersionMetadataRequest)(nil),     // 40: api.shared.frontend.EditSchemaVersionMetadataRequest
-	(*AddViewRequest)(nil),                       // 41: api.shared.frontend.AddViewRequest
-	(*AddViewDraftRequest)(nil),                  // 42: api.shared.frontend.AddViewDraftRequest
-	(*EditViewDraftRequest)(nil),                 // 43: api.shared.frontend.EditViewDraftRequest
-	(*PublishViewDraftRequest)(nil),              // 44: api.shared.frontend.PublishViewDraftRequest
-	(*DelViewDraftRequest)(nil),                  // 45: api.shared.frontend.DelViewDraftRequest
-	(*OneViewVersionRequest)(nil),                // 46: api.shared.frontend.OneViewVersionRequest
-	(*ActivateViewVersionRequest)(nil),           // 47: api.shared.frontend.ActivateViewVersionRequest
-	(*EditViewVersionMetadataRequest)(nil),       // 48: api.shared.frontend.EditViewVersionMetadataRequest
-	(*v1.Bool)(nil),                              // 49: api.apicommon.Bool
-	(*AppDetailReply)(nil),                       // 50: api.shared.frontend.AppDetailReply
-	(*AppVersionDetailReply)(nil),                // 51: api.shared.frontend.AppVersionDetailReply
-	(*DataSchemaDetailReply)(nil),                // 52: api.shared.frontend.DataSchemaDetailReply
-	(*DictionaryDetailReply)(nil),                // 53: api.shared.frontend.DictionaryDetailReply
-	(*DictionaryVersionDetailReply)(nil),         // 54: api.shared.frontend.DictionaryVersionDetailReply
-	(*EntityDetailReply)(nil),                    // 55: api.shared.frontend.EntityDetailReply
-	(*EntityVersionDetailReply)(nil),             // 56: api.shared.frontend.EntityVersionDetailReply
-	(*ObjectDetailReply)(nil),                    // 57: api.shared.frontend.ObjectDetailReply
-	(*ObjectVersionDetailReply)(nil),             // 58: api.shared.frontend.ObjectVersionDetailReply
-	(*SchemaVersionDetailReply)(nil),             // 59: api.shared.frontend.SchemaVersionDetailReply
-	(*ViewDetailReply)(nil),                      // 60: api.shared.frontend.ViewDetailReply
-	(*ViewVersionDetailReply)(nil),               // 61: api.shared.frontend.ViewVersionDetailReply
+	(*RestoreAppRequest)(nil),                    // 1: api.shared.frontend.RestoreAppRequest
+	(*OneAppRequest)(nil),                        // 2: api.shared.frontend.OneAppRequest
+	(*MultiAppRequest)(nil),                      // 3: api.shared.frontend.MultiAppRequest
+	(*QueryAppRequest)(nil),                      // 4: api.shared.frontend.QueryAppRequest
+	(*ListAppRequest)(nil),                       // 5: api.shared.frontend.ListAppRequest
+	(*AddAppRequest)(nil),                        // 6: api.shared.frontend.AddAppRequest
+	(*AddAppDraftRequest)(nil),                   // 7: api.shared.frontend.AddAppDraftRequest
+	(*EditAppDraftRequest)(nil),                  // 8: api.shared.frontend.EditAppDraftRequest
+	(*PublishAppDraftRequest)(nil),               // 9: api.shared.frontend.PublishAppDraftRequest
+	(*DelAppDraftRequest)(nil),                   // 10: api.shared.frontend.DelAppDraftRequest
+	(*OneAppVersionRequest)(nil),                 // 11: api.shared.frontend.OneAppVersionRequest
+	(*ActivateAppVersionRequest)(nil),            // 12: api.shared.frontend.ActivateAppVersionRequest
+	(*MultiAppVersionRequest)(nil),               // 13: api.shared.frontend.MultiAppVersionRequest
+	(*QueryAppVersionRequest)(nil),               // 14: api.shared.frontend.QueryAppVersionRequest
+	(*ListAppVersionRequest)(nil),                // 15: api.shared.frontend.ListAppVersionRequest
+	(*EditAppVersionMetadataRequest)(nil),        // 16: api.shared.frontend.EditAppVersionMetadataRequest
+	(*RestoreDataSchemaRequest)(nil),             // 17: api.shared.frontend.RestoreDataSchemaRequest
+	(*OneDataSchemaRequest)(nil),                 // 18: api.shared.frontend.OneDataSchemaRequest
+	(*MultiDataSchemaRequest)(nil),               // 19: api.shared.frontend.MultiDataSchemaRequest
+	(*QueryDataSchemaRequest)(nil),               // 20: api.shared.frontend.QueryDataSchemaRequest
+	(*ListDataSchemaRequest)(nil),                // 21: api.shared.frontend.ListDataSchemaRequest
+	(*AddDataSchemaRequest)(nil),                 // 22: api.shared.frontend.AddDataSchemaRequest
+	(*AddDataSchemaDraftRequest)(nil),            // 23: api.shared.frontend.AddDataSchemaDraftRequest
+	(*EditDataSchemaDraftRequest)(nil),           // 24: api.shared.frontend.EditDataSchemaDraftRequest
+	(*PublishDataSchemaDraftRequest)(nil),        // 25: api.shared.frontend.PublishDataSchemaDraftRequest
+	(*DelDataSchemaDraftRequest)(nil),            // 26: api.shared.frontend.DelDataSchemaDraftRequest
+	(*OneSchemaVersionRequest)(nil),              // 27: api.shared.frontend.OneSchemaVersionRequest
+	(*ActivateDataSchemaVersionRequest)(nil),     // 28: api.shared.frontend.ActivateDataSchemaVersionRequest
+	(*RestoreDictionaryRequest)(nil),             // 29: api.shared.frontend.RestoreDictionaryRequest
+	(*OneDictionaryRequest)(nil),                 // 30: api.shared.frontend.OneDictionaryRequest
+	(*MultiDictionaryRequest)(nil),               // 31: api.shared.frontend.MultiDictionaryRequest
+	(*QueryDictionaryRequest)(nil),               // 32: api.shared.frontend.QueryDictionaryRequest
+	(*ListDictionaryRequest)(nil),                // 33: api.shared.frontend.ListDictionaryRequest
+	(*AddDictionaryRequest)(nil),                 // 34: api.shared.frontend.AddDictionaryRequest
+	(*AddDictionaryDraftRequest)(nil),            // 35: api.shared.frontend.AddDictionaryDraftRequest
+	(*EditDictionaryDraftRequest)(nil),           // 36: api.shared.frontend.EditDictionaryDraftRequest
+	(*PublishDictionaryDraftRequest)(nil),        // 37: api.shared.frontend.PublishDictionaryDraftRequest
+	(*DelDictionaryDraftRequest)(nil),            // 38: api.shared.frontend.DelDictionaryDraftRequest
+	(*OneDictionaryVersionRequest)(nil),          // 39: api.shared.frontend.OneDictionaryVersionRequest
+	(*ActivateDictionaryVersionRequest)(nil),     // 40: api.shared.frontend.ActivateDictionaryVersionRequest
+	(*MultiDictionaryVersionRequest)(nil),        // 41: api.shared.frontend.MultiDictionaryVersionRequest
+	(*QueryDictionaryVersionRequest)(nil),        // 42: api.shared.frontend.QueryDictionaryVersionRequest
+	(*ListDictionaryVersionRequest)(nil),         // 43: api.shared.frontend.ListDictionaryVersionRequest
+	(*EditDictionaryVersionMetadataRequest)(nil), // 44: api.shared.frontend.EditDictionaryVersionMetadataRequest
+	(*RestoreEntityRequest)(nil),                 // 45: api.shared.frontend.RestoreEntityRequest
+	(*OneEntityRequest)(nil),                     // 46: api.shared.frontend.OneEntityRequest
+	(*MultiEntityRequest)(nil),                   // 47: api.shared.frontend.MultiEntityRequest
+	(*QueryEntityRequest)(nil),                   // 48: api.shared.frontend.QueryEntityRequest
+	(*ListEntityRequest)(nil),                    // 49: api.shared.frontend.ListEntityRequest
+	(*AddEntityRequest)(nil),                     // 50: api.shared.frontend.AddEntityRequest
+	(*AddEntityDraftRequest)(nil),                // 51: api.shared.frontend.AddEntityDraftRequest
+	(*EditEntityDraftRequest)(nil),               // 52: api.shared.frontend.EditEntityDraftRequest
+	(*PublishEntityDraftRequest)(nil),            // 53: api.shared.frontend.PublishEntityDraftRequest
+	(*DelEntityDraftRequest)(nil),                // 54: api.shared.frontend.DelEntityDraftRequest
+	(*OneEntityVersionRequest)(nil),              // 55: api.shared.frontend.OneEntityVersionRequest
+	(*ActivateEntityVersionRequest)(nil),         // 56: api.shared.frontend.ActivateEntityVersionRequest
+	(*MultiEntityVersionRequest)(nil),            // 57: api.shared.frontend.MultiEntityVersionRequest
+	(*QueryEntityVersionRequest)(nil),            // 58: api.shared.frontend.QueryEntityVersionRequest
+	(*ListEntityVersionRequest)(nil),             // 59: api.shared.frontend.ListEntityVersionRequest
+	(*EditEntityVersionMetadataRequest)(nil),     // 60: api.shared.frontend.EditEntityVersionMetadataRequest
+	(*RestoreObjectRequest)(nil),                 // 61: api.shared.frontend.RestoreObjectRequest
+	(*OneObjectRequest)(nil),                     // 62: api.shared.frontend.OneObjectRequest
+	(*MultiObjectRequest)(nil),                   // 63: api.shared.frontend.MultiObjectRequest
+	(*QueryObjectRequest)(nil),                   // 64: api.shared.frontend.QueryObjectRequest
+	(*ListObjectRequest)(nil),                    // 65: api.shared.frontend.ListObjectRequest
+	(*AddObjectRequest)(nil),                     // 66: api.shared.frontend.AddObjectRequest
+	(*AddObjectDraftRequest)(nil),                // 67: api.shared.frontend.AddObjectDraftRequest
+	(*EditObjectDraftRequest)(nil),               // 68: api.shared.frontend.EditObjectDraftRequest
+	(*PublishObjectDraftRequest)(nil),            // 69: api.shared.frontend.PublishObjectDraftRequest
+	(*DelObjectDraftRequest)(nil),                // 70: api.shared.frontend.DelObjectDraftRequest
+	(*OneObjectVersionRequest)(nil),              // 71: api.shared.frontend.OneObjectVersionRequest
+	(*ActivateObjectVersionRequest)(nil),         // 72: api.shared.frontend.ActivateObjectVersionRequest
+	(*MultiObjectVersionRequest)(nil),            // 73: api.shared.frontend.MultiObjectVersionRequest
+	(*QueryObjectVersionRequest)(nil),            // 74: api.shared.frontend.QueryObjectVersionRequest
+	(*ListObjectVersionRequest)(nil),             // 75: api.shared.frontend.ListObjectVersionRequest
+	(*EditObjectVersionMetadataRequest)(nil),     // 76: api.shared.frontend.EditObjectVersionMetadataRequest
+	(*MultiSchemaVersionRequest)(nil),            // 77: api.shared.frontend.MultiSchemaVersionRequest
+	(*QuerySchemaVersionRequest)(nil),            // 78: api.shared.frontend.QuerySchemaVersionRequest
+	(*ListSchemaVersionRequest)(nil),             // 79: api.shared.frontend.ListSchemaVersionRequest
+	(*EditSchemaVersionMetadataRequest)(nil),     // 80: api.shared.frontend.EditSchemaVersionMetadataRequest
+	(*RestoreViewRequest)(nil),                   // 81: api.shared.frontend.RestoreViewRequest
+	(*OneViewRequest)(nil),                       // 82: api.shared.frontend.OneViewRequest
+	(*MultiViewRequest)(nil),                     // 83: api.shared.frontend.MultiViewRequest
+	(*QueryViewRequest)(nil),                     // 84: api.shared.frontend.QueryViewRequest
+	(*ListViewRequest)(nil),                      // 85: api.shared.frontend.ListViewRequest
+	(*AddViewRequest)(nil),                       // 86: api.shared.frontend.AddViewRequest
+	(*AddViewDraftRequest)(nil),                  // 87: api.shared.frontend.AddViewDraftRequest
+	(*EditViewDraftRequest)(nil),                 // 88: api.shared.frontend.EditViewDraftRequest
+	(*PublishViewDraftRequest)(nil),              // 89: api.shared.frontend.PublishViewDraftRequest
+	(*DelViewDraftRequest)(nil),                  // 90: api.shared.frontend.DelViewDraftRequest
+	(*OneViewVersionRequest)(nil),                // 91: api.shared.frontend.OneViewVersionRequest
+	(*ActivateViewVersionRequest)(nil),           // 92: api.shared.frontend.ActivateViewVersionRequest
+	(*MultiViewVersionRequest)(nil),              // 93: api.shared.frontend.MultiViewVersionRequest
+	(*QueryViewVersionRequest)(nil),              // 94: api.shared.frontend.QueryViewVersionRequest
+	(*ListViewVersionRequest)(nil),               // 95: api.shared.frontend.ListViewVersionRequest
+	(*EditViewVersionMetadataRequest)(nil),       // 96: api.shared.frontend.EditViewVersionMetadataRequest
+	(*v1.Bool)(nil),                              // 97: api.apicommon.Bool
+	(*AppDetailReply)(nil),                       // 98: api.shared.frontend.AppDetailReply
+	(*AppMultiReply)(nil),                        // 99: api.shared.frontend.AppMultiReply
+	(*v1.BigNum)(nil),                            // 100: api.apicommon.BigNum
+	(*AppRowsReply)(nil),                         // 101: api.shared.frontend.AppRowsReply
+	(*AppListReply)(nil),                         // 102: api.shared.frontend.AppListReply
+	(*AppVersionDetailReply)(nil),                // 103: api.shared.frontend.AppVersionDetailReply
+	(*AppVersionMultiReply)(nil),                 // 104: api.shared.frontend.AppVersionMultiReply
+	(*AppVersionRowsReply)(nil),                  // 105: api.shared.frontend.AppVersionRowsReply
+	(*AppVersionListReply)(nil),                  // 106: api.shared.frontend.AppVersionListReply
+	(*DataSchemaDetailReply)(nil),                // 107: api.shared.frontend.DataSchemaDetailReply
+	(*DataSchemaMultiReply)(nil),                 // 108: api.shared.frontend.DataSchemaMultiReply
+	(*DataSchemaRowsReply)(nil),                  // 109: api.shared.frontend.DataSchemaRowsReply
+	(*DataSchemaListReply)(nil),                  // 110: api.shared.frontend.DataSchemaListReply
+	(*DictionaryDetailReply)(nil),                // 111: api.shared.frontend.DictionaryDetailReply
+	(*DictionaryMultiReply)(nil),                 // 112: api.shared.frontend.DictionaryMultiReply
+	(*DictionaryRowsReply)(nil),                  // 113: api.shared.frontend.DictionaryRowsReply
+	(*DictionaryListReply)(nil),                  // 114: api.shared.frontend.DictionaryListReply
+	(*DictionaryVersionDetailReply)(nil),         // 115: api.shared.frontend.DictionaryVersionDetailReply
+	(*DictionaryVersionMultiReply)(nil),          // 116: api.shared.frontend.DictionaryVersionMultiReply
+	(*DictionaryVersionRowsReply)(nil),           // 117: api.shared.frontend.DictionaryVersionRowsReply
+	(*DictionaryVersionListReply)(nil),           // 118: api.shared.frontend.DictionaryVersionListReply
+	(*EntityDetailReply)(nil),                    // 119: api.shared.frontend.EntityDetailReply
+	(*EntityMultiReply)(nil),                     // 120: api.shared.frontend.EntityMultiReply
+	(*EntityRowsReply)(nil),                      // 121: api.shared.frontend.EntityRowsReply
+	(*EntityListReply)(nil),                      // 122: api.shared.frontend.EntityListReply
+	(*EntityVersionDetailReply)(nil),             // 123: api.shared.frontend.EntityVersionDetailReply
+	(*EntityVersionMultiReply)(nil),              // 124: api.shared.frontend.EntityVersionMultiReply
+	(*EntityVersionRowsReply)(nil),               // 125: api.shared.frontend.EntityVersionRowsReply
+	(*EntityVersionListReply)(nil),               // 126: api.shared.frontend.EntityVersionListReply
+	(*ObjectDetailReply)(nil),                    // 127: api.shared.frontend.ObjectDetailReply
+	(*ObjectMultiReply)(nil),                     // 128: api.shared.frontend.ObjectMultiReply
+	(*ObjectRowsReply)(nil),                      // 129: api.shared.frontend.ObjectRowsReply
+	(*ObjectListReply)(nil),                      // 130: api.shared.frontend.ObjectListReply
+	(*ObjectVersionDetailReply)(nil),             // 131: api.shared.frontend.ObjectVersionDetailReply
+	(*ObjectVersionMultiReply)(nil),              // 132: api.shared.frontend.ObjectVersionMultiReply
+	(*ObjectVersionRowsReply)(nil),               // 133: api.shared.frontend.ObjectVersionRowsReply
+	(*ObjectVersionListReply)(nil),               // 134: api.shared.frontend.ObjectVersionListReply
+	(*SchemaVersionDetailReply)(nil),             // 135: api.shared.frontend.SchemaVersionDetailReply
+	(*SchemaVersionMultiReply)(nil),              // 136: api.shared.frontend.SchemaVersionMultiReply
+	(*SchemaVersionRowsReply)(nil),               // 137: api.shared.frontend.SchemaVersionRowsReply
+	(*SchemaVersionListReply)(nil),               // 138: api.shared.frontend.SchemaVersionListReply
+	(*ViewDetailReply)(nil),                      // 139: api.shared.frontend.ViewDetailReply
+	(*ViewMultiReply)(nil),                       // 140: api.shared.frontend.ViewMultiReply
+	(*ViewRowsReply)(nil),                        // 141: api.shared.frontend.ViewRowsReply
+	(*ViewListReply)(nil),                        // 142: api.shared.frontend.ViewListReply
+	(*ViewVersionDetailReply)(nil),               // 143: api.shared.frontend.ViewVersionDetailReply
+	(*ViewVersionMultiReply)(nil),                // 144: api.shared.frontend.ViewVersionMultiReply
+	(*ViewVersionRowsReply)(nil),                 // 145: api.shared.frontend.ViewVersionRowsReply
+	(*ViewVersionListReply)(nil),                 // 146: api.shared.frontend.ViewVersionListReply
 }
 var file_shared_frontend_v1_auto_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.frontend.SharedFrontendManage.Health:input_type -> google.protobuf.Empty
-	1,  // 1: api.shared.frontend.SharedFrontendManage.AddApp:input_type -> api.shared.frontend.AddAppRequest
-	2,  // 2: api.shared.frontend.SharedFrontendManage.AddAppDraft:input_type -> api.shared.frontend.AddAppDraftRequest
-	3,  // 3: api.shared.frontend.SharedFrontendManage.EditAppDraft:input_type -> api.shared.frontend.EditAppDraftRequest
-	4,  // 4: api.shared.frontend.SharedFrontendManage.PublishAppDraft:input_type -> api.shared.frontend.PublishAppDraftRequest
-	5,  // 5: api.shared.frontend.SharedFrontendManage.DelAppDraft:input_type -> api.shared.frontend.DelAppDraftRequest
-	6,  // 6: api.shared.frontend.SharedFrontendManage.DeprecateAppVersion:input_type -> api.shared.frontend.OneAppVersionRequest
-	7,  // 7: api.shared.frontend.SharedFrontendManage.ActivateAppVersion:input_type -> api.shared.frontend.ActivateAppVersionRequest
-	8,  // 8: api.shared.frontend.SharedFrontendManage.EditAppVersionMetadata:input_type -> api.shared.frontend.EditAppVersionMetadataRequest
-	9,  // 9: api.shared.frontend.SharedFrontendManage.AddDataSchema:input_type -> api.shared.frontend.AddDataSchemaRequest
-	10, // 10: api.shared.frontend.SharedFrontendManage.AddDataSchemaDraft:input_type -> api.shared.frontend.AddDataSchemaDraftRequest
-	11, // 11: api.shared.frontend.SharedFrontendManage.EditDataSchemaDraft:input_type -> api.shared.frontend.EditDataSchemaDraftRequest
-	12, // 12: api.shared.frontend.SharedFrontendManage.PublishDataSchemaDraft:input_type -> api.shared.frontend.PublishDataSchemaDraftRequest
-	13, // 13: api.shared.frontend.SharedFrontendManage.DelDataSchemaDraft:input_type -> api.shared.frontend.DelDataSchemaDraftRequest
-	14, // 14: api.shared.frontend.SharedFrontendManage.DeprecateDataSchemaVersion:input_type -> api.shared.frontend.OneSchemaVersionRequest
-	15, // 15: api.shared.frontend.SharedFrontendManage.ActivateDataSchemaVersion:input_type -> api.shared.frontend.ActivateDataSchemaVersionRequest
-	16, // 16: api.shared.frontend.SharedFrontendManage.AddDictionary:input_type -> api.shared.frontend.AddDictionaryRequest
-	17, // 17: api.shared.frontend.SharedFrontendManage.AddDictionaryDraft:input_type -> api.shared.frontend.AddDictionaryDraftRequest
-	18, // 18: api.shared.frontend.SharedFrontendManage.EditDictionaryDraft:input_type -> api.shared.frontend.EditDictionaryDraftRequest
-	19, // 19: api.shared.frontend.SharedFrontendManage.PublishDictionaryDraft:input_type -> api.shared.frontend.PublishDictionaryDraftRequest
-	20, // 20: api.shared.frontend.SharedFrontendManage.DelDictionaryDraft:input_type -> api.shared.frontend.DelDictionaryDraftRequest
-	21, // 21: api.shared.frontend.SharedFrontendManage.DeprecateDictionaryVersion:input_type -> api.shared.frontend.OneDictionaryVersionRequest
-	22, // 22: api.shared.frontend.SharedFrontendManage.ActivateDictionaryVersion:input_type -> api.shared.frontend.ActivateDictionaryVersionRequest
-	23, // 23: api.shared.frontend.SharedFrontendManage.EditDictionaryVersionMetadata:input_type -> api.shared.frontend.EditDictionaryVersionMetadataRequest
-	24, // 24: api.shared.frontend.SharedFrontendManage.AddEntity:input_type -> api.shared.frontend.AddEntityRequest
-	25, // 25: api.shared.frontend.SharedFrontendManage.AddEntityDraft:input_type -> api.shared.frontend.AddEntityDraftRequest
-	26, // 26: api.shared.frontend.SharedFrontendManage.EditEntityDraft:input_type -> api.shared.frontend.EditEntityDraftRequest
-	27, // 27: api.shared.frontend.SharedFrontendManage.PublishEntityDraft:input_type -> api.shared.frontend.PublishEntityDraftRequest
-	28, // 28: api.shared.frontend.SharedFrontendManage.DelEntityDraft:input_type -> api.shared.frontend.DelEntityDraftRequest
-	29, // 29: api.shared.frontend.SharedFrontendManage.DeprecateEntityVersion:input_type -> api.shared.frontend.OneEntityVersionRequest
-	30, // 30: api.shared.frontend.SharedFrontendManage.ActivateEntityVersion:input_type -> api.shared.frontend.ActivateEntityVersionRequest
-	31, // 31: api.shared.frontend.SharedFrontendManage.EditEntityVersionMetadata:input_type -> api.shared.frontend.EditEntityVersionMetadataRequest
-	32, // 32: api.shared.frontend.SharedFrontendManage.AddObject:input_type -> api.shared.frontend.AddObjectRequest
-	33, // 33: api.shared.frontend.SharedFrontendManage.AddObjectDraft:input_type -> api.shared.frontend.AddObjectDraftRequest
-	34, // 34: api.shared.frontend.SharedFrontendManage.EditObjectDraft:input_type -> api.shared.frontend.EditObjectDraftRequest
-	35, // 35: api.shared.frontend.SharedFrontendManage.PublishObjectDraft:input_type -> api.shared.frontend.PublishObjectDraftRequest
-	36, // 36: api.shared.frontend.SharedFrontendManage.DelObjectDraft:input_type -> api.shared.frontend.DelObjectDraftRequest
-	37, // 37: api.shared.frontend.SharedFrontendManage.DeprecateObjectVersion:input_type -> api.shared.frontend.OneObjectVersionRequest
-	38, // 38: api.shared.frontend.SharedFrontendManage.ActivateObjectVersion:input_type -> api.shared.frontend.ActivateObjectVersionRequest
-	39, // 39: api.shared.frontend.SharedFrontendManage.EditObjectVersionMetadata:input_type -> api.shared.frontend.EditObjectVersionMetadataRequest
-	40, // 40: api.shared.frontend.SharedFrontendManage.EditSchemaVersionMetadata:input_type -> api.shared.frontend.EditSchemaVersionMetadataRequest
-	41, // 41: api.shared.frontend.SharedFrontendManage.AddView:input_type -> api.shared.frontend.AddViewRequest
-	42, // 42: api.shared.frontend.SharedFrontendManage.AddViewDraft:input_type -> api.shared.frontend.AddViewDraftRequest
-	43, // 43: api.shared.frontend.SharedFrontendManage.EditViewDraft:input_type -> api.shared.frontend.EditViewDraftRequest
-	44, // 44: api.shared.frontend.SharedFrontendManage.PublishViewDraft:input_type -> api.shared.frontend.PublishViewDraftRequest
-	45, // 45: api.shared.frontend.SharedFrontendManage.DelViewDraft:input_type -> api.shared.frontend.DelViewDraftRequest
-	46, // 46: api.shared.frontend.SharedFrontendManage.DeprecateViewVersion:input_type -> api.shared.frontend.OneViewVersionRequest
-	47, // 47: api.shared.frontend.SharedFrontendManage.ActivateViewVersion:input_type -> api.shared.frontend.ActivateViewVersionRequest
-	48, // 48: api.shared.frontend.SharedFrontendManage.EditViewVersionMetadata:input_type -> api.shared.frontend.EditViewVersionMetadataRequest
-	49, // 49: api.shared.frontend.SharedFrontendManage.Health:output_type -> api.apicommon.Bool
-	50, // 50: api.shared.frontend.SharedFrontendManage.AddApp:output_type -> api.shared.frontend.AppDetailReply
-	50, // 51: api.shared.frontend.SharedFrontendManage.AddAppDraft:output_type -> api.shared.frontend.AppDetailReply
-	50, // 52: api.shared.frontend.SharedFrontendManage.EditAppDraft:output_type -> api.shared.frontend.AppDetailReply
-	50, // 53: api.shared.frontend.SharedFrontendManage.PublishAppDraft:output_type -> api.shared.frontend.AppDetailReply
-	50, // 54: api.shared.frontend.SharedFrontendManage.DelAppDraft:output_type -> api.shared.frontend.AppDetailReply
-	50, // 55: api.shared.frontend.SharedFrontendManage.DeprecateAppVersion:output_type -> api.shared.frontend.AppDetailReply
-	50, // 56: api.shared.frontend.SharedFrontendManage.ActivateAppVersion:output_type -> api.shared.frontend.AppDetailReply
-	51, // 57: api.shared.frontend.SharedFrontendManage.EditAppVersionMetadata:output_type -> api.shared.frontend.AppVersionDetailReply
-	52, // 58: api.shared.frontend.SharedFrontendManage.AddDataSchema:output_type -> api.shared.frontend.DataSchemaDetailReply
-	52, // 59: api.shared.frontend.SharedFrontendManage.AddDataSchemaDraft:output_type -> api.shared.frontend.DataSchemaDetailReply
-	52, // 60: api.shared.frontend.SharedFrontendManage.EditDataSchemaDraft:output_type -> api.shared.frontend.DataSchemaDetailReply
-	52, // 61: api.shared.frontend.SharedFrontendManage.PublishDataSchemaDraft:output_type -> api.shared.frontend.DataSchemaDetailReply
-	52, // 62: api.shared.frontend.SharedFrontendManage.DelDataSchemaDraft:output_type -> api.shared.frontend.DataSchemaDetailReply
-	52, // 63: api.shared.frontend.SharedFrontendManage.DeprecateDataSchemaVersion:output_type -> api.shared.frontend.DataSchemaDetailReply
-	52, // 64: api.shared.frontend.SharedFrontendManage.ActivateDataSchemaVersion:output_type -> api.shared.frontend.DataSchemaDetailReply
-	53, // 65: api.shared.frontend.SharedFrontendManage.AddDictionary:output_type -> api.shared.frontend.DictionaryDetailReply
-	53, // 66: api.shared.frontend.SharedFrontendManage.AddDictionaryDraft:output_type -> api.shared.frontend.DictionaryDetailReply
-	53, // 67: api.shared.frontend.SharedFrontendManage.EditDictionaryDraft:output_type -> api.shared.frontend.DictionaryDetailReply
-	53, // 68: api.shared.frontend.SharedFrontendManage.PublishDictionaryDraft:output_type -> api.shared.frontend.DictionaryDetailReply
-	53, // 69: api.shared.frontend.SharedFrontendManage.DelDictionaryDraft:output_type -> api.shared.frontend.DictionaryDetailReply
-	53, // 70: api.shared.frontend.SharedFrontendManage.DeprecateDictionaryVersion:output_type -> api.shared.frontend.DictionaryDetailReply
-	53, // 71: api.shared.frontend.SharedFrontendManage.ActivateDictionaryVersion:output_type -> api.shared.frontend.DictionaryDetailReply
-	54, // 72: api.shared.frontend.SharedFrontendManage.EditDictionaryVersionMetadata:output_type -> api.shared.frontend.DictionaryVersionDetailReply
-	55, // 73: api.shared.frontend.SharedFrontendManage.AddEntity:output_type -> api.shared.frontend.EntityDetailReply
-	55, // 74: api.shared.frontend.SharedFrontendManage.AddEntityDraft:output_type -> api.shared.frontend.EntityDetailReply
-	55, // 75: api.shared.frontend.SharedFrontendManage.EditEntityDraft:output_type -> api.shared.frontend.EntityDetailReply
-	55, // 76: api.shared.frontend.SharedFrontendManage.PublishEntityDraft:output_type -> api.shared.frontend.EntityDetailReply
-	55, // 77: api.shared.frontend.SharedFrontendManage.DelEntityDraft:output_type -> api.shared.frontend.EntityDetailReply
-	55, // 78: api.shared.frontend.SharedFrontendManage.DeprecateEntityVersion:output_type -> api.shared.frontend.EntityDetailReply
-	55, // 79: api.shared.frontend.SharedFrontendManage.ActivateEntityVersion:output_type -> api.shared.frontend.EntityDetailReply
-	56, // 80: api.shared.frontend.SharedFrontendManage.EditEntityVersionMetadata:output_type -> api.shared.frontend.EntityVersionDetailReply
-	57, // 81: api.shared.frontend.SharedFrontendManage.AddObject:output_type -> api.shared.frontend.ObjectDetailReply
-	57, // 82: api.shared.frontend.SharedFrontendManage.AddObjectDraft:output_type -> api.shared.frontend.ObjectDetailReply
-	57, // 83: api.shared.frontend.SharedFrontendManage.EditObjectDraft:output_type -> api.shared.frontend.ObjectDetailReply
-	57, // 84: api.shared.frontend.SharedFrontendManage.PublishObjectDraft:output_type -> api.shared.frontend.ObjectDetailReply
-	57, // 85: api.shared.frontend.SharedFrontendManage.DelObjectDraft:output_type -> api.shared.frontend.ObjectDetailReply
-	57, // 86: api.shared.frontend.SharedFrontendManage.DeprecateObjectVersion:output_type -> api.shared.frontend.ObjectDetailReply
-	57, // 87: api.shared.frontend.SharedFrontendManage.ActivateObjectVersion:output_type -> api.shared.frontend.ObjectDetailReply
-	58, // 88: api.shared.frontend.SharedFrontendManage.EditObjectVersionMetadata:output_type -> api.shared.frontend.ObjectVersionDetailReply
-	59, // 89: api.shared.frontend.SharedFrontendManage.EditSchemaVersionMetadata:output_type -> api.shared.frontend.SchemaVersionDetailReply
-	60, // 90: api.shared.frontend.SharedFrontendManage.AddView:output_type -> api.shared.frontend.ViewDetailReply
-	60, // 91: api.shared.frontend.SharedFrontendManage.AddViewDraft:output_type -> api.shared.frontend.ViewDetailReply
-	60, // 92: api.shared.frontend.SharedFrontendManage.EditViewDraft:output_type -> api.shared.frontend.ViewDetailReply
-	60, // 93: api.shared.frontend.SharedFrontendManage.PublishViewDraft:output_type -> api.shared.frontend.ViewDetailReply
-	60, // 94: api.shared.frontend.SharedFrontendManage.DelViewDraft:output_type -> api.shared.frontend.ViewDetailReply
-	60, // 95: api.shared.frontend.SharedFrontendManage.DeprecateViewVersion:output_type -> api.shared.frontend.ViewDetailReply
-	60, // 96: api.shared.frontend.SharedFrontendManage.ActivateViewVersion:output_type -> api.shared.frontend.ViewDetailReply
-	61, // 97: api.shared.frontend.SharedFrontendManage.EditViewVersionMetadata:output_type -> api.shared.frontend.ViewVersionDetailReply
-	49, // [49:98] is the sub-list for method output_type
-	0,  // [0:49] is the sub-list for method input_type
-	0,  // [0:0] is the sub-list for extension type_name
-	0,  // [0:0] is the sub-list for extension extendee
-	0,  // [0:0] is the sub-list for field type_name
+	0,   // 0: api.shared.frontend.SharedFrontendManage.Health:input_type -> google.protobuf.Empty
+	1,   // 1: api.shared.frontend.SharedFrontendManage.RestoreApp:input_type -> api.shared.frontend.RestoreAppRequest
+	2,   // 2: api.shared.frontend.SharedFrontendManage.DetailApp:input_type -> api.shared.frontend.OneAppRequest
+	3,   // 3: api.shared.frontend.SharedFrontendManage.MultiApp:input_type -> api.shared.frontend.MultiAppRequest
+	3,   // 4: api.shared.frontend.SharedFrontendManage.DelApp:input_type -> api.shared.frontend.MultiAppRequest
+	4,   // 5: api.shared.frontend.SharedFrontendManage.QueryOneApp:input_type -> api.shared.frontend.QueryAppRequest
+	4,   // 6: api.shared.frontend.SharedFrontendManage.QueryApp:input_type -> api.shared.frontend.QueryAppRequest
+	4,   // 7: api.shared.frontend.SharedFrontendManage.CountApp:input_type -> api.shared.frontend.QueryAppRequest
+	5,   // 8: api.shared.frontend.SharedFrontendManage.ListApp:input_type -> api.shared.frontend.ListAppRequest
+	3,   // 9: api.shared.frontend.SharedFrontendManage.EnableApp:input_type -> api.shared.frontend.MultiAppRequest
+	3,   // 10: api.shared.frontend.SharedFrontendManage.DisableApp:input_type -> api.shared.frontend.MultiAppRequest
+	6,   // 11: api.shared.frontend.SharedFrontendManage.AddApp:input_type -> api.shared.frontend.AddAppRequest
+	7,   // 12: api.shared.frontend.SharedFrontendManage.AddAppDraft:input_type -> api.shared.frontend.AddAppDraftRequest
+	8,   // 13: api.shared.frontend.SharedFrontendManage.EditAppDraft:input_type -> api.shared.frontend.EditAppDraftRequest
+	9,   // 14: api.shared.frontend.SharedFrontendManage.PublishAppDraft:input_type -> api.shared.frontend.PublishAppDraftRequest
+	10,  // 15: api.shared.frontend.SharedFrontendManage.DelAppDraft:input_type -> api.shared.frontend.DelAppDraftRequest
+	11,  // 16: api.shared.frontend.SharedFrontendManage.DeprecateAppVersion:input_type -> api.shared.frontend.OneAppVersionRequest
+	12,  // 17: api.shared.frontend.SharedFrontendManage.ActivateAppVersion:input_type -> api.shared.frontend.ActivateAppVersionRequest
+	11,  // 18: api.shared.frontend.SharedFrontendManage.DetailAppVersion:input_type -> api.shared.frontend.OneAppVersionRequest
+	13,  // 19: api.shared.frontend.SharedFrontendManage.MultiAppVersion:input_type -> api.shared.frontend.MultiAppVersionRequest
+	14,  // 20: api.shared.frontend.SharedFrontendManage.QueryOneAppVersion:input_type -> api.shared.frontend.QueryAppVersionRequest
+	14,  // 21: api.shared.frontend.SharedFrontendManage.QueryAppVersion:input_type -> api.shared.frontend.QueryAppVersionRequest
+	14,  // 22: api.shared.frontend.SharedFrontendManage.CountAppVersion:input_type -> api.shared.frontend.QueryAppVersionRequest
+	15,  // 23: api.shared.frontend.SharedFrontendManage.ListAppVersion:input_type -> api.shared.frontend.ListAppVersionRequest
+	16,  // 24: api.shared.frontend.SharedFrontendManage.EditAppVersionMetadata:input_type -> api.shared.frontend.EditAppVersionMetadataRequest
+	17,  // 25: api.shared.frontend.SharedFrontendManage.RestoreDataSchema:input_type -> api.shared.frontend.RestoreDataSchemaRequest
+	18,  // 26: api.shared.frontend.SharedFrontendManage.DetailDataSchema:input_type -> api.shared.frontend.OneDataSchemaRequest
+	19,  // 27: api.shared.frontend.SharedFrontendManage.MultiDataSchema:input_type -> api.shared.frontend.MultiDataSchemaRequest
+	19,  // 28: api.shared.frontend.SharedFrontendManage.DelDataSchema:input_type -> api.shared.frontend.MultiDataSchemaRequest
+	20,  // 29: api.shared.frontend.SharedFrontendManage.QueryOneDataSchema:input_type -> api.shared.frontend.QueryDataSchemaRequest
+	20,  // 30: api.shared.frontend.SharedFrontendManage.QueryDataSchema:input_type -> api.shared.frontend.QueryDataSchemaRequest
+	20,  // 31: api.shared.frontend.SharedFrontendManage.CountDataSchema:input_type -> api.shared.frontend.QueryDataSchemaRequest
+	21,  // 32: api.shared.frontend.SharedFrontendManage.ListDataSchema:input_type -> api.shared.frontend.ListDataSchemaRequest
+	19,  // 33: api.shared.frontend.SharedFrontendManage.EnableDataSchema:input_type -> api.shared.frontend.MultiDataSchemaRequest
+	19,  // 34: api.shared.frontend.SharedFrontendManage.DisableDataSchema:input_type -> api.shared.frontend.MultiDataSchemaRequest
+	22,  // 35: api.shared.frontend.SharedFrontendManage.AddDataSchema:input_type -> api.shared.frontend.AddDataSchemaRequest
+	23,  // 36: api.shared.frontend.SharedFrontendManage.AddDataSchemaDraft:input_type -> api.shared.frontend.AddDataSchemaDraftRequest
+	24,  // 37: api.shared.frontend.SharedFrontendManage.EditDataSchemaDraft:input_type -> api.shared.frontend.EditDataSchemaDraftRequest
+	25,  // 38: api.shared.frontend.SharedFrontendManage.PublishDataSchemaDraft:input_type -> api.shared.frontend.PublishDataSchemaDraftRequest
+	26,  // 39: api.shared.frontend.SharedFrontendManage.DelDataSchemaDraft:input_type -> api.shared.frontend.DelDataSchemaDraftRequest
+	27,  // 40: api.shared.frontend.SharedFrontendManage.DeprecateDataSchemaVersion:input_type -> api.shared.frontend.OneSchemaVersionRequest
+	28,  // 41: api.shared.frontend.SharedFrontendManage.ActivateDataSchemaVersion:input_type -> api.shared.frontend.ActivateDataSchemaVersionRequest
+	29,  // 42: api.shared.frontend.SharedFrontendManage.RestoreDictionary:input_type -> api.shared.frontend.RestoreDictionaryRequest
+	30,  // 43: api.shared.frontend.SharedFrontendManage.DetailDictionary:input_type -> api.shared.frontend.OneDictionaryRequest
+	31,  // 44: api.shared.frontend.SharedFrontendManage.MultiDictionary:input_type -> api.shared.frontend.MultiDictionaryRequest
+	31,  // 45: api.shared.frontend.SharedFrontendManage.DelDictionary:input_type -> api.shared.frontend.MultiDictionaryRequest
+	32,  // 46: api.shared.frontend.SharedFrontendManage.QueryOneDictionary:input_type -> api.shared.frontend.QueryDictionaryRequest
+	32,  // 47: api.shared.frontend.SharedFrontendManage.QueryDictionary:input_type -> api.shared.frontend.QueryDictionaryRequest
+	32,  // 48: api.shared.frontend.SharedFrontendManage.CountDictionary:input_type -> api.shared.frontend.QueryDictionaryRequest
+	33,  // 49: api.shared.frontend.SharedFrontendManage.ListDictionary:input_type -> api.shared.frontend.ListDictionaryRequest
+	31,  // 50: api.shared.frontend.SharedFrontendManage.EnableDictionary:input_type -> api.shared.frontend.MultiDictionaryRequest
+	31,  // 51: api.shared.frontend.SharedFrontendManage.DisableDictionary:input_type -> api.shared.frontend.MultiDictionaryRequest
+	34,  // 52: api.shared.frontend.SharedFrontendManage.AddDictionary:input_type -> api.shared.frontend.AddDictionaryRequest
+	35,  // 53: api.shared.frontend.SharedFrontendManage.AddDictionaryDraft:input_type -> api.shared.frontend.AddDictionaryDraftRequest
+	36,  // 54: api.shared.frontend.SharedFrontendManage.EditDictionaryDraft:input_type -> api.shared.frontend.EditDictionaryDraftRequest
+	37,  // 55: api.shared.frontend.SharedFrontendManage.PublishDictionaryDraft:input_type -> api.shared.frontend.PublishDictionaryDraftRequest
+	38,  // 56: api.shared.frontend.SharedFrontendManage.DelDictionaryDraft:input_type -> api.shared.frontend.DelDictionaryDraftRequest
+	39,  // 57: api.shared.frontend.SharedFrontendManage.DeprecateDictionaryVersion:input_type -> api.shared.frontend.OneDictionaryVersionRequest
+	40,  // 58: api.shared.frontend.SharedFrontendManage.ActivateDictionaryVersion:input_type -> api.shared.frontend.ActivateDictionaryVersionRequest
+	39,  // 59: api.shared.frontend.SharedFrontendManage.DetailDictionaryVersion:input_type -> api.shared.frontend.OneDictionaryVersionRequest
+	41,  // 60: api.shared.frontend.SharedFrontendManage.MultiDictionaryVersion:input_type -> api.shared.frontend.MultiDictionaryVersionRequest
+	42,  // 61: api.shared.frontend.SharedFrontendManage.QueryOneDictionaryVersion:input_type -> api.shared.frontend.QueryDictionaryVersionRequest
+	42,  // 62: api.shared.frontend.SharedFrontendManage.QueryDictionaryVersion:input_type -> api.shared.frontend.QueryDictionaryVersionRequest
+	42,  // 63: api.shared.frontend.SharedFrontendManage.CountDictionaryVersion:input_type -> api.shared.frontend.QueryDictionaryVersionRequest
+	43,  // 64: api.shared.frontend.SharedFrontendManage.ListDictionaryVersion:input_type -> api.shared.frontend.ListDictionaryVersionRequest
+	44,  // 65: api.shared.frontend.SharedFrontendManage.EditDictionaryVersionMetadata:input_type -> api.shared.frontend.EditDictionaryVersionMetadataRequest
+	45,  // 66: api.shared.frontend.SharedFrontendManage.RestoreEntity:input_type -> api.shared.frontend.RestoreEntityRequest
+	46,  // 67: api.shared.frontend.SharedFrontendManage.DetailEntity:input_type -> api.shared.frontend.OneEntityRequest
+	47,  // 68: api.shared.frontend.SharedFrontendManage.MultiEntity:input_type -> api.shared.frontend.MultiEntityRequest
+	47,  // 69: api.shared.frontend.SharedFrontendManage.DelEntity:input_type -> api.shared.frontend.MultiEntityRequest
+	48,  // 70: api.shared.frontend.SharedFrontendManage.QueryOneEntity:input_type -> api.shared.frontend.QueryEntityRequest
+	48,  // 71: api.shared.frontend.SharedFrontendManage.QueryEntity:input_type -> api.shared.frontend.QueryEntityRequest
+	48,  // 72: api.shared.frontend.SharedFrontendManage.CountEntity:input_type -> api.shared.frontend.QueryEntityRequest
+	49,  // 73: api.shared.frontend.SharedFrontendManage.ListEntity:input_type -> api.shared.frontend.ListEntityRequest
+	47,  // 74: api.shared.frontend.SharedFrontendManage.EnableEntity:input_type -> api.shared.frontend.MultiEntityRequest
+	47,  // 75: api.shared.frontend.SharedFrontendManage.DisableEntity:input_type -> api.shared.frontend.MultiEntityRequest
+	50,  // 76: api.shared.frontend.SharedFrontendManage.AddEntity:input_type -> api.shared.frontend.AddEntityRequest
+	51,  // 77: api.shared.frontend.SharedFrontendManage.AddEntityDraft:input_type -> api.shared.frontend.AddEntityDraftRequest
+	52,  // 78: api.shared.frontend.SharedFrontendManage.EditEntityDraft:input_type -> api.shared.frontend.EditEntityDraftRequest
+	53,  // 79: api.shared.frontend.SharedFrontendManage.PublishEntityDraft:input_type -> api.shared.frontend.PublishEntityDraftRequest
+	54,  // 80: api.shared.frontend.SharedFrontendManage.DelEntityDraft:input_type -> api.shared.frontend.DelEntityDraftRequest
+	55,  // 81: api.shared.frontend.SharedFrontendManage.DeprecateEntityVersion:input_type -> api.shared.frontend.OneEntityVersionRequest
+	56,  // 82: api.shared.frontend.SharedFrontendManage.ActivateEntityVersion:input_type -> api.shared.frontend.ActivateEntityVersionRequest
+	55,  // 83: api.shared.frontend.SharedFrontendManage.DetailEntityVersion:input_type -> api.shared.frontend.OneEntityVersionRequest
+	57,  // 84: api.shared.frontend.SharedFrontendManage.MultiEntityVersion:input_type -> api.shared.frontend.MultiEntityVersionRequest
+	58,  // 85: api.shared.frontend.SharedFrontendManage.QueryOneEntityVersion:input_type -> api.shared.frontend.QueryEntityVersionRequest
+	58,  // 86: api.shared.frontend.SharedFrontendManage.QueryEntityVersion:input_type -> api.shared.frontend.QueryEntityVersionRequest
+	58,  // 87: api.shared.frontend.SharedFrontendManage.CountEntityVersion:input_type -> api.shared.frontend.QueryEntityVersionRequest
+	59,  // 88: api.shared.frontend.SharedFrontendManage.ListEntityVersion:input_type -> api.shared.frontend.ListEntityVersionRequest
+	60,  // 89: api.shared.frontend.SharedFrontendManage.EditEntityVersionMetadata:input_type -> api.shared.frontend.EditEntityVersionMetadataRequest
+	61,  // 90: api.shared.frontend.SharedFrontendManage.RestoreObject:input_type -> api.shared.frontend.RestoreObjectRequest
+	62,  // 91: api.shared.frontend.SharedFrontendManage.DetailObject:input_type -> api.shared.frontend.OneObjectRequest
+	63,  // 92: api.shared.frontend.SharedFrontendManage.MultiObject:input_type -> api.shared.frontend.MultiObjectRequest
+	63,  // 93: api.shared.frontend.SharedFrontendManage.DelObject:input_type -> api.shared.frontend.MultiObjectRequest
+	64,  // 94: api.shared.frontend.SharedFrontendManage.QueryOneObject:input_type -> api.shared.frontend.QueryObjectRequest
+	64,  // 95: api.shared.frontend.SharedFrontendManage.QueryObject:input_type -> api.shared.frontend.QueryObjectRequest
+	64,  // 96: api.shared.frontend.SharedFrontendManage.CountObject:input_type -> api.shared.frontend.QueryObjectRequest
+	65,  // 97: api.shared.frontend.SharedFrontendManage.ListObject:input_type -> api.shared.frontend.ListObjectRequest
+	63,  // 98: api.shared.frontend.SharedFrontendManage.EnableObject:input_type -> api.shared.frontend.MultiObjectRequest
+	63,  // 99: api.shared.frontend.SharedFrontendManage.DisableObject:input_type -> api.shared.frontend.MultiObjectRequest
+	66,  // 100: api.shared.frontend.SharedFrontendManage.AddObject:input_type -> api.shared.frontend.AddObjectRequest
+	67,  // 101: api.shared.frontend.SharedFrontendManage.AddObjectDraft:input_type -> api.shared.frontend.AddObjectDraftRequest
+	68,  // 102: api.shared.frontend.SharedFrontendManage.EditObjectDraft:input_type -> api.shared.frontend.EditObjectDraftRequest
+	69,  // 103: api.shared.frontend.SharedFrontendManage.PublishObjectDraft:input_type -> api.shared.frontend.PublishObjectDraftRequest
+	70,  // 104: api.shared.frontend.SharedFrontendManage.DelObjectDraft:input_type -> api.shared.frontend.DelObjectDraftRequest
+	71,  // 105: api.shared.frontend.SharedFrontendManage.DeprecateObjectVersion:input_type -> api.shared.frontend.OneObjectVersionRequest
+	72,  // 106: api.shared.frontend.SharedFrontendManage.ActivateObjectVersion:input_type -> api.shared.frontend.ActivateObjectVersionRequest
+	71,  // 107: api.shared.frontend.SharedFrontendManage.DetailObjectVersion:input_type -> api.shared.frontend.OneObjectVersionRequest
+	73,  // 108: api.shared.frontend.SharedFrontendManage.MultiObjectVersion:input_type -> api.shared.frontend.MultiObjectVersionRequest
+	74,  // 109: api.shared.frontend.SharedFrontendManage.QueryOneObjectVersion:input_type -> api.shared.frontend.QueryObjectVersionRequest
+	74,  // 110: api.shared.frontend.SharedFrontendManage.QueryObjectVersion:input_type -> api.shared.frontend.QueryObjectVersionRequest
+	74,  // 111: api.shared.frontend.SharedFrontendManage.CountObjectVersion:input_type -> api.shared.frontend.QueryObjectVersionRequest
+	75,  // 112: api.shared.frontend.SharedFrontendManage.ListObjectVersion:input_type -> api.shared.frontend.ListObjectVersionRequest
+	76,  // 113: api.shared.frontend.SharedFrontendManage.EditObjectVersionMetadata:input_type -> api.shared.frontend.EditObjectVersionMetadataRequest
+	27,  // 114: api.shared.frontend.SharedFrontendManage.DetailSchemaVersion:input_type -> api.shared.frontend.OneSchemaVersionRequest
+	77,  // 115: api.shared.frontend.SharedFrontendManage.MultiSchemaVersion:input_type -> api.shared.frontend.MultiSchemaVersionRequest
+	78,  // 116: api.shared.frontend.SharedFrontendManage.QueryOneSchemaVersion:input_type -> api.shared.frontend.QuerySchemaVersionRequest
+	78,  // 117: api.shared.frontend.SharedFrontendManage.QuerySchemaVersion:input_type -> api.shared.frontend.QuerySchemaVersionRequest
+	78,  // 118: api.shared.frontend.SharedFrontendManage.CountSchemaVersion:input_type -> api.shared.frontend.QuerySchemaVersionRequest
+	79,  // 119: api.shared.frontend.SharedFrontendManage.ListSchemaVersion:input_type -> api.shared.frontend.ListSchemaVersionRequest
+	80,  // 120: api.shared.frontend.SharedFrontendManage.EditSchemaVersionMetadata:input_type -> api.shared.frontend.EditSchemaVersionMetadataRequest
+	81,  // 121: api.shared.frontend.SharedFrontendManage.RestoreView:input_type -> api.shared.frontend.RestoreViewRequest
+	82,  // 122: api.shared.frontend.SharedFrontendManage.DetailView:input_type -> api.shared.frontend.OneViewRequest
+	83,  // 123: api.shared.frontend.SharedFrontendManage.MultiView:input_type -> api.shared.frontend.MultiViewRequest
+	83,  // 124: api.shared.frontend.SharedFrontendManage.DelView:input_type -> api.shared.frontend.MultiViewRequest
+	84,  // 125: api.shared.frontend.SharedFrontendManage.QueryOneView:input_type -> api.shared.frontend.QueryViewRequest
+	84,  // 126: api.shared.frontend.SharedFrontendManage.QueryView:input_type -> api.shared.frontend.QueryViewRequest
+	84,  // 127: api.shared.frontend.SharedFrontendManage.CountView:input_type -> api.shared.frontend.QueryViewRequest
+	85,  // 128: api.shared.frontend.SharedFrontendManage.ListView:input_type -> api.shared.frontend.ListViewRequest
+	83,  // 129: api.shared.frontend.SharedFrontendManage.EnableView:input_type -> api.shared.frontend.MultiViewRequest
+	83,  // 130: api.shared.frontend.SharedFrontendManage.DisableView:input_type -> api.shared.frontend.MultiViewRequest
+	86,  // 131: api.shared.frontend.SharedFrontendManage.AddView:input_type -> api.shared.frontend.AddViewRequest
+	87,  // 132: api.shared.frontend.SharedFrontendManage.AddViewDraft:input_type -> api.shared.frontend.AddViewDraftRequest
+	88,  // 133: api.shared.frontend.SharedFrontendManage.EditViewDraft:input_type -> api.shared.frontend.EditViewDraftRequest
+	89,  // 134: api.shared.frontend.SharedFrontendManage.PublishViewDraft:input_type -> api.shared.frontend.PublishViewDraftRequest
+	90,  // 135: api.shared.frontend.SharedFrontendManage.DelViewDraft:input_type -> api.shared.frontend.DelViewDraftRequest
+	91,  // 136: api.shared.frontend.SharedFrontendManage.DeprecateViewVersion:input_type -> api.shared.frontend.OneViewVersionRequest
+	92,  // 137: api.shared.frontend.SharedFrontendManage.ActivateViewVersion:input_type -> api.shared.frontend.ActivateViewVersionRequest
+	91,  // 138: api.shared.frontend.SharedFrontendManage.DetailViewVersion:input_type -> api.shared.frontend.OneViewVersionRequest
+	93,  // 139: api.shared.frontend.SharedFrontendManage.MultiViewVersion:input_type -> api.shared.frontend.MultiViewVersionRequest
+	94,  // 140: api.shared.frontend.SharedFrontendManage.QueryOneViewVersion:input_type -> api.shared.frontend.QueryViewVersionRequest
+	94,  // 141: api.shared.frontend.SharedFrontendManage.QueryViewVersion:input_type -> api.shared.frontend.QueryViewVersionRequest
+	94,  // 142: api.shared.frontend.SharedFrontendManage.CountViewVersion:input_type -> api.shared.frontend.QueryViewVersionRequest
+	95,  // 143: api.shared.frontend.SharedFrontendManage.ListViewVersion:input_type -> api.shared.frontend.ListViewVersionRequest
+	96,  // 144: api.shared.frontend.SharedFrontendManage.EditViewVersionMetadata:input_type -> api.shared.frontend.EditViewVersionMetadataRequest
+	97,  // 145: api.shared.frontend.SharedFrontendManage.Health:output_type -> api.apicommon.Bool
+	98,  // 146: api.shared.frontend.SharedFrontendManage.RestoreApp:output_type -> api.shared.frontend.AppDetailReply
+	98,  // 147: api.shared.frontend.SharedFrontendManage.DetailApp:output_type -> api.shared.frontend.AppDetailReply
+	99,  // 148: api.shared.frontend.SharedFrontendManage.MultiApp:output_type -> api.shared.frontend.AppMultiReply
+	100, // 149: api.shared.frontend.SharedFrontendManage.DelApp:output_type -> api.apicommon.BigNum
+	98,  // 150: api.shared.frontend.SharedFrontendManage.QueryOneApp:output_type -> api.shared.frontend.AppDetailReply
+	101, // 151: api.shared.frontend.SharedFrontendManage.QueryApp:output_type -> api.shared.frontend.AppRowsReply
+	100, // 152: api.shared.frontend.SharedFrontendManage.CountApp:output_type -> api.apicommon.BigNum
+	102, // 153: api.shared.frontend.SharedFrontendManage.ListApp:output_type -> api.shared.frontend.AppListReply
+	100, // 154: api.shared.frontend.SharedFrontendManage.EnableApp:output_type -> api.apicommon.BigNum
+	100, // 155: api.shared.frontend.SharedFrontendManage.DisableApp:output_type -> api.apicommon.BigNum
+	98,  // 156: api.shared.frontend.SharedFrontendManage.AddApp:output_type -> api.shared.frontend.AppDetailReply
+	98,  // 157: api.shared.frontend.SharedFrontendManage.AddAppDraft:output_type -> api.shared.frontend.AppDetailReply
+	98,  // 158: api.shared.frontend.SharedFrontendManage.EditAppDraft:output_type -> api.shared.frontend.AppDetailReply
+	98,  // 159: api.shared.frontend.SharedFrontendManage.PublishAppDraft:output_type -> api.shared.frontend.AppDetailReply
+	98,  // 160: api.shared.frontend.SharedFrontendManage.DelAppDraft:output_type -> api.shared.frontend.AppDetailReply
+	98,  // 161: api.shared.frontend.SharedFrontendManage.DeprecateAppVersion:output_type -> api.shared.frontend.AppDetailReply
+	98,  // 162: api.shared.frontend.SharedFrontendManage.ActivateAppVersion:output_type -> api.shared.frontend.AppDetailReply
+	103, // 163: api.shared.frontend.SharedFrontendManage.DetailAppVersion:output_type -> api.shared.frontend.AppVersionDetailReply
+	104, // 164: api.shared.frontend.SharedFrontendManage.MultiAppVersion:output_type -> api.shared.frontend.AppVersionMultiReply
+	103, // 165: api.shared.frontend.SharedFrontendManage.QueryOneAppVersion:output_type -> api.shared.frontend.AppVersionDetailReply
+	105, // 166: api.shared.frontend.SharedFrontendManage.QueryAppVersion:output_type -> api.shared.frontend.AppVersionRowsReply
+	100, // 167: api.shared.frontend.SharedFrontendManage.CountAppVersion:output_type -> api.apicommon.BigNum
+	106, // 168: api.shared.frontend.SharedFrontendManage.ListAppVersion:output_type -> api.shared.frontend.AppVersionListReply
+	103, // 169: api.shared.frontend.SharedFrontendManage.EditAppVersionMetadata:output_type -> api.shared.frontend.AppVersionDetailReply
+	107, // 170: api.shared.frontend.SharedFrontendManage.RestoreDataSchema:output_type -> api.shared.frontend.DataSchemaDetailReply
+	107, // 171: api.shared.frontend.SharedFrontendManage.DetailDataSchema:output_type -> api.shared.frontend.DataSchemaDetailReply
+	108, // 172: api.shared.frontend.SharedFrontendManage.MultiDataSchema:output_type -> api.shared.frontend.DataSchemaMultiReply
+	100, // 173: api.shared.frontend.SharedFrontendManage.DelDataSchema:output_type -> api.apicommon.BigNum
+	107, // 174: api.shared.frontend.SharedFrontendManage.QueryOneDataSchema:output_type -> api.shared.frontend.DataSchemaDetailReply
+	109, // 175: api.shared.frontend.SharedFrontendManage.QueryDataSchema:output_type -> api.shared.frontend.DataSchemaRowsReply
+	100, // 176: api.shared.frontend.SharedFrontendManage.CountDataSchema:output_type -> api.apicommon.BigNum
+	110, // 177: api.shared.frontend.SharedFrontendManage.ListDataSchema:output_type -> api.shared.frontend.DataSchemaListReply
+	100, // 178: api.shared.frontend.SharedFrontendManage.EnableDataSchema:output_type -> api.apicommon.BigNum
+	100, // 179: api.shared.frontend.SharedFrontendManage.DisableDataSchema:output_type -> api.apicommon.BigNum
+	107, // 180: api.shared.frontend.SharedFrontendManage.AddDataSchema:output_type -> api.shared.frontend.DataSchemaDetailReply
+	107, // 181: api.shared.frontend.SharedFrontendManage.AddDataSchemaDraft:output_type -> api.shared.frontend.DataSchemaDetailReply
+	107, // 182: api.shared.frontend.SharedFrontendManage.EditDataSchemaDraft:output_type -> api.shared.frontend.DataSchemaDetailReply
+	107, // 183: api.shared.frontend.SharedFrontendManage.PublishDataSchemaDraft:output_type -> api.shared.frontend.DataSchemaDetailReply
+	107, // 184: api.shared.frontend.SharedFrontendManage.DelDataSchemaDraft:output_type -> api.shared.frontend.DataSchemaDetailReply
+	107, // 185: api.shared.frontend.SharedFrontendManage.DeprecateDataSchemaVersion:output_type -> api.shared.frontend.DataSchemaDetailReply
+	107, // 186: api.shared.frontend.SharedFrontendManage.ActivateDataSchemaVersion:output_type -> api.shared.frontend.DataSchemaDetailReply
+	111, // 187: api.shared.frontend.SharedFrontendManage.RestoreDictionary:output_type -> api.shared.frontend.DictionaryDetailReply
+	111, // 188: api.shared.frontend.SharedFrontendManage.DetailDictionary:output_type -> api.shared.frontend.DictionaryDetailReply
+	112, // 189: api.shared.frontend.SharedFrontendManage.MultiDictionary:output_type -> api.shared.frontend.DictionaryMultiReply
+	100, // 190: api.shared.frontend.SharedFrontendManage.DelDictionary:output_type -> api.apicommon.BigNum
+	111, // 191: api.shared.frontend.SharedFrontendManage.QueryOneDictionary:output_type -> api.shared.frontend.DictionaryDetailReply
+	113, // 192: api.shared.frontend.SharedFrontendManage.QueryDictionary:output_type -> api.shared.frontend.DictionaryRowsReply
+	100, // 193: api.shared.frontend.SharedFrontendManage.CountDictionary:output_type -> api.apicommon.BigNum
+	114, // 194: api.shared.frontend.SharedFrontendManage.ListDictionary:output_type -> api.shared.frontend.DictionaryListReply
+	100, // 195: api.shared.frontend.SharedFrontendManage.EnableDictionary:output_type -> api.apicommon.BigNum
+	100, // 196: api.shared.frontend.SharedFrontendManage.DisableDictionary:output_type -> api.apicommon.BigNum
+	111, // 197: api.shared.frontend.SharedFrontendManage.AddDictionary:output_type -> api.shared.frontend.DictionaryDetailReply
+	111, // 198: api.shared.frontend.SharedFrontendManage.AddDictionaryDraft:output_type -> api.shared.frontend.DictionaryDetailReply
+	111, // 199: api.shared.frontend.SharedFrontendManage.EditDictionaryDraft:output_type -> api.shared.frontend.DictionaryDetailReply
+	111, // 200: api.shared.frontend.SharedFrontendManage.PublishDictionaryDraft:output_type -> api.shared.frontend.DictionaryDetailReply
+	111, // 201: api.shared.frontend.SharedFrontendManage.DelDictionaryDraft:output_type -> api.shared.frontend.DictionaryDetailReply
+	111, // 202: api.shared.frontend.SharedFrontendManage.DeprecateDictionaryVersion:output_type -> api.shared.frontend.DictionaryDetailReply
+	111, // 203: api.shared.frontend.SharedFrontendManage.ActivateDictionaryVersion:output_type -> api.shared.frontend.DictionaryDetailReply
+	115, // 204: api.shared.frontend.SharedFrontendManage.DetailDictionaryVersion:output_type -> api.shared.frontend.DictionaryVersionDetailReply
+	116, // 205: api.shared.frontend.SharedFrontendManage.MultiDictionaryVersion:output_type -> api.shared.frontend.DictionaryVersionMultiReply
+	115, // 206: api.shared.frontend.SharedFrontendManage.QueryOneDictionaryVersion:output_type -> api.shared.frontend.DictionaryVersionDetailReply
+	117, // 207: api.shared.frontend.SharedFrontendManage.QueryDictionaryVersion:output_type -> api.shared.frontend.DictionaryVersionRowsReply
+	100, // 208: api.shared.frontend.SharedFrontendManage.CountDictionaryVersion:output_type -> api.apicommon.BigNum
+	118, // 209: api.shared.frontend.SharedFrontendManage.ListDictionaryVersion:output_type -> api.shared.frontend.DictionaryVersionListReply
+	115, // 210: api.shared.frontend.SharedFrontendManage.EditDictionaryVersionMetadata:output_type -> api.shared.frontend.DictionaryVersionDetailReply
+	119, // 211: api.shared.frontend.SharedFrontendManage.RestoreEntity:output_type -> api.shared.frontend.EntityDetailReply
+	119, // 212: api.shared.frontend.SharedFrontendManage.DetailEntity:output_type -> api.shared.frontend.EntityDetailReply
+	120, // 213: api.shared.frontend.SharedFrontendManage.MultiEntity:output_type -> api.shared.frontend.EntityMultiReply
+	100, // 214: api.shared.frontend.SharedFrontendManage.DelEntity:output_type -> api.apicommon.BigNum
+	119, // 215: api.shared.frontend.SharedFrontendManage.QueryOneEntity:output_type -> api.shared.frontend.EntityDetailReply
+	121, // 216: api.shared.frontend.SharedFrontendManage.QueryEntity:output_type -> api.shared.frontend.EntityRowsReply
+	100, // 217: api.shared.frontend.SharedFrontendManage.CountEntity:output_type -> api.apicommon.BigNum
+	122, // 218: api.shared.frontend.SharedFrontendManage.ListEntity:output_type -> api.shared.frontend.EntityListReply
+	100, // 219: api.shared.frontend.SharedFrontendManage.EnableEntity:output_type -> api.apicommon.BigNum
+	100, // 220: api.shared.frontend.SharedFrontendManage.DisableEntity:output_type -> api.apicommon.BigNum
+	119, // 221: api.shared.frontend.SharedFrontendManage.AddEntity:output_type -> api.shared.frontend.EntityDetailReply
+	119, // 222: api.shared.frontend.SharedFrontendManage.AddEntityDraft:output_type -> api.shared.frontend.EntityDetailReply
+	119, // 223: api.shared.frontend.SharedFrontendManage.EditEntityDraft:output_type -> api.shared.frontend.EntityDetailReply
+	119, // 224: api.shared.frontend.SharedFrontendManage.PublishEntityDraft:output_type -> api.shared.frontend.EntityDetailReply
+	119, // 225: api.shared.frontend.SharedFrontendManage.DelEntityDraft:output_type -> api.shared.frontend.EntityDetailReply
+	119, // 226: api.shared.frontend.SharedFrontendManage.DeprecateEntityVersion:output_type -> api.shared.frontend.EntityDetailReply
+	119, // 227: api.shared.frontend.SharedFrontendManage.ActivateEntityVersion:output_type -> api.shared.frontend.EntityDetailReply
+	123, // 228: api.shared.frontend.SharedFrontendManage.DetailEntityVersion:output_type -> api.shared.frontend.EntityVersionDetailReply
+	124, // 229: api.shared.frontend.SharedFrontendManage.MultiEntityVersion:output_type -> api.shared.frontend.EntityVersionMultiReply
+	123, // 230: api.shared.frontend.SharedFrontendManage.QueryOneEntityVersion:output_type -> api.shared.frontend.EntityVersionDetailReply
+	125, // 231: api.shared.frontend.SharedFrontendManage.QueryEntityVersion:output_type -> api.shared.frontend.EntityVersionRowsReply
+	100, // 232: api.shared.frontend.SharedFrontendManage.CountEntityVersion:output_type -> api.apicommon.BigNum
+	126, // 233: api.shared.frontend.SharedFrontendManage.ListEntityVersion:output_type -> api.shared.frontend.EntityVersionListReply
+	123, // 234: api.shared.frontend.SharedFrontendManage.EditEntityVersionMetadata:output_type -> api.shared.frontend.EntityVersionDetailReply
+	127, // 235: api.shared.frontend.SharedFrontendManage.RestoreObject:output_type -> api.shared.frontend.ObjectDetailReply
+	127, // 236: api.shared.frontend.SharedFrontendManage.DetailObject:output_type -> api.shared.frontend.ObjectDetailReply
+	128, // 237: api.shared.frontend.SharedFrontendManage.MultiObject:output_type -> api.shared.frontend.ObjectMultiReply
+	100, // 238: api.shared.frontend.SharedFrontendManage.DelObject:output_type -> api.apicommon.BigNum
+	127, // 239: api.shared.frontend.SharedFrontendManage.QueryOneObject:output_type -> api.shared.frontend.ObjectDetailReply
+	129, // 240: api.shared.frontend.SharedFrontendManage.QueryObject:output_type -> api.shared.frontend.ObjectRowsReply
+	100, // 241: api.shared.frontend.SharedFrontendManage.CountObject:output_type -> api.apicommon.BigNum
+	130, // 242: api.shared.frontend.SharedFrontendManage.ListObject:output_type -> api.shared.frontend.ObjectListReply
+	100, // 243: api.shared.frontend.SharedFrontendManage.EnableObject:output_type -> api.apicommon.BigNum
+	100, // 244: api.shared.frontend.SharedFrontendManage.DisableObject:output_type -> api.apicommon.BigNum
+	127, // 245: api.shared.frontend.SharedFrontendManage.AddObject:output_type -> api.shared.frontend.ObjectDetailReply
+	127, // 246: api.shared.frontend.SharedFrontendManage.AddObjectDraft:output_type -> api.shared.frontend.ObjectDetailReply
+	127, // 247: api.shared.frontend.SharedFrontendManage.EditObjectDraft:output_type -> api.shared.frontend.ObjectDetailReply
+	127, // 248: api.shared.frontend.SharedFrontendManage.PublishObjectDraft:output_type -> api.shared.frontend.ObjectDetailReply
+	127, // 249: api.shared.frontend.SharedFrontendManage.DelObjectDraft:output_type -> api.shared.frontend.ObjectDetailReply
+	127, // 250: api.shared.frontend.SharedFrontendManage.DeprecateObjectVersion:output_type -> api.shared.frontend.ObjectDetailReply
+	127, // 251: api.shared.frontend.SharedFrontendManage.ActivateObjectVersion:output_type -> api.shared.frontend.ObjectDetailReply
+	131, // 252: api.shared.frontend.SharedFrontendManage.DetailObjectVersion:output_type -> api.shared.frontend.ObjectVersionDetailReply
+	132, // 253: api.shared.frontend.SharedFrontendManage.MultiObjectVersion:output_type -> api.shared.frontend.ObjectVersionMultiReply
+	131, // 254: api.shared.frontend.SharedFrontendManage.QueryOneObjectVersion:output_type -> api.shared.frontend.ObjectVersionDetailReply
+	133, // 255: api.shared.frontend.SharedFrontendManage.QueryObjectVersion:output_type -> api.shared.frontend.ObjectVersionRowsReply
+	100, // 256: api.shared.frontend.SharedFrontendManage.CountObjectVersion:output_type -> api.apicommon.BigNum
+	134, // 257: api.shared.frontend.SharedFrontendManage.ListObjectVersion:output_type -> api.shared.frontend.ObjectVersionListReply
+	131, // 258: api.shared.frontend.SharedFrontendManage.EditObjectVersionMetadata:output_type -> api.shared.frontend.ObjectVersionDetailReply
+	135, // 259: api.shared.frontend.SharedFrontendManage.DetailSchemaVersion:output_type -> api.shared.frontend.SchemaVersionDetailReply
+	136, // 260: api.shared.frontend.SharedFrontendManage.MultiSchemaVersion:output_type -> api.shared.frontend.SchemaVersionMultiReply
+	135, // 261: api.shared.frontend.SharedFrontendManage.QueryOneSchemaVersion:output_type -> api.shared.frontend.SchemaVersionDetailReply
+	137, // 262: api.shared.frontend.SharedFrontendManage.QuerySchemaVersion:output_type -> api.shared.frontend.SchemaVersionRowsReply
+	100, // 263: api.shared.frontend.SharedFrontendManage.CountSchemaVersion:output_type -> api.apicommon.BigNum
+	138, // 264: api.shared.frontend.SharedFrontendManage.ListSchemaVersion:output_type -> api.shared.frontend.SchemaVersionListReply
+	135, // 265: api.shared.frontend.SharedFrontendManage.EditSchemaVersionMetadata:output_type -> api.shared.frontend.SchemaVersionDetailReply
+	139, // 266: api.shared.frontend.SharedFrontendManage.RestoreView:output_type -> api.shared.frontend.ViewDetailReply
+	139, // 267: api.shared.frontend.SharedFrontendManage.DetailView:output_type -> api.shared.frontend.ViewDetailReply
+	140, // 268: api.shared.frontend.SharedFrontendManage.MultiView:output_type -> api.shared.frontend.ViewMultiReply
+	100, // 269: api.shared.frontend.SharedFrontendManage.DelView:output_type -> api.apicommon.BigNum
+	139, // 270: api.shared.frontend.SharedFrontendManage.QueryOneView:output_type -> api.shared.frontend.ViewDetailReply
+	141, // 271: api.shared.frontend.SharedFrontendManage.QueryView:output_type -> api.shared.frontend.ViewRowsReply
+	100, // 272: api.shared.frontend.SharedFrontendManage.CountView:output_type -> api.apicommon.BigNum
+	142, // 273: api.shared.frontend.SharedFrontendManage.ListView:output_type -> api.shared.frontend.ViewListReply
+	100, // 274: api.shared.frontend.SharedFrontendManage.EnableView:output_type -> api.apicommon.BigNum
+	100, // 275: api.shared.frontend.SharedFrontendManage.DisableView:output_type -> api.apicommon.BigNum
+	139, // 276: api.shared.frontend.SharedFrontendManage.AddView:output_type -> api.shared.frontend.ViewDetailReply
+	139, // 277: api.shared.frontend.SharedFrontendManage.AddViewDraft:output_type -> api.shared.frontend.ViewDetailReply
+	139, // 278: api.shared.frontend.SharedFrontendManage.EditViewDraft:output_type -> api.shared.frontend.ViewDetailReply
+	139, // 279: api.shared.frontend.SharedFrontendManage.PublishViewDraft:output_type -> api.shared.frontend.ViewDetailReply
+	139, // 280: api.shared.frontend.SharedFrontendManage.DelViewDraft:output_type -> api.shared.frontend.ViewDetailReply
+	139, // 281: api.shared.frontend.SharedFrontendManage.DeprecateViewVersion:output_type -> api.shared.frontend.ViewDetailReply
+	139, // 282: api.shared.frontend.SharedFrontendManage.ActivateViewVersion:output_type -> api.shared.frontend.ViewDetailReply
+	143, // 283: api.shared.frontend.SharedFrontendManage.DetailViewVersion:output_type -> api.shared.frontend.ViewVersionDetailReply
+	144, // 284: api.shared.frontend.SharedFrontendManage.MultiViewVersion:output_type -> api.shared.frontend.ViewVersionMultiReply
+	143, // 285: api.shared.frontend.SharedFrontendManage.QueryOneViewVersion:output_type -> api.shared.frontend.ViewVersionDetailReply
+	145, // 286: api.shared.frontend.SharedFrontendManage.QueryViewVersion:output_type -> api.shared.frontend.ViewVersionRowsReply
+	100, // 287: api.shared.frontend.SharedFrontendManage.CountViewVersion:output_type -> api.apicommon.BigNum
+	146, // 288: api.shared.frontend.SharedFrontendManage.ListViewVersion:output_type -> api.shared.frontend.ViewVersionListReply
+	143, // 289: api.shared.frontend.SharedFrontendManage.EditViewVersionMetadata:output_type -> api.shared.frontend.ViewVersionDetailReply
+	145, // [145:290] is the sub-list for method output_type
+	0,   // [0:145] is the sub-list for method input_type
+	0,   // [0:0] is the sub-list for extension type_name
+	0,   // [0:0] is the sub-list for extension extendee
+	0,   // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_shared_frontend_v1_auto_service_proto_init() }

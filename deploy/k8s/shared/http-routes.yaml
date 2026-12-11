@@ -294,95 +294,164 @@ facility:
       - room/restore
 frontend:
   manage:
-    listener: portal
-    upstreamPrefix: portal
+    listener: manage
+    upstreamPrefix: manage
     paths:
       - app/activateVersion
       - app/add
       - app/addDomain
       - app/addDraft
       - app/byKey
+      - app/count
+      - app/del
       - app/delDraft
       - app/deprecateVersion
       - app/detail
+      - app/disable
       - app/editDraft
+      - app/enable
       - app/list
+      - app/multi
       - app/publishDraft
+      - app/query
+      - app/queryOne
+      - app/restore
+      - appVersion/count
       - appVersion/detail
       - appVersion/editMetadata
       - appVersion/list
+      - appVersion/multi
+      - appVersion/query
+      - appVersion/queryOne
       - dataSchema/activateVersion
       - dataSchema/add
       - dataSchema/addDraft
+      - dataSchema/count
+      - dataSchema/del
       - dataSchema/delDraft
       - dataSchema/deprecateVersion
       - dataSchema/detail
+      - dataSchema/disable
       - dataSchema/editDraft
+      - dataSchema/enable
       - dataSchema/list
+      - dataSchema/multi
       - dataSchema/publishDraft
+      - dataSchema/query
+      - dataSchema/queryOne
+      - dataSchema/restore
       - dictionary/activateVersion
       - dictionary/add
       - dictionary/addDraft
+      - dictionary/count
+      - dictionary/del
       - dictionary/delDraft
       - dictionary/deprecateVersion
       - dictionary/detail
+      - dictionary/disable
       - dictionary/editDraft
+      - dictionary/enable
       - dictionary/list
+      - dictionary/multi
       - dictionary/options
       - dictionary/publishDraft
+      - dictionary/query
+      - dictionary/queryOne
+      - dictionary/restore
+      - dictionaryVersion/count
       - dictionaryVersion/detail
       - dictionaryVersion/editMetadata
       - dictionaryVersion/list
+      - dictionaryVersion/multi
+      - dictionaryVersion/query
+      - dictionaryVersion/queryOne
       - entity/activateVersion
       - entity/add
       - entity/addDraft
+      - entity/count
+      - entity/del
       - entity/delDraft
       - entity/deprecateVersion
       - entity/detail
+      - entity/disable
       - entity/editDraft
+      - entity/enable
       - entity/list
+      - entity/multi
       - entity/publishDraft
+      - entity/query
+      - entity/queryOne
+      - entity/restore
+      - entityVersion/count
       - entityVersion/detail
       - entityVersion/editMetadata
       - entityVersion/list
+      - entityVersion/multi
+      - entityVersion/query
+      - entityVersion/queryOne
       - object/activateVersion
       - object/add
       - object/addDraft
       - object/content
+      - object/count
       - object/data
       - object/data/save
+      - object/del
       - object/delDraft
       - object/deprecateVersion
       - object/detail
+      - object/disable
       - object/editDraft
+      - object/enable
       - object/list
+      - object/multi
       - object/publishDraft
+      - object/query
+      - object/queryOne
+      - object/restore
+      - objectVersion/count
       - objectVersion/detail
       - objectVersion/editMetadata
       - objectVersion/list
+      - objectVersion/multi
+      - objectVersion/query
+      - objectVersion/queryOne
       - qrcode/generate
       - resource/access
-      - resource/delete
-      - resource/restore
-      - resource/state
       - schemaVersion/bindable
+      - schemaVersion/count
       - schemaVersion/detail
       - schemaVersion/editMetadata
       - schemaVersion/list
+      - schemaVersion/multi
+      - schemaVersion/query
+      - schemaVersion/queryOne
       - view/activateVersion
       - view/add
       - view/addDraft
       - view/content
+      - view/count
+      - view/del
       - view/delDraft
       - view/deprecateVersion
       - view/detail
+      - view/disable
       - view/editDraft
+      - view/enable
       - view/entityContent
       - view/list
+      - view/multi
       - view/publishDraft
+      - view/query
+      - view/queryOne
+      - view/restore
+      - viewVersion/count
       - viewVersion/detail
       - viewVersion/editMetadata
       - viewVersion/list
+      - viewVersion/multi
+      - viewVersion/query
+      - viewVersion/queryOne
   portal:
     listener: portal
     upstreamPrefix: portal

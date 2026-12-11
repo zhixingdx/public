@@ -693,12 +693,13 @@ func (x *ObjectContentReply) GetContent() *structpb.Struct {
 	return nil
 }
 
-// ResourceAccessRequest 切换租户资源的私有/公开可见范围。
+// ResourceAccessRequest 替换租户资源的成员范围和身份名单。
 type ResourceAccessRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Resource      string                 `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
 	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	Public        bool                   `protobuf:"varint,3,opt,name=public,proto3" json:"public,omitempty"`
+	MemberScope   string                 `protobuf:"bytes,251,opt,name=memberScope,proto3" json:"memberScope,omitempty"`
+	IdentityCodes []string               `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -747,125 +748,18 @@ func (x *ResourceAccessRequest) GetId() string {
 	return ""
 }
 
-func (x *ResourceAccessRequest) GetPublic() bool {
+func (x *ResourceAccessRequest) GetMemberScope() string {
 	if x != nil {
-		return x.Public
-	}
-	return false
-}
-
-// ResourceStateRequest 切换租户资源的启停状态。
-type ResourceStateRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Resource      string                 `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	Enabled       bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ResourceStateRequest) Reset() {
-	*x = ResourceStateRequest{}
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ResourceStateRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ResourceStateRequest) ProtoMessage() {}
-
-func (x *ResourceStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ResourceStateRequest.ProtoReflect.Descriptor instead.
-func (*ResourceStateRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *ResourceStateRequest) GetResource() string {
-	if x != nil {
-		return x.Resource
+		return x.MemberScope
 	}
 	return ""
 }
 
-func (x *ResourceStateRequest) GetId() string {
+func (x *ResourceAccessRequest) GetIdentityCodes() []string {
 	if x != nil {
-		return x.Id
+		return x.IdentityCodes
 	}
-	return ""
-}
-
-func (x *ResourceStateRequest) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
-
-// ResourceRequest 标识待归档删除的空资源 ID 或待恢复的中央归档记录 ID。
-type ResourceRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Resource      string                 `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ResourceRequest) Reset() {
-	*x = ResourceRequest{}
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ResourceRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ResourceRequest) ProtoMessage() {}
-
-func (x *ResourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ResourceRequest.ProtoReflect.Descriptor instead.
-func (*ResourceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *ResourceRequest) GetResource() string {
-	if x != nil {
-		return x.Resource
-	}
-	return ""
-}
-
-func (x *ResourceRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
+	return nil
 }
 
 // PortalEntityAPIConfig 只公开同源 Portal 操作，不携带请求头或传输覆盖选项。
@@ -881,7 +775,7 @@ type PortalEntityAPIConfig struct {
 
 func (x *PortalEntityAPIConfig) Reset() {
 	*x = PortalEntityAPIConfig{}
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[12]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -893,7 +787,7 @@ func (x *PortalEntityAPIConfig) String() string {
 func (*PortalEntityAPIConfig) ProtoMessage() {}
 
 func (x *PortalEntityAPIConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[12]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -906,7 +800,7 @@ func (x *PortalEntityAPIConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PortalEntityAPIConfig.ProtoReflect.Descriptor instead.
 func (*PortalEntityAPIConfig) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{12}
+	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *PortalEntityAPIConfig) GetUrl() string {
@@ -956,7 +850,7 @@ type PortalEntityConfig struct {
 
 func (x *PortalEntityConfig) Reset() {
 	*x = PortalEntityConfig{}
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[13]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -968,7 +862,7 @@ func (x *PortalEntityConfig) String() string {
 func (*PortalEntityConfig) ProtoMessage() {}
 
 func (x *PortalEntityConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[13]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -981,7 +875,7 @@ func (x *PortalEntityConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PortalEntityConfig.ProtoReflect.Descriptor instead.
 func (*PortalEntityConfig) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{13}
+	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *PortalEntityConfig) GetIdKey() string {
@@ -1070,7 +964,7 @@ type ViewEntityContentReply struct {
 
 func (x *ViewEntityContentReply) Reset() {
 	*x = ViewEntityContentReply{}
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[14]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1082,7 +976,7 @@ func (x *ViewEntityContentReply) String() string {
 func (*ViewEntityContentReply) ProtoMessage() {}
 
 func (x *ViewEntityContentReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[14]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1095,7 +989,7 @@ func (x *ViewEntityContentReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewEntityContentReply.ProtoReflect.Descriptor instead.
 func (*ViewEntityContentReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{14}
+	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ViewEntityContentReply) GetAppID() string {
@@ -1160,7 +1054,7 @@ type BindableSchemaVersionRequest struct {
 
 func (x *BindableSchemaVersionRequest) Reset() {
 	*x = BindableSchemaVersionRequest{}
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[15]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1172,7 +1066,7 @@ func (x *BindableSchemaVersionRequest) String() string {
 func (*BindableSchemaVersionRequest) ProtoMessage() {}
 
 func (x *BindableSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[15]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1185,7 +1079,7 @@ func (x *BindableSchemaVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindableSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*BindableSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{15}
+	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *BindableSchemaVersionRequest) GetDataSchemaID() string {
@@ -1230,7 +1124,7 @@ type SchemaReference struct {
 
 func (x *SchemaReference) Reset() {
 	*x = SchemaReference{}
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[16]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1242,7 +1136,7 @@ func (x *SchemaReference) String() string {
 func (*SchemaReference) ProtoMessage() {}
 
 func (x *SchemaReference) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[16]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1255,7 +1149,7 @@ func (x *SchemaReference) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaReference.ProtoReflect.Descriptor instead.
 func (*SchemaReference) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{16}
+	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *SchemaReference) GetVersionID() string {
@@ -1304,7 +1198,7 @@ type BindableSchemaVersions struct {
 
 func (x *BindableSchemaVersions) Reset() {
 	*x = BindableSchemaVersions{}
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[17]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1316,7 +1210,7 @@ func (x *BindableSchemaVersions) String() string {
 func (*BindableSchemaVersions) ProtoMessage() {}
 
 func (x *BindableSchemaVersions) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[17]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1329,7 +1223,7 @@ func (x *BindableSchemaVersions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindableSchemaVersions.ProtoReflect.Descriptor instead.
 func (*BindableSchemaVersions) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{17}
+	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *BindableSchemaVersions) GetData() []*SchemaReference {
@@ -1363,7 +1257,7 @@ type ObjectDataReply struct {
 
 func (x *ObjectDataReply) Reset() {
 	*x = ObjectDataReply{}
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[18]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1375,7 +1269,7 @@ func (x *ObjectDataReply) String() string {
 func (*ObjectDataReply) ProtoMessage() {}
 
 func (x *ObjectDataReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[18]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1388,7 +1282,7 @@ func (x *ObjectDataReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObjectDataReply.ProtoReflect.Descriptor instead.
 func (*ObjectDataReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{18}
+	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ObjectDataReply) GetObjectID() string {
@@ -1454,7 +1348,7 @@ type SaveObjectDataRequest struct {
 
 func (x *SaveObjectDataRequest) Reset() {
 	*x = SaveObjectDataRequest{}
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[19]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1466,7 +1360,7 @@ func (x *SaveObjectDataRequest) String() string {
 func (*SaveObjectDataRequest) ProtoMessage() {}
 
 func (x *SaveObjectDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[19]
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1479,7 +1373,7 @@ func (x *SaveObjectDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveObjectDataRequest.ProtoReflect.Descriptor instead.
 func (*SaveObjectDataRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{19}
+	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *SaveObjectDataRequest) GetVersionID() string {
@@ -1585,19 +1479,12 @@ const file_shared_frontend_v1_plus_message_proto_rawDesc = "" +
 	"\x12ObjectContentReply\x12\x1a\n" +
 	"\bobjectID\x18\x01 \x01(\tR\bobjectID\x12\x1c\n" +
 	"\tversionID\x18\x02 \x01(\tR\tversionID\x121\n" +
-	"\acontent\x18\x03 \x01(\v2\x17.google.protobuf.StructR\acontent\"q\n" +
+	"\acontent\x18\x03 \x01(\v2\x17.google.protobuf.StructR\acontent\"\x86\x02\n" +
 	"\x15ResourceAccessRequest\x12%\n" +
 	"\bresource\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18 R\bresource\x12\x19\n" +
-	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12\x16\n" +
-	"\x06public\x18\x03 \x01(\bR\x06public\"r\n" +
-	"\x14ResourceStateRequest\x12%\n" +
-	"\bresource\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18 R\bresource\x12\x19\n" +
-	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12\x18\n" +
-	"\aenabled\x18\x03 \x01(\bR\aenabled\"T\n" +
-	"\x0fResourceRequest\x12%\n" +
-	"\bresource\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18 R\bresource\x12\x1a\n" +
-	"\x02id\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\x80\x01R\x02id\"\x9f\x01\n" +
+	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12J\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityR\vmemberScope\x12Q\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodesJ\x04\b\x03\x10\x04R\x06public\"\x9f\x01\n" +
 	"\x15PortalEntityAPIConfig\x12\x10\n" +
 	"\x03url\x18\x01 \x01(\tR\x03url\x12\x16\n" +
 	"\x06method\x18\x02 \x01(\tR\x06method\x12/\n" +
@@ -1682,7 +1569,7 @@ func file_shared_frontend_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_frontend_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_frontend_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
+var file_shared_frontend_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_shared_frontend_v1_plus_message_proto_goTypes = []any{
 	(*BreadcrumbItem)(nil),               // 0: api.shared.frontend.BreadcrumbItem
 	(*APIRequestConfig)(nil),             // 1: api.shared.frontend.APIRequestConfig
@@ -1694,54 +1581,52 @@ var file_shared_frontend_v1_plus_message_proto_goTypes = []any{
 	(*DictionaryOptionsReply)(nil),       // 7: api.shared.frontend.DictionaryOptionsReply
 	(*ObjectContentReply)(nil),           // 8: api.shared.frontend.ObjectContentReply
 	(*ResourceAccessRequest)(nil),        // 9: api.shared.frontend.ResourceAccessRequest
-	(*ResourceStateRequest)(nil),         // 10: api.shared.frontend.ResourceStateRequest
-	(*ResourceRequest)(nil),              // 11: api.shared.frontend.ResourceRequest
-	(*PortalEntityAPIConfig)(nil),        // 12: api.shared.frontend.PortalEntityAPIConfig
-	(*PortalEntityConfig)(nil),           // 13: api.shared.frontend.PortalEntityConfig
-	(*ViewEntityContentReply)(nil),       // 14: api.shared.frontend.ViewEntityContentReply
-	(*BindableSchemaVersionRequest)(nil), // 15: api.shared.frontend.BindableSchemaVersionRequest
-	(*SchemaReference)(nil),              // 16: api.shared.frontend.SchemaReference
-	(*BindableSchemaVersions)(nil),       // 17: api.shared.frontend.BindableSchemaVersions
-	(*ObjectDataReply)(nil),              // 18: api.shared.frontend.ObjectDataReply
-	(*SaveObjectDataRequest)(nil),        // 19: api.shared.frontend.SaveObjectDataRequest
-	nil,                                  // 20: api.shared.frontend.PortalEntityConfig.FieldsConfigEntry
-	nil,                                  // 21: api.shared.frontend.PortalEntityConfig.ApiEntry
-	nil,                                  // 22: api.shared.frontend.PortalEntityConfig.I18nFieldMapEntry
-	nil,                                  // 23: api.shared.frontend.ObjectDataReply.ContentI18nEntry
-	nil,                                  // 24: api.shared.frontend.SaveObjectDataRequest.ContentI18nEntry
-	(*structpb.Struct)(nil),              // 25: google.protobuf.Struct
+	(*PortalEntityAPIConfig)(nil),        // 10: api.shared.frontend.PortalEntityAPIConfig
+	(*PortalEntityConfig)(nil),           // 11: api.shared.frontend.PortalEntityConfig
+	(*ViewEntityContentReply)(nil),       // 12: api.shared.frontend.ViewEntityContentReply
+	(*BindableSchemaVersionRequest)(nil), // 13: api.shared.frontend.BindableSchemaVersionRequest
+	(*SchemaReference)(nil),              // 14: api.shared.frontend.SchemaReference
+	(*BindableSchemaVersions)(nil),       // 15: api.shared.frontend.BindableSchemaVersions
+	(*ObjectDataReply)(nil),              // 16: api.shared.frontend.ObjectDataReply
+	(*SaveObjectDataRequest)(nil),        // 17: api.shared.frontend.SaveObjectDataRequest
+	nil,                                  // 18: api.shared.frontend.PortalEntityConfig.FieldsConfigEntry
+	nil,                                  // 19: api.shared.frontend.PortalEntityConfig.ApiEntry
+	nil,                                  // 20: api.shared.frontend.PortalEntityConfig.I18nFieldMapEntry
+	nil,                                  // 21: api.shared.frontend.ObjectDataReply.ContentI18nEntry
+	nil,                                  // 22: api.shared.frontend.SaveObjectDataRequest.ContentI18nEntry
+	(*structpb.Struct)(nil),              // 23: google.protobuf.Struct
 }
 var file_shared_frontend_v1_plus_message_proto_depIdxs = []int32{
-	25, // 0: api.shared.frontend.APIRequestConfig.params:type_name -> google.protobuf.Struct
-	25, // 1: api.shared.frontend.APIRequestConfig.data:type_name -> google.protobuf.Struct
-	25, // 2: api.shared.frontend.APIRequestConfig.headers:type_name -> google.protobuf.Struct
-	25, // 3: api.shared.frontend.AppContentReply.theme:type_name -> google.protobuf.Struct
-	25, // 4: api.shared.frontend.AppContentReply.layout:type_name -> google.protobuf.Struct
-	25, // 5: api.shared.frontend.AppContentReply.components:type_name -> google.protobuf.Struct
-	25, // 6: api.shared.frontend.ViewContentReply.schema:type_name -> google.protobuf.Struct
-	25, // 7: api.shared.frontend.ViewContentReply.defaultValues:type_name -> google.protobuf.Struct
-	25, // 8: api.shared.frontend.ViewContentReply.values:type_name -> google.protobuf.Struct
-	25, // 9: api.shared.frontend.DictionaryOptionsReply.options:type_name -> google.protobuf.Struct
-	25, // 10: api.shared.frontend.ObjectContentReply.content:type_name -> google.protobuf.Struct
-	25, // 11: api.shared.frontend.PortalEntityAPIConfig.params:type_name -> google.protobuf.Struct
-	25, // 12: api.shared.frontend.PortalEntityAPIConfig.data:type_name -> google.protobuf.Struct
-	20, // 13: api.shared.frontend.PortalEntityConfig.fieldsConfig:type_name -> api.shared.frontend.PortalEntityConfig.FieldsConfigEntry
-	21, // 14: api.shared.frontend.PortalEntityConfig.api:type_name -> api.shared.frontend.PortalEntityConfig.ApiEntry
-	25, // 15: api.shared.frontend.PortalEntityConfig.defaultQueryValues:type_name -> google.protobuf.Struct
-	25, // 16: api.shared.frontend.PortalEntityConfig.defaultDetailValues:type_name -> google.protobuf.Struct
-	22, // 17: api.shared.frontend.PortalEntityConfig.i18nFieldMap:type_name -> api.shared.frontend.PortalEntityConfig.I18nFieldMapEntry
-	25, // 18: api.shared.frontend.PortalEntityConfig.i18nInSchema:type_name -> google.protobuf.Struct
-	25, // 19: api.shared.frontend.PortalEntityConfig.i18nOutSchema:type_name -> google.protobuf.Struct
-	13, // 20: api.shared.frontend.ViewEntityContentReply.data:type_name -> api.shared.frontend.PortalEntityConfig
-	16, // 21: api.shared.frontend.BindableSchemaVersions.data:type_name -> api.shared.frontend.SchemaReference
-	25, // 22: api.shared.frontend.ObjectDataReply.content:type_name -> google.protobuf.Struct
-	23, // 23: api.shared.frontend.ObjectDataReply.contentI18n:type_name -> api.shared.frontend.ObjectDataReply.ContentI18nEntry
-	25, // 24: api.shared.frontend.SaveObjectDataRequest.content:type_name -> google.protobuf.Struct
-	24, // 25: api.shared.frontend.SaveObjectDataRequest.contentI18n:type_name -> api.shared.frontend.SaveObjectDataRequest.ContentI18nEntry
-	25, // 26: api.shared.frontend.PortalEntityConfig.FieldsConfigEntry.value:type_name -> google.protobuf.Struct
-	12, // 27: api.shared.frontend.PortalEntityConfig.ApiEntry.value:type_name -> api.shared.frontend.PortalEntityAPIConfig
-	25, // 28: api.shared.frontend.ObjectDataReply.ContentI18nEntry.value:type_name -> google.protobuf.Struct
-	25, // 29: api.shared.frontend.SaveObjectDataRequest.ContentI18nEntry.value:type_name -> google.protobuf.Struct
+	23, // 0: api.shared.frontend.APIRequestConfig.params:type_name -> google.protobuf.Struct
+	23, // 1: api.shared.frontend.APIRequestConfig.data:type_name -> google.protobuf.Struct
+	23, // 2: api.shared.frontend.APIRequestConfig.headers:type_name -> google.protobuf.Struct
+	23, // 3: api.shared.frontend.AppContentReply.theme:type_name -> google.protobuf.Struct
+	23, // 4: api.shared.frontend.AppContentReply.layout:type_name -> google.protobuf.Struct
+	23, // 5: api.shared.frontend.AppContentReply.components:type_name -> google.protobuf.Struct
+	23, // 6: api.shared.frontend.ViewContentReply.schema:type_name -> google.protobuf.Struct
+	23, // 7: api.shared.frontend.ViewContentReply.defaultValues:type_name -> google.protobuf.Struct
+	23, // 8: api.shared.frontend.ViewContentReply.values:type_name -> google.protobuf.Struct
+	23, // 9: api.shared.frontend.DictionaryOptionsReply.options:type_name -> google.protobuf.Struct
+	23, // 10: api.shared.frontend.ObjectContentReply.content:type_name -> google.protobuf.Struct
+	23, // 11: api.shared.frontend.PortalEntityAPIConfig.params:type_name -> google.protobuf.Struct
+	23, // 12: api.shared.frontend.PortalEntityAPIConfig.data:type_name -> google.protobuf.Struct
+	18, // 13: api.shared.frontend.PortalEntityConfig.fieldsConfig:type_name -> api.shared.frontend.PortalEntityConfig.FieldsConfigEntry
+	19, // 14: api.shared.frontend.PortalEntityConfig.api:type_name -> api.shared.frontend.PortalEntityConfig.ApiEntry
+	23, // 15: api.shared.frontend.PortalEntityConfig.defaultQueryValues:type_name -> google.protobuf.Struct
+	23, // 16: api.shared.frontend.PortalEntityConfig.defaultDetailValues:type_name -> google.protobuf.Struct
+	20, // 17: api.shared.frontend.PortalEntityConfig.i18nFieldMap:type_name -> api.shared.frontend.PortalEntityConfig.I18nFieldMapEntry
+	23, // 18: api.shared.frontend.PortalEntityConfig.i18nInSchema:type_name -> google.protobuf.Struct
+	23, // 19: api.shared.frontend.PortalEntityConfig.i18nOutSchema:type_name -> google.protobuf.Struct
+	11, // 20: api.shared.frontend.ViewEntityContentReply.data:type_name -> api.shared.frontend.PortalEntityConfig
+	14, // 21: api.shared.frontend.BindableSchemaVersions.data:type_name -> api.shared.frontend.SchemaReference
+	23, // 22: api.shared.frontend.ObjectDataReply.content:type_name -> google.protobuf.Struct
+	21, // 23: api.shared.frontend.ObjectDataReply.contentI18n:type_name -> api.shared.frontend.ObjectDataReply.ContentI18nEntry
+	23, // 24: api.shared.frontend.SaveObjectDataRequest.content:type_name -> google.protobuf.Struct
+	22, // 25: api.shared.frontend.SaveObjectDataRequest.contentI18n:type_name -> api.shared.frontend.SaveObjectDataRequest.ContentI18nEntry
+	23, // 26: api.shared.frontend.PortalEntityConfig.FieldsConfigEntry.value:type_name -> google.protobuf.Struct
+	10, // 27: api.shared.frontend.PortalEntityConfig.ApiEntry.value:type_name -> api.shared.frontend.PortalEntityAPIConfig
+	23, // 28: api.shared.frontend.ObjectDataReply.ContentI18nEntry.value:type_name -> google.protobuf.Struct
+	23, // 29: api.shared.frontend.SaveObjectDataRequest.ContentI18nEntry.value:type_name -> google.protobuf.Struct
 	30, // [30:30] is the sub-list for method output_type
 	30, // [30:30] is the sub-list for method input_type
 	30, // [30:30] is the sub-list for extension type_name
@@ -1763,7 +1648,7 @@ func file_shared_frontend_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_frontend_v1_plus_message_proto_rawDesc), len(file_shared_frontend_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   25,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

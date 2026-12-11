@@ -5,21 +5,55 @@ option go_package = "github.com/zhixingdx/public/api/shared/frontend/v1;frontend
 option java_multiple_files = true;
 option java_package = "api.shared.frontend";
 
+import "google/api/annotations.proto";
 import "apicommon/v1/common.proto";
 import "shared/frontend/v1/plus_message.proto";
+import "shared/frontend/v1/auto_message.proto";
 
-// SharedFrontendManagePlus 提供受信内网服务按已授权租户读取已发布配置与生成二维码的 gRPC 接口。
+// SharedFrontendManagePlus 提供租户员工业务动作，内网 gRPC 单独注册受信读取清单。
 service SharedFrontendManagePlus {
-  // 受信服务按已授权租户读取已发布应用运行配置
-  rpc GetAppByKey(api.apicommon.Str) returns (AppContentReply);
-  // 受信服务按已授权租户读取应用中已发布的页面配置
-  rpc GetViewContent(AppViewContentRequest) returns (ViewContentReply);
-  // 受信服务按已授权租户读取页面固定版本关联的只读实体操作投影
-  rpc GetViewEntityContent(AppViewContentRequest) returns (ViewEntityContentReply);
-  // 受信服务按已授权租户读取已发布字典选项
-  rpc GetDictionaryOptions(NamedContentRequest) returns (DictionaryOptionsReply);
-  // 受信服务按已授权租户读取已发布对象正文
-  rpc GetObjectContent(NamedContentRequest) returns (ObjectContentReply);
-  // 受信服务按已授权租户将内容编码为二维码图片
-  rpc GenerateQRCode(GenerateQRCodeRequest) returns (api.apicommon.Str);
+  // 按租户稳定键读取已发布应用运行配置
+  rpc GetAppByKey(api.apicommon.Str) returns (AppContentReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/manage/app/byKey" };
+  }
+  // 读取应用中已发布的页面配置
+  rpc GetViewContent(AppViewContentRequest) returns (ViewContentReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/manage/view/content" };
+  }
+  // 读取页面固定版本关联的只读实体操作投影
+  rpc GetViewEntityContent(AppViewContentRequest) returns (ViewEntityContentReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/manage/view/entityContent" };
+  }
+  // 读取已发布租户字典选项
+  rpc GetDictionaryOptions(NamedContentRequest) returns (DictionaryOptionsReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/manage/dictionary/options" };
+  }
+  // 读取已发布数据对象正文
+  rpc GetObjectContent(NamedContentRequest) returns (ObjectContentReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/manage/object/content" };
+  }
+  // 将指定内容编码为二维码图片
+  rpc GenerateQRCode(GenerateQRCodeRequest) returns (api.apicommon.Str) {
+    option (google.api.http) = { post: "/api/shared/frontend/manage/qrcode/generate" body: "*" };
+  }
+  // 设置指定租户资源的成员范围和当前身份名单
+  rpc SetResourceAccess(ResourceAccessRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = { post: "/api/shared/frontend/manage/resource/access" body: "*" };
+  }
+  // 从已登记验证域名创建站点应用
+  rpc AddDomainApp(AddAppRequest) returns (AppDetailReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/manage/app/addDomain" body: "*" };
+  }
+  // 查询当前租户可供对象新绑定的已发布 Schema 版本
+  rpc ListBindableSchemaVersion(BindableSchemaVersionRequest) returns (BindableSchemaVersions) {
+    option (google.api.http) = { get: "/api/shared/frontend/manage/schemaVersion/bindable" };
+  }
+  // 读取对象草稿或当前发布正文及 Schema 校验诊断
+  rpc GetObjectData(OneObjectRequest) returns (ObjectDataReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/manage/object/data" };
+  }
+  // 按草稿版本 ID 与摘要 CAS 保存对象正文、多语言及精确 Schema 绑定
+  rpc SaveObjectData(SaveObjectDataRequest) returns (ObjectDataReply) {
+    option (google.api.http) = { post: "/api/shared/frontend/manage/object/data/save" body: "*" };
+  }
 }

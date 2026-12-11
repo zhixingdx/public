@@ -35,6 +35,6 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 | content | 员工域名直达 Manage 11102，站点域名直达 Portal 12102 | 配置完成租户鉴权迁移的镜像后启用。员工 IAM 按当前租户及动作授权。成员可见性依赖 shared-member，互动账号仍依赖 base-user。 |
 | facility | 设施管理的员工接口 | 设备配对、心跳、终端凭据和终端运行业务通过内网 Service 访问。 |
 | ai | 支持租户员工 IAM 的配置和个人业务接口 | 受限令牌调用、A2A 与语音运行入口保留在内网。员工历史与成员历史的归属需按身份区分。 |
-| frontend | 配置编辑、发布及员工读取 | 成员域名上保留五个公开的发布态读取接口。服务根据 HTTP Host 在 `extra.domains` 中查找站点所属租户；部署方为独占站点配置映射，共用域名留空时服务拒绝读取。 |
+| frontend | 配套镜像的 Manage 11101 提供配置编辑、发布及员工读取 | Portal 12101 在站点域名上提供五个发布态读取接口，携带令牌时通过 shared-member 核验本站成员及当前身份。服务根据 HTTP Host 在 `extra.domains` 中查找站点所属租户；部署方为独占站点配置映射，共用域名留空时服务拒绝读取。 |
 
 员工接口的镜像原生 RPC 名称用于 IAM 授权。新增公网路径应先核对镜像的实际鉴权，再更新清单。设备凭据、受信 gRPC 和平台管理监听器各自沿用服务端的身份机制。

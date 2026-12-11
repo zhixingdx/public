@@ -35,8 +35,8 @@ map $uri $resource_tenant {
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
     ~^/api/shared/facility/portal/(?:pairing/(?:begin|poll)|preRegistration/claim|terminal/(?:heartbeat|aiToken))$ "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:approval|calendar|content|operations|resource|task)/manage/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:ai|payment|frontend|content|operations|facility)/portal/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:approval|calendar|content|frontend|operations|resource|task)/manage/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|payment|content|operations|facility)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/tenant/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
 # 渠道读取使用部署的站点身份，宿主可显式读取 default 作为回退。
@@ -46,8 +46,8 @@ map $arg_name $profile_realm {
 }
 map $uri $resource_realm {
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:approval|calendar|content|operations|resource|task)/manage/ $http_x_md_global_realm;
-    ~^/api/shared/(?:ai|payment|frontend|content|operations|facility)/portal/ $http_x_md_global_realm;
+    ~^/api/shared/(?:approval|calendar|content|frontend|operations|resource|task)/manage/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|payment|content|operations|facility)/portal/ $http_x_md_global_realm;
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
     # 单位目录只使用部署站点的渠道，不接受浏览器指定查询渠道。
@@ -58,7 +58,7 @@ map $uri $resource_realm {
 map $uri $member_identity {
     default "";
     ~^/api/shared/operations/portal/ $http_x_md_global_identity;
-    ~^/api/shared/content/portal/ $http_x_md_global_identity;
+    ~^/api/shared/(?:content|frontend)/portal/ $http_x_md_global_identity;
 }
 map $http_x_md_global_app $menu_app {
     default workspace;
@@ -238,6 +238,10 @@ server {
     }
     location /api/shared/resource/manage/ {
         set $service shared-resource:11108;
+        proxy_pass http://$service;
+    }
+    location /api/shared/frontend/manage/ {
+        set $service shared-frontend:11101;
         proxy_pass http://$service;
     }
     location /api/shared/frontend/portal/ {
