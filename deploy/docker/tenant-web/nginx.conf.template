@@ -34,7 +34,7 @@ map $uri $resource_tenant {
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
     ~^/api/shared/facility/portal/(?:pairing/(?:begin|poll)|preRegistration/claim|terminal/(?:heartbeat|aiToken))$ "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:approval|task)/manage/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:approval|operations|task)/manage/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|calendar|payment|frontend|content|resource|operations|facility)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/tenant/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
@@ -45,7 +45,7 @@ map $arg_name $profile_realm {
 }
 map $uri $resource_realm {
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:approval|task)/manage/ $http_x_md_global_realm;
+    ~^/api/shared/(?:approval|operations|task)/manage/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|calendar|payment|frontend|content|resource|operations|facility)/portal/ $http_x_md_global_realm;
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
@@ -187,6 +187,10 @@ server {
     }
     location /api/shared/calendar/portal/ {
         set $service shared-calendar:12109;
+        proxy_pass http://$service;
+    }
+    location /api/shared/operations/manage/ {
+        set $service shared-operations:11103;
         proxy_pass http://$service;
     }
     location /api/shared/operations/portal/ {

@@ -14,3 +14,6 @@ approval:
   ports: {grpc: 10106, manage: 11106}
   temporal: true
   dependencies: {base-audit: 10012, base-im: 10018, base-iam: 10006}
+operations:
+  ports: {grpc: 10103, manage: 11103, portal: 12103}
+  dependencies: {base-audit: 10012, base-iam: 10006, base-stat: 10005, base-static: 10004, shared-member: 10114}

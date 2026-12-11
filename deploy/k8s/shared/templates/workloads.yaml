@@ -7,7 +7,8 @@
 {{- $name := printf "shared-%s" $key }}
 {{- $services := dict }}
 {{- range $dep, $port := $spec.dependencies }}
-{{- $_ := set $services $dep (printf "%s.%s.svc.%s:%v" $dep $base $.Values.clusterDomain $port) }}
+{{- $namespace := ternary $.Release.Namespace $base (hasPrefix "shared-" $dep) }}
+{{- $_ := set $services $dep (printf "%s.%s.svc.%s:%v" $dep $namespace $.Values.clusterDomain $port) }}
 {{- end }}
 {{- $cfg := dict "server" (dict "env" $.Release.Namespace) "services" $services }}
 {{- if hasKey $services "base-iam" }}

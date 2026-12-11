@@ -26,50 +26,8 @@ var File_shared_operations_v1_plus_portal_service_proto protoreflect.FileDescrip
 
 const file_shared_operations_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	".shared/operations/v1/plus_portal_service.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a'shared/operations/v1/auto_message.proto\x1a'shared/operations/v1/plus_message.proto2\xfeE\n" +
-	"\x1aSharedOperationsPortalPlus\x12\xad\x01\n" +
-	"\x0fRestoreActivity\x12-.api.shared.operations.RestoreActivityRequest\x1a*.api.shared.operations.ActivityDetailReply\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/portal/staff/activity/restore\x12\xa1\x01\n" +
-	"\vAddActivity\x12).api.shared.operations.AddActivityRequest\x1a*.api.shared.operations.ActivityDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/portal/staff/activity/add\x12\xa4\x01\n" +
-	"\fEditActivity\x12*.api.shared.operations.EditActivityRequest\x1a*.api.shared.operations.ActivityDetailReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/operations/portal/staff/activity/edit\x12\xa4\x01\n" +
-	"\x0eDetailActivity\x12).api.shared.operations.OneActivityRequest\x1a*.api.shared.operations.ActivityDetailReply\";\x82\xd3\xe4\x93\x025\x123/api/shared/operations/portal/staff/activity/detail\x12\x8e\x01\n" +
-	"\vDelActivity\x12+.api.shared.operations.MultiActivityRequest\x1a\x15.api.apicommon.BigNum\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/portal/staff/activity/del\x12\xa2\x01\n" +
-	"\fListActivity\x12*.api.shared.operations.ListActivityRequest\x1a(.api.shared.operations.ActivityListReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/operations/portal/staff/activity/list\x12\x94\x01\n" +
-	"\x0eEnableActivity\x12+.api.shared.operations.MultiActivityRequest\x1a\x15.api.apicommon.BigNum\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/portal/staff/activity/enable\x12\x96\x01\n" +
-	"\x0fDisableActivity\x12+.api.shared.operations.MultiActivityRequest\x1a\x15.api.apicommon.BigNum\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/portal/staff/activity/disable\x12\xcd\x01\n" +
-	"\x17RestoreActivityCategory\x125.api.shared.operations.RestoreActivityCategoryRequest\x1a2.api.shared.operations.ActivityCategoryDetailReply\"G\x82\xd3\xe4\x93\x02A:\x01*\"</api/shared/operations/portal/staff/activityCategory/restore\x12\xc1\x01\n" +
-	"\x13AddActivityCategory\x121.api.shared.operations.AddActivityCategoryRequest\x1a2.api.shared.operations.ActivityCategoryDetailReply\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/portal/staff/activityCategory/add\x12\xc4\x01\n" +
-	"\x14EditActivityCategory\x122.api.shared.operations.EditActivityCategoryRequest\x1a2.api.shared.operations.ActivityCategoryDetailReply\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/portal/staff/activityCategory/edit\x12\xc4\x01\n" +
-	"\x16DetailActivityCategory\x121.api.shared.operations.OneActivityCategoryRequest\x1a2.api.shared.operations.ActivityCategoryDetailReply\"C\x82\xd3\xe4\x93\x02=\x12;/api/shared/operations/portal/staff/activityCategory/detail\x12\xa6\x01\n" +
-	"\x13DelActivityCategory\x123.api.shared.operations.MultiActivityCategoryRequest\x1a\x15.api.apicommon.BigNum\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/portal/staff/activityCategory/del\x12\xc2\x01\n" +
-	"\x14ListActivityCategory\x122.api.shared.operations.ListActivityCategoryRequest\x1a0.api.shared.operations.ActivityCategoryListReply\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/portal/staff/activityCategory/list\x12\xac\x01\n" +
-	"\x16EnableActivityCategory\x123.api.shared.operations.MultiActivityCategoryRequest\x1a\x15.api.apicommon.BigNum\"F\x82\xd3\xe4\x93\x02@:\x01*\";/api/shared/operations/portal/staff/activityCategory/enable\x12\xae\x01\n" +
-	"\x17DisableActivityCategory\x123.api.shared.operations.MultiActivityCategoryRequest\x1a\x15.api.apicommon.BigNum\"G\x82\xd3\xe4\x93\x02A:\x01*\"</api/shared/operations/portal/staff/activityCategory/disable\x12\xc0\x01\n" +
-	"\x15DetailActivitySignups\x120.api.shared.operations.OneActivitySignupsRequest\x1a1.api.shared.operations.ActivitySignupsDetailReply\"B\x82\xd3\xe4\x93\x02<\x12:/api/shared/operations/portal/staff/activitySignups/detail\x12\xbe\x01\n" +
-	"\x13ListActivitySignups\x121.api.shared.operations.ListActivitySignupsRequest\x1a/.api.shared.operations.ActivitySignupsListReply\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/portal/staff/activitySignups/list\x12\xac\x01\n" +
-	"\x0eEditDataSchema\x12,.api.shared.operations.EditDataSchemaRequest\x1a,.api.shared.operations.DataSchemaDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/portal/staff/dataSchema/edit\x12\xac\x01\n" +
-	"\x10DetailDataSchema\x12+.api.shared.operations.OneDataSchemaRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"=\x82\xd3\xe4\x93\x027\x125/api/shared/operations/portal/staff/dataSchema/detail\x12\xaa\x01\n" +
-	"\x0eListDataSchema\x12,.api.shared.operations.ListDataSchemaRequest\x1a*.api.shared.operations.DataSchemaListReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/portal/staff/dataSchema/list\x12\x9a\x01\n" +
-	"\x10EnableDataSchema\x12-.api.shared.operations.MultiDataSchemaRequest\x1a\x15.api.apicommon.BigNum\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/operations/portal/staff/dataSchema/enable\x12\x9c\x01\n" +
-	"\x11DisableDataSchema\x12-.api.shared.operations.MultiDataSchemaRequest\x1a\x15.api.apicommon.BigNum\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/portal/staff/dataSchema/disable\x12\xa9\x01\n" +
-	"\rAddDataSchema\x12+.api.shared.operations.AddDataSchemaRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/operations/portal/staff/dataSchema/add\x12\xb8\x01\n" +
-	"\x12AddDataSchemaDraft\x120.api.shared.operations.AddDataSchemaDraftRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/portal/staff/dataSchema/addDraft\x12\xbb\x01\n" +
-	"\x13EditDataSchemaDraft\x121.api.shared.operations.EditDataSchemaDraftRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/portal/staff/dataSchema/editDraft\x12\xc4\x01\n" +
-	"\x16PublishDataSchemaDraft\x124.api.shared.operations.PublishDataSchemaDraftRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"F\x82\xd3\xe4\x93\x02@:\x01*\";/api/shared/operations/portal/staff/dataSchema/publishDraft\x12\xb8\x01\n" +
-	"\x12DelDataSchemaDraft\x120.api.shared.operations.DelDataSchemaDraftRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/portal/staff/dataSchema/delDraft\x12\xc6\x01\n" +
-	"\x1aDeprecateDataSchemaVersion\x12..api.shared.operations.OneSchemaVersionRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"J\x82\xd3\xe4\x93\x02D:\x01*\"?/api/shared/operations/portal/staff/dataSchema/deprecateVersion\x12\xcd\x01\n" +
-	"\x19ActivateDataSchemaVersion\x127.api.shared.operations.ActivateDataSchemaVersionRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"I\x82\xd3\xe4\x93\x02C:\x01*\">/api/shared/operations/portal/staff/dataSchema/activateVersion\x12\xad\x01\n" +
-	"\x0fRestoreFormConf\x12-.api.shared.operations.RestoreFormConfRequest\x1a*.api.shared.operations.FormConfDetailReply\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/portal/staff/formConf/restore\x12\xa1\x01\n" +
-	"\vAddFormConf\x12).api.shared.operations.AddFormConfRequest\x1a*.api.shared.operations.FormConfDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/portal/staff/formConf/add\x12\xa4\x01\n" +
-	"\fEditFormConf\x12*.api.shared.operations.EditFormConfRequest\x1a*.api.shared.operations.FormConfDetailReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/operations/portal/staff/formConf/edit\x12\xa4\x01\n" +
-	"\x0eDetailFormConf\x12).api.shared.operations.OneFormConfRequest\x1a*.api.shared.operations.FormConfDetailReply\";\x82\xd3\xe4\x93\x025\x123/api/shared/operations/portal/staff/formConf/detail\x12\x8e\x01\n" +
-	"\vDelFormConf\x12+.api.shared.operations.MultiFormConfRequest\x1a\x15.api.apicommon.BigNum\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/portal/staff/formConf/del\x12\xa2\x01\n" +
-	"\fListFormConf\x12*.api.shared.operations.ListFormConfRequest\x1a(.api.shared.operations.FormConfListReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/operations/portal/staff/formConf/list\x12\x94\x01\n" +
-	"\x0eEnableFormConf\x12+.api.shared.operations.MultiFormConfRequest\x1a\x15.api.apicommon.BigNum\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/portal/staff/formConf/enable\x12\x96\x01\n" +
-	"\x0fDisableFormConf\x12+.api.shared.operations.MultiFormConfRequest\x1a\x15.api.apicommon.BigNum\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/portal/staff/formConf/disable\x12\xa4\x01\n" +
-	"\x0eDetailFormData\x12).api.shared.operations.OneFormDataRequest\x1a*.api.shared.operations.FormDataDetailReply\";\x82\xd3\xe4\x93\x025\x123/api/shared/operations/portal/staff/formData/detail\x12\xa2\x01\n" +
-	"\fListFormData\x12*.api.shared.operations.ListFormDataRequest\x1a(.api.shared.operations.FormDataListReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/operations/portal/staff/formData/list\x12\xb8\x01\n" +
-	"\x13DetailSchemaVersion\x12..api.shared.operations.OneSchemaVersionRequest\x1a/.api.shared.operations.SchemaVersionDetailReply\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/portal/staff/schemaVersion/detail\x12\xb6\x01\n" +
-	"\x11ListSchemaVersion\x12/.api.shared.operations.ListSchemaVersionRequest\x1a-.api.shared.operations.SchemaVersionListReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/portal/staff/schemaVersion/list\x12\x93\x01\n" +
+	".shared/operations/v1/plus_portal_service.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a'shared/operations/v1/auto_message.proto\x1a'shared/operations/v1/plus_message.proto2\xb3\f\n" +
+	"\x1aSharedOperationsPortalPlus\x12\x93\x01\n" +
 	"\x10BrowseCategories\x12 .api.shared.operations.EntryPage\x1a#.api.shared.operations.CategoryList\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/portal/site/categories\x12\x90\x01\n" +
 	"\x10BrowseActivities\x12 .api.shared.operations.EntryPage\x1a .api.shared.operations.EntryList\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/portal/site/activities\x12\x89\x01\n" +
 	"\fReadActivity\x12\x1f.api.shared.operations.EntryKey\x1a .api.shared.operations.EntryView\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/operations/portal/site/activity\x12\x8d\x01\n" +
@@ -85,174 +43,41 @@ const file_shared_operations_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var file_shared_operations_v1_plus_portal_service_proto_goTypes = []any{
-	(*RestoreActivityRequest)(nil),           // 0: api.shared.operations.RestoreActivityRequest
-	(*AddActivityRequest)(nil),               // 1: api.shared.operations.AddActivityRequest
-	(*EditActivityRequest)(nil),              // 2: api.shared.operations.EditActivityRequest
-	(*OneActivityRequest)(nil),               // 3: api.shared.operations.OneActivityRequest
-	(*MultiActivityRequest)(nil),             // 4: api.shared.operations.MultiActivityRequest
-	(*ListActivityRequest)(nil),              // 5: api.shared.operations.ListActivityRequest
-	(*RestoreActivityCategoryRequest)(nil),   // 6: api.shared.operations.RestoreActivityCategoryRequest
-	(*AddActivityCategoryRequest)(nil),       // 7: api.shared.operations.AddActivityCategoryRequest
-	(*EditActivityCategoryRequest)(nil),      // 8: api.shared.operations.EditActivityCategoryRequest
-	(*OneActivityCategoryRequest)(nil),       // 9: api.shared.operations.OneActivityCategoryRequest
-	(*MultiActivityCategoryRequest)(nil),     // 10: api.shared.operations.MultiActivityCategoryRequest
-	(*ListActivityCategoryRequest)(nil),      // 11: api.shared.operations.ListActivityCategoryRequest
-	(*OneActivitySignupsRequest)(nil),        // 12: api.shared.operations.OneActivitySignupsRequest
-	(*ListActivitySignupsRequest)(nil),       // 13: api.shared.operations.ListActivitySignupsRequest
-	(*EditDataSchemaRequest)(nil),            // 14: api.shared.operations.EditDataSchemaRequest
-	(*OneDataSchemaRequest)(nil),             // 15: api.shared.operations.OneDataSchemaRequest
-	(*ListDataSchemaRequest)(nil),            // 16: api.shared.operations.ListDataSchemaRequest
-	(*MultiDataSchemaRequest)(nil),           // 17: api.shared.operations.MultiDataSchemaRequest
-	(*AddDataSchemaRequest)(nil),             // 18: api.shared.operations.AddDataSchemaRequest
-	(*AddDataSchemaDraftRequest)(nil),        // 19: api.shared.operations.AddDataSchemaDraftRequest
-	(*EditDataSchemaDraftRequest)(nil),       // 20: api.shared.operations.EditDataSchemaDraftRequest
-	(*PublishDataSchemaDraftRequest)(nil),    // 21: api.shared.operations.PublishDataSchemaDraftRequest
-	(*DelDataSchemaDraftRequest)(nil),        // 22: api.shared.operations.DelDataSchemaDraftRequest
-	(*OneSchemaVersionRequest)(nil),          // 23: api.shared.operations.OneSchemaVersionRequest
-	(*ActivateDataSchemaVersionRequest)(nil), // 24: api.shared.operations.ActivateDataSchemaVersionRequest
-	(*RestoreFormConfRequest)(nil),           // 25: api.shared.operations.RestoreFormConfRequest
-	(*AddFormConfRequest)(nil),               // 26: api.shared.operations.AddFormConfRequest
-	(*EditFormConfRequest)(nil),              // 27: api.shared.operations.EditFormConfRequest
-	(*OneFormConfRequest)(nil),               // 28: api.shared.operations.OneFormConfRequest
-	(*MultiFormConfRequest)(nil),             // 29: api.shared.operations.MultiFormConfRequest
-	(*ListFormConfRequest)(nil),              // 30: api.shared.operations.ListFormConfRequest
-	(*OneFormDataRequest)(nil),               // 31: api.shared.operations.OneFormDataRequest
-	(*ListFormDataRequest)(nil),              // 32: api.shared.operations.ListFormDataRequest
-	(*ListSchemaVersionRequest)(nil),         // 33: api.shared.operations.ListSchemaVersionRequest
-	(*EntryPage)(nil),                        // 34: api.shared.operations.EntryPage
-	(*EntryKey)(nil),                         // 35: api.shared.operations.EntryKey
-	(*AnswerInput)(nil),                      // 36: api.shared.operations.AnswerInput
-	(*ActivityDetailReply)(nil),              // 37: api.shared.operations.ActivityDetailReply
-	(*v1.BigNum)(nil),                        // 38: api.apicommon.BigNum
-	(*ActivityListReply)(nil),                // 39: api.shared.operations.ActivityListReply
-	(*ActivityCategoryDetailReply)(nil),      // 40: api.shared.operations.ActivityCategoryDetailReply
-	(*ActivityCategoryListReply)(nil),        // 41: api.shared.operations.ActivityCategoryListReply
-	(*ActivitySignupsDetailReply)(nil),       // 42: api.shared.operations.ActivitySignupsDetailReply
-	(*ActivitySignupsListReply)(nil),         // 43: api.shared.operations.ActivitySignupsListReply
-	(*DataSchemaDetailReply)(nil),            // 44: api.shared.operations.DataSchemaDetailReply
-	(*DataSchemaListReply)(nil),              // 45: api.shared.operations.DataSchemaListReply
-	(*FormConfDetailReply)(nil),              // 46: api.shared.operations.FormConfDetailReply
-	(*FormConfListReply)(nil),                // 47: api.shared.operations.FormConfListReply
-	(*FormDataDetailReply)(nil),              // 48: api.shared.operations.FormDataDetailReply
-	(*FormDataListReply)(nil),                // 49: api.shared.operations.FormDataListReply
-	(*SchemaVersionDetailReply)(nil),         // 50: api.shared.operations.SchemaVersionDetailReply
-	(*SchemaVersionListReply)(nil),           // 51: api.shared.operations.SchemaVersionListReply
-	(*CategoryList)(nil),                     // 52: api.shared.operations.CategoryList
-	(*EntryList)(nil),                        // 53: api.shared.operations.EntryList
-	(*EntryView)(nil),                        // 54: api.shared.operations.EntryView
-	(*AnswerView)(nil),                       // 55: api.shared.operations.AnswerView
-	(*v1.Bool)(nil),                          // 56: api.apicommon.Bool
-	(*AnswerList)(nil),                       // 57: api.shared.operations.AnswerList
+	(*EntryPage)(nil),    // 0: api.shared.operations.EntryPage
+	(*EntryKey)(nil),     // 1: api.shared.operations.EntryKey
+	(*AnswerInput)(nil),  // 2: api.shared.operations.AnswerInput
+	(*CategoryList)(nil), // 3: api.shared.operations.CategoryList
+	(*EntryList)(nil),    // 4: api.shared.operations.EntryList
+	(*EntryView)(nil),    // 5: api.shared.operations.EntryView
+	(*AnswerView)(nil),   // 6: api.shared.operations.AnswerView
+	(*v1.Bool)(nil),      // 7: api.apicommon.Bool
+	(*AnswerList)(nil),   // 8: api.shared.operations.AnswerList
 }
 var file_shared_operations_v1_plus_portal_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.operations.SharedOperationsPortalPlus.RestoreActivity:input_type -> api.shared.operations.RestoreActivityRequest
-	1,  // 1: api.shared.operations.SharedOperationsPortalPlus.AddActivity:input_type -> api.shared.operations.AddActivityRequest
-	2,  // 2: api.shared.operations.SharedOperationsPortalPlus.EditActivity:input_type -> api.shared.operations.EditActivityRequest
-	3,  // 3: api.shared.operations.SharedOperationsPortalPlus.DetailActivity:input_type -> api.shared.operations.OneActivityRequest
-	4,  // 4: api.shared.operations.SharedOperationsPortalPlus.DelActivity:input_type -> api.shared.operations.MultiActivityRequest
-	5,  // 5: api.shared.operations.SharedOperationsPortalPlus.ListActivity:input_type -> api.shared.operations.ListActivityRequest
-	4,  // 6: api.shared.operations.SharedOperationsPortalPlus.EnableActivity:input_type -> api.shared.operations.MultiActivityRequest
-	4,  // 7: api.shared.operations.SharedOperationsPortalPlus.DisableActivity:input_type -> api.shared.operations.MultiActivityRequest
-	6,  // 8: api.shared.operations.SharedOperationsPortalPlus.RestoreActivityCategory:input_type -> api.shared.operations.RestoreActivityCategoryRequest
-	7,  // 9: api.shared.operations.SharedOperationsPortalPlus.AddActivityCategory:input_type -> api.shared.operations.AddActivityCategoryRequest
-	8,  // 10: api.shared.operations.SharedOperationsPortalPlus.EditActivityCategory:input_type -> api.shared.operations.EditActivityCategoryRequest
-	9,  // 11: api.shared.operations.SharedOperationsPortalPlus.DetailActivityCategory:input_type -> api.shared.operations.OneActivityCategoryRequest
-	10, // 12: api.shared.operations.SharedOperationsPortalPlus.DelActivityCategory:input_type -> api.shared.operations.MultiActivityCategoryRequest
-	11, // 13: api.shared.operations.SharedOperationsPortalPlus.ListActivityCategory:input_type -> api.shared.operations.ListActivityCategoryRequest
-	10, // 14: api.shared.operations.SharedOperationsPortalPlus.EnableActivityCategory:input_type -> api.shared.operations.MultiActivityCategoryRequest
-	10, // 15: api.shared.operations.SharedOperationsPortalPlus.DisableActivityCategory:input_type -> api.shared.operations.MultiActivityCategoryRequest
-	12, // 16: api.shared.operations.SharedOperationsPortalPlus.DetailActivitySignups:input_type -> api.shared.operations.OneActivitySignupsRequest
-	13, // 17: api.shared.operations.SharedOperationsPortalPlus.ListActivitySignups:input_type -> api.shared.operations.ListActivitySignupsRequest
-	14, // 18: api.shared.operations.SharedOperationsPortalPlus.EditDataSchema:input_type -> api.shared.operations.EditDataSchemaRequest
-	15, // 19: api.shared.operations.SharedOperationsPortalPlus.DetailDataSchema:input_type -> api.shared.operations.OneDataSchemaRequest
-	16, // 20: api.shared.operations.SharedOperationsPortalPlus.ListDataSchema:input_type -> api.shared.operations.ListDataSchemaRequest
-	17, // 21: api.shared.operations.SharedOperationsPortalPlus.EnableDataSchema:input_type -> api.shared.operations.MultiDataSchemaRequest
-	17, // 22: api.shared.operations.SharedOperationsPortalPlus.DisableDataSchema:input_type -> api.shared.operations.MultiDataSchemaRequest
-	18, // 23: api.shared.operations.SharedOperationsPortalPlus.AddDataSchema:input_type -> api.shared.operations.AddDataSchemaRequest
-	19, // 24: api.shared.operations.SharedOperationsPortalPlus.AddDataSchemaDraft:input_type -> api.shared.operations.AddDataSchemaDraftRequest
-	20, // 25: api.shared.operations.SharedOperationsPortalPlus.EditDataSchemaDraft:input_type -> api.shared.operations.EditDataSchemaDraftRequest
-	21, // 26: api.shared.operations.SharedOperationsPortalPlus.PublishDataSchemaDraft:input_type -> api.shared.operations.PublishDataSchemaDraftRequest
-	22, // 27: api.shared.operations.SharedOperationsPortalPlus.DelDataSchemaDraft:input_type -> api.shared.operations.DelDataSchemaDraftRequest
-	23, // 28: api.shared.operations.SharedOperationsPortalPlus.DeprecateDataSchemaVersion:input_type -> api.shared.operations.OneSchemaVersionRequest
-	24, // 29: api.shared.operations.SharedOperationsPortalPlus.ActivateDataSchemaVersion:input_type -> api.shared.operations.ActivateDataSchemaVersionRequest
-	25, // 30: api.shared.operations.SharedOperationsPortalPlus.RestoreFormConf:input_type -> api.shared.operations.RestoreFormConfRequest
-	26, // 31: api.shared.operations.SharedOperationsPortalPlus.AddFormConf:input_type -> api.shared.operations.AddFormConfRequest
-	27, // 32: api.shared.operations.SharedOperationsPortalPlus.EditFormConf:input_type -> api.shared.operations.EditFormConfRequest
-	28, // 33: api.shared.operations.SharedOperationsPortalPlus.DetailFormConf:input_type -> api.shared.operations.OneFormConfRequest
-	29, // 34: api.shared.operations.SharedOperationsPortalPlus.DelFormConf:input_type -> api.shared.operations.MultiFormConfRequest
-	30, // 35: api.shared.operations.SharedOperationsPortalPlus.ListFormConf:input_type -> api.shared.operations.ListFormConfRequest
-	29, // 36: api.shared.operations.SharedOperationsPortalPlus.EnableFormConf:input_type -> api.shared.operations.MultiFormConfRequest
-	29, // 37: api.shared.operations.SharedOperationsPortalPlus.DisableFormConf:input_type -> api.shared.operations.MultiFormConfRequest
-	31, // 38: api.shared.operations.SharedOperationsPortalPlus.DetailFormData:input_type -> api.shared.operations.OneFormDataRequest
-	32, // 39: api.shared.operations.SharedOperationsPortalPlus.ListFormData:input_type -> api.shared.operations.ListFormDataRequest
-	23, // 40: api.shared.operations.SharedOperationsPortalPlus.DetailSchemaVersion:input_type -> api.shared.operations.OneSchemaVersionRequest
-	33, // 41: api.shared.operations.SharedOperationsPortalPlus.ListSchemaVersion:input_type -> api.shared.operations.ListSchemaVersionRequest
-	34, // 42: api.shared.operations.SharedOperationsPortalPlus.BrowseCategories:input_type -> api.shared.operations.EntryPage
-	34, // 43: api.shared.operations.SharedOperationsPortalPlus.BrowseActivities:input_type -> api.shared.operations.EntryPage
-	35, // 44: api.shared.operations.SharedOperationsPortalPlus.ReadActivity:input_type -> api.shared.operations.EntryKey
-	35, // 45: api.shared.operations.SharedOperationsPortalPlus.ReadCollection:input_type -> api.shared.operations.EntryKey
-	36, // 46: api.shared.operations.SharedOperationsPortalPlus.Signup:input_type -> api.shared.operations.AnswerInput
-	35, // 47: api.shared.operations.SharedOperationsPortalPlus.CancelSignup:input_type -> api.shared.operations.EntryKey
-	34, // 48: api.shared.operations.SharedOperationsPortalPlus.MySignups:input_type -> api.shared.operations.EntryPage
-	36, // 49: api.shared.operations.SharedOperationsPortalPlus.SubmitAnswer:input_type -> api.shared.operations.AnswerInput
-	34, // 50: api.shared.operations.SharedOperationsPortalPlus.MyAnswers:input_type -> api.shared.operations.EntryPage
-	36, // 51: api.shared.operations.SharedOperationsPortalPlus.EditAnswer:input_type -> api.shared.operations.AnswerInput
-	35, // 52: api.shared.operations.SharedOperationsPortalPlus.RemoveAnswer:input_type -> api.shared.operations.EntryKey
-	37, // 53: api.shared.operations.SharedOperationsPortalPlus.RestoreActivity:output_type -> api.shared.operations.ActivityDetailReply
-	37, // 54: api.shared.operations.SharedOperationsPortalPlus.AddActivity:output_type -> api.shared.operations.ActivityDetailReply
-	37, // 55: api.shared.operations.SharedOperationsPortalPlus.EditActivity:output_type -> api.shared.operations.ActivityDetailReply
-	37, // 56: api.shared.operations.SharedOperationsPortalPlus.DetailActivity:output_type -> api.shared.operations.ActivityDetailReply
-	38, // 57: api.shared.operations.SharedOperationsPortalPlus.DelActivity:output_type -> api.apicommon.BigNum
-	39, // 58: api.shared.operations.SharedOperationsPortalPlus.ListActivity:output_type -> api.shared.operations.ActivityListReply
-	38, // 59: api.shared.operations.SharedOperationsPortalPlus.EnableActivity:output_type -> api.apicommon.BigNum
-	38, // 60: api.shared.operations.SharedOperationsPortalPlus.DisableActivity:output_type -> api.apicommon.BigNum
-	40, // 61: api.shared.operations.SharedOperationsPortalPlus.RestoreActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	40, // 62: api.shared.operations.SharedOperationsPortalPlus.AddActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	40, // 63: api.shared.operations.SharedOperationsPortalPlus.EditActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	40, // 64: api.shared.operations.SharedOperationsPortalPlus.DetailActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	38, // 65: api.shared.operations.SharedOperationsPortalPlus.DelActivityCategory:output_type -> api.apicommon.BigNum
-	41, // 66: api.shared.operations.SharedOperationsPortalPlus.ListActivityCategory:output_type -> api.shared.operations.ActivityCategoryListReply
-	38, // 67: api.shared.operations.SharedOperationsPortalPlus.EnableActivityCategory:output_type -> api.apicommon.BigNum
-	38, // 68: api.shared.operations.SharedOperationsPortalPlus.DisableActivityCategory:output_type -> api.apicommon.BigNum
-	42, // 69: api.shared.operations.SharedOperationsPortalPlus.DetailActivitySignups:output_type -> api.shared.operations.ActivitySignupsDetailReply
-	43, // 70: api.shared.operations.SharedOperationsPortalPlus.ListActivitySignups:output_type -> api.shared.operations.ActivitySignupsListReply
-	44, // 71: api.shared.operations.SharedOperationsPortalPlus.EditDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
-	44, // 72: api.shared.operations.SharedOperationsPortalPlus.DetailDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
-	45, // 73: api.shared.operations.SharedOperationsPortalPlus.ListDataSchema:output_type -> api.shared.operations.DataSchemaListReply
-	38, // 74: api.shared.operations.SharedOperationsPortalPlus.EnableDataSchema:output_type -> api.apicommon.BigNum
-	38, // 75: api.shared.operations.SharedOperationsPortalPlus.DisableDataSchema:output_type -> api.apicommon.BigNum
-	44, // 76: api.shared.operations.SharedOperationsPortalPlus.AddDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
-	44, // 77: api.shared.operations.SharedOperationsPortalPlus.AddDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
-	44, // 78: api.shared.operations.SharedOperationsPortalPlus.EditDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
-	44, // 79: api.shared.operations.SharedOperationsPortalPlus.PublishDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
-	44, // 80: api.shared.operations.SharedOperationsPortalPlus.DelDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
-	44, // 81: api.shared.operations.SharedOperationsPortalPlus.DeprecateDataSchemaVersion:output_type -> api.shared.operations.DataSchemaDetailReply
-	44, // 82: api.shared.operations.SharedOperationsPortalPlus.ActivateDataSchemaVersion:output_type -> api.shared.operations.DataSchemaDetailReply
-	46, // 83: api.shared.operations.SharedOperationsPortalPlus.RestoreFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	46, // 84: api.shared.operations.SharedOperationsPortalPlus.AddFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	46, // 85: api.shared.operations.SharedOperationsPortalPlus.EditFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	46, // 86: api.shared.operations.SharedOperationsPortalPlus.DetailFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	38, // 87: api.shared.operations.SharedOperationsPortalPlus.DelFormConf:output_type -> api.apicommon.BigNum
-	47, // 88: api.shared.operations.SharedOperationsPortalPlus.ListFormConf:output_type -> api.shared.operations.FormConfListReply
-	38, // 89: api.shared.operations.SharedOperationsPortalPlus.EnableFormConf:output_type -> api.apicommon.BigNum
-	38, // 90: api.shared.operations.SharedOperationsPortalPlus.DisableFormConf:output_type -> api.apicommon.BigNum
-	48, // 91: api.shared.operations.SharedOperationsPortalPlus.DetailFormData:output_type -> api.shared.operations.FormDataDetailReply
-	49, // 92: api.shared.operations.SharedOperationsPortalPlus.ListFormData:output_type -> api.shared.operations.FormDataListReply
-	50, // 93: api.shared.operations.SharedOperationsPortalPlus.DetailSchemaVersion:output_type -> api.shared.operations.SchemaVersionDetailReply
-	51, // 94: api.shared.operations.SharedOperationsPortalPlus.ListSchemaVersion:output_type -> api.shared.operations.SchemaVersionListReply
-	52, // 95: api.shared.operations.SharedOperationsPortalPlus.BrowseCategories:output_type -> api.shared.operations.CategoryList
-	53, // 96: api.shared.operations.SharedOperationsPortalPlus.BrowseActivities:output_type -> api.shared.operations.EntryList
-	54, // 97: api.shared.operations.SharedOperationsPortalPlus.ReadActivity:output_type -> api.shared.operations.EntryView
-	54, // 98: api.shared.operations.SharedOperationsPortalPlus.ReadCollection:output_type -> api.shared.operations.EntryView
-	55, // 99: api.shared.operations.SharedOperationsPortalPlus.Signup:output_type -> api.shared.operations.AnswerView
-	56, // 100: api.shared.operations.SharedOperationsPortalPlus.CancelSignup:output_type -> api.apicommon.Bool
-	57, // 101: api.shared.operations.SharedOperationsPortalPlus.MySignups:output_type -> api.shared.operations.AnswerList
-	55, // 102: api.shared.operations.SharedOperationsPortalPlus.SubmitAnswer:output_type -> api.shared.operations.AnswerView
-	57, // 103: api.shared.operations.SharedOperationsPortalPlus.MyAnswers:output_type -> api.shared.operations.AnswerList
-	55, // 104: api.shared.operations.SharedOperationsPortalPlus.EditAnswer:output_type -> api.shared.operations.AnswerView
-	56, // 105: api.shared.operations.SharedOperationsPortalPlus.RemoveAnswer:output_type -> api.apicommon.Bool
-	53, // [53:106] is the sub-list for method output_type
-	0,  // [0:53] is the sub-list for method input_type
+	0,  // 0: api.shared.operations.SharedOperationsPortalPlus.BrowseCategories:input_type -> api.shared.operations.EntryPage
+	0,  // 1: api.shared.operations.SharedOperationsPortalPlus.BrowseActivities:input_type -> api.shared.operations.EntryPage
+	1,  // 2: api.shared.operations.SharedOperationsPortalPlus.ReadActivity:input_type -> api.shared.operations.EntryKey
+	1,  // 3: api.shared.operations.SharedOperationsPortalPlus.ReadCollection:input_type -> api.shared.operations.EntryKey
+	2,  // 4: api.shared.operations.SharedOperationsPortalPlus.Signup:input_type -> api.shared.operations.AnswerInput
+	1,  // 5: api.shared.operations.SharedOperationsPortalPlus.CancelSignup:input_type -> api.shared.operations.EntryKey
+	0,  // 6: api.shared.operations.SharedOperationsPortalPlus.MySignups:input_type -> api.shared.operations.EntryPage
+	2,  // 7: api.shared.operations.SharedOperationsPortalPlus.SubmitAnswer:input_type -> api.shared.operations.AnswerInput
+	0,  // 8: api.shared.operations.SharedOperationsPortalPlus.MyAnswers:input_type -> api.shared.operations.EntryPage
+	2,  // 9: api.shared.operations.SharedOperationsPortalPlus.EditAnswer:input_type -> api.shared.operations.AnswerInput
+	1,  // 10: api.shared.operations.SharedOperationsPortalPlus.RemoveAnswer:input_type -> api.shared.operations.EntryKey
+	3,  // 11: api.shared.operations.SharedOperationsPortalPlus.BrowseCategories:output_type -> api.shared.operations.CategoryList
+	4,  // 12: api.shared.operations.SharedOperationsPortalPlus.BrowseActivities:output_type -> api.shared.operations.EntryList
+	5,  // 13: api.shared.operations.SharedOperationsPortalPlus.ReadActivity:output_type -> api.shared.operations.EntryView
+	5,  // 14: api.shared.operations.SharedOperationsPortalPlus.ReadCollection:output_type -> api.shared.operations.EntryView
+	6,  // 15: api.shared.operations.SharedOperationsPortalPlus.Signup:output_type -> api.shared.operations.AnswerView
+	7,  // 16: api.shared.operations.SharedOperationsPortalPlus.CancelSignup:output_type -> api.apicommon.Bool
+	8,  // 17: api.shared.operations.SharedOperationsPortalPlus.MySignups:output_type -> api.shared.operations.AnswerList
+	6,  // 18: api.shared.operations.SharedOperationsPortalPlus.SubmitAnswer:output_type -> api.shared.operations.AnswerView
+	8,  // 19: api.shared.operations.SharedOperationsPortalPlus.MyAnswers:output_type -> api.shared.operations.AnswerList
+	6,  // 20: api.shared.operations.SharedOperationsPortalPlus.EditAnswer:output_type -> api.shared.operations.AnswerView
+	7,  // 21: api.shared.operations.SharedOperationsPortalPlus.RemoveAnswer:output_type -> api.apicommon.Bool
+	11, // [11:22] is the sub-list for method output_type
+	0,  // [0:11] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

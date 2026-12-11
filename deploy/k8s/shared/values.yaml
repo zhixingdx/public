@@ -29,9 +29,13 @@ services:
     config: {}
   comment:
     enabled: false
-    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-comment@sha256:0e26718515d10a7b56bdcbf199f78f636b3ca8af0df66aa448b3adf71dfa2e3e
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-comment:dev
     config: {}
   approval:
     enabled: false
     image: "" # 使用提供员工 Manage 接口的审批镜像摘要
+    config: {}
+  operations:
+    enabled: false
+    image: "" # 使用已拆分 Manage 和 Portal 监听器的运营镜像
     config: {}
