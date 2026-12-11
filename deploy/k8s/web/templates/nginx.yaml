@@ -4,6 +4,11 @@ kind: ConfigMap
 metadata:
   name: {{ .Release.Name }}-nginx
 data:
+{{- if ne .Values.nginx.env nil }}
+{{- if not (kindIs "map" .Values.nginx.env) }}{{ fail "nginx.env 需要公开配置对象" }}{{ end }}
+{{- if hasKey .Values.nginx.env "apiOrigin" }}{{ fail "API 上游应通过网关配置，nginx.env 仅接收浏览器公开字段" }}{{ end }}
+  env.json: {{ .Values.nginx.env | mustToJson | quote }}
+{{- end }}
   nginx.conf: |
 {{ .Files.Get "nginx.conf" | indent 4 }}
 ---
@@ -27,6 +32,9 @@ spec:
     metadata:
       labels: {app.kubernetes.io/instance: {{ .Release.Name }}}
       annotations:
+{{- if ne .Values.nginx.env nil }}
+        checksum/env: {{ .Values.nginx.env | mustToJson | sha256sum }}
+{{- end }}
         checksum/nginx: {{ .Files.Get "nginx.conf" | sha256sum }}
     spec:
       automountServiceAccountToken: false
@@ -51,6 +59,9 @@ spec:
             capabilities: {drop: ["ALL"]}
           volumeMounts:
             - {name: config, mountPath: /etc/nginx/nginx.conf, subPath: nginx.conf, readOnly: true}
+{{- if ne .Values.nginx.env nil }}
+            - {name: config, mountPath: /usr/share/nginx/html/env.json, subPath: env.json, readOnly: true}
+{{- end }}
             - {name: tmp, mountPath: /tmp}
       volumes:
         - name: config

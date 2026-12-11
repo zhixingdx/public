@@ -6,6 +6,8 @@ nginx:
   image: ""
   # 切换到 S3 时可暂留已有工作负载，验证后设为 false。
   keepWarm: false
+  # 可选的浏览器公开配置，挂载为站点 /env.json。
+  env: null
 s3:
   originHost: ""
   prefix: ""

@@ -38,4 +38,4 @@ S3 使用桶的虚拟主机域名、HTTPS 和匿名可读的公开对象。工�
 
 GET 和 HEAD 可读取首页、部署 JSON 和静态文件。以文件扩展名结尾的路径和 `/assets/` 下的路径按原路径读取，缺失资源返回源站错误。其余页面路径读取 `index.html`。网关为 `/api`、`/apisix` 和 `/.well-known` 保留独立入口。S3 回源剥离浏览器会话和查询参数，以 inline 方式提供页面。
 
-验证时从公网域名打开首页及深链接，对比首页引用的 JS/CSS 与对应源站文件内容。租户还会加载 `env.json`、`modules.json`、`module-versions.json`。租户启动依赖 Base 提供 `/api/base/tenant/portal/realm/current` 和 `/api/base/user/portal/id/create`。这两个地址返回网关 404 时，应检查该环境的 Base 路由与 Realm 配置。
+验证时从公网域名打开首页及深链接，对比首页引用的 JS/CSS 与对应源站文件内容。Nginx 可用 `nginx.env` 配置同域 `/env.json`；S3 使用项目 `html-modes.json` 生成的入口，默认文件为所选环境的 `index.html`。租户还会加载模块清单及版本表。租户启动依赖 Base 提供 `/api/base/tenant/portal/realm/current` 和 `/api/base/user/portal/id/create`。这两个地址返回网关 404 时，应检查该环境的 Base 路由与 Realm 配置。
