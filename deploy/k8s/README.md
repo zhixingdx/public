@@ -2,6 +2,14 @@
 
 每个模块各自维护 Helm Chart、默认 values 和安装入口。交付包适用于不同集群，部署者可以在自己的仓库维护 values，并用 `-f` 传给安装入口。
 
+## 部署 OpenIM
+
+[OpenIM Helm Chart](openim/README.md) 在各环境独立命名空间中提供内网 API、消息网关和持久化组件。
+
+## 部署 Base 后端
+
+[Base Helm Chart](base/README.md) 支持按环境部署 20 个基础服务、按依赖启动及自动注册 HTTP 路由。
+
 ## 安装网关
 
 本机安装使用 Helm、kubectl 和 Go 工具，目标集群要有就绪的 cert-manager、可调度的 Linux/amd64 节点，以及可动态分配文件系统卷的 StorageClass。默认命名空间为 `gateway`。

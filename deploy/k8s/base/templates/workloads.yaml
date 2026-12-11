@@ -1,0 +1,198 @@
+{{- $catalog := .Files.Get "catalog.yaml" | fromYaml }}
+{{- $instances := deepCopy .Values.services }}
+{{- $_ := set $instances "platform-iam" .Values.platformIAM }}
+{{- range $key, $item := $instances }}
+{{- if not (hasKey $catalog $key) }}{{ fail (printf "未知 base 服务 %s" $key) }}{{ end }}
+{{- if $item.enabled }}
+{{- $spec := index $catalog $key }}
+{{- $name := include "base.name" $key }}
+{{- $service := ternary "iam" $key (eq $key "platform-iam") }}
+{{- $shared := mustMergeOverwrite (deepCopy $.Values.shared) (deepCopy ($item.shared | default dict)) }}
+{{- $mounts := deepCopy ($item.secretMounts | default dict) }}
+{{- if eq $service "audit" }}{{ $_ := set $mounts "audit-client" $shared.auditClientSecret }}{{ end }}
+{{- $labels := dict "app.kubernetes.io/instance" $.Release.Name "app.kubernetes.io/name" $name }}
+{{- $targets := list }}
+{{- $platformIAMAddr := "" }}
+{{- range $dep := $spec.requires }}
+{{- $peer := include "base.name" $dep }}
+{{- $addr := get $shared.services $peer }}
+{{- if not $addr }}
+{{- if not (index $instances $dep).enabled }}{{ fail (printf "%s 依赖 %s：请启用它或配置 shared.services.%s 指向已有服务" $name $peer $peer) }}{{ end }}
+{{- $addr = printf "%s:%v" $peer (index $catalog $dep).ports.grpc }}
+{{- end }}
+{{- if eq $dep "platform-iam" }}{{ $platformIAMAddr = $addr }}{{ end }}
+{{- $targets = append $targets $addr }}
+{{- end }}
+{{- $cfg := include "base.config" (dict "root" $ "shared" $shared "item" $item "service" $service "name" $name "spec" $spec "platformIAMAddr" $platformIAMAddr) }}
+{{- range $infra := $spec.infrastructure }}
+{{- $addr := get $shared $infra }}
+{{- if has $infra (list "objectStore" "search") }}
+{{- if eq $infra "objectStore" }}{{ $addr = get $shared.objectStore "endpoint" }}{{ end }}
+{{- $url := urlParse (required (printf "%s 需要 shared.%s 地址" $name $infra) $addr) }}
+{{- $addr = required (printf "%s 的 %s 需要完整 URL" $name $infra) $url.host }}
+{{- if not (contains ":" $addr) }}{{ $addr = printf "%s:%d" $addr (ternary 443 80 (eq $url.scheme "https")) }}{{ end }}
+{{- end }}
+{{- $targets = append $targets (required (printf "%s 需要 shared.%s 地址" $name $infra) $addr) }}
+{{- end }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}-config
+data:
+  config.yaml: |
+    {{- $cfg | nindent 4 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+spec:
+  selector: {{ $labels | toJson }}
+  ports:
+    {{- range $role, $port := $spec.ports }}
+    - {name: {{ $role }}, port: {{ $port }}, targetPort: {{ $role }}}
+    {{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+spec:
+  replicas: {{ $item.replicas | default 1 }}
+  selector:
+    matchLabels: {{ $labels | toJson }}
+  template:
+    metadata:
+      labels: {{ $labels | toJson }}
+      annotations:
+        checksum/config: {{ $cfg | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector: {kubernetes.io/arch: amd64}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: wait-dependencies
+          image: {{ $.Values.waitImage | quote }}
+          command: [/bin/bash, -ec]
+          args:
+            - |
+              deadline=$((SECONDS + 240))
+              for addr in "$@"; do
+                host=${addr%:*}; host=${host#[}; host=${host%]}
+                port=${addr##*:}
+                echo "Waiting for $addr"
+                until timeout 3 bash -c 'exec 3<>/dev/tcp/"$1"/"$2"' wait "$host" "$port" 2>/dev/null; do
+                  if (( SECONDS >= deadline )); then echo "Timed out waiting for $addr" >&2; exit 1; fi
+                  sleep 2
+                done
+              done
+            - wait
+            {{- range $targets }}
+            - {{ . | quote }}
+            {{- end }}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
+          resources: {requests: {cpu: 5m, memory: 8Mi}, limits: {memory: 32Mi}}
+      containers:
+        - name: app
+          image: {{ default (printf "%s/base-%s:%s" $.Values.registry $service $.Values.tag) $item.image | quote }}
+          imagePullPolicy: Always
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
+          resources: {{ default $.Values.resources $item.resources | toJson }}
+          {{- if or $item.env (has $service (list "user" "tenant" "iam")) }}
+          env:
+            {{- if has $service (list "user" "tenant" "iam") }}
+            - {name: OIPIVOT_FIELD_KEYS_FILE, value: /run/base-secret/fields.json}
+            {{- if ne $service "tenant" }}
+            - {name: OIPIVOT_PASSWORD_KEYS_FILE, value: /run/base-secret/password.pem}
+            {{- end }}
+            {{- end }}
+            {{- with $item.env }}{{ toYaml . | nindent 12 }}{{ end }}
+          {{- end }}
+          ports:
+            {{- range $role, $port := $spec.ports }}
+            - {name: {{ $role }}, containerPort: {{ $port }}}
+            {{- end }}
+          startupProbe:
+            tcpSocket: {port: {{ ternary "grpc" "manage" (hasKey $spec.ports "grpc") }}}
+            periodSeconds: 3
+            failureThreshold: 80
+          readinessProbe:
+            {{- if has $service (list "audit" "crdt") }}
+            httpGet: {port: manage, path: /api/base/{{ $service }}/manage/health}
+            {{- else }}
+            tcpSocket: {port: {{ ternary "grpc" "manage" (hasKey $spec.ports "grpc") }}}
+            {{- end }}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          volumeMounts:
+            - {name: config, mountPath: /etc/oipivot/{{ $service }}/zz-10-deploy.yaml, subPath: config.yaml, readOnly: true}
+            - {name: credentials, mountPath: /etc/oipivot/{{ $service }}/zz-90-secret.yaml, subPath: config.yaml, readOnly: true}
+            - {name: credentials, mountPath: /run/base-secret, readOnly: true}
+            {{- range $vol, $secret := $mounts }}
+            - {name: {{ $vol }}, mountPath: /run/{{ $vol }}, readOnly: true}
+            {{- end }}
+      volumes:
+        - {name: config, configMap: {name: {{ $name }}-config}}
+        - {name: credentials, secret: {secretName: {{ default (printf "%s-runtime" $name) $item.existingSecret }}}}
+        {{- range $vol, $secret := $mounts }}
+        - {name: {{ $vol }}, secret: {secretName: {{ $secret }}}}
+        {{- end }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $name }}
+spec:
+  podSelector:
+    matchLabels: {{ $labels | toJson }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {}
+    {{- if eq $service "im" }}
+      ports:
+        {{- range $role, $port := $spec.ports }}
+        - {protocol: TCP, port: {{ $port }}}
+        {{- end }}
+    {{- end }}
+    {{- if or $spec.ports.manage $spec.ports.portal }}
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: {{ $.Values.gateway.namespace }}}
+      ports:
+        {{- range $role, $port := $spec.ports }}
+        {{- if ne $role "grpc" }}
+        - {protocol: TCP, port: {{ $port }}}
+        {{- end }}{{- end }}
+    {{- end }}
+    {{- with $item.extraIngress }}{{ toYaml . | nindent 4 }}{{ end }}
+{{- end }}
+{{- end }}
+{{- with .Values.services.im }}
+{{- if and .enabled .moderationNamespace }}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: base-im-moderation}
+spec:
+  selector: {app.kubernetes.io/instance: {{ $.Release.Name }}, app.kubernetes.io/name: base-im}
+  ports: [{name: callback, port: 13018}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: base-im-moderation}
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name }}, app.kubernetes.io/name: base-im}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: {{ .moderationNamespace }}}}
+          podSelector: {matchLabels: {app: openim-rpc-msg}}
+      ports: [{protocol: TCP, port: 13018}]
+{{- end }}
+{{- end }}

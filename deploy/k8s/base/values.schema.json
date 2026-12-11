@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "definitions": {
+    "hosts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "instance": {
+      "type": "object",
+      "required": ["enabled"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "image": {"type": "string", "minLength": 1},
+        "replicas": {"type": "integer", "minimum": 1},
+        "config": {"type": "object"},
+        "shared": {"type": "object"},
+        "resources": {"type": "object"},
+        "existingSecret": {"type": "string", "minLength": 1},
+        "secretMounts": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+        "moderationNamespace": {"type": "string", "minLength": 1},
+        "env": {"type": "array", "items": {"type": "object"}},
+        "extraIngress": {"type": "array", "items": {"type": "object"}},
+        "routes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"manage": {"type": "boolean"}, "portal": {"type": "boolean"}}
+        }
+      }
+    }
+  },
+  "properties": {
+    "environment": {"type":"string","pattern":"^([a-z][a-z0-9-]*)?$"},
+    "shared": {"type":"object","properties":{"redisDB":{"type":["integer","null"],"minimum":0}}},
+    "services": {"type": "object", "additionalProperties": {"$ref": "#/definitions/instance"}},
+    "platformIAM": {"$ref": "#/definitions/instance"},
+    "gateway": {
+      "type": "object",
+      "properties": {
+        "managed": {"type": "boolean"},
+        "manageHosts": {"$ref": "#/definitions/hosts"},
+        "portalHosts": {"$ref": "#/definitions/hosts"},
+        "platformManageHosts": {"$ref": "#/definitions/hosts"},
+        "platformPortalHosts": {"$ref": "#/definitions/hosts"}
+      }
+    }
+  }
+}

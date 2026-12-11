@@ -1,0 +1,157 @@
+# 部署到 dev-base 的整套示例。替换基础设施、审计项目、回调 Pod 网段和域名，并预置各服务 Secret。
+environment: dev
+gateway:
+  manageHosts:
+  - manage.dev.example.com
+  platformManageHosts:
+  - platform.dev.example.com
+  platformPortalHosts:
+  - platform.dev.example.com
+  portalHosts:
+  - portal.dev.example.com
+platformIAM:
+  # Chart 已为平台 IAM 关闭入驻开通轮询，此处只补充审计归属。
+  config: &auditProducerConfig
+    extra:
+      auditProducer:
+        unscopedTenant: '1000'
+  enabled: true
+services:
+  analysis:
+    config:
+      extra:
+        artifact:
+          targetKeyPrefix: base-analysis
+          targetProfileCode: files
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+  artifact:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+  audit:
+    enabled: true
+  crdt:
+    config:
+      extra:
+        crdt:
+          allowedOrigins: []
+          owners:
+          - shared-resource
+      services:
+        shared-resource: shared-resource.dev-shared.svc:10108
+    enabled: true
+  dataset:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+  device:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+  iam:
+    # 管理端鉴权默认跟随 platform-base-iam 依赖地址，入驻开通由此实例处理。
+    config: *auditProducerConfig
+    enabled: true
+  im:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+        im_moderation:
+          allowedCIDRs:
+          - 192.0.2.0/24
+          enabled: true
+          listenAddr: 0.0.0.0:13018
+          scene: live
+        openim:
+          adminUserID: imAdmin
+          apiAddress: http://openim-api.dev-openim.svc:10002
+          env: dev
+    enabled: true
+    moderationNamespace: dev-openim
+  notify:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+  ontology:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+  rag:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+  rtc:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+  safe:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+  stat:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+  static:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+    env:
+    - name: OIPIVOT_FIELD_KEYS_FILE
+      value: /run/base-secret/fields.json
+  subscription:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+  tenant:
+    enabled: true
+  user:
+    enabled: true
+  wechat:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+    env:
+    - name: OIPIVOT_FIELD_KEYS_FILE
+      value: /run/base-secret/fields.json
+  workflow:
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+shared:
+  auditProject: example-dev
+  mysql: mysql.example.internal:3306
+  objectStore:
+    region: example-region
+    endpoint: https://s3.example.internal
+    bucket: dev-example-com
+  redis: redis.example.internal:6379

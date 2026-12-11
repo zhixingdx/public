@@ -1,0 +1,57 @@
+registry: registry.cn-gdgz1.ctyun.cn/zhixingdx
+tag: dev
+clusterDomain: cluster.local
+waitImage: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-redis@sha256:6c62fe34d420b3f0e72f912b50f99c3e99d6ec8c8ac6bfe1015b3535d301e7b8
+resources:
+  requests: {cpu: 25m, memory: 64Mi}
+  limits: {memory: 256Mi}
+environment: "" # 留空时从 <环境>-base 命名空间推导
+shared:
+  mysql: "" # host:port，每个服务使用自己的 DSN Secret
+  redisDB: null # dev/test/poc 默认分别使用 0/5/10，其他环境显式分配
+  redis: ""
+  collector: audit-collector.audit.svc:4317
+  auditProject: "" # 与 Collector 接受的项目一致
+  auditDestination: general-30d
+  auditClientSecret: base-audit-client # 包含 ca.crt、tls.crt、tls.key
+  temporal: temporal-frontend.temporal.svc:7233
+  temporalNamespace: "" # 缺省使用 Release.Namespace，须先在 Temporal 创建
+  otlp: lgtm-otlp.observability.svc:4317
+  search: https://opensearch.search.svc:9200
+  objectStore: {} # endpoint、region、bucket，访问密钥由各服务 Secret 提供
+  services: {} # 可将 base-audit 等 gRPC 地址覆盖为已部署的 Service
+  config: {} # 叠加到每个服务的非敏感配置
+gateway:
+  managed: true
+  namespace: gateway
+  existingSecret: base-route-admin # 当前命名空间，键 admin，只有路由 Job 挂载
+  adminService: apisix-admin
+  adminPort: 9180
+  image: registry.cn-gdgz1.ctyun.cn/zhixingdx/gateway-tools@sha256:e52b8dfc415409d3e05737e144ceffcf034c91c137a0235065a0d538ca34b7b6
+  manageHosts: []
+  portalHosts: []
+  platformManageHosts: []
+  platformPortalHosts: []
+# IAM 使用同一镜像，平台和租户各自配置数据和密钥。平台实例可单独指定独立域名。
+platformIAM: {enabled: false}
+services:
+  analysis: {enabled: false}
+  artifact: {enabled: false}
+  audit: {enabled: false}
+  crdt: {enabled: false}
+  dataset: {enabled: false}
+  device: {enabled: false}
+  iam: {enabled: false}
+  im: {enabled: false}
+  notify: {enabled: false}
+  ontology: {enabled: false}
+  rag: {enabled: false}
+  rtc: {enabled: false}
+  safe: {enabled: false}
+  stat: {enabled: false}
+  static: {enabled: false}
+  subscription: {enabled: false}
+  tenant: {enabled: false}
+  user: {enabled: false}
+  wechat: {enabled: false}
+  workflow: {enabled: false}

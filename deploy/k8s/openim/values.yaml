@@ -1,0 +1,15 @@
+environment: ""
+baseNamespace: ""
+storageClass: ""
+existingSecret: openim-credentials
+redis:
+  address: ""
+  db: null
+objectStore:
+  endpoint: ""
+  bucket: ""
+images:
+  server: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-openim-server@sha256:a63ae3481749c13b89e44e0640107e0ddcc2be263ecc079813975f82ff953875
+  mongo: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-mongo@sha256:1a9a2788f42f574f0f937c9c0c981fe84140a2b6bcb2777d9edcb7896ef19b97
+  kafka: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-kafka@sha256:5862db4a63a6dd7d46fd14771b10a1b39e069c2c47f17d8e4640f960720a0ead
+  etcd: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-etcd@sha256:10547c8120e9d954bb992e59cc33466c23321ec284096be87538a431bcc629ff

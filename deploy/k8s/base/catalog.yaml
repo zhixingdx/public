@@ -1,0 +1,84 @@
+analysis:
+  ports: {grpc: 10015, manage: 11015}
+  requires: [audit, artifact]
+  infrastructure: [mysql, redis, temporal, objectStore]
+artifact:
+  ports: {grpc: 10014, manage: 11014}
+  requires: [audit]
+  infrastructure: [mysql, redis, temporal, objectStore]
+audit:
+  ports: {grpc: 10012, manage: 11012, portal: 12012}
+  requires: []
+  infrastructure: [mysql, collector]
+crdt:
+  ports: {manage: 11009, portal: 12009}
+  requires: [audit]
+  infrastructure: [redis]
+dataset:
+  ports: {grpc: 10019, manage: 11019, portal: 12019}
+  requires: [audit, tenant]
+  infrastructure: [mysql, redis]
+device:
+  ports: {grpc: 10020}
+  requires: [audit]
+  infrastructure: [mysql, redis, objectStore]
+iam:
+  ports: {grpc: 10006, manage: 11006, portal: 12006}
+  requires: [platform-iam, safe]
+  infrastructure: [mysql, redis]
+im:
+  ports: {grpc: 10018, manage: 11018, portal: 12018}
+  requires: [audit, iam, safe]
+  infrastructure: [mysql, redis]
+notify:
+  ports: {grpc: 10002, manage: 11002, portal: 12002}
+  requires: [audit]
+  infrastructure: [mysql, redis]
+ontology:
+  ports: {grpc: 10016, manage: 11016, portal: 12016}
+  requires: [audit]
+  infrastructure: [mysql]
+rag:
+  ports: {grpc: 10013, manage: 11013, portal: 12013}
+  requires: [audit, workflow]
+  infrastructure: [mysql, redis, temporal, objectStore]
+rtc:
+  ports: {grpc: 10008, manage: 11008}
+  requires: [audit]
+  infrastructure: [mysql]
+safe:
+  ports: {grpc: 10003, manage: 11003}
+  requires: [audit]
+  infrastructure: [mysql, redis]
+stat:
+  ports: {grpc: 10005, manage: 11005, portal: 12005}
+  requires: [audit, tenant]
+  infrastructure: [mysql, redis, temporal, search]
+static:
+  ports: {grpc: 10004, manage: 11004, portal: 12004}
+  requires: [audit, artifact]
+  infrastructure: [mysql, redis, temporal, objectStore]
+subscription:
+  ports: {grpc: 10011, manage: 11011, portal: 12011}
+  requires: [audit]
+  infrastructure: [mysql]
+tenant:
+  ports: {grpc: 10017, manage: 11017, portal: 12017}
+  requires: [audit, user]
+  infrastructure: [mysql, redis]
+user:
+  ports: {grpc: 10007, manage: 11007, portal: 12007}
+  requires: [audit]
+  infrastructure: [mysql, redis]
+wechat:
+  ports: {grpc: 10001, manage: 11001, portal: 12001}
+  requires: [audit, user, safe]
+  infrastructure: [mysql, redis]
+workflow:
+  ports: {grpc: 10010, manage: 11010}
+  requires: [audit]
+  infrastructure: [mysql, redis, temporal]
+platform-iam:
+  ports: {grpc: 10006, manage: 11006, portal: 12006}
+  requires: [audit, tenant, user, safe]
+  infrastructure: [mysql, redis]

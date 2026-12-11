@@ -1,0 +1,74 @@
+# Base 服务
+
+一个 Helm release 管理一个环境的 20 个基础服务。每个服务有独立的启用开关、Deployment、ClusterIP Service 和运行凭据。平台和租户的 IAM 可以使用同一个镜像运行两个实例。每个命名空间安装一份，例如 `base`、`dev-base` 或 `test-base`。
+
+全部实例的配置见[完整 values 示例](../examples/base-values.yaml)。通过 `helm get values base -n dev-base` 可回读集群当前的环境参数。
+
+## 安装和升级
+
+环境 values 示例只启用审计服务。
+
+```yaml
+shared:
+  mysql: mysql.example.internal:3306
+  auditProject: example-dev
+  auditDestination: general-30d
+  collector: audit-collector.audit.svc:4317
+services:
+  audit:
+    enabled: true
+gateway:
+  manageHosts: [admin-api.dev.example.com]
+  portalHosts: [api.dev.example.com]
+```
+
+先创建目标命名空间并准备下表中的 Secret。将实际域名、云服务地址和镜像版本写入本环境的 values 文件，持续使用同一份文件升级。使用镜像摘要可以复现一次发布。空域名列表表示只提供集群内部访问。
+
+```sh
+helm upgrade --install base deploy/k8s/base -n dev-base -f dev-values.yaml --wait --timeout 10m
+kubectl -n dev-base get deployments,services
+kubectl -n dev-base logs deploy/base-audit -c wait-dependencies
+```
+
+| Secret（在 release 命名空间） | 内容与使用方 |
+| --- | --- |
+| `base-<服务>-runtime` | `config.yaml` 是服务最后加载的 YAML，包含该服务专用 MySQL DSN、服务密钥及其需要的 Redis、存储等凭据。可通过 `services.<服务>.existingSecret` 指定名称。 |
+| `platform-base-iam-runtime` | 平台 IAM 专用库和密钥。通过 `platformIAM.enabled` 启用。租户 IAM 使用 `base-iam-runtime`。 |
+| `base-audit-client` | 供审计服务向 Collector 投递的 `ca.crt`、`tls.crt` 和 `tls.key`。项目及目的地必须匹配 Collector。跨命名空间部署时，由环境的凭据分发流程同步客户端 Secret 的续期，并滚动重启审计服务。 |
+| `base-route-admin` | 路由 Job 从 `admin` 键读取 APISIX 凭据。凭据保存在当前命名空间，业务容器没有挂载。 |
+
+MySQL 管理员在安装前给每个服务创建独立数据库和同名账号，只授予该账号对本库的权限。数据和运行凭据均独立于 Helm 生命周期。dev 环境采用 `dev-base-audit`、`dev-base-user` 等名称，第二个 IAM 实例使用 `dev-platform-base-iam`。CRDT 当前不连接 MySQL，可以只在 Secret 的 `mysql.dsn` 键预留连接串，保持 `config.yaml` 为空对象。
+
+## 启动依赖
+
+[依赖表](catalog.yaml)给出服务实际监听的端口、需要先就绪的服务以及基础设施地址。安装时会先检查每个启用服务所需的上游是否也已启用，或是否在 `shared.services` 指定了外部 gRPC 地址。Kubernetes 可以并行创建所有 Deployment。每个 Pod 的 init container 会等待自己列出的上游 Service 有可连接的就绪端点，随后才启动主程序。单轮等待总计约四分钟，超时后由 Kubernetes 重试。运行中的上游发生重启时，由业务连接重试及就绪探针处理。
+
+例如 `artifact` 等待 `audit`，`static` 再等待 `artifact`。平台 IAM 等待 tenant、user、safe 和 audit，租户 IAM 再等待平台 IAM 和 safe。鉴权回调等运行期调用保留为普通服务地址，避免形成相互等待。TCP 连通只证明有监听端口，数据库授权、存储凭据、Temporal 命名空间及各业务专属配置仍需分别就绪。
+
+## 公共配置和服务覆盖
+
+- `shared` 集中配置环境内共用的 OTLP、Collector、MySQL、Redis、Temporal、OpenSearch 和 S3 地址。`services.<服务>.shared` 可覆盖其中的值，例如租户 IAM 独用 Redis。Temporal 命名空间、Redis 前缀和搜索前缀默认包含 Helm 命名空间。请为不同环境分配不同的数据库、存储桶、Temporal 命名空间和审计项目。Redis 的独立数据库或实例应按业务的隔离需求配置。
+- 加载顺序为镜像内的默认 YAML、Chart 的公共与服务专属配置、运行 Secret。公共业务配置写入 `shared.config`，单服务覆盖写入 `services.<服务>.config`。更新 ConfigMap 对应的 values 会触发滚动更新。更新通过 subPath 加载的运行 Secret 后，执行 `kubectl -n dev-base rollout restart deploy/base-<服务>`。
+- `services.<服务>.secretMounts` 接受“目录名 → Secret 名”的映射，挂载在 `/run/<目录名>`。`env` 支持原生 Kubernetes env 列表。user、tenant 和两个 IAM 需要在各自运行 Secret 中提供 `fields.json`，user 和 IAM 还需要 `password.pem`。
+- 部分服务在启动时检查审计事件的归属。按该环境实际的归属填写服务配置的 `extra.auditProducer.unscopedTenant`；Safe 和 Notify 的 `extra.project` 默认取环境标识。首次启动 Temporal Worker 之前，在目标 Temporal 创建 `shared.temporalNamespace` 对应的命名空间，并核对保留期。
+- S3 公共配置填写 `shared.objectStore.endpoint`、`region` 和 `bucket`。Artifact 从运行 Secret 的 `artifact-s3` 文件读取存储凭据，Static 通过运行配置的 `extra.storage.platform` 取得专用密钥，其余直连服务通过 `data.objectStore` 读取。处理器、调用授权、OpenIM 身份等业务配置以相应服务的 `backend/base/<服务>/configs` 和 README 为准。
+- 启用 NetworkPolicy 执行的集群中，默认仅同一命名空间可以访问内网 gRPC。其他受信工作负载需要访问时，通过该服务的 `extraIngress` 增加 Kubernetes NetworkPolicy 规则，限定来源和端口。共享的生产者身份和凭据要按环境分别发放。
+
+## HTTP 路由
+
+路由 Job 在安装、升级和回滚时读取配置，使用网关的 `micro` 模板生成 `/api/base/<服务>/manage/*` 和 `/api/base/<服务>/portal/*`。只为实际开放的 HTTP 端口生成路由；CRDT Portal 支持 WebSocket。Job 从 Pod 的命名空间生成稳定 ID 和 Service DNS，例如 `dev-base.base-audit-manage`。不同环境应使用各自的域名，以免重复匹配同一个 Host 和路径。
+
+通过 `gateway.manageHosts`、`gateway.portalHosts` 分别设置域名。平台 IAM 使用独立的 `platformManageHosts` 和 `platformPortalHosts`。单个服务可设置 `routes: {manage: false, portal: true}`。关闭服务、关闭某个入口或清空域名后执行升级，Job 会删除对应 ID 的已有路由。卸载前的 Job 会撤下本 release 的路由。若要彻底停用路由管理，先清空域名并成功升级，再设 `gateway.managed: false`。
+
+## 同集群多环境
+
+按环境创建命名空间，例如 `dev-base`、`test-base`、`poc-base`。数据库和账号使用 `<环境>-<部署名>`，例如 `dev-base-iam` 和 `dev-platform-base-iam`。MySQL SQL 语句用反引号引用带连字符的库名。各自的 Secret 只授予本库权限。
+
+| 用途 | dev | test | poc |
+| --- | --- | --- | --- |
+| Base Redis DB | 0 | 5 | 10 |
+| OpenIM 专用 Redis DB（环境 values 显式指定） | 4 | 9 | 14 |
+| Temporal 命名空间 | dev-base | test-base | poc-base |
+| OpenSearch 索引前缀 | dev-base_ | test-base_ | poc-base_ |
+
+公共缓存键包含环境及部署名。部分服务自建 Redis 键，因此在共享的单机 Redis 上还需分配独立逻辑库。Redis Pub/Sub 跨逻辑库，CRDT 使用含环境标识的频道；OpenIM 的本地缓存频道也应包含环境。选择仅支持 DB 0 的集群版 Redis 时，各环境使用独立实例。S3 为每个环境分配私有桶及限桶凭据，路由使用该环境的 Host。审计还需按环境配置 Collector 项目、凭据和检索权限。

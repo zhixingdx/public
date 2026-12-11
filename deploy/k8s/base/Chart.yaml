@@ -1,0 +1,5 @@
+apiVersion: v2
+name: base
+description: OIPivot 平台基础服务
+type: application
+version: 0.1.0

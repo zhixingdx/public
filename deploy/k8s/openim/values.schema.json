@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "environment": {"type": "string", "pattern": "^[a-z]([a-z0-9-]*[a-z0-9])?$"},
+    "redis": {
+      "type": "object",
+      "required": ["db"],
+      "properties": {"db": {"type": "integer", "minimum": 0}}
+    }
+  }
+}
