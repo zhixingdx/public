@@ -12,7 +12,18 @@
 {{- end }}
 {{- $cfg := dict "server" (dict "env" $.Release.Namespace) "services" $services }}
 {{- if hasKey $services "base-iam" }}
-{{- $_ := set $cfg "manageAuth" (dict "addr" (index $services "base-iam") "type" "iam") }}
+{{- $auth := dict "addr" (index $services "base-iam") "type" "iam" }}
+{{- if eq ($spec.employeeListener | default "manage") "portal" }}
+{{- $_ := set $cfg "portalAuth" $auth }}
+{{- else }}
+{{- $_ := set $cfg "manageAuth" $auth }}
+{{- end }}
+{{- end }}
+{{- if $spec.platformManage }}
+{{- $_ := set $cfg "manageAuth" (dict "addr" (printf "platform-base-iam.%s.svc.%s:10006" $base $.Values.clusterDomain) "type" "iam" "tenantID" "1000") }}
+{{- end }}
+{{- if eq $key "ai" }}
+{{- $_ := set $cfg "extra" (dict "publicBaseURL" (printf "http://%s.%s.svc.%s:%v" $name $.Release.Namespace $.Values.clusterDomain $spec.ports.portal)) }}
 {{- end }}
 {{- if $spec.temporal }}
 {{- $_ := set $cfg "workflow" (dict "hostPort" $.Values.temporal.address "namespace" $.Release.Namespace) }}

@@ -23,3 +23,18 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 命名空间前缀用于推导环境和 Base 命名空间，支持通过 environment 和 baseNamespace 覆盖。dev、test、poc 默认分别使用 Redis DB 1、6、11，缓存前缀含命名空间和服务名。各环境独立配置域名。路由随安装、升级和回滚同步，单服务可通过 routes.manage 和 routes.portal 关闭对应路由。平台域名由平台应用管理。
 
 审批服务使用员工 Manage 和内网来源服务 gRPC。评论通过内网 gRPC 提供给业务服务，两个 HTTP 健康监听仅供集群探测。审批和评论启用前，在 Temporal 建立与 release 命名空间同名的业务命名空间，历史保留 30 天。评论 Secret 的 config.yaml 还需提供 data.search.user 和 password，授权索引为 <命名空间>_shared-comment-comments。将 OpenSearch 的 CA 公共证书放入同一 Secret 的 search-ca.crt。
+
+## 现有镜像的 HTTP 入口
+
+`http-routes.yaml` 是日历、资源、内容、设施、前端配置和 AI 六个服务的公网路径清单。每个路径相对于 `/api/shared/<服务>/<manage 或 portal>/`。Helm 的路由 Job 将同一服务、同一受众的路径合成一条固定 ID 的 APISIX 路由。员工通过 `gateway.manageHost` 访问，APISIX 将路径改写为镜像原生路径，保留员工会话交给租户 IAM 校验。成员域名由 `gateway.portalHost` 配置。
+
+| 服务 | 员工 Manage 上游 | 成员入口及待处理事项 |
+| --- | --- | --- |
+| calendar | 日历的员工 Portal 监听器 | 当前个人日历也以员工身份为主体。成员日历需独立定义访问权限。 |
+| resource | 个人文件、资料库等员工接口 | 成员资料库有受信内网 gRPC 契约。对外提供成员读取需要接入 shared-member。 |
+| content | 租户员工 CMS 与审核接口，改写到 `portal/cms/` | 原生 Manage 使用平台 IAM。门户互动仍依赖 base-user，待成员数据模型与身份校验对齐。 |
+| facility | 设施管理的员工接口 | 设备配对、心跳、终端凭据和终端运行业务通过内网 Service 访问。 |
+| ai | 支持租户员工 IAM 的配置和个人业务接口 | 受限令牌调用、A2A 与语音运行入口保留在内网。员工历史与成员历史的归属需按身份区分。 |
+| frontend | 配置编辑、发布及员工读取 | 成员域名上保留五个公开的发布态读取接口。服务根据 HTTP Host 在 `extra.domains` 中查找站点所属租户；部署方为独占站点配置映射，共用域名留空时服务拒绝读取。 |
+
+员工接口的镜像原生 RPC 名称用于 IAM 授权。新增公网路径应先核对镜像的实际鉴权，再更新清单。设备凭据、受信 gRPC 和平台管理监听器各自沿用服务端的身份机制。

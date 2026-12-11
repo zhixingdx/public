@@ -17,3 +17,33 @@ approval:
 operations:
   ports: {grpc: 10103, manage: 11103, portal: 12103}
   dependencies: {base-audit: 10012, base-iam: 10006, base-stat: 10005, base-static: 10004, shared-member: 10114}
+frontend:
+  ports: {grpc: 10101, portal: 12101}
+  employeeListener: portal
+  dependencies: {base-audit: 10012, base-iam: 10006}
+calendar:
+  ports: {grpc: 10109, portal: 12109}
+  employeeListener: portal
+  temporal: true
+  dependencies: {base-audit: 10012, base-iam: 10006}
+resource:
+  ports: {grpc: 10108, portal: 12108}
+  employeeListener: portal
+  redis: true
+  dependencies: {base-iam: 10006, shared-approval: 10106, base-audit: 10012, base-static: 10004}
+content:
+  ports: {grpc: 10102, portal: 12102, manage: 11102}
+  employeeListener: portal
+  platformManage: true
+  redis: true
+  dependencies: {base-audit: 10012, base-iam: 10006, base-user: 10007, base-stat: 10005, shared-comment: 10112}
+ai:
+  ports: {grpc: 10105, portal: 12105}
+  employeeListener: portal
+  redis: true
+  dependencies: {base-audit: 10012, base-iam: 10006, base-artifact: 10014, base-rag: 10013, base-static: 10004}
+facility:
+  ports: {grpc: 10113, portal: 12113}
+  employeeListener: portal
+  redis: true
+  dependencies: {base-audit: 10012, base-iam: 10006, base-safe: 10003, base-tenant: 10017, base-device: 10020, base-static: 10004, base-rtc: 10008, shared-ai: 10105}

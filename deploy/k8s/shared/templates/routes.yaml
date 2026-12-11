@@ -5,20 +5,44 @@
 {{- $name := "shared-routes" }}
 {{- $apply := list }}
 {{- $remove := list }}
+{{- $explicit := required "缺少 http-routes.yaml" (.Files.Get "http-routes.yaml") | fromYaml }}
+{{- if hasKey $explicit "Error" }}{{ fail (index $explicit "Error") }}{{ end }}
 {{- range $service, $spec := $catalog }}
 {{- $item := index $.Values.services $service }}
-{{- range $role, $port := $spec.ports }}
-{{- if ne $role "grpc" }}
+{{- if and $spec.employeeListener (not (hasKey $explicit $service)) }}{{ fail (printf "%s 缺少公网路径清单" $service) }}{{ end }}
+{{- $roles := index $explicit $service | default dict }}
+{{- range $role := list "manage" "portal" }}
+{{- $route := index $roles $role | default dict }}
+{{- $listener := $route.listener | default $role }}
+{{- $port := index $spec.ports $listener }}
+{{- if or $port $spec.employeeListener }}
 {{- $id := printf "shared-%s-%s" $service $role }}
 {{- $disabled := dict "id" $id "enabled" false "resource" "routes" }}
 {{- $rule := $disabled }}
 {{- $host := index $g (printf "%sHost" $role) }}
-{{- if and $item.enabled $host (dig "routes" $role true $item) }}
-{{- $params := dict "service" (printf "shared-%s" $service) "port" $port "uri" (printf "/api/shared/%s/%s/*" $service $role) "hosts" (list $host) }}
+{{- if and $item.enabled $host (dig "routes" $role true $item) (or $route (not $spec.employeeListener)) }}
+{{- $prefix := printf "/api/shared/%s/" $service }}
 {{- $headers := list "X-Md-Global-Staff-Id" "X-Md-Global-User-Id" "X-Md-Global-Student-Id" "X-Md-Global-Member-Id" "X-Md-Global-Service-Id" "X-Md-Global-Auth" "X-Md-Global-Sign" }}
 {{- if eq $role "manage" }}{{ $headers = append $headers "X-Md-Global-Identity" }}{{ end }}
-{{- $value := dict "plugins" (dict "proxy-rewrite" (dict "headers" (dict "remove" $headers))) }}
+{{- $rewrite := dict "headers" (dict "remove" $headers) }}
+{{- $value := dict "plugins" (dict "proxy-rewrite" $rewrite) }}
+{{- if $route }}
+{{- $uris := list }}
+{{- if empty $route.paths }}{{ fail (printf "%s/%s 缺少开放路径" $service $role) }}{{ end }}
+{{- range $path := $route.paths }}{{- $uris = append $uris (printf "%s%s/%s" $prefix $role $path) }}{{- end }}
+{{- if ne $role $route.upstreamPrefix }}
+{{- $_ := set $rewrite "regex_uri" (list (printf "^%s%s/(.+)$" $prefix $role) (printf "%s%s/$1" $prefix $route.upstreamPrefix)) }}
+{{- end }}
+{{- $node := dict "host" (printf "shared-%s.%s.svc.%s" $service $.Release.Namespace $.Values.clusterDomain) "port" (required "缺少上游 Service 端口" $port) "weight" 1 }}
+{{- $_ := set $value "uris" $uris }}
+{{- $_ := set $value "hosts" (list $host) }}
+{{- $_ := set $value "priority" 10 }}
+{{- $_ := set $value "upstream" (dict "type" "roundrobin" "scheme" "http" "pass_host" "pass" "nodes" (list $node)) }}
+{{- $rule = dict "id" $id "enabled" true "resource" "routes" "value" $value }}
+{{- else }}
+{{- $params := dict "service" (printf "shared-%s" $service) "port" $port "uri" (printf "%s%s/*" $prefix $role) "hosts" (list $host) }}
 {{- $rule = dict "id" $id "enabled" true "template" "micro" "parameters" $params "value" $value }}
+{{- end }}
 {{- end }}
 {{- $apply = append $apply $rule }}
 {{- $remove = append $remove $disabled }}

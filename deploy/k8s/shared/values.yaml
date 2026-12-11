@@ -39,3 +39,27 @@ services:
     enabled: false
     image: "" # 使用已拆分 Manage 和 Portal 监听器的运营镜像
     config: {}
+  content:
+    enabled: false
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-content@sha256:19eb5bee33662f23d08889c534c01f8d1b62d3380951d76b14d69ede3fae190c
+    config: {}
+  resource:
+    enabled: false
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-resource@sha256:259556fbd8dc46004facf6c8dd1b5ba4801d13ee09649dc1fa2f6485bd1e2c76
+    config: {}
+  frontend:
+    enabled: false
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-frontend@sha256:ee42e4194faef8288b200de4072537901160cfe5937f40524804af8516d2498d
+    config: {}
+  calendar:
+    enabled: false
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-calendar@sha256:beba705cd88e9b8674d333039b84540e315697b975c9115991aff0b162fb5f1f
+    config: {}
+  facility:
+    enabled: false
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-facility@sha256:c22ffa65bee5359aa2e56997d360fc0ea3dbad6950e335837326365c0a89e07c
+    config: {}
+  ai:
+    enabled: false
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-ai@sha256:31309d822d4b860ea4b3fcac9d5574b7f4b5da3c3d9c40b16ea7e6c8205b6bae
+    config: {}
