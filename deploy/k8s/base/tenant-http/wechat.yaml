@@ -1,0 +1,12 @@
+scoped:
+  GET:
+  - miniprogram/detail
+  POST:
+  - miniprogram/add
+  - miniprogram/count
+  - miniprogram/del
+  - miniprogram/edit
+  - miniprogram/list
+  - miniprogram/multi
+  - miniprogram/query
+  - miniprogram/queryOne

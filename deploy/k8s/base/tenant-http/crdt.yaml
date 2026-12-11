@@ -1,0 +1,2 @@
+websocket:
+  GET: [ws]

@@ -24,25 +24,96 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedOperationsManage_Health_FullMethodName                     = "/api.shared.operations.SharedOperationsManage/Health"
-	SharedOperationsManage_AccessibleDetailActivity_FullMethodName   = "/api.shared.operations.SharedOperationsManage/AccessibleDetailActivity"
-	SharedOperationsManage_MyDetailActivitySignups_FullMethodName    = "/api.shared.operations.SharedOperationsManage/MyDetailActivitySignups"
-	SharedOperationsManage_MyCountActivitySignups_FullMethodName     = "/api.shared.operations.SharedOperationsManage/MyCountActivitySignups"
-	SharedOperationsManage_MyListActivitySignups_FullMethodName      = "/api.shared.operations.SharedOperationsManage/MyListActivitySignups"
-	SharedOperationsManage_MyAddActivitySignups_FullMethodName       = "/api.shared.operations.SharedOperationsManage/MyAddActivitySignups"
-	SharedOperationsManage_AddDataSchema_FullMethodName              = "/api.shared.operations.SharedOperationsManage/AddDataSchema"
-	SharedOperationsManage_AddDataSchemaDraft_FullMethodName         = "/api.shared.operations.SharedOperationsManage/AddDataSchemaDraft"
-	SharedOperationsManage_EditDataSchemaDraft_FullMethodName        = "/api.shared.operations.SharedOperationsManage/EditDataSchemaDraft"
-	SharedOperationsManage_PublishDataSchemaDraft_FullMethodName     = "/api.shared.operations.SharedOperationsManage/PublishDataSchemaDraft"
-	SharedOperationsManage_DelDataSchemaDraft_FullMethodName         = "/api.shared.operations.SharedOperationsManage/DelDataSchemaDraft"
-	SharedOperationsManage_DeprecateDataSchemaVersion_FullMethodName = "/api.shared.operations.SharedOperationsManage/DeprecateDataSchemaVersion"
-	SharedOperationsManage_ActivateDataSchemaVersion_FullMethodName  = "/api.shared.operations.SharedOperationsManage/ActivateDataSchemaVersion"
-	SharedOperationsManage_AccessibleDetailFormConf_FullMethodName   = "/api.shared.operations.SharedOperationsManage/AccessibleDetailFormConf"
-	SharedOperationsManage_AccessibleQueryOneFormConf_FullMethodName = "/api.shared.operations.SharedOperationsManage/AccessibleQueryOneFormConf"
-	SharedOperationsManage_MyDetailFormData_FullMethodName           = "/api.shared.operations.SharedOperationsManage/MyDetailFormData"
-	SharedOperationsManage_MyCountFormData_FullMethodName            = "/api.shared.operations.SharedOperationsManage/MyCountFormData"
-	SharedOperationsManage_MyListFormData_FullMethodName             = "/api.shared.operations.SharedOperationsManage/MyListFormData"
-	SharedOperationsManage_EditSchemaVersionMetadata_FullMethodName  = "/api.shared.operations.SharedOperationsManage/EditSchemaVersionMetadata"
+	SharedOperationsManage_Health_FullMethodName                           = "/api.shared.operations.SharedOperationsManage/Health"
+	SharedOperationsManage_RestoreActivity_FullMethodName                  = "/api.shared.operations.SharedOperationsManage/RestoreActivity"
+	SharedOperationsManage_AddActivity_FullMethodName                      = "/api.shared.operations.SharedOperationsManage/AddActivity"
+	SharedOperationsManage_EditActivity_FullMethodName                     = "/api.shared.operations.SharedOperationsManage/EditActivity"
+	SharedOperationsManage_DetailActivity_FullMethodName                   = "/api.shared.operations.SharedOperationsManage/DetailActivity"
+	SharedOperationsManage_MultiActivity_FullMethodName                    = "/api.shared.operations.SharedOperationsManage/MultiActivity"
+	SharedOperationsManage_DelActivity_FullMethodName                      = "/api.shared.operations.SharedOperationsManage/DelActivity"
+	SharedOperationsManage_QueryOneActivity_FullMethodName                 = "/api.shared.operations.SharedOperationsManage/QueryOneActivity"
+	SharedOperationsManage_QueryActivity_FullMethodName                    = "/api.shared.operations.SharedOperationsManage/QueryActivity"
+	SharedOperationsManage_CountActivity_FullMethodName                    = "/api.shared.operations.SharedOperationsManage/CountActivity"
+	SharedOperationsManage_ListActivity_FullMethodName                     = "/api.shared.operations.SharedOperationsManage/ListActivity"
+	SharedOperationsManage_EnableActivity_FullMethodName                   = "/api.shared.operations.SharedOperationsManage/EnableActivity"
+	SharedOperationsManage_DisableActivity_FullMethodName                  = "/api.shared.operations.SharedOperationsManage/DisableActivity"
+	SharedOperationsManage_AccessibleDetailActivity_FullMethodName         = "/api.shared.operations.SharedOperationsManage/AccessibleDetailActivity"
+	SharedOperationsManage_RestoreActivityCategory_FullMethodName          = "/api.shared.operations.SharedOperationsManage/RestoreActivityCategory"
+	SharedOperationsManage_AddActivityCategory_FullMethodName              = "/api.shared.operations.SharedOperationsManage/AddActivityCategory"
+	SharedOperationsManage_EditActivityCategory_FullMethodName             = "/api.shared.operations.SharedOperationsManage/EditActivityCategory"
+	SharedOperationsManage_DetailActivityCategory_FullMethodName           = "/api.shared.operations.SharedOperationsManage/DetailActivityCategory"
+	SharedOperationsManage_MultiActivityCategory_FullMethodName            = "/api.shared.operations.SharedOperationsManage/MultiActivityCategory"
+	SharedOperationsManage_DelActivityCategory_FullMethodName              = "/api.shared.operations.SharedOperationsManage/DelActivityCategory"
+	SharedOperationsManage_QueryOneActivityCategory_FullMethodName         = "/api.shared.operations.SharedOperationsManage/QueryOneActivityCategory"
+	SharedOperationsManage_QueryActivityCategory_FullMethodName            = "/api.shared.operations.SharedOperationsManage/QueryActivityCategory"
+	SharedOperationsManage_CountActivityCategory_FullMethodName            = "/api.shared.operations.SharedOperationsManage/CountActivityCategory"
+	SharedOperationsManage_ListActivityCategory_FullMethodName             = "/api.shared.operations.SharedOperationsManage/ListActivityCategory"
+	SharedOperationsManage_EnableActivityCategory_FullMethodName           = "/api.shared.operations.SharedOperationsManage/EnableActivityCategory"
+	SharedOperationsManage_DisableActivityCategory_FullMethodName          = "/api.shared.operations.SharedOperationsManage/DisableActivityCategory"
+	SharedOperationsManage_AccessibleDetailActivityCategory_FullMethodName = "/api.shared.operations.SharedOperationsManage/AccessibleDetailActivityCategory"
+	SharedOperationsManage_AccessibleAllActivityCategory_FullMethodName    = "/api.shared.operations.SharedOperationsManage/AccessibleAllActivityCategory"
+	SharedOperationsManage_AccessibleTreeActivityCategory_FullMethodName   = "/api.shared.operations.SharedOperationsManage/AccessibleTreeActivityCategory"
+	SharedOperationsManage_AccessibleListActivityCategory_FullMethodName   = "/api.shared.operations.SharedOperationsManage/AccessibleListActivityCategory"
+	SharedOperationsManage_DetailActivitySignups_FullMethodName            = "/api.shared.operations.SharedOperationsManage/DetailActivitySignups"
+	SharedOperationsManage_MultiActivitySignups_FullMethodName             = "/api.shared.operations.SharedOperationsManage/MultiActivitySignups"
+	SharedOperationsManage_QueryOneActivitySignups_FullMethodName          = "/api.shared.operations.SharedOperationsManage/QueryOneActivitySignups"
+	SharedOperationsManage_QueryActivitySignups_FullMethodName             = "/api.shared.operations.SharedOperationsManage/QueryActivitySignups"
+	SharedOperationsManage_CountActivitySignups_FullMethodName             = "/api.shared.operations.SharedOperationsManage/CountActivitySignups"
+	SharedOperationsManage_ListActivitySignups_FullMethodName              = "/api.shared.operations.SharedOperationsManage/ListActivitySignups"
+	SharedOperationsManage_MyDetailActivitySignups_FullMethodName          = "/api.shared.operations.SharedOperationsManage/MyDetailActivitySignups"
+	SharedOperationsManage_MyCountActivitySignups_FullMethodName           = "/api.shared.operations.SharedOperationsManage/MyCountActivitySignups"
+	SharedOperationsManage_MyListActivitySignups_FullMethodName            = "/api.shared.operations.SharedOperationsManage/MyListActivitySignups"
+	SharedOperationsManage_MyAddActivitySignups_FullMethodName             = "/api.shared.operations.SharedOperationsManage/MyAddActivitySignups"
+	SharedOperationsManage_MyDelActivitySignups_FullMethodName             = "/api.shared.operations.SharedOperationsManage/MyDelActivitySignups"
+	SharedOperationsManage_EditDataSchema_FullMethodName                   = "/api.shared.operations.SharedOperationsManage/EditDataSchema"
+	SharedOperationsManage_DetailDataSchema_FullMethodName                 = "/api.shared.operations.SharedOperationsManage/DetailDataSchema"
+	SharedOperationsManage_MultiDataSchema_FullMethodName                  = "/api.shared.operations.SharedOperationsManage/MultiDataSchema"
+	SharedOperationsManage_QueryOneDataSchema_FullMethodName               = "/api.shared.operations.SharedOperationsManage/QueryOneDataSchema"
+	SharedOperationsManage_QueryDataSchema_FullMethodName                  = "/api.shared.operations.SharedOperationsManage/QueryDataSchema"
+	SharedOperationsManage_CountDataSchema_FullMethodName                  = "/api.shared.operations.SharedOperationsManage/CountDataSchema"
+	SharedOperationsManage_ListDataSchema_FullMethodName                   = "/api.shared.operations.SharedOperationsManage/ListDataSchema"
+	SharedOperationsManage_EnableDataSchema_FullMethodName                 = "/api.shared.operations.SharedOperationsManage/EnableDataSchema"
+	SharedOperationsManage_DisableDataSchema_FullMethodName                = "/api.shared.operations.SharedOperationsManage/DisableDataSchema"
+	SharedOperationsManage_AddDataSchema_FullMethodName                    = "/api.shared.operations.SharedOperationsManage/AddDataSchema"
+	SharedOperationsManage_AddDataSchemaDraft_FullMethodName               = "/api.shared.operations.SharedOperationsManage/AddDataSchemaDraft"
+	SharedOperationsManage_EditDataSchemaDraft_FullMethodName              = "/api.shared.operations.SharedOperationsManage/EditDataSchemaDraft"
+	SharedOperationsManage_PublishDataSchemaDraft_FullMethodName           = "/api.shared.operations.SharedOperationsManage/PublishDataSchemaDraft"
+	SharedOperationsManage_DelDataSchemaDraft_FullMethodName               = "/api.shared.operations.SharedOperationsManage/DelDataSchemaDraft"
+	SharedOperationsManage_DeprecateDataSchemaVersion_FullMethodName       = "/api.shared.operations.SharedOperationsManage/DeprecateDataSchemaVersion"
+	SharedOperationsManage_ActivateDataSchemaVersion_FullMethodName        = "/api.shared.operations.SharedOperationsManage/ActivateDataSchemaVersion"
+	SharedOperationsManage_RestoreFormConf_FullMethodName                  = "/api.shared.operations.SharedOperationsManage/RestoreFormConf"
+	SharedOperationsManage_AddFormConf_FullMethodName                      = "/api.shared.operations.SharedOperationsManage/AddFormConf"
+	SharedOperationsManage_EditFormConf_FullMethodName                     = "/api.shared.operations.SharedOperationsManage/EditFormConf"
+	SharedOperationsManage_DetailFormConf_FullMethodName                   = "/api.shared.operations.SharedOperationsManage/DetailFormConf"
+	SharedOperationsManage_MultiFormConf_FullMethodName                    = "/api.shared.operations.SharedOperationsManage/MultiFormConf"
+	SharedOperationsManage_DelFormConf_FullMethodName                      = "/api.shared.operations.SharedOperationsManage/DelFormConf"
+	SharedOperationsManage_QueryOneFormConf_FullMethodName                 = "/api.shared.operations.SharedOperationsManage/QueryOneFormConf"
+	SharedOperationsManage_QueryFormConf_FullMethodName                    = "/api.shared.operations.SharedOperationsManage/QueryFormConf"
+	SharedOperationsManage_CountFormConf_FullMethodName                    = "/api.shared.operations.SharedOperationsManage/CountFormConf"
+	SharedOperationsManage_ListFormConf_FullMethodName                     = "/api.shared.operations.SharedOperationsManage/ListFormConf"
+	SharedOperationsManage_EnableFormConf_FullMethodName                   = "/api.shared.operations.SharedOperationsManage/EnableFormConf"
+	SharedOperationsManage_DisableFormConf_FullMethodName                  = "/api.shared.operations.SharedOperationsManage/DisableFormConf"
+	SharedOperationsManage_AccessibleDetailFormConf_FullMethodName         = "/api.shared.operations.SharedOperationsManage/AccessibleDetailFormConf"
+	SharedOperationsManage_AccessibleQueryOneFormConf_FullMethodName       = "/api.shared.operations.SharedOperationsManage/AccessibleQueryOneFormConf"
+	SharedOperationsManage_DetailFormData_FullMethodName                   = "/api.shared.operations.SharedOperationsManage/DetailFormData"
+	SharedOperationsManage_MultiFormData_FullMethodName                    = "/api.shared.operations.SharedOperationsManage/MultiFormData"
+	SharedOperationsManage_QueryOneFormData_FullMethodName                 = "/api.shared.operations.SharedOperationsManage/QueryOneFormData"
+	SharedOperationsManage_QueryFormData_FullMethodName                    = "/api.shared.operations.SharedOperationsManage/QueryFormData"
+	SharedOperationsManage_CountFormData_FullMethodName                    = "/api.shared.operations.SharedOperationsManage/CountFormData"
+	SharedOperationsManage_ListFormData_FullMethodName                     = "/api.shared.operations.SharedOperationsManage/ListFormData"
+	SharedOperationsManage_MyDetailFormData_FullMethodName                 = "/api.shared.operations.SharedOperationsManage/MyDetailFormData"
+	SharedOperationsManage_MyCountFormData_FullMethodName                  = "/api.shared.operations.SharedOperationsManage/MyCountFormData"
+	SharedOperationsManage_MyListFormData_FullMethodName                   = "/api.shared.operations.SharedOperationsManage/MyListFormData"
+	SharedOperationsManage_MyAddFormData_FullMethodName                    = "/api.shared.operations.SharedOperationsManage/MyAddFormData"
+	SharedOperationsManage_MyEditFormData_FullMethodName                   = "/api.shared.operations.SharedOperationsManage/MyEditFormData"
+	SharedOperationsManage_MyDelFormData_FullMethodName                    = "/api.shared.operations.SharedOperationsManage/MyDelFormData"
+	SharedOperationsManage_DetailSchemaVersion_FullMethodName              = "/api.shared.operations.SharedOperationsManage/DetailSchemaVersion"
+	SharedOperationsManage_MultiSchemaVersion_FullMethodName               = "/api.shared.operations.SharedOperationsManage/MultiSchemaVersion"
+	SharedOperationsManage_QueryOneSchemaVersion_FullMethodName            = "/api.shared.operations.SharedOperationsManage/QueryOneSchemaVersion"
+	SharedOperationsManage_QuerySchemaVersion_FullMethodName               = "/api.shared.operations.SharedOperationsManage/QuerySchemaVersion"
+	SharedOperationsManage_CountSchemaVersion_FullMethodName               = "/api.shared.operations.SharedOperationsManage/CountSchemaVersion"
+	SharedOperationsManage_ListSchemaVersion_FullMethodName                = "/api.shared.operations.SharedOperationsManage/ListSchemaVersion"
+	SharedOperationsManage_EditSchemaVersionMetadata_FullMethodName        = "/api.shared.operations.SharedOperationsManage/EditSchemaVersionMetadata"
 )
 
 // SharedOperationsManageClient is the client API for SharedOperationsManage service.
@@ -51,8 +122,76 @@ const (
 type SharedOperationsManageClient interface {
 	// 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 恢复活动归档
+	RestoreActivity(ctx context.Context, in *RestoreActivityRequest, opts ...grpc.CallOption) (*ActivityDetailReply, error)
+	// 添加活动
+	AddActivity(ctx context.Context, in *AddActivityRequest, opts ...grpc.CallOption) (*ActivityDetailReply, error)
+	// 编辑活动
+	EditActivity(ctx context.Context, in *EditActivityRequest, opts ...grpc.CallOption) (*ActivityDetailReply, error)
+	// 获取活动详情
+	DetailActivity(ctx context.Context, in *OneActivityRequest, opts ...grpc.CallOption) (*ActivityDetailReply, error)
+	// 获取多个活动详情
+	MultiActivity(ctx context.Context, in *MultiActivityRequest, opts ...grpc.CallOption) (*ActivityMultiReply, error)
+	// 批量删除活动
+	DelActivity(ctx context.Context, in *MultiActivityRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个活动
+	QueryOneActivity(ctx context.Context, in *QueryActivityRequest, opts ...grpc.CallOption) (*ActivityDetailReply, error)
+	// 查询活动
+	QueryActivity(ctx context.Context, in *QueryActivityRequest, opts ...grpc.CallOption) (*ActivityRowsReply, error)
+	// 查询活动数量
+	CountActivity(ctx context.Context, in *QueryActivityRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取活动列表
+	ListActivity(ctx context.Context, in *ListActivityRequest, opts ...grpc.CallOption) (*ActivityListReply, error)
+	// 批量启用活动
+	EnableActivity(ctx context.Context, in *MultiActivityRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用活动
+	DisableActivity(ctx context.Context, in *MultiActivityRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// [免权限] 读取可访问的活动
-	AccessibleDetailActivity(ctx context.Context, in *OneActivityRequest, opts ...grpc.CallOption) (*EntryView, error)
+	AccessibleDetailActivity(ctx context.Context, in *OneActivityRequest, opts ...grpc.CallOption) (*ActivityDetailReply, error)
+	// 恢复活动分类归档
+	RestoreActivityCategory(ctx context.Context, in *RestoreActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryDetailReply, error)
+	// 添加活动分类
+	AddActivityCategory(ctx context.Context, in *AddActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryDetailReply, error)
+	// 编辑活动分类
+	EditActivityCategory(ctx context.Context, in *EditActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryDetailReply, error)
+	// 获取活动分类详情
+	DetailActivityCategory(ctx context.Context, in *OneActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryDetailReply, error)
+	// 获取多个活动分类详情
+	MultiActivityCategory(ctx context.Context, in *MultiActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryMultiReply, error)
+	// 批量删除活动分类
+	DelActivityCategory(ctx context.Context, in *MultiActivityCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个活动分类
+	QueryOneActivityCategory(ctx context.Context, in *QueryActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryDetailReply, error)
+	// 查询活动分类
+	QueryActivityCategory(ctx context.Context, in *QueryActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryMultiReply, error)
+	// 查询活动分类数量
+	CountActivityCategory(ctx context.Context, in *QueryActivityCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取活动分类列表
+	ListActivityCategory(ctx context.Context, in *ListActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryListReply, error)
+	// 批量启用活动分类
+	EnableActivityCategory(ctx context.Context, in *MultiActivityCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用活动分类
+	DisableActivityCategory(ctx context.Context, in *MultiActivityCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// [免权限] 获取可访问的活动分类详情
+	AccessibleDetailActivityCategory(ctx context.Context, in *OneActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryDetailReply, error)
+	// [免权限] 获取指定租户的可访问活动分类
+	AccessibleAllActivityCategory(ctx context.Context, in *AccessibleAllActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryMultiReply, error)
+	// [免权限] 获取指定租户的可访问活动分类树
+	AccessibleTreeActivityCategory(ctx context.Context, in *AccessibleAllActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryTreeReply, error)
+	// [免权限] 获取可访问的活动分类列表
+	AccessibleListActivityCategory(ctx context.Context, in *ListActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryListReply, error)
+	// 获取活动报名详情
+	DetailActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsDetailReply, error)
+	// 获取多个活动报名详情
+	MultiActivitySignups(ctx context.Context, in *MultiActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsMultiReply, error)
+	// 查询单个活动报名
+	QueryOneActivitySignups(ctx context.Context, in *QueryActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsDetailReply, error)
+	// 查询活动报名
+	QueryActivitySignups(ctx context.Context, in *QueryActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsRowsReply, error)
+	// 查询活动报名数量
+	CountActivitySignups(ctx context.Context, in *QueryActivitySignupsRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取活动报名列表
+	ListActivitySignups(ctx context.Context, in *ListActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsListReply, error)
 	// [免权限] 获取我的活动报名详情
 	MyDetailActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsDetailReply, error)
 	// [免权限] 查询我的活动报名数量
@@ -61,6 +200,26 @@ type SharedOperationsManageClient interface {
 	MyListActivitySignups(ctx context.Context, in *ListActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsListReply, error)
 	// [免权限] 创建本人的活动报名
 	MyAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error)
+	// [免权限] 删除本人的活动报名
+	MyDelActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 编辑数据 Schema
+	EditDataSchema(ctx context.Context, in *EditDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 获取数据 Schema详情
+	DetailDataSchema(ctx context.Context, in *OneDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 获取多个数据 Schema详情
+	MultiDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaMultiReply, error)
+	// 查询单个数据 Schema
+	QueryOneDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 查询数据 Schema
+	QueryDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaRowsReply, error)
+	// 查询数据 Schema数量
+	CountDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取数据 Schema列表
+	ListDataSchema(ctx context.Context, in *ListDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaListReply, error)
+	// 批量启用数据 Schema
+	EnableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用数据 Schema
+	DisableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddDataSchema(ctx context.Context, in *AddDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
 	// 创建或克隆新草稿
@@ -75,16 +234,70 @@ type SharedOperationsManageClient interface {
 	DeprecateDataSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateDataSchemaVersion(ctx context.Context, in *ActivateDataSchemaVersionRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 恢复收集配置归档
+	RestoreFormConf(ctx context.Context, in *RestoreFormConfRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error)
+	// 添加收集配置
+	AddFormConf(ctx context.Context, in *AddFormConfRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error)
+	// 编辑收集配置
+	EditFormConf(ctx context.Context, in *EditFormConfRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error)
+	// 获取收集配置详情
+	DetailFormConf(ctx context.Context, in *OneFormConfRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error)
+	// 获取多个收集配置详情
+	MultiFormConf(ctx context.Context, in *MultiFormConfRequest, opts ...grpc.CallOption) (*FormConfMultiReply, error)
+	// 批量删除收集配置
+	DelFormConf(ctx context.Context, in *MultiFormConfRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个收集配置
+	QueryOneFormConf(ctx context.Context, in *QueryFormConfRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error)
+	// 查询收集配置
+	QueryFormConf(ctx context.Context, in *QueryFormConfRequest, opts ...grpc.CallOption) (*FormConfRowsReply, error)
+	// 查询收集配置数量
+	CountFormConf(ctx context.Context, in *QueryFormConfRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取收集配置列表
+	ListFormConf(ctx context.Context, in *ListFormConfRequest, opts ...grpc.CallOption) (*FormConfListReply, error)
+	// 批量启用收集配置
+	EnableFormConf(ctx context.Context, in *MultiFormConfRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用收集配置
+	DisableFormConf(ctx context.Context, in *MultiFormConfRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// [免权限] 读取可访问的收集配置
-	AccessibleDetailFormConf(ctx context.Context, in *OneFormConfRequest, opts ...grpc.CallOption) (*EntryView, error)
+	AccessibleDetailFormConf(ctx context.Context, in *OneFormConfRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error)
 	// [免权限] 读取可访问的收集配置
-	AccessibleQueryOneFormConf(ctx context.Context, in *FormConfNameRequest, opts ...grpc.CallOption) (*EntryView, error)
+	AccessibleQueryOneFormConf(ctx context.Context, in *FormConfNameRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error)
+	// 获取答卷详情
+	DetailFormData(ctx context.Context, in *OneFormDataRequest, opts ...grpc.CallOption) (*FormDataDetailReply, error)
+	// 获取多个答卷详情
+	MultiFormData(ctx context.Context, in *MultiFormDataRequest, opts ...grpc.CallOption) (*FormDataMultiReply, error)
+	// 查询单个答卷
+	QueryOneFormData(ctx context.Context, in *QueryFormDataRequest, opts ...grpc.CallOption) (*FormDataDetailReply, error)
+	// 查询答卷
+	QueryFormData(ctx context.Context, in *QueryFormDataRequest, opts ...grpc.CallOption) (*FormDataRowsReply, error)
+	// 查询答卷数量
+	CountFormData(ctx context.Context, in *QueryFormDataRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取答卷列表
+	ListFormData(ctx context.Context, in *ListFormDataRequest, opts ...grpc.CallOption) (*FormDataListReply, error)
 	// [免权限] 获取我的答卷详情
 	MyDetailFormData(ctx context.Context, in *OneFormDataRequest, opts ...grpc.CallOption) (*FormDataDetailReply, error)
 	// [免权限] 查询我的答卷数量
 	MyCountFormData(ctx context.Context, in *QueryFormDataRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// [免权限] 获取我的答卷列表
 	MyListFormData(ctx context.Context, in *ListFormDataRequest, opts ...grpc.CallOption) (*FormDataListReply, error)
+	// [免权限] 创建本人的答卷
+	MyAddFormData(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error)
+	// [免权限] 编辑本人的答卷
+	MyEditFormData(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error)
+	// [免权限] 删除本人的答卷
+	MyDelFormData(ctx context.Context, in *OneFormDataRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 获取Schema 版本详情
+	DetailSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error)
+	// 获取多个Schema 版本详情
+	MultiSchemaVersion(ctx context.Context, in *MultiSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionMultiReply, error)
+	// 查询单个Schema 版本
+	QueryOneSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error)
+	// 查询Schema 版本
+	QuerySchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionRowsReply, error)
+	// 查询Schema 版本数量
+	CountSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取Schema 版本列表
+	ListSchemaVersion(ctx context.Context, in *ListSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionListReply, error)
 	// 编辑版本控制元数据
 	EditSchemaVersionMetadata(ctx context.Context, in *EditSchemaVersionMetadataRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error)
 }
@@ -107,10 +320,350 @@ func (c *sharedOperationsManageClient) Health(ctx context.Context, in *emptypb.E
 	return out, nil
 }
 
-func (c *sharedOperationsManageClient) AccessibleDetailActivity(ctx context.Context, in *OneActivityRequest, opts ...grpc.CallOption) (*EntryView, error) {
+func (c *sharedOperationsManageClient) RestoreActivity(ctx context.Context, in *RestoreActivityRequest, opts ...grpc.CallOption) (*ActivityDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(EntryView)
+	out := new(ActivityDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_RestoreActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) AddActivity(ctx context.Context, in *AddActivityRequest, opts ...grpc.CallOption) (*ActivityDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_AddActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) EditActivity(ctx context.Context, in *EditActivityRequest, opts ...grpc.CallOption) (*ActivityDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_EditActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DetailActivity(ctx context.Context, in *OneActivityRequest, opts ...grpc.CallOption) (*ActivityDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DetailActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) MultiActivity(ctx context.Context, in *MultiActivityRequest, opts ...grpc.CallOption) (*ActivityMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityMultiReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_MultiActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DelActivity(ctx context.Context, in *MultiActivityRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DelActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryOneActivity(ctx context.Context, in *QueryActivityRequest, opts ...grpc.CallOption) (*ActivityDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryOneActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryActivity(ctx context.Context, in *QueryActivityRequest, opts ...grpc.CallOption) (*ActivityRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityRowsReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) CountActivity(ctx context.Context, in *QueryActivityRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_CountActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) ListActivity(ctx context.Context, in *ListActivityRequest, opts ...grpc.CallOption) (*ActivityListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityListReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_ListActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) EnableActivity(ctx context.Context, in *MultiActivityRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_EnableActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DisableActivity(ctx context.Context, in *MultiActivityRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DisableActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) AccessibleDetailActivity(ctx context.Context, in *OneActivityRequest, opts ...grpc.CallOption) (*ActivityDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityDetailReply)
 	err := c.cc.Invoke(ctx, SharedOperationsManage_AccessibleDetailActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) RestoreActivityCategory(ctx context.Context, in *RestoreActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityCategoryDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_RestoreActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) AddActivityCategory(ctx context.Context, in *AddActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityCategoryDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_AddActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) EditActivityCategory(ctx context.Context, in *EditActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityCategoryDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_EditActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DetailActivityCategory(ctx context.Context, in *OneActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityCategoryDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DetailActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) MultiActivityCategory(ctx context.Context, in *MultiActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityCategoryMultiReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_MultiActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DelActivityCategory(ctx context.Context, in *MultiActivityCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DelActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryOneActivityCategory(ctx context.Context, in *QueryActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityCategoryDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryOneActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryActivityCategory(ctx context.Context, in *QueryActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityCategoryMultiReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) CountActivityCategory(ctx context.Context, in *QueryActivityCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_CountActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) ListActivityCategory(ctx context.Context, in *ListActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityCategoryListReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_ListActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) EnableActivityCategory(ctx context.Context, in *MultiActivityCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_EnableActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DisableActivityCategory(ctx context.Context, in *MultiActivityCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DisableActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) AccessibleDetailActivityCategory(ctx context.Context, in *OneActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityCategoryDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_AccessibleDetailActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) AccessibleAllActivityCategory(ctx context.Context, in *AccessibleAllActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityCategoryMultiReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_AccessibleAllActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) AccessibleTreeActivityCategory(ctx context.Context, in *AccessibleAllActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryTreeReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityCategoryTreeReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_AccessibleTreeActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) AccessibleListActivityCategory(ctx context.Context, in *ListActivityCategoryRequest, opts ...grpc.CallOption) (*ActivityCategoryListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityCategoryListReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_AccessibleListActivityCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DetailActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivitySignupsDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DetailActivitySignups_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) MultiActivitySignups(ctx context.Context, in *MultiActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivitySignupsMultiReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_MultiActivitySignups_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryOneActivitySignups(ctx context.Context, in *QueryActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivitySignupsDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryOneActivitySignups_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryActivitySignups(ctx context.Context, in *QueryActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivitySignupsRowsReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryActivitySignups_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) CountActivitySignups(ctx context.Context, in *QueryActivitySignupsRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_CountActivitySignups_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) ListActivitySignups(ctx context.Context, in *ListActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivitySignupsListReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_ListActivitySignups_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -151,6 +704,106 @@ func (c *sharedOperationsManageClient) MyAddActivitySignups(ctx context.Context,
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AnswerView)
 	err := c.cc.Invoke(ctx, SharedOperationsManage_MyAddActivitySignups_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) MyDelActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_MyDelActivitySignups_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) EditDataSchema(ctx context.Context, in *EditDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_EditDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DetailDataSchema(ctx context.Context, in *OneDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DetailDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) MultiDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaMultiReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_MultiDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryOneDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryOneDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaRowsReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) CountDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_CountDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) ListDataSchema(ctx context.Context, in *ListDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaListReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_ListDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) EnableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_EnableDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DisableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DisableDataSchema_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -227,9 +880,129 @@ func (c *sharedOperationsManageClient) ActivateDataSchemaVersion(ctx context.Con
 	return out, nil
 }
 
-func (c *sharedOperationsManageClient) AccessibleDetailFormConf(ctx context.Context, in *OneFormConfRequest, opts ...grpc.CallOption) (*EntryView, error) {
+func (c *sharedOperationsManageClient) RestoreFormConf(ctx context.Context, in *RestoreFormConfRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(EntryView)
+	out := new(FormConfDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_RestoreFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) AddFormConf(ctx context.Context, in *AddFormConfRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormConfDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_AddFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) EditFormConf(ctx context.Context, in *EditFormConfRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormConfDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_EditFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DetailFormConf(ctx context.Context, in *OneFormConfRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormConfDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DetailFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) MultiFormConf(ctx context.Context, in *MultiFormConfRequest, opts ...grpc.CallOption) (*FormConfMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormConfMultiReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_MultiFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DelFormConf(ctx context.Context, in *MultiFormConfRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DelFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryOneFormConf(ctx context.Context, in *QueryFormConfRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormConfDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryOneFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryFormConf(ctx context.Context, in *QueryFormConfRequest, opts ...grpc.CallOption) (*FormConfRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormConfRowsReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) CountFormConf(ctx context.Context, in *QueryFormConfRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_CountFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) ListFormConf(ctx context.Context, in *ListFormConfRequest, opts ...grpc.CallOption) (*FormConfListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormConfListReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_ListFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) EnableFormConf(ctx context.Context, in *MultiFormConfRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_EnableFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DisableFormConf(ctx context.Context, in *MultiFormConfRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DisableFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) AccessibleDetailFormConf(ctx context.Context, in *OneFormConfRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormConfDetailReply)
 	err := c.cc.Invoke(ctx, SharedOperationsManage_AccessibleDetailFormConf_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -237,10 +1010,70 @@ func (c *sharedOperationsManageClient) AccessibleDetailFormConf(ctx context.Cont
 	return out, nil
 }
 
-func (c *sharedOperationsManageClient) AccessibleQueryOneFormConf(ctx context.Context, in *FormConfNameRequest, opts ...grpc.CallOption) (*EntryView, error) {
+func (c *sharedOperationsManageClient) AccessibleQueryOneFormConf(ctx context.Context, in *FormConfNameRequest, opts ...grpc.CallOption) (*FormConfDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(EntryView)
+	out := new(FormConfDetailReply)
 	err := c.cc.Invoke(ctx, SharedOperationsManage_AccessibleQueryOneFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DetailFormData(ctx context.Context, in *OneFormDataRequest, opts ...grpc.CallOption) (*FormDataDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormDataDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DetailFormData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) MultiFormData(ctx context.Context, in *MultiFormDataRequest, opts ...grpc.CallOption) (*FormDataMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormDataMultiReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_MultiFormData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryOneFormData(ctx context.Context, in *QueryFormDataRequest, opts ...grpc.CallOption) (*FormDataDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormDataDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryOneFormData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryFormData(ctx context.Context, in *QueryFormDataRequest, opts ...grpc.CallOption) (*FormDataRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormDataRowsReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryFormData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) CountFormData(ctx context.Context, in *QueryFormDataRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_CountFormData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) ListFormData(ctx context.Context, in *ListFormDataRequest, opts ...grpc.CallOption) (*FormDataListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormDataListReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_ListFormData_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -277,6 +1110,96 @@ func (c *sharedOperationsManageClient) MyListFormData(ctx context.Context, in *L
 	return out, nil
 }
 
+func (c *sharedOperationsManageClient) MyAddFormData(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnswerView)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_MyAddFormData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) MyEditFormData(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnswerView)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_MyEditFormData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) MyDelFormData(ctx context.Context, in *OneFormDataRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_MyDelFormData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DetailSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DetailSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) MultiSchemaVersion(ctx context.Context, in *MultiSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionMultiReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_MultiSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryOneSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryOneSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QuerySchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionRowsReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QuerySchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) CountSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_CountSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) ListSchemaVersion(ctx context.Context, in *ListSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionListReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_ListSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedOperationsManageClient) EditSchemaVersionMetadata(ctx context.Context, in *EditSchemaVersionMetadataRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SchemaVersionDetailReply)
@@ -293,8 +1216,76 @@ func (c *sharedOperationsManageClient) EditSchemaVersionMetadata(ctx context.Con
 type SharedOperationsManageServer interface {
 	// 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 恢复活动归档
+	RestoreActivity(context.Context, *RestoreActivityRequest) (*ActivityDetailReply, error)
+	// 添加活动
+	AddActivity(context.Context, *AddActivityRequest) (*ActivityDetailReply, error)
+	// 编辑活动
+	EditActivity(context.Context, *EditActivityRequest) (*ActivityDetailReply, error)
+	// 获取活动详情
+	DetailActivity(context.Context, *OneActivityRequest) (*ActivityDetailReply, error)
+	// 获取多个活动详情
+	MultiActivity(context.Context, *MultiActivityRequest) (*ActivityMultiReply, error)
+	// 批量删除活动
+	DelActivity(context.Context, *MultiActivityRequest) (*v1.BigNum, error)
+	// 查询单个活动
+	QueryOneActivity(context.Context, *QueryActivityRequest) (*ActivityDetailReply, error)
+	// 查询活动
+	QueryActivity(context.Context, *QueryActivityRequest) (*ActivityRowsReply, error)
+	// 查询活动数量
+	CountActivity(context.Context, *QueryActivityRequest) (*v1.BigNum, error)
+	// 获取活动列表
+	ListActivity(context.Context, *ListActivityRequest) (*ActivityListReply, error)
+	// 批量启用活动
+	EnableActivity(context.Context, *MultiActivityRequest) (*v1.BigNum, error)
+	// 批量禁用活动
+	DisableActivity(context.Context, *MultiActivityRequest) (*v1.BigNum, error)
 	// [免权限] 读取可访问的活动
-	AccessibleDetailActivity(context.Context, *OneActivityRequest) (*EntryView, error)
+	AccessibleDetailActivity(context.Context, *OneActivityRequest) (*ActivityDetailReply, error)
+	// 恢复活动分类归档
+	RestoreActivityCategory(context.Context, *RestoreActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
+	// 添加活动分类
+	AddActivityCategory(context.Context, *AddActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
+	// 编辑活动分类
+	EditActivityCategory(context.Context, *EditActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
+	// 获取活动分类详情
+	DetailActivityCategory(context.Context, *OneActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
+	// 获取多个活动分类详情
+	MultiActivityCategory(context.Context, *MultiActivityCategoryRequest) (*ActivityCategoryMultiReply, error)
+	// 批量删除活动分类
+	DelActivityCategory(context.Context, *MultiActivityCategoryRequest) (*v1.BigNum, error)
+	// 查询单个活动分类
+	QueryOneActivityCategory(context.Context, *QueryActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
+	// 查询活动分类
+	QueryActivityCategory(context.Context, *QueryActivityCategoryRequest) (*ActivityCategoryMultiReply, error)
+	// 查询活动分类数量
+	CountActivityCategory(context.Context, *QueryActivityCategoryRequest) (*v1.BigNum, error)
+	// 获取活动分类列表
+	ListActivityCategory(context.Context, *ListActivityCategoryRequest) (*ActivityCategoryListReply, error)
+	// 批量启用活动分类
+	EnableActivityCategory(context.Context, *MultiActivityCategoryRequest) (*v1.BigNum, error)
+	// 批量禁用活动分类
+	DisableActivityCategory(context.Context, *MultiActivityCategoryRequest) (*v1.BigNum, error)
+	// [免权限] 获取可访问的活动分类详情
+	AccessibleDetailActivityCategory(context.Context, *OneActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
+	// [免权限] 获取指定租户的可访问活动分类
+	AccessibleAllActivityCategory(context.Context, *AccessibleAllActivityCategoryRequest) (*ActivityCategoryMultiReply, error)
+	// [免权限] 获取指定租户的可访问活动分类树
+	AccessibleTreeActivityCategory(context.Context, *AccessibleAllActivityCategoryRequest) (*ActivityCategoryTreeReply, error)
+	// [免权限] 获取可访问的活动分类列表
+	AccessibleListActivityCategory(context.Context, *ListActivityCategoryRequest) (*ActivityCategoryListReply, error)
+	// 获取活动报名详情
+	DetailActivitySignups(context.Context, *OneActivitySignupsRequest) (*ActivitySignupsDetailReply, error)
+	// 获取多个活动报名详情
+	MultiActivitySignups(context.Context, *MultiActivitySignupsRequest) (*ActivitySignupsMultiReply, error)
+	// 查询单个活动报名
+	QueryOneActivitySignups(context.Context, *QueryActivitySignupsRequest) (*ActivitySignupsDetailReply, error)
+	// 查询活动报名
+	QueryActivitySignups(context.Context, *QueryActivitySignupsRequest) (*ActivitySignupsRowsReply, error)
+	// 查询活动报名数量
+	CountActivitySignups(context.Context, *QueryActivitySignupsRequest) (*v1.BigNum, error)
+	// 获取活动报名列表
+	ListActivitySignups(context.Context, *ListActivitySignupsRequest) (*ActivitySignupsListReply, error)
 	// [免权限] 获取我的活动报名详情
 	MyDetailActivitySignups(context.Context, *OneActivitySignupsRequest) (*ActivitySignupsDetailReply, error)
 	// [免权限] 查询我的活动报名数量
@@ -303,6 +1294,26 @@ type SharedOperationsManageServer interface {
 	MyListActivitySignups(context.Context, *ListActivitySignupsRequest) (*ActivitySignupsListReply, error)
 	// [免权限] 创建本人的活动报名
 	MyAddActivitySignups(context.Context, *AnswerInput) (*AnswerView, error)
+	// [免权限] 删除本人的活动报名
+	MyDelActivitySignups(context.Context, *OneActivitySignupsRequest) (*v1.Bool, error)
+	// 编辑数据 Schema
+	EditDataSchema(context.Context, *EditDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// 获取数据 Schema详情
+	DetailDataSchema(context.Context, *OneDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// 获取多个数据 Schema详情
+	MultiDataSchema(context.Context, *MultiDataSchemaRequest) (*DataSchemaMultiReply, error)
+	// 查询单个数据 Schema
+	QueryOneDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// 查询数据 Schema
+	QueryDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaRowsReply, error)
+	// 查询数据 Schema数量
+	CountDataSchema(context.Context, *QueryDataSchemaRequest) (*v1.BigNum, error)
+	// 获取数据 Schema列表
+	ListDataSchema(context.Context, *ListDataSchemaRequest) (*DataSchemaListReply, error)
+	// 批量启用数据 Schema
+	EnableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
+	// 批量禁用数据 Schema
+	DisableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddDataSchema(context.Context, *AddDataSchemaRequest) (*DataSchemaDetailReply, error)
 	// 创建或克隆新草稿
@@ -317,16 +1328,70 @@ type SharedOperationsManageServer interface {
 	DeprecateDataSchemaVersion(context.Context, *OneSchemaVersionRequest) (*DataSchemaDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateDataSchemaVersion(context.Context, *ActivateDataSchemaVersionRequest) (*DataSchemaDetailReply, error)
+	// 恢复收集配置归档
+	RestoreFormConf(context.Context, *RestoreFormConfRequest) (*FormConfDetailReply, error)
+	// 添加收集配置
+	AddFormConf(context.Context, *AddFormConfRequest) (*FormConfDetailReply, error)
+	// 编辑收集配置
+	EditFormConf(context.Context, *EditFormConfRequest) (*FormConfDetailReply, error)
+	// 获取收集配置详情
+	DetailFormConf(context.Context, *OneFormConfRequest) (*FormConfDetailReply, error)
+	// 获取多个收集配置详情
+	MultiFormConf(context.Context, *MultiFormConfRequest) (*FormConfMultiReply, error)
+	// 批量删除收集配置
+	DelFormConf(context.Context, *MultiFormConfRequest) (*v1.BigNum, error)
+	// 查询单个收集配置
+	QueryOneFormConf(context.Context, *QueryFormConfRequest) (*FormConfDetailReply, error)
+	// 查询收集配置
+	QueryFormConf(context.Context, *QueryFormConfRequest) (*FormConfRowsReply, error)
+	// 查询收集配置数量
+	CountFormConf(context.Context, *QueryFormConfRequest) (*v1.BigNum, error)
+	// 获取收集配置列表
+	ListFormConf(context.Context, *ListFormConfRequest) (*FormConfListReply, error)
+	// 批量启用收集配置
+	EnableFormConf(context.Context, *MultiFormConfRequest) (*v1.BigNum, error)
+	// 批量禁用收集配置
+	DisableFormConf(context.Context, *MultiFormConfRequest) (*v1.BigNum, error)
 	// [免权限] 读取可访问的收集配置
-	AccessibleDetailFormConf(context.Context, *OneFormConfRequest) (*EntryView, error)
+	AccessibleDetailFormConf(context.Context, *OneFormConfRequest) (*FormConfDetailReply, error)
 	// [免权限] 读取可访问的收集配置
-	AccessibleQueryOneFormConf(context.Context, *FormConfNameRequest) (*EntryView, error)
+	AccessibleQueryOneFormConf(context.Context, *FormConfNameRequest) (*FormConfDetailReply, error)
+	// 获取答卷详情
+	DetailFormData(context.Context, *OneFormDataRequest) (*FormDataDetailReply, error)
+	// 获取多个答卷详情
+	MultiFormData(context.Context, *MultiFormDataRequest) (*FormDataMultiReply, error)
+	// 查询单个答卷
+	QueryOneFormData(context.Context, *QueryFormDataRequest) (*FormDataDetailReply, error)
+	// 查询答卷
+	QueryFormData(context.Context, *QueryFormDataRequest) (*FormDataRowsReply, error)
+	// 查询答卷数量
+	CountFormData(context.Context, *QueryFormDataRequest) (*v1.BigNum, error)
+	// 获取答卷列表
+	ListFormData(context.Context, *ListFormDataRequest) (*FormDataListReply, error)
 	// [免权限] 获取我的答卷详情
 	MyDetailFormData(context.Context, *OneFormDataRequest) (*FormDataDetailReply, error)
 	// [免权限] 查询我的答卷数量
 	MyCountFormData(context.Context, *QueryFormDataRequest) (*v1.BigNum, error)
 	// [免权限] 获取我的答卷列表
 	MyListFormData(context.Context, *ListFormDataRequest) (*FormDataListReply, error)
+	// [免权限] 创建本人的答卷
+	MyAddFormData(context.Context, *AnswerInput) (*AnswerView, error)
+	// [免权限] 编辑本人的答卷
+	MyEditFormData(context.Context, *AnswerInput) (*AnswerView, error)
+	// [免权限] 删除本人的答卷
+	MyDelFormData(context.Context, *OneFormDataRequest) (*v1.Bool, error)
+	// 获取Schema 版本详情
+	DetailSchemaVersion(context.Context, *OneSchemaVersionRequest) (*SchemaVersionDetailReply, error)
+	// 获取多个Schema 版本详情
+	MultiSchemaVersion(context.Context, *MultiSchemaVersionRequest) (*SchemaVersionMultiReply, error)
+	// 查询单个Schema 版本
+	QueryOneSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionDetailReply, error)
+	// 查询Schema 版本
+	QuerySchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionRowsReply, error)
+	// 查询Schema 版本数量
+	CountSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*v1.BigNum, error)
+	// 获取Schema 版本列表
+	ListSchemaVersion(context.Context, *ListSchemaVersionRequest) (*SchemaVersionListReply, error)
 	// 编辑版本控制元数据
 	EditSchemaVersionMetadata(context.Context, *EditSchemaVersionMetadataRequest) (*SchemaVersionDetailReply, error)
 	mustEmbedUnimplementedSharedOperationsManageServer()
@@ -342,8 +1407,110 @@ type UnimplementedSharedOperationsManageServer struct{}
 func (UnimplementedSharedOperationsManageServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
 }
-func (UnimplementedSharedOperationsManageServer) AccessibleDetailActivity(context.Context, *OneActivityRequest) (*EntryView, error) {
+func (UnimplementedSharedOperationsManageServer) RestoreActivity(context.Context, *RestoreActivityRequest) (*ActivityDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreActivity not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) AddActivity(context.Context, *AddActivityRequest) (*ActivityDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddActivity not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) EditActivity(context.Context, *EditActivityRequest) (*ActivityDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditActivity not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DetailActivity(context.Context, *OneActivityRequest) (*ActivityDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailActivity not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) MultiActivity(context.Context, *MultiActivityRequest) (*ActivityMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiActivity not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DelActivity(context.Context, *MultiActivityRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelActivity not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryOneActivity(context.Context, *QueryActivityRequest) (*ActivityDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneActivity not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryActivity(context.Context, *QueryActivityRequest) (*ActivityRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryActivity not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) CountActivity(context.Context, *QueryActivityRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountActivity not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) ListActivity(context.Context, *ListActivityRequest) (*ActivityListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListActivity not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) EnableActivity(context.Context, *MultiActivityRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableActivity not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DisableActivity(context.Context, *MultiActivityRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableActivity not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) AccessibleDetailActivity(context.Context, *OneActivityRequest) (*ActivityDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AccessibleDetailActivity not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) RestoreActivityCategory(context.Context, *RestoreActivityCategoryRequest) (*ActivityCategoryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) AddActivityCategory(context.Context, *AddActivityCategoryRequest) (*ActivityCategoryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) EditActivityCategory(context.Context, *EditActivityCategoryRequest) (*ActivityCategoryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DetailActivityCategory(context.Context, *OneActivityCategoryRequest) (*ActivityCategoryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) MultiActivityCategory(context.Context, *MultiActivityCategoryRequest) (*ActivityCategoryMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DelActivityCategory(context.Context, *MultiActivityCategoryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryOneActivityCategory(context.Context, *QueryActivityCategoryRequest) (*ActivityCategoryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryActivityCategory(context.Context, *QueryActivityCategoryRequest) (*ActivityCategoryMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) CountActivityCategory(context.Context, *QueryActivityCategoryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) ListActivityCategory(context.Context, *ListActivityCategoryRequest) (*ActivityCategoryListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) EnableActivityCategory(context.Context, *MultiActivityCategoryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DisableActivityCategory(context.Context, *MultiActivityCategoryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) AccessibleDetailActivityCategory(context.Context, *OneActivityCategoryRequest) (*ActivityCategoryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleDetailActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) AccessibleAllActivityCategory(context.Context, *AccessibleAllActivityCategoryRequest) (*ActivityCategoryMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleAllActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) AccessibleTreeActivityCategory(context.Context, *AccessibleAllActivityCategoryRequest) (*ActivityCategoryTreeReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleTreeActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) AccessibleListActivityCategory(context.Context, *ListActivityCategoryRequest) (*ActivityCategoryListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleListActivityCategory not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DetailActivitySignups(context.Context, *OneActivitySignupsRequest) (*ActivitySignupsDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailActivitySignups not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) MultiActivitySignups(context.Context, *MultiActivitySignupsRequest) (*ActivitySignupsMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiActivitySignups not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryOneActivitySignups(context.Context, *QueryActivitySignupsRequest) (*ActivitySignupsDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneActivitySignups not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryActivitySignups(context.Context, *QueryActivitySignupsRequest) (*ActivitySignupsRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryActivitySignups not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) CountActivitySignups(context.Context, *QueryActivitySignupsRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountActivitySignups not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) ListActivitySignups(context.Context, *ListActivitySignupsRequest) (*ActivitySignupsListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListActivitySignups not implemented")
 }
 func (UnimplementedSharedOperationsManageServer) MyDetailActivitySignups(context.Context, *OneActivitySignupsRequest) (*ActivitySignupsDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MyDetailActivitySignups not implemented")
@@ -356,6 +1523,36 @@ func (UnimplementedSharedOperationsManageServer) MyListActivitySignups(context.C
 }
 func (UnimplementedSharedOperationsManageServer) MyAddActivitySignups(context.Context, *AnswerInput) (*AnswerView, error) {
 	return nil, status.Error(codes.Unimplemented, "method MyAddActivitySignups not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) MyDelActivitySignups(context.Context, *OneActivitySignupsRequest) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method MyDelActivitySignups not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) EditDataSchema(context.Context, *EditDataSchemaRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditDataSchema not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DetailDataSchema(context.Context, *OneDataSchemaRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailDataSchema not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) MultiDataSchema(context.Context, *MultiDataSchemaRequest) (*DataSchemaMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiDataSchema not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryOneDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneDataSchema not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryDataSchema not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) CountDataSchema(context.Context, *QueryDataSchemaRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountDataSchema not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) ListDataSchema(context.Context, *ListDataSchemaRequest) (*DataSchemaListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDataSchema not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) EnableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableDataSchema not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DisableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableDataSchema not implemented")
 }
 func (UnimplementedSharedOperationsManageServer) AddDataSchema(context.Context, *AddDataSchemaRequest) (*DataSchemaDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddDataSchema not implemented")
@@ -378,11 +1575,65 @@ func (UnimplementedSharedOperationsManageServer) DeprecateDataSchemaVersion(cont
 func (UnimplementedSharedOperationsManageServer) ActivateDataSchemaVersion(context.Context, *ActivateDataSchemaVersionRequest) (*DataSchemaDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ActivateDataSchemaVersion not implemented")
 }
-func (UnimplementedSharedOperationsManageServer) AccessibleDetailFormConf(context.Context, *OneFormConfRequest) (*EntryView, error) {
+func (UnimplementedSharedOperationsManageServer) RestoreFormConf(context.Context, *RestoreFormConfRequest) (*FormConfDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreFormConf not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) AddFormConf(context.Context, *AddFormConfRequest) (*FormConfDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddFormConf not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) EditFormConf(context.Context, *EditFormConfRequest) (*FormConfDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditFormConf not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DetailFormConf(context.Context, *OneFormConfRequest) (*FormConfDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailFormConf not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) MultiFormConf(context.Context, *MultiFormConfRequest) (*FormConfMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiFormConf not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DelFormConf(context.Context, *MultiFormConfRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelFormConf not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryOneFormConf(context.Context, *QueryFormConfRequest) (*FormConfDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneFormConf not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryFormConf(context.Context, *QueryFormConfRequest) (*FormConfRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryFormConf not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) CountFormConf(context.Context, *QueryFormConfRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountFormConf not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) ListFormConf(context.Context, *ListFormConfRequest) (*FormConfListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListFormConf not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) EnableFormConf(context.Context, *MultiFormConfRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableFormConf not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DisableFormConf(context.Context, *MultiFormConfRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableFormConf not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) AccessibleDetailFormConf(context.Context, *OneFormConfRequest) (*FormConfDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AccessibleDetailFormConf not implemented")
 }
-func (UnimplementedSharedOperationsManageServer) AccessibleQueryOneFormConf(context.Context, *FormConfNameRequest) (*EntryView, error) {
+func (UnimplementedSharedOperationsManageServer) AccessibleQueryOneFormConf(context.Context, *FormConfNameRequest) (*FormConfDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AccessibleQueryOneFormConf not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DetailFormData(context.Context, *OneFormDataRequest) (*FormDataDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailFormData not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) MultiFormData(context.Context, *MultiFormDataRequest) (*FormDataMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiFormData not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryOneFormData(context.Context, *QueryFormDataRequest) (*FormDataDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneFormData not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryFormData(context.Context, *QueryFormDataRequest) (*FormDataRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryFormData not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) CountFormData(context.Context, *QueryFormDataRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountFormData not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) ListFormData(context.Context, *ListFormDataRequest) (*FormDataListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListFormData not implemented")
 }
 func (UnimplementedSharedOperationsManageServer) MyDetailFormData(context.Context, *OneFormDataRequest) (*FormDataDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MyDetailFormData not implemented")
@@ -392,6 +1643,33 @@ func (UnimplementedSharedOperationsManageServer) MyCountFormData(context.Context
 }
 func (UnimplementedSharedOperationsManageServer) MyListFormData(context.Context, *ListFormDataRequest) (*FormDataListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MyListFormData not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) MyAddFormData(context.Context, *AnswerInput) (*AnswerView, error) {
+	return nil, status.Error(codes.Unimplemented, "method MyAddFormData not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) MyEditFormData(context.Context, *AnswerInput) (*AnswerView, error) {
+	return nil, status.Error(codes.Unimplemented, "method MyEditFormData not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) MyDelFormData(context.Context, *OneFormDataRequest) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method MyDelFormData not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DetailSchemaVersion(context.Context, *OneSchemaVersionRequest) (*SchemaVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailSchemaVersion not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) MultiSchemaVersion(context.Context, *MultiSchemaVersionRequest) (*SchemaVersionMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiSchemaVersion not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryOneSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneSchemaVersion not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QuerySchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QuerySchemaVersion not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) CountSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountSchemaVersion not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) ListSchemaVersion(context.Context, *ListSchemaVersionRequest) (*SchemaVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSchemaVersion not implemented")
 }
 func (UnimplementedSharedOperationsManageServer) EditSchemaVersionMetadata(context.Context, *EditSchemaVersionMetadataRequest) (*SchemaVersionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditSchemaVersionMetadata not implemented")
@@ -436,6 +1714,222 @@ func _SharedOperationsManage_Health_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedOperationsManage_RestoreActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).RestoreActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_RestoreActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).RestoreActivity(ctx, req.(*RestoreActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_AddActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).AddActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_AddActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).AddActivity(ctx, req.(*AddActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_EditActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).EditActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_EditActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).EditActivity(ctx, req.(*EditActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DetailActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DetailActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DetailActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DetailActivity(ctx, req.(*OneActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_MultiActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).MultiActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_MultiActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).MultiActivity(ctx, req.(*MultiActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DelActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DelActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DelActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DelActivity(ctx, req.(*MultiActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryOneActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryOneActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryOneActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryOneActivity(ctx, req.(*QueryActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryActivity(ctx, req.(*QueryActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_CountActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).CountActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_CountActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).CountActivity(ctx, req.(*QueryActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_ListActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).ListActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_ListActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).ListActivity(ctx, req.(*ListActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_EnableActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).EnableActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_EnableActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).EnableActivity(ctx, req.(*MultiActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DisableActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DisableActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DisableActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DisableActivity(ctx, req.(*MultiActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedOperationsManage_AccessibleDetailActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OneActivityRequest)
 	if err := dec(in); err != nil {
@@ -450,6 +1944,402 @@ func _SharedOperationsManage_AccessibleDetailActivity_Handler(srv interface{}, c
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedOperationsManageServer).AccessibleDetailActivity(ctx, req.(*OneActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_RestoreActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).RestoreActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_RestoreActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).RestoreActivityCategory(ctx, req.(*RestoreActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_AddActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).AddActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_AddActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).AddActivityCategory(ctx, req.(*AddActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_EditActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).EditActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_EditActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).EditActivityCategory(ctx, req.(*EditActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DetailActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DetailActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DetailActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DetailActivityCategory(ctx, req.(*OneActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_MultiActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).MultiActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_MultiActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).MultiActivityCategory(ctx, req.(*MultiActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DelActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DelActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DelActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DelActivityCategory(ctx, req.(*MultiActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryOneActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryOneActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryOneActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryOneActivityCategory(ctx, req.(*QueryActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryActivityCategory(ctx, req.(*QueryActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_CountActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).CountActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_CountActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).CountActivityCategory(ctx, req.(*QueryActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_ListActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).ListActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_ListActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).ListActivityCategory(ctx, req.(*ListActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_EnableActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).EnableActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_EnableActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).EnableActivityCategory(ctx, req.(*MultiActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DisableActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DisableActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DisableActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DisableActivityCategory(ctx, req.(*MultiActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_AccessibleDetailActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).AccessibleDetailActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_AccessibleDetailActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).AccessibleDetailActivityCategory(ctx, req.(*OneActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_AccessibleAllActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AccessibleAllActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).AccessibleAllActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_AccessibleAllActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).AccessibleAllActivityCategory(ctx, req.(*AccessibleAllActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_AccessibleTreeActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AccessibleAllActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).AccessibleTreeActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_AccessibleTreeActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).AccessibleTreeActivityCategory(ctx, req.(*AccessibleAllActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_AccessibleListActivityCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListActivityCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).AccessibleListActivityCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_AccessibleListActivityCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).AccessibleListActivityCategory(ctx, req.(*ListActivityCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DetailActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneActivitySignupsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DetailActivitySignups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DetailActivitySignups_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DetailActivitySignups(ctx, req.(*OneActivitySignupsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_MultiActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiActivitySignupsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).MultiActivitySignups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_MultiActivitySignups_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).MultiActivitySignups(ctx, req.(*MultiActivitySignupsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryOneActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryActivitySignupsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryOneActivitySignups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryOneActivitySignups_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryOneActivitySignups(ctx, req.(*QueryActivitySignupsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryActivitySignupsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryActivitySignups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryActivitySignups_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryActivitySignups(ctx, req.(*QueryActivitySignupsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_CountActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryActivitySignupsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).CountActivitySignups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_CountActivitySignups_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).CountActivitySignups(ctx, req.(*QueryActivitySignupsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_ListActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListActivitySignupsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).ListActivitySignups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_ListActivitySignups_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).ListActivitySignups(ctx, req.(*ListActivitySignupsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -522,6 +2412,186 @@ func _SharedOperationsManage_MyAddActivitySignups_Handler(srv interface{}, ctx c
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedOperationsManageServer).MyAddActivitySignups(ctx, req.(*AnswerInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_MyDelActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneActivitySignupsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).MyDelActivitySignups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_MyDelActivitySignups_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).MyDelActivitySignups(ctx, req.(*OneActivitySignupsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_EditDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).EditDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_EditDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).EditDataSchema(ctx, req.(*EditDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DetailDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DetailDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DetailDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DetailDataSchema(ctx, req.(*OneDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_MultiDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).MultiDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_MultiDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).MultiDataSchema(ctx, req.(*MultiDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryOneDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryOneDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryOneDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryOneDataSchema(ctx, req.(*QueryDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryDataSchema(ctx, req.(*QueryDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_CountDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).CountDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_CountDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).CountDataSchema(ctx, req.(*QueryDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_ListDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).ListDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_ListDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).ListDataSchema(ctx, req.(*ListDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_EnableDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).EnableDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_EnableDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).EnableDataSchema(ctx, req.(*MultiDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DisableDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DisableDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DisableDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DisableDataSchema(ctx, req.(*MultiDataSchemaRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -652,6 +2722,222 @@ func _SharedOperationsManage_ActivateDataSchemaVersion_Handler(srv interface{}, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedOperationsManage_RestoreFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreFormConfRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).RestoreFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_RestoreFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).RestoreFormConf(ctx, req.(*RestoreFormConfRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_AddFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddFormConfRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).AddFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_AddFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).AddFormConf(ctx, req.(*AddFormConfRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_EditFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditFormConfRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).EditFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_EditFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).EditFormConf(ctx, req.(*EditFormConfRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DetailFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneFormConfRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DetailFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DetailFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DetailFormConf(ctx, req.(*OneFormConfRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_MultiFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiFormConfRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).MultiFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_MultiFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).MultiFormConf(ctx, req.(*MultiFormConfRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DelFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiFormConfRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DelFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DelFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DelFormConf(ctx, req.(*MultiFormConfRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryOneFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryFormConfRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryOneFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryOneFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryOneFormConf(ctx, req.(*QueryFormConfRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryFormConfRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryFormConf(ctx, req.(*QueryFormConfRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_CountFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryFormConfRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).CountFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_CountFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).CountFormConf(ctx, req.(*QueryFormConfRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_ListFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListFormConfRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).ListFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_ListFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).ListFormConf(ctx, req.(*ListFormConfRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_EnableFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiFormConfRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).EnableFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_EnableFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).EnableFormConf(ctx, req.(*MultiFormConfRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DisableFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiFormConfRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DisableFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DisableFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DisableFormConf(ctx, req.(*MultiFormConfRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedOperationsManage_AccessibleDetailFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OneFormConfRequest)
 	if err := dec(in); err != nil {
@@ -684,6 +2970,114 @@ func _SharedOperationsManage_AccessibleQueryOneFormConf_Handler(srv interface{},
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedOperationsManageServer).AccessibleQueryOneFormConf(ctx, req.(*FormConfNameRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DetailFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneFormDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DetailFormData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DetailFormData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DetailFormData(ctx, req.(*OneFormDataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_MultiFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiFormDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).MultiFormData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_MultiFormData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).MultiFormData(ctx, req.(*MultiFormDataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryOneFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryFormDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryOneFormData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryOneFormData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryOneFormData(ctx, req.(*QueryFormDataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryFormDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryFormData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryFormData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryFormData(ctx, req.(*QueryFormDataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_CountFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryFormDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).CountFormData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_CountFormData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).CountFormData(ctx, req.(*QueryFormDataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_ListFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListFormDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).ListFormData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_ListFormData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).ListFormData(ctx, req.(*ListFormDataRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -742,6 +3136,168 @@ func _SharedOperationsManage_MyListFormData_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedOperationsManage_MyAddFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnswerInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).MyAddFormData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_MyAddFormData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).MyAddFormData(ctx, req.(*AnswerInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_MyEditFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnswerInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).MyEditFormData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_MyEditFormData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).MyEditFormData(ctx, req.(*AnswerInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_MyDelFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneFormDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).MyDelFormData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_MyDelFormData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).MyDelFormData(ctx, req.(*OneFormDataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DetailSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneSchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DetailSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DetailSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DetailSchemaVersion(ctx, req.(*OneSchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_MultiSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiSchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).MultiSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_MultiSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).MultiSchemaVersion(ctx, req.(*MultiSchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryOneSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuerySchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryOneSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryOneSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryOneSchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QuerySchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuerySchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QuerySchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QuerySchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QuerySchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_CountSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuerySchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).CountSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_CountSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).CountSchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_ListSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).ListSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_ListSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).ListSchemaVersion(ctx, req.(*ListSchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedOperationsManage_EditSchemaVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditSchemaVersionMetadataRequest)
 	if err := dec(in); err != nil {
@@ -772,8 +3328,144 @@ var SharedOperationsManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedOperationsManage_Health_Handler,
 		},
 		{
+			MethodName: "RestoreActivity",
+			Handler:    _SharedOperationsManage_RestoreActivity_Handler,
+		},
+		{
+			MethodName: "AddActivity",
+			Handler:    _SharedOperationsManage_AddActivity_Handler,
+		},
+		{
+			MethodName: "EditActivity",
+			Handler:    _SharedOperationsManage_EditActivity_Handler,
+		},
+		{
+			MethodName: "DetailActivity",
+			Handler:    _SharedOperationsManage_DetailActivity_Handler,
+		},
+		{
+			MethodName: "MultiActivity",
+			Handler:    _SharedOperationsManage_MultiActivity_Handler,
+		},
+		{
+			MethodName: "DelActivity",
+			Handler:    _SharedOperationsManage_DelActivity_Handler,
+		},
+		{
+			MethodName: "QueryOneActivity",
+			Handler:    _SharedOperationsManage_QueryOneActivity_Handler,
+		},
+		{
+			MethodName: "QueryActivity",
+			Handler:    _SharedOperationsManage_QueryActivity_Handler,
+		},
+		{
+			MethodName: "CountActivity",
+			Handler:    _SharedOperationsManage_CountActivity_Handler,
+		},
+		{
+			MethodName: "ListActivity",
+			Handler:    _SharedOperationsManage_ListActivity_Handler,
+		},
+		{
+			MethodName: "EnableActivity",
+			Handler:    _SharedOperationsManage_EnableActivity_Handler,
+		},
+		{
+			MethodName: "DisableActivity",
+			Handler:    _SharedOperationsManage_DisableActivity_Handler,
+		},
+		{
 			MethodName: "AccessibleDetailActivity",
 			Handler:    _SharedOperationsManage_AccessibleDetailActivity_Handler,
+		},
+		{
+			MethodName: "RestoreActivityCategory",
+			Handler:    _SharedOperationsManage_RestoreActivityCategory_Handler,
+		},
+		{
+			MethodName: "AddActivityCategory",
+			Handler:    _SharedOperationsManage_AddActivityCategory_Handler,
+		},
+		{
+			MethodName: "EditActivityCategory",
+			Handler:    _SharedOperationsManage_EditActivityCategory_Handler,
+		},
+		{
+			MethodName: "DetailActivityCategory",
+			Handler:    _SharedOperationsManage_DetailActivityCategory_Handler,
+		},
+		{
+			MethodName: "MultiActivityCategory",
+			Handler:    _SharedOperationsManage_MultiActivityCategory_Handler,
+		},
+		{
+			MethodName: "DelActivityCategory",
+			Handler:    _SharedOperationsManage_DelActivityCategory_Handler,
+		},
+		{
+			MethodName: "QueryOneActivityCategory",
+			Handler:    _SharedOperationsManage_QueryOneActivityCategory_Handler,
+		},
+		{
+			MethodName: "QueryActivityCategory",
+			Handler:    _SharedOperationsManage_QueryActivityCategory_Handler,
+		},
+		{
+			MethodName: "CountActivityCategory",
+			Handler:    _SharedOperationsManage_CountActivityCategory_Handler,
+		},
+		{
+			MethodName: "ListActivityCategory",
+			Handler:    _SharedOperationsManage_ListActivityCategory_Handler,
+		},
+		{
+			MethodName: "EnableActivityCategory",
+			Handler:    _SharedOperationsManage_EnableActivityCategory_Handler,
+		},
+		{
+			MethodName: "DisableActivityCategory",
+			Handler:    _SharedOperationsManage_DisableActivityCategory_Handler,
+		},
+		{
+			MethodName: "AccessibleDetailActivityCategory",
+			Handler:    _SharedOperationsManage_AccessibleDetailActivityCategory_Handler,
+		},
+		{
+			MethodName: "AccessibleAllActivityCategory",
+			Handler:    _SharedOperationsManage_AccessibleAllActivityCategory_Handler,
+		},
+		{
+			MethodName: "AccessibleTreeActivityCategory",
+			Handler:    _SharedOperationsManage_AccessibleTreeActivityCategory_Handler,
+		},
+		{
+			MethodName: "AccessibleListActivityCategory",
+			Handler:    _SharedOperationsManage_AccessibleListActivityCategory_Handler,
+		},
+		{
+			MethodName: "DetailActivitySignups",
+			Handler:    _SharedOperationsManage_DetailActivitySignups_Handler,
+		},
+		{
+			MethodName: "MultiActivitySignups",
+			Handler:    _SharedOperationsManage_MultiActivitySignups_Handler,
+		},
+		{
+			MethodName: "QueryOneActivitySignups",
+			Handler:    _SharedOperationsManage_QueryOneActivitySignups_Handler,
+		},
+		{
+			MethodName: "QueryActivitySignups",
+			Handler:    _SharedOperationsManage_QueryActivitySignups_Handler,
+		},
+		{
+			MethodName: "CountActivitySignups",
+			Handler:    _SharedOperationsManage_CountActivitySignups_Handler,
+		},
+		{
+			MethodName: "ListActivitySignups",
+			Handler:    _SharedOperationsManage_ListActivitySignups_Handler,
 		},
 		{
 			MethodName: "MyDetailActivitySignups",
@@ -790,6 +3482,46 @@ var SharedOperationsManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MyAddActivitySignups",
 			Handler:    _SharedOperationsManage_MyAddActivitySignups_Handler,
+		},
+		{
+			MethodName: "MyDelActivitySignups",
+			Handler:    _SharedOperationsManage_MyDelActivitySignups_Handler,
+		},
+		{
+			MethodName: "EditDataSchema",
+			Handler:    _SharedOperationsManage_EditDataSchema_Handler,
+		},
+		{
+			MethodName: "DetailDataSchema",
+			Handler:    _SharedOperationsManage_DetailDataSchema_Handler,
+		},
+		{
+			MethodName: "MultiDataSchema",
+			Handler:    _SharedOperationsManage_MultiDataSchema_Handler,
+		},
+		{
+			MethodName: "QueryOneDataSchema",
+			Handler:    _SharedOperationsManage_QueryOneDataSchema_Handler,
+		},
+		{
+			MethodName: "QueryDataSchema",
+			Handler:    _SharedOperationsManage_QueryDataSchema_Handler,
+		},
+		{
+			MethodName: "CountDataSchema",
+			Handler:    _SharedOperationsManage_CountDataSchema_Handler,
+		},
+		{
+			MethodName: "ListDataSchema",
+			Handler:    _SharedOperationsManage_ListDataSchema_Handler,
+		},
+		{
+			MethodName: "EnableDataSchema",
+			Handler:    _SharedOperationsManage_EnableDataSchema_Handler,
+		},
+		{
+			MethodName: "DisableDataSchema",
+			Handler:    _SharedOperationsManage_DisableDataSchema_Handler,
 		},
 		{
 			MethodName: "AddDataSchema",
@@ -820,12 +3552,84 @@ var SharedOperationsManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedOperationsManage_ActivateDataSchemaVersion_Handler,
 		},
 		{
+			MethodName: "RestoreFormConf",
+			Handler:    _SharedOperationsManage_RestoreFormConf_Handler,
+		},
+		{
+			MethodName: "AddFormConf",
+			Handler:    _SharedOperationsManage_AddFormConf_Handler,
+		},
+		{
+			MethodName: "EditFormConf",
+			Handler:    _SharedOperationsManage_EditFormConf_Handler,
+		},
+		{
+			MethodName: "DetailFormConf",
+			Handler:    _SharedOperationsManage_DetailFormConf_Handler,
+		},
+		{
+			MethodName: "MultiFormConf",
+			Handler:    _SharedOperationsManage_MultiFormConf_Handler,
+		},
+		{
+			MethodName: "DelFormConf",
+			Handler:    _SharedOperationsManage_DelFormConf_Handler,
+		},
+		{
+			MethodName: "QueryOneFormConf",
+			Handler:    _SharedOperationsManage_QueryOneFormConf_Handler,
+		},
+		{
+			MethodName: "QueryFormConf",
+			Handler:    _SharedOperationsManage_QueryFormConf_Handler,
+		},
+		{
+			MethodName: "CountFormConf",
+			Handler:    _SharedOperationsManage_CountFormConf_Handler,
+		},
+		{
+			MethodName: "ListFormConf",
+			Handler:    _SharedOperationsManage_ListFormConf_Handler,
+		},
+		{
+			MethodName: "EnableFormConf",
+			Handler:    _SharedOperationsManage_EnableFormConf_Handler,
+		},
+		{
+			MethodName: "DisableFormConf",
+			Handler:    _SharedOperationsManage_DisableFormConf_Handler,
+		},
+		{
 			MethodName: "AccessibleDetailFormConf",
 			Handler:    _SharedOperationsManage_AccessibleDetailFormConf_Handler,
 		},
 		{
 			MethodName: "AccessibleQueryOneFormConf",
 			Handler:    _SharedOperationsManage_AccessibleQueryOneFormConf_Handler,
+		},
+		{
+			MethodName: "DetailFormData",
+			Handler:    _SharedOperationsManage_DetailFormData_Handler,
+		},
+		{
+			MethodName: "MultiFormData",
+			Handler:    _SharedOperationsManage_MultiFormData_Handler,
+		},
+		{
+			MethodName: "QueryOneFormData",
+			Handler:    _SharedOperationsManage_QueryOneFormData_Handler,
+		},
+		{
+			MethodName: "QueryFormData",
+			Handler:    _SharedOperationsManage_QueryFormData_Handler,
+		},
+		{
+			MethodName: "CountFormData",
+			Handler:    _SharedOperationsManage_CountFormData_Handler,
+		},
+		{
+			MethodName: "ListFormData",
+			Handler:    _SharedOperationsManage_ListFormData_Handler,
 		},
 		{
 			MethodName: "MyDetailFormData",
@@ -838,6 +3642,42 @@ var SharedOperationsManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MyListFormData",
 			Handler:    _SharedOperationsManage_MyListFormData_Handler,
+		},
+		{
+			MethodName: "MyAddFormData",
+			Handler:    _SharedOperationsManage_MyAddFormData_Handler,
+		},
+		{
+			MethodName: "MyEditFormData",
+			Handler:    _SharedOperationsManage_MyEditFormData_Handler,
+		},
+		{
+			MethodName: "MyDelFormData",
+			Handler:    _SharedOperationsManage_MyDelFormData_Handler,
+		},
+		{
+			MethodName: "DetailSchemaVersion",
+			Handler:    _SharedOperationsManage_DetailSchemaVersion_Handler,
+		},
+		{
+			MethodName: "MultiSchemaVersion",
+			Handler:    _SharedOperationsManage_MultiSchemaVersion_Handler,
+		},
+		{
+			MethodName: "QueryOneSchemaVersion",
+			Handler:    _SharedOperationsManage_QueryOneSchemaVersion_Handler,
+		},
+		{
+			MethodName: "QuerySchemaVersion",
+			Handler:    _SharedOperationsManage_QuerySchemaVersion_Handler,
+		},
+		{
+			MethodName: "CountSchemaVersion",
+			Handler:    _SharedOperationsManage_CountSchemaVersion_Handler,
+		},
+		{
+			MethodName: "ListSchemaVersion",
+			Handler:    _SharedOperationsManage_ListSchemaVersion_Handler,
 		},
 		{
 			MethodName: "EditSchemaVersionMetadata",

@@ -19,56 +19,368 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedOperationsManageAccessibleAllActivityCategory = "/api.shared.operations.SharedOperationsManage/AccessibleAllActivityCategory"
 const OperationSharedOperationsManageAccessibleDetailActivity = "/api.shared.operations.SharedOperationsManage/AccessibleDetailActivity"
+const OperationSharedOperationsManageAccessibleDetailActivityCategory = "/api.shared.operations.SharedOperationsManage/AccessibleDetailActivityCategory"
 const OperationSharedOperationsManageAccessibleDetailFormConf = "/api.shared.operations.SharedOperationsManage/AccessibleDetailFormConf"
+const OperationSharedOperationsManageAccessibleListActivityCategory = "/api.shared.operations.SharedOperationsManage/AccessibleListActivityCategory"
 const OperationSharedOperationsManageAccessibleQueryOneFormConf = "/api.shared.operations.SharedOperationsManage/AccessibleQueryOneFormConf"
+const OperationSharedOperationsManageAccessibleTreeActivityCategory = "/api.shared.operations.SharedOperationsManage/AccessibleTreeActivityCategory"
+const OperationSharedOperationsManageActivateDataSchemaVersion = "/api.shared.operations.SharedOperationsManage/ActivateDataSchemaVersion"
+const OperationSharedOperationsManageAddActivity = "/api.shared.operations.SharedOperationsManage/AddActivity"
+const OperationSharedOperationsManageAddActivityCategory = "/api.shared.operations.SharedOperationsManage/AddActivityCategory"
+const OperationSharedOperationsManageAddDataSchema = "/api.shared.operations.SharedOperationsManage/AddDataSchema"
+const OperationSharedOperationsManageAddDataSchemaDraft = "/api.shared.operations.SharedOperationsManage/AddDataSchemaDraft"
+const OperationSharedOperationsManageAddFormConf = "/api.shared.operations.SharedOperationsManage/AddFormConf"
+const OperationSharedOperationsManageCountActivity = "/api.shared.operations.SharedOperationsManage/CountActivity"
+const OperationSharedOperationsManageCountActivityCategory = "/api.shared.operations.SharedOperationsManage/CountActivityCategory"
+const OperationSharedOperationsManageCountActivitySignups = "/api.shared.operations.SharedOperationsManage/CountActivitySignups"
+const OperationSharedOperationsManageCountDataSchema = "/api.shared.operations.SharedOperationsManage/CountDataSchema"
+const OperationSharedOperationsManageCountFormConf = "/api.shared.operations.SharedOperationsManage/CountFormConf"
+const OperationSharedOperationsManageCountFormData = "/api.shared.operations.SharedOperationsManage/CountFormData"
+const OperationSharedOperationsManageCountSchemaVersion = "/api.shared.operations.SharedOperationsManage/CountSchemaVersion"
+const OperationSharedOperationsManageDelActivity = "/api.shared.operations.SharedOperationsManage/DelActivity"
+const OperationSharedOperationsManageDelActivityCategory = "/api.shared.operations.SharedOperationsManage/DelActivityCategory"
+const OperationSharedOperationsManageDelDataSchemaDraft = "/api.shared.operations.SharedOperationsManage/DelDataSchemaDraft"
+const OperationSharedOperationsManageDelFormConf = "/api.shared.operations.SharedOperationsManage/DelFormConf"
+const OperationSharedOperationsManageDeprecateDataSchemaVersion = "/api.shared.operations.SharedOperationsManage/DeprecateDataSchemaVersion"
+const OperationSharedOperationsManageDetailActivity = "/api.shared.operations.SharedOperationsManage/DetailActivity"
+const OperationSharedOperationsManageDetailActivityCategory = "/api.shared.operations.SharedOperationsManage/DetailActivityCategory"
+const OperationSharedOperationsManageDetailActivitySignups = "/api.shared.operations.SharedOperationsManage/DetailActivitySignups"
+const OperationSharedOperationsManageDetailDataSchema = "/api.shared.operations.SharedOperationsManage/DetailDataSchema"
+const OperationSharedOperationsManageDetailFormConf = "/api.shared.operations.SharedOperationsManage/DetailFormConf"
+const OperationSharedOperationsManageDetailFormData = "/api.shared.operations.SharedOperationsManage/DetailFormData"
+const OperationSharedOperationsManageDetailSchemaVersion = "/api.shared.operations.SharedOperationsManage/DetailSchemaVersion"
+const OperationSharedOperationsManageDisableActivity = "/api.shared.operations.SharedOperationsManage/DisableActivity"
+const OperationSharedOperationsManageDisableActivityCategory = "/api.shared.operations.SharedOperationsManage/DisableActivityCategory"
+const OperationSharedOperationsManageDisableDataSchema = "/api.shared.operations.SharedOperationsManage/DisableDataSchema"
+const OperationSharedOperationsManageDisableFormConf = "/api.shared.operations.SharedOperationsManage/DisableFormConf"
+const OperationSharedOperationsManageEditActivity = "/api.shared.operations.SharedOperationsManage/EditActivity"
+const OperationSharedOperationsManageEditActivityCategory = "/api.shared.operations.SharedOperationsManage/EditActivityCategory"
+const OperationSharedOperationsManageEditDataSchema = "/api.shared.operations.SharedOperationsManage/EditDataSchema"
+const OperationSharedOperationsManageEditDataSchemaDraft = "/api.shared.operations.SharedOperationsManage/EditDataSchemaDraft"
+const OperationSharedOperationsManageEditFormConf = "/api.shared.operations.SharedOperationsManage/EditFormConf"
+const OperationSharedOperationsManageEnableActivity = "/api.shared.operations.SharedOperationsManage/EnableActivity"
+const OperationSharedOperationsManageEnableActivityCategory = "/api.shared.operations.SharedOperationsManage/EnableActivityCategory"
+const OperationSharedOperationsManageEnableDataSchema = "/api.shared.operations.SharedOperationsManage/EnableDataSchema"
+const OperationSharedOperationsManageEnableFormConf = "/api.shared.operations.SharedOperationsManage/EnableFormConf"
 const OperationSharedOperationsManageHealth = "/api.shared.operations.SharedOperationsManage/Health"
+const OperationSharedOperationsManageListActivity = "/api.shared.operations.SharedOperationsManage/ListActivity"
+const OperationSharedOperationsManageListActivityCategory = "/api.shared.operations.SharedOperationsManage/ListActivityCategory"
+const OperationSharedOperationsManageListActivitySignups = "/api.shared.operations.SharedOperationsManage/ListActivitySignups"
+const OperationSharedOperationsManageListDataSchema = "/api.shared.operations.SharedOperationsManage/ListDataSchema"
+const OperationSharedOperationsManageListFormConf = "/api.shared.operations.SharedOperationsManage/ListFormConf"
+const OperationSharedOperationsManageListFormData = "/api.shared.operations.SharedOperationsManage/ListFormData"
+const OperationSharedOperationsManageListSchemaVersion = "/api.shared.operations.SharedOperationsManage/ListSchemaVersion"
+const OperationSharedOperationsManageMultiActivity = "/api.shared.operations.SharedOperationsManage/MultiActivity"
+const OperationSharedOperationsManageMultiActivityCategory = "/api.shared.operations.SharedOperationsManage/MultiActivityCategory"
+const OperationSharedOperationsManageMultiActivitySignups = "/api.shared.operations.SharedOperationsManage/MultiActivitySignups"
+const OperationSharedOperationsManageMultiDataSchema = "/api.shared.operations.SharedOperationsManage/MultiDataSchema"
+const OperationSharedOperationsManageMultiFormConf = "/api.shared.operations.SharedOperationsManage/MultiFormConf"
+const OperationSharedOperationsManageMultiFormData = "/api.shared.operations.SharedOperationsManage/MultiFormData"
+const OperationSharedOperationsManageMultiSchemaVersion = "/api.shared.operations.SharedOperationsManage/MultiSchemaVersion"
 const OperationSharedOperationsManageMyAddActivitySignups = "/api.shared.operations.SharedOperationsManage/MyAddActivitySignups"
+const OperationSharedOperationsManageMyAddFormData = "/api.shared.operations.SharedOperationsManage/MyAddFormData"
 const OperationSharedOperationsManageMyCountActivitySignups = "/api.shared.operations.SharedOperationsManage/MyCountActivitySignups"
 const OperationSharedOperationsManageMyCountFormData = "/api.shared.operations.SharedOperationsManage/MyCountFormData"
+const OperationSharedOperationsManageMyDelActivitySignups = "/api.shared.operations.SharedOperationsManage/MyDelActivitySignups"
+const OperationSharedOperationsManageMyDelFormData = "/api.shared.operations.SharedOperationsManage/MyDelFormData"
 const OperationSharedOperationsManageMyDetailActivitySignups = "/api.shared.operations.SharedOperationsManage/MyDetailActivitySignups"
 const OperationSharedOperationsManageMyDetailFormData = "/api.shared.operations.SharedOperationsManage/MyDetailFormData"
+const OperationSharedOperationsManageMyEditFormData = "/api.shared.operations.SharedOperationsManage/MyEditFormData"
 const OperationSharedOperationsManageMyListActivitySignups = "/api.shared.operations.SharedOperationsManage/MyListActivitySignups"
 const OperationSharedOperationsManageMyListFormData = "/api.shared.operations.SharedOperationsManage/MyListFormData"
+const OperationSharedOperationsManagePublishDataSchemaDraft = "/api.shared.operations.SharedOperationsManage/PublishDataSchemaDraft"
+const OperationSharedOperationsManageQueryActivity = "/api.shared.operations.SharedOperationsManage/QueryActivity"
+const OperationSharedOperationsManageQueryActivityCategory = "/api.shared.operations.SharedOperationsManage/QueryActivityCategory"
+const OperationSharedOperationsManageQueryActivitySignups = "/api.shared.operations.SharedOperationsManage/QueryActivitySignups"
+const OperationSharedOperationsManageQueryDataSchema = "/api.shared.operations.SharedOperationsManage/QueryDataSchema"
+const OperationSharedOperationsManageQueryFormConf = "/api.shared.operations.SharedOperationsManage/QueryFormConf"
+const OperationSharedOperationsManageQueryFormData = "/api.shared.operations.SharedOperationsManage/QueryFormData"
+const OperationSharedOperationsManageQueryOneActivity = "/api.shared.operations.SharedOperationsManage/QueryOneActivity"
+const OperationSharedOperationsManageQueryOneActivityCategory = "/api.shared.operations.SharedOperationsManage/QueryOneActivityCategory"
+const OperationSharedOperationsManageQueryOneActivitySignups = "/api.shared.operations.SharedOperationsManage/QueryOneActivitySignups"
+const OperationSharedOperationsManageQueryOneDataSchema = "/api.shared.operations.SharedOperationsManage/QueryOneDataSchema"
+const OperationSharedOperationsManageQueryOneFormConf = "/api.shared.operations.SharedOperationsManage/QueryOneFormConf"
+const OperationSharedOperationsManageQueryOneFormData = "/api.shared.operations.SharedOperationsManage/QueryOneFormData"
+const OperationSharedOperationsManageQueryOneSchemaVersion = "/api.shared.operations.SharedOperationsManage/QueryOneSchemaVersion"
+const OperationSharedOperationsManageQuerySchemaVersion = "/api.shared.operations.SharedOperationsManage/QuerySchemaVersion"
+const OperationSharedOperationsManageRestoreActivity = "/api.shared.operations.SharedOperationsManage/RestoreActivity"
+const OperationSharedOperationsManageRestoreActivityCategory = "/api.shared.operations.SharedOperationsManage/RestoreActivityCategory"
+const OperationSharedOperationsManageRestoreFormConf = "/api.shared.operations.SharedOperationsManage/RestoreFormConf"
 
 type SharedOperationsManageHTTPServer interface {
+	// AccessibleAllActivityCategory [免权限] 获取指定租户的可访问活动分类
+	AccessibleAllActivityCategory(context.Context, *AccessibleAllActivityCategoryRequest) (*ActivityCategoryMultiReply, error)
 	// AccessibleDetailActivity [免权限] 读取可访问的活动
-	AccessibleDetailActivity(context.Context, *OneActivityRequest) (*EntryView, error)
+	AccessibleDetailActivity(context.Context, *OneActivityRequest) (*ActivityDetailReply, error)
+	// AccessibleDetailActivityCategory [免权限] 获取可访问的活动分类详情
+	AccessibleDetailActivityCategory(context.Context, *OneActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
 	// AccessibleDetailFormConf [免权限] 读取可访问的收集配置
-	AccessibleDetailFormConf(context.Context, *OneFormConfRequest) (*EntryView, error)
+	AccessibleDetailFormConf(context.Context, *OneFormConfRequest) (*FormConfDetailReply, error)
+	// AccessibleListActivityCategory [免权限] 获取可访问的活动分类列表
+	AccessibleListActivityCategory(context.Context, *ListActivityCategoryRequest) (*ActivityCategoryListReply, error)
 	// AccessibleQueryOneFormConf [免权限] 读取可访问的收集配置
-	AccessibleQueryOneFormConf(context.Context, *FormConfNameRequest) (*EntryView, error)
+	AccessibleQueryOneFormConf(context.Context, *FormConfNameRequest) (*FormConfDetailReply, error)
+	// AccessibleTreeActivityCategory [免权限] 获取指定租户的可访问活动分类树
+	AccessibleTreeActivityCategory(context.Context, *AccessibleAllActivityCategoryRequest) (*ActivityCategoryTreeReply, error)
+	// ActivateDataSchemaVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateDataSchemaVersion(context.Context, *ActivateDataSchemaVersionRequest) (*DataSchemaDetailReply, error)
+	// AddActivity 添加活动
+	AddActivity(context.Context, *AddActivityRequest) (*ActivityDetailReply, error)
+	// AddActivityCategory 添加活动分类
+	AddActivityCategory(context.Context, *AddActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
+	// AddDataSchema 创建资源及首个草稿
+	AddDataSchema(context.Context, *AddDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// AddDataSchemaDraft 创建或克隆新草稿
+	AddDataSchemaDraft(context.Context, *AddDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// AddFormConf 添加收集配置
+	AddFormConf(context.Context, *AddFormConfRequest) (*FormConfDetailReply, error)
+	// CountActivity 查询活动数量
+	CountActivity(context.Context, *QueryActivityRequest) (*v1.BigNum, error)
+	// CountActivityCategory 查询活动分类数量
+	CountActivityCategory(context.Context, *QueryActivityCategoryRequest) (*v1.BigNum, error)
+	// CountActivitySignups 查询活动报名数量
+	CountActivitySignups(context.Context, *QueryActivitySignupsRequest) (*v1.BigNum, error)
+	// CountDataSchema 查询数据 Schema数量
+	CountDataSchema(context.Context, *QueryDataSchemaRequest) (*v1.BigNum, error)
+	// CountFormConf 查询收集配置数量
+	CountFormConf(context.Context, *QueryFormConfRequest) (*v1.BigNum, error)
+	// CountFormData 查询答卷数量
+	CountFormData(context.Context, *QueryFormDataRequest) (*v1.BigNum, error)
+	// CountSchemaVersion 查询Schema 版本数量
+	CountSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*v1.BigNum, error)
+	// DelActivity 批量删除活动
+	DelActivity(context.Context, *MultiActivityRequest) (*v1.BigNum, error)
+	// DelActivityCategory 批量删除活动分类
+	DelActivityCategory(context.Context, *MultiActivityCategoryRequest) (*v1.BigNum, error)
+	// DelDataSchemaDraft 删除当前草稿
+	DelDataSchemaDraft(context.Context, *DelDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// DelFormConf 批量删除收集配置
+	DelFormConf(context.Context, *MultiFormConfRequest) (*v1.BigNum, error)
+	// DeprecateDataSchemaVersion 废弃历史发布版本
+	DeprecateDataSchemaVersion(context.Context, *OneSchemaVersionRequest) (*DataSchemaDetailReply, error)
+	// DetailActivity 获取活动详情
+	DetailActivity(context.Context, *OneActivityRequest) (*ActivityDetailReply, error)
+	// DetailActivityCategory 获取活动分类详情
+	DetailActivityCategory(context.Context, *OneActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
+	// DetailActivitySignups 获取活动报名详情
+	DetailActivitySignups(context.Context, *OneActivitySignupsRequest) (*ActivitySignupsDetailReply, error)
+	// DetailDataSchema 获取数据 Schema详情
+	DetailDataSchema(context.Context, *OneDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// DetailFormConf 获取收集配置详情
+	DetailFormConf(context.Context, *OneFormConfRequest) (*FormConfDetailReply, error)
+	// DetailFormData 获取答卷详情
+	DetailFormData(context.Context, *OneFormDataRequest) (*FormDataDetailReply, error)
+	// DetailSchemaVersion 获取Schema 版本详情
+	DetailSchemaVersion(context.Context, *OneSchemaVersionRequest) (*SchemaVersionDetailReply, error)
+	// DisableActivity 批量禁用活动
+	DisableActivity(context.Context, *MultiActivityRequest) (*v1.BigNum, error)
+	// DisableActivityCategory 批量禁用活动分类
+	DisableActivityCategory(context.Context, *MultiActivityCategoryRequest) (*v1.BigNum, error)
+	// DisableDataSchema 批量禁用数据 Schema
+	DisableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
+	// DisableFormConf 批量禁用收集配置
+	DisableFormConf(context.Context, *MultiFormConfRequest) (*v1.BigNum, error)
+	// EditActivity 编辑活动
+	EditActivity(context.Context, *EditActivityRequest) (*ActivityDetailReply, error)
+	// EditActivityCategory 编辑活动分类
+	EditActivityCategory(context.Context, *EditActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
+	// EditDataSchema 编辑数据 Schema
+	EditDataSchema(context.Context, *EditDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// EditDataSchemaDraft 完整编辑当前草稿
+	EditDataSchemaDraft(context.Context, *EditDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// EditFormConf 编辑收集配置
+	EditFormConf(context.Context, *EditFormConfRequest) (*FormConfDetailReply, error)
+	// EnableActivity 批量启用活动
+	EnableActivity(context.Context, *MultiActivityRequest) (*v1.BigNum, error)
+	// EnableActivityCategory 批量启用活动分类
+	EnableActivityCategory(context.Context, *MultiActivityCategoryRequest) (*v1.BigNum, error)
+	// EnableDataSchema 批量启用数据 Schema
+	EnableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
+	// EnableFormConf 批量启用收集配置
+	EnableFormConf(context.Context, *MultiFormConfRequest) (*v1.BigNum, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// ListActivity 获取活动列表
+	ListActivity(context.Context, *ListActivityRequest) (*ActivityListReply, error)
+	// ListActivityCategory 获取活动分类列表
+	ListActivityCategory(context.Context, *ListActivityCategoryRequest) (*ActivityCategoryListReply, error)
+	// ListActivitySignups 获取活动报名列表
+	ListActivitySignups(context.Context, *ListActivitySignupsRequest) (*ActivitySignupsListReply, error)
+	// ListDataSchema 获取数据 Schema列表
+	ListDataSchema(context.Context, *ListDataSchemaRequest) (*DataSchemaListReply, error)
+	// ListFormConf 获取收集配置列表
+	ListFormConf(context.Context, *ListFormConfRequest) (*FormConfListReply, error)
+	// ListFormData 获取答卷列表
+	ListFormData(context.Context, *ListFormDataRequest) (*FormDataListReply, error)
+	// ListSchemaVersion 获取Schema 版本列表
+	ListSchemaVersion(context.Context, *ListSchemaVersionRequest) (*SchemaVersionListReply, error)
+	// MultiActivity 获取多个活动详情
+	MultiActivity(context.Context, *MultiActivityRequest) (*ActivityMultiReply, error)
+	// MultiActivityCategory 获取多个活动分类详情
+	MultiActivityCategory(context.Context, *MultiActivityCategoryRequest) (*ActivityCategoryMultiReply, error)
+	// MultiActivitySignups 获取多个活动报名详情
+	MultiActivitySignups(context.Context, *MultiActivitySignupsRequest) (*ActivitySignupsMultiReply, error)
+	// MultiDataSchema 获取多个数据 Schema详情
+	MultiDataSchema(context.Context, *MultiDataSchemaRequest) (*DataSchemaMultiReply, error)
+	// MultiFormConf 获取多个收集配置详情
+	MultiFormConf(context.Context, *MultiFormConfRequest) (*FormConfMultiReply, error)
+	// MultiFormData 获取多个答卷详情
+	MultiFormData(context.Context, *MultiFormDataRequest) (*FormDataMultiReply, error)
+	// MultiSchemaVersion 获取多个Schema 版本详情
+	MultiSchemaVersion(context.Context, *MultiSchemaVersionRequest) (*SchemaVersionMultiReply, error)
 	// MyAddActivitySignups [免权限] 创建本人的活动报名
 	MyAddActivitySignups(context.Context, *AnswerInput) (*AnswerView, error)
+	// MyAddFormData [免权限] 创建本人的答卷
+	MyAddFormData(context.Context, *AnswerInput) (*AnswerView, error)
 	// MyCountActivitySignups [免权限] 查询我的活动报名数量
 	MyCountActivitySignups(context.Context, *QueryActivitySignupsRequest) (*v1.BigNum, error)
 	// MyCountFormData [免权限] 查询我的答卷数量
 	MyCountFormData(context.Context, *QueryFormDataRequest) (*v1.BigNum, error)
+	// MyDelActivitySignups [免权限] 删除本人的活动报名
+	MyDelActivitySignups(context.Context, *OneActivitySignupsRequest) (*v1.Bool, error)
+	// MyDelFormData [免权限] 删除本人的答卷
+	MyDelFormData(context.Context, *OneFormDataRequest) (*v1.Bool, error)
 	// MyDetailActivitySignups [免权限] 获取我的活动报名详情
 	MyDetailActivitySignups(context.Context, *OneActivitySignupsRequest) (*ActivitySignupsDetailReply, error)
 	// MyDetailFormData [免权限] 获取我的答卷详情
 	MyDetailFormData(context.Context, *OneFormDataRequest) (*FormDataDetailReply, error)
+	// MyEditFormData [免权限] 编辑本人的答卷
+	MyEditFormData(context.Context, *AnswerInput) (*AnswerView, error)
 	// MyListActivitySignups [免权限] 获取我的活动报名列表
 	MyListActivitySignups(context.Context, *ListActivitySignupsRequest) (*ActivitySignupsListReply, error)
 	// MyListFormData [免权限] 获取我的答卷列表
 	MyListFormData(context.Context, *ListFormDataRequest) (*FormDataListReply, error)
+	// PublishDataSchemaDraft 发布当前草稿
+	PublishDataSchemaDraft(context.Context, *PublishDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// QueryActivity 查询活动
+	QueryActivity(context.Context, *QueryActivityRequest) (*ActivityRowsReply, error)
+	// QueryActivityCategory 查询活动分类
+	QueryActivityCategory(context.Context, *QueryActivityCategoryRequest) (*ActivityCategoryMultiReply, error)
+	// QueryActivitySignups 查询活动报名
+	QueryActivitySignups(context.Context, *QueryActivitySignupsRequest) (*ActivitySignupsRowsReply, error)
+	// QueryDataSchema 查询数据 Schema
+	QueryDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaRowsReply, error)
+	// QueryFormConf 查询收集配置
+	QueryFormConf(context.Context, *QueryFormConfRequest) (*FormConfRowsReply, error)
+	// QueryFormData 查询答卷
+	QueryFormData(context.Context, *QueryFormDataRequest) (*FormDataRowsReply, error)
+	// QueryOneActivity 查询单个活动
+	QueryOneActivity(context.Context, *QueryActivityRequest) (*ActivityDetailReply, error)
+	// QueryOneActivityCategory 查询单个活动分类
+	QueryOneActivityCategory(context.Context, *QueryActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
+	// QueryOneActivitySignups 查询单个活动报名
+	QueryOneActivitySignups(context.Context, *QueryActivitySignupsRequest) (*ActivitySignupsDetailReply, error)
+	// QueryOneDataSchema 查询单个数据 Schema
+	QueryOneDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// QueryOneFormConf 查询单个收集配置
+	QueryOneFormConf(context.Context, *QueryFormConfRequest) (*FormConfDetailReply, error)
+	// QueryOneFormData 查询单个答卷
+	QueryOneFormData(context.Context, *QueryFormDataRequest) (*FormDataDetailReply, error)
+	// QueryOneSchemaVersion 查询单个Schema 版本
+	QueryOneSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionDetailReply, error)
+	// QuerySchemaVersion 查询Schema 版本
+	QuerySchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionRowsReply, error)
+	// RestoreActivity 恢复活动归档
+	RestoreActivity(context.Context, *RestoreActivityRequest) (*ActivityDetailReply, error)
+	// RestoreActivityCategory 恢复活动分类归档
+	RestoreActivityCategory(context.Context, *RestoreActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
+	// RestoreFormConf 恢复收集配置归档
+	RestoreFormConf(context.Context, *RestoreFormConfRequest) (*FormConfDetailReply, error)
 }
 
 func RegisterSharedOperationsManageHTTPServer(s *http.Server, srv SharedOperationsManageHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/shared/operations/manage/health", _SharedOperationsManage_Health1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activity/restore", _SharedOperationsManage_RestoreActivity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activity/add", _SharedOperationsManage_AddActivity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activity/edit", _SharedOperationsManage_EditActivity0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/activity/detail", _SharedOperationsManage_DetailActivity0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/activity/multi", _SharedOperationsManage_MultiActivity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activity/del", _SharedOperationsManage_DelActivity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activity/queryOne", _SharedOperationsManage_QueryOneActivity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activity/query", _SharedOperationsManage_QueryActivity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activity/count", _SharedOperationsManage_CountActivity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activity/list", _SharedOperationsManage_ListActivity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activity/enable", _SharedOperationsManage_EnableActivity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activity/disable", _SharedOperationsManage_DisableActivity0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/operations/manage/activity/accessible/detail", _SharedOperationsManage_AccessibleDetailActivity1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityCategory/restore", _SharedOperationsManage_RestoreActivityCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityCategory/add", _SharedOperationsManage_AddActivityCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityCategory/edit", _SharedOperationsManage_EditActivityCategory0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/activityCategory/detail", _SharedOperationsManage_DetailActivityCategory0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/activityCategory/multi", _SharedOperationsManage_MultiActivityCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityCategory/del", _SharedOperationsManage_DelActivityCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityCategory/queryOne", _SharedOperationsManage_QueryOneActivityCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityCategory/query", _SharedOperationsManage_QueryActivityCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityCategory/count", _SharedOperationsManage_CountActivityCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityCategory/list", _SharedOperationsManage_ListActivityCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityCategory/enable", _SharedOperationsManage_EnableActivityCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityCategory/disable", _SharedOperationsManage_DisableActivityCategory0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/activityCategory/accessible/detail", _SharedOperationsManage_AccessibleDetailActivityCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityCategory/accessible/all", _SharedOperationsManage_AccessibleAllActivityCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityCategory/accessible/tree", _SharedOperationsManage_AccessibleTreeActivityCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activityCategory/accessible/list", _SharedOperationsManage_AccessibleListActivityCategory1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/activitySignups/detail", _SharedOperationsManage_DetailActivitySignups0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/activitySignups/multi", _SharedOperationsManage_MultiActivitySignups0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activitySignups/queryOne", _SharedOperationsManage_QueryOneActivitySignups0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activitySignups/query", _SharedOperationsManage_QueryActivitySignups0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activitySignups/count", _SharedOperationsManage_CountActivitySignups0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activitySignups/list", _SharedOperationsManage_ListActivitySignups0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/operations/manage/activitySignups/my/detail", _SharedOperationsManage_MyDetailActivitySignups1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activitySignups/my/count", _SharedOperationsManage_MyCountActivitySignups1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activitySignups/my/list", _SharedOperationsManage_MyListActivitySignups1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activitySignups/my/add", _SharedOperationsManage_MyAddActivitySignups1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activitySignups/my/del", _SharedOperationsManage_MyDelActivitySignups1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/edit", _SharedOperationsManage_EditDataSchema0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/dataSchema/detail", _SharedOperationsManage_DetailDataSchema0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/dataSchema/multi", _SharedOperationsManage_MultiDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/queryOne", _SharedOperationsManage_QueryOneDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/query", _SharedOperationsManage_QueryDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/count", _SharedOperationsManage_CountDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/list", _SharedOperationsManage_ListDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/enable", _SharedOperationsManage_EnableDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/disable", _SharedOperationsManage_DisableDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/add", _SharedOperationsManage_AddDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/addDraft", _SharedOperationsManage_AddDataSchemaDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/editDraft", _SharedOperationsManage_EditDataSchemaDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/publishDraft", _SharedOperationsManage_PublishDataSchemaDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/delDraft", _SharedOperationsManage_DelDataSchemaDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/deprecateVersion", _SharedOperationsManage_DeprecateDataSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/dataSchema/activateVersion", _SharedOperationsManage_ActivateDataSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formConf/restore", _SharedOperationsManage_RestoreFormConf0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formConf/add", _SharedOperationsManage_AddFormConf0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formConf/edit", _SharedOperationsManage_EditFormConf0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/formConf/detail", _SharedOperationsManage_DetailFormConf0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/formConf/multi", _SharedOperationsManage_MultiFormConf0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formConf/del", _SharedOperationsManage_DelFormConf0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formConf/queryOne", _SharedOperationsManage_QueryOneFormConf0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formConf/query", _SharedOperationsManage_QueryFormConf0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formConf/count", _SharedOperationsManage_CountFormConf0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formConf/list", _SharedOperationsManage_ListFormConf0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formConf/enable", _SharedOperationsManage_EnableFormConf0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formConf/disable", _SharedOperationsManage_DisableFormConf0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/operations/manage/formConf/accessible/detail", _SharedOperationsManage_AccessibleDetailFormConf1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/formConf/accessible/queryOne", _SharedOperationsManage_AccessibleQueryOneFormConf1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/formData/detail", _SharedOperationsManage_DetailFormData0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/formData/multi", _SharedOperationsManage_MultiFormData0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formData/queryOne", _SharedOperationsManage_QueryOneFormData0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formData/query", _SharedOperationsManage_QueryFormData0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formData/count", _SharedOperationsManage_CountFormData0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formData/list", _SharedOperationsManage_ListFormData0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/operations/manage/formData/my/detail", _SharedOperationsManage_MyDetailFormData1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/formData/my/count", _SharedOperationsManage_MyCountFormData1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/formData/my/list", _SharedOperationsManage_MyListFormData1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formData/my/add", _SharedOperationsManage_MyAddFormData1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formData/my/edit", _SharedOperationsManage_MyEditFormData1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formData/my/del", _SharedOperationsManage_MyDelFormData1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/schemaVersion/detail", _SharedOperationsManage_DetailSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/schemaVersion/multi", _SharedOperationsManage_MultiSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/schemaVersion/queryOne", _SharedOperationsManage_QueryOneSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/schemaVersion/query", _SharedOperationsManage_QuerySchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/schemaVersion/count", _SharedOperationsManage_CountSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/schemaVersion/list", _SharedOperationsManage_ListSchemaVersion0_HTTP_Handler(srv))
 }
 
 func _SharedOperationsManage_Health1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
@@ -90,6 +402,234 @@ func _SharedOperationsManage_Health1_HTTP_Handler(srv SharedOperationsManageHTTP
 	}
 }
 
+func _SharedOperationsManage_RestoreActivity0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreActivityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageRestoreActivity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreActivity(ctx, req.(*RestoreActivityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_AddActivity0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddActivityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageAddActivity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddActivity(ctx, req.(*AddActivityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_EditActivity0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditActivityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageEditActivity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditActivity(ctx, req.(*EditActivityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DetailActivity0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneActivityRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDetailActivity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailActivity(ctx, req.(*OneActivityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MultiActivity0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiActivityRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMultiActivity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiActivity(ctx, req.(*MultiActivityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DelActivity0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiActivityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDelActivity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelActivity(ctx, req.(*MultiActivityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QueryOneActivity0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryActivityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQueryOneActivity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneActivity(ctx, req.(*QueryActivityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QueryActivity0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryActivityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQueryActivity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryActivity(ctx, req.(*QueryActivityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_CountActivity0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryActivityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageCountActivity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountActivity(ctx, req.(*QueryActivityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_ListActivity0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListActivityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageListActivity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListActivity(ctx, req.(*ListActivityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_EnableActivity0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiActivityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageEnableActivity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableActivity(ctx, req.(*MultiActivityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DisableActivity0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiActivityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDisableActivity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableActivity(ctx, req.(*MultiActivityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _SharedOperationsManage_AccessibleDetailActivity1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneActivityRequest
@@ -104,7 +644,425 @@ func _SharedOperationsManage_AccessibleDetailActivity1_HTTP_Handler(srv SharedOp
 		if err != nil {
 			return err
 		}
-		reply := out.(*EntryView)
+		reply := out.(*ActivityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_RestoreActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreActivityCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageRestoreActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreActivityCategory(ctx, req.(*RestoreActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityCategoryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_AddActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddActivityCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageAddActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddActivityCategory(ctx, req.(*AddActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityCategoryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_EditActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditActivityCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageEditActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditActivityCategory(ctx, req.(*EditActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityCategoryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DetailActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneActivityCategoryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDetailActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailActivityCategory(ctx, req.(*OneActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityCategoryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MultiActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiActivityCategoryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMultiActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiActivityCategory(ctx, req.(*MultiActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityCategoryMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DelActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiActivityCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDelActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelActivityCategory(ctx, req.(*MultiActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QueryOneActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryActivityCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQueryOneActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneActivityCategory(ctx, req.(*QueryActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityCategoryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QueryActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryActivityCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQueryActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryActivityCategory(ctx, req.(*QueryActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityCategoryMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_CountActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryActivityCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageCountActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountActivityCategory(ctx, req.(*QueryActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_ListActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListActivityCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageListActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListActivityCategory(ctx, req.(*ListActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityCategoryListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_EnableActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiActivityCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageEnableActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableActivityCategory(ctx, req.(*MultiActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DisableActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiActivityCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDisableActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableActivityCategory(ctx, req.(*MultiActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_AccessibleDetailActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneActivityCategoryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageAccessibleDetailActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleDetailActivityCategory(ctx, req.(*OneActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityCategoryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_AccessibleAllActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AccessibleAllActivityCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageAccessibleAllActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleAllActivityCategory(ctx, req.(*AccessibleAllActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityCategoryMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_AccessibleTreeActivityCategory0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AccessibleAllActivityCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageAccessibleTreeActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleTreeActivityCategory(ctx, req.(*AccessibleAllActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityCategoryTreeReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_AccessibleListActivityCategory1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListActivityCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageAccessibleListActivityCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleListActivityCategory(ctx, req.(*ListActivityCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivityCategoryListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DetailActivitySignups0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneActivitySignupsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDetailActivitySignups)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailActivitySignups(ctx, req.(*OneActivitySignupsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivitySignupsDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MultiActivitySignups0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiActivitySignupsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMultiActivitySignups)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiActivitySignups(ctx, req.(*MultiActivitySignupsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivitySignupsMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QueryOneActivitySignups0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryActivitySignupsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQueryOneActivitySignups)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneActivitySignups(ctx, req.(*QueryActivitySignupsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivitySignupsDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QueryActivitySignups0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryActivitySignupsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQueryActivitySignups)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryActivitySignups(ctx, req.(*QueryActivitySignupsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivitySignupsRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_CountActivitySignups0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryActivitySignupsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageCountActivitySignups)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountActivitySignups(ctx, req.(*QueryActivitySignupsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_ListActivitySignups0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListActivitySignupsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageListActivitySignups)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListActivitySignups(ctx, req.(*ListActivitySignupsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivitySignupsListReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -185,6 +1143,557 @@ func _SharedOperationsManage_MyAddActivitySignups1_HTTP_Handler(srv SharedOperat
 	}
 }
 
+func _SharedOperationsManage_MyDelActivitySignups1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneActivitySignupsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMyDelActivitySignups)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyDelActivitySignups(ctx, req.(*OneActivitySignupsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_EditDataSchema0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageEditDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditDataSchema(ctx, req.(*EditDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DetailDataSchema0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneDataSchemaRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDetailDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailDataSchema(ctx, req.(*OneDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MultiDataSchema0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDataSchemaRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMultiDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiDataSchema(ctx, req.(*MultiDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QueryOneDataSchema0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQueryOneDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneDataSchema(ctx, req.(*QueryDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QueryDataSchema0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQueryDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryDataSchema(ctx, req.(*QueryDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_CountDataSchema0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageCountDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountDataSchema(ctx, req.(*QueryDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_ListDataSchema0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageListDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDataSchema(ctx, req.(*ListDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_EnableDataSchema0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageEnableDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableDataSchema(ctx, req.(*MultiDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DisableDataSchema0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDisableDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableDataSchema(ctx, req.(*MultiDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_AddDataSchema0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageAddDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddDataSchema(ctx, req.(*AddDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_AddDataSchemaDraft0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddDataSchemaDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageAddDataSchemaDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddDataSchemaDraft(ctx, req.(*AddDataSchemaDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_EditDataSchemaDraft0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditDataSchemaDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageEditDataSchemaDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditDataSchemaDraft(ctx, req.(*EditDataSchemaDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_PublishDataSchemaDraft0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishDataSchemaDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManagePublishDataSchemaDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishDataSchemaDraft(ctx, req.(*PublishDataSchemaDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DelDataSchemaDraft0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelDataSchemaDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDelDataSchemaDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelDataSchemaDraft(ctx, req.(*DelDataSchemaDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DeprecateDataSchemaVersion0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneSchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDeprecateDataSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateDataSchemaVersion(ctx, req.(*OneSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_ActivateDataSchemaVersion0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateDataSchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageActivateDataSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateDataSchemaVersion(ctx, req.(*ActivateDataSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_RestoreFormConf0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreFormConfRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageRestoreFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreFormConf(ctx, req.(*RestoreFormConfRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormConfDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_AddFormConf0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddFormConfRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageAddFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddFormConf(ctx, req.(*AddFormConfRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormConfDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_EditFormConf0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditFormConfRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageEditFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditFormConf(ctx, req.(*EditFormConfRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormConfDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DetailFormConf0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneFormConfRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDetailFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailFormConf(ctx, req.(*OneFormConfRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormConfDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MultiFormConf0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiFormConfRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMultiFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiFormConf(ctx, req.(*MultiFormConfRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormConfMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DelFormConf0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiFormConfRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDelFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelFormConf(ctx, req.(*MultiFormConfRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QueryOneFormConf0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryFormConfRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQueryOneFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneFormConf(ctx, req.(*QueryFormConfRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormConfDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QueryFormConf0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryFormConfRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQueryFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryFormConf(ctx, req.(*QueryFormConfRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormConfRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_CountFormConf0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryFormConfRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageCountFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountFormConf(ctx, req.(*QueryFormConfRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_ListFormConf0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListFormConfRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageListFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListFormConf(ctx, req.(*ListFormConfRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormConfListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_EnableFormConf0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiFormConfRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageEnableFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableFormConf(ctx, req.(*MultiFormConfRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DisableFormConf0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiFormConfRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDisableFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableFormConf(ctx, req.(*MultiFormConfRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _SharedOperationsManage_AccessibleDetailFormConf1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneFormConfRequest
@@ -199,7 +1708,7 @@ func _SharedOperationsManage_AccessibleDetailFormConf1_HTTP_Handler(srv SharedOp
 		if err != nil {
 			return err
 		}
-		reply := out.(*EntryView)
+		reply := out.(*FormConfDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -218,7 +1727,121 @@ func _SharedOperationsManage_AccessibleQueryOneFormConf1_HTTP_Handler(srv Shared
 		if err != nil {
 			return err
 		}
-		reply := out.(*EntryView)
+		reply := out.(*FormConfDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DetailFormData0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneFormDataRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDetailFormData)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailFormData(ctx, req.(*OneFormDataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormDataDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MultiFormData0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiFormDataRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMultiFormData)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiFormData(ctx, req.(*MultiFormDataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormDataMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QueryOneFormData0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryFormDataRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQueryOneFormData)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneFormData(ctx, req.(*QueryFormDataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormDataDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QueryFormData0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryFormDataRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQueryFormData)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryFormData(ctx, req.(*QueryFormDataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormDataRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_CountFormData0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryFormDataRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageCountFormData)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountFormData(ctx, req.(*QueryFormDataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_ListFormData0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListFormDataRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageListFormData)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListFormData(ctx, req.(*ListFormDataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormDataListReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -280,29 +1903,356 @@ func _SharedOperationsManage_MyListFormData1_HTTP_Handler(srv SharedOperationsMa
 	}
 }
 
+func _SharedOperationsManage_MyAddFormData1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnswerInput
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMyAddFormData)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyAddFormData(ctx, req.(*AnswerInput))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnswerView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MyEditFormData1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnswerInput
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMyEditFormData)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyEditFormData(ctx, req.(*AnswerInput))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnswerView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MyDelFormData1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneFormDataRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMyDelFormData)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyDelFormData(ctx, req.(*OneFormDataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_DetailSchemaVersion0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneSchemaVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageDetailSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailSchemaVersion(ctx, req.(*OneSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MultiSchemaVersion0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiSchemaVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMultiSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiSchemaVersion(ctx, req.(*MultiSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QueryOneSchemaVersion0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QuerySchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQueryOneSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneSchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_QuerySchemaVersion0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QuerySchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageQuerySchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QuerySchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_CountSchemaVersion0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QuerySchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageCountSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountSchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_ListSchemaVersion0_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListSchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageListSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListSchemaVersion(ctx, req.(*ListSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedOperationsManageHTTPClient interface {
+	// AccessibleAllActivityCategory [免权限] 获取指定租户的可访问活动分类
+	AccessibleAllActivityCategory(ctx context.Context, req *AccessibleAllActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryMultiReply, err error)
 	// AccessibleDetailActivity [免权限] 读取可访问的活动
-	AccessibleDetailActivity(ctx context.Context, req *OneActivityRequest, opts ...http.CallOption) (rsp *EntryView, err error)
+	AccessibleDetailActivity(ctx context.Context, req *OneActivityRequest, opts ...http.CallOption) (rsp *ActivityDetailReply, err error)
+	// AccessibleDetailActivityCategory [免权限] 获取可访问的活动分类详情
+	AccessibleDetailActivityCategory(ctx context.Context, req *OneActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryDetailReply, err error)
 	// AccessibleDetailFormConf [免权限] 读取可访问的收集配置
-	AccessibleDetailFormConf(ctx context.Context, req *OneFormConfRequest, opts ...http.CallOption) (rsp *EntryView, err error)
+	AccessibleDetailFormConf(ctx context.Context, req *OneFormConfRequest, opts ...http.CallOption) (rsp *FormConfDetailReply, err error)
+	// AccessibleListActivityCategory [免权限] 获取可访问的活动分类列表
+	AccessibleListActivityCategory(ctx context.Context, req *ListActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryListReply, err error)
 	// AccessibleQueryOneFormConf [免权限] 读取可访问的收集配置
-	AccessibleQueryOneFormConf(ctx context.Context, req *FormConfNameRequest, opts ...http.CallOption) (rsp *EntryView, err error)
+	AccessibleQueryOneFormConf(ctx context.Context, req *FormConfNameRequest, opts ...http.CallOption) (rsp *FormConfDetailReply, err error)
+	// AccessibleTreeActivityCategory [免权限] 获取指定租户的可访问活动分类树
+	AccessibleTreeActivityCategory(ctx context.Context, req *AccessibleAllActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryTreeReply, err error)
+	// ActivateDataSchemaVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateDataSchemaVersion(ctx context.Context, req *ActivateDataSchemaVersionRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// AddActivity 添加活动
+	AddActivity(ctx context.Context, req *AddActivityRequest, opts ...http.CallOption) (rsp *ActivityDetailReply, err error)
+	// AddActivityCategory 添加活动分类
+	AddActivityCategory(ctx context.Context, req *AddActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryDetailReply, err error)
+	// AddDataSchema 创建资源及首个草稿
+	AddDataSchema(ctx context.Context, req *AddDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// AddDataSchemaDraft 创建或克隆新草稿
+	AddDataSchemaDraft(ctx context.Context, req *AddDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// AddFormConf 添加收集配置
+	AddFormConf(ctx context.Context, req *AddFormConfRequest, opts ...http.CallOption) (rsp *FormConfDetailReply, err error)
+	// CountActivity 查询活动数量
+	CountActivity(ctx context.Context, req *QueryActivityRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountActivityCategory 查询活动分类数量
+	CountActivityCategory(ctx context.Context, req *QueryActivityCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountActivitySignups 查询活动报名数量
+	CountActivitySignups(ctx context.Context, req *QueryActivitySignupsRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountDataSchema 查询数据 Schema数量
+	CountDataSchema(ctx context.Context, req *QueryDataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountFormConf 查询收集配置数量
+	CountFormConf(ctx context.Context, req *QueryFormConfRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountFormData 查询答卷数量
+	CountFormData(ctx context.Context, req *QueryFormDataRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountSchemaVersion 查询Schema 版本数量
+	CountSchemaVersion(ctx context.Context, req *QuerySchemaVersionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelActivity 批量删除活动
+	DelActivity(ctx context.Context, req *MultiActivityRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelActivityCategory 批量删除活动分类
+	DelActivityCategory(ctx context.Context, req *MultiActivityCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelDataSchemaDraft 删除当前草稿
+	DelDataSchemaDraft(ctx context.Context, req *DelDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// DelFormConf 批量删除收集配置
+	DelFormConf(ctx context.Context, req *MultiFormConfRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DeprecateDataSchemaVersion 废弃历史发布版本
+	DeprecateDataSchemaVersion(ctx context.Context, req *OneSchemaVersionRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// DetailActivity 获取活动详情
+	DetailActivity(ctx context.Context, req *OneActivityRequest, opts ...http.CallOption) (rsp *ActivityDetailReply, err error)
+	// DetailActivityCategory 获取活动分类详情
+	DetailActivityCategory(ctx context.Context, req *OneActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryDetailReply, err error)
+	// DetailActivitySignups 获取活动报名详情
+	DetailActivitySignups(ctx context.Context, req *OneActivitySignupsRequest, opts ...http.CallOption) (rsp *ActivitySignupsDetailReply, err error)
+	// DetailDataSchema 获取数据 Schema详情
+	DetailDataSchema(ctx context.Context, req *OneDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// DetailFormConf 获取收集配置详情
+	DetailFormConf(ctx context.Context, req *OneFormConfRequest, opts ...http.CallOption) (rsp *FormConfDetailReply, err error)
+	// DetailFormData 获取答卷详情
+	DetailFormData(ctx context.Context, req *OneFormDataRequest, opts ...http.CallOption) (rsp *FormDataDetailReply, err error)
+	// DetailSchemaVersion 获取Schema 版本详情
+	DetailSchemaVersion(ctx context.Context, req *OneSchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionDetailReply, err error)
+	// DisableActivity 批量禁用活动
+	DisableActivity(ctx context.Context, req *MultiActivityRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableActivityCategory 批量禁用活动分类
+	DisableActivityCategory(ctx context.Context, req *MultiActivityCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableDataSchema 批量禁用数据 Schema
+	DisableDataSchema(ctx context.Context, req *MultiDataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableFormConf 批量禁用收集配置
+	DisableFormConf(ctx context.Context, req *MultiFormConfRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EditActivity 编辑活动
+	EditActivity(ctx context.Context, req *EditActivityRequest, opts ...http.CallOption) (rsp *ActivityDetailReply, err error)
+	// EditActivityCategory 编辑活动分类
+	EditActivityCategory(ctx context.Context, req *EditActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryDetailReply, err error)
+	// EditDataSchema 编辑数据 Schema
+	EditDataSchema(ctx context.Context, req *EditDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// EditDataSchemaDraft 完整编辑当前草稿
+	EditDataSchemaDraft(ctx context.Context, req *EditDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// EditFormConf 编辑收集配置
+	EditFormConf(ctx context.Context, req *EditFormConfRequest, opts ...http.CallOption) (rsp *FormConfDetailReply, err error)
+	// EnableActivity 批量启用活动
+	EnableActivity(ctx context.Context, req *MultiActivityRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableActivityCategory 批量启用活动分类
+	EnableActivityCategory(ctx context.Context, req *MultiActivityCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableDataSchema 批量启用数据 Schema
+	EnableDataSchema(ctx context.Context, req *MultiDataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableFormConf 批量启用收集配置
+	EnableFormConf(ctx context.Context, req *MultiFormConfRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// ListActivity 获取活动列表
+	ListActivity(ctx context.Context, req *ListActivityRequest, opts ...http.CallOption) (rsp *ActivityListReply, err error)
+	// ListActivityCategory 获取活动分类列表
+	ListActivityCategory(ctx context.Context, req *ListActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryListReply, err error)
+	// ListActivitySignups 获取活动报名列表
+	ListActivitySignups(ctx context.Context, req *ListActivitySignupsRequest, opts ...http.CallOption) (rsp *ActivitySignupsListReply, err error)
+	// ListDataSchema 获取数据 Schema列表
+	ListDataSchema(ctx context.Context, req *ListDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaListReply, err error)
+	// ListFormConf 获取收集配置列表
+	ListFormConf(ctx context.Context, req *ListFormConfRequest, opts ...http.CallOption) (rsp *FormConfListReply, err error)
+	// ListFormData 获取答卷列表
+	ListFormData(ctx context.Context, req *ListFormDataRequest, opts ...http.CallOption) (rsp *FormDataListReply, err error)
+	// ListSchemaVersion 获取Schema 版本列表
+	ListSchemaVersion(ctx context.Context, req *ListSchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionListReply, err error)
+	// MultiActivity 获取多个活动详情
+	MultiActivity(ctx context.Context, req *MultiActivityRequest, opts ...http.CallOption) (rsp *ActivityMultiReply, err error)
+	// MultiActivityCategory 获取多个活动分类详情
+	MultiActivityCategory(ctx context.Context, req *MultiActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryMultiReply, err error)
+	// MultiActivitySignups 获取多个活动报名详情
+	MultiActivitySignups(ctx context.Context, req *MultiActivitySignupsRequest, opts ...http.CallOption) (rsp *ActivitySignupsMultiReply, err error)
+	// MultiDataSchema 获取多个数据 Schema详情
+	MultiDataSchema(ctx context.Context, req *MultiDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaMultiReply, err error)
+	// MultiFormConf 获取多个收集配置详情
+	MultiFormConf(ctx context.Context, req *MultiFormConfRequest, opts ...http.CallOption) (rsp *FormConfMultiReply, err error)
+	// MultiFormData 获取多个答卷详情
+	MultiFormData(ctx context.Context, req *MultiFormDataRequest, opts ...http.CallOption) (rsp *FormDataMultiReply, err error)
+	// MultiSchemaVersion 获取多个Schema 版本详情
+	MultiSchemaVersion(ctx context.Context, req *MultiSchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionMultiReply, err error)
 	// MyAddActivitySignups [免权限] 创建本人的活动报名
 	MyAddActivitySignups(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
+	// MyAddFormData [免权限] 创建本人的答卷
+	MyAddFormData(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
 	// MyCountActivitySignups [免权限] 查询我的活动报名数量
 	MyCountActivitySignups(ctx context.Context, req *QueryActivitySignupsRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// MyCountFormData [免权限] 查询我的答卷数量
 	MyCountFormData(ctx context.Context, req *QueryFormDataRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// MyDelActivitySignups [免权限] 删除本人的活动报名
+	MyDelActivitySignups(ctx context.Context, req *OneActivitySignupsRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// MyDelFormData [免权限] 删除本人的答卷
+	MyDelFormData(ctx context.Context, req *OneFormDataRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MyDetailActivitySignups [免权限] 获取我的活动报名详情
 	MyDetailActivitySignups(ctx context.Context, req *OneActivitySignupsRequest, opts ...http.CallOption) (rsp *ActivitySignupsDetailReply, err error)
 	// MyDetailFormData [免权限] 获取我的答卷详情
 	MyDetailFormData(ctx context.Context, req *OneFormDataRequest, opts ...http.CallOption) (rsp *FormDataDetailReply, err error)
+	// MyEditFormData [免权限] 编辑本人的答卷
+	MyEditFormData(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
 	// MyListActivitySignups [免权限] 获取我的活动报名列表
 	MyListActivitySignups(ctx context.Context, req *ListActivitySignupsRequest, opts ...http.CallOption) (rsp *ActivitySignupsListReply, err error)
 	// MyListFormData [免权限] 获取我的答卷列表
 	MyListFormData(ctx context.Context, req *ListFormDataRequest, opts ...http.CallOption) (rsp *FormDataListReply, err error)
+	// PublishDataSchemaDraft 发布当前草稿
+	PublishDataSchemaDraft(ctx context.Context, req *PublishDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// QueryActivity 查询活动
+	QueryActivity(ctx context.Context, req *QueryActivityRequest, opts ...http.CallOption) (rsp *ActivityRowsReply, err error)
+	// QueryActivityCategory 查询活动分类
+	QueryActivityCategory(ctx context.Context, req *QueryActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryMultiReply, err error)
+	// QueryActivitySignups 查询活动报名
+	QueryActivitySignups(ctx context.Context, req *QueryActivitySignupsRequest, opts ...http.CallOption) (rsp *ActivitySignupsRowsReply, err error)
+	// QueryDataSchema 查询数据 Schema
+	QueryDataSchema(ctx context.Context, req *QueryDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaRowsReply, err error)
+	// QueryFormConf 查询收集配置
+	QueryFormConf(ctx context.Context, req *QueryFormConfRequest, opts ...http.CallOption) (rsp *FormConfRowsReply, err error)
+	// QueryFormData 查询答卷
+	QueryFormData(ctx context.Context, req *QueryFormDataRequest, opts ...http.CallOption) (rsp *FormDataRowsReply, err error)
+	// QueryOneActivity 查询单个活动
+	QueryOneActivity(ctx context.Context, req *QueryActivityRequest, opts ...http.CallOption) (rsp *ActivityDetailReply, err error)
+	// QueryOneActivityCategory 查询单个活动分类
+	QueryOneActivityCategory(ctx context.Context, req *QueryActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryDetailReply, err error)
+	// QueryOneActivitySignups 查询单个活动报名
+	QueryOneActivitySignups(ctx context.Context, req *QueryActivitySignupsRequest, opts ...http.CallOption) (rsp *ActivitySignupsDetailReply, err error)
+	// QueryOneDataSchema 查询单个数据 Schema
+	QueryOneDataSchema(ctx context.Context, req *QueryDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// QueryOneFormConf 查询单个收集配置
+	QueryOneFormConf(ctx context.Context, req *QueryFormConfRequest, opts ...http.CallOption) (rsp *FormConfDetailReply, err error)
+	// QueryOneFormData 查询单个答卷
+	QueryOneFormData(ctx context.Context, req *QueryFormDataRequest, opts ...http.CallOption) (rsp *FormDataDetailReply, err error)
+	// QueryOneSchemaVersion 查询单个Schema 版本
+	QueryOneSchemaVersion(ctx context.Context, req *QuerySchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionDetailReply, err error)
+	// QuerySchemaVersion 查询Schema 版本
+	QuerySchemaVersion(ctx context.Context, req *QuerySchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionRowsReply, err error)
+	// RestoreActivity 恢复活动归档
+	RestoreActivity(ctx context.Context, req *RestoreActivityRequest, opts ...http.CallOption) (rsp *ActivityDetailReply, err error)
+	// RestoreActivityCategory 恢复活动分类归档
+	RestoreActivityCategory(ctx context.Context, req *RestoreActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryDetailReply, err error)
+	// RestoreFormConf 恢复收集配置归档
+	RestoreFormConf(ctx context.Context, req *RestoreFormConfRequest, opts ...http.CallOption) (rsp *FormConfDetailReply, err error)
 }
 
 type SharedOperationsManageHTTPClientImpl struct {
@@ -313,9 +2263,27 @@ func NewSharedOperationsManageHTTPClient(client *http.Client) SharedOperationsMa
 	return &SharedOperationsManageHTTPClientImpl{client}
 }
 
+// AccessibleAllActivityCategory [免权限] 获取指定租户的可访问活动分类
+func (c *SharedOperationsManageHTTPClientImpl) AccessibleAllActivityCategory(ctx context.Context, in *AccessibleAllActivityCategoryRequest, opts ...http.CallOption) (*ActivityCategoryMultiReply, error) {
+	var out ActivityCategoryMultiReply
+	pattern := "/api/shared/operations/manage/activityCategory/accessible/all"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageAccessibleAllActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // AccessibleDetailActivity [免权限] 读取可访问的活动
-func (c *SharedOperationsManageHTTPClientImpl) AccessibleDetailActivity(ctx context.Context, in *OneActivityRequest, opts ...http.CallOption) (*EntryView, error) {
-	var out EntryView
+func (c *SharedOperationsManageHTTPClientImpl) AccessibleDetailActivity(ctx context.Context, in *OneActivityRequest, opts ...http.CallOption) (*ActivityDetailReply, error) {
+	var out ActivityDetailReply
 	pattern := "/api/shared/operations/manage/activity/accessible/detail"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
@@ -330,9 +2298,26 @@ func (c *SharedOperationsManageHTTPClientImpl) AccessibleDetailActivity(ctx cont
 	return &out, nil
 }
 
+// AccessibleDetailActivityCategory [免权限] 获取可访问的活动分类详情
+func (c *SharedOperationsManageHTTPClientImpl) AccessibleDetailActivityCategory(ctx context.Context, in *OneActivityCategoryRequest, opts ...http.CallOption) (*ActivityCategoryDetailReply, error) {
+	var out ActivityCategoryDetailReply
+	pattern := "/api/shared/operations/manage/activityCategory/accessible/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageAccessibleDetailActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // AccessibleDetailFormConf [免权限] 读取可访问的收集配置
-func (c *SharedOperationsManageHTTPClientImpl) AccessibleDetailFormConf(ctx context.Context, in *OneFormConfRequest, opts ...http.CallOption) (*EntryView, error) {
-	var out EntryView
+func (c *SharedOperationsManageHTTPClientImpl) AccessibleDetailFormConf(ctx context.Context, in *OneFormConfRequest, opts ...http.CallOption) (*FormConfDetailReply, error) {
+	var out FormConfDetailReply
 	pattern := "/api/shared/operations/manage/formConf/accessible/detail"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
@@ -347,15 +2332,728 @@ func (c *SharedOperationsManageHTTPClientImpl) AccessibleDetailFormConf(ctx cont
 	return &out, nil
 }
 
+// AccessibleListActivityCategory [免权限] 获取可访问的活动分类列表
+func (c *SharedOperationsManageHTTPClientImpl) AccessibleListActivityCategory(ctx context.Context, in *ListActivityCategoryRequest, opts ...http.CallOption) (*ActivityCategoryListReply, error) {
+	var out ActivityCategoryListReply
+	pattern := "/api/shared/operations/manage/activityCategory/accessible/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageAccessibleListActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // AccessibleQueryOneFormConf [免权限] 读取可访问的收集配置
-func (c *SharedOperationsManageHTTPClientImpl) AccessibleQueryOneFormConf(ctx context.Context, in *FormConfNameRequest, opts ...http.CallOption) (*EntryView, error) {
-	var out EntryView
+func (c *SharedOperationsManageHTTPClientImpl) AccessibleQueryOneFormConf(ctx context.Context, in *FormConfNameRequest, opts ...http.CallOption) (*FormConfDetailReply, error) {
+	var out FormConfDetailReply
 	pattern := "/api/shared/operations/manage/formConf/accessible/queryOne"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedOperationsManageAccessibleQueryOneFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AccessibleTreeActivityCategory [免权限] 获取指定租户的可访问活动分类树
+func (c *SharedOperationsManageHTTPClientImpl) AccessibleTreeActivityCategory(ctx context.Context, in *AccessibleAllActivityCategoryRequest, opts ...http.CallOption) (*ActivityCategoryTreeReply, error) {
+	var out ActivityCategoryTreeReply
+	pattern := "/api/shared/operations/manage/activityCategory/accessible/tree"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageAccessibleTreeActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ActivateDataSchemaVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedOperationsManageHTTPClientImpl) ActivateDataSchemaVersion(ctx context.Context, in *ActivateDataSchemaVersionRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/operations/manage/dataSchema/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageActivateDataSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddActivity 添加活动
+func (c *SharedOperationsManageHTTPClientImpl) AddActivity(ctx context.Context, in *AddActivityRequest, opts ...http.CallOption) (*ActivityDetailReply, error) {
+	var out ActivityDetailReply
+	pattern := "/api/shared/operations/manage/activity/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageAddActivity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddActivityCategory 添加活动分类
+func (c *SharedOperationsManageHTTPClientImpl) AddActivityCategory(ctx context.Context, in *AddActivityCategoryRequest, opts ...http.CallOption) (*ActivityCategoryDetailReply, error) {
+	var out ActivityCategoryDetailReply
+	pattern := "/api/shared/operations/manage/activityCategory/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageAddActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddDataSchema 创建资源及首个草稿
+func (c *SharedOperationsManageHTTPClientImpl) AddDataSchema(ctx context.Context, in *AddDataSchemaRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/operations/manage/dataSchema/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageAddDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddDataSchemaDraft 创建或克隆新草稿
+func (c *SharedOperationsManageHTTPClientImpl) AddDataSchemaDraft(ctx context.Context, in *AddDataSchemaDraftRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/operations/manage/dataSchema/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageAddDataSchemaDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddFormConf 添加收集配置
+func (c *SharedOperationsManageHTTPClientImpl) AddFormConf(ctx context.Context, in *AddFormConfRequest, opts ...http.CallOption) (*FormConfDetailReply, error) {
+	var out FormConfDetailReply
+	pattern := "/api/shared/operations/manage/formConf/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageAddFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountActivity 查询活动数量
+func (c *SharedOperationsManageHTTPClientImpl) CountActivity(ctx context.Context, in *QueryActivityRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/activity/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageCountActivity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountActivityCategory 查询活动分类数量
+func (c *SharedOperationsManageHTTPClientImpl) CountActivityCategory(ctx context.Context, in *QueryActivityCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/activityCategory/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageCountActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountActivitySignups 查询活动报名数量
+func (c *SharedOperationsManageHTTPClientImpl) CountActivitySignups(ctx context.Context, in *QueryActivitySignupsRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/activitySignups/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageCountActivitySignups),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountDataSchema 查询数据 Schema数量
+func (c *SharedOperationsManageHTTPClientImpl) CountDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/dataSchema/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageCountDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountFormConf 查询收集配置数量
+func (c *SharedOperationsManageHTTPClientImpl) CountFormConf(ctx context.Context, in *QueryFormConfRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/formConf/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageCountFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountFormData 查询答卷数量
+func (c *SharedOperationsManageHTTPClientImpl) CountFormData(ctx context.Context, in *QueryFormDataRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/formData/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageCountFormData),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountSchemaVersion 查询Schema 版本数量
+func (c *SharedOperationsManageHTTPClientImpl) CountSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/schemaVersion/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageCountSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelActivity 批量删除活动
+func (c *SharedOperationsManageHTTPClientImpl) DelActivity(ctx context.Context, in *MultiActivityRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/activity/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDelActivity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelActivityCategory 批量删除活动分类
+func (c *SharedOperationsManageHTTPClientImpl) DelActivityCategory(ctx context.Context, in *MultiActivityCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/activityCategory/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDelActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelDataSchemaDraft 删除当前草稿
+func (c *SharedOperationsManageHTTPClientImpl) DelDataSchemaDraft(ctx context.Context, in *DelDataSchemaDraftRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/operations/manage/dataSchema/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDelDataSchemaDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelFormConf 批量删除收集配置
+func (c *SharedOperationsManageHTTPClientImpl) DelFormConf(ctx context.Context, in *MultiFormConfRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/formConf/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDelFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateDataSchemaVersion 废弃历史发布版本
+func (c *SharedOperationsManageHTTPClientImpl) DeprecateDataSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/operations/manage/dataSchema/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDeprecateDataSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailActivity 获取活动详情
+func (c *SharedOperationsManageHTTPClientImpl) DetailActivity(ctx context.Context, in *OneActivityRequest, opts ...http.CallOption) (*ActivityDetailReply, error) {
+	var out ActivityDetailReply
+	pattern := "/api/shared/operations/manage/activity/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDetailActivity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailActivityCategory 获取活动分类详情
+func (c *SharedOperationsManageHTTPClientImpl) DetailActivityCategory(ctx context.Context, in *OneActivityCategoryRequest, opts ...http.CallOption) (*ActivityCategoryDetailReply, error) {
+	var out ActivityCategoryDetailReply
+	pattern := "/api/shared/operations/manage/activityCategory/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDetailActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailActivitySignups 获取活动报名详情
+func (c *SharedOperationsManageHTTPClientImpl) DetailActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...http.CallOption) (*ActivitySignupsDetailReply, error) {
+	var out ActivitySignupsDetailReply
+	pattern := "/api/shared/operations/manage/activitySignups/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDetailActivitySignups),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailDataSchema 获取数据 Schema详情
+func (c *SharedOperationsManageHTTPClientImpl) DetailDataSchema(ctx context.Context, in *OneDataSchemaRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/operations/manage/dataSchema/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDetailDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailFormConf 获取收集配置详情
+func (c *SharedOperationsManageHTTPClientImpl) DetailFormConf(ctx context.Context, in *OneFormConfRequest, opts ...http.CallOption) (*FormConfDetailReply, error) {
+	var out FormConfDetailReply
+	pattern := "/api/shared/operations/manage/formConf/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDetailFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailFormData 获取答卷详情
+func (c *SharedOperationsManageHTTPClientImpl) DetailFormData(ctx context.Context, in *OneFormDataRequest, opts ...http.CallOption) (*FormDataDetailReply, error) {
+	var out FormDataDetailReply
+	pattern := "/api/shared/operations/manage/formData/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDetailFormData),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailSchemaVersion 获取Schema 版本详情
+func (c *SharedOperationsManageHTTPClientImpl) DetailSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionDetailReply, error) {
+	var out SchemaVersionDetailReply
+	pattern := "/api/shared/operations/manage/schemaVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDetailSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableActivity 批量禁用活动
+func (c *SharedOperationsManageHTTPClientImpl) DisableActivity(ctx context.Context, in *MultiActivityRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/activity/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDisableActivity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableActivityCategory 批量禁用活动分类
+func (c *SharedOperationsManageHTTPClientImpl) DisableActivityCategory(ctx context.Context, in *MultiActivityCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/activityCategory/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDisableActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableDataSchema 批量禁用数据 Schema
+func (c *SharedOperationsManageHTTPClientImpl) DisableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/dataSchema/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDisableDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableFormConf 批量禁用收集配置
+func (c *SharedOperationsManageHTTPClientImpl) DisableFormConf(ctx context.Context, in *MultiFormConfRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/formConf/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageDisableFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditActivity 编辑活动
+func (c *SharedOperationsManageHTTPClientImpl) EditActivity(ctx context.Context, in *EditActivityRequest, opts ...http.CallOption) (*ActivityDetailReply, error) {
+	var out ActivityDetailReply
+	pattern := "/api/shared/operations/manage/activity/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageEditActivity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditActivityCategory 编辑活动分类
+func (c *SharedOperationsManageHTTPClientImpl) EditActivityCategory(ctx context.Context, in *EditActivityCategoryRequest, opts ...http.CallOption) (*ActivityCategoryDetailReply, error) {
+	var out ActivityCategoryDetailReply
+	pattern := "/api/shared/operations/manage/activityCategory/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageEditActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditDataSchema 编辑数据 Schema
+func (c *SharedOperationsManageHTTPClientImpl) EditDataSchema(ctx context.Context, in *EditDataSchemaRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/operations/manage/dataSchema/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageEditDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditDataSchemaDraft 完整编辑当前草稿
+func (c *SharedOperationsManageHTTPClientImpl) EditDataSchemaDraft(ctx context.Context, in *EditDataSchemaDraftRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/operations/manage/dataSchema/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageEditDataSchemaDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditFormConf 编辑收集配置
+func (c *SharedOperationsManageHTTPClientImpl) EditFormConf(ctx context.Context, in *EditFormConfRequest, opts ...http.CallOption) (*FormConfDetailReply, error) {
+	var out FormConfDetailReply
+	pattern := "/api/shared/operations/manage/formConf/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageEditFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableActivity 批量启用活动
+func (c *SharedOperationsManageHTTPClientImpl) EnableActivity(ctx context.Context, in *MultiActivityRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/activity/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageEnableActivity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableActivityCategory 批量启用活动分类
+func (c *SharedOperationsManageHTTPClientImpl) EnableActivityCategory(ctx context.Context, in *MultiActivityCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/activityCategory/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageEnableActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableDataSchema 批量启用数据 Schema
+func (c *SharedOperationsManageHTTPClientImpl) EnableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/dataSchema/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageEnableDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableFormConf 批量启用收集配置
+func (c *SharedOperationsManageHTTPClientImpl) EnableFormConf(ctx context.Context, in *MultiFormConfRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/formConf/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageEnableFormConf),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -382,6 +3080,251 @@ func (c *SharedOperationsManageHTTPClientImpl) Health(ctx context.Context, in *e
 	return &out, nil
 }
 
+// ListActivity 获取活动列表
+func (c *SharedOperationsManageHTTPClientImpl) ListActivity(ctx context.Context, in *ListActivityRequest, opts ...http.CallOption) (*ActivityListReply, error) {
+	var out ActivityListReply
+	pattern := "/api/shared/operations/manage/activity/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageListActivity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListActivityCategory 获取活动分类列表
+func (c *SharedOperationsManageHTTPClientImpl) ListActivityCategory(ctx context.Context, in *ListActivityCategoryRequest, opts ...http.CallOption) (*ActivityCategoryListReply, error) {
+	var out ActivityCategoryListReply
+	pattern := "/api/shared/operations/manage/activityCategory/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageListActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListActivitySignups 获取活动报名列表
+func (c *SharedOperationsManageHTTPClientImpl) ListActivitySignups(ctx context.Context, in *ListActivitySignupsRequest, opts ...http.CallOption) (*ActivitySignupsListReply, error) {
+	var out ActivitySignupsListReply
+	pattern := "/api/shared/operations/manage/activitySignups/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageListActivitySignups),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDataSchema 获取数据 Schema列表
+func (c *SharedOperationsManageHTTPClientImpl) ListDataSchema(ctx context.Context, in *ListDataSchemaRequest, opts ...http.CallOption) (*DataSchemaListReply, error) {
+	var out DataSchemaListReply
+	pattern := "/api/shared/operations/manage/dataSchema/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageListDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListFormConf 获取收集配置列表
+func (c *SharedOperationsManageHTTPClientImpl) ListFormConf(ctx context.Context, in *ListFormConfRequest, opts ...http.CallOption) (*FormConfListReply, error) {
+	var out FormConfListReply
+	pattern := "/api/shared/operations/manage/formConf/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageListFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListFormData 获取答卷列表
+func (c *SharedOperationsManageHTTPClientImpl) ListFormData(ctx context.Context, in *ListFormDataRequest, opts ...http.CallOption) (*FormDataListReply, error) {
+	var out FormDataListReply
+	pattern := "/api/shared/operations/manage/formData/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageListFormData),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListSchemaVersion 获取Schema 版本列表
+func (c *SharedOperationsManageHTTPClientImpl) ListSchemaVersion(ctx context.Context, in *ListSchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionListReply, error) {
+	var out SchemaVersionListReply
+	pattern := "/api/shared/operations/manage/schemaVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageListSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiActivity 获取多个活动详情
+func (c *SharedOperationsManageHTTPClientImpl) MultiActivity(ctx context.Context, in *MultiActivityRequest, opts ...http.CallOption) (*ActivityMultiReply, error) {
+	var out ActivityMultiReply
+	pattern := "/api/shared/operations/manage/activity/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMultiActivity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiActivityCategory 获取多个活动分类详情
+func (c *SharedOperationsManageHTTPClientImpl) MultiActivityCategory(ctx context.Context, in *MultiActivityCategoryRequest, opts ...http.CallOption) (*ActivityCategoryMultiReply, error) {
+	var out ActivityCategoryMultiReply
+	pattern := "/api/shared/operations/manage/activityCategory/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMultiActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiActivitySignups 获取多个活动报名详情
+func (c *SharedOperationsManageHTTPClientImpl) MultiActivitySignups(ctx context.Context, in *MultiActivitySignupsRequest, opts ...http.CallOption) (*ActivitySignupsMultiReply, error) {
+	var out ActivitySignupsMultiReply
+	pattern := "/api/shared/operations/manage/activitySignups/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMultiActivitySignups),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiDataSchema 获取多个数据 Schema详情
+func (c *SharedOperationsManageHTTPClientImpl) MultiDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...http.CallOption) (*DataSchemaMultiReply, error) {
+	var out DataSchemaMultiReply
+	pattern := "/api/shared/operations/manage/dataSchema/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMultiDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiFormConf 获取多个收集配置详情
+func (c *SharedOperationsManageHTTPClientImpl) MultiFormConf(ctx context.Context, in *MultiFormConfRequest, opts ...http.CallOption) (*FormConfMultiReply, error) {
+	var out FormConfMultiReply
+	pattern := "/api/shared/operations/manage/formConf/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMultiFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiFormData 获取多个答卷详情
+func (c *SharedOperationsManageHTTPClientImpl) MultiFormData(ctx context.Context, in *MultiFormDataRequest, opts ...http.CallOption) (*FormDataMultiReply, error) {
+	var out FormDataMultiReply
+	pattern := "/api/shared/operations/manage/formData/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMultiFormData),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiSchemaVersion 获取多个Schema 版本详情
+func (c *SharedOperationsManageHTTPClientImpl) MultiSchemaVersion(ctx context.Context, in *MultiSchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionMultiReply, error) {
+	var out SchemaVersionMultiReply
+	pattern := "/api/shared/operations/manage/schemaVersion/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMultiSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // MyAddActivitySignups [免权限] 创建本人的活动报名
 func (c *SharedOperationsManageHTTPClientImpl) MyAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
 	var out AnswerView
@@ -391,6 +3334,24 @@ func (c *SharedOperationsManageHTTPClientImpl) MyAddActivitySignups(ctx context.
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedOperationsManageMyAddActivitySignups),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyAddFormData [免权限] 创建本人的答卷
+func (c *SharedOperationsManageHTTPClientImpl) MyAddFormData(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
+	var out AnswerView
+	pattern := "/api/shared/operations/manage/formData/my/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMyAddFormData),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -436,6 +3397,42 @@ func (c *SharedOperationsManageHTTPClientImpl) MyCountFormData(ctx context.Conte
 	return &out, nil
 }
 
+// MyDelActivitySignups [免权限] 删除本人的活动报名
+func (c *SharedOperationsManageHTTPClientImpl) MyDelActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...http.CallOption) (*v1.Bool, error) {
+	var out v1.Bool
+	pattern := "/api/shared/operations/manage/activitySignups/my/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMyDelActivitySignups),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyDelFormData [免权限] 删除本人的答卷
+func (c *SharedOperationsManageHTTPClientImpl) MyDelFormData(ctx context.Context, in *OneFormDataRequest, opts ...http.CallOption) (*v1.Bool, error) {
+	var out v1.Bool
+	pattern := "/api/shared/operations/manage/formData/my/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMyDelFormData),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // MyDetailActivitySignups [免权限] 获取我的活动报名详情
 func (c *SharedOperationsManageHTTPClientImpl) MyDetailActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...http.CallOption) (*ActivitySignupsDetailReply, error) {
 	var out ActivitySignupsDetailReply
@@ -470,6 +3467,24 @@ func (c *SharedOperationsManageHTTPClientImpl) MyDetailFormData(ctx context.Cont
 	return &out, nil
 }
 
+// MyEditFormData [免权限] 编辑本人的答卷
+func (c *SharedOperationsManageHTTPClientImpl) MyEditFormData(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
+	var out AnswerView
+	pattern := "/api/shared/operations/manage/formData/my/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMyEditFormData),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // MyListActivitySignups [免权限] 获取我的活动报名列表
 func (c *SharedOperationsManageHTTPClientImpl) MyListActivitySignups(ctx context.Context, in *ListActivitySignupsRequest, opts ...http.CallOption) (*ActivitySignupsListReply, error) {
 	var out ActivitySignupsListReply
@@ -497,6 +3512,330 @@ func (c *SharedOperationsManageHTTPClientImpl) MyListFormData(ctx context.Contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedOperationsManageMyListFormData),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishDataSchemaDraft 发布当前草稿
+func (c *SharedOperationsManageHTTPClientImpl) PublishDataSchemaDraft(ctx context.Context, in *PublishDataSchemaDraftRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/operations/manage/dataSchema/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManagePublishDataSchemaDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryActivity 查询活动
+func (c *SharedOperationsManageHTTPClientImpl) QueryActivity(ctx context.Context, in *QueryActivityRequest, opts ...http.CallOption) (*ActivityRowsReply, error) {
+	var out ActivityRowsReply
+	pattern := "/api/shared/operations/manage/activity/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQueryActivity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryActivityCategory 查询活动分类
+func (c *SharedOperationsManageHTTPClientImpl) QueryActivityCategory(ctx context.Context, in *QueryActivityCategoryRequest, opts ...http.CallOption) (*ActivityCategoryMultiReply, error) {
+	var out ActivityCategoryMultiReply
+	pattern := "/api/shared/operations/manage/activityCategory/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQueryActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryActivitySignups 查询活动报名
+func (c *SharedOperationsManageHTTPClientImpl) QueryActivitySignups(ctx context.Context, in *QueryActivitySignupsRequest, opts ...http.CallOption) (*ActivitySignupsRowsReply, error) {
+	var out ActivitySignupsRowsReply
+	pattern := "/api/shared/operations/manage/activitySignups/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQueryActivitySignups),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryDataSchema 查询数据 Schema
+func (c *SharedOperationsManageHTTPClientImpl) QueryDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...http.CallOption) (*DataSchemaRowsReply, error) {
+	var out DataSchemaRowsReply
+	pattern := "/api/shared/operations/manage/dataSchema/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQueryDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryFormConf 查询收集配置
+func (c *SharedOperationsManageHTTPClientImpl) QueryFormConf(ctx context.Context, in *QueryFormConfRequest, opts ...http.CallOption) (*FormConfRowsReply, error) {
+	var out FormConfRowsReply
+	pattern := "/api/shared/operations/manage/formConf/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQueryFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryFormData 查询答卷
+func (c *SharedOperationsManageHTTPClientImpl) QueryFormData(ctx context.Context, in *QueryFormDataRequest, opts ...http.CallOption) (*FormDataRowsReply, error) {
+	var out FormDataRowsReply
+	pattern := "/api/shared/operations/manage/formData/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQueryFormData),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneActivity 查询单个活动
+func (c *SharedOperationsManageHTTPClientImpl) QueryOneActivity(ctx context.Context, in *QueryActivityRequest, opts ...http.CallOption) (*ActivityDetailReply, error) {
+	var out ActivityDetailReply
+	pattern := "/api/shared/operations/manage/activity/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQueryOneActivity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneActivityCategory 查询单个活动分类
+func (c *SharedOperationsManageHTTPClientImpl) QueryOneActivityCategory(ctx context.Context, in *QueryActivityCategoryRequest, opts ...http.CallOption) (*ActivityCategoryDetailReply, error) {
+	var out ActivityCategoryDetailReply
+	pattern := "/api/shared/operations/manage/activityCategory/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQueryOneActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneActivitySignups 查询单个活动报名
+func (c *SharedOperationsManageHTTPClientImpl) QueryOneActivitySignups(ctx context.Context, in *QueryActivitySignupsRequest, opts ...http.CallOption) (*ActivitySignupsDetailReply, error) {
+	var out ActivitySignupsDetailReply
+	pattern := "/api/shared/operations/manage/activitySignups/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQueryOneActivitySignups),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneDataSchema 查询单个数据 Schema
+func (c *SharedOperationsManageHTTPClientImpl) QueryOneDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/operations/manage/dataSchema/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQueryOneDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneFormConf 查询单个收集配置
+func (c *SharedOperationsManageHTTPClientImpl) QueryOneFormConf(ctx context.Context, in *QueryFormConfRequest, opts ...http.CallOption) (*FormConfDetailReply, error) {
+	var out FormConfDetailReply
+	pattern := "/api/shared/operations/manage/formConf/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQueryOneFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneFormData 查询单个答卷
+func (c *SharedOperationsManageHTTPClientImpl) QueryOneFormData(ctx context.Context, in *QueryFormDataRequest, opts ...http.CallOption) (*FormDataDetailReply, error) {
+	var out FormDataDetailReply
+	pattern := "/api/shared/operations/manage/formData/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQueryOneFormData),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneSchemaVersion 查询单个Schema 版本
+func (c *SharedOperationsManageHTTPClientImpl) QueryOneSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionDetailReply, error) {
+	var out SchemaVersionDetailReply
+	pattern := "/api/shared/operations/manage/schemaVersion/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQueryOneSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QuerySchemaVersion 查询Schema 版本
+func (c *SharedOperationsManageHTTPClientImpl) QuerySchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionRowsReply, error) {
+	var out SchemaVersionRowsReply
+	pattern := "/api/shared/operations/manage/schemaVersion/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageQuerySchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreActivity 恢复活动归档
+func (c *SharedOperationsManageHTTPClientImpl) RestoreActivity(ctx context.Context, in *RestoreActivityRequest, opts ...http.CallOption) (*ActivityDetailReply, error) {
+	var out ActivityDetailReply
+	pattern := "/api/shared/operations/manage/activity/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageRestoreActivity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreActivityCategory 恢复活动分类归档
+func (c *SharedOperationsManageHTTPClientImpl) RestoreActivityCategory(ctx context.Context, in *RestoreActivityCategoryRequest, opts ...http.CallOption) (*ActivityCategoryDetailReply, error) {
+	var out ActivityCategoryDetailReply
+	pattern := "/api/shared/operations/manage/activityCategory/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageRestoreActivityCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreFormConf 恢复收集配置归档
+func (c *SharedOperationsManageHTTPClientImpl) RestoreFormConf(ctx context.Context, in *RestoreFormConfRequest, opts ...http.CallOption) (*FormConfDetailReply, error) {
+	var out FormConfDetailReply
+	pattern := "/api/shared/operations/manage/formConf/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageRestoreFormConf),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

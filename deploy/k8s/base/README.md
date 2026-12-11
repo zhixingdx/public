@@ -54,6 +54,12 @@ MySQL 管理员在安装前给每个服务创建独立数据库和同名账号�
 - S3 公共配置填写 `shared.objectStore.endpoint`、`region` 和 `bucket`。Artifact 从运行 Secret 的 `artifact-s3` 文件读取存储凭据，Static 通过运行配置的 `extra.storage.platform` 取得专用密钥，其余直连服务通过 `data.objectStore` 读取。处理器、调用授权、OpenIM 身份等业务配置以相应服务的 `backend/base/<服务>/configs` 和 README 为准。
 - 启用 NetworkPolicy 执行的集群中，默认仅同一命名空间可以访问内网 gRPC。其他受信工作负载需要访问时，通过该服务的 `extraIngress` 增加 Kubernetes NetworkPolicy 规则，限定来源和端口。共享的生产者身份和凭据要按环境分别发放。
 
+### 租户管理台菜单
+
+首次部署普通租户 IAM 时，可在环境 values 后追加 `-f deploy/k8s/base/examples/tenant-console-menus.yaml`。IAM 在操作项和策略表均为空时导入管理台、员工工作台和个人菜单。员工可从工作台进入租户资料，通过个人菜单进入当前通行证的账号安全页。示例只提供菜单定义，各租户继续使用现有模块和员工角色授权。已经维护策略的环境请通过管理入口增补所需菜单；手动执行全量策略同步前，数据源必须包含该环境要保留的策略。
+
+统计菜单预置为关闭。发布对目标租户可见的查询模板后，在管理入口给该菜单设置 `extra.statTemplateCode` 并启用。租户登录页从 `base-user` 的 `/api/base/user/portal/auth/config` 读取用户登录方式；员工登录后的菜单来自普通租户 IAM 的 `/api/base/iam/portal/my/menu`。
+
 ## HTTP 路由
 
 路由 Job 在安装、升级和回滚时读取配置，使用网关的 `micro` 模板生成 `/api/base/<服务>/manage/*` 和 `/api/base/<服务>/portal/*`。只为实际开放的 HTTP 端口生成路由；CRDT Portal 支持 WebSocket。Job 从 Pod 的命名空间生成稳定 ID 和 Service DNS，例如 `dev-base.base-audit-manage`。不同环境应使用各自的域名，以免重复匹配同一个 Host 和路径。
@@ -74,6 +80,8 @@ MySQL 管理员在安装前给每个服务创建独立数据库和同名账号�
 公共缓存键包含环境及部署名。部分服务自建 Redis 键，因此在共享的单机 Redis 上还需分配独立逻辑库。Redis Pub/Sub 跨逻辑库，CRDT 使用含环境标识的频道；OpenIM 的本地缓存频道也应包含环境。选择仅支持 DB 0 的集群版 Redis 时，各环境使用独立实例。S3 为每个环境分配私有桶及限桶凭据，路由使用该环境的 Host。审计还需按环境配置 Collector 项目、凭据和检索权限。
 
 ### 平台工作台同源入口
+
+租户员工站点通过 `gateway.tenantSiteHosts` 设置独立域名，`gateway.tenantSiteRealm` 设置发布渠道（默认 `default`）。`tenant-http/<服务>.yaml` 列出每个入口的方法和相对路径，由当前命名空间的 Base release 同步。站点入口随服务及其 Portal 开关启停。 协作连接使用 `base-crdt` 原有的 Origin 校验，部署时在 `services.crdt.config.extra.crdt.allowedOrigins` 登记允许的站点来源（含 https）。
 
 在环境 values 的 `gateway.platformSiteHosts` 填写平台站点域名。工作台使用 `/api/platform/base/iam/{manage,portal}/...`，APISIX 将其改写为平台 IAM 的原生路径。业务 IAM 保留 `/api/base/iam/{manage,portal}/...`。两个实例可通过同一域名分别提供管理和登录。域名需与通配 API 入口分开配置。
 

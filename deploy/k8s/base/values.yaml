@@ -28,6 +28,8 @@ gateway:
   adminService: apisix-admin
   adminPort: 9180
   image: registry.cn-gdgz1.ctyun.cn/zhixingdx/gateway-tools@sha256:e52b8dfc415409d3e05737e144ceffcf034c91c137a0235065a0d538ca34b7b6
+  tenantSiteHosts: [] # 租户员工站点的同源 Base Portal
+  tenantSiteRealm: default # 站点发布渠道，允许显式回退到 default
   platformSiteHosts: [] # 平台工作台同源入口
   manageHosts: []
   portalHosts: []

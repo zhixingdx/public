@@ -8,7 +8,6 @@ package operations
 
 import (
 	context "context"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -20,13 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedOperationsPortalPlus_BrowseCategories_FullMethodName = "/api.shared.operations.SharedOperationsPortalPlus/BrowseCategories"
-	SharedOperationsPortalPlus_CancelSignup_FullMethodName     = "/api.shared.operations.SharedOperationsPortalPlus/CancelSignup"
-	SharedOperationsPortalPlus_MySignups_FullMethodName        = "/api.shared.operations.SharedOperationsPortalPlus/MySignups"
-	SharedOperationsPortalPlus_SubmitAnswer_FullMethodName     = "/api.shared.operations.SharedOperationsPortalPlus/SubmitAnswer"
-	SharedOperationsPortalPlus_MyAnswers_FullMethodName        = "/api.shared.operations.SharedOperationsPortalPlus/MyAnswers"
-	SharedOperationsPortalPlus_EditAnswer_FullMethodName       = "/api.shared.operations.SharedOperationsPortalPlus/EditAnswer"
-	SharedOperationsPortalPlus_RemoveAnswer_FullMethodName     = "/api.shared.operations.SharedOperationsPortalPlus/RemoveAnswer"
+	SharedOperationsPortalPlus_GuestAddActivitySignups_FullMethodName = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddActivitySignups"
+	SharedOperationsPortalPlus_GuestAddFormData_FullMethodName        = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddFormData"
 )
 
 // SharedOperationsPortalPlusClient is the client API for SharedOperationsPortalPlus service.
@@ -35,20 +29,10 @@ const (
 //
 // 成员门户提供站点查询、报名和答卷。
 type SharedOperationsPortalPlusClient interface {
-	// [免鉴权] 按排序读取当前租户启用的活动分类
-	BrowseCategories(ctx context.Context, in *EntryPage, opts ...grpc.CallOption) (*CategoryList, error)
-	// [免权限] 取消当前站点用户的活动报名
-	CancelSignup(ctx context.Context, in *EntryKey, opts ...grpc.CallOption) (*v1.Bool, error)
-	// [免权限] 分页查看当前站点用户本人的活动报名
-	MySignups(ctx context.Context, in *EntryPage, opts ...grpc.CallOption) (*AnswerList, error)
-	// [免权限] 按收集配置开放策略提交匿名或登录用户答卷
-	SubmitAnswer(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error)
-	// [免权限] 分页查看当前站点用户本人的答卷及固化版本定义
-	MyAnswers(ctx context.Context, in *EntryPage, opts ...grpc.CallOption) (*AnswerList, error)
-	// [免权限] 按原版结构修改当前站点用户本人的答卷
-	EditAnswer(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error)
-	// [免权限] 在允许修改时删除当前站点用户本人的答卷
-	RemoveAnswer(ctx context.Context, in *EntryKey, opts ...grpc.CallOption) (*v1.Bool, error)
+	// [免鉴权] 游客活动报名
+	GuestAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error)
+	// [免鉴权] 游客填写表单
+	GuestAddFormData(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error)
 }
 
 type sharedOperationsPortalPlusClient struct {
@@ -59,70 +43,20 @@ func NewSharedOperationsPortalPlusClient(cc grpc.ClientConnInterface) SharedOper
 	return &sharedOperationsPortalPlusClient{cc}
 }
 
-func (c *sharedOperationsPortalPlusClient) BrowseCategories(ctx context.Context, in *EntryPage, opts ...grpc.CallOption) (*CategoryList, error) {
+func (c *sharedOperationsPortalPlusClient) GuestAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CategoryList)
-	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_BrowseCategories_FullMethodName, in, out, cOpts...)
+	out := new(GuestReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_GuestAddActivitySignups_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedOperationsPortalPlusClient) CancelSignup(ctx context.Context, in *EntryKey, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *sharedOperationsPortalPlusClient) GuestAddFormData(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_CancelSignup_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedOperationsPortalPlusClient) MySignups(ctx context.Context, in *EntryPage, opts ...grpc.CallOption) (*AnswerList, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AnswerList)
-	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_MySignups_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedOperationsPortalPlusClient) SubmitAnswer(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AnswerView)
-	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_SubmitAnswer_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedOperationsPortalPlusClient) MyAnswers(ctx context.Context, in *EntryPage, opts ...grpc.CallOption) (*AnswerList, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AnswerList)
-	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_MyAnswers_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedOperationsPortalPlusClient) EditAnswer(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AnswerView)
-	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_EditAnswer_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedOperationsPortalPlusClient) RemoveAnswer(ctx context.Context, in *EntryKey, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_RemoveAnswer_FullMethodName, in, out, cOpts...)
+	out := new(GuestReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_GuestAddFormData_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -135,20 +69,10 @@ func (c *sharedOperationsPortalPlusClient) RemoveAnswer(ctx context.Context, in 
 //
 // 成员门户提供站点查询、报名和答卷。
 type SharedOperationsPortalPlusServer interface {
-	// [免鉴权] 按排序读取当前租户启用的活动分类
-	BrowseCategories(context.Context, *EntryPage) (*CategoryList, error)
-	// [免权限] 取消当前站点用户的活动报名
-	CancelSignup(context.Context, *EntryKey) (*v1.Bool, error)
-	// [免权限] 分页查看当前站点用户本人的活动报名
-	MySignups(context.Context, *EntryPage) (*AnswerList, error)
-	// [免权限] 按收集配置开放策略提交匿名或登录用户答卷
-	SubmitAnswer(context.Context, *AnswerInput) (*AnswerView, error)
-	// [免权限] 分页查看当前站点用户本人的答卷及固化版本定义
-	MyAnswers(context.Context, *EntryPage) (*AnswerList, error)
-	// [免权限] 按原版结构修改当前站点用户本人的答卷
-	EditAnswer(context.Context, *AnswerInput) (*AnswerView, error)
-	// [免权限] 在允许修改时删除当前站点用户本人的答卷
-	RemoveAnswer(context.Context, *EntryKey) (*v1.Bool, error)
+	// [免鉴权] 游客活动报名
+	GuestAddActivitySignups(context.Context, *AnswerInput) (*GuestReceipt, error)
+	// [免鉴权] 游客填写表单
+	GuestAddFormData(context.Context, *AnswerInput) (*GuestReceipt, error)
 	mustEmbedUnimplementedSharedOperationsPortalPlusServer()
 }
 
@@ -159,26 +83,11 @@ type SharedOperationsPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedOperationsPortalPlusServer struct{}
 
-func (UnimplementedSharedOperationsPortalPlusServer) BrowseCategories(context.Context, *EntryPage) (*CategoryList, error) {
-	return nil, status.Error(codes.Unimplemented, "method BrowseCategories not implemented")
+func (UnimplementedSharedOperationsPortalPlusServer) GuestAddActivitySignups(context.Context, *AnswerInput) (*GuestReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method GuestAddActivitySignups not implemented")
 }
-func (UnimplementedSharedOperationsPortalPlusServer) CancelSignup(context.Context, *EntryKey) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method CancelSignup not implemented")
-}
-func (UnimplementedSharedOperationsPortalPlusServer) MySignups(context.Context, *EntryPage) (*AnswerList, error) {
-	return nil, status.Error(codes.Unimplemented, "method MySignups not implemented")
-}
-func (UnimplementedSharedOperationsPortalPlusServer) SubmitAnswer(context.Context, *AnswerInput) (*AnswerView, error) {
-	return nil, status.Error(codes.Unimplemented, "method SubmitAnswer not implemented")
-}
-func (UnimplementedSharedOperationsPortalPlusServer) MyAnswers(context.Context, *EntryPage) (*AnswerList, error) {
-	return nil, status.Error(codes.Unimplemented, "method MyAnswers not implemented")
-}
-func (UnimplementedSharedOperationsPortalPlusServer) EditAnswer(context.Context, *AnswerInput) (*AnswerView, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditAnswer not implemented")
-}
-func (UnimplementedSharedOperationsPortalPlusServer) RemoveAnswer(context.Context, *EntryKey) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method RemoveAnswer not implemented")
+func (UnimplementedSharedOperationsPortalPlusServer) GuestAddFormData(context.Context, *AnswerInput) (*GuestReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method GuestAddFormData not implemented")
 }
 func (UnimplementedSharedOperationsPortalPlusServer) mustEmbedUnimplementedSharedOperationsPortalPlusServer() {
 }
@@ -202,128 +111,38 @@ func RegisterSharedOperationsPortalPlusServer(s grpc.ServiceRegistrar, srv Share
 	s.RegisterService(&SharedOperationsPortalPlus_ServiceDesc, srv)
 }
 
-func _SharedOperationsPortalPlus_BrowseCategories_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EntryPage)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedOperationsPortalPlusServer).BrowseCategories(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedOperationsPortalPlus_BrowseCategories_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsPortalPlusServer).BrowseCategories(ctx, req.(*EntryPage))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedOperationsPortalPlus_CancelSignup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EntryKey)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedOperationsPortalPlusServer).CancelSignup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedOperationsPortalPlus_CancelSignup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsPortalPlusServer).CancelSignup(ctx, req.(*EntryKey))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedOperationsPortalPlus_MySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EntryPage)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedOperationsPortalPlusServer).MySignups(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedOperationsPortalPlus_MySignups_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsPortalPlusServer).MySignups(ctx, req.(*EntryPage))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedOperationsPortalPlus_SubmitAnswer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _SharedOperationsPortalPlus_GuestAddActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AnswerInput)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedOperationsPortalPlusServer).SubmitAnswer(ctx, in)
+		return srv.(SharedOperationsPortalPlusServer).GuestAddActivitySignups(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedOperationsPortalPlus_SubmitAnswer_FullMethodName,
+		FullMethod: SharedOperationsPortalPlus_GuestAddActivitySignups_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsPortalPlusServer).SubmitAnswer(ctx, req.(*AnswerInput))
+		return srv.(SharedOperationsPortalPlusServer).GuestAddActivitySignups(ctx, req.(*AnswerInput))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedOperationsPortalPlus_MyAnswers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EntryPage)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedOperationsPortalPlusServer).MyAnswers(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedOperationsPortalPlus_MyAnswers_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsPortalPlusServer).MyAnswers(ctx, req.(*EntryPage))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedOperationsPortalPlus_EditAnswer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _SharedOperationsPortalPlus_GuestAddFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AnswerInput)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedOperationsPortalPlusServer).EditAnswer(ctx, in)
+		return srv.(SharedOperationsPortalPlusServer).GuestAddFormData(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedOperationsPortalPlus_EditAnswer_FullMethodName,
+		FullMethod: SharedOperationsPortalPlus_GuestAddFormData_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsPortalPlusServer).EditAnswer(ctx, req.(*AnswerInput))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedOperationsPortalPlus_RemoveAnswer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EntryKey)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedOperationsPortalPlusServer).RemoveAnswer(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedOperationsPortalPlus_RemoveAnswer_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsPortalPlusServer).RemoveAnswer(ctx, req.(*EntryKey))
+		return srv.(SharedOperationsPortalPlusServer).GuestAddFormData(ctx, req.(*AnswerInput))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -336,32 +155,12 @@ var SharedOperationsPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*SharedOperationsPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "BrowseCategories",
-			Handler:    _SharedOperationsPortalPlus_BrowseCategories_Handler,
+			MethodName: "GuestAddActivitySignups",
+			Handler:    _SharedOperationsPortalPlus_GuestAddActivitySignups_Handler,
 		},
 		{
-			MethodName: "CancelSignup",
-			Handler:    _SharedOperationsPortalPlus_CancelSignup_Handler,
-		},
-		{
-			MethodName: "MySignups",
-			Handler:    _SharedOperationsPortalPlus_MySignups_Handler,
-		},
-		{
-			MethodName: "SubmitAnswer",
-			Handler:    _SharedOperationsPortalPlus_SubmitAnswer_Handler,
-		},
-		{
-			MethodName: "MyAnswers",
-			Handler:    _SharedOperationsPortalPlus_MyAnswers_Handler,
-		},
-		{
-			MethodName: "EditAnswer",
-			Handler:    _SharedOperationsPortalPlus_EditAnswer_Handler,
-		},
-		{
-			MethodName: "RemoveAnswer",
-			Handler:    _SharedOperationsPortalPlus_RemoveAnswer_Handler,
+			MethodName: "GuestAddFormData",
+			Handler:    _SharedOperationsPortalPlus_GuestAddFormData_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

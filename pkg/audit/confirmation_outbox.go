@@ -49,8 +49,10 @@ func CreateConfirmationOutbox(ctx context.Context, db RecoveryStore) error {
 	if db.AuditDialect() == dialect.MySQL {
 		recovery += " ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_bin"
 	}
-	_, err := db.ExecContext(ctx, recovery)
-	return err
+	if _, err := db.ExecContext(ctx, recovery); err != nil {
+		return err
+	}
+	return createArchiveBodyStore(ctx, db)
 }
 
 func createOutboxTable(ctx context.Context, db RecoveryStore, table, baseDDL, indexName string) error {
@@ -77,6 +79,12 @@ func EnqueueDeleteConfirmations(ctx context.Context, tx RecoveryStore, prepared 
 		builder := sql.Dialect(tx.AuditDialect()).Insert(confirmationTable).
 			Columns("record_id", "tenant_id", "source_service", "source_deployment_id", "next_attempt_at")
 		for _, item := range prepared[offset:min(offset+confirmMaxRecordIDs, len(prepared))] {
+			if item.archiveBody != "" {
+				statement, args := sql.Dialect(tx.AuditDialect()).Insert(largeSnapshotTable).Columns("tenant_id", "source_deployment_id", "record_id", "content").Values(item.TenantID, item.SourceDeploymentID, item.RecordID, item.archiveBody).Query()
+				if _, err := tx.ExecContext(ctx, statement, args...); err != nil {
+					return err
+				}
+			}
 			builder.Values(item.RecordID, item.TenantID, item.SourceService, item.SourceDeploymentID, next)
 		}
 		query, args := builder.Query()
@@ -159,6 +167,7 @@ func (r *Runtime) StartConfirmationOutbox(db RecoveryStore) error {
 		table   string
 		columns []string
 	}{
+		{largeSnapshotTable, []string{"tenant_id", "source_deployment_id", "record_id", "content"}},
 		{confirmationTable, []string{"record_id", "tenant_id", "source_service", "source_deployment_id", "next_attempt_at", "attempts"}},
 		{restoreConfirmationTable, []string{"record_id", "tenant_id", "source_service", "source_deployment_id", "restored_biz_id", "actor_id", "actor_type", "next_attempt_at", "attempts"}},
 	} {
@@ -181,6 +190,7 @@ func (r *Runtime) StartConfirmationOutbox(db RecoveryStore) error {
 	}
 	if r.stopConfirmation == nil {
 		ctx, cancel := context.WithCancel(context.Background())
+		r.archiveStore = db
 		r.stopConfirmation = cancel
 		r.wg.Add(1)
 		go r.runConfirmationOutbox(ctx, db)

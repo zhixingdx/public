@@ -19,6 +19,14 @@ service SharedContentManage {
     option (google.api.http) = {get: "/api/shared/content/manage/health"};
   }
 
+  // 恢复文章归档
+  rpc RestoreArticle(RestoreArticleRequest) returns (ArticleDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/article/restore"
+      body: "*"
+    };
+  }
+
   // 编辑文章
   rpc EditArticle(EditArticleRequest) returns (ArticleDetailReply) {
     option (google.api.http) = {
@@ -140,6 +148,14 @@ service SharedContentManage {
   rpc ActivateArticleVersion(ActivateArticleVersionRequest) returns (ArticleDetailReply) {
     option (google.api.http) = {
       post: "/api/shared/content/manage/article/activateVersion"
+      body: "*"
+    };
+  }
+
+  // 恢复文章分类归档
+  rpc RestoreArticleCategory(RestoreArticleCategoryRequest) returns (ArticleCategoryDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/articleCategory/restore"
       body: "*"
     };
   }
@@ -353,6 +369,14 @@ service SharedContentManage {
     };
   }
 
+  // 恢复作者归档
+  rpc RestoreAuthor(RestoreAuthorRequest) returns (AuthorDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/author/restore"
+      body: "*"
+    };
+  }
+
   // 添加作者
   rpc AddAuthor(AddAuthorRequest) returns (AuthorDetailReply) {
     option (google.api.http) = {
@@ -439,6 +463,14 @@ service SharedContentManage {
   rpc DisableAuthor(MultiAuthorRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
       post: "/api/shared/content/manage/author/disable"
+      body: "*"
+    };
+  }
+
+  // 恢复页面归档
+  rpc RestorePage(RestorePageRequest) returns (PageDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/page/restore"
       body: "*"
     };
   }
@@ -564,6 +596,14 @@ service SharedContentManage {
   rpc ActivatePageVersion(ActivatePageVersionRequest) returns (PageDetailReply) {
     option (google.api.http) = {
       post: "/api/shared/content/manage/page/activateVersion"
+      body: "*"
+    };
+  }
+
+  // 恢复页面分类归档
+  rpc RestorePageCategory(RestorePageCategoryRequest) returns (PageCategoryDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/pageCategory/restore"
       body: "*"
     };
   }
@@ -709,6 +749,14 @@ service SharedContentManage {
   rpc ListPageVersion(ListPageVersionRequest) returns (PageVersionListReply) {
     option (google.api.http) = {
       post: "/api/shared/content/manage/pageVersion/list"
+      body: "*"
+    };
+  }
+
+  // 恢复标签归档
+  rpc RestoreTag(RestoreTagRequest) returns (TagDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/tag/restore"
       body: "*"
     };
   }

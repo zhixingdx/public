@@ -39,6 +39,7 @@ type TenantRecord struct {
 
 // PreparedRecord 保存中央已确认的原存档身份，供源事务提交后确认。
 type PreparedRecord struct {
+	archiveBody        string
 	TenantID           string
 	SourceService      string
 	SourceDeploymentID string
@@ -60,6 +61,7 @@ type PreparedRestore struct {
 
 // Runtime 统一同步存档和有界尽力发送，由接入服务的生命周期管理。
 type Runtime struct {
+	archiveStore     RecoveryStore
 	producer         *ProducerClient
 	logger           *log.Helper
 	mu               sync.Mutex
@@ -367,13 +369,19 @@ func (r *Runtime) PrepareSoftDelete(parent context.Context, events []TenantRecor
 		manage         bool
 	}
 	groups := map[groupKey][]TenantRecord{}
+	bodies := map[*Record]string{}
 	order := []groupKey{}
 	for _, event := range events {
 		if event.TenantID == "" || event.Record == nil || event.Record.CaptureMode != "resource_snapshot" || event.Record.DeleteMode != "soft" {
 			return nil, ErrProjection
 		}
-		if _, err := RecordBytes(event.Record); err != nil {
+		envelope, body, err := archiveEnvelope(event.Record)
+		if err != nil {
 			return nil, err
+		}
+		if body != "" {
+			bodies[envelope] = body
+			event.Record = envelope
 		}
 		manage := parentManage || event.ManagePlane || isMarkedManageEvent(event.Record.EventID)
 		if r.producer.useManage(event.TenantID, manage) {
@@ -416,7 +424,7 @@ func (r *Runtime) PrepareSoftDelete(parent context.Context, events []TenantRecor
 				prepared = append(prepared, PreparedRecord{
 					TenantID: batch[0].TenantID, SourceService: record.BizCall.Service,
 					SourceDeploymentID: record.SourceDeploymentID, RecordID: receipt.RecordID,
-					ManagePlane: key.manage,
+					ManagePlane: key.manage, archiveBody: bodies[record],
 				})
 			}
 		}

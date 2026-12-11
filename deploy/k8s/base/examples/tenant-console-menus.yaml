@@ -1,0 +1,26 @@
+# 普通租户 IAM 的空库初始化配置。角色和接口授权由现有 RBAC 配置管理。
+services:
+  iam:
+    config:
+      extra:
+        syncRBAC:
+          policies:
+            data:
+              - {id: app-console, name: app-console, level: app, service: base-iam, title: 租户管理, root_id: app-console, switch: true}
+              - {name: base-iam-members, level: menu, service: base-iam, title: 员工管理, parent_id: app-console, root_id: app-console, path: /system/organization/members, sort: 10, switch: true}
+              - {name: base-iam-roles, level: menu, service: base-iam, title: 角色管理, parent_id: app-console, root_id: app-console, path: /system/organization/roles, sort: 20, switch: true}
+              - {name: base-iam-staff-record, level: menu, service: base-iam, title: 员工操作记录, parent_id: app-console, root_id: app-console, path: /system/organization/staff-record, sort: 30, switch: true}
+              - {name: base-static-usage, level: menu, service: base-static, title: 存储用量, parent_id: app-console, root_id: app-console, path: /system/storage/usage, sort: 40, switch: true}
+              - {name: base-audit-records, level: menu, service: base-audit, title: 审计记录, parent_id: app-console, root_id: app-console, path: /system/audit/records, sort: 50, switch: true}
+              - {name: base-notify-records, level: menu, service: base-notify, title: 通知记录, parent_id: app-console, root_id: app-console, path: /system/notify/records, sort: 60, switch: true}
+              - {name: base-subscription-overview, level: menu, service: base-subscription, title: 订阅概览, parent_id: app-console, root_id: app-console, path: /system/subscription/overview, sort: 70, switch: true}
+              - {name: base-wechat-miniprograms, level: menu, service: base-wechat, title: 微信小程序, parent_id: app-console, root_id: app-console, path: /system/wechat/miniprograms, sort: 80, switch: true}
+              - {name: base-ontology-catalog, level: menu, service: base-ontology, title: 本体目录, parent_id: app-console, root_id: app-console, path: /system/ontology/catalog, sort: 90, switch: true}
+              - {name: base-rag-catalog, level: menu, service: base-rag, title: 知识库目录, parent_id: app-console, root_id: app-console, path: /system/rag/catalog, sort: 100, switch: true}
+              # 先发布对目标租户可见的统计模板，再填写 extra.statTemplateCode 并启用此菜单。
+              - {name: base-stat-count, level: menu, service: base-stat, title: 统计查询, parent_id: app-console, root_id: app-console, path: /system/stat/count, sort: 110, switch: false}
+              - {id: app-workspace, name: app-workspace, level: app, service: base-iam, title: 员工工作台, root_id: app-workspace, switch: true}
+              - {name: workspace-home, level: menu, service: base-iam, title: 工作台首页, parent_id: app-workspace, root_id: app-workspace, path: /workspace/home, sort: 10, switch: true}
+              - {name: base-tenant-profile, level: menu, service: base-tenant, title: 租户资料, parent_id: app-workspace, root_id: app-workspace, path: /workspace/tenant/profile, sort: 20, switch: true}
+              - {id: app-personal, name: app-personal, level: app, service: base-iam, title: 个人菜单, root_id: app-personal, switch: true}
+              - {name: base-user-account, level: menu, service: base-user, title: 账号安全, parent_id: app-personal, root_id: app-personal, path: /workspace/account, sort: 10, switch: true}

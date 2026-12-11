@@ -1,7 +1,6 @@
 syntax = "proto3";
 package api.shared.operations;
 
-import "apicommon/v1/common.proto";
 import "google/api/annotations.proto";
 import "shared/operations/v1/plus_message.proto";
 
@@ -11,52 +10,17 @@ option java_package = "api.shared.operations";
 
 // 成员门户提供站点查询、报名和答卷。
 service SharedOperationsPortalPlus {
-  // [免鉴权] 按排序读取当前租户启用的活动分类
-  rpc BrowseCategories(EntryPage) returns (CategoryList) {
+  // [免鉴权] 游客活动报名
+  rpc GuestAddActivitySignups(AnswerInput) returns (GuestReceipt) {
     option (google.api.http) = {
-      post: "/api/shared/operations/portal/site/categories"
+      post: "/api/shared/operations/portal/activitySignups/guest/add"
       body: "*"
     };
   }
-  // [免权限] 取消当前站点用户的活动报名
-  rpc CancelSignup(EntryKey) returns (api.apicommon.Bool) {
+  // [免鉴权] 游客填写表单
+  rpc GuestAddFormData(AnswerInput) returns (GuestReceipt) {
     option (google.api.http) = {
-      post: "/api/shared/operations/portal/site/signup/cancel"
-      body: "*"
-    };
-  }
-  // [免权限] 分页查看当前站点用户本人的活动报名
-  rpc MySignups(EntryPage) returns (AnswerList) {
-    option (google.api.http) = {
-      post: "/api/shared/operations/portal/site/signup/mine"
-      body: "*"
-    };
-  }
-  // [免权限] 按收集配置开放策略提交匿名或登录用户答卷
-  rpc SubmitAnswer(AnswerInput) returns (AnswerView) {
-    option (google.api.http) = {
-      post: "/api/shared/operations/portal/site/answer/submit"
-      body: "*"
-    };
-  }
-  // [免权限] 分页查看当前站点用户本人的答卷及固化版本定义
-  rpc MyAnswers(EntryPage) returns (AnswerList) {
-    option (google.api.http) = {
-      post: "/api/shared/operations/portal/site/answer/mine"
-      body: "*"
-    };
-  }
-  // [免权限] 按原版结构修改当前站点用户本人的答卷
-  rpc EditAnswer(AnswerInput) returns (AnswerView) {
-    option (google.api.http) = {
-      post: "/api/shared/operations/portal/site/answer/edit"
-      body: "*"
-    };
-  }
-  // [免权限] 在允许修改时删除当前站点用户本人的答卷
-  rpc RemoveAnswer(EntryKey) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/shared/operations/portal/site/answer/remove"
+      post: "/api/shared/operations/portal/formData/guest/add"
       body: "*"
     };
   }

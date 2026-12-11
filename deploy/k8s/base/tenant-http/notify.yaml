@@ -1,0 +1,9 @@
+scoped:
+  GET:
+  - mailRecord/detail
+  - smsRecord/detail
+  POST:
+  - mailRecord/list
+  - mailRecord/query
+  - smsRecord/list
+  - smsRecord/query

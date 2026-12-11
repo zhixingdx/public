@@ -15,29 +15,36 @@ import (
 	"github.com/zhixingdx/public/pkg/dict"
 )
 
-// TenantID mixin 通常用于 sass 场景中标识不同的 租户
+// TenantID 声明按精确值匹配的租户归属字段。
 type TenantID struct {
 	mixin.Schema
+	// Collation 可显式指定列排序规则，优先于 InheritCollation。
 	Collation string
+	// InheritCollation 让数据库决定列排序规则，默认使用 utf8mb4_0900_bin。
+	InheritCollation bool
 	// OpaqueKey 允许业务仓储按原始 UTF-8 字节区分租户键。
 	OpaqueKey bool
 }
 
 // Fields 定义由生成器参与租户隔离的不可变归属字段。
 func (m TenantID) Fields() []ent.Field {
-	return []ent.Field{tenantField(m.Collation, m.OpaqueKey, false)}
+	return []ent.Field{m.tenantField(false)}
 }
 
-func tenantField(collation string, opaqueKey, onlyPortal bool) ent.Field {
+func (m TenantID) tenantField(onlyPortal bool) ent.Field {
 	f := field.String("tenantID").MaxLen(63).Comment("租户 ID").Immutable()
 	rule := tenantIDPB
-	if opaqueKey {
+	if m.OpaqueKey {
 		f.NotEmpty()
 		rule = "{min_bytes:1,max_bytes:63}"
 	} else {
 		f.Match(tenantIDRegexp)
 	}
 	f.Annotations(ann.Field{PbIndex: 205, SassField: true, SassOnlyPortal: onlyPortal, Validate: rule})
+	collation := m.Collation
+	if collation == "" && !m.InheritCollation {
+		collation = "utf8mb4_0900_bin"
+	}
 	if collation != "" {
 		f.Annotations(entsql.Annotation{Collation: collation})
 	}
@@ -59,17 +66,12 @@ var (
 	tenantIDPB     = "{min_bytes:1,max_bytes:63,pattern:" + strconv.Quote(TenantIDPattern) + "}"
 )
 
-// TenantIDOnlyPortal mixin 通常用于 sass 场景中标识不同的 租户
-type TenantIDOnlyPortal struct {
-	mixin.Schema
-	Collation string
-	// OpaqueKey 允许业务仓储按原始 UTF-8 字节区分租户键。
-	OpaqueKey bool
-}
+// TenantIDOnlyPortal 仅在 Portal 侧自动隔离租户，列排序规则与 TenantID 相同。
+type TenantIDOnlyPortal TenantID
 
 // Fields 定义仅在 Portal 侧自动参与租户隔离的不可变归属字段。
 func (m TenantIDOnlyPortal) Fields() []ent.Field {
-	return []ent.Field{tenantField(m.Collation, m.OpaqueKey, true)}
+	return []ent.Field{TenantID(m).tenantField(true)}
 }
 
 // Indexes 为门户租户归属查询声明索引。
@@ -83,6 +85,8 @@ func (TenantIDOnlyPortal) Indexes() []ent.Index {
 type StaffSVisibilityScope struct {
 	mixin.Schema
 	AllowSelf bool
+	// DefaultNone 用于需要发布者显式开放员工参与的资源。
+	DefaultNone bool
 	// TenantOnly 将参与限制在所属租户，范围仅有 none 和 internal。
 	TenantOnly bool
 }
@@ -92,7 +96,11 @@ func (m StaffSVisibilityScope) Fields() []ent.Field {
 	if m.TenantOnly {
 		return []ent.Field{field.Enum("visibilityScope").Values("none", "internal").Optional().Default("none").Comment("本租户员工参与范围").Annotations(ann.Field{PbIndex: 231, Validate: `{in:["none","internal"]}`})}
 	}
-	scope := field.Enum("visibilityScope").Comment("租户可见范围").Optional().GoType(dict.StaffSVisibilityScopeInternal).Default(dict.StaffSVisibilityScopeInternal.String()).Annotations(ann.Field{PbIndex: 231, Query: ann.FieldQuery{In: true, NotIn: true}})
+	defaultScope := dict.StaffSVisibilityScopeInternal
+	if m.DefaultNone {
+		defaultScope = dict.StaffSVisibilityScopeNone
+	}
+	scope := field.Enum("visibilityScope").Comment("租户可见范围").Optional().GoType(dict.StaffSVisibilityScopeInternal).Default(defaultScope.String()).Annotations(ann.Field{PbIndex: 231, Query: ann.FieldQuery{In: true, NotIn: true}})
 	if m.AllowSelf {
 		// 仅为具备本人鉴权的表增加 self。
 		scope.Values(dict.StaffSVisibilityScopeSelf.String())

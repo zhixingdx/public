@@ -1,0 +1,51 @@
+staff:
+  GET:
+  - my/menu
+  - privateRole/policies
+  - role/mergedTree
+  - role/policies
+  - role/staff
+  - staff/createInviteLink
+  - staff/detail
+  - staff/getAllCache
+  - staff/info
+  - staff/policies
+  - staff/role
+  - tenant/policies
+  - tenant/policies/tree
+  POST:
+  - department/accessible/query
+  - department/add
+  - department/all
+  - department/del
+  - department/edit
+  - department/query
+  - id/create
+  - logout
+  - password/key
+  - privateRole/add
+  - privateRole/del
+  - privateRole/edit
+  - privateRole/policies/add
+  - privateRole/policies/del
+  - role/staff/add
+  - role/staff/del
+  - role/staff/update
+  - staff/accessible/query
+  - staff/add
+  - staff/all
+  - staff/batchAdd
+  - staff/disable
+  - staff/edit
+  - staff/enable
+  - staff/list
+  - staff/listRecords
+  - staff/password/reset
+  - staff/query
+  - staff/role/update
+global:
+  GET:
+  - staff/userBind
+  POST:
+  - loginByUser
+  - staff/platformUser/autoCreate

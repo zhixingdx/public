@@ -105,8 +105,3 @@ message ModerateContentCommentRequest {
   string reason = 5 [(buf.validate.field).string = {max_bytes: 4096}];
   string idempotencyKey = 6 [(buf.validate.field).string = {min_len: 16, max_len: 128}];
 }
-
-// RestoreContentRequest 指定 base-audit 已确认的删除归档。
-message RestoreContentRequest {
-  string recordID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 128}];
-}

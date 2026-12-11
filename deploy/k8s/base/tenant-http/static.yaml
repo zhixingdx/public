@@ -1,0 +1,7 @@
+scoped:
+  GET:
+  - storage/usage
+  - uploadTask/get
+  POST:
+  - uploadTask/cancel
+  - uploadTask/fromURL

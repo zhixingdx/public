@@ -9,7 +9,6 @@ package content
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
-	v11 "github.com/zhixingdx/public/api/apicommon/v1"
 	v1 "github.com/zhixingdx/public/api/shared/comment/v1"
 )
 
@@ -23,55 +22,31 @@ const OperationSharedContentManagePlusListArticleCommentsForModeration = "/api.s
 const OperationSharedContentManagePlusListPageCommentsForModeration = "/api.shared.content.SharedContentManagePlus/ListPageCommentsForModeration"
 const OperationSharedContentManagePlusModerateArticleComment = "/api.shared.content.SharedContentManagePlus/ModerateArticleComment"
 const OperationSharedContentManagePlusModeratePageComment = "/api.shared.content.SharedContentManagePlus/ModeratePageComment"
-const OperationSharedContentManagePlusRestoreArticle = "/api.shared.content.SharedContentManagePlus/RestoreArticle"
-const OperationSharedContentManagePlusRestoreArticleCategory = "/api.shared.content.SharedContentManagePlus/RestoreArticleCategory"
-const OperationSharedContentManagePlusRestoreAuthor = "/api.shared.content.SharedContentManagePlus/RestoreAuthor"
-const OperationSharedContentManagePlusRestorePage = "/api.shared.content.SharedContentManagePlus/RestorePage"
-const OperationSharedContentManagePlusRestorePageCategory = "/api.shared.content.SharedContentManagePlus/RestorePageCategory"
-const OperationSharedContentManagePlusRestoreTag = "/api.shared.content.SharedContentManagePlus/RestoreTag"
 const OperationSharedContentManagePlusSearchContent = "/api.shared.content.SharedContentManagePlus/SearchContent"
 
 type SharedContentManagePlusHTTPServer interface {
-	// ListArticleCommentsForModeration 读取目标租户文章评论审核队列
+	// ListArticleCommentsForModeration 读取本租户文章评论审核队列
 	ListArticleCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v1.CommentPageReply, error)
-	// ListPageCommentsForModeration 读取目标租户页面评论审核队列
+	// ListPageCommentsForModeration 读取本租户页面评论审核队列
 	ListPageCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v1.CommentPageReply, error)
-	// ModerateArticleComment 审核目标租户文章下的评论（隐藏、恢复或删除）
+	// ModerateArticleComment 审核本租户文章下的评论（隐藏、恢复或删除）
 	ModerateArticleComment(context.Context, *ModerateContentCommentRequest) (*v1.ModerateCommentReply, error)
-	// ModeratePageComment 审核目标租户页面下的评论（隐藏、恢复或删除）
+	// ModeratePageComment 审核本租户页面下的评论（隐藏、恢复或删除）
 	ModeratePageComment(context.Context, *ModerateContentCommentRequest) (*v1.ModerateCommentReply, error)
-	// RestoreArticle 从已确认删除归档恢复文章及历史版本（停用态恢复）
-	RestoreArticle(context.Context, *RestoreContentRequest) (*v11.Bool, error)
-	// RestoreArticleCategory 从已确认删除归档恢复文章分类（停用态恢复）
-	RestoreArticleCategory(context.Context, *RestoreContentRequest) (*v11.Bool, error)
-	// RestoreAuthor 从已确认删除归档恢复作者（停用态恢复）
-	RestoreAuthor(context.Context, *RestoreContentRequest) (*v11.Bool, error)
-	// RestorePage 从已确认删除归档恢复页面及历史版本（停用态恢复）
-	RestorePage(context.Context, *RestoreContentRequest) (*v11.Bool, error)
-	// RestorePageCategory 从已确认删除归档恢复页面分类（停用态恢复）
-	RestorePageCategory(context.Context, *RestoreContentRequest) (*v11.Bool, error)
-	// RestoreTag 从已确认删除归档恢复标签（停用态恢复）
-	RestoreTag(context.Context, *RestoreContentRequest) (*v11.Bool, error)
-	// SearchContent 按目标租户检索已发布内容
+	// SearchContent 按本租户检索已发布内容
 	SearchContent(context.Context, *SearchContentRequest) (*SearchContentReply, error)
 }
 
 func RegisterSharedContentManagePlusHTTPServer(s *http.Server, srv SharedContentManagePlusHTTPServer) {
 	r := s.Route("/")
-	r.Handle("POST", "/api/shared/content/manage/articleComment/list", _SharedContentManagePlus_ListArticleCommentsForModeration1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/manage/articleComment/moderate", _SharedContentManagePlus_ModerateArticleComment1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/manage/pageComment/list", _SharedContentManagePlus_ListPageCommentsForModeration1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/manage/pageComment/moderate", _SharedContentManagePlus_ModeratePageComment1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/manage/articleCategory/restore", _SharedContentManagePlus_RestoreArticleCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/manage/pageCategory/restore", _SharedContentManagePlus_RestorePageCategory0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/manage/author/restore", _SharedContentManagePlus_RestoreAuthor0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/manage/tag/restore", _SharedContentManagePlus_RestoreTag0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/manage/article/restore", _SharedContentManagePlus_RestoreArticle0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/manage/page/restore", _SharedContentManagePlus_RestorePage0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/articleComment/list", _SharedContentManagePlus_ListArticleCommentsForModeration0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/articleComment/moderate", _SharedContentManagePlus_ModerateArticleComment0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/pageComment/list", _SharedContentManagePlus_ListPageCommentsForModeration0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/pageComment/moderate", _SharedContentManagePlus_ModeratePageComment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/content/search", _SharedContentManagePlus_SearchContent0_HTTP_Handler(srv))
 }
 
-func _SharedContentManagePlus_ListArticleCommentsForModeration1_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedContentManagePlus_ListArticleCommentsForModeration0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListManageableContentCommentsRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -90,7 +65,7 @@ func _SharedContentManagePlus_ListArticleCommentsForModeration1_HTTP_Handler(srv
 	}
 }
 
-func _SharedContentManagePlus_ModerateArticleComment1_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedContentManagePlus_ModerateArticleComment0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ModerateContentCommentRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -109,7 +84,7 @@ func _SharedContentManagePlus_ModerateArticleComment1_HTTP_Handler(srv SharedCon
 	}
 }
 
-func _SharedContentManagePlus_ListPageCommentsForModeration1_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedContentManagePlus_ListPageCommentsForModeration0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListManageableContentCommentsRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -128,7 +103,7 @@ func _SharedContentManagePlus_ListPageCommentsForModeration1_HTTP_Handler(srv Sh
 	}
 }
 
-func _SharedContentManagePlus_ModeratePageComment1_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedContentManagePlus_ModeratePageComment0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ModerateContentCommentRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -143,120 +118,6 @@ func _SharedContentManagePlus_ModeratePageComment1_HTTP_Handler(srv SharedConten
 			return err
 		}
 		reply := out.(*v1.ModerateCommentReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedContentManagePlus_RestoreArticleCategory0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RestoreContentRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentManagePlusRestoreArticleCategory)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RestoreArticleCategory(ctx, req.(*RestoreContentRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v11.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedContentManagePlus_RestorePageCategory0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RestoreContentRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentManagePlusRestorePageCategory)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RestorePageCategory(ctx, req.(*RestoreContentRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v11.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedContentManagePlus_RestoreAuthor0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RestoreContentRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentManagePlusRestoreAuthor)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RestoreAuthor(ctx, req.(*RestoreContentRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v11.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedContentManagePlus_RestoreTag0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RestoreContentRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentManagePlusRestoreTag)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RestoreTag(ctx, req.(*RestoreContentRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v11.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedContentManagePlus_RestoreArticle0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RestoreContentRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentManagePlusRestoreArticle)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RestoreArticle(ctx, req.(*RestoreContentRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v11.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedContentManagePlus_RestorePage0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RestoreContentRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentManagePlusRestorePage)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RestorePage(ctx, req.(*RestoreContentRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -281,27 +142,15 @@ func _SharedContentManagePlus_SearchContent0_HTTP_Handler(srv SharedContentManag
 }
 
 type SharedContentManagePlusHTTPClient interface {
-	// ListArticleCommentsForModeration 读取目标租户文章评论审核队列
+	// ListArticleCommentsForModeration 读取本租户文章评论审核队列
 	ListArticleCommentsForModeration(ctx context.Context, req *ListManageableContentCommentsRequest, opts ...http.CallOption) (rsp *v1.CommentPageReply, err error)
-	// ListPageCommentsForModeration 读取目标租户页面评论审核队列
+	// ListPageCommentsForModeration 读取本租户页面评论审核队列
 	ListPageCommentsForModeration(ctx context.Context, req *ListManageableContentCommentsRequest, opts ...http.CallOption) (rsp *v1.CommentPageReply, err error)
-	// ModerateArticleComment 审核目标租户文章下的评论（隐藏、恢复或删除）
+	// ModerateArticleComment 审核本租户文章下的评论（隐藏、恢复或删除）
 	ModerateArticleComment(ctx context.Context, req *ModerateContentCommentRequest, opts ...http.CallOption) (rsp *v1.ModerateCommentReply, err error)
-	// ModeratePageComment 审核目标租户页面下的评论（隐藏、恢复或删除）
+	// ModeratePageComment 审核本租户页面下的评论（隐藏、恢复或删除）
 	ModeratePageComment(ctx context.Context, req *ModerateContentCommentRequest, opts ...http.CallOption) (rsp *v1.ModerateCommentReply, err error)
-	// RestoreArticle 从已确认删除归档恢复文章及历史版本（停用态恢复）
-	RestoreArticle(ctx context.Context, req *RestoreContentRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
-	// RestoreArticleCategory 从已确认删除归档恢复文章分类（停用态恢复）
-	RestoreArticleCategory(ctx context.Context, req *RestoreContentRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
-	// RestoreAuthor 从已确认删除归档恢复作者（停用态恢复）
-	RestoreAuthor(ctx context.Context, req *RestoreContentRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
-	// RestorePage 从已确认删除归档恢复页面及历史版本（停用态恢复）
-	RestorePage(ctx context.Context, req *RestoreContentRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
-	// RestorePageCategory 从已确认删除归档恢复页面分类（停用态恢复）
-	RestorePageCategory(ctx context.Context, req *RestoreContentRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
-	// RestoreTag 从已确认删除归档恢复标签（停用态恢复）
-	RestoreTag(ctx context.Context, req *RestoreContentRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
-	// SearchContent 按目标租户检索已发布内容
+	// SearchContent 按本租户检索已发布内容
 	SearchContent(ctx context.Context, req *SearchContentRequest, opts ...http.CallOption) (rsp *SearchContentReply, err error)
 }
 
@@ -313,7 +162,7 @@ func NewSharedContentManagePlusHTTPClient(client *http.Client) SharedContentMana
 	return &SharedContentManagePlusHTTPClientImpl{client}
 }
 
-// ListArticleCommentsForModeration 读取目标租户文章评论审核队列
+// ListArticleCommentsForModeration 读取本租户文章评论审核队列
 func (c *SharedContentManagePlusHTTPClientImpl) ListArticleCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...http.CallOption) (*v1.CommentPageReply, error) {
 	var out v1.CommentPageReply
 	pattern := "/api/shared/content/manage/articleComment/list"
@@ -331,7 +180,7 @@ func (c *SharedContentManagePlusHTTPClientImpl) ListArticleCommentsForModeration
 	return &out, nil
 }
 
-// ListPageCommentsForModeration 读取目标租户页面评论审核队列
+// ListPageCommentsForModeration 读取本租户页面评论审核队列
 func (c *SharedContentManagePlusHTTPClientImpl) ListPageCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...http.CallOption) (*v1.CommentPageReply, error) {
 	var out v1.CommentPageReply
 	pattern := "/api/shared/content/manage/pageComment/list"
@@ -349,7 +198,7 @@ func (c *SharedContentManagePlusHTTPClientImpl) ListPageCommentsForModeration(ct
 	return &out, nil
 }
 
-// ModerateArticleComment 审核目标租户文章下的评论（隐藏、恢复或删除）
+// ModerateArticleComment 审核本租户文章下的评论（隐藏、恢复或删除）
 func (c *SharedContentManagePlusHTTPClientImpl) ModerateArticleComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...http.CallOption) (*v1.ModerateCommentReply, error) {
 	var out v1.ModerateCommentReply
 	pattern := "/api/shared/content/manage/articleComment/moderate"
@@ -367,7 +216,7 @@ func (c *SharedContentManagePlusHTTPClientImpl) ModerateArticleComment(ctx conte
 	return &out, nil
 }
 
-// ModeratePageComment 审核目标租户页面下的评论（隐藏、恢复或删除）
+// ModeratePageComment 审核本租户页面下的评论（隐藏、恢复或删除）
 func (c *SharedContentManagePlusHTTPClientImpl) ModeratePageComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...http.CallOption) (*v1.ModerateCommentReply, error) {
 	var out v1.ModerateCommentReply
 	pattern := "/api/shared/content/manage/pageComment/moderate"
@@ -385,115 +234,7 @@ func (c *SharedContentManagePlusHTTPClientImpl) ModeratePageComment(ctx context.
 	return &out, nil
 }
 
-// RestoreArticle 从已确认删除归档恢复文章及历史版本（停用态恢复）
-func (c *SharedContentManagePlusHTTPClientImpl) RestoreArticle(ctx context.Context, in *RestoreContentRequest, opts ...http.CallOption) (*v11.Bool, error) {
-	var out v11.Bool
-	pattern := "/api/shared/content/manage/article/restore"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentManagePlusRestoreArticle),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RestoreArticleCategory 从已确认删除归档恢复文章分类（停用态恢复）
-func (c *SharedContentManagePlusHTTPClientImpl) RestoreArticleCategory(ctx context.Context, in *RestoreContentRequest, opts ...http.CallOption) (*v11.Bool, error) {
-	var out v11.Bool
-	pattern := "/api/shared/content/manage/articleCategory/restore"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentManagePlusRestoreArticleCategory),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RestoreAuthor 从已确认删除归档恢复作者（停用态恢复）
-func (c *SharedContentManagePlusHTTPClientImpl) RestoreAuthor(ctx context.Context, in *RestoreContentRequest, opts ...http.CallOption) (*v11.Bool, error) {
-	var out v11.Bool
-	pattern := "/api/shared/content/manage/author/restore"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentManagePlusRestoreAuthor),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RestorePage 从已确认删除归档恢复页面及历史版本（停用态恢复）
-func (c *SharedContentManagePlusHTTPClientImpl) RestorePage(ctx context.Context, in *RestoreContentRequest, opts ...http.CallOption) (*v11.Bool, error) {
-	var out v11.Bool
-	pattern := "/api/shared/content/manage/page/restore"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentManagePlusRestorePage),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RestorePageCategory 从已确认删除归档恢复页面分类（停用态恢复）
-func (c *SharedContentManagePlusHTTPClientImpl) RestorePageCategory(ctx context.Context, in *RestoreContentRequest, opts ...http.CallOption) (*v11.Bool, error) {
-	var out v11.Bool
-	pattern := "/api/shared/content/manage/pageCategory/restore"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentManagePlusRestorePageCategory),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RestoreTag 从已确认删除归档恢复标签（停用态恢复）
-func (c *SharedContentManagePlusHTTPClientImpl) RestoreTag(ctx context.Context, in *RestoreContentRequest, opts ...http.CallOption) (*v11.Bool, error) {
-	var out v11.Bool
-	pattern := "/api/shared/content/manage/tag/restore"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentManagePlusRestoreTag),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SearchContent 按目标租户检索已发布内容
+// SearchContent 按本租户检索已发布内容
 func (c *SharedContentManagePlusHTTPClientImpl) SearchContent(ctx context.Context, in *SearchContentRequest, opts ...http.CallOption) (*SearchContentReply, error) {
 	var out SearchContentReply
 	pattern := "/api/shared/content/manage/content/search"

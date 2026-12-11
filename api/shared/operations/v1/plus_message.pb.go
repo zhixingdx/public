@@ -8,7 +8,6 @@ package operations
 
 import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -24,224 +23,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// RestoreActivityRequest 按中央审计归档记录恢复已删除的活动（恢复后默认停用）。
-type RestoreActivityRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 审计归档记录 ID
-	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
-	// 恢复原因与用途说明
-	Purpose       string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RestoreActivityRequest) Reset() {
-	*x = RestoreActivityRequest{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RestoreActivityRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RestoreActivityRequest) ProtoMessage() {}
-
-func (x *RestoreActivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RestoreActivityRequest.ProtoReflect.Descriptor instead.
-func (*RestoreActivityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *RestoreActivityRequest) GetRecordID() string {
-	if x != nil {
-		return x.RecordID
-	}
-	return ""
-}
-
-func (x *RestoreActivityRequest) GetPurpose() string {
-	if x != nil {
-		return x.Purpose
-	}
-	return ""
-}
-
-// RestoreActivityCategoryRequest 按中央审计归档记录恢复已删除的活动分类（恢复后默认停用）。
-type RestoreActivityCategoryRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 审计归档记录 ID
-	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
-	// 恢复原因与用途说明
-	Purpose       string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RestoreActivityCategoryRequest) Reset() {
-	*x = RestoreActivityCategoryRequest{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RestoreActivityCategoryRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RestoreActivityCategoryRequest) ProtoMessage() {}
-
-func (x *RestoreActivityCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RestoreActivityCategoryRequest.ProtoReflect.Descriptor instead.
-func (*RestoreActivityCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *RestoreActivityCategoryRequest) GetRecordID() string {
-	if x != nil {
-		return x.RecordID
-	}
-	return ""
-}
-
-func (x *RestoreActivityCategoryRequest) GetPurpose() string {
-	if x != nil {
-		return x.Purpose
-	}
-	return ""
-}
-
-// RestoreFormConfRequest 按中央审计归档记录恢复已删除的收集配置（恢复后生成临时唯一名称且默认停用）。
-type RestoreFormConfRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 审计归档记录 ID
-	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
-	// 恢复原因与用途说明
-	Purpose       string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RestoreFormConfRequest) Reset() {
-	*x = RestoreFormConfRequest{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RestoreFormConfRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RestoreFormConfRequest) ProtoMessage() {}
-
-func (x *RestoreFormConfRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RestoreFormConfRequest.ProtoReflect.Descriptor instead.
-func (*RestoreFormConfRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *RestoreFormConfRequest) GetRecordID() string {
-	if x != nil {
-		return x.RecordID
-	}
-	return ""
-}
-
-func (x *RestoreFormConfRequest) GetPurpose() string {
-	if x != nil {
-		return x.Purpose
-	}
-	return ""
-}
-
-// EntryKey 按稳定 ID 或租户内唯一名称定位门户公开或参与记录。
-type EntryKey struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *EntryKey) Reset() {
-	*x = EntryKey{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EntryKey) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EntryKey) ProtoMessage() {}
-
-func (x *EntryKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EntryKey.ProtoReflect.Descriptor instead.
-func (*EntryKey) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *EntryKey) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *EntryKey) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
 // FormConfNameRequest 按租户内唯一名称读取开放的收集表单。
 type FormConfNameRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -252,7 +33,7 @@ type FormConfNameRequest struct {
 
 func (x *FormConfNameRequest) Reset() {
 	*x = FormConfNameRequest{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[4]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -264,7 +45,7 @@ func (x *FormConfNameRequest) String() string {
 func (*FormConfNameRequest) ProtoMessage() {}
 
 func (x *FormConfNameRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[4]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -277,7 +58,7 @@ func (x *FormConfNameRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormConfNameRequest.ProtoReflect.Descriptor instead.
 func (*FormConfNameRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{4}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *FormConfNameRequest) GetName() string {
@@ -287,7 +68,7 @@ func (x *FormConfNameRequest) GetName() string {
 	return ""
 }
 
-// EntryPage 定义门户浏览与本人参与记录分页查询参数（兼容 0 默认值并限制单页与深偏移上限）。
+// EntryPage 定义门户活动和分类的分页筛选参数（兼容 0 默认值并限制单页与深偏移上限）。
 type EntryPage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Page          int32                  `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
@@ -299,7 +80,7 @@ type EntryPage struct {
 
 func (x *EntryPage) Reset() {
 	*x = EntryPage{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[5]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -311,7 +92,7 @@ func (x *EntryPage) String() string {
 func (*EntryPage) ProtoMessage() {}
 
 func (x *EntryPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[5]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -324,7 +105,7 @@ func (x *EntryPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntryPage.ProtoReflect.Descriptor instead.
 func (*EntryPage) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{5}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *EntryPage) GetPage() int32 {
@@ -348,378 +129,6 @@ func (x *EntryPage) GetCategoryID() string {
 	return ""
 }
 
-// CategoryView 返回门户已启用活动分类的公开视图。
-type CategoryView struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ParentID      string                 `protobuf:"bytes,2,opt,name=parentID,proto3" json:"parentID,omitempty"`
-	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Summary       string                 `protobuf:"bytes,4,opt,name=summary,proto3" json:"summary,omitempty"`
-	Cover         string                 `protobuf:"bytes,5,opt,name=cover,proto3" json:"cover,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CategoryView) Reset() {
-	*x = CategoryView{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CategoryView) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CategoryView) ProtoMessage() {}
-
-func (x *CategoryView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CategoryView.ProtoReflect.Descriptor instead.
-func (*CategoryView) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *CategoryView) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *CategoryView) GetParentID() string {
-	if x != nil {
-		return x.ParentID
-	}
-	return ""
-}
-
-func (x *CategoryView) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *CategoryView) GetSummary() string {
-	if x != nil {
-		return x.Summary
-	}
-	return ""
-}
-
-func (x *CategoryView) GetCover() string {
-	if x != nil {
-		return x.Cover
-	}
-	return ""
-}
-
-// CategoryList 返回门户活动分类列表。
-type CategoryList struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*CategoryView        `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CategoryList) Reset() {
-	*x = CategoryList{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CategoryList) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CategoryList) ProtoMessage() {}
-
-func (x *CategoryList) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CategoryList.ProtoReflect.Descriptor instead.
-func (*CategoryList) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *CategoryList) GetData() []*CategoryView {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *CategoryList) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-// EntryList 返回门户活动列表。
-type EntryList struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*EntryView           `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *EntryList) Reset() {
-	*x = EntryList{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EntryList) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EntryList) ProtoMessage() {}
-
-func (x *EntryList) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EntryList.ProtoReflect.Descriptor instead.
-func (*EntryList) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *EntryList) GetData() []*EntryView {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *EntryList) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-// EntryView 返回活动或收集入口的公开详情与绑定的已发布 Schema 定义。
-type EntryView struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Title           string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
-	Summary         string                 `protobuf:"bytes,3,opt,name=summary,proto3" json:"summary,omitempty"`
-	Content         string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
-	SchemaVersionID string                 `protobuf:"bytes,5,opt,name=schemaVersionID,proto3" json:"schemaVersionID,omitempty"`
-	Schema          *structpb.Struct       `protobuf:"bytes,6,opt,name=schema,proto3" json:"schema,omitempty"`
-	Accepting       bool                   `protobuf:"varint,7,opt,name=accepting,proto3" json:"accepting,omitempty"`
-	NeedLogin       bool                   `protobuf:"varint,8,opt,name=needLogin,proto3" json:"needLogin,omitempty"`
-	AllowEdit       bool                   `protobuf:"varint,9,opt,name=allowEdit,proto3" json:"allowEdit,omitempty"`
-	JumpURL         string                 `protobuf:"bytes,10,opt,name=jumpURL,proto3" json:"jumpURL,omitempty"`
-	Place           string                 `protobuf:"bytes,11,opt,name=place,proto3" json:"place,omitempty"`
-	Cover           string                 `protobuf:"bytes,12,opt,name=cover,proto3" json:"cover,omitempty"`
-	StartDate       int64                  `protobuf:"varint,13,opt,name=startDate,proto3" json:"startDate,omitempty"`
-	EndDate         int64                  `protobuf:"varint,14,opt,name=endDate,proto3" json:"endDate,omitempty"`
-	CategoryIDs     []string               `protobuf:"bytes,15,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
-	SignupCount     int64                  `protobuf:"varint,16,opt,name=signupCount,proto3" json:"signupCount,omitempty"`
-	ViewCount       int64                  `protobuf:"varint,17,opt,name=viewCount,proto3" json:"viewCount,omitempty"`
-	Attachments     []*v1.FileAttachment   `protobuf:"bytes,18,rep,name=attachments,proto3" json:"attachments,omitempty"`
-	SubTitle        string                 `protobuf:"bytes,19,opt,name=subTitle,proto3" json:"subTitle,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *EntryView) Reset() {
-	*x = EntryView{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *EntryView) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*EntryView) ProtoMessage() {}
-
-func (x *EntryView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use EntryView.ProtoReflect.Descriptor instead.
-func (*EntryView) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *EntryView) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *EntryView) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *EntryView) GetSummary() string {
-	if x != nil {
-		return x.Summary
-	}
-	return ""
-}
-
-func (x *EntryView) GetContent() string {
-	if x != nil {
-		return x.Content
-	}
-	return ""
-}
-
-func (x *EntryView) GetSchemaVersionID() string {
-	if x != nil {
-		return x.SchemaVersionID
-	}
-	return ""
-}
-
-func (x *EntryView) GetSchema() *structpb.Struct {
-	if x != nil {
-		return x.Schema
-	}
-	return nil
-}
-
-func (x *EntryView) GetAccepting() bool {
-	if x != nil {
-		return x.Accepting
-	}
-	return false
-}
-
-func (x *EntryView) GetNeedLogin() bool {
-	if x != nil {
-		return x.NeedLogin
-	}
-	return false
-}
-
-func (x *EntryView) GetAllowEdit() bool {
-	if x != nil {
-		return x.AllowEdit
-	}
-	return false
-}
-
-func (x *EntryView) GetJumpURL() string {
-	if x != nil {
-		return x.JumpURL
-	}
-	return ""
-}
-
-func (x *EntryView) GetPlace() string {
-	if x != nil {
-		return x.Place
-	}
-	return ""
-}
-
-func (x *EntryView) GetCover() string {
-	if x != nil {
-		return x.Cover
-	}
-	return ""
-}
-
-func (x *EntryView) GetStartDate() int64 {
-	if x != nil {
-		return x.StartDate
-	}
-	return 0
-}
-
-func (x *EntryView) GetEndDate() int64 {
-	if x != nil {
-		return x.EndDate
-	}
-	return 0
-}
-
-func (x *EntryView) GetCategoryIDs() []string {
-	if x != nil {
-		return x.CategoryIDs
-	}
-	return nil
-}
-
-func (x *EntryView) GetSignupCount() int64 {
-	if x != nil {
-		return x.SignupCount
-	}
-	return 0
-}
-
-func (x *EntryView) GetViewCount() int64 {
-	if x != nil {
-		return x.ViewCount
-	}
-	return 0
-}
-
-func (x *EntryView) GetAttachments() []*v1.FileAttachment {
-	if x != nil {
-		return x.Attachments
-	}
-	return nil
-}
-
-func (x *EntryView) GetSubTitle() string {
-	if x != nil {
-		return x.SubTitle
-	}
-	return ""
-}
-
 // AnswerInput 提交或修改活动报名与收集答卷载荷。
 type AnswerInput struct {
 	state                   protoimpl.MessageState `protogen:"open.v1"`
@@ -732,7 +141,7 @@ type AnswerInput struct {
 
 func (x *AnswerInput) Reset() {
 	*x = AnswerInput{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[10]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -744,7 +153,7 @@ func (x *AnswerInput) String() string {
 func (*AnswerInput) ProtoMessage() {}
 
 func (x *AnswerInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[10]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -757,7 +166,7 @@ func (x *AnswerInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnswerInput.ProtoReflect.Descriptor instead.
 func (*AnswerInput) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{10}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *AnswerInput) GetId() string {
@@ -795,7 +204,7 @@ type AnswerView struct {
 
 func (x *AnswerView) Reset() {
 	*x = AnswerView{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[11]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -807,7 +216,7 @@ func (x *AnswerView) String() string {
 func (*AnswerView) ProtoMessage() {}
 
 func (x *AnswerView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[11]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -820,7 +229,7 @@ func (x *AnswerView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnswerView.ProtoReflect.Descriptor instead.
 func (*AnswerView) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{11}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *AnswerView) GetId() string {
@@ -858,29 +267,29 @@ func (x *AnswerView) GetSchema() *structpb.Struct {
 	return nil
 }
 
-// AnswerList 返回本人参与记录分页结果。
-type AnswerList struct {
+// GuestReceipt 返回本次游客提交的记录编号。
+type GuestReceipt struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*AnswerView          `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AnswerList) Reset() {
-	*x = AnswerList{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[12]
+func (x *GuestReceipt) Reset() {
+	*x = GuestReceipt{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AnswerList) String() string {
+func (x *GuestReceipt) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AnswerList) ProtoMessage() {}
+func (*GuestReceipt) ProtoMessage() {}
 
-func (x *AnswerList) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[12]
+func (x *GuestReceipt) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -891,84 +300,33 @@ func (x *AnswerList) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AnswerList.ProtoReflect.Descriptor instead.
-func (*AnswerList) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{12}
+// Deprecated: Use GuestReceipt.ProtoReflect.Descriptor instead.
+func (*GuestReceipt) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *AnswerList) GetData() []*AnswerView {
+func (x *GuestReceipt) GetId() string {
 	if x != nil {
-		return x.Data
+		return x.Id
 	}
-	return nil
+	return ""
 }
 
 var File_shared_operations_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"'shared/operations/v1/plus_message.proto\x12\x15api.shared.operations\x1a\x17apicommon/v1/file.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"f\n" +
-	"\x16RestoreActivityRequest\x12&\n" +
-	"\brecordID\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
-	"\apurpose\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"n\n" +
-	"\x1eRestoreActivityCategoryRequest\x12&\n" +
-	"\brecordID\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
-	"\apurpose\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"f\n" +
-	"\x16RestoreFormConfRequest\x12&\n" +
-	"\brecordID\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
-	"\apurpose\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"B\n" +
-	"\bEntryKey\x12\x18\n" +
-	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\x02id\x12\x1c\n" +
-	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\x04name\"5\n" +
+	"'shared/operations/v1/plus_message.proto\x12\x15api.shared.operations\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"5\n" +
 	"\x13FormConfNameRequest\x12\x1e\n" +
 	"\x04name\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\x04name\"|\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04name\"|\n" +
 	"\tEntryPage\x12\x1e\n" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12%\n" +
 	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12(\n" +
 	"\n" +
 	"categoryID\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\n" +
-	"categoryID\"~\n" +
-	"\fCategoryView\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
-	"\bparentID\x18\x02 \x01(\tR\bparentID\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\x12\x18\n" +
-	"\asummary\x18\x04 \x01(\tR\asummary\x12\x14\n" +
-	"\x05cover\x18\x05 \x01(\tR\x05cover\"]\n" +
-	"\fCategoryList\x127\n" +
-	"\x04data\x18\x01 \x03(\v2#.api.shared.operations.CategoryViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x03R\x05count\"W\n" +
-	"\tEntryList\x124\n" +
-	"\x04data\x18\x01 \x03(\v2 .api.shared.operations.EntryViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x03R\x05count\"\xd7\x04\n" +
-	"\tEntryView\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
-	"\x05title\x18\x02 \x01(\tR\x05title\x12\x18\n" +
-	"\asummary\x18\x03 \x01(\tR\asummary\x12\x18\n" +
-	"\acontent\x18\x04 \x01(\tR\acontent\x12(\n" +
-	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12/\n" +
-	"\x06schema\x18\x06 \x01(\v2\x17.google.protobuf.StructR\x06schema\x12\x1c\n" +
-	"\taccepting\x18\a \x01(\bR\taccepting\x12\x1c\n" +
-	"\tneedLogin\x18\b \x01(\bR\tneedLogin\x12\x1c\n" +
-	"\tallowEdit\x18\t \x01(\bR\tallowEdit\x12\x18\n" +
-	"\ajumpURL\x18\n" +
-	" \x01(\tR\ajumpURL\x12\x14\n" +
-	"\x05place\x18\v \x01(\tR\x05place\x12\x14\n" +
-	"\x05cover\x18\f \x01(\tR\x05cover\x12\x1c\n" +
-	"\tstartDate\x18\r \x01(\x03R\tstartDate\x12\x18\n" +
-	"\aendDate\x18\x0e \x01(\x03R\aendDate\x12 \n" +
-	"\vcategoryIDs\x18\x0f \x03(\tR\vcategoryIDs\x12 \n" +
-	"\vsignupCount\x18\x10 \x01(\x03R\vsignupCount\x12\x1c\n" +
-	"\tviewCount\x18\x11 \x01(\x03R\tviewCount\x12?\n" +
-	"\vattachments\x18\x12 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12\x1a\n" +
-	"\bsubTitle\x18\x13 \x01(\tR\bsubTitle\"\x84\x02\n" +
+	"categoryID\"\x84\x02\n" +
 	"\vAnswerInput\x12\x1a\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05 \x01(\x80\x01R\x02id\x12B\n" +
@@ -981,10 +339,9 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\aentryID\x18\x02 \x01(\tR\aentryID\x12(\n" +
 	"\x0fschemaVersionID\x18\x03 \x01(\tR\x0fschemaVersionID\x121\n" +
 	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructR\acontent\x12/\n" +
-	"\x06schema\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x06schema\"C\n" +
-	"\n" +
-	"AnswerList\x125\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.shared.operations.AnswerViewR\x04dataBZ\n" +
+	"\x06schema\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x06schema\"\x1e\n" +
+	"\fGuestReceipt\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02idBZ\n" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var (
@@ -999,38 +356,24 @@ func file_shared_operations_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_operations_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_operations_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_shared_operations_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_shared_operations_v1_plus_message_proto_goTypes = []any{
-	(*RestoreActivityRequest)(nil),         // 0: api.shared.operations.RestoreActivityRequest
-	(*RestoreActivityCategoryRequest)(nil), // 1: api.shared.operations.RestoreActivityCategoryRequest
-	(*RestoreFormConfRequest)(nil),         // 2: api.shared.operations.RestoreFormConfRequest
-	(*EntryKey)(nil),                       // 3: api.shared.operations.EntryKey
-	(*FormConfNameRequest)(nil),            // 4: api.shared.operations.FormConfNameRequest
-	(*EntryPage)(nil),                      // 5: api.shared.operations.EntryPage
-	(*CategoryView)(nil),                   // 6: api.shared.operations.CategoryView
-	(*CategoryList)(nil),                   // 7: api.shared.operations.CategoryList
-	(*EntryList)(nil),                      // 8: api.shared.operations.EntryList
-	(*EntryView)(nil),                      // 9: api.shared.operations.EntryView
-	(*AnswerInput)(nil),                    // 10: api.shared.operations.AnswerInput
-	(*AnswerView)(nil),                     // 11: api.shared.operations.AnswerView
-	(*AnswerList)(nil),                     // 12: api.shared.operations.AnswerList
-	(*structpb.Struct)(nil),                // 13: google.protobuf.Struct
-	(*v1.FileAttachment)(nil),              // 14: api.apicommon.FileAttachment
+	(*FormConfNameRequest)(nil), // 0: api.shared.operations.FormConfNameRequest
+	(*EntryPage)(nil),           // 1: api.shared.operations.EntryPage
+	(*AnswerInput)(nil),         // 2: api.shared.operations.AnswerInput
+	(*AnswerView)(nil),          // 3: api.shared.operations.AnswerView
+	(*GuestReceipt)(nil),        // 4: api.shared.operations.GuestReceipt
+	(*structpb.Struct)(nil),     // 5: google.protobuf.Struct
 }
 var file_shared_operations_v1_plus_message_proto_depIdxs = []int32{
-	6,  // 0: api.shared.operations.CategoryList.data:type_name -> api.shared.operations.CategoryView
-	9,  // 1: api.shared.operations.EntryList.data:type_name -> api.shared.operations.EntryView
-	13, // 2: api.shared.operations.EntryView.schema:type_name -> google.protobuf.Struct
-	14, // 3: api.shared.operations.EntryView.attachments:type_name -> api.apicommon.FileAttachment
-	13, // 4: api.shared.operations.AnswerInput.content:type_name -> google.protobuf.Struct
-	13, // 5: api.shared.operations.AnswerView.content:type_name -> google.protobuf.Struct
-	13, // 6: api.shared.operations.AnswerView.schema:type_name -> google.protobuf.Struct
-	11, // 7: api.shared.operations.AnswerList.data:type_name -> api.shared.operations.AnswerView
-	8,  // [8:8] is the sub-list for method output_type
-	8,  // [8:8] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	5, // 0: api.shared.operations.AnswerInput.content:type_name -> google.protobuf.Struct
+	5, // 1: api.shared.operations.AnswerView.content:type_name -> google.protobuf.Struct
+	5, // 2: api.shared.operations.AnswerView.schema:type_name -> google.protobuf.Struct
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_shared_operations_v1_plus_message_proto_init() }
@@ -1044,7 +387,7 @@ func file_shared_operations_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_operations_v1_plus_message_proto_rawDesc), len(file_shared_operations_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   13,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -29,12 +29,13 @@ map $uri $content_accept_language {
     ~^/api/shared/content/portal/ $http_accept_language;
 }
 map $uri $resource_tenant {
+    /api/base/tenant/portal/crossTenant/query $http_x_md_global_tenantid;
     default "";
     # 员工态业务接口转发当前单位；平台用户与选单位前入口不注入租户标识。
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
     ~^/api/shared/facility/portal/(?:pairing/(?:begin|poll)|preRegistration/claim|terminal/(?:heartbeat|aiToken))$ "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:approval|calendar|operations|resource|task)/manage/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:approval|calendar|content|operations|resource|task)/manage/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|payment|frontend|content|operations|facility)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/tenant/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
@@ -45,16 +46,19 @@ map $arg_name $profile_realm {
 }
 map $uri $resource_realm {
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:approval|calendar|operations|resource|task)/manage/ $http_x_md_global_realm;
+    ~^/api/shared/(?:approval|calendar|content|operations|resource|task)/manage/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|payment|frontend|content|operations|facility)/portal/ $http_x_md_global_realm;
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
+    # 单位目录只使用部署站点的渠道，不接受浏览器指定查询渠道。
+    ~^/api/base/tenant/portal/(?:tenant/(?:accessible/all|children|partner)|crossTenant/query)$ "${TENANT_WEB_REALM}";
     /api/base/stat/portal/statQuery/exec "${TENANT_WEB_REALM}";
     ~^/api/base/(?:dataset|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/ $http_x_md_global_realm;
 }
-map $uri $operations_identity {
+map $uri $member_identity {
     default "";
     ~^/api/shared/operations/portal/ $http_x_md_global_identity;
+    ~^/api/shared/content/portal/ $http_x_md_global_identity;
 }
 map $http_x_md_global_app $menu_app {
     default workspace;
@@ -86,7 +90,7 @@ server {
     proxy_set_header X-Md-Global-Realm $resource_realm;
     proxy_set_header X-Md-Global-Tenantid $resource_tenant;
     proxy_set_header X-Md-Global-App $menu_app;
-    proxy_set_header X-Md-Global-Identity $operations_identity;
+    proxy_set_header X-Md-Global-Identity $member_identity;
     proxy_hide_header Set-Cookie;
     location = /env.json { alias /tmp/oipivot-web-env.json; }
     location = /modules.json {
@@ -107,7 +111,7 @@ server {
         set $service base-iam:12006;
         proxy_pass http://$service;
     }
-    location ~ ^/api/base/tenant/portal/(?:realm/current|tenant/(?:info|accessible/all|children))$ {
+    location ~ ^/api/base/tenant/portal/(?:realm/current|tenant/(?:info|accessible/all|children|partner)|crossTenant/query)$ {
         set $service base-tenant:12017;
         proxy_pass http://$service;
     }
@@ -167,6 +171,10 @@ server {
     location ~ ^/api/business/comment-owner/portal/comments/(?:targets|list|replies|create|reply|my/(?:edit|delete)|moderation/(?:list|act))$ {
         limit_except POST { deny all; }
         set $service comment-owner:12190;
+        proxy_pass http://$service;
+    }
+    location /api/shared/content/manage/ {
+        set $service shared-content:11102;
         proxy_pass http://$service;
     }
     location /api/shared/content/portal/ {
@@ -252,5 +260,9 @@ server {
     location = /module-versions.json { try_files $uri =404; }
     location /remotes/ { try_files $uri =404; }
     location /assets/ { try_files $uri =404; }
+    location = / {
+        absolute_redirect off;
+        return 302 /login$is_args$args;
+    }
     location / { try_files $uri /index.html; }
 }

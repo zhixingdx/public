@@ -124,6 +124,12 @@ const OperationSharedContentManageQueryPage = "/api.shared.content.SharedContent
 const OperationSharedContentManageQueryPageCategory = "/api.shared.content.SharedContentManage/QueryPageCategory"
 const OperationSharedContentManageQueryPageVersion = "/api.shared.content.SharedContentManage/QueryPageVersion"
 const OperationSharedContentManageQueryTag = "/api.shared.content.SharedContentManage/QueryTag"
+const OperationSharedContentManageRestoreArticle = "/api.shared.content.SharedContentManage/RestoreArticle"
+const OperationSharedContentManageRestoreArticleCategory = "/api.shared.content.SharedContentManage/RestoreArticleCategory"
+const OperationSharedContentManageRestoreAuthor = "/api.shared.content.SharedContentManage/RestoreAuthor"
+const OperationSharedContentManageRestorePage = "/api.shared.content.SharedContentManage/RestorePage"
+const OperationSharedContentManageRestorePageCategory = "/api.shared.content.SharedContentManage/RestorePageCategory"
+const OperationSharedContentManageRestoreTag = "/api.shared.content.SharedContentManage/RestoreTag"
 const OperationSharedContentManageTreeArticleCategory = "/api.shared.content.SharedContentManage/TreeArticleCategory"
 const OperationSharedContentManageTreePageCategory = "/api.shared.content.SharedContentManage/TreePageCategory"
 
@@ -338,6 +344,18 @@ type SharedContentManageHTTPServer interface {
 	QueryPageVersion(context.Context, *QueryPageVersionRequest) (*PageVersionRowsReply, error)
 	// QueryTag 查询标签
 	QueryTag(context.Context, *QueryTagRequest) (*TagMultiReply, error)
+	// RestoreArticle 恢复文章归档
+	RestoreArticle(context.Context, *RestoreArticleRequest) (*ArticleDetailReply, error)
+	// RestoreArticleCategory 恢复文章分类归档
+	RestoreArticleCategory(context.Context, *RestoreArticleCategoryRequest) (*ArticleCategoryDetailReply, error)
+	// RestoreAuthor 恢复作者归档
+	RestoreAuthor(context.Context, *RestoreAuthorRequest) (*AuthorDetailReply, error)
+	// RestorePage 恢复页面归档
+	RestorePage(context.Context, *RestorePageRequest) (*PageDetailReply, error)
+	// RestorePageCategory 恢复页面分类归档
+	RestorePageCategory(context.Context, *RestorePageCategoryRequest) (*PageCategoryDetailReply, error)
+	// RestoreTag 恢复标签归档
+	RestoreTag(context.Context, *RestoreTagRequest) (*TagDetailReply, error)
 	// TreeArticleCategory 获取树结构文章分类
 	TreeArticleCategory(context.Context, *TreeArticleCategoryRequest) (*ArticleCategoryTreeReply, error)
 	// TreePageCategory 获取树结构页面分类
@@ -347,14 +365,15 @@ type SharedContentManageHTTPServer interface {
 func RegisterSharedContentManageHTTPServer(s *http.Server, srv SharedContentManageHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/shared/content/manage/health", _SharedContentManage_Health1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/article/restore", _SharedContentManage_RestoreArticle0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/article/edit", _SharedContentManage_EditArticle0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/manage/article/detail", _SharedContentManage_DetailArticle0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/manage/article/multi", _SharedContentManage_MultiArticle0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/article/del", _SharedContentManage_DelArticle0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/article/queryOne", _SharedContentManage_QueryOneArticle0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/manage/article/query", _SharedContentManage_QueryArticle0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/article/query", _SharedContentManage_QueryArticle1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/article/count", _SharedContentManage_CountArticle0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/manage/article/list", _SharedContentManage_ListArticle0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/article/list", _SharedContentManage_ListArticle1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/article/enable", _SharedContentManage_EnableArticle0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/article/disable", _SharedContentManage_DisableArticle0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/article/add", _SharedContentManage_AddArticle0_HTTP_Handler(srv))
@@ -364,6 +383,7 @@ func RegisterSharedContentManageHTTPServer(s *http.Server, srv SharedContentMana
 	r.Handle("POST", "/api/shared/content/manage/article/delDraft", _SharedContentManage_DelArticleDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/article/deprecateVersion", _SharedContentManage_DeprecateArticleVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/article/activateVersion", _SharedContentManage_ActivateArticleVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/articleCategory/restore", _SharedContentManage_RestoreArticleCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/articleCategory/add", _SharedContentManage_AddArticleCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/articleCategory/batchAdd", _SharedContentManage_BatchAddArticleCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/articleCategory/edit", _SharedContentManage_EditArticleCategory0_HTTP_Handler(srv))
@@ -392,6 +412,7 @@ func RegisterSharedContentManageHTTPServer(s *http.Server, srv SharedContentMana
 	r.Handle("POST", "/api/shared/content/manage/articleVersion/query", _SharedContentManage_QueryArticleVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/articleVersion/count", _SharedContentManage_CountArticleVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/articleVersion/list", _SharedContentManage_ListArticleVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/author/restore", _SharedContentManage_RestoreAuthor0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/author/add", _SharedContentManage_AddAuthor0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/author/batchAdd", _SharedContentManage_BatchAddAuthor0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/author/edit", _SharedContentManage_EditAuthor0_HTTP_Handler(srv))
@@ -404,14 +425,15 @@ func RegisterSharedContentManageHTTPServer(s *http.Server, srv SharedContentMana
 	r.Handle("POST", "/api/shared/content/manage/author/list", _SharedContentManage_ListAuthor1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/author/enable", _SharedContentManage_EnableAuthor0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/author/disable", _SharedContentManage_DisableAuthor0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/page/restore", _SharedContentManage_RestorePage0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/page/edit", _SharedContentManage_EditPage0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/manage/page/detail", _SharedContentManage_DetailPage0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/manage/page/multi", _SharedContentManage_MultiPage0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/page/del", _SharedContentManage_DelPage0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/page/queryOne", _SharedContentManage_QueryOnePage0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/manage/page/query", _SharedContentManage_QueryPage0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/page/query", _SharedContentManage_QueryPage1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/page/count", _SharedContentManage_CountPage0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/manage/page/list", _SharedContentManage_ListPage0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/page/list", _SharedContentManage_ListPage1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/page/enable", _SharedContentManage_EnablePage0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/page/disable", _SharedContentManage_DisablePage0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/page/add", _SharedContentManage_AddPage0_HTTP_Handler(srv))
@@ -421,6 +443,7 @@ func RegisterSharedContentManageHTTPServer(s *http.Server, srv SharedContentMana
 	r.Handle("POST", "/api/shared/content/manage/page/delDraft", _SharedContentManage_DelPageDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/page/deprecateVersion", _SharedContentManage_DeprecatePageVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/page/activateVersion", _SharedContentManage_ActivatePageVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/pageCategory/restore", _SharedContentManage_RestorePageCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/pageCategory/add", _SharedContentManage_AddPageCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/pageCategory/batchAdd", _SharedContentManage_BatchAddPageCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/pageCategory/edit", _SharedContentManage_EditPageCategory0_HTTP_Handler(srv))
@@ -441,6 +464,7 @@ func RegisterSharedContentManageHTTPServer(s *http.Server, srv SharedContentMana
 	r.Handle("POST", "/api/shared/content/manage/pageVersion/query", _SharedContentManage_QueryPageVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/pageVersion/count", _SharedContentManage_CountPageVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/pageVersion/list", _SharedContentManage_ListPageVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/tag/restore", _SharedContentManage_RestoreTag0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/tag/add", _SharedContentManage_AddTag0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/tag/batchAdd", _SharedContentManage_BatchAddTag0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/tag/edit", _SharedContentManage_EditTag0_HTTP_Handler(srv))
@@ -470,6 +494,25 @@ func _SharedContentManage_Health1_HTTP_Handler(srv SharedContentManageHTTPServer
 			return err
 		}
 		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentManage_RestoreArticle0_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreArticleRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentManageRestoreArticle)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreArticle(ctx, req.(*RestoreArticleRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArticleDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -569,7 +612,7 @@ func _SharedContentManage_QueryOneArticle0_HTTP_Handler(srv SharedContentManageH
 	}
 }
 
-func _SharedContentManage_QueryArticle0_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
+func _SharedContentManage_QueryArticle1_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryArticleRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -607,7 +650,7 @@ func _SharedContentManage_CountArticle0_HTTP_Handler(srv SharedContentManageHTTP
 	}
 }
 
-func _SharedContentManage_ListArticle0_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
+func _SharedContentManage_ListArticle1_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListArticleRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -793,6 +836,25 @@ func _SharedContentManage_ActivateArticleVersion0_HTTP_Handler(srv SharedContent
 			return err
 		}
 		reply := out.(*ArticleDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentManage_RestoreArticleCategory0_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreArticleCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentManageRestoreArticleCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreArticleCategory(ctx, req.(*RestoreArticleCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArticleCategoryDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1329,6 +1391,25 @@ func _SharedContentManage_ListArticleVersion0_HTTP_Handler(srv SharedContentMana
 	}
 }
 
+func _SharedContentManage_RestoreAuthor0_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreAuthorRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentManageRestoreAuthor)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreAuthor(ctx, req.(*RestoreAuthorRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AuthorDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _SharedContentManage_AddAuthor0_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AddAuthorRequest
@@ -1557,6 +1638,25 @@ func _SharedContentManage_DisableAuthor0_HTTP_Handler(srv SharedContentManageHTT
 	}
 }
 
+func _SharedContentManage_RestorePage0_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestorePageRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentManageRestorePage)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestorePage(ctx, req.(*RestorePageRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PageDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _SharedContentManage_EditPage0_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in EditPageRequest
@@ -1652,7 +1752,7 @@ func _SharedContentManage_QueryOnePage0_HTTP_Handler(srv SharedContentManageHTTP
 	}
 }
 
-func _SharedContentManage_QueryPage0_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
+func _SharedContentManage_QueryPage1_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryPageRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1690,7 +1790,7 @@ func _SharedContentManage_CountPage0_HTTP_Handler(srv SharedContentManageHTTPSer
 	}
 }
 
-func _SharedContentManage_ListPage0_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
+func _SharedContentManage_ListPage1_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListPageRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -1876,6 +1976,25 @@ func _SharedContentManage_ActivatePageVersion0_HTTP_Handler(srv SharedContentMan
 			return err
 		}
 		reply := out.(*PageDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentManage_RestorePageCategory0_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestorePageCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentManageRestorePageCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestorePageCategory(ctx, req.(*RestorePageCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PageCategoryDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2256,6 +2375,25 @@ func _SharedContentManage_ListPageVersion0_HTTP_Handler(srv SharedContentManageH
 			return err
 		}
 		reply := out.(*PageVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentManage_RestoreTag0_HTTP_Handler(srv SharedContentManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreTagRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentManageRestoreTag)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreTag(ctx, req.(*RestoreTagRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TagDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2699,6 +2837,18 @@ type SharedContentManageHTTPClient interface {
 	QueryPageVersion(ctx context.Context, req *QueryPageVersionRequest, opts ...http.CallOption) (rsp *PageVersionRowsReply, err error)
 	// QueryTag 查询标签
 	QueryTag(ctx context.Context, req *QueryTagRequest, opts ...http.CallOption) (rsp *TagMultiReply, err error)
+	// RestoreArticle 恢复文章归档
+	RestoreArticle(ctx context.Context, req *RestoreArticleRequest, opts ...http.CallOption) (rsp *ArticleDetailReply, err error)
+	// RestoreArticleCategory 恢复文章分类归档
+	RestoreArticleCategory(ctx context.Context, req *RestoreArticleCategoryRequest, opts ...http.CallOption) (rsp *ArticleCategoryDetailReply, err error)
+	// RestoreAuthor 恢复作者归档
+	RestoreAuthor(ctx context.Context, req *RestoreAuthorRequest, opts ...http.CallOption) (rsp *AuthorDetailReply, err error)
+	// RestorePage 恢复页面归档
+	RestorePage(ctx context.Context, req *RestorePageRequest, opts ...http.CallOption) (rsp *PageDetailReply, err error)
+	// RestorePageCategory 恢复页面分类归档
+	RestorePageCategory(ctx context.Context, req *RestorePageCategoryRequest, opts ...http.CallOption) (rsp *PageCategoryDetailReply, err error)
+	// RestoreTag 恢复标签归档
+	RestoreTag(ctx context.Context, req *RestoreTagRequest, opts ...http.CallOption) (rsp *TagDetailReply, err error)
 	// TreeArticleCategory 获取树结构文章分类
 	TreeArticleCategory(ctx context.Context, req *TreeArticleCategoryRequest, opts ...http.CallOption) (rsp *ArticleCategoryTreeReply, err error)
 	// TreePageCategory 获取树结构页面分类
@@ -4577,6 +4727,114 @@ func (c *SharedContentManageHTTPClientImpl) QueryTag(ctx context.Context, in *Qu
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedContentManageQueryTag),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreArticle 恢复文章归档
+func (c *SharedContentManageHTTPClientImpl) RestoreArticle(ctx context.Context, in *RestoreArticleRequest, opts ...http.CallOption) (*ArticleDetailReply, error) {
+	var out ArticleDetailReply
+	pattern := "/api/shared/content/manage/article/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentManageRestoreArticle),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreArticleCategory 恢复文章分类归档
+func (c *SharedContentManageHTTPClientImpl) RestoreArticleCategory(ctx context.Context, in *RestoreArticleCategoryRequest, opts ...http.CallOption) (*ArticleCategoryDetailReply, error) {
+	var out ArticleCategoryDetailReply
+	pattern := "/api/shared/content/manage/articleCategory/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentManageRestoreArticleCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreAuthor 恢复作者归档
+func (c *SharedContentManageHTTPClientImpl) RestoreAuthor(ctx context.Context, in *RestoreAuthorRequest, opts ...http.CallOption) (*AuthorDetailReply, error) {
+	var out AuthorDetailReply
+	pattern := "/api/shared/content/manage/author/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentManageRestoreAuthor),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestorePage 恢复页面归档
+func (c *SharedContentManageHTTPClientImpl) RestorePage(ctx context.Context, in *RestorePageRequest, opts ...http.CallOption) (*PageDetailReply, error) {
+	var out PageDetailReply
+	pattern := "/api/shared/content/manage/page/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentManageRestorePage),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestorePageCategory 恢复页面分类归档
+func (c *SharedContentManageHTTPClientImpl) RestorePageCategory(ctx context.Context, in *RestorePageCategoryRequest, opts ...http.CallOption) (*PageCategoryDetailReply, error) {
+	var out PageCategoryDetailReply
+	pattern := "/api/shared/content/manage/pageCategory/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentManageRestorePageCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreTag 恢复标签归档
+func (c *SharedContentManageHTTPClientImpl) RestoreTag(ctx context.Context, in *RestoreTagRequest, opts ...http.CallOption) (*TagDetailReply, error) {
+	var out TagDetailReply
+	pattern := "/api/shared/content/manage/tag/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentManageRestoreTag),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

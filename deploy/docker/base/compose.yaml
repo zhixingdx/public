@@ -283,6 +283,7 @@ services:
       base-user: {condition: service_started}
       base-stat: {condition: service_started}
       shared-comment: {condition: service_started}
+      shared-member: {condition: service_started}
       object-bucket: {condition: service_completed_successfully}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-content/config.yaml:/etc/oipivot/content/zz.local.yaml:ro

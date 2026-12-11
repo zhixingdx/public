@@ -13,6 +13,12 @@ import (
 func TestMemberVisibilityScopeContract(t *testing.T) {
 	f := (MemberVisibilityScope{}).Fields()
 	require.Len(t, f, 2)
+	public := (MemberVisibilityScope{DefaultPublic: true, HidePortalPolicy: true}).Fields()
+	require.Equal(t, "public", public[0].Descriptor().Default)
+	for _, field := range public {
+		a := field.Descriptor().Annotations[0].(ann.Field)
+		require.True(t, a.NotPortalDetailReply && a.NotPortalQueryReply && a.NotPortalQuery)
+	}
 	mode, codes := f[0].Descriptor(), f[1].Descriptor()
 	require.Equal(t, "memberScope", mode.Name)
 	require.Equal(t, "none", mode.Default)

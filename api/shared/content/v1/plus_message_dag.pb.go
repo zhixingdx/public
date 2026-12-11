@@ -2938,8 +2938,6 @@ type SearchContentRequest struct {
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
 	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -3127,13 +3125,6 @@ func (x *SearchContentRequest) GetUpdateTime() int64 {
 		return *x.UpdateTime
 	}
 	return 0
-}
-
-func (x *SearchContentRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
 }
 
 func (x *SearchContentRequest) GetSwitch() bool {
@@ -5070,7 +5061,7 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v22.api.shared.content.PublishedPagePortalDetailReplyR\x04data\"6\n" +
 	"\x14OnePageByPathRequest\x12\x1e\n" +
 	"\x04path\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04path\"\xe8\x19\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04path\"\xca\x19\n" +
 	"\x14SearchContentRequest\x12\x1c\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18@H\x00R\x02id\x88\x01\x01\x12%\n" +
 	"\vpublishTime\x18\x02 \x01(\x03H\x01R\vpublishTime\x88\x01\x01\x12)\n" +
@@ -5087,8 +5078,7 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03H\aR\n" +
-	"updateTime\x88\x01\x01\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\btenantID\x12\x1c\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\bR\x06switch\x88\x01\x01\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\tR\x06remark\x88\x01\x01\x12$\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\n" +
@@ -5178,7 +5168,7 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"\v_sourceTypeB\v\n" +
 	"\t_pageSizeB\n" +
 	"\n" +
-	"\b_keyword\"\x87\x01\n" +
+	"\b_keywordJ\x06\b\xcd\x01\x10\xce\x01\"\x87\x01\n" +
 	"\x12SearchContentReply\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\x03R\x05total\x129\n" +
 	"\x04data\x18\x02 \x03(\v2%.api.shared.content.ContentSearchItemR\x04data\x12 \n" +

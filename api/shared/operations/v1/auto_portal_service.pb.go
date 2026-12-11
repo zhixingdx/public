@@ -30,20 +30,25 @@ var File_shared_operations_v1_auto_portal_service_proto protoreflect.FileDescrip
 
 const file_shared_operations_v1_auto_portal_service_proto_rawDesc = "" +
 	"\n" +
-	".shared/operations/v1/auto_portal_service.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a'shared/operations/v1/auto_message.proto\x1a.shared/operations/v1/auto_portal_message.proto\x1a'shared/operations/v1/plus_message.proto2\x85\x10\n" +
+	".shared/operations/v1/auto_portal_service.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a'shared/operations/v1/auto_message.proto\x1a.shared/operations/v1/auto_portal_message.proto\x1a'shared/operations/v1/plus_message.proto2\xe0\x16\n" +
 	"\x16SharedOperationsPortal\x12c\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\",\x82\xd3\xe4\x93\x02&\x12$/api/shared/operations/portal/health\x12\xa9\x01\n" +
-	"\x18AccessibleDetailActivity\x12).api.shared.operations.OneActivityRequest\x1a .api.shared.operations.EntryView\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/portal/activity/accessible/detail\x12\x9f\x01\n" +
-	"\x16AccessibleListActivity\x12 .api.shared.operations.EntryPage\x1a .api.shared.operations.EntryList\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/portal/activity/accessible/list\x12\xc5\x01\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\",\x82\xd3\xe4\x93\x02&\x12$/api/shared/operations/portal/health\x12\xb9\x01\n" +
+	"\x18AccessibleDetailActivity\x12).api.shared.operations.OneActivityRequest\x1a0.api.shared.operations.ActivityPortalDetailReply\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/portal/activity/accessible/detail\x12\xad\x01\n" +
+	"\x16AccessibleListActivity\x12 .api.shared.operations.EntryPage\x1a..api.shared.operations.ActivityPortalListReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/portal/activity/accessible/list\x12\xc5\x01\n" +
+	"\x1eAccessibleListActivityCategory\x12 .api.shared.operations.EntryPage\x1a6.api.shared.operations.ActivityCategoryPortalListReply\"I\x82\xd3\xe4\x93\x02C:\x01*\">/api/shared/operations/portal/activityCategory/accessible/list\x12\xc5\x01\n" +
 	"\x17MyDetailActivitySignups\x120.api.shared.operations.OneActivitySignupsRequest\x1a7.api.shared.operations.ActivitySignupsPortalDetailReply\"?\x82\xd3\xe4\x93\x029\x127/api/shared/operations/portal/activitySignups/my/detail\x12\xac\x01\n" +
 	"\x16MyCountActivitySignups\x128.api.shared.operations.QueryActivitySignupsPortalRequest\x1a\x15.api.apicommon.BigNum\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/portal/activitySignups/my/count\x12\xc9\x01\n" +
 	"\x15MyListActivitySignups\x127.api.shared.operations.ListActivitySignupsPortalRequest\x1a5.api.shared.operations.ActivitySignupsPortalListReply\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/operations/portal/activitySignups/my/list\x12\x9e\x01\n" +
-	"\x14MyAddActivitySignups\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/portal/activitySignups/my/add\x12\xa9\x01\n" +
-	"\x18AccessibleDetailFormConf\x12).api.shared.operations.OneFormConfRequest\x1a .api.shared.operations.EntryView\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/portal/formConf/accessible/detail\x12\xb1\x01\n" +
-	"\x1aAccessibleQueryOneFormConf\x12*.api.shared.operations.FormConfNameRequest\x1a .api.shared.operations.EntryView\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/portal/formConf/accessible/queryOne\x12\xa9\x01\n" +
+	"\x14MyAddActivitySignups\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/portal/activitySignups/my/add\x12\x9e\x01\n" +
+	"\x14MyDelActivitySignups\x120.api.shared.operations.OneActivitySignupsRequest\x1a\x13.api.apicommon.Bool\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/portal/activitySignups/my/del\x12\xb9\x01\n" +
+	"\x18AccessibleDetailFormConf\x12).api.shared.operations.OneFormConfRequest\x1a0.api.shared.operations.FormConfPortalDetailReply\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/portal/formConf/accessible/detail\x12\xc1\x01\n" +
+	"\x1aAccessibleQueryOneFormConf\x12*.api.shared.operations.FormConfNameRequest\x1a0.api.shared.operations.FormConfPortalDetailReply\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/portal/formConf/accessible/queryOne\x12\xa9\x01\n" +
 	"\x10MyDetailFormData\x12).api.shared.operations.OneFormDataRequest\x1a0.api.shared.operations.FormDataPortalDetailReply\"8\x82\xd3\xe4\x93\x022\x120/api/shared/operations/portal/formData/my/detail\x12\x97\x01\n" +
 	"\x0fMyCountFormData\x121.api.shared.operations.QueryFormDataPortalRequest\x1a\x15.api.apicommon.BigNum\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/operations/portal/formData/my/count\x12\xad\x01\n" +
-	"\x0eMyListFormData\x120.api.shared.operations.ListFormDataPortalRequest\x1a..api.shared.operations.FormDataPortalListReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/portal/formData/my/listBZ\n" +
+	"\x0eMyListFormData\x120.api.shared.operations.ListFormDataPortalRequest\x1a..api.shared.operations.FormDataPortalListReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/portal/formData/my/list\x12\x90\x01\n" +
+	"\rMyAddFormData\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/portal/formData/my/add\x12\x92\x01\n" +
+	"\x0eMyEditFormData\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/portal/formData/my/edit\x12\x89\x01\n" +
+	"\rMyDelFormData\x12).api.shared.operations.OneFormDataRequest\x1a\x13.api.apicommon.Bool\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/portal/formData/my/delBZ\n" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var file_shared_operations_v1_auto_portal_service_proto_goTypes = []any{
@@ -60,42 +65,54 @@ var file_shared_operations_v1_auto_portal_service_proto_goTypes = []any{
 	(*QueryFormDataPortalRequest)(nil),        // 10: api.shared.operations.QueryFormDataPortalRequest
 	(*ListFormDataPortalRequest)(nil),         // 11: api.shared.operations.ListFormDataPortalRequest
 	(*v1.Bool)(nil),                           // 12: api.apicommon.Bool
-	(*EntryView)(nil),                         // 13: api.shared.operations.EntryView
-	(*EntryList)(nil),                         // 14: api.shared.operations.EntryList
-	(*ActivitySignupsPortalDetailReply)(nil),  // 15: api.shared.operations.ActivitySignupsPortalDetailReply
-	(*v1.BigNum)(nil),                         // 16: api.apicommon.BigNum
-	(*ActivitySignupsPortalListReply)(nil),    // 17: api.shared.operations.ActivitySignupsPortalListReply
-	(*AnswerView)(nil),                        // 18: api.shared.operations.AnswerView
-	(*FormDataPortalDetailReply)(nil),         // 19: api.shared.operations.FormDataPortalDetailReply
-	(*FormDataPortalListReply)(nil),           // 20: api.shared.operations.FormDataPortalListReply
+	(*ActivityPortalDetailReply)(nil),         // 13: api.shared.operations.ActivityPortalDetailReply
+	(*ActivityPortalListReply)(nil),           // 14: api.shared.operations.ActivityPortalListReply
+	(*ActivityCategoryPortalListReply)(nil),   // 15: api.shared.operations.ActivityCategoryPortalListReply
+	(*ActivitySignupsPortalDetailReply)(nil),  // 16: api.shared.operations.ActivitySignupsPortalDetailReply
+	(*v1.BigNum)(nil),                         // 17: api.apicommon.BigNum
+	(*ActivitySignupsPortalListReply)(nil),    // 18: api.shared.operations.ActivitySignupsPortalListReply
+	(*AnswerView)(nil),                        // 19: api.shared.operations.AnswerView
+	(*FormConfPortalDetailReply)(nil),         // 20: api.shared.operations.FormConfPortalDetailReply
+	(*FormDataPortalDetailReply)(nil),         // 21: api.shared.operations.FormDataPortalDetailReply
+	(*FormDataPortalListReply)(nil),           // 22: api.shared.operations.FormDataPortalListReply
 }
 var file_shared_operations_v1_auto_portal_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.operations.SharedOperationsPortal.Health:input_type -> google.protobuf.Empty
 	1,  // 1: api.shared.operations.SharedOperationsPortal.AccessibleDetailActivity:input_type -> api.shared.operations.OneActivityRequest
 	2,  // 2: api.shared.operations.SharedOperationsPortal.AccessibleListActivity:input_type -> api.shared.operations.EntryPage
-	3,  // 3: api.shared.operations.SharedOperationsPortal.MyDetailActivitySignups:input_type -> api.shared.operations.OneActivitySignupsRequest
-	4,  // 4: api.shared.operations.SharedOperationsPortal.MyCountActivitySignups:input_type -> api.shared.operations.QueryActivitySignupsPortalRequest
-	5,  // 5: api.shared.operations.SharedOperationsPortal.MyListActivitySignups:input_type -> api.shared.operations.ListActivitySignupsPortalRequest
-	6,  // 6: api.shared.operations.SharedOperationsPortal.MyAddActivitySignups:input_type -> api.shared.operations.AnswerInput
-	7,  // 7: api.shared.operations.SharedOperationsPortal.AccessibleDetailFormConf:input_type -> api.shared.operations.OneFormConfRequest
-	8,  // 8: api.shared.operations.SharedOperationsPortal.AccessibleQueryOneFormConf:input_type -> api.shared.operations.FormConfNameRequest
-	9,  // 9: api.shared.operations.SharedOperationsPortal.MyDetailFormData:input_type -> api.shared.operations.OneFormDataRequest
-	10, // 10: api.shared.operations.SharedOperationsPortal.MyCountFormData:input_type -> api.shared.operations.QueryFormDataPortalRequest
-	11, // 11: api.shared.operations.SharedOperationsPortal.MyListFormData:input_type -> api.shared.operations.ListFormDataPortalRequest
-	12, // 12: api.shared.operations.SharedOperationsPortal.Health:output_type -> api.apicommon.Bool
-	13, // 13: api.shared.operations.SharedOperationsPortal.AccessibleDetailActivity:output_type -> api.shared.operations.EntryView
-	14, // 14: api.shared.operations.SharedOperationsPortal.AccessibleListActivity:output_type -> api.shared.operations.EntryList
-	15, // 15: api.shared.operations.SharedOperationsPortal.MyDetailActivitySignups:output_type -> api.shared.operations.ActivitySignupsPortalDetailReply
-	16, // 16: api.shared.operations.SharedOperationsPortal.MyCountActivitySignups:output_type -> api.apicommon.BigNum
-	17, // 17: api.shared.operations.SharedOperationsPortal.MyListActivitySignups:output_type -> api.shared.operations.ActivitySignupsPortalListReply
-	18, // 18: api.shared.operations.SharedOperationsPortal.MyAddActivitySignups:output_type -> api.shared.operations.AnswerView
-	13, // 19: api.shared.operations.SharedOperationsPortal.AccessibleDetailFormConf:output_type -> api.shared.operations.EntryView
-	13, // 20: api.shared.operations.SharedOperationsPortal.AccessibleQueryOneFormConf:output_type -> api.shared.operations.EntryView
-	19, // 21: api.shared.operations.SharedOperationsPortal.MyDetailFormData:output_type -> api.shared.operations.FormDataPortalDetailReply
-	16, // 22: api.shared.operations.SharedOperationsPortal.MyCountFormData:output_type -> api.apicommon.BigNum
-	20, // 23: api.shared.operations.SharedOperationsPortal.MyListFormData:output_type -> api.shared.operations.FormDataPortalListReply
-	12, // [12:24] is the sub-list for method output_type
-	0,  // [0:12] is the sub-list for method input_type
+	2,  // 3: api.shared.operations.SharedOperationsPortal.AccessibleListActivityCategory:input_type -> api.shared.operations.EntryPage
+	3,  // 4: api.shared.operations.SharedOperationsPortal.MyDetailActivitySignups:input_type -> api.shared.operations.OneActivitySignupsRequest
+	4,  // 5: api.shared.operations.SharedOperationsPortal.MyCountActivitySignups:input_type -> api.shared.operations.QueryActivitySignupsPortalRequest
+	5,  // 6: api.shared.operations.SharedOperationsPortal.MyListActivitySignups:input_type -> api.shared.operations.ListActivitySignupsPortalRequest
+	6,  // 7: api.shared.operations.SharedOperationsPortal.MyAddActivitySignups:input_type -> api.shared.operations.AnswerInput
+	3,  // 8: api.shared.operations.SharedOperationsPortal.MyDelActivitySignups:input_type -> api.shared.operations.OneActivitySignupsRequest
+	7,  // 9: api.shared.operations.SharedOperationsPortal.AccessibleDetailFormConf:input_type -> api.shared.operations.OneFormConfRequest
+	8,  // 10: api.shared.operations.SharedOperationsPortal.AccessibleQueryOneFormConf:input_type -> api.shared.operations.FormConfNameRequest
+	9,  // 11: api.shared.operations.SharedOperationsPortal.MyDetailFormData:input_type -> api.shared.operations.OneFormDataRequest
+	10, // 12: api.shared.operations.SharedOperationsPortal.MyCountFormData:input_type -> api.shared.operations.QueryFormDataPortalRequest
+	11, // 13: api.shared.operations.SharedOperationsPortal.MyListFormData:input_type -> api.shared.operations.ListFormDataPortalRequest
+	6,  // 14: api.shared.operations.SharedOperationsPortal.MyAddFormData:input_type -> api.shared.operations.AnswerInput
+	6,  // 15: api.shared.operations.SharedOperationsPortal.MyEditFormData:input_type -> api.shared.operations.AnswerInput
+	9,  // 16: api.shared.operations.SharedOperationsPortal.MyDelFormData:input_type -> api.shared.operations.OneFormDataRequest
+	12, // 17: api.shared.operations.SharedOperationsPortal.Health:output_type -> api.apicommon.Bool
+	13, // 18: api.shared.operations.SharedOperationsPortal.AccessibleDetailActivity:output_type -> api.shared.operations.ActivityPortalDetailReply
+	14, // 19: api.shared.operations.SharedOperationsPortal.AccessibleListActivity:output_type -> api.shared.operations.ActivityPortalListReply
+	15, // 20: api.shared.operations.SharedOperationsPortal.AccessibleListActivityCategory:output_type -> api.shared.operations.ActivityCategoryPortalListReply
+	16, // 21: api.shared.operations.SharedOperationsPortal.MyDetailActivitySignups:output_type -> api.shared.operations.ActivitySignupsPortalDetailReply
+	17, // 22: api.shared.operations.SharedOperationsPortal.MyCountActivitySignups:output_type -> api.apicommon.BigNum
+	18, // 23: api.shared.operations.SharedOperationsPortal.MyListActivitySignups:output_type -> api.shared.operations.ActivitySignupsPortalListReply
+	19, // 24: api.shared.operations.SharedOperationsPortal.MyAddActivitySignups:output_type -> api.shared.operations.AnswerView
+	12, // 25: api.shared.operations.SharedOperationsPortal.MyDelActivitySignups:output_type -> api.apicommon.Bool
+	20, // 26: api.shared.operations.SharedOperationsPortal.AccessibleDetailFormConf:output_type -> api.shared.operations.FormConfPortalDetailReply
+	20, // 27: api.shared.operations.SharedOperationsPortal.AccessibleQueryOneFormConf:output_type -> api.shared.operations.FormConfPortalDetailReply
+	21, // 28: api.shared.operations.SharedOperationsPortal.MyDetailFormData:output_type -> api.shared.operations.FormDataPortalDetailReply
+	17, // 29: api.shared.operations.SharedOperationsPortal.MyCountFormData:output_type -> api.apicommon.BigNum
+	22, // 30: api.shared.operations.SharedOperationsPortal.MyListFormData:output_type -> api.shared.operations.FormDataPortalListReply
+	19, // 31: api.shared.operations.SharedOperationsPortal.MyAddFormData:output_type -> api.shared.operations.AnswerView
+	19, // 32: api.shared.operations.SharedOperationsPortal.MyEditFormData:output_type -> api.shared.operations.AnswerView
+	12, // 33: api.shared.operations.SharedOperationsPortal.MyDelFormData:output_type -> api.apicommon.Bool
+	17, // [17:34] is the sub-list for method output_type
+	0,  // [0:17] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

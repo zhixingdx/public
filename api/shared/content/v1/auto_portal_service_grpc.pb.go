@@ -25,6 +25,10 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	SharedContentPortal_Health_FullMethodName                     = "/api.shared.content.SharedContentPortal/Health"
+	SharedContentPortal_QueryArticle_FullMethodName               = "/api.shared.content.SharedContentPortal/QueryArticle"
+	SharedContentPortal_ListArticle_FullMethodName                = "/api.shared.content.SharedContentPortal/ListArticle"
+	SharedContentPortal_GetArticleCache_FullMethodName            = "/api.shared.content.SharedContentPortal/GetArticleCache"
+	SharedContentPortal_MGetArticleCache_FullMethodName           = "/api.shared.content.SharedContentPortal/MGetArticleCache"
 	SharedContentPortal_TreeArticleCategory_FullMethodName        = "/api.shared.content.SharedContentPortal/TreeArticleCategory"
 	SharedContentPortal_TreeCacheArticleCategory_FullMethodName   = "/api.shared.content.SharedContentPortal/TreeCacheArticleCategory"
 	SharedContentPortal_GetArticleCategoryCache_FullMethodName    = "/api.shared.content.SharedContentPortal/GetArticleCategoryCache"
@@ -35,6 +39,11 @@ const (
 	SharedContentPortal_GetAuthorCache_FullMethodName             = "/api.shared.content.SharedContentPortal/GetAuthorCache"
 	SharedContentPortal_MGetAuthorCache_FullMethodName            = "/api.shared.content.SharedContentPortal/MGetAuthorCache"
 	SharedContentPortal_GetAuthorAllCache_FullMethodName          = "/api.shared.content.SharedContentPortal/GetAuthorAllCache"
+	SharedContentPortal_QueryPage_FullMethodName                  = "/api.shared.content.SharedContentPortal/QueryPage"
+	SharedContentPortal_ListPage_FullMethodName                   = "/api.shared.content.SharedContentPortal/ListPage"
+	SharedContentPortal_GetPageCache_FullMethodName               = "/api.shared.content.SharedContentPortal/GetPageCache"
+	SharedContentPortal_MGetPageCache_FullMethodName              = "/api.shared.content.SharedContentPortal/MGetPageCache"
+	SharedContentPortal_GetPageCacheByPath_FullMethodName         = "/api.shared.content.SharedContentPortal/GetPageCacheByPath"
 	SharedContentPortal_TreePageCategory_FullMethodName           = "/api.shared.content.SharedContentPortal/TreePageCategory"
 	SharedContentPortal_TreeCachePageCategory_FullMethodName      = "/api.shared.content.SharedContentPortal/TreeCachePageCategory"
 	SharedContentPortal_GetPageCategoryCache_FullMethodName       = "/api.shared.content.SharedContentPortal/GetPageCategoryCache"
@@ -53,45 +62,63 @@ const (
 type SharedContentPortalClient interface {
 	// 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// [免鉴权] 读取当前可见的已发布文章
+	QueryArticle(ctx context.Context, in *PublishedQueryArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalRowsReply, error)
+	// [免鉴权] 读取当前可见的已发布文章
+	ListArticle(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error)
+	// [免鉴权] 读取当前可见的已发布文章
+	GetArticleCache(ctx context.Context, in *OneArticleRequest, opts ...grpc.CallOption) (*PublishedArticlePortalDetailReply, error)
+	// [免鉴权] 读取当前可见的已发布文章
+	MGetArticleCache(ctx context.Context, in *MultiArticleRequest, opts ...grpc.CallOption) (*PublishedArticlePortalMultiReply, error)
 	// 获取树结构文章分类
 	TreeArticleCategory(ctx context.Context, in *TreeArticleCategoryRequest, opts ...grpc.CallOption) (*ArticleCategoryPortalTreeReply, error)
-	// 获取树结构缓存文章分类
+	// [免鉴权] 获取树结构缓存文章分类
 	TreeCacheArticleCategory(ctx context.Context, in *TreeArticleCategoryRequest, opts ...grpc.CallOption) (*ArticleCategoryPortalTreeReply, error)
-	// 获取文章分类详情缓存
+	// [免鉴权] 获取文章分类详情缓存
 	GetArticleCategoryCache(ctx context.Context, in *OneArticleCategoryRequest, opts ...grpc.CallOption) (*ArticleCategoryPortalDetailReply, error)
-	// 批量获取文章分类详情缓存
+	// [免鉴权] 批量获取文章分类详情缓存
 	MGetArticleCategoryCache(ctx context.Context, in *MultiArticleCategoryRequest, opts ...grpc.CallOption) (*ArticleCategoryPortalMultiReply, error)
-	// 获取文章分类所有缓存
+	// [免鉴权] 获取文章分类所有缓存
 	GetArticleCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ArticleCategoryPortalMultiReply, error)
 	// 查询作者
 	QueryAuthor(ctx context.Context, in *QueryAuthorPortalRequest, opts ...grpc.CallOption) (*AuthorPortalMultiReply, error)
 	// 获取作者列表
 	ListAuthor(ctx context.Context, in *ListAuthorPortalRequest, opts ...grpc.CallOption) (*AuthorPortalListReply, error)
-	// 获取作者详情缓存
+	// [免鉴权] 获取作者详情缓存
 	GetAuthorCache(ctx context.Context, in *OneAuthorRequest, opts ...grpc.CallOption) (*AuthorPortalDetailReply, error)
-	// 批量获取作者详情缓存
+	// [免鉴权] 批量获取作者详情缓存
 	MGetAuthorCache(ctx context.Context, in *MultiAuthorRequest, opts ...grpc.CallOption) (*AuthorPortalMultiReply, error)
-	// 获取作者所有缓存
+	// [免鉴权] 获取作者所有缓存
 	GetAuthorAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*AuthorPortalMultiReply, error)
+	// [免鉴权] 读取当前可见的已发布页面
+	QueryPage(ctx context.Context, in *PublishedQueryPagePortalRequest, opts ...grpc.CallOption) (*PublishedPagePortalRowsReply, error)
+	// [免鉴权] 读取当前可见的已发布页面
+	ListPage(ctx context.Context, in *PublishedListPagePortalRequest, opts ...grpc.CallOption) (*PublishedPagePortalListReply, error)
+	// [免鉴权] 读取当前可见的已发布页面
+	GetPageCache(ctx context.Context, in *OnePageRequest, opts ...grpc.CallOption) (*PublishedPagePortalDetailReply, error)
+	// [免鉴权] 读取当前可见的已发布页面
+	MGetPageCache(ctx context.Context, in *MultiPageRequest, opts ...grpc.CallOption) (*PublishedPagePortalMultiReply, error)
+	// [免鉴权] 读取当前可见的已发布页面
+	GetPageCacheByPath(ctx context.Context, in *OnePageByPathRequest, opts ...grpc.CallOption) (*PublishedPagePortalDetailReply, error)
 	// 获取树结构页面分类
 	TreePageCategory(ctx context.Context, in *TreePageCategoryRequest, opts ...grpc.CallOption) (*PageCategoryPortalTreeReply, error)
-	// 获取树结构缓存页面分类
+	// [免鉴权] 获取树结构缓存页面分类
 	TreeCachePageCategory(ctx context.Context, in *TreePageCategoryRequest, opts ...grpc.CallOption) (*PageCategoryPortalTreeReply, error)
-	// 获取页面分类详情缓存
+	// [免鉴权] 获取页面分类详情缓存
 	GetPageCategoryCache(ctx context.Context, in *OnePageCategoryRequest, opts ...grpc.CallOption) (*PageCategoryPortalDetailReply, error)
-	// 批量获取页面分类详情缓存
+	// [免鉴权] 批量获取页面分类详情缓存
 	MGetPageCategoryCache(ctx context.Context, in *MultiPageCategoryRequest, opts ...grpc.CallOption) (*PageCategoryPortalMultiReply, error)
-	// 获取页面分类所有缓存
+	// [免鉴权] 获取页面分类所有缓存
 	GetPageCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PageCategoryPortalMultiReply, error)
 	// 查询标签
 	QueryTag(ctx context.Context, in *QueryTagPortalRequest, opts ...grpc.CallOption) (*TagPortalMultiReply, error)
 	// 获取标签列表
 	ListTag(ctx context.Context, in *ListTagPortalRequest, opts ...grpc.CallOption) (*TagPortalListReply, error)
-	// 获取标签详情缓存
+	// [免鉴权] 获取标签详情缓存
 	GetTagCache(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*TagPortalDetailReply, error)
-	// 批量获取标签详情缓存
+	// [免鉴权] 批量获取标签详情缓存
 	MGetTagCache(ctx context.Context, in *MultiTagRequest, opts ...grpc.CallOption) (*TagPortalMultiReply, error)
-	// 获取标签所有缓存
+	// [免鉴权] 获取标签所有缓存
 	GetTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TagPortalMultiReply, error)
 }
 
@@ -107,6 +134,46 @@ func (c *sharedContentPortalClient) Health(ctx context.Context, in *emptypb.Empt
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, SharedContentPortal_Health_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) QueryArticle(ctx context.Context, in *PublishedQueryArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedArticlePortalRowsReply)
+	err := c.cc.Invoke(ctx, SharedContentPortal_QueryArticle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) ListArticle(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedArticlePortalListReply)
+	err := c.cc.Invoke(ctx, SharedContentPortal_ListArticle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) GetArticleCache(ctx context.Context, in *OneArticleRequest, opts ...grpc.CallOption) (*PublishedArticlePortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedArticlePortalDetailReply)
+	err := c.cc.Invoke(ctx, SharedContentPortal_GetArticleCache_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) MGetArticleCache(ctx context.Context, in *MultiArticleRequest, opts ...grpc.CallOption) (*PublishedArticlePortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedArticlePortalMultiReply)
+	err := c.cc.Invoke(ctx, SharedContentPortal_MGetArticleCache_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -207,6 +274,56 @@ func (c *sharedContentPortalClient) GetAuthorAllCache(ctx context.Context, in *e
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AuthorPortalMultiReply)
 	err := c.cc.Invoke(ctx, SharedContentPortal_GetAuthorAllCache_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) QueryPage(ctx context.Context, in *PublishedQueryPagePortalRequest, opts ...grpc.CallOption) (*PublishedPagePortalRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedPagePortalRowsReply)
+	err := c.cc.Invoke(ctx, SharedContentPortal_QueryPage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) ListPage(ctx context.Context, in *PublishedListPagePortalRequest, opts ...grpc.CallOption) (*PublishedPagePortalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedPagePortalListReply)
+	err := c.cc.Invoke(ctx, SharedContentPortal_ListPage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) GetPageCache(ctx context.Context, in *OnePageRequest, opts ...grpc.CallOption) (*PublishedPagePortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedPagePortalDetailReply)
+	err := c.cc.Invoke(ctx, SharedContentPortal_GetPageCache_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) MGetPageCache(ctx context.Context, in *MultiPageRequest, opts ...grpc.CallOption) (*PublishedPagePortalMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedPagePortalMultiReply)
+	err := c.cc.Invoke(ctx, SharedContentPortal_MGetPageCache_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) GetPageCacheByPath(ctx context.Context, in *OnePageByPathRequest, opts ...grpc.CallOption) (*PublishedPagePortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedPagePortalDetailReply)
+	err := c.cc.Invoke(ctx, SharedContentPortal_GetPageCacheByPath_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -319,45 +436,63 @@ func (c *sharedContentPortalClient) GetTagAllCache(ctx context.Context, in *empt
 type SharedContentPortalServer interface {
 	// 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// [免鉴权] 读取当前可见的已发布文章
+	QueryArticle(context.Context, *PublishedQueryArticlePortalRequest) (*PublishedArticlePortalRowsReply, error)
+	// [免鉴权] 读取当前可见的已发布文章
+	ListArticle(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
+	// [免鉴权] 读取当前可见的已发布文章
+	GetArticleCache(context.Context, *OneArticleRequest) (*PublishedArticlePortalDetailReply, error)
+	// [免鉴权] 读取当前可见的已发布文章
+	MGetArticleCache(context.Context, *MultiArticleRequest) (*PublishedArticlePortalMultiReply, error)
 	// 获取树结构文章分类
 	TreeArticleCategory(context.Context, *TreeArticleCategoryRequest) (*ArticleCategoryPortalTreeReply, error)
-	// 获取树结构缓存文章分类
+	// [免鉴权] 获取树结构缓存文章分类
 	TreeCacheArticleCategory(context.Context, *TreeArticleCategoryRequest) (*ArticleCategoryPortalTreeReply, error)
-	// 获取文章分类详情缓存
+	// [免鉴权] 获取文章分类详情缓存
 	GetArticleCategoryCache(context.Context, *OneArticleCategoryRequest) (*ArticleCategoryPortalDetailReply, error)
-	// 批量获取文章分类详情缓存
+	// [免鉴权] 批量获取文章分类详情缓存
 	MGetArticleCategoryCache(context.Context, *MultiArticleCategoryRequest) (*ArticleCategoryPortalMultiReply, error)
-	// 获取文章分类所有缓存
+	// [免鉴权] 获取文章分类所有缓存
 	GetArticleCategoryAllCache(context.Context, *emptypb.Empty) (*ArticleCategoryPortalMultiReply, error)
 	// 查询作者
 	QueryAuthor(context.Context, *QueryAuthorPortalRequest) (*AuthorPortalMultiReply, error)
 	// 获取作者列表
 	ListAuthor(context.Context, *ListAuthorPortalRequest) (*AuthorPortalListReply, error)
-	// 获取作者详情缓存
+	// [免鉴权] 获取作者详情缓存
 	GetAuthorCache(context.Context, *OneAuthorRequest) (*AuthorPortalDetailReply, error)
-	// 批量获取作者详情缓存
+	// [免鉴权] 批量获取作者详情缓存
 	MGetAuthorCache(context.Context, *MultiAuthorRequest) (*AuthorPortalMultiReply, error)
-	// 获取作者所有缓存
+	// [免鉴权] 获取作者所有缓存
 	GetAuthorAllCache(context.Context, *emptypb.Empty) (*AuthorPortalMultiReply, error)
+	// [免鉴权] 读取当前可见的已发布页面
+	QueryPage(context.Context, *PublishedQueryPagePortalRequest) (*PublishedPagePortalRowsReply, error)
+	// [免鉴权] 读取当前可见的已发布页面
+	ListPage(context.Context, *PublishedListPagePortalRequest) (*PublishedPagePortalListReply, error)
+	// [免鉴权] 读取当前可见的已发布页面
+	GetPageCache(context.Context, *OnePageRequest) (*PublishedPagePortalDetailReply, error)
+	// [免鉴权] 读取当前可见的已发布页面
+	MGetPageCache(context.Context, *MultiPageRequest) (*PublishedPagePortalMultiReply, error)
+	// [免鉴权] 读取当前可见的已发布页面
+	GetPageCacheByPath(context.Context, *OnePageByPathRequest) (*PublishedPagePortalDetailReply, error)
 	// 获取树结构页面分类
 	TreePageCategory(context.Context, *TreePageCategoryRequest) (*PageCategoryPortalTreeReply, error)
-	// 获取树结构缓存页面分类
+	// [免鉴权] 获取树结构缓存页面分类
 	TreeCachePageCategory(context.Context, *TreePageCategoryRequest) (*PageCategoryPortalTreeReply, error)
-	// 获取页面分类详情缓存
+	// [免鉴权] 获取页面分类详情缓存
 	GetPageCategoryCache(context.Context, *OnePageCategoryRequest) (*PageCategoryPortalDetailReply, error)
-	// 批量获取页面分类详情缓存
+	// [免鉴权] 批量获取页面分类详情缓存
 	MGetPageCategoryCache(context.Context, *MultiPageCategoryRequest) (*PageCategoryPortalMultiReply, error)
-	// 获取页面分类所有缓存
+	// [免鉴权] 获取页面分类所有缓存
 	GetPageCategoryAllCache(context.Context, *emptypb.Empty) (*PageCategoryPortalMultiReply, error)
 	// 查询标签
 	QueryTag(context.Context, *QueryTagPortalRequest) (*TagPortalMultiReply, error)
 	// 获取标签列表
 	ListTag(context.Context, *ListTagPortalRequest) (*TagPortalListReply, error)
-	// 获取标签详情缓存
+	// [免鉴权] 获取标签详情缓存
 	GetTagCache(context.Context, *OneTagRequest) (*TagPortalDetailReply, error)
-	// 批量获取标签详情缓存
+	// [免鉴权] 批量获取标签详情缓存
 	MGetTagCache(context.Context, *MultiTagRequest) (*TagPortalMultiReply, error)
-	// 获取标签所有缓存
+	// [免鉴权] 获取标签所有缓存
 	GetTagAllCache(context.Context, *emptypb.Empty) (*TagPortalMultiReply, error)
 	mustEmbedUnimplementedSharedContentPortalServer()
 }
@@ -371,6 +506,18 @@ type UnimplementedSharedContentPortalServer struct{}
 
 func (UnimplementedSharedContentPortalServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
+}
+func (UnimplementedSharedContentPortalServer) QueryArticle(context.Context, *PublishedQueryArticlePortalRequest) (*PublishedArticlePortalRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryArticle not implemented")
+}
+func (UnimplementedSharedContentPortalServer) ListArticle(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListArticle not implemented")
+}
+func (UnimplementedSharedContentPortalServer) GetArticleCache(context.Context, *OneArticleRequest) (*PublishedArticlePortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetArticleCache not implemented")
+}
+func (UnimplementedSharedContentPortalServer) MGetArticleCache(context.Context, *MultiArticleRequest) (*PublishedArticlePortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MGetArticleCache not implemented")
 }
 func (UnimplementedSharedContentPortalServer) TreeArticleCategory(context.Context, *TreeArticleCategoryRequest) (*ArticleCategoryPortalTreeReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method TreeArticleCategory not implemented")
@@ -401,6 +548,21 @@ func (UnimplementedSharedContentPortalServer) MGetAuthorCache(context.Context, *
 }
 func (UnimplementedSharedContentPortalServer) GetAuthorAllCache(context.Context, *emptypb.Empty) (*AuthorPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAuthorAllCache not implemented")
+}
+func (UnimplementedSharedContentPortalServer) QueryPage(context.Context, *PublishedQueryPagePortalRequest) (*PublishedPagePortalRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryPage not implemented")
+}
+func (UnimplementedSharedContentPortalServer) ListPage(context.Context, *PublishedListPagePortalRequest) (*PublishedPagePortalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPage not implemented")
+}
+func (UnimplementedSharedContentPortalServer) GetPageCache(context.Context, *OnePageRequest) (*PublishedPagePortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPageCache not implemented")
+}
+func (UnimplementedSharedContentPortalServer) MGetPageCache(context.Context, *MultiPageRequest) (*PublishedPagePortalMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MGetPageCache not implemented")
+}
+func (UnimplementedSharedContentPortalServer) GetPageCacheByPath(context.Context, *OnePageByPathRequest) (*PublishedPagePortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPageCacheByPath not implemented")
 }
 func (UnimplementedSharedContentPortalServer) TreePageCategory(context.Context, *TreePageCategoryRequest) (*PageCategoryPortalTreeReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method TreePageCategory not implemented")
@@ -467,6 +629,78 @@ func _SharedContentPortal_Health_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedContentPortalServer).Health(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_QueryArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishedQueryArticlePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).QueryArticle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_QueryArticle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).QueryArticle(ctx, req.(*PublishedQueryArticlePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_ListArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishedListArticlePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).ListArticle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_ListArticle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).ListArticle(ctx, req.(*PublishedListArticlePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_GetArticleCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneArticleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).GetArticleCache(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_GetArticleCache_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).GetArticleCache(ctx, req.(*OneArticleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_MGetArticleCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiArticleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).MGetArticleCache(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_MGetArticleCache_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).MGetArticleCache(ctx, req.(*MultiArticleRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -647,6 +881,96 @@ func _SharedContentPortal_GetAuthorAllCache_Handler(srv interface{}, ctx context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedContentPortalServer).GetAuthorAllCache(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_QueryPage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishedQueryPagePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).QueryPage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_QueryPage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).QueryPage(ctx, req.(*PublishedQueryPagePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_ListPage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishedListPagePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).ListPage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_ListPage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).ListPage(ctx, req.(*PublishedListPagePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_GetPageCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OnePageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).GetPageCache(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_GetPageCache_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).GetPageCache(ctx, req.(*OnePageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_MGetPageCache_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiPageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).MGetPageCache(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_MGetPageCache_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).MGetPageCache(ctx, req.(*MultiPageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_GetPageCacheByPath_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OnePageByPathRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).GetPageCacheByPath(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_GetPageCacheByPath_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).GetPageCacheByPath(ctx, req.(*OnePageByPathRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -843,6 +1167,22 @@ var SharedContentPortal_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedContentPortal_Health_Handler,
 		},
 		{
+			MethodName: "QueryArticle",
+			Handler:    _SharedContentPortal_QueryArticle_Handler,
+		},
+		{
+			MethodName: "ListArticle",
+			Handler:    _SharedContentPortal_ListArticle_Handler,
+		},
+		{
+			MethodName: "GetArticleCache",
+			Handler:    _SharedContentPortal_GetArticleCache_Handler,
+		},
+		{
+			MethodName: "MGetArticleCache",
+			Handler:    _SharedContentPortal_MGetArticleCache_Handler,
+		},
+		{
 			MethodName: "TreeArticleCategory",
 			Handler:    _SharedContentPortal_TreeArticleCategory_Handler,
 		},
@@ -881,6 +1221,26 @@ var SharedContentPortal_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAuthorAllCache",
 			Handler:    _SharedContentPortal_GetAuthorAllCache_Handler,
+		},
+		{
+			MethodName: "QueryPage",
+			Handler:    _SharedContentPortal_QueryPage_Handler,
+		},
+		{
+			MethodName: "ListPage",
+			Handler:    _SharedContentPortal_ListPage_Handler,
+		},
+		{
+			MethodName: "GetPageCache",
+			Handler:    _SharedContentPortal_GetPageCache_Handler,
+		},
+		{
+			MethodName: "MGetPageCache",
+			Handler:    _SharedContentPortal_MGetPageCache_Handler,
+		},
+		{
+			MethodName: "GetPageCacheByPath",
+			Handler:    _SharedContentPortal_GetPageCacheByPath_Handler,
 		},
 		{
 			MethodName: "TreePageCategory",

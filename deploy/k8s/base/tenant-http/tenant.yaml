@@ -1,0 +1,4 @@
+realm:
+  GET: [realm/current]
+staff:
+  GET: [tenant/info, tenant/accessible/all, tenant/children]

@@ -13,6 +13,20 @@ option go_package = "github.com/zhixingdx/public/api/shared/operations/v1;operat
 option java_multiple_files = true;
 option java_package = "api.shared.operations";
 
+// 恢复活动归档请求
+message RestoreActivityRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
 message ActivityDetailReply {
   // ID
   string id = 1;
@@ -32,6 +46,8 @@ message ActivityDetailReply {
   optional bool canSignup = 8;
   // 跳转链接
   optional string jumpURL = 9;
+  // 提交时需要登录
+  optional bool needLogin = 10;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -58,8 +74,10 @@ message ActivityDetailReply {
   optional string subTitle = 222;
   // 附件
   repeated api.apicommon.FileAttachment attachments = 223;
-  // 本租户员工参与范围
+  // 租户可见范围
   optional string visibilityScope = 231;
+  // 可见租户
+  repeated string visibleTenants = 232;
   // 成员门户动作准入模式
   optional string memberScope = 251;
   // 允许的成员当前身份代码
@@ -78,8 +96,17 @@ message ActivityDetailReply {
   map<string, string> subTitleI18n = 305;
   // 国际化附件
   google.protobuf.Struct attachmentsI18n = 307;
+  // 当前是否开放参与
+  optional bool accepting = 33;
+  // 报名人数
+  optional int64 signupCount = 34;
+  // 浏览量
+  optional int64 viewCount = 35;
 
   // 边
+
+  // 参与时使用的版本
+  SchemaVersionDetailReply schemaVersion = 32;
 }
 
 message ActivityMultiReply {
@@ -105,6 +132,8 @@ message ActivityRowsItem {
   optional bool canSignup = 8;
   // 跳转链接
   optional string jumpURL = 9;
+  // 提交时需要登录
+  optional bool needLogin = 10;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -127,8 +156,10 @@ message ActivityRowsItem {
   optional string updaterByStaff = 221;
   // 副标题
   optional string subTitle = 222;
-  // 本租户员工参与范围
+  // 租户可见范围
   optional string visibilityScope = 231;
+  // 可见租户
+  repeated string visibleTenants = 232;
   // 成员门户动作准入模式
   optional string memberScope = 251;
   // 允许的成员当前身份代码
@@ -143,6 +174,12 @@ message ActivityRowsItem {
   map<string, string> titleI18n = 304;
   // 国际化副标题
   map<string, string> subTitleI18n = 305;
+  // 当前是否开放参与
+  optional bool accepting = 33;
+  // 报名人数
+  optional int64 signupCount = 34;
+  // 浏览量
+  optional int64 viewCount = 35;
 
   // 边
 }
@@ -201,6 +238,8 @@ message AddActivityRequest {
   optional bool canSignup = 8;
   // 跳转链接
   optional string jumpURL = 9 [(buf.validate.field).string = {max_bytes: 2047}];
+  // 提交时需要登录
+  optional bool needLogin = 10;
   // 开关
   bool switch = 213;
   // 备注
@@ -222,12 +261,24 @@ message AddActivityRequest {
   optional string subTitle = 222 [(buf.validate.field).string = {max_len: 511}];
   // 附件
   repeated api.apicommon.FileAttachment attachments = 223;
-  // 本租户员工参与范围 取值:none,internal
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
-      "none",
-      "internal"
+      "internal",
+      "cross",
+      "public",
+      "none"
     ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
   }];
   // 成员门户动作准入模式 取值:none,public,internal,identity
   optional string memberScope = 251 [(buf.validate.field).string = {
@@ -312,6 +363,8 @@ message EditActivityRequest {
   optional bool canSignup = 8;
   // 跳转链接
   optional string jumpURL = 9 [(buf.validate.field).string = {max_bytes: 2047}];
+  // 提交时需要登录
+  optional bool needLogin = 10;
   // 开关
   optional bool switch = 213;
   // 备注
@@ -332,13 +385,27 @@ message EditActivityRequest {
   repeated api.apicommon.FileAttachment attachments = 223;
   // 附件 为空时忽略更新
   bool attachmentsIgnoreUpdateIfEmpty = 4961;
-  // 本租户员工参与范围 取值:none,internal
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
-      "none",
-      "internal"
+      "internal",
+      "cross",
+      "public",
+      "none"
     ]
   }];
+  // 可见租户
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
+  // 可见租户 为空时忽略更新
+  bool visibleTenantsIgnoreUpdateIfEmpty = 5141;
   // 成员门户动作准入模式 取值:none,public,internal,identity
   optional string memberScope = 251 [(buf.validate.field).string = {
     in: [
@@ -407,7 +474,7 @@ message BatchEditActivityRequest {
   }];
 }
 
-message ListActivityRequest {
+message QueryActivityRequest {
   // ID
   optional string id = 1;
   // 分类
@@ -426,6 +493,8 @@ message ListActivityRequest {
   optional bool canSignup = 8;
   // 跳转链接
   optional string jumpURL = 9;
+  // 提交时需要登录
+  optional bool needLogin = 10;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -440,13 +509,17 @@ message ListActivityRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
-  // 本租户员工参与范围 取值:none,internal
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
-      "none",
-      "internal"
+      "internal",
+      "cross",
+      "public",
+      "none"
     ]
   }];
+  // 可见租户
+  repeated string visibleTenants = 232;
   // 成员门户动作准入模式 取值:none,public,internal,identity
   optional string memberScope = 251 [(buf.validate.field).string = {
     in: [
@@ -519,6 +592,158 @@ message ListActivityRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeIn = 5121;
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeNotIn = 5122;
+  // 可见租户 包含且
+  repeated string visibleTenantsAnd = 5149;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
+  // 国际化标题 模糊匹配
+  map<string, string> titleI18nLike = 6587;
+  // 国际化标题 模糊不匹配
+  map<string, string> titleI18nNotLike = 6588;
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ListActivityRequest {
+  // ID
+  optional string id = 1;
+  // 分类
+  repeated string categoryIDs = 2;
+  // 开始日期
+  optional int64 startDate = 3;
+  // 结束日期
+  optional int64 endDate = 4;
+  // 填写时使用的运营 Schema 发布版本
+  optional string schemaVersionID = 5;
+  // 活动地点
+  optional string place = 6;
+  // 国际化地点
+  map<string, string> placeI18n = 7;
+  // 是否可报名
+  optional bool canSignup = 8;
+  // 跳转链接
+  optional string jumpURL = 9;
+  // 提交时需要登录
+  optional bool needLogin = 10;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 开关
+  optional bool switch = 213;
+  // 备注
+  optional string remark = 214;
+  // 标题
+  optional string title = 219;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
+  // 国际化标题
+  map<string, string> titleI18n = 304;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 分类 包含且
+  repeated string categoryIDsAnd = 549;
+  // 开始日期 大于
+  optional int64 startDateGt = 563;
+  // 开始日期 大于等于
+  optional int64 startDateGte = 564;
+  // 开始日期 小于
+  optional int64 startDateLt = 565;
+  // 开始日期 小于等于
+  optional int64 startDateLte = 566;
+  // 结束日期 大于
+  optional int64 endDateGt = 583;
+  // 结束日期 大于等于
+  optional int64 endDateGte = 584;
+  // 结束日期 小于
+  optional int64 endDateLt = 585;
+  // 结束日期 小于等于
+  optional int64 endDateLte = 586;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 标题 模糊匹配
+  optional string titleLike = 4887;
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeIn = 5121;
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeNotIn = 5122;
+  // 可见租户 包含且
+  repeated string visibleTenantsAnd = 5149;
   // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
   repeated string memberScopeIn = 5521;
   // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
@@ -539,6 +764,20 @@ message ListActivityRequest {
   }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+// 恢复活动分类归档请求
+message RestoreActivityCategoryRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
 }
 
 message ActivityCategoryDetailReply {
@@ -570,6 +809,10 @@ message ActivityCategoryDetailReply {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 租户可见范围
+  optional string visibilityScope = 231;
+  // 可见租户
+  repeated string visibleTenants = 232;
   // 成员门户动作准入模式
   optional string memberScope = 251;
   // 允许的成员当前身份代码
@@ -601,6 +844,61 @@ message ActivityCategoryListReply {
   int32 totalPages = 5;
 }
 
+message ActivityCategoryTreeItem {
+  // ID
+  string id = 1;
+  // 名称
+  string name = 2;
+  // 父级ID
+  optional string parentID = 3;
+  // 排序
+  optional int32 sort = 4;
+  // 国际化名称
+  map<string, string> nameI18n = 21;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 开关
+  bool switch = 213;
+  // 备注
+  optional string remark = 214;
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 简介
+  optional string summary = 217;
+  // 封面
+  optional string cover = 218;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 租户可见范围
+  optional string visibilityScope = 231;
+  // 可见租户
+  repeated string visibleTenants = 232;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
+  // 国际化扩展信息
+  map<string, google.protobuf.Struct> extraI18n = 300;
+  // 国际化简介
+  map<string, string> summaryI18n = 302;
+  // 国际化封面
+  map<string, string> coverI18n = 303;
+
+  // 边
+
+  // 树的子节点
+  repeated ActivityCategoryTreeItem children = 101;
+}
+
+message ActivityCategoryTreeReply {
+  // 数据
+  repeated ActivityCategoryTreeItem data = 1;
+}
+
 message OneActivityCategoryRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
@@ -617,7 +915,10 @@ message AddActivityCategoryRequest {
   // [必填] 名称
   string name = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 255}
+    (buf.validate.field).string = {
+      max_len: 255
+      pattern: "[^\\p{Z}\\t\\n\\v\\f\\r\\x{0085}]"
+    }
   ];
   // 父级ID
   optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
@@ -639,6 +940,25 @@ message AddActivityCategoryRequest {
   optional string summary = 217;
   // 封面
   optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
   // 成员门户动作准入模式 取值:none,public,internal,identity
   optional string memberScope = 251 [(buf.validate.field).string = {
     in: [
@@ -679,7 +999,10 @@ message EditActivityCategoryRequest {
   // ID
   string id = 1;
   // 名称
-  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
+  optional string name = 2 [(buf.validate.field).string = {
+    max_len: 255
+    pattern: "[^\\p{Z}\\t\\n\\v\\f\\r\\x{0085}]"
+  }];
   // 父级ID
   optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // 排序
@@ -702,6 +1025,27 @@ message EditActivityCategoryRequest {
   optional string summary = 217;
   // 封面
   optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
+  // 可见租户 为空时忽略更新
+  bool visibleTenantsIgnoreUpdateIfEmpty = 5141;
   // 成员门户动作准入模式 取值:none,public,internal,identity
   optional string memberScope = 251 [(buf.validate.field).string = {
     in: [
@@ -746,7 +1090,7 @@ message BatchEditActivityCategoryRequest {
   }];
 }
 
-message ListActivityCategoryRequest {
+message QueryActivityCategoryRequest {
   // ID
   optional string id = 1;
   // 名称
@@ -769,6 +1113,17 @@ message ListActivityCategoryRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232;
   // 成员门户动作准入模式 取值:none,public,internal,identity
   optional string memberScope = 251 [(buf.validate.field).string = {
     in: [
@@ -823,6 +1178,124 @@ message ListActivityCategoryRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeIn = 5121;
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeNotIn = 5122;
+  // 可见租户 包含且
+  repeated string visibleTenantsAnd = 5149;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ListActivityCategoryRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 父级ID
+  optional string parentID = 3;
+  // 排序
+  optional int32 sort = 4;
+  // 国际化名称
+  map<string, string> nameI18n = 21;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 开关
+  optional bool switch = 213;
+  // 备注
+  optional string remark = 214;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 国际化名称 模糊匹配
+  map<string, string> nameI18nLike = 927;
+  // 国际化名称 模糊不匹配
+  map<string, string> nameI18nNotLike = 928;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeIn = 5121;
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeNotIn = 5122;
+  // 可见租户 包含且
+  repeated string visibleTenantsAnd = 5149;
   // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
   repeated string memberScopeIn = 5521;
   // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
@@ -841,11 +1314,126 @@ message ListActivityCategoryRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
+message AccessibleAllActivityCategoryRequest {
+  // 资源归属租户，省略时使用当前员工租户。
+  optional string tenantID = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
+  // 沿用标准全量查询的字段与排序。
+  AllActivityCategoryRequest query = 2;
+}
+message AllActivityCategoryRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 父级ID
+  optional string parentID = 3;
+  // 排序
+  optional int32 sort = 4;
+  // 国际化名称
+  map<string, string> nameI18n = 21;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 开关
+  optional bool switch = 213;
+  // 备注
+  optional string remark = 214;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 名称 模糊匹配
+  optional string nameLike = 547;
+  // 国际化名称 模糊匹配
+  map<string, string> nameI18nLike = 927;
+  // 国际化名称 模糊不匹配
+  map<string, string> nameI18nNotLike = 928;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeIn = 5121;
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeNotIn = 5122;
+  // 可见租户 包含且
+  repeated string visibleTenantsAnd = 5149;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
+
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
 message ActivitySignupsDetailReply {
   // ID
   string id = 1;
   // 活动ID
-  optional string activityID = 2;
+  string activityID = 2;
   // 报名内容
   google.protobuf.Struct content = 4;
   // 提交时的运营 Schema 版本
@@ -855,13 +1443,16 @@ message ActivitySignupsDetailReply {
   // 创建时间
   int64 createTime = 201;
   // 账号所属租户
-  string participantTenantID = 254;
+  optional string participantTenantID = 254;
   // 账号类型
-  string participantType = 255;
+  optional string participantType = 255;
   // 账号 ID
-  string participantID = 256;
+  optional string participantID = 256;
 
   // 边
+
+  // 提交时的版本
+  SchemaVersionDetailReply schemaVersion = 31;
 }
 
 message ActivitySignupsMultiReply {
@@ -872,7 +1463,7 @@ message ActivitySignupsRowsItem {
   // ID
   string id = 1;
   // 活动ID
-  optional string activityID = 2;
+  string activityID = 2;
   // 提交时的运营 Schema 版本
   string schemaVersionID = 5;
   // 提交时的成员身份代码
@@ -880,11 +1471,11 @@ message ActivitySignupsRowsItem {
   // 创建时间
   int64 createTime = 201;
   // 账号所属租户
-  string participantTenantID = 254;
+  optional string participantTenantID = 254;
   // 账号类型
-  string participantType = 255;
+  optional string participantType = 255;
   // 账号 ID
-  string participantID = 256;
+  optional string participantID = 256;
 
   // 边
 }
@@ -1106,11 +1697,72 @@ message EditDataSchemaRequest {
   optional bool switch = 213;
 }
 
-message BatchEditDataSchemaRequest {
-  repeated EditDataSchemaRequest data = 1 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 100
+message QueryDataSchemaRequest {
+  // ID
+  optional string id = 1;
+  // 当前草稿版本 ID
+  optional string draftVersionID = 2;
+  // 当前发布版本 ID
+  optional string publishedVersionID = 3;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 开关
+  optional bool switch = 213;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 当前草稿版本 ID 包含
+  repeated string draftVersionIDIn = 541;
+  // 当前发布版本 ID 包含
+  repeated string publishedVersionIDIn = 561;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
   }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message ListDataSchemaRequest {
@@ -1240,6 +1892,20 @@ message ActivateDataSchemaVersionRequest {
   string expectedPublishedVersionID = 2 [(buf.validate.field).string = {min_len: 1}];
 }
 
+// 恢复收集配置归档请求
+message RestoreFormConfRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
 message FormConfDetailReply {
   // ID
   string id = 1;
@@ -1253,7 +1919,7 @@ message FormConfDetailReply {
   optional string schemaVersionID = 5;
   // 允许提交次数 0 为不限制
   optional int32 submitLimit = 6;
-  // 是否需要登录
+  // 提交时需要登录
   optional bool needLogin = 7;
   // 是否允许修改
   optional bool allowEdit = 8;
@@ -1281,8 +1947,10 @@ message FormConfDetailReply {
   optional string updaterByStaff = 221;
   // 附件
   repeated api.apicommon.FileAttachment attachments = 223;
-  // 本租户员工参与范围
+  // 租户可见范围
   optional string visibilityScope = 231;
+  // 可见租户
+  repeated string visibleTenants = 232;
   // 成员门户动作准入模式
   optional string memberScope = 251;
   // 允许的成员当前身份代码
@@ -1297,8 +1965,13 @@ message FormConfDetailReply {
   map<string, string> titleI18n = 304;
   // 国际化附件
   google.protobuf.Struct attachmentsI18n = 307;
+  // 当前是否开放参与
+  optional bool accepting = 33;
 
   // 边
+
+  // 参与时使用的版本
+  SchemaVersionDetailReply schemaVersion = 32;
 }
 
 message FormConfMultiReply {
@@ -1318,7 +1991,7 @@ message FormConfRowsItem {
   optional string schemaVersionID = 5;
   // 允许提交次数 0 为不限制
   optional int32 submitLimit = 6;
-  // 是否需要登录
+  // 提交时需要登录
   optional bool needLogin = 7;
   // 是否允许修改
   optional bool allowEdit = 8;
@@ -1344,8 +2017,10 @@ message FormConfRowsItem {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
-  // 本租户员工参与范围
+  // 租户可见范围
   optional string visibilityScope = 231;
+  // 可见租户
+  repeated string visibleTenants = 232;
   // 成员门户动作准入模式
   optional string memberScope = 251;
   // 允许的成员当前身份代码
@@ -1405,7 +2080,7 @@ message AddFormConfRequest {
   optional string schemaVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
   // 允许提交次数 0 为不限制
   optional int32 submitLimit = 6;
-  // 是否需要登录
+  // 提交时需要登录
   optional bool needLogin = 7;
   // 是否允许修改
   optional bool allowEdit = 8;
@@ -1428,12 +2103,24 @@ message AddFormConfRequest {
   ];
   // 附件
   repeated api.apicommon.FileAttachment attachments = 223;
-  // 本租户员工参与范围 取值:none,internal
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
-      "none",
-      "internal"
+      "internal",
+      "cross",
+      "public",
+      "none"
     ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
   }];
   // 成员门户动作准入模式 取值:none,public,internal,identity
   optional string memberScope = 251 [(buf.validate.field).string = {
@@ -1492,7 +2179,7 @@ message EditFormConfRequest {
   optional string schemaVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
   // 允许提交次数 0 为不限制
   optional int32 submitLimit = 6;
-  // 是否需要登录
+  // 提交时需要登录
   optional bool needLogin = 7;
   // 是否允许修改
   optional bool allowEdit = 8;
@@ -1514,13 +2201,27 @@ message EditFormConfRequest {
   repeated api.apicommon.FileAttachment attachments = 223;
   // 附件 为空时忽略更新
   bool attachmentsIgnoreUpdateIfEmpty = 4961;
-  // 本租户员工参与范围 取值:none,internal
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
-      "none",
-      "internal"
+      "internal",
+      "cross",
+      "public",
+      "none"
     ]
   }];
+  // 可见租户
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
+  // 可见租户 为空时忽略更新
+  bool visibleTenantsIgnoreUpdateIfEmpty = 5141;
   // 成员门户动作准入模式 取值:none,public,internal,identity
   optional string memberScope = 251 [(buf.validate.field).string = {
     in: [
@@ -1577,7 +2278,7 @@ message BatchEditFormConfRequest {
   }];
 }
 
-message ListFormConfRequest {
+message QueryFormConfRequest {
   // ID
   optional string id = 1;
   // 收集名称
@@ -1590,7 +2291,7 @@ message ListFormConfRequest {
   optional string schemaVersionID = 5;
   // 允许提交次数 0 为不限制
   optional int32 submitLimit = 6;
-  // 是否需要登录
+  // 提交时需要登录
   optional bool needLogin = 7;
   // 是否允许修改
   optional bool allowEdit = 8;
@@ -1610,13 +2311,17 @@ message ListFormConfRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
-  // 本租户员工参与范围 取值:none,internal
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
-      "none",
-      "internal"
+      "internal",
+      "cross",
+      "public",
+      "none"
     ]
   }];
+  // 可见租户
+  repeated string visibleTenants = 232;
   // 成员门户动作准入模式 取值:none,public,internal,identity
   optional string memberScope = 251 [(buf.validate.field).string = {
     in: [
@@ -1687,6 +2392,154 @@ message ListFormConfRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeIn = 5121;
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeNotIn = 5122;
+  // 可见租户 包含且
+  repeated string visibleTenantsAnd = 5149;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
+  // 国际化标题 模糊匹配
+  map<string, string> titleI18nLike = 6587;
+  // 国际化标题 模糊不匹配
+  map<string, string> titleI18nNotLike = 6588;
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ListFormConfRequest {
+  // ID
+  optional string id = 1;
+  // 收集名称
+  optional string name = 2;
+  // 开始日期
+  optional int64 startDate = 3;
+  // 结束日期
+  optional int64 endDate = 4;
+  // 填写时使用的运营 Schema 发布版本
+  optional string schemaVersionID = 5;
+  // 允许提交次数 0 为不限制
+  optional int32 submitLimit = 6;
+  // 提交时需要登录
+  optional bool needLogin = 7;
+  // 是否允许修改
+  optional bool allowEdit = 8;
+  // 跳转链接
+  optional string jumpURL = 9;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 开关
+  optional bool switch = 213;
+  // 备注
+  optional string remark = 214;
+  // 标题
+  optional string title = 219;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
+  // 国际化标题
+  map<string, string> titleI18n = 304;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 开始日期 大于
+  optional int64 startDateGt = 563;
+  // 开始日期 大于等于
+  optional int64 startDateGte = 564;
+  // 开始日期 小于
+  optional int64 startDateLt = 565;
+  // 开始日期 小于等于
+  optional int64 startDateLte = 566;
+  // 结束日期 大于
+  optional int64 endDateGt = 583;
+  // 结束日期 大于等于
+  optional int64 endDateGte = 584;
+  // 结束日期 小于
+  optional int64 endDateLt = 585;
+  // 结束日期 小于等于
+  optional int64 endDateLte = 586;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 标题 模糊匹配
+  optional string titleLike = 4887;
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeIn = 5121;
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeNotIn = 5122;
+  // 可见租户 包含且
+  repeated string visibleTenantsAnd = 5149;
   // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
   repeated string memberScopeIn = 5521;
   // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
@@ -1713,7 +2566,7 @@ message FormDataDetailReply {
   // ID
   string id = 1;
   // 收集配置ID
-  optional string formID = 2;
+  string formID = 2;
   // 答卷内容
   google.protobuf.Struct content = 4;
   // 提交时的运营 Schema 版本
@@ -1732,6 +2585,9 @@ message FormDataDetailReply {
   optional string respondentID = 256;
 
   // 边
+
+  // 提交时的版本
+  SchemaVersionDetailReply schemaVersion = 31;
 }
 
 message FormDataMultiReply {
@@ -1742,7 +2598,7 @@ message FormDataRowsItem {
   // ID
   string id = 1;
   // 收集配置ID
-  optional string formID = 2;
+  string formID = 2;
   // 提交时的运营 Schema 版本
   string schemaVersionID = 5;
   // 提交时的成员身份代码
@@ -2005,6 +2861,126 @@ message MultiSchemaVersionRequest {
     min_items: 1
     max_items: 100
   }];
+}
+
+message QuerySchemaVersionRequest {
+  // ID
+  optional string id = 1;
+  // DataSchema ID
+  optional string dataSchemaID = 2;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 备注
+  optional string remark = 214;
+  // 标题
+  optional string title = 219;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 资源内单调递增修订号
+  optional int64 revision = 239;
+  // 版本生命周期 取值:draft,published,deprecated
+  optional string status = 240 [(buf.validate.field).string = {
+    in: [
+      "draft",
+      "published",
+      "deprecated"
+    ]
+  }];
+  // 完整 payload 规范化 SHA-256
+  optional string contentHash = 241;
+  // 发布时间
+  optional int64 publishedTime = 242;
+  // 发布员工 ID
+  optional string publishedByStaff = 243;
+  // 国际化标题
+  map<string, string> titleI18n = 304;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // DataSchema ID 包含
+  repeated string dataSchemaIDIn = 541;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 标题 模糊匹配
+  optional string titleLike = 4887;
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+  // 资源内单调递增修订号 包含
+  repeated int64 revisionIn = 5281;
+  // 资源内单调递增修订号 不包含
+  repeated int64 revisionNotIn = 5282;
+  // 资源内单调递增修订号 大于
+  optional int64 revisionGt = 5283;
+  // 资源内单调递增修订号 大于等于
+  optional int64 revisionGte = 5284;
+  // 资源内单调递增修订号 小于
+  optional int64 revisionLt = 5285;
+  // 资源内单调递增修订号 小于等于
+  optional int64 revisionLte = 5286;
+  // 版本生命周期 包含 单项取值:draft,published,deprecated
+  repeated string statusIn = 5301;
+  // 版本生命周期 不包含 单项取值:draft,published,deprecated
+  repeated string statusNotIn = 5302;
+  // 完整 payload 规范化 SHA-256 包含
+  repeated string contentHashIn = 5321;
+  // 发布时间 大于
+  optional int64 publishedTimeGt = 5343;
+  // 发布时间 大于等于
+  optional int64 publishedTimeGte = 5344;
+  // 发布时间 小于
+  optional int64 publishedTimeLt = 5345;
+  // 发布时间 小于等于
+  optional int64 publishedTimeLte = 5346;
+  // 国际化标题 模糊匹配
+  map<string, string> titleI18nLike = 6587;
+  // 国际化标题 模糊不匹配
+  map<string, string> titleI18nNotLike = 6588;
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message ListSchemaVersionRequest {

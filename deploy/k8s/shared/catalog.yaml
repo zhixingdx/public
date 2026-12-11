@@ -33,10 +33,8 @@ resource:
   dependencies: {base-iam: 10006, shared-approval: 10106, base-audit: 10012, base-static: 10004}
 content:
   ports: {grpc: 10102, portal: 12102, manage: 11102}
-  employeeListener: portal
-  platformManage: true
   redis: true
-  dependencies: {base-audit: 10012, base-iam: 10006, base-user: 10007, base-stat: 10005, shared-comment: 10112}
+  dependencies: {base-audit: 10012, base-iam: 10006, base-user: 10007, base-stat: 10005, shared-comment: 10112, shared-member: 10114}
 ai:
   ports: {grpc: 10105, portal: 12105}
   employeeListener: portal

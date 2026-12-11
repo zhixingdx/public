@@ -19,9 +19,6 @@
 {{- $_ := set $cfg "manageAuth" $auth }}
 {{- end }}
 {{- end }}
-{{- if $spec.platformManage }}
-{{- $_ := set $cfg "manageAuth" (dict "addr" (printf "platform-base-iam.%s.svc.%s:10006" $base $.Values.clusterDomain) "type" "iam" "tenantID" "1000") }}
-{{- end }}
 {{- if eq $key "ai" }}
 {{- $_ := set $cfg "extra" (dict "publicBaseURL" (printf "http://%s.%s.svc.%s:%v" $name $.Release.Namespace $.Values.clusterDomain $spec.ports.portal)) }}
 {{- end }}

@@ -97,6 +97,53 @@ class BaseChartTest(unittest.TestCase):
         values["gateway"]["manageHosts"] = values["gateway"]["platformSiteHosts"]
         self.assertNotEqual(render("dev-base", values).returncode, 0)
 
+    def test_tenant_site_matches_portal_contract(self):
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        host = "tenant.dev.example.com"
+        values["gateway"]["tenantSiteHosts"] = [host]
+        result = render("dev-base", values)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = next(doc["data"] for doc in yaml.safe_load_all(result.stdout)
+                    if doc and doc["metadata"]["name"] == "base-routes")
+        rules = [r for r in json.loads(data["apply.json"])["rules"] if r["id"].startswith("tenant-")]
+        remove = {r["id"] for r in json.loads(data["remove.json"])["rules"] if not r["enabled"]}
+        nginx = (ROOT / "deploy/docker/tenant-web/nginx.conf.template").read_text()
+        locations = re.findall(r"location ([~=]) (\S+) \{", nginx)
+        for file in (CHART / "tenant-http").glob("*.yaml"):
+            service = file.stem
+            prefix = f"/api/base/{service}/portal/"
+            matched = set()
+            for rule in rules:
+                if not rule["id"].startswith(f"tenant-{service}-"):
+                    continue
+                route = rule["value"]
+                self.assertEqual(rule["resource"], "routes")
+                self.assertLessEqual(len(rule["id"]), 32)
+                if service in {"iam", "user"}:
+                    self.assertIn("Set-Cookie", route["plugins"]["response-rewrite"]["headers"]["remove"])
+                self.assertIn(rule["id"], remove)
+                self.assertEqual(route["hosts"], [host])
+                node = route["upstream"]["nodes"][0]
+                self.assertEqual(node["host"], f"base-{service}.dev-base.svc.cluster.local")
+                self.assertEqual(node["port"], CATALOG[service]["ports"]["portal"])
+                for uri in route["uris"]:
+                    pair = (route["methods"][0], uri)
+                    self.assertNotIn(pair, matched)
+                    matched.add(pair)
+            bindings = set()
+            for proto in (ROOT / "backend/api/base" / service).rglob("*.proto"):
+                bindings.update(re.findall(r'(get|post|put|delete|patch)\s*:\s*"([^"]+)"', proto.read_text()))
+            expected = {(verb.upper(), path) for verb, path in bindings if path.startswith(prefix) and
+                        any(re.fullmatch(expr, path) if op == "~" else expr == path for op, expr in locations)}
+            if service == "crdt":
+                self.assertIn('const portalWS = "/api/base/crdt/portal/ws"',
+                              (ROOT / "backend/base/crdt/internal/server/server.go").read_text())
+                expected.add(("GET", prefix + "ws"))
+                self.assertTrue(next(r["value"] for r in rules if r["id"] == "tenant-crdt-websocket-get")["enable_websocket"])
+            self.assertEqual(matched, expected)
+        values["gateway"]["platformSiteHosts"] = [host]
+        self.assertNotEqual(render("dev-base", values).returncode, 0)
+
     def test_missing_dependency_is_named(self):
         result = render("dev-base", {"services": {"rag": {"enabled": True}}})
         self.assertNotEqual(result.returncode, 0)

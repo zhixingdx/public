@@ -1,0 +1,7 @@
+scoped:
+  GET:
+  - quota/detail
+  - subscription/detail
+  POST:
+  - quota/list
+  - subscription/list

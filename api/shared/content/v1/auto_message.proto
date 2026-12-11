@@ -14,6 +14,20 @@ option go_package = "github.com/zhixingdx/public/api/shared/content/v1;content";
 option java_multiple_files = true;
 option java_package = "api.shared.content";
 
+// 恢复文章归档请求
+message RestoreArticleRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
 message ArticleDetailReply {
   // ID
   string id = 1;
@@ -39,6 +53,10 @@ message ArticleDetailReply {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 隐藏语言
   repeated string hiddenLanguages = 299;
 
@@ -79,6 +97,10 @@ message ArticleRowsItem {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 隐藏语言
   repeated string hiddenLanguages = 299;
 
@@ -129,6 +151,25 @@ message EditArticleRequest {
   optional bool switch = 213;
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
+  // 允许的成员当前身份代码 为空时忽略更新
+  bool identityCodesIgnoreUpdateIfEmpty = 5541;
   // 隐藏语言
   repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
     items: {
@@ -164,6 +205,17 @@ message QueryArticleRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
 
   // ID 不等于
   optional string idNot = 520;
@@ -201,6 +253,12 @@ message QueryArticleRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
 
   // 条数
   optional int32 limit = 101 [(buf.validate.field).int32 = {
@@ -238,6 +296,17 @@ message ListArticleRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
 
   // ID 不等于
   optional string idNot = 520;
@@ -275,6 +344,12 @@ message ListArticleRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
 
   // 页码
   optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
@@ -368,6 +443,23 @@ message AddArticleRequest {
   bool switch = 213;
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
   // 隐藏语言
   repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
     items: {
@@ -408,6 +500,20 @@ message ActivateArticleVersionRequest {
   string expectedPublishedVersionID = 2 [(buf.validate.field).string = {min_len: 1}];
 }
 
+// 恢复文章分类归档请求
+message RestoreArticleCategoryRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
 message ArticleCategoryDetailReply {
   // ID
   string id = 1;
@@ -437,6 +543,10 @@ message ArticleCategoryDetailReply {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 隐藏语言
   repeated string hiddenLanguages = 299;
   // 国际化扩展信息
@@ -495,6 +605,10 @@ message ArticleCategoryTreeItem {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 隐藏语言
   repeated string hiddenLanguages = 299;
   // 国际化扩展信息
@@ -559,6 +673,23 @@ message AddArticleCategoryRequest {
   optional string summary = 217;
   // 封面
   optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
   // 隐藏语言
   repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
     items: {
@@ -608,6 +739,25 @@ message EditArticleCategoryRequest {
   optional string summary = 217;
   // 封面
   optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
+  // 允许的成员当前身份代码 为空时忽略更新
+  bool identityCodesIgnoreUpdateIfEmpty = 5541;
   // 隐藏语言
   repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
     items: {
@@ -661,6 +811,17 @@ message QueryArticleCategoryRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
 
   // ID 不等于
   optional string idNot = 520;
@@ -704,6 +865,12 @@ message QueryArticleCategoryRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
 
   // 条数
   optional int32 limit = 101 [(buf.validate.field).int32 = {
@@ -739,6 +906,17 @@ message ListArticleCategoryRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
 
   // ID 不等于
   optional string idNot = 520;
@@ -782,6 +960,12 @@ message ListArticleCategoryRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
 
   // 页码
   optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
@@ -817,6 +1001,17 @@ message AllArticleCategoryRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
 
   // ID 不等于
   optional string idNot = 520;
@@ -860,6 +1055,12 @@ message AllArticleCategoryRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
 
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
@@ -1544,6 +1745,20 @@ message ListArticleVersionRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
+// 恢复作者归档请求
+message RestoreAuthorRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
 message AuthorDetailReply {
   // ID
   string id = 1;
@@ -1852,6 +2067,20 @@ message ListAuthorRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
+// 恢复页面归档请求
+message RestorePageRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
 message PageDetailReply {
   // ID
   string id = 1;
@@ -1875,6 +2104,10 @@ message PageDetailReply {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 隐藏语言
   repeated string hiddenLanguages = 299;
 
@@ -1913,6 +2146,10 @@ message PageRowsItem {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 隐藏语言
   repeated string hiddenLanguages = 299;
 
@@ -1959,6 +2196,25 @@ message EditPageRequest {
   optional bool switch = 213;
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
+  // 允许的成员当前身份代码 为空时忽略更新
+  bool identityCodesIgnoreUpdateIfEmpty = 5541;
   // 隐藏语言
   repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
     items: {
@@ -1992,6 +2248,17 @@ message QueryPageRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
 
   // ID 不等于
   optional string idNot = 520;
@@ -2029,6 +2296,12 @@ message QueryPageRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
 
   // 条数
   optional int32 limit = 101 [(buf.validate.field).int32 = {
@@ -2064,6 +2337,17 @@ message ListPageRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
 
   // ID 不等于
   optional string idNot = 520;
@@ -2101,6 +2385,12 @@ message ListPageRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
 
   // 页码
   optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
@@ -2188,6 +2478,23 @@ message AddPageRequest {
   bool switch = 213;
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
   // 隐藏语言
   repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
     items: {
@@ -2228,6 +2535,20 @@ message ActivatePageVersionRequest {
   string expectedPublishedVersionID = 2 [(buf.validate.field).string = {min_len: 1}];
 }
 
+// 恢复页面分类归档请求
+message RestorePageCategoryRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
+
 message PageCategoryDetailReply {
   // ID
   string id = 1;
@@ -2257,6 +2578,10 @@ message PageCategoryDetailReply {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 隐藏语言
   repeated string hiddenLanguages = 299;
   // 国际化扩展信息
@@ -2315,6 +2640,10 @@ message PageCategoryTreeItem {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 隐藏语言
   repeated string hiddenLanguages = 299;
   // 国际化扩展信息
@@ -2379,6 +2708,23 @@ message AddPageCategoryRequest {
   optional string summary = 217;
   // 封面
   optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
   // 隐藏语言
   repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
     items: {
@@ -2428,6 +2774,25 @@ message EditPageCategoryRequest {
   optional string summary = 217;
   // 封面
   optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
+  // 允许的成员当前身份代码 为空时忽略更新
+  bool identityCodesIgnoreUpdateIfEmpty = 5541;
   // 隐藏语言
   repeated string hiddenLanguages = 299 [(buf.validate.field).repeated = {
     items: {
@@ -2481,6 +2846,17 @@ message QueryPageCategoryRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
 
   // ID 不等于
   optional string idNot = 520;
@@ -2524,6 +2900,12 @@ message QueryPageCategoryRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
 
   // 条数
   optional int32 limit = 101 [(buf.validate.field).int32 = {
@@ -2559,6 +2941,17 @@ message ListPageCategoryRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
 
   // ID 不等于
   optional string idNot = 520;
@@ -2602,6 +2995,12 @@ message ListPageCategoryRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
 
   // 页码
   optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
@@ -2637,6 +3036,17 @@ message AllPageCategoryRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
 
   // ID 不等于
   optional string idNot = 520;
@@ -2680,6 +3090,12 @@ message AllPageCategoryRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
 
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
@@ -3096,6 +3512,20 @@ message ListPageVersionRequest {
   }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+// 恢复标签归档请求
+message RestoreTagRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
 }
 
 message TagDetailReply {

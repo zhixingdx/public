@@ -25,6 +25,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	SharedContentManage_Health_FullMethodName                  = "/api.shared.content.SharedContentManage/Health"
+	SharedContentManage_RestoreArticle_FullMethodName          = "/api.shared.content.SharedContentManage/RestoreArticle"
 	SharedContentManage_EditArticle_FullMethodName             = "/api.shared.content.SharedContentManage/EditArticle"
 	SharedContentManage_DetailArticle_FullMethodName           = "/api.shared.content.SharedContentManage/DetailArticle"
 	SharedContentManage_MultiArticle_FullMethodName            = "/api.shared.content.SharedContentManage/MultiArticle"
@@ -42,6 +43,7 @@ const (
 	SharedContentManage_DelArticleDraft_FullMethodName         = "/api.shared.content.SharedContentManage/DelArticleDraft"
 	SharedContentManage_DeprecateArticleVersion_FullMethodName = "/api.shared.content.SharedContentManage/DeprecateArticleVersion"
 	SharedContentManage_ActivateArticleVersion_FullMethodName  = "/api.shared.content.SharedContentManage/ActivateArticleVersion"
+	SharedContentManage_RestoreArticleCategory_FullMethodName  = "/api.shared.content.SharedContentManage/RestoreArticleCategory"
 	SharedContentManage_AddArticleCategory_FullMethodName      = "/api.shared.content.SharedContentManage/AddArticleCategory"
 	SharedContentManage_BatchAddArticleCategory_FullMethodName = "/api.shared.content.SharedContentManage/BatchAddArticleCategory"
 	SharedContentManage_EditArticleCategory_FullMethodName     = "/api.shared.content.SharedContentManage/EditArticleCategory"
@@ -70,6 +72,7 @@ const (
 	SharedContentManage_QueryArticleVersion_FullMethodName     = "/api.shared.content.SharedContentManage/QueryArticleVersion"
 	SharedContentManage_CountArticleVersion_FullMethodName     = "/api.shared.content.SharedContentManage/CountArticleVersion"
 	SharedContentManage_ListArticleVersion_FullMethodName      = "/api.shared.content.SharedContentManage/ListArticleVersion"
+	SharedContentManage_RestoreAuthor_FullMethodName           = "/api.shared.content.SharedContentManage/RestoreAuthor"
 	SharedContentManage_AddAuthor_FullMethodName               = "/api.shared.content.SharedContentManage/AddAuthor"
 	SharedContentManage_BatchAddAuthor_FullMethodName          = "/api.shared.content.SharedContentManage/BatchAddAuthor"
 	SharedContentManage_EditAuthor_FullMethodName              = "/api.shared.content.SharedContentManage/EditAuthor"
@@ -82,6 +85,7 @@ const (
 	SharedContentManage_ListAuthor_FullMethodName              = "/api.shared.content.SharedContentManage/ListAuthor"
 	SharedContentManage_EnableAuthor_FullMethodName            = "/api.shared.content.SharedContentManage/EnableAuthor"
 	SharedContentManage_DisableAuthor_FullMethodName           = "/api.shared.content.SharedContentManage/DisableAuthor"
+	SharedContentManage_RestorePage_FullMethodName             = "/api.shared.content.SharedContentManage/RestorePage"
 	SharedContentManage_EditPage_FullMethodName                = "/api.shared.content.SharedContentManage/EditPage"
 	SharedContentManage_DetailPage_FullMethodName              = "/api.shared.content.SharedContentManage/DetailPage"
 	SharedContentManage_MultiPage_FullMethodName               = "/api.shared.content.SharedContentManage/MultiPage"
@@ -99,6 +103,7 @@ const (
 	SharedContentManage_DelPageDraft_FullMethodName            = "/api.shared.content.SharedContentManage/DelPageDraft"
 	SharedContentManage_DeprecatePageVersion_FullMethodName    = "/api.shared.content.SharedContentManage/DeprecatePageVersion"
 	SharedContentManage_ActivatePageVersion_FullMethodName     = "/api.shared.content.SharedContentManage/ActivatePageVersion"
+	SharedContentManage_RestorePageCategory_FullMethodName     = "/api.shared.content.SharedContentManage/RestorePageCategory"
 	SharedContentManage_AddPageCategory_FullMethodName         = "/api.shared.content.SharedContentManage/AddPageCategory"
 	SharedContentManage_BatchAddPageCategory_FullMethodName    = "/api.shared.content.SharedContentManage/BatchAddPageCategory"
 	SharedContentManage_EditPageCategory_FullMethodName        = "/api.shared.content.SharedContentManage/EditPageCategory"
@@ -119,6 +124,7 @@ const (
 	SharedContentManage_QueryPageVersion_FullMethodName        = "/api.shared.content.SharedContentManage/QueryPageVersion"
 	SharedContentManage_CountPageVersion_FullMethodName        = "/api.shared.content.SharedContentManage/CountPageVersion"
 	SharedContentManage_ListPageVersion_FullMethodName         = "/api.shared.content.SharedContentManage/ListPageVersion"
+	SharedContentManage_RestoreTag_FullMethodName              = "/api.shared.content.SharedContentManage/RestoreTag"
 	SharedContentManage_AddTag_FullMethodName                  = "/api.shared.content.SharedContentManage/AddTag"
 	SharedContentManage_BatchAddTag_FullMethodName             = "/api.shared.content.SharedContentManage/BatchAddTag"
 	SharedContentManage_EditTag_FullMethodName                 = "/api.shared.content.SharedContentManage/EditTag"
@@ -139,6 +145,8 @@ const (
 type SharedContentManageClient interface {
 	// 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 恢复文章归档
+	RestoreArticle(ctx context.Context, in *RestoreArticleRequest, opts ...grpc.CallOption) (*ArticleDetailReply, error)
 	// 编辑文章
 	EditArticle(ctx context.Context, in *EditArticleRequest, opts ...grpc.CallOption) (*ArticleDetailReply, error)
 	// 获取文章详情
@@ -173,6 +181,8 @@ type SharedContentManageClient interface {
 	DeprecateArticleVersion(ctx context.Context, in *OneArticleVersionRequest, opts ...grpc.CallOption) (*ArticleDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateArticleVersion(ctx context.Context, in *ActivateArticleVersionRequest, opts ...grpc.CallOption) (*ArticleDetailReply, error)
+	// 恢复文章分类归档
+	RestoreArticleCategory(ctx context.Context, in *RestoreArticleCategoryRequest, opts ...grpc.CallOption) (*ArticleCategoryDetailReply, error)
 	// 添加文章分类
 	AddArticleCategory(ctx context.Context, in *AddArticleCategoryRequest, opts ...grpc.CallOption) (*ArticleCategoryDetailReply, error)
 	// 批量添加文章分类
@@ -229,6 +239,8 @@ type SharedContentManageClient interface {
 	CountArticleVersion(ctx context.Context, in *QueryArticleVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取文章版本列表
 	ListArticleVersion(ctx context.Context, in *ListArticleVersionRequest, opts ...grpc.CallOption) (*ArticleVersionListReply, error)
+	// 恢复作者归档
+	RestoreAuthor(ctx context.Context, in *RestoreAuthorRequest, opts ...grpc.CallOption) (*AuthorDetailReply, error)
 	// 添加作者
 	AddAuthor(ctx context.Context, in *AddAuthorRequest, opts ...grpc.CallOption) (*AuthorDetailReply, error)
 	// 批量添加作者
@@ -253,6 +265,8 @@ type SharedContentManageClient interface {
 	EnableAuthor(ctx context.Context, in *MultiAuthorRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用作者
 	DisableAuthor(ctx context.Context, in *MultiAuthorRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 恢复页面归档
+	RestorePage(ctx context.Context, in *RestorePageRequest, opts ...grpc.CallOption) (*PageDetailReply, error)
 	// 编辑页面
 	EditPage(ctx context.Context, in *EditPageRequest, opts ...grpc.CallOption) (*PageDetailReply, error)
 	// 获取页面详情
@@ -287,6 +301,8 @@ type SharedContentManageClient interface {
 	DeprecatePageVersion(ctx context.Context, in *OnePageVersionRequest, opts ...grpc.CallOption) (*PageDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivatePageVersion(ctx context.Context, in *ActivatePageVersionRequest, opts ...grpc.CallOption) (*PageDetailReply, error)
+	// 恢复页面分类归档
+	RestorePageCategory(ctx context.Context, in *RestorePageCategoryRequest, opts ...grpc.CallOption) (*PageCategoryDetailReply, error)
 	// 添加页面分类
 	AddPageCategory(ctx context.Context, in *AddPageCategoryRequest, opts ...grpc.CallOption) (*PageCategoryDetailReply, error)
 	// 批量添加页面分类
@@ -327,6 +343,8 @@ type SharedContentManageClient interface {
 	CountPageVersion(ctx context.Context, in *QueryPageVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取页面版本列表
 	ListPageVersion(ctx context.Context, in *ListPageVersionRequest, opts ...grpc.CallOption) (*PageVersionListReply, error)
+	// 恢复标签归档
+	RestoreTag(ctx context.Context, in *RestoreTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error)
 	// 添加标签
 	AddTag(ctx context.Context, in *AddTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error)
 	// 批量添加标签
@@ -365,6 +383,16 @@ func (c *sharedContentManageClient) Health(ctx context.Context, in *emptypb.Empt
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, SharedContentManage_Health_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) RestoreArticle(ctx context.Context, in *RestoreArticleRequest, opts ...grpc.CallOption) (*ArticleDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleDetailReply)
+	err := c.cc.Invoke(ctx, SharedContentManage_RestoreArticle_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -535,6 +563,16 @@ func (c *sharedContentManageClient) ActivateArticleVersion(ctx context.Context, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ArticleDetailReply)
 	err := c.cc.Invoke(ctx, SharedContentManage_ActivateArticleVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) RestoreArticleCategory(ctx context.Context, in *RestoreArticleCategoryRequest, opts ...grpc.CallOption) (*ArticleCategoryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleCategoryDetailReply)
+	err := c.cc.Invoke(ctx, SharedContentManage_RestoreArticleCategory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -821,6 +859,16 @@ func (c *sharedContentManageClient) ListArticleVersion(ctx context.Context, in *
 	return out, nil
 }
 
+func (c *sharedContentManageClient) RestoreAuthor(ctx context.Context, in *RestoreAuthorRequest, opts ...grpc.CallOption) (*AuthorDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AuthorDetailReply)
+	err := c.cc.Invoke(ctx, SharedContentManage_RestoreAuthor_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedContentManageClient) AddAuthor(ctx context.Context, in *AddAuthorRequest, opts ...grpc.CallOption) (*AuthorDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AuthorDetailReply)
@@ -935,6 +983,16 @@ func (c *sharedContentManageClient) DisableAuthor(ctx context.Context, in *Multi
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
 	err := c.cc.Invoke(ctx, SharedContentManage_DisableAuthor_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) RestorePage(ctx context.Context, in *RestorePageRequest, opts ...grpc.CallOption) (*PageDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PageDetailReply)
+	err := c.cc.Invoke(ctx, SharedContentManage_RestorePage_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1105,6 +1163,16 @@ func (c *sharedContentManageClient) ActivatePageVersion(ctx context.Context, in 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PageDetailReply)
 	err := c.cc.Invoke(ctx, SharedContentManage_ActivatePageVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManageClient) RestorePageCategory(ctx context.Context, in *RestorePageCategoryRequest, opts ...grpc.CallOption) (*PageCategoryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PageCategoryDetailReply)
+	err := c.cc.Invoke(ctx, SharedContentManage_RestorePageCategory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1311,6 +1379,16 @@ func (c *sharedContentManageClient) ListPageVersion(ctx context.Context, in *Lis
 	return out, nil
 }
 
+func (c *sharedContentManageClient) RestoreTag(ctx context.Context, in *RestoreTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TagDetailReply)
+	err := c.cc.Invoke(ctx, SharedContentManage_RestoreTag_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedContentManageClient) AddTag(ctx context.Context, in *AddTagRequest, opts ...grpc.CallOption) (*TagDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(TagDetailReply)
@@ -1437,6 +1515,8 @@ func (c *sharedContentManageClient) DisableTag(ctx context.Context, in *MultiTag
 type SharedContentManageServer interface {
 	// 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 恢复文章归档
+	RestoreArticle(context.Context, *RestoreArticleRequest) (*ArticleDetailReply, error)
 	// 编辑文章
 	EditArticle(context.Context, *EditArticleRequest) (*ArticleDetailReply, error)
 	// 获取文章详情
@@ -1471,6 +1551,8 @@ type SharedContentManageServer interface {
 	DeprecateArticleVersion(context.Context, *OneArticleVersionRequest) (*ArticleDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateArticleVersion(context.Context, *ActivateArticleVersionRequest) (*ArticleDetailReply, error)
+	// 恢复文章分类归档
+	RestoreArticleCategory(context.Context, *RestoreArticleCategoryRequest) (*ArticleCategoryDetailReply, error)
 	// 添加文章分类
 	AddArticleCategory(context.Context, *AddArticleCategoryRequest) (*ArticleCategoryDetailReply, error)
 	// 批量添加文章分类
@@ -1527,6 +1609,8 @@ type SharedContentManageServer interface {
 	CountArticleVersion(context.Context, *QueryArticleVersionRequest) (*v1.BigNum, error)
 	// 获取文章版本列表
 	ListArticleVersion(context.Context, *ListArticleVersionRequest) (*ArticleVersionListReply, error)
+	// 恢复作者归档
+	RestoreAuthor(context.Context, *RestoreAuthorRequest) (*AuthorDetailReply, error)
 	// 添加作者
 	AddAuthor(context.Context, *AddAuthorRequest) (*AuthorDetailReply, error)
 	// 批量添加作者
@@ -1551,6 +1635,8 @@ type SharedContentManageServer interface {
 	EnableAuthor(context.Context, *MultiAuthorRequest) (*v1.BigNum, error)
 	// 批量禁用作者
 	DisableAuthor(context.Context, *MultiAuthorRequest) (*v1.BigNum, error)
+	// 恢复页面归档
+	RestorePage(context.Context, *RestorePageRequest) (*PageDetailReply, error)
 	// 编辑页面
 	EditPage(context.Context, *EditPageRequest) (*PageDetailReply, error)
 	// 获取页面详情
@@ -1585,6 +1671,8 @@ type SharedContentManageServer interface {
 	DeprecatePageVersion(context.Context, *OnePageVersionRequest) (*PageDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivatePageVersion(context.Context, *ActivatePageVersionRequest) (*PageDetailReply, error)
+	// 恢复页面分类归档
+	RestorePageCategory(context.Context, *RestorePageCategoryRequest) (*PageCategoryDetailReply, error)
 	// 添加页面分类
 	AddPageCategory(context.Context, *AddPageCategoryRequest) (*PageCategoryDetailReply, error)
 	// 批量添加页面分类
@@ -1625,6 +1713,8 @@ type SharedContentManageServer interface {
 	CountPageVersion(context.Context, *QueryPageVersionRequest) (*v1.BigNum, error)
 	// 获取页面版本列表
 	ListPageVersion(context.Context, *ListPageVersionRequest) (*PageVersionListReply, error)
+	// 恢复标签归档
+	RestoreTag(context.Context, *RestoreTagRequest) (*TagDetailReply, error)
 	// 添加标签
 	AddTag(context.Context, *AddTagRequest) (*TagDetailReply, error)
 	// 批量添加标签
@@ -1661,6 +1751,9 @@ type UnimplementedSharedContentManageServer struct{}
 
 func (UnimplementedSharedContentManageServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
+}
+func (UnimplementedSharedContentManageServer) RestoreArticle(context.Context, *RestoreArticleRequest) (*ArticleDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreArticle not implemented")
 }
 func (UnimplementedSharedContentManageServer) EditArticle(context.Context, *EditArticleRequest) (*ArticleDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditArticle not implemented")
@@ -1712,6 +1805,9 @@ func (UnimplementedSharedContentManageServer) DeprecateArticleVersion(context.Co
 }
 func (UnimplementedSharedContentManageServer) ActivateArticleVersion(context.Context, *ActivateArticleVersionRequest) (*ArticleDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ActivateArticleVersion not implemented")
+}
+func (UnimplementedSharedContentManageServer) RestoreArticleCategory(context.Context, *RestoreArticleCategoryRequest) (*ArticleCategoryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreArticleCategory not implemented")
 }
 func (UnimplementedSharedContentManageServer) AddArticleCategory(context.Context, *AddArticleCategoryRequest) (*ArticleCategoryDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddArticleCategory not implemented")
@@ -1797,6 +1893,9 @@ func (UnimplementedSharedContentManageServer) CountArticleVersion(context.Contex
 func (UnimplementedSharedContentManageServer) ListArticleVersion(context.Context, *ListArticleVersionRequest) (*ArticleVersionListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListArticleVersion not implemented")
 }
+func (UnimplementedSharedContentManageServer) RestoreAuthor(context.Context, *RestoreAuthorRequest) (*AuthorDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreAuthor not implemented")
+}
 func (UnimplementedSharedContentManageServer) AddAuthor(context.Context, *AddAuthorRequest) (*AuthorDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddAuthor not implemented")
 }
@@ -1832,6 +1931,9 @@ func (UnimplementedSharedContentManageServer) EnableAuthor(context.Context, *Mul
 }
 func (UnimplementedSharedContentManageServer) DisableAuthor(context.Context, *MultiAuthorRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableAuthor not implemented")
+}
+func (UnimplementedSharedContentManageServer) RestorePage(context.Context, *RestorePageRequest) (*PageDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestorePage not implemented")
 }
 func (UnimplementedSharedContentManageServer) EditPage(context.Context, *EditPageRequest) (*PageDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditPage not implemented")
@@ -1883,6 +1985,9 @@ func (UnimplementedSharedContentManageServer) DeprecatePageVersion(context.Conte
 }
 func (UnimplementedSharedContentManageServer) ActivatePageVersion(context.Context, *ActivatePageVersionRequest) (*PageDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ActivatePageVersion not implemented")
+}
+func (UnimplementedSharedContentManageServer) RestorePageCategory(context.Context, *RestorePageCategoryRequest) (*PageCategoryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestorePageCategory not implemented")
 }
 func (UnimplementedSharedContentManageServer) AddPageCategory(context.Context, *AddPageCategoryRequest) (*PageCategoryDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddPageCategory not implemented")
@@ -1943,6 +2048,9 @@ func (UnimplementedSharedContentManageServer) CountPageVersion(context.Context, 
 }
 func (UnimplementedSharedContentManageServer) ListPageVersion(context.Context, *ListPageVersionRequest) (*PageVersionListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPageVersion not implemented")
+}
+func (UnimplementedSharedContentManageServer) RestoreTag(context.Context, *RestoreTagRequest) (*TagDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreTag not implemented")
 }
 func (UnimplementedSharedContentManageServer) AddTag(context.Context, *AddTagRequest) (*TagDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddTag not implemented")
@@ -2015,6 +2123,24 @@ func _SharedContentManage_Health_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedContentManageServer).Health(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_RestoreArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreArticleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).RestoreArticle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_RestoreArticle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).RestoreArticle(ctx, req.(*RestoreArticleRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2321,6 +2447,24 @@ func _SharedContentManage_ActivateArticleVersion_Handler(srv interface{}, ctx co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedContentManageServer).ActivateArticleVersion(ctx, req.(*ActivateArticleVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_RestoreArticleCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreArticleCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).RestoreArticleCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_RestoreArticleCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).RestoreArticleCategory(ctx, req.(*RestoreArticleCategoryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2829,6 +2973,24 @@ func _SharedContentManage_ListArticleVersion_Handler(srv interface{}, ctx contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedContentManage_RestoreAuthor_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreAuthorRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).RestoreAuthor(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_RestoreAuthor_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).RestoreAuthor(ctx, req.(*RestoreAuthorRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedContentManage_AddAuthor_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AddAuthorRequest)
 	if err := dec(in); err != nil {
@@ -3041,6 +3203,24 @@ func _SharedContentManage_DisableAuthor_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedContentManageServer).DisableAuthor(ctx, req.(*MultiAuthorRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_RestorePage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestorePageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).RestorePage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_RestorePage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).RestorePage(ctx, req.(*RestorePageRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3347,6 +3527,24 @@ func _SharedContentManage_ActivatePageVersion_Handler(srv interface{}, ctx conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedContentManageServer).ActivatePageVersion(ctx, req.(*ActivatePageVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManage_RestorePageCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestorePageCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).RestorePageCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_RestorePageCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).RestorePageCategory(ctx, req.(*RestorePageCategoryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3711,6 +3909,24 @@ func _SharedContentManage_ListPageVersion_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedContentManage_RestoreTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreTagRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManageServer).RestoreTag(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManage_RestoreTag_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManageServer).RestoreTag(ctx, req.(*RestoreTagRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedContentManage_AddTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AddTagRequest)
 	if err := dec(in); err != nil {
@@ -3939,6 +4155,10 @@ var SharedContentManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedContentManage_Health_Handler,
 		},
 		{
+			MethodName: "RestoreArticle",
+			Handler:    _SharedContentManage_RestoreArticle_Handler,
+		},
+		{
 			MethodName: "EditArticle",
 			Handler:    _SharedContentManage_EditArticle_Handler,
 		},
@@ -4005,6 +4225,10 @@ var SharedContentManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ActivateArticleVersion",
 			Handler:    _SharedContentManage_ActivateArticleVersion_Handler,
+		},
+		{
+			MethodName: "RestoreArticleCategory",
+			Handler:    _SharedContentManage_RestoreArticleCategory_Handler,
 		},
 		{
 			MethodName: "AddArticleCategory",
@@ -4119,6 +4343,10 @@ var SharedContentManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedContentManage_ListArticleVersion_Handler,
 		},
 		{
+			MethodName: "RestoreAuthor",
+			Handler:    _SharedContentManage_RestoreAuthor_Handler,
+		},
+		{
 			MethodName: "AddAuthor",
 			Handler:    _SharedContentManage_AddAuthor_Handler,
 		},
@@ -4165,6 +4393,10 @@ var SharedContentManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DisableAuthor",
 			Handler:    _SharedContentManage_DisableAuthor_Handler,
+		},
+		{
+			MethodName: "RestorePage",
+			Handler:    _SharedContentManage_RestorePage_Handler,
 		},
 		{
 			MethodName: "EditPage",
@@ -4233,6 +4465,10 @@ var SharedContentManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ActivatePageVersion",
 			Handler:    _SharedContentManage_ActivatePageVersion_Handler,
+		},
+		{
+			MethodName: "RestorePageCategory",
+			Handler:    _SharedContentManage_RestorePageCategory_Handler,
 		},
 		{
 			MethodName: "AddPageCategory",
@@ -4313,6 +4549,10 @@ var SharedContentManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListPageVersion",
 			Handler:    _SharedContentManage_ListPageVersion_Handler,
+		},
+		{
+			MethodName: "RestoreTag",
+			Handler:    _SharedContentManage_RestoreTag_Handler,
 		},
 		{
 			MethodName: "AddTag",

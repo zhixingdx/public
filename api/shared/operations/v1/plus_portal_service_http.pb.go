@@ -9,7 +9,6 @@ package operations
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -18,190 +17,65 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
-const OperationSharedOperationsPortalPlusBrowseCategories = "/api.shared.operations.SharedOperationsPortalPlus/BrowseCategories"
-const OperationSharedOperationsPortalPlusCancelSignup = "/api.shared.operations.SharedOperationsPortalPlus/CancelSignup"
-const OperationSharedOperationsPortalPlusEditAnswer = "/api.shared.operations.SharedOperationsPortalPlus/EditAnswer"
-const OperationSharedOperationsPortalPlusMyAnswers = "/api.shared.operations.SharedOperationsPortalPlus/MyAnswers"
-const OperationSharedOperationsPortalPlusMySignups = "/api.shared.operations.SharedOperationsPortalPlus/MySignups"
-const OperationSharedOperationsPortalPlusRemoveAnswer = "/api.shared.operations.SharedOperationsPortalPlus/RemoveAnswer"
-const OperationSharedOperationsPortalPlusSubmitAnswer = "/api.shared.operations.SharedOperationsPortalPlus/SubmitAnswer"
+const OperationSharedOperationsPortalPlusGuestAddActivitySignups = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddActivitySignups"
+const OperationSharedOperationsPortalPlusGuestAddFormData = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddFormData"
 
 type SharedOperationsPortalPlusHTTPServer interface {
-	// BrowseCategories [免鉴权] 按排序读取当前租户启用的活动分类
-	BrowseCategories(context.Context, *EntryPage) (*CategoryList, error)
-	// CancelSignup [免权限] 取消当前站点用户的活动报名
-	CancelSignup(context.Context, *EntryKey) (*v1.Bool, error)
-	// EditAnswer [免权限] 按原版结构修改当前站点用户本人的答卷
-	EditAnswer(context.Context, *AnswerInput) (*AnswerView, error)
-	// MyAnswers [免权限] 分页查看当前站点用户本人的答卷及固化版本定义
-	MyAnswers(context.Context, *EntryPage) (*AnswerList, error)
-	// MySignups [免权限] 分页查看当前站点用户本人的活动报名
-	MySignups(context.Context, *EntryPage) (*AnswerList, error)
-	// RemoveAnswer [免权限] 在允许修改时删除当前站点用户本人的答卷
-	RemoveAnswer(context.Context, *EntryKey) (*v1.Bool, error)
-	// SubmitAnswer [免权限] 按收集配置开放策略提交匿名或登录用户答卷
-	SubmitAnswer(context.Context, *AnswerInput) (*AnswerView, error)
+	// GuestAddActivitySignups [免鉴权] 游客活动报名
+	GuestAddActivitySignups(context.Context, *AnswerInput) (*GuestReceipt, error)
+	// GuestAddFormData [免鉴权] 游客填写表单
+	GuestAddFormData(context.Context, *AnswerInput) (*GuestReceipt, error)
 }
 
 func RegisterSharedOperationsPortalPlusHTTPServer(s *http.Server, srv SharedOperationsPortalPlusHTTPServer) {
 	r := s.Route("/")
-	r.Handle("POST", "/api/shared/operations/portal/site/categories", _SharedOperationsPortalPlus_BrowseCategories0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/site/signup/cancel", _SharedOperationsPortalPlus_CancelSignup0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/site/signup/mine", _SharedOperationsPortalPlus_MySignups0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/site/answer/submit", _SharedOperationsPortalPlus_SubmitAnswer0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/site/answer/mine", _SharedOperationsPortalPlus_MyAnswers0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/site/answer/edit", _SharedOperationsPortalPlus_EditAnswer0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/site/answer/remove", _SharedOperationsPortalPlus_RemoveAnswer0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/activitySignups/guest/add", _SharedOperationsPortalPlus_GuestAddActivitySignups0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/formData/guest/add", _SharedOperationsPortalPlus_GuestAddFormData0_HTTP_Handler(srv))
 }
 
-func _SharedOperationsPortalPlus_BrowseCategories0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EntryPage
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalPlusBrowseCategories)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.BrowseCategories(ctx, req.(*EntryPage))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CategoryList)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedOperationsPortalPlus_CancelSignup0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EntryKey
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalPlusCancelSignup)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CancelSignup(ctx, req.(*EntryKey))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedOperationsPortalPlus_MySignups0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EntryPage
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalPlusMySignups)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MySignups(ctx, req.(*EntryPage))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AnswerList)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedOperationsPortalPlus_SubmitAnswer0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedOperationsPortalPlus_GuestAddActivitySignups0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AnswerInput
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalPlusSubmitAnswer)
+		http.SetOperation(ctx, OperationSharedOperationsPortalPlusGuestAddActivitySignups)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SubmitAnswer(ctx, req.(*AnswerInput))
+			return srv.GuestAddActivitySignups(ctx, req.(*AnswerInput))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*AnswerView)
+		reply := out.(*GuestReceipt)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedOperationsPortalPlus_MyAnswers0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EntryPage
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalPlusMyAnswers)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyAnswers(ctx, req.(*EntryPage))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AnswerList)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedOperationsPortalPlus_EditAnswer0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedOperationsPortalPlus_GuestAddFormData0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AnswerInput
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalPlusEditAnswer)
+		http.SetOperation(ctx, OperationSharedOperationsPortalPlusGuestAddFormData)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditAnswer(ctx, req.(*AnswerInput))
+			return srv.GuestAddFormData(ctx, req.(*AnswerInput))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*AnswerView)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedOperationsPortalPlus_RemoveAnswer0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EntryKey
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalPlusRemoveAnswer)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RemoveAnswer(ctx, req.(*EntryKey))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
+		reply := out.(*GuestReceipt)
 		return ctx.Result(200, reply)
 	}
 }
 
 type SharedOperationsPortalPlusHTTPClient interface {
-	// BrowseCategories [免鉴权] 按排序读取当前租户启用的活动分类
-	BrowseCategories(ctx context.Context, req *EntryPage, opts ...http.CallOption) (rsp *CategoryList, err error)
-	// CancelSignup [免权限] 取消当前站点用户的活动报名
-	CancelSignup(ctx context.Context, req *EntryKey, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// EditAnswer [免权限] 按原版结构修改当前站点用户本人的答卷
-	EditAnswer(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
-	// MyAnswers [免权限] 分页查看当前站点用户本人的答卷及固化版本定义
-	MyAnswers(ctx context.Context, req *EntryPage, opts ...http.CallOption) (rsp *AnswerList, err error)
-	// MySignups [免权限] 分页查看当前站点用户本人的活动报名
-	MySignups(ctx context.Context, req *EntryPage, opts ...http.CallOption) (rsp *AnswerList, err error)
-	// RemoveAnswer [免权限] 在允许修改时删除当前站点用户本人的答卷
-	RemoveAnswer(ctx context.Context, req *EntryKey, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SubmitAnswer [免权限] 按收集配置开放策略提交匿名或登录用户答卷
-	SubmitAnswer(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
+	// GuestAddActivitySignups [免鉴权] 游客活动报名
+	GuestAddActivitySignups(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *GuestReceipt, err error)
+	// GuestAddFormData [免鉴权] 游客填写表单
+	GuestAddFormData(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *GuestReceipt, err error)
 }
 
 type SharedOperationsPortalPlusHTTPClientImpl struct {
@@ -212,15 +86,15 @@ func NewSharedOperationsPortalPlusHTTPClient(client *http.Client) SharedOperatio
 	return &SharedOperationsPortalPlusHTTPClientImpl{client}
 }
 
-// BrowseCategories [免鉴权] 按排序读取当前租户启用的活动分类
-func (c *SharedOperationsPortalPlusHTTPClientImpl) BrowseCategories(ctx context.Context, in *EntryPage, opts ...http.CallOption) (*CategoryList, error) {
-	var out CategoryList
-	pattern := "/api/shared/operations/portal/site/categories"
+// GuestAddActivitySignups [免鉴权] 游客活动报名
+func (c *SharedOperationsPortalPlusHTTPClientImpl) GuestAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*GuestReceipt, error) {
+	var out GuestReceipt
+	pattern := "/api/shared/operations/portal/activitySignups/guest/add"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalPlusBrowseCategories),
+		http.Operation(OperationSharedOperationsPortalPlusGuestAddActivitySignups),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -230,105 +104,15 @@ func (c *SharedOperationsPortalPlusHTTPClientImpl) BrowseCategories(ctx context.
 	return &out, nil
 }
 
-// CancelSignup [免权限] 取消当前站点用户的活动报名
-func (c *SharedOperationsPortalPlusHTTPClientImpl) CancelSignup(ctx context.Context, in *EntryKey, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/shared/operations/portal/site/signup/cancel"
+// GuestAddFormData [免鉴权] 游客填写表单
+func (c *SharedOperationsPortalPlusHTTPClientImpl) GuestAddFormData(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*GuestReceipt, error) {
+	var out GuestReceipt
+	pattern := "/api/shared/operations/portal/formData/guest/add"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalPlusCancelSignup),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EditAnswer [免权限] 按原版结构修改当前站点用户本人的答卷
-func (c *SharedOperationsPortalPlusHTTPClientImpl) EditAnswer(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
-	var out AnswerView
-	pattern := "/api/shared/operations/portal/site/answer/edit"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalPlusEditAnswer),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MyAnswers [免权限] 分页查看当前站点用户本人的答卷及固化版本定义
-func (c *SharedOperationsPortalPlusHTTPClientImpl) MyAnswers(ctx context.Context, in *EntryPage, opts ...http.CallOption) (*AnswerList, error) {
-	var out AnswerList
-	pattern := "/api/shared/operations/portal/site/answer/mine"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalPlusMyAnswers),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MySignups [免权限] 分页查看当前站点用户本人的活动报名
-func (c *SharedOperationsPortalPlusHTTPClientImpl) MySignups(ctx context.Context, in *EntryPage, opts ...http.CallOption) (*AnswerList, error) {
-	var out AnswerList
-	pattern := "/api/shared/operations/portal/site/signup/mine"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalPlusMySignups),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RemoveAnswer [免权限] 在允许修改时删除当前站点用户本人的答卷
-func (c *SharedOperationsPortalPlusHTTPClientImpl) RemoveAnswer(ctx context.Context, in *EntryKey, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/shared/operations/portal/site/answer/remove"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalPlusRemoveAnswer),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SubmitAnswer [免权限] 按收集配置开放策略提交匿名或登录用户答卷
-func (c *SharedOperationsPortalPlusHTTPClientImpl) SubmitAnswer(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
-	var out AnswerView
-	pattern := "/api/shared/operations/portal/site/answer/submit"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalPlusSubmitAnswer),
+		http.Operation(OperationSharedOperationsPortalPlusGuestAddFormData),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

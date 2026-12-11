@@ -30,9 +30,13 @@ var File_shared_content_v1_auto_portal_service_proto protoreflect.FileDescriptor
 
 const file_shared_content_v1_auto_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"+shared/content/v1/auto_portal_service.proto\x12\x12api.shared.content\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a$shared/content/v1/auto_message.proto\x1a+shared/content/v1/auto_portal_message.proto2\xcf\x1a\n" +
+	"+shared/content/v1/auto_portal_service.proto\x12\x12api.shared.content\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a$shared/content/v1/auto_message.proto\x1a+shared/content/v1/auto_portal_message.proto\x1a(shared/content/v1/plus_message_dag.proto2\xba&\n" +
 	"\x13SharedContentPortal\x12`\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\")\x82\xd3\xe4\x93\x02#\x12!/api/shared/content/portal/health\x12\xb2\x01\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\")\x82\xd3\xe4\x93\x02#\x12!/api/shared/content/portal/health\x12\xb0\x01\n" +
+	"\fQueryArticle\x126.api.shared.content.PublishedQueryArticlePortalRequest\x1a3.api.shared.content.PublishedArticlePortalRowsReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/content/portal/article/query\x12\xad\x01\n" +
+	"\vListArticle\x125.api.shared.content.PublishedListArticlePortalRequest\x1a3.api.shared.content.PublishedArticlePortalListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/content/portal/article/list\x12\xa4\x01\n" +
+	"\x0fGetArticleCache\x12%.api.shared.content.OneArticleRequest\x1a5.api.shared.content.PublishedArticlePortalDetailReply\"3\x82\xd3\xe4\x93\x02-\x12+/api/shared/content/portal/article/getCache\x12\xaa\x01\n" +
+	"\x10MGetArticleCache\x12'.api.shared.content.MultiArticleRequest\x1a4.api.shared.content.PublishedArticlePortalMultiReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/content/portal/article/mGetCache\x12\xb2\x01\n" +
 	"\x13TreeArticleCategory\x12..api.shared.content.TreeArticleCategoryRequest\x1a2.api.shared.content.ArticleCategoryPortalTreeReply\"7\x82\xd3\xe4\x93\x021\x12//api/shared/content/portal/articleCategory/tree\x12\xbc\x01\n" +
 	"\x18TreeCacheArticleCategory\x12..api.shared.content.TreeArticleCategoryRequest\x1a2.api.shared.content.ArticleCategoryPortalTreeReply\"<\x82\xd3\xe4\x93\x026\x124/api/shared/content/portal/articleCategory/treeCache\x12\xbb\x01\n" +
 	"\x17GetArticleCategoryCache\x12-.api.shared.content.OneArticleCategoryRequest\x1a4.api.shared.content.ArticleCategoryPortalDetailReply\";\x82\xd3\xe4\x93\x025\x123/api/shared/content/portal/articleCategory/getCache\x12\xc1\x01\n" +
@@ -43,7 +47,12 @@ const file_shared_content_v1_auto_portal_service_proto_rawDesc = "" +
 	"ListAuthor\x12+.api.shared.content.ListAuthorPortalRequest\x1a).api.shared.content.AuthorPortalListReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/content/portal/author/list\x12\x97\x01\n" +
 	"\x0eGetAuthorCache\x12$.api.shared.content.OneAuthorRequest\x1a+.api.shared.content.AuthorPortalDetailReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/shared/content/portal/author/getCache\x12\x9d\x01\n" +
 	"\x0fMGetAuthorCache\x12&.api.shared.content.MultiAuthorRequest\x1a*.api.shared.content.AuthorPortalMultiReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/content/portal/author/mGetCache\x12\x8e\x01\n" +
-	"\x11GetAuthorAllCache\x12\x16.google.protobuf.Empty\x1a*.api.shared.content.AuthorPortalMultiReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/shared/content/portal/author/getAllCache\x12\xa6\x01\n" +
+	"\x11GetAuthorAllCache\x12\x16.google.protobuf.Empty\x1a*.api.shared.content.AuthorPortalMultiReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/shared/content/portal/author/getAllCache\x12\xa4\x01\n" +
+	"\tQueryPage\x123.api.shared.content.PublishedQueryPagePortalRequest\x1a0.api.shared.content.PublishedPagePortalRowsReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/content/portal/page/query\x12\xa1\x01\n" +
+	"\bListPage\x122.api.shared.content.PublishedListPagePortalRequest\x1a0.api.shared.content.PublishedPagePortalListReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/shared/content/portal/page/list\x12\x98\x01\n" +
+	"\fGetPageCache\x12\".api.shared.content.OnePageRequest\x1a2.api.shared.content.PublishedPagePortalDetailReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/shared/content/portal/page/getCache\x12\x9e\x01\n" +
+	"\rMGetPageCache\x12$.api.shared.content.MultiPageRequest\x1a1.api.shared.content.PublishedPagePortalMultiReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/content/portal/page/mGetCache\x12\xaa\x01\n" +
+	"\x12GetPageCacheByPath\x12(.api.shared.content.OnePageByPathRequest\x1a2.api.shared.content.PublishedPagePortalDetailReply\"6\x82\xd3\xe4\x93\x020\x12./api/shared/content/portal/page/getCacheByPath\x12\xa6\x01\n" +
 	"\x10TreePageCategory\x12+.api.shared.content.TreePageCategoryRequest\x1a/.api.shared.content.PageCategoryPortalTreeReply\"4\x82\xd3\xe4\x93\x02.\x12,/api/shared/content/portal/pageCategory/tree\x12\xb0\x01\n" +
 	"\x15TreeCachePageCategory\x12+.api.shared.content.TreePageCategoryRequest\x1a/.api.shared.content.PageCategoryPortalTreeReply\"9\x82\xd3\xe4\x93\x023\x121/api/shared/content/portal/pageCategory/treeCache\x12\xaf\x01\n" +
 	"\x14GetPageCategoryCache\x12*.api.shared.content.OnePageCategoryRequest\x1a1.api.shared.content.PageCategoryPortalDetailReply\"8\x82\xd3\xe4\x93\x022\x120/api/shared/content/portal/pageCategory/getCache\x12\xb5\x01\n" +
@@ -57,80 +66,115 @@ const file_shared_content_v1_auto_portal_service_proto_rawDesc = "" +
 	"\x12api.shared.contentP\x01Z9github.com/zhixingdx/public/api/shared/content/v1;contentb\x06proto3"
 
 var file_shared_content_v1_auto_portal_service_proto_goTypes = []any{
-	(*emptypb.Empty)(nil),                    // 0: google.protobuf.Empty
-	(*TreeArticleCategoryRequest)(nil),       // 1: api.shared.content.TreeArticleCategoryRequest
-	(*OneArticleCategoryRequest)(nil),        // 2: api.shared.content.OneArticleCategoryRequest
-	(*MultiArticleCategoryRequest)(nil),      // 3: api.shared.content.MultiArticleCategoryRequest
-	(*QueryAuthorPortalRequest)(nil),         // 4: api.shared.content.QueryAuthorPortalRequest
-	(*ListAuthorPortalRequest)(nil),          // 5: api.shared.content.ListAuthorPortalRequest
-	(*OneAuthorRequest)(nil),                 // 6: api.shared.content.OneAuthorRequest
-	(*MultiAuthorRequest)(nil),               // 7: api.shared.content.MultiAuthorRequest
-	(*TreePageCategoryRequest)(nil),          // 8: api.shared.content.TreePageCategoryRequest
-	(*OnePageCategoryRequest)(nil),           // 9: api.shared.content.OnePageCategoryRequest
-	(*MultiPageCategoryRequest)(nil),         // 10: api.shared.content.MultiPageCategoryRequest
-	(*QueryTagPortalRequest)(nil),            // 11: api.shared.content.QueryTagPortalRequest
-	(*ListTagPortalRequest)(nil),             // 12: api.shared.content.ListTagPortalRequest
-	(*OneTagRequest)(nil),                    // 13: api.shared.content.OneTagRequest
-	(*MultiTagRequest)(nil),                  // 14: api.shared.content.MultiTagRequest
-	(*v1.Bool)(nil),                          // 15: api.apicommon.Bool
-	(*ArticleCategoryPortalTreeReply)(nil),   // 16: api.shared.content.ArticleCategoryPortalTreeReply
-	(*ArticleCategoryPortalDetailReply)(nil), // 17: api.shared.content.ArticleCategoryPortalDetailReply
-	(*ArticleCategoryPortalMultiReply)(nil),  // 18: api.shared.content.ArticleCategoryPortalMultiReply
-	(*AuthorPortalMultiReply)(nil),           // 19: api.shared.content.AuthorPortalMultiReply
-	(*AuthorPortalListReply)(nil),            // 20: api.shared.content.AuthorPortalListReply
-	(*AuthorPortalDetailReply)(nil),          // 21: api.shared.content.AuthorPortalDetailReply
-	(*PageCategoryPortalTreeReply)(nil),      // 22: api.shared.content.PageCategoryPortalTreeReply
-	(*PageCategoryPortalDetailReply)(nil),    // 23: api.shared.content.PageCategoryPortalDetailReply
-	(*PageCategoryPortalMultiReply)(nil),     // 24: api.shared.content.PageCategoryPortalMultiReply
-	(*TagPortalMultiReply)(nil),              // 25: api.shared.content.TagPortalMultiReply
-	(*TagPortalListReply)(nil),               // 26: api.shared.content.TagPortalListReply
-	(*TagPortalDetailReply)(nil),             // 27: api.shared.content.TagPortalDetailReply
+	(*emptypb.Empty)(nil),                      // 0: google.protobuf.Empty
+	(*PublishedQueryArticlePortalRequest)(nil), // 1: api.shared.content.PublishedQueryArticlePortalRequest
+	(*PublishedListArticlePortalRequest)(nil),  // 2: api.shared.content.PublishedListArticlePortalRequest
+	(*OneArticleRequest)(nil),                  // 3: api.shared.content.OneArticleRequest
+	(*MultiArticleRequest)(nil),                // 4: api.shared.content.MultiArticleRequest
+	(*TreeArticleCategoryRequest)(nil),         // 5: api.shared.content.TreeArticleCategoryRequest
+	(*OneArticleCategoryRequest)(nil),          // 6: api.shared.content.OneArticleCategoryRequest
+	(*MultiArticleCategoryRequest)(nil),        // 7: api.shared.content.MultiArticleCategoryRequest
+	(*QueryAuthorPortalRequest)(nil),           // 8: api.shared.content.QueryAuthorPortalRequest
+	(*ListAuthorPortalRequest)(nil),            // 9: api.shared.content.ListAuthorPortalRequest
+	(*OneAuthorRequest)(nil),                   // 10: api.shared.content.OneAuthorRequest
+	(*MultiAuthorRequest)(nil),                 // 11: api.shared.content.MultiAuthorRequest
+	(*PublishedQueryPagePortalRequest)(nil),    // 12: api.shared.content.PublishedQueryPagePortalRequest
+	(*PublishedListPagePortalRequest)(nil),     // 13: api.shared.content.PublishedListPagePortalRequest
+	(*OnePageRequest)(nil),                     // 14: api.shared.content.OnePageRequest
+	(*MultiPageRequest)(nil),                   // 15: api.shared.content.MultiPageRequest
+	(*OnePageByPathRequest)(nil),               // 16: api.shared.content.OnePageByPathRequest
+	(*TreePageCategoryRequest)(nil),            // 17: api.shared.content.TreePageCategoryRequest
+	(*OnePageCategoryRequest)(nil),             // 18: api.shared.content.OnePageCategoryRequest
+	(*MultiPageCategoryRequest)(nil),           // 19: api.shared.content.MultiPageCategoryRequest
+	(*QueryTagPortalRequest)(nil),              // 20: api.shared.content.QueryTagPortalRequest
+	(*ListTagPortalRequest)(nil),               // 21: api.shared.content.ListTagPortalRequest
+	(*OneTagRequest)(nil),                      // 22: api.shared.content.OneTagRequest
+	(*MultiTagRequest)(nil),                    // 23: api.shared.content.MultiTagRequest
+	(*v1.Bool)(nil),                            // 24: api.apicommon.Bool
+	(*PublishedArticlePortalRowsReply)(nil),    // 25: api.shared.content.PublishedArticlePortalRowsReply
+	(*PublishedArticlePortalListReply)(nil),    // 26: api.shared.content.PublishedArticlePortalListReply
+	(*PublishedArticlePortalDetailReply)(nil),  // 27: api.shared.content.PublishedArticlePortalDetailReply
+	(*PublishedArticlePortalMultiReply)(nil),   // 28: api.shared.content.PublishedArticlePortalMultiReply
+	(*ArticleCategoryPortalTreeReply)(nil),     // 29: api.shared.content.ArticleCategoryPortalTreeReply
+	(*ArticleCategoryPortalDetailReply)(nil),   // 30: api.shared.content.ArticleCategoryPortalDetailReply
+	(*ArticleCategoryPortalMultiReply)(nil),    // 31: api.shared.content.ArticleCategoryPortalMultiReply
+	(*AuthorPortalMultiReply)(nil),             // 32: api.shared.content.AuthorPortalMultiReply
+	(*AuthorPortalListReply)(nil),              // 33: api.shared.content.AuthorPortalListReply
+	(*AuthorPortalDetailReply)(nil),            // 34: api.shared.content.AuthorPortalDetailReply
+	(*PublishedPagePortalRowsReply)(nil),       // 35: api.shared.content.PublishedPagePortalRowsReply
+	(*PublishedPagePortalListReply)(nil),       // 36: api.shared.content.PublishedPagePortalListReply
+	(*PublishedPagePortalDetailReply)(nil),     // 37: api.shared.content.PublishedPagePortalDetailReply
+	(*PublishedPagePortalMultiReply)(nil),      // 38: api.shared.content.PublishedPagePortalMultiReply
+	(*PageCategoryPortalTreeReply)(nil),        // 39: api.shared.content.PageCategoryPortalTreeReply
+	(*PageCategoryPortalDetailReply)(nil),      // 40: api.shared.content.PageCategoryPortalDetailReply
+	(*PageCategoryPortalMultiReply)(nil),       // 41: api.shared.content.PageCategoryPortalMultiReply
+	(*TagPortalMultiReply)(nil),                // 42: api.shared.content.TagPortalMultiReply
+	(*TagPortalListReply)(nil),                 // 43: api.shared.content.TagPortalListReply
+	(*TagPortalDetailReply)(nil),               // 44: api.shared.content.TagPortalDetailReply
 }
 var file_shared_content_v1_auto_portal_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.content.SharedContentPortal.Health:input_type -> google.protobuf.Empty
-	1,  // 1: api.shared.content.SharedContentPortal.TreeArticleCategory:input_type -> api.shared.content.TreeArticleCategoryRequest
-	1,  // 2: api.shared.content.SharedContentPortal.TreeCacheArticleCategory:input_type -> api.shared.content.TreeArticleCategoryRequest
-	2,  // 3: api.shared.content.SharedContentPortal.GetArticleCategoryCache:input_type -> api.shared.content.OneArticleCategoryRequest
-	3,  // 4: api.shared.content.SharedContentPortal.MGetArticleCategoryCache:input_type -> api.shared.content.MultiArticleCategoryRequest
-	0,  // 5: api.shared.content.SharedContentPortal.GetArticleCategoryAllCache:input_type -> google.protobuf.Empty
-	4,  // 6: api.shared.content.SharedContentPortal.QueryAuthor:input_type -> api.shared.content.QueryAuthorPortalRequest
-	5,  // 7: api.shared.content.SharedContentPortal.ListAuthor:input_type -> api.shared.content.ListAuthorPortalRequest
-	6,  // 8: api.shared.content.SharedContentPortal.GetAuthorCache:input_type -> api.shared.content.OneAuthorRequest
-	7,  // 9: api.shared.content.SharedContentPortal.MGetAuthorCache:input_type -> api.shared.content.MultiAuthorRequest
-	0,  // 10: api.shared.content.SharedContentPortal.GetAuthorAllCache:input_type -> google.protobuf.Empty
-	8,  // 11: api.shared.content.SharedContentPortal.TreePageCategory:input_type -> api.shared.content.TreePageCategoryRequest
-	8,  // 12: api.shared.content.SharedContentPortal.TreeCachePageCategory:input_type -> api.shared.content.TreePageCategoryRequest
-	9,  // 13: api.shared.content.SharedContentPortal.GetPageCategoryCache:input_type -> api.shared.content.OnePageCategoryRequest
-	10, // 14: api.shared.content.SharedContentPortal.MGetPageCategoryCache:input_type -> api.shared.content.MultiPageCategoryRequest
-	0,  // 15: api.shared.content.SharedContentPortal.GetPageCategoryAllCache:input_type -> google.protobuf.Empty
-	11, // 16: api.shared.content.SharedContentPortal.QueryTag:input_type -> api.shared.content.QueryTagPortalRequest
-	12, // 17: api.shared.content.SharedContentPortal.ListTag:input_type -> api.shared.content.ListTagPortalRequest
-	13, // 18: api.shared.content.SharedContentPortal.GetTagCache:input_type -> api.shared.content.OneTagRequest
-	14, // 19: api.shared.content.SharedContentPortal.MGetTagCache:input_type -> api.shared.content.MultiTagRequest
-	0,  // 20: api.shared.content.SharedContentPortal.GetTagAllCache:input_type -> google.protobuf.Empty
-	15, // 21: api.shared.content.SharedContentPortal.Health:output_type -> api.apicommon.Bool
-	16, // 22: api.shared.content.SharedContentPortal.TreeArticleCategory:output_type -> api.shared.content.ArticleCategoryPortalTreeReply
-	16, // 23: api.shared.content.SharedContentPortal.TreeCacheArticleCategory:output_type -> api.shared.content.ArticleCategoryPortalTreeReply
-	17, // 24: api.shared.content.SharedContentPortal.GetArticleCategoryCache:output_type -> api.shared.content.ArticleCategoryPortalDetailReply
-	18, // 25: api.shared.content.SharedContentPortal.MGetArticleCategoryCache:output_type -> api.shared.content.ArticleCategoryPortalMultiReply
-	18, // 26: api.shared.content.SharedContentPortal.GetArticleCategoryAllCache:output_type -> api.shared.content.ArticleCategoryPortalMultiReply
-	19, // 27: api.shared.content.SharedContentPortal.QueryAuthor:output_type -> api.shared.content.AuthorPortalMultiReply
-	20, // 28: api.shared.content.SharedContentPortal.ListAuthor:output_type -> api.shared.content.AuthorPortalListReply
-	21, // 29: api.shared.content.SharedContentPortal.GetAuthorCache:output_type -> api.shared.content.AuthorPortalDetailReply
-	19, // 30: api.shared.content.SharedContentPortal.MGetAuthorCache:output_type -> api.shared.content.AuthorPortalMultiReply
-	19, // 31: api.shared.content.SharedContentPortal.GetAuthorAllCache:output_type -> api.shared.content.AuthorPortalMultiReply
-	22, // 32: api.shared.content.SharedContentPortal.TreePageCategory:output_type -> api.shared.content.PageCategoryPortalTreeReply
-	22, // 33: api.shared.content.SharedContentPortal.TreeCachePageCategory:output_type -> api.shared.content.PageCategoryPortalTreeReply
-	23, // 34: api.shared.content.SharedContentPortal.GetPageCategoryCache:output_type -> api.shared.content.PageCategoryPortalDetailReply
-	24, // 35: api.shared.content.SharedContentPortal.MGetPageCategoryCache:output_type -> api.shared.content.PageCategoryPortalMultiReply
-	24, // 36: api.shared.content.SharedContentPortal.GetPageCategoryAllCache:output_type -> api.shared.content.PageCategoryPortalMultiReply
-	25, // 37: api.shared.content.SharedContentPortal.QueryTag:output_type -> api.shared.content.TagPortalMultiReply
-	26, // 38: api.shared.content.SharedContentPortal.ListTag:output_type -> api.shared.content.TagPortalListReply
-	27, // 39: api.shared.content.SharedContentPortal.GetTagCache:output_type -> api.shared.content.TagPortalDetailReply
-	25, // 40: api.shared.content.SharedContentPortal.MGetTagCache:output_type -> api.shared.content.TagPortalMultiReply
-	25, // 41: api.shared.content.SharedContentPortal.GetTagAllCache:output_type -> api.shared.content.TagPortalMultiReply
-	21, // [21:42] is the sub-list for method output_type
-	0,  // [0:21] is the sub-list for method input_type
+	1,  // 1: api.shared.content.SharedContentPortal.QueryArticle:input_type -> api.shared.content.PublishedQueryArticlePortalRequest
+	2,  // 2: api.shared.content.SharedContentPortal.ListArticle:input_type -> api.shared.content.PublishedListArticlePortalRequest
+	3,  // 3: api.shared.content.SharedContentPortal.GetArticleCache:input_type -> api.shared.content.OneArticleRequest
+	4,  // 4: api.shared.content.SharedContentPortal.MGetArticleCache:input_type -> api.shared.content.MultiArticleRequest
+	5,  // 5: api.shared.content.SharedContentPortal.TreeArticleCategory:input_type -> api.shared.content.TreeArticleCategoryRequest
+	5,  // 6: api.shared.content.SharedContentPortal.TreeCacheArticleCategory:input_type -> api.shared.content.TreeArticleCategoryRequest
+	6,  // 7: api.shared.content.SharedContentPortal.GetArticleCategoryCache:input_type -> api.shared.content.OneArticleCategoryRequest
+	7,  // 8: api.shared.content.SharedContentPortal.MGetArticleCategoryCache:input_type -> api.shared.content.MultiArticleCategoryRequest
+	0,  // 9: api.shared.content.SharedContentPortal.GetArticleCategoryAllCache:input_type -> google.protobuf.Empty
+	8,  // 10: api.shared.content.SharedContentPortal.QueryAuthor:input_type -> api.shared.content.QueryAuthorPortalRequest
+	9,  // 11: api.shared.content.SharedContentPortal.ListAuthor:input_type -> api.shared.content.ListAuthorPortalRequest
+	10, // 12: api.shared.content.SharedContentPortal.GetAuthorCache:input_type -> api.shared.content.OneAuthorRequest
+	11, // 13: api.shared.content.SharedContentPortal.MGetAuthorCache:input_type -> api.shared.content.MultiAuthorRequest
+	0,  // 14: api.shared.content.SharedContentPortal.GetAuthorAllCache:input_type -> google.protobuf.Empty
+	12, // 15: api.shared.content.SharedContentPortal.QueryPage:input_type -> api.shared.content.PublishedQueryPagePortalRequest
+	13, // 16: api.shared.content.SharedContentPortal.ListPage:input_type -> api.shared.content.PublishedListPagePortalRequest
+	14, // 17: api.shared.content.SharedContentPortal.GetPageCache:input_type -> api.shared.content.OnePageRequest
+	15, // 18: api.shared.content.SharedContentPortal.MGetPageCache:input_type -> api.shared.content.MultiPageRequest
+	16, // 19: api.shared.content.SharedContentPortal.GetPageCacheByPath:input_type -> api.shared.content.OnePageByPathRequest
+	17, // 20: api.shared.content.SharedContentPortal.TreePageCategory:input_type -> api.shared.content.TreePageCategoryRequest
+	17, // 21: api.shared.content.SharedContentPortal.TreeCachePageCategory:input_type -> api.shared.content.TreePageCategoryRequest
+	18, // 22: api.shared.content.SharedContentPortal.GetPageCategoryCache:input_type -> api.shared.content.OnePageCategoryRequest
+	19, // 23: api.shared.content.SharedContentPortal.MGetPageCategoryCache:input_type -> api.shared.content.MultiPageCategoryRequest
+	0,  // 24: api.shared.content.SharedContentPortal.GetPageCategoryAllCache:input_type -> google.protobuf.Empty
+	20, // 25: api.shared.content.SharedContentPortal.QueryTag:input_type -> api.shared.content.QueryTagPortalRequest
+	21, // 26: api.shared.content.SharedContentPortal.ListTag:input_type -> api.shared.content.ListTagPortalRequest
+	22, // 27: api.shared.content.SharedContentPortal.GetTagCache:input_type -> api.shared.content.OneTagRequest
+	23, // 28: api.shared.content.SharedContentPortal.MGetTagCache:input_type -> api.shared.content.MultiTagRequest
+	0,  // 29: api.shared.content.SharedContentPortal.GetTagAllCache:input_type -> google.protobuf.Empty
+	24, // 30: api.shared.content.SharedContentPortal.Health:output_type -> api.apicommon.Bool
+	25, // 31: api.shared.content.SharedContentPortal.QueryArticle:output_type -> api.shared.content.PublishedArticlePortalRowsReply
+	26, // 32: api.shared.content.SharedContentPortal.ListArticle:output_type -> api.shared.content.PublishedArticlePortalListReply
+	27, // 33: api.shared.content.SharedContentPortal.GetArticleCache:output_type -> api.shared.content.PublishedArticlePortalDetailReply
+	28, // 34: api.shared.content.SharedContentPortal.MGetArticleCache:output_type -> api.shared.content.PublishedArticlePortalMultiReply
+	29, // 35: api.shared.content.SharedContentPortal.TreeArticleCategory:output_type -> api.shared.content.ArticleCategoryPortalTreeReply
+	29, // 36: api.shared.content.SharedContentPortal.TreeCacheArticleCategory:output_type -> api.shared.content.ArticleCategoryPortalTreeReply
+	30, // 37: api.shared.content.SharedContentPortal.GetArticleCategoryCache:output_type -> api.shared.content.ArticleCategoryPortalDetailReply
+	31, // 38: api.shared.content.SharedContentPortal.MGetArticleCategoryCache:output_type -> api.shared.content.ArticleCategoryPortalMultiReply
+	31, // 39: api.shared.content.SharedContentPortal.GetArticleCategoryAllCache:output_type -> api.shared.content.ArticleCategoryPortalMultiReply
+	32, // 40: api.shared.content.SharedContentPortal.QueryAuthor:output_type -> api.shared.content.AuthorPortalMultiReply
+	33, // 41: api.shared.content.SharedContentPortal.ListAuthor:output_type -> api.shared.content.AuthorPortalListReply
+	34, // 42: api.shared.content.SharedContentPortal.GetAuthorCache:output_type -> api.shared.content.AuthorPortalDetailReply
+	32, // 43: api.shared.content.SharedContentPortal.MGetAuthorCache:output_type -> api.shared.content.AuthorPortalMultiReply
+	32, // 44: api.shared.content.SharedContentPortal.GetAuthorAllCache:output_type -> api.shared.content.AuthorPortalMultiReply
+	35, // 45: api.shared.content.SharedContentPortal.QueryPage:output_type -> api.shared.content.PublishedPagePortalRowsReply
+	36, // 46: api.shared.content.SharedContentPortal.ListPage:output_type -> api.shared.content.PublishedPagePortalListReply
+	37, // 47: api.shared.content.SharedContentPortal.GetPageCache:output_type -> api.shared.content.PublishedPagePortalDetailReply
+	38, // 48: api.shared.content.SharedContentPortal.MGetPageCache:output_type -> api.shared.content.PublishedPagePortalMultiReply
+	37, // 49: api.shared.content.SharedContentPortal.GetPageCacheByPath:output_type -> api.shared.content.PublishedPagePortalDetailReply
+	39, // 50: api.shared.content.SharedContentPortal.TreePageCategory:output_type -> api.shared.content.PageCategoryPortalTreeReply
+	39, // 51: api.shared.content.SharedContentPortal.TreeCachePageCategory:output_type -> api.shared.content.PageCategoryPortalTreeReply
+	40, // 52: api.shared.content.SharedContentPortal.GetPageCategoryCache:output_type -> api.shared.content.PageCategoryPortalDetailReply
+	41, // 53: api.shared.content.SharedContentPortal.MGetPageCategoryCache:output_type -> api.shared.content.PageCategoryPortalMultiReply
+	41, // 54: api.shared.content.SharedContentPortal.GetPageCategoryAllCache:output_type -> api.shared.content.PageCategoryPortalMultiReply
+	42, // 55: api.shared.content.SharedContentPortal.QueryTag:output_type -> api.shared.content.TagPortalMultiReply
+	43, // 56: api.shared.content.SharedContentPortal.ListTag:output_type -> api.shared.content.TagPortalListReply
+	44, // 57: api.shared.content.SharedContentPortal.GetTagCache:output_type -> api.shared.content.TagPortalDetailReply
+	42, // 58: api.shared.content.SharedContentPortal.MGetTagCache:output_type -> api.shared.content.TagPortalMultiReply
+	42, // 59: api.shared.content.SharedContentPortal.GetTagAllCache:output_type -> api.shared.content.TagPortalMultiReply
+	30, // [30:60] is the sub-list for method output_type
+	0,  // [0:30] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
@@ -143,6 +187,7 @@ func file_shared_content_v1_auto_portal_service_proto_init() {
 	}
 	file_shared_content_v1_auto_message_proto_init()
 	file_shared_content_v1_auto_portal_message_proto_init()
+	file_shared_content_v1_plus_message_dag_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

@@ -19,22 +19,31 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedContentPortalGetArticleCache = "/api.shared.content.SharedContentPortal/GetArticleCache"
 const OperationSharedContentPortalGetArticleCategoryAllCache = "/api.shared.content.SharedContentPortal/GetArticleCategoryAllCache"
 const OperationSharedContentPortalGetArticleCategoryCache = "/api.shared.content.SharedContentPortal/GetArticleCategoryCache"
 const OperationSharedContentPortalGetAuthorAllCache = "/api.shared.content.SharedContentPortal/GetAuthorAllCache"
 const OperationSharedContentPortalGetAuthorCache = "/api.shared.content.SharedContentPortal/GetAuthorCache"
+const OperationSharedContentPortalGetPageCache = "/api.shared.content.SharedContentPortal/GetPageCache"
+const OperationSharedContentPortalGetPageCacheByPath = "/api.shared.content.SharedContentPortal/GetPageCacheByPath"
 const OperationSharedContentPortalGetPageCategoryAllCache = "/api.shared.content.SharedContentPortal/GetPageCategoryAllCache"
 const OperationSharedContentPortalGetPageCategoryCache = "/api.shared.content.SharedContentPortal/GetPageCategoryCache"
 const OperationSharedContentPortalGetTagAllCache = "/api.shared.content.SharedContentPortal/GetTagAllCache"
 const OperationSharedContentPortalGetTagCache = "/api.shared.content.SharedContentPortal/GetTagCache"
 const OperationSharedContentPortalHealth = "/api.shared.content.SharedContentPortal/Health"
+const OperationSharedContentPortalListArticle = "/api.shared.content.SharedContentPortal/ListArticle"
 const OperationSharedContentPortalListAuthor = "/api.shared.content.SharedContentPortal/ListAuthor"
+const OperationSharedContentPortalListPage = "/api.shared.content.SharedContentPortal/ListPage"
 const OperationSharedContentPortalListTag = "/api.shared.content.SharedContentPortal/ListTag"
+const OperationSharedContentPortalMGetArticleCache = "/api.shared.content.SharedContentPortal/MGetArticleCache"
 const OperationSharedContentPortalMGetArticleCategoryCache = "/api.shared.content.SharedContentPortal/MGetArticleCategoryCache"
 const OperationSharedContentPortalMGetAuthorCache = "/api.shared.content.SharedContentPortal/MGetAuthorCache"
+const OperationSharedContentPortalMGetPageCache = "/api.shared.content.SharedContentPortal/MGetPageCache"
 const OperationSharedContentPortalMGetPageCategoryCache = "/api.shared.content.SharedContentPortal/MGetPageCategoryCache"
 const OperationSharedContentPortalMGetTagCache = "/api.shared.content.SharedContentPortal/MGetTagCache"
+const OperationSharedContentPortalQueryArticle = "/api.shared.content.SharedContentPortal/QueryArticle"
 const OperationSharedContentPortalQueryAuthor = "/api.shared.content.SharedContentPortal/QueryAuthor"
+const OperationSharedContentPortalQueryPage = "/api.shared.content.SharedContentPortal/QueryPage"
 const OperationSharedContentPortalQueryTag = "/api.shared.content.SharedContentPortal/QueryTag"
 const OperationSharedContentPortalTreeArticleCategory = "/api.shared.content.SharedContentPortal/TreeArticleCategory"
 const OperationSharedContentPortalTreeCacheArticleCategory = "/api.shared.content.SharedContentPortal/TreeCacheArticleCategory"
@@ -42,45 +51,63 @@ const OperationSharedContentPortalTreeCachePageCategory = "/api.shared.content.S
 const OperationSharedContentPortalTreePageCategory = "/api.shared.content.SharedContentPortal/TreePageCategory"
 
 type SharedContentPortalHTTPServer interface {
-	// GetArticleCategoryAllCache 获取文章分类所有缓存
+	// GetArticleCache [免鉴权] 读取当前可见的已发布文章
+	GetArticleCache(context.Context, *OneArticleRequest) (*PublishedArticlePortalDetailReply, error)
+	// GetArticleCategoryAllCache [免鉴权] 获取文章分类所有缓存
 	GetArticleCategoryAllCache(context.Context, *emptypb.Empty) (*ArticleCategoryPortalMultiReply, error)
-	// GetArticleCategoryCache 获取文章分类详情缓存
+	// GetArticleCategoryCache [免鉴权] 获取文章分类详情缓存
 	GetArticleCategoryCache(context.Context, *OneArticleCategoryRequest) (*ArticleCategoryPortalDetailReply, error)
-	// GetAuthorAllCache 获取作者所有缓存
+	// GetAuthorAllCache [免鉴权] 获取作者所有缓存
 	GetAuthorAllCache(context.Context, *emptypb.Empty) (*AuthorPortalMultiReply, error)
-	// GetAuthorCache 获取作者详情缓存
+	// GetAuthorCache [免鉴权] 获取作者详情缓存
 	GetAuthorCache(context.Context, *OneAuthorRequest) (*AuthorPortalDetailReply, error)
-	// GetPageCategoryAllCache 获取页面分类所有缓存
+	// GetPageCache [免鉴权] 读取当前可见的已发布页面
+	GetPageCache(context.Context, *OnePageRequest) (*PublishedPagePortalDetailReply, error)
+	// GetPageCacheByPath [免鉴权] 读取当前可见的已发布页面
+	GetPageCacheByPath(context.Context, *OnePageByPathRequest) (*PublishedPagePortalDetailReply, error)
+	// GetPageCategoryAllCache [免鉴权] 获取页面分类所有缓存
 	GetPageCategoryAllCache(context.Context, *emptypb.Empty) (*PageCategoryPortalMultiReply, error)
-	// GetPageCategoryCache 获取页面分类详情缓存
+	// GetPageCategoryCache [免鉴权] 获取页面分类详情缓存
 	GetPageCategoryCache(context.Context, *OnePageCategoryRequest) (*PageCategoryPortalDetailReply, error)
-	// GetTagAllCache 获取标签所有缓存
+	// GetTagAllCache [免鉴权] 获取标签所有缓存
 	GetTagAllCache(context.Context, *emptypb.Empty) (*TagPortalMultiReply, error)
-	// GetTagCache 获取标签详情缓存
+	// GetTagCache [免鉴权] 获取标签详情缓存
 	GetTagCache(context.Context, *OneTagRequest) (*TagPortalDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// ListArticle [免鉴权] 读取当前可见的已发布文章
+	ListArticle(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
 	// ListAuthor 获取作者列表
 	ListAuthor(context.Context, *ListAuthorPortalRequest) (*AuthorPortalListReply, error)
+	// ListPage [免鉴权] 读取当前可见的已发布页面
+	ListPage(context.Context, *PublishedListPagePortalRequest) (*PublishedPagePortalListReply, error)
 	// ListTag 获取标签列表
 	ListTag(context.Context, *ListTagPortalRequest) (*TagPortalListReply, error)
-	// MGetArticleCategoryCache 批量获取文章分类详情缓存
+	// MGetArticleCache [免鉴权] 读取当前可见的已发布文章
+	MGetArticleCache(context.Context, *MultiArticleRequest) (*PublishedArticlePortalMultiReply, error)
+	// MGetArticleCategoryCache [免鉴权] 批量获取文章分类详情缓存
 	MGetArticleCategoryCache(context.Context, *MultiArticleCategoryRequest) (*ArticleCategoryPortalMultiReply, error)
-	// MGetAuthorCache 批量获取作者详情缓存
+	// MGetAuthorCache [免鉴权] 批量获取作者详情缓存
 	MGetAuthorCache(context.Context, *MultiAuthorRequest) (*AuthorPortalMultiReply, error)
-	// MGetPageCategoryCache 批量获取页面分类详情缓存
+	// MGetPageCache [免鉴权] 读取当前可见的已发布页面
+	MGetPageCache(context.Context, *MultiPageRequest) (*PublishedPagePortalMultiReply, error)
+	// MGetPageCategoryCache [免鉴权] 批量获取页面分类详情缓存
 	MGetPageCategoryCache(context.Context, *MultiPageCategoryRequest) (*PageCategoryPortalMultiReply, error)
-	// MGetTagCache 批量获取标签详情缓存
+	// MGetTagCache [免鉴权] 批量获取标签详情缓存
 	MGetTagCache(context.Context, *MultiTagRequest) (*TagPortalMultiReply, error)
+	// QueryArticle [免鉴权] 读取当前可见的已发布文章
+	QueryArticle(context.Context, *PublishedQueryArticlePortalRequest) (*PublishedArticlePortalRowsReply, error)
 	// QueryAuthor 查询作者
 	QueryAuthor(context.Context, *QueryAuthorPortalRequest) (*AuthorPortalMultiReply, error)
+	// QueryPage [免鉴权] 读取当前可见的已发布页面
+	QueryPage(context.Context, *PublishedQueryPagePortalRequest) (*PublishedPagePortalRowsReply, error)
 	// QueryTag 查询标签
 	QueryTag(context.Context, *QueryTagPortalRequest) (*TagPortalMultiReply, error)
 	// TreeArticleCategory 获取树结构文章分类
 	TreeArticleCategory(context.Context, *TreeArticleCategoryRequest) (*ArticleCategoryPortalTreeReply, error)
-	// TreeCacheArticleCategory 获取树结构缓存文章分类
+	// TreeCacheArticleCategory [免鉴权] 获取树结构缓存文章分类
 	TreeCacheArticleCategory(context.Context, *TreeArticleCategoryRequest) (*ArticleCategoryPortalTreeReply, error)
-	// TreeCachePageCategory 获取树结构缓存页面分类
+	// TreeCachePageCategory [免鉴权] 获取树结构缓存页面分类
 	TreeCachePageCategory(context.Context, *TreePageCategoryRequest) (*PageCategoryPortalTreeReply, error)
 	// TreePageCategory 获取树结构页面分类
 	TreePageCategory(context.Context, *TreePageCategoryRequest) (*PageCategoryPortalTreeReply, error)
@@ -89,6 +116,10 @@ type SharedContentPortalHTTPServer interface {
 func RegisterSharedContentPortalHTTPServer(s *http.Server, srv SharedContentPortalHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/shared/content/portal/health", _SharedContentPortal_Health0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/query", _SharedContentPortal_QueryArticle0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/list", _SharedContentPortal_ListArticle0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/content/portal/article/getCache", _SharedContentPortal_GetArticleCache0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/mGetCache", _SharedContentPortal_MGetArticleCache0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/portal/articleCategory/tree", _SharedContentPortal_TreeArticleCategory0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/portal/articleCategory/treeCache", _SharedContentPortal_TreeCacheArticleCategory0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/portal/articleCategory/getCache", _SharedContentPortal_GetArticleCategoryCache0_HTTP_Handler(srv))
@@ -99,6 +130,11 @@ func RegisterSharedContentPortalHTTPServer(s *http.Server, srv SharedContentPort
 	r.Handle("GET", "/api/shared/content/portal/author/getCache", _SharedContentPortal_GetAuthorCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/portal/author/mGetCache", _SharedContentPortal_MGetAuthorCache0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/portal/author/getAllCache", _SharedContentPortal_GetAuthorAllCache0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/page/query", _SharedContentPortal_QueryPage0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/page/list", _SharedContentPortal_ListPage0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/content/portal/page/getCache", _SharedContentPortal_GetPageCache0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/page/mGetCache", _SharedContentPortal_MGetPageCache0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/content/portal/page/getCacheByPath", _SharedContentPortal_GetPageCacheByPath0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/portal/pageCategory/tree", _SharedContentPortal_TreePageCategory0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/portal/pageCategory/treeCache", _SharedContentPortal_TreeCachePageCategory0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/portal/pageCategory/getCache", _SharedContentPortal_GetPageCategoryCache0_HTTP_Handler(srv))
@@ -126,6 +162,82 @@ func _SharedContentPortal_Health0_HTTP_Handler(srv SharedContentPortalHTTPServer
 			return err
 		}
 		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_QueryArticle0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishedQueryArticlePortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalQueryArticle)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryArticle(ctx, req.(*PublishedQueryArticlePortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedArticlePortalRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_ListArticle0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishedListArticlePortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalListArticle)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListArticle(ctx, req.(*PublishedListArticlePortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedArticlePortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_GetArticleCache0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneArticleRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalGetArticleCache)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetArticleCache(ctx, req.(*OneArticleRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedArticlePortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_MGetArticleCache0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiArticleRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalMGetArticleCache)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MGetArticleCache(ctx, req.(*MultiArticleRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedArticlePortalMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -316,6 +428,101 @@ func _SharedContentPortal_GetAuthorAllCache0_HTTP_Handler(srv SharedContentPorta
 			return err
 		}
 		reply := out.(*AuthorPortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_QueryPage0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishedQueryPagePortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalQueryPage)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryPage(ctx, req.(*PublishedQueryPagePortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedPagePortalRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_ListPage0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishedListPagePortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalListPage)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListPage(ctx, req.(*PublishedListPagePortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedPagePortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_GetPageCache0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OnePageRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalGetPageCache)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetPageCache(ctx, req.(*OnePageRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedPagePortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_MGetPageCache0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiPageRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalMGetPageCache)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MGetPageCache(ctx, req.(*MultiPageRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedPagePortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_GetPageCacheByPath0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OnePageByPathRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalGetPageCacheByPath)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetPageCacheByPath(ctx, req.(*OnePageByPathRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedPagePortalDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -511,45 +718,63 @@ func _SharedContentPortal_GetTagAllCache0_HTTP_Handler(srv SharedContentPortalHT
 }
 
 type SharedContentPortalHTTPClient interface {
-	// GetArticleCategoryAllCache 获取文章分类所有缓存
+	// GetArticleCache [免鉴权] 读取当前可见的已发布文章
+	GetArticleCache(ctx context.Context, req *OneArticleRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalDetailReply, err error)
+	// GetArticleCategoryAllCache [免鉴权] 获取文章分类所有缓存
 	GetArticleCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *ArticleCategoryPortalMultiReply, err error)
-	// GetArticleCategoryCache 获取文章分类详情缓存
+	// GetArticleCategoryCache [免鉴权] 获取文章分类详情缓存
 	GetArticleCategoryCache(ctx context.Context, req *OneArticleCategoryRequest, opts ...http.CallOption) (rsp *ArticleCategoryPortalDetailReply, err error)
-	// GetAuthorAllCache 获取作者所有缓存
+	// GetAuthorAllCache [免鉴权] 获取作者所有缓存
 	GetAuthorAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AuthorPortalMultiReply, err error)
-	// GetAuthorCache 获取作者详情缓存
+	// GetAuthorCache [免鉴权] 获取作者详情缓存
 	GetAuthorCache(ctx context.Context, req *OneAuthorRequest, opts ...http.CallOption) (rsp *AuthorPortalDetailReply, err error)
-	// GetPageCategoryAllCache 获取页面分类所有缓存
+	// GetPageCache [免鉴权] 读取当前可见的已发布页面
+	GetPageCache(ctx context.Context, req *OnePageRequest, opts ...http.CallOption) (rsp *PublishedPagePortalDetailReply, err error)
+	// GetPageCacheByPath [免鉴权] 读取当前可见的已发布页面
+	GetPageCacheByPath(ctx context.Context, req *OnePageByPathRequest, opts ...http.CallOption) (rsp *PublishedPagePortalDetailReply, err error)
+	// GetPageCategoryAllCache [免鉴权] 获取页面分类所有缓存
 	GetPageCategoryAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *PageCategoryPortalMultiReply, err error)
-	// GetPageCategoryCache 获取页面分类详情缓存
+	// GetPageCategoryCache [免鉴权] 获取页面分类详情缓存
 	GetPageCategoryCache(ctx context.Context, req *OnePageCategoryRequest, opts ...http.CallOption) (rsp *PageCategoryPortalDetailReply, err error)
-	// GetTagAllCache 获取标签所有缓存
+	// GetTagAllCache [免鉴权] 获取标签所有缓存
 	GetTagAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
-	// GetTagCache 获取标签详情缓存
+	// GetTagCache [免鉴权] 获取标签详情缓存
 	GetTagCache(ctx context.Context, req *OneTagRequest, opts ...http.CallOption) (rsp *TagPortalDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// ListArticle [免鉴权] 读取当前可见的已发布文章
+	ListArticle(ctx context.Context, req *PublishedListArticlePortalRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalListReply, err error)
 	// ListAuthor 获取作者列表
 	ListAuthor(ctx context.Context, req *ListAuthorPortalRequest, opts ...http.CallOption) (rsp *AuthorPortalListReply, err error)
+	// ListPage [免鉴权] 读取当前可见的已发布页面
+	ListPage(ctx context.Context, req *PublishedListPagePortalRequest, opts ...http.CallOption) (rsp *PublishedPagePortalListReply, err error)
 	// ListTag 获取标签列表
 	ListTag(ctx context.Context, req *ListTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalListReply, err error)
-	// MGetArticleCategoryCache 批量获取文章分类详情缓存
+	// MGetArticleCache [免鉴权] 读取当前可见的已发布文章
+	MGetArticleCache(ctx context.Context, req *MultiArticleRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalMultiReply, err error)
+	// MGetArticleCategoryCache [免鉴权] 批量获取文章分类详情缓存
 	MGetArticleCategoryCache(ctx context.Context, req *MultiArticleCategoryRequest, opts ...http.CallOption) (rsp *ArticleCategoryPortalMultiReply, err error)
-	// MGetAuthorCache 批量获取作者详情缓存
+	// MGetAuthorCache [免鉴权] 批量获取作者详情缓存
 	MGetAuthorCache(ctx context.Context, req *MultiAuthorRequest, opts ...http.CallOption) (rsp *AuthorPortalMultiReply, err error)
-	// MGetPageCategoryCache 批量获取页面分类详情缓存
+	// MGetPageCache [免鉴权] 读取当前可见的已发布页面
+	MGetPageCache(ctx context.Context, req *MultiPageRequest, opts ...http.CallOption) (rsp *PublishedPagePortalMultiReply, err error)
+	// MGetPageCategoryCache [免鉴权] 批量获取页面分类详情缓存
 	MGetPageCategoryCache(ctx context.Context, req *MultiPageCategoryRequest, opts ...http.CallOption) (rsp *PageCategoryPortalMultiReply, err error)
-	// MGetTagCache 批量获取标签详情缓存
+	// MGetTagCache [免鉴权] 批量获取标签详情缓存
 	MGetTagCache(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
+	// QueryArticle [免鉴权] 读取当前可见的已发布文章
+	QueryArticle(ctx context.Context, req *PublishedQueryArticlePortalRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalRowsReply, err error)
 	// QueryAuthor 查询作者
 	QueryAuthor(ctx context.Context, req *QueryAuthorPortalRequest, opts ...http.CallOption) (rsp *AuthorPortalMultiReply, err error)
+	// QueryPage [免鉴权] 读取当前可见的已发布页面
+	QueryPage(ctx context.Context, req *PublishedQueryPagePortalRequest, opts ...http.CallOption) (rsp *PublishedPagePortalRowsReply, err error)
 	// QueryTag 查询标签
 	QueryTag(ctx context.Context, req *QueryTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
 	// TreeArticleCategory 获取树结构文章分类
 	TreeArticleCategory(ctx context.Context, req *TreeArticleCategoryRequest, opts ...http.CallOption) (rsp *ArticleCategoryPortalTreeReply, err error)
-	// TreeCacheArticleCategory 获取树结构缓存文章分类
+	// TreeCacheArticleCategory [免鉴权] 获取树结构缓存文章分类
 	TreeCacheArticleCategory(ctx context.Context, req *TreeArticleCategoryRequest, opts ...http.CallOption) (rsp *ArticleCategoryPortalTreeReply, err error)
-	// TreeCachePageCategory 获取树结构缓存页面分类
+	// TreeCachePageCategory [免鉴权] 获取树结构缓存页面分类
 	TreeCachePageCategory(ctx context.Context, req *TreePageCategoryRequest, opts ...http.CallOption) (rsp *PageCategoryPortalTreeReply, err error)
 	// TreePageCategory 获取树结构页面分类
 	TreePageCategory(ctx context.Context, req *TreePageCategoryRequest, opts ...http.CallOption) (rsp *PageCategoryPortalTreeReply, err error)
@@ -563,7 +788,24 @@ func NewSharedContentPortalHTTPClient(client *http.Client) SharedContentPortalHT
 	return &SharedContentPortalHTTPClientImpl{client}
 }
 
-// GetArticleCategoryAllCache 获取文章分类所有缓存
+// GetArticleCache [免鉴权] 读取当前可见的已发布文章
+func (c *SharedContentPortalHTTPClientImpl) GetArticleCache(ctx context.Context, in *OneArticleRequest, opts ...http.CallOption) (*PublishedArticlePortalDetailReply, error) {
+	var out PublishedArticlePortalDetailReply
+	pattern := "/api/shared/content/portal/article/getCache"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedContentPortalGetArticleCache),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetArticleCategoryAllCache [免鉴权] 获取文章分类所有缓存
 func (c *SharedContentPortalHTTPClientImpl) GetArticleCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*ArticleCategoryPortalMultiReply, error) {
 	var out ArticleCategoryPortalMultiReply
 	pattern := "/api/shared/content/portal/articleCategory/getAllCache"
@@ -580,7 +822,7 @@ func (c *SharedContentPortalHTTPClientImpl) GetArticleCategoryAllCache(ctx conte
 	return &out, nil
 }
 
-// GetArticleCategoryCache 获取文章分类详情缓存
+// GetArticleCategoryCache [免鉴权] 获取文章分类详情缓存
 func (c *SharedContentPortalHTTPClientImpl) GetArticleCategoryCache(ctx context.Context, in *OneArticleCategoryRequest, opts ...http.CallOption) (*ArticleCategoryPortalDetailReply, error) {
 	var out ArticleCategoryPortalDetailReply
 	pattern := "/api/shared/content/portal/articleCategory/getCache"
@@ -597,7 +839,7 @@ func (c *SharedContentPortalHTTPClientImpl) GetArticleCategoryCache(ctx context.
 	return &out, nil
 }
 
-// GetAuthorAllCache 获取作者所有缓存
+// GetAuthorAllCache [免鉴权] 获取作者所有缓存
 func (c *SharedContentPortalHTTPClientImpl) GetAuthorAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*AuthorPortalMultiReply, error) {
 	var out AuthorPortalMultiReply
 	pattern := "/api/shared/content/portal/author/getAllCache"
@@ -614,7 +856,7 @@ func (c *SharedContentPortalHTTPClientImpl) GetAuthorAllCache(ctx context.Contex
 	return &out, nil
 }
 
-// GetAuthorCache 获取作者详情缓存
+// GetAuthorCache [免鉴权] 获取作者详情缓存
 func (c *SharedContentPortalHTTPClientImpl) GetAuthorCache(ctx context.Context, in *OneAuthorRequest, opts ...http.CallOption) (*AuthorPortalDetailReply, error) {
 	var out AuthorPortalDetailReply
 	pattern := "/api/shared/content/portal/author/getCache"
@@ -631,7 +873,41 @@ func (c *SharedContentPortalHTTPClientImpl) GetAuthorCache(ctx context.Context, 
 	return &out, nil
 }
 
-// GetPageCategoryAllCache 获取页面分类所有缓存
+// GetPageCache [免鉴权] 读取当前可见的已发布页面
+func (c *SharedContentPortalHTTPClientImpl) GetPageCache(ctx context.Context, in *OnePageRequest, opts ...http.CallOption) (*PublishedPagePortalDetailReply, error) {
+	var out PublishedPagePortalDetailReply
+	pattern := "/api/shared/content/portal/page/getCache"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedContentPortalGetPageCache),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetPageCacheByPath [免鉴权] 读取当前可见的已发布页面
+func (c *SharedContentPortalHTTPClientImpl) GetPageCacheByPath(ctx context.Context, in *OnePageByPathRequest, opts ...http.CallOption) (*PublishedPagePortalDetailReply, error) {
+	var out PublishedPagePortalDetailReply
+	pattern := "/api/shared/content/portal/page/getCacheByPath"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedContentPortalGetPageCacheByPath),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetPageCategoryAllCache [免鉴权] 获取页面分类所有缓存
 func (c *SharedContentPortalHTTPClientImpl) GetPageCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*PageCategoryPortalMultiReply, error) {
 	var out PageCategoryPortalMultiReply
 	pattern := "/api/shared/content/portal/pageCategory/getAllCache"
@@ -648,7 +924,7 @@ func (c *SharedContentPortalHTTPClientImpl) GetPageCategoryAllCache(ctx context.
 	return &out, nil
 }
 
-// GetPageCategoryCache 获取页面分类详情缓存
+// GetPageCategoryCache [免鉴权] 获取页面分类详情缓存
 func (c *SharedContentPortalHTTPClientImpl) GetPageCategoryCache(ctx context.Context, in *OnePageCategoryRequest, opts ...http.CallOption) (*PageCategoryPortalDetailReply, error) {
 	var out PageCategoryPortalDetailReply
 	pattern := "/api/shared/content/portal/pageCategory/getCache"
@@ -665,7 +941,7 @@ func (c *SharedContentPortalHTTPClientImpl) GetPageCategoryCache(ctx context.Con
 	return &out, nil
 }
 
-// GetTagAllCache 获取标签所有缓存
+// GetTagAllCache [免鉴权] 获取标签所有缓存
 func (c *SharedContentPortalHTTPClientImpl) GetTagAllCache(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*TagPortalMultiReply, error) {
 	var out TagPortalMultiReply
 	pattern := "/api/shared/content/portal/tag/getAllCache"
@@ -682,7 +958,7 @@ func (c *SharedContentPortalHTTPClientImpl) GetTagAllCache(ctx context.Context, 
 	return &out, nil
 }
 
-// GetTagCache 获取标签详情缓存
+// GetTagCache [免鉴权] 获取标签详情缓存
 func (c *SharedContentPortalHTTPClientImpl) GetTagCache(ctx context.Context, in *OneTagRequest, opts ...http.CallOption) (*TagPortalDetailReply, error) {
 	var out TagPortalDetailReply
 	pattern := "/api/shared/content/portal/tag/getCache"
@@ -716,6 +992,24 @@ func (c *SharedContentPortalHTTPClientImpl) Health(ctx context.Context, in *empt
 	return &out, nil
 }
 
+// ListArticle [免鉴权] 读取当前可见的已发布文章
+func (c *SharedContentPortalHTTPClientImpl) ListArticle(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...http.CallOption) (*PublishedArticlePortalListReply, error) {
+	var out PublishedArticlePortalListReply
+	pattern := "/api/shared/content/portal/article/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalListArticle),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListAuthor 获取作者列表
 func (c *SharedContentPortalHTTPClientImpl) ListAuthor(ctx context.Context, in *ListAuthorPortalRequest, opts ...http.CallOption) (*AuthorPortalListReply, error) {
 	var out AuthorPortalListReply
@@ -725,6 +1019,24 @@ func (c *SharedContentPortalHTTPClientImpl) ListAuthor(ctx context.Context, in *
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedContentPortalListAuthor),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListPage [免鉴权] 读取当前可见的已发布页面
+func (c *SharedContentPortalHTTPClientImpl) ListPage(ctx context.Context, in *PublishedListPagePortalRequest, opts ...http.CallOption) (*PublishedPagePortalListReply, error) {
+	var out PublishedPagePortalListReply
+	pattern := "/api/shared/content/portal/page/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalListPage),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -752,7 +1064,25 @@ func (c *SharedContentPortalHTTPClientImpl) ListTag(ctx context.Context, in *Lis
 	return &out, nil
 }
 
-// MGetArticleCategoryCache 批量获取文章分类详情缓存
+// MGetArticleCache [免鉴权] 读取当前可见的已发布文章
+func (c *SharedContentPortalHTTPClientImpl) MGetArticleCache(ctx context.Context, in *MultiArticleRequest, opts ...http.CallOption) (*PublishedArticlePortalMultiReply, error) {
+	var out PublishedArticlePortalMultiReply
+	pattern := "/api/shared/content/portal/article/mGetCache"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalMGetArticleCache),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MGetArticleCategoryCache [免鉴权] 批量获取文章分类详情缓存
 func (c *SharedContentPortalHTTPClientImpl) MGetArticleCategoryCache(ctx context.Context, in *MultiArticleCategoryRequest, opts ...http.CallOption) (*ArticleCategoryPortalMultiReply, error) {
 	var out ArticleCategoryPortalMultiReply
 	pattern := "/api/shared/content/portal/articleCategory/mGetCache"
@@ -770,7 +1100,7 @@ func (c *SharedContentPortalHTTPClientImpl) MGetArticleCategoryCache(ctx context
 	return &out, nil
 }
 
-// MGetAuthorCache 批量获取作者详情缓存
+// MGetAuthorCache [免鉴权] 批量获取作者详情缓存
 func (c *SharedContentPortalHTTPClientImpl) MGetAuthorCache(ctx context.Context, in *MultiAuthorRequest, opts ...http.CallOption) (*AuthorPortalMultiReply, error) {
 	var out AuthorPortalMultiReply
 	pattern := "/api/shared/content/portal/author/mGetCache"
@@ -788,7 +1118,25 @@ func (c *SharedContentPortalHTTPClientImpl) MGetAuthorCache(ctx context.Context,
 	return &out, nil
 }
 
-// MGetPageCategoryCache 批量获取页面分类详情缓存
+// MGetPageCache [免鉴权] 读取当前可见的已发布页面
+func (c *SharedContentPortalHTTPClientImpl) MGetPageCache(ctx context.Context, in *MultiPageRequest, opts ...http.CallOption) (*PublishedPagePortalMultiReply, error) {
+	var out PublishedPagePortalMultiReply
+	pattern := "/api/shared/content/portal/page/mGetCache"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalMGetPageCache),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MGetPageCategoryCache [免鉴权] 批量获取页面分类详情缓存
 func (c *SharedContentPortalHTTPClientImpl) MGetPageCategoryCache(ctx context.Context, in *MultiPageCategoryRequest, opts ...http.CallOption) (*PageCategoryPortalMultiReply, error) {
 	var out PageCategoryPortalMultiReply
 	pattern := "/api/shared/content/portal/pageCategory/mGetCache"
@@ -806,7 +1154,7 @@ func (c *SharedContentPortalHTTPClientImpl) MGetPageCategoryCache(ctx context.Co
 	return &out, nil
 }
 
-// MGetTagCache 批量获取标签详情缓存
+// MGetTagCache [免鉴权] 批量获取标签详情缓存
 func (c *SharedContentPortalHTTPClientImpl) MGetTagCache(ctx context.Context, in *MultiTagRequest, opts ...http.CallOption) (*TagPortalMultiReply, error) {
 	var out TagPortalMultiReply
 	pattern := "/api/shared/content/portal/tag/mGetCache"
@@ -815,6 +1163,24 @@ func (c *SharedContentPortalHTTPClientImpl) MGetTagCache(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedContentPortalMGetTagCache),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryArticle [免鉴权] 读取当前可见的已发布文章
+func (c *SharedContentPortalHTTPClientImpl) QueryArticle(ctx context.Context, in *PublishedQueryArticlePortalRequest, opts ...http.CallOption) (*PublishedArticlePortalRowsReply, error) {
+	var out PublishedArticlePortalRowsReply
+	pattern := "/api/shared/content/portal/article/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalQueryArticle),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -833,6 +1199,24 @@ func (c *SharedContentPortalHTTPClientImpl) QueryAuthor(ctx context.Context, in 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedContentPortalQueryAuthor),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryPage [免鉴权] 读取当前可见的已发布页面
+func (c *SharedContentPortalHTTPClientImpl) QueryPage(ctx context.Context, in *PublishedQueryPagePortalRequest, opts ...http.CallOption) (*PublishedPagePortalRowsReply, error) {
+	var out PublishedPagePortalRowsReply
+	pattern := "/api/shared/content/portal/page/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalQueryPage),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -877,7 +1261,7 @@ func (c *SharedContentPortalHTTPClientImpl) TreeArticleCategory(ctx context.Cont
 	return &out, nil
 }
 
-// TreeCacheArticleCategory 获取树结构缓存文章分类
+// TreeCacheArticleCategory [免鉴权] 获取树结构缓存文章分类
 func (c *SharedContentPortalHTTPClientImpl) TreeCacheArticleCategory(ctx context.Context, in *TreeArticleCategoryRequest, opts ...http.CallOption) (*ArticleCategoryPortalTreeReply, error) {
 	var out ArticleCategoryPortalTreeReply
 	pattern := "/api/shared/content/portal/articleCategory/treeCache"
@@ -894,7 +1278,7 @@ func (c *SharedContentPortalHTTPClientImpl) TreeCacheArticleCategory(ctx context
 	return &out, nil
 }
 
-// TreeCachePageCategory 获取树结构缓存页面分类
+// TreeCachePageCategory [免鉴权] 获取树结构缓存页面分类
 func (c *SharedContentPortalHTTPClientImpl) TreeCachePageCategory(ctx context.Context, in *TreePageCategoryRequest, opts ...http.CallOption) (*PageCategoryPortalTreeReply, error) {
 	var out PageCategoryPortalTreeReply
 	pattern := "/api/shared/content/portal/pageCategory/treeCache"

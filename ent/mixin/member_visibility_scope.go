@@ -18,28 +18,44 @@ const (
 )
 
 // MemberVisibilityScope 保存一个门户动作的准入策略，identity 按已登录成员的当前身份代码匹配。
-type MemberVisibilityScope struct{ mixin.Schema }
+type MemberVisibilityScope struct {
+	mixin.Schema
+	// DefaultPublic 供默认发布到本站的内容使用；其他表默认关闭。
+	DefaultPublic bool
+	// HidePortalPolicy 仅向管理者展示资源的准入策略。
+	HidePortalPolicy bool
+}
 
-// Fields 提供默认关闭的准入模式和当前身份代码集合，管理端维护策略。
-func (MemberVisibilityScope) Fields() []ent.Field {
+// Fields 提供准入模式和当前身份代码集合，管理端维护策略。
+func (m MemberVisibilityScope) Fields() []ent.Field {
+	mode := dict.MemberVisibilityScopeNone
+	if m.DefaultPublic {
+		mode = dict.MemberVisibilityScopePublic
+	}
 	codes := field.Strings("identityCodes").Optional().Default([]string{}).
 		Comment("允许的成员当前身份代码").
 		Annotations(ann.Field{
-			PbIndex:             IdentityCodesPBIndex,
-			IndexJSONArrItemLen: 63,
-			NotPortalAdd:        true,
-			NotPortalEdit:       true,
-			Validate:            fmt.Sprintf("{max_items:%d,unique:true,items:{string:{pattern:%q}}}", maxMemberIdentityCodes, identity.MemberIdentityCodePattern),
+			PbIndex:              IdentityCodesPBIndex,
+			IndexJSONArrItemLen:  63,
+			NotPortalDetailReply: m.HidePortalPolicy,
+			NotPortalQueryReply:  m.HidePortalPolicy,
+			NotPortalQuery:       m.HidePortalPolicy,
+			NotPortalAdd:         true,
+			NotPortalEdit:        true,
+			Validate:             fmt.Sprintf("{max_items:%d,unique:true,items:{string:{pattern:%q}}}", maxMemberIdentityCodes, identity.MemberIdentityCodePattern),
 		})
 	codes.Descriptor().Validators = append(codes.Descriptor().Validators, validateMemberIdentityCodes)
 	return []ent.Field{
 		field.Enum("memberScope").GoType(dict.MemberVisibilityScopeNone).
-			Default(dict.MemberVisibilityScopeNone.String()).Optional().Comment("成员门户动作准入模式").
+			Default(mode.String()).Optional().Comment("成员门户动作准入模式").
 			Annotations(ann.Field{
-				PbIndex:       MemberScopePBIndex,
-				Query:         ann.FieldQuery{In: true, NotIn: true},
-				NotPortalAdd:  true,
-				NotPortalEdit: true,
+				PbIndex:              MemberScopePBIndex,
+				Query:                ann.FieldQuery{In: true, NotIn: true},
+				NotPortalDetailReply: m.HidePortalPolicy,
+				NotPortalQueryReply:  m.HidePortalPolicy,
+				NotPortalQuery:       m.HidePortalPolicy,
+				NotPortalAdd:         true,
+				NotPortalEdit:        true,
 			}),
 		codes,
 	}

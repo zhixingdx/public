@@ -7,7 +7,6 @@
 package operations
 
 import (
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -26,44 +25,23 @@ var File_shared_operations_v1_plus_portal_service_proto protoreflect.FileDescrip
 
 const file_shared_operations_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	".shared/operations/v1/plus_portal_service.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a'shared/operations/v1/plus_message.proto2\xfc\a\n" +
-	"\x1aSharedOperationsPortalPlus\x12\x93\x01\n" +
-	"\x10BrowseCategories\x12 .api.shared.operations.EntryPage\x1a#.api.shared.operations.CategoryList\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/portal/site/categories\x12\x81\x01\n" +
-	"\fCancelSignup\x12\x1f.api.shared.operations.EntryKey\x1a\x13.api.apicommon.Bool\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/portal/site/signup/cancel\x12\x8b\x01\n" +
-	"\tMySignups\x12 .api.shared.operations.EntryPage\x1a!.api.shared.operations.AnswerList\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/portal/site/signup/mine\x12\x92\x01\n" +
-	"\fSubmitAnswer\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/portal/site/answer/submit\x12\x8b\x01\n" +
-	"\tMyAnswers\x12 .api.shared.operations.EntryPage\x1a!.api.shared.operations.AnswerList\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/portal/site/answer/mine\x12\x8e\x01\n" +
-	"\n" +
-	"EditAnswer\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/portal/site/answer/edit\x12\x81\x01\n" +
-	"\fRemoveAnswer\x12\x1f.api.shared.operations.EntryKey\x1a\x13.api.apicommon.Bool\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/portal/site/answer/removeBZ\n" +
+	".shared/operations/v1/plus_portal_service.proto\x12\x15api.shared.operations\x1a\x1cgoogle/api/annotations.proto\x1a'shared/operations/v1/plus_message.proto2\xe0\x02\n" +
+	"\x1aSharedOperationsPortalPlus\x12\xa6\x01\n" +
+	"\x17GuestAddActivitySignups\x12\".api.shared.operations.AnswerInput\x1a#.api.shared.operations.GuestReceipt\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/portal/activitySignups/guest/add\x12\x98\x01\n" +
+	"\x10GuestAddFormData\x12\".api.shared.operations.AnswerInput\x1a#.api.shared.operations.GuestReceipt\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/portal/formData/guest/addBZ\n" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var file_shared_operations_v1_plus_portal_service_proto_goTypes = []any{
-	(*EntryPage)(nil),    // 0: api.shared.operations.EntryPage
-	(*EntryKey)(nil),     // 1: api.shared.operations.EntryKey
-	(*AnswerInput)(nil),  // 2: api.shared.operations.AnswerInput
-	(*CategoryList)(nil), // 3: api.shared.operations.CategoryList
-	(*v1.Bool)(nil),      // 4: api.apicommon.Bool
-	(*AnswerList)(nil),   // 5: api.shared.operations.AnswerList
-	(*AnswerView)(nil),   // 6: api.shared.operations.AnswerView
+	(*AnswerInput)(nil),  // 0: api.shared.operations.AnswerInput
+	(*GuestReceipt)(nil), // 1: api.shared.operations.GuestReceipt
 }
 var file_shared_operations_v1_plus_portal_service_proto_depIdxs = []int32{
-	0, // 0: api.shared.operations.SharedOperationsPortalPlus.BrowseCategories:input_type -> api.shared.operations.EntryPage
-	1, // 1: api.shared.operations.SharedOperationsPortalPlus.CancelSignup:input_type -> api.shared.operations.EntryKey
-	0, // 2: api.shared.operations.SharedOperationsPortalPlus.MySignups:input_type -> api.shared.operations.EntryPage
-	2, // 3: api.shared.operations.SharedOperationsPortalPlus.SubmitAnswer:input_type -> api.shared.operations.AnswerInput
-	0, // 4: api.shared.operations.SharedOperationsPortalPlus.MyAnswers:input_type -> api.shared.operations.EntryPage
-	2, // 5: api.shared.operations.SharedOperationsPortalPlus.EditAnswer:input_type -> api.shared.operations.AnswerInput
-	1, // 6: api.shared.operations.SharedOperationsPortalPlus.RemoveAnswer:input_type -> api.shared.operations.EntryKey
-	3, // 7: api.shared.operations.SharedOperationsPortalPlus.BrowseCategories:output_type -> api.shared.operations.CategoryList
-	4, // 8: api.shared.operations.SharedOperationsPortalPlus.CancelSignup:output_type -> api.apicommon.Bool
-	5, // 9: api.shared.operations.SharedOperationsPortalPlus.MySignups:output_type -> api.shared.operations.AnswerList
-	6, // 10: api.shared.operations.SharedOperationsPortalPlus.SubmitAnswer:output_type -> api.shared.operations.AnswerView
-	5, // 11: api.shared.operations.SharedOperationsPortalPlus.MyAnswers:output_type -> api.shared.operations.AnswerList
-	6, // 12: api.shared.operations.SharedOperationsPortalPlus.EditAnswer:output_type -> api.shared.operations.AnswerView
-	4, // 13: api.shared.operations.SharedOperationsPortalPlus.RemoveAnswer:output_type -> api.apicommon.Bool
-	7, // [7:14] is the sub-list for method output_type
-	0, // [0:7] is the sub-list for method input_type
+	0, // 0: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivitySignups:input_type -> api.shared.operations.AnswerInput
+	0, // 1: api.shared.operations.SharedOperationsPortalPlus.GuestAddFormData:input_type -> api.shared.operations.AnswerInput
+	1, // 2: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivitySignups:output_type -> api.shared.operations.GuestReceipt
+	1, // 3: api.shared.operations.SharedOperationsPortalPlus.GuestAddFormData:output_type -> api.shared.operations.GuestReceipt
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

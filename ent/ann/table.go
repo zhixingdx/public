@@ -195,10 +195,14 @@ type Table struct {
 	// 传统字段归属的 Add/Edit 使用 MyOwnerWrite，带人员类型的 Add 使用 MyAdd。
 	// Del 显式生成整批个人删除，要求原生字符串主键与不可变的原生字符串 MyOwner、租户归属；每次最多 100 个 ID。
 	// MyOwnerField 在多个候选归属间选择业务角色的 ID 字段。
-	MyOwnerField string  `json:"myOwnerField,omitempty"`
-	MyOwnerFn    TableFn `json:"myOwnerFn"`
+	MyOwnerField string `json:"myOwnerField,omitempty"`
+	// StaffMyAcrossTenants 允许员工凭完整参与人归属读取其他发布租户的本人记录。
+	StaffMyAcrossTenants bool    `json:"staffMyAcrossTenants,omitempty"`
+	MyOwnerFn            TableFn `json:"myOwnerFn"`
 	// MyAdd 为带人员类型的本人创建动作声明领域输入、回执。按端在 MyOwnerFn/MyOwnerPortalFn 开启 Add。
-	MyAdd *MyAddConfig `json:"myAdd,omitempty"`
+	MyAdd *MyWriteConfig `json:"myAdd,omitempty"`
+	// MyEdit 指定带人员类型的本人编辑请求和回执，领域用例在事务中校验记录归属。
+	MyEdit *MyWriteConfig `json:"myEdit,omitempty"`
 	// ManageableStaffField 显式指定本租户管理员的员工 ID 列，生成需要 IAM 策略的 Manage 列表、计数与详情。
 	ManageableStaffField string `json:"manageableStaffField,omitempty"`
 	// MyOwnerWrite 声明 Add/Edit 入口允许填写的字段；未声明的管理字段不会随实体扩展自动开放。
@@ -208,10 +212,16 @@ type Table struct {
 	// AccessibleFn 标识 /accessible/ 作用域下的租户可见范围只读接口
 	// 当前仅支持具备 visibilityScope 与 visibleTenants 字段的表
 	AccessibleFn TableReadFn `json:"accessibleFn"`
+	// AccessibleTreeParent 声明可访问树的父字段，写入时禁止自父引用。已有 TreeParent 的表直接复用它。
+	AccessibleTreeParent string `json:"accessibleTreeParent,omitempty"`
+	// AccessibleReplyFields 显式选择员工标准 Accessible 详情、列表及树可返回的业务字段。
+	AccessibleReplyFields []string `json:"accessibleReplyFields,omitempty"`
 	// AccessibleProjection 为本租户员工和成员的 Accessible 读取选择业务投影。
 	AccessibleProjection *AccessibleProjection `json:"accessibleProjection,omitempty"`
 	// MemberAccessible 为显式成员消费入口生成租户与成员范围查询条件。
 	MemberAccessible bool `json:"memberAccessible,omitempty"`
+	// MemberDirectory 用成员授权查询提供目录详情、批量、全量和树，按既有动作配置开放。
+	MemberDirectory bool `json:"memberDirectory,omitempty"`
 
 	// AccessibleServiceCustom 标识由 Plus 自定义承接的 Accessible Service 方法。
 	// Data/Biz 仍按 AccessibleFn 自动生成，只有 Proto/Service/Server 跳过对应方法，供安全投影等非标准响应复用底层可见性查询。
@@ -318,6 +328,16 @@ func (c *SearchConfig) GetIndexName(tableName string) string {
 	return toSnakeCase(tableName)
 }
 
+// PublishedPortalReadConfig 使用资源自己的发布投影消息和授权查询。
+type PublishedPortalReadConfig struct {
+	// MessageFile 为本服务提供 Published* 投影消息的 proto 文件名。
+	MessageFile string `json:"messageFile"`
+	// LookupField 可按租户内唯一的稳定字符串字段读取同一发布详情。
+	LookupField string `json:"lookupField,omitempty"`
+	// DetailAfter 在成功的单条读取后执行领域钩子。
+	DetailAfter bool `json:"detailAfter,omitempty"`
+}
+
 // IsExcluded 检查字段是否被排除
 func (c *SearchConfig) IsExcluded(fieldName string) bool {
 	if c == nil {
@@ -405,7 +425,10 @@ type DraftConfig struct {
 }
 
 // MyAddConfig 引用 plus_message.proto 的领域请求和回执，领域用例接收服务端解析的归属。
-type MyAddConfig struct {
+type MyAddConfig = MyWriteConfig
+
+// MyWriteConfig 定义本人写入领域契约。
+type MyWriteConfig struct {
 	Request string `json:"request"`
 	Reply   string `json:"reply"`
 }
@@ -420,6 +443,8 @@ type MyOwnerWriteConfig struct {
 
 // VersionedResourceConfig 声明稳定资源 Head 与不可变历史 Version 的生成合同。
 type VersionedResourceConfig struct {
+	// PortalRead 为本站成员与访客生成当前发布版的查询、分页、详情和批量读取。
+	PortalRead *PublishedPortalReadConfig `json:"portalRead,omitempty"`
 	// VersionTable 指定与当前 Head 配对的 Ent Version Schema 名称。
 	VersionTable string `json:"versionTable"`
 	// DraftReplyPbIndex 显式指定 Head 草稿投影编号；零值沿用既有 20。
@@ -436,6 +461,8 @@ type VersionedResourceConfig struct {
 	MutableHeadFields []string `json:"mutableHeadFields,omitempty"`
 	// MutableMetadataFields 指定 Version 上不参与 contentHash 的可变控制元数据。
 	MutableMetadataFields []string `json:"mutableMetadataFields,omitempty"`
+	// DisableManageMetadataHTTP 保留版本元数据编辑 RPC，仅关闭独立的员工 HTTP 路由。
+	DisableManageMetadataHTTP bool `json:"disableManageMetadataHTTP,omitempty"`
 	// DisableHeadCreate 用于由部署预置 Head 的资源，关闭创建 Head 和首个草稿的聚合动作。
 	DisableHeadCreate bool `json:"disableHeadCreate,omitempty"`
 	// ActivatePublished 允许管理员将当前发布指针切回已发布的历史版本。
@@ -672,9 +699,13 @@ type TableFn struct {
 	MoveTree bool `json:"moveTree"`
 }
 
-// AccessibleProjection 使用 plus_message.proto 的安全投影及筛选消息。
+// AccessibleProjection 声明可访问查询的筛选消息、响应和端侧动作。
 // Manage 复用 AccessibleFn 的动作，Portal 显式选择。Detail 使用标准主键请求。
 type AccessibleProjection struct {
+	// PortalOnly 仅门户使用业务投影，员工继续使用标准 Accessible 查询。
+	PortalOnly bool `json:"portalOnly,omitempty"`
+	// StandardReply 由本端标准映射生成响应，业务查询只提供可见的业务字段。
+	StandardReply   bool        `json:"standardReply,omitempty"`
 	DetailReply     string      `json:"detailReply,omitempty"`
 	QueryOneRequest string      `json:"queryOneRequest,omitempty"`
 	ListRequest     string      `json:"listRequest,omitempty"`

@@ -1,0 +1,15 @@
+global:
+  GET:
+  - auth/config
+  - captcha/image
+  - my/info
+  POST:
+  - captcha/phone
+  - id/create
+  - login
+  - login/phone
+  - logout
+  - my/captcha/phone
+  - my/password/update
+  - oauth/third/loginByCode
+  - password/key

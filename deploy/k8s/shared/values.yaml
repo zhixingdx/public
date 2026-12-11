@@ -41,7 +41,7 @@ services:
     config: {}
   content:
     enabled: false
-    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-content@sha256:19eb5bee33662f23d08889c534c01f8d1b62d3380951d76b14d69ede3fae190c
+    image: "" # 使用已拆分员工 Manage 与消费 Portal 的内容服务镜像
     config: {}
   resource:
     enabled: false

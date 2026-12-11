@@ -22,14 +22,22 @@ service SharedOperationsPortal {
   }
 
   // [免鉴权] 读取可访问的活动
-  rpc AccessibleDetailActivity(OneActivityRequest) returns (api.shared.operations.EntryView) {
+  rpc AccessibleDetailActivity(OneActivityRequest) returns (api.shared.operations.ActivityPortalDetailReply) {
     option (google.api.http) = {get: "/api/shared/operations/portal/activity/accessible/detail"};
   }
 
   // [免鉴权] 读取可访问的活动
-  rpc AccessibleListActivity(api.shared.operations.EntryPage) returns (api.shared.operations.EntryList) {
+  rpc AccessibleListActivity(api.shared.operations.EntryPage) returns (api.shared.operations.ActivityPortalListReply) {
     option (google.api.http) = {
       post: "/api/shared/operations/portal/activity/accessible/list"
+      body: "*"
+    };
+  }
+
+  // [免鉴权] 读取可访问的活动分类
+  rpc AccessibleListActivityCategory(api.shared.operations.EntryPage) returns (api.shared.operations.ActivityCategoryPortalListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/portal/activityCategory/accessible/list"
       body: "*"
     };
   }
@@ -63,13 +71,21 @@ service SharedOperationsPortal {
     };
   }
 
+  // [免权限] 删除本人的活动报名
+  rpc MyDelActivitySignups(OneActivitySignupsRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/portal/activitySignups/my/del"
+      body: "*"
+    };
+  }
+
   // [免鉴权] 读取可访问的收集配置
-  rpc AccessibleDetailFormConf(OneFormConfRequest) returns (api.shared.operations.EntryView) {
+  rpc AccessibleDetailFormConf(OneFormConfRequest) returns (api.shared.operations.FormConfPortalDetailReply) {
     option (google.api.http) = {get: "/api/shared/operations/portal/formConf/accessible/detail"};
   }
 
   // [免鉴权] 读取可访问的收集配置
-  rpc AccessibleQueryOneFormConf(api.shared.operations.FormConfNameRequest) returns (api.shared.operations.EntryView) {
+  rpc AccessibleQueryOneFormConf(api.shared.operations.FormConfNameRequest) returns (api.shared.operations.FormConfPortalDetailReply) {
     option (google.api.http) = {
       post: "/api/shared/operations/portal/formConf/accessible/queryOne"
       body: "*"
@@ -93,6 +109,30 @@ service SharedOperationsPortal {
   rpc MyListFormData(ListFormDataPortalRequest) returns (FormDataPortalListReply) {
     option (google.api.http) = {
       post: "/api/shared/operations/portal/formData/my/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 创建本人的答卷
+  rpc MyAddFormData(api.shared.operations.AnswerInput) returns (api.shared.operations.AnswerView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/portal/formData/my/add"
+      body: "*"
+    };
+  }
+
+  // [免权限] 编辑本人的答卷
+  rpc MyEditFormData(api.shared.operations.AnswerInput) returns (api.shared.operations.AnswerView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/portal/formData/my/edit"
+      body: "*"
+    };
+  }
+
+  // [免权限] 删除本人的答卷
+  rpc MyDelFormData(OneFormDataRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/portal/formData/my/del"
       body: "*"
     };
   }

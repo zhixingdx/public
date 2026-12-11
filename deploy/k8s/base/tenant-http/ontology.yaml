@@ -1,0 +1,7 @@
+scoped:
+  GET:
+  - action/read/detail
+  POST:
+  - action/read/discover
+  - action/read/execute
+  - agentScope/list

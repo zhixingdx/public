@@ -5,13 +5,12 @@ option java_multiple_files = true;
 option java_package = "api.shared.content";
 
 import "google/api/annotations.proto";
-import "apicommon/v1/common.proto";
 import "shared/comment/v1/plus_message.proto";
 import "shared/content/v1/plus_message.proto";
 import "shared/content/v1/plus_message_dag.proto";
 
 service SharedContentManagePlus {
-  // 读取目标租户文章评论审核队列
+  // 读取本租户文章评论审核队列
   rpc ListArticleCommentsForModeration(ListManageableContentCommentsRequest)
       returns (api.shared.comment.CommentPageReply) {
     option (google.api.http) = {
@@ -19,7 +18,7 @@ service SharedContentManagePlus {
       body : "*"
     };
   }
-  // 审核目标租户文章下的评论（隐藏、恢复或删除）
+  // 审核本租户文章下的评论（隐藏、恢复或删除）
   rpc ModerateArticleComment(ModerateContentCommentRequest)
       returns (api.shared.comment.ModerateCommentReply) {
     option (google.api.http) = {
@@ -27,7 +26,7 @@ service SharedContentManagePlus {
       body : "*"
     };
   }
-  // 读取目标租户页面评论审核队列
+  // 读取本租户页面评论审核队列
   rpc ListPageCommentsForModeration(ListManageableContentCommentsRequest)
       returns (api.shared.comment.CommentPageReply) {
     option (google.api.http) = {
@@ -35,7 +34,7 @@ service SharedContentManagePlus {
       body : "*"
     };
   }
-  // 审核目标租户页面下的评论（隐藏、恢复或删除）
+  // 审核本租户页面下的评论（隐藏、恢复或删除）
   rpc ModeratePageComment(ModerateContentCommentRequest)
       returns (api.shared.comment.ModerateCommentReply) {
     option (google.api.http) = {
@@ -43,31 +42,7 @@ service SharedContentManagePlus {
       body : "*"
     };
   }
-  // 从已确认删除归档恢复文章分类（停用态恢复）
-  rpc RestoreArticleCategory(RestoreContentRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {post: "/api/shared/content/manage/articleCategory/restore" body: "*"};
-  }
-  // 从已确认删除归档恢复页面分类（停用态恢复）
-  rpc RestorePageCategory(RestoreContentRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {post: "/api/shared/content/manage/pageCategory/restore" body: "*"};
-  }
-  // 从已确认删除归档恢复作者（停用态恢复）
-  rpc RestoreAuthor(RestoreContentRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {post: "/api/shared/content/manage/author/restore" body: "*"};
-  }
-  // 从已确认删除归档恢复标签（停用态恢复）
-  rpc RestoreTag(RestoreContentRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {post: "/api/shared/content/manage/tag/restore" body: "*"};
-  }
-  // 从已确认删除归档恢复文章及历史版本（停用态恢复）
-  rpc RestoreArticle(RestoreContentRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {post: "/api/shared/content/manage/article/restore" body: "*"};
-  }
-  // 从已确认删除归档恢复页面及历史版本（停用态恢复）
-  rpc RestorePage(RestoreContentRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {post: "/api/shared/content/manage/page/restore" body: "*"};
-  }
-  // 按目标租户检索已发布内容
+  // 按本租户检索已发布内容
   rpc SearchContent(SearchContentRequest) returns (SearchContentReply) {
     option (google.api.http) = {post: "/api/shared/content/manage/content/search" body: "*"};
   }

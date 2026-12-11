@@ -27,6 +27,61 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// 恢复活动归档请求
+type RestoreActivityRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose       string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreActivityRequest) Reset() {
+	*x = RestoreActivityRequest{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreActivityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreActivityRequest) ProtoMessage() {}
+
+func (x *RestoreActivityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreActivityRequest.ProtoReflect.Descriptor instead.
+func (*RestoreActivityRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *RestoreActivityRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreActivityRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
 type ActivityDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -47,6 +102,8 @@ type ActivityDetailReply struct {
 	CanSignup *bool `protobuf:"varint,8,opt,name=canSignup,proto3,oneof" json:"canSignup,omitempty"`
 	// 跳转链接
 	JumpURL *string `protobuf:"bytes,9,opt,name=jumpURL,proto3,oneof" json:"jumpURL,omitempty"`
+	// 提交时需要登录
+	NeedLogin *bool `protobuf:"varint,10,opt,name=needLogin,proto3,oneof" json:"needLogin,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -73,8 +130,10 @@ type ActivityDetailReply struct {
 	SubTitle *string `protobuf:"bytes,222,opt,name=subTitle,proto3,oneof" json:"subTitle,omitempty"`
 	// 附件
 	Attachments []*v1.FileAttachment `protobuf:"bytes,223,rep,name=attachments,proto3" json:"attachments,omitempty"`
-	// 本租户员工参与范围
+	// 租户可见范围
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
 	// 成员门户动作准入模式
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -93,13 +152,21 @@ type ActivityDetailReply struct {
 	SubTitleI18N map[string]string `protobuf:"bytes,305,rep,name=subTitleI18n,proto3" json:"subTitleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化附件
 	AttachmentsI18N *structpb.Struct `protobuf:"bytes,307,opt,name=attachmentsI18n,proto3" json:"attachmentsI18n,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// 当前是否开放参与
+	Accepting *bool `protobuf:"varint,33,opt,name=accepting,proto3,oneof" json:"accepting,omitempty"`
+	// 报名人数
+	SignupCount *int64 `protobuf:"varint,34,opt,name=signupCount,proto3,oneof" json:"signupCount,omitempty"`
+	// 浏览量
+	ViewCount *int64 `protobuf:"varint,35,opt,name=viewCount,proto3,oneof" json:"viewCount,omitempty"`
+	// 参与时使用的版本
+	SchemaVersion *SchemaVersionDetailReply `protobuf:"bytes,32,opt,name=schemaVersion,proto3" json:"schemaVersion,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ActivityDetailReply) Reset() {
 	*x = ActivityDetailReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[0]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -111,7 +178,7 @@ func (x *ActivityDetailReply) String() string {
 func (*ActivityDetailReply) ProtoMessage() {}
 
 func (x *ActivityDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[0]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -124,7 +191,7 @@ func (x *ActivityDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityDetailReply.ProtoReflect.Descriptor instead.
 func (*ActivityDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{0}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *ActivityDetailReply) GetId() string {
@@ -188,6 +255,13 @@ func (x *ActivityDetailReply) GetJumpURL() string {
 		return *x.JumpURL
 	}
 	return ""
+}
+
+func (x *ActivityDetailReply) GetNeedLogin() bool {
+	if x != nil && x.NeedLogin != nil {
+		return *x.NeedLogin
+	}
+	return false
 }
 
 func (x *ActivityDetailReply) GetCreateTime() int64 {
@@ -288,6 +362,13 @@ func (x *ActivityDetailReply) GetVisibilityScope() string {
 	return ""
 }
 
+func (x *ActivityDetailReply) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
 func (x *ActivityDetailReply) GetMemberScope() string {
 	if x != nil && x.MemberScope != nil {
 		return *x.MemberScope
@@ -351,6 +432,34 @@ func (x *ActivityDetailReply) GetAttachmentsI18N() *structpb.Struct {
 	return nil
 }
 
+func (x *ActivityDetailReply) GetAccepting() bool {
+	if x != nil && x.Accepting != nil {
+		return *x.Accepting
+	}
+	return false
+}
+
+func (x *ActivityDetailReply) GetSignupCount() int64 {
+	if x != nil && x.SignupCount != nil {
+		return *x.SignupCount
+	}
+	return 0
+}
+
+func (x *ActivityDetailReply) GetViewCount() int64 {
+	if x != nil && x.ViewCount != nil {
+		return *x.ViewCount
+	}
+	return 0
+}
+
+func (x *ActivityDetailReply) GetSchemaVersion() *SchemaVersionDetailReply {
+	if x != nil {
+		return x.SchemaVersion
+	}
+	return nil
+}
+
 type ActivityMultiReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*ActivityDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -360,7 +469,7 @@ type ActivityMultiReply struct {
 
 func (x *ActivityMultiReply) Reset() {
 	*x = ActivityMultiReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[1]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -372,7 +481,7 @@ func (x *ActivityMultiReply) String() string {
 func (*ActivityMultiReply) ProtoMessage() {}
 
 func (x *ActivityMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[1]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -385,7 +494,7 @@ func (x *ActivityMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityMultiReply.ProtoReflect.Descriptor instead.
 func (*ActivityMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{1}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *ActivityMultiReply) GetData() []*ActivityDetailReply {
@@ -415,6 +524,8 @@ type ActivityRowsItem struct {
 	CanSignup *bool `protobuf:"varint,8,opt,name=canSignup,proto3,oneof" json:"canSignup,omitempty"`
 	// 跳转链接
 	JumpURL *string `protobuf:"bytes,9,opt,name=jumpURL,proto3,oneof" json:"jumpURL,omitempty"`
+	// 提交时需要登录
+	NeedLogin *bool `protobuf:"varint,10,opt,name=needLogin,proto3,oneof" json:"needLogin,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -437,8 +548,10 @@ type ActivityRowsItem struct {
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
 	// 副标题
 	SubTitle *string `protobuf:"bytes,222,opt,name=subTitle,proto3,oneof" json:"subTitle,omitempty"`
-	// 本租户员工参与范围
+	// 租户可见范围
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
 	// 成员门户动作准入模式
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -452,14 +565,20 @@ type ActivityRowsItem struct {
 	// 国际化标题
 	TitleI18N map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化副标题
-	SubTitleI18N  map[string]string `protobuf:"bytes,305,rep,name=subTitleI18n,proto3" json:"subTitleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	SubTitleI18N map[string]string `protobuf:"bytes,305,rep,name=subTitleI18n,proto3" json:"subTitleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 当前是否开放参与
+	Accepting *bool `protobuf:"varint,33,opt,name=accepting,proto3,oneof" json:"accepting,omitempty"`
+	// 报名人数
+	SignupCount *int64 `protobuf:"varint,34,opt,name=signupCount,proto3,oneof" json:"signupCount,omitempty"`
+	// 浏览量
+	ViewCount     *int64 `protobuf:"varint,35,opt,name=viewCount,proto3,oneof" json:"viewCount,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ActivityRowsItem) Reset() {
 	*x = ActivityRowsItem{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[2]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -471,7 +590,7 @@ func (x *ActivityRowsItem) String() string {
 func (*ActivityRowsItem) ProtoMessage() {}
 
 func (x *ActivityRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[2]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -484,7 +603,7 @@ func (x *ActivityRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityRowsItem.ProtoReflect.Descriptor instead.
 func (*ActivityRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{2}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ActivityRowsItem) GetId() string {
@@ -548,6 +667,13 @@ func (x *ActivityRowsItem) GetJumpURL() string {
 		return *x.JumpURL
 	}
 	return ""
+}
+
+func (x *ActivityRowsItem) GetNeedLogin() bool {
+	if x != nil && x.NeedLogin != nil {
+		return *x.NeedLogin
+	}
+	return false
 }
 
 func (x *ActivityRowsItem) GetCreateTime() int64 {
@@ -634,6 +760,13 @@ func (x *ActivityRowsItem) GetVisibilityScope() string {
 	return ""
 }
 
+func (x *ActivityRowsItem) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
 func (x *ActivityRowsItem) GetMemberScope() string {
 	if x != nil && x.MemberScope != nil {
 		return *x.MemberScope
@@ -683,6 +816,27 @@ func (x *ActivityRowsItem) GetSubTitleI18N() map[string]string {
 	return nil
 }
 
+func (x *ActivityRowsItem) GetAccepting() bool {
+	if x != nil && x.Accepting != nil {
+		return *x.Accepting
+	}
+	return false
+}
+
+func (x *ActivityRowsItem) GetSignupCount() int64 {
+	if x != nil && x.SignupCount != nil {
+		return *x.SignupCount
+	}
+	return 0
+}
+
+func (x *ActivityRowsItem) GetViewCount() int64 {
+	if x != nil && x.ViewCount != nil {
+		return *x.ViewCount
+	}
+	return 0
+}
+
 type ActivityRowsReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*ActivityRowsItem    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -692,7 +846,7 @@ type ActivityRowsReply struct {
 
 func (x *ActivityRowsReply) Reset() {
 	*x = ActivityRowsReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[3]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -704,7 +858,7 @@ func (x *ActivityRowsReply) String() string {
 func (*ActivityRowsReply) ProtoMessage() {}
 
 func (x *ActivityRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[3]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -717,7 +871,7 @@ func (x *ActivityRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityRowsReply.ProtoReflect.Descriptor instead.
 func (*ActivityRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{3}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ActivityRowsReply) GetData() []*ActivityRowsItem {
@@ -745,7 +899,7 @@ type ActivityListReply struct {
 
 func (x *ActivityListReply) Reset() {
 	*x = ActivityListReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[4]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -757,7 +911,7 @@ func (x *ActivityListReply) String() string {
 func (*ActivityListReply) ProtoMessage() {}
 
 func (x *ActivityListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[4]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -770,7 +924,7 @@ func (x *ActivityListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityListReply.ProtoReflect.Descriptor instead.
 func (*ActivityListReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{4}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ActivityListReply) GetData() []*ActivityRowsItem {
@@ -818,7 +972,7 @@ type OneActivityRequest struct {
 
 func (x *OneActivityRequest) Reset() {
 	*x = OneActivityRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[5]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -830,7 +984,7 @@ func (x *OneActivityRequest) String() string {
 func (*OneActivityRequest) ProtoMessage() {}
 
 func (x *OneActivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[5]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -843,7 +997,7 @@ func (x *OneActivityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneActivityRequest.ProtoReflect.Descriptor instead.
 func (*OneActivityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{5}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *OneActivityRequest) GetId() string {
@@ -862,7 +1016,7 @@ type MultiActivityRequest struct {
 
 func (x *MultiActivityRequest) Reset() {
 	*x = MultiActivityRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[6]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -874,7 +1028,7 @@ func (x *MultiActivityRequest) String() string {
 func (*MultiActivityRequest) ProtoMessage() {}
 
 func (x *MultiActivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[6]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -887,7 +1041,7 @@ func (x *MultiActivityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiActivityRequest.ProtoReflect.Descriptor instead.
 func (*MultiActivityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{6}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *MultiActivityRequest) GetIds() []string {
@@ -915,6 +1069,8 @@ type AddActivityRequest struct {
 	CanSignup *bool `protobuf:"varint,8,opt,name=canSignup,proto3,oneof" json:"canSignup,omitempty"`
 	// 跳转链接
 	JumpURL *string `protobuf:"bytes,9,opt,name=jumpURL,proto3,oneof" json:"jumpURL,omitempty"`
+	// 提交时需要登录
+	NeedLogin *bool `protobuf:"varint,10,opt,name=needLogin,proto3,oneof" json:"needLogin,omitempty"`
 	// 开关
 	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
 	// 备注
@@ -933,8 +1089,10 @@ type AddActivityRequest struct {
 	SubTitle *string `protobuf:"bytes,222,opt,name=subTitle,proto3,oneof" json:"subTitle,omitempty"`
 	// 附件
 	Attachments []*v1.FileAttachment `protobuf:"bytes,223,rep,name=attachments,proto3" json:"attachments,omitempty"`
-	// 本租户员工参与范围 取值:none,internal
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
 	// 成员门户动作准入模式 取值:none,public,internal,identity
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -959,7 +1117,7 @@ type AddActivityRequest struct {
 
 func (x *AddActivityRequest) Reset() {
 	*x = AddActivityRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[7]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -971,7 +1129,7 @@ func (x *AddActivityRequest) String() string {
 func (*AddActivityRequest) ProtoMessage() {}
 
 func (x *AddActivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[7]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -984,7 +1142,7 @@ func (x *AddActivityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddActivityRequest.ProtoReflect.Descriptor instead.
 func (*AddActivityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{7}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *AddActivityRequest) GetCategoryIDs() []string {
@@ -1041,6 +1199,13 @@ func (x *AddActivityRequest) GetJumpURL() string {
 		return *x.JumpURL
 	}
 	return ""
+}
+
+func (x *AddActivityRequest) GetNeedLogin() bool {
+	if x != nil && x.NeedLogin != nil {
+		return *x.NeedLogin
+	}
+	return false
 }
 
 func (x *AddActivityRequest) GetSwitch() bool {
@@ -1111,6 +1276,13 @@ func (x *AddActivityRequest) GetVisibilityScope() string {
 		return *x.VisibilityScope
 	}
 	return ""
+}
+
+func (x *AddActivityRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
 }
 
 func (x *AddActivityRequest) GetMemberScope() string {
@@ -1185,7 +1357,7 @@ type BatchAddActivityRequest struct {
 
 func (x *BatchAddActivityRequest) Reset() {
 	*x = BatchAddActivityRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[8]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1197,7 +1369,7 @@ func (x *BatchAddActivityRequest) String() string {
 func (*BatchAddActivityRequest) ProtoMessage() {}
 
 func (x *BatchAddActivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[8]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1210,7 +1382,7 @@ func (x *BatchAddActivityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddActivityRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddActivityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{8}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *BatchAddActivityRequest) GetData() []*AddActivityRequest {
@@ -1244,6 +1416,8 @@ type EditActivityRequest struct {
 	CanSignup *bool `protobuf:"varint,8,opt,name=canSignup,proto3,oneof" json:"canSignup,omitempty"`
 	// 跳转链接
 	JumpURL *string `protobuf:"bytes,9,opt,name=jumpURL,proto3,oneof" json:"jumpURL,omitempty"`
+	// 提交时需要登录
+	NeedLogin *bool `protobuf:"varint,10,opt,name=needLogin,proto3,oneof" json:"needLogin,omitempty"`
 	// 开关
 	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
 	// 备注
@@ -1264,8 +1438,12 @@ type EditActivityRequest struct {
 	Attachments []*v1.FileAttachment `protobuf:"bytes,223,rep,name=attachments,proto3" json:"attachments,omitempty"`
 	// 附件 为空时忽略更新
 	AttachmentsIgnoreUpdateIfEmpty bool `protobuf:"varint,4961,opt,name=attachmentsIgnoreUpdateIfEmpty,proto3" json:"attachmentsIgnoreUpdateIfEmpty,omitempty"`
-	// 本租户员工参与范围 取值:none,internal
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	// 可见租户 为空时忽略更新
+	VisibleTenantsIgnoreUpdateIfEmpty bool `protobuf:"varint,5141,opt,name=visibleTenantsIgnoreUpdateIfEmpty,proto3" json:"visibleTenantsIgnoreUpdateIfEmpty,omitempty"`
 	// 成员门户动作准入模式 取值:none,public,internal,identity
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -1306,7 +1484,7 @@ type EditActivityRequest struct {
 
 func (x *EditActivityRequest) Reset() {
 	*x = EditActivityRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[9]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1318,7 +1496,7 @@ func (x *EditActivityRequest) String() string {
 func (*EditActivityRequest) ProtoMessage() {}
 
 func (x *EditActivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[9]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1331,7 +1509,7 @@ func (x *EditActivityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditActivityRequest.ProtoReflect.Descriptor instead.
 func (*EditActivityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{9}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *EditActivityRequest) GetId() string {
@@ -1411,6 +1589,13 @@ func (x *EditActivityRequest) GetJumpURL() string {
 	return ""
 }
 
+func (x *EditActivityRequest) GetNeedLogin() bool {
+	if x != nil && x.NeedLogin != nil {
+		return *x.NeedLogin
+	}
+	return false
+}
+
 func (x *EditActivityRequest) GetSwitch() bool {
 	if x != nil && x.Switch != nil {
 		return *x.Switch
@@ -1486,6 +1671,20 @@ func (x *EditActivityRequest) GetVisibilityScope() string {
 		return *x.VisibilityScope
 	}
 	return ""
+}
+
+func (x *EditActivityRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *EditActivityRequest) GetVisibleTenantsIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.VisibleTenantsIgnoreUpdateIfEmpty
+	}
+	return false
 }
 
 func (x *EditActivityRequest) GetMemberScope() string {
@@ -1616,7 +1815,7 @@ type BatchEditActivityRequest struct {
 
 func (x *BatchEditActivityRequest) Reset() {
 	*x = BatchEditActivityRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[10]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1628,7 +1827,7 @@ func (x *BatchEditActivityRequest) String() string {
 func (*BatchEditActivityRequest) ProtoMessage() {}
 
 func (x *BatchEditActivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[10]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1641,7 +1840,7 @@ func (x *BatchEditActivityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditActivityRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditActivityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{10}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *BatchEditActivityRequest) GetData() []*EditActivityRequest {
@@ -1651,7 +1850,7 @@ func (x *BatchEditActivityRequest) GetData() []*EditActivityRequest {
 	return nil
 }
 
-type ListActivityRequest struct {
+type QueryActivityRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
@@ -1671,6 +1870,8 @@ type ListActivityRequest struct {
 	CanSignup *bool `protobuf:"varint,8,opt,name=canSignup,proto3,oneof" json:"canSignup,omitempty"`
 	// 跳转链接
 	JumpURL *string `protobuf:"bytes,9,opt,name=jumpURL,proto3,oneof" json:"jumpURL,omitempty"`
+	// 提交时需要登录
+	NeedLogin *bool `protobuf:"varint,10,opt,name=needLogin,proto3,oneof" json:"needLogin,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -1685,8 +1886,10 @@ type ListActivityRequest struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	// 本租户员工参与范围 取值:none,internal
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
 	// 成员门户动作准入模式 取值:none,public,internal,identity
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -1751,6 +1954,606 @@ type ListActivityRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
+	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
+	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
+	// 可见租户 包含且
+	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
+	// 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+	MemberScopeIn []string `protobuf:"bytes,5521,rep,name=memberScopeIn,proto3" json:"memberScopeIn,omitempty"`
+	// 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+	MemberScopeNotIn []string `protobuf:"bytes,5522,rep,name=memberScopeNotIn,proto3" json:"memberScopeNotIn,omitempty"`
+	// 允许的成员当前身份代码 包含且
+	IdentityCodesAnd []string `protobuf:"bytes,5549,rep,name=identityCodesAnd,proto3" json:"identityCodesAnd,omitempty"`
+	// 国际化标题 模糊匹配
+	TitleI18NLike map[string]string `protobuf:"bytes,6587,rep,name=titleI18nLike,proto3" json:"titleI18nLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化标题 模糊不匹配
+	TitleI18NNotLike map[string]string `protobuf:"bytes,6588,rep,name=titleI18nNotLike,proto3" json:"titleI18nNotLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 条数
+	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	// 偏移数
+	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryActivityRequest) Reset() {
+	*x = QueryActivityRequest{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryActivityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryActivityRequest) ProtoMessage() {}
+
+func (x *QueryActivityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryActivityRequest.ProtoReflect.Descriptor instead.
+func (*QueryActivityRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *QueryActivityRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetCategoryIDs() []string {
+	if x != nil {
+		return x.CategoryIDs
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetStartDate() int64 {
+	if x != nil && x.StartDate != nil {
+		return *x.StartDate
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetEndDate() int64 {
+	if x != nil && x.EndDate != nil {
+		return *x.EndDate
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetSchemaVersionID() string {
+	if x != nil && x.SchemaVersionID != nil {
+		return *x.SchemaVersionID
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetPlace() string {
+	if x != nil && x.Place != nil {
+		return *x.Place
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetPlaceI18N() map[string]string {
+	if x != nil {
+		return x.PlaceI18N
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetCanSignup() bool {
+	if x != nil && x.CanSignup != nil {
+		return *x.CanSignup
+	}
+	return false
+}
+
+func (x *QueryActivityRequest) GetJumpURL() string {
+	if x != nil && x.JumpURL != nil {
+		return *x.JumpURL
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetNeedLogin() bool {
+	if x != nil && x.NeedLogin != nil {
+		return *x.NeedLogin
+	}
+	return false
+}
+
+func (x *QueryActivityRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *QueryActivityRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetTitleI18N() map[string]string {
+	if x != nil {
+		return x.TitleI18N
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetCategoryIDsAnd() []string {
+	if x != nil {
+		return x.CategoryIDsAnd
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetStartDateGt() int64 {
+	if x != nil && x.StartDateGt != nil {
+		return *x.StartDateGt
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetStartDateGte() int64 {
+	if x != nil && x.StartDateGte != nil {
+		return *x.StartDateGte
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetStartDateLt() int64 {
+	if x != nil && x.StartDateLt != nil {
+		return *x.StartDateLt
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetStartDateLte() int64 {
+	if x != nil && x.StartDateLte != nil {
+		return *x.StartDateLte
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetEndDateGt() int64 {
+	if x != nil && x.EndDateGt != nil {
+		return *x.EndDateGt
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetEndDateGte() int64 {
+	if x != nil && x.EndDateGte != nil {
+		return *x.EndDateGte
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetEndDateLt() int64 {
+	if x != nil && x.EndDateLt != nil {
+		return *x.EndDateLt
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetEndDateLte() int64 {
+	if x != nil && x.EndDateLte != nil {
+		return *x.EndDateLte
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetTitleLike() string {
+	if x != nil && x.TitleLike != nil {
+		return *x.TitleLike
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetTitleNotLike() string {
+	if x != nil && x.TitleNotLike != nil {
+		return *x.TitleNotLike
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *QueryActivityRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetVisibilityScopeIn() []string {
+	if x != nil {
+		return x.VisibilityScopeIn
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetVisibilityScopeNotIn() []string {
+	if x != nil {
+		return x.VisibilityScopeNotIn
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetVisibleTenantsAnd() []string {
+	if x != nil {
+		return x.VisibleTenantsAnd
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetMemberScopeIn() []string {
+	if x != nil {
+		return x.MemberScopeIn
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetMemberScopeNotIn() []string {
+	if x != nil {
+		return x.MemberScopeNotIn
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetIdentityCodesAnd() []string {
+	if x != nil {
+		return x.IdentityCodesAnd
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetTitleI18NLike() map[string]string {
+	if x != nil {
+		return x.TitleI18NLike
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetTitleI18NNotLike() map[string]string {
+	if x != nil {
+		return x.TitleI18NNotLike
+	}
+	return nil
+}
+
+func (x *QueryActivityRequest) GetLimit() int32 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *QueryActivityRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+type ListActivityRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 分类
+	CategoryIDs []string `protobuf:"bytes,2,rep,name=categoryIDs,proto3" json:"categoryIDs,omitempty"`
+	// 开始日期
+	StartDate *int64 `protobuf:"varint,3,opt,name=startDate,proto3,oneof" json:"startDate,omitempty"`
+	// 结束日期
+	EndDate *int64 `protobuf:"varint,4,opt,name=endDate,proto3,oneof" json:"endDate,omitempty"`
+	// 填写时使用的运营 Schema 发布版本
+	SchemaVersionID *string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3,oneof" json:"schemaVersionID,omitempty"`
+	// 活动地点
+	Place *string `protobuf:"bytes,6,opt,name=place,proto3,oneof" json:"place,omitempty"`
+	// 国际化地点
+	PlaceI18N map[string]string `protobuf:"bytes,7,rep,name=placeI18n,proto3" json:"placeI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 是否可报名
+	CanSignup *bool `protobuf:"varint,8,opt,name=canSignup,proto3,oneof" json:"canSignup,omitempty"`
+	// 跳转链接
+	JumpURL *string `protobuf:"bytes,9,opt,name=jumpURL,proto3,oneof" json:"jumpURL,omitempty"`
+	// 提交时需要登录
+	NeedLogin *bool `protobuf:"varint,10,opt,name=needLogin,proto3,oneof" json:"needLogin,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 开关
+	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 标题
+	Title *string `protobuf:"bytes,219,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 租户可见范围 取值:internal,cross,public,none
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	// 国际化标题
+	TitleI18N map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 分类 包含且
+	CategoryIDsAnd []string `protobuf:"bytes,549,rep,name=categoryIDsAnd,proto3" json:"categoryIDsAnd,omitempty"`
+	// 开始日期 大于
+	StartDateGt *int64 `protobuf:"varint,563,opt,name=startDateGt,proto3,oneof" json:"startDateGt,omitempty"`
+	// 开始日期 大于等于
+	StartDateGte *int64 `protobuf:"varint,564,opt,name=startDateGte,proto3,oneof" json:"startDateGte,omitempty"`
+	// 开始日期 小于
+	StartDateLt *int64 `protobuf:"varint,565,opt,name=startDateLt,proto3,oneof" json:"startDateLt,omitempty"`
+	// 开始日期 小于等于
+	StartDateLte *int64 `protobuf:"varint,566,opt,name=startDateLte,proto3,oneof" json:"startDateLte,omitempty"`
+	// 结束日期 大于
+	EndDateGt *int64 `protobuf:"varint,583,opt,name=endDateGt,proto3,oneof" json:"endDateGt,omitempty"`
+	// 结束日期 大于等于
+	EndDateGte *int64 `protobuf:"varint,584,opt,name=endDateGte,proto3,oneof" json:"endDateGte,omitempty"`
+	// 结束日期 小于
+	EndDateLt *int64 `protobuf:"varint,585,opt,name=endDateLt,proto3,oneof" json:"endDateLt,omitempty"`
+	// 结束日期 小于等于
+	EndDateLte *int64 `protobuf:"varint,586,opt,name=endDateLte,proto3,oneof" json:"endDateLte,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 标题 模糊匹配
+	TitleLike *string `protobuf:"bytes,4887,opt,name=titleLike,proto3,oneof" json:"titleLike,omitempty"`
+	// 标题 模糊不匹配
+	TitleNotLike *string `protobuf:"bytes,4888,opt,name=titleNotLike,proto3,oneof" json:"titleNotLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
+	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
+	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
+	// 可见租户 包含且
+	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
 	// 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
 	MemberScopeIn []string `protobuf:"bytes,5521,rep,name=memberScopeIn,proto3" json:"memberScopeIn,omitempty"`
 	// 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
@@ -1773,7 +2576,7 @@ type ListActivityRequest struct {
 
 func (x *ListActivityRequest) Reset() {
 	*x = ListActivityRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[11]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1785,7 +2588,7 @@ func (x *ListActivityRequest) String() string {
 func (*ListActivityRequest) ProtoMessage() {}
 
 func (x *ListActivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[11]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1798,7 +2601,7 @@ func (x *ListActivityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListActivityRequest.ProtoReflect.Descriptor instead.
 func (*ListActivityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{11}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ListActivityRequest) GetId() string {
@@ -1864,6 +2667,13 @@ func (x *ListActivityRequest) GetJumpURL() string {
 	return ""
 }
 
+func (x *ListActivityRequest) GetNeedLogin() bool {
+	if x != nil && x.NeedLogin != nil {
+		return *x.NeedLogin
+	}
+	return false
+}
+
 func (x *ListActivityRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -1918,6 +2728,13 @@ func (x *ListActivityRequest) GetVisibilityScope() string {
 		return *x.VisibilityScope
 	}
 	return ""
+}
+
+func (x *ListActivityRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
 }
 
 func (x *ListActivityRequest) GetMemberScope() string {
@@ -2144,6 +2961,27 @@ func (x *ListActivityRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *ListActivityRequest) GetVisibilityScopeIn() []string {
+	if x != nil {
+		return x.VisibilityScopeIn
+	}
+	return nil
+}
+
+func (x *ListActivityRequest) GetVisibilityScopeNotIn() []string {
+	if x != nil {
+		return x.VisibilityScopeNotIn
+	}
+	return nil
+}
+
+func (x *ListActivityRequest) GetVisibleTenantsAnd() []string {
+	if x != nil {
+		return x.VisibleTenantsAnd
+	}
+	return nil
+}
+
 func (x *ListActivityRequest) GetMemberScopeIn() []string {
 	if x != nil {
 		return x.MemberScopeIn
@@ -2200,6 +3038,61 @@ func (x *ListActivityRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+// 恢复活动分类归档请求
+type RestoreActivityCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose       string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreActivityCategoryRequest) Reset() {
+	*x = RestoreActivityCategoryRequest{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreActivityCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreActivityCategoryRequest) ProtoMessage() {}
+
+func (x *RestoreActivityCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreActivityCategoryRequest.ProtoReflect.Descriptor instead.
+func (*RestoreActivityCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *RestoreActivityCategoryRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreActivityCategoryRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
 type ActivityCategoryDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -2230,6 +3123,10 @@ type ActivityCategoryDetailReply struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 租户可见范围
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
 	// 成员门户动作准入模式
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -2246,7 +3143,7 @@ type ActivityCategoryDetailReply struct {
 
 func (x *ActivityCategoryDetailReply) Reset() {
 	*x = ActivityCategoryDetailReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[12]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2258,7 +3155,7 @@ func (x *ActivityCategoryDetailReply) String() string {
 func (*ActivityCategoryDetailReply) ProtoMessage() {}
 
 func (x *ActivityCategoryDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[12]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2271,7 +3168,7 @@ func (x *ActivityCategoryDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityCategoryDetailReply.ProtoReflect.Descriptor instead.
 func (*ActivityCategoryDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{12}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ActivityCategoryDetailReply) GetId() string {
@@ -2372,6 +3269,20 @@ func (x *ActivityCategoryDetailReply) GetUpdaterByStaff() string {
 	return ""
 }
 
+func (x *ActivityCategoryDetailReply) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *ActivityCategoryDetailReply) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
 func (x *ActivityCategoryDetailReply) GetMemberScope() string {
 	if x != nil && x.MemberScope != nil {
 		return *x.MemberScope
@@ -2416,7 +3327,7 @@ type ActivityCategoryMultiReply struct {
 
 func (x *ActivityCategoryMultiReply) Reset() {
 	*x = ActivityCategoryMultiReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[13]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2428,7 +3339,7 @@ func (x *ActivityCategoryMultiReply) String() string {
 func (*ActivityCategoryMultiReply) ProtoMessage() {}
 
 func (x *ActivityCategoryMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[13]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2441,7 +3352,7 @@ func (x *ActivityCategoryMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityCategoryMultiReply.ProtoReflect.Descriptor instead.
 func (*ActivityCategoryMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{13}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ActivityCategoryMultiReply) GetData() []*ActivityCategoryDetailReply {
@@ -2469,7 +3380,7 @@ type ActivityCategoryListReply struct {
 
 func (x *ActivityCategoryListReply) Reset() {
 	*x = ActivityCategoryListReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[14]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2481,7 +3392,7 @@ func (x *ActivityCategoryListReply) String() string {
 func (*ActivityCategoryListReply) ProtoMessage() {}
 
 func (x *ActivityCategoryListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[14]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2494,7 +3405,7 @@ func (x *ActivityCategoryListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivityCategoryListReply.ProtoReflect.Descriptor instead.
 func (*ActivityCategoryListReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{14}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ActivityCategoryListReply) GetData() []*ActivityCategoryDetailReply {
@@ -2532,6 +3443,285 @@ func (x *ActivityCategoryListReply) GetTotalPages() int32 {
 	return 0
 }
 
+type ActivityCategoryTreeItem struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 名称
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 父级ID
+	ParentID *string `protobuf:"bytes,3,opt,name=parentID,proto3,oneof" json:"parentID,omitempty"`
+	// 排序
+	Sort *int32 `protobuf:"varint,4,opt,name=sort,proto3,oneof" json:"sort,omitempty"`
+	// 国际化名称
+	NameI18N map[string]string `protobuf:"bytes,21,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 开关
+	Switch bool `protobuf:"varint,213,opt,name=switch,proto3" json:"switch,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 扩展信息
+	Extra *structpb.Struct `protobuf:"bytes,215,opt,name=extra,proto3" json:"extra,omitempty"`
+	// 简介
+	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
+	// 封面
+	Cover *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 租户可见范围
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	// 成员门户动作准入模式
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	// 国际化扩展信息
+	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化简介
+	SummaryI18N map[string]string `protobuf:"bytes,302,rep,name=summaryI18n,proto3" json:"summaryI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化封面
+	CoverI18N map[string]string `protobuf:"bytes,303,rep,name=coverI18n,proto3" json:"coverI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 树的子节点
+	Children      []*ActivityCategoryTreeItem `protobuf:"bytes,101,rep,name=children,proto3" json:"children,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ActivityCategoryTreeItem) Reset() {
+	*x = ActivityCategoryTreeItem{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActivityCategoryTreeItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActivityCategoryTreeItem) ProtoMessage() {}
+
+func (x *ActivityCategoryTreeItem) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActivityCategoryTreeItem.ProtoReflect.Descriptor instead.
+func (*ActivityCategoryTreeItem) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ActivityCategoryTreeItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ActivityCategoryTreeItem) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ActivityCategoryTreeItem) GetParentID() string {
+	if x != nil && x.ParentID != nil {
+		return *x.ParentID
+	}
+	return ""
+}
+
+func (x *ActivityCategoryTreeItem) GetSort() int32 {
+	if x != nil && x.Sort != nil {
+		return *x.Sort
+	}
+	return 0
+}
+
+func (x *ActivityCategoryTreeItem) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *ActivityCategoryTreeItem) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *ActivityCategoryTreeItem) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *ActivityCategoryTreeItem) GetSwitch() bool {
+	if x != nil {
+		return x.Switch
+	}
+	return false
+}
+
+func (x *ActivityCategoryTreeItem) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *ActivityCategoryTreeItem) GetExtra() *structpb.Struct {
+	if x != nil {
+		return x.Extra
+	}
+	return nil
+}
+
+func (x *ActivityCategoryTreeItem) GetSummary() string {
+	if x != nil && x.Summary != nil {
+		return *x.Summary
+	}
+	return ""
+}
+
+func (x *ActivityCategoryTreeItem) GetCover() string {
+	if x != nil && x.Cover != nil {
+		return *x.Cover
+	}
+	return ""
+}
+
+func (x *ActivityCategoryTreeItem) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *ActivityCategoryTreeItem) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *ActivityCategoryTreeItem) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *ActivityCategoryTreeItem) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *ActivityCategoryTreeItem) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *ActivityCategoryTreeItem) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *ActivityCategoryTreeItem) GetExtraI18N() map[string]*structpb.Struct {
+	if x != nil {
+		return x.ExtraI18N
+	}
+	return nil
+}
+
+func (x *ActivityCategoryTreeItem) GetSummaryI18N() map[string]string {
+	if x != nil {
+		return x.SummaryI18N
+	}
+	return nil
+}
+
+func (x *ActivityCategoryTreeItem) GetCoverI18N() map[string]string {
+	if x != nil {
+		return x.CoverI18N
+	}
+	return nil
+}
+
+func (x *ActivityCategoryTreeItem) GetChildren() []*ActivityCategoryTreeItem {
+	if x != nil {
+		return x.Children
+	}
+	return nil
+}
+
+type ActivityCategoryTreeReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data          []*ActivityCategoryTreeItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ActivityCategoryTreeReply) Reset() {
+	*x = ActivityCategoryTreeReply{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ActivityCategoryTreeReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ActivityCategoryTreeReply) ProtoMessage() {}
+
+func (x *ActivityCategoryTreeReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ActivityCategoryTreeReply.ProtoReflect.Descriptor instead.
+func (*ActivityCategoryTreeReply) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *ActivityCategoryTreeReply) GetData() []*ActivityCategoryTreeItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
 type OneActivityCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -2542,7 +3732,7 @@ type OneActivityCategoryRequest struct {
 
 func (x *OneActivityCategoryRequest) Reset() {
 	*x = OneActivityCategoryRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[15]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2554,7 +3744,7 @@ func (x *OneActivityCategoryRequest) String() string {
 func (*OneActivityCategoryRequest) ProtoMessage() {}
 
 func (x *OneActivityCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[15]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2567,7 +3757,7 @@ func (x *OneActivityCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneActivityCategoryRequest.ProtoReflect.Descriptor instead.
 func (*OneActivityCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{15}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *OneActivityCategoryRequest) GetId() string {
@@ -2586,7 +3776,7 @@ type MultiActivityCategoryRequest struct {
 
 func (x *MultiActivityCategoryRequest) Reset() {
 	*x = MultiActivityCategoryRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[16]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2598,7 +3788,7 @@ func (x *MultiActivityCategoryRequest) String() string {
 func (*MultiActivityCategoryRequest) ProtoMessage() {}
 
 func (x *MultiActivityCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[16]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2611,7 +3801,7 @@ func (x *MultiActivityCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiActivityCategoryRequest.ProtoReflect.Descriptor instead.
 func (*MultiActivityCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{16}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *MultiActivityCategoryRequest) GetIds() []string {
@@ -2641,6 +3831,10 @@ type AddActivityCategoryRequest struct {
 	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
 	// 封面
 	Cover *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	// 租户可见范围 取值:internal,cross,public,none
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
 	// 成员门户动作准入模式 取值:none,public,internal,identity
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -2657,7 +3851,7 @@ type AddActivityCategoryRequest struct {
 
 func (x *AddActivityCategoryRequest) Reset() {
 	*x = AddActivityCategoryRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2669,7 +3863,7 @@ func (x *AddActivityCategoryRequest) String() string {
 func (*AddActivityCategoryRequest) ProtoMessage() {}
 
 func (x *AddActivityCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2682,7 +3876,7 @@ func (x *AddActivityCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddActivityCategoryRequest.ProtoReflect.Descriptor instead.
 func (*AddActivityCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{17}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AddActivityCategoryRequest) GetName() string {
@@ -2748,6 +3942,20 @@ func (x *AddActivityCategoryRequest) GetCover() string {
 	return ""
 }
 
+func (x *AddActivityCategoryRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *AddActivityCategoryRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
 func (x *AddActivityCategoryRequest) GetMemberScope() string {
 	if x != nil && x.MemberScope != nil {
 		return *x.MemberScope
@@ -2792,7 +4000,7 @@ type BatchAddActivityCategoryRequest struct {
 
 func (x *BatchAddActivityCategoryRequest) Reset() {
 	*x = BatchAddActivityCategoryRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2804,7 +4012,7 @@ func (x *BatchAddActivityCategoryRequest) String() string {
 func (*BatchAddActivityCategoryRequest) ProtoMessage() {}
 
 func (x *BatchAddActivityCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2817,7 +4025,7 @@ func (x *BatchAddActivityCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddActivityCategoryRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddActivityCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{18}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *BatchAddActivityCategoryRequest) GetData() []*AddActivityCategoryRequest {
@@ -2851,6 +4059,12 @@ type EditActivityCategoryRequest struct {
 	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
 	// 封面
 	Cover *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	// 租户可见范围 取值:internal,cross,public,none
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	// 可见租户 为空时忽略更新
+	VisibleTenantsIgnoreUpdateIfEmpty bool `protobuf:"varint,5141,opt,name=visibleTenantsIgnoreUpdateIfEmpty,proto3" json:"visibleTenantsIgnoreUpdateIfEmpty,omitempty"`
 	// 成员门户动作准入模式 取值:none,public,internal,identity
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -2875,7 +4089,7 @@ type EditActivityCategoryRequest struct {
 
 func (x *EditActivityCategoryRequest) Reset() {
 	*x = EditActivityCategoryRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2887,7 +4101,7 @@ func (x *EditActivityCategoryRequest) String() string {
 func (*EditActivityCategoryRequest) ProtoMessage() {}
 
 func (x *EditActivityCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2900,7 +4114,7 @@ func (x *EditActivityCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditActivityCategoryRequest.ProtoReflect.Descriptor instead.
 func (*EditActivityCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{19}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *EditActivityCategoryRequest) GetId() string {
@@ -2980,6 +4194,27 @@ func (x *EditActivityCategoryRequest) GetCover() string {
 	return ""
 }
 
+func (x *EditActivityCategoryRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *EditActivityCategoryRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *EditActivityCategoryRequest) GetVisibleTenantsIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.VisibleTenantsIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
 func (x *EditActivityCategoryRequest) GetMemberScope() string {
 	if x != nil && x.MemberScope != nil {
 		return *x.MemberScope
@@ -3052,7 +4287,7 @@ type BatchEditActivityCategoryRequest struct {
 
 func (x *BatchEditActivityCategoryRequest) Reset() {
 	*x = BatchEditActivityCategoryRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3064,7 +4299,7 @@ func (x *BatchEditActivityCategoryRequest) String() string {
 func (*BatchEditActivityCategoryRequest) ProtoMessage() {}
 
 func (x *BatchEditActivityCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3077,7 +4312,7 @@ func (x *BatchEditActivityCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditActivityCategoryRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditActivityCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *BatchEditActivityCategoryRequest) GetData() []*EditActivityCategoryRequest {
@@ -3087,7 +4322,7 @@ func (x *BatchEditActivityCategoryRequest) GetData() []*EditActivityCategoryRequ
 	return nil
 }
 
-type ListActivityCategoryRequest struct {
+type QueryActivityCategoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
@@ -3111,6 +4346,10 @@ type ListActivityCategoryRequest struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 租户可见范围 取值:internal,cross,public,none
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
 	// 成员门户动作准入模式 取值:none,public,internal,identity
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -3157,6 +4396,453 @@ type ListActivityCategoryRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
+	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
+	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
+	// 可见租户 包含且
+	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
+	// 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+	MemberScopeIn []string `protobuf:"bytes,5521,rep,name=memberScopeIn,proto3" json:"memberScopeIn,omitempty"`
+	// 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+	MemberScopeNotIn []string `protobuf:"bytes,5522,rep,name=memberScopeNotIn,proto3" json:"memberScopeNotIn,omitempty"`
+	// 允许的成员当前身份代码 包含且
+	IdentityCodesAnd []string `protobuf:"bytes,5549,rep,name=identityCodesAnd,proto3" json:"identityCodesAnd,omitempty"`
+	// 条数
+	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	// 偏移数
+	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryActivityCategoryRequest) Reset() {
+	*x = QueryActivityCategoryRequest{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryActivityCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryActivityCategoryRequest) ProtoMessage() {}
+
+func (x *QueryActivityCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryActivityCategoryRequest.ProtoReflect.Descriptor instead.
+func (*QueryActivityCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *QueryActivityCategoryRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *QueryActivityCategoryRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *QueryActivityCategoryRequest) GetParentID() string {
+	if x != nil && x.ParentID != nil {
+		return *x.ParentID
+	}
+	return ""
+}
+
+func (x *QueryActivityCategoryRequest) GetSort() int32 {
+	if x != nil && x.Sort != nil {
+		return *x.Sort
+	}
+	return 0
+}
+
+func (x *QueryActivityCategoryRequest) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *QueryActivityCategoryRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *QueryActivityCategoryRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *QueryActivityCategoryRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *QueryActivityCategoryRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *QueryActivityCategoryRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *QueryActivityCategoryRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *QueryActivityCategoryRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *QueryActivityCategoryRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *QueryActivityCategoryRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *QueryActivityCategoryRequest) GetNameI18NLike() map[string]string {
+	if x != nil {
+		return x.NameI18NLike
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetNameI18NNotLike() map[string]string {
+	if x != nil {
+		return x.NameI18NNotLike
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryActivityCategoryRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryActivityCategoryRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryActivityCategoryRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryActivityCategoryRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryActivityCategoryRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryActivityCategoryRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryActivityCategoryRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryActivityCategoryRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *QueryActivityCategoryRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *QueryActivityCategoryRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *QueryActivityCategoryRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetVisibilityScopeIn() []string {
+	if x != nil {
+		return x.VisibilityScopeIn
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetVisibilityScopeNotIn() []string {
+	if x != nil {
+		return x.VisibilityScopeNotIn
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetVisibleTenantsAnd() []string {
+	if x != nil {
+		return x.VisibleTenantsAnd
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetMemberScopeIn() []string {
+	if x != nil {
+		return x.MemberScopeIn
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetMemberScopeNotIn() []string {
+	if x != nil {
+		return x.MemberScopeNotIn
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetIdentityCodesAnd() []string {
+	if x != nil {
+		return x.IdentityCodesAnd
+	}
+	return nil
+}
+
+func (x *QueryActivityCategoryRequest) GetLimit() int32 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+func (x *QueryActivityCategoryRequest) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *QueryActivityCategoryRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+type ListActivityCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 父级ID
+	ParentID *string `protobuf:"bytes,3,opt,name=parentID,proto3,oneof" json:"parentID,omitempty"`
+	// 排序
+	Sort *int32 `protobuf:"varint,4,opt,name=sort,proto3,oneof" json:"sort,omitempty"`
+	// 国际化名称
+	NameI18N map[string]string `protobuf:"bytes,21,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 开关
+	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 租户可见范围 取值:internal,cross,public,none
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 名称 模糊匹配
+	NameLike *string `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 国际化名称 模糊匹配
+	NameI18NLike map[string]string `protobuf:"bytes,927,rep,name=nameI18nLike,proto3" json:"nameI18nLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化名称 模糊不匹配
+	NameI18NNotLike map[string]string `protobuf:"bytes,928,rep,name=nameI18nNotLike,proto3" json:"nameI18nNotLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
+	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
+	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
+	// 可见租户 包含且
+	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
 	// 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
 	MemberScopeIn []string `protobuf:"bytes,5521,rep,name=memberScopeIn,proto3" json:"memberScopeIn,omitempty"`
 	// 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
@@ -3175,7 +4861,7 @@ type ListActivityCategoryRequest struct {
 
 func (x *ListActivityCategoryRequest) Reset() {
 	*x = ListActivityCategoryRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3187,7 +4873,7 @@ func (x *ListActivityCategoryRequest) String() string {
 func (*ListActivityCategoryRequest) ProtoMessage() {}
 
 func (x *ListActivityCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3200,7 +4886,7 @@ func (x *ListActivityCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListActivityCategoryRequest.ProtoReflect.Descriptor instead.
 func (*ListActivityCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{21}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ListActivityCategoryRequest) GetId() string {
@@ -3278,6 +4964,20 @@ func (x *ListActivityCategoryRequest) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *ListActivityCategoryRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *ListActivityCategoryRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
 }
 
 func (x *ListActivityCategoryRequest) GetMemberScope() string {
@@ -3441,6 +5141,27 @@ func (x *ListActivityCategoryRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *ListActivityCategoryRequest) GetVisibilityScopeIn() []string {
+	if x != nil {
+		return x.VisibilityScopeIn
+	}
+	return nil
+}
+
+func (x *ListActivityCategoryRequest) GetVisibilityScopeNotIn() []string {
+	if x != nil {
+		return x.VisibilityScopeNotIn
+	}
+	return nil
+}
+
+func (x *ListActivityCategoryRequest) GetVisibleTenantsAnd() []string {
+	if x != nil {
+		return x.VisibleTenantsAnd
+	}
+	return nil
+}
+
 func (x *ListActivityCategoryRequest) GetMemberScopeIn() []string {
 	if x != nil {
 		return x.MemberScopeIn
@@ -3483,12 +5204,489 @@ func (x *ListActivityCategoryRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+type AccessibleAllActivityCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 资源归属租户，省略时使用当前员工租户。
+	TenantID *string `protobuf:"bytes,1,opt,name=tenantID,proto3,oneof" json:"tenantID,omitempty"`
+	// 沿用标准全量查询的字段与排序。
+	Query         *AllActivityCategoryRequest `protobuf:"bytes,2,opt,name=query,proto3" json:"query,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccessibleAllActivityCategoryRequest) Reset() {
+	*x = AccessibleAllActivityCategoryRequest{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccessibleAllActivityCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccessibleAllActivityCategoryRequest) ProtoMessage() {}
+
+func (x *AccessibleAllActivityCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccessibleAllActivityCategoryRequest.ProtoReflect.Descriptor instead.
+func (*AccessibleAllActivityCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *AccessibleAllActivityCategoryRequest) GetTenantID() string {
+	if x != nil && x.TenantID != nil {
+		return *x.TenantID
+	}
+	return ""
+}
+
+func (x *AccessibleAllActivityCategoryRequest) GetQuery() *AllActivityCategoryRequest {
+	if x != nil {
+		return x.Query
+	}
+	return nil
+}
+
+type AllActivityCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 父级ID
+	ParentID *string `protobuf:"bytes,3,opt,name=parentID,proto3,oneof" json:"parentID,omitempty"`
+	// 排序
+	Sort *int32 `protobuf:"varint,4,opt,name=sort,proto3,oneof" json:"sort,omitempty"`
+	// 国际化名称
+	NameI18N map[string]string `protobuf:"bytes,21,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 开关
+	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 租户可见范围 取值:internal,cross,public,none
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 名称 模糊匹配
+	NameLike *string `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 国际化名称 模糊匹配
+	NameI18NLike map[string]string `protobuf:"bytes,927,rep,name=nameI18nLike,proto3" json:"nameI18nLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化名称 模糊不匹配
+	NameI18NNotLike map[string]string `protobuf:"bytes,928,rep,name=nameI18nNotLike,proto3" json:"nameI18nNotLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
+	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
+	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
+	// 可见租户 包含且
+	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
+	// 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+	MemberScopeIn []string `protobuf:"bytes,5521,rep,name=memberScopeIn,proto3" json:"memberScopeIn,omitempty"`
+	// 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+	MemberScopeNotIn []string `protobuf:"bytes,5522,rep,name=memberScopeNotIn,proto3" json:"memberScopeNotIn,omitempty"`
+	// 允许的成员当前身份代码 包含且
+	IdentityCodesAnd []string `protobuf:"bytes,5549,rep,name=identityCodesAnd,proto3" json:"identityCodesAnd,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AllActivityCategoryRequest) Reset() {
+	*x = AllActivityCategoryRequest{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AllActivityCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AllActivityCategoryRequest) ProtoMessage() {}
+
+func (x *AllActivityCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AllActivityCategoryRequest.ProtoReflect.Descriptor instead.
+func (*AllActivityCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *AllActivityCategoryRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AllActivityCategoryRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *AllActivityCategoryRequest) GetParentID() string {
+	if x != nil && x.ParentID != nil {
+		return *x.ParentID
+	}
+	return ""
+}
+
+func (x *AllActivityCategoryRequest) GetSort() int32 {
+	if x != nil && x.Sort != nil {
+		return *x.Sort
+	}
+	return 0
+}
+
+func (x *AllActivityCategoryRequest) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *AllActivityCategoryRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AllActivityCategoryRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *AllActivityCategoryRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *AllActivityCategoryRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *AllActivityCategoryRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *AllActivityCategoryRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *AllActivityCategoryRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *AllActivityCategoryRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *AllActivityCategoryRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *AllActivityCategoryRequest) GetNameI18NLike() map[string]string {
+	if x != nil {
+		return x.NameI18NLike
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetNameI18NNotLike() map[string]string {
+	if x != nil {
+		return x.NameI18NNotLike
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *AllActivityCategoryRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *AllActivityCategoryRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *AllActivityCategoryRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *AllActivityCategoryRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *AllActivityCategoryRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *AllActivityCategoryRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *AllActivityCategoryRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *AllActivityCategoryRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *AllActivityCategoryRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *AllActivityCategoryRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *AllActivityCategoryRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetVisibilityScopeIn() []string {
+	if x != nil {
+		return x.VisibilityScopeIn
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetVisibilityScopeNotIn() []string {
+	if x != nil {
+		return x.VisibilityScopeNotIn
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetVisibleTenantsAnd() []string {
+	if x != nil {
+		return x.VisibleTenantsAnd
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetMemberScopeIn() []string {
+	if x != nil {
+		return x.MemberScopeIn
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetMemberScopeNotIn() []string {
+	if x != nil {
+		return x.MemberScopeNotIn
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetIdentityCodesAnd() []string {
+	if x != nil {
+		return x.IdentityCodesAnd
+	}
+	return nil
+}
+
+func (x *AllActivityCategoryRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
 type ActivitySignupsDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 活动ID
-	ActivityID *string `protobuf:"bytes,2,opt,name=activityID,proto3,oneof" json:"activityID,omitempty"`
+	ActivityID string `protobuf:"bytes,2,opt,name=activityID,proto3" json:"activityID,omitempty"`
 	// 报名内容
 	Content *structpb.Struct `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
 	// 提交时的运营 Schema 版本
@@ -3498,18 +5696,20 @@ type ActivitySignupsDetailReply struct {
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 账号所属租户
-	ParticipantTenantID string `protobuf:"bytes,254,opt,name=participantTenantID,proto3" json:"participantTenantID,omitempty"`
+	ParticipantTenantID *string `protobuf:"bytes,254,opt,name=participantTenantID,proto3,oneof" json:"participantTenantID,omitempty"`
 	// 账号类型
-	ParticipantType string `protobuf:"bytes,255,opt,name=participantType,proto3" json:"participantType,omitempty"`
+	ParticipantType *string `protobuf:"bytes,255,opt,name=participantType,proto3,oneof" json:"participantType,omitempty"`
 	// 账号 ID
-	ParticipantID string `protobuf:"bytes,256,opt,name=participantID,proto3" json:"participantID,omitempty"`
+	ParticipantID *string `protobuf:"bytes,256,opt,name=participantID,proto3,oneof" json:"participantID,omitempty"`
+	// 提交时的版本
+	SchemaVersion *SchemaVersionDetailReply `protobuf:"bytes,31,opt,name=schemaVersion,proto3" json:"schemaVersion,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ActivitySignupsDetailReply) Reset() {
 	*x = ActivitySignupsDetailReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3521,7 +5721,7 @@ func (x *ActivitySignupsDetailReply) String() string {
 func (*ActivitySignupsDetailReply) ProtoMessage() {}
 
 func (x *ActivitySignupsDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3534,7 +5734,7 @@ func (x *ActivitySignupsDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivitySignupsDetailReply.ProtoReflect.Descriptor instead.
 func (*ActivitySignupsDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ActivitySignupsDetailReply) GetId() string {
@@ -3545,8 +5745,8 @@ func (x *ActivitySignupsDetailReply) GetId() string {
 }
 
 func (x *ActivitySignupsDetailReply) GetActivityID() string {
-	if x != nil && x.ActivityID != nil {
-		return *x.ActivityID
+	if x != nil {
+		return x.ActivityID
 	}
 	return ""
 }
@@ -3580,24 +5780,31 @@ func (x *ActivitySignupsDetailReply) GetCreateTime() int64 {
 }
 
 func (x *ActivitySignupsDetailReply) GetParticipantTenantID() string {
-	if x != nil {
-		return x.ParticipantTenantID
+	if x != nil && x.ParticipantTenantID != nil {
+		return *x.ParticipantTenantID
 	}
 	return ""
 }
 
 func (x *ActivitySignupsDetailReply) GetParticipantType() string {
-	if x != nil {
-		return x.ParticipantType
+	if x != nil && x.ParticipantType != nil {
+		return *x.ParticipantType
 	}
 	return ""
 }
 
 func (x *ActivitySignupsDetailReply) GetParticipantID() string {
-	if x != nil {
-		return x.ParticipantID
+	if x != nil && x.ParticipantID != nil {
+		return *x.ParticipantID
 	}
 	return ""
+}
+
+func (x *ActivitySignupsDetailReply) GetSchemaVersion() *SchemaVersionDetailReply {
+	if x != nil {
+		return x.SchemaVersion
+	}
+	return nil
 }
 
 type ActivitySignupsMultiReply struct {
@@ -3609,7 +5816,7 @@ type ActivitySignupsMultiReply struct {
 
 func (x *ActivitySignupsMultiReply) Reset() {
 	*x = ActivitySignupsMultiReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3621,7 +5828,7 @@ func (x *ActivitySignupsMultiReply) String() string {
 func (*ActivitySignupsMultiReply) ProtoMessage() {}
 
 func (x *ActivitySignupsMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3634,7 +5841,7 @@ func (x *ActivitySignupsMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivitySignupsMultiReply.ProtoReflect.Descriptor instead.
 func (*ActivitySignupsMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ActivitySignupsMultiReply) GetData() []*ActivitySignupsDetailReply {
@@ -3649,7 +5856,7 @@ type ActivitySignupsRowsItem struct {
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 活动ID
-	ActivityID *string `protobuf:"bytes,2,opt,name=activityID,proto3,oneof" json:"activityID,omitempty"`
+	ActivityID string `protobuf:"bytes,2,opt,name=activityID,proto3" json:"activityID,omitempty"`
 	// 提交时的运营 Schema 版本
 	SchemaVersionID string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3" json:"schemaVersionID,omitempty"`
 	// 提交时的成员身份代码
@@ -3657,18 +5864,18 @@ type ActivitySignupsRowsItem struct {
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 账号所属租户
-	ParticipantTenantID string `protobuf:"bytes,254,opt,name=participantTenantID,proto3" json:"participantTenantID,omitempty"`
+	ParticipantTenantID *string `protobuf:"bytes,254,opt,name=participantTenantID,proto3,oneof" json:"participantTenantID,omitempty"`
 	// 账号类型
-	ParticipantType string `protobuf:"bytes,255,opt,name=participantType,proto3" json:"participantType,omitempty"`
+	ParticipantType *string `protobuf:"bytes,255,opt,name=participantType,proto3,oneof" json:"participantType,omitempty"`
 	// 账号 ID
-	ParticipantID string `protobuf:"bytes,256,opt,name=participantID,proto3" json:"participantID,omitempty"`
+	ParticipantID *string `protobuf:"bytes,256,opt,name=participantID,proto3,oneof" json:"participantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ActivitySignupsRowsItem) Reset() {
 	*x = ActivitySignupsRowsItem{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3680,7 +5887,7 @@ func (x *ActivitySignupsRowsItem) String() string {
 func (*ActivitySignupsRowsItem) ProtoMessage() {}
 
 func (x *ActivitySignupsRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3693,7 +5900,7 @@ func (x *ActivitySignupsRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivitySignupsRowsItem.ProtoReflect.Descriptor instead.
 func (*ActivitySignupsRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ActivitySignupsRowsItem) GetId() string {
@@ -3704,8 +5911,8 @@ func (x *ActivitySignupsRowsItem) GetId() string {
 }
 
 func (x *ActivitySignupsRowsItem) GetActivityID() string {
-	if x != nil && x.ActivityID != nil {
-		return *x.ActivityID
+	if x != nil {
+		return x.ActivityID
 	}
 	return ""
 }
@@ -3732,22 +5939,22 @@ func (x *ActivitySignupsRowsItem) GetCreateTime() int64 {
 }
 
 func (x *ActivitySignupsRowsItem) GetParticipantTenantID() string {
-	if x != nil {
-		return x.ParticipantTenantID
+	if x != nil && x.ParticipantTenantID != nil {
+		return *x.ParticipantTenantID
 	}
 	return ""
 }
 
 func (x *ActivitySignupsRowsItem) GetParticipantType() string {
-	if x != nil {
-		return x.ParticipantType
+	if x != nil && x.ParticipantType != nil {
+		return *x.ParticipantType
 	}
 	return ""
 }
 
 func (x *ActivitySignupsRowsItem) GetParticipantID() string {
-	if x != nil {
-		return x.ParticipantID
+	if x != nil && x.ParticipantID != nil {
+		return *x.ParticipantID
 	}
 	return ""
 }
@@ -3761,7 +5968,7 @@ type ActivitySignupsRowsReply struct {
 
 func (x *ActivitySignupsRowsReply) Reset() {
 	*x = ActivitySignupsRowsReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3773,7 +5980,7 @@ func (x *ActivitySignupsRowsReply) String() string {
 func (*ActivitySignupsRowsReply) ProtoMessage() {}
 
 func (x *ActivitySignupsRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3786,7 +5993,7 @@ func (x *ActivitySignupsRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivitySignupsRowsReply.ProtoReflect.Descriptor instead.
 func (*ActivitySignupsRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ActivitySignupsRowsReply) GetData() []*ActivitySignupsRowsItem {
@@ -3814,7 +6021,7 @@ type ActivitySignupsListReply struct {
 
 func (x *ActivitySignupsListReply) Reset() {
 	*x = ActivitySignupsListReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3826,7 +6033,7 @@ func (x *ActivitySignupsListReply) String() string {
 func (*ActivitySignupsListReply) ProtoMessage() {}
 
 func (x *ActivitySignupsListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3839,7 +6046,7 @@ func (x *ActivitySignupsListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivitySignupsListReply.ProtoReflect.Descriptor instead.
 func (*ActivitySignupsListReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ActivitySignupsListReply) GetData() []*ActivitySignupsRowsItem {
@@ -3887,7 +6094,7 @@ type OneActivitySignupsRequest struct {
 
 func (x *OneActivitySignupsRequest) Reset() {
 	*x = OneActivitySignupsRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3899,7 +6106,7 @@ func (x *OneActivitySignupsRequest) String() string {
 func (*OneActivitySignupsRequest) ProtoMessage() {}
 
 func (x *OneActivitySignupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3912,7 +6119,7 @@ func (x *OneActivitySignupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneActivitySignupsRequest.ProtoReflect.Descriptor instead.
 func (*OneActivitySignupsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *OneActivitySignupsRequest) GetId() string {
@@ -3931,7 +6138,7 @@ type MultiActivitySignupsRequest struct {
 
 func (x *MultiActivitySignupsRequest) Reset() {
 	*x = MultiActivitySignupsRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3943,7 +6150,7 @@ func (x *MultiActivitySignupsRequest) String() string {
 func (*MultiActivitySignupsRequest) ProtoMessage() {}
 
 func (x *MultiActivitySignupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3956,7 +6163,7 @@ func (x *MultiActivitySignupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiActivitySignupsRequest.ProtoReflect.Descriptor instead.
 func (*MultiActivitySignupsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *MultiActivitySignupsRequest) GetIds() []string {
@@ -4014,7 +6221,7 @@ type QueryActivitySignupsRequest struct {
 
 func (x *QueryActivitySignupsRequest) Reset() {
 	*x = QueryActivitySignupsRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4026,7 +6233,7 @@ func (x *QueryActivitySignupsRequest) String() string {
 func (*QueryActivitySignupsRequest) ProtoMessage() {}
 
 func (x *QueryActivitySignupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4039,7 +6246,7 @@ func (x *QueryActivitySignupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryActivitySignupsRequest.ProtoReflect.Descriptor instead.
 func (*QueryActivitySignupsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *QueryActivitySignupsRequest) GetId() string {
@@ -4230,7 +6437,7 @@ type ListActivitySignupsRequest struct {
 
 func (x *ListActivitySignupsRequest) Reset() {
 	*x = ListActivitySignupsRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4242,7 +6449,7 @@ func (x *ListActivitySignupsRequest) String() string {
 func (*ListActivitySignupsRequest) ProtoMessage() {}
 
 func (x *ListActivitySignupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4255,7 +6462,7 @@ func (x *ListActivitySignupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListActivitySignupsRequest.ProtoReflect.Descriptor instead.
 func (*ListActivitySignupsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ListActivitySignupsRequest) GetId() string {
@@ -4426,7 +6633,7 @@ type DataSchemaDetailReply struct {
 
 func (x *DataSchemaDetailReply) Reset() {
 	*x = DataSchemaDetailReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4438,7 +6645,7 @@ func (x *DataSchemaDetailReply) String() string {
 func (*DataSchemaDetailReply) ProtoMessage() {}
 
 func (x *DataSchemaDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4451,7 +6658,7 @@ func (x *DataSchemaDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaDetailReply.ProtoReflect.Descriptor instead.
 func (*DataSchemaDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *DataSchemaDetailReply) GetId() string {
@@ -4533,7 +6740,7 @@ type DataSchemaMultiReply struct {
 
 func (x *DataSchemaMultiReply) Reset() {
 	*x = DataSchemaMultiReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4545,7 +6752,7 @@ func (x *DataSchemaMultiReply) String() string {
 func (*DataSchemaMultiReply) ProtoMessage() {}
 
 func (x *DataSchemaMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4558,7 +6765,7 @@ func (x *DataSchemaMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaMultiReply.ProtoReflect.Descriptor instead.
 func (*DataSchemaMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *DataSchemaMultiReply) GetData() []*DataSchemaDetailReply {
@@ -4596,7 +6803,7 @@ type DataSchemaRowsItem struct {
 
 func (x *DataSchemaRowsItem) Reset() {
 	*x = DataSchemaRowsItem{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4608,7 +6815,7 @@ func (x *DataSchemaRowsItem) String() string {
 func (*DataSchemaRowsItem) ProtoMessage() {}
 
 func (x *DataSchemaRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4621,7 +6828,7 @@ func (x *DataSchemaRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaRowsItem.ProtoReflect.Descriptor instead.
 func (*DataSchemaRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *DataSchemaRowsItem) GetId() string {
@@ -4703,7 +6910,7 @@ type DataSchemaRowsReply struct {
 
 func (x *DataSchemaRowsReply) Reset() {
 	*x = DataSchemaRowsReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4715,7 +6922,7 @@ func (x *DataSchemaRowsReply) String() string {
 func (*DataSchemaRowsReply) ProtoMessage() {}
 
 func (x *DataSchemaRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4728,7 +6935,7 @@ func (x *DataSchemaRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaRowsReply.ProtoReflect.Descriptor instead.
 func (*DataSchemaRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *DataSchemaRowsReply) GetData() []*DataSchemaRowsItem {
@@ -4756,7 +6963,7 @@ type DataSchemaListReply struct {
 
 func (x *DataSchemaListReply) Reset() {
 	*x = DataSchemaListReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[35]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4768,7 +6975,7 @@ func (x *DataSchemaListReply) String() string {
 func (*DataSchemaListReply) ProtoMessage() {}
 
 func (x *DataSchemaListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[35]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4781,7 +6988,7 @@ func (x *DataSchemaListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaListReply.ProtoReflect.Descriptor instead.
 func (*DataSchemaListReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *DataSchemaListReply) GetData() []*DataSchemaRowsItem {
@@ -4829,7 +7036,7 @@ type OneDataSchemaRequest struct {
 
 func (x *OneDataSchemaRequest) Reset() {
 	*x = OneDataSchemaRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[36]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4841,7 +7048,7 @@ func (x *OneDataSchemaRequest) String() string {
 func (*OneDataSchemaRequest) ProtoMessage() {}
 
 func (x *OneDataSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[36]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4854,7 +7061,7 @@ func (x *OneDataSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneDataSchemaRequest.ProtoReflect.Descriptor instead.
 func (*OneDataSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{36}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *OneDataSchemaRequest) GetId() string {
@@ -4873,7 +7080,7 @@ type MultiDataSchemaRequest struct {
 
 func (x *MultiDataSchemaRequest) Reset() {
 	*x = MultiDataSchemaRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[37]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4885,7 +7092,7 @@ func (x *MultiDataSchemaRequest) String() string {
 func (*MultiDataSchemaRequest) ProtoMessage() {}
 
 func (x *MultiDataSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[37]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4898,7 +7105,7 @@ func (x *MultiDataSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiDataSchemaRequest.ProtoReflect.Descriptor instead.
 func (*MultiDataSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *MultiDataSchemaRequest) GetIds() []string {
@@ -4920,7 +7127,7 @@ type EditDataSchemaRequest struct {
 
 func (x *EditDataSchemaRequest) Reset() {
 	*x = EditDataSchemaRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[38]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4932,7 +7139,7 @@ func (x *EditDataSchemaRequest) String() string {
 func (*EditDataSchemaRequest) ProtoMessage() {}
 
 func (x *EditDataSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[38]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4945,7 +7152,7 @@ func (x *EditDataSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditDataSchemaRequest.ProtoReflect.Descriptor instead.
 func (*EditDataSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{38}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *EditDataSchemaRequest) GetId() string {
@@ -4962,28 +7169,87 @@ func (x *EditDataSchemaRequest) GetSwitch() bool {
 	return false
 }
 
-type BatchEditDataSchemaRequest struct {
-	state         protoimpl.MessageState   `protogen:"open.v1"`
-	Data          []*EditDataSchemaRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+type QueryDataSchemaRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 当前草稿版本 ID
+	DraftVersionID *string `protobuf:"bytes,2,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前发布版本 ID
+	PublishedVersionID *string `protobuf:"bytes,3,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 开关
+	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 当前草稿版本 ID 包含
+	DraftVersionIDIn []string `protobuf:"bytes,541,rep,name=draftVersionIDIn,proto3" json:"draftVersionIDIn,omitempty"`
+	// 当前发布版本 ID 包含
+	PublishedVersionIDIn []string `protobuf:"bytes,561,rep,name=publishedVersionIDIn,proto3" json:"publishedVersionIDIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 条数
+	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	// 偏移数
+	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *BatchEditDataSchemaRequest) Reset() {
-	*x = BatchEditDataSchemaRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[39]
+func (x *QueryDataSchemaRequest) Reset() {
+	*x = QueryDataSchemaRequest{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *BatchEditDataSchemaRequest) String() string {
+func (x *QueryDataSchemaRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*BatchEditDataSchemaRequest) ProtoMessage() {}
+func (*QueryDataSchemaRequest) ProtoMessage() {}
 
-func (x *BatchEditDataSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[39]
+func (x *QueryDataSchemaRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4994,14 +7260,217 @@ func (x *BatchEditDataSchemaRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use BatchEditDataSchemaRequest.ProtoReflect.Descriptor instead.
-func (*BatchEditDataSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{39}
+// Deprecated: Use QueryDataSchemaRequest.ProtoReflect.Descriptor instead.
+func (*QueryDataSchemaRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{47}
 }
 
-func (x *BatchEditDataSchemaRequest) GetData() []*EditDataSchemaRequest {
+func (x *QueryDataSchemaRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *QueryDataSchemaRequest) GetDraftVersionID() string {
+	if x != nil && x.DraftVersionID != nil {
+		return *x.DraftVersionID
+	}
+	return ""
+}
+
+func (x *QueryDataSchemaRequest) GetPublishedVersionID() string {
+	if x != nil && x.PublishedVersionID != nil {
+		return *x.PublishedVersionID
+	}
+	return ""
+}
+
+func (x *QueryDataSchemaRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *QueryDataSchemaRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *QueryDataSchemaRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *QueryDataSchemaRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *QueryDataSchemaRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *QueryDataSchemaRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *QueryDataSchemaRequest) GetIdIn() []string {
 	if x != nil {
-		return x.Data
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *QueryDataSchemaRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *QueryDataSchemaRequest) GetDraftVersionIDIn() []string {
+	if x != nil {
+		return x.DraftVersionIDIn
+	}
+	return nil
+}
+
+func (x *QueryDataSchemaRequest) GetPublishedVersionIDIn() []string {
+	if x != nil {
+		return x.PublishedVersionIDIn
+	}
+	return nil
+}
+
+func (x *QueryDataSchemaRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryDataSchemaRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryDataSchemaRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryDataSchemaRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryDataSchemaRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryDataSchemaRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryDataSchemaRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryDataSchemaRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryDataSchemaRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *QueryDataSchemaRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *QueryDataSchemaRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QueryDataSchemaRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *QueryDataSchemaRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *QueryDataSchemaRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QueryDataSchemaRequest) GetLimit() int32 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+func (x *QueryDataSchemaRequest) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *QueryDataSchemaRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
 	}
 	return nil
 }
@@ -5074,7 +7543,7 @@ type ListDataSchemaRequest struct {
 
 func (x *ListDataSchemaRequest) Reset() {
 	*x = ListDataSchemaRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[40]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5086,7 +7555,7 @@ func (x *ListDataSchemaRequest) String() string {
 func (*ListDataSchemaRequest) ProtoMessage() {}
 
 func (x *ListDataSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[40]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5099,7 +7568,7 @@ func (x *ListDataSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDataSchemaRequest.ProtoReflect.Descriptor instead.
 func (*ListDataSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{40}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ListDataSchemaRequest) GetId() string {
@@ -5326,7 +7795,7 @@ type DataSchemaDraftInput struct {
 
 func (x *DataSchemaDraftInput) Reset() {
 	*x = DataSchemaDraftInput{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[41]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5338,7 +7807,7 @@ func (x *DataSchemaDraftInput) String() string {
 func (*DataSchemaDraftInput) ProtoMessage() {}
 
 func (x *DataSchemaDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[41]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5351,7 +7820,7 @@ func (x *DataSchemaDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaDraftInput.ProtoReflect.Descriptor instead.
 func (*DataSchemaDraftInput) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{41}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *DataSchemaDraftInput) GetSchema() *structpb.Struct {
@@ -5389,7 +7858,7 @@ type AddDataSchemaRequest struct {
 
 func (x *AddDataSchemaRequest) Reset() {
 	*x = AddDataSchemaRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[42]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5401,7 +7870,7 @@ func (x *AddDataSchemaRequest) String() string {
 func (*AddDataSchemaRequest) ProtoMessage() {}
 
 func (x *AddDataSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[42]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5414,7 +7883,7 @@ func (x *AddDataSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddDataSchemaRequest.ProtoReflect.Descriptor instead.
 func (*AddDataSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{42}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *AddDataSchemaRequest) GetSwitch() bool {
@@ -5451,7 +7920,7 @@ type AddDataSchemaDraftRequest struct {
 
 func (x *AddDataSchemaDraftRequest) Reset() {
 	*x = AddDataSchemaDraftRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[43]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5463,7 +7932,7 @@ func (x *AddDataSchemaDraftRequest) String() string {
 func (*AddDataSchemaDraftRequest) ProtoMessage() {}
 
 func (x *AddDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[43]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5476,7 +7945,7 @@ func (x *AddDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddDataSchemaDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddDataSchemaDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{43}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *AddDataSchemaDraftRequest) GetId() string {
@@ -5520,7 +7989,7 @@ type EditDataSchemaDraftRequest struct {
 
 func (x *EditDataSchemaDraftRequest) Reset() {
 	*x = EditDataSchemaDraftRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[44]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5532,7 +8001,7 @@ func (x *EditDataSchemaDraftRequest) String() string {
 func (*EditDataSchemaDraftRequest) ProtoMessage() {}
 
 func (x *EditDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[44]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5545,7 +8014,7 @@ func (x *EditDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditDataSchemaDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditDataSchemaDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{44}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *EditDataSchemaDraftRequest) GetId() string {
@@ -5586,7 +8055,7 @@ type PublishDataSchemaDraftRequest struct {
 
 func (x *PublishDataSchemaDraftRequest) Reset() {
 	*x = PublishDataSchemaDraftRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[45]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5598,7 +8067,7 @@ func (x *PublishDataSchemaDraftRequest) String() string {
 func (*PublishDataSchemaDraftRequest) ProtoMessage() {}
 
 func (x *PublishDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[45]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5611,7 +8080,7 @@ func (x *PublishDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishDataSchemaDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishDataSchemaDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{45}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *PublishDataSchemaDraftRequest) GetId() string {
@@ -5638,7 +8107,7 @@ type DelDataSchemaDraftRequest struct {
 
 func (x *DelDataSchemaDraftRequest) Reset() {
 	*x = DelDataSchemaDraftRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[46]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5650,7 +8119,7 @@ func (x *DelDataSchemaDraftRequest) String() string {
 func (*DelDataSchemaDraftRequest) ProtoMessage() {}
 
 func (x *DelDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[46]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5663,7 +8132,7 @@ func (x *DelDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelDataSchemaDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelDataSchemaDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{46}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *DelDataSchemaDraftRequest) GetId() string {
@@ -5692,7 +8161,7 @@ type ActivateDataSchemaVersionRequest struct {
 
 func (x *ActivateDataSchemaVersionRequest) Reset() {
 	*x = ActivateDataSchemaVersionRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[47]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5704,7 +8173,7 @@ func (x *ActivateDataSchemaVersionRequest) String() string {
 func (*ActivateDataSchemaVersionRequest) ProtoMessage() {}
 
 func (x *ActivateDataSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[47]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5717,7 +8186,7 @@ func (x *ActivateDataSchemaVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateDataSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateDataSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{47}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ActivateDataSchemaVersionRequest) GetId() string {
@@ -5730,6 +8199,61 @@ func (x *ActivateDataSchemaVersionRequest) GetId() string {
 func (x *ActivateDataSchemaVersionRequest) GetExpectedPublishedVersionID() string {
 	if x != nil {
 		return x.ExpectedPublishedVersionID
+	}
+	return ""
+}
+
+// 恢复收集配置归档请求
+type RestoreFormConfRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose       string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreFormConfRequest) Reset() {
+	*x = RestoreFormConfRequest{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreFormConfRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreFormConfRequest) ProtoMessage() {}
+
+func (x *RestoreFormConfRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreFormConfRequest.ProtoReflect.Descriptor instead.
+func (*RestoreFormConfRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *RestoreFormConfRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreFormConfRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
 	}
 	return ""
 }
@@ -5748,7 +8272,7 @@ type FormConfDetailReply struct {
 	SchemaVersionID *string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3,oneof" json:"schemaVersionID,omitempty"`
 	// 允许提交次数 0 为不限制
 	SubmitLimit *int32 `protobuf:"varint,6,opt,name=submitLimit,proto3,oneof" json:"submitLimit,omitempty"`
-	// 是否需要登录
+	// 提交时需要登录
 	NeedLogin *bool `protobuf:"varint,7,opt,name=needLogin,proto3,oneof" json:"needLogin,omitempty"`
 	// 是否允许修改
 	AllowEdit *bool `protobuf:"varint,8,opt,name=allowEdit,proto3,oneof" json:"allowEdit,omitempty"`
@@ -5776,8 +8300,10 @@ type FormConfDetailReply struct {
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
 	// 附件
 	Attachments []*v1.FileAttachment `protobuf:"bytes,223,rep,name=attachments,proto3" json:"attachments,omitempty"`
-	// 本租户员工参与范围
+	// 租户可见范围
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
 	// 成员门户动作准入模式
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -5792,13 +8318,17 @@ type FormConfDetailReply struct {
 	TitleI18N map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化附件
 	AttachmentsI18N *structpb.Struct `protobuf:"bytes,307,opt,name=attachmentsI18n,proto3" json:"attachmentsI18n,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// 当前是否开放参与
+	Accepting *bool `protobuf:"varint,33,opt,name=accepting,proto3,oneof" json:"accepting,omitempty"`
+	// 参与时使用的版本
+	SchemaVersion *SchemaVersionDetailReply `protobuf:"bytes,32,opt,name=schemaVersion,proto3" json:"schemaVersion,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *FormConfDetailReply) Reset() {
 	*x = FormConfDetailReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[48]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5810,7 +8340,7 @@ func (x *FormConfDetailReply) String() string {
 func (*FormConfDetailReply) ProtoMessage() {}
 
 func (x *FormConfDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[48]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5823,7 +8353,7 @@ func (x *FormConfDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormConfDetailReply.ProtoReflect.Descriptor instead.
 func (*FormConfDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{48}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *FormConfDetailReply) GetId() string {
@@ -5973,6 +8503,13 @@ func (x *FormConfDetailReply) GetVisibilityScope() string {
 	return ""
 }
 
+func (x *FormConfDetailReply) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
 func (x *FormConfDetailReply) GetMemberScope() string {
 	if x != nil && x.MemberScope != nil {
 		return *x.MemberScope
@@ -6022,6 +8559,20 @@ func (x *FormConfDetailReply) GetAttachmentsI18N() *structpb.Struct {
 	return nil
 }
 
+func (x *FormConfDetailReply) GetAccepting() bool {
+	if x != nil && x.Accepting != nil {
+		return *x.Accepting
+	}
+	return false
+}
+
+func (x *FormConfDetailReply) GetSchemaVersion() *SchemaVersionDetailReply {
+	if x != nil {
+		return x.SchemaVersion
+	}
+	return nil
+}
+
 type FormConfMultiReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*FormConfDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -6031,7 +8582,7 @@ type FormConfMultiReply struct {
 
 func (x *FormConfMultiReply) Reset() {
 	*x = FormConfMultiReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[49]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6043,7 +8594,7 @@ func (x *FormConfMultiReply) String() string {
 func (*FormConfMultiReply) ProtoMessage() {}
 
 func (x *FormConfMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[49]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6056,7 +8607,7 @@ func (x *FormConfMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormConfMultiReply.ProtoReflect.Descriptor instead.
 func (*FormConfMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{49}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *FormConfMultiReply) GetData() []*FormConfDetailReply {
@@ -6080,7 +8631,7 @@ type FormConfRowsItem struct {
 	SchemaVersionID *string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3,oneof" json:"schemaVersionID,omitempty"`
 	// 允许提交次数 0 为不限制
 	SubmitLimit *int32 `protobuf:"varint,6,opt,name=submitLimit,proto3,oneof" json:"submitLimit,omitempty"`
-	// 是否需要登录
+	// 提交时需要登录
 	NeedLogin *bool `protobuf:"varint,7,opt,name=needLogin,proto3,oneof" json:"needLogin,omitempty"`
 	// 是否允许修改
 	AllowEdit *bool `protobuf:"varint,8,opt,name=allowEdit,proto3,oneof" json:"allowEdit,omitempty"`
@@ -6106,8 +8657,10 @@ type FormConfRowsItem struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	// 本租户员工参与范围
+	// 租户可见范围
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
 	// 成员门户动作准入模式
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -6126,7 +8679,7 @@ type FormConfRowsItem struct {
 
 func (x *FormConfRowsItem) Reset() {
 	*x = FormConfRowsItem{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[50]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6138,7 +8691,7 @@ func (x *FormConfRowsItem) String() string {
 func (*FormConfRowsItem) ProtoMessage() {}
 
 func (x *FormConfRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[50]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6151,7 +8704,7 @@ func (x *FormConfRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormConfRowsItem.ProtoReflect.Descriptor instead.
 func (*FormConfRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{50}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *FormConfRowsItem) GetId() string {
@@ -6294,6 +8847,13 @@ func (x *FormConfRowsItem) GetVisibilityScope() string {
 	return ""
 }
 
+func (x *FormConfRowsItem) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
 func (x *FormConfRowsItem) GetMemberScope() string {
 	if x != nil && x.MemberScope != nil {
 		return *x.MemberScope
@@ -6345,7 +8905,7 @@ type FormConfRowsReply struct {
 
 func (x *FormConfRowsReply) Reset() {
 	*x = FormConfRowsReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[51]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6357,7 +8917,7 @@ func (x *FormConfRowsReply) String() string {
 func (*FormConfRowsReply) ProtoMessage() {}
 
 func (x *FormConfRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[51]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6370,7 +8930,7 @@ func (x *FormConfRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormConfRowsReply.ProtoReflect.Descriptor instead.
 func (*FormConfRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{51}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *FormConfRowsReply) GetData() []*FormConfRowsItem {
@@ -6398,7 +8958,7 @@ type FormConfListReply struct {
 
 func (x *FormConfListReply) Reset() {
 	*x = FormConfListReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[52]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6410,7 +8970,7 @@ func (x *FormConfListReply) String() string {
 func (*FormConfListReply) ProtoMessage() {}
 
 func (x *FormConfListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[52]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6423,7 +8983,7 @@ func (x *FormConfListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormConfListReply.ProtoReflect.Descriptor instead.
 func (*FormConfListReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{52}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *FormConfListReply) GetData() []*FormConfRowsItem {
@@ -6471,7 +9031,7 @@ type OneFormConfRequest struct {
 
 func (x *OneFormConfRequest) Reset() {
 	*x = OneFormConfRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[53]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6483,7 +9043,7 @@ func (x *OneFormConfRequest) String() string {
 func (*OneFormConfRequest) ProtoMessage() {}
 
 func (x *OneFormConfRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[53]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6496,7 +9056,7 @@ func (x *OneFormConfRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneFormConfRequest.ProtoReflect.Descriptor instead.
 func (*OneFormConfRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{53}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *OneFormConfRequest) GetId() string {
@@ -6515,7 +9075,7 @@ type MultiFormConfRequest struct {
 
 func (x *MultiFormConfRequest) Reset() {
 	*x = MultiFormConfRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[54]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6527,7 +9087,7 @@ func (x *MultiFormConfRequest) String() string {
 func (*MultiFormConfRequest) ProtoMessage() {}
 
 func (x *MultiFormConfRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[54]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6540,7 +9100,7 @@ func (x *MultiFormConfRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiFormConfRequest.ProtoReflect.Descriptor instead.
 func (*MultiFormConfRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{54}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *MultiFormConfRequest) GetIds() []string {
@@ -6562,7 +9122,7 @@ type AddFormConfRequest struct {
 	SchemaVersionID *string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3,oneof" json:"schemaVersionID,omitempty"`
 	// 允许提交次数 0 为不限制
 	SubmitLimit *int32 `protobuf:"varint,6,opt,name=submitLimit,proto3,oneof" json:"submitLimit,omitempty"`
-	// 是否需要登录
+	// 提交时需要登录
 	NeedLogin *bool `protobuf:"varint,7,opt,name=needLogin,proto3,oneof" json:"needLogin,omitempty"`
 	// 是否允许修改
 	AllowEdit *bool `protobuf:"varint,8,opt,name=allowEdit,proto3,oneof" json:"allowEdit,omitempty"`
@@ -6582,8 +9142,10 @@ type AddFormConfRequest struct {
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
 	// 附件
 	Attachments []*v1.FileAttachment `protobuf:"bytes,223,rep,name=attachments,proto3" json:"attachments,omitempty"`
-	// 本租户员工参与范围 取值:none,internal
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
 	// 成员门户动作准入模式 取值:none,public,internal,identity
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -6604,7 +9166,7 @@ type AddFormConfRequest struct {
 
 func (x *AddFormConfRequest) Reset() {
 	*x = AddFormConfRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[55]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6616,7 +9178,7 @@ func (x *AddFormConfRequest) String() string {
 func (*AddFormConfRequest) ProtoMessage() {}
 
 func (x *AddFormConfRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[55]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6629,7 +9191,7 @@ func (x *AddFormConfRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddFormConfRequest.ProtoReflect.Descriptor instead.
 func (*AddFormConfRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{55}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *AddFormConfRequest) GetName() string {
@@ -6744,6 +9306,13 @@ func (x *AddFormConfRequest) GetVisibilityScope() string {
 	return ""
 }
 
+func (x *AddFormConfRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
 func (x *AddFormConfRequest) GetMemberScope() string {
 	if x != nil && x.MemberScope != nil {
 		return *x.MemberScope
@@ -6802,7 +9371,7 @@ type BatchAddFormConfRequest struct {
 
 func (x *BatchAddFormConfRequest) Reset() {
 	*x = BatchAddFormConfRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[56]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6814,7 +9383,7 @@ func (x *BatchAddFormConfRequest) String() string {
 func (*BatchAddFormConfRequest) ProtoMessage() {}
 
 func (x *BatchAddFormConfRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[56]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6827,7 +9396,7 @@ func (x *BatchAddFormConfRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddFormConfRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddFormConfRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{56}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *BatchAddFormConfRequest) GetData() []*AddFormConfRequest {
@@ -6851,7 +9420,7 @@ type EditFormConfRequest struct {
 	SchemaVersionID *string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3,oneof" json:"schemaVersionID,omitempty"`
 	// 允许提交次数 0 为不限制
 	SubmitLimit *int32 `protobuf:"varint,6,opt,name=submitLimit,proto3,oneof" json:"submitLimit,omitempty"`
-	// 是否需要登录
+	// 提交时需要登录
 	NeedLogin *bool `protobuf:"varint,7,opt,name=needLogin,proto3,oneof" json:"needLogin,omitempty"`
 	// 是否允许修改
 	AllowEdit *bool `protobuf:"varint,8,opt,name=allowEdit,proto3,oneof" json:"allowEdit,omitempty"`
@@ -6873,8 +9442,12 @@ type EditFormConfRequest struct {
 	Attachments []*v1.FileAttachment `protobuf:"bytes,223,rep,name=attachments,proto3" json:"attachments,omitempty"`
 	// 附件 为空时忽略更新
 	AttachmentsIgnoreUpdateIfEmpty bool `protobuf:"varint,4961,opt,name=attachmentsIgnoreUpdateIfEmpty,proto3" json:"attachmentsIgnoreUpdateIfEmpty,omitempty"`
-	// 本租户员工参与范围 取值:none,internal
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	// 可见租户 为空时忽略更新
+	VisibleTenantsIgnoreUpdateIfEmpty bool `protobuf:"varint,5141,opt,name=visibleTenantsIgnoreUpdateIfEmpty,proto3" json:"visibleTenantsIgnoreUpdateIfEmpty,omitempty"`
 	// 成员门户动作准入模式 取值:none,public,internal,identity
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -6907,7 +9480,7 @@ type EditFormConfRequest struct {
 
 func (x *EditFormConfRequest) Reset() {
 	*x = EditFormConfRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[57]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6919,7 +9492,7 @@ func (x *EditFormConfRequest) String() string {
 func (*EditFormConfRequest) ProtoMessage() {}
 
 func (x *EditFormConfRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[57]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6932,7 +9505,7 @@ func (x *EditFormConfRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditFormConfRequest.ProtoReflect.Descriptor instead.
 func (*EditFormConfRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{57}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *EditFormConfRequest) GetId() string {
@@ -7061,6 +9634,20 @@ func (x *EditFormConfRequest) GetVisibilityScope() string {
 	return ""
 }
 
+func (x *EditFormConfRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *EditFormConfRequest) GetVisibleTenantsIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.VisibleTenantsIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
 func (x *EditFormConfRequest) GetMemberScope() string {
 	if x != nil && x.MemberScope != nil {
 		return *x.MemberScope
@@ -7161,7 +9748,7 @@ type BatchEditFormConfRequest struct {
 
 func (x *BatchEditFormConfRequest) Reset() {
 	*x = BatchEditFormConfRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[58]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7173,7 +9760,7 @@ func (x *BatchEditFormConfRequest) String() string {
 func (*BatchEditFormConfRequest) ProtoMessage() {}
 
 func (x *BatchEditFormConfRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[58]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7186,7 +9773,7 @@ func (x *BatchEditFormConfRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditFormConfRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditFormConfRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{58}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *BatchEditFormConfRequest) GetData() []*EditFormConfRequest {
@@ -7196,7 +9783,7 @@ func (x *BatchEditFormConfRequest) GetData() []*EditFormConfRequest {
 	return nil
 }
 
-type ListFormConfRequest struct {
+type QueryFormConfRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
@@ -7210,7 +9797,7 @@ type ListFormConfRequest struct {
 	SchemaVersionID *string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3,oneof" json:"schemaVersionID,omitempty"`
 	// 允许提交次数 0 为不限制
 	SubmitLimit *int32 `protobuf:"varint,6,opt,name=submitLimit,proto3,oneof" json:"submitLimit,omitempty"`
-	// 是否需要登录
+	// 提交时需要登录
 	NeedLogin *bool `protobuf:"varint,7,opt,name=needLogin,proto3,oneof" json:"needLogin,omitempty"`
 	// 是否允许修改
 	AllowEdit *bool `protobuf:"varint,8,opt,name=allowEdit,proto3,oneof" json:"allowEdit,omitempty"`
@@ -7230,8 +9817,10 @@ type ListFormConfRequest struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
-	// 本租户员工参与范围 取值:none,internal
+	// 租户可见范围 取值:internal,cross,public,none
 	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
 	// 成员门户动作准入模式 取值:none,public,internal,identity
 	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
 	// 允许的成员当前身份代码
@@ -7294,6 +9883,588 @@ type ListFormConfRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
+	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
+	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
+	// 可见租户 包含且
+	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
+	// 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+	MemberScopeIn []string `protobuf:"bytes,5521,rep,name=memberScopeIn,proto3" json:"memberScopeIn,omitempty"`
+	// 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+	MemberScopeNotIn []string `protobuf:"bytes,5522,rep,name=memberScopeNotIn,proto3" json:"memberScopeNotIn,omitempty"`
+	// 允许的成员当前身份代码 包含且
+	IdentityCodesAnd []string `protobuf:"bytes,5549,rep,name=identityCodesAnd,proto3" json:"identityCodesAnd,omitempty"`
+	// 国际化标题 模糊匹配
+	TitleI18NLike map[string]string `protobuf:"bytes,6587,rep,name=titleI18nLike,proto3" json:"titleI18nLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化标题 模糊不匹配
+	TitleI18NNotLike map[string]string `protobuf:"bytes,6588,rep,name=titleI18nNotLike,proto3" json:"titleI18nNotLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 条数
+	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	// 偏移数
+	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryFormConfRequest) Reset() {
+	*x = QueryFormConfRequest{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryFormConfRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryFormConfRequest) ProtoMessage() {}
+
+func (x *QueryFormConfRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryFormConfRequest.ProtoReflect.Descriptor instead.
+func (*QueryFormConfRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{68}
+}
+
+func (x *QueryFormConfRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetStartDate() int64 {
+	if x != nil && x.StartDate != nil {
+		return *x.StartDate
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetEndDate() int64 {
+	if x != nil && x.EndDate != nil {
+		return *x.EndDate
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetSchemaVersionID() string {
+	if x != nil && x.SchemaVersionID != nil {
+		return *x.SchemaVersionID
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetSubmitLimit() int32 {
+	if x != nil && x.SubmitLimit != nil {
+		return *x.SubmitLimit
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetNeedLogin() bool {
+	if x != nil && x.NeedLogin != nil {
+		return *x.NeedLogin
+	}
+	return false
+}
+
+func (x *QueryFormConfRequest) GetAllowEdit() bool {
+	if x != nil && x.AllowEdit != nil {
+		return *x.AllowEdit
+	}
+	return false
+}
+
+func (x *QueryFormConfRequest) GetJumpURL() string {
+	if x != nil && x.JumpURL != nil {
+		return *x.JumpURL
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetSwitch() bool {
+	if x != nil && x.Switch != nil {
+		return *x.Switch
+	}
+	return false
+}
+
+func (x *QueryFormConfRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetTitleI18N() map[string]string {
+	if x != nil {
+		return x.TitleI18N
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetStartDateGt() int64 {
+	if x != nil && x.StartDateGt != nil {
+		return *x.StartDateGt
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetStartDateGte() int64 {
+	if x != nil && x.StartDateGte != nil {
+		return *x.StartDateGte
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetStartDateLt() int64 {
+	if x != nil && x.StartDateLt != nil {
+		return *x.StartDateLt
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetStartDateLte() int64 {
+	if x != nil && x.StartDateLte != nil {
+		return *x.StartDateLte
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetEndDateGt() int64 {
+	if x != nil && x.EndDateGt != nil {
+		return *x.EndDateGt
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetEndDateGte() int64 {
+	if x != nil && x.EndDateGte != nil {
+		return *x.EndDateGte
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetEndDateLt() int64 {
+	if x != nil && x.EndDateLt != nil {
+		return *x.EndDateLt
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetEndDateLte() int64 {
+	if x != nil && x.EndDateLte != nil {
+		return *x.EndDateLte
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetTitleLike() string {
+	if x != nil && x.TitleLike != nil {
+		return *x.TitleLike
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetTitleNotLike() string {
+	if x != nil && x.TitleNotLike != nil {
+		return *x.TitleNotLike
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *QueryFormConfRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetVisibilityScopeIn() []string {
+	if x != nil {
+		return x.VisibilityScopeIn
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetVisibilityScopeNotIn() []string {
+	if x != nil {
+		return x.VisibilityScopeNotIn
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetVisibleTenantsAnd() []string {
+	if x != nil {
+		return x.VisibleTenantsAnd
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetMemberScopeIn() []string {
+	if x != nil {
+		return x.MemberScopeIn
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetMemberScopeNotIn() []string {
+	if x != nil {
+		return x.MemberScopeNotIn
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetIdentityCodesAnd() []string {
+	if x != nil {
+		return x.IdentityCodesAnd
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetTitleI18NLike() map[string]string {
+	if x != nil {
+		return x.TitleI18NLike
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetTitleI18NNotLike() map[string]string {
+	if x != nil {
+		return x.TitleI18NNotLike
+	}
+	return nil
+}
+
+func (x *QueryFormConfRequest) GetLimit() int32 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *QueryFormConfRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+type ListFormConfRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 收集名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 开始日期
+	StartDate *int64 `protobuf:"varint,3,opt,name=startDate,proto3,oneof" json:"startDate,omitempty"`
+	// 结束日期
+	EndDate *int64 `protobuf:"varint,4,opt,name=endDate,proto3,oneof" json:"endDate,omitempty"`
+	// 填写时使用的运营 Schema 发布版本
+	SchemaVersionID *string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3,oneof" json:"schemaVersionID,omitempty"`
+	// 允许提交次数 0 为不限制
+	SubmitLimit *int32 `protobuf:"varint,6,opt,name=submitLimit,proto3,oneof" json:"submitLimit,omitempty"`
+	// 提交时需要登录
+	NeedLogin *bool `protobuf:"varint,7,opt,name=needLogin,proto3,oneof" json:"needLogin,omitempty"`
+	// 是否允许修改
+	AllowEdit *bool `protobuf:"varint,8,opt,name=allowEdit,proto3,oneof" json:"allowEdit,omitempty"`
+	// 跳转链接
+	JumpURL *string `protobuf:"bytes,9,opt,name=jumpURL,proto3,oneof" json:"jumpURL,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 开关
+	Switch *bool `protobuf:"varint,213,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 标题
+	Title *string `protobuf:"bytes,219,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 租户可见范围 取值:internal,cross,public,none
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// 可见租户
+	VisibleTenants []string `protobuf:"bytes,232,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	// 国际化标题
+	TitleI18N map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 开始日期 大于
+	StartDateGt *int64 `protobuf:"varint,563,opt,name=startDateGt,proto3,oneof" json:"startDateGt,omitempty"`
+	// 开始日期 大于等于
+	StartDateGte *int64 `protobuf:"varint,564,opt,name=startDateGte,proto3,oneof" json:"startDateGte,omitempty"`
+	// 开始日期 小于
+	StartDateLt *int64 `protobuf:"varint,565,opt,name=startDateLt,proto3,oneof" json:"startDateLt,omitempty"`
+	// 开始日期 小于等于
+	StartDateLte *int64 `protobuf:"varint,566,opt,name=startDateLte,proto3,oneof" json:"startDateLte,omitempty"`
+	// 结束日期 大于
+	EndDateGt *int64 `protobuf:"varint,583,opt,name=endDateGt,proto3,oneof" json:"endDateGt,omitempty"`
+	// 结束日期 大于等于
+	EndDateGte *int64 `protobuf:"varint,584,opt,name=endDateGte,proto3,oneof" json:"endDateGte,omitempty"`
+	// 结束日期 小于
+	EndDateLt *int64 `protobuf:"varint,585,opt,name=endDateLt,proto3,oneof" json:"endDateLt,omitempty"`
+	// 结束日期 小于等于
+	EndDateLte *int64 `protobuf:"varint,586,opt,name=endDateLte,proto3,oneof" json:"endDateLte,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 标题 模糊匹配
+	TitleLike *string `protobuf:"bytes,4887,opt,name=titleLike,proto3,oneof" json:"titleLike,omitempty"`
+	// 标题 模糊不匹配
+	TitleNotLike *string `protobuf:"bytes,4888,opt,name=titleNotLike,proto3,oneof" json:"titleNotLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 租户可见范围 包含 单项取值:internal,cross,public,none
+	VisibilityScopeIn []string `protobuf:"bytes,5121,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
+	// 租户可见范围 不包含 单项取值:internal,cross,public,none
+	VisibilityScopeNotIn []string `protobuf:"bytes,5122,rep,name=visibilityScopeNotIn,proto3" json:"visibilityScopeNotIn,omitempty"`
+	// 可见租户 包含且
+	VisibleTenantsAnd []string `protobuf:"bytes,5149,rep,name=visibleTenantsAnd,proto3" json:"visibleTenantsAnd,omitempty"`
 	// 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
 	MemberScopeIn []string `protobuf:"bytes,5521,rep,name=memberScopeIn,proto3" json:"memberScopeIn,omitempty"`
 	// 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
@@ -7316,7 +10487,7 @@ type ListFormConfRequest struct {
 
 func (x *ListFormConfRequest) Reset() {
 	*x = ListFormConfRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[59]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7328,7 +10499,7 @@ func (x *ListFormConfRequest) String() string {
 func (*ListFormConfRequest) ProtoMessage() {}
 
 func (x *ListFormConfRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[59]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7341,7 +10512,7 @@ func (x *ListFormConfRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFormConfRequest.ProtoReflect.Descriptor instead.
 func (*ListFormConfRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{59}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *ListFormConfRequest) GetId() string {
@@ -7461,6 +10632,13 @@ func (x *ListFormConfRequest) GetVisibilityScope() string {
 		return *x.VisibilityScope
 	}
 	return ""
+}
+
+func (x *ListFormConfRequest) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
 }
 
 func (x *ListFormConfRequest) GetMemberScope() string {
@@ -7680,6 +10858,27 @@ func (x *ListFormConfRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *ListFormConfRequest) GetVisibilityScopeIn() []string {
+	if x != nil {
+		return x.VisibilityScopeIn
+	}
+	return nil
+}
+
+func (x *ListFormConfRequest) GetVisibilityScopeNotIn() []string {
+	if x != nil {
+		return x.VisibilityScopeNotIn
+	}
+	return nil
+}
+
+func (x *ListFormConfRequest) GetVisibleTenantsAnd() []string {
+	if x != nil {
+		return x.VisibleTenantsAnd
+	}
+	return nil
+}
+
 func (x *ListFormConfRequest) GetMemberScopeIn() []string {
 	if x != nil {
 		return x.MemberScopeIn
@@ -7741,7 +10940,7 @@ type FormDataDetailReply struct {
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 收集配置ID
-	FormID *string `protobuf:"bytes,2,opt,name=formID,proto3,oneof" json:"formID,omitempty"`
+	FormID string `protobuf:"bytes,2,opt,name=formID,proto3" json:"formID,omitempty"`
 	// 答卷内容
 	Content *structpb.Struct `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
 	// 提交时的运营 Schema 版本
@@ -7757,14 +10956,16 @@ type FormDataDetailReply struct {
 	// 账号类型
 	RespondentType *string `protobuf:"bytes,255,opt,name=respondentType,proto3,oneof" json:"respondentType,omitempty"`
 	// 账号 ID
-	RespondentID  *string `protobuf:"bytes,256,opt,name=respondentID,proto3,oneof" json:"respondentID,omitempty"`
+	RespondentID *string `protobuf:"bytes,256,opt,name=respondentID,proto3,oneof" json:"respondentID,omitempty"`
+	// 提交时的版本
+	SchemaVersion *SchemaVersionDetailReply `protobuf:"bytes,31,opt,name=schemaVersion,proto3" json:"schemaVersion,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *FormDataDetailReply) Reset() {
 	*x = FormDataDetailReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[60]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7776,7 +10977,7 @@ func (x *FormDataDetailReply) String() string {
 func (*FormDataDetailReply) ProtoMessage() {}
 
 func (x *FormDataDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[60]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7789,7 +10990,7 @@ func (x *FormDataDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormDataDetailReply.ProtoReflect.Descriptor instead.
 func (*FormDataDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{60}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *FormDataDetailReply) GetId() string {
@@ -7800,8 +11001,8 @@ func (x *FormDataDetailReply) GetId() string {
 }
 
 func (x *FormDataDetailReply) GetFormID() string {
-	if x != nil && x.FormID != nil {
-		return *x.FormID
+	if x != nil {
+		return x.FormID
 	}
 	return ""
 }
@@ -7862,6 +11063,13 @@ func (x *FormDataDetailReply) GetRespondentID() string {
 	return ""
 }
 
+func (x *FormDataDetailReply) GetSchemaVersion() *SchemaVersionDetailReply {
+	if x != nil {
+		return x.SchemaVersion
+	}
+	return nil
+}
+
 type FormDataMultiReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*FormDataDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -7871,7 +11079,7 @@ type FormDataMultiReply struct {
 
 func (x *FormDataMultiReply) Reset() {
 	*x = FormDataMultiReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[61]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7883,7 +11091,7 @@ func (x *FormDataMultiReply) String() string {
 func (*FormDataMultiReply) ProtoMessage() {}
 
 func (x *FormDataMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[61]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7896,7 +11104,7 @@ func (x *FormDataMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormDataMultiReply.ProtoReflect.Descriptor instead.
 func (*FormDataMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{61}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *FormDataMultiReply) GetData() []*FormDataDetailReply {
@@ -7911,7 +11119,7 @@ type FormDataRowsItem struct {
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 收集配置ID
-	FormID *string `protobuf:"bytes,2,opt,name=formID,proto3,oneof" json:"formID,omitempty"`
+	FormID string `protobuf:"bytes,2,opt,name=formID,proto3" json:"formID,omitempty"`
 	// 提交时的运营 Schema 版本
 	SchemaVersionID string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3" json:"schemaVersionID,omitempty"`
 	// 提交时的成员身份代码
@@ -7932,7 +11140,7 @@ type FormDataRowsItem struct {
 
 func (x *FormDataRowsItem) Reset() {
 	*x = FormDataRowsItem{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[62]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7944,7 +11152,7 @@ func (x *FormDataRowsItem) String() string {
 func (*FormDataRowsItem) ProtoMessage() {}
 
 func (x *FormDataRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[62]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7957,7 +11165,7 @@ func (x *FormDataRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormDataRowsItem.ProtoReflect.Descriptor instead.
 func (*FormDataRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{62}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *FormDataRowsItem) GetId() string {
@@ -7968,8 +11176,8 @@ func (x *FormDataRowsItem) GetId() string {
 }
 
 func (x *FormDataRowsItem) GetFormID() string {
-	if x != nil && x.FormID != nil {
-		return *x.FormID
+	if x != nil {
+		return x.FormID
 	}
 	return ""
 }
@@ -8032,7 +11240,7 @@ type FormDataRowsReply struct {
 
 func (x *FormDataRowsReply) Reset() {
 	*x = FormDataRowsReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[63]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8044,7 +11252,7 @@ func (x *FormDataRowsReply) String() string {
 func (*FormDataRowsReply) ProtoMessage() {}
 
 func (x *FormDataRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[63]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8057,7 +11265,7 @@ func (x *FormDataRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormDataRowsReply.ProtoReflect.Descriptor instead.
 func (*FormDataRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{63}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *FormDataRowsReply) GetData() []*FormDataRowsItem {
@@ -8085,7 +11293,7 @@ type FormDataListReply struct {
 
 func (x *FormDataListReply) Reset() {
 	*x = FormDataListReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[64]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8097,7 +11305,7 @@ func (x *FormDataListReply) String() string {
 func (*FormDataListReply) ProtoMessage() {}
 
 func (x *FormDataListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[64]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8110,7 +11318,7 @@ func (x *FormDataListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormDataListReply.ProtoReflect.Descriptor instead.
 func (*FormDataListReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{64}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *FormDataListReply) GetData() []*FormDataRowsItem {
@@ -8158,7 +11366,7 @@ type OneFormDataRequest struct {
 
 func (x *OneFormDataRequest) Reset() {
 	*x = OneFormDataRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[65]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8170,7 +11378,7 @@ func (x *OneFormDataRequest) String() string {
 func (*OneFormDataRequest) ProtoMessage() {}
 
 func (x *OneFormDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[65]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8183,7 +11391,7 @@ func (x *OneFormDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneFormDataRequest.ProtoReflect.Descriptor instead.
 func (*OneFormDataRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{65}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *OneFormDataRequest) GetId() string {
@@ -8202,7 +11410,7 @@ type MultiFormDataRequest struct {
 
 func (x *MultiFormDataRequest) Reset() {
 	*x = MultiFormDataRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[66]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8214,7 +11422,7 @@ func (x *MultiFormDataRequest) String() string {
 func (*MultiFormDataRequest) ProtoMessage() {}
 
 func (x *MultiFormDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[66]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8227,7 +11435,7 @@ func (x *MultiFormDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiFormDataRequest.ProtoReflect.Descriptor instead.
 func (*MultiFormDataRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{66}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *MultiFormDataRequest) GetIds() []string {
@@ -8295,7 +11503,7 @@ type QueryFormDataRequest struct {
 
 func (x *QueryFormDataRequest) Reset() {
 	*x = QueryFormDataRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[67]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8307,7 +11515,7 @@ func (x *QueryFormDataRequest) String() string {
 func (*QueryFormDataRequest) ProtoMessage() {}
 
 func (x *QueryFormDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[67]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8320,7 +11528,7 @@ func (x *QueryFormDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryFormDataRequest.ProtoReflect.Descriptor instead.
 func (*QueryFormDataRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{67}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *QueryFormDataRequest) GetId() string {
@@ -8556,7 +11764,7 @@ type ListFormDataRequest struct {
 
 func (x *ListFormDataRequest) Reset() {
 	*x = ListFormDataRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[68]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8568,7 +11776,7 @@ func (x *ListFormDataRequest) String() string {
 func (*ListFormDataRequest) ProtoMessage() {}
 
 func (x *ListFormDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[68]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8581,7 +11789,7 @@ func (x *ListFormDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFormDataRequest.ProtoReflect.Descriptor instead.
 func (*ListFormDataRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{68}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ListFormDataRequest) GetId() string {
@@ -8797,7 +12005,7 @@ type SchemaVersionDetailReply struct {
 
 func (x *SchemaVersionDetailReply) Reset() {
 	*x = SchemaVersionDetailReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[69]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8809,7 +12017,7 @@ func (x *SchemaVersionDetailReply) String() string {
 func (*SchemaVersionDetailReply) ProtoMessage() {}
 
 func (x *SchemaVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[69]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8822,7 +12030,7 @@ func (x *SchemaVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*SchemaVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{69}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *SchemaVersionDetailReply) GetId() string {
@@ -8939,7 +12147,7 @@ type SchemaVersionMultiReply struct {
 
 func (x *SchemaVersionMultiReply) Reset() {
 	*x = SchemaVersionMultiReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[70]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8951,7 +12159,7 @@ func (x *SchemaVersionMultiReply) String() string {
 func (*SchemaVersionMultiReply) ProtoMessage() {}
 
 func (x *SchemaVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[70]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8964,7 +12172,7 @@ func (x *SchemaVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*SchemaVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{70}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *SchemaVersionMultiReply) GetData() []*SchemaVersionDetailReply {
@@ -9010,7 +12218,7 @@ type SchemaVersionRowsItem struct {
 
 func (x *SchemaVersionRowsItem) Reset() {
 	*x = SchemaVersionRowsItem{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[71]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9022,7 +12230,7 @@ func (x *SchemaVersionRowsItem) String() string {
 func (*SchemaVersionRowsItem) ProtoMessage() {}
 
 func (x *SchemaVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[71]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9035,7 +12243,7 @@ func (x *SchemaVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*SchemaVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{71}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *SchemaVersionRowsItem) GetId() string {
@@ -9145,7 +12353,7 @@ type SchemaVersionRowsReply struct {
 
 func (x *SchemaVersionRowsReply) Reset() {
 	*x = SchemaVersionRowsReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[72]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9157,7 +12365,7 @@ func (x *SchemaVersionRowsReply) String() string {
 func (*SchemaVersionRowsReply) ProtoMessage() {}
 
 func (x *SchemaVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[72]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9170,7 +12378,7 @@ func (x *SchemaVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*SchemaVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{72}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *SchemaVersionRowsReply) GetData() []*SchemaVersionRowsItem {
@@ -9198,7 +12406,7 @@ type SchemaVersionListReply struct {
 
 func (x *SchemaVersionListReply) Reset() {
 	*x = SchemaVersionListReply{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[73]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9210,7 +12418,7 @@ func (x *SchemaVersionListReply) String() string {
 func (*SchemaVersionListReply) ProtoMessage() {}
 
 func (x *SchemaVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[73]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9223,7 +12431,7 @@ func (x *SchemaVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionListReply.ProtoReflect.Descriptor instead.
 func (*SchemaVersionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{73}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *SchemaVersionListReply) GetData() []*SchemaVersionRowsItem {
@@ -9271,7 +12479,7 @@ type OneSchemaVersionRequest struct {
 
 func (x *OneSchemaVersionRequest) Reset() {
 	*x = OneSchemaVersionRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[74]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9283,7 +12491,7 @@ func (x *OneSchemaVersionRequest) String() string {
 func (*OneSchemaVersionRequest) ProtoMessage() {}
 
 func (x *OneSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[74]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9296,7 +12504,7 @@ func (x *OneSchemaVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{74}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *OneSchemaVersionRequest) GetId() string {
@@ -9315,7 +12523,7 @@ type MultiSchemaVersionRequest struct {
 
 func (x *MultiSchemaVersionRequest) Reset() {
 	*x = MultiSchemaVersionRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[75]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9327,7 +12535,7 @@ func (x *MultiSchemaVersionRequest) String() string {
 func (*MultiSchemaVersionRequest) ProtoMessage() {}
 
 func (x *MultiSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[75]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9340,12 +12548,525 @@ func (x *MultiSchemaVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{75}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *MultiSchemaVersionRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
+	}
+	return nil
+}
+
+type QuerySchemaVersionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// DataSchema ID
+	DataSchemaID *string `protobuf:"bytes,2,opt,name=dataSchemaID,proto3,oneof" json:"dataSchemaID,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 标题
+	Title *string `protobuf:"bytes,219,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 资源内单调递增修订号
+	Revision *int64 `protobuf:"varint,239,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	// 版本生命周期 取值:draft,published,deprecated
+	Status *string `protobuf:"bytes,240,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	// 完整 payload 规范化 SHA-256
+	ContentHash *string `protobuf:"bytes,241,opt,name=contentHash,proto3,oneof" json:"contentHash,omitempty"`
+	// 发布时间
+	PublishedTime *int64 `protobuf:"varint,242,opt,name=publishedTime,proto3,oneof" json:"publishedTime,omitempty"`
+	// 发布员工 ID
+	PublishedByStaff *string `protobuf:"bytes,243,opt,name=publishedByStaff,proto3,oneof" json:"publishedByStaff,omitempty"`
+	// 国际化标题
+	TitleI18N map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// DataSchema ID 包含
+	DataSchemaIDIn []string `protobuf:"bytes,541,rep,name=dataSchemaIDIn,proto3" json:"dataSchemaIDIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 标题 模糊匹配
+	TitleLike *string `protobuf:"bytes,4887,opt,name=titleLike,proto3,oneof" json:"titleLike,omitempty"`
+	// 标题 模糊不匹配
+	TitleNotLike *string `protobuf:"bytes,4888,opt,name=titleNotLike,proto3,oneof" json:"titleNotLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 资源内单调递增修订号 包含
+	RevisionIn []int64 `protobuf:"varint,5281,rep,packed,name=revisionIn,proto3" json:"revisionIn,omitempty"`
+	// 资源内单调递增修订号 不包含
+	RevisionNotIn []int64 `protobuf:"varint,5282,rep,packed,name=revisionNotIn,proto3" json:"revisionNotIn,omitempty"`
+	// 资源内单调递增修订号 大于
+	RevisionGt *int64 `protobuf:"varint,5283,opt,name=revisionGt,proto3,oneof" json:"revisionGt,omitempty"`
+	// 资源内单调递增修订号 大于等于
+	RevisionGte *int64 `protobuf:"varint,5284,opt,name=revisionGte,proto3,oneof" json:"revisionGte,omitempty"`
+	// 资源内单调递增修订号 小于
+	RevisionLt *int64 `protobuf:"varint,5285,opt,name=revisionLt,proto3,oneof" json:"revisionLt,omitempty"`
+	// 资源内单调递增修订号 小于等于
+	RevisionLte *int64 `protobuf:"varint,5286,opt,name=revisionLte,proto3,oneof" json:"revisionLte,omitempty"`
+	// 版本生命周期 包含 单项取值:draft,published,deprecated
+	StatusIn []string `protobuf:"bytes,5301,rep,name=statusIn,proto3" json:"statusIn,omitempty"`
+	// 版本生命周期 不包含 单项取值:draft,published,deprecated
+	StatusNotIn []string `protobuf:"bytes,5302,rep,name=statusNotIn,proto3" json:"statusNotIn,omitempty"`
+	// 完整 payload 规范化 SHA-256 包含
+	ContentHashIn []string `protobuf:"bytes,5321,rep,name=contentHashIn,proto3" json:"contentHashIn,omitempty"`
+	// 发布时间 大于
+	PublishedTimeGt *int64 `protobuf:"varint,5343,opt,name=publishedTimeGt,proto3,oneof" json:"publishedTimeGt,omitempty"`
+	// 发布时间 大于等于
+	PublishedTimeGte *int64 `protobuf:"varint,5344,opt,name=publishedTimeGte,proto3,oneof" json:"publishedTimeGte,omitempty"`
+	// 发布时间 小于
+	PublishedTimeLt *int64 `protobuf:"varint,5345,opt,name=publishedTimeLt,proto3,oneof" json:"publishedTimeLt,omitempty"`
+	// 发布时间 小于等于
+	PublishedTimeLte *int64 `protobuf:"varint,5346,opt,name=publishedTimeLte,proto3,oneof" json:"publishedTimeLte,omitempty"`
+	// 国际化标题 模糊匹配
+	TitleI18NLike map[string]string `protobuf:"bytes,6587,rep,name=titleI18nLike,proto3" json:"titleI18nLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化标题 模糊不匹配
+	TitleI18NNotLike map[string]string `protobuf:"bytes,6588,rep,name=titleI18nNotLike,proto3" json:"titleI18nNotLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 条数
+	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	// 偏移数
+	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuerySchemaVersionRequest) Reset() {
+	*x = QuerySchemaVersionRequest{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[86]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuerySchemaVersionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuerySchemaVersionRequest) ProtoMessage() {}
+
+func (x *QuerySchemaVersionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[86]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuerySchemaVersionRequest.ProtoReflect.Descriptor instead.
+func (*QuerySchemaVersionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{86}
+}
+
+func (x *QuerySchemaVersionRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetDataSchemaID() string {
+	if x != nil && x.DataSchemaID != nil {
+		return *x.DataSchemaID
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetRevision() int64 {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetContentHash() string {
+	if x != nil && x.ContentHash != nil {
+		return *x.ContentHash
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetPublishedTime() int64 {
+	if x != nil && x.PublishedTime != nil {
+		return *x.PublishedTime
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetPublishedByStaff() string {
+	if x != nil && x.PublishedByStaff != nil {
+		return *x.PublishedByStaff
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetTitleI18N() map[string]string {
+	if x != nil {
+		return x.TitleI18N
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetDataSchemaIDIn() []string {
+	if x != nil {
+		return x.DataSchemaIDIn
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetTitleLike() string {
+	if x != nil && x.TitleLike != nil {
+		return *x.TitleLike
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetTitleNotLike() string {
+	if x != nil && x.TitleNotLike != nil {
+		return *x.TitleNotLike
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *QuerySchemaVersionRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetRevisionIn() []int64 {
+	if x != nil {
+		return x.RevisionIn
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetRevisionNotIn() []int64 {
+	if x != nil {
+		return x.RevisionNotIn
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetRevisionGt() int64 {
+	if x != nil && x.RevisionGt != nil {
+		return *x.RevisionGt
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetRevisionGte() int64 {
+	if x != nil && x.RevisionGte != nil {
+		return *x.RevisionGte
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetRevisionLt() int64 {
+	if x != nil && x.RevisionLt != nil {
+		return *x.RevisionLt
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetRevisionLte() int64 {
+	if x != nil && x.RevisionLte != nil {
+		return *x.RevisionLte
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetStatusIn() []string {
+	if x != nil {
+		return x.StatusIn
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetStatusNotIn() []string {
+	if x != nil {
+		return x.StatusNotIn
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetContentHashIn() []string {
+	if x != nil {
+		return x.ContentHashIn
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetPublishedTimeGt() int64 {
+	if x != nil && x.PublishedTimeGt != nil {
+		return *x.PublishedTimeGt
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetPublishedTimeGte() int64 {
+	if x != nil && x.PublishedTimeGte != nil {
+		return *x.PublishedTimeGte
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetPublishedTimeLt() int64 {
+	if x != nil && x.PublishedTimeLt != nil {
+		return *x.PublishedTimeLt
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetPublishedTimeLte() int64 {
+	if x != nil && x.PublishedTimeLte != nil {
+		return *x.PublishedTimeLte
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetTitleI18NLike() map[string]string {
+	if x != nil {
+		return x.TitleI18NLike
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetTitleI18NNotLike() map[string]string {
+	if x != nil {
+		return x.TitleI18NNotLike
+	}
+	return nil
+}
+
+func (x *QuerySchemaVersionRequest) GetLimit() int32 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *QuerySchemaVersionRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
 	}
 	return nil
 }
@@ -9464,7 +13185,7 @@ type ListSchemaVersionRequest struct {
 
 func (x *ListSchemaVersionRequest) Reset() {
 	*x = ListSchemaVersionRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[76]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9476,7 +13197,7 @@ func (x *ListSchemaVersionRequest) String() string {
 func (*ListSchemaVersionRequest) ProtoMessage() {}
 
 func (x *ListSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[76]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9489,7 +13210,7 @@ func (x *ListSchemaVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*ListSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{76}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *ListSchemaVersionRequest) GetId() string {
@@ -9875,7 +13596,7 @@ type EditSchemaVersionMetadataRequest struct {
 
 func (x *EditSchemaVersionMetadataRequest) Reset() {
 	*x = EditSchemaVersionMetadataRequest{}
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[77]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9887,7 +13608,7 @@ func (x *EditSchemaVersionMetadataRequest) String() string {
 func (*EditSchemaVersionMetadataRequest) ProtoMessage() {}
 
 func (x *EditSchemaVersionMetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[77]
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9900,7 +13621,7 @@ func (x *EditSchemaVersionMetadataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditSchemaVersionMetadataRequest.ProtoReflect.Descriptor instead.
 func (*EditSchemaVersionMetadataRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{77}
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *EditSchemaVersionMetadataRequest) GetId() string {
@@ -9921,7 +13642,12 @@ var File_shared_operations_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"'shared/operations/v1/auto_message.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x17apicommon/v1/file.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xe6\x11\n" +
+	"'shared/operations/v1/auto_message.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x17apicommon/v1/file.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"f\n" +
+	"\x16RestoreActivityRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\xb0\x14\n" +
 	"\x13ActivityDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\vcategoryIDs\x18\x02 \x03(\tR\vcategoryIDs\x12!\n" +
@@ -9931,7 +13657,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x05place\x18\x06 \x01(\tH\x03R\x05place\x88\x01\x01\x12W\n" +
 	"\tplaceI18n\x18\a \x03(\v29.api.shared.operations.ActivityDetailReply.PlaceI18nEntryR\tplaceI18n\x12!\n" +
 	"\tcanSignup\x18\b \x01(\bH\x04R\tcanSignup\x88\x01\x01\x12\x1d\n" +
-	"\ajumpURL\x18\t \x01(\tH\x05R\ajumpURL\x88\x01\x01\x12\x1f\n" +
+	"\ajumpURL\x18\t \x01(\tH\x05R\ajumpURL\x88\x01\x01\x12!\n" +
+	"\tneedLogin\x18\n" +
+	" \x01(\bH\x06R\tneedLogin\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -9939,19 +13667,20 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTime\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\x06R\x06remark\x88\x01\x01\x12.\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\aR\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
-	"\acontent\x18\xd8\x01 \x01(\tH\aR\acontent\x88\x01\x01\x12\x1e\n" +
-	"\asummary\x18\xd9\x01 \x01(\tH\bR\asummary\x88\x01\x01\x12\x1a\n" +
-	"\x05cover\x18\xda\x01 \x01(\tH\tR\x05cover\x88\x01\x01\x12\x15\n" +
+	"\acontent\x18\xd8\x01 \x01(\tH\bR\acontent\x88\x01\x01\x12\x1e\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\tR\asummary\x88\x01\x01\x12\x1a\n" +
+	"\x05cover\x18\xda\x01 \x01(\tH\n" +
+	"R\x05cover\x88\x01\x01\x12\x15\n" +
 	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\n" +
-	"R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\vR\x0eupdaterByStaff\x88\x01\x01\x12 \n" +
-	"\bsubTitle\x18\xde\x01 \x01(\tH\fR\bsubTitle\x88\x01\x01\x12@\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\vR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\fR\x0eupdaterByStaff\x88\x01\x01\x12 \n" +
+	"\bsubTitle\x18\xde\x01 \x01(\tH\rR\bsubTitle\x88\x01\x01\x12@\n" +
 	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12.\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\rR\x0fvisibilityScope\x88\x01\x01\x12&\n" +
-	"\vmemberScope\x18\xfb\x01 \x01(\tH\x0eR\vmemberScope\x88\x01\x01\x12%\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\x0eR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12&\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tH\x0fR\vmemberScope\x88\x01\x01\x12%\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12X\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v29.api.shared.operations.ActivityDetailReply.ExtraI18nEntryR\textraI18n\x12^\n" +
 	"\vcontentI18n\x18\xad\x02 \x03(\v2;.api.shared.operations.ActivityDetailReply.ContentI18nEntryR\vcontentI18n\x12^\n" +
@@ -9959,7 +13688,11 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\tcoverI18n\x18\xaf\x02 \x03(\v29.api.shared.operations.ActivityDetailReply.CoverI18nEntryR\tcoverI18n\x12X\n" +
 	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.ActivityDetailReply.TitleI18nEntryR\ttitleI18n\x12a\n" +
 	"\fsubTitleI18n\x18\xb1\x02 \x03(\v2<.api.shared.operations.ActivityDetailReply.SubTitleI18nEntryR\fsubTitleI18n\x12B\n" +
-	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x1a<\n" +
+	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x12!\n" +
+	"\taccepting\x18! \x01(\bH\x10R\taccepting\x88\x01\x01\x12%\n" +
+	"\vsignupCount\x18\" \x01(\x03H\x11R\vsignupCount\x88\x01\x01\x12!\n" +
+	"\tviewCount\x18# \x01(\x03H\x12R\tviewCount\x88\x01\x01\x12U\n" +
+	"\rschemaVersion\x18  \x01(\v2/.api.shared.operations.SchemaVersionDetailReplyR\rschemaVersion\x1a<\n" +
 	"\x0ePlaceI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aU\n" +
@@ -9990,7 +13723,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"_canSignupB\n" +
 	"\n" +
-	"\b_jumpURLB\t\n" +
+	"\b_jumpURLB\f\n" +
+	"\n" +
+	"_needLoginB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_contentB\n" +
@@ -10001,9 +13736,14 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0f_updaterByStaffB\v\n" +
 	"\t_subTitleB\x12\n" +
 	"\x10_visibilityScopeB\x0e\n" +
-	"\f_memberScope\"T\n" +
+	"\f_memberScopeB\f\n" +
+	"\n" +
+	"_acceptingB\x0e\n" +
+	"\f_signupCountB\f\n" +
+	"\n" +
+	"_viewCount\"T\n" +
 	"\x12ActivityMultiReply\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.ActivityDetailReplyR\x04data\"\xff\x0e\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.ActivityDetailReplyR\x04data\"\xf2\x10\n" +
 	"\x10ActivityRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\vcategoryIDs\x18\x02 \x03(\tR\vcategoryIDs\x12!\n" +
@@ -10013,7 +13753,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x05place\x18\x06 \x01(\tH\x03R\x05place\x88\x01\x01\x12T\n" +
 	"\tplaceI18n\x18\a \x03(\v26.api.shared.operations.ActivityRowsItem.PlaceI18nEntryR\tplaceI18n\x12!\n" +
 	"\tcanSignup\x18\b \x01(\bH\x04R\tcanSignup\x88\x01\x01\x12\x1d\n" +
-	"\ajumpURL\x18\t \x01(\tH\x05R\ajumpURL\x88\x01\x01\x12\x1f\n" +
+	"\ajumpURL\x18\t \x01(\tH\x05R\ajumpURL\x88\x01\x01\x12!\n" +
+	"\tneedLogin\x18\n" +
+	" \x01(\bH\x06R\tneedLogin\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -10021,23 +13763,27 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTime\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\x06R\x06remark\x88\x01\x01\x12.\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\aR\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
-	"\asummary\x18\xd9\x01 \x01(\tH\aR\asummary\x88\x01\x01\x12\x1a\n" +
-	"\x05cover\x18\xda\x01 \x01(\tH\bR\x05cover\x88\x01\x01\x12\x15\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\bR\asummary\x88\x01\x01\x12\x1a\n" +
+	"\x05cover\x18\xda\x01 \x01(\tH\tR\x05cover\x88\x01\x01\x12\x15\n" +
 	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\tR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\n" +
-	"R\x0eupdaterByStaff\x88\x01\x01\x12 \n" +
-	"\bsubTitle\x18\xde\x01 \x01(\tH\vR\bsubTitle\x88\x01\x01\x12.\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\fR\x0fvisibilityScope\x88\x01\x01\x12&\n" +
-	"\vmemberScope\x18\xfb\x01 \x01(\tH\rR\vmemberScope\x88\x01\x01\x12%\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\n" +
+	"R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\vR\x0eupdaterByStaff\x88\x01\x01\x12 \n" +
+	"\bsubTitle\x18\xde\x01 \x01(\tH\fR\bsubTitle\x88\x01\x01\x12.\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\rR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12&\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tH\x0eR\vmemberScope\x88\x01\x01\x12%\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12U\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v26.api.shared.operations.ActivityRowsItem.ExtraI18nEntryR\textraI18n\x12[\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v28.api.shared.operations.ActivityRowsItem.SummaryI18nEntryR\vsummaryI18n\x12U\n" +
 	"\tcoverI18n\x18\xaf\x02 \x03(\v26.api.shared.operations.ActivityRowsItem.CoverI18nEntryR\tcoverI18n\x12U\n" +
 	"\ttitleI18n\x18\xb0\x02 \x03(\v26.api.shared.operations.ActivityRowsItem.TitleI18nEntryR\ttitleI18n\x12^\n" +
-	"\fsubTitleI18n\x18\xb1\x02 \x03(\v29.api.shared.operations.ActivityRowsItem.SubTitleI18nEntryR\fsubTitleI18n\x1a<\n" +
+	"\fsubTitleI18n\x18\xb1\x02 \x03(\v29.api.shared.operations.ActivityRowsItem.SubTitleI18nEntryR\fsubTitleI18n\x12!\n" +
+	"\taccepting\x18! \x01(\bH\x0fR\taccepting\x88\x01\x01\x12%\n" +
+	"\vsignupCount\x18\" \x01(\x03H\x10R\vsignupCount\x88\x01\x01\x12!\n" +
+	"\tviewCount\x18# \x01(\x03H\x11R\tviewCount\x88\x01\x01\x1a<\n" +
 	"\x0ePlaceI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aU\n" +
@@ -10065,7 +13811,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"_canSignupB\n" +
 	"\n" +
-	"\b_jumpURLB\t\n" +
+	"\b_jumpURLB\f\n" +
+	"\n" +
+	"_needLoginB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
@@ -10074,7 +13822,12 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0f_updaterByStaffB\v\n" +
 	"\t_subTitleB\x12\n" +
 	"\x10_visibilityScopeB\x0e\n" +
-	"\f_memberScope\"P\n" +
+	"\f_memberScopeB\f\n" +
+	"\n" +
+	"_acceptingB\x0e\n" +
+	"\f_signupCountB\f\n" +
+	"\n" +
+	"_viewCount\"P\n" +
 	"\x11ActivityRowsReply\x12;\n" +
 	"\x04data\x18\x01 \x03(\v2'.api.shared.operations.ActivityRowsItemR\x04data\"\xb6\x01\n" +
 	"\x11ActivityListReply\x12;\n" +
@@ -10089,7 +13842,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x14MultiActivityRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x88\x12\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x98\x13\n" +
 	"\x12AddActivityRequest\x12.\n" +
 	"\vcategoryIDs\x18\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\vcategoryIDs\x12!\n" +
 	"\tstartDate\x18\x03 \x01(\x03H\x00R\tstartDate\x88\x01\x01\x12\x1d\n" +
@@ -10099,19 +13852,22 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\tplaceI18n\x18\a \x03(\v28.api.shared.operations.AddActivityRequest.PlaceI18nEntryB\r\xbaH\n" +
 	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\tplaceI18n\x12!\n" +
 	"\tcanSignup\x18\b \x01(\bH\x04R\tcanSignup\x88\x01\x01\x12'\n" +
-	"\ajumpURL\x18\t \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x05R\ajumpURL\x88\x01\x01\x12\x17\n" +
+	"\ajumpURL\x18\t \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x05R\ajumpURL\x88\x01\x01\x12!\n" +
+	"\tneedLogin\x18\n" +
+	" \x01(\bH\x06R\tneedLogin\x88\x01\x01\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x06R\x06remark\x88\x01\x01\x12.\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\aR\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
-	"\acontent\x18\xd8\x01 \x01(\tH\aR\acontent\x88\x01\x01\x12\x1e\n" +
-	"\asummary\x18\xd9\x01 \x01(\tH\bR\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\tR\x05cover\x88\x01\x01\x12\"\n" +
+	"\acontent\x18\xd8\x01 \x01(\tH\bR\acontent\x88\x01\x01\x12\x1e\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\tR\asummary\x88\x01\x01\x12$\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\n" +
+	"R\x05cover\x88\x01\x01\x12\"\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12*\n" +
-	"\bsubTitle\x18\xde\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\n" +
-	"R\bsubTitle\x88\x01\x01\x12@\n" +
-	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12E\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x15\xbaH\x12r\x10R\x04noneR\binternalH\vR\x0fvisibilityScope\x88\x01\x01\x12O\n" +
-	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\fR\vmemberScope\x88\x01\x01\x12Q\n" +
+	"\bsubTitle\x18\xde\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\vR\bsubTitle\x88\x01\x01\x12@\n" +
+	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\fR\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\rR\vmemberScope\x88\x01\x01\x12Q\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12W\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v28.api.shared.operations.AddActivityRequest.ExtraI18nEntryR\textraI18n\x12]\n" +
 	"\vcontentI18n\x18\xad\x02 \x03(\v2:.api.shared.operations.AddActivityRequest.ContentI18nEntryR\vcontentI18n\x12]\n" +
@@ -10153,7 +13909,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"_canSignupB\n" +
 	"\n" +
-	"\b_jumpURLB\t\n" +
+	"\b_jumpURLB\f\n" +
+	"\n" +
+	"_needLoginB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_contentB\n" +
@@ -10165,7 +13923,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\f_memberScope\"d\n" +
 	"\x17BatchAddActivityRequest\x12I\n" +
 	"\x04data\x18\x01 \x03(\v2).api.shared.operations.AddActivityRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xdd\x18\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xbc\x1a\n" +
 	"\x13EditActivityRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12.\n" +
 	"\vcategoryIDs\x18\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\vcategoryIDs\x12G\n" +
@@ -10178,20 +13936,24 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\tplaceI18n\x12C\n" +
 	"\x1cplaceI18nIgnoreUpdateIfEmpty\x18\x81\x05 \x01(\bR\x1cplaceI18nIgnoreUpdateIfEmpty\x12!\n" +
 	"\tcanSignup\x18\b \x01(\bH\x04R\tcanSignup\x88\x01\x01\x12'\n" +
-	"\ajumpURL\x18\t \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x05R\ajumpURL\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12&\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\aR\x06remark\x88\x01\x01\x12.\n" +
+	"\ajumpURL\x18\t \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x05R\ajumpURL\x88\x01\x01\x12!\n" +
+	"\tneedLogin\x18\n" +
+	" \x01(\bH\x06R\tneedLogin\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\aR\x06switch\x88\x01\x01\x12&\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\bR\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
-	"\acontent\x18\xd8\x01 \x01(\tH\bR\acontent\x88\x01\x01\x12\x1e\n" +
-	"\asummary\x18\xd9\x01 \x01(\tH\tR\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\n" +
-	"R\x05cover\x88\x01\x01\x12$\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\vR\x05title\x88\x01\x01\x12*\n" +
-	"\bsubTitle\x18\xde\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\fR\bsubTitle\x88\x01\x01\x12@\n" +
+	"\acontent\x18\xd8\x01 \x01(\tH\tR\acontent\x88\x01\x01\x12\x1e\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\n" +
+	"R\asummary\x88\x01\x01\x12$\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\vR\x05cover\x88\x01\x01\x12$\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\fR\x05title\x88\x01\x01\x12*\n" +
+	"\bsubTitle\x18\xde\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\rR\bsubTitle\x88\x01\x01\x12@\n" +
 	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12G\n" +
-	"\x1eattachmentsIgnoreUpdateIfEmpty\x18\xe1& \x01(\bR\x1eattachmentsIgnoreUpdateIfEmpty\x12E\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x15\xbaH\x12r\x10R\x04noneR\binternalH\rR\x0fvisibilityScope\x88\x01\x01\x12O\n" +
-	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x0eR\vmemberScope\x88\x01\x01\x12Q\n" +
+	"\x1eattachmentsIgnoreUpdateIfEmpty\x18\xe1& \x01(\bR\x1eattachmentsIgnoreUpdateIfEmpty\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x0eR\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12M\n" +
+	"!visibleTenantsIgnoreUpdateIfEmpty\x18\x95( \x01(\bR!visibleTenantsIgnoreUpdateIfEmpty\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x0fR\vmemberScope\x88\x01\x01\x12Q\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12K\n" +
 	" identityCodesIgnoreUpdateIfEmpty\x18\xa5+ \x01(\bR identityCodesIgnoreUpdateIfEmpty\x12X\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v29.api.shared.operations.EditActivityRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
@@ -10241,7 +14003,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"_canSignupB\n" +
 	"\n" +
-	"\b_jumpURLB\t\n" +
+	"\b_jumpURLB\f\n" +
+	"\n" +
+	"_needLoginB\t\n" +
 	"\a_switchB\t\n" +
 	"\a_remarkB\n" +
 	"\n" +
@@ -10255,76 +14019,82 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\f_memberScope\"f\n" +
 	"\x18BatchEditActivityRequest\x12J\n" +
 	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.EditActivityRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xf0\x1a\n" +
-	"\x13ListActivityRequest\x12\x13\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xee\x1c\n" +
+	"\x14QueryActivityRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12 \n" +
 	"\vcategoryIDs\x18\x02 \x03(\tR\vcategoryIDs\x12!\n" +
 	"\tstartDate\x18\x03 \x01(\x03H\x01R\tstartDate\x88\x01\x01\x12\x1d\n" +
 	"\aendDate\x18\x04 \x01(\x03H\x02R\aendDate\x88\x01\x01\x12-\n" +
 	"\x0fschemaVersionID\x18\x05 \x01(\tH\x03R\x0fschemaVersionID\x88\x01\x01\x12\x19\n" +
-	"\x05place\x18\x06 \x01(\tH\x04R\x05place\x88\x01\x01\x12W\n" +
-	"\tplaceI18n\x18\a \x03(\v29.api.shared.operations.ListActivityRequest.PlaceI18nEntryR\tplaceI18n\x12!\n" +
+	"\x05place\x18\x06 \x01(\tH\x04R\x05place\x88\x01\x01\x12X\n" +
+	"\tplaceI18n\x18\a \x03(\v2:.api.shared.operations.QueryActivityRequest.PlaceI18nEntryR\tplaceI18n\x12!\n" +
 	"\tcanSignup\x18\b \x01(\bH\x05R\tcanSignup\x88\x01\x01\x12\x1d\n" +
-	"\ajumpURL\x18\t \x01(\tH\x06R\ajumpURL\x88\x01\x01\x12$\n" +
+	"\ajumpURL\x18\t \x01(\tH\x06R\ajumpURL\x88\x01\x01\x12!\n" +
+	"\tneedLogin\x18\n" +
+	" \x01(\bH\aR\tneedLogin\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\aR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\bR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\bR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\tR\n" +
 	"updateTime\x88\x01\x01\x12\x1c\n" +
-	"\x06switch\x18\xd5\x01 \x01(\bH\tR\x06switch\x88\x01\x01\x12\x1c\n" +
-	"\x06remark\x18\xd6\x01 \x01(\tH\n" +
-	"R\x06remark\x88\x01\x01\x12\x1a\n" +
-	"\x05title\x18\xdb\x01 \x01(\tH\vR\x05title\x88\x01\x01\x12,\n" +
-	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\fR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\rR\x0eupdaterByStaff\x88\x01\x01\x12E\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x15\xbaH\x12r\x10R\x04noneR\binternalH\x0eR\x0fvisibilityScope\x88\x01\x01\x12O\n" +
-	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x0fR\vmemberScope\x88\x01\x01\x12%\n" +
-	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12X\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.ListActivityRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x10R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\n" +
+	"R\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\vR\x06remark\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\fR\x05title\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\rR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0eR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x0fR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x10R\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12Y\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.operations.QueryActivityRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x11R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12'\n" +
 	"\x0ecategoryIDsAnd\x18\xa5\x04 \x03(\tR\x0ecategoryIDsAnd\x12&\n" +
-	"\vstartDateGt\x18\xb3\x04 \x01(\x03H\x11R\vstartDateGt\x88\x01\x01\x12(\n" +
-	"\fstartDateGte\x18\xb4\x04 \x01(\x03H\x12R\fstartDateGte\x88\x01\x01\x12&\n" +
-	"\vstartDateLt\x18\xb5\x04 \x01(\x03H\x13R\vstartDateLt\x88\x01\x01\x12(\n" +
-	"\fstartDateLte\x18\xb6\x04 \x01(\x03H\x14R\fstartDateLte\x88\x01\x01\x12\"\n" +
-	"\tendDateGt\x18\xc7\x04 \x01(\x03H\x15R\tendDateGt\x88\x01\x01\x12$\n" +
+	"\vstartDateGt\x18\xb3\x04 \x01(\x03H\x12R\vstartDateGt\x88\x01\x01\x12(\n" +
+	"\fstartDateGte\x18\xb4\x04 \x01(\x03H\x13R\fstartDateGte\x88\x01\x01\x12&\n" +
+	"\vstartDateLt\x18\xb5\x04 \x01(\x03H\x14R\vstartDateLt\x88\x01\x01\x12(\n" +
+	"\fstartDateLte\x18\xb6\x04 \x01(\x03H\x15R\fstartDateLte\x88\x01\x01\x12\"\n" +
+	"\tendDateGt\x18\xc7\x04 \x01(\x03H\x16R\tendDateGt\x88\x01\x01\x12$\n" +
 	"\n" +
-	"endDateGte\x18\xc8\x04 \x01(\x03H\x16R\n" +
+	"endDateGte\x18\xc8\x04 \x01(\x03H\x17R\n" +
 	"endDateGte\x88\x01\x01\x12\"\n" +
-	"\tendDateLt\x18\xc9\x04 \x01(\x03H\x17R\tendDateLt\x88\x01\x01\x12$\n" +
+	"\tendDateLt\x18\xc9\x04 \x01(\x03H\x18R\tendDateLt\x88\x01\x01\x12$\n" +
 	"\n" +
-	"endDateLte\x18\xca\x04 \x01(\x03H\x18R\n" +
+	"endDateLte\x18\xca\x04 \x01(\x03H\x19R\n" +
 	"endDateLte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x19R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x1aR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x1bR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x1cR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x1dR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x1aR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x1bR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x1cR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x1dR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x1eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H!R\rupdateTimeLte\x88\x01\x01\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH!R\n" +
+	"remarkLike\x18\xb3% \x01(\tH\"R\n" +
 	"remarkLike\x88\x01\x01\x12\"\n" +
-	"\ttitleLike\x18\x97& \x01(\tH\"R\ttitleLike\x88\x01\x01\x12(\n" +
-	"\ftitleNotLike\x18\x98& \x01(\tH#R\ftitleNotLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH$R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\ttitleLike\x18\x97& \x01(\tH#R\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH$R\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH%R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH%R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH&R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
+	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
+	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
 	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
 	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
-	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12d\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2=.api.shared.operations.ListActivityRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12m\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2@.api.shared.operations.ListActivityRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H&R\x04page\x88\x01\x01\x12+\n" +
-	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H'R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12e\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2>.api.shared.operations.QueryActivityRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12n\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2A.api.shared.operations.QueryActivityRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H'R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H(R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
 	"\x0ePlaceI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -10348,7 +14118,146 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"_canSignupB\n" +
 	"\n" +
-	"\b_jumpURLB\r\n" +
+	"\b_jumpURLB\f\n" +
+	"\n" +
+	"_needLoginB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_switchB\t\n" +
+	"\a_remarkB\b\n" +
+	"\x06_titleB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\x12\n" +
+	"\x10_visibilityScopeB\x0e\n" +
+	"\f_memberScopeB\b\n" +
+	"\x06_idNotB\x0e\n" +
+	"\f_startDateGtB\x0f\n" +
+	"\r_startDateGteB\x0e\n" +
+	"\f_startDateLtB\x0f\n" +
+	"\r_startDateLteB\f\n" +
+	"\n" +
+	"_endDateGtB\r\n" +
+	"\v_endDateGteB\f\n" +
+	"\n" +
+	"_endDateLtB\r\n" +
+	"\v_endDateLteB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\f\n" +
+	"\n" +
+	"_titleLikeB\x0f\n" +
+	"\r_titleNotLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotB\b\n" +
+	"\x06_limitB\t\n" +
+	"\a_offset\"\xec\x1c\n" +
+	"\x13ListActivityRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12 \n" +
+	"\vcategoryIDs\x18\x02 \x03(\tR\vcategoryIDs\x12!\n" +
+	"\tstartDate\x18\x03 \x01(\x03H\x01R\tstartDate\x88\x01\x01\x12\x1d\n" +
+	"\aendDate\x18\x04 \x01(\x03H\x02R\aendDate\x88\x01\x01\x12-\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tH\x03R\x0fschemaVersionID\x88\x01\x01\x12\x19\n" +
+	"\x05place\x18\x06 \x01(\tH\x04R\x05place\x88\x01\x01\x12W\n" +
+	"\tplaceI18n\x18\a \x03(\v29.api.shared.operations.ListActivityRequest.PlaceI18nEntryR\tplaceI18n\x12!\n" +
+	"\tcanSignup\x18\b \x01(\bH\x05R\tcanSignup\x88\x01\x01\x12\x1d\n" +
+	"\ajumpURL\x18\t \x01(\tH\x06R\ajumpURL\x88\x01\x01\x12!\n" +
+	"\tneedLogin\x18\n" +
+	" \x01(\bH\aR\tneedLogin\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\bR\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\tR\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\n" +
+	"R\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\vR\x06remark\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\fR\x05title\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\rR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0eR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x0fR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x10R\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12X\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.ListActivityRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x11R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12'\n" +
+	"\x0ecategoryIDsAnd\x18\xa5\x04 \x03(\tR\x0ecategoryIDsAnd\x12&\n" +
+	"\vstartDateGt\x18\xb3\x04 \x01(\x03H\x12R\vstartDateGt\x88\x01\x01\x12(\n" +
+	"\fstartDateGte\x18\xb4\x04 \x01(\x03H\x13R\fstartDateGte\x88\x01\x01\x12&\n" +
+	"\vstartDateLt\x18\xb5\x04 \x01(\x03H\x14R\vstartDateLt\x88\x01\x01\x12(\n" +
+	"\fstartDateLte\x18\xb6\x04 \x01(\x03H\x15R\fstartDateLte\x88\x01\x01\x12\"\n" +
+	"\tendDateGt\x18\xc7\x04 \x01(\x03H\x16R\tendDateGt\x88\x01\x01\x12$\n" +
+	"\n" +
+	"endDateGte\x18\xc8\x04 \x01(\x03H\x17R\n" +
+	"endDateGte\x88\x01\x01\x12\"\n" +
+	"\tendDateLt\x18\xc9\x04 \x01(\x03H\x18R\tendDateLt\x88\x01\x01\x12$\n" +
+	"\n" +
+	"endDateLte\x18\xca\x04 \x01(\x03H\x19R\n" +
+	"endDateLte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x1aR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x1bR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x1cR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x1dR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x1eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H!R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\"R\n" +
+	"remarkLike\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH#R\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH$R\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH%R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH&R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
+	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
+	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
+	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
+	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
+	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12d\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2=.api.shared.operations.ListActivityRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12m\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2@.api.shared.operations.ListActivityRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H'R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H(R\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
+	"\x0ePlaceI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a<\n" +
+	"\x0eTitleI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a@\n" +
+	"\x12TitleI18nLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aC\n" +
+	"\x15TitleI18nNotLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
+	"\x03_idB\f\n" +
+	"\n" +
+	"_startDateB\n" +
+	"\n" +
+	"\b_endDateB\x12\n" +
+	"\x10_schemaVersionIDB\b\n" +
+	"\x06_placeB\f\n" +
+	"\n" +
+	"_canSignupB\n" +
+	"\n" +
+	"\b_jumpURLB\f\n" +
+	"\n" +
+	"_needLoginB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\t\n" +
 	"\a_switchB\t\n" +
@@ -10384,8 +14293,12 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x94\n" +
-	"\n" +
+	"\t_pageSize\"n\n" +
+	"\x1eRestoreActivityCategoryRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\x81\v\n" +
 	"\x1bActivityCategoryDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
@@ -10404,8 +14317,10 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x03R\asummary\x88\x01\x01\x12\x1a\n" +
 	"\x05cover\x18\xda\x01 \x01(\tH\x04R\x05cover\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12&\n" +
-	"\vmemberScope\x18\xfb\x01 \x01(\tH\aR\vmemberScope\x88\x01\x01\x12%\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12.\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\aR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12&\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tH\bR\vmemberScope\x88\x01\x01\x12%\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12`\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v2A.api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntryR\textraI18n\x12f\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2C.api.shared.operations.ActivityCategoryDetailReply.SummaryI18nEntryR\vsummaryI18n\x12`\n" +
@@ -10429,7 +14344,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\b_summaryB\b\n" +
 	"\x06_coverB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
-	"\x0f_updaterByStaffB\x0e\n" +
+	"\x0f_updaterByStaffB\x12\n" +
+	"\x10_visibilityScopeB\x0e\n" +
 	"\f_memberScope\"d\n" +
 	"\x1aActivityCategoryMultiReply\x12F\n" +
 	"\x04data\x18\x01 \x03(\v22.api.shared.operations.ActivityCategoryDetailReplyR\x04data\"\xc9\x01\n" +
@@ -10440,14 +14356,65 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"5\n" +
+	"totalPages\"\xbf\v\n" +
+	"\x18ActivityCategoryTreeItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
+	"\bparentID\x18\x03 \x01(\tH\x00R\bparentID\x88\x01\x01\x12\x17\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x01R\x04sort\x88\x01\x01\x12Y\n" +
+	"\bnameI18n\x18\x15 \x03(\v2=.api.shared.operations.ActivityCategoryTreeItem.NameI18nEntryR\bnameI18n\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12\x17\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\x02R\x06remark\x88\x01\x01\x12.\n" +
+	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\x03R\asummary\x88\x01\x01\x12\x1a\n" +
+	"\x05cover\x18\xda\x01 \x01(\tH\x04R\x05cover\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12.\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\aR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12&\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tH\bR\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12]\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v2>.api.shared.operations.ActivityCategoryTreeItem.ExtraI18nEntryR\textraI18n\x12c\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v2@.api.shared.operations.ActivityCategoryTreeItem.SummaryI18nEntryR\vsummaryI18n\x12]\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v2>.api.shared.operations.ActivityCategoryTreeItem.CoverI18nEntryR\tcoverI18n\x12K\n" +
+	"\bchildren\x18e \x03(\v2/.api.shared.operations.ActivityCategoryTreeItemR\bchildren\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aU\n" +
+	"\x0eExtraI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
+	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01\x1a>\n" +
+	"\x10SummaryI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a<\n" +
+	"\x0eCoverI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\v\n" +
+	"\t_parentIDB\a\n" +
+	"\x05_sortB\t\n" +
+	"\a_remarkB\n" +
+	"\n" +
+	"\b_summaryB\b\n" +
+	"\x06_coverB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\x12\n" +
+	"\x10_visibilityScopeB\x0e\n" +
+	"\f_memberScope\"`\n" +
+	"\x19ActivityCategoryTreeReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.api.shared.operations.ActivityCategoryTreeItemR\x04data\"5\n" +
 	"\x1aOneActivityCategoryRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"<\n" +
 	"\x1cMultiActivityCategoryRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xd8\t\n" +
-	"\x1aAddActivityCategoryRequest\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12(\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xae\v\n" +
+	"\x1aAddActivityCategoryRequest\x12;\n" +
+	"\x04name\x18\x02 \x01(\tB'\xbaH$\xc8\x01\x01r\x1f\x18\xff\x012\x1a[^\\p{Z}\\t\\n\\v\\f\\r\\x{0085}]R\x04name\x12(\n" +
 	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x00R\bparentID\x88\x01\x01\x12\x17\n" +
 	"\x04sort\x18\x04 \x01(\x05H\x01R\x04sort\x88\x01\x01\x12j\n" +
 	"\bnameI18n\x18\x15 \x03(\v2?.api.shared.operations.AddActivityCategoryRequest.NameI18nEntryB\r\xbaH\n" +
@@ -10456,8 +14423,10 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x03R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x04R\x05cover\x88\x01\x01\x12O\n" +
-	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x05R\vmemberScope\x88\x01\x01\x12Q\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x04R\x05cover\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x05R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x06R\vmemberScope\x88\x01\x01\x12Q\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12_\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v2@.api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntryR\textraI18n\x12e\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2B.api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12n\n" +
@@ -10480,14 +14449,15 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_coverB\x0e\n" +
+	"\x06_coverB\x12\n" +
+	"\x10_visibilityScopeB\x0e\n" +
 	"\f_memberScope\"t\n" +
 	"\x1fBatchAddActivityCategoryRequest\x12Q\n" +
 	"\x04data\x18\x01 \x03(\v21.api.shared.operations.AddActivityCategoryRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xeb\f\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x90\x0f\n" +
 	"\x1bEditActivityCategoryRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
-	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12(\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12=\n" +
+	"\x04name\x18\x02 \x01(\tB$\xbaH!r\x1f\x18\xff\x012\x1a[^\\p{Z}\\t\\n\\v\\f\\r\\x{0085}]H\x00R\x04name\x88\x01\x01\x12(\n" +
 	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x01R\bparentID\x88\x01\x01\x12\x17\n" +
 	"\x04sort\x18\x04 \x01(\x05H\x02R\x04sort\x88\x01\x01\x12k\n" +
 	"\bnameI18n\x18\x15 \x03(\v2@.api.shared.operations.EditActivityCategoryRequest.NameI18nEntryB\r\xbaH\n" +
@@ -10497,8 +14467,11 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x04R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x05R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x06R\x05cover\x88\x01\x01\x12O\n" +
-	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\aR\vmemberScope\x88\x01\x01\x12Q\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x06R\x05cover\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\aR\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12M\n" +
+	"!visibleTenantsIgnoreUpdateIfEmpty\x18\x95( \x01(\bR!visibleTenantsIgnoreUpdateIfEmpty\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\bR\vmemberScope\x88\x01\x01\x12Q\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12K\n" +
 	" identityCodesIgnoreUpdateIfEmpty\x18\xa5+ \x01(\bR identityCodesIgnoreUpdateIfEmpty\x12`\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v2A.api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
@@ -10527,17 +14500,18 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_coverB\x0e\n" +
+	"\x06_coverB\x12\n" +
+	"\x10_visibilityScopeB\x0e\n" +
 	"\f_memberScope\"v\n" +
 	" BatchEditActivityCategoryRequest\x12R\n" +
 	"\x04data\x18\x01 \x03(\v22.api.shared.operations.EditActivityCategoryRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x80\x13\n" +
-	"\x1bListActivityCategoryRequest\x12\x13\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xa7\x15\n" +
+	"\x1cQueryActivityCategoryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
 	"\bparentID\x18\x03 \x01(\tH\x02R\bparentID\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x04 \x01(\x05H\x03R\x04sort\x88\x01\x01\x12\\\n" +
-	"\bnameI18n\x18\x15 \x03(\v2@.api.shared.operations.ListActivityCategoryRequest.NameI18nEntryR\bnameI18n\x12$\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x03R\x04sort\x88\x01\x01\x12]\n" +
+	"\bnameI18n\x18\x15 \x03(\v2A.api.shared.operations.QueryActivityCategoryRequest.NameI18nEntryR\bnameI18n\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
@@ -10547,39 +14521,44 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\aR\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\bR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\tR\x0eupdaterByStaff\x88\x01\x01\x12O\n" +
-	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\n" +
-	"R\vmemberScope\x88\x01\x01\x12%\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\tR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\n" +
+	"R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\vR\vmemberScope\x88\x01\x01\x12%\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\vR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\fR\bnameLike\x88\x01\x01\x12i\n" +
-	"\fnameI18nLike\x18\x9f\a \x03(\v2D.api.shared.operations.ListActivityCategoryRequest.NameI18nLikeEntryR\fnameI18nLike\x12r\n" +
-	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2G.api.shared.operations.ListActivityCategoryRequest.NameI18nNotLikeEntryR\x0fnameI18nNotLike\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0eR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x10R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x11R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x12R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x13R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x14R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\rR\bnameLike\x88\x01\x01\x12j\n" +
+	"\fnameI18nLike\x18\x9f\a \x03(\v2E.api.shared.operations.QueryActivityCategoryRequest.NameI18nLikeEntryR\fnameI18nLike\x12s\n" +
+	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2H.api.shared.operations.QueryActivityCategoryRequest.NameI18nNotLikeEntryR\x0fnameI18nNotLike\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x11R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x15R\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x16R\n" +
 	"remarkLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x16R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x17R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x17R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x18R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
+	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
+	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
 	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
 	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
-	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x18R\x04page\x88\x01\x01\x12+\n" +
-	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x19R\bpageSize\x88\x01\x01\x126\n" +
+	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x19R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1aR\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -10599,7 +14578,98 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\a_switchB\t\n" +
 	"\a_remarkB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
-	"\x0f_updaterByStaffB\x0e\n" +
+	"\x0f_updaterByStaffB\x12\n" +
+	"\x10_visibilityScopeB\x0e\n" +
+	"\f_memberScopeB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotB\b\n" +
+	"\x06_limitB\t\n" +
+	"\a_offset\"\xa6\x15\n" +
+	"\x1bListActivityCategoryRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
+	"\bparentID\x18\x03 \x01(\tH\x02R\bparentID\x88\x01\x01\x12\x17\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x03R\x04sort\x88\x01\x01\x12\\\n" +
+	"\bnameI18n\x18\x15 \x03(\v2@.api.shared.operations.ListActivityCategoryRequest.NameI18nEntryR\bnameI18n\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\aR\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\bR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\tR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\n" +
+	"R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\vR\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\rR\bnameLike\x88\x01\x01\x12i\n" +
+	"\fnameI18nLike\x18\x9f\a \x03(\v2D.api.shared.operations.ListActivityCategoryRequest.NameI18nLikeEntryR\fnameI18nLike\x12r\n" +
+	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2G.api.shared.operations.ListActivityCategoryRequest.NameI18nNotLikeEntryR\x0fnameI18nNotLike\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x11R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x16R\n" +
+	"remarkLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x17R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x18R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
+	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
+	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
+	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
+	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
+	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x19R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1aR\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a?\n" +
+	"\x11NameI18nLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aB\n" +
+	"\x14NameI18nNotLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\v\n" +
+	"\t_parentIDB\a\n" +
+	"\x05_sortB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_switchB\t\n" +
+	"\a_remarkB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\x12\n" +
+	"\x10_visibilityScopeB\x0e\n" +
 	"\f_memberScopeB\b\n" +
 	"\x06_idNotB\v\n" +
 	"\t_nameLikeB\x0f\n" +
@@ -10615,40 +14685,134 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x9d\x03\n" +
-	"\x1aActivitySignupsDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
+	"\t_pageSize\"\xbf\x01\n" +
+	"$AccessibleAllActivityCategoryRequest\x12A\n" +
+	"\btenantID\x18\x01 \x01(\tB \xbaH\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$H\x00R\btenantID\x88\x01\x01\x12G\n" +
+	"\x05query\x18\x02 \x01(\v21.api.shared.operations.AllActivityCategoryRequestR\x05queryB\v\n" +
+	"\t_tenantID\"\xbd\x14\n" +
+	"\x1aAllActivityCategoryRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
+	"\bparentID\x18\x03 \x01(\tH\x02R\bparentID\x88\x01\x01\x12\x17\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x03R\x04sort\x88\x01\x01\x12[\n" +
+	"\bnameI18n\x18\x15 \x03(\v2?.api.shared.operations.AllActivityCategoryRequest.NameI18nEntryR\bnameI18n\x12$\n" +
 	"\n" +
-	"activityID\x18\x02 \x01(\tH\x00R\n" +
-	"activityID\x88\x01\x01\x121\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\aR\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\bR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\tR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\n" +
+	"R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\vR\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\rR\bnameLike\x88\x01\x01\x12h\n" +
+	"\fnameI18nLike\x18\x9f\a \x03(\v2C.api.shared.operations.AllActivityCategoryRequest.NameI18nLikeEntryR\fnameI18nLike\x12q\n" +
+	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2F.api.shared.operations.AllActivityCategoryRequest.NameI18nNotLikeEntryR\x0fnameI18nNotLike\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x11R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x16R\n" +
+	"remarkLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x17R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x18R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
+	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
+	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
+	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
+	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
+	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a?\n" +
+	"\x11NameI18nLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aB\n" +
+	"\x14NameI18nNotLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\v\n" +
+	"\t_parentIDB\a\n" +
+	"\x05_sortB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_switchB\t\n" +
+	"\a_remarkB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\x12\n" +
+	"\x10_visibilityScopeB\x0e\n" +
+	"\f_memberScopeB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNot\"\xad\x04\n" +
+	"\x1aActivitySignupsDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n" +
+	"\n" +
+	"activityID\x18\x02 \x01(\tR\n" +
+	"activityID\x121\n" +
 	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructR\acontent\x12(\n" +
 	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12'\n" +
-	"\fidentityCode\x18\x06 \x01(\tH\x01R\fidentityCode\x88\x01\x01\x12\x1f\n" +
+	"\fidentityCode\x18\x06 \x01(\tH\x00R\fidentityCode\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
-	"createTime\x121\n" +
-	"\x13participantTenantID\x18\xfe\x01 \x01(\tR\x13participantTenantID\x12)\n" +
-	"\x0fparticipantType\x18\xff\x01 \x01(\tR\x0fparticipantType\x12%\n" +
-	"\rparticipantID\x18\x80\x02 \x01(\tR\rparticipantIDB\r\n" +
-	"\v_activityIDB\x0f\n" +
-	"\r_identityCode\"b\n" +
+	"createTime\x126\n" +
+	"\x13participantTenantID\x18\xfe\x01 \x01(\tH\x01R\x13participantTenantID\x88\x01\x01\x12.\n" +
+	"\x0fparticipantType\x18\xff\x01 \x01(\tH\x02R\x0fparticipantType\x88\x01\x01\x12*\n" +
+	"\rparticipantID\x18\x80\x02 \x01(\tH\x03R\rparticipantID\x88\x01\x01\x12U\n" +
+	"\rschemaVersion\x18\x1f \x01(\v2/.api.shared.operations.SchemaVersionDetailReplyR\rschemaVersionB\x0f\n" +
+	"\r_identityCodeB\x16\n" +
+	"\x14_participantTenantIDB\x12\n" +
+	"\x10_participantTypeB\x10\n" +
+	"\x0e_participantID\"b\n" +
 	"\x19ActivitySignupsMultiReply\x12E\n" +
-	"\x04data\x18\x01 \x03(\v21.api.shared.operations.ActivitySignupsDetailReplyR\x04data\"\xe7\x02\n" +
+	"\x04data\x18\x01 \x03(\v21.api.shared.operations.ActivitySignupsDetailReplyR\x04data\"\xa0\x03\n" +
 	"\x17ActivitySignupsRowsItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n" +
 	"\n" +
-	"activityID\x18\x02 \x01(\tH\x00R\n" +
-	"activityID\x88\x01\x01\x12(\n" +
+	"activityID\x18\x02 \x01(\tR\n" +
+	"activityID\x12(\n" +
 	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12'\n" +
-	"\fidentityCode\x18\x06 \x01(\tH\x01R\fidentityCode\x88\x01\x01\x12\x1f\n" +
+	"\fidentityCode\x18\x06 \x01(\tH\x00R\fidentityCode\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
-	"createTime\x121\n" +
-	"\x13participantTenantID\x18\xfe\x01 \x01(\tR\x13participantTenantID\x12)\n" +
-	"\x0fparticipantType\x18\xff\x01 \x01(\tR\x0fparticipantType\x12%\n" +
-	"\rparticipantID\x18\x80\x02 \x01(\tR\rparticipantIDB\r\n" +
-	"\v_activityIDB\x0f\n" +
-	"\r_identityCode\"^\n" +
+	"createTime\x126\n" +
+	"\x13participantTenantID\x18\xfe\x01 \x01(\tH\x01R\x13participantTenantID\x88\x01\x01\x12.\n" +
+	"\x0fparticipantType\x18\xff\x01 \x01(\tH\x02R\x0fparticipantType\x88\x01\x01\x12*\n" +
+	"\rparticipantID\x18\x80\x02 \x01(\tH\x03R\rparticipantID\x88\x01\x01B\x0f\n" +
+	"\r_identityCodeB\x16\n" +
+	"\x14_participantTenantIDB\x12\n" +
+	"\x10_participantTypeB\x10\n" +
+	"\x0e_participantID\"^\n" +
 	"\x18ActivitySignupsRowsReply\x12B\n" +
 	"\x04data\x18\x01 \x03(\v2..api.shared.operations.ActivitySignupsRowsItemR\x04data\"\xc4\x01\n" +
 	"\x18ActivitySignupsListReply\x12B\n" +
@@ -10810,10 +14974,65 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x15EditDataSchemaRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x00R\x06switch\x88\x01\x01B\t\n" +
-	"\a_switch\"j\n" +
-	"\x1aBatchEditDataSchemaRequest\x12L\n" +
-	"\x04data\x18\x01 \x03(\v2,.api.shared.operations.EditDataSchemaRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xe1\f\n" +
+	"\a_switch\"\xdf\f\n" +
+	"\x16QueryDataSchemaRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
+	"\x0edraftVersionID\x18\x02 \x01(\tH\x01R\x0edraftVersionID\x88\x01\x01\x123\n" +
+	"\x12publishedVersionID\x18\x03 \x01(\tH\x02R\x12publishedVersionID\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x03R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x04R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\x05R\x06switch\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x06R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\aR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12+\n" +
+	"\x10draftVersionIDIn\x18\x9d\x04 \x03(\tR\x10draftVersionIDIn\x123\n" +
+	"\x14publishedVersionIDIn\x18\xb1\x04 \x03(\tR\x14publishedVersionIDIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\tR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\n" +
+	"R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\vR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\rR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x11R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x12R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x13R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x14R\x06offset\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\x11\n" +
+	"\x0f_draftVersionIDB\x15\n" +
+	"\x13_publishedVersionIDB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_switchB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\b\n" +
+	"\x06_idNotB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotB\b\n" +
+	"\x06_limitB\t\n" +
+	"\a_offset\"\xe1\f\n" +
 	"\x15ListDataSchemaRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
 	"\x0edraftVersionID\x18\x02 \x01(\tH\x01R\x0edraftVersionID\x88\x01\x01\x123\n" +
@@ -10906,7 +15125,12 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x84\x01\n" +
 	" ActivateDataSchemaVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12G\n" +
-	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xe5\r\n" +
+	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"f\n" +
+	"\x16RestoreFormConfRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\x96\x0f\n" +
 	"\x13FormConfDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12!\n" +
@@ -10933,14 +15157,17 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\vR\x0eupdaterByStaff\x88\x01\x01\x12@\n" +
 	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12.\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\fR\x0fvisibilityScope\x88\x01\x01\x12&\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\fR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12&\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tH\rR\vmemberScope\x88\x01\x01\x12%\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12X\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v29.api.shared.operations.FormConfDetailReply.ExtraI18nEntryR\textraI18n\x12^\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2;.api.shared.operations.FormConfDetailReply.SummaryI18nEntryR\vsummaryI18n\x12X\n" +
 	"\tcoverI18n\x18\xaf\x02 \x03(\v29.api.shared.operations.FormConfDetailReply.CoverI18nEntryR\tcoverI18n\x12X\n" +
 	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.FormConfDetailReply.TitleI18nEntryR\ttitleI18n\x12B\n" +
-	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x1aU\n" +
+	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x12!\n" +
+	"\taccepting\x18! \x01(\bH\x0eR\taccepting\x88\x01\x01\x12U\n" +
+	"\rschemaVersion\x18  \x01(\v2/.api.shared.operations.SchemaVersionDetailReplyR\rschemaVersion\x1aU\n" +
 	"\x0eExtraI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
 	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01\x1a>\n" +
@@ -10972,9 +15199,11 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0f_creatorByStaffB\x11\n" +
 	"\x0f_updaterByStaffB\x12\n" +
 	"\x10_visibilityScopeB\x0e\n" +
-	"\f_memberScope\"T\n" +
+	"\f_memberScopeB\f\n" +
+	"\n" +
+	"_accepting\"T\n" +
 	"\x12FormConfMultiReply\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.FormConfDetailReplyR\x04data\"\xd0\f\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.FormConfDetailReplyR\x04data\"\xf9\f\n" +
 	"\x10FormConfRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12!\n" +
@@ -11000,7 +15229,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\n" +
 	"R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\vR\x0eupdaterByStaff\x88\x01\x01\x12.\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\fR\x0fvisibilityScope\x88\x01\x01\x12&\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\fR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12&\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tH\rR\vmemberScope\x88\x01\x01\x12%\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12U\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v26.api.shared.operations.FormConfRowsItem.ExtraI18nEntryR\textraI18n\x12[\n" +
@@ -11053,7 +15283,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x14MultiFormConfRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xd7\r\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xb6\x0e\n" +
 	"\x12AddFormConfRequest\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12!\n" +
 	"\tstartDate\x18\x03 \x01(\x03H\x00R\tstartDate\x88\x01\x01\x12\x1d\n" +
@@ -11069,9 +15299,10 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\asummary\x18\xd9\x01 \x01(\tH\bR\asummary\x88\x01\x01\x12$\n" +
 	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\tR\x05cover\x88\x01\x01\x12\"\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12@\n" +
-	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12E\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x15\xbaH\x12r\x10R\x04noneR\binternalH\n" +
-	"R\x0fvisibilityScope\x88\x01\x01\x12O\n" +
+	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\n" +
+	"R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12O\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\vR\vmemberScope\x88\x01\x01\x12Q\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12W\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.ExtraI18nEntryR\textraI18n\x12]\n" +
@@ -11113,7 +15344,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\f_memberScope\"d\n" +
 	"\x17BatchAddFormConfRequest\x12I\n" +
 	"\x04data\x18\x01 \x03(\v2).api.shared.operations.AddFormConfRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x92\x12\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xc0\x13\n" +
 	"\x13EditFormConfRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12!\n" +
@@ -11132,8 +15363,10 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\vR\x05cover\x88\x01\x01\x12$\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\fR\x05title\x88\x01\x01\x12@\n" +
 	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12G\n" +
-	"\x1eattachmentsIgnoreUpdateIfEmpty\x18\xe1& \x01(\bR\x1eattachmentsIgnoreUpdateIfEmpty\x12E\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x15\xbaH\x12r\x10R\x04noneR\binternalH\rR\x0fvisibilityScope\x88\x01\x01\x12O\n" +
+	"\x1eattachmentsIgnoreUpdateIfEmpty\x18\xe1& \x01(\bR\x1eattachmentsIgnoreUpdateIfEmpty\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\rR\x0fvisibilityScope\x88\x01\x01\x12N\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12M\n" +
+	"!visibleTenantsIgnoreUpdateIfEmpty\x18\x95( \x01(\bR!visibleTenantsIgnoreUpdateIfEmpty\x12O\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x0eR\vmemberScope\x88\x01\x01\x12Q\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12K\n" +
 	" identityCodesIgnoreUpdateIfEmpty\x18\xa5+ \x01(\bR identityCodesIgnoreUpdateIfEmpty\x12X\n" +
@@ -11184,7 +15417,139 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\f_memberScope\"f\n" +
 	"\x18BatchEditFormConfRequest\x12J\n" +
 	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.EditFormConfRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xf3\x19\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xbf\x1b\n" +
+	"\x14QueryFormConfRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12!\n" +
+	"\tstartDate\x18\x03 \x01(\x03H\x02R\tstartDate\x88\x01\x01\x12\x1d\n" +
+	"\aendDate\x18\x04 \x01(\x03H\x03R\aendDate\x88\x01\x01\x12-\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tH\x04R\x0fschemaVersionID\x88\x01\x01\x12%\n" +
+	"\vsubmitLimit\x18\x06 \x01(\x05H\x05R\vsubmitLimit\x88\x01\x01\x12!\n" +
+	"\tneedLogin\x18\a \x01(\bH\x06R\tneedLogin\x88\x01\x01\x12!\n" +
+	"\tallowEdit\x18\b \x01(\bH\aR\tallowEdit\x88\x01\x01\x12\x1d\n" +
+	"\ajumpURL\x18\t \x01(\tH\bR\ajumpURL\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\tR\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\n" +
+	"R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06switch\x18\xd5\x01 \x01(\bH\vR\x06switch\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\fR\x06remark\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\rR\x05title\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x0eR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0fR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x10R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x11R\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12Y\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.operations.QueryFormConfRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x12R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12&\n" +
+	"\vstartDateGt\x18\xb3\x04 \x01(\x03H\x13R\vstartDateGt\x88\x01\x01\x12(\n" +
+	"\fstartDateGte\x18\xb4\x04 \x01(\x03H\x14R\fstartDateGte\x88\x01\x01\x12&\n" +
+	"\vstartDateLt\x18\xb5\x04 \x01(\x03H\x15R\vstartDateLt\x88\x01\x01\x12(\n" +
+	"\fstartDateLte\x18\xb6\x04 \x01(\x03H\x16R\fstartDateLte\x88\x01\x01\x12\"\n" +
+	"\tendDateGt\x18\xc7\x04 \x01(\x03H\x17R\tendDateGt\x88\x01\x01\x12$\n" +
+	"\n" +
+	"endDateGte\x18\xc8\x04 \x01(\x03H\x18R\n" +
+	"endDateGte\x88\x01\x01\x12\"\n" +
+	"\tendDateLt\x18\xc9\x04 \x01(\x03H\x19R\tendDateLt\x88\x01\x01\x12$\n" +
+	"\n" +
+	"endDateLte\x18\xca\x04 \x01(\x03H\x1aR\n" +
+	"endDateLte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x1bR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x1cR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x1dR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x1eR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x1fR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H!R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\"R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH#R\n" +
+	"remarkLike\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH$R\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH%R\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH&R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH'R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
+	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
+	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
+	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
+	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
+	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12e\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2>.api.shared.operations.QueryFormConfRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12n\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2A.api.shared.operations.QueryFormConfRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H(R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H)R\x06offset\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
+	"\x0eTitleI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a@\n" +
+	"\x12TitleI18nLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aC\n" +
+	"\x15TitleI18nNotLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\f\n" +
+	"\n" +
+	"_startDateB\n" +
+	"\n" +
+	"\b_endDateB\x12\n" +
+	"\x10_schemaVersionIDB\x0e\n" +
+	"\f_submitLimitB\f\n" +
+	"\n" +
+	"_needLoginB\f\n" +
+	"\n" +
+	"_allowEditB\n" +
+	"\n" +
+	"\b_jumpURLB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_switchB\t\n" +
+	"\a_remarkB\b\n" +
+	"\x06_titleB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\x12\n" +
+	"\x10_visibilityScopeB\x0e\n" +
+	"\f_memberScopeB\b\n" +
+	"\x06_idNotB\x0e\n" +
+	"\f_startDateGtB\x0f\n" +
+	"\r_startDateGteB\x0e\n" +
+	"\f_startDateLtB\x0f\n" +
+	"\r_startDateLteB\f\n" +
+	"\n" +
+	"_endDateGtB\r\n" +
+	"\v_endDateGteB\f\n" +
+	"\n" +
+	"_endDateLtB\r\n" +
+	"\v_endDateLteB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\f\n" +
+	"\n" +
+	"_titleLikeB\x0f\n" +
+	"\r_titleNotLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotB\b\n" +
+	"\x06_limitB\t\n" +
+	"\a_offset\"\xbe\x1b\n" +
 	"\x13ListFormConfRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12!\n" +
@@ -11206,8 +15571,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\fR\x06remark\x88\x01\x01\x12\x1a\n" +
 	"\x05title\x18\xdb\x01 \x01(\tH\rR\x05title\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x0eR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0fR\x0eupdaterByStaff\x88\x01\x01\x12E\n" +
-	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x15\xbaH\x12r\x10R\x04noneR\binternalH\x10R\x0fvisibilityScope\x88\x01\x01\x12O\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0fR\x0eupdaterByStaff\x88\x01\x01\x12T\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x10R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
+	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12O\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x11R\vmemberScope\x88\x01\x01\x12%\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12X\n" +
 	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.ListFormConfRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
@@ -11244,7 +15610,10 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH'R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12-\n" +
+	"\x11visibilityScopeIn\x18\x81( \x03(\tR\x11visibilityScopeIn\x123\n" +
+	"\x14visibilityScopeNotIn\x18\x82( \x03(\tR\x14visibilityScopeNotIn\x12-\n" +
+	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
 	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
 	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
 	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12d\n" +
@@ -11312,44 +15681,43 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xef\x03\n" +
+	"\t_pageSize\"\xb6\x04\n" +
 	"\x13FormDataDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
-	"\x06formID\x18\x02 \x01(\tH\x00R\x06formID\x88\x01\x01\x121\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06formID\x18\x02 \x01(\tR\x06formID\x121\n" +
 	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructR\acontent\x12(\n" +
 	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12'\n" +
-	"\fidentityCode\x18\x06 \x01(\tH\x01R\fidentityCode\x88\x01\x01\x12\x1f\n" +
+	"\fidentityCode\x18\x06 \x01(\tH\x00R\fidentityCode\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTime\x124\n" +
-	"\x12respondentTenantID\x18\xfe\x01 \x01(\tH\x02R\x12respondentTenantID\x88\x01\x01\x12,\n" +
-	"\x0erespondentType\x18\xff\x01 \x01(\tH\x03R\x0erespondentType\x88\x01\x01\x12(\n" +
-	"\frespondentID\x18\x80\x02 \x01(\tH\x04R\frespondentID\x88\x01\x01B\t\n" +
-	"\a_formIDB\x0f\n" +
+	"\x12respondentTenantID\x18\xfe\x01 \x01(\tH\x01R\x12respondentTenantID\x88\x01\x01\x12,\n" +
+	"\x0erespondentType\x18\xff\x01 \x01(\tH\x02R\x0erespondentType\x88\x01\x01\x12(\n" +
+	"\frespondentID\x18\x80\x02 \x01(\tH\x03R\frespondentID\x88\x01\x01\x12U\n" +
+	"\rschemaVersion\x18\x1f \x01(\v2/.api.shared.operations.SchemaVersionDetailReplyR\rschemaVersionB\x0f\n" +
 	"\r_identityCodeB\x15\n" +
 	"\x13_respondentTenantIDB\x11\n" +
 	"\x0f_respondentTypeB\x0f\n" +
 	"\r_respondentID\"T\n" +
 	"\x12FormDataMultiReply\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.FormDataDetailReplyR\x04data\"\xb9\x03\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.FormDataDetailReplyR\x04data\"\xa9\x03\n" +
 	"\x10FormDataRowsItem\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
-	"\x06formID\x18\x02 \x01(\tH\x00R\x06formID\x88\x01\x01\x12(\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06formID\x18\x02 \x01(\tR\x06formID\x12(\n" +
 	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12'\n" +
-	"\fidentityCode\x18\x06 \x01(\tH\x01R\fidentityCode\x88\x01\x01\x12\x1f\n" +
+	"\fidentityCode\x18\x06 \x01(\tH\x00R\fidentityCode\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTime\x124\n" +
-	"\x12respondentTenantID\x18\xfe\x01 \x01(\tH\x02R\x12respondentTenantID\x88\x01\x01\x12,\n" +
-	"\x0erespondentType\x18\xff\x01 \x01(\tH\x03R\x0erespondentType\x88\x01\x01\x12(\n" +
-	"\frespondentID\x18\x80\x02 \x01(\tH\x04R\frespondentID\x88\x01\x01B\t\n" +
-	"\a_formIDB\x0f\n" +
+	"\x12respondentTenantID\x18\xfe\x01 \x01(\tH\x01R\x12respondentTenantID\x88\x01\x01\x12,\n" +
+	"\x0erespondentType\x18\xff\x01 \x01(\tH\x02R\x0erespondentType\x88\x01\x01\x12(\n" +
+	"\frespondentID\x18\x80\x02 \x01(\tH\x03R\frespondentID\x88\x01\x01B\x0f\n" +
 	"\r_identityCodeB\x15\n" +
 	"\x13_respondentTenantIDB\x11\n" +
 	"\x0f_respondentTypeB\x0f\n" +
@@ -11546,7 +15914,123 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
 	"\x19MultiSchemaVersionRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xfd\x18\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xfe\x18\n" +
+	"\x19QuerySchemaVersionRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
+	"\fdataSchemaID\x18\x02 \x01(\tH\x01R\fdataSchemaID\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x02R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\x04R\x06remark\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\x05R\x05title\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x06R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\aR\x0eupdaterByStaff\x88\x01\x01\x12 \n" +
+	"\brevision\x18\xef\x01 \x01(\x03H\bR\brevision\x88\x01\x01\x12A\n" +
+	"\x06status\x18\xf0\x01 \x01(\tB#\xbaH r\x1eR\x05draftR\tpublishedR\n" +
+	"deprecatedH\tR\x06status\x88\x01\x01\x12&\n" +
+	"\vcontentHash\x18\xf1\x01 \x01(\tH\n" +
+	"R\vcontentHash\x88\x01\x01\x12*\n" +
+	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\vR\rpublishedTime\x88\x01\x01\x120\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12^\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2?.api.shared.operations.QuerySchemaVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12'\n" +
+	"\x0edataSchemaIDIn\x18\x9d\x04 \x03(\tR\x0edataSchemaIDIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x11R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x12R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x14R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x15R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x16R\n" +
+	"remarkLike\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH\x17R\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH\x18R\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x19R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1aR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12\x1f\n" +
+	"\n" +
+	"revisionIn\x18\xa1) \x03(\x03R\n" +
+	"revisionIn\x12%\n" +
+	"\rrevisionNotIn\x18\xa2) \x03(\x03R\rrevisionNotIn\x12$\n" +
+	"\n" +
+	"revisionGt\x18\xa3) \x01(\x03H\x1bR\n" +
+	"revisionGt\x88\x01\x01\x12&\n" +
+	"\vrevisionGte\x18\xa4) \x01(\x03H\x1cR\vrevisionGte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"revisionLt\x18\xa5) \x01(\x03H\x1dR\n" +
+	"revisionLt\x88\x01\x01\x12&\n" +
+	"\vrevisionLte\x18\xa6) \x01(\x03H\x1eR\vrevisionLte\x88\x01\x01\x12\x1b\n" +
+	"\bstatusIn\x18\xb5) \x03(\tR\bstatusIn\x12!\n" +
+	"\vstatusNotIn\x18\xb6) \x03(\tR\vstatusNotIn\x12%\n" +
+	"\rcontentHashIn\x18\xc9) \x03(\tR\rcontentHashIn\x12.\n" +
+	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1fR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeGte\x18\xe0) \x01(\x03H R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
+	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H!R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12j\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2C.api.shared.operations.QuerySchemaVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12s\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2F.api.shared.operations.QuerySchemaVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H#R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H$R\x06offset\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
+	"\x0eTitleI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a@\n" +
+	"\x12TitleI18nLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aC\n" +
+	"\x15TitleI18nNotLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
+	"\x03_idB\x0f\n" +
+	"\r_dataSchemaIDB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_remarkB\b\n" +
+	"\x06_titleB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\v\n" +
+	"\t_revisionB\t\n" +
+	"\a_statusB\x0e\n" +
+	"\f_contentHashB\x10\n" +
+	"\x0e_publishedTimeB\x13\n" +
+	"\x11_publishedByStaffB\b\n" +
+	"\x06_idNotB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\f\n" +
+	"\n" +
+	"_titleLikeB\x0f\n" +
+	"\r_titleNotLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotB\r\n" +
+	"\v_revisionGtB\x0e\n" +
+	"\f_revisionGteB\r\n" +
+	"\v_revisionLtB\x0e\n" +
+	"\f_revisionLteB\x12\n" +
+	"\x10_publishedTimeGtB\x13\n" +
+	"\x11_publishedTimeGteB\x12\n" +
+	"\x10_publishedTimeLtB\x13\n" +
+	"\x11_publishedTimeLteB\b\n" +
+	"\x06_limitB\t\n" +
+	"\a_offset\"\xfd\x18\n" +
 	"\x18ListSchemaVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdataSchemaID\x18\x02 \x01(\tH\x01R\fdataSchemaID\x88\x01\x01\x12$\n" +
@@ -11681,319 +16165,384 @@ func file_shared_operations_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_shared_operations_v1_auto_message_proto_rawDescData
 }
 
-var file_shared_operations_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 149)
+var file_shared_operations_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 180)
 var file_shared_operations_v1_auto_message_proto_goTypes = []any{
-	(*ActivityDetailReply)(nil),              // 0: api.shared.operations.ActivityDetailReply
-	(*ActivityMultiReply)(nil),               // 1: api.shared.operations.ActivityMultiReply
-	(*ActivityRowsItem)(nil),                 // 2: api.shared.operations.ActivityRowsItem
-	(*ActivityRowsReply)(nil),                // 3: api.shared.operations.ActivityRowsReply
-	(*ActivityListReply)(nil),                // 4: api.shared.operations.ActivityListReply
-	(*OneActivityRequest)(nil),               // 5: api.shared.operations.OneActivityRequest
-	(*MultiActivityRequest)(nil),             // 6: api.shared.operations.MultiActivityRequest
-	(*AddActivityRequest)(nil),               // 7: api.shared.operations.AddActivityRequest
-	(*BatchAddActivityRequest)(nil),          // 8: api.shared.operations.BatchAddActivityRequest
-	(*EditActivityRequest)(nil),              // 9: api.shared.operations.EditActivityRequest
-	(*BatchEditActivityRequest)(nil),         // 10: api.shared.operations.BatchEditActivityRequest
-	(*ListActivityRequest)(nil),              // 11: api.shared.operations.ListActivityRequest
-	(*ActivityCategoryDetailReply)(nil),      // 12: api.shared.operations.ActivityCategoryDetailReply
-	(*ActivityCategoryMultiReply)(nil),       // 13: api.shared.operations.ActivityCategoryMultiReply
-	(*ActivityCategoryListReply)(nil),        // 14: api.shared.operations.ActivityCategoryListReply
-	(*OneActivityCategoryRequest)(nil),       // 15: api.shared.operations.OneActivityCategoryRequest
-	(*MultiActivityCategoryRequest)(nil),     // 16: api.shared.operations.MultiActivityCategoryRequest
-	(*AddActivityCategoryRequest)(nil),       // 17: api.shared.operations.AddActivityCategoryRequest
-	(*BatchAddActivityCategoryRequest)(nil),  // 18: api.shared.operations.BatchAddActivityCategoryRequest
-	(*EditActivityCategoryRequest)(nil),      // 19: api.shared.operations.EditActivityCategoryRequest
-	(*BatchEditActivityCategoryRequest)(nil), // 20: api.shared.operations.BatchEditActivityCategoryRequest
-	(*ListActivityCategoryRequest)(nil),      // 21: api.shared.operations.ListActivityCategoryRequest
-	(*ActivitySignupsDetailReply)(nil),       // 22: api.shared.operations.ActivitySignupsDetailReply
-	(*ActivitySignupsMultiReply)(nil),        // 23: api.shared.operations.ActivitySignupsMultiReply
-	(*ActivitySignupsRowsItem)(nil),          // 24: api.shared.operations.ActivitySignupsRowsItem
-	(*ActivitySignupsRowsReply)(nil),         // 25: api.shared.operations.ActivitySignupsRowsReply
-	(*ActivitySignupsListReply)(nil),         // 26: api.shared.operations.ActivitySignupsListReply
-	(*OneActivitySignupsRequest)(nil),        // 27: api.shared.operations.OneActivitySignupsRequest
-	(*MultiActivitySignupsRequest)(nil),      // 28: api.shared.operations.MultiActivitySignupsRequest
-	(*QueryActivitySignupsRequest)(nil),      // 29: api.shared.operations.QueryActivitySignupsRequest
-	(*ListActivitySignupsRequest)(nil),       // 30: api.shared.operations.ListActivitySignupsRequest
-	(*DataSchemaDetailReply)(nil),            // 31: api.shared.operations.DataSchemaDetailReply
-	(*DataSchemaMultiReply)(nil),             // 32: api.shared.operations.DataSchemaMultiReply
-	(*DataSchemaRowsItem)(nil),               // 33: api.shared.operations.DataSchemaRowsItem
-	(*DataSchemaRowsReply)(nil),              // 34: api.shared.operations.DataSchemaRowsReply
-	(*DataSchemaListReply)(nil),              // 35: api.shared.operations.DataSchemaListReply
-	(*OneDataSchemaRequest)(nil),             // 36: api.shared.operations.OneDataSchemaRequest
-	(*MultiDataSchemaRequest)(nil),           // 37: api.shared.operations.MultiDataSchemaRequest
-	(*EditDataSchemaRequest)(nil),            // 38: api.shared.operations.EditDataSchemaRequest
-	(*BatchEditDataSchemaRequest)(nil),       // 39: api.shared.operations.BatchEditDataSchemaRequest
-	(*ListDataSchemaRequest)(nil),            // 40: api.shared.operations.ListDataSchemaRequest
-	(*DataSchemaDraftInput)(nil),             // 41: api.shared.operations.DataSchemaDraftInput
-	(*AddDataSchemaRequest)(nil),             // 42: api.shared.operations.AddDataSchemaRequest
-	(*AddDataSchemaDraftRequest)(nil),        // 43: api.shared.operations.AddDataSchemaDraftRequest
-	(*EditDataSchemaDraftRequest)(nil),       // 44: api.shared.operations.EditDataSchemaDraftRequest
-	(*PublishDataSchemaDraftRequest)(nil),    // 45: api.shared.operations.PublishDataSchemaDraftRequest
-	(*DelDataSchemaDraftRequest)(nil),        // 46: api.shared.operations.DelDataSchemaDraftRequest
-	(*ActivateDataSchemaVersionRequest)(nil), // 47: api.shared.operations.ActivateDataSchemaVersionRequest
-	(*FormConfDetailReply)(nil),              // 48: api.shared.operations.FormConfDetailReply
-	(*FormConfMultiReply)(nil),               // 49: api.shared.operations.FormConfMultiReply
-	(*FormConfRowsItem)(nil),                 // 50: api.shared.operations.FormConfRowsItem
-	(*FormConfRowsReply)(nil),                // 51: api.shared.operations.FormConfRowsReply
-	(*FormConfListReply)(nil),                // 52: api.shared.operations.FormConfListReply
-	(*OneFormConfRequest)(nil),               // 53: api.shared.operations.OneFormConfRequest
-	(*MultiFormConfRequest)(nil),             // 54: api.shared.operations.MultiFormConfRequest
-	(*AddFormConfRequest)(nil),               // 55: api.shared.operations.AddFormConfRequest
-	(*BatchAddFormConfRequest)(nil),          // 56: api.shared.operations.BatchAddFormConfRequest
-	(*EditFormConfRequest)(nil),              // 57: api.shared.operations.EditFormConfRequest
-	(*BatchEditFormConfRequest)(nil),         // 58: api.shared.operations.BatchEditFormConfRequest
-	(*ListFormConfRequest)(nil),              // 59: api.shared.operations.ListFormConfRequest
-	(*FormDataDetailReply)(nil),              // 60: api.shared.operations.FormDataDetailReply
-	(*FormDataMultiReply)(nil),               // 61: api.shared.operations.FormDataMultiReply
-	(*FormDataRowsItem)(nil),                 // 62: api.shared.operations.FormDataRowsItem
-	(*FormDataRowsReply)(nil),                // 63: api.shared.operations.FormDataRowsReply
-	(*FormDataListReply)(nil),                // 64: api.shared.operations.FormDataListReply
-	(*OneFormDataRequest)(nil),               // 65: api.shared.operations.OneFormDataRequest
-	(*MultiFormDataRequest)(nil),             // 66: api.shared.operations.MultiFormDataRequest
-	(*QueryFormDataRequest)(nil),             // 67: api.shared.operations.QueryFormDataRequest
-	(*ListFormDataRequest)(nil),              // 68: api.shared.operations.ListFormDataRequest
-	(*SchemaVersionDetailReply)(nil),         // 69: api.shared.operations.SchemaVersionDetailReply
-	(*SchemaVersionMultiReply)(nil),          // 70: api.shared.operations.SchemaVersionMultiReply
-	(*SchemaVersionRowsItem)(nil),            // 71: api.shared.operations.SchemaVersionRowsItem
-	(*SchemaVersionRowsReply)(nil),           // 72: api.shared.operations.SchemaVersionRowsReply
-	(*SchemaVersionListReply)(nil),           // 73: api.shared.operations.SchemaVersionListReply
-	(*OneSchemaVersionRequest)(nil),          // 74: api.shared.operations.OneSchemaVersionRequest
-	(*MultiSchemaVersionRequest)(nil),        // 75: api.shared.operations.MultiSchemaVersionRequest
-	(*ListSchemaVersionRequest)(nil),         // 76: api.shared.operations.ListSchemaVersionRequest
-	(*EditSchemaVersionMetadataRequest)(nil), // 77: api.shared.operations.EditSchemaVersionMetadataRequest
-	nil,                                      // 78: api.shared.operations.ActivityDetailReply.PlaceI18nEntry
-	nil,                                      // 79: api.shared.operations.ActivityDetailReply.ExtraI18nEntry
-	nil,                                      // 80: api.shared.operations.ActivityDetailReply.ContentI18nEntry
-	nil,                                      // 81: api.shared.operations.ActivityDetailReply.SummaryI18nEntry
-	nil,                                      // 82: api.shared.operations.ActivityDetailReply.CoverI18nEntry
-	nil,                                      // 83: api.shared.operations.ActivityDetailReply.TitleI18nEntry
-	nil,                                      // 84: api.shared.operations.ActivityDetailReply.SubTitleI18nEntry
-	nil,                                      // 85: api.shared.operations.ActivityRowsItem.PlaceI18nEntry
-	nil,                                      // 86: api.shared.operations.ActivityRowsItem.ExtraI18nEntry
-	nil,                                      // 87: api.shared.operations.ActivityRowsItem.SummaryI18nEntry
-	nil,                                      // 88: api.shared.operations.ActivityRowsItem.CoverI18nEntry
-	nil,                                      // 89: api.shared.operations.ActivityRowsItem.TitleI18nEntry
-	nil,                                      // 90: api.shared.operations.ActivityRowsItem.SubTitleI18nEntry
-	nil,                                      // 91: api.shared.operations.AddActivityRequest.PlaceI18nEntry
-	nil,                                      // 92: api.shared.operations.AddActivityRequest.ExtraI18nEntry
-	nil,                                      // 93: api.shared.operations.AddActivityRequest.ContentI18nEntry
-	nil,                                      // 94: api.shared.operations.AddActivityRequest.SummaryI18nEntry
-	nil,                                      // 95: api.shared.operations.AddActivityRequest.CoverI18nEntry
-	nil,                                      // 96: api.shared.operations.AddActivityRequest.TitleI18nEntry
-	nil,                                      // 97: api.shared.operations.AddActivityRequest.SubTitleI18nEntry
-	nil,                                      // 98: api.shared.operations.EditActivityRequest.PlaceI18nEntry
-	nil,                                      // 99: api.shared.operations.EditActivityRequest.ExtraI18nEntry
-	nil,                                      // 100: api.shared.operations.EditActivityRequest.ContentI18nEntry
-	nil,                                      // 101: api.shared.operations.EditActivityRequest.SummaryI18nEntry
-	nil,                                      // 102: api.shared.operations.EditActivityRequest.CoverI18nEntry
-	nil,                                      // 103: api.shared.operations.EditActivityRequest.TitleI18nEntry
-	nil,                                      // 104: api.shared.operations.EditActivityRequest.SubTitleI18nEntry
-	nil,                                      // 105: api.shared.operations.ListActivityRequest.PlaceI18nEntry
-	nil,                                      // 106: api.shared.operations.ListActivityRequest.TitleI18nEntry
-	nil,                                      // 107: api.shared.operations.ListActivityRequest.TitleI18nLikeEntry
-	nil,                                      // 108: api.shared.operations.ListActivityRequest.TitleI18nNotLikeEntry
-	nil,                                      // 109: api.shared.operations.ActivityCategoryDetailReply.NameI18nEntry
-	nil,                                      // 110: api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntry
-	nil,                                      // 111: api.shared.operations.ActivityCategoryDetailReply.SummaryI18nEntry
-	nil,                                      // 112: api.shared.operations.ActivityCategoryDetailReply.CoverI18nEntry
-	nil,                                      // 113: api.shared.operations.AddActivityCategoryRequest.NameI18nEntry
-	nil,                                      // 114: api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntry
-	nil,                                      // 115: api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntry
-	nil,                                      // 116: api.shared.operations.AddActivityCategoryRequest.CoverI18nEntry
-	nil,                                      // 117: api.shared.operations.EditActivityCategoryRequest.NameI18nEntry
-	nil,                                      // 118: api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntry
-	nil,                                      // 119: api.shared.operations.EditActivityCategoryRequest.SummaryI18nEntry
-	nil,                                      // 120: api.shared.operations.EditActivityCategoryRequest.CoverI18nEntry
-	nil,                                      // 121: api.shared.operations.ListActivityCategoryRequest.NameI18nEntry
-	nil,                                      // 122: api.shared.operations.ListActivityCategoryRequest.NameI18nLikeEntry
-	nil,                                      // 123: api.shared.operations.ListActivityCategoryRequest.NameI18nNotLikeEntry
-	nil,                                      // 124: api.shared.operations.DataSchemaDraftInput.TitleI18nEntry
-	nil,                                      // 125: api.shared.operations.FormConfDetailReply.ExtraI18nEntry
-	nil,                                      // 126: api.shared.operations.FormConfDetailReply.SummaryI18nEntry
-	nil,                                      // 127: api.shared.operations.FormConfDetailReply.CoverI18nEntry
-	nil,                                      // 128: api.shared.operations.FormConfDetailReply.TitleI18nEntry
-	nil,                                      // 129: api.shared.operations.FormConfRowsItem.ExtraI18nEntry
-	nil,                                      // 130: api.shared.operations.FormConfRowsItem.SummaryI18nEntry
-	nil,                                      // 131: api.shared.operations.FormConfRowsItem.CoverI18nEntry
-	nil,                                      // 132: api.shared.operations.FormConfRowsItem.TitleI18nEntry
-	nil,                                      // 133: api.shared.operations.AddFormConfRequest.ExtraI18nEntry
-	nil,                                      // 134: api.shared.operations.AddFormConfRequest.SummaryI18nEntry
-	nil,                                      // 135: api.shared.operations.AddFormConfRequest.CoverI18nEntry
-	nil,                                      // 136: api.shared.operations.AddFormConfRequest.TitleI18nEntry
-	nil,                                      // 137: api.shared.operations.EditFormConfRequest.ExtraI18nEntry
-	nil,                                      // 138: api.shared.operations.EditFormConfRequest.SummaryI18nEntry
-	nil,                                      // 139: api.shared.operations.EditFormConfRequest.CoverI18nEntry
-	nil,                                      // 140: api.shared.operations.EditFormConfRequest.TitleI18nEntry
-	nil,                                      // 141: api.shared.operations.ListFormConfRequest.TitleI18nEntry
-	nil,                                      // 142: api.shared.operations.ListFormConfRequest.TitleI18nLikeEntry
-	nil,                                      // 143: api.shared.operations.ListFormConfRequest.TitleI18nNotLikeEntry
-	nil,                                      // 144: api.shared.operations.SchemaVersionDetailReply.TitleI18nEntry
-	nil,                                      // 145: api.shared.operations.SchemaVersionRowsItem.TitleI18nEntry
-	nil,                                      // 146: api.shared.operations.ListSchemaVersionRequest.TitleI18nEntry
-	nil,                                      // 147: api.shared.operations.ListSchemaVersionRequest.TitleI18nLikeEntry
-	nil,                                      // 148: api.shared.operations.ListSchemaVersionRequest.TitleI18nNotLikeEntry
-	(*structpb.Struct)(nil),                  // 149: google.protobuf.Struct
-	(*v1.FileAttachment)(nil),                // 150: api.apicommon.FileAttachment
-	(*v1.SortOrder)(nil),                     // 151: api.apicommon.SortOrder
+	(*RestoreActivityRequest)(nil),               // 0: api.shared.operations.RestoreActivityRequest
+	(*ActivityDetailReply)(nil),                  // 1: api.shared.operations.ActivityDetailReply
+	(*ActivityMultiReply)(nil),                   // 2: api.shared.operations.ActivityMultiReply
+	(*ActivityRowsItem)(nil),                     // 3: api.shared.operations.ActivityRowsItem
+	(*ActivityRowsReply)(nil),                    // 4: api.shared.operations.ActivityRowsReply
+	(*ActivityListReply)(nil),                    // 5: api.shared.operations.ActivityListReply
+	(*OneActivityRequest)(nil),                   // 6: api.shared.operations.OneActivityRequest
+	(*MultiActivityRequest)(nil),                 // 7: api.shared.operations.MultiActivityRequest
+	(*AddActivityRequest)(nil),                   // 8: api.shared.operations.AddActivityRequest
+	(*BatchAddActivityRequest)(nil),              // 9: api.shared.operations.BatchAddActivityRequest
+	(*EditActivityRequest)(nil),                  // 10: api.shared.operations.EditActivityRequest
+	(*BatchEditActivityRequest)(nil),             // 11: api.shared.operations.BatchEditActivityRequest
+	(*QueryActivityRequest)(nil),                 // 12: api.shared.operations.QueryActivityRequest
+	(*ListActivityRequest)(nil),                  // 13: api.shared.operations.ListActivityRequest
+	(*RestoreActivityCategoryRequest)(nil),       // 14: api.shared.operations.RestoreActivityCategoryRequest
+	(*ActivityCategoryDetailReply)(nil),          // 15: api.shared.operations.ActivityCategoryDetailReply
+	(*ActivityCategoryMultiReply)(nil),           // 16: api.shared.operations.ActivityCategoryMultiReply
+	(*ActivityCategoryListReply)(nil),            // 17: api.shared.operations.ActivityCategoryListReply
+	(*ActivityCategoryTreeItem)(nil),             // 18: api.shared.operations.ActivityCategoryTreeItem
+	(*ActivityCategoryTreeReply)(nil),            // 19: api.shared.operations.ActivityCategoryTreeReply
+	(*OneActivityCategoryRequest)(nil),           // 20: api.shared.operations.OneActivityCategoryRequest
+	(*MultiActivityCategoryRequest)(nil),         // 21: api.shared.operations.MultiActivityCategoryRequest
+	(*AddActivityCategoryRequest)(nil),           // 22: api.shared.operations.AddActivityCategoryRequest
+	(*BatchAddActivityCategoryRequest)(nil),      // 23: api.shared.operations.BatchAddActivityCategoryRequest
+	(*EditActivityCategoryRequest)(nil),          // 24: api.shared.operations.EditActivityCategoryRequest
+	(*BatchEditActivityCategoryRequest)(nil),     // 25: api.shared.operations.BatchEditActivityCategoryRequest
+	(*QueryActivityCategoryRequest)(nil),         // 26: api.shared.operations.QueryActivityCategoryRequest
+	(*ListActivityCategoryRequest)(nil),          // 27: api.shared.operations.ListActivityCategoryRequest
+	(*AccessibleAllActivityCategoryRequest)(nil), // 28: api.shared.operations.AccessibleAllActivityCategoryRequest
+	(*AllActivityCategoryRequest)(nil),           // 29: api.shared.operations.AllActivityCategoryRequest
+	(*ActivitySignupsDetailReply)(nil),           // 30: api.shared.operations.ActivitySignupsDetailReply
+	(*ActivitySignupsMultiReply)(nil),            // 31: api.shared.operations.ActivitySignupsMultiReply
+	(*ActivitySignupsRowsItem)(nil),              // 32: api.shared.operations.ActivitySignupsRowsItem
+	(*ActivitySignupsRowsReply)(nil),             // 33: api.shared.operations.ActivitySignupsRowsReply
+	(*ActivitySignupsListReply)(nil),             // 34: api.shared.operations.ActivitySignupsListReply
+	(*OneActivitySignupsRequest)(nil),            // 35: api.shared.operations.OneActivitySignupsRequest
+	(*MultiActivitySignupsRequest)(nil),          // 36: api.shared.operations.MultiActivitySignupsRequest
+	(*QueryActivitySignupsRequest)(nil),          // 37: api.shared.operations.QueryActivitySignupsRequest
+	(*ListActivitySignupsRequest)(nil),           // 38: api.shared.operations.ListActivitySignupsRequest
+	(*DataSchemaDetailReply)(nil),                // 39: api.shared.operations.DataSchemaDetailReply
+	(*DataSchemaMultiReply)(nil),                 // 40: api.shared.operations.DataSchemaMultiReply
+	(*DataSchemaRowsItem)(nil),                   // 41: api.shared.operations.DataSchemaRowsItem
+	(*DataSchemaRowsReply)(nil),                  // 42: api.shared.operations.DataSchemaRowsReply
+	(*DataSchemaListReply)(nil),                  // 43: api.shared.operations.DataSchemaListReply
+	(*OneDataSchemaRequest)(nil),                 // 44: api.shared.operations.OneDataSchemaRequest
+	(*MultiDataSchemaRequest)(nil),               // 45: api.shared.operations.MultiDataSchemaRequest
+	(*EditDataSchemaRequest)(nil),                // 46: api.shared.operations.EditDataSchemaRequest
+	(*QueryDataSchemaRequest)(nil),               // 47: api.shared.operations.QueryDataSchemaRequest
+	(*ListDataSchemaRequest)(nil),                // 48: api.shared.operations.ListDataSchemaRequest
+	(*DataSchemaDraftInput)(nil),                 // 49: api.shared.operations.DataSchemaDraftInput
+	(*AddDataSchemaRequest)(nil),                 // 50: api.shared.operations.AddDataSchemaRequest
+	(*AddDataSchemaDraftRequest)(nil),            // 51: api.shared.operations.AddDataSchemaDraftRequest
+	(*EditDataSchemaDraftRequest)(nil),           // 52: api.shared.operations.EditDataSchemaDraftRequest
+	(*PublishDataSchemaDraftRequest)(nil),        // 53: api.shared.operations.PublishDataSchemaDraftRequest
+	(*DelDataSchemaDraftRequest)(nil),            // 54: api.shared.operations.DelDataSchemaDraftRequest
+	(*ActivateDataSchemaVersionRequest)(nil),     // 55: api.shared.operations.ActivateDataSchemaVersionRequest
+	(*RestoreFormConfRequest)(nil),               // 56: api.shared.operations.RestoreFormConfRequest
+	(*FormConfDetailReply)(nil),                  // 57: api.shared.operations.FormConfDetailReply
+	(*FormConfMultiReply)(nil),                   // 58: api.shared.operations.FormConfMultiReply
+	(*FormConfRowsItem)(nil),                     // 59: api.shared.operations.FormConfRowsItem
+	(*FormConfRowsReply)(nil),                    // 60: api.shared.operations.FormConfRowsReply
+	(*FormConfListReply)(nil),                    // 61: api.shared.operations.FormConfListReply
+	(*OneFormConfRequest)(nil),                   // 62: api.shared.operations.OneFormConfRequest
+	(*MultiFormConfRequest)(nil),                 // 63: api.shared.operations.MultiFormConfRequest
+	(*AddFormConfRequest)(nil),                   // 64: api.shared.operations.AddFormConfRequest
+	(*BatchAddFormConfRequest)(nil),              // 65: api.shared.operations.BatchAddFormConfRequest
+	(*EditFormConfRequest)(nil),                  // 66: api.shared.operations.EditFormConfRequest
+	(*BatchEditFormConfRequest)(nil),             // 67: api.shared.operations.BatchEditFormConfRequest
+	(*QueryFormConfRequest)(nil),                 // 68: api.shared.operations.QueryFormConfRequest
+	(*ListFormConfRequest)(nil),                  // 69: api.shared.operations.ListFormConfRequest
+	(*FormDataDetailReply)(nil),                  // 70: api.shared.operations.FormDataDetailReply
+	(*FormDataMultiReply)(nil),                   // 71: api.shared.operations.FormDataMultiReply
+	(*FormDataRowsItem)(nil),                     // 72: api.shared.operations.FormDataRowsItem
+	(*FormDataRowsReply)(nil),                    // 73: api.shared.operations.FormDataRowsReply
+	(*FormDataListReply)(nil),                    // 74: api.shared.operations.FormDataListReply
+	(*OneFormDataRequest)(nil),                   // 75: api.shared.operations.OneFormDataRequest
+	(*MultiFormDataRequest)(nil),                 // 76: api.shared.operations.MultiFormDataRequest
+	(*QueryFormDataRequest)(nil),                 // 77: api.shared.operations.QueryFormDataRequest
+	(*ListFormDataRequest)(nil),                  // 78: api.shared.operations.ListFormDataRequest
+	(*SchemaVersionDetailReply)(nil),             // 79: api.shared.operations.SchemaVersionDetailReply
+	(*SchemaVersionMultiReply)(nil),              // 80: api.shared.operations.SchemaVersionMultiReply
+	(*SchemaVersionRowsItem)(nil),                // 81: api.shared.operations.SchemaVersionRowsItem
+	(*SchemaVersionRowsReply)(nil),               // 82: api.shared.operations.SchemaVersionRowsReply
+	(*SchemaVersionListReply)(nil),               // 83: api.shared.operations.SchemaVersionListReply
+	(*OneSchemaVersionRequest)(nil),              // 84: api.shared.operations.OneSchemaVersionRequest
+	(*MultiSchemaVersionRequest)(nil),            // 85: api.shared.operations.MultiSchemaVersionRequest
+	(*QuerySchemaVersionRequest)(nil),            // 86: api.shared.operations.QuerySchemaVersionRequest
+	(*ListSchemaVersionRequest)(nil),             // 87: api.shared.operations.ListSchemaVersionRequest
+	(*EditSchemaVersionMetadataRequest)(nil),     // 88: api.shared.operations.EditSchemaVersionMetadataRequest
+	nil,                                          // 89: api.shared.operations.ActivityDetailReply.PlaceI18nEntry
+	nil,                                          // 90: api.shared.operations.ActivityDetailReply.ExtraI18nEntry
+	nil,                                          // 91: api.shared.operations.ActivityDetailReply.ContentI18nEntry
+	nil,                                          // 92: api.shared.operations.ActivityDetailReply.SummaryI18nEntry
+	nil,                                          // 93: api.shared.operations.ActivityDetailReply.CoverI18nEntry
+	nil,                                          // 94: api.shared.operations.ActivityDetailReply.TitleI18nEntry
+	nil,                                          // 95: api.shared.operations.ActivityDetailReply.SubTitleI18nEntry
+	nil,                                          // 96: api.shared.operations.ActivityRowsItem.PlaceI18nEntry
+	nil,                                          // 97: api.shared.operations.ActivityRowsItem.ExtraI18nEntry
+	nil,                                          // 98: api.shared.operations.ActivityRowsItem.SummaryI18nEntry
+	nil,                                          // 99: api.shared.operations.ActivityRowsItem.CoverI18nEntry
+	nil,                                          // 100: api.shared.operations.ActivityRowsItem.TitleI18nEntry
+	nil,                                          // 101: api.shared.operations.ActivityRowsItem.SubTitleI18nEntry
+	nil,                                          // 102: api.shared.operations.AddActivityRequest.PlaceI18nEntry
+	nil,                                          // 103: api.shared.operations.AddActivityRequest.ExtraI18nEntry
+	nil,                                          // 104: api.shared.operations.AddActivityRequest.ContentI18nEntry
+	nil,                                          // 105: api.shared.operations.AddActivityRequest.SummaryI18nEntry
+	nil,                                          // 106: api.shared.operations.AddActivityRequest.CoverI18nEntry
+	nil,                                          // 107: api.shared.operations.AddActivityRequest.TitleI18nEntry
+	nil,                                          // 108: api.shared.operations.AddActivityRequest.SubTitleI18nEntry
+	nil,                                          // 109: api.shared.operations.EditActivityRequest.PlaceI18nEntry
+	nil,                                          // 110: api.shared.operations.EditActivityRequest.ExtraI18nEntry
+	nil,                                          // 111: api.shared.operations.EditActivityRequest.ContentI18nEntry
+	nil,                                          // 112: api.shared.operations.EditActivityRequest.SummaryI18nEntry
+	nil,                                          // 113: api.shared.operations.EditActivityRequest.CoverI18nEntry
+	nil,                                          // 114: api.shared.operations.EditActivityRequest.TitleI18nEntry
+	nil,                                          // 115: api.shared.operations.EditActivityRequest.SubTitleI18nEntry
+	nil,                                          // 116: api.shared.operations.QueryActivityRequest.PlaceI18nEntry
+	nil,                                          // 117: api.shared.operations.QueryActivityRequest.TitleI18nEntry
+	nil,                                          // 118: api.shared.operations.QueryActivityRequest.TitleI18nLikeEntry
+	nil,                                          // 119: api.shared.operations.QueryActivityRequest.TitleI18nNotLikeEntry
+	nil,                                          // 120: api.shared.operations.ListActivityRequest.PlaceI18nEntry
+	nil,                                          // 121: api.shared.operations.ListActivityRequest.TitleI18nEntry
+	nil,                                          // 122: api.shared.operations.ListActivityRequest.TitleI18nLikeEntry
+	nil,                                          // 123: api.shared.operations.ListActivityRequest.TitleI18nNotLikeEntry
+	nil,                                          // 124: api.shared.operations.ActivityCategoryDetailReply.NameI18nEntry
+	nil,                                          // 125: api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntry
+	nil,                                          // 126: api.shared.operations.ActivityCategoryDetailReply.SummaryI18nEntry
+	nil,                                          // 127: api.shared.operations.ActivityCategoryDetailReply.CoverI18nEntry
+	nil,                                          // 128: api.shared.operations.ActivityCategoryTreeItem.NameI18nEntry
+	nil,                                          // 129: api.shared.operations.ActivityCategoryTreeItem.ExtraI18nEntry
+	nil,                                          // 130: api.shared.operations.ActivityCategoryTreeItem.SummaryI18nEntry
+	nil,                                          // 131: api.shared.operations.ActivityCategoryTreeItem.CoverI18nEntry
+	nil,                                          // 132: api.shared.operations.AddActivityCategoryRequest.NameI18nEntry
+	nil,                                          // 133: api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntry
+	nil,                                          // 134: api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntry
+	nil,                                          // 135: api.shared.operations.AddActivityCategoryRequest.CoverI18nEntry
+	nil,                                          // 136: api.shared.operations.EditActivityCategoryRequest.NameI18nEntry
+	nil,                                          // 137: api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntry
+	nil,                                          // 138: api.shared.operations.EditActivityCategoryRequest.SummaryI18nEntry
+	nil,                                          // 139: api.shared.operations.EditActivityCategoryRequest.CoverI18nEntry
+	nil,                                          // 140: api.shared.operations.QueryActivityCategoryRequest.NameI18nEntry
+	nil,                                          // 141: api.shared.operations.QueryActivityCategoryRequest.NameI18nLikeEntry
+	nil,                                          // 142: api.shared.operations.QueryActivityCategoryRequest.NameI18nNotLikeEntry
+	nil,                                          // 143: api.shared.operations.ListActivityCategoryRequest.NameI18nEntry
+	nil,                                          // 144: api.shared.operations.ListActivityCategoryRequest.NameI18nLikeEntry
+	nil,                                          // 145: api.shared.operations.ListActivityCategoryRequest.NameI18nNotLikeEntry
+	nil,                                          // 146: api.shared.operations.AllActivityCategoryRequest.NameI18nEntry
+	nil,                                          // 147: api.shared.operations.AllActivityCategoryRequest.NameI18nLikeEntry
+	nil,                                          // 148: api.shared.operations.AllActivityCategoryRequest.NameI18nNotLikeEntry
+	nil,                                          // 149: api.shared.operations.DataSchemaDraftInput.TitleI18nEntry
+	nil,                                          // 150: api.shared.operations.FormConfDetailReply.ExtraI18nEntry
+	nil,                                          // 151: api.shared.operations.FormConfDetailReply.SummaryI18nEntry
+	nil,                                          // 152: api.shared.operations.FormConfDetailReply.CoverI18nEntry
+	nil,                                          // 153: api.shared.operations.FormConfDetailReply.TitleI18nEntry
+	nil,                                          // 154: api.shared.operations.FormConfRowsItem.ExtraI18nEntry
+	nil,                                          // 155: api.shared.operations.FormConfRowsItem.SummaryI18nEntry
+	nil,                                          // 156: api.shared.operations.FormConfRowsItem.CoverI18nEntry
+	nil,                                          // 157: api.shared.operations.FormConfRowsItem.TitleI18nEntry
+	nil,                                          // 158: api.shared.operations.AddFormConfRequest.ExtraI18nEntry
+	nil,                                          // 159: api.shared.operations.AddFormConfRequest.SummaryI18nEntry
+	nil,                                          // 160: api.shared.operations.AddFormConfRequest.CoverI18nEntry
+	nil,                                          // 161: api.shared.operations.AddFormConfRequest.TitleI18nEntry
+	nil,                                          // 162: api.shared.operations.EditFormConfRequest.ExtraI18nEntry
+	nil,                                          // 163: api.shared.operations.EditFormConfRequest.SummaryI18nEntry
+	nil,                                          // 164: api.shared.operations.EditFormConfRequest.CoverI18nEntry
+	nil,                                          // 165: api.shared.operations.EditFormConfRequest.TitleI18nEntry
+	nil,                                          // 166: api.shared.operations.QueryFormConfRequest.TitleI18nEntry
+	nil,                                          // 167: api.shared.operations.QueryFormConfRequest.TitleI18nLikeEntry
+	nil,                                          // 168: api.shared.operations.QueryFormConfRequest.TitleI18nNotLikeEntry
+	nil,                                          // 169: api.shared.operations.ListFormConfRequest.TitleI18nEntry
+	nil,                                          // 170: api.shared.operations.ListFormConfRequest.TitleI18nLikeEntry
+	nil,                                          // 171: api.shared.operations.ListFormConfRequest.TitleI18nNotLikeEntry
+	nil,                                          // 172: api.shared.operations.SchemaVersionDetailReply.TitleI18nEntry
+	nil,                                          // 173: api.shared.operations.SchemaVersionRowsItem.TitleI18nEntry
+	nil,                                          // 174: api.shared.operations.QuerySchemaVersionRequest.TitleI18nEntry
+	nil,                                          // 175: api.shared.operations.QuerySchemaVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 176: api.shared.operations.QuerySchemaVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 177: api.shared.operations.ListSchemaVersionRequest.TitleI18nEntry
+	nil,                                          // 178: api.shared.operations.ListSchemaVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 179: api.shared.operations.ListSchemaVersionRequest.TitleI18nNotLikeEntry
+	(*structpb.Struct)(nil),                      // 180: google.protobuf.Struct
+	(*v1.FileAttachment)(nil),                    // 181: api.apicommon.FileAttachment
+	(*v1.SortOrder)(nil),                         // 182: api.apicommon.SortOrder
 }
 var file_shared_operations_v1_auto_message_proto_depIdxs = []int32{
-	78,  // 0: api.shared.operations.ActivityDetailReply.placeI18n:type_name -> api.shared.operations.ActivityDetailReply.PlaceI18nEntry
-	149, // 1: api.shared.operations.ActivityDetailReply.extra:type_name -> google.protobuf.Struct
-	150, // 2: api.shared.operations.ActivityDetailReply.attachments:type_name -> api.apicommon.FileAttachment
-	79,  // 3: api.shared.operations.ActivityDetailReply.extraI18n:type_name -> api.shared.operations.ActivityDetailReply.ExtraI18nEntry
-	80,  // 4: api.shared.operations.ActivityDetailReply.contentI18n:type_name -> api.shared.operations.ActivityDetailReply.ContentI18nEntry
-	81,  // 5: api.shared.operations.ActivityDetailReply.summaryI18n:type_name -> api.shared.operations.ActivityDetailReply.SummaryI18nEntry
-	82,  // 6: api.shared.operations.ActivityDetailReply.coverI18n:type_name -> api.shared.operations.ActivityDetailReply.CoverI18nEntry
-	83,  // 7: api.shared.operations.ActivityDetailReply.titleI18n:type_name -> api.shared.operations.ActivityDetailReply.TitleI18nEntry
-	84,  // 8: api.shared.operations.ActivityDetailReply.subTitleI18n:type_name -> api.shared.operations.ActivityDetailReply.SubTitleI18nEntry
-	149, // 9: api.shared.operations.ActivityDetailReply.attachmentsI18n:type_name -> google.protobuf.Struct
-	0,   // 10: api.shared.operations.ActivityMultiReply.data:type_name -> api.shared.operations.ActivityDetailReply
-	85,  // 11: api.shared.operations.ActivityRowsItem.placeI18n:type_name -> api.shared.operations.ActivityRowsItem.PlaceI18nEntry
-	149, // 12: api.shared.operations.ActivityRowsItem.extra:type_name -> google.protobuf.Struct
-	86,  // 13: api.shared.operations.ActivityRowsItem.extraI18n:type_name -> api.shared.operations.ActivityRowsItem.ExtraI18nEntry
-	87,  // 14: api.shared.operations.ActivityRowsItem.summaryI18n:type_name -> api.shared.operations.ActivityRowsItem.SummaryI18nEntry
-	88,  // 15: api.shared.operations.ActivityRowsItem.coverI18n:type_name -> api.shared.operations.ActivityRowsItem.CoverI18nEntry
-	89,  // 16: api.shared.operations.ActivityRowsItem.titleI18n:type_name -> api.shared.operations.ActivityRowsItem.TitleI18nEntry
-	90,  // 17: api.shared.operations.ActivityRowsItem.subTitleI18n:type_name -> api.shared.operations.ActivityRowsItem.SubTitleI18nEntry
-	2,   // 18: api.shared.operations.ActivityRowsReply.data:type_name -> api.shared.operations.ActivityRowsItem
-	2,   // 19: api.shared.operations.ActivityListReply.data:type_name -> api.shared.operations.ActivityRowsItem
-	91,  // 20: api.shared.operations.AddActivityRequest.placeI18n:type_name -> api.shared.operations.AddActivityRequest.PlaceI18nEntry
-	149, // 21: api.shared.operations.AddActivityRequest.extra:type_name -> google.protobuf.Struct
-	150, // 22: api.shared.operations.AddActivityRequest.attachments:type_name -> api.apicommon.FileAttachment
-	92,  // 23: api.shared.operations.AddActivityRequest.extraI18n:type_name -> api.shared.operations.AddActivityRequest.ExtraI18nEntry
-	93,  // 24: api.shared.operations.AddActivityRequest.contentI18n:type_name -> api.shared.operations.AddActivityRequest.ContentI18nEntry
-	94,  // 25: api.shared.operations.AddActivityRequest.summaryI18n:type_name -> api.shared.operations.AddActivityRequest.SummaryI18nEntry
-	95,  // 26: api.shared.operations.AddActivityRequest.coverI18n:type_name -> api.shared.operations.AddActivityRequest.CoverI18nEntry
-	96,  // 27: api.shared.operations.AddActivityRequest.titleI18n:type_name -> api.shared.operations.AddActivityRequest.TitleI18nEntry
-	97,  // 28: api.shared.operations.AddActivityRequest.subTitleI18n:type_name -> api.shared.operations.AddActivityRequest.SubTitleI18nEntry
-	149, // 29: api.shared.operations.AddActivityRequest.attachmentsI18n:type_name -> google.protobuf.Struct
-	7,   // 30: api.shared.operations.BatchAddActivityRequest.data:type_name -> api.shared.operations.AddActivityRequest
-	98,  // 31: api.shared.operations.EditActivityRequest.placeI18n:type_name -> api.shared.operations.EditActivityRequest.PlaceI18nEntry
-	149, // 32: api.shared.operations.EditActivityRequest.extra:type_name -> google.protobuf.Struct
-	150, // 33: api.shared.operations.EditActivityRequest.attachments:type_name -> api.apicommon.FileAttachment
-	99,  // 34: api.shared.operations.EditActivityRequest.extraI18n:type_name -> api.shared.operations.EditActivityRequest.ExtraI18nEntry
-	100, // 35: api.shared.operations.EditActivityRequest.contentI18n:type_name -> api.shared.operations.EditActivityRequest.ContentI18nEntry
-	101, // 36: api.shared.operations.EditActivityRequest.summaryI18n:type_name -> api.shared.operations.EditActivityRequest.SummaryI18nEntry
-	102, // 37: api.shared.operations.EditActivityRequest.coverI18n:type_name -> api.shared.operations.EditActivityRequest.CoverI18nEntry
-	103, // 38: api.shared.operations.EditActivityRequest.titleI18n:type_name -> api.shared.operations.EditActivityRequest.TitleI18nEntry
-	104, // 39: api.shared.operations.EditActivityRequest.subTitleI18n:type_name -> api.shared.operations.EditActivityRequest.SubTitleI18nEntry
-	149, // 40: api.shared.operations.EditActivityRequest.attachmentsI18n:type_name -> google.protobuf.Struct
-	9,   // 41: api.shared.operations.BatchEditActivityRequest.data:type_name -> api.shared.operations.EditActivityRequest
-	105, // 42: api.shared.operations.ListActivityRequest.placeI18n:type_name -> api.shared.operations.ListActivityRequest.PlaceI18nEntry
-	106, // 43: api.shared.operations.ListActivityRequest.titleI18n:type_name -> api.shared.operations.ListActivityRequest.TitleI18nEntry
-	107, // 44: api.shared.operations.ListActivityRequest.titleI18nLike:type_name -> api.shared.operations.ListActivityRequest.TitleI18nLikeEntry
-	108, // 45: api.shared.operations.ListActivityRequest.titleI18nNotLike:type_name -> api.shared.operations.ListActivityRequest.TitleI18nNotLikeEntry
-	151, // 46: api.shared.operations.ListActivityRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	109, // 47: api.shared.operations.ActivityCategoryDetailReply.nameI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.NameI18nEntry
-	149, // 48: api.shared.operations.ActivityCategoryDetailReply.extra:type_name -> google.protobuf.Struct
-	110, // 49: api.shared.operations.ActivityCategoryDetailReply.extraI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntry
-	111, // 50: api.shared.operations.ActivityCategoryDetailReply.summaryI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.SummaryI18nEntry
-	112, // 51: api.shared.operations.ActivityCategoryDetailReply.coverI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.CoverI18nEntry
-	12,  // 52: api.shared.operations.ActivityCategoryMultiReply.data:type_name -> api.shared.operations.ActivityCategoryDetailReply
-	12,  // 53: api.shared.operations.ActivityCategoryListReply.data:type_name -> api.shared.operations.ActivityCategoryDetailReply
-	113, // 54: api.shared.operations.AddActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.NameI18nEntry
-	149, // 55: api.shared.operations.AddActivityCategoryRequest.extra:type_name -> google.protobuf.Struct
-	114, // 56: api.shared.operations.AddActivityCategoryRequest.extraI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntry
-	115, // 57: api.shared.operations.AddActivityCategoryRequest.summaryI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntry
-	116, // 58: api.shared.operations.AddActivityCategoryRequest.coverI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.CoverI18nEntry
-	17,  // 59: api.shared.operations.BatchAddActivityCategoryRequest.data:type_name -> api.shared.operations.AddActivityCategoryRequest
-	117, // 60: api.shared.operations.EditActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.NameI18nEntry
-	149, // 61: api.shared.operations.EditActivityCategoryRequest.extra:type_name -> google.protobuf.Struct
-	118, // 62: api.shared.operations.EditActivityCategoryRequest.extraI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntry
-	119, // 63: api.shared.operations.EditActivityCategoryRequest.summaryI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.SummaryI18nEntry
-	120, // 64: api.shared.operations.EditActivityCategoryRequest.coverI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.CoverI18nEntry
-	19,  // 65: api.shared.operations.BatchEditActivityCategoryRequest.data:type_name -> api.shared.operations.EditActivityCategoryRequest
-	121, // 66: api.shared.operations.ListActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.ListActivityCategoryRequest.NameI18nEntry
-	122, // 67: api.shared.operations.ListActivityCategoryRequest.nameI18nLike:type_name -> api.shared.operations.ListActivityCategoryRequest.NameI18nLikeEntry
-	123, // 68: api.shared.operations.ListActivityCategoryRequest.nameI18nNotLike:type_name -> api.shared.operations.ListActivityCategoryRequest.NameI18nNotLikeEntry
-	151, // 69: api.shared.operations.ListActivityCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	149, // 70: api.shared.operations.ActivitySignupsDetailReply.content:type_name -> google.protobuf.Struct
-	22,  // 71: api.shared.operations.ActivitySignupsMultiReply.data:type_name -> api.shared.operations.ActivitySignupsDetailReply
-	24,  // 72: api.shared.operations.ActivitySignupsRowsReply.data:type_name -> api.shared.operations.ActivitySignupsRowsItem
-	24,  // 73: api.shared.operations.ActivitySignupsListReply.data:type_name -> api.shared.operations.ActivitySignupsRowsItem
-	151, // 74: api.shared.operations.QueryActivitySignupsRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	151, // 75: api.shared.operations.ListActivitySignupsRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	69,  // 76: api.shared.operations.DataSchemaDetailReply.draftVersion:type_name -> api.shared.operations.SchemaVersionDetailReply
-	69,  // 77: api.shared.operations.DataSchemaDetailReply.publishedVersion:type_name -> api.shared.operations.SchemaVersionDetailReply
-	31,  // 78: api.shared.operations.DataSchemaMultiReply.data:type_name -> api.shared.operations.DataSchemaDetailReply
-	71,  // 79: api.shared.operations.DataSchemaRowsItem.draftVersion:type_name -> api.shared.operations.SchemaVersionRowsItem
-	71,  // 80: api.shared.operations.DataSchemaRowsItem.publishedVersion:type_name -> api.shared.operations.SchemaVersionRowsItem
-	33,  // 81: api.shared.operations.DataSchemaRowsReply.data:type_name -> api.shared.operations.DataSchemaRowsItem
-	33,  // 82: api.shared.operations.DataSchemaListReply.data:type_name -> api.shared.operations.DataSchemaRowsItem
-	38,  // 83: api.shared.operations.BatchEditDataSchemaRequest.data:type_name -> api.shared.operations.EditDataSchemaRequest
-	151, // 84: api.shared.operations.ListDataSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	149, // 85: api.shared.operations.DataSchemaDraftInput.schema:type_name -> google.protobuf.Struct
-	124, // 86: api.shared.operations.DataSchemaDraftInput.titleI18n:type_name -> api.shared.operations.DataSchemaDraftInput.TitleI18nEntry
-	41,  // 87: api.shared.operations.AddDataSchemaRequest.draft:type_name -> api.shared.operations.DataSchemaDraftInput
-	41,  // 88: api.shared.operations.AddDataSchemaDraftRequest.draft:type_name -> api.shared.operations.DataSchemaDraftInput
-	41,  // 89: api.shared.operations.EditDataSchemaDraftRequest.draft:type_name -> api.shared.operations.DataSchemaDraftInput
-	149, // 90: api.shared.operations.FormConfDetailReply.extra:type_name -> google.protobuf.Struct
-	150, // 91: api.shared.operations.FormConfDetailReply.attachments:type_name -> api.apicommon.FileAttachment
-	125, // 92: api.shared.operations.FormConfDetailReply.extraI18n:type_name -> api.shared.operations.FormConfDetailReply.ExtraI18nEntry
-	126, // 93: api.shared.operations.FormConfDetailReply.summaryI18n:type_name -> api.shared.operations.FormConfDetailReply.SummaryI18nEntry
-	127, // 94: api.shared.operations.FormConfDetailReply.coverI18n:type_name -> api.shared.operations.FormConfDetailReply.CoverI18nEntry
-	128, // 95: api.shared.operations.FormConfDetailReply.titleI18n:type_name -> api.shared.operations.FormConfDetailReply.TitleI18nEntry
-	149, // 96: api.shared.operations.FormConfDetailReply.attachmentsI18n:type_name -> google.protobuf.Struct
-	48,  // 97: api.shared.operations.FormConfMultiReply.data:type_name -> api.shared.operations.FormConfDetailReply
-	149, // 98: api.shared.operations.FormConfRowsItem.extra:type_name -> google.protobuf.Struct
-	129, // 99: api.shared.operations.FormConfRowsItem.extraI18n:type_name -> api.shared.operations.FormConfRowsItem.ExtraI18nEntry
-	130, // 100: api.shared.operations.FormConfRowsItem.summaryI18n:type_name -> api.shared.operations.FormConfRowsItem.SummaryI18nEntry
-	131, // 101: api.shared.operations.FormConfRowsItem.coverI18n:type_name -> api.shared.operations.FormConfRowsItem.CoverI18nEntry
-	132, // 102: api.shared.operations.FormConfRowsItem.titleI18n:type_name -> api.shared.operations.FormConfRowsItem.TitleI18nEntry
-	50,  // 103: api.shared.operations.FormConfRowsReply.data:type_name -> api.shared.operations.FormConfRowsItem
-	50,  // 104: api.shared.operations.FormConfListReply.data:type_name -> api.shared.operations.FormConfRowsItem
-	149, // 105: api.shared.operations.AddFormConfRequest.extra:type_name -> google.protobuf.Struct
-	150, // 106: api.shared.operations.AddFormConfRequest.attachments:type_name -> api.apicommon.FileAttachment
-	133, // 107: api.shared.operations.AddFormConfRequest.extraI18n:type_name -> api.shared.operations.AddFormConfRequest.ExtraI18nEntry
-	134, // 108: api.shared.operations.AddFormConfRequest.summaryI18n:type_name -> api.shared.operations.AddFormConfRequest.SummaryI18nEntry
-	135, // 109: api.shared.operations.AddFormConfRequest.coverI18n:type_name -> api.shared.operations.AddFormConfRequest.CoverI18nEntry
-	136, // 110: api.shared.operations.AddFormConfRequest.titleI18n:type_name -> api.shared.operations.AddFormConfRequest.TitleI18nEntry
-	149, // 111: api.shared.operations.AddFormConfRequest.attachmentsI18n:type_name -> google.protobuf.Struct
-	55,  // 112: api.shared.operations.BatchAddFormConfRequest.data:type_name -> api.shared.operations.AddFormConfRequest
-	149, // 113: api.shared.operations.EditFormConfRequest.extra:type_name -> google.protobuf.Struct
-	150, // 114: api.shared.operations.EditFormConfRequest.attachments:type_name -> api.apicommon.FileAttachment
-	137, // 115: api.shared.operations.EditFormConfRequest.extraI18n:type_name -> api.shared.operations.EditFormConfRequest.ExtraI18nEntry
-	138, // 116: api.shared.operations.EditFormConfRequest.summaryI18n:type_name -> api.shared.operations.EditFormConfRequest.SummaryI18nEntry
-	139, // 117: api.shared.operations.EditFormConfRequest.coverI18n:type_name -> api.shared.operations.EditFormConfRequest.CoverI18nEntry
-	140, // 118: api.shared.operations.EditFormConfRequest.titleI18n:type_name -> api.shared.operations.EditFormConfRequest.TitleI18nEntry
-	149, // 119: api.shared.operations.EditFormConfRequest.attachmentsI18n:type_name -> google.protobuf.Struct
-	57,  // 120: api.shared.operations.BatchEditFormConfRequest.data:type_name -> api.shared.operations.EditFormConfRequest
-	141, // 121: api.shared.operations.ListFormConfRequest.titleI18n:type_name -> api.shared.operations.ListFormConfRequest.TitleI18nEntry
-	142, // 122: api.shared.operations.ListFormConfRequest.titleI18nLike:type_name -> api.shared.operations.ListFormConfRequest.TitleI18nLikeEntry
-	143, // 123: api.shared.operations.ListFormConfRequest.titleI18nNotLike:type_name -> api.shared.operations.ListFormConfRequest.TitleI18nNotLikeEntry
-	151, // 124: api.shared.operations.ListFormConfRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	149, // 125: api.shared.operations.FormDataDetailReply.content:type_name -> google.protobuf.Struct
-	60,  // 126: api.shared.operations.FormDataMultiReply.data:type_name -> api.shared.operations.FormDataDetailReply
-	62,  // 127: api.shared.operations.FormDataRowsReply.data:type_name -> api.shared.operations.FormDataRowsItem
-	62,  // 128: api.shared.operations.FormDataListReply.data:type_name -> api.shared.operations.FormDataRowsItem
-	151, // 129: api.shared.operations.QueryFormDataRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	151, // 130: api.shared.operations.ListFormDataRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	149, // 131: api.shared.operations.SchemaVersionDetailReply.schema:type_name -> google.protobuf.Struct
-	144, // 132: api.shared.operations.SchemaVersionDetailReply.titleI18n:type_name -> api.shared.operations.SchemaVersionDetailReply.TitleI18nEntry
-	69,  // 133: api.shared.operations.SchemaVersionMultiReply.data:type_name -> api.shared.operations.SchemaVersionDetailReply
-	145, // 134: api.shared.operations.SchemaVersionRowsItem.titleI18n:type_name -> api.shared.operations.SchemaVersionRowsItem.TitleI18nEntry
-	71,  // 135: api.shared.operations.SchemaVersionRowsReply.data:type_name -> api.shared.operations.SchemaVersionRowsItem
-	71,  // 136: api.shared.operations.SchemaVersionListReply.data:type_name -> api.shared.operations.SchemaVersionRowsItem
-	146, // 137: api.shared.operations.ListSchemaVersionRequest.titleI18n:type_name -> api.shared.operations.ListSchemaVersionRequest.TitleI18nEntry
-	147, // 138: api.shared.operations.ListSchemaVersionRequest.titleI18nLike:type_name -> api.shared.operations.ListSchemaVersionRequest.TitleI18nLikeEntry
-	148, // 139: api.shared.operations.ListSchemaVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.ListSchemaVersionRequest.TitleI18nNotLikeEntry
-	151, // 140: api.shared.operations.ListSchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	149, // 141: api.shared.operations.ActivityDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	149, // 142: api.shared.operations.ActivityRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	149, // 143: api.shared.operations.AddActivityRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	149, // 144: api.shared.operations.EditActivityRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	149, // 145: api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	149, // 146: api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	149, // 147: api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	149, // 148: api.shared.operations.FormConfDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	149, // 149: api.shared.operations.FormConfRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	149, // 150: api.shared.operations.AddFormConfRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	149, // 151: api.shared.operations.EditFormConfRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	152, // [152:152] is the sub-list for method output_type
-	152, // [152:152] is the sub-list for method input_type
-	152, // [152:152] is the sub-list for extension type_name
-	152, // [152:152] is the sub-list for extension extendee
-	0,   // [0:152] is the sub-list for field type_name
+	89,  // 0: api.shared.operations.ActivityDetailReply.placeI18n:type_name -> api.shared.operations.ActivityDetailReply.PlaceI18nEntry
+	180, // 1: api.shared.operations.ActivityDetailReply.extra:type_name -> google.protobuf.Struct
+	181, // 2: api.shared.operations.ActivityDetailReply.attachments:type_name -> api.apicommon.FileAttachment
+	90,  // 3: api.shared.operations.ActivityDetailReply.extraI18n:type_name -> api.shared.operations.ActivityDetailReply.ExtraI18nEntry
+	91,  // 4: api.shared.operations.ActivityDetailReply.contentI18n:type_name -> api.shared.operations.ActivityDetailReply.ContentI18nEntry
+	92,  // 5: api.shared.operations.ActivityDetailReply.summaryI18n:type_name -> api.shared.operations.ActivityDetailReply.SummaryI18nEntry
+	93,  // 6: api.shared.operations.ActivityDetailReply.coverI18n:type_name -> api.shared.operations.ActivityDetailReply.CoverI18nEntry
+	94,  // 7: api.shared.operations.ActivityDetailReply.titleI18n:type_name -> api.shared.operations.ActivityDetailReply.TitleI18nEntry
+	95,  // 8: api.shared.operations.ActivityDetailReply.subTitleI18n:type_name -> api.shared.operations.ActivityDetailReply.SubTitleI18nEntry
+	180, // 9: api.shared.operations.ActivityDetailReply.attachmentsI18n:type_name -> google.protobuf.Struct
+	79,  // 10: api.shared.operations.ActivityDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionDetailReply
+	1,   // 11: api.shared.operations.ActivityMultiReply.data:type_name -> api.shared.operations.ActivityDetailReply
+	96,  // 12: api.shared.operations.ActivityRowsItem.placeI18n:type_name -> api.shared.operations.ActivityRowsItem.PlaceI18nEntry
+	180, // 13: api.shared.operations.ActivityRowsItem.extra:type_name -> google.protobuf.Struct
+	97,  // 14: api.shared.operations.ActivityRowsItem.extraI18n:type_name -> api.shared.operations.ActivityRowsItem.ExtraI18nEntry
+	98,  // 15: api.shared.operations.ActivityRowsItem.summaryI18n:type_name -> api.shared.operations.ActivityRowsItem.SummaryI18nEntry
+	99,  // 16: api.shared.operations.ActivityRowsItem.coverI18n:type_name -> api.shared.operations.ActivityRowsItem.CoverI18nEntry
+	100, // 17: api.shared.operations.ActivityRowsItem.titleI18n:type_name -> api.shared.operations.ActivityRowsItem.TitleI18nEntry
+	101, // 18: api.shared.operations.ActivityRowsItem.subTitleI18n:type_name -> api.shared.operations.ActivityRowsItem.SubTitleI18nEntry
+	3,   // 19: api.shared.operations.ActivityRowsReply.data:type_name -> api.shared.operations.ActivityRowsItem
+	3,   // 20: api.shared.operations.ActivityListReply.data:type_name -> api.shared.operations.ActivityRowsItem
+	102, // 21: api.shared.operations.AddActivityRequest.placeI18n:type_name -> api.shared.operations.AddActivityRequest.PlaceI18nEntry
+	180, // 22: api.shared.operations.AddActivityRequest.extra:type_name -> google.protobuf.Struct
+	181, // 23: api.shared.operations.AddActivityRequest.attachments:type_name -> api.apicommon.FileAttachment
+	103, // 24: api.shared.operations.AddActivityRequest.extraI18n:type_name -> api.shared.operations.AddActivityRequest.ExtraI18nEntry
+	104, // 25: api.shared.operations.AddActivityRequest.contentI18n:type_name -> api.shared.operations.AddActivityRequest.ContentI18nEntry
+	105, // 26: api.shared.operations.AddActivityRequest.summaryI18n:type_name -> api.shared.operations.AddActivityRequest.SummaryI18nEntry
+	106, // 27: api.shared.operations.AddActivityRequest.coverI18n:type_name -> api.shared.operations.AddActivityRequest.CoverI18nEntry
+	107, // 28: api.shared.operations.AddActivityRequest.titleI18n:type_name -> api.shared.operations.AddActivityRequest.TitleI18nEntry
+	108, // 29: api.shared.operations.AddActivityRequest.subTitleI18n:type_name -> api.shared.operations.AddActivityRequest.SubTitleI18nEntry
+	180, // 30: api.shared.operations.AddActivityRequest.attachmentsI18n:type_name -> google.protobuf.Struct
+	8,   // 31: api.shared.operations.BatchAddActivityRequest.data:type_name -> api.shared.operations.AddActivityRequest
+	109, // 32: api.shared.operations.EditActivityRequest.placeI18n:type_name -> api.shared.operations.EditActivityRequest.PlaceI18nEntry
+	180, // 33: api.shared.operations.EditActivityRequest.extra:type_name -> google.protobuf.Struct
+	181, // 34: api.shared.operations.EditActivityRequest.attachments:type_name -> api.apicommon.FileAttachment
+	110, // 35: api.shared.operations.EditActivityRequest.extraI18n:type_name -> api.shared.operations.EditActivityRequest.ExtraI18nEntry
+	111, // 36: api.shared.operations.EditActivityRequest.contentI18n:type_name -> api.shared.operations.EditActivityRequest.ContentI18nEntry
+	112, // 37: api.shared.operations.EditActivityRequest.summaryI18n:type_name -> api.shared.operations.EditActivityRequest.SummaryI18nEntry
+	113, // 38: api.shared.operations.EditActivityRequest.coverI18n:type_name -> api.shared.operations.EditActivityRequest.CoverI18nEntry
+	114, // 39: api.shared.operations.EditActivityRequest.titleI18n:type_name -> api.shared.operations.EditActivityRequest.TitleI18nEntry
+	115, // 40: api.shared.operations.EditActivityRequest.subTitleI18n:type_name -> api.shared.operations.EditActivityRequest.SubTitleI18nEntry
+	180, // 41: api.shared.operations.EditActivityRequest.attachmentsI18n:type_name -> google.protobuf.Struct
+	10,  // 42: api.shared.operations.BatchEditActivityRequest.data:type_name -> api.shared.operations.EditActivityRequest
+	116, // 43: api.shared.operations.QueryActivityRequest.placeI18n:type_name -> api.shared.operations.QueryActivityRequest.PlaceI18nEntry
+	117, // 44: api.shared.operations.QueryActivityRequest.titleI18n:type_name -> api.shared.operations.QueryActivityRequest.TitleI18nEntry
+	118, // 45: api.shared.operations.QueryActivityRequest.titleI18nLike:type_name -> api.shared.operations.QueryActivityRequest.TitleI18nLikeEntry
+	119, // 46: api.shared.operations.QueryActivityRequest.titleI18nNotLike:type_name -> api.shared.operations.QueryActivityRequest.TitleI18nNotLikeEntry
+	182, // 47: api.shared.operations.QueryActivityRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	120, // 48: api.shared.operations.ListActivityRequest.placeI18n:type_name -> api.shared.operations.ListActivityRequest.PlaceI18nEntry
+	121, // 49: api.shared.operations.ListActivityRequest.titleI18n:type_name -> api.shared.operations.ListActivityRequest.TitleI18nEntry
+	122, // 50: api.shared.operations.ListActivityRequest.titleI18nLike:type_name -> api.shared.operations.ListActivityRequest.TitleI18nLikeEntry
+	123, // 51: api.shared.operations.ListActivityRequest.titleI18nNotLike:type_name -> api.shared.operations.ListActivityRequest.TitleI18nNotLikeEntry
+	182, // 52: api.shared.operations.ListActivityRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	124, // 53: api.shared.operations.ActivityCategoryDetailReply.nameI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.NameI18nEntry
+	180, // 54: api.shared.operations.ActivityCategoryDetailReply.extra:type_name -> google.protobuf.Struct
+	125, // 55: api.shared.operations.ActivityCategoryDetailReply.extraI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntry
+	126, // 56: api.shared.operations.ActivityCategoryDetailReply.summaryI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.SummaryI18nEntry
+	127, // 57: api.shared.operations.ActivityCategoryDetailReply.coverI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.CoverI18nEntry
+	15,  // 58: api.shared.operations.ActivityCategoryMultiReply.data:type_name -> api.shared.operations.ActivityCategoryDetailReply
+	15,  // 59: api.shared.operations.ActivityCategoryListReply.data:type_name -> api.shared.operations.ActivityCategoryDetailReply
+	128, // 60: api.shared.operations.ActivityCategoryTreeItem.nameI18n:type_name -> api.shared.operations.ActivityCategoryTreeItem.NameI18nEntry
+	180, // 61: api.shared.operations.ActivityCategoryTreeItem.extra:type_name -> google.protobuf.Struct
+	129, // 62: api.shared.operations.ActivityCategoryTreeItem.extraI18n:type_name -> api.shared.operations.ActivityCategoryTreeItem.ExtraI18nEntry
+	130, // 63: api.shared.operations.ActivityCategoryTreeItem.summaryI18n:type_name -> api.shared.operations.ActivityCategoryTreeItem.SummaryI18nEntry
+	131, // 64: api.shared.operations.ActivityCategoryTreeItem.coverI18n:type_name -> api.shared.operations.ActivityCategoryTreeItem.CoverI18nEntry
+	18,  // 65: api.shared.operations.ActivityCategoryTreeItem.children:type_name -> api.shared.operations.ActivityCategoryTreeItem
+	18,  // 66: api.shared.operations.ActivityCategoryTreeReply.data:type_name -> api.shared.operations.ActivityCategoryTreeItem
+	132, // 67: api.shared.operations.AddActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.NameI18nEntry
+	180, // 68: api.shared.operations.AddActivityCategoryRequest.extra:type_name -> google.protobuf.Struct
+	133, // 69: api.shared.operations.AddActivityCategoryRequest.extraI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntry
+	134, // 70: api.shared.operations.AddActivityCategoryRequest.summaryI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntry
+	135, // 71: api.shared.operations.AddActivityCategoryRequest.coverI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.CoverI18nEntry
+	22,  // 72: api.shared.operations.BatchAddActivityCategoryRequest.data:type_name -> api.shared.operations.AddActivityCategoryRequest
+	136, // 73: api.shared.operations.EditActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.NameI18nEntry
+	180, // 74: api.shared.operations.EditActivityCategoryRequest.extra:type_name -> google.protobuf.Struct
+	137, // 75: api.shared.operations.EditActivityCategoryRequest.extraI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntry
+	138, // 76: api.shared.operations.EditActivityCategoryRequest.summaryI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.SummaryI18nEntry
+	139, // 77: api.shared.operations.EditActivityCategoryRequest.coverI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.CoverI18nEntry
+	24,  // 78: api.shared.operations.BatchEditActivityCategoryRequest.data:type_name -> api.shared.operations.EditActivityCategoryRequest
+	140, // 79: api.shared.operations.QueryActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.QueryActivityCategoryRequest.NameI18nEntry
+	141, // 80: api.shared.operations.QueryActivityCategoryRequest.nameI18nLike:type_name -> api.shared.operations.QueryActivityCategoryRequest.NameI18nLikeEntry
+	142, // 81: api.shared.operations.QueryActivityCategoryRequest.nameI18nNotLike:type_name -> api.shared.operations.QueryActivityCategoryRequest.NameI18nNotLikeEntry
+	182, // 82: api.shared.operations.QueryActivityCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	143, // 83: api.shared.operations.ListActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.ListActivityCategoryRequest.NameI18nEntry
+	144, // 84: api.shared.operations.ListActivityCategoryRequest.nameI18nLike:type_name -> api.shared.operations.ListActivityCategoryRequest.NameI18nLikeEntry
+	145, // 85: api.shared.operations.ListActivityCategoryRequest.nameI18nNotLike:type_name -> api.shared.operations.ListActivityCategoryRequest.NameI18nNotLikeEntry
+	182, // 86: api.shared.operations.ListActivityCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	29,  // 87: api.shared.operations.AccessibleAllActivityCategoryRequest.query:type_name -> api.shared.operations.AllActivityCategoryRequest
+	146, // 88: api.shared.operations.AllActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.AllActivityCategoryRequest.NameI18nEntry
+	147, // 89: api.shared.operations.AllActivityCategoryRequest.nameI18nLike:type_name -> api.shared.operations.AllActivityCategoryRequest.NameI18nLikeEntry
+	148, // 90: api.shared.operations.AllActivityCategoryRequest.nameI18nNotLike:type_name -> api.shared.operations.AllActivityCategoryRequest.NameI18nNotLikeEntry
+	182, // 91: api.shared.operations.AllActivityCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	180, // 92: api.shared.operations.ActivitySignupsDetailReply.content:type_name -> google.protobuf.Struct
+	79,  // 93: api.shared.operations.ActivitySignupsDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionDetailReply
+	30,  // 94: api.shared.operations.ActivitySignupsMultiReply.data:type_name -> api.shared.operations.ActivitySignupsDetailReply
+	32,  // 95: api.shared.operations.ActivitySignupsRowsReply.data:type_name -> api.shared.operations.ActivitySignupsRowsItem
+	32,  // 96: api.shared.operations.ActivitySignupsListReply.data:type_name -> api.shared.operations.ActivitySignupsRowsItem
+	182, // 97: api.shared.operations.QueryActivitySignupsRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	182, // 98: api.shared.operations.ListActivitySignupsRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	79,  // 99: api.shared.operations.DataSchemaDetailReply.draftVersion:type_name -> api.shared.operations.SchemaVersionDetailReply
+	79,  // 100: api.shared.operations.DataSchemaDetailReply.publishedVersion:type_name -> api.shared.operations.SchemaVersionDetailReply
+	39,  // 101: api.shared.operations.DataSchemaMultiReply.data:type_name -> api.shared.operations.DataSchemaDetailReply
+	81,  // 102: api.shared.operations.DataSchemaRowsItem.draftVersion:type_name -> api.shared.operations.SchemaVersionRowsItem
+	81,  // 103: api.shared.operations.DataSchemaRowsItem.publishedVersion:type_name -> api.shared.operations.SchemaVersionRowsItem
+	41,  // 104: api.shared.operations.DataSchemaRowsReply.data:type_name -> api.shared.operations.DataSchemaRowsItem
+	41,  // 105: api.shared.operations.DataSchemaListReply.data:type_name -> api.shared.operations.DataSchemaRowsItem
+	182, // 106: api.shared.operations.QueryDataSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	182, // 107: api.shared.operations.ListDataSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	180, // 108: api.shared.operations.DataSchemaDraftInput.schema:type_name -> google.protobuf.Struct
+	149, // 109: api.shared.operations.DataSchemaDraftInput.titleI18n:type_name -> api.shared.operations.DataSchemaDraftInput.TitleI18nEntry
+	49,  // 110: api.shared.operations.AddDataSchemaRequest.draft:type_name -> api.shared.operations.DataSchemaDraftInput
+	49,  // 111: api.shared.operations.AddDataSchemaDraftRequest.draft:type_name -> api.shared.operations.DataSchemaDraftInput
+	49,  // 112: api.shared.operations.EditDataSchemaDraftRequest.draft:type_name -> api.shared.operations.DataSchemaDraftInput
+	180, // 113: api.shared.operations.FormConfDetailReply.extra:type_name -> google.protobuf.Struct
+	181, // 114: api.shared.operations.FormConfDetailReply.attachments:type_name -> api.apicommon.FileAttachment
+	150, // 115: api.shared.operations.FormConfDetailReply.extraI18n:type_name -> api.shared.operations.FormConfDetailReply.ExtraI18nEntry
+	151, // 116: api.shared.operations.FormConfDetailReply.summaryI18n:type_name -> api.shared.operations.FormConfDetailReply.SummaryI18nEntry
+	152, // 117: api.shared.operations.FormConfDetailReply.coverI18n:type_name -> api.shared.operations.FormConfDetailReply.CoverI18nEntry
+	153, // 118: api.shared.operations.FormConfDetailReply.titleI18n:type_name -> api.shared.operations.FormConfDetailReply.TitleI18nEntry
+	180, // 119: api.shared.operations.FormConfDetailReply.attachmentsI18n:type_name -> google.protobuf.Struct
+	79,  // 120: api.shared.operations.FormConfDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionDetailReply
+	57,  // 121: api.shared.operations.FormConfMultiReply.data:type_name -> api.shared.operations.FormConfDetailReply
+	180, // 122: api.shared.operations.FormConfRowsItem.extra:type_name -> google.protobuf.Struct
+	154, // 123: api.shared.operations.FormConfRowsItem.extraI18n:type_name -> api.shared.operations.FormConfRowsItem.ExtraI18nEntry
+	155, // 124: api.shared.operations.FormConfRowsItem.summaryI18n:type_name -> api.shared.operations.FormConfRowsItem.SummaryI18nEntry
+	156, // 125: api.shared.operations.FormConfRowsItem.coverI18n:type_name -> api.shared.operations.FormConfRowsItem.CoverI18nEntry
+	157, // 126: api.shared.operations.FormConfRowsItem.titleI18n:type_name -> api.shared.operations.FormConfRowsItem.TitleI18nEntry
+	59,  // 127: api.shared.operations.FormConfRowsReply.data:type_name -> api.shared.operations.FormConfRowsItem
+	59,  // 128: api.shared.operations.FormConfListReply.data:type_name -> api.shared.operations.FormConfRowsItem
+	180, // 129: api.shared.operations.AddFormConfRequest.extra:type_name -> google.protobuf.Struct
+	181, // 130: api.shared.operations.AddFormConfRequest.attachments:type_name -> api.apicommon.FileAttachment
+	158, // 131: api.shared.operations.AddFormConfRequest.extraI18n:type_name -> api.shared.operations.AddFormConfRequest.ExtraI18nEntry
+	159, // 132: api.shared.operations.AddFormConfRequest.summaryI18n:type_name -> api.shared.operations.AddFormConfRequest.SummaryI18nEntry
+	160, // 133: api.shared.operations.AddFormConfRequest.coverI18n:type_name -> api.shared.operations.AddFormConfRequest.CoverI18nEntry
+	161, // 134: api.shared.operations.AddFormConfRequest.titleI18n:type_name -> api.shared.operations.AddFormConfRequest.TitleI18nEntry
+	180, // 135: api.shared.operations.AddFormConfRequest.attachmentsI18n:type_name -> google.protobuf.Struct
+	64,  // 136: api.shared.operations.BatchAddFormConfRequest.data:type_name -> api.shared.operations.AddFormConfRequest
+	180, // 137: api.shared.operations.EditFormConfRequest.extra:type_name -> google.protobuf.Struct
+	181, // 138: api.shared.operations.EditFormConfRequest.attachments:type_name -> api.apicommon.FileAttachment
+	162, // 139: api.shared.operations.EditFormConfRequest.extraI18n:type_name -> api.shared.operations.EditFormConfRequest.ExtraI18nEntry
+	163, // 140: api.shared.operations.EditFormConfRequest.summaryI18n:type_name -> api.shared.operations.EditFormConfRequest.SummaryI18nEntry
+	164, // 141: api.shared.operations.EditFormConfRequest.coverI18n:type_name -> api.shared.operations.EditFormConfRequest.CoverI18nEntry
+	165, // 142: api.shared.operations.EditFormConfRequest.titleI18n:type_name -> api.shared.operations.EditFormConfRequest.TitleI18nEntry
+	180, // 143: api.shared.operations.EditFormConfRequest.attachmentsI18n:type_name -> google.protobuf.Struct
+	66,  // 144: api.shared.operations.BatchEditFormConfRequest.data:type_name -> api.shared.operations.EditFormConfRequest
+	166, // 145: api.shared.operations.QueryFormConfRequest.titleI18n:type_name -> api.shared.operations.QueryFormConfRequest.TitleI18nEntry
+	167, // 146: api.shared.operations.QueryFormConfRequest.titleI18nLike:type_name -> api.shared.operations.QueryFormConfRequest.TitleI18nLikeEntry
+	168, // 147: api.shared.operations.QueryFormConfRequest.titleI18nNotLike:type_name -> api.shared.operations.QueryFormConfRequest.TitleI18nNotLikeEntry
+	182, // 148: api.shared.operations.QueryFormConfRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	169, // 149: api.shared.operations.ListFormConfRequest.titleI18n:type_name -> api.shared.operations.ListFormConfRequest.TitleI18nEntry
+	170, // 150: api.shared.operations.ListFormConfRequest.titleI18nLike:type_name -> api.shared.operations.ListFormConfRequest.TitleI18nLikeEntry
+	171, // 151: api.shared.operations.ListFormConfRequest.titleI18nNotLike:type_name -> api.shared.operations.ListFormConfRequest.TitleI18nNotLikeEntry
+	182, // 152: api.shared.operations.ListFormConfRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	180, // 153: api.shared.operations.FormDataDetailReply.content:type_name -> google.protobuf.Struct
+	79,  // 154: api.shared.operations.FormDataDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionDetailReply
+	70,  // 155: api.shared.operations.FormDataMultiReply.data:type_name -> api.shared.operations.FormDataDetailReply
+	72,  // 156: api.shared.operations.FormDataRowsReply.data:type_name -> api.shared.operations.FormDataRowsItem
+	72,  // 157: api.shared.operations.FormDataListReply.data:type_name -> api.shared.operations.FormDataRowsItem
+	182, // 158: api.shared.operations.QueryFormDataRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	182, // 159: api.shared.operations.ListFormDataRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	180, // 160: api.shared.operations.SchemaVersionDetailReply.schema:type_name -> google.protobuf.Struct
+	172, // 161: api.shared.operations.SchemaVersionDetailReply.titleI18n:type_name -> api.shared.operations.SchemaVersionDetailReply.TitleI18nEntry
+	79,  // 162: api.shared.operations.SchemaVersionMultiReply.data:type_name -> api.shared.operations.SchemaVersionDetailReply
+	173, // 163: api.shared.operations.SchemaVersionRowsItem.titleI18n:type_name -> api.shared.operations.SchemaVersionRowsItem.TitleI18nEntry
+	81,  // 164: api.shared.operations.SchemaVersionRowsReply.data:type_name -> api.shared.operations.SchemaVersionRowsItem
+	81,  // 165: api.shared.operations.SchemaVersionListReply.data:type_name -> api.shared.operations.SchemaVersionRowsItem
+	174, // 166: api.shared.operations.QuerySchemaVersionRequest.titleI18n:type_name -> api.shared.operations.QuerySchemaVersionRequest.TitleI18nEntry
+	175, // 167: api.shared.operations.QuerySchemaVersionRequest.titleI18nLike:type_name -> api.shared.operations.QuerySchemaVersionRequest.TitleI18nLikeEntry
+	176, // 168: api.shared.operations.QuerySchemaVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.QuerySchemaVersionRequest.TitleI18nNotLikeEntry
+	182, // 169: api.shared.operations.QuerySchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	177, // 170: api.shared.operations.ListSchemaVersionRequest.titleI18n:type_name -> api.shared.operations.ListSchemaVersionRequest.TitleI18nEntry
+	178, // 171: api.shared.operations.ListSchemaVersionRequest.titleI18nLike:type_name -> api.shared.operations.ListSchemaVersionRequest.TitleI18nLikeEntry
+	179, // 172: api.shared.operations.ListSchemaVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.ListSchemaVersionRequest.TitleI18nNotLikeEntry
+	182, // 173: api.shared.operations.ListSchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	180, // 174: api.shared.operations.ActivityDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	180, // 175: api.shared.operations.ActivityRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	180, // 176: api.shared.operations.AddActivityRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	180, // 177: api.shared.operations.EditActivityRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	180, // 178: api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	180, // 179: api.shared.operations.ActivityCategoryTreeItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	180, // 180: api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	180, // 181: api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	180, // 182: api.shared.operations.FormConfDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	180, // 183: api.shared.operations.FormConfRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	180, // 184: api.shared.operations.AddFormConfRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	180, // 185: api.shared.operations.EditFormConfRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	186, // [186:186] is the sub-list for method output_type
+	186, // [186:186] is the sub-list for method input_type
+	186, // [186:186] is the sub-list for extension type_name
+	186, // [186:186] is the sub-list for extension extendee
+	0,   // [0:186] is the sub-list for field type_name
 }
 
 func init() { file_shared_operations_v1_auto_message_proto_init() }
@@ -12001,46 +16550,54 @@ func file_shared_operations_v1_auto_message_proto_init() {
 	if File_shared_operations_v1_auto_message_proto != nil {
 		return
 	}
-	file_shared_operations_v1_auto_message_proto_msgTypes[0].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[2].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[7].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[9].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[11].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[1].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[3].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[8].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[10].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_message_proto_msgTypes[12].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[17].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[19].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[21].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[13].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[15].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[18].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_message_proto_msgTypes[22].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_message_proto_msgTypes[24].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[26].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[27].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[28].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_message_proto_msgTypes[29].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_message_proto_msgTypes[30].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[31].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[33].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[32].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[37].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_message_proto_msgTypes[38].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[40].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[42].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[43].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[44].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[39].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[41].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[46].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[47].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_message_proto_msgTypes[48].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_message_proto_msgTypes[50].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[55].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[51].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[52].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_message_proto_msgTypes[57].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_message_proto_msgTypes[59].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[60].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[62].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[67].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[64].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[66].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_message_proto_msgTypes[68].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_message_proto_msgTypes[69].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[71].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_message_proto_msgTypes[76].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[70].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[72].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_message_proto_msgTypes[77].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[78].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[79].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[81].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[86].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[87].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_message_proto_msgTypes[88].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_operations_v1_auto_message_proto_rawDesc), len(file_shared_operations_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   149,
+			NumMessages:   180,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

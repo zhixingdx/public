@@ -19,22 +19,16 @@ func GetStrSliceAndQuery(field string, values ...string) func(s *sql.Selector) {
 	}
 
 	return func(s *sql.Selector) {
-		if isPostgres(s) {
-			//nolint:goconst
-			str := `["` + strings.Join(values, `","`) + `"]`
-			s.Where(sql.P(func(b *sql.Builder) {
-				b.Ident(field).WriteString(" @> ").Arg(str)
-			}))
-		} else {
-			str := `"` + strings.Join(values, `","`) + `"`
-			s.Where(sql.P(func(b *sql.Builder) {
-				b.WriteString("JSON_CONTAINS").Wrap(func(b *sql.Builder) {
-					b.Ident(field).Comma()
-					//nolint:goconst
-					b.WriteString(`JSON_ARRAY(` + str + `)`)
-				})
-			}))
-		}
+		encoded, _ := json.Marshal(values)
+		s.Where(sql.P(func(b *sql.Builder) {
+			if isPostgres(s) {
+				b.Ident(field).WriteString(" @> ").Arg(string(encoded))
+				return
+			}
+			b.WriteString("JSON_CONTAINS").Wrap(func(b *sql.Builder) {
+				b.Ident(field).Comma().Arg(string(encoded))
+			})
+		}))
 	}
 }
 
@@ -144,11 +138,10 @@ func getMysqlJSONStrNotOverlapQuery(field string, values ...string) *sql.Predica
 }
 
 func getMysqlJSONStrQuery(field string, value string) *sql.Predicate {
+	encoded, _ := json.Marshal(value)
 	return sql.P(func(b *sql.Builder) {
 		b.WriteString("JSON_CONTAINS").Wrap(func(b *sql.Builder) {
-			b.Ident(field).Comma()
-			b.WriteString(`'"` + value + `"'`)
-			b.WriteString(`,"$"`)
+			b.Ident(field).Comma().Arg(string(encoded))
 		})
 	})
 }

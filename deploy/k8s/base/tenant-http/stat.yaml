@@ -1,0 +1,3 @@
+site:
+  POST:
+  - statQuery/exec

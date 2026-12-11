@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 
+	"entgo.io/ent"
+	"entgo.io/ent/dialect/entsql"
 	"github.com/stretchr/testify/require"
 	"github.com/zhixingdx/public/ent/ann"
 )
@@ -35,6 +37,34 @@ func TestMixinsNeverUseSingularIndexMethod(t *testing.T) {
 
 	require.Len(t, (TenantID{}).Indexes(), 1)
 	require.Len(t, (TenantIDOnlyPortal{}).Indexes(), 1)
+}
+
+func TestTenantIDCollation(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		options TenantID
+		want    string
+	}{
+		{"default", TenantID{}, "utf8mb4_0900_bin"},
+		{"inherit", TenantID{InheritCollation: true}, ""},
+		{"override", TenantID{Collation: "utf8mb4_0900_as_cs", InheritCollation: true}, "utf8mb4_0900_as_cs"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			for _, m := range []ent.Mixin{tc.options, TenantIDOnlyPortal(tc.options)} {
+				var collations []string
+				for _, annotation := range m.Fields()[0].Descriptor().Annotations {
+					if sql, ok := annotation.(entsql.Annotation); ok {
+						collations = append(collations, sql.Collation)
+					}
+				}
+				if tc.want == "" {
+					require.Empty(t, collations)
+				} else {
+					require.Equal(t, []string{tc.want}, collations)
+				}
+			}
+		})
+	}
 }
 
 func TestStaffMixinsInjectOnBothManageAndPortal(t *testing.T) {

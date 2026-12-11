@@ -56,7 +56,11 @@ func Pointer(name string) string {
 
 // CanonicalValue 在源端拒绝重复键、凭据子树及深度越界，并无损规范化数字。
 func CanonicalValue(raw []byte) (json.RawMessage, error) {
-	if len(raw) == 0 || !utf8.Valid(raw) || len(raw) > 64*1024 {
+	return canonicalValue(raw, inlineSnapshotLimit)
+}
+
+func canonicalValue(raw []byte, limit int) (json.RawMessage, error) {
+	if len(raw) == 0 || !utf8.Valid(raw) || len(raw) > limit {
 		return nil, ErrProjection
 	}
 	decoder := json.NewDecoder(bytes.NewReader(raw))
@@ -68,7 +72,7 @@ func CanonicalValue(raw []byte) (json.RawMessage, error) {
 		return nil, ErrProjection
 	}
 	value, err := versionedresource.CanonicalJSON(json.RawMessage(raw))
-	if err != nil || len(value) > 64*1024 {
+	if err != nil || len(value) > limit {
 		return nil, ErrProjection
 	}
 	return value, nil
@@ -124,7 +128,7 @@ func SQLValue(kind string, value any) (json.RawMessage, error) {
 		if !ok {
 			return nil, ErrProjection
 		}
-		return CanonicalValue([]byte(raw))
+		return canonicalValue([]byte(raw), archiveSnapshotLimit)
 	}
 	if kind == "number" {
 		return CanonicalValue([]byte(fmt.Sprint(value)))
@@ -146,7 +150,7 @@ func SQLValue(kind string, value any) (json.RawMessage, error) {
 	if err != nil {
 		return nil, ErrProjection
 	}
-	return CanonicalValue(raw)
+	return canonicalValue(raw, archiveSnapshotLimit)
 }
 
 // EntityValue 编码 Ent 新建实体字段；JSON 直接使用实体值，避免批量创建后逐行回读数据库。
@@ -189,7 +193,7 @@ func Snapshot(values Values) (string, error) {
 	if err != nil {
 		return "", ErrProjection
 	}
-	canonical, err := CanonicalValue(raw)
+	canonical, err := canonicalValue(raw, archiveSnapshotLimit)
 	return string(canonical), err
 }
 
