@@ -1,0 +1,32 @@
+{
+  "resource": "routes",
+  "parameters": {"hosts": null, "originHost": null, "prefix": null},
+  "value": {
+    "hosts": {"$ref": "parameters.hosts"},
+    "uri": "/*",
+    "methods": ["GET", "HEAD"],
+    "priority": -100,
+    "vars": [["uri", "~~", "^/(?!api(?:/|$)|apisix(?:/|$)|\\.well-known(?:/|$))[^?#%\\\\\\x00-\\x1f]*$"]],
+    "upstream": {
+      "type": "roundrobin",
+      "scheme": "https",
+      "tls": {"verify": true},
+      "pass_host": "rewrite",
+      "upstream_host": {"$ref": "parameters.originHost"},
+      "nodes": [{"host": {"$ref": "parameters.originHost"}, "port": 443, "weight": 1}]
+    },
+    "plugins": {
+      "serverless-pre-function": {
+        "phase": "rewrite",
+        "functions": ["return function() ngx.req.set_uri_args({}); local keep = {host=true, range=true, ['if-none-match']=true, ['if-modified-since']=true, ['if-range']=true, ['accept-encoding']=true}; local headers, err = ngx.req.get_headers(); if err then return ngx.exit(400) end; for name in pairs(headers) do if not keep[string.lower(name)] then ngx.req.clear_header(name) end end end"]
+      },
+      "proxy-rewrite": {
+        "regex_uri": [
+          "^/((?:assets/.*|.*\\.[^/]+))$", {"$ref": "assetTarget"},
+          "^/.*$", {"$ref": "indexTarget"}
+        ]
+      },
+      "response-rewrite": {"headers": {"remove": ["Content-Disposition", "Set-Cookie"]}}
+    }
+  }
+}

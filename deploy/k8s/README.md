@@ -2,6 +2,10 @@
 
 每个模块各自维护 Helm Chart、默认 values 和安装入口。交付包适用于不同集群，部署者可以在自己的仓库维护 values，并用 `-f` 传给安装入口。
 
+## 部署 Web
+
+[Web Helm Chart](web/README.md) 支持按站点选择 Nginx 镜像或 S3 制品目录，并自动同步 APISIX 页面路由。
+
 ## 部署 OpenIM
 
 [OpenIM Helm Chart](openim/README.md) 在各环境独立命名空间中提供内网 API、消息网关和持久化组件。

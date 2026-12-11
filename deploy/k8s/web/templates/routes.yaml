@@ -1,0 +1,75 @@
+{{- $g := .Values.gateway }}
+{{- $name := .Release.Name }}
+{{- if or (gt (len $name) 32) (not (regexMatch "^[a-z][a-z0-9-]*[a-z0-9]$|^[a-z]$" $name)) }}{{ fail "站点 Release 名必须为不超过 32 位的 DNS 标签，以字母开头" }}{{ end }}
+{{- if not (has .Values.mode (list "nginx" "s3")) }}{{ fail "mode 仅支持 nginx 或 s3" }}{{ end }}
+{{- $hosts := required "请设置站点 hosts" .Values.hosts }}
+{{- if or (not (kindIs "slice" $hosts)) (empty $hosts) }}{{ fail "hosts 需要域名列表" }}{{ end }}
+{{- range $hosts }}
+{{- if not (regexMatch "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$" .) }}{{ fail (printf "无效的站点域名 %q" .) }}{{ end }}
+{{- end }}
+{{- $remove := dict "id" $name "resource" "routes" "enabled" false }}
+{{- $params := dict "hosts" $hosts }}
+{{- $rule := dict "id" $name "enabled" true "parameters" $params }}
+{{- if eq .Values.mode "s3" }}
+{{- $_ := set $rule "template" "web-s3" }}
+{{- $_ := set $params "originHost" (required "S3 需要 originHost" .Values.s3.originHost) }}
+{{- $_ := set $params "prefix" (required "S3 需要版本目录 prefix" .Values.s3.prefix) }}
+{{- with .Values.s3.caCertificate }}
+{{- $_ := set $rule "value" (dict "upstream" (dict "tls" (dict "ca_certs" (list .)))) }}
+{{- end }}
+{{- else }}
+{{- $_ := set $rule "template" "web" }}
+{{- $_ := set $params "service" $name }}
+{{- $_ := set $params "port" 8080 }}
+{{- $_ := set $rule "value" (dict "methods" (list "GET" "HEAD") "priority" -100 "vars" (list (list "uri" "~~" "^/(?!api(?:/|$)|apisix(?:/|$)|\\.well-known(?:/|$))"))) }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $name }}-routes
+data:
+  apply.json: {{ dict "settings" (dict "clusterDomain" .Values.clusterDomain) "rules" (list $rule) | toJson | quote }}
+  remove.json: {{ dict "rules" (list $remove) | toJson | quote }}
+{{- range $action := list "apply" "remove" }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  namespace: {{ $.Release.Namespace }}
+  name: {{ $name }}-routes-{{ $action }}
+  annotations:
+    helm.sh/hook: {{ ternary "pre-delete" "post-install,post-upgrade,post-rollback" (eq $action "remove") | quote }}
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  activeDeadlineSeconds: 120
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      nodeSelector: {kubernetes.io/arch: amd64}
+      containers:
+        - name: sync
+          image: {{ $g.image | quote }}
+          args: [sync]
+          env:
+            - {name: GATEWAY_NAMESPACE, valueFrom: {fieldRef: {fieldPath: metadata.namespace}}}
+            - {name: GATEWAY_ADMIN_URL, value: {{ printf "http://%s.%s.svc.%s:%v" $g.adminService $g.namespace $.Values.clusterDomain $g.adminPort | quote }}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources: {requests: {cpu: 10m, memory: 16Mi}, limits: {cpu: 100m, memory: 64Mi}}
+          volumeMounts:
+            - {name: rules, mountPath: /rules, readOnly: true}
+            - {name: credentials, mountPath: /credentials, readOnly: true}
+      volumes:
+        - name: rules
+          configMap:
+            name: {{ $name }}-routes
+            items: [{key: {{ $action }}.json, path: rules.json}]
+        - name: credentials
+          secret:
+            secretName: {{ $g.existingSecret | quote }}
+            items: [{key: admin, path: admin}]
+{{- end }}

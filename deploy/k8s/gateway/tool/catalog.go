@@ -5,10 +5,14 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"regexp"
+	"strings"
 )
 
 //go:embed templates/*.json
 var catalog embed.FS
+
+var webObjectPrefix = regexp.MustCompile(`^[a-zA-Z0-9_-][a-zA-Z0-9._-]*(/[a-zA-Z0-9_-][a-zA-Z0-9._-]*)*$`)
 
 type ruleTemplate struct {
 	Resource   string
@@ -73,7 +77,25 @@ func (spec ruleFile) expand(ns string, settings, runtime object) (change, error)
 			}
 			t.Parameters[k] = resolved
 		}
-		v, err := resolve(t.Value, object{"parameters": t.Parameters, "runtime": runtime})
+		scope := object{"parameters": t.Parameters, "runtime": runtime}
+		if spec.Template == "web-s3" {
+			host := str(t.Parameters, "originHost")
+			if len(host) > 253 || !strings.Contains(host, ".") {
+				return c, errors.New("parameters.originHost 需要完整的 S3 域名")
+			}
+			for _, label := range strings.Split(host, ".") {
+				if len(label) > 63 || !dnsLabel.MatchString(label) {
+					return c, errors.New("parameters.originHost 只接受域名")
+				}
+			}
+			prefix := strings.Trim(str(t.Parameters, "prefix"), "/")
+			if !webObjectPrefix.MatchString(prefix) {
+				return c, errors.New("parameters.prefix 需要由安全的对象键路径段组成")
+			}
+			scope["assetTarget"] = "/" + prefix + "/$1"
+			scope["indexTarget"] = "/" + prefix + "/index.html"
+		}
+		v, err := resolve(t.Value, scope)
 		if err != nil {
 			return c, err
 		}

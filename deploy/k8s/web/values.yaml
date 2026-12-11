@@ -1,0 +1,19 @@
+# 每个站点独立安装一个 Release，环境通过命名空间区分。
+hosts: []
+mode: nginx
+clusterDomain: cluster.local
+nginx:
+  image: ""
+  # 切换到 S3 时可暂留已有工作负载，验证后设为 false。
+  keepWarm: false
+s3:
+  originHost: ""
+  prefix: ""
+  # 按需补充此路由信任的 PEM 根证书，可用 --set-file s3.caCertificate=文件。
+  caCertificate: ""
+gateway:
+  namespace: gateway
+  adminService: apisix-admin
+  adminPort: 9180
+  existingSecret: web-route-admin
+  image: registry.cn-gdgz1.ctyun.cn/zhixingdx/gateway-tools@sha256:dc35542b880f1dfcc301a4808104ac40405b9f9f9569e957fd82a08111a676e4

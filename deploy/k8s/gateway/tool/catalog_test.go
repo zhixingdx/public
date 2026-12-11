@@ -124,3 +124,26 @@ func TestAdminServiceDNS(t *testing.T) {
 		t.Fatal("端口未注入应当报错")
 	}
 }
+
+func TestWebS3ReleasePrefix(t *testing.T) {
+	enabled := true
+	params := object{"hosts": []any{"tenant.example.com"}, "originHost": "bucket.example.com", "prefix": object{"$ref": "release"}}
+	spec := ruleFile{ID: "web-tenant", Template: "web-s3", Enabled: &enabled, Parameters: params}
+	result, err := spec.expand("dev-web", object{"release": "/web/tenant/dev/"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	upstream := field(result.value, "upstream")
+	if result.id != "dev-web.web-tenant" || upstream["upstream_host"] != "bucket.example.com" || field(upstream, "tls")["verify"] != true {
+		t.Fatal(result)
+	}
+	rewrite := field(result.value, "plugins", "proxy-rewrite")["regex_uri"].([]any)
+	if rewrite[1] != "/web/tenant/dev/$1" || rewrite[3] != "/web/tenant/dev/index.html" {
+		t.Fatal(rewrite)
+	}
+	for _, bad := range []string{"", "../site", "web/../private", "web//site", "web/$1", "http://example.com"} {
+		if _, err := spec.expand("dev-web", object{"release": bad}, nil); err == nil {
+			t.Errorf("接受无效对象前缀 %q", bad)
+		}
+	}
+}
