@@ -29,6 +29,11 @@
 {{- $apply = append $apply $rule }}
 {{- $remove = append $remove $disabled }}
 {{- end }}{{- end }}{{- end }}
+{{- $site := include "base.platformRoutes" (dict "root" . "instances" $instances "catalog" $catalog) | fromJsonArray }}
+{{- range $rule := $site }}
+{{- $apply = append $apply $rule }}
+{{- $remove = append $remove (dict "id" $rule.id "resource" "routes" "enabled" false) }}
+{{- end }}
 apiVersion: v1
 kind: ConfigMap
 metadata:

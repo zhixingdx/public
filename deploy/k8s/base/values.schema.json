@@ -40,6 +40,7 @@
       "type": "object",
       "properties": {
         "managed": {"type": "boolean"},
+        "platformSiteHosts": {"$ref": "#/definitions/hosts"},
         "manageHosts": {"$ref": "#/definitions/hosts"},
         "portalHosts": {"$ref": "#/definitions/hosts"},
         "platformManageHosts": {"$ref": "#/definitions/hosts"},

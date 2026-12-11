@@ -1,5 +1,6 @@
 """检查基础服务目录、依赖图和每个环境的路由归属。运行需要 Helm 和 PyYAML。"""
 import json
+import re
 import subprocess
 import unittest
 from graphlib import TopologicalSorter
@@ -64,6 +65,37 @@ class BaseChartTest(unittest.TestCase):
                     self.assertIn(params["port"], [p["port"] for p in services[params["service"]] if p["name"] == "manage"])
                     self.assertEqual(params["hosts"], values["gateway"]["manageHosts"])
                 self.assertTrue(all(not r["enabled"] for r in json.loads(rules["remove.json"])["rules"]))
+
+    def test_platform_site_routes_match_consumers(self):
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        values["gateway"]["platformSiteHosts"] = ["console.dev.example.com"]
+        result = render("dev-base", values)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = next(doc["data"] for doc in yaml.safe_load_all(result.stdout)
+                    if doc and doc["metadata"]["name"] == "base-routes")
+        rules = [r for r in json.loads(data["apply.json"])["rules"] if r["id"].startswith("site-") and r["enabled"]]
+        self.assertTrue(all(len(r["id"]) <= 32 for r in rules))
+        matches = {}
+        for rule in rules:
+            route = rule["value"]
+            self.assertEqual(route["hosts"], ["console.dev.example.com"])
+            for uri in route["uris"]:
+                key = (route["methods"][0], uri)
+                self.assertNotIn(key, matches)
+                matches[key] = route
+        nginx = (ROOT / "deploy/docker/base/nginx.conf").read_text()
+        expected = set(re.findall(r'"(GET|POST|DELETE|PUT):(/api/[^"]+/manage/[^"]+)" ', nginx))
+        self.assertEqual(expected, {key for key in matches if "/manage/" in key[1]})
+        for prefix, service in [("/api/platform/base/iam", "platform-base-iam"), ("/api/base/iam", "base-iam")]:
+            for role, method, suffix in [("portal", "POST", "id/create"), ("manage", "GET", "role/detail")]:
+                route = matches[method, f"{prefix}/{role}/{suffix}"]
+                self.assertEqual(route["upstream"]["nodes"][0]["host"], service + ".dev-base.svc.cluster.local")
+                rewrite = route["plugins"]["proxy-rewrite"]
+                self.assertEqual("regex_uri" in rewrite, service == "platform-base-iam")
+        self.assertNotIn(("GET", "/api/platform/base/iam/portal/id/create"), matches)
+        self.assertNotIn(("GET", "/api/platform/base/iam/portal/health"), matches)
+        values["gateway"]["manageHosts"] = values["gateway"]["platformSiteHosts"]
+        self.assertNotEqual(render("dev-base", values).returncode, 0)
 
     def test_missing_dependency_is_named(self):
         result = render("dev-base", {"services": {"rag": {"enabled": True}}})

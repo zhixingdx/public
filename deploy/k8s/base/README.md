@@ -72,3 +72,11 @@ MySQL 管理员在安装前给每个服务创建独立数据库和同名账号�
 | OpenSearch 索引前缀 | dev-base_ | test-base_ | poc-base_ |
 
 公共缓存键包含环境及部署名。部分服务自建 Redis 键，因此在共享的单机 Redis 上还需分配独立逻辑库。Redis Pub/Sub 跨逻辑库，CRDT 使用含环境标识的频道；OpenIM 的本地缓存频道也应包含环境。选择仅支持 DB 0 的集群版 Redis 时，各环境使用独立实例。S3 为每个环境分配私有桶及限桶凭据，路由使用该环境的 Host。审计还需按环境配置 Collector 项目、凭据和检索权限。
+
+### 平台工作台同源入口
+
+在环境 values 的 `gateway.platformSiteHosts` 填写平台站点域名。工作台使用 `/api/platform/base/iam/{manage,portal}/...`，APISIX 将其改写为平台 IAM 的原生路径。业务 IAM 保留 `/api/base/iam/{manage,portal}/...`。两个实例可通过同一域名分别提供管理和登录。域名需与通配 API 入口分开配置。
+
+`platform-http.yaml` 按服务、监听器和 HTTP 方法列出可由平台调用的路径。路由同步时沿用服务开关、现有网关凭据及命名空间，平台服务按既有契约校验员工会话。平台管理请求由网关设置平台上下文，普通 IAM 门户和租户资料查询保留所选租户。新增平台功能时用工作台接口及 Compose 网关核对路径清单。
+
+dev 发布时应用镜像使用 `registry/base-服务:dev`，清除服务单独设置的 digest。相同 tag 发布后，对变更服务执行 `kubectl -n dev-base rollout restart deploy/base-服务` 并等待 `rollout status`。IAM 镜像由两个实例共用，两者均需滚动更新。Pod 的 `imagePullPolicy: Always` 在新建 Pod 时解析 tag，验收时用运行中的 imageID 对照本次发布摘要。

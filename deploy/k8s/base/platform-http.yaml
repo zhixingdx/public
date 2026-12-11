@@ -1,0 +1,643 @@
+# 平台宿主使用的 HTTP 契约；服务键对应 catalog.yaml，路径相对于监听器前缀。
+analysis:
+  manage:
+    GET:
+      - analysisModelProfile/detail
+      - analysisPipeline/detail
+      - analysisPipelineVersion/detail
+      - analysisSchema/detail
+      - analysisSchemaVersion/detail
+    POST:
+      - analysisJob/list
+      - analysisJobStage/list
+      - analysisModelInvocation/list
+      - analysisModelProfile/list
+      - analysisPipeline/activateVersion
+      - analysisPipeline/add
+      - analysisPipeline/addDraft
+      - analysisPipeline/delDraft
+      - analysisPipeline/deprecateVersion
+      - analysisPipeline/editDraft
+      - analysisPipeline/list
+      - analysisPipeline/publishDraft
+      - analysisPipelineVersion/list
+      - analysisSchema/activateVersion
+      - analysisSchema/add
+      - analysisSchema/addDraft
+      - analysisSchema/delDraft
+      - analysisSchema/deprecateVersion
+      - analysisSchema/editDraft
+      - analysisSchema/list
+      - analysisSchema/publishDraft
+      - analysisSchemaVersion/list
+      - job/cancel
+      - job/retry
+      - modelProfile/activate
+      - modelProfile/create
+      - modelProfile/deprecate
+      - modelProfile/test
+      - output/list
+artifact:
+  manage:
+    GET:
+      - callerPolicy/detail
+      - preset/detail
+      - processorDefinition/detail
+      - storageProfile/detail
+      - task/detail
+    POST:
+      - callerPolicy/add
+      - callerPolicy/del
+      - callerPolicy/disable
+      - callerPolicy/edit
+      - callerPolicy/enable
+      - callerPolicy/list
+      - preset/add
+      - preset/del
+      - preset/disable
+      - preset/edit
+      - preset/enable
+      - preset/list
+      - processorDefinition/add
+      - processorDefinition/del
+      - processorDefinition/disable
+      - processorDefinition/edit
+      - processorDefinition/enable
+      - processorDefinition/list
+      - storageProfile/add
+      - storageProfile/del
+      - storageProfile/disable
+      - storageProfile/edit
+      - storageProfile/enable
+      - storageProfile/list
+      - storageProfile/test
+      - task/cancel
+      - task/list
+      - task/retry
+audit:
+  manage:
+    POST:
+      - plus/record/query
+dataset:
+  manage:
+    GET:
+      - dictionaryVersion/detail
+      - region/detail
+    POST:
+      - dictionaryVersion/list
+      - region/add
+      - region/del
+      - region/disable
+      - region/edit
+      - region/enable
+      - region/list
+      - region/query
+  manage-dictionary:
+    POST:
+      - dictionary/add
+      - dictionary/addDraft
+      - dictionary/editDraft
+      - dictionary/list
+      - dictionary/publishDraft
+      - dictionary/queryOne
+  portal:
+    GET:
+      - public/regions/children
+      - public/regions/lookup
+iam:
+  manage:
+    GET:
+      - modules
+      - operation/detail
+      - operation/getAllCache
+      - operation/multi
+      - policies/detail
+      - policies/getAllCache
+      - policies/multi
+      - policies/operations
+      - policies/tree
+      - policies/treeCache
+      - role/detail
+      - role/getAllCache
+      - role/getCache
+      - role/multi
+      - role/operations
+      - role/policies
+      - role/tree
+      - role/treeCache
+      - tenant/modules
+    POST:
+      - operation/add
+      - operation/batchEdit
+      - operation/count
+      - operation/del
+      - operation/edit
+      - operation/list
+      - operation/query
+      - operation/queryOne
+      - policies/add
+      - policies/all
+      - policies/count
+      - policies/del
+      - policies/delAllCache
+      - policies/disable
+      - policies/edit
+      - policies/enable
+      - policies/list
+      - policies/operations/add
+      - policies/operations/del
+      - policies/query
+      - policies/queryOne
+      - policies/setAllCache
+      - policies/tree/move
+      - policies/tree/repairRootID
+      - role/add
+      - role/all
+      - role/batchAdd
+      - role/batchEdit
+      - role/count
+      - role/del
+      - role/delAllCache
+      - role/delCache
+      - role/edit
+      - role/list
+      - role/mGetCache
+      - role/mSetCache
+      - role/policies/add
+      - role/policies/del
+      - role/query
+      - role/queryOne
+      - role/setAllCache
+      - role/setCache
+      - staff/del
+      - tenant/admin/assign
+      - tenant/modules/update
+  portal:
+    GET:
+      - staff/info
+    POST:
+      - id/create
+      - login
+      - logout
+      - password/key
+notify:
+  manage:
+    GET:
+      - mailConfig/detail
+      - mailRecord/detail
+      - smsConfig/detail
+      - smsRecord/detail
+    POST:
+      - mailConfig/add
+      - mailConfig/del
+      - mailConfig/disable
+      - mailConfig/edit
+      - mailConfig/enable
+      - mailConfig/list
+      - mailRecord/list
+      - smsConfig/add
+      - smsConfig/del
+      - smsConfig/disable
+      - smsConfig/edit
+      - smsConfig/enable
+      - smsConfig/list
+      - smsRecord/list
+ontology:
+  manage:
+    GET:
+      - action/detail
+      - actionVersion/detail
+      - catalog/detail
+      - domain/detail
+      - endpoint/detail
+      - endpointVersion/detail
+      - link/detail
+      - linkProperty/detail
+      - mapping/detail
+      - object/detail
+      - property/detail
+      - rule/detail
+      - source/detail
+    POST:
+      - action/add
+      - action/addDraft
+      - action/delDraft
+      - action/deprecateVersion
+      - action/disable
+      - action/editDraft
+      - action/enable
+      - action/list
+      - action/publishDraft
+      - actionVersion/list
+      - actionVersion/validate
+      - catalog/add
+      - catalog/del
+      - catalog/edit
+      - catalog/list
+      - domain/add
+      - domain/del
+      - domain/edit
+      - domain/list
+      - endpoint/add
+      - endpoint/addDraft
+      - endpoint/delDraft
+      - endpoint/deprecateVersion
+      - endpoint/editDraft
+      - endpoint/list
+      - endpoint/publishDraft
+      - endpointVersion/list
+      - endpointVersion/validate
+      - link/add
+      - link/del
+      - link/edit
+      - link/list
+      - linkProperty/add
+      - linkProperty/del
+      - linkProperty/edit
+      - linkProperty/list
+      - mapping/add
+      - mapping/del
+      - mapping/edit
+      - mapping/list
+      - mapping/validate
+      - object/add
+      - object/del
+      - object/edit
+      - object/list
+      - object/validate
+      - property/add
+      - property/del
+      - property/edit
+      - property/list
+      - rule/add
+      - rule/del
+      - rule/edit
+      - rule/list
+      - source/add
+      - source/del
+      - source/edit
+      - source/list
+platform-iam:
+  manage:
+    GET:
+      - operation/detail
+      - operation/getAllCache
+      - operation/multi
+      - policies/detail
+      - policies/getAllCache
+      - policies/multi
+      - policies/operations
+      - policies/tree
+      - policies/treeCache
+      - role/detail
+      - role/getAllCache
+      - role/getCache
+      - role/multi
+      - role/operations
+      - role/policies
+      - role/tree
+      - role/treeCache
+    POST:
+      - operation/add
+      - operation/batchEdit
+      - operation/count
+      - operation/del
+      - operation/edit
+      - operation/list
+      - operation/query
+      - operation/queryOne
+      - policies/add
+      - policies/all
+      - policies/count
+      - policies/del
+      - policies/delAllCache
+      - policies/disable
+      - policies/edit
+      - policies/enable
+      - policies/list
+      - policies/operations/add
+      - policies/operations/del
+      - policies/query
+      - policies/queryOne
+      - policies/setAllCache
+      - policies/tree/move
+      - policies/tree/repairRootID
+      - role/add
+      - role/all
+      - role/batchAdd
+      - role/batchEdit
+      - role/count
+      - role/del
+      - role/delAllCache
+      - role/delCache
+      - role/edit
+      - role/list
+      - role/mGetCache
+      - role/mSetCache
+      - role/policies/add
+      - role/policies/del
+      - role/query
+      - role/queryOne
+      - role/setAllCache
+      - role/setCache
+      - staff/add
+      - staff/batchAdd
+      - staff/del
+      - staff/edit
+  portal:
+    GET:
+      - captcha/image
+      - getUploadCredential
+      - my/menu
+      - oauth/third/providers
+      - role/mergedTree
+      - role/staff
+      - staff/detail
+      - staff/info
+      - staff/operations
+      - staff/policies
+      - staff/role
+    POST:
+      - id/create
+      - login
+      - logout
+      - oauth/third/loginByCode
+      - password/change
+      - password/key
+      - role/staff/add
+      - role/staff/del
+      - role/staff/update
+      - staff/add
+      - staff/all
+      - staff/batchAdd
+      - staff/del
+      - staff/disable
+      - staff/edit
+      - staff/enable
+      - staff/list
+      - staff/password/reset
+      - staff/query
+      - staff/queryOne
+      - staff/role/update
+rag:
+  manage:
+    GET:
+      - modelConfig/detail
+      - modelDefault/detail
+      - pipeline/detail
+      - pipelineVersion/detail
+      - processorDefinition/detail
+      - retrievalProfile/detail
+      - retrievalProfileVersion/detail
+    POST:
+      - indexJob/list
+      - indexJobStage/list
+      - modelConfig/add
+      - modelConfig/del
+      - modelConfig/disable
+      - modelConfig/edit
+      - modelConfig/enable
+      - modelConfig/list
+      - modelDefault/del
+      - modelDefault/list
+      - pipeline/activateVersion
+      - pipeline/add
+      - pipeline/addDraft
+      - pipeline/delDraft
+      - pipeline/deprecateVersion
+      - pipeline/editDraft
+      - pipeline/list
+      - pipeline/publishDraft
+      - pipelineVersion/list
+      - plus/indexJob/retry
+      - plus/modelDefault/set
+      - processorDefinition/add
+      - processorDefinition/del
+      - processorDefinition/disable
+      - processorDefinition/edit
+      - processorDefinition/enable
+      - processorDefinition/list
+      - retrievalProfile/activateVersion
+      - retrievalProfile/add
+      - retrievalProfile/addDraft
+      - retrievalProfile/delDraft
+      - retrievalProfile/deprecateVersion
+      - retrievalProfile/editDraft
+      - retrievalProfile/list
+      - retrievalProfile/publishDraft
+      - retrievalProfileVersion/list
+safe:
+  manage:
+    GET:
+      - sensitiveWord/detail
+      - sensitiveWord/status
+      - sensitiveWordVersion/detail
+    POST:
+      - sensitiveWord/activateVersion
+      - sensitiveWord/addDraft
+      - sensitiveWord/delDraft
+      - sensitiveWord/deprecateVersion
+      - sensitiveWord/editDraft
+      - sensitiveWord/publishDraft
+      - sensitiveWord/reload
+      - sensitiveWordVersion/list
+stat:
+  manage:
+    GET:
+      - counts/detail
+      - countsMap/detail
+      - projection/detail
+      - queryTemplate/detail
+      - queryTemplateVersion/detail
+    POST:
+      - counts/list
+      - countsMap/list
+      - projection/list
+      - queryTemplate/activateVersion
+      - queryTemplate/add
+      - queryTemplate/addDraft
+      - queryTemplate/deprecateVersion
+      - queryTemplate/disable
+      - queryTemplate/editDraft
+      - queryTemplate/enable
+      - queryTemplate/list
+      - queryTemplate/publishDraft
+      - queryTemplateVersion/list
+static:
+  manage:
+    GET:
+      - uploadTask/detail
+    POST:
+      - uploadTask/list
+subscription:
+  manage:
+    GET:
+      - plan/detail
+      - quota/detail
+      - subscription/detail
+      - usageRecord/detail
+    POST:
+      - plan/add
+      - plan/edit
+      - plan/list
+      - quota/list
+      - quota/setLimit
+      - subscription/cancel
+      - subscription/list
+      - subscription/open
+      - usageRecord/list
+tenant:
+  manage:
+    GET:
+      - join/detail
+      - kinds
+      - realm/detail
+      - realmVersion/detail
+      - supplier/options
+      - tenant/detail
+      - tenant/getCache
+      - tenant/multi
+      - tenant/selectableParents
+    POST:
+      - hierarchy/add
+      - hierarchy/all
+      - hierarchy/del
+      - join/list
+      - realm/add
+      - realm/addDraft
+      - realm/all
+      - realm/delDraft
+      - realm/deprecateVersion
+      - realm/disable
+      - realm/editDraft
+      - realm/enable
+      - realm/list
+      - realm/publishDraft
+      - realm/query
+      - realmVersion/editMetadata
+      - realmVersion/list
+      - supplier/add
+      - supplier/all
+      - supplier/del
+      - supplier/edit
+      - supplier/query
+      - tenant/add
+      - tenant/batchAdd
+      - tenant/batchEdit
+      - tenant/count
+      - tenant/del
+      - tenant/delCache
+      - tenant/disable
+      - tenant/edit
+      - tenant/enable
+      - tenant/list
+      - tenant/mGetCache
+      - tenant/mSetCache
+      - tenant/query
+      - tenant/queryOne
+      - tenant/setCache
+  portal:
+    GET:
+      - tenant/info
+user:
+  manage:
+    GET:
+      - app/detail
+      - app/getCache
+      - app/getCacheByDomain
+      - app/multi
+      - auth/detail
+      - auth/getCache
+      - authThirdOAuth/detail
+      - thirdOAuthAccount/detail
+      - user/detail
+      - user/multi
+      - wechat/detail
+    POST:
+      - app/add
+      - app/count
+      - app/del
+      - app/delCache
+      - app/delCacheByDomain
+      - app/disable
+      - app/edit
+      - app/enable
+      - app/list
+      - app/mGetCache
+      - app/mGetCacheByDomain
+      - app/mSetCache
+      - app/mSetCacheByDomain
+      - app/query
+      - app/queryOne
+      - app/setCache
+      - app/setCacheByDomain
+      - auth/delCache
+      - auth/edit
+      - auth/setCache
+      - authThirdOAuth/add
+      - authThirdOAuth/del
+      - authThirdOAuth/disable
+      - authThirdOAuth/edit
+      - authThirdOAuth/enable
+      - authThirdOAuth/list
+      - thirdAccountSyncItem/list
+      - thirdOAuthAccount/add
+      - thirdOAuthAccount/edit
+      - thirdOAuthAccount/list
+      - thirdOAuthAccount/query
+      - user/add
+      - user/count
+      - user/del
+      - user/disable
+      - user/edit
+      - user/enable
+      - user/list
+      - user/query
+      - user/queryOne
+      - wechat/list
+workflow:
+  manage:
+    GET:
+      - definition/detail
+      - definitionVersion/detail
+      - execution/history
+      - instance/detail
+      - instanceEvent/detail
+      - node/detail
+      - nodeInstance/detail
+      - nodeVersion/detail
+      - schedule/detail
+      - taskQueue/detail
+      - taskQueue/list
+    POST:
+      - definition/activateVersion
+      - definition/add
+      - definition/addDraft
+      - definition/delDraft
+      - definition/deprecateVersion
+      - definition/disable
+      - definition/editDraft
+      - definition/enable
+      - definition/list
+      - definition/publishDraft
+      - definitionVersion/list
+      - execution/list
+      - instance/cancel
+      - instance/list
+      - instance/terminate
+      - instanceEvent/list
+      - node/activateVersion
+      - node/add
+      - node/addDraft
+      - node/delDraft
+      - node/deprecateVersion
+      - node/disable
+      - node/editDraft
+      - node/enable
+      - node/list
+      - node/publishDraft
+      - nodeInstance/list
+      - nodeVersion/list
+      - schedule/list
+      - schedule/pause
+      - schedule/unpause
