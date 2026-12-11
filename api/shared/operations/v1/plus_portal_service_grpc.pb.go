@@ -21,10 +21,6 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	SharedOperationsPortalPlus_BrowseCategories_FullMethodName = "/api.shared.operations.SharedOperationsPortalPlus/BrowseCategories"
-	SharedOperationsPortalPlus_BrowseActivities_FullMethodName = "/api.shared.operations.SharedOperationsPortalPlus/BrowseActivities"
-	SharedOperationsPortalPlus_ReadActivity_FullMethodName     = "/api.shared.operations.SharedOperationsPortalPlus/ReadActivity"
-	SharedOperationsPortalPlus_ReadCollection_FullMethodName   = "/api.shared.operations.SharedOperationsPortalPlus/ReadCollection"
-	SharedOperationsPortalPlus_Signup_FullMethodName           = "/api.shared.operations.SharedOperationsPortalPlus/Signup"
 	SharedOperationsPortalPlus_CancelSignup_FullMethodName     = "/api.shared.operations.SharedOperationsPortalPlus/CancelSignup"
 	SharedOperationsPortalPlus_MySignups_FullMethodName        = "/api.shared.operations.SharedOperationsPortalPlus/MySignups"
 	SharedOperationsPortalPlus_SubmitAnswer_FullMethodName     = "/api.shared.operations.SharedOperationsPortalPlus/SubmitAnswer"
@@ -41,14 +37,6 @@ const (
 type SharedOperationsPortalPlusClient interface {
 	// [免鉴权] 按排序读取当前租户启用的活动分类
 	BrowseCategories(ctx context.Context, in *EntryPage, opts ...grpc.CallOption) (*CategoryList, error)
-	// [免鉴权] 访客浏览当前租户启用的活动列表
-	BrowseActivities(ctx context.Context, in *EntryPage, opts ...grpc.CallOption) (*EntryList, error)
-	// [免鉴权] 读取当前租户启用活动及其绑定的报名定义
-	ReadActivity(ctx context.Context, in *EntryKey, opts ...grpc.CallOption) (*EntryView, error)
-	// [免鉴权] 按稳定名称或 ID 读取当前租户启用的收集入口
-	ReadCollection(ctx context.Context, in *EntryKey, opts ...grpc.CallOption) (*EntryView, error)
-	// [免权限] 已认证站点用户按绑定版本提交活动报名
-	Signup(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error)
 	// [免权限] 取消当前站点用户的活动报名
 	CancelSignup(ctx context.Context, in *EntryKey, opts ...grpc.CallOption) (*v1.Bool, error)
 	// [免权限] 分页查看当前站点用户本人的活动报名
@@ -75,46 +63,6 @@ func (c *sharedOperationsPortalPlusClient) BrowseCategories(ctx context.Context,
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CategoryList)
 	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_BrowseCategories_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedOperationsPortalPlusClient) BrowseActivities(ctx context.Context, in *EntryPage, opts ...grpc.CallOption) (*EntryList, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(EntryList)
-	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_BrowseActivities_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedOperationsPortalPlusClient) ReadActivity(ctx context.Context, in *EntryKey, opts ...grpc.CallOption) (*EntryView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(EntryView)
-	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_ReadActivity_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedOperationsPortalPlusClient) ReadCollection(ctx context.Context, in *EntryKey, opts ...grpc.CallOption) (*EntryView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(EntryView)
-	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_ReadCollection_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedOperationsPortalPlusClient) Signup(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AnswerView)
-	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_Signup_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -189,14 +137,6 @@ func (c *sharedOperationsPortalPlusClient) RemoveAnswer(ctx context.Context, in 
 type SharedOperationsPortalPlusServer interface {
 	// [免鉴权] 按排序读取当前租户启用的活动分类
 	BrowseCategories(context.Context, *EntryPage) (*CategoryList, error)
-	// [免鉴权] 访客浏览当前租户启用的活动列表
-	BrowseActivities(context.Context, *EntryPage) (*EntryList, error)
-	// [免鉴权] 读取当前租户启用活动及其绑定的报名定义
-	ReadActivity(context.Context, *EntryKey) (*EntryView, error)
-	// [免鉴权] 按稳定名称或 ID 读取当前租户启用的收集入口
-	ReadCollection(context.Context, *EntryKey) (*EntryView, error)
-	// [免权限] 已认证站点用户按绑定版本提交活动报名
-	Signup(context.Context, *AnswerInput) (*AnswerView, error)
 	// [免权限] 取消当前站点用户的活动报名
 	CancelSignup(context.Context, *EntryKey) (*v1.Bool, error)
 	// [免权限] 分页查看当前站点用户本人的活动报名
@@ -221,18 +161,6 @@ type UnimplementedSharedOperationsPortalPlusServer struct{}
 
 func (UnimplementedSharedOperationsPortalPlusServer) BrowseCategories(context.Context, *EntryPage) (*CategoryList, error) {
 	return nil, status.Error(codes.Unimplemented, "method BrowseCategories not implemented")
-}
-func (UnimplementedSharedOperationsPortalPlusServer) BrowseActivities(context.Context, *EntryPage) (*EntryList, error) {
-	return nil, status.Error(codes.Unimplemented, "method BrowseActivities not implemented")
-}
-func (UnimplementedSharedOperationsPortalPlusServer) ReadActivity(context.Context, *EntryKey) (*EntryView, error) {
-	return nil, status.Error(codes.Unimplemented, "method ReadActivity not implemented")
-}
-func (UnimplementedSharedOperationsPortalPlusServer) ReadCollection(context.Context, *EntryKey) (*EntryView, error) {
-	return nil, status.Error(codes.Unimplemented, "method ReadCollection not implemented")
-}
-func (UnimplementedSharedOperationsPortalPlusServer) Signup(context.Context, *AnswerInput) (*AnswerView, error) {
-	return nil, status.Error(codes.Unimplemented, "method Signup not implemented")
 }
 func (UnimplementedSharedOperationsPortalPlusServer) CancelSignup(context.Context, *EntryKey) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelSignup not implemented")
@@ -288,78 +216,6 @@ func _SharedOperationsPortalPlus_BrowseCategories_Handler(srv interface{}, ctx c
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedOperationsPortalPlusServer).BrowseCategories(ctx, req.(*EntryPage))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedOperationsPortalPlus_BrowseActivities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EntryPage)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedOperationsPortalPlusServer).BrowseActivities(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedOperationsPortalPlus_BrowseActivities_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsPortalPlusServer).BrowseActivities(ctx, req.(*EntryPage))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedOperationsPortalPlus_ReadActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EntryKey)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedOperationsPortalPlusServer).ReadActivity(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedOperationsPortalPlus_ReadActivity_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsPortalPlusServer).ReadActivity(ctx, req.(*EntryKey))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedOperationsPortalPlus_ReadCollection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EntryKey)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedOperationsPortalPlusServer).ReadCollection(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedOperationsPortalPlus_ReadCollection_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsPortalPlusServer).ReadCollection(ctx, req.(*EntryKey))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedOperationsPortalPlus_Signup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AnswerInput)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedOperationsPortalPlusServer).Signup(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedOperationsPortalPlus_Signup_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedOperationsPortalPlusServer).Signup(ctx, req.(*AnswerInput))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -482,22 +338,6 @@ var SharedOperationsPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BrowseCategories",
 			Handler:    _SharedOperationsPortalPlus_BrowseCategories_Handler,
-		},
-		{
-			MethodName: "BrowseActivities",
-			Handler:    _SharedOperationsPortalPlus_BrowseActivities_Handler,
-		},
-		{
-			MethodName: "ReadActivity",
-			Handler:    _SharedOperationsPortalPlus_ReadActivity_Handler,
-		},
-		{
-			MethodName: "ReadCollection",
-			Handler:    _SharedOperationsPortalPlus_ReadCollection_Handler,
-		},
-		{
-			MethodName: "Signup",
-			Handler:    _SharedOperationsPortalPlus_Signup_Handler,
 		},
 		{
 			MethodName: "CancelSignup",

@@ -8,6 +8,7 @@ import "apicommon/v1/common.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
 import "shared/operations/v1/auto_message.proto";
+import "shared/operations/v1/plus_message.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/operations/v1;operations";
 option java_multiple_files = true;
@@ -17,6 +18,40 @@ service SharedOperationsManage {
   // 健康检查 Health
   rpc Health(google.protobuf.Empty) returns (api.apicommon.Bool) {
     option (google.api.http) = {get: "/api/shared/operations/manage/health"};
+  }
+
+  // [免权限] 读取可访问的活动
+  rpc AccessibleDetailActivity(OneActivityRequest) returns (api.shared.operations.EntryView) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activity/accessible/detail"};
+  }
+
+  // [免权限] 获取我的活动报名详情
+  rpc MyDetailActivitySignups(OneActivitySignupsRequest) returns (ActivitySignupsDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activitySignups/my/detail"};
+  }
+
+  // [免权限] 查询我的活动报名数量
+  rpc MyCountActivitySignups(QueryActivitySignupsRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySignups/my/count"
+      body: "*"
+    };
+  }
+
+  // [免权限] 获取我的活动报名列表
+  rpc MyListActivitySignups(ListActivitySignupsRequest) returns (ActivitySignupsListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySignups/my/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 创建本人的活动报名
+  rpc MyAddActivitySignups(api.shared.operations.AnswerInput) returns (api.shared.operations.AnswerView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySignups/my/add"
+      body: "*"
+    };
   }
 
   // 创建资源及首个草稿
@@ -34,6 +69,40 @@ service SharedOperationsManage {
 
   // 激活历史发布版本，保留原修订号和当前草稿
   rpc ActivateDataSchemaVersion(ActivateDataSchemaVersionRequest) returns (DataSchemaDetailReply) {}
+
+  // [免权限] 读取可访问的收集配置
+  rpc AccessibleDetailFormConf(OneFormConfRequest) returns (api.shared.operations.EntryView) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/formConf/accessible/detail"};
+  }
+
+  // [免权限] 读取可访问的收集配置
+  rpc AccessibleQueryOneFormConf(api.shared.operations.FormConfNameRequest) returns (api.shared.operations.EntryView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/formConf/accessible/queryOne"
+      body: "*"
+    };
+  }
+
+  // [免权限] 获取我的答卷详情
+  rpc MyDetailFormData(OneFormDataRequest) returns (FormDataDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/formData/my/detail"};
+  }
+
+  // [免权限] 查询我的答卷数量
+  rpc MyCountFormData(QueryFormDataRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/formData/my/count"
+      body: "*"
+    };
+  }
+
+  // [免权限] 获取我的答卷列表
+  rpc MyListFormData(ListFormDataRequest) returns (FormDataListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/formData/my/list"
+      body: "*"
+    };
+  }
 
   // 编辑版本控制元数据
   rpc EditSchemaVersionMetadata(EditSchemaVersionMetadataRequest) returns (SchemaVersionDetailReply) {}

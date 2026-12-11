@@ -52,6 +52,10 @@ map $uri $resource_realm {
     /api/base/stat/portal/statQuery/exec "${TENANT_WEB_REALM}";
     ~^/api/base/(?:dataset|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/ $http_x_md_global_realm;
 }
+map $uri $operations_identity {
+    default "";
+    ~^/api/shared/operations/portal/ $http_x_md_global_identity;
+}
 map $http_x_md_global_app $menu_app {
     default workspace;
     personal personal;
@@ -82,6 +86,7 @@ server {
     proxy_set_header X-Md-Global-Realm $resource_realm;
     proxy_set_header X-Md-Global-Tenantid $resource_tenant;
     proxy_set_header X-Md-Global-App $menu_app;
+    proxy_set_header X-Md-Global-Identity $operations_identity;
     proxy_hide_header Set-Cookie;
     location = /env.json { alias /tmp/oipivot-web-env.json; }
     location = /modules.json {

@@ -3,7 +3,6 @@ package api.shared.operations;
 
 import "apicommon/v1/common.proto";
 import "google/api/annotations.proto";
-import "shared/operations/v1/auto_message.proto";
 import "shared/operations/v1/plus_message.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/operations/v1;operations";
@@ -16,34 +15,6 @@ service SharedOperationsPortalPlus {
   rpc BrowseCategories(EntryPage) returns (CategoryList) {
     option (google.api.http) = {
       post: "/api/shared/operations/portal/site/categories"
-      body: "*"
-    };
-  }
-  // [免鉴权] 访客浏览当前租户启用的活动列表
-  rpc BrowseActivities(EntryPage) returns (EntryList) {
-    option (google.api.http) = {
-      post: "/api/shared/operations/portal/site/activities"
-      body: "*"
-    };
-  }
-  // [免鉴权] 读取当前租户启用活动及其绑定的报名定义
-  rpc ReadActivity(EntryKey) returns (EntryView) {
-    option (google.api.http) = {
-      post: "/api/shared/operations/portal/site/activity"
-      body: "*"
-    };
-  }
-  // [免鉴权] 按稳定名称或 ID 读取当前租户启用的收集入口
-  rpc ReadCollection(EntryKey) returns (EntryView) {
-    option (google.api.http) = {
-      post: "/api/shared/operations/portal/site/collection"
-      body: "*"
-    };
-  }
-  // [免权限] 已认证站点用户按绑定版本提交活动报名
-  rpc Signup(AnswerInput) returns (AnswerView) {
-    option (google.api.http) = {
-      post: "/api/shared/operations/portal/site/signup"
       body: "*"
     };
   }

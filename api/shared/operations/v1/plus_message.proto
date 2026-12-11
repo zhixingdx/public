@@ -57,6 +57,11 @@ message EntryKey {
   string name = 2 [(buf.validate.field).string = {max_len: 128}];
 }
 
+// FormConfNameRequest 按租户内唯一名称读取开放的收集表单。
+message FormConfNameRequest {
+  string name = 1 [(buf.validate.field).string = {min_len: 1, max_len: 128}];
+}
+
 // EntryPage 定义门户浏览与本人参与记录分页查询参数（兼容 0 默认值并限制单页与深偏移上限）。
 message EntryPage {
   int32 page = 1 [(buf.validate.field).int32 = {

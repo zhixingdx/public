@@ -23,6 +23,12 @@ import (
 
 type memberAuthKey struct{}
 
+// verifiedSession 将成员认证结果绑定到 VerifySession 已核验的资源租户。
+type verifiedSession struct {
+	tenantID string
+	reply    *pb.MemberAuthReply
+}
+
 // NewMiddlewareWithConfig 基于配置中的 shared-member 地址建立成员鉴权中间件，并返回连接释放函数。
 func NewMiddlewareWithConfig(addr string, rootConf *config.Config, whiteList, grayList []string, l *lang.CommonLang) (middleware.Middleware, func(), error) {
 	addr = strings.TrimSpace(addr)
@@ -60,7 +66,7 @@ func AuthMiddle(
 	return func(handler middleware.Handler) middleware.Handler {
 		return func(ctx context.Context, req any) (any, error) {
 			requestedIdentity := readRequestedIdentity(ctx)
-			ctx = clearUnverifiedIdentity(auth.ClearHTTPIdentity(ctx))
+			ctx = auth.ClearHTTPIdentity(ctx)
 
 			t, ok := transport.FromServerContext(ctx)
 			if !ok {
@@ -73,7 +79,8 @@ func AuthMiddle(
 			}
 
 			isGray := someList(operation, grayList)
-			if _, tErr := meta.GetTenantID(ctx); tErr != nil {
+			tenantID, tErr := meta.GetTenantID(ctx)
+			if tErr != nil {
 				if isGray {
 					return handler(ctx, req)
 				}
@@ -107,7 +114,7 @@ func AuthMiddle(
 				return nil, fault.ErrorUnauthorized("%s", commonLang.GetPleaseLoginMsg(ctx))
 			}
 
-			ctx = setAuth(ctx, reply)
+			ctx = context.WithValue(ctx, memberAuthKey{}, verifiedSession{tenantID: tenantID, reply: reply})
 			ctx = meta.SetMemberID(ctx, reply.Member.Id)
 			ctx = meta.SetIdentity(ctx, reply.CurrentIdentity.Code)
 			return handler(ctx, req)
@@ -117,7 +124,7 @@ func AuthMiddle(
 
 // VerifiedIdentityCode 仅从已核验成员会话提取当前身份，访客或不完整会话返回 false。
 func VerifiedIdentityCode(ctx context.Context) (string, bool) {
-	reply, _ := ctx.Value(memberAuthKey{}).(*pb.MemberAuthReply)
+	reply := verifiedReply(ctx)
 	if reply.GetMember().GetId() == "" || reply.GetCurrentIdentity().GetCode() == "" {
 		return "", false
 	}
@@ -126,12 +133,8 @@ func VerifiedIdentityCode(ctx context.Context) (string, bool) {
 
 // GetAuth 从上下文读取已验证的成员会话及当前生效身份。
 func GetAuth(ctx context.Context, commonLang *lang.CommonLang) (*pb.MemberAuthReply, error) {
-	val := ctx.Value(memberAuthKey{})
-	if val == nil {
-		return nil, fault.ErrorUnauthorized("%s", commonLang.GetPleaseLoginMsg(ctx))
-	}
-	reply, ok := val.(*pb.MemberAuthReply)
-	if !ok || reply == nil || reply.Member == nil || reply.Member.Id == "" {
+	reply := verifiedReply(ctx)
+	if reply.GetMember().GetId() == "" {
 		return nil, fault.ErrorUnauthorized("%s", commonLang.GetPleaseLoginMsg(ctx))
 	}
 	return reply, nil
@@ -166,11 +169,20 @@ func SetAuthForTest(ctx context.Context, reply *pb.MemberAuthReply) context.Cont
 	if reply != nil && reply.CurrentIdentity != nil && reply.CurrentIdentity.Code != "" {
 		ctx = meta.SetIdentity(ctx, reply.CurrentIdentity.Code)
 	}
-	return setAuth(ctx, reply)
+	tenantID, _ := meta.GetTenantID(ctx)
+	return context.WithValue(ctx, memberAuthKey{}, verifiedSession{tenantID: tenantID, reply: reply})
 }
 
-func setAuth(ctx context.Context, reply *pb.MemberAuthReply) context.Context {
-	return context.WithValue(ctx, memberAuthKey{}, reply)
+func verifiedReply(ctx context.Context) *pb.MemberAuthReply {
+	session, ok := ctx.Value(memberAuthKey{}).(verifiedSession)
+	if !ok {
+		return nil
+	}
+	tenantID, err := meta.GetTenantID(ctx)
+	if err != nil || session.tenantID != tenantID {
+		return nil
+	}
+	return session.reply
 }
 
 func readRequestedIdentity(ctx context.Context) string {
@@ -183,19 +195,6 @@ func readRequestedIdentity(ctx context.Context) string {
 		}
 	}
 	return ""
-}
-
-func clearUnverifiedIdentity(ctx context.Context) context.Context {
-	if incoming, ok := metadata.FromServerContext(ctx); ok {
-		clean := incoming.Clone()
-		for k := range clean {
-			if strings.EqualFold(k, meta.IdentityHeader) {
-				delete(clean, k)
-			}
-		}
-		ctx = metadata.NewServerContext(ctx, clean)
-	}
-	return ctx
 }
 
 func someList(operation string, list []string) bool {

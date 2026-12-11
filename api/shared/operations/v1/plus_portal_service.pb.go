@@ -26,13 +26,9 @@ var File_shared_operations_v1_plus_portal_service_proto protoreflect.FileDescrip
 
 const file_shared_operations_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	".shared/operations/v1/plus_portal_service.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a'shared/operations/v1/auto_message.proto\x1a'shared/operations/v1/plus_message.proto2\xb3\f\n" +
+	".shared/operations/v1/plus_portal_service.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a'shared/operations/v1/plus_message.proto2\xfc\a\n" +
 	"\x1aSharedOperationsPortalPlus\x12\x93\x01\n" +
-	"\x10BrowseCategories\x12 .api.shared.operations.EntryPage\x1a#.api.shared.operations.CategoryList\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/portal/site/categories\x12\x90\x01\n" +
-	"\x10BrowseActivities\x12 .api.shared.operations.EntryPage\x1a .api.shared.operations.EntryList\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/portal/site/activities\x12\x89\x01\n" +
-	"\fReadActivity\x12\x1f.api.shared.operations.EntryKey\x1a .api.shared.operations.EntryView\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/operations/portal/site/activity\x12\x8d\x01\n" +
-	"\x0eReadCollection\x12\x1f.api.shared.operations.EntryKey\x1a .api.shared.operations.EntryView\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/portal/site/collection\x12\x85\x01\n" +
-	"\x06Signup\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/operations/portal/site/signup\x12\x81\x01\n" +
+	"\x10BrowseCategories\x12 .api.shared.operations.EntryPage\x1a#.api.shared.operations.CategoryList\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/portal/site/categories\x12\x81\x01\n" +
 	"\fCancelSignup\x12\x1f.api.shared.operations.EntryKey\x1a\x13.api.apicommon.Bool\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/portal/site/signup/cancel\x12\x8b\x01\n" +
 	"\tMySignups\x12 .api.shared.operations.EntryPage\x1a!.api.shared.operations.AnswerList\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/portal/site/signup/mine\x12\x92\x01\n" +
 	"\fSubmitAnswer\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/portal/site/answer/submit\x12\x8b\x01\n" +
@@ -47,40 +43,30 @@ var file_shared_operations_v1_plus_portal_service_proto_goTypes = []any{
 	(*EntryKey)(nil),     // 1: api.shared.operations.EntryKey
 	(*AnswerInput)(nil),  // 2: api.shared.operations.AnswerInput
 	(*CategoryList)(nil), // 3: api.shared.operations.CategoryList
-	(*EntryList)(nil),    // 4: api.shared.operations.EntryList
-	(*EntryView)(nil),    // 5: api.shared.operations.EntryView
+	(*v1.Bool)(nil),      // 4: api.apicommon.Bool
+	(*AnswerList)(nil),   // 5: api.shared.operations.AnswerList
 	(*AnswerView)(nil),   // 6: api.shared.operations.AnswerView
-	(*v1.Bool)(nil),      // 7: api.apicommon.Bool
-	(*AnswerList)(nil),   // 8: api.shared.operations.AnswerList
 }
 var file_shared_operations_v1_plus_portal_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.operations.SharedOperationsPortalPlus.BrowseCategories:input_type -> api.shared.operations.EntryPage
-	0,  // 1: api.shared.operations.SharedOperationsPortalPlus.BrowseActivities:input_type -> api.shared.operations.EntryPage
-	1,  // 2: api.shared.operations.SharedOperationsPortalPlus.ReadActivity:input_type -> api.shared.operations.EntryKey
-	1,  // 3: api.shared.operations.SharedOperationsPortalPlus.ReadCollection:input_type -> api.shared.operations.EntryKey
-	2,  // 4: api.shared.operations.SharedOperationsPortalPlus.Signup:input_type -> api.shared.operations.AnswerInput
-	1,  // 5: api.shared.operations.SharedOperationsPortalPlus.CancelSignup:input_type -> api.shared.operations.EntryKey
-	0,  // 6: api.shared.operations.SharedOperationsPortalPlus.MySignups:input_type -> api.shared.operations.EntryPage
-	2,  // 7: api.shared.operations.SharedOperationsPortalPlus.SubmitAnswer:input_type -> api.shared.operations.AnswerInput
-	0,  // 8: api.shared.operations.SharedOperationsPortalPlus.MyAnswers:input_type -> api.shared.operations.EntryPage
-	2,  // 9: api.shared.operations.SharedOperationsPortalPlus.EditAnswer:input_type -> api.shared.operations.AnswerInput
-	1,  // 10: api.shared.operations.SharedOperationsPortalPlus.RemoveAnswer:input_type -> api.shared.operations.EntryKey
-	3,  // 11: api.shared.operations.SharedOperationsPortalPlus.BrowseCategories:output_type -> api.shared.operations.CategoryList
-	4,  // 12: api.shared.operations.SharedOperationsPortalPlus.BrowseActivities:output_type -> api.shared.operations.EntryList
-	5,  // 13: api.shared.operations.SharedOperationsPortalPlus.ReadActivity:output_type -> api.shared.operations.EntryView
-	5,  // 14: api.shared.operations.SharedOperationsPortalPlus.ReadCollection:output_type -> api.shared.operations.EntryView
-	6,  // 15: api.shared.operations.SharedOperationsPortalPlus.Signup:output_type -> api.shared.operations.AnswerView
-	7,  // 16: api.shared.operations.SharedOperationsPortalPlus.CancelSignup:output_type -> api.apicommon.Bool
-	8,  // 17: api.shared.operations.SharedOperationsPortalPlus.MySignups:output_type -> api.shared.operations.AnswerList
-	6,  // 18: api.shared.operations.SharedOperationsPortalPlus.SubmitAnswer:output_type -> api.shared.operations.AnswerView
-	8,  // 19: api.shared.operations.SharedOperationsPortalPlus.MyAnswers:output_type -> api.shared.operations.AnswerList
-	6,  // 20: api.shared.operations.SharedOperationsPortalPlus.EditAnswer:output_type -> api.shared.operations.AnswerView
-	7,  // 21: api.shared.operations.SharedOperationsPortalPlus.RemoveAnswer:output_type -> api.apicommon.Bool
-	11, // [11:22] is the sub-list for method output_type
-	0,  // [0:11] is the sub-list for method input_type
-	0,  // [0:0] is the sub-list for extension type_name
-	0,  // [0:0] is the sub-list for extension extendee
-	0,  // [0:0] is the sub-list for field type_name
+	0, // 0: api.shared.operations.SharedOperationsPortalPlus.BrowseCategories:input_type -> api.shared.operations.EntryPage
+	1, // 1: api.shared.operations.SharedOperationsPortalPlus.CancelSignup:input_type -> api.shared.operations.EntryKey
+	0, // 2: api.shared.operations.SharedOperationsPortalPlus.MySignups:input_type -> api.shared.operations.EntryPage
+	2, // 3: api.shared.operations.SharedOperationsPortalPlus.SubmitAnswer:input_type -> api.shared.operations.AnswerInput
+	0, // 4: api.shared.operations.SharedOperationsPortalPlus.MyAnswers:input_type -> api.shared.operations.EntryPage
+	2, // 5: api.shared.operations.SharedOperationsPortalPlus.EditAnswer:input_type -> api.shared.operations.AnswerInput
+	1, // 6: api.shared.operations.SharedOperationsPortalPlus.RemoveAnswer:input_type -> api.shared.operations.EntryKey
+	3, // 7: api.shared.operations.SharedOperationsPortalPlus.BrowseCategories:output_type -> api.shared.operations.CategoryList
+	4, // 8: api.shared.operations.SharedOperationsPortalPlus.CancelSignup:output_type -> api.apicommon.Bool
+	5, // 9: api.shared.operations.SharedOperationsPortalPlus.MySignups:output_type -> api.shared.operations.AnswerList
+	6, // 10: api.shared.operations.SharedOperationsPortalPlus.SubmitAnswer:output_type -> api.shared.operations.AnswerView
+	5, // 11: api.shared.operations.SharedOperationsPortalPlus.MyAnswers:output_type -> api.shared.operations.AnswerList
+	6, // 12: api.shared.operations.SharedOperationsPortalPlus.EditAnswer:output_type -> api.shared.operations.AnswerView
+	4, // 13: api.shared.operations.SharedOperationsPortalPlus.RemoveAnswer:output_type -> api.apicommon.Bool
+	7, // [7:14] is the sub-list for method output_type
+	0, // [0:7] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_shared_operations_v1_plus_portal_service_proto_init() }
@@ -88,7 +74,6 @@ func file_shared_operations_v1_plus_portal_service_proto_init() {
 	if File_shared_operations_v1_plus_portal_service_proto != nil {
 		return
 	}
-	file_shared_operations_v1_auto_message_proto_init()
 	file_shared_operations_v1_plus_message_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{

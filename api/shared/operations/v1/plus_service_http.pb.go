@@ -24,6 +24,7 @@ const OperationSharedOperationsManagePlusAddActivityCategory = "/api.shared.oper
 const OperationSharedOperationsManagePlusAddDataSchema = "/api.shared.operations.SharedOperationsManagePlus/AddDataSchema"
 const OperationSharedOperationsManagePlusAddDataSchemaDraft = "/api.shared.operations.SharedOperationsManagePlus/AddDataSchemaDraft"
 const OperationSharedOperationsManagePlusAddFormConf = "/api.shared.operations.SharedOperationsManagePlus/AddFormConf"
+const OperationSharedOperationsManagePlusCancelSignup = "/api.shared.operations.SharedOperationsManagePlus/CancelSignup"
 const OperationSharedOperationsManagePlusDelActivity = "/api.shared.operations.SharedOperationsManagePlus/DelActivity"
 const OperationSharedOperationsManagePlusDelActivityCategory = "/api.shared.operations.SharedOperationsManagePlus/DelActivityCategory"
 const OperationSharedOperationsManagePlusDelDataSchemaDraft = "/api.shared.operations.SharedOperationsManagePlus/DelDataSchemaDraft"
@@ -42,6 +43,7 @@ const OperationSharedOperationsManagePlusDisableDataSchema = "/api.shared.operat
 const OperationSharedOperationsManagePlusDisableFormConf = "/api.shared.operations.SharedOperationsManagePlus/DisableFormConf"
 const OperationSharedOperationsManagePlusEditActivity = "/api.shared.operations.SharedOperationsManagePlus/EditActivity"
 const OperationSharedOperationsManagePlusEditActivityCategory = "/api.shared.operations.SharedOperationsManagePlus/EditActivityCategory"
+const OperationSharedOperationsManagePlusEditAnswer = "/api.shared.operations.SharedOperationsManagePlus/EditAnswer"
 const OperationSharedOperationsManagePlusEditDataSchema = "/api.shared.operations.SharedOperationsManagePlus/EditDataSchema"
 const OperationSharedOperationsManagePlusEditDataSchemaDraft = "/api.shared.operations.SharedOperationsManagePlus/EditDataSchemaDraft"
 const OperationSharedOperationsManagePlusEditFormConf = "/api.shared.operations.SharedOperationsManagePlus/EditFormConf"
@@ -57,9 +59,11 @@ const OperationSharedOperationsManagePlusListFormConf = "/api.shared.operations.
 const OperationSharedOperationsManagePlusListFormData = "/api.shared.operations.SharedOperationsManagePlus/ListFormData"
 const OperationSharedOperationsManagePlusListSchemaVersion = "/api.shared.operations.SharedOperationsManagePlus/ListSchemaVersion"
 const OperationSharedOperationsManagePlusPublishDataSchemaDraft = "/api.shared.operations.SharedOperationsManagePlus/PublishDataSchemaDraft"
+const OperationSharedOperationsManagePlusRemoveAnswer = "/api.shared.operations.SharedOperationsManagePlus/RemoveAnswer"
 const OperationSharedOperationsManagePlusRestoreActivity = "/api.shared.operations.SharedOperationsManagePlus/RestoreActivity"
 const OperationSharedOperationsManagePlusRestoreActivityCategory = "/api.shared.operations.SharedOperationsManagePlus/RestoreActivityCategory"
 const OperationSharedOperationsManagePlusRestoreFormConf = "/api.shared.operations.SharedOperationsManagePlus/RestoreFormConf"
+const OperationSharedOperationsManagePlusSubmitAnswer = "/api.shared.operations.SharedOperationsManagePlus/SubmitAnswer"
 
 type SharedOperationsManagePlusHTTPServer interface {
 	// ActivateDataSchemaVersion 激活历史已发布的 Schema 版本并保留当前草稿
@@ -74,6 +78,8 @@ type SharedOperationsManagePlusHTTPServer interface {
 	AddDataSchemaDraft(context.Context, *AddDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
 	// AddFormConf 添加收集配置
 	AddFormConf(context.Context, *AddFormConfRequest) (*FormConfDetailReply, error)
+	// CancelSignup [免权限] 取消本人报名
+	CancelSignup(context.Context, *EntryKey) (*v1.Bool, error)
 	// DelActivity 批量归档删除无报名流水的活动
 	DelActivity(context.Context, *MultiActivityRequest) (*v1.BigNum, error)
 	// DelActivityCategory 批量归档删除无关联活动与子分类的活动分类
@@ -110,6 +116,8 @@ type SharedOperationsManagePlusHTTPServer interface {
 	EditActivity(context.Context, *EditActivityRequest) (*ActivityDetailReply, error)
 	// EditActivityCategory 编辑活动分类
 	EditActivityCategory(context.Context, *EditActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
+	// EditAnswer [免权限] 编辑本人答卷
+	EditAnswer(context.Context, *AnswerInput) (*AnswerView, error)
 	// EditDataSchema 编辑数据 Schema 元信息
 	EditDataSchema(context.Context, *EditDataSchemaRequest) (*DataSchemaDetailReply, error)
 	// EditDataSchemaDraft 完整编辑数据 Schema 当前草稿
@@ -140,12 +148,16 @@ type SharedOperationsManagePlusHTTPServer interface {
 	ListSchemaVersion(context.Context, *ListSchemaVersionRequest) (*SchemaVersionListReply, error)
 	// PublishDataSchemaDraft 发布数据 Schema 当前草稿
 	PublishDataSchemaDraft(context.Context, *PublishDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// RemoveAnswer [免权限] 删除本人答卷
+	RemoveAnswer(context.Context, *EntryKey) (*v1.Bool, error)
 	// RestoreActivity 恢复已删除的活动归档
 	RestoreActivity(context.Context, *RestoreActivityRequest) (*ActivityDetailReply, error)
 	// RestoreActivityCategory 恢复已删除的活动分类归档
 	RestoreActivityCategory(context.Context, *RestoreActivityCategoryRequest) (*ActivityCategoryDetailReply, error)
 	// RestoreFormConf 恢复已删除的收集配置归档
 	RestoreFormConf(context.Context, *RestoreFormConfRequest) (*FormConfDetailReply, error)
+	// SubmitAnswer [免权限] 本人提交答卷
+	SubmitAnswer(context.Context, *AnswerInput) (*AnswerView, error)
 }
 
 func RegisterSharedOperationsManagePlusHTTPServer(s *http.Server, srv SharedOperationsManagePlusHTTPServer) {
@@ -192,6 +204,10 @@ func RegisterSharedOperationsManagePlusHTTPServer(s *http.Server, srv SharedOper
 	r.Handle("POST", "/api/shared/operations/manage/staff/formData/list", _SharedOperationsManagePlus_ListFormData0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/operations/manage/staff/schemaVersion/detail", _SharedOperationsManagePlus_DetailSchemaVersion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/staff/schemaVersion/list", _SharedOperationsManagePlus_ListSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/answer/submit", _SharedOperationsManagePlus_SubmitAnswer1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/answer/edit", _SharedOperationsManagePlus_EditAnswer1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/signup/cancel", _SharedOperationsManagePlus_CancelSignup1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/answer/remove", _SharedOperationsManagePlus_RemoveAnswer1_HTTP_Handler(srv))
 }
 
 func _SharedOperationsManagePlus_RestoreActivity0_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
@@ -992,6 +1008,82 @@ func _SharedOperationsManagePlus_ListSchemaVersion0_HTTP_Handler(srv SharedOpera
 	}
 }
 
+func _SharedOperationsManagePlus_SubmitAnswer1_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnswerInput
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManagePlusSubmitAnswer)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitAnswer(ctx, req.(*AnswerInput))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnswerView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManagePlus_EditAnswer1_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnswerInput
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManagePlusEditAnswer)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditAnswer(ctx, req.(*AnswerInput))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnswerView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManagePlus_CancelSignup1_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EntryKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManagePlusCancelSignup)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CancelSignup(ctx, req.(*EntryKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManagePlus_RemoveAnswer1_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EntryKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManagePlusRemoveAnswer)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RemoveAnswer(ctx, req.(*EntryKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedOperationsManagePlusHTTPClient interface {
 	// ActivateDataSchemaVersion 激活历史已发布的 Schema 版本并保留当前草稿
 	ActivateDataSchemaVersion(ctx context.Context, req *ActivateDataSchemaVersionRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
@@ -1005,6 +1097,8 @@ type SharedOperationsManagePlusHTTPClient interface {
 	AddDataSchemaDraft(ctx context.Context, req *AddDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
 	// AddFormConf 添加收集配置
 	AddFormConf(ctx context.Context, req *AddFormConfRequest, opts ...http.CallOption) (rsp *FormConfDetailReply, err error)
+	// CancelSignup [免权限] 取消本人报名
+	CancelSignup(ctx context.Context, req *EntryKey, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelActivity 批量归档删除无报名流水的活动
 	DelActivity(ctx context.Context, req *MultiActivityRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelActivityCategory 批量归档删除无关联活动与子分类的活动分类
@@ -1041,6 +1135,8 @@ type SharedOperationsManagePlusHTTPClient interface {
 	EditActivity(ctx context.Context, req *EditActivityRequest, opts ...http.CallOption) (rsp *ActivityDetailReply, err error)
 	// EditActivityCategory 编辑活动分类
 	EditActivityCategory(ctx context.Context, req *EditActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryDetailReply, err error)
+	// EditAnswer [免权限] 编辑本人答卷
+	EditAnswer(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
 	// EditDataSchema 编辑数据 Schema 元信息
 	EditDataSchema(ctx context.Context, req *EditDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
 	// EditDataSchemaDraft 完整编辑数据 Schema 当前草稿
@@ -1071,12 +1167,16 @@ type SharedOperationsManagePlusHTTPClient interface {
 	ListSchemaVersion(ctx context.Context, req *ListSchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionListReply, err error)
 	// PublishDataSchemaDraft 发布数据 Schema 当前草稿
 	PublishDataSchemaDraft(ctx context.Context, req *PublishDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// RemoveAnswer [免权限] 删除本人答卷
+	RemoveAnswer(ctx context.Context, req *EntryKey, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// RestoreActivity 恢复已删除的活动归档
 	RestoreActivity(ctx context.Context, req *RestoreActivityRequest, opts ...http.CallOption) (rsp *ActivityDetailReply, err error)
 	// RestoreActivityCategory 恢复已删除的活动分类归档
 	RestoreActivityCategory(ctx context.Context, req *RestoreActivityCategoryRequest, opts ...http.CallOption) (rsp *ActivityCategoryDetailReply, err error)
 	// RestoreFormConf 恢复已删除的收集配置归档
 	RestoreFormConf(ctx context.Context, req *RestoreFormConfRequest, opts ...http.CallOption) (rsp *FormConfDetailReply, err error)
+	// SubmitAnswer [免权限] 本人提交答卷
+	SubmitAnswer(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
 }
 
 type SharedOperationsManagePlusHTTPClientImpl struct {
@@ -1186,6 +1286,24 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) AddFormConf(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedOperationsManagePlusAddFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CancelSignup [免权限] 取消本人报名
+func (c *SharedOperationsManagePlusHTTPClientImpl) CancelSignup(ctx context.Context, in *EntryKey, opts ...http.CallOption) (*v1.Bool, error) {
+	var out v1.Bool
+	pattern := "/api/shared/operations/manage/signup/cancel"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManagePlusCancelSignup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1512,6 +1630,24 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) EditActivityCategory(ctx cont
 	return &out, nil
 }
 
+// EditAnswer [免权限] 编辑本人答卷
+func (c *SharedOperationsManagePlusHTTPClientImpl) EditAnswer(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
+	var out AnswerView
+	pattern := "/api/shared/operations/manage/answer/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManagePlusEditAnswer),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // EditDataSchema 编辑数据 Schema 元信息
 func (c *SharedOperationsManagePlusHTTPClientImpl) EditDataSchema(ctx context.Context, in *EditDataSchemaRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
 	var out DataSchemaDetailReply
@@ -1782,6 +1918,24 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) PublishDataSchemaDraft(ctx co
 	return &out, nil
 }
 
+// RemoveAnswer [免权限] 删除本人答卷
+func (c *SharedOperationsManagePlusHTTPClientImpl) RemoveAnswer(ctx context.Context, in *EntryKey, opts ...http.CallOption) (*v1.Bool, error) {
+	var out v1.Bool
+	pattern := "/api/shared/operations/manage/answer/remove"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManagePlusRemoveAnswer),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // RestoreActivity 恢复已删除的活动归档
 func (c *SharedOperationsManagePlusHTTPClientImpl) RestoreActivity(ctx context.Context, in *RestoreActivityRequest, opts ...http.CallOption) (*ActivityDetailReply, error) {
 	var out ActivityDetailReply
@@ -1827,6 +1981,24 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) RestoreFormConf(ctx context.C
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedOperationsManagePlusRestoreFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitAnswer [免权限] 本人提交答卷
+func (c *SharedOperationsManagePlusHTTPClientImpl) SubmitAnswer(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
+	var out AnswerView
+	pattern := "/api/shared/operations/manage/answer/submit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManagePlusSubmitAnswer),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

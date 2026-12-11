@@ -314,7 +314,8 @@ services:
     depends_on:
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
-      base-user: {condition: service_started}
+      base-tenant: {condition: service_started}
+      shared-member: {condition: service_started}
       base-stat: {condition: service_started}
       object-bucket: {condition: service_completed_successfully}
     volumes:

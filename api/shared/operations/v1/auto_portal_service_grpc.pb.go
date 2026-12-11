@@ -24,7 +24,18 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedOperationsPortal_Health_FullMethodName = "/api.shared.operations.SharedOperationsPortal/Health"
+	SharedOperationsPortal_Health_FullMethodName                     = "/api.shared.operations.SharedOperationsPortal/Health"
+	SharedOperationsPortal_AccessibleDetailActivity_FullMethodName   = "/api.shared.operations.SharedOperationsPortal/AccessibleDetailActivity"
+	SharedOperationsPortal_AccessibleListActivity_FullMethodName     = "/api.shared.operations.SharedOperationsPortal/AccessibleListActivity"
+	SharedOperationsPortal_MyDetailActivitySignups_FullMethodName    = "/api.shared.operations.SharedOperationsPortal/MyDetailActivitySignups"
+	SharedOperationsPortal_MyCountActivitySignups_FullMethodName     = "/api.shared.operations.SharedOperationsPortal/MyCountActivitySignups"
+	SharedOperationsPortal_MyListActivitySignups_FullMethodName      = "/api.shared.operations.SharedOperationsPortal/MyListActivitySignups"
+	SharedOperationsPortal_MyAddActivitySignups_FullMethodName       = "/api.shared.operations.SharedOperationsPortal/MyAddActivitySignups"
+	SharedOperationsPortal_AccessibleDetailFormConf_FullMethodName   = "/api.shared.operations.SharedOperationsPortal/AccessibleDetailFormConf"
+	SharedOperationsPortal_AccessibleQueryOneFormConf_FullMethodName = "/api.shared.operations.SharedOperationsPortal/AccessibleQueryOneFormConf"
+	SharedOperationsPortal_MyDetailFormData_FullMethodName           = "/api.shared.operations.SharedOperationsPortal/MyDetailFormData"
+	SharedOperationsPortal_MyCountFormData_FullMethodName            = "/api.shared.operations.SharedOperationsPortal/MyCountFormData"
+	SharedOperationsPortal_MyListFormData_FullMethodName             = "/api.shared.operations.SharedOperationsPortal/MyListFormData"
 )
 
 // SharedOperationsPortalClient is the client API for SharedOperationsPortal service.
@@ -33,6 +44,28 @@ const (
 type SharedOperationsPortalClient interface {
 	// 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// [免鉴权] 读取可访问的活动
+	AccessibleDetailActivity(ctx context.Context, in *OneActivityRequest, opts ...grpc.CallOption) (*EntryView, error)
+	// [免鉴权] 读取可访问的活动
+	AccessibleListActivity(ctx context.Context, in *EntryPage, opts ...grpc.CallOption) (*EntryList, error)
+	// [免权限] 获取我的活动报名详情
+	MyDetailActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsPortalDetailReply, error)
+	// [免权限] 查询我的活动报名数量
+	MyCountActivitySignups(ctx context.Context, in *QueryActivitySignupsPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// [免权限] 获取我的活动报名列表
+	MyListActivitySignups(ctx context.Context, in *ListActivitySignupsPortalRequest, opts ...grpc.CallOption) (*ActivitySignupsPortalListReply, error)
+	// [免权限] 创建本人的活动报名
+	MyAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error)
+	// [免鉴权] 读取可访问的收集配置
+	AccessibleDetailFormConf(ctx context.Context, in *OneFormConfRequest, opts ...grpc.CallOption) (*EntryView, error)
+	// [免鉴权] 读取可访问的收集配置
+	AccessibleQueryOneFormConf(ctx context.Context, in *FormConfNameRequest, opts ...grpc.CallOption) (*EntryView, error)
+	// [免权限] 获取我的答卷详情
+	MyDetailFormData(ctx context.Context, in *OneFormDataRequest, opts ...grpc.CallOption) (*FormDataPortalDetailReply, error)
+	// [免权限] 查询我的答卷数量
+	MyCountFormData(ctx context.Context, in *QueryFormDataPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// [免权限] 获取我的答卷列表
+	MyListFormData(ctx context.Context, in *ListFormDataPortalRequest, opts ...grpc.CallOption) (*FormDataPortalListReply, error)
 }
 
 type sharedOperationsPortalClient struct {
@@ -53,12 +86,144 @@ func (c *sharedOperationsPortalClient) Health(ctx context.Context, in *emptypb.E
 	return out, nil
 }
 
+func (c *sharedOperationsPortalClient) AccessibleDetailActivity(ctx context.Context, in *OneActivityRequest, opts ...grpc.CallOption) (*EntryView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntryView)
+	err := c.cc.Invoke(ctx, SharedOperationsPortal_AccessibleDetailActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalClient) AccessibleListActivity(ctx context.Context, in *EntryPage, opts ...grpc.CallOption) (*EntryList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntryList)
+	err := c.cc.Invoke(ctx, SharedOperationsPortal_AccessibleListActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalClient) MyDetailActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...grpc.CallOption) (*ActivitySignupsPortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivitySignupsPortalDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsPortal_MyDetailActivitySignups_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalClient) MyCountActivitySignups(ctx context.Context, in *QueryActivitySignupsPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsPortal_MyCountActivitySignups_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalClient) MyListActivitySignups(ctx context.Context, in *ListActivitySignupsPortalRequest, opts ...grpc.CallOption) (*ActivitySignupsPortalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivitySignupsPortalListReply)
+	err := c.cc.Invoke(ctx, SharedOperationsPortal_MyListActivitySignups_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalClient) MyAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnswerView)
+	err := c.cc.Invoke(ctx, SharedOperationsPortal_MyAddActivitySignups_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalClient) AccessibleDetailFormConf(ctx context.Context, in *OneFormConfRequest, opts ...grpc.CallOption) (*EntryView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntryView)
+	err := c.cc.Invoke(ctx, SharedOperationsPortal_AccessibleDetailFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalClient) AccessibleQueryOneFormConf(ctx context.Context, in *FormConfNameRequest, opts ...grpc.CallOption) (*EntryView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntryView)
+	err := c.cc.Invoke(ctx, SharedOperationsPortal_AccessibleQueryOneFormConf_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalClient) MyDetailFormData(ctx context.Context, in *OneFormDataRequest, opts ...grpc.CallOption) (*FormDataPortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormDataPortalDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsPortal_MyDetailFormData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalClient) MyCountFormData(ctx context.Context, in *QueryFormDataPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsPortal_MyCountFormData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalClient) MyListFormData(ctx context.Context, in *ListFormDataPortalRequest, opts ...grpc.CallOption) (*FormDataPortalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FormDataPortalListReply)
+	err := c.cc.Invoke(ctx, SharedOperationsPortal_MyListFormData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedOperationsPortalServer is the server API for SharedOperationsPortal service.
 // All implementations must embed UnimplementedSharedOperationsPortalServer
 // for forward compatibility.
 type SharedOperationsPortalServer interface {
 	// 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// [免鉴权] 读取可访问的活动
+	AccessibleDetailActivity(context.Context, *OneActivityRequest) (*EntryView, error)
+	// [免鉴权] 读取可访问的活动
+	AccessibleListActivity(context.Context, *EntryPage) (*EntryList, error)
+	// [免权限] 获取我的活动报名详情
+	MyDetailActivitySignups(context.Context, *OneActivitySignupsRequest) (*ActivitySignupsPortalDetailReply, error)
+	// [免权限] 查询我的活动报名数量
+	MyCountActivitySignups(context.Context, *QueryActivitySignupsPortalRequest) (*v1.BigNum, error)
+	// [免权限] 获取我的活动报名列表
+	MyListActivitySignups(context.Context, *ListActivitySignupsPortalRequest) (*ActivitySignupsPortalListReply, error)
+	// [免权限] 创建本人的活动报名
+	MyAddActivitySignups(context.Context, *AnswerInput) (*AnswerView, error)
+	// [免鉴权] 读取可访问的收集配置
+	AccessibleDetailFormConf(context.Context, *OneFormConfRequest) (*EntryView, error)
+	// [免鉴权] 读取可访问的收集配置
+	AccessibleQueryOneFormConf(context.Context, *FormConfNameRequest) (*EntryView, error)
+	// [免权限] 获取我的答卷详情
+	MyDetailFormData(context.Context, *OneFormDataRequest) (*FormDataPortalDetailReply, error)
+	// [免权限] 查询我的答卷数量
+	MyCountFormData(context.Context, *QueryFormDataPortalRequest) (*v1.BigNum, error)
+	// [免权限] 获取我的答卷列表
+	MyListFormData(context.Context, *ListFormDataPortalRequest) (*FormDataPortalListReply, error)
 	mustEmbedUnimplementedSharedOperationsPortalServer()
 }
 
@@ -71,6 +236,39 @@ type UnimplementedSharedOperationsPortalServer struct{}
 
 func (UnimplementedSharedOperationsPortalServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
+}
+func (UnimplementedSharedOperationsPortalServer) AccessibleDetailActivity(context.Context, *OneActivityRequest) (*EntryView, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleDetailActivity not implemented")
+}
+func (UnimplementedSharedOperationsPortalServer) AccessibleListActivity(context.Context, *EntryPage) (*EntryList, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleListActivity not implemented")
+}
+func (UnimplementedSharedOperationsPortalServer) MyDetailActivitySignups(context.Context, *OneActivitySignupsRequest) (*ActivitySignupsPortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MyDetailActivitySignups not implemented")
+}
+func (UnimplementedSharedOperationsPortalServer) MyCountActivitySignups(context.Context, *QueryActivitySignupsPortalRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method MyCountActivitySignups not implemented")
+}
+func (UnimplementedSharedOperationsPortalServer) MyListActivitySignups(context.Context, *ListActivitySignupsPortalRequest) (*ActivitySignupsPortalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MyListActivitySignups not implemented")
+}
+func (UnimplementedSharedOperationsPortalServer) MyAddActivitySignups(context.Context, *AnswerInput) (*AnswerView, error) {
+	return nil, status.Error(codes.Unimplemented, "method MyAddActivitySignups not implemented")
+}
+func (UnimplementedSharedOperationsPortalServer) AccessibleDetailFormConf(context.Context, *OneFormConfRequest) (*EntryView, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleDetailFormConf not implemented")
+}
+func (UnimplementedSharedOperationsPortalServer) AccessibleQueryOneFormConf(context.Context, *FormConfNameRequest) (*EntryView, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleQueryOneFormConf not implemented")
+}
+func (UnimplementedSharedOperationsPortalServer) MyDetailFormData(context.Context, *OneFormDataRequest) (*FormDataPortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MyDetailFormData not implemented")
+}
+func (UnimplementedSharedOperationsPortalServer) MyCountFormData(context.Context, *QueryFormDataPortalRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method MyCountFormData not implemented")
+}
+func (UnimplementedSharedOperationsPortalServer) MyListFormData(context.Context, *ListFormDataPortalRequest) (*FormDataPortalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MyListFormData not implemented")
 }
 func (UnimplementedSharedOperationsPortalServer) mustEmbedUnimplementedSharedOperationsPortalServer() {
 }
@@ -112,6 +310,204 @@ func _SharedOperationsPortal_Health_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedOperationsPortal_AccessibleDetailActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalServer).AccessibleDetailActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortal_AccessibleDetailActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalServer).AccessibleDetailActivity(ctx, req.(*OneActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortal_AccessibleListActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EntryPage)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalServer).AccessibleListActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortal_AccessibleListActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalServer).AccessibleListActivity(ctx, req.(*EntryPage))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortal_MyDetailActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneActivitySignupsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalServer).MyDetailActivitySignups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortal_MyDetailActivitySignups_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalServer).MyDetailActivitySignups(ctx, req.(*OneActivitySignupsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortal_MyCountActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryActivitySignupsPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalServer).MyCountActivitySignups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortal_MyCountActivitySignups_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalServer).MyCountActivitySignups(ctx, req.(*QueryActivitySignupsPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortal_MyListActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListActivitySignupsPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalServer).MyListActivitySignups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortal_MyListActivitySignups_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalServer).MyListActivitySignups(ctx, req.(*ListActivitySignupsPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortal_MyAddActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnswerInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalServer).MyAddActivitySignups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortal_MyAddActivitySignups_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalServer).MyAddActivitySignups(ctx, req.(*AnswerInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortal_AccessibleDetailFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneFormConfRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalServer).AccessibleDetailFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortal_AccessibleDetailFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalServer).AccessibleDetailFormConf(ctx, req.(*OneFormConfRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortal_AccessibleQueryOneFormConf_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FormConfNameRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalServer).AccessibleQueryOneFormConf(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortal_AccessibleQueryOneFormConf_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalServer).AccessibleQueryOneFormConf(ctx, req.(*FormConfNameRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortal_MyDetailFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneFormDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalServer).MyDetailFormData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortal_MyDetailFormData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalServer).MyDetailFormData(ctx, req.(*OneFormDataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortal_MyCountFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryFormDataPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalServer).MyCountFormData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortal_MyCountFormData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalServer).MyCountFormData(ctx, req.(*QueryFormDataPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortal_MyListFormData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListFormDataPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalServer).MyListFormData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortal_MyListFormData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalServer).MyListFormData(ctx, req.(*ListFormDataPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedOperationsPortal_ServiceDesc is the grpc.ServiceDesc for SharedOperationsPortal service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -122,6 +518,50 @@ var SharedOperationsPortal_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Health",
 			Handler:    _SharedOperationsPortal_Health_Handler,
+		},
+		{
+			MethodName: "AccessibleDetailActivity",
+			Handler:    _SharedOperationsPortal_AccessibleDetailActivity_Handler,
+		},
+		{
+			MethodName: "AccessibleListActivity",
+			Handler:    _SharedOperationsPortal_AccessibleListActivity_Handler,
+		},
+		{
+			MethodName: "MyDetailActivitySignups",
+			Handler:    _SharedOperationsPortal_MyDetailActivitySignups_Handler,
+		},
+		{
+			MethodName: "MyCountActivitySignups",
+			Handler:    _SharedOperationsPortal_MyCountActivitySignups_Handler,
+		},
+		{
+			MethodName: "MyListActivitySignups",
+			Handler:    _SharedOperationsPortal_MyListActivitySignups_Handler,
+		},
+		{
+			MethodName: "MyAddActivitySignups",
+			Handler:    _SharedOperationsPortal_MyAddActivitySignups_Handler,
+		},
+		{
+			MethodName: "AccessibleDetailFormConf",
+			Handler:    _SharedOperationsPortal_AccessibleDetailFormConf_Handler,
+		},
+		{
+			MethodName: "AccessibleQueryOneFormConf",
+			Handler:    _SharedOperationsPortal_AccessibleQueryOneFormConf_Handler,
+		},
+		{
+			MethodName: "MyDetailFormData",
+			Handler:    _SharedOperationsPortal_MyDetailFormData_Handler,
+		},
+		{
+			MethodName: "MyCountFormData",
+			Handler:    _SharedOperationsPortal_MyCountFormData_Handler,
+		},
+		{
+			MethodName: "MyListFormData",
+			Handler:    _SharedOperationsPortal_MyListFormData_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

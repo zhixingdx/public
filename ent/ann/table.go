@@ -192,9 +192,15 @@ type Table struct {
 
 	PublicReadableFn TableReadFn `json:"publicReadableFn"`
 	// MyOwnerFn 配置 Manage /my/ 作用域；一张表只能配置一个 MyOwner 字段。
-	// Add/Edit 需同时声明 MyOwnerWrite，并由领域层实现同名 MyAdd/MyEdit 用例。
+	// 传统字段归属的 Add/Edit 使用 MyOwnerWrite，带人员类型的 Add 使用 MyAdd。
 	// Del 显式生成整批个人删除，要求原生字符串主键与不可变的原生字符串 MyOwner、租户归属；每次最多 100 个 ID。
-	MyOwnerFn TableFn `json:"myOwnerFn"`
+	// MyOwnerField 在多个候选归属间选择业务角色的 ID 字段。
+	MyOwnerField string  `json:"myOwnerField,omitempty"`
+	MyOwnerFn    TableFn `json:"myOwnerFn"`
+	// MyAdd 为带人员类型的本人创建动作声明领域输入、回执。按端在 MyOwnerFn/MyOwnerPortalFn 开启 Add。
+	MyAdd *MyAddConfig `json:"myAdd,omitempty"`
+	// ManageableStaffField 显式指定本租户管理员的员工 ID 列，生成需要 IAM 策略的 Manage 列表、计数与详情。
+	ManageableStaffField string `json:"manageableStaffField,omitempty"`
 	// MyOwnerWrite 声明 Add/Edit 入口允许填写的字段；未声明的管理字段不会随实体扩展自动开放。
 	MyOwnerWrite *MyOwnerWriteConfig `json:"myOwnerWrite,omitempty"`
 	// PlatformAccessible 为无租户归属的平台资源启用四档可见性，配合 PlatformVisibilityScope 和 AccessibleFn。
@@ -202,7 +208,9 @@ type Table struct {
 	// AccessibleFn 标识 /accessible/ 作用域下的租户可见范围只读接口
 	// 当前仅支持具备 visibilityScope 与 visibleTenants 字段的表
 	AccessibleFn TableReadFn `json:"accessibleFn"`
-	// MemberAccessible 为显式成员消费入口生成租户、渠道与成员范围查询条件。
+	// AccessibleProjection 为本租户员工和成员的 Accessible 读取选择业务投影。
+	AccessibleProjection *AccessibleProjection `json:"accessibleProjection,omitempty"`
+	// MemberAccessible 为显式成员消费入口生成租户与成员范围查询条件。
 	MemberAccessible bool `json:"memberAccessible,omitempty"`
 
 	// AccessibleServiceCustom 标识由 Plus 自定义承接的 Accessible Service 方法。
@@ -394,6 +402,12 @@ type DraftConfig struct {
 	// 用于字段名不同的情况
 	// 例如: {"staffID": "publisherID"} 表示草稿的 staffID 映射到正式表的 publisherID
 	FieldMapping map[string]string `json:"fieldMapping,omitempty"`
+}
+
+// MyAddConfig 引用 plus_message.proto 的领域请求和回执，领域用例接收服务端解析的归属。
+type MyAddConfig struct {
+	Request string `json:"request"`
+	Reply   string `json:"reply"`
 }
 
 // MyOwnerWriteConfig 声明个人创建、编辑的字段允许集，领域层继续实现同名 MyAdd/MyEdit 用例。
@@ -657,6 +671,17 @@ type TableFn struct {
 	// MoveTree 标识树节点移动并排序方法。PortalAPI 中默认关闭，需要门户端拖拽时显式打开。
 	MoveTree bool `json:"moveTree"`
 }
+
+// AccessibleProjection 使用 plus_message.proto 的安全投影及筛选消息。
+// Manage 复用 AccessibleFn 的动作，Portal 显式选择。Detail 使用标准主键请求。
+type AccessibleProjection struct {
+	DetailReply     string      `json:"detailReply,omitempty"`
+	QueryOneRequest string      `json:"queryOneRequest,omitempty"`
+	ListRequest     string      `json:"listRequest,omitempty"`
+	ListReply       string      `json:"listReply,omitempty"`
+	Portal          TableReadFn `json:"portal,omitempty"`
+}
+
 type TableReadFn struct {
 	Detail   bool `json:"detail"`
 	Multi    bool `json:"multi"`

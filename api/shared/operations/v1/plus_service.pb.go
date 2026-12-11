@@ -26,7 +26,7 @@ var File_shared_operations_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_operations_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"'shared/operations/v1/plus_service.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a'shared/operations/v1/auto_message.proto\x1a'shared/operations/v1/plus_message.proto2\xe79\n" +
+	"'shared/operations/v1/plus_service.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a'shared/operations/v1/auto_message.proto\x1a'shared/operations/v1/plus_message.proto2\xff=\n" +
 	"\x1aSharedOperationsManagePlus\x12\xad\x01\n" +
 	"\x0fRestoreActivity\x12-.api.shared.operations.RestoreActivityRequest\x1a*.api.shared.operations.ActivityDetailReply\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/manage/staff/activity/restore\x12\xa1\x01\n" +
 	"\vAddActivity\x12).api.shared.operations.AddActivityRequest\x1a*.api.shared.operations.ActivityDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/manage/staff/activity/add\x12\xa4\x01\n" +
@@ -69,7 +69,12 @@ const file_shared_operations_v1_plus_service_proto_rawDesc = "" +
 	"\x0eDetailFormData\x12).api.shared.operations.OneFormDataRequest\x1a*.api.shared.operations.FormDataDetailReply\";\x82\xd3\xe4\x93\x025\x123/api/shared/operations/manage/staff/formData/detail\x12\xa2\x01\n" +
 	"\fListFormData\x12*.api.shared.operations.ListFormDataRequest\x1a(.api.shared.operations.FormDataListReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/operations/manage/staff/formData/list\x12\xb8\x01\n" +
 	"\x13DetailSchemaVersion\x12..api.shared.operations.OneSchemaVersionRequest\x1a/.api.shared.operations.SchemaVersionDetailReply\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/manage/staff/schemaVersion/detail\x12\xb6\x01\n" +
-	"\x11ListSchemaVersion\x12/.api.shared.operations.ListSchemaVersionRequest\x1a-.api.shared.operations.SchemaVersionListReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/staff/schemaVersion/listBZ\n" +
+	"\x11ListSchemaVersion\x12/.api.shared.operations.ListSchemaVersionRequest\x1a-.api.shared.operations.SchemaVersionListReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/staff/schemaVersion/list\x12\x8d\x01\n" +
+	"\fSubmitAnswer\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/operations/manage/answer/submit\x12\x89\x01\n" +
+	"\n" +
+	"EditAnswer\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/operations/manage/answer/edit\x12|\n" +
+	"\fCancelSignup\x12\x1f.api.shared.operations.EntryKey\x1a\x13.api.apicommon.Bool\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/operations/manage/signup/cancel\x12|\n" +
+	"\fRemoveAnswer\x12\x1f.api.shared.operations.EntryKey\x1a\x13.api.apicommon.Bool\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/operations/manage/answer/removeBZ\n" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var file_shared_operations_v1_plus_service_proto_goTypes = []any{
@@ -107,21 +112,25 @@ var file_shared_operations_v1_plus_service_proto_goTypes = []any{
 	(*OneFormDataRequest)(nil),               // 31: api.shared.operations.OneFormDataRequest
 	(*ListFormDataRequest)(nil),              // 32: api.shared.operations.ListFormDataRequest
 	(*ListSchemaVersionRequest)(nil),         // 33: api.shared.operations.ListSchemaVersionRequest
-	(*ActivityDetailReply)(nil),              // 34: api.shared.operations.ActivityDetailReply
-	(*v1.BigNum)(nil),                        // 35: api.apicommon.BigNum
-	(*ActivityListReply)(nil),                // 36: api.shared.operations.ActivityListReply
-	(*ActivityCategoryDetailReply)(nil),      // 37: api.shared.operations.ActivityCategoryDetailReply
-	(*ActivityCategoryListReply)(nil),        // 38: api.shared.operations.ActivityCategoryListReply
-	(*ActivitySignupsDetailReply)(nil),       // 39: api.shared.operations.ActivitySignupsDetailReply
-	(*ActivitySignupsListReply)(nil),         // 40: api.shared.operations.ActivitySignupsListReply
-	(*DataSchemaDetailReply)(nil),            // 41: api.shared.operations.DataSchemaDetailReply
-	(*DataSchemaListReply)(nil),              // 42: api.shared.operations.DataSchemaListReply
-	(*FormConfDetailReply)(nil),              // 43: api.shared.operations.FormConfDetailReply
-	(*FormConfListReply)(nil),                // 44: api.shared.operations.FormConfListReply
-	(*FormDataDetailReply)(nil),              // 45: api.shared.operations.FormDataDetailReply
-	(*FormDataListReply)(nil),                // 46: api.shared.operations.FormDataListReply
-	(*SchemaVersionDetailReply)(nil),         // 47: api.shared.operations.SchemaVersionDetailReply
-	(*SchemaVersionListReply)(nil),           // 48: api.shared.operations.SchemaVersionListReply
+	(*AnswerInput)(nil),                      // 34: api.shared.operations.AnswerInput
+	(*EntryKey)(nil),                         // 35: api.shared.operations.EntryKey
+	(*ActivityDetailReply)(nil),              // 36: api.shared.operations.ActivityDetailReply
+	(*v1.BigNum)(nil),                        // 37: api.apicommon.BigNum
+	(*ActivityListReply)(nil),                // 38: api.shared.operations.ActivityListReply
+	(*ActivityCategoryDetailReply)(nil),      // 39: api.shared.operations.ActivityCategoryDetailReply
+	(*ActivityCategoryListReply)(nil),        // 40: api.shared.operations.ActivityCategoryListReply
+	(*ActivitySignupsDetailReply)(nil),       // 41: api.shared.operations.ActivitySignupsDetailReply
+	(*ActivitySignupsListReply)(nil),         // 42: api.shared.operations.ActivitySignupsListReply
+	(*DataSchemaDetailReply)(nil),            // 43: api.shared.operations.DataSchemaDetailReply
+	(*DataSchemaListReply)(nil),              // 44: api.shared.operations.DataSchemaListReply
+	(*FormConfDetailReply)(nil),              // 45: api.shared.operations.FormConfDetailReply
+	(*FormConfListReply)(nil),                // 46: api.shared.operations.FormConfListReply
+	(*FormDataDetailReply)(nil),              // 47: api.shared.operations.FormDataDetailReply
+	(*FormDataListReply)(nil),                // 48: api.shared.operations.FormDataListReply
+	(*SchemaVersionDetailReply)(nil),         // 49: api.shared.operations.SchemaVersionDetailReply
+	(*SchemaVersionListReply)(nil),           // 50: api.shared.operations.SchemaVersionListReply
+	(*AnswerView)(nil),                       // 51: api.shared.operations.AnswerView
+	(*v1.Bool)(nil),                          // 52: api.apicommon.Bool
 }
 var file_shared_operations_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.operations.SharedOperationsManagePlus.RestoreActivity:input_type -> api.shared.operations.RestoreActivityRequest
@@ -166,50 +175,58 @@ var file_shared_operations_v1_plus_service_proto_depIdxs = []int32{
 	32, // 39: api.shared.operations.SharedOperationsManagePlus.ListFormData:input_type -> api.shared.operations.ListFormDataRequest
 	23, // 40: api.shared.operations.SharedOperationsManagePlus.DetailSchemaVersion:input_type -> api.shared.operations.OneSchemaVersionRequest
 	33, // 41: api.shared.operations.SharedOperationsManagePlus.ListSchemaVersion:input_type -> api.shared.operations.ListSchemaVersionRequest
-	34, // 42: api.shared.operations.SharedOperationsManagePlus.RestoreActivity:output_type -> api.shared.operations.ActivityDetailReply
-	34, // 43: api.shared.operations.SharedOperationsManagePlus.AddActivity:output_type -> api.shared.operations.ActivityDetailReply
-	34, // 44: api.shared.operations.SharedOperationsManagePlus.EditActivity:output_type -> api.shared.operations.ActivityDetailReply
-	34, // 45: api.shared.operations.SharedOperationsManagePlus.DetailActivity:output_type -> api.shared.operations.ActivityDetailReply
-	35, // 46: api.shared.operations.SharedOperationsManagePlus.DelActivity:output_type -> api.apicommon.BigNum
-	36, // 47: api.shared.operations.SharedOperationsManagePlus.ListActivity:output_type -> api.shared.operations.ActivityListReply
-	35, // 48: api.shared.operations.SharedOperationsManagePlus.EnableActivity:output_type -> api.apicommon.BigNum
-	35, // 49: api.shared.operations.SharedOperationsManagePlus.DisableActivity:output_type -> api.apicommon.BigNum
-	37, // 50: api.shared.operations.SharedOperationsManagePlus.RestoreActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	37, // 51: api.shared.operations.SharedOperationsManagePlus.AddActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	37, // 52: api.shared.operations.SharedOperationsManagePlus.EditActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	37, // 53: api.shared.operations.SharedOperationsManagePlus.DetailActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	35, // 54: api.shared.operations.SharedOperationsManagePlus.DelActivityCategory:output_type -> api.apicommon.BigNum
-	38, // 55: api.shared.operations.SharedOperationsManagePlus.ListActivityCategory:output_type -> api.shared.operations.ActivityCategoryListReply
-	35, // 56: api.shared.operations.SharedOperationsManagePlus.EnableActivityCategory:output_type -> api.apicommon.BigNum
-	35, // 57: api.shared.operations.SharedOperationsManagePlus.DisableActivityCategory:output_type -> api.apicommon.BigNum
-	39, // 58: api.shared.operations.SharedOperationsManagePlus.DetailActivitySignups:output_type -> api.shared.operations.ActivitySignupsDetailReply
-	40, // 59: api.shared.operations.SharedOperationsManagePlus.ListActivitySignups:output_type -> api.shared.operations.ActivitySignupsListReply
-	41, // 60: api.shared.operations.SharedOperationsManagePlus.EditDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
-	41, // 61: api.shared.operations.SharedOperationsManagePlus.DetailDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
-	42, // 62: api.shared.operations.SharedOperationsManagePlus.ListDataSchema:output_type -> api.shared.operations.DataSchemaListReply
-	35, // 63: api.shared.operations.SharedOperationsManagePlus.EnableDataSchema:output_type -> api.apicommon.BigNum
-	35, // 64: api.shared.operations.SharedOperationsManagePlus.DisableDataSchema:output_type -> api.apicommon.BigNum
-	41, // 65: api.shared.operations.SharedOperationsManagePlus.AddDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
-	41, // 66: api.shared.operations.SharedOperationsManagePlus.AddDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
-	41, // 67: api.shared.operations.SharedOperationsManagePlus.EditDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
-	41, // 68: api.shared.operations.SharedOperationsManagePlus.PublishDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
-	41, // 69: api.shared.operations.SharedOperationsManagePlus.DelDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
-	41, // 70: api.shared.operations.SharedOperationsManagePlus.DeprecateDataSchemaVersion:output_type -> api.shared.operations.DataSchemaDetailReply
-	41, // 71: api.shared.operations.SharedOperationsManagePlus.ActivateDataSchemaVersion:output_type -> api.shared.operations.DataSchemaDetailReply
-	43, // 72: api.shared.operations.SharedOperationsManagePlus.RestoreFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	43, // 73: api.shared.operations.SharedOperationsManagePlus.AddFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	43, // 74: api.shared.operations.SharedOperationsManagePlus.EditFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	43, // 75: api.shared.operations.SharedOperationsManagePlus.DetailFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	35, // 76: api.shared.operations.SharedOperationsManagePlus.DelFormConf:output_type -> api.apicommon.BigNum
-	44, // 77: api.shared.operations.SharedOperationsManagePlus.ListFormConf:output_type -> api.shared.operations.FormConfListReply
-	35, // 78: api.shared.operations.SharedOperationsManagePlus.EnableFormConf:output_type -> api.apicommon.BigNum
-	35, // 79: api.shared.operations.SharedOperationsManagePlus.DisableFormConf:output_type -> api.apicommon.BigNum
-	45, // 80: api.shared.operations.SharedOperationsManagePlus.DetailFormData:output_type -> api.shared.operations.FormDataDetailReply
-	46, // 81: api.shared.operations.SharedOperationsManagePlus.ListFormData:output_type -> api.shared.operations.FormDataListReply
-	47, // 82: api.shared.operations.SharedOperationsManagePlus.DetailSchemaVersion:output_type -> api.shared.operations.SchemaVersionDetailReply
-	48, // 83: api.shared.operations.SharedOperationsManagePlus.ListSchemaVersion:output_type -> api.shared.operations.SchemaVersionListReply
-	42, // [42:84] is the sub-list for method output_type
-	0,  // [0:42] is the sub-list for method input_type
+	34, // 42: api.shared.operations.SharedOperationsManagePlus.SubmitAnswer:input_type -> api.shared.operations.AnswerInput
+	34, // 43: api.shared.operations.SharedOperationsManagePlus.EditAnswer:input_type -> api.shared.operations.AnswerInput
+	35, // 44: api.shared.operations.SharedOperationsManagePlus.CancelSignup:input_type -> api.shared.operations.EntryKey
+	35, // 45: api.shared.operations.SharedOperationsManagePlus.RemoveAnswer:input_type -> api.shared.operations.EntryKey
+	36, // 46: api.shared.operations.SharedOperationsManagePlus.RestoreActivity:output_type -> api.shared.operations.ActivityDetailReply
+	36, // 47: api.shared.operations.SharedOperationsManagePlus.AddActivity:output_type -> api.shared.operations.ActivityDetailReply
+	36, // 48: api.shared.operations.SharedOperationsManagePlus.EditActivity:output_type -> api.shared.operations.ActivityDetailReply
+	36, // 49: api.shared.operations.SharedOperationsManagePlus.DetailActivity:output_type -> api.shared.operations.ActivityDetailReply
+	37, // 50: api.shared.operations.SharedOperationsManagePlus.DelActivity:output_type -> api.apicommon.BigNum
+	38, // 51: api.shared.operations.SharedOperationsManagePlus.ListActivity:output_type -> api.shared.operations.ActivityListReply
+	37, // 52: api.shared.operations.SharedOperationsManagePlus.EnableActivity:output_type -> api.apicommon.BigNum
+	37, // 53: api.shared.operations.SharedOperationsManagePlus.DisableActivity:output_type -> api.apicommon.BigNum
+	39, // 54: api.shared.operations.SharedOperationsManagePlus.RestoreActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
+	39, // 55: api.shared.operations.SharedOperationsManagePlus.AddActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
+	39, // 56: api.shared.operations.SharedOperationsManagePlus.EditActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
+	39, // 57: api.shared.operations.SharedOperationsManagePlus.DetailActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
+	37, // 58: api.shared.operations.SharedOperationsManagePlus.DelActivityCategory:output_type -> api.apicommon.BigNum
+	40, // 59: api.shared.operations.SharedOperationsManagePlus.ListActivityCategory:output_type -> api.shared.operations.ActivityCategoryListReply
+	37, // 60: api.shared.operations.SharedOperationsManagePlus.EnableActivityCategory:output_type -> api.apicommon.BigNum
+	37, // 61: api.shared.operations.SharedOperationsManagePlus.DisableActivityCategory:output_type -> api.apicommon.BigNum
+	41, // 62: api.shared.operations.SharedOperationsManagePlus.DetailActivitySignups:output_type -> api.shared.operations.ActivitySignupsDetailReply
+	42, // 63: api.shared.operations.SharedOperationsManagePlus.ListActivitySignups:output_type -> api.shared.operations.ActivitySignupsListReply
+	43, // 64: api.shared.operations.SharedOperationsManagePlus.EditDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
+	43, // 65: api.shared.operations.SharedOperationsManagePlus.DetailDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
+	44, // 66: api.shared.operations.SharedOperationsManagePlus.ListDataSchema:output_type -> api.shared.operations.DataSchemaListReply
+	37, // 67: api.shared.operations.SharedOperationsManagePlus.EnableDataSchema:output_type -> api.apicommon.BigNum
+	37, // 68: api.shared.operations.SharedOperationsManagePlus.DisableDataSchema:output_type -> api.apicommon.BigNum
+	43, // 69: api.shared.operations.SharedOperationsManagePlus.AddDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
+	43, // 70: api.shared.operations.SharedOperationsManagePlus.AddDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
+	43, // 71: api.shared.operations.SharedOperationsManagePlus.EditDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
+	43, // 72: api.shared.operations.SharedOperationsManagePlus.PublishDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
+	43, // 73: api.shared.operations.SharedOperationsManagePlus.DelDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
+	43, // 74: api.shared.operations.SharedOperationsManagePlus.DeprecateDataSchemaVersion:output_type -> api.shared.operations.DataSchemaDetailReply
+	43, // 75: api.shared.operations.SharedOperationsManagePlus.ActivateDataSchemaVersion:output_type -> api.shared.operations.DataSchemaDetailReply
+	45, // 76: api.shared.operations.SharedOperationsManagePlus.RestoreFormConf:output_type -> api.shared.operations.FormConfDetailReply
+	45, // 77: api.shared.operations.SharedOperationsManagePlus.AddFormConf:output_type -> api.shared.operations.FormConfDetailReply
+	45, // 78: api.shared.operations.SharedOperationsManagePlus.EditFormConf:output_type -> api.shared.operations.FormConfDetailReply
+	45, // 79: api.shared.operations.SharedOperationsManagePlus.DetailFormConf:output_type -> api.shared.operations.FormConfDetailReply
+	37, // 80: api.shared.operations.SharedOperationsManagePlus.DelFormConf:output_type -> api.apicommon.BigNum
+	46, // 81: api.shared.operations.SharedOperationsManagePlus.ListFormConf:output_type -> api.shared.operations.FormConfListReply
+	37, // 82: api.shared.operations.SharedOperationsManagePlus.EnableFormConf:output_type -> api.apicommon.BigNum
+	37, // 83: api.shared.operations.SharedOperationsManagePlus.DisableFormConf:output_type -> api.apicommon.BigNum
+	47, // 84: api.shared.operations.SharedOperationsManagePlus.DetailFormData:output_type -> api.shared.operations.FormDataDetailReply
+	48, // 85: api.shared.operations.SharedOperationsManagePlus.ListFormData:output_type -> api.shared.operations.FormDataListReply
+	49, // 86: api.shared.operations.SharedOperationsManagePlus.DetailSchemaVersion:output_type -> api.shared.operations.SchemaVersionDetailReply
+	50, // 87: api.shared.operations.SharedOperationsManagePlus.ListSchemaVersion:output_type -> api.shared.operations.SchemaVersionListReply
+	51, // 88: api.shared.operations.SharedOperationsManagePlus.SubmitAnswer:output_type -> api.shared.operations.AnswerView
+	51, // 89: api.shared.operations.SharedOperationsManagePlus.EditAnswer:output_type -> api.shared.operations.AnswerView
+	52, // 90: api.shared.operations.SharedOperationsManagePlus.CancelSignup:output_type -> api.apicommon.Bool
+	52, // 91: api.shared.operations.SharedOperationsManagePlus.RemoveAnswer:output_type -> api.apicommon.Bool
+	46, // [46:92] is the sub-list for method output_type
+	0,  // [0:46] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

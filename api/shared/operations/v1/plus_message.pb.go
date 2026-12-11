@@ -242,6 +242,51 @@ func (x *EntryKey) GetName() string {
 	return ""
 }
 
+// FormConfNameRequest 按租户内唯一名称读取开放的收集表单。
+type FormConfNameRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FormConfNameRequest) Reset() {
+	*x = FormConfNameRequest{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FormConfNameRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FormConfNameRequest) ProtoMessage() {}
+
+func (x *FormConfNameRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FormConfNameRequest.ProtoReflect.Descriptor instead.
+func (*FormConfNameRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *FormConfNameRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 // EntryPage 定义门户浏览与本人参与记录分页查询参数（兼容 0 默认值并限制单页与深偏移上限）。
 type EntryPage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -254,7 +299,7 @@ type EntryPage struct {
 
 func (x *EntryPage) Reset() {
 	*x = EntryPage{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[4]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -266,7 +311,7 @@ func (x *EntryPage) String() string {
 func (*EntryPage) ProtoMessage() {}
 
 func (x *EntryPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[4]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -279,7 +324,7 @@ func (x *EntryPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntryPage.ProtoReflect.Descriptor instead.
 func (*EntryPage) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{4}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *EntryPage) GetPage() int32 {
@@ -317,7 +362,7 @@ type CategoryView struct {
 
 func (x *CategoryView) Reset() {
 	*x = CategoryView{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[5]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -329,7 +374,7 @@ func (x *CategoryView) String() string {
 func (*CategoryView) ProtoMessage() {}
 
 func (x *CategoryView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[5]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -342,7 +387,7 @@ func (x *CategoryView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CategoryView.ProtoReflect.Descriptor instead.
 func (*CategoryView) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{5}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CategoryView) GetId() string {
@@ -391,7 +436,7 @@ type CategoryList struct {
 
 func (x *CategoryList) Reset() {
 	*x = CategoryList{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[6]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -403,7 +448,7 @@ func (x *CategoryList) String() string {
 func (*CategoryList) ProtoMessage() {}
 
 func (x *CategoryList) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[6]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -416,7 +461,7 @@ func (x *CategoryList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CategoryList.ProtoReflect.Descriptor instead.
 func (*CategoryList) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{6}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *CategoryList) GetData() []*CategoryView {
@@ -444,7 +489,7 @@ type EntryList struct {
 
 func (x *EntryList) Reset() {
 	*x = EntryList{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[7]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -456,7 +501,7 @@ func (x *EntryList) String() string {
 func (*EntryList) ProtoMessage() {}
 
 func (x *EntryList) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[7]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -469,7 +514,7 @@ func (x *EntryList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntryList.ProtoReflect.Descriptor instead.
 func (*EntryList) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{7}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *EntryList) GetData() []*EntryView {
@@ -514,7 +559,7 @@ type EntryView struct {
 
 func (x *EntryView) Reset() {
 	*x = EntryView{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[8]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -526,7 +571,7 @@ func (x *EntryView) String() string {
 func (*EntryView) ProtoMessage() {}
 
 func (x *EntryView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[8]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -539,7 +584,7 @@ func (x *EntryView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntryView.ProtoReflect.Descriptor instead.
 func (*EntryView) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{8}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *EntryView) GetId() string {
@@ -687,7 +732,7 @@ type AnswerInput struct {
 
 func (x *AnswerInput) Reset() {
 	*x = AnswerInput{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[9]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -699,7 +744,7 @@ func (x *AnswerInput) String() string {
 func (*AnswerInput) ProtoMessage() {}
 
 func (x *AnswerInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[9]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -712,7 +757,7 @@ func (x *AnswerInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnswerInput.ProtoReflect.Descriptor instead.
 func (*AnswerInput) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{9}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *AnswerInput) GetId() string {
@@ -750,7 +795,7 @@ type AnswerView struct {
 
 func (x *AnswerView) Reset() {
 	*x = AnswerView{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[10]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -762,7 +807,7 @@ func (x *AnswerView) String() string {
 func (*AnswerView) ProtoMessage() {}
 
 func (x *AnswerView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[10]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -775,7 +820,7 @@ func (x *AnswerView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnswerView.ProtoReflect.Descriptor instead.
 func (*AnswerView) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{10}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *AnswerView) GetId() string {
@@ -823,7 +868,7 @@ type AnswerList struct {
 
 func (x *AnswerList) Reset() {
 	*x = AnswerList{}
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[11]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -835,7 +880,7 @@ func (x *AnswerList) String() string {
 func (*AnswerList) ProtoMessage() {}
 
 func (x *AnswerList) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[11]
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -848,7 +893,7 @@ func (x *AnswerList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnswerList.ProtoReflect.Descriptor instead.
 func (*AnswerList) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{11}
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *AnswerList) GetData() []*AnswerView {
@@ -880,7 +925,10 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"B\n" +
 	"\bEntryKey\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\x02id\x12\x1c\n" +
-	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\x04name\"|\n" +
+	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\x04name\"5\n" +
+	"\x13FormConfNameRequest\x12\x1e\n" +
+	"\x04name\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\x04name\"|\n" +
 	"\tEntryPage\x12\x1e\n" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12%\n" +
@@ -951,32 +999,33 @@ func file_shared_operations_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_operations_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_operations_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_shared_operations_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_shared_operations_v1_plus_message_proto_goTypes = []any{
 	(*RestoreActivityRequest)(nil),         // 0: api.shared.operations.RestoreActivityRequest
 	(*RestoreActivityCategoryRequest)(nil), // 1: api.shared.operations.RestoreActivityCategoryRequest
 	(*RestoreFormConfRequest)(nil),         // 2: api.shared.operations.RestoreFormConfRequest
 	(*EntryKey)(nil),                       // 3: api.shared.operations.EntryKey
-	(*EntryPage)(nil),                      // 4: api.shared.operations.EntryPage
-	(*CategoryView)(nil),                   // 5: api.shared.operations.CategoryView
-	(*CategoryList)(nil),                   // 6: api.shared.operations.CategoryList
-	(*EntryList)(nil),                      // 7: api.shared.operations.EntryList
-	(*EntryView)(nil),                      // 8: api.shared.operations.EntryView
-	(*AnswerInput)(nil),                    // 9: api.shared.operations.AnswerInput
-	(*AnswerView)(nil),                     // 10: api.shared.operations.AnswerView
-	(*AnswerList)(nil),                     // 11: api.shared.operations.AnswerList
-	(*structpb.Struct)(nil),                // 12: google.protobuf.Struct
-	(*v1.FileAttachment)(nil),              // 13: api.apicommon.FileAttachment
+	(*FormConfNameRequest)(nil),            // 4: api.shared.operations.FormConfNameRequest
+	(*EntryPage)(nil),                      // 5: api.shared.operations.EntryPage
+	(*CategoryView)(nil),                   // 6: api.shared.operations.CategoryView
+	(*CategoryList)(nil),                   // 7: api.shared.operations.CategoryList
+	(*EntryList)(nil),                      // 8: api.shared.operations.EntryList
+	(*EntryView)(nil),                      // 9: api.shared.operations.EntryView
+	(*AnswerInput)(nil),                    // 10: api.shared.operations.AnswerInput
+	(*AnswerView)(nil),                     // 11: api.shared.operations.AnswerView
+	(*AnswerList)(nil),                     // 12: api.shared.operations.AnswerList
+	(*structpb.Struct)(nil),                // 13: google.protobuf.Struct
+	(*v1.FileAttachment)(nil),              // 14: api.apicommon.FileAttachment
 }
 var file_shared_operations_v1_plus_message_proto_depIdxs = []int32{
-	5,  // 0: api.shared.operations.CategoryList.data:type_name -> api.shared.operations.CategoryView
-	8,  // 1: api.shared.operations.EntryList.data:type_name -> api.shared.operations.EntryView
-	12, // 2: api.shared.operations.EntryView.schema:type_name -> google.protobuf.Struct
-	13, // 3: api.shared.operations.EntryView.attachments:type_name -> api.apicommon.FileAttachment
-	12, // 4: api.shared.operations.AnswerInput.content:type_name -> google.protobuf.Struct
-	12, // 5: api.shared.operations.AnswerView.content:type_name -> google.protobuf.Struct
-	12, // 6: api.shared.operations.AnswerView.schema:type_name -> google.protobuf.Struct
-	10, // 7: api.shared.operations.AnswerList.data:type_name -> api.shared.operations.AnswerView
+	6,  // 0: api.shared.operations.CategoryList.data:type_name -> api.shared.operations.CategoryView
+	9,  // 1: api.shared.operations.EntryList.data:type_name -> api.shared.operations.EntryView
+	13, // 2: api.shared.operations.EntryView.schema:type_name -> google.protobuf.Struct
+	14, // 3: api.shared.operations.EntryView.attachments:type_name -> api.apicommon.FileAttachment
+	13, // 4: api.shared.operations.AnswerInput.content:type_name -> google.protobuf.Struct
+	13, // 5: api.shared.operations.AnswerView.content:type_name -> google.protobuf.Struct
+	13, // 6: api.shared.operations.AnswerView.schema:type_name -> google.protobuf.Struct
+	11, // 7: api.shared.operations.AnswerList.data:type_name -> api.shared.operations.AnswerView
 	8,  // [8:8] is the sub-list for method output_type
 	8,  // [8:8] is the sub-list for method input_type
 	8,  // [8:8] is the sub-list for extension type_name
@@ -995,7 +1044,7 @@ func file_shared_operations_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_operations_v1_plus_message_proto_rawDesc), len(file_shared_operations_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

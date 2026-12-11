@@ -108,6 +108,17 @@ func TestAuthMiddleResolvesDefaultAndExplicitIdentityAndStripsSpoofing(t *testin
 		require.Equal(t, "default", ident.Code)
 		metaIdent, _ := meta.GetIdentity(ctx)
 		require.Equal(t, "default", metaIdent)
+		// 派生到另一资源租户的上下文不能复用本次验证的成员及身份。
+		other := meta.ForceInjectTenantID(ctx, "tenant-b")
+		_, err := GetID(other, cl)
+		require.True(t, fault.IsUnauthorized(err))
+		_, err = GetCurrentIdentity(other, cl)
+		require.True(t, fault.IsUnauthorized(err))
+		_, verified := VerifiedIdentityCode(other)
+		require.False(t, verified)
+		code, verified := VerifiedIdentityCode(ctx)
+		require.True(t, verified)
+		require.Equal(t, "default", code)
 		return "ok", nil
 	})(authCtx, nil)
 	require.NoError(t, err)

@@ -19,16 +19,56 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedOperationsManageAccessibleDetailActivity = "/api.shared.operations.SharedOperationsManage/AccessibleDetailActivity"
+const OperationSharedOperationsManageAccessibleDetailFormConf = "/api.shared.operations.SharedOperationsManage/AccessibleDetailFormConf"
+const OperationSharedOperationsManageAccessibleQueryOneFormConf = "/api.shared.operations.SharedOperationsManage/AccessibleQueryOneFormConf"
 const OperationSharedOperationsManageHealth = "/api.shared.operations.SharedOperationsManage/Health"
+const OperationSharedOperationsManageMyAddActivitySignups = "/api.shared.operations.SharedOperationsManage/MyAddActivitySignups"
+const OperationSharedOperationsManageMyCountActivitySignups = "/api.shared.operations.SharedOperationsManage/MyCountActivitySignups"
+const OperationSharedOperationsManageMyCountFormData = "/api.shared.operations.SharedOperationsManage/MyCountFormData"
+const OperationSharedOperationsManageMyDetailActivitySignups = "/api.shared.operations.SharedOperationsManage/MyDetailActivitySignups"
+const OperationSharedOperationsManageMyDetailFormData = "/api.shared.operations.SharedOperationsManage/MyDetailFormData"
+const OperationSharedOperationsManageMyListActivitySignups = "/api.shared.operations.SharedOperationsManage/MyListActivitySignups"
+const OperationSharedOperationsManageMyListFormData = "/api.shared.operations.SharedOperationsManage/MyListFormData"
 
 type SharedOperationsManageHTTPServer interface {
+	// AccessibleDetailActivity [免权限] 读取可访问的活动
+	AccessibleDetailActivity(context.Context, *OneActivityRequest) (*EntryView, error)
+	// AccessibleDetailFormConf [免权限] 读取可访问的收集配置
+	AccessibleDetailFormConf(context.Context, *OneFormConfRequest) (*EntryView, error)
+	// AccessibleQueryOneFormConf [免权限] 读取可访问的收集配置
+	AccessibleQueryOneFormConf(context.Context, *FormConfNameRequest) (*EntryView, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// MyAddActivitySignups [免权限] 创建本人的活动报名
+	MyAddActivitySignups(context.Context, *AnswerInput) (*AnswerView, error)
+	// MyCountActivitySignups [免权限] 查询我的活动报名数量
+	MyCountActivitySignups(context.Context, *QueryActivitySignupsRequest) (*v1.BigNum, error)
+	// MyCountFormData [免权限] 查询我的答卷数量
+	MyCountFormData(context.Context, *QueryFormDataRequest) (*v1.BigNum, error)
+	// MyDetailActivitySignups [免权限] 获取我的活动报名详情
+	MyDetailActivitySignups(context.Context, *OneActivitySignupsRequest) (*ActivitySignupsDetailReply, error)
+	// MyDetailFormData [免权限] 获取我的答卷详情
+	MyDetailFormData(context.Context, *OneFormDataRequest) (*FormDataDetailReply, error)
+	// MyListActivitySignups [免权限] 获取我的活动报名列表
+	MyListActivitySignups(context.Context, *ListActivitySignupsRequest) (*ActivitySignupsListReply, error)
+	// MyListFormData [免权限] 获取我的答卷列表
+	MyListFormData(context.Context, *ListFormDataRequest) (*FormDataListReply, error)
 }
 
 func RegisterSharedOperationsManageHTTPServer(s *http.Server, srv SharedOperationsManageHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/shared/operations/manage/health", _SharedOperationsManage_Health1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/activity/accessible/detail", _SharedOperationsManage_AccessibleDetailActivity1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/activitySignups/my/detail", _SharedOperationsManage_MyDetailActivitySignups1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activitySignups/my/count", _SharedOperationsManage_MyCountActivitySignups1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activitySignups/my/list", _SharedOperationsManage_MyListActivitySignups1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/activitySignups/my/add", _SharedOperationsManage_MyAddActivitySignups1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/formConf/accessible/detail", _SharedOperationsManage_AccessibleDetailFormConf1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formConf/accessible/queryOne", _SharedOperationsManage_AccessibleQueryOneFormConf1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/manage/formData/my/detail", _SharedOperationsManage_MyDetailFormData1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formData/my/count", _SharedOperationsManage_MyCountFormData1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/manage/formData/my/list", _SharedOperationsManage_MyListFormData1_HTTP_Handler(srv))
 }
 
 func _SharedOperationsManage_Health1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
@@ -50,9 +90,219 @@ func _SharedOperationsManage_Health1_HTTP_Handler(srv SharedOperationsManageHTTP
 	}
 }
 
+func _SharedOperationsManage_AccessibleDetailActivity1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneActivityRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageAccessibleDetailActivity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleDetailActivity(ctx, req.(*OneActivityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntryView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MyDetailActivitySignups1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneActivitySignupsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMyDetailActivitySignups)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyDetailActivitySignups(ctx, req.(*OneActivitySignupsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivitySignupsDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MyCountActivitySignups1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryActivitySignupsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMyCountActivitySignups)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyCountActivitySignups(ctx, req.(*QueryActivitySignupsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MyListActivitySignups1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListActivitySignupsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMyListActivitySignups)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyListActivitySignups(ctx, req.(*ListActivitySignupsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActivitySignupsListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MyAddActivitySignups1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnswerInput
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMyAddActivitySignups)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyAddActivitySignups(ctx, req.(*AnswerInput))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnswerView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_AccessibleDetailFormConf1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneFormConfRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageAccessibleDetailFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleDetailFormConf(ctx, req.(*OneFormConfRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntryView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_AccessibleQueryOneFormConf1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in FormConfNameRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageAccessibleQueryOneFormConf)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleQueryOneFormConf(ctx, req.(*FormConfNameRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntryView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MyDetailFormData1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneFormDataRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMyDetailFormData)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyDetailFormData(ctx, req.(*OneFormDataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormDataDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MyCountFormData1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryFormDataRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMyCountFormData)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyCountFormData(ctx, req.(*QueryFormDataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsManage_MyListFormData1_HTTP_Handler(srv SharedOperationsManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListFormDataRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManageMyListFormData)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyListFormData(ctx, req.(*ListFormDataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FormDataListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedOperationsManageHTTPClient interface {
+	// AccessibleDetailActivity [免权限] 读取可访问的活动
+	AccessibleDetailActivity(ctx context.Context, req *OneActivityRequest, opts ...http.CallOption) (rsp *EntryView, err error)
+	// AccessibleDetailFormConf [免权限] 读取可访问的收集配置
+	AccessibleDetailFormConf(ctx context.Context, req *OneFormConfRequest, opts ...http.CallOption) (rsp *EntryView, err error)
+	// AccessibleQueryOneFormConf [免权限] 读取可访问的收集配置
+	AccessibleQueryOneFormConf(ctx context.Context, req *FormConfNameRequest, opts ...http.CallOption) (rsp *EntryView, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// MyAddActivitySignups [免权限] 创建本人的活动报名
+	MyAddActivitySignups(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
+	// MyCountActivitySignups [免权限] 查询我的活动报名数量
+	MyCountActivitySignups(ctx context.Context, req *QueryActivitySignupsRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// MyCountFormData [免权限] 查询我的答卷数量
+	MyCountFormData(ctx context.Context, req *QueryFormDataRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// MyDetailActivitySignups [免权限] 获取我的活动报名详情
+	MyDetailActivitySignups(ctx context.Context, req *OneActivitySignupsRequest, opts ...http.CallOption) (rsp *ActivitySignupsDetailReply, err error)
+	// MyDetailFormData [免权限] 获取我的答卷详情
+	MyDetailFormData(ctx context.Context, req *OneFormDataRequest, opts ...http.CallOption) (rsp *FormDataDetailReply, err error)
+	// MyListActivitySignups [免权限] 获取我的活动报名列表
+	MyListActivitySignups(ctx context.Context, req *ListActivitySignupsRequest, opts ...http.CallOption) (rsp *ActivitySignupsListReply, err error)
+	// MyListFormData [免权限] 获取我的答卷列表
+	MyListFormData(ctx context.Context, req *ListFormDataRequest, opts ...http.CallOption) (rsp *FormDataListReply, err error)
 }
 
 type SharedOperationsManageHTTPClientImpl struct {
@@ -61,6 +311,58 @@ type SharedOperationsManageHTTPClientImpl struct {
 
 func NewSharedOperationsManageHTTPClient(client *http.Client) SharedOperationsManageHTTPClient {
 	return &SharedOperationsManageHTTPClientImpl{client}
+}
+
+// AccessibleDetailActivity [免权限] 读取可访问的活动
+func (c *SharedOperationsManageHTTPClientImpl) AccessibleDetailActivity(ctx context.Context, in *OneActivityRequest, opts ...http.CallOption) (*EntryView, error) {
+	var out EntryView
+	pattern := "/api/shared/operations/manage/activity/accessible/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageAccessibleDetailActivity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AccessibleDetailFormConf [免权限] 读取可访问的收集配置
+func (c *SharedOperationsManageHTTPClientImpl) AccessibleDetailFormConf(ctx context.Context, in *OneFormConfRequest, opts ...http.CallOption) (*EntryView, error) {
+	var out EntryView
+	pattern := "/api/shared/operations/manage/formConf/accessible/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageAccessibleDetailFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AccessibleQueryOneFormConf [免权限] 读取可访问的收集配置
+func (c *SharedOperationsManageHTTPClientImpl) AccessibleQueryOneFormConf(ctx context.Context, in *FormConfNameRequest, opts ...http.CallOption) (*EntryView, error) {
+	var out EntryView
+	pattern := "/api/shared/operations/manage/formConf/accessible/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageAccessibleQueryOneFormConf),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // Health 健康检查 Health
@@ -74,6 +376,130 @@ func (c *SharedOperationsManageHTTPClientImpl) Health(ctx context.Context, in *e
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyAddActivitySignups [免权限] 创建本人的活动报名
+func (c *SharedOperationsManageHTTPClientImpl) MyAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
+	var out AnswerView
+	pattern := "/api/shared/operations/manage/activitySignups/my/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMyAddActivitySignups),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyCountActivitySignups [免权限] 查询我的活动报名数量
+func (c *SharedOperationsManageHTTPClientImpl) MyCountActivitySignups(ctx context.Context, in *QueryActivitySignupsRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/activitySignups/my/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMyCountActivitySignups),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyCountFormData [免权限] 查询我的答卷数量
+func (c *SharedOperationsManageHTTPClientImpl) MyCountFormData(ctx context.Context, in *QueryFormDataRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/formData/my/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMyCountFormData),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyDetailActivitySignups [免权限] 获取我的活动报名详情
+func (c *SharedOperationsManageHTTPClientImpl) MyDetailActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...http.CallOption) (*ActivitySignupsDetailReply, error) {
+	var out ActivitySignupsDetailReply
+	pattern := "/api/shared/operations/manage/activitySignups/my/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMyDetailActivitySignups),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyDetailFormData [免权限] 获取我的答卷详情
+func (c *SharedOperationsManageHTTPClientImpl) MyDetailFormData(ctx context.Context, in *OneFormDataRequest, opts ...http.CallOption) (*FormDataDetailReply, error) {
+	var out FormDataDetailReply
+	pattern := "/api/shared/operations/manage/formData/my/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMyDetailFormData),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyListActivitySignups [免权限] 获取我的活动报名列表
+func (c *SharedOperationsManageHTTPClientImpl) MyListActivitySignups(ctx context.Context, in *ListActivitySignupsRequest, opts ...http.CallOption) (*ActivitySignupsListReply, error) {
+	var out ActivitySignupsListReply
+	pattern := "/api/shared/operations/manage/activitySignups/my/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMyListActivitySignups),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyListFormData [免权限] 获取我的答卷列表
+func (c *SharedOperationsManageHTTPClientImpl) MyListFormData(ctx context.Context, in *ListFormDataRequest, opts ...http.CallOption) (*FormDataListReply, error) {
+	var out FormDataListReply
+	pattern := "/api/shared/operations/manage/formData/my/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManageMyListFormData),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

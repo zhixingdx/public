@@ -23,6 +23,7 @@ func (CreatorByStaff) Fields() []ent.Field {
 			Immutable().
 			Annotations(ann.Field{
 				PbIndex:              220,
+				MyOwnerKind:          "staff",
 				Validate:             "{max_bytes:15}",
 				AutoCreate:           true,
 				NotPortalAdd:         true,

@@ -285,4 +285,32 @@ service SharedOperationsManagePlus {
       body: "*"
     };
   }
+  // [免权限] 本人提交答卷
+  rpc SubmitAnswer(AnswerInput) returns (AnswerView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/answer/submit"
+      body: "*"
+    };
+  }
+  // [免权限] 编辑本人答卷
+  rpc EditAnswer(AnswerInput) returns (AnswerView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/answer/edit"
+      body: "*"
+    };
+  }
+  // [免权限] 取消本人报名
+  rpc CancelSignup(EntryKey) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/signup/cancel"
+      body: "*"
+    };
+  }
+  // [免权限] 删除本人答卷
+  rpc RemoveAnswer(EntryKey) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/answer/remove"
+      body: "*"
+    };
+  }
 }

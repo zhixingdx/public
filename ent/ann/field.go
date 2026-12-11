@@ -152,6 +152,8 @@ type Field struct {
 	// MyOwner 标识 /my/ 作用域下的归属判断字段（当前用户与数据所有者匹配）
 	// 一张表只能配置一个 Owner 字段
 	MyOwner bool
+	// MyOwnerKind 声明可由表显式启用的人员归属，取 staff、member 或 staffOrMember。
+	MyOwnerKind string
 
 	// S3 URL 自动预签名配置
 	// 标识该字段的内容中可能包含 S3 私有文件 URL，需要自动处理授权

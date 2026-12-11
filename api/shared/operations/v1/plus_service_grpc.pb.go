@@ -62,6 +62,10 @@ const (
 	SharedOperationsManagePlus_ListFormData_FullMethodName               = "/api.shared.operations.SharedOperationsManagePlus/ListFormData"
 	SharedOperationsManagePlus_DetailSchemaVersion_FullMethodName        = "/api.shared.operations.SharedOperationsManagePlus/DetailSchemaVersion"
 	SharedOperationsManagePlus_ListSchemaVersion_FullMethodName          = "/api.shared.operations.SharedOperationsManagePlus/ListSchemaVersion"
+	SharedOperationsManagePlus_SubmitAnswer_FullMethodName               = "/api.shared.operations.SharedOperationsManagePlus/SubmitAnswer"
+	SharedOperationsManagePlus_EditAnswer_FullMethodName                 = "/api.shared.operations.SharedOperationsManagePlus/EditAnswer"
+	SharedOperationsManagePlus_CancelSignup_FullMethodName               = "/api.shared.operations.SharedOperationsManagePlus/CancelSignup"
+	SharedOperationsManagePlus_RemoveAnswer_FullMethodName               = "/api.shared.operations.SharedOperationsManagePlus/RemoveAnswer"
 )
 
 // SharedOperationsManagePlusClient is the client API for SharedOperationsManagePlus service.
@@ -154,6 +158,14 @@ type SharedOperationsManagePlusClient interface {
 	DetailSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error)
 	// 获取 Schema 版本列表
 	ListSchemaVersion(ctx context.Context, in *ListSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionListReply, error)
+	// [免权限] 本人提交答卷
+	SubmitAnswer(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error)
+	// [免权限] 编辑本人答卷
+	EditAnswer(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error)
+	// [免权限] 取消本人报名
+	CancelSignup(ctx context.Context, in *EntryKey, opts ...grpc.CallOption) (*v1.Bool, error)
+	// [免权限] 删除本人答卷
+	RemoveAnswer(ctx context.Context, in *EntryKey, opts ...grpc.CallOption) (*v1.Bool, error)
 }
 
 type sharedOperationsManagePlusClient struct {
@@ -584,6 +596,46 @@ func (c *sharedOperationsManagePlusClient) ListSchemaVersion(ctx context.Context
 	return out, nil
 }
 
+func (c *sharedOperationsManagePlusClient) SubmitAnswer(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnswerView)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_SubmitAnswer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) EditAnswer(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnswerView)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_EditAnswer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) CancelSignup(ctx context.Context, in *EntryKey, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_CancelSignup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) RemoveAnswer(ctx context.Context, in *EntryKey, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_RemoveAnswer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedOperationsManagePlusServer is the server API for SharedOperationsManagePlus service.
 // All implementations must embed UnimplementedSharedOperationsManagePlusServer
 // for forward compatibility.
@@ -674,6 +726,14 @@ type SharedOperationsManagePlusServer interface {
 	DetailSchemaVersion(context.Context, *OneSchemaVersionRequest) (*SchemaVersionDetailReply, error)
 	// 获取 Schema 版本列表
 	ListSchemaVersion(context.Context, *ListSchemaVersionRequest) (*SchemaVersionListReply, error)
+	// [免权限] 本人提交答卷
+	SubmitAnswer(context.Context, *AnswerInput) (*AnswerView, error)
+	// [免权限] 编辑本人答卷
+	EditAnswer(context.Context, *AnswerInput) (*AnswerView, error)
+	// [免权限] 取消本人报名
+	CancelSignup(context.Context, *EntryKey) (*v1.Bool, error)
+	// [免权限] 删除本人答卷
+	RemoveAnswer(context.Context, *EntryKey) (*v1.Bool, error)
 	mustEmbedUnimplementedSharedOperationsManagePlusServer()
 }
 
@@ -809,6 +869,18 @@ func (UnimplementedSharedOperationsManagePlusServer) DetailSchemaVersion(context
 }
 func (UnimplementedSharedOperationsManagePlusServer) ListSchemaVersion(context.Context, *ListSchemaVersionRequest) (*SchemaVersionListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSchemaVersion not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) SubmitAnswer(context.Context, *AnswerInput) (*AnswerView, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitAnswer not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) EditAnswer(context.Context, *AnswerInput) (*AnswerView, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditAnswer not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) CancelSignup(context.Context, *EntryKey) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelSignup not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) RemoveAnswer(context.Context, *EntryKey) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method RemoveAnswer not implemented")
 }
 func (UnimplementedSharedOperationsManagePlusServer) mustEmbedUnimplementedSharedOperationsManagePlusServer() {
 }
@@ -1588,6 +1660,78 @@ func _SharedOperationsManagePlus_ListSchemaVersion_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedOperationsManagePlus_SubmitAnswer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnswerInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).SubmitAnswer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_SubmitAnswer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).SubmitAnswer(ctx, req.(*AnswerInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_EditAnswer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnswerInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).EditAnswer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_EditAnswer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).EditAnswer(ctx, req.(*AnswerInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_CancelSignup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EntryKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).CancelSignup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_CancelSignup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).CancelSignup(ctx, req.(*EntryKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_RemoveAnswer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EntryKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).RemoveAnswer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_RemoveAnswer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).RemoveAnswer(ctx, req.(*EntryKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedOperationsManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedOperationsManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1762,6 +1906,22 @@ var SharedOperationsManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListSchemaVersion",
 			Handler:    _SharedOperationsManagePlus_ListSchemaVersion_Handler,
+		},
+		{
+			MethodName: "SubmitAnswer",
+			Handler:    _SharedOperationsManagePlus_SubmitAnswer_Handler,
+		},
+		{
+			MethodName: "EditAnswer",
+			Handler:    _SharedOperationsManagePlus_EditAnswer_Handler,
+		},
+		{
+			MethodName: "CancelSignup",
+			Handler:    _SharedOperationsManagePlus_CancelSignup_Handler,
+		},
+		{
+			MethodName: "RemoveAnswer",
+			Handler:    _SharedOperationsManagePlus_RemoveAnswer_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

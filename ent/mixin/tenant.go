@@ -83,10 +83,15 @@ func (TenantIDOnlyPortal) Indexes() []ent.Index {
 type StaffSVisibilityScope struct {
 	mixin.Schema
 	AllowSelf bool
+	// TenantOnly 将参与限制在所属租户，范围仅有 none 和 internal。
+	TenantOnly bool
 }
 
 // Fields 定义租户可见范围、可见租户与不可变 Realm 字段。
 func (m StaffSVisibilityScope) Fields() []ent.Field {
+	if m.TenantOnly {
+		return []ent.Field{field.Enum("visibilityScope").Values("none", "internal").Optional().Default("none").Comment("本租户员工参与范围").Annotations(ann.Field{PbIndex: 231, Validate: `{in:["none","internal"]}`})}
+	}
 	scope := field.Enum("visibilityScope").Comment("租户可见范围").Optional().GoType(dict.StaffSVisibilityScopeInternal).Default(dict.StaffSVisibilityScopeInternal.String()).Annotations(ann.Field{PbIndex: 231, Query: ann.FieldQuery{In: true, NotIn: true}})
 	if m.AllowSelf {
 		// 仅为具备本人鉴权的表增加 self。
@@ -95,41 +100,35 @@ func (m StaffSVisibilityScope) Fields() []ent.Field {
 	return []ent.Field{
 		scope,
 		stringList("visibleTenants", "可见租户", fieldrule.StringRule{Proto: tenantIDPB, Valid: func(s string) bool { return len(s) <= 63 && tenantIDRegexp.MatchString(s) }}, ann.Field{PbIndex: 232, IndexJSONArrItemLen: 63}),
-		realmField(),
+		field.String("realm").
+			MinLen(2).
+			MaxLen(31).
+			Default("default").
+			Immutable().
+			Comment("所属业务渠道").
+			Annotations(ann.Field{
+				PbIndex:    244,
+				OnlyData:   true,
+				AutoCreate: true,
+				DefaultFn: &ann.FieldFunc{
+					PkgPath: []string{"github.com/zhixingdx/public/pkg/middleware/meta"},
+					Place:   ann.PlaceData,
+					GetStr: `currentRealm, realmErr := meta.GetRealm(ctx)
+if realmErr != nil { return nil, realmErr }`,
+					SetStr: `db.SetRealm(currentRealm)`,
+				},
+			}),
 	}
 }
 
 // Indexes 为 Realm 与可见范围组合查询提供 Ent 可识别的索引。
-func (StaffSVisibilityScope) Indexes() []ent.Index {
+func (m StaffSVisibilityScope) Indexes() []ent.Index {
+	if m.TenantOnly {
+		return nil
+	}
 	return []ent.Index{
 		index.Fields("realm", "visibilityScope"),
 	}
-}
-
-// Realm 提供独立于员工范围的不可变发布渠道。
-type Realm struct{ mixin.Schema }
-
-func (Realm) Fields() []ent.Field { return []ent.Field{realmField()} }
-
-func realmField() ent.Field {
-	return field.String("realm").
-		MinLen(2).
-		MaxLen(31).
-		Default("default").
-		Immutable().
-		Comment("所属业务渠道").
-		Annotations(ann.Field{
-			PbIndex:    244,
-			OnlyData:   true,
-			AutoCreate: true,
-			DefaultFn: &ann.FieldFunc{
-				PkgPath: []string{"github.com/zhixingdx/public/pkg/middleware/meta"},
-				Place:   ann.PlaceData,
-				GetStr: `currentRealm, realmErr := meta.GetRealm(ctx)
-if realmErr != nil { return nil, realmErr }`,
-				SetStr: `db.SetRealm(currentRealm)`,
-			},
-		})
 }
 
 // PlatformVisibilityScope 为平台维护的无租户归属资源提供四档范围，沿用既有 Realm 写入规则和索引。
