@@ -95,24 +95,7 @@ func (m StaffSVisibilityScope) Fields() []ent.Field {
 	return []ent.Field{
 		scope,
 		stringList("visibleTenants", "可见租户", fieldrule.StringRule{Proto: tenantIDPB, Valid: func(s string) bool { return len(s) <= 63 && tenantIDRegexp.MatchString(s) }}, ann.Field{PbIndex: 232, IndexJSONArrItemLen: 63}),
-		field.String("realm").
-			MinLen(2).
-			MaxLen(31).
-			Default("default").
-			Immutable().
-			Comment("所属业务渠道").
-			Annotations(ann.Field{
-				PbIndex:    244,
-				OnlyData:   true,
-				AutoCreate: true,
-				DefaultFn: &ann.FieldFunc{
-					PkgPath: []string{"github.com/zhixingdx/public/pkg/middleware/meta"},
-					Place:   ann.PlaceData,
-					GetStr: `currentRealm, realmErr := meta.GetRealm(ctx)
-if realmErr != nil { return nil, realmErr }`,
-					SetStr: `db.SetRealm(currentRealm)`,
-				},
-			}),
+		realmField(),
 	}
 }
 
@@ -121,6 +104,32 @@ func (StaffSVisibilityScope) Indexes() []ent.Index {
 	return []ent.Index{
 		index.Fields("realm", "visibilityScope"),
 	}
+}
+
+// Realm 提供独立于员工范围的不可变发布渠道。
+type Realm struct{ mixin.Schema }
+
+func (Realm) Fields() []ent.Field { return []ent.Field{realmField()} }
+
+func realmField() ent.Field {
+	return field.String("realm").
+		MinLen(2).
+		MaxLen(31).
+		Default("default").
+		Immutable().
+		Comment("所属业务渠道").
+		Annotations(ann.Field{
+			PbIndex:    244,
+			OnlyData:   true,
+			AutoCreate: true,
+			DefaultFn: &ann.FieldFunc{
+				PkgPath: []string{"github.com/zhixingdx/public/pkg/middleware/meta"},
+				Place:   ann.PlaceData,
+				GetStr: `currentRealm, realmErr := meta.GetRealm(ctx)
+if realmErr != nil { return nil, realmErr }`,
+				SetStr: `db.SetRealm(currentRealm)`,
+			},
+		})
 }
 
 // PlatformVisibilityScope 为平台维护的无租户归属资源提供四档范围，沿用既有 Realm 写入规则和索引。

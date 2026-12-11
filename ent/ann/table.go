@@ -202,6 +202,9 @@ type Table struct {
 	// AccessibleFn 标识 /accessible/ 作用域下的租户可见范围只读接口
 	// 当前仅支持具备 visibilityScope 与 visibleTenants 字段的表
 	AccessibleFn TableReadFn `json:"accessibleFn"`
+	// MemberAccessible 为显式成员消费入口生成租户、渠道与成员范围查询条件。
+	MemberAccessible bool `json:"memberAccessible,omitempty"`
+
 	// AccessibleServiceCustom 标识由 Plus 自定义承接的 Accessible Service 方法。
 	// Data/Biz 仍按 AccessibleFn 自动生成，只有 Proto/Service/Server 跳过对应方法，供安全投影等非标准响应复用底层可见性查询。
 	AccessibleServiceCustom TableReadFn `json:"accessibleServiceCustom"`

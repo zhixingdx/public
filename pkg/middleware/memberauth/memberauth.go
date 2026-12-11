@@ -115,6 +115,15 @@ func AuthMiddle(
 	}
 }
 
+// VerifiedIdentityCode 仅从已核验成员会话提取当前身份，访客或不完整会话返回 false。
+func VerifiedIdentityCode(ctx context.Context) (string, bool) {
+	reply, _ := ctx.Value(memberAuthKey{}).(*pb.MemberAuthReply)
+	if reply.GetMember().GetId() == "" || reply.GetCurrentIdentity().GetCode() == "" {
+		return "", false
+	}
+	return reply.CurrentIdentity.Code, true
+}
+
 // GetAuth 从上下文读取已验证的成员会话及当前生效身份。
 func GetAuth(ctx context.Context, commonLang *lang.CommonLang) (*pb.MemberAuthReply, error) {
 	val := ctx.Value(memberAuthKey{})

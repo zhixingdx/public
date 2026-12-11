@@ -384,6 +384,7 @@ func (x *CategoryView) GetCover() string {
 type CategoryList struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*CategoryView        `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -425,10 +426,18 @@ func (x *CategoryList) GetData() []*CategoryView {
 	return nil
 }
 
+func (x *CategoryList) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
 // EntryList 返回门户活动列表。
 type EntryList struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*EntryView           `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -468,6 +477,13 @@ func (x *EntryList) GetData() []*EntryView {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *EntryList) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
 }
 
 // EntryView 返回活动或收集入口的公开详情与绑定的已发布 Schema 定义。
@@ -877,11 +893,13 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\bparentID\x18\x02 \x01(\tR\bparentID\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x18\n" +
 	"\asummary\x18\x04 \x01(\tR\asummary\x12\x14\n" +
-	"\x05cover\x18\x05 \x01(\tR\x05cover\"G\n" +
+	"\x05cover\x18\x05 \x01(\tR\x05cover\"]\n" +
 	"\fCategoryList\x127\n" +
-	"\x04data\x18\x01 \x03(\v2#.api.shared.operations.CategoryViewR\x04data\"A\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.shared.operations.CategoryViewR\x04data\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"W\n" +
 	"\tEntryList\x124\n" +
-	"\x04data\x18\x01 \x03(\v2 .api.shared.operations.EntryViewR\x04data\"\xd7\x04\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.shared.operations.EntryViewR\x04data\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\xd7\x04\n" +
 	"\tEntryView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x18\n" +

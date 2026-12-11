@@ -58,6 +58,10 @@ message ActivityDetailReply {
   optional string subTitle = 222;
   // 附件
   repeated api.apicommon.FileAttachment attachments = 223;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化内容
@@ -121,6 +125,10 @@ message ActivityRowsItem {
   optional string updaterByStaff = 221;
   // 副标题
   optional string subTitle = 222;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化简介
@@ -210,6 +218,23 @@ message AddActivityRequest {
   optional string subTitle = 222 [(buf.validate.field).string = {max_len: 511}];
   // 附件
   repeated api.apicommon.FileAttachment attachments = 223;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化内容
@@ -296,6 +321,25 @@ message EditActivityRequest {
   repeated api.apicommon.FileAttachment attachments = 223;
   // 附件 为空时忽略更新
   bool attachmentsIgnoreUpdateIfEmpty = 4961;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
+  // 允许的成员当前身份代码 为空时忽略更新
+  bool identityCodesIgnoreUpdateIfEmpty = 5541;
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化扩展信息 为空时忽略更新
@@ -378,6 +422,17 @@ message ListActivityRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 国际化标题
   map<string, string> titleI18n = 304;
 
@@ -439,6 +494,12 @@ message ListActivityRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
   // 国际化标题 模糊匹配
   map<string, string> titleI18nLike = 6587;
   // 国际化标题 模糊不匹配
@@ -484,6 +545,10 @@ message ActivityCategoryDetailReply {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化简介
@@ -549,6 +614,23 @@ message AddActivityCategoryRequest {
   optional string summary = 217;
   // 封面
   optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化简介
@@ -595,6 +677,25 @@ message EditActivityCategoryRequest {
   optional string summary = 217;
   // 封面
   optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
+  // 允许的成员当前身份代码 为空时忽略更新
+  bool identityCodesIgnoreUpdateIfEmpty = 5541;
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化扩展信息 为空时忽略更新
@@ -643,6 +744,17 @@ message ListActivityCategoryRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
 
   // ID 不等于
   optional string idNot = 520;
@@ -686,6 +798,12 @@ message ListActivityCategoryRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
 
   // 页码
   optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
@@ -703,12 +821,14 @@ message ActivitySignupsDetailReply {
   string id = 1;
   // 活动ID
   optional string activityID = 2;
-  // 用户ID
-  string userID = 3;
+  // 提交成员 ID
+  string memberID = 3;
   // 报名内容
   google.protobuf.Struct content = 4;
   // 提交时的运营 Schema 版本
   string schemaVersionID = 5;
+  // 提交时的成员身份代码
+  optional string identityCode = 6;
   // 创建时间
   int64 createTime = 201;
 
@@ -724,10 +844,12 @@ message ActivitySignupsRowsItem {
   string id = 1;
   // 活动ID
   optional string activityID = 2;
-  // 用户ID
-  string userID = 3;
+  // 提交成员 ID
+  string memberID = 3;
   // 提交时的运营 Schema 版本
   string schemaVersionID = 5;
+  // 提交时的成员身份代码
+  optional string identityCode = 6;
   // 创建时间
   int64 createTime = 201;
 
@@ -768,10 +890,12 @@ message ListActivitySignupsRequest {
   optional string id = 1;
   // 活动ID
   optional string activityID = 2;
-  // 用户ID
-  optional string userID = 3;
+  // 提交成员 ID
+  optional string memberID = 3;
   // 提交时的运营 Schema 版本
   optional string schemaVersionID = 5;
+  // 提交时的成员身份代码
+  optional string identityCode = 6;
   // 创建时间
   optional int64 createTime = 201;
 
@@ -1072,6 +1196,10 @@ message FormConfDetailReply {
   optional string updaterByStaff = 221;
   // 附件
   repeated api.apicommon.FileAttachment attachments = 223;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化简介
@@ -1129,6 +1257,10 @@ message FormConfRowsItem {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化简介
@@ -1207,6 +1339,23 @@ message AddFormConfRequest {
   ];
   // 附件
   repeated api.apicommon.FileAttachment attachments = 223;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化简介
@@ -1269,6 +1418,25 @@ message EditFormConfRequest {
   repeated api.apicommon.FileAttachment attachments = 223;
   // 附件 为空时忽略更新
   bool attachmentsIgnoreUpdateIfEmpty = 4961;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252 [(buf.validate.field).repeated = {
+    max_items: 64
+    unique: true
+    items: {
+      string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}
+    }
+  }];
+  // 允许的成员当前身份代码 为空时忽略更新
+  bool identityCodesIgnoreUpdateIfEmpty = 5541;
   // 国际化扩展信息
   map<string, google.protobuf.Struct> extraI18n = 300;
   // 国际化扩展信息 为空时忽略更新
@@ -1339,6 +1507,17 @@ message ListFormConfRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
   // 国际化标题
   map<string, string> titleI18n = 304;
 
@@ -1398,6 +1577,12 @@ message ListFormConfRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
   // 国际化标题 模糊匹配
   map<string, string> titleI18nLike = 6587;
   // 国际化标题 模糊不匹配
@@ -1419,12 +1604,14 @@ message FormDataDetailReply {
   string id = 1;
   // 收集配置ID
   optional string formID = 2;
-  // 用户ID
-  optional string userID = 3;
+  // 提交成员 ID
+  optional string memberID = 3;
   // 答卷内容
   google.protobuf.Struct content = 4;
   // 提交时的运营 Schema 版本
   string schemaVersionID = 5;
+  // 提交时的成员身份代码
+  optional string identityCode = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -1442,10 +1629,12 @@ message FormDataRowsItem {
   string id = 1;
   // 收集配置ID
   optional string formID = 2;
-  // 用户ID
-  optional string userID = 3;
+  // 提交成员 ID
+  optional string memberID = 3;
   // 提交时的运营 Schema 版本
   string schemaVersionID = 5;
+  // 提交时的成员身份代码
+  optional string identityCode = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -1488,10 +1677,12 @@ message ListFormDataRequest {
   optional string id = 1;
   // 收集配置ID
   optional string formID = 2;
-  // 用户ID
-  optional string userID = 3;
+  // 提交成员 ID
+  optional string memberID = 3;
   // 提交时的运营 Schema 版本
   optional string schemaVersionID = 5;
+  // 提交时的成员身份代码
+  optional string identityCode = 6;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间

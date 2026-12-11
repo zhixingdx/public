@@ -82,11 +82,13 @@ message CategoryView {
 // CategoryList 返回门户活动分类列表。
 message CategoryList {
   repeated CategoryView data = 1;
+  int64 count = 2;
 }
 
 // EntryList 返回门户活动列表。
 message EntryList {
   repeated EntryView data = 1;
+  int64 count = 2;
 }
 
 // EntryView 返回活动或收集入口的公开详情与绑定的已发布 Schema 定义。

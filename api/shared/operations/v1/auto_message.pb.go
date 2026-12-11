@@ -73,6 +73,10 @@ type ActivityDetailReply struct {
 	SubTitle *string `protobuf:"bytes,222,opt,name=subTitle,proto3,oneof" json:"subTitle,omitempty"`
 	// 附件
 	Attachments []*v1.FileAttachment `protobuf:"bytes,223,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	// 成员门户动作准入模式
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	// 国际化扩展信息
 	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化内容
@@ -275,6 +279,20 @@ func (x *ActivityDetailReply) GetAttachments() []*v1.FileAttachment {
 	return nil
 }
 
+func (x *ActivityDetailReply) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *ActivityDetailReply) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
 func (x *ActivityDetailReply) GetExtraI18N() map[string]*structpb.Struct {
 	if x != nil {
 		return x.ExtraI18N
@@ -410,6 +428,10 @@ type ActivityRowsItem struct {
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
 	// 副标题
 	SubTitle *string `protobuf:"bytes,222,opt,name=subTitle,proto3,oneof" json:"subTitle,omitempty"`
+	// 成员门户动作准入模式
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	// 国际化扩展信息
 	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化简介
@@ -592,6 +614,20 @@ func (x *ActivityRowsItem) GetSubTitle() string {
 		return *x.SubTitle
 	}
 	return ""
+}
+
+func (x *ActivityRowsItem) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *ActivityRowsItem) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
 }
 
 func (x *ActivityRowsItem) GetExtraI18N() map[string]*structpb.Struct {
@@ -879,6 +915,10 @@ type AddActivityRequest struct {
 	SubTitle *string `protobuf:"bytes,222,opt,name=subTitle,proto3,oneof" json:"subTitle,omitempty"`
 	// 附件
 	Attachments []*v1.FileAttachment `protobuf:"bytes,223,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	// 国际化扩展信息
 	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化内容
@@ -1046,6 +1086,20 @@ func (x *AddActivityRequest) GetAttachments() []*v1.FileAttachment {
 	return nil
 }
 
+func (x *AddActivityRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *AddActivityRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
 func (x *AddActivityRequest) GetExtraI18N() map[string]*structpb.Struct {
 	if x != nil {
 		return x.ExtraI18N
@@ -1183,6 +1237,12 @@ type EditActivityRequest struct {
 	Attachments []*v1.FileAttachment `protobuf:"bytes,223,rep,name=attachments,proto3" json:"attachments,omitempty"`
 	// 附件 为空时忽略更新
 	AttachmentsIgnoreUpdateIfEmpty bool `protobuf:"varint,4961,opt,name=attachmentsIgnoreUpdateIfEmpty,proto3" json:"attachmentsIgnoreUpdateIfEmpty,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	// 允许的成员当前身份代码 为空时忽略更新
+	IdentityCodesIgnoreUpdateIfEmpty bool `protobuf:"varint,5541,opt,name=identityCodesIgnoreUpdateIfEmpty,proto3" json:"identityCodesIgnoreUpdateIfEmpty,omitempty"`
 	// 国际化扩展信息
 	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化扩展信息 为空时忽略更新
@@ -1392,6 +1452,27 @@ func (x *EditActivityRequest) GetAttachmentsIgnoreUpdateIfEmpty() bool {
 	return false
 }
 
+func (x *EditActivityRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *EditActivityRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *EditActivityRequest) GetIdentityCodesIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.IdentityCodesIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
 func (x *EditActivityRequest) GetExtraI18N() map[string]*structpb.Struct {
 	if x != nil {
 		return x.ExtraI18N
@@ -1568,6 +1649,10 @@ type ListActivityRequest struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	// 国际化标题
 	TitleI18N map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// ID 不等于
@@ -1628,6 +1713,12 @@ type ListActivityRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+	MemberScopeIn []string `protobuf:"bytes,5521,rep,name=memberScopeIn,proto3" json:"memberScopeIn,omitempty"`
+	// 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+	MemberScopeNotIn []string `protobuf:"bytes,5522,rep,name=memberScopeNotIn,proto3" json:"memberScopeNotIn,omitempty"`
+	// 允许的成员当前身份代码 包含且
+	IdentityCodesAnd []string `protobuf:"bytes,5549,rep,name=identityCodesAnd,proto3" json:"identityCodesAnd,omitempty"`
 	// 国际化标题 模糊匹配
 	TitleI18NLike map[string]string `protobuf:"bytes,6587,rep,name=titleI18nLike,proto3" json:"titleI18nLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化标题 模糊不匹配
@@ -1782,6 +1873,20 @@ func (x *ListActivityRequest) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *ListActivityRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *ListActivityRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
 }
 
 func (x *ListActivityRequest) GetTitleI18N() map[string]string {
@@ -1994,6 +2099,27 @@ func (x *ListActivityRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *ListActivityRequest) GetMemberScopeIn() []string {
+	if x != nil {
+		return x.MemberScopeIn
+	}
+	return nil
+}
+
+func (x *ListActivityRequest) GetMemberScopeNotIn() []string {
+	if x != nil {
+		return x.MemberScopeNotIn
+	}
+	return nil
+}
+
+func (x *ListActivityRequest) GetIdentityCodesAnd() []string {
+	if x != nil {
+		return x.IdentityCodesAnd
+	}
+	return nil
+}
+
 func (x *ListActivityRequest) GetTitleI18NLike() map[string]string {
 	if x != nil {
 		return x.TitleI18NLike
@@ -2059,6 +2185,10 @@ type ActivityCategoryDetailReply struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 成员门户动作准入模式
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	// 国际化扩展信息
 	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化简介
@@ -2195,6 +2325,20 @@ func (x *ActivityCategoryDetailReply) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *ActivityCategoryDetailReply) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *ActivityCategoryDetailReply) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
 }
 
 func (x *ActivityCategoryDetailReply) GetExtraI18N() map[string]*structpb.Struct {
@@ -2452,6 +2596,10 @@ type AddActivityCategoryRequest struct {
 	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
 	// 封面
 	Cover *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	// 国际化扩展信息
 	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化简介
@@ -2555,6 +2703,20 @@ func (x *AddActivityCategoryRequest) GetCover() string {
 	return ""
 }
 
+func (x *AddActivityCategoryRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *AddActivityCategoryRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
 func (x *AddActivityCategoryRequest) GetExtraI18N() map[string]*structpb.Struct {
 	if x != nil {
 		return x.ExtraI18N
@@ -2644,6 +2806,12 @@ type EditActivityCategoryRequest struct {
 	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
 	// 封面
 	Cover *string `protobuf:"bytes,218,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	// 允许的成员当前身份代码 为空时忽略更新
+	IdentityCodesIgnoreUpdateIfEmpty bool `protobuf:"varint,5541,opt,name=identityCodesIgnoreUpdateIfEmpty,proto3" json:"identityCodesIgnoreUpdateIfEmpty,omitempty"`
 	// 国际化扩展信息
 	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化扩展信息 为空时忽略更新
@@ -2767,6 +2935,27 @@ func (x *EditActivityCategoryRequest) GetCover() string {
 	return ""
 }
 
+func (x *EditActivityCategoryRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *EditActivityCategoryRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *EditActivityCategoryRequest) GetIdentityCodesIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.IdentityCodesIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
 func (x *EditActivityCategoryRequest) GetExtraI18N() map[string]*structpb.Struct {
 	if x != nil {
 		return x.ExtraI18N
@@ -2877,6 +3066,10 @@ type ListActivityCategoryRequest struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	// ID 不等于
 	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
 	// ID 包含
@@ -2919,6 +3112,12 @@ type ListActivityCategoryRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+	MemberScopeIn []string `protobuf:"bytes,5521,rep,name=memberScopeIn,proto3" json:"memberScopeIn,omitempty"`
+	// 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+	MemberScopeNotIn []string `protobuf:"bytes,5522,rep,name=memberScopeNotIn,proto3" json:"memberScopeNotIn,omitempty"`
+	// 允许的成员当前身份代码 包含且
+	IdentityCodesAnd []string `protobuf:"bytes,5549,rep,name=identityCodesAnd,proto3" json:"identityCodesAnd,omitempty"`
 	// 页码
 	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
 	// 每页条数
@@ -3034,6 +3233,20 @@ func (x *ListActivityCategoryRequest) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *ListActivityCategoryRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *ListActivityCategoryRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
 }
 
 func (x *ListActivityCategoryRequest) GetIdNot() string {
@@ -3183,6 +3396,27 @@ func (x *ListActivityCategoryRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *ListActivityCategoryRequest) GetMemberScopeIn() []string {
+	if x != nil {
+		return x.MemberScopeIn
+	}
+	return nil
+}
+
+func (x *ListActivityCategoryRequest) GetMemberScopeNotIn() []string {
+	if x != nil {
+		return x.MemberScopeNotIn
+	}
+	return nil
+}
+
+func (x *ListActivityCategoryRequest) GetIdentityCodesAnd() []string {
+	if x != nil {
+		return x.IdentityCodesAnd
+	}
+	return nil
+}
+
 func (x *ListActivityCategoryRequest) GetPage() int32 {
 	if x != nil && x.Page != nil {
 		return *x.Page
@@ -3210,12 +3444,14 @@ type ActivitySignupsDetailReply struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 活动ID
 	ActivityID *string `protobuf:"bytes,2,opt,name=activityID,proto3,oneof" json:"activityID,omitempty"`
-	// 用户ID
-	UserID string `protobuf:"bytes,3,opt,name=userID,proto3" json:"userID,omitempty"`
+	// 提交成员 ID
+	MemberID string `protobuf:"bytes,3,opt,name=memberID,proto3" json:"memberID,omitempty"`
 	// 报名内容
 	Content *structpb.Struct `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
 	// 提交时的运营 Schema 版本
 	SchemaVersionID string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3" json:"schemaVersionID,omitempty"`
+	// 提交时的成员身份代码
+	IdentityCode *string `protobuf:"bytes,6,opt,name=identityCode,proto3,oneof" json:"identityCode,omitempty"`
 	// 创建时间
 	CreateTime    int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -3266,9 +3502,9 @@ func (x *ActivitySignupsDetailReply) GetActivityID() string {
 	return ""
 }
 
-func (x *ActivitySignupsDetailReply) GetUserID() string {
+func (x *ActivitySignupsDetailReply) GetMemberID() string {
 	if x != nil {
-		return x.UserID
+		return x.MemberID
 	}
 	return ""
 }
@@ -3283,6 +3519,13 @@ func (x *ActivitySignupsDetailReply) GetContent() *structpb.Struct {
 func (x *ActivitySignupsDetailReply) GetSchemaVersionID() string {
 	if x != nil {
 		return x.SchemaVersionID
+	}
+	return ""
+}
+
+func (x *ActivitySignupsDetailReply) GetIdentityCode() string {
+	if x != nil && x.IdentityCode != nil {
+		return *x.IdentityCode
 	}
 	return ""
 }
@@ -3344,10 +3587,12 @@ type ActivitySignupsRowsItem struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 活动ID
 	ActivityID *string `protobuf:"bytes,2,opt,name=activityID,proto3,oneof" json:"activityID,omitempty"`
-	// 用户ID
-	UserID string `protobuf:"bytes,3,opt,name=userID,proto3" json:"userID,omitempty"`
+	// 提交成员 ID
+	MemberID string `protobuf:"bytes,3,opt,name=memberID,proto3" json:"memberID,omitempty"`
 	// 提交时的运营 Schema 版本
 	SchemaVersionID string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3" json:"schemaVersionID,omitempty"`
+	// 提交时的成员身份代码
+	IdentityCode *string `protobuf:"bytes,6,opt,name=identityCode,proto3,oneof" json:"identityCode,omitempty"`
 	// 创建时间
 	CreateTime    int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -3398,9 +3643,9 @@ func (x *ActivitySignupsRowsItem) GetActivityID() string {
 	return ""
 }
 
-func (x *ActivitySignupsRowsItem) GetUserID() string {
+func (x *ActivitySignupsRowsItem) GetMemberID() string {
 	if x != nil {
-		return x.UserID
+		return x.MemberID
 	}
 	return ""
 }
@@ -3408,6 +3653,13 @@ func (x *ActivitySignupsRowsItem) GetUserID() string {
 func (x *ActivitySignupsRowsItem) GetSchemaVersionID() string {
 	if x != nil {
 		return x.SchemaVersionID
+	}
+	return ""
+}
+
+func (x *ActivitySignupsRowsItem) GetIdentityCode() string {
+	if x != nil && x.IdentityCode != nil {
+		return *x.IdentityCode
 	}
 	return ""
 }
@@ -3639,10 +3891,12 @@ type ListActivitySignupsRequest struct {
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
 	// 活动ID
 	ActivityID *string `protobuf:"bytes,2,opt,name=activityID,proto3,oneof" json:"activityID,omitempty"`
-	// 用户ID
-	UserID *string `protobuf:"bytes,3,opt,name=userID,proto3,oneof" json:"userID,omitempty"`
+	// 提交成员 ID
+	MemberID *string `protobuf:"bytes,3,opt,name=memberID,proto3,oneof" json:"memberID,omitempty"`
 	// 提交时的运营 Schema 版本
 	SchemaVersionID *string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3,oneof" json:"schemaVersionID,omitempty"`
+	// 提交时的成员身份代码
+	IdentityCode *string `protobuf:"bytes,6,opt,name=identityCode,proto3,oneof" json:"identityCode,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// ID 不等于
@@ -3717,9 +3971,9 @@ func (x *ListActivitySignupsRequest) GetActivityID() string {
 	return ""
 }
 
-func (x *ListActivitySignupsRequest) GetUserID() string {
-	if x != nil && x.UserID != nil {
-		return *x.UserID
+func (x *ListActivitySignupsRequest) GetMemberID() string {
+	if x != nil && x.MemberID != nil {
+		return *x.MemberID
 	}
 	return ""
 }
@@ -3727,6 +3981,13 @@ func (x *ListActivitySignupsRequest) GetUserID() string {
 func (x *ListActivitySignupsRequest) GetSchemaVersionID() string {
 	if x != nil && x.SchemaVersionID != nil {
 		return *x.SchemaVersionID
+	}
+	return ""
+}
+
+func (x *ListActivitySignupsRequest) GetIdentityCode() string {
+	if x != nil && x.IdentityCode != nil {
+		return *x.IdentityCode
 	}
 	return ""
 }
@@ -5200,6 +5461,10 @@ type FormConfDetailReply struct {
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
 	// 附件
 	Attachments []*v1.FileAttachment `protobuf:"bytes,223,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	// 成员门户动作准入模式
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	// 国际化扩展信息
 	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化简介
@@ -5384,6 +5649,20 @@ func (x *FormConfDetailReply) GetAttachments() []*v1.FileAttachment {
 	return nil
 }
 
+func (x *FormConfDetailReply) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *FormConfDetailReply) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
 func (x *FormConfDetailReply) GetExtraI18N() map[string]*structpb.Struct {
 	if x != nil {
 		return x.ExtraI18N
@@ -5503,6 +5782,10 @@ type FormConfRowsItem struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 成员门户动作准入模式
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	// 国际化扩展信息
 	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化简介
@@ -5676,6 +5959,20 @@ func (x *FormConfRowsItem) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *FormConfRowsItem) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *FormConfRowsItem) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
 }
 
 func (x *FormConfRowsItem) GetExtraI18N() map[string]*structpb.Struct {
@@ -5952,6 +6249,10 @@ type AddFormConfRequest struct {
 	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
 	// 附件
 	Attachments []*v1.FileAttachment `protobuf:"bytes,223,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	// 国际化扩展信息
 	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化简介
@@ -6101,6 +6402,20 @@ func (x *AddFormConfRequest) GetAttachments() []*v1.FileAttachment {
 	return nil
 }
 
+func (x *AddFormConfRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *AddFormConfRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
 func (x *AddFormConfRequest) GetExtraI18N() map[string]*structpb.Struct {
 	if x != nil {
 		return x.ExtraI18N
@@ -6216,6 +6531,12 @@ type EditFormConfRequest struct {
 	Attachments []*v1.FileAttachment `protobuf:"bytes,223,rep,name=attachments,proto3" json:"attachments,omitempty"`
 	// 附件 为空时忽略更新
 	AttachmentsIgnoreUpdateIfEmpty bool `protobuf:"varint,4961,opt,name=attachmentsIgnoreUpdateIfEmpty,proto3" json:"attachmentsIgnoreUpdateIfEmpty,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	// 允许的成员当前身份代码 为空时忽略更新
+	IdentityCodesIgnoreUpdateIfEmpty bool `protobuf:"varint,5541,opt,name=identityCodesIgnoreUpdateIfEmpty,proto3" json:"identityCodesIgnoreUpdateIfEmpty,omitempty"`
 	// 国际化扩展信息
 	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化扩展信息 为空时忽略更新
@@ -6389,6 +6710,27 @@ func (x *EditFormConfRequest) GetAttachmentsIgnoreUpdateIfEmpty() bool {
 	return false
 }
 
+func (x *EditFormConfRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *EditFormConfRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *EditFormConfRequest) GetIdentityCodesIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.IdentityCodesIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
 func (x *EditFormConfRequest) GetExtraI18N() map[string]*structpb.Struct {
 	if x != nil {
 		return x.ExtraI18N
@@ -6537,6 +6879,10 @@ type ListFormConfRequest struct {
 	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
 	// 更新人
 	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// 成员门户动作准入模式 取值:none,public,internal,identity
+	MemberScope *string `protobuf:"bytes,251,opt,name=memberScope,proto3,oneof" json:"memberScope,omitempty"`
+	// 允许的成员当前身份代码
+	IdentityCodes []string `protobuf:"bytes,252,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	// 国际化标题
 	TitleI18N map[string]string `protobuf:"bytes,304,rep,name=titleI18n,proto3" json:"titleI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// ID 不等于
@@ -6595,6 +6941,12 @@ type ListFormConfRequest struct {
 	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
 	// 更新人 不包含
 	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+	MemberScopeIn []string `protobuf:"bytes,5521,rep,name=memberScopeIn,proto3" json:"memberScopeIn,omitempty"`
+	// 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+	MemberScopeNotIn []string `protobuf:"bytes,5522,rep,name=memberScopeNotIn,proto3" json:"memberScopeNotIn,omitempty"`
+	// 允许的成员当前身份代码 包含且
+	IdentityCodesAnd []string `protobuf:"bytes,5549,rep,name=identityCodesAnd,proto3" json:"identityCodesAnd,omitempty"`
 	// 国际化标题 模糊匹配
 	TitleI18NLike map[string]string `protobuf:"bytes,6587,rep,name=titleI18nLike,proto3" json:"titleI18nLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化标题 模糊不匹配
@@ -6749,6 +7101,20 @@ func (x *ListFormConfRequest) GetUpdaterByStaff() string {
 		return *x.UpdaterByStaff
 	}
 	return ""
+}
+
+func (x *ListFormConfRequest) GetMemberScope() string {
+	if x != nil && x.MemberScope != nil {
+		return *x.MemberScope
+	}
+	return ""
+}
+
+func (x *ListFormConfRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
 }
 
 func (x *ListFormConfRequest) GetTitleI18N() map[string]string {
@@ -6954,6 +7320,27 @@ func (x *ListFormConfRequest) GetUpdaterByStaffNotIn() []string {
 	return nil
 }
 
+func (x *ListFormConfRequest) GetMemberScopeIn() []string {
+	if x != nil {
+		return x.MemberScopeIn
+	}
+	return nil
+}
+
+func (x *ListFormConfRequest) GetMemberScopeNotIn() []string {
+	if x != nil {
+		return x.MemberScopeNotIn
+	}
+	return nil
+}
+
+func (x *ListFormConfRequest) GetIdentityCodesAnd() []string {
+	if x != nil {
+		return x.IdentityCodesAnd
+	}
+	return nil
+}
+
 func (x *ListFormConfRequest) GetTitleI18NLike() map[string]string {
 	if x != nil {
 		return x.TitleI18NLike
@@ -6995,12 +7382,14 @@ type FormDataDetailReply struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 收集配置ID
 	FormID *string `protobuf:"bytes,2,opt,name=formID,proto3,oneof" json:"formID,omitempty"`
-	// 用户ID
-	UserID *string `protobuf:"bytes,3,opt,name=userID,proto3,oneof" json:"userID,omitempty"`
+	// 提交成员 ID
+	MemberID *string `protobuf:"bytes,3,opt,name=memberID,proto3,oneof" json:"memberID,omitempty"`
 	// 答卷内容
 	Content *structpb.Struct `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
 	// 提交时的运营 Schema 版本
 	SchemaVersionID string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3" json:"schemaVersionID,omitempty"`
+	// 提交时的成员身份代码
+	IdentityCode *string `protobuf:"bytes,6,opt,name=identityCode,proto3,oneof" json:"identityCode,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -7053,9 +7442,9 @@ func (x *FormDataDetailReply) GetFormID() string {
 	return ""
 }
 
-func (x *FormDataDetailReply) GetUserID() string {
-	if x != nil && x.UserID != nil {
-		return *x.UserID
+func (x *FormDataDetailReply) GetMemberID() string {
+	if x != nil && x.MemberID != nil {
+		return *x.MemberID
 	}
 	return ""
 }
@@ -7070,6 +7459,13 @@ func (x *FormDataDetailReply) GetContent() *structpb.Struct {
 func (x *FormDataDetailReply) GetSchemaVersionID() string {
 	if x != nil {
 		return x.SchemaVersionID
+	}
+	return ""
+}
+
+func (x *FormDataDetailReply) GetIdentityCode() string {
+	if x != nil && x.IdentityCode != nil {
+		return *x.IdentityCode
 	}
 	return ""
 }
@@ -7138,10 +7534,12 @@ type FormDataRowsItem struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 收集配置ID
 	FormID *string `protobuf:"bytes,2,opt,name=formID,proto3,oneof" json:"formID,omitempty"`
-	// 用户ID
-	UserID *string `protobuf:"bytes,3,opt,name=userID,proto3,oneof" json:"userID,omitempty"`
+	// 提交成员 ID
+	MemberID *string `protobuf:"bytes,3,opt,name=memberID,proto3,oneof" json:"memberID,omitempty"`
 	// 提交时的运营 Schema 版本
 	SchemaVersionID string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3" json:"schemaVersionID,omitempty"`
+	// 提交时的成员身份代码
+	IdentityCode *string `protobuf:"bytes,6,opt,name=identityCode,proto3,oneof" json:"identityCode,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -7194,9 +7592,9 @@ func (x *FormDataRowsItem) GetFormID() string {
 	return ""
 }
 
-func (x *FormDataRowsItem) GetUserID() string {
-	if x != nil && x.UserID != nil {
-		return *x.UserID
+func (x *FormDataRowsItem) GetMemberID() string {
+	if x != nil && x.MemberID != nil {
+		return *x.MemberID
 	}
 	return ""
 }
@@ -7204,6 +7602,13 @@ func (x *FormDataRowsItem) GetUserID() string {
 func (x *FormDataRowsItem) GetSchemaVersionID() string {
 	if x != nil {
 		return x.SchemaVersionID
+	}
+	return ""
+}
+
+func (x *FormDataRowsItem) GetIdentityCode() string {
+	if x != nil && x.IdentityCode != nil {
+		return *x.IdentityCode
 	}
 	return ""
 }
@@ -7442,10 +7847,12 @@ type ListFormDataRequest struct {
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
 	// 收集配置ID
 	FormID *string `protobuf:"bytes,2,opt,name=formID,proto3,oneof" json:"formID,omitempty"`
-	// 用户ID
-	UserID *string `protobuf:"bytes,3,opt,name=userID,proto3,oneof" json:"userID,omitempty"`
+	// 提交成员 ID
+	MemberID *string `protobuf:"bytes,3,opt,name=memberID,proto3,oneof" json:"memberID,omitempty"`
 	// 提交时的运营 Schema 版本
 	SchemaVersionID *string `protobuf:"bytes,5,opt,name=schemaVersionID,proto3,oneof" json:"schemaVersionID,omitempty"`
+	// 提交时的成员身份代码
+	IdentityCode *string `protobuf:"bytes,6,opt,name=identityCode,proto3,oneof" json:"identityCode,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -7530,9 +7937,9 @@ func (x *ListFormDataRequest) GetFormID() string {
 	return ""
 }
 
-func (x *ListFormDataRequest) GetUserID() string {
-	if x != nil && x.UserID != nil {
-		return *x.UserID
+func (x *ListFormDataRequest) GetMemberID() string {
+	if x != nil && x.MemberID != nil {
+		return *x.MemberID
 	}
 	return ""
 }
@@ -7540,6 +7947,13 @@ func (x *ListFormDataRequest) GetUserID() string {
 func (x *ListFormDataRequest) GetSchemaVersionID() string {
 	if x != nil && x.SchemaVersionID != nil {
 		return *x.SchemaVersionID
+	}
+	return ""
+}
+
+func (x *ListFormDataRequest) GetIdentityCode() string {
+	if x != nil && x.IdentityCode != nil {
+		return *x.IdentityCode
 	}
 	return ""
 }
@@ -8832,7 +9246,7 @@ var File_shared_operations_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"'shared/operations/v1/auto_message.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x17apicommon/v1/file.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xc3\x10\n" +
+	"'shared/operations/v1/auto_message.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x17apicommon/v1/file.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xa2\x11\n" +
 	"\x13ActivityDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\vcategoryIDs\x18\x02 \x03(\tR\vcategoryIDs\x12!\n" +
@@ -8860,7 +9274,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\vR\x0eupdaterByStaff\x88\x01\x01\x12 \n" +
 	"\bsubTitle\x18\xde\x01 \x01(\tH\fR\bsubTitle\x88\x01\x01\x12@\n" +
-	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12X\n" +
+	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12&\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tH\rR\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12X\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v29.api.shared.operations.ActivityDetailReply.ExtraI18nEntryR\textraI18n\x12^\n" +
 	"\vcontentI18n\x18\xad\x02 \x03(\v2;.api.shared.operations.ActivityDetailReply.ContentI18nEntryR\vcontentI18n\x12^\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2;.api.shared.operations.ActivityDetailReply.SummaryI18nEntryR\vsummaryI18n\x12X\n" +
@@ -8907,9 +9323,10 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x06_coverB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
 	"\x0f_updaterByStaffB\v\n" +
-	"\t_subTitle\"T\n" +
+	"\t_subTitleB\x0e\n" +
+	"\f_memberScope\"T\n" +
 	"\x12ActivityMultiReply\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.ActivityDetailReplyR\x04data\"\xdc\r\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.ActivityDetailReplyR\x04data\"\xbb\x0e\n" +
 	"\x10ActivityRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\vcategoryIDs\x18\x02 \x03(\tR\vcategoryIDs\x12!\n" +
@@ -8935,7 +9352,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\tR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\n" +
 	"R\x0eupdaterByStaff\x88\x01\x01\x12 \n" +
-	"\bsubTitle\x18\xde\x01 \x01(\tH\vR\bsubTitle\x88\x01\x01\x12U\n" +
+	"\bsubTitle\x18\xde\x01 \x01(\tH\vR\bsubTitle\x88\x01\x01\x12&\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tH\fR\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12U\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v26.api.shared.operations.ActivityRowsItem.ExtraI18nEntryR\textraI18n\x12[\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v28.api.shared.operations.ActivityRowsItem.SummaryI18nEntryR\vsummaryI18n\x12U\n" +
 	"\tcoverI18n\x18\xaf\x02 \x03(\v26.api.shared.operations.ActivityRowsItem.CoverI18nEntryR\tcoverI18n\x12U\n" +
@@ -8975,7 +9394,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x06_coverB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
 	"\x0f_updaterByStaffB\v\n" +
-	"\t_subTitle\"P\n" +
+	"\t_subTitleB\x0e\n" +
+	"\f_memberScope\"P\n" +
 	"\x11ActivityRowsReply\x12;\n" +
 	"\x04data\x18\x01 \x03(\v2'.api.shared.operations.ActivityRowsItemR\x04data\"\xb6\x01\n" +
 	"\x11ActivityListReply\x12;\n" +
@@ -8990,7 +9410,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x14MultiActivityRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xf9\x0f\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xad\x11\n" +
 	"\x12AddActivityRequest\x12.\n" +
 	"\vcategoryIDs\x18\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\vcategoryIDs\x12!\n" +
 	"\tstartDate\x18\x03 \x01(\x03H\x00R\tstartDate\x88\x01\x01\x12\x1d\n" +
@@ -9010,7 +9430,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12*\n" +
 	"\bsubTitle\x18\xde\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\n" +
 	"R\bsubTitle\x88\x01\x01\x12@\n" +
-	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12W\n" +
+	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\vR\vmemberScope\x88\x01\x01\x12Q\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12W\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v28.api.shared.operations.AddActivityRequest.ExtraI18nEntryR\textraI18n\x12]\n" +
 	"\vcontentI18n\x18\xad\x02 \x03(\v2:.api.shared.operations.AddActivityRequest.ContentI18nEntryR\vcontentI18n\x12]\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2:.api.shared.operations.AddActivityRequest.SummaryI18nEntryR\vsummaryI18n\x12f\n" +
@@ -9058,10 +9480,11 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"\b_summaryB\b\n" +
 	"\x06_coverB\v\n" +
-	"\t_subTitle\"d\n" +
+	"\t_subTitleB\x0e\n" +
+	"\f_memberScope\"d\n" +
 	"\x17BatchAddActivityRequest\x12I\n" +
 	"\x04data\x18\x01 \x03(\v2).api.shared.operations.AddActivityRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x81\x16\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x82\x18\n" +
 	"\x13EditActivityRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12.\n" +
 	"\vcategoryIDs\x18\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\vcategoryIDs\x12G\n" +
@@ -9085,7 +9508,10 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x05title\x18\xdb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\vR\x05title\x88\x01\x01\x12*\n" +
 	"\bsubTitle\x18\xde\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\fR\bsubTitle\x88\x01\x01\x12@\n" +
 	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12G\n" +
-	"\x1eattachmentsIgnoreUpdateIfEmpty\x18\xe1& \x01(\bR\x1eattachmentsIgnoreUpdateIfEmpty\x12X\n" +
+	"\x1eattachmentsIgnoreUpdateIfEmpty\x18\xe1& \x01(\bR\x1eattachmentsIgnoreUpdateIfEmpty\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\rR\vmemberScope\x88\x01\x01\x12Q\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12K\n" +
+	" identityCodesIgnoreUpdateIfEmpty\x18\xa5+ \x01(\bR identityCodesIgnoreUpdateIfEmpty\x12X\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v29.api.shared.operations.EditActivityRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
 	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12^\n" +
 	"\vcontentI18n\x18\xad\x02 \x03(\v2;.api.shared.operations.EditActivityRequest.ContentI18nEntryR\vcontentI18n\x12G\n" +
@@ -9142,10 +9568,11 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\b_summaryB\b\n" +
 	"\x06_coverB\b\n" +
 	"\x06_titleB\v\n" +
-	"\t_subTitle\"f\n" +
+	"\t_subTitleB\x0e\n" +
+	"\f_memberScope\"f\n" +
 	"\x18BatchEditActivityRequest\x12J\n" +
 	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.EditActivityRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x8c\x18\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x95\x1a\n" +
 	"\x13ListActivityRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12 \n" +
 	"\vcategoryIDs\x18\x02 \x03(\tR\vcategoryIDs\x12!\n" +
@@ -9167,48 +9594,53 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"R\x06remark\x88\x01\x01\x12\x1a\n" +
 	"\x05title\x18\xdb\x01 \x01(\tH\vR\x05title\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\fR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\rR\x0eupdaterByStaff\x88\x01\x01\x12X\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\rR\x0eupdaterByStaff\x88\x01\x01\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x0eR\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12X\n" +
 	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.ListActivityRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x0eR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x0fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12'\n" +
 	"\x0ecategoryIDsAnd\x18\xa5\x04 \x03(\tR\x0ecategoryIDsAnd\x12&\n" +
-	"\vstartDateGt\x18\xb3\x04 \x01(\x03H\x0fR\vstartDateGt\x88\x01\x01\x12(\n" +
-	"\fstartDateGte\x18\xb4\x04 \x01(\x03H\x10R\fstartDateGte\x88\x01\x01\x12&\n" +
-	"\vstartDateLt\x18\xb5\x04 \x01(\x03H\x11R\vstartDateLt\x88\x01\x01\x12(\n" +
-	"\fstartDateLte\x18\xb6\x04 \x01(\x03H\x12R\fstartDateLte\x88\x01\x01\x12\"\n" +
-	"\tendDateGt\x18\xc7\x04 \x01(\x03H\x13R\tendDateGt\x88\x01\x01\x12$\n" +
+	"\vstartDateGt\x18\xb3\x04 \x01(\x03H\x10R\vstartDateGt\x88\x01\x01\x12(\n" +
+	"\fstartDateGte\x18\xb4\x04 \x01(\x03H\x11R\fstartDateGte\x88\x01\x01\x12&\n" +
+	"\vstartDateLt\x18\xb5\x04 \x01(\x03H\x12R\vstartDateLt\x88\x01\x01\x12(\n" +
+	"\fstartDateLte\x18\xb6\x04 \x01(\x03H\x13R\fstartDateLte\x88\x01\x01\x12\"\n" +
+	"\tendDateGt\x18\xc7\x04 \x01(\x03H\x14R\tendDateGt\x88\x01\x01\x12$\n" +
 	"\n" +
-	"endDateGte\x18\xc8\x04 \x01(\x03H\x14R\n" +
+	"endDateGte\x18\xc8\x04 \x01(\x03H\x15R\n" +
 	"endDateGte\x88\x01\x01\x12\"\n" +
-	"\tendDateLt\x18\xc9\x04 \x01(\x03H\x15R\tendDateLt\x88\x01\x01\x12$\n" +
+	"\tendDateLt\x18\xc9\x04 \x01(\x03H\x16R\tendDateLt\x88\x01\x01\x12$\n" +
 	"\n" +
-	"endDateLte\x18\xca\x04 \x01(\x03H\x16R\n" +
+	"endDateLte\x18\xca\x04 \x01(\x03H\x17R\n" +
 	"endDateLte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x17R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x18R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x19R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x1aR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x1bR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1cR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1dR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1eR\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x18R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x19R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x1aR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x1bR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x1cR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1dR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1eR\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1fR\rupdateTimeLte\x88\x01\x01\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x1fR\n" +
+	"remarkLike\x18\xb3% \x01(\tH R\n" +
 	"remarkLike\x88\x01\x01\x12\"\n" +
-	"\ttitleLike\x18\x97& \x01(\tH R\ttitleLike\x88\x01\x01\x12(\n" +
-	"\ftitleNotLike\x18\x98& \x01(\tH!R\ftitleNotLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\"R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\ttitleLike\x18\x97& \x01(\tH!R\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH\"R\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH#R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH#R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH$R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12d\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
+	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
+	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12d\n" +
 	"\rtitleI18nLike\x18\xbb3 \x03(\v2=.api.shared.operations.ListActivityRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12m\n" +
 	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2@.api.shared.operations.ListActivityRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H$R\x04page\x88\x01\x01\x12+\n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H%R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H%R\bpageSize\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H&R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
 	"\x0ePlaceI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -9239,7 +9671,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\b\n" +
 	"\x06_titleB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
-	"\x0f_updaterByStaffB\b\n" +
+	"\x0f_updaterByStaffB\x0e\n" +
+	"\f_memberScopeB\b\n" +
 	"\x06_idNotB\x0e\n" +
 	"\f_startDateGtB\x0f\n" +
 	"\r_startDateGteB\x0e\n" +
@@ -9266,7 +9699,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xb5\t\n" +
+	"\t_pageSize\"\x94\n" +
+	"\n" +
 	"\x1bActivityCategoryDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
@@ -9285,7 +9719,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x03R\asummary\x88\x01\x01\x12\x1a\n" +
 	"\x05cover\x18\xda\x01 \x01(\tH\x04R\x05cover\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12`\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x06R\x0eupdaterByStaff\x88\x01\x01\x12&\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tH\aR\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12`\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v2A.api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntryR\textraI18n\x12f\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2C.api.shared.operations.ActivityCategoryDetailReply.SummaryI18nEntryR\vsummaryI18n\x12`\n" +
 	"\tcoverI18n\x18\xaf\x02 \x03(\v2A.api.shared.operations.ActivityCategoryDetailReply.CoverI18nEntryR\tcoverI18n\x1a;\n" +
@@ -9308,7 +9744,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\b_summaryB\b\n" +
 	"\x06_coverB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
-	"\x0f_updaterByStaff\"d\n" +
+	"\x0f_updaterByStaffB\x0e\n" +
+	"\f_memberScope\"d\n" +
 	"\x1aActivityCategoryMultiReply\x12F\n" +
 	"\x04data\x18\x01 \x03(\v22.api.shared.operations.ActivityCategoryDetailReplyR\x04data\"\xc9\x01\n" +
 	"\x19ActivityCategoryListReply\x12F\n" +
@@ -9323,7 +9760,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"<\n" +
 	"\x1cMultiActivityCategoryRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xa4\b\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xd8\t\n" +
 	"\x1aAddActivityCategoryRequest\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12(\n" +
 	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x00R\bparentID\x88\x01\x01\x12\x17\n" +
@@ -9334,7 +9771,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x03R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x04R\x05cover\x88\x01\x01\x12_\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x04R\x05cover\x88\x01\x01\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x05R\vmemberScope\x88\x01\x01\x12Q\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12_\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v2@.api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntryR\textraI18n\x12e\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2B.api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12n\n" +
 	"\tcoverI18n\x18\xaf\x02 \x03(\v2@.api.shared.operations.AddActivityCategoryRequest.CoverI18nEntryB\r\xbaH\n" +
@@ -9356,11 +9795,11 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"t\n" +
+	"\x06_coverB\x0e\n" +
+	"\f_memberScope\"t\n" +
 	"\x1fBatchAddActivityCategoryRequest\x12Q\n" +
 	"\x04data\x18\x01 \x03(\v21.api.shared.operations.AddActivityCategoryRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xea\n" +
-	"\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xeb\f\n" +
 	"\x1bEditActivityCategoryRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12(\n" +
@@ -9373,7 +9812,10 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x04R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x05R\asummary\x88\x01\x01\x12$\n" +
-	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x06R\x05cover\x88\x01\x01\x12`\n" +
+	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x06R\x05cover\x88\x01\x01\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\aR\vmemberScope\x88\x01\x01\x12Q\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12K\n" +
+	" identityCodesIgnoreUpdateIfEmpty\x18\xa5+ \x01(\bR identityCodesIgnoreUpdateIfEmpty\x12`\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v2A.api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
 	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12f\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2C.api.shared.operations.EditActivityCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12G\n" +
@@ -9400,10 +9842,11 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"v\n" +
+	"\x06_coverB\x0e\n" +
+	"\f_memberScope\"v\n" +
 	" BatchEditActivityCategoryRequest\x12R\n" +
 	"\x04data\x18\x01 \x03(\v22.api.shared.operations.EditActivityCategoryRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xf7\x10\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x80\x13\n" +
 	"\x1bListActivityCategoryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
@@ -9419,34 +9862,39 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x06R\x06switch\x88\x01\x01\x12\x1c\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\aR\x06remark\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\bR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\tR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\n" +
-	"R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\tR\x0eupdaterByStaff\x88\x01\x01\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\n" +
+	"R\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\vR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\vR\bnameLike\x88\x01\x01\x12i\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\fR\bnameLike\x88\x01\x01\x12i\n" +
 	"\fnameI18nLike\x18\x9f\a \x03(\v2D.api.shared.operations.ListActivityCategoryRequest.NameI18nLikeEntryR\fnameI18nLike\x12r\n" +
 	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2G.api.shared.operations.ListActivityCategoryRequest.NameI18nNotLikeEntryR\x0fnameI18nNotLike\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x10R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x11R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x12R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x13R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0eR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x10R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x11R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x12R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x13R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x14R\rupdateTimeLte\x88\x01\x01\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH\x14R\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x15R\n" +
 	"remarkLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x15R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x16R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x16R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x17R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x17R\x04page\x88\x01\x01\x12+\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
+	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
+	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x18R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\bpageSize\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x19R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -9466,7 +9914,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\a_switchB\t\n" +
 	"\a_remarkB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
-	"\x0f_updaterByStaffB\b\n" +
+	"\x0f_updaterByStaffB\x0e\n" +
+	"\f_memberScopeB\b\n" +
 	"\x06_idNotB\v\n" +
 	"\t_nameLikeB\x0f\n" +
 	"\r_createTimeGtB\x10\n" +
@@ -9481,32 +9930,36 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xf6\x01\n" +
+	"\t_pageSize\"\xb4\x02\n" +
 	"\x1aActivitySignupsDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
 	"\n" +
 	"activityID\x18\x02 \x01(\tH\x00R\n" +
-	"activityID\x88\x01\x01\x12\x16\n" +
-	"\x06userID\x18\x03 \x01(\tR\x06userID\x121\n" +
+	"activityID\x88\x01\x01\x12\x1a\n" +
+	"\bmemberID\x18\x03 \x01(\tR\bmemberID\x121\n" +
 	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructR\acontent\x12(\n" +
-	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12\x1f\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12'\n" +
+	"\fidentityCode\x18\x06 \x01(\tH\x01R\fidentityCode\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTimeB\r\n" +
-	"\v_activityID\"b\n" +
+	"\v_activityIDB\x0f\n" +
+	"\r_identityCode\"b\n" +
 	"\x19ActivitySignupsMultiReply\x12E\n" +
-	"\x04data\x18\x01 \x03(\v21.api.shared.operations.ActivitySignupsDetailReplyR\x04data\"\xc0\x01\n" +
+	"\x04data\x18\x01 \x03(\v21.api.shared.operations.ActivitySignupsDetailReplyR\x04data\"\xfe\x01\n" +
 	"\x17ActivitySignupsRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
 	"\n" +
 	"activityID\x18\x02 \x01(\tH\x00R\n" +
-	"activityID\x88\x01\x01\x12\x16\n" +
-	"\x06userID\x18\x03 \x01(\tR\x06userID\x12(\n" +
-	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12\x1f\n" +
+	"activityID\x88\x01\x01\x12\x1a\n" +
+	"\bmemberID\x18\x03 \x01(\tR\bmemberID\x12(\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12'\n" +
+	"\fidentityCode\x18\x06 \x01(\tH\x01R\fidentityCode\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTimeB\r\n" +
-	"\v_activityID\"^\n" +
+	"\v_activityIDB\x0f\n" +
+	"\r_identityCode\"^\n" +
 	"\x18ActivitySignupsRowsReply\x12B\n" +
 	"\x04data\x18\x01 \x03(\v2..api.shared.operations.ActivitySignupsRowsItemR\x04data\"\xc4\x01\n" +
 	"\x18ActivitySignupsListReply\x12B\n" +
@@ -9521,35 +9974,37 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
 	"\x1bMultiActivitySignupsRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xc1\x06\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x81\a\n" +
 	"\x1aListActivitySignupsRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12#\n" +
 	"\n" +
 	"activityID\x18\x02 \x01(\tH\x01R\n" +
-	"activityID\x88\x01\x01\x12\x1b\n" +
-	"\x06userID\x18\x03 \x01(\tH\x02R\x06userID\x88\x01\x01\x12-\n" +
-	"\x0fschemaVersionID\x18\x05 \x01(\tH\x03R\x0fschemaVersionID\x88\x01\x01\x12$\n" +
+	"activityID\x88\x01\x01\x12\x1f\n" +
+	"\bmemberID\x18\x03 \x01(\tH\x02R\bmemberID\x88\x01\x01\x12-\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tH\x03R\x0fschemaVersionID\x88\x01\x01\x12'\n" +
+	"\fidentityCode\x18\x06 \x01(\tH\x04R\fidentityCode\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
 	"createTime\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x05R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x06R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12#\n" +
 	"\factivityIDIn\x18\x9d\x04 \x03(\tR\factivityIDIn\x12)\n" +
 	"\x0factivityIDNotIn\x18\x9e\x04 \x03(\tR\x0factivityIDNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x06R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\aR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\bR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\tR\rcreateTimeLte\x88\x01\x01\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\n" +
-	"R\x04page\x88\x01\x01\x12+\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\aR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\bR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\tR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\n" +
+	"R\rcreateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\vR\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\vR\bpageSize\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\fR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\r\n" +
-	"\v_activityIDB\t\n" +
-	"\a_userIDB\x12\n" +
-	"\x10_schemaVersionIDB\r\n" +
+	"\v_activityIDB\v\n" +
+	"\t_memberIDB\x12\n" +
+	"\x10_schemaVersionIDB\x0f\n" +
+	"\r_identityCodeB\r\n" +
 	"\v_createTimeB\b\n" +
 	"\x06_idNotB\x0f\n" +
 	"\r_createTimeGtB\x10\n" +
@@ -9716,7 +10171,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x84\x01\n" +
 	" ActivateDataSchemaVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12G\n" +
-	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xc2\f\n" +
+	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xa1\r\n" +
 	"\x13FormConfDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12!\n" +
@@ -9742,7 +10197,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\n" +
 	"R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
 	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\vR\x0eupdaterByStaff\x88\x01\x01\x12@\n" +
-	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12X\n" +
+	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12&\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tH\fR\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12X\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v29.api.shared.operations.FormConfDetailReply.ExtraI18nEntryR\textraI18n\x12^\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2;.api.shared.operations.FormConfDetailReply.SummaryI18nEntryR\vsummaryI18n\x12X\n" +
 	"\tcoverI18n\x18\xaf\x02 \x03(\v29.api.shared.operations.FormConfDetailReply.CoverI18nEntryR\tcoverI18n\x12X\n" +
@@ -9777,9 +10234,10 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\b_summaryB\b\n" +
 	"\x06_coverB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
-	"\x0f_updaterByStaff\"T\n" +
+	"\x0f_updaterByStaffB\x0e\n" +
+	"\f_memberScope\"T\n" +
 	"\x12FormConfMultiReply\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.FormConfDetailReplyR\x04data\"\xad\v\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.FormConfDetailReplyR\x04data\"\x8c\f\n" +
 	"\x10FormConfRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12!\n" +
@@ -9804,7 +10262,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\n" +
 	"R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\vR\x0eupdaterByStaff\x88\x01\x01\x12U\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\vR\x0eupdaterByStaff\x88\x01\x01\x12&\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tH\fR\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12U\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v26.api.shared.operations.FormConfRowsItem.ExtraI18nEntryR\textraI18n\x12[\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v28.api.shared.operations.FormConfRowsItem.SummaryI18nEntryR\vsummaryI18n\x12U\n" +
 	"\tcoverI18n\x18\xaf\x02 \x03(\v26.api.shared.operations.FormConfRowsItem.CoverI18nEntryR\tcoverI18n\x12U\n" +
@@ -9838,7 +10298,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\b_summaryB\b\n" +
 	"\x06_coverB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
-	"\x0f_updaterByStaff\"P\n" +
+	"\x0f_updaterByStaffB\x0e\n" +
+	"\f_memberScope\"P\n" +
 	"\x11FormConfRowsReply\x12;\n" +
 	"\x04data\x18\x01 \x03(\v2'.api.shared.operations.FormConfRowsItemR\x04data\"\xb6\x01\n" +
 	"\x11FormConfListReply\x12;\n" +
@@ -9853,7 +10314,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x14MultiFormConfRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xc8\v\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xfc\f\n" +
 	"\x12AddFormConfRequest\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12!\n" +
 	"\tstartDate\x18\x03 \x01(\x03H\x00R\tstartDate\x88\x01\x01\x12\x1d\n" +
@@ -9869,7 +10330,10 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\asummary\x18\xd9\x01 \x01(\tH\bR\asummary\x88\x01\x01\x12$\n" +
 	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\tR\x05cover\x88\x01\x01\x12\"\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12@\n" +
-	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12W\n" +
+	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\n" +
+	"R\vmemberScope\x88\x01\x01\x12Q\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12W\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.ExtraI18nEntryR\textraI18n\x12]\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2:.api.shared.operations.AddFormConfRequest.SummaryI18nEntryR\vsummaryI18n\x12f\n" +
 	"\tcoverI18n\x18\xaf\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.CoverI18nEntryB\r\xbaH\n" +
@@ -9904,10 +10368,11 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\n" +
 	"\n" +
 	"\b_summaryB\b\n" +
-	"\x06_cover\"d\n" +
+	"\x06_coverB\x0e\n" +
+	"\f_memberScope\"d\n" +
 	"\x17BatchAddFormConfRequest\x12I\n" +
 	"\x04data\x18\x01 \x03(\v2).api.shared.operations.AddFormConfRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xb6\x0f\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xb7\x11\n" +
 	"\x13EditFormConfRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12!\n" +
@@ -9926,7 +10391,10 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x05cover\x18\xda\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\vR\x05cover\x88\x01\x01\x12$\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\fR\x05title\x88\x01\x01\x12@\n" +
 	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12G\n" +
-	"\x1eattachmentsIgnoreUpdateIfEmpty\x18\xe1& \x01(\bR\x1eattachmentsIgnoreUpdateIfEmpty\x12X\n" +
+	"\x1eattachmentsIgnoreUpdateIfEmpty\x18\xe1& \x01(\bR\x1eattachmentsIgnoreUpdateIfEmpty\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\rR\vmemberScope\x88\x01\x01\x12Q\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12K\n" +
+	" identityCodesIgnoreUpdateIfEmpty\x18\xa5+ \x01(\bR identityCodesIgnoreUpdateIfEmpty\x12X\n" +
 	"\textraI18n\x18\xac\x02 \x03(\v29.api.shared.operations.EditFormConfRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
 	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12^\n" +
 	"\vsummaryI18n\x18\xae\x02 \x03(\v2;.api.shared.operations.EditFormConfRequest.SummaryI18nEntryR\vsummaryI18n\x12G\n" +
@@ -9969,10 +10437,11 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"\b_summaryB\b\n" +
 	"\x06_coverB\b\n" +
-	"\x06_title\"f\n" +
+	"\x06_titleB\x0e\n" +
+	"\f_memberScope\"f\n" +
 	"\x18BatchEditFormConfRequest\x12J\n" +
 	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.EditFormConfRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x8f\x17\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x98\x19\n" +
 	"\x13ListFormConfRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12!\n" +
@@ -9994,47 +10463,52 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\fR\x06remark\x88\x01\x01\x12\x1a\n" +
 	"\x05title\x18\xdb\x01 \x01(\tH\rR\x05title\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x0eR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0fR\x0eupdaterByStaff\x88\x01\x01\x12X\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x0fR\x0eupdaterByStaff\x88\x01\x01\x12O\n" +
+	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x10R\vmemberScope\x88\x01\x01\x12%\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12X\n" +
 	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.ListFormConfRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x10R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x11R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12&\n" +
-	"\vstartDateGt\x18\xb3\x04 \x01(\x03H\x11R\vstartDateGt\x88\x01\x01\x12(\n" +
-	"\fstartDateGte\x18\xb4\x04 \x01(\x03H\x12R\fstartDateGte\x88\x01\x01\x12&\n" +
-	"\vstartDateLt\x18\xb5\x04 \x01(\x03H\x13R\vstartDateLt\x88\x01\x01\x12(\n" +
-	"\fstartDateLte\x18\xb6\x04 \x01(\x03H\x14R\fstartDateLte\x88\x01\x01\x12\"\n" +
-	"\tendDateGt\x18\xc7\x04 \x01(\x03H\x15R\tendDateGt\x88\x01\x01\x12$\n" +
+	"\vstartDateGt\x18\xb3\x04 \x01(\x03H\x12R\vstartDateGt\x88\x01\x01\x12(\n" +
+	"\fstartDateGte\x18\xb4\x04 \x01(\x03H\x13R\fstartDateGte\x88\x01\x01\x12&\n" +
+	"\vstartDateLt\x18\xb5\x04 \x01(\x03H\x14R\vstartDateLt\x88\x01\x01\x12(\n" +
+	"\fstartDateLte\x18\xb6\x04 \x01(\x03H\x15R\fstartDateLte\x88\x01\x01\x12\"\n" +
+	"\tendDateGt\x18\xc7\x04 \x01(\x03H\x16R\tendDateGt\x88\x01\x01\x12$\n" +
 	"\n" +
-	"endDateGte\x18\xc8\x04 \x01(\x03H\x16R\n" +
+	"endDateGte\x18\xc8\x04 \x01(\x03H\x17R\n" +
 	"endDateGte\x88\x01\x01\x12\"\n" +
-	"\tendDateLt\x18\xc9\x04 \x01(\x03H\x17R\tendDateLt\x88\x01\x01\x12$\n" +
+	"\tendDateLt\x18\xc9\x04 \x01(\x03H\x18R\tendDateLt\x88\x01\x01\x12$\n" +
 	"\n" +
-	"endDateLte\x18\xca\x04 \x01(\x03H\x18R\n" +
+	"endDateLte\x18\xca\x04 \x01(\x03H\x19R\n" +
 	"endDateLte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x19R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x1aR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x1bR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x1cR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x1dR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x1aR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x1bR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x1cR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x1dR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x1eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H!R\rupdateTimeLte\x88\x01\x01\x12$\n" +
 	"\n" +
-	"remarkLike\x18\xb3% \x01(\tH!R\n" +
+	"remarkLike\x18\xb3% \x01(\tH\"R\n" +
 	"remarkLike\x88\x01\x01\x12\"\n" +
-	"\ttitleLike\x18\x97& \x01(\tH\"R\ttitleLike\x88\x01\x01\x12(\n" +
-	"\ftitleNotLike\x18\x98& \x01(\tH#R\ftitleNotLike\x88\x01\x01\x122\n" +
-	"\x11creatorByStaffNot\x18\xa4& \x01(\tH$R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\ttitleLike\x18\x97& \x01(\tH#R\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH$R\ftitleNotLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH%R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
-	"\x11updaterByStaffNot\x18\xb8& \x01(\tH%R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH&R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12d\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12%\n" +
+	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
+	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
+	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12d\n" +
 	"\rtitleI18nLike\x18\xbb3 \x03(\v2=.api.shared.operations.ListFormConfRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12m\n" +
 	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2@.api.shared.operations.ListFormConfRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H&R\x04page\x88\x01\x01\x12+\n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H'R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H'R\bpageSize\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H(R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -10065,7 +10539,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\b\n" +
 	"\x06_titleB\x11\n" +
 	"\x0f_creatorByStaffB\x11\n" +
-	"\x0f_updaterByStaffB\b\n" +
+	"\x0f_updaterByStaffB\x0e\n" +
+	"\f_memberScopeB\b\n" +
 	"\x06_idNotB\x0e\n" +
 	"\f_startDateGtB\x0f\n" +
 	"\r_startDateGteB\x0e\n" +
@@ -10092,36 +10567,40 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x94\x02\n" +
+	"\t_pageSize\"\xd4\x02\n" +
 	"\x13FormDataDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
-	"\x06formID\x18\x02 \x01(\tH\x00R\x06formID\x88\x01\x01\x12\x1b\n" +
-	"\x06userID\x18\x03 \x01(\tH\x01R\x06userID\x88\x01\x01\x121\n" +
+	"\x06formID\x18\x02 \x01(\tH\x00R\x06formID\x88\x01\x01\x12\x1f\n" +
+	"\bmemberID\x18\x03 \x01(\tH\x01R\bmemberID\x88\x01\x01\x121\n" +
 	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructR\acontent\x12(\n" +
-	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12\x1f\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12'\n" +
+	"\fidentityCode\x18\x06 \x01(\tH\x02R\fidentityCode\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTimeB\t\n" +
-	"\a_formIDB\t\n" +
-	"\a_userID\"T\n" +
+	"\a_formIDB\v\n" +
+	"\t_memberIDB\x0f\n" +
+	"\r_identityCode\"T\n" +
 	"\x12FormDataMultiReply\x12>\n" +
-	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.FormDataDetailReplyR\x04data\"\xde\x01\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.FormDataDetailReplyR\x04data\"\x9e\x02\n" +
 	"\x10FormDataRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
-	"\x06formID\x18\x02 \x01(\tH\x00R\x06formID\x88\x01\x01\x12\x1b\n" +
-	"\x06userID\x18\x03 \x01(\tH\x01R\x06userID\x88\x01\x01\x12(\n" +
-	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12\x1f\n" +
+	"\x06formID\x18\x02 \x01(\tH\x00R\x06formID\x88\x01\x01\x12\x1f\n" +
+	"\bmemberID\x18\x03 \x01(\tH\x01R\bmemberID\x88\x01\x01\x12(\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12'\n" +
+	"\fidentityCode\x18\x06 \x01(\tH\x02R\fidentityCode\x88\x01\x01\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTimeB\t\n" +
-	"\a_formIDB\t\n" +
-	"\a_userID\"P\n" +
+	"\a_formIDB\v\n" +
+	"\t_memberIDB\x0f\n" +
+	"\r_identityCode\"P\n" +
 	"\x11FormDataRowsReply\x12;\n" +
 	"\x04data\x18\x01 \x03(\v2'.api.shared.operations.FormDataRowsItemR\x04data\"\xb6\x01\n" +
 	"\x11FormDataListReply\x12;\n" +
@@ -10136,40 +10615,42 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x14MultiFormDataRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xc5\b\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x85\t\n" +
 	"\x13ListFormDataRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
-	"\x06formID\x18\x02 \x01(\tH\x01R\x06formID\x88\x01\x01\x12\x1b\n" +
-	"\x06userID\x18\x03 \x01(\tH\x02R\x06userID\x88\x01\x01\x12-\n" +
-	"\x0fschemaVersionID\x18\x05 \x01(\tH\x03R\x0fschemaVersionID\x88\x01\x01\x12$\n" +
+	"\x06formID\x18\x02 \x01(\tH\x01R\x06formID\x88\x01\x01\x12\x1f\n" +
+	"\bmemberID\x18\x03 \x01(\tH\x02R\bmemberID\x88\x01\x01\x12-\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tH\x03R\x0fschemaVersionID\x88\x01\x01\x12'\n" +
+	"\fidentityCode\x18\x06 \x01(\tH\x04R\fidentityCode\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x06R\n" +
 	"updateTime\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x06R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\aR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1b\n" +
 	"\bformIDIn\x18\x9d\x04 \x03(\tR\bformIDIn\x12!\n" +
 	"\vformIDNotIn\x18\x9e\x04 \x03(\tR\vformIDNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\aR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\bR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\tR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\n" +
-	"R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\vR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\rR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0eR\rupdateTimeLte\x88\x01\x01\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x0fR\x04page\x88\x01\x01\x12+\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\bR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\tR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\n" +
+	"R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\vR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\fR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\rR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0eR\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0fR\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x10R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x10R\bpageSize\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x11R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
-	"\a_formIDB\t\n" +
-	"\a_userIDB\x12\n" +
-	"\x10_schemaVersionIDB\r\n" +
+	"\a_formIDB\v\n" +
+	"\t_memberIDB\x12\n" +
+	"\x10_schemaVersionIDB\x0f\n" +
+	"\r_identityCodeB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\b\n" +
 	"\x06_idNotB\x0f\n" +
