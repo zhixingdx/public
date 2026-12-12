@@ -30,23 +30,115 @@ var File_shared_facility_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_shared_facility_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"%shared/facility/v1/auto_service.proto\x12\x13api.shared.facility\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2y\n" +
+	"%shared/facility/v1/auto_service.proto\x12\x13api.shared.facility\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a%shared/facility/v1/auto_message.proto2\x84\x18\n" +
 	"\x14SharedFacilityManage\x12a\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"*\x82\xd3\xe4\x93\x02$\x12\"/api/shared/facility/manage/healthBT\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"*\x82\xd3\xe4\x93\x02$\x12\"/api/shared/facility/manage/health\x12\xa1\x01\n" +
+	"\x0fRestoreBuilding\x12+.api.shared.facility.RestoreBuildingRequest\x1a(.api.shared.facility.BuildingDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/facility/manage/building/restore\x12\x95\x01\n" +
+	"\vAddBuilding\x12'.api.shared.facility.AddBuildingRequest\x1a(.api.shared.facility.BuildingDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/facility/manage/building/add\x12\x98\x01\n" +
+	"\fEditBuilding\x12(.api.shared.facility.EditBuildingRequest\x1a(.api.shared.facility.BuildingDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/facility/manage/building/edit\x12\x98\x01\n" +
+	"\x0eDetailBuilding\x12'.api.shared.facility.OneBuildingRequest\x1a(.api.shared.facility.BuildingDetailReply\"3\x82\xd3\xe4\x93\x02-\x12+/api/shared/facility/manage/building/detail\x12\x97\x01\n" +
+	"\rMultiBuilding\x12).api.shared.facility.MultiBuildingRequest\x1a'.api.shared.facility.BuildingMultiReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/shared/facility/manage/building/multi\x12\x84\x01\n" +
+	"\vDelBuilding\x12).api.shared.facility.MultiBuildingRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/facility/manage/building/del\x12\x96\x01\n" +
+	"\fListBuilding\x12(.api.shared.facility.ListBuildingRequest\x1a&.api.shared.facility.BuildingListReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/facility/manage/building/list\x12\x90\x01\n" +
+	"\fDetailDevice\x12%.api.shared.facility.OneDeviceRequest\x1a&.api.shared.facility.DeviceDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/shared/facility/manage/device/detail\x12\x8f\x01\n" +
+	"\vMultiDevice\x12'.api.shared.facility.MultiDeviceRequest\x1a%.api.shared.facility.DeviceMultiReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/shared/facility/manage/device/multi\x12\x8e\x01\n" +
+	"\n" +
+	"ListDevice\x12&.api.shared.facility.ListDeviceRequest\x1a$.api.shared.facility.DeviceListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/facility/manage/device/list\x12\xa8\x01\n" +
+	"\x12DetailDevicePreReg\x12+.api.shared.facility.OneDevicePreRegRequest\x1a,.api.shared.facility.DevicePreRegDetailReply\"7\x82\xd3\xe4\x93\x021\x12//api/shared/facility/manage/devicePreReg/detail\x12\xa6\x01\n" +
+	"\x10ListDevicePreReg\x12,.api.shared.facility.ListDevicePreRegRequest\x1a*.api.shared.facility.DevicePreRegListReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/facility/manage/devicePreReg/list\x12\x91\x01\n" +
+	"\vRestoreRoom\x12'.api.shared.facility.RestoreRoomRequest\x1a$.api.shared.facility.RoomDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/facility/manage/room/restore\x12\x85\x01\n" +
+	"\aAddRoom\x12#.api.shared.facility.AddRoomRequest\x1a$.api.shared.facility.RoomDetailReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/shared/facility/manage/room/add\x12\x93\x01\n" +
+	"\fBatchAddRoom\x12(.api.shared.facility.BatchAddRoomRequest\x1a#.api.shared.facility.RoomMultiReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/facility/manage/room/batchAdd\x12\x88\x01\n" +
+	"\bEditRoom\x12$.api.shared.facility.EditRoomRequest\x1a$.api.shared.facility.RoomDetailReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/facility/manage/room/edit\x12\x88\x01\n" +
+	"\n" +
+	"DetailRoom\x12#.api.shared.facility.OneRoomRequest\x1a$.api.shared.facility.RoomDetailReply\"/\x82\xd3\xe4\x93\x02)\x12'/api/shared/facility/manage/room/detail\x12\x87\x01\n" +
+	"\tMultiRoom\x12%.api.shared.facility.MultiRoomRequest\x1a#.api.shared.facility.RoomMultiReply\".\x82\xd3\xe4\x93\x02(\x12&/api/shared/facility/manage/room/multi\x12x\n" +
+	"\aDelRoom\x12%.api.shared.facility.MultiRoomRequest\x1a\x15.api.apicommon.BigNum\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/shared/facility/manage/room/del\x12\x86\x01\n" +
+	"\bListRoom\x12$.api.shared.facility.ListRoomRequest\x1a\".api.shared.facility.RoomListReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/facility/manage/room/listBT\n" +
 	"\x13api.shared.facilityP\x01Z;github.com/zhixingdx/public/api/shared/facility/v1;facilityb\x06proto3"
 
 var file_shared_facility_v1_auto_service_proto_goTypes = []any{
-	(*emptypb.Empty)(nil), // 0: google.protobuf.Empty
-	(*v1.Bool)(nil),       // 1: api.apicommon.Bool
+	(*emptypb.Empty)(nil),           // 0: google.protobuf.Empty
+	(*RestoreBuildingRequest)(nil),  // 1: api.shared.facility.RestoreBuildingRequest
+	(*AddBuildingRequest)(nil),      // 2: api.shared.facility.AddBuildingRequest
+	(*EditBuildingRequest)(nil),     // 3: api.shared.facility.EditBuildingRequest
+	(*OneBuildingRequest)(nil),      // 4: api.shared.facility.OneBuildingRequest
+	(*MultiBuildingRequest)(nil),    // 5: api.shared.facility.MultiBuildingRequest
+	(*ListBuildingRequest)(nil),     // 6: api.shared.facility.ListBuildingRequest
+	(*OneDeviceRequest)(nil),        // 7: api.shared.facility.OneDeviceRequest
+	(*MultiDeviceRequest)(nil),      // 8: api.shared.facility.MultiDeviceRequest
+	(*ListDeviceRequest)(nil),       // 9: api.shared.facility.ListDeviceRequest
+	(*OneDevicePreRegRequest)(nil),  // 10: api.shared.facility.OneDevicePreRegRequest
+	(*ListDevicePreRegRequest)(nil), // 11: api.shared.facility.ListDevicePreRegRequest
+	(*RestoreRoomRequest)(nil),      // 12: api.shared.facility.RestoreRoomRequest
+	(*AddRoomRequest)(nil),          // 13: api.shared.facility.AddRoomRequest
+	(*BatchAddRoomRequest)(nil),     // 14: api.shared.facility.BatchAddRoomRequest
+	(*EditRoomRequest)(nil),         // 15: api.shared.facility.EditRoomRequest
+	(*OneRoomRequest)(nil),          // 16: api.shared.facility.OneRoomRequest
+	(*MultiRoomRequest)(nil),        // 17: api.shared.facility.MultiRoomRequest
+	(*ListRoomRequest)(nil),         // 18: api.shared.facility.ListRoomRequest
+	(*v1.Bool)(nil),                 // 19: api.apicommon.Bool
+	(*BuildingDetailReply)(nil),     // 20: api.shared.facility.BuildingDetailReply
+	(*BuildingMultiReply)(nil),      // 21: api.shared.facility.BuildingMultiReply
+	(*v1.BigNum)(nil),               // 22: api.apicommon.BigNum
+	(*BuildingListReply)(nil),       // 23: api.shared.facility.BuildingListReply
+	(*DeviceDetailReply)(nil),       // 24: api.shared.facility.DeviceDetailReply
+	(*DeviceMultiReply)(nil),        // 25: api.shared.facility.DeviceMultiReply
+	(*DeviceListReply)(nil),         // 26: api.shared.facility.DeviceListReply
+	(*DevicePreRegDetailReply)(nil), // 27: api.shared.facility.DevicePreRegDetailReply
+	(*DevicePreRegListReply)(nil),   // 28: api.shared.facility.DevicePreRegListReply
+	(*RoomDetailReply)(nil),         // 29: api.shared.facility.RoomDetailReply
+	(*RoomMultiReply)(nil),          // 30: api.shared.facility.RoomMultiReply
+	(*RoomListReply)(nil),           // 31: api.shared.facility.RoomListReply
 }
 var file_shared_facility_v1_auto_service_proto_depIdxs = []int32{
-	0, // 0: api.shared.facility.SharedFacilityManage.Health:input_type -> google.protobuf.Empty
-	1, // 1: api.shared.facility.SharedFacilityManage.Health:output_type -> api.apicommon.Bool
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: api.shared.facility.SharedFacilityManage.Health:input_type -> google.protobuf.Empty
+	1,  // 1: api.shared.facility.SharedFacilityManage.RestoreBuilding:input_type -> api.shared.facility.RestoreBuildingRequest
+	2,  // 2: api.shared.facility.SharedFacilityManage.AddBuilding:input_type -> api.shared.facility.AddBuildingRequest
+	3,  // 3: api.shared.facility.SharedFacilityManage.EditBuilding:input_type -> api.shared.facility.EditBuildingRequest
+	4,  // 4: api.shared.facility.SharedFacilityManage.DetailBuilding:input_type -> api.shared.facility.OneBuildingRequest
+	5,  // 5: api.shared.facility.SharedFacilityManage.MultiBuilding:input_type -> api.shared.facility.MultiBuildingRequest
+	5,  // 6: api.shared.facility.SharedFacilityManage.DelBuilding:input_type -> api.shared.facility.MultiBuildingRequest
+	6,  // 7: api.shared.facility.SharedFacilityManage.ListBuilding:input_type -> api.shared.facility.ListBuildingRequest
+	7,  // 8: api.shared.facility.SharedFacilityManage.DetailDevice:input_type -> api.shared.facility.OneDeviceRequest
+	8,  // 9: api.shared.facility.SharedFacilityManage.MultiDevice:input_type -> api.shared.facility.MultiDeviceRequest
+	9,  // 10: api.shared.facility.SharedFacilityManage.ListDevice:input_type -> api.shared.facility.ListDeviceRequest
+	10, // 11: api.shared.facility.SharedFacilityManage.DetailDevicePreReg:input_type -> api.shared.facility.OneDevicePreRegRequest
+	11, // 12: api.shared.facility.SharedFacilityManage.ListDevicePreReg:input_type -> api.shared.facility.ListDevicePreRegRequest
+	12, // 13: api.shared.facility.SharedFacilityManage.RestoreRoom:input_type -> api.shared.facility.RestoreRoomRequest
+	13, // 14: api.shared.facility.SharedFacilityManage.AddRoom:input_type -> api.shared.facility.AddRoomRequest
+	14, // 15: api.shared.facility.SharedFacilityManage.BatchAddRoom:input_type -> api.shared.facility.BatchAddRoomRequest
+	15, // 16: api.shared.facility.SharedFacilityManage.EditRoom:input_type -> api.shared.facility.EditRoomRequest
+	16, // 17: api.shared.facility.SharedFacilityManage.DetailRoom:input_type -> api.shared.facility.OneRoomRequest
+	17, // 18: api.shared.facility.SharedFacilityManage.MultiRoom:input_type -> api.shared.facility.MultiRoomRequest
+	17, // 19: api.shared.facility.SharedFacilityManage.DelRoom:input_type -> api.shared.facility.MultiRoomRequest
+	18, // 20: api.shared.facility.SharedFacilityManage.ListRoom:input_type -> api.shared.facility.ListRoomRequest
+	19, // 21: api.shared.facility.SharedFacilityManage.Health:output_type -> api.apicommon.Bool
+	20, // 22: api.shared.facility.SharedFacilityManage.RestoreBuilding:output_type -> api.shared.facility.BuildingDetailReply
+	20, // 23: api.shared.facility.SharedFacilityManage.AddBuilding:output_type -> api.shared.facility.BuildingDetailReply
+	20, // 24: api.shared.facility.SharedFacilityManage.EditBuilding:output_type -> api.shared.facility.BuildingDetailReply
+	20, // 25: api.shared.facility.SharedFacilityManage.DetailBuilding:output_type -> api.shared.facility.BuildingDetailReply
+	21, // 26: api.shared.facility.SharedFacilityManage.MultiBuilding:output_type -> api.shared.facility.BuildingMultiReply
+	22, // 27: api.shared.facility.SharedFacilityManage.DelBuilding:output_type -> api.apicommon.BigNum
+	23, // 28: api.shared.facility.SharedFacilityManage.ListBuilding:output_type -> api.shared.facility.BuildingListReply
+	24, // 29: api.shared.facility.SharedFacilityManage.DetailDevice:output_type -> api.shared.facility.DeviceDetailReply
+	25, // 30: api.shared.facility.SharedFacilityManage.MultiDevice:output_type -> api.shared.facility.DeviceMultiReply
+	26, // 31: api.shared.facility.SharedFacilityManage.ListDevice:output_type -> api.shared.facility.DeviceListReply
+	27, // 32: api.shared.facility.SharedFacilityManage.DetailDevicePreReg:output_type -> api.shared.facility.DevicePreRegDetailReply
+	28, // 33: api.shared.facility.SharedFacilityManage.ListDevicePreReg:output_type -> api.shared.facility.DevicePreRegListReply
+	29, // 34: api.shared.facility.SharedFacilityManage.RestoreRoom:output_type -> api.shared.facility.RoomDetailReply
+	29, // 35: api.shared.facility.SharedFacilityManage.AddRoom:output_type -> api.shared.facility.RoomDetailReply
+	30, // 36: api.shared.facility.SharedFacilityManage.BatchAddRoom:output_type -> api.shared.facility.RoomMultiReply
+	29, // 37: api.shared.facility.SharedFacilityManage.EditRoom:output_type -> api.shared.facility.RoomDetailReply
+	29, // 38: api.shared.facility.SharedFacilityManage.DetailRoom:output_type -> api.shared.facility.RoomDetailReply
+	30, // 39: api.shared.facility.SharedFacilityManage.MultiRoom:output_type -> api.shared.facility.RoomMultiReply
+	22, // 40: api.shared.facility.SharedFacilityManage.DelRoom:output_type -> api.apicommon.BigNum
+	31, // 41: api.shared.facility.SharedFacilityManage.ListRoom:output_type -> api.shared.facility.RoomListReply
+	21, // [21:42] is the sub-list for method output_type
+	0,  // [0:21] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_shared_facility_v1_auto_service_proto_init() }
@@ -54,6 +146,7 @@ func file_shared_facility_v1_auto_service_proto_init() {
 	if File_shared_facility_v1_auto_service_proto != nil {
 		return
 	}
+	file_shared_facility_v1_auto_message_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

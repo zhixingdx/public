@@ -41,7 +41,7 @@ ai:
   redis: true
   dependencies: {base-audit: 10012, base-iam: 10006, base-artifact: 10014, base-rag: 10013, base-static: 10004}
 facility:
-  ports: {grpc: 10113, portal: 12113}
-  employeeListener: portal
+  ports: {grpc: 10113, manage: 11113}
+  employeeListener: manage
   redis: true
   dependencies: {base-audit: 10012, base-iam: 10006, base-safe: 10003, base-tenant: 10017, base-device: 10020, base-static: 10004, base-rtc: 10008, shared-ai: 10105}

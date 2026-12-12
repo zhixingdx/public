@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-http v3.0.0
 // - protoc             (unknown)
-// source: shared/facility/v1/plus_portal_service.proto
+// source: shared/facility/v1/plus_service.proto
 
 package facility
 
@@ -19,42 +19,42 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
-const OperationSharedFacilityPortalPlusApprovePairing = "/api.shared.facility.SharedFacilityPortalPlus/ApprovePairing"
-const OperationSharedFacilityPortalPlusAssignRoomChannel = "/api.shared.facility.SharedFacilityPortalPlus/AssignRoomChannel"
-const OperationSharedFacilityPortalPlusBatchPresence = "/api.shared.facility.SharedFacilityPortalPlus/BatchPresence"
-const OperationSharedFacilityPortalPlusBeginPairing = "/api.shared.facility.SharedFacilityPortalPlus/BeginPairing"
-const OperationSharedFacilityPortalPlusCancelPreRegistration = "/api.shared.facility.SharedFacilityPortalPlus/CancelPreRegistration"
-const OperationSharedFacilityPortalPlusClaimPreRegistration = "/api.shared.facility.SharedFacilityPortalPlus/ClaimPreRegistration"
-const OperationSharedFacilityPortalPlusCloseTerminalWhiteboard = "/api.shared.facility.SharedFacilityPortalPlus/CloseTerminalWhiteboard"
-const OperationSharedFacilityPortalPlusCountOnline = "/api.shared.facility.SharedFacilityPortalPlus/CountOnline"
-const OperationSharedFacilityPortalPlusDeleteTerminal = "/api.shared.facility.SharedFacilityPortalPlus/DeleteTerminal"
-const OperationSharedFacilityPortalPlusEnrollCamera = "/api.shared.facility.SharedFacilityPortalPlus/EnrollCamera"
-const OperationSharedFacilityPortalPlusGetDeviceOverview = "/api.shared.facility.SharedFacilityPortalPlus/GetDeviceOverview"
-const OperationSharedFacilityPortalPlusGetRoomRecord = "/api.shared.facility.SharedFacilityPortalPlus/GetRoomRecord"
-const OperationSharedFacilityPortalPlusGetTerminalInfo = "/api.shared.facility.SharedFacilityPortalPlus/GetTerminalInfo"
-const OperationSharedFacilityPortalPlusHeartbeat = "/api.shared.facility.SharedFacilityPortalPlus/Heartbeat"
-const OperationSharedFacilityPortalPlusInspectCamera = "/api.shared.facility.SharedFacilityPortalPlus/InspectCamera"
-const OperationSharedFacilityPortalPlusIssueTerminalAiToken = "/api.shared.facility.SharedFacilityPortalPlus/IssueTerminalAiToken"
-const OperationSharedFacilityPortalPlusIssueTerminalRtcEndpoint = "/api.shared.facility.SharedFacilityPortalPlus/IssueTerminalRtcEndpoint"
-const OperationSharedFacilityPortalPlusIssueTerminalUploadCredential = "/api.shared.facility.SharedFacilityPortalPlus/IssueTerminalUploadCredential"
-const OperationSharedFacilityPortalPlusIssueTerminalWhiteboard = "/api.shared.facility.SharedFacilityPortalPlus/IssueTerminalWhiteboard"
-const OperationSharedFacilityPortalPlusListAccessibleBuildings = "/api.shared.facility.SharedFacilityPortalPlus/ListAccessibleBuildings"
-const OperationSharedFacilityPortalPlusListAccessibleRooms = "/api.shared.facility.SharedFacilityPortalPlus/ListAccessibleRooms"
-const OperationSharedFacilityPortalPlusListCameras = "/api.shared.facility.SharedFacilityPortalPlus/ListCameras"
-const OperationSharedFacilityPortalPlusListPartnerRooms = "/api.shared.facility.SharedFacilityPortalPlus/ListPartnerRooms"
-const OperationSharedFacilityPortalPlusListRoomChannels = "/api.shared.facility.SharedFacilityPortalPlus/ListRoomChannels"
-const OperationSharedFacilityPortalPlusListRoomDevices = "/api.shared.facility.SharedFacilityPortalPlus/ListRoomDevices"
-const OperationSharedFacilityPortalPlusListRoomRecordings = "/api.shared.facility.SharedFacilityPortalPlus/ListRoomRecordings"
-const OperationSharedFacilityPortalPlusListRoomRecords = "/api.shared.facility.SharedFacilityPortalPlus/ListRoomRecords"
-const OperationSharedFacilityPortalPlusOpenRoomLive = "/api.shared.facility.SharedFacilityPortalPlus/OpenRoomLive"
-const OperationSharedFacilityPortalPlusOpenRoomPlayback = "/api.shared.facility.SharedFacilityPortalPlus/OpenRoomPlayback"
-const OperationSharedFacilityPortalPlusPollPairing = "/api.shared.facility.SharedFacilityPortalPlus/PollPairing"
-const OperationSharedFacilityPortalPlusPreRegister = "/api.shared.facility.SharedFacilityPortalPlus/PreRegister"
-const OperationSharedFacilityPortalPlusReserveRoomRecord = "/api.shared.facility.SharedFacilityPortalPlus/ReserveRoomRecord"
-const OperationSharedFacilityPortalPlusRetireCamera = "/api.shared.facility.SharedFacilityPortalPlus/RetireCamera"
-const OperationSharedFacilityPortalPlusSaveTerminal = "/api.shared.facility.SharedFacilityPortalPlus/SaveTerminal"
+const OperationSharedFacilityManagePlusApprovePairing = "/api.shared.facility.SharedFacilityManagePlus/ApprovePairing"
+const OperationSharedFacilityManagePlusAssignRoomChannel = "/api.shared.facility.SharedFacilityManagePlus/AssignRoomChannel"
+const OperationSharedFacilityManagePlusBatchPresence = "/api.shared.facility.SharedFacilityManagePlus/BatchPresence"
+const OperationSharedFacilityManagePlusBeginPairing = "/api.shared.facility.SharedFacilityManagePlus/BeginPairing"
+const OperationSharedFacilityManagePlusCancelPreRegistration = "/api.shared.facility.SharedFacilityManagePlus/CancelPreRegistration"
+const OperationSharedFacilityManagePlusClaimPreRegistration = "/api.shared.facility.SharedFacilityManagePlus/ClaimPreRegistration"
+const OperationSharedFacilityManagePlusCloseTerminalWhiteboard = "/api.shared.facility.SharedFacilityManagePlus/CloseTerminalWhiteboard"
+const OperationSharedFacilityManagePlusCountOnline = "/api.shared.facility.SharedFacilityManagePlus/CountOnline"
+const OperationSharedFacilityManagePlusDeleteTerminal = "/api.shared.facility.SharedFacilityManagePlus/DeleteTerminal"
+const OperationSharedFacilityManagePlusEnrollCamera = "/api.shared.facility.SharedFacilityManagePlus/EnrollCamera"
+const OperationSharedFacilityManagePlusGetDeviceOverview = "/api.shared.facility.SharedFacilityManagePlus/GetDeviceOverview"
+const OperationSharedFacilityManagePlusGetRoomRecord = "/api.shared.facility.SharedFacilityManagePlus/GetRoomRecord"
+const OperationSharedFacilityManagePlusGetTerminalInfo = "/api.shared.facility.SharedFacilityManagePlus/GetTerminalInfo"
+const OperationSharedFacilityManagePlusHeartbeat = "/api.shared.facility.SharedFacilityManagePlus/Heartbeat"
+const OperationSharedFacilityManagePlusInspectCamera = "/api.shared.facility.SharedFacilityManagePlus/InspectCamera"
+const OperationSharedFacilityManagePlusIssueTerminalAiToken = "/api.shared.facility.SharedFacilityManagePlus/IssueTerminalAiToken"
+const OperationSharedFacilityManagePlusIssueTerminalRtcEndpoint = "/api.shared.facility.SharedFacilityManagePlus/IssueTerminalRtcEndpoint"
+const OperationSharedFacilityManagePlusIssueTerminalUploadCredential = "/api.shared.facility.SharedFacilityManagePlus/IssueTerminalUploadCredential"
+const OperationSharedFacilityManagePlusIssueTerminalWhiteboard = "/api.shared.facility.SharedFacilityManagePlus/IssueTerminalWhiteboard"
+const OperationSharedFacilityManagePlusListAccessibleBuildings = "/api.shared.facility.SharedFacilityManagePlus/ListAccessibleBuildings"
+const OperationSharedFacilityManagePlusListAccessibleRooms = "/api.shared.facility.SharedFacilityManagePlus/ListAccessibleRooms"
+const OperationSharedFacilityManagePlusListCameras = "/api.shared.facility.SharedFacilityManagePlus/ListCameras"
+const OperationSharedFacilityManagePlusListPartnerRooms = "/api.shared.facility.SharedFacilityManagePlus/ListPartnerRooms"
+const OperationSharedFacilityManagePlusListRoomChannels = "/api.shared.facility.SharedFacilityManagePlus/ListRoomChannels"
+const OperationSharedFacilityManagePlusListRoomDevices = "/api.shared.facility.SharedFacilityManagePlus/ListRoomDevices"
+const OperationSharedFacilityManagePlusListRoomRecordings = "/api.shared.facility.SharedFacilityManagePlus/ListRoomRecordings"
+const OperationSharedFacilityManagePlusListRoomRecords = "/api.shared.facility.SharedFacilityManagePlus/ListRoomRecords"
+const OperationSharedFacilityManagePlusOpenRoomLive = "/api.shared.facility.SharedFacilityManagePlus/OpenRoomLive"
+const OperationSharedFacilityManagePlusOpenRoomPlayback = "/api.shared.facility.SharedFacilityManagePlus/OpenRoomPlayback"
+const OperationSharedFacilityManagePlusPollPairing = "/api.shared.facility.SharedFacilityManagePlus/PollPairing"
+const OperationSharedFacilityManagePlusPreRegister = "/api.shared.facility.SharedFacilityManagePlus/PreRegister"
+const OperationSharedFacilityManagePlusReserveRoomRecord = "/api.shared.facility.SharedFacilityManagePlus/ReserveRoomRecord"
+const OperationSharedFacilityManagePlusRetireCamera = "/api.shared.facility.SharedFacilityManagePlus/RetireCamera"
+const OperationSharedFacilityManagePlusSaveTerminal = "/api.shared.facility.SharedFacilityManagePlus/SaveTerminal"
 
-type SharedFacilityPortalPlusHTTPServer interface {
+type SharedFacilityManagePlusHTTPServer interface {
 	// ApprovePairing 员工扫码并选择本租户终端
 	ApprovePairing(context.Context, *ApprovePairingRequest) (*emptypb.Empty, error)
 	// AssignRoomChannel 分配通道到房间或解除分配
@@ -78,6 +78,7 @@ type SharedFacilityPortalPlusHTTPServer interface {
 	// GetDeviceOverview 按台账筛选条件统计设备状态
 	GetDeviceOverview(context.Context, *InventoryFilter) (*InventoryStats, error)
 	// GetRoomRecord 查询录像结果并领取临时下载地址
+	// gRPC：受信业务查询自己提交的录像及临时下载地址。
 	GetRoomRecord(context.Context, *TerminalKey) (*RoomRecordInfo, error)
 	// GetTerminalInfo [免鉴权] 凭设备会话读取本机台账与房间
 	GetTerminalInfo(context.Context, *HeartbeatRequest) (*TerminalInfo, error)
@@ -94,22 +95,28 @@ type SharedFacilityPortalPlusHTTPServer interface {
 	// IssueTerminalWhiteboard [免鉴权] 凭设备会话开启或续签本机独立白板协作房短期凭证
 	IssueTerminalWhiteboard(context.Context, *TerminalWhiteboardRequest) (*TerminalWhiteboardReply, error)
 	// ListAccessibleBuildings 查询可访问单位的已启用建筑
+	// gRPC：受信业务查询当前租户可访问的建筑目录。
 	ListAccessibleBuildings(context.Context, *LocationQuery) (*LocationPage, error)
 	// ListAccessibleRooms 查询可访问单位的已启用场地
+	// gRPC：受信业务查询当前租户可访问的房间目录。
 	ListAccessibleRooms(context.Context, *LocationQuery) (*LocationPage, error)
 	// ListCameras 查询本租户摄像头台账
 	ListCameras(context.Context, *FacilityPage) (*CameraPage, error)
 	// ListPartnerRooms [免鉴权] 凭设备会话查询直接协作单位场地
 	ListPartnerRooms(context.Context, *PartnerRoomRequest) (*LocationPage, error)
 	// ListRoomChannels 查询房间已分配的视频通道
+	// gRPC：受信业务按可访问单位查询指定房间已分配的视频通道目录。
 	ListRoomChannels(context.Context, *RoomChannelsRequest) (*RoomChannelPage, error)
 	// ListRoomDevices 查询房间设备明细及在线状态
+	// gRPC：受信业务按可访问单位查询指定房间内的设备明细及在线状态。
 	ListRoomDevices(context.Context, *InventoryQuery) (*InventoryPage, error)
 	// ListRoomRecordings 查询房间通道录像时间线
 	ListRoomRecordings(context.Context, *RoomVideoWindow) (*v1.RecordingTimeline, error)
 	// ListRoomRecords 查询房间录像任务
+	// gRPC：受信业务按业务对象分页找回录像任务。
 	ListRoomRecords(context.Context, *RoomRecordQuery) (*RoomRecordPage, error)
 	// OpenRoomLive 巡查房间实时画面
+	// gRPC：受信业务按可访问单位打开指定房间通道的实时直播流。
 	OpenRoomLive(context.Context, *RoomChannelSelection) (*v1.PlaybackReply, error)
 	// OpenRoomPlayback 播放房间通道的指定时段
 	OpenRoomPlayback(context.Context, *RoomVideoWindow) (*v1.PlaybackReply, error)
@@ -118,6 +125,7 @@ type SharedFacilityPortalPlusHTTPServer interface {
 	// PreRegister 按品牌和硬件标识预登记
 	PreRegister(context.Context, *PreRegisterRequest) (*TerminalKey, error)
 	// ReserveRoomRecord 预约或导出房间录像
+	// gRPC：受信业务按自己的 BizCall 预约设备端或云端录像。
 	ReserveRoomRecord(context.Context, *ReserveRoomRecordRequest) (*RoomRecordInfo, error)
 	// RetireCamera 退役并解绑摄像头
 	RetireCamera(context.Context, *TerminalKey) (*emptypb.Empty, error)
@@ -125,127 +133,51 @@ type SharedFacilityPortalPlusHTTPServer interface {
 	SaveTerminal(context.Context, *SaveTerminalRequest) (*TerminalKey, error)
 }
 
-func RegisterSharedFacilityPortalPlusHTTPServer(s *http.Server, srv SharedFacilityPortalPlusHTTPServer) {
+func RegisterSharedFacilityManagePlusHTTPServer(s *http.Server, srv SharedFacilityManagePlusHTTPServer) {
 	r := s.Route("/")
-	r.Handle("POST", "/api/shared/facility/portal/device/save", _SharedFacilityPortalPlus_SaveTerminal0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/device/delete", _SharedFacilityPortalPlus_DeleteTerminal0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/preRegistration/create", _SharedFacilityPortalPlus_PreRegister0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/preRegistration/cancel", _SharedFacilityPortalPlus_CancelPreRegistration0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/pairing/begin", _SharedFacilityPortalPlus_BeginPairing0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/pairing/approve", _SharedFacilityPortalPlus_ApprovePairing0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/pairing/poll", _SharedFacilityPortalPlus_PollPairing0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/preRegistration/claim", _SharedFacilityPortalPlus_ClaimPreRegistration0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/terminal/heartbeat", _SharedFacilityPortalPlus_Heartbeat0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/online/count", _SharedFacilityPortalPlus_CountOnline0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/online/batch", _SharedFacilityPortalPlus_BatchPresence0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/camera/enroll", _SharedFacilityPortalPlus_EnrollCamera0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/camera/list", _SharedFacilityPortalPlus_ListCameras0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/camera/inspect", _SharedFacilityPortalPlus_InspectCamera0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/camera/retire", _SharedFacilityPortalPlus_RetireCamera0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/camera/assign", _SharedFacilityPortalPlus_AssignRoomChannel0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/room/channels", _SharedFacilityPortalPlus_ListRoomChannels0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/room/live", _SharedFacilityPortalPlus_OpenRoomLive0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/room/recordings", _SharedFacilityPortalPlus_ListRoomRecordings0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/room/playback", _SharedFacilityPortalPlus_OpenRoomPlayback0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/record/reserve", _SharedFacilityPortalPlus_ReserveRoomRecord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/record/detail", _SharedFacilityPortalPlus_GetRoomRecord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/record/list", _SharedFacilityPortalPlus_ListRoomRecords0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/room/accessible", _SharedFacilityPortalPlus_ListAccessibleRooms0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/building/accessible", _SharedFacilityPortalPlus_ListAccessibleBuildings0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/terminal/self", _SharedFacilityPortalPlus_GetTerminalInfo0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/terminal/partnerRooms", _SharedFacilityPortalPlus_ListPartnerRooms0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/room/devices", _SharedFacilityPortalPlus_ListRoomDevices0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/device/overview", _SharedFacilityPortalPlus_GetDeviceOverview0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/terminal/aiToken", _SharedFacilityPortalPlus_IssueTerminalAiToken0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/terminal/uploadCredential", _SharedFacilityPortalPlus_IssueTerminalUploadCredential0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/terminal/rtcEndpoint", _SharedFacilityPortalPlus_IssueTerminalRtcEndpoint0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/terminal/whiteboard/issue", _SharedFacilityPortalPlus_IssueTerminalWhiteboard0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/facility/portal/terminal/whiteboard/close", _SharedFacilityPortalPlus_CloseTerminalWhiteboard0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/pairing/begin", _SharedFacilityManagePlus_BeginPairing0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/pairing/poll", _SharedFacilityManagePlus_PollPairing0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/preRegistration/claim", _SharedFacilityManagePlus_ClaimPreRegistration0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/terminal/heartbeat", _SharedFacilityManagePlus_Heartbeat0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/terminal/self", _SharedFacilityManagePlus_GetTerminalInfo0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/terminal/partnerRooms", _SharedFacilityManagePlus_ListPartnerRooms0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/terminal/aiToken", _SharedFacilityManagePlus_IssueTerminalAiToken0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/terminal/uploadCredential", _SharedFacilityManagePlus_IssueTerminalUploadCredential0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/terminal/rtcEndpoint", _SharedFacilityManagePlus_IssueTerminalRtcEndpoint0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/terminal/whiteboard/issue", _SharedFacilityManagePlus_IssueTerminalWhiteboard0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/terminal/whiteboard/close", _SharedFacilityManagePlus_CloseTerminalWhiteboard0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/pairing/approve", _SharedFacilityManagePlus_ApprovePairing0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/record/reserve", _SharedFacilityManagePlus_ReserveRoomRecord0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/record/detail", _SharedFacilityManagePlus_GetRoomRecord0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/record/list", _SharedFacilityManagePlus_ListRoomRecords0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/room/accessible", _SharedFacilityManagePlus_ListAccessibleRooms0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/building/accessible", _SharedFacilityManagePlus_ListAccessibleBuildings0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/room/devices", _SharedFacilityManagePlus_ListRoomDevices0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/room/live", _SharedFacilityManagePlus_OpenRoomLive0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/room/channels", _SharedFacilityManagePlus_ListRoomChannels0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/device/save", _SharedFacilityManagePlus_SaveTerminal0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/device/delete", _SharedFacilityManagePlus_DeleteTerminal0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/preRegistration/create", _SharedFacilityManagePlus_PreRegister0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/preRegistration/cancel", _SharedFacilityManagePlus_CancelPreRegistration0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/online/count", _SharedFacilityManagePlus_CountOnline0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/online/batch", _SharedFacilityManagePlus_BatchPresence0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/camera/enroll", _SharedFacilityManagePlus_EnrollCamera0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/camera/list", _SharedFacilityManagePlus_ListCameras0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/camera/inspect", _SharedFacilityManagePlus_InspectCamera0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/camera/retire", _SharedFacilityManagePlus_RetireCamera0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/camera/assign", _SharedFacilityManagePlus_AssignRoomChannel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/room/recordings", _SharedFacilityManagePlus_ListRoomRecordings0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/room/playback", _SharedFacilityManagePlus_OpenRoomPlayback0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/device/overview", _SharedFacilityManagePlus_GetDeviceOverview0_HTTP_Handler(srv))
 }
 
-func _SharedFacilityPortalPlus_SaveTerminal0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in SaveTerminalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusSaveTerminal)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SaveTerminal(ctx, req.(*SaveTerminalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TerminalKey)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_DeleteTerminal0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in TerminalKey
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusDeleteTerminal)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DeleteTerminal(ctx, req.(*TerminalKey))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*emptypb.Empty)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_PreRegister0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in PreRegisterRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusPreRegister)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.PreRegister(ctx, req.(*PreRegisterRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TerminalKey)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_CancelPreRegistration0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in TerminalKey
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusCancelPreRegistration)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CancelPreRegistration(ctx, req.(*TerminalKey))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*emptypb.Empty)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_BeginPairing0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedFacilityManagePlus_BeginPairing0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in emptypb.Empty
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusBeginPairing)
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusBeginPairing)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.BeginPairing(ctx, req.(*emptypb.Empty))
 		})
@@ -258,32 +190,13 @@ func _SharedFacilityPortalPlus_BeginPairing0_HTTP_Handler(srv SharedFacilityPort
 	}
 }
 
-func _SharedFacilityPortalPlus_ApprovePairing0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ApprovePairingRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusApprovePairing)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ApprovePairing(ctx, req.(*ApprovePairingRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*emptypb.Empty)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_PollPairing0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedFacilityManagePlus_PollPairing0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PollPairingRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusPollPairing)
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusPollPairing)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.PollPairing(ctx, req.(*PollPairingRequest))
 		})
@@ -296,13 +209,13 @@ func _SharedFacilityPortalPlus_PollPairing0_HTTP_Handler(srv SharedFacilityPorta
 	}
 }
 
-func _SharedFacilityPortalPlus_ClaimPreRegistration0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedFacilityManagePlus_ClaimPreRegistration0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ClaimRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusClaimPreRegistration)
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusClaimPreRegistration)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ClaimPreRegistration(ctx, req.(*ClaimRequest))
 		})
@@ -315,13 +228,13 @@ func _SharedFacilityPortalPlus_ClaimPreRegistration0_HTTP_Handler(srv SharedFaci
 	}
 }
 
-func _SharedFacilityPortalPlus_Heartbeat0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedFacilityManagePlus_Heartbeat0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in HeartbeatRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusHeartbeat)
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusHeartbeat)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.Heartbeat(ctx, req.(*HeartbeatRequest))
 		})
@@ -334,317 +247,13 @@ func _SharedFacilityPortalPlus_Heartbeat0_HTTP_Handler(srv SharedFacilityPortalP
 	}
 }
 
-func _SharedFacilityPortalPlus_CountOnline0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OnlineSelection
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusCountOnline)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountOnline(ctx, req.(*OnlineSelection))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.CountOnlineDevicesReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_BatchPresence0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in DeviceSelection
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusBatchPresence)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.BatchPresence(ctx, req.(*DeviceSelection))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BatchGetDevicePresenceReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_EnrollCamera0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EnrollCameraRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusEnrollCamera)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnrollCamera(ctx, req.(*EnrollCameraRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CameraAccess)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_ListCameras0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in FacilityPage
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusListCameras)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListCameras(ctx, req.(*FacilityPage))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CameraPage)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_InspectCamera0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in TerminalKey
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusInspectCamera)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.InspectCamera(ctx, req.(*TerminalKey))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CameraInventory)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_RetireCamera0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in TerminalKey
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusRetireCamera)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RetireCamera(ctx, req.(*TerminalKey))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*emptypb.Empty)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_AssignRoomChannel0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AssignChannelRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusAssignRoomChannel)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AssignRoomChannel(ctx, req.(*AssignChannelRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*emptypb.Empty)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_ListRoomChannels0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RoomChannelsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusListRoomChannels)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListRoomChannels(ctx, req.(*RoomChannelsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*RoomChannelPage)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_OpenRoomLive0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RoomChannelSelection
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusOpenRoomLive)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.OpenRoomLive(ctx, req.(*RoomChannelSelection))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.PlaybackReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_ListRoomRecordings0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RoomVideoWindow
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusListRoomRecordings)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListRoomRecordings(ctx, req.(*RoomVideoWindow))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.RecordingTimeline)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_OpenRoomPlayback0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RoomVideoWindow
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusOpenRoomPlayback)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.OpenRoomPlayback(ctx, req.(*RoomVideoWindow))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.PlaybackReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_ReserveRoomRecord0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ReserveRoomRecordRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusReserveRoomRecord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ReserveRoomRecord(ctx, req.(*ReserveRoomRecordRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*RoomRecordInfo)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_GetRoomRecord0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in TerminalKey
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusGetRoomRecord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetRoomRecord(ctx, req.(*TerminalKey))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*RoomRecordInfo)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_ListRoomRecords0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RoomRecordQuery
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusListRoomRecords)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListRoomRecords(ctx, req.(*RoomRecordQuery))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*RoomRecordPage)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_ListAccessibleRooms0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in LocationQuery
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusListAccessibleRooms)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListAccessibleRooms(ctx, req.(*LocationQuery))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*LocationPage)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_ListAccessibleBuildings0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in LocationQuery
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusListAccessibleBuildings)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListAccessibleBuildings(ctx, req.(*LocationQuery))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*LocationPage)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_GetTerminalInfo0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedFacilityManagePlus_GetTerminalInfo0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in HeartbeatRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusGetTerminalInfo)
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusGetTerminalInfo)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.GetTerminalInfo(ctx, req.(*HeartbeatRequest))
 		})
@@ -657,13 +266,13 @@ func _SharedFacilityPortalPlus_GetTerminalInfo0_HTTP_Handler(srv SharedFacilityP
 	}
 }
 
-func _SharedFacilityPortalPlus_ListPartnerRooms0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedFacilityManagePlus_ListPartnerRooms0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in PartnerRoomRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusListPartnerRooms)
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusListPartnerRooms)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.ListPartnerRooms(ctx, req.(*PartnerRoomRequest))
 		})
@@ -676,51 +285,13 @@ func _SharedFacilityPortalPlus_ListPartnerRooms0_HTTP_Handler(srv SharedFacility
 	}
 }
 
-func _SharedFacilityPortalPlus_ListRoomDevices0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in InventoryQuery
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusListRoomDevices)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListRoomDevices(ctx, req.(*InventoryQuery))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*InventoryPage)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_GetDeviceOverview0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in InventoryFilter
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusGetDeviceOverview)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetDeviceOverview(ctx, req.(*InventoryFilter))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*InventoryStats)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedFacilityPortalPlus_IssueTerminalAiToken0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedFacilityManagePlus_IssueTerminalAiToken0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in TerminalAiTokenRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusIssueTerminalAiToken)
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusIssueTerminalAiToken)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.IssueTerminalAiToken(ctx, req.(*TerminalAiTokenRequest))
 		})
@@ -733,13 +304,13 @@ func _SharedFacilityPortalPlus_IssueTerminalAiToken0_HTTP_Handler(srv SharedFaci
 	}
 }
 
-func _SharedFacilityPortalPlus_IssueTerminalUploadCredential0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedFacilityManagePlus_IssueTerminalUploadCredential0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in TerminalUploadCredentialRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusIssueTerminalUploadCredential)
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusIssueTerminalUploadCredential)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.IssueTerminalUploadCredential(ctx, req.(*TerminalUploadCredentialRequest))
 		})
@@ -752,13 +323,13 @@ func _SharedFacilityPortalPlus_IssueTerminalUploadCredential0_HTTP_Handler(srv S
 	}
 }
 
-func _SharedFacilityPortalPlus_IssueTerminalRtcEndpoint0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedFacilityManagePlus_IssueTerminalRtcEndpoint0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in TerminalRtcEndpointRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusIssueTerminalRtcEndpoint)
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusIssueTerminalRtcEndpoint)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.IssueTerminalRtcEndpoint(ctx, req.(*TerminalRtcEndpointRequest))
 		})
@@ -771,13 +342,13 @@ func _SharedFacilityPortalPlus_IssueTerminalRtcEndpoint0_HTTP_Handler(srv Shared
 	}
 }
 
-func _SharedFacilityPortalPlus_IssueTerminalWhiteboard0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedFacilityManagePlus_IssueTerminalWhiteboard0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in TerminalWhiteboardRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusIssueTerminalWhiteboard)
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusIssueTerminalWhiteboard)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.IssueTerminalWhiteboard(ctx, req.(*TerminalWhiteboardRequest))
 		})
@@ -790,13 +361,13 @@ func _SharedFacilityPortalPlus_IssueTerminalWhiteboard0_HTTP_Handler(srv SharedF
 	}
 }
 
-func _SharedFacilityPortalPlus_CloseTerminalWhiteboard0_HTTP_Handler(srv SharedFacilityPortalPlusHTTPServer) func(ctx http.Context) error {
+func _SharedFacilityManagePlus_CloseTerminalWhiteboard0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in CloseTerminalWhiteboardRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedFacilityPortalPlusCloseTerminalWhiteboard)
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusCloseTerminalWhiteboard)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.CloseTerminalWhiteboard(ctx, req.(*CloseTerminalWhiteboardRequest))
 		})
@@ -809,7 +380,444 @@ func _SharedFacilityPortalPlus_CloseTerminalWhiteboard0_HTTP_Handler(srv SharedF
 	}
 }
 
-type SharedFacilityPortalPlusHTTPClient interface {
+func _SharedFacilityManagePlus_ApprovePairing0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ApprovePairingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusApprovePairing)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ApprovePairing(ctx, req.(*ApprovePairingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_ReserveRoomRecord0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReserveRoomRecordRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusReserveRoomRecord)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReserveRoomRecord(ctx, req.(*ReserveRoomRecordRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RoomRecordInfo)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_GetRoomRecord0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in TerminalKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusGetRoomRecord)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetRoomRecord(ctx, req.(*TerminalKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RoomRecordInfo)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_ListRoomRecords0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RoomRecordQuery
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusListRoomRecords)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListRoomRecords(ctx, req.(*RoomRecordQuery))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RoomRecordPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_ListAccessibleRooms0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in LocationQuery
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusListAccessibleRooms)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListAccessibleRooms(ctx, req.(*LocationQuery))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*LocationPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_ListAccessibleBuildings0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in LocationQuery
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusListAccessibleBuildings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListAccessibleBuildings(ctx, req.(*LocationQuery))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*LocationPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_ListRoomDevices0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in InventoryQuery
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusListRoomDevices)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListRoomDevices(ctx, req.(*InventoryQuery))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*InventoryPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_OpenRoomLive0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RoomChannelSelection
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusOpenRoomLive)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.OpenRoomLive(ctx, req.(*RoomChannelSelection))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.PlaybackReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_ListRoomChannels0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RoomChannelsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusListRoomChannels)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListRoomChannels(ctx, req.(*RoomChannelsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RoomChannelPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_SaveTerminal0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SaveTerminalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusSaveTerminal)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveTerminal(ctx, req.(*SaveTerminalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TerminalKey)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_DeleteTerminal0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in TerminalKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusDeleteTerminal)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeleteTerminal(ctx, req.(*TerminalKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_PreRegister0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreRegisterRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusPreRegister)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreRegister(ctx, req.(*PreRegisterRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TerminalKey)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_CancelPreRegistration0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in TerminalKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusCancelPreRegistration)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CancelPreRegistration(ctx, req.(*TerminalKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_CountOnline0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OnlineSelection
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusCountOnline)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountOnline(ctx, req.(*OnlineSelection))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.CountOnlineDevicesReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_BatchPresence0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DeviceSelection
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusBatchPresence)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchPresence(ctx, req.(*DeviceSelection))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BatchGetDevicePresenceReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_EnrollCamera0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EnrollCameraRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusEnrollCamera)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnrollCamera(ctx, req.(*EnrollCameraRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CameraAccess)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_ListCameras0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in FacilityPage
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusListCameras)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListCameras(ctx, req.(*FacilityPage))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CameraPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_InspectCamera0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in TerminalKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusInspectCamera)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.InspectCamera(ctx, req.(*TerminalKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CameraInventory)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_RetireCamera0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in TerminalKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusRetireCamera)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RetireCamera(ctx, req.(*TerminalKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_AssignRoomChannel0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AssignChannelRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusAssignRoomChannel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AssignRoomChannel(ctx, req.(*AssignChannelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_ListRoomRecordings0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RoomVideoWindow
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusListRoomRecordings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListRoomRecordings(ctx, req.(*RoomVideoWindow))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.RecordingTimeline)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_OpenRoomPlayback0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RoomVideoWindow
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusOpenRoomPlayback)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.OpenRoomPlayback(ctx, req.(*RoomVideoWindow))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.PlaybackReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManagePlus_GetDeviceOverview0_HTTP_Handler(srv SharedFacilityManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in InventoryFilter
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManagePlusGetDeviceOverview)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetDeviceOverview(ctx, req.(*InventoryFilter))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*InventoryStats)
+		return ctx.Result(200, reply)
+	}
+}
+
+type SharedFacilityManagePlusHTTPClient interface {
 	// ApprovePairing 员工扫码并选择本租户终端
 	ApprovePairing(ctx context.Context, req *ApprovePairingRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// AssignRoomChannel 分配通道到房间或解除分配
@@ -833,6 +841,7 @@ type SharedFacilityPortalPlusHTTPClient interface {
 	// GetDeviceOverview 按台账筛选条件统计设备状态
 	GetDeviceOverview(ctx context.Context, req *InventoryFilter, opts ...http.CallOption) (rsp *InventoryStats, err error)
 	// GetRoomRecord 查询录像结果并领取临时下载地址
+	// gRPC：受信业务查询自己提交的录像及临时下载地址。
 	GetRoomRecord(ctx context.Context, req *TerminalKey, opts ...http.CallOption) (rsp *RoomRecordInfo, err error)
 	// GetTerminalInfo [免鉴权] 凭设备会话读取本机台账与房间
 	GetTerminalInfo(ctx context.Context, req *HeartbeatRequest, opts ...http.CallOption) (rsp *TerminalInfo, err error)
@@ -849,22 +858,28 @@ type SharedFacilityPortalPlusHTTPClient interface {
 	// IssueTerminalWhiteboard [免鉴权] 凭设备会话开启或续签本机独立白板协作房短期凭证
 	IssueTerminalWhiteboard(ctx context.Context, req *TerminalWhiteboardRequest, opts ...http.CallOption) (rsp *TerminalWhiteboardReply, err error)
 	// ListAccessibleBuildings 查询可访问单位的已启用建筑
+	// gRPC：受信业务查询当前租户可访问的建筑目录。
 	ListAccessibleBuildings(ctx context.Context, req *LocationQuery, opts ...http.CallOption) (rsp *LocationPage, err error)
 	// ListAccessibleRooms 查询可访问单位的已启用场地
+	// gRPC：受信业务查询当前租户可访问的房间目录。
 	ListAccessibleRooms(ctx context.Context, req *LocationQuery, opts ...http.CallOption) (rsp *LocationPage, err error)
 	// ListCameras 查询本租户摄像头台账
 	ListCameras(ctx context.Context, req *FacilityPage, opts ...http.CallOption) (rsp *CameraPage, err error)
 	// ListPartnerRooms [免鉴权] 凭设备会话查询直接协作单位场地
 	ListPartnerRooms(ctx context.Context, req *PartnerRoomRequest, opts ...http.CallOption) (rsp *LocationPage, err error)
 	// ListRoomChannels 查询房间已分配的视频通道
+	// gRPC：受信业务按可访问单位查询指定房间已分配的视频通道目录。
 	ListRoomChannels(ctx context.Context, req *RoomChannelsRequest, opts ...http.CallOption) (rsp *RoomChannelPage, err error)
 	// ListRoomDevices 查询房间设备明细及在线状态
+	// gRPC：受信业务按可访问单位查询指定房间内的设备明细及在线状态。
 	ListRoomDevices(ctx context.Context, req *InventoryQuery, opts ...http.CallOption) (rsp *InventoryPage, err error)
 	// ListRoomRecordings 查询房间通道录像时间线
 	ListRoomRecordings(ctx context.Context, req *RoomVideoWindow, opts ...http.CallOption) (rsp *v1.RecordingTimeline, err error)
 	// ListRoomRecords 查询房间录像任务
+	// gRPC：受信业务按业务对象分页找回录像任务。
 	ListRoomRecords(ctx context.Context, req *RoomRecordQuery, opts ...http.CallOption) (rsp *RoomRecordPage, err error)
 	// OpenRoomLive 巡查房间实时画面
+	// gRPC：受信业务按可访问单位打开指定房间通道的实时直播流。
 	OpenRoomLive(ctx context.Context, req *RoomChannelSelection, opts ...http.CallOption) (rsp *v1.PlaybackReply, err error)
 	// OpenRoomPlayback 播放房间通道的指定时段
 	OpenRoomPlayback(ctx context.Context, req *RoomVideoWindow, opts ...http.CallOption) (rsp *v1.PlaybackReply, err error)
@@ -873,6 +888,7 @@ type SharedFacilityPortalPlusHTTPClient interface {
 	// PreRegister 按品牌和硬件标识预登记
 	PreRegister(ctx context.Context, req *PreRegisterRequest, opts ...http.CallOption) (rsp *TerminalKey, err error)
 	// ReserveRoomRecord 预约或导出房间录像
+	// gRPC：受信业务按自己的 BizCall 预约设备端或云端录像。
 	ReserveRoomRecord(ctx context.Context, req *ReserveRoomRecordRequest, opts ...http.CallOption) (rsp *RoomRecordInfo, err error)
 	// RetireCamera 退役并解绑摄像头
 	RetireCamera(ctx context.Context, req *TerminalKey, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
@@ -880,23 +896,23 @@ type SharedFacilityPortalPlusHTTPClient interface {
 	SaveTerminal(ctx context.Context, req *SaveTerminalRequest, opts ...http.CallOption) (rsp *TerminalKey, err error)
 }
 
-type SharedFacilityPortalPlusHTTPClientImpl struct {
+type SharedFacilityManagePlusHTTPClientImpl struct {
 	cc *http.Client
 }
 
-func NewSharedFacilityPortalPlusHTTPClient(client *http.Client) SharedFacilityPortalPlusHTTPClient {
-	return &SharedFacilityPortalPlusHTTPClientImpl{client}
+func NewSharedFacilityManagePlusHTTPClient(client *http.Client) SharedFacilityManagePlusHTTPClient {
+	return &SharedFacilityManagePlusHTTPClientImpl{client}
 }
 
 // ApprovePairing 员工扫码并选择本租户终端
-func (c *SharedFacilityPortalPlusHTTPClientImpl) ApprovePairing(ctx context.Context, in *ApprovePairingRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) ApprovePairing(ctx context.Context, in *ApprovePairingRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
-	pattern := "/api/shared/facility/portal/pairing/approve"
+	pattern := "/api/shared/facility/manage/pairing/approve"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusApprovePairing),
+		http.Operation(OperationSharedFacilityManagePlusApprovePairing),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -907,14 +923,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) ApprovePairing(ctx context.Cont
 }
 
 // AssignRoomChannel 分配通道到房间或解除分配
-func (c *SharedFacilityPortalPlusHTTPClientImpl) AssignRoomChannel(ctx context.Context, in *AssignChannelRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) AssignRoomChannel(ctx context.Context, in *AssignChannelRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
-	pattern := "/api/shared/facility/portal/camera/assign"
+	pattern := "/api/shared/facility/manage/camera/assign"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusAssignRoomChannel),
+		http.Operation(OperationSharedFacilityManagePlusAssignRoomChannel),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -925,14 +941,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) AssignRoomChannel(ctx context.C
 }
 
 // BatchPresence 批量查台账终端在线状态
-func (c *SharedFacilityPortalPlusHTTPClientImpl) BatchPresence(ctx context.Context, in *DeviceSelection, opts ...http.CallOption) (*v1.BatchGetDevicePresenceReply, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) BatchPresence(ctx context.Context, in *DeviceSelection, opts ...http.CallOption) (*v1.BatchGetDevicePresenceReply, error) {
 	var out v1.BatchGetDevicePresenceReply
-	pattern := "/api/shared/facility/portal/online/batch"
+	pattern := "/api/shared/facility/manage/online/batch"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusBatchPresence),
+		http.Operation(OperationSharedFacilityManagePlusBatchPresence),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -943,14 +959,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) BatchPresence(ctx context.Conte
 }
 
 // BeginPairing [免鉴权] 终端发起短时扫码申请
-func (c *SharedFacilityPortalPlusHTTPClientImpl) BeginPairing(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*PairingCode, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) BeginPairing(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*PairingCode, error) {
 	var out PairingCode
-	pattern := "/api/shared/facility/portal/pairing/begin"
+	pattern := "/api/shared/facility/manage/pairing/begin"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusBeginPairing),
+		http.Operation(OperationSharedFacilityManagePlusBeginPairing),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -961,14 +977,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) BeginPairing(ctx context.Contex
 }
 
 // CancelPreRegistration 移除本租户的预登记
-func (c *SharedFacilityPortalPlusHTTPClientImpl) CancelPreRegistration(ctx context.Context, in *TerminalKey, opts ...http.CallOption) (*emptypb.Empty, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) CancelPreRegistration(ctx context.Context, in *TerminalKey, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
-	pattern := "/api/shared/facility/portal/preRegistration/cancel"
+	pattern := "/api/shared/facility/manage/preRegistration/cancel"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusCancelPreRegistration),
+		http.Operation(OperationSharedFacilityManagePlusCancelPreRegistration),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -979,14 +995,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) CancelPreRegistration(ctx conte
 }
 
 // ClaimPreRegistration [免鉴权] 终端凭出厂证明认领
-func (c *SharedFacilityPortalPlusHTTPClientImpl) ClaimPreRegistration(ctx context.Context, in *ClaimRequest, opts ...http.CallOption) (*TerminalSession, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) ClaimPreRegistration(ctx context.Context, in *ClaimRequest, opts ...http.CallOption) (*TerminalSession, error) {
 	var out TerminalSession
-	pattern := "/api/shared/facility/portal/preRegistration/claim"
+	pattern := "/api/shared/facility/manage/preRegistration/claim"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusClaimPreRegistration),
+		http.Operation(OperationSharedFacilityManagePlusClaimPreRegistration),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -997,14 +1013,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) ClaimPreRegistration(ctx contex
 }
 
 // CloseTerminalWhiteboard [免鉴权] 凭设备会话关闭本机独立白板协作房后续签发
-func (c *SharedFacilityPortalPlusHTTPClientImpl) CloseTerminalWhiteboard(ctx context.Context, in *CloseTerminalWhiteboardRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) CloseTerminalWhiteboard(ctx context.Context, in *CloseTerminalWhiteboardRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
-	pattern := "/api/shared/facility/portal/terminal/whiteboard/close"
+	pattern := "/api/shared/facility/manage/terminal/whiteboard/close"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusCloseTerminalWhiteboard),
+		http.Operation(OperationSharedFacilityManagePlusCloseTerminalWhiteboard),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1015,14 +1031,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) CloseTerminalWhiteboard(ctx con
 }
 
 // CountOnline 按租户或业务归属去重统计
-func (c *SharedFacilityPortalPlusHTTPClientImpl) CountOnline(ctx context.Context, in *OnlineSelection, opts ...http.CallOption) (*v1.CountOnlineDevicesReply, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) CountOnline(ctx context.Context, in *OnlineSelection, opts ...http.CallOption) (*v1.CountOnlineDevicesReply, error) {
 	var out v1.CountOnlineDevicesReply
-	pattern := "/api/shared/facility/portal/online/count"
+	pattern := "/api/shared/facility/manage/online/count"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusCountOnline),
+		http.Operation(OperationSharedFacilityManagePlusCountOnline),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1033,14 +1049,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) CountOnline(ctx context.Context
 }
 
 // DeleteTerminal 删除终端台账与关联预登记
-func (c *SharedFacilityPortalPlusHTTPClientImpl) DeleteTerminal(ctx context.Context, in *TerminalKey, opts ...http.CallOption) (*emptypb.Empty, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) DeleteTerminal(ctx context.Context, in *TerminalKey, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
-	pattern := "/api/shared/facility/portal/device/delete"
+	pattern := "/api/shared/facility/manage/device/delete"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusDeleteTerminal),
+		http.Operation(OperationSharedFacilityManagePlusDeleteTerminal),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1051,14 +1067,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) DeleteTerminal(ctx context.Cont
 }
 
 // EnrollCamera 登记摄像头或重新领取同一设备的接入凭据
-func (c *SharedFacilityPortalPlusHTTPClientImpl) EnrollCamera(ctx context.Context, in *EnrollCameraRequest, opts ...http.CallOption) (*CameraAccess, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) EnrollCamera(ctx context.Context, in *EnrollCameraRequest, opts ...http.CallOption) (*CameraAccess, error) {
 	var out CameraAccess
-	pattern := "/api/shared/facility/portal/camera/enroll"
+	pattern := "/api/shared/facility/manage/camera/enroll"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusEnrollCamera),
+		http.Operation(OperationSharedFacilityManagePlusEnrollCamera),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1069,14 +1085,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) EnrollCamera(ctx context.Contex
 }
 
 // GetDeviceOverview 按台账筛选条件统计设备状态
-func (c *SharedFacilityPortalPlusHTTPClientImpl) GetDeviceOverview(ctx context.Context, in *InventoryFilter, opts ...http.CallOption) (*InventoryStats, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) GetDeviceOverview(ctx context.Context, in *InventoryFilter, opts ...http.CallOption) (*InventoryStats, error) {
 	var out InventoryStats
-	pattern := "/api/shared/facility/portal/device/overview"
+	pattern := "/api/shared/facility/manage/device/overview"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusGetDeviceOverview),
+		http.Operation(OperationSharedFacilityManagePlusGetDeviceOverview),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1087,14 +1103,15 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) GetDeviceOverview(ctx context.C
 }
 
 // GetRoomRecord 查询录像结果并领取临时下载地址
-func (c *SharedFacilityPortalPlusHTTPClientImpl) GetRoomRecord(ctx context.Context, in *TerminalKey, opts ...http.CallOption) (*RoomRecordInfo, error) {
+// gRPC：受信业务查询自己提交的录像及临时下载地址。
+func (c *SharedFacilityManagePlusHTTPClientImpl) GetRoomRecord(ctx context.Context, in *TerminalKey, opts ...http.CallOption) (*RoomRecordInfo, error) {
 	var out RoomRecordInfo
-	pattern := "/api/shared/facility/portal/record/detail"
+	pattern := "/api/shared/facility/manage/record/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusGetRoomRecord),
+		http.Operation(OperationSharedFacilityManagePlusGetRoomRecord),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1105,14 +1122,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) GetRoomRecord(ctx context.Conte
 }
 
 // GetTerminalInfo [免鉴权] 凭设备会话读取本机台账与房间
-func (c *SharedFacilityPortalPlusHTTPClientImpl) GetTerminalInfo(ctx context.Context, in *HeartbeatRequest, opts ...http.CallOption) (*TerminalInfo, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) GetTerminalInfo(ctx context.Context, in *HeartbeatRequest, opts ...http.CallOption) (*TerminalInfo, error) {
 	var out TerminalInfo
-	pattern := "/api/shared/facility/portal/terminal/self"
+	pattern := "/api/shared/facility/manage/terminal/self"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusGetTerminalInfo),
+		http.Operation(OperationSharedFacilityManagePlusGetTerminalInfo),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1123,14 +1140,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) GetTerminalInfo(ctx context.Con
 }
 
 // Heartbeat [免鉴权] 用终端会话续期在线状态
-func (c *SharedFacilityPortalPlusHTTPClientImpl) Heartbeat(ctx context.Context, in *HeartbeatRequest, opts ...http.CallOption) (*v1.DevicePresence, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) Heartbeat(ctx context.Context, in *HeartbeatRequest, opts ...http.CallOption) (*v1.DevicePresence, error) {
 	var out v1.DevicePresence
-	pattern := "/api/shared/facility/portal/terminal/heartbeat"
+	pattern := "/api/shared/facility/manage/terminal/heartbeat"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusHeartbeat),
+		http.Operation(OperationSharedFacilityManagePlusHeartbeat),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1141,14 +1158,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) Heartbeat(ctx context.Context, 
 }
 
 // InspectCamera 管理摄像头并查看所有供应商通道
-func (c *SharedFacilityPortalPlusHTTPClientImpl) InspectCamera(ctx context.Context, in *TerminalKey, opts ...http.CallOption) (*CameraInventory, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) InspectCamera(ctx context.Context, in *TerminalKey, opts ...http.CallOption) (*CameraInventory, error) {
 	var out CameraInventory
-	pattern := "/api/shared/facility/portal/camera/inspect"
+	pattern := "/api/shared/facility/manage/camera/inspect"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusInspectCamera),
+		http.Operation(OperationSharedFacilityManagePlusInspectCamera),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1159,14 +1176,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) InspectCamera(ctx context.Conte
 }
 
 // IssueTerminalAiToken [免鉴权] 凭设备会话换取受限 AI 运行令牌
-func (c *SharedFacilityPortalPlusHTTPClientImpl) IssueTerminalAiToken(ctx context.Context, in *TerminalAiTokenRequest, opts ...http.CallOption) (*TerminalAiTokenReply, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) IssueTerminalAiToken(ctx context.Context, in *TerminalAiTokenRequest, opts ...http.CallOption) (*TerminalAiTokenReply, error) {
 	var out TerminalAiTokenReply
-	pattern := "/api/shared/facility/portal/terminal/aiToken"
+	pattern := "/api/shared/facility/manage/terminal/aiToken"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusIssueTerminalAiToken),
+		http.Operation(OperationSharedFacilityManagePlusIssueTerminalAiToken),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1177,14 +1194,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) IssueTerminalAiToken(ctx contex
 }
 
 // IssueTerminalRtcEndpoint [免鉴权] 凭设备会话换取租户独占房外 RTC 信令短期凭证
-func (c *SharedFacilityPortalPlusHTTPClientImpl) IssueTerminalRtcEndpoint(ctx context.Context, in *TerminalRtcEndpointRequest, opts ...http.CallOption) (*TerminalRtcEndpointReply, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) IssueTerminalRtcEndpoint(ctx context.Context, in *TerminalRtcEndpointRequest, opts ...http.CallOption) (*TerminalRtcEndpointReply, error) {
 	var out TerminalRtcEndpointReply
-	pattern := "/api/shared/facility/portal/terminal/rtcEndpoint"
+	pattern := "/api/shared/facility/manage/terminal/rtcEndpoint"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusIssueTerminalRtcEndpoint),
+		http.Operation(OperationSharedFacilityManagePlusIssueTerminalRtcEndpoint),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1195,14 +1212,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) IssueTerminalRtcEndpoint(ctx co
 }
 
 // IssueTerminalUploadCredential [免鉴权] 凭设备会话换取隔离目录短期私有上传凭证
-func (c *SharedFacilityPortalPlusHTTPClientImpl) IssueTerminalUploadCredential(ctx context.Context, in *TerminalUploadCredentialRequest, opts ...http.CallOption) (*TerminalUploadCredentialReply, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) IssueTerminalUploadCredential(ctx context.Context, in *TerminalUploadCredentialRequest, opts ...http.CallOption) (*TerminalUploadCredentialReply, error) {
 	var out TerminalUploadCredentialReply
-	pattern := "/api/shared/facility/portal/terminal/uploadCredential"
+	pattern := "/api/shared/facility/manage/terminal/uploadCredential"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusIssueTerminalUploadCredential),
+		http.Operation(OperationSharedFacilityManagePlusIssueTerminalUploadCredential),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1213,14 +1230,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) IssueTerminalUploadCredential(c
 }
 
 // IssueTerminalWhiteboard [免鉴权] 凭设备会话开启或续签本机独立白板协作房短期凭证
-func (c *SharedFacilityPortalPlusHTTPClientImpl) IssueTerminalWhiteboard(ctx context.Context, in *TerminalWhiteboardRequest, opts ...http.CallOption) (*TerminalWhiteboardReply, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) IssueTerminalWhiteboard(ctx context.Context, in *TerminalWhiteboardRequest, opts ...http.CallOption) (*TerminalWhiteboardReply, error) {
 	var out TerminalWhiteboardReply
-	pattern := "/api/shared/facility/portal/terminal/whiteboard/issue"
+	pattern := "/api/shared/facility/manage/terminal/whiteboard/issue"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusIssueTerminalWhiteboard),
+		http.Operation(OperationSharedFacilityManagePlusIssueTerminalWhiteboard),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1231,14 +1248,15 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) IssueTerminalWhiteboard(ctx con
 }
 
 // ListAccessibleBuildings 查询可访问单位的已启用建筑
-func (c *SharedFacilityPortalPlusHTTPClientImpl) ListAccessibleBuildings(ctx context.Context, in *LocationQuery, opts ...http.CallOption) (*LocationPage, error) {
+// gRPC：受信业务查询当前租户可访问的建筑目录。
+func (c *SharedFacilityManagePlusHTTPClientImpl) ListAccessibleBuildings(ctx context.Context, in *LocationQuery, opts ...http.CallOption) (*LocationPage, error) {
 	var out LocationPage
-	pattern := "/api/shared/facility/portal/building/accessible"
+	pattern := "/api/shared/facility/manage/building/accessible"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusListAccessibleBuildings),
+		http.Operation(OperationSharedFacilityManagePlusListAccessibleBuildings),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1249,14 +1267,15 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) ListAccessibleBuildings(ctx con
 }
 
 // ListAccessibleRooms 查询可访问单位的已启用场地
-func (c *SharedFacilityPortalPlusHTTPClientImpl) ListAccessibleRooms(ctx context.Context, in *LocationQuery, opts ...http.CallOption) (*LocationPage, error) {
+// gRPC：受信业务查询当前租户可访问的房间目录。
+func (c *SharedFacilityManagePlusHTTPClientImpl) ListAccessibleRooms(ctx context.Context, in *LocationQuery, opts ...http.CallOption) (*LocationPage, error) {
 	var out LocationPage
-	pattern := "/api/shared/facility/portal/room/accessible"
+	pattern := "/api/shared/facility/manage/room/accessible"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusListAccessibleRooms),
+		http.Operation(OperationSharedFacilityManagePlusListAccessibleRooms),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1267,14 +1286,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) ListAccessibleRooms(ctx context
 }
 
 // ListCameras 查询本租户摄像头台账
-func (c *SharedFacilityPortalPlusHTTPClientImpl) ListCameras(ctx context.Context, in *FacilityPage, opts ...http.CallOption) (*CameraPage, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) ListCameras(ctx context.Context, in *FacilityPage, opts ...http.CallOption) (*CameraPage, error) {
 	var out CameraPage
-	pattern := "/api/shared/facility/portal/camera/list"
+	pattern := "/api/shared/facility/manage/camera/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusListCameras),
+		http.Operation(OperationSharedFacilityManagePlusListCameras),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1285,14 +1304,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) ListCameras(ctx context.Context
 }
 
 // ListPartnerRooms [免鉴权] 凭设备会话查询直接协作单位场地
-func (c *SharedFacilityPortalPlusHTTPClientImpl) ListPartnerRooms(ctx context.Context, in *PartnerRoomRequest, opts ...http.CallOption) (*LocationPage, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) ListPartnerRooms(ctx context.Context, in *PartnerRoomRequest, opts ...http.CallOption) (*LocationPage, error) {
 	var out LocationPage
-	pattern := "/api/shared/facility/portal/terminal/partnerRooms"
+	pattern := "/api/shared/facility/manage/terminal/partnerRooms"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusListPartnerRooms),
+		http.Operation(OperationSharedFacilityManagePlusListPartnerRooms),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1303,14 +1322,15 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) ListPartnerRooms(ctx context.Co
 }
 
 // ListRoomChannels 查询房间已分配的视频通道
-func (c *SharedFacilityPortalPlusHTTPClientImpl) ListRoomChannels(ctx context.Context, in *RoomChannelsRequest, opts ...http.CallOption) (*RoomChannelPage, error) {
+// gRPC：受信业务按可访问单位查询指定房间已分配的视频通道目录。
+func (c *SharedFacilityManagePlusHTTPClientImpl) ListRoomChannels(ctx context.Context, in *RoomChannelsRequest, opts ...http.CallOption) (*RoomChannelPage, error) {
 	var out RoomChannelPage
-	pattern := "/api/shared/facility/portal/room/channels"
+	pattern := "/api/shared/facility/manage/room/channels"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusListRoomChannels),
+		http.Operation(OperationSharedFacilityManagePlusListRoomChannels),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1321,14 +1341,15 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) ListRoomChannels(ctx context.Co
 }
 
 // ListRoomDevices 查询房间设备明细及在线状态
-func (c *SharedFacilityPortalPlusHTTPClientImpl) ListRoomDevices(ctx context.Context, in *InventoryQuery, opts ...http.CallOption) (*InventoryPage, error) {
+// gRPC：受信业务按可访问单位查询指定房间内的设备明细及在线状态。
+func (c *SharedFacilityManagePlusHTTPClientImpl) ListRoomDevices(ctx context.Context, in *InventoryQuery, opts ...http.CallOption) (*InventoryPage, error) {
 	var out InventoryPage
-	pattern := "/api/shared/facility/portal/room/devices"
+	pattern := "/api/shared/facility/manage/room/devices"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusListRoomDevices),
+		http.Operation(OperationSharedFacilityManagePlusListRoomDevices),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1339,14 +1360,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) ListRoomDevices(ctx context.Con
 }
 
 // ListRoomRecordings 查询房间通道录像时间线
-func (c *SharedFacilityPortalPlusHTTPClientImpl) ListRoomRecordings(ctx context.Context, in *RoomVideoWindow, opts ...http.CallOption) (*v1.RecordingTimeline, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) ListRoomRecordings(ctx context.Context, in *RoomVideoWindow, opts ...http.CallOption) (*v1.RecordingTimeline, error) {
 	var out v1.RecordingTimeline
-	pattern := "/api/shared/facility/portal/room/recordings"
+	pattern := "/api/shared/facility/manage/room/recordings"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusListRoomRecordings),
+		http.Operation(OperationSharedFacilityManagePlusListRoomRecordings),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1357,14 +1378,15 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) ListRoomRecordings(ctx context.
 }
 
 // ListRoomRecords 查询房间录像任务
-func (c *SharedFacilityPortalPlusHTTPClientImpl) ListRoomRecords(ctx context.Context, in *RoomRecordQuery, opts ...http.CallOption) (*RoomRecordPage, error) {
+// gRPC：受信业务按业务对象分页找回录像任务。
+func (c *SharedFacilityManagePlusHTTPClientImpl) ListRoomRecords(ctx context.Context, in *RoomRecordQuery, opts ...http.CallOption) (*RoomRecordPage, error) {
 	var out RoomRecordPage
-	pattern := "/api/shared/facility/portal/record/list"
+	pattern := "/api/shared/facility/manage/record/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusListRoomRecords),
+		http.Operation(OperationSharedFacilityManagePlusListRoomRecords),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1375,14 +1397,15 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) ListRoomRecords(ctx context.Con
 }
 
 // OpenRoomLive 巡查房间实时画面
-func (c *SharedFacilityPortalPlusHTTPClientImpl) OpenRoomLive(ctx context.Context, in *RoomChannelSelection, opts ...http.CallOption) (*v1.PlaybackReply, error) {
+// gRPC：受信业务按可访问单位打开指定房间通道的实时直播流。
+func (c *SharedFacilityManagePlusHTTPClientImpl) OpenRoomLive(ctx context.Context, in *RoomChannelSelection, opts ...http.CallOption) (*v1.PlaybackReply, error) {
 	var out v1.PlaybackReply
-	pattern := "/api/shared/facility/portal/room/live"
+	pattern := "/api/shared/facility/manage/room/live"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusOpenRoomLive),
+		http.Operation(OperationSharedFacilityManagePlusOpenRoomLive),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1393,14 +1416,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) OpenRoomLive(ctx context.Contex
 }
 
 // OpenRoomPlayback 播放房间通道的指定时段
-func (c *SharedFacilityPortalPlusHTTPClientImpl) OpenRoomPlayback(ctx context.Context, in *RoomVideoWindow, opts ...http.CallOption) (*v1.PlaybackReply, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) OpenRoomPlayback(ctx context.Context, in *RoomVideoWindow, opts ...http.CallOption) (*v1.PlaybackReply, error) {
 	var out v1.PlaybackReply
-	pattern := "/api/shared/facility/portal/room/playback"
+	pattern := "/api/shared/facility/manage/room/playback"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusOpenRoomPlayback),
+		http.Operation(OperationSharedFacilityManagePlusOpenRoomPlayback),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1411,14 +1434,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) OpenRoomPlayback(ctx context.Co
 }
 
 // PollPairing [免鉴权] 终端凭私有轮询密钥领取会话
-func (c *SharedFacilityPortalPlusHTTPClientImpl) PollPairing(ctx context.Context, in *PollPairingRequest, opts ...http.CallOption) (*TerminalSession, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) PollPairing(ctx context.Context, in *PollPairingRequest, opts ...http.CallOption) (*TerminalSession, error) {
 	var out TerminalSession
-	pattern := "/api/shared/facility/portal/pairing/poll"
+	pattern := "/api/shared/facility/manage/pairing/poll"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusPollPairing),
+		http.Operation(OperationSharedFacilityManagePlusPollPairing),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1429,14 +1452,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) PollPairing(ctx context.Context
 }
 
 // PreRegister 按品牌和硬件标识预登记
-func (c *SharedFacilityPortalPlusHTTPClientImpl) PreRegister(ctx context.Context, in *PreRegisterRequest, opts ...http.CallOption) (*TerminalKey, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) PreRegister(ctx context.Context, in *PreRegisterRequest, opts ...http.CallOption) (*TerminalKey, error) {
 	var out TerminalKey
-	pattern := "/api/shared/facility/portal/preRegistration/create"
+	pattern := "/api/shared/facility/manage/preRegistration/create"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusPreRegister),
+		http.Operation(OperationSharedFacilityManagePlusPreRegister),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1447,14 +1470,15 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) PreRegister(ctx context.Context
 }
 
 // ReserveRoomRecord 预约或导出房间录像
-func (c *SharedFacilityPortalPlusHTTPClientImpl) ReserveRoomRecord(ctx context.Context, in *ReserveRoomRecordRequest, opts ...http.CallOption) (*RoomRecordInfo, error) {
+// gRPC：受信业务按自己的 BizCall 预约设备端或云端录像。
+func (c *SharedFacilityManagePlusHTTPClientImpl) ReserveRoomRecord(ctx context.Context, in *ReserveRoomRecordRequest, opts ...http.CallOption) (*RoomRecordInfo, error) {
 	var out RoomRecordInfo
-	pattern := "/api/shared/facility/portal/record/reserve"
+	pattern := "/api/shared/facility/manage/record/reserve"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusReserveRoomRecord),
+		http.Operation(OperationSharedFacilityManagePlusReserveRoomRecord),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1465,14 +1489,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) ReserveRoomRecord(ctx context.C
 }
 
 // RetireCamera 退役并解绑摄像头
-func (c *SharedFacilityPortalPlusHTTPClientImpl) RetireCamera(ctx context.Context, in *TerminalKey, opts ...http.CallOption) (*emptypb.Empty, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) RetireCamera(ctx context.Context, in *TerminalKey, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
-	pattern := "/api/shared/facility/portal/camera/retire"
+	pattern := "/api/shared/facility/manage/camera/retire"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusRetireCamera),
+		http.Operation(OperationSharedFacilityManagePlusRetireCamera),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1483,14 +1507,14 @@ func (c *SharedFacilityPortalPlusHTTPClientImpl) RetireCamera(ctx context.Contex
 }
 
 // SaveTerminal 维护本租户的终端台账
-func (c *SharedFacilityPortalPlusHTTPClientImpl) SaveTerminal(ctx context.Context, in *SaveTerminalRequest, opts ...http.CallOption) (*TerminalKey, error) {
+func (c *SharedFacilityManagePlusHTTPClientImpl) SaveTerminal(ctx context.Context, in *SaveTerminalRequest, opts ...http.CallOption) (*TerminalKey, error) {
 	var out TerminalKey
-	pattern := "/api/shared/facility/portal/device/save"
+	pattern := "/api/shared/facility/manage/device/save"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedFacilityPortalPlusSaveTerminal),
+		http.Operation(OperationSharedFacilityManagePlusSaveTerminal),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -8,6 +8,7 @@ package facility
 
 import (
 	v1 "github.com/zhixingdx/public/api/base/device/v1"
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
@@ -26,57 +27,169 @@ var File_shared_facility_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_facility_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"%shared/facility/v1/plus_service.proto\x12\x13api.shared.facility\x1a!base/device/v1/plus_message.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a%shared/facility/v1/plus_message.proto2\xe9\x06\n" +
-	"\x18SharedFacilityManagePlus\x12g\n" +
-	"\x11ReserveRoomRecord\x12-.api.shared.facility.ReserveRoomRecordRequest\x1a#.api.shared.facility.RoomRecordInfo\x12V\n" +
-	"\rGetRoomRecord\x12 .api.shared.facility.TerminalKey\x1a#.api.shared.facility.RoomRecordInfo\x12\\\n" +
-	"\x0fListRoomRecords\x12$.api.shared.facility.RoomRecordQuery\x1a#.api.shared.facility.RoomRecordPage\x12\\\n" +
-	"\x13ListAccessibleRooms\x12\".api.shared.facility.LocationQuery\x1a!.api.shared.facility.LocationPage\x12`\n" +
-	"\x17ListAccessibleBuildings\x12\".api.shared.facility.LocationQuery\x1a!.api.shared.facility.LocationPage\x12Z\n" +
-	"\x0fListRoomDevices\x12#.api.shared.facility.InventoryQuery\x1a\".api.shared.facility.InventoryPage\x12Y\n" +
-	"\fOpenRoomLive\x12).api.shared.facility.RoomChannelSelection\x1a\x1e.api.base.device.PlaybackReply\x12b\n" +
-	"\x10ListRoomChannels\x12(.api.shared.facility.RoomChannelsRequest\x1a$.api.shared.facility.RoomChannelPage\x12S\n" +
+	"%shared/facility/v1/plus_service.proto\x12\x13api.shared.facility\x1a!base/device/v1/plus_message.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1cgoogle/api/annotations.proto\x1a%shared/facility/v1/plus_message.proto2\xb3)\n" +
+	"\x18SharedFacilityManagePlus\x12~\n" +
+	"\fBeginPairing\x12\x16.google.protobuf.Empty\x1a .api.shared.facility.PairingCode\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/facility/manage/pairing/begin\x12\x91\x01\n" +
+	"\vPollPairing\x12'.api.shared.facility.PollPairingRequest\x1a$.api.shared.facility.TerminalSession\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/facility/manage/pairing/poll\x12\x9d\x01\n" +
+	"\x14ClaimPreRegistration\x12!.api.shared.facility.ClaimRequest\x1a$.api.shared.facility.TerminalSession\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/facility/manage/preRegistration/claim\x12\x8e\x01\n" +
+	"\tHeartbeat\x12%.api.shared.facility.HeartbeatRequest\x1a\x1f.api.base.device.DevicePresence\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/facility/manage/terminal/heartbeat\x12\x91\x01\n" +
+	"\x0fGetTerminalInfo\x12%.api.shared.facility.HeartbeatRequest\x1a!.api.shared.facility.TerminalInfo\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/facility/manage/terminal/self\x12\x9c\x01\n" +
+	"\x10ListPartnerRooms\x12'.api.shared.facility.PartnerRoomRequest\x1a!.api.shared.facility.LocationPage\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/facility/manage/terminal/partnerRooms\x12\xa7\x01\n" +
+	"\x14IssueTerminalAiToken\x12+.api.shared.facility.TerminalAiTokenRequest\x1a).api.shared.facility.TerminalAiTokenReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/facility/manage/terminal/aiToken\x12\xcb\x01\n" +
+	"\x1dIssueTerminalUploadCredential\x124.api.shared.facility.TerminalUploadCredentialRequest\x1a2.api.shared.facility.TerminalUploadCredentialReply\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/facility/manage/terminal/uploadCredential\x12\xb7\x01\n" +
+	"\x18IssueTerminalRtcEndpoint\x12/.api.shared.facility.TerminalRtcEndpointRequest\x1a-.api.shared.facility.TerminalRtcEndpointReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/facility/manage/terminal/rtcEndpoint\x12\xb9\x01\n" +
+	"\x17IssueTerminalWhiteboard\x12..api.shared.facility.TerminalWhiteboardRequest\x1a,.api.shared.facility.TerminalWhiteboardReply\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/facility/manage/terminal/whiteboard/issue\x12\xa8\x01\n" +
+	"\x17CloseTerminalWhiteboard\x123.api.shared.facility.CloseTerminalWhiteboardRequest\x1a\x16.google.protobuf.Empty\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/facility/manage/terminal/whiteboard/close\x12\x8c\x01\n" +
+	"\x0eApprovePairing\x12*.api.shared.facility.ApprovePairingRequest\x1a\x16.google.protobuf.Empty\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/facility/manage/pairing/approve\x12\x9e\x01\n" +
+	"\x11ReserveRoomRecord\x12-.api.shared.facility.ReserveRoomRecordRequest\x1a#.api.shared.facility.RoomRecordInfo\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/facility/manage/record/reserve\x12\x8c\x01\n" +
+	"\rGetRoomRecord\x12 .api.shared.facility.TerminalKey\x1a#.api.shared.facility.RoomRecordInfo\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/facility/manage/record/detail\x12\x90\x01\n" +
+	"\x0fListRoomRecords\x12$.api.shared.facility.RoomRecordQuery\x1a#.api.shared.facility.RoomRecordPage\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/facility/manage/record/list\x12\x94\x01\n" +
+	"\x13ListAccessibleRooms\x12\".api.shared.facility.LocationQuery\x1a!.api.shared.facility.LocationPage\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/facility/manage/room/accessible\x12\x9c\x01\n" +
+	"\x17ListAccessibleBuildings\x12\".api.shared.facility.LocationQuery\x1a!.api.shared.facility.LocationPage\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/facility/manage/building/accessible\x12\x8f\x01\n" +
+	"\x0fListRoomDevices\x12#.api.shared.facility.InventoryQuery\x1a\".api.shared.facility.InventoryPage\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/facility/manage/room/devices\x12\x8b\x01\n" +
+	"\fOpenRoomLive\x12).api.shared.facility.RoomChannelSelection\x1a\x1e.api.base.device.PlaybackReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/facility/manage/room/live\x12\x98\x01\n" +
+	"\x10ListRoomChannels\x12(.api.shared.facility.RoomChannelsRequest\x1a$.api.shared.facility.RoomChannelPage\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/facility/manage/room/channels\x12\x8e\x01\n" +
+	"\fSaveTerminal\x12(.api.shared.facility.SaveTerminalRequest\x1a .api.shared.facility.TerminalKey\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/facility/manage/device/save\x12\x80\x01\n" +
+	"\x0eDeleteTerminal\x12 .api.shared.facility.TerminalKey\x1a\x16.google.protobuf.Empty\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/facility/manage/device/delete\x12\x97\x01\n" +
+	"\vPreRegister\x12'.api.shared.facility.PreRegisterRequest\x1a .api.shared.facility.TerminalKey\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/facility/manage/preRegistration/create\x12\x90\x01\n" +
+	"\x15CancelPreRegistration\x12 .api.shared.facility.TerminalKey\x1a\x16.google.protobuf.Empty\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/facility/manage/preRegistration/cancel\x12\x92\x01\n" +
+	"\vCountOnline\x12$.api.shared.facility.OnlineSelection\x1a(.api.base.device.CountOnlineDevicesReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/facility/manage/online/count\x12\x98\x01\n" +
+	"\rBatchPresence\x12$.api.shared.facility.DeviceSelection\x1a,.api.base.device.BatchGetDevicePresenceReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/facility/manage/online/batch\x12\x91\x01\n" +
+	"\fEnrollCamera\x12(.api.shared.facility.EnrollCameraRequest\x1a!.api.shared.facility.CameraAccess\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/facility/manage/camera/enroll\x12\x85\x01\n" +
+	"\vListCameras\x12!.api.shared.facility.FacilityPage\x1a\x1f.api.shared.facility.CameraPage\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/facility/manage/camera/list\x12\x8e\x01\n" +
+	"\rInspectCamera\x12 .api.shared.facility.TerminalKey\x1a$.api.shared.facility.CameraInventory\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/facility/manage/camera/inspect\x12~\n" +
+	"\fRetireCamera\x12 .api.shared.facility.TerminalKey\x1a\x16.google.protobuf.Empty\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/facility/manage/camera/retire\x12\x8c\x01\n" +
+	"\x11AssignRoomChannel\x12).api.shared.facility.AssignChannelRequest\x1a\x16.google.protobuf.Empty\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/facility/manage/camera/assign\x12\x96\x01\n" +
+	"\x12ListRoomRecordings\x12$.api.shared.facility.RoomVideoWindow\x1a\".api.base.device.RecordingTimeline\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/facility/manage/room/recordings\x12\x8e\x01\n" +
+	"\x10OpenRoomPlayback\x12$.api.shared.facility.RoomVideoWindow\x1a\x1e.api.base.device.PlaybackReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/facility/manage/room/playback\x12\x96\x01\n" +
+	"\x11GetDeviceOverview\x12$.api.shared.facility.InventoryFilter\x1a#.api.shared.facility.InventoryStats\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/facility/manage/device/overview\x12S\n" +
 	"\x12RoomRecordFinished\x12%.api.shared.facility.RoomRecordNotice\x1a\x16.google.protobuf.EmptyBT\n" +
 	"\x13api.shared.facilityP\x01Z;github.com/zhixingdx/public/api/shared/facility/v1;facilityb\x06proto3"
 
 var file_shared_facility_v1_plus_service_proto_goTypes = []any{
-	(*ReserveRoomRecordRequest)(nil), // 0: api.shared.facility.ReserveRoomRecordRequest
-	(*TerminalKey)(nil),              // 1: api.shared.facility.TerminalKey
-	(*RoomRecordQuery)(nil),          // 2: api.shared.facility.RoomRecordQuery
-	(*LocationQuery)(nil),            // 3: api.shared.facility.LocationQuery
-	(*InventoryQuery)(nil),           // 4: api.shared.facility.InventoryQuery
-	(*RoomChannelSelection)(nil),     // 5: api.shared.facility.RoomChannelSelection
-	(*RoomChannelsRequest)(nil),      // 6: api.shared.facility.RoomChannelsRequest
-	(*RoomRecordNotice)(nil),         // 7: api.shared.facility.RoomRecordNotice
-	(*RoomRecordInfo)(nil),           // 8: api.shared.facility.RoomRecordInfo
-	(*RoomRecordPage)(nil),           // 9: api.shared.facility.RoomRecordPage
-	(*LocationPage)(nil),             // 10: api.shared.facility.LocationPage
-	(*InventoryPage)(nil),            // 11: api.shared.facility.InventoryPage
-	(*v1.PlaybackReply)(nil),         // 12: api.base.device.PlaybackReply
-	(*RoomChannelPage)(nil),          // 13: api.shared.facility.RoomChannelPage
-	(*emptypb.Empty)(nil),            // 14: google.protobuf.Empty
+	(*emptypb.Empty)(nil),                   // 0: google.protobuf.Empty
+	(*PollPairingRequest)(nil),              // 1: api.shared.facility.PollPairingRequest
+	(*ClaimRequest)(nil),                    // 2: api.shared.facility.ClaimRequest
+	(*HeartbeatRequest)(nil),                // 3: api.shared.facility.HeartbeatRequest
+	(*PartnerRoomRequest)(nil),              // 4: api.shared.facility.PartnerRoomRequest
+	(*TerminalAiTokenRequest)(nil),          // 5: api.shared.facility.TerminalAiTokenRequest
+	(*TerminalUploadCredentialRequest)(nil), // 6: api.shared.facility.TerminalUploadCredentialRequest
+	(*TerminalRtcEndpointRequest)(nil),      // 7: api.shared.facility.TerminalRtcEndpointRequest
+	(*TerminalWhiteboardRequest)(nil),       // 8: api.shared.facility.TerminalWhiteboardRequest
+	(*CloseTerminalWhiteboardRequest)(nil),  // 9: api.shared.facility.CloseTerminalWhiteboardRequest
+	(*ApprovePairingRequest)(nil),           // 10: api.shared.facility.ApprovePairingRequest
+	(*ReserveRoomRecordRequest)(nil),        // 11: api.shared.facility.ReserveRoomRecordRequest
+	(*TerminalKey)(nil),                     // 12: api.shared.facility.TerminalKey
+	(*RoomRecordQuery)(nil),                 // 13: api.shared.facility.RoomRecordQuery
+	(*LocationQuery)(nil),                   // 14: api.shared.facility.LocationQuery
+	(*InventoryQuery)(nil),                  // 15: api.shared.facility.InventoryQuery
+	(*RoomChannelSelection)(nil),            // 16: api.shared.facility.RoomChannelSelection
+	(*RoomChannelsRequest)(nil),             // 17: api.shared.facility.RoomChannelsRequest
+	(*SaveTerminalRequest)(nil),             // 18: api.shared.facility.SaveTerminalRequest
+	(*PreRegisterRequest)(nil),              // 19: api.shared.facility.PreRegisterRequest
+	(*OnlineSelection)(nil),                 // 20: api.shared.facility.OnlineSelection
+	(*DeviceSelection)(nil),                 // 21: api.shared.facility.DeviceSelection
+	(*EnrollCameraRequest)(nil),             // 22: api.shared.facility.EnrollCameraRequest
+	(*FacilityPage)(nil),                    // 23: api.shared.facility.FacilityPage
+	(*AssignChannelRequest)(nil),            // 24: api.shared.facility.AssignChannelRequest
+	(*RoomVideoWindow)(nil),                 // 25: api.shared.facility.RoomVideoWindow
+	(*InventoryFilter)(nil),                 // 26: api.shared.facility.InventoryFilter
+	(*RoomRecordNotice)(nil),                // 27: api.shared.facility.RoomRecordNotice
+	(*PairingCode)(nil),                     // 28: api.shared.facility.PairingCode
+	(*TerminalSession)(nil),                 // 29: api.shared.facility.TerminalSession
+	(*v1.DevicePresence)(nil),               // 30: api.base.device.DevicePresence
+	(*TerminalInfo)(nil),                    // 31: api.shared.facility.TerminalInfo
+	(*LocationPage)(nil),                    // 32: api.shared.facility.LocationPage
+	(*TerminalAiTokenReply)(nil),            // 33: api.shared.facility.TerminalAiTokenReply
+	(*TerminalUploadCredentialReply)(nil),   // 34: api.shared.facility.TerminalUploadCredentialReply
+	(*TerminalRtcEndpointReply)(nil),        // 35: api.shared.facility.TerminalRtcEndpointReply
+	(*TerminalWhiteboardReply)(nil),         // 36: api.shared.facility.TerminalWhiteboardReply
+	(*RoomRecordInfo)(nil),                  // 37: api.shared.facility.RoomRecordInfo
+	(*RoomRecordPage)(nil),                  // 38: api.shared.facility.RoomRecordPage
+	(*InventoryPage)(nil),                   // 39: api.shared.facility.InventoryPage
+	(*v1.PlaybackReply)(nil),                // 40: api.base.device.PlaybackReply
+	(*RoomChannelPage)(nil),                 // 41: api.shared.facility.RoomChannelPage
+	(*v1.CountOnlineDevicesReply)(nil),      // 42: api.base.device.CountOnlineDevicesReply
+	(*v1.BatchGetDevicePresenceReply)(nil),  // 43: api.base.device.BatchGetDevicePresenceReply
+	(*CameraAccess)(nil),                    // 44: api.shared.facility.CameraAccess
+	(*CameraPage)(nil),                      // 45: api.shared.facility.CameraPage
+	(*CameraInventory)(nil),                 // 46: api.shared.facility.CameraInventory
+	(*v1.RecordingTimeline)(nil),            // 47: api.base.device.RecordingTimeline
+	(*InventoryStats)(nil),                  // 48: api.shared.facility.InventoryStats
 }
 var file_shared_facility_v1_plus_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.facility.SharedFacilityManagePlus.ReserveRoomRecord:input_type -> api.shared.facility.ReserveRoomRecordRequest
-	1,  // 1: api.shared.facility.SharedFacilityManagePlus.GetRoomRecord:input_type -> api.shared.facility.TerminalKey
-	2,  // 2: api.shared.facility.SharedFacilityManagePlus.ListRoomRecords:input_type -> api.shared.facility.RoomRecordQuery
-	3,  // 3: api.shared.facility.SharedFacilityManagePlus.ListAccessibleRooms:input_type -> api.shared.facility.LocationQuery
-	3,  // 4: api.shared.facility.SharedFacilityManagePlus.ListAccessibleBuildings:input_type -> api.shared.facility.LocationQuery
-	4,  // 5: api.shared.facility.SharedFacilityManagePlus.ListRoomDevices:input_type -> api.shared.facility.InventoryQuery
-	5,  // 6: api.shared.facility.SharedFacilityManagePlus.OpenRoomLive:input_type -> api.shared.facility.RoomChannelSelection
-	6,  // 7: api.shared.facility.SharedFacilityManagePlus.ListRoomChannels:input_type -> api.shared.facility.RoomChannelsRequest
-	7,  // 8: api.shared.facility.SharedFacilityManagePlus.RoomRecordFinished:input_type -> api.shared.facility.RoomRecordNotice
-	8,  // 9: api.shared.facility.SharedFacilityManagePlus.ReserveRoomRecord:output_type -> api.shared.facility.RoomRecordInfo
-	8,  // 10: api.shared.facility.SharedFacilityManagePlus.GetRoomRecord:output_type -> api.shared.facility.RoomRecordInfo
-	9,  // 11: api.shared.facility.SharedFacilityManagePlus.ListRoomRecords:output_type -> api.shared.facility.RoomRecordPage
-	10, // 12: api.shared.facility.SharedFacilityManagePlus.ListAccessibleRooms:output_type -> api.shared.facility.LocationPage
-	10, // 13: api.shared.facility.SharedFacilityManagePlus.ListAccessibleBuildings:output_type -> api.shared.facility.LocationPage
-	11, // 14: api.shared.facility.SharedFacilityManagePlus.ListRoomDevices:output_type -> api.shared.facility.InventoryPage
-	12, // 15: api.shared.facility.SharedFacilityManagePlus.OpenRoomLive:output_type -> api.base.device.PlaybackReply
-	13, // 16: api.shared.facility.SharedFacilityManagePlus.ListRoomChannels:output_type -> api.shared.facility.RoomChannelPage
-	14, // 17: api.shared.facility.SharedFacilityManagePlus.RoomRecordFinished:output_type -> google.protobuf.Empty
-	9,  // [9:18] is the sub-list for method output_type
-	0,  // [0:9] is the sub-list for method input_type
+	0,  // 0: api.shared.facility.SharedFacilityManagePlus.BeginPairing:input_type -> google.protobuf.Empty
+	1,  // 1: api.shared.facility.SharedFacilityManagePlus.PollPairing:input_type -> api.shared.facility.PollPairingRequest
+	2,  // 2: api.shared.facility.SharedFacilityManagePlus.ClaimPreRegistration:input_type -> api.shared.facility.ClaimRequest
+	3,  // 3: api.shared.facility.SharedFacilityManagePlus.Heartbeat:input_type -> api.shared.facility.HeartbeatRequest
+	3,  // 4: api.shared.facility.SharedFacilityManagePlus.GetTerminalInfo:input_type -> api.shared.facility.HeartbeatRequest
+	4,  // 5: api.shared.facility.SharedFacilityManagePlus.ListPartnerRooms:input_type -> api.shared.facility.PartnerRoomRequest
+	5,  // 6: api.shared.facility.SharedFacilityManagePlus.IssueTerminalAiToken:input_type -> api.shared.facility.TerminalAiTokenRequest
+	6,  // 7: api.shared.facility.SharedFacilityManagePlus.IssueTerminalUploadCredential:input_type -> api.shared.facility.TerminalUploadCredentialRequest
+	7,  // 8: api.shared.facility.SharedFacilityManagePlus.IssueTerminalRtcEndpoint:input_type -> api.shared.facility.TerminalRtcEndpointRequest
+	8,  // 9: api.shared.facility.SharedFacilityManagePlus.IssueTerminalWhiteboard:input_type -> api.shared.facility.TerminalWhiteboardRequest
+	9,  // 10: api.shared.facility.SharedFacilityManagePlus.CloseTerminalWhiteboard:input_type -> api.shared.facility.CloseTerminalWhiteboardRequest
+	10, // 11: api.shared.facility.SharedFacilityManagePlus.ApprovePairing:input_type -> api.shared.facility.ApprovePairingRequest
+	11, // 12: api.shared.facility.SharedFacilityManagePlus.ReserveRoomRecord:input_type -> api.shared.facility.ReserveRoomRecordRequest
+	12, // 13: api.shared.facility.SharedFacilityManagePlus.GetRoomRecord:input_type -> api.shared.facility.TerminalKey
+	13, // 14: api.shared.facility.SharedFacilityManagePlus.ListRoomRecords:input_type -> api.shared.facility.RoomRecordQuery
+	14, // 15: api.shared.facility.SharedFacilityManagePlus.ListAccessibleRooms:input_type -> api.shared.facility.LocationQuery
+	14, // 16: api.shared.facility.SharedFacilityManagePlus.ListAccessibleBuildings:input_type -> api.shared.facility.LocationQuery
+	15, // 17: api.shared.facility.SharedFacilityManagePlus.ListRoomDevices:input_type -> api.shared.facility.InventoryQuery
+	16, // 18: api.shared.facility.SharedFacilityManagePlus.OpenRoomLive:input_type -> api.shared.facility.RoomChannelSelection
+	17, // 19: api.shared.facility.SharedFacilityManagePlus.ListRoomChannels:input_type -> api.shared.facility.RoomChannelsRequest
+	18, // 20: api.shared.facility.SharedFacilityManagePlus.SaveTerminal:input_type -> api.shared.facility.SaveTerminalRequest
+	12, // 21: api.shared.facility.SharedFacilityManagePlus.DeleteTerminal:input_type -> api.shared.facility.TerminalKey
+	19, // 22: api.shared.facility.SharedFacilityManagePlus.PreRegister:input_type -> api.shared.facility.PreRegisterRequest
+	12, // 23: api.shared.facility.SharedFacilityManagePlus.CancelPreRegistration:input_type -> api.shared.facility.TerminalKey
+	20, // 24: api.shared.facility.SharedFacilityManagePlus.CountOnline:input_type -> api.shared.facility.OnlineSelection
+	21, // 25: api.shared.facility.SharedFacilityManagePlus.BatchPresence:input_type -> api.shared.facility.DeviceSelection
+	22, // 26: api.shared.facility.SharedFacilityManagePlus.EnrollCamera:input_type -> api.shared.facility.EnrollCameraRequest
+	23, // 27: api.shared.facility.SharedFacilityManagePlus.ListCameras:input_type -> api.shared.facility.FacilityPage
+	12, // 28: api.shared.facility.SharedFacilityManagePlus.InspectCamera:input_type -> api.shared.facility.TerminalKey
+	12, // 29: api.shared.facility.SharedFacilityManagePlus.RetireCamera:input_type -> api.shared.facility.TerminalKey
+	24, // 30: api.shared.facility.SharedFacilityManagePlus.AssignRoomChannel:input_type -> api.shared.facility.AssignChannelRequest
+	25, // 31: api.shared.facility.SharedFacilityManagePlus.ListRoomRecordings:input_type -> api.shared.facility.RoomVideoWindow
+	25, // 32: api.shared.facility.SharedFacilityManagePlus.OpenRoomPlayback:input_type -> api.shared.facility.RoomVideoWindow
+	26, // 33: api.shared.facility.SharedFacilityManagePlus.GetDeviceOverview:input_type -> api.shared.facility.InventoryFilter
+	27, // 34: api.shared.facility.SharedFacilityManagePlus.RoomRecordFinished:input_type -> api.shared.facility.RoomRecordNotice
+	28, // 35: api.shared.facility.SharedFacilityManagePlus.BeginPairing:output_type -> api.shared.facility.PairingCode
+	29, // 36: api.shared.facility.SharedFacilityManagePlus.PollPairing:output_type -> api.shared.facility.TerminalSession
+	29, // 37: api.shared.facility.SharedFacilityManagePlus.ClaimPreRegistration:output_type -> api.shared.facility.TerminalSession
+	30, // 38: api.shared.facility.SharedFacilityManagePlus.Heartbeat:output_type -> api.base.device.DevicePresence
+	31, // 39: api.shared.facility.SharedFacilityManagePlus.GetTerminalInfo:output_type -> api.shared.facility.TerminalInfo
+	32, // 40: api.shared.facility.SharedFacilityManagePlus.ListPartnerRooms:output_type -> api.shared.facility.LocationPage
+	33, // 41: api.shared.facility.SharedFacilityManagePlus.IssueTerminalAiToken:output_type -> api.shared.facility.TerminalAiTokenReply
+	34, // 42: api.shared.facility.SharedFacilityManagePlus.IssueTerminalUploadCredential:output_type -> api.shared.facility.TerminalUploadCredentialReply
+	35, // 43: api.shared.facility.SharedFacilityManagePlus.IssueTerminalRtcEndpoint:output_type -> api.shared.facility.TerminalRtcEndpointReply
+	36, // 44: api.shared.facility.SharedFacilityManagePlus.IssueTerminalWhiteboard:output_type -> api.shared.facility.TerminalWhiteboardReply
+	0,  // 45: api.shared.facility.SharedFacilityManagePlus.CloseTerminalWhiteboard:output_type -> google.protobuf.Empty
+	0,  // 46: api.shared.facility.SharedFacilityManagePlus.ApprovePairing:output_type -> google.protobuf.Empty
+	37, // 47: api.shared.facility.SharedFacilityManagePlus.ReserveRoomRecord:output_type -> api.shared.facility.RoomRecordInfo
+	37, // 48: api.shared.facility.SharedFacilityManagePlus.GetRoomRecord:output_type -> api.shared.facility.RoomRecordInfo
+	38, // 49: api.shared.facility.SharedFacilityManagePlus.ListRoomRecords:output_type -> api.shared.facility.RoomRecordPage
+	32, // 50: api.shared.facility.SharedFacilityManagePlus.ListAccessibleRooms:output_type -> api.shared.facility.LocationPage
+	32, // 51: api.shared.facility.SharedFacilityManagePlus.ListAccessibleBuildings:output_type -> api.shared.facility.LocationPage
+	39, // 52: api.shared.facility.SharedFacilityManagePlus.ListRoomDevices:output_type -> api.shared.facility.InventoryPage
+	40, // 53: api.shared.facility.SharedFacilityManagePlus.OpenRoomLive:output_type -> api.base.device.PlaybackReply
+	41, // 54: api.shared.facility.SharedFacilityManagePlus.ListRoomChannels:output_type -> api.shared.facility.RoomChannelPage
+	12, // 55: api.shared.facility.SharedFacilityManagePlus.SaveTerminal:output_type -> api.shared.facility.TerminalKey
+	0,  // 56: api.shared.facility.SharedFacilityManagePlus.DeleteTerminal:output_type -> google.protobuf.Empty
+	12, // 57: api.shared.facility.SharedFacilityManagePlus.PreRegister:output_type -> api.shared.facility.TerminalKey
+	0,  // 58: api.shared.facility.SharedFacilityManagePlus.CancelPreRegistration:output_type -> google.protobuf.Empty
+	42, // 59: api.shared.facility.SharedFacilityManagePlus.CountOnline:output_type -> api.base.device.CountOnlineDevicesReply
+	43, // 60: api.shared.facility.SharedFacilityManagePlus.BatchPresence:output_type -> api.base.device.BatchGetDevicePresenceReply
+	44, // 61: api.shared.facility.SharedFacilityManagePlus.EnrollCamera:output_type -> api.shared.facility.CameraAccess
+	45, // 62: api.shared.facility.SharedFacilityManagePlus.ListCameras:output_type -> api.shared.facility.CameraPage
+	46, // 63: api.shared.facility.SharedFacilityManagePlus.InspectCamera:output_type -> api.shared.facility.CameraInventory
+	0,  // 64: api.shared.facility.SharedFacilityManagePlus.RetireCamera:output_type -> google.protobuf.Empty
+	0,  // 65: api.shared.facility.SharedFacilityManagePlus.AssignRoomChannel:output_type -> google.protobuf.Empty
+	47, // 66: api.shared.facility.SharedFacilityManagePlus.ListRoomRecordings:output_type -> api.base.device.RecordingTimeline
+	40, // 67: api.shared.facility.SharedFacilityManagePlus.OpenRoomPlayback:output_type -> api.base.device.PlaybackReply
+	48, // 68: api.shared.facility.SharedFacilityManagePlus.GetDeviceOverview:output_type -> api.shared.facility.InventoryStats
+	0,  // 69: api.shared.facility.SharedFacilityManagePlus.RoomRecordFinished:output_type -> google.protobuf.Empty
+	35, // [35:70] is the sub-list for method output_type
+	0,  // [0:35] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

@@ -7,13 +7,154 @@ package api.shared.facility;
 import "apicommon/v1/common.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
+import "shared/facility/v1/auto_message.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/facility/v1;facility";
 option java_multiple_files = true;
 option java_package = "api.shared.facility";
+
 service SharedFacilityManage {
   // 健康检查 Health
   rpc Health(google.protobuf.Empty) returns (api.apicommon.Bool) {
     option (google.api.http) = {get: "/api/shared/facility/manage/health"};
+  }
+
+  // 恢复楼栋归档
+  rpc RestoreBuilding(RestoreBuildingRequest) returns (BuildingDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/manage/building/restore"
+      body: "*"
+    };
+  }
+
+  // 添加楼栋
+  rpc AddBuilding(AddBuildingRequest) returns (BuildingDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/manage/building/add"
+      body: "*"
+    };
+  }
+
+  // 编辑楼栋
+  rpc EditBuilding(EditBuildingRequest) returns (BuildingDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/manage/building/edit"
+      body: "*"
+    };
+  }
+
+  // 获取楼栋详情
+  rpc DetailBuilding(OneBuildingRequest) returns (BuildingDetailReply) {
+    option (google.api.http) = {get: "/api/shared/facility/manage/building/detail"};
+  }
+
+  // 获取多个楼栋详情
+  rpc MultiBuilding(MultiBuildingRequest) returns (BuildingMultiReply) {
+    option (google.api.http) = {get: "/api/shared/facility/manage/building/multi"};
+  }
+
+  // 批量删除楼栋
+  rpc DelBuilding(MultiBuildingRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/manage/building/del"
+      body: "*"
+    };
+  }
+
+  // 获取楼栋列表
+  rpc ListBuilding(ListBuildingRequest) returns (BuildingListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/manage/building/list"
+      body: "*"
+    };
+  }
+
+  // 获取终端详情
+  rpc DetailDevice(OneDeviceRequest) returns (DeviceDetailReply) {
+    option (google.api.http) = {get: "/api/shared/facility/manage/device/detail"};
+  }
+
+  // 获取多个终端详情
+  rpc MultiDevice(MultiDeviceRequest) returns (DeviceMultiReply) {
+    option (google.api.http) = {get: "/api/shared/facility/manage/device/multi"};
+  }
+
+  // 获取终端列表
+  rpc ListDevice(ListDeviceRequest) returns (DeviceListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/manage/device/list"
+      body: "*"
+    };
+  }
+
+  // 获取设备预登记详情
+  rpc DetailDevicePreReg(OneDevicePreRegRequest) returns (DevicePreRegDetailReply) {
+    option (google.api.http) = {get: "/api/shared/facility/manage/devicePreReg/detail"};
+  }
+
+  // 获取设备预登记列表
+  rpc ListDevicePreReg(ListDevicePreRegRequest) returns (DevicePreRegListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/manage/devicePreReg/list"
+      body: "*"
+    };
+  }
+
+  // 恢复房间归档
+  rpc RestoreRoom(RestoreRoomRequest) returns (RoomDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/manage/room/restore"
+      body: "*"
+    };
+  }
+
+  // 添加房间
+  rpc AddRoom(AddRoomRequest) returns (RoomDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/manage/room/add"
+      body: "*"
+    };
+  }
+
+  // 批量添加房间
+  rpc BatchAddRoom(BatchAddRoomRequest) returns (RoomMultiReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/manage/room/batchAdd"
+      body: "*"
+    };
+  }
+
+  // 编辑房间
+  rpc EditRoom(EditRoomRequest) returns (RoomDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/manage/room/edit"
+      body: "*"
+    };
+  }
+
+  // 获取房间详情
+  rpc DetailRoom(OneRoomRequest) returns (RoomDetailReply) {
+    option (google.api.http) = {get: "/api/shared/facility/manage/room/detail"};
+  }
+
+  // 获取多个房间详情
+  rpc MultiRoom(MultiRoomRequest) returns (RoomMultiReply) {
+    option (google.api.http) = {get: "/api/shared/facility/manage/room/multi"};
+  }
+
+  // 批量删除房间
+  rpc DelRoom(MultiRoomRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/manage/room/del"
+      body: "*"
+    };
+  }
+
+  // 获取房间列表
+  rpc ListRoom(ListRoomRequest) returns (RoomListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/facility/manage/room/list"
+      body: "*"
+    };
   }
 }

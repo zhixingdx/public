@@ -11,6 +11,7 @@ package facility
 
 import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
+	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -25,6 +26,61 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
+
+// 恢复楼栋归档请求
+type RestoreBuildingRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose       string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreBuildingRequest) Reset() {
+	*x = RestoreBuildingRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreBuildingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreBuildingRequest) ProtoMessage() {}
+
+func (x *RestoreBuildingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreBuildingRequest.ProtoReflect.Descriptor instead.
+func (*RestoreBuildingRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *RestoreBuildingRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreBuildingRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
 
 type BuildingDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -62,7 +118,7 @@ type BuildingDetailReply struct {
 
 func (x *BuildingDetailReply) Reset() {
 	*x = BuildingDetailReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[0]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -74,7 +130,7 @@ func (x *BuildingDetailReply) String() string {
 func (*BuildingDetailReply) ProtoMessage() {}
 
 func (x *BuildingDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[0]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -87,7 +143,7 @@ func (x *BuildingDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildingDetailReply.ProtoReflect.Descriptor instead.
 func (*BuildingDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{0}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *BuildingDetailReply) GetId() string {
@@ -197,7 +253,7 @@ type BuildingMultiReply struct {
 
 func (x *BuildingMultiReply) Reset() {
 	*x = BuildingMultiReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[1]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -209,7 +265,7 @@ func (x *BuildingMultiReply) String() string {
 func (*BuildingMultiReply) ProtoMessage() {}
 
 func (x *BuildingMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[1]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -222,7 +278,7 @@ func (x *BuildingMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildingMultiReply.ProtoReflect.Descriptor instead.
 func (*BuildingMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{1}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *BuildingMultiReply) GetData() []*BuildingDetailReply {
@@ -250,7 +306,7 @@ type BuildingListReply struct {
 
 func (x *BuildingListReply) Reset() {
 	*x = BuildingListReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[2]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -262,7 +318,7 @@ func (x *BuildingListReply) String() string {
 func (*BuildingListReply) ProtoMessage() {}
 
 func (x *BuildingListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[2]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -275,7 +331,7 @@ func (x *BuildingListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildingListReply.ProtoReflect.Descriptor instead.
 func (*BuildingListReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{2}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *BuildingListReply) GetData() []*BuildingDetailReply {
@@ -331,7 +387,7 @@ type BuildingPublicDetailReply struct {
 
 func (x *BuildingPublicDetailReply) Reset() {
 	*x = BuildingPublicDetailReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[3]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -343,7 +399,7 @@ func (x *BuildingPublicDetailReply) String() string {
 func (*BuildingPublicDetailReply) ProtoMessage() {}
 
 func (x *BuildingPublicDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[3]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -356,7 +412,7 @@ func (x *BuildingPublicDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildingPublicDetailReply.ProtoReflect.Descriptor instead.
 func (*BuildingPublicDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{3}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *BuildingPublicDetailReply) GetName() string {
@@ -403,7 +459,7 @@ type BuildingPublicMultiReply struct {
 
 func (x *BuildingPublicMultiReply) Reset() {
 	*x = BuildingPublicMultiReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[4]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -415,7 +471,7 @@ func (x *BuildingPublicMultiReply) String() string {
 func (*BuildingPublicMultiReply) ProtoMessage() {}
 
 func (x *BuildingPublicMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[4]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -428,7 +484,7 @@ func (x *BuildingPublicMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildingPublicMultiReply.ProtoReflect.Descriptor instead.
 func (*BuildingPublicMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{4}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *BuildingPublicMultiReply) GetData() []*BuildingPublicDetailReply {
@@ -451,7 +507,7 @@ type BuildingPublicListReply struct {
 
 func (x *BuildingPublicListReply) Reset() {
 	*x = BuildingPublicListReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[5]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -463,7 +519,7 @@ func (x *BuildingPublicListReply) String() string {
 func (*BuildingPublicListReply) ProtoMessage() {}
 
 func (x *BuildingPublicListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[5]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -476,7 +532,7 @@ func (x *BuildingPublicListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildingPublicListReply.ProtoReflect.Descriptor instead.
 func (*BuildingPublicListReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{5}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *BuildingPublicListReply) GetData() []*BuildingPublicDetailReply {
@@ -524,7 +580,7 @@ type OneBuildingRequest struct {
 
 func (x *OneBuildingRequest) Reset() {
 	*x = OneBuildingRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[6]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -536,7 +592,7 @@ func (x *OneBuildingRequest) String() string {
 func (*OneBuildingRequest) ProtoMessage() {}
 
 func (x *OneBuildingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[6]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -549,7 +605,7 @@ func (x *OneBuildingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneBuildingRequest.ProtoReflect.Descriptor instead.
 func (*OneBuildingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{6}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *OneBuildingRequest) GetId() string {
@@ -568,7 +624,7 @@ type MultiBuildingRequest struct {
 
 func (x *MultiBuildingRequest) Reset() {
 	*x = MultiBuildingRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[7]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -580,7 +636,7 @@ func (x *MultiBuildingRequest) String() string {
 func (*MultiBuildingRequest) ProtoMessage() {}
 
 func (x *MultiBuildingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[7]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -593,12 +649,712 @@ func (x *MultiBuildingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiBuildingRequest.ProtoReflect.Descriptor instead.
 func (*MultiBuildingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{7}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *MultiBuildingRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
+	}
+	return nil
+}
+
+type AddBuildingRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// [必填] 建筑名称
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 上级建筑编码
+	ParentID *string `protobuf:"bytes,3,opt,name=parentID,proto3,oneof" json:"parentID,omitempty"`
+	// 类型
+	Kind *string `protobuf:"bytes,4,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
+	// 国际化名称
+	NameI18N map[string]string `protobuf:"bytes,21,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 启用
+	Enabled bool `protobuf:"varint,213,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 扩展信息
+	Extra *structpb.Struct `protobuf:"bytes,215,opt,name=extra,proto3" json:"extra,omitempty"`
+	// 简介
+	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
+	// 国际化扩展信息
+	ExtraI18N     map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddBuildingRequest) Reset() {
+	*x = AddBuildingRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddBuildingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddBuildingRequest) ProtoMessage() {}
+
+func (x *AddBuildingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddBuildingRequest.ProtoReflect.Descriptor instead.
+func (*AddBuildingRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *AddBuildingRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *AddBuildingRequest) GetParentID() string {
+	if x != nil && x.ParentID != nil {
+		return *x.ParentID
+	}
+	return ""
+}
+
+func (x *AddBuildingRequest) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ""
+}
+
+func (x *AddBuildingRequest) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *AddBuildingRequest) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *AddBuildingRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *AddBuildingRequest) GetExtra() *structpb.Struct {
+	if x != nil {
+		return x.Extra
+	}
+	return nil
+}
+
+func (x *AddBuildingRequest) GetSummary() string {
+	if x != nil && x.Summary != nil {
+		return *x.Summary
+	}
+	return ""
+}
+
+func (x *AddBuildingRequest) GetExtraI18N() map[string]*structpb.Struct {
+	if x != nil {
+		return x.ExtraI18N
+	}
+	return nil
+}
+
+type BatchAddBuildingRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*AddBuildingRequest  `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchAddBuildingRequest) Reset() {
+	*x = BatchAddBuildingRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchAddBuildingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchAddBuildingRequest) ProtoMessage() {}
+
+func (x *BatchAddBuildingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchAddBuildingRequest.ProtoReflect.Descriptor instead.
+func (*BatchAddBuildingRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *BatchAddBuildingRequest) GetData() []*AddBuildingRequest {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type EditBuildingRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 建筑名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 上级建筑编码
+	ParentID *string `protobuf:"bytes,3,opt,name=parentID,proto3,oneof" json:"parentID,omitempty"`
+	// 类型
+	Kind *string `protobuf:"bytes,4,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
+	// 国际化名称
+	NameI18N map[string]string `protobuf:"bytes,21,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化名称 为空时忽略更新
+	NameI18NIgnoreUpdateIfEmpty bool `protobuf:"varint,921,opt,name=nameI18nIgnoreUpdateIfEmpty,proto3" json:"nameI18nIgnoreUpdateIfEmpty,omitempty"`
+	// 启用
+	Enabled *bool `protobuf:"varint,213,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 扩展信息
+	Extra *structpb.Struct `protobuf:"bytes,215,opt,name=extra,proto3" json:"extra,omitempty"`
+	// 简介
+	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
+	// 国际化扩展信息
+	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化扩展信息 为空时忽略更新
+	ExtraI18NIgnoreUpdateIfEmpty bool `protobuf:"varint,6501,opt,name=extraI18nIgnoreUpdateIfEmpty,proto3" json:"extraI18nIgnoreUpdateIfEmpty,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
+}
+
+func (x *EditBuildingRequest) Reset() {
+	*x = EditBuildingRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditBuildingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditBuildingRequest) ProtoMessage() {}
+
+func (x *EditBuildingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditBuildingRequest.ProtoReflect.Descriptor instead.
+func (*EditBuildingRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *EditBuildingRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EditBuildingRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *EditBuildingRequest) GetParentID() string {
+	if x != nil && x.ParentID != nil {
+		return *x.ParentID
+	}
+	return ""
+}
+
+func (x *EditBuildingRequest) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ""
+}
+
+func (x *EditBuildingRequest) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *EditBuildingRequest) GetNameI18NIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.NameI18NIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
+func (x *EditBuildingRequest) GetEnabled() bool {
+	if x != nil && x.Enabled != nil {
+		return *x.Enabled
+	}
+	return false
+}
+
+func (x *EditBuildingRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *EditBuildingRequest) GetExtra() *structpb.Struct {
+	if x != nil {
+		return x.Extra
+	}
+	return nil
+}
+
+func (x *EditBuildingRequest) GetSummary() string {
+	if x != nil && x.Summary != nil {
+		return *x.Summary
+	}
+	return ""
+}
+
+func (x *EditBuildingRequest) GetExtraI18N() map[string]*structpb.Struct {
+	if x != nil {
+		return x.ExtraI18N
+	}
+	return nil
+}
+
+func (x *EditBuildingRequest) GetExtraI18NIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.ExtraI18NIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
+type BatchEditBuildingRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*EditBuildingRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchEditBuildingRequest) Reset() {
+	*x = BatchEditBuildingRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchEditBuildingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchEditBuildingRequest) ProtoMessage() {}
+
+func (x *BatchEditBuildingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchEditBuildingRequest.ProtoReflect.Descriptor instead.
+func (*BatchEditBuildingRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *BatchEditBuildingRequest) GetData() []*EditBuildingRequest {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ListBuildingRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 建筑名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 上级建筑编码
+	ParentID *string `protobuf:"bytes,3,opt,name=parentID,proto3,oneof" json:"parentID,omitempty"`
+	// 类型
+	Kind *string `protobuf:"bytes,4,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
+	// 国际化名称
+	NameI18N map[string]string `protobuf:"bytes,21,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 启用
+	Enabled *bool `protobuf:"varint,213,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 建筑名称 模糊匹配
+	NameLike *string `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 国际化名称 模糊匹配
+	NameI18NLike map[string]string `protobuf:"bytes,927,rep,name=nameI18nLike,proto3" json:"nameI18nLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化名称 模糊不匹配
+	NameI18NNotLike map[string]string `protobuf:"bytes,928,rep,name=nameI18nNotLike,proto3" json:"nameI18nNotLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 页码
+	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	// 每页条数
+	PageSize *int32 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListBuildingRequest) Reset() {
+	*x = ListBuildingRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBuildingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBuildingRequest) ProtoMessage() {}
+
+func (x *ListBuildingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBuildingRequest.ProtoReflect.Descriptor instead.
+func (*ListBuildingRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ListBuildingRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *ListBuildingRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *ListBuildingRequest) GetParentID() string {
+	if x != nil && x.ParentID != nil {
+		return *x.ParentID
+	}
+	return ""
+}
+
+func (x *ListBuildingRequest) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ""
+}
+
+func (x *ListBuildingRequest) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *ListBuildingRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *ListBuildingRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *ListBuildingRequest) GetEnabled() bool {
+	if x != nil && x.Enabled != nil {
+		return *x.Enabled
+	}
+	return false
+}
+
+func (x *ListBuildingRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *ListBuildingRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *ListBuildingRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *ListBuildingRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *ListBuildingRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *ListBuildingRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *ListBuildingRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *ListBuildingRequest) GetNameI18NLike() map[string]string {
+	if x != nil {
+		return x.NameI18NLike
+	}
+	return nil
+}
+
+func (x *ListBuildingRequest) GetNameI18NNotLike() map[string]string {
+	if x != nil {
+		return x.NameI18NNotLike
+	}
+	return nil
+}
+
+func (x *ListBuildingRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *ListBuildingRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *ListBuildingRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *ListBuildingRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *ListBuildingRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *ListBuildingRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *ListBuildingRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *ListBuildingRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *ListBuildingRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *ListBuildingRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *ListBuildingRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *ListBuildingRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *ListBuildingRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *ListBuildingRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *ListBuildingRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *ListBuildingRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListBuildingRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListBuildingRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
 	}
 	return nil
 }
@@ -615,7 +1371,7 @@ type CameraDetailReply struct {
 
 func (x *CameraDetailReply) Reset() {
 	*x = CameraDetailReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[8]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -627,7 +1383,7 @@ func (x *CameraDetailReply) String() string {
 func (*CameraDetailReply) ProtoMessage() {}
 
 func (x *CameraDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[8]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -640,7 +1396,7 @@ func (x *CameraDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CameraDetailReply.ProtoReflect.Descriptor instead.
 func (*CameraDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{8}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *CameraDetailReply) GetId() string {
@@ -666,7 +1422,7 @@ type CameraMultiReply struct {
 
 func (x *CameraMultiReply) Reset() {
 	*x = CameraMultiReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[9]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -678,7 +1434,7 @@ func (x *CameraMultiReply) String() string {
 func (*CameraMultiReply) ProtoMessage() {}
 
 func (x *CameraMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[9]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -691,7 +1447,7 @@ func (x *CameraMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CameraMultiReply.ProtoReflect.Descriptor instead.
 func (*CameraMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{9}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *CameraMultiReply) GetData() []*CameraDetailReply {
@@ -719,7 +1475,7 @@ type CameraListReply struct {
 
 func (x *CameraListReply) Reset() {
 	*x = CameraListReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[10]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -731,7 +1487,7 @@ func (x *CameraListReply) String() string {
 func (*CameraListReply) ProtoMessage() {}
 
 func (x *CameraListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[10]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -744,7 +1500,7 @@ func (x *CameraListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CameraListReply.ProtoReflect.Descriptor instead.
 func (*CameraListReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{10}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *CameraListReply) GetData() []*CameraDetailReply {
@@ -792,7 +1548,7 @@ type OneCameraRequest struct {
 
 func (x *OneCameraRequest) Reset() {
 	*x = OneCameraRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[11]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -804,7 +1560,7 @@ func (x *OneCameraRequest) String() string {
 func (*OneCameraRequest) ProtoMessage() {}
 
 func (x *OneCameraRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[11]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -817,7 +1573,7 @@ func (x *OneCameraRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneCameraRequest.ProtoReflect.Descriptor instead.
 func (*OneCameraRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{11}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *OneCameraRequest) GetId() string {
@@ -836,7 +1592,7 @@ type MultiCameraRequest struct {
 
 func (x *MultiCameraRequest) Reset() {
 	*x = MultiCameraRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[12]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -848,7 +1604,7 @@ func (x *MultiCameraRequest) String() string {
 func (*MultiCameraRequest) ProtoMessage() {}
 
 func (x *MultiCameraRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[12]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -861,7 +1617,7 @@ func (x *MultiCameraRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiCameraRequest.ProtoReflect.Descriptor instead.
 func (*MultiCameraRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{12}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *MultiCameraRequest) GetIds() []string {
@@ -897,7 +1653,7 @@ type DeviceDetailReply struct {
 
 func (x *DeviceDetailReply) Reset() {
 	*x = DeviceDetailReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[13]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -909,7 +1665,7 @@ func (x *DeviceDetailReply) String() string {
 func (*DeviceDetailReply) ProtoMessage() {}
 
 func (x *DeviceDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[13]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -922,7 +1678,7 @@ func (x *DeviceDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceDetailReply.ProtoReflect.Descriptor instead.
 func (*DeviceDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{13}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *DeviceDetailReply) GetId() string {
@@ -997,7 +1753,7 @@ type DeviceMultiReply struct {
 
 func (x *DeviceMultiReply) Reset() {
 	*x = DeviceMultiReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[14]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1009,7 +1765,7 @@ func (x *DeviceMultiReply) String() string {
 func (*DeviceMultiReply) ProtoMessage() {}
 
 func (x *DeviceMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[14]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1022,7 +1778,7 @@ func (x *DeviceMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceMultiReply.ProtoReflect.Descriptor instead.
 func (*DeviceMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{14}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *DeviceMultiReply) GetData() []*DeviceDetailReply {
@@ -1050,7 +1806,7 @@ type DeviceListReply struct {
 
 func (x *DeviceListReply) Reset() {
 	*x = DeviceListReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[15]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1062,7 +1818,7 @@ func (x *DeviceListReply) String() string {
 func (*DeviceListReply) ProtoMessage() {}
 
 func (x *DeviceListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[15]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1075,7 +1831,7 @@ func (x *DeviceListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceListReply.ProtoReflect.Descriptor instead.
 func (*DeviceListReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{15}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *DeviceListReply) GetData() []*DeviceDetailReply {
@@ -1123,7 +1879,7 @@ type OneDeviceRequest struct {
 
 func (x *OneDeviceRequest) Reset() {
 	*x = OneDeviceRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[16]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1135,7 +1891,7 @@ func (x *OneDeviceRequest) String() string {
 func (*OneDeviceRequest) ProtoMessage() {}
 
 func (x *OneDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[16]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1148,7 +1904,7 @@ func (x *OneDeviceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneDeviceRequest.ProtoReflect.Descriptor instead.
 func (*OneDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{16}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *OneDeviceRequest) GetId() string {
@@ -1167,7 +1923,7 @@ type MultiDeviceRequest struct {
 
 func (x *MultiDeviceRequest) Reset() {
 	*x = MultiDeviceRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1179,7 +1935,7 @@ func (x *MultiDeviceRequest) String() string {
 func (*MultiDeviceRequest) ProtoMessage() {}
 
 func (x *MultiDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1192,12 +1948,345 @@ func (x *MultiDeviceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiDeviceRequest.ProtoReflect.Descriptor instead.
 func (*MultiDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{17}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *MultiDeviceRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
+	}
+	return nil
+}
+
+type ListDeviceRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 房间ID
+	RoomID *string `protobuf:"bytes,5,opt,name=roomID,proto3,oneof" json:"roomID,omitempty"`
+	// 设备类型
+	DeviceType *string `protobuf:"bytes,7,opt,name=deviceType,proto3,oneof" json:"deviceType,omitempty"`
+	// 设备名称
+	Name *string `protobuf:"bytes,12,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 启用
+	Enabled *bool `protobuf:"varint,213,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 房间ID 包含
+	RoomIDIn []string `protobuf:"bytes,601,rep,name=roomIDIn,proto3" json:"roomIDIn,omitempty"`
+	// 设备类型 包含
+	DeviceTypeIn []string `protobuf:"bytes,641,rep,name=deviceTypeIn,proto3" json:"deviceTypeIn,omitempty"`
+	// 设备名称 模糊匹配
+	NameLike *string `protobuf:"bytes,747,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 设备名称 模糊不匹配
+	NameNotLike *string `protobuf:"bytes,748,opt,name=nameNotLike,proto3,oneof" json:"nameNotLike,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 页码
+	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	// 每页条数
+	PageSize *int32 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDeviceRequest) Reset() {
+	*x = ListDeviceRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDeviceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDeviceRequest) ProtoMessage() {}
+
+func (x *ListDeviceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDeviceRequest.ProtoReflect.Descriptor instead.
+func (*ListDeviceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *ListDeviceRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *ListDeviceRequest) GetRoomID() string {
+	if x != nil && x.RoomID != nil {
+		return *x.RoomID
+	}
+	return ""
+}
+
+func (x *ListDeviceRequest) GetDeviceType() string {
+	if x != nil && x.DeviceType != nil {
+		return *x.DeviceType
+	}
+	return ""
+}
+
+func (x *ListDeviceRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *ListDeviceRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *ListDeviceRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *ListDeviceRequest) GetEnabled() bool {
+	if x != nil && x.Enabled != nil {
+		return *x.Enabled
+	}
+	return false
+}
+
+func (x *ListDeviceRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *ListDeviceRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *ListDeviceRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *ListDeviceRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *ListDeviceRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *ListDeviceRequest) GetRoomIDIn() []string {
+	if x != nil {
+		return x.RoomIDIn
+	}
+	return nil
+}
+
+func (x *ListDeviceRequest) GetDeviceTypeIn() []string {
+	if x != nil {
+		return x.DeviceTypeIn
+	}
+	return nil
+}
+
+func (x *ListDeviceRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *ListDeviceRequest) GetNameNotLike() string {
+	if x != nil && x.NameNotLike != nil {
+		return *x.NameNotLike
+	}
+	return ""
+}
+
+func (x *ListDeviceRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *ListDeviceRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *ListDeviceRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *ListDeviceRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *ListDeviceRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *ListDeviceRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *ListDeviceRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *ListDeviceRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *ListDeviceRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *ListDeviceRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *ListDeviceRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *ListDeviceRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *ListDeviceRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *ListDeviceRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *ListDeviceRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListDeviceRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListDeviceRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
 	}
 	return nil
 }
@@ -1234,7 +2323,7 @@ type DevicePreRegDetailReply struct {
 
 func (x *DevicePreRegDetailReply) Reset() {
 	*x = DevicePreRegDetailReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1246,7 +2335,7 @@ func (x *DevicePreRegDetailReply) String() string {
 func (*DevicePreRegDetailReply) ProtoMessage() {}
 
 func (x *DevicePreRegDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1259,7 +2348,7 @@ func (x *DevicePreRegDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DevicePreRegDetailReply.ProtoReflect.Descriptor instead.
 func (*DevicePreRegDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{18}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *DevicePreRegDetailReply) GetId() string {
@@ -1355,7 +2444,7 @@ type DevicePreRegMultiReply struct {
 
 func (x *DevicePreRegMultiReply) Reset() {
 	*x = DevicePreRegMultiReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1367,7 +2456,7 @@ func (x *DevicePreRegMultiReply) String() string {
 func (*DevicePreRegMultiReply) ProtoMessage() {}
 
 func (x *DevicePreRegMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1380,7 +2469,7 @@ func (x *DevicePreRegMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DevicePreRegMultiReply.ProtoReflect.Descriptor instead.
 func (*DevicePreRegMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{19}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *DevicePreRegMultiReply) GetData() []*DevicePreRegDetailReply {
@@ -1408,7 +2497,7 @@ type DevicePreRegListReply struct {
 
 func (x *DevicePreRegListReply) Reset() {
 	*x = DevicePreRegListReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1420,7 +2509,7 @@ func (x *DevicePreRegListReply) String() string {
 func (*DevicePreRegListReply) ProtoMessage() {}
 
 func (x *DevicePreRegListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1433,7 +2522,7 @@ func (x *DevicePreRegListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DevicePreRegListReply.ProtoReflect.Descriptor instead.
 func (*DevicePreRegListReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *DevicePreRegListReply) GetData() []*DevicePreRegDetailReply {
@@ -1481,7 +2570,7 @@ type OneDevicePreRegRequest struct {
 
 func (x *OneDevicePreRegRequest) Reset() {
 	*x = OneDevicePreRegRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1493,7 +2582,7 @@ func (x *OneDevicePreRegRequest) String() string {
 func (*OneDevicePreRegRequest) ProtoMessage() {}
 
 func (x *OneDevicePreRegRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1506,7 +2595,7 @@ func (x *OneDevicePreRegRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneDevicePreRegRequest.ProtoReflect.Descriptor instead.
 func (*OneDevicePreRegRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{21}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *OneDevicePreRegRequest) GetId() string {
@@ -1525,7 +2614,7 @@ type MultiDevicePreRegRequest struct {
 
 func (x *MultiDevicePreRegRequest) Reset() {
 	*x = MultiDevicePreRegRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1537,7 +2626,7 @@ func (x *MultiDevicePreRegRequest) String() string {
 func (*MultiDevicePreRegRequest) ProtoMessage() {}
 
 func (x *MultiDevicePreRegRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1550,12 +2639,345 @@ func (x *MultiDevicePreRegRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiDevicePreRegRequest.ProtoReflect.Descriptor instead.
 func (*MultiDevicePreRegRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *MultiDevicePreRegRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
+	}
+	return nil
+}
+
+type ListDevicePreRegRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 品牌
+	Brand *string `protobuf:"bytes,2,opt,name=brand,proto3,oneof" json:"brand,omitempty"`
+	// 唯一标识(SN/UUID/CPU ID等)
+	UniqueID *string `protobuf:"bytes,3,opt,name=uniqueID,proto3,oneof" json:"uniqueID,omitempty"`
+	// 首次认领的房间
+	RoomID *string `protobuf:"bytes,5,opt,name=roomID,proto3,oneof" json:"roomID,omitempty"`
+	// 首次认领的类型
+	DeviceType *string `protobuf:"bytes,6,opt,name=deviceType,proto3,oneof" json:"deviceType,omitempty"`
+	// 首次认领的设备名称
+	Name *string `protobuf:"bytes,7,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 首次认领生成的台账 ID
+	DeviceID *string `protobuf:"bytes,8,opt,name=deviceID,proto3,oneof" json:"deviceID,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 页码
+	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	// 每页条数
+	PageSize *int32 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDevicePreRegRequest) Reset() {
+	*x = ListDevicePreRegRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDevicePreRegRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDevicePreRegRequest) ProtoMessage() {}
+
+func (x *ListDevicePreRegRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDevicePreRegRequest.ProtoReflect.Descriptor instead.
+func (*ListDevicePreRegRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *ListDevicePreRegRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetBrand() string {
+	if x != nil && x.Brand != nil {
+		return *x.Brand
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetUniqueID() string {
+	if x != nil && x.UniqueID != nil {
+		return *x.UniqueID
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetRoomID() string {
+	if x != nil && x.RoomID != nil {
+		return *x.RoomID
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetDeviceType() string {
+	if x != nil && x.DeviceType != nil {
+		return *x.DeviceType
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetDeviceID() string {
+	if x != nil && x.DeviceID != nil {
+		return *x.DeviceID
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *ListDevicePreRegRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *ListDevicePreRegRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *ListDevicePreRegRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *ListDevicePreRegRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *ListDevicePreRegRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *ListDevicePreRegRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *ListDevicePreRegRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *ListDevicePreRegRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *ListDevicePreRegRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *ListDevicePreRegRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *ListDevicePreRegRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *ListDevicePreRegRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *ListDevicePreRegRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *ListDevicePreRegRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *ListDevicePreRegRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *ListDevicePreRegRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *ListDevicePreRegRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListDevicePreRegRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListDevicePreRegRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
 	}
 	return nil
 }
@@ -1570,7 +2992,7 @@ type PresenceCursorDetailReply struct {
 
 func (x *PresenceCursorDetailReply) Reset() {
 	*x = PresenceCursorDetailReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1582,7 +3004,7 @@ func (x *PresenceCursorDetailReply) String() string {
 func (*PresenceCursorDetailReply) ProtoMessage() {}
 
 func (x *PresenceCursorDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1595,7 +3017,7 @@ func (x *PresenceCursorDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PresenceCursorDetailReply.ProtoReflect.Descriptor instead.
 func (*PresenceCursorDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *PresenceCursorDetailReply) GetId() string {
@@ -1614,7 +3036,7 @@ type PresenceCursorMultiReply struct {
 
 func (x *PresenceCursorMultiReply) Reset() {
 	*x = PresenceCursorMultiReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1626,7 +3048,7 @@ func (x *PresenceCursorMultiReply) String() string {
 func (*PresenceCursorMultiReply) ProtoMessage() {}
 
 func (x *PresenceCursorMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1639,7 +3061,7 @@ func (x *PresenceCursorMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PresenceCursorMultiReply.ProtoReflect.Descriptor instead.
 func (*PresenceCursorMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *PresenceCursorMultiReply) GetData() []*PresenceCursorDetailReply {
@@ -1667,7 +3089,7 @@ type PresenceCursorListReply struct {
 
 func (x *PresenceCursorListReply) Reset() {
 	*x = PresenceCursorListReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1679,7 +3101,7 @@ func (x *PresenceCursorListReply) String() string {
 func (*PresenceCursorListReply) ProtoMessage() {}
 
 func (x *PresenceCursorListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1692,7 +3114,7 @@ func (x *PresenceCursorListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PresenceCursorListReply.ProtoReflect.Descriptor instead.
 func (*PresenceCursorListReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *PresenceCursorListReply) GetData() []*PresenceCursorDetailReply {
@@ -1740,7 +3162,7 @@ type OnePresenceCursorRequest struct {
 
 func (x *OnePresenceCursorRequest) Reset() {
 	*x = OnePresenceCursorRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1752,7 +3174,7 @@ func (x *OnePresenceCursorRequest) String() string {
 func (*OnePresenceCursorRequest) ProtoMessage() {}
 
 func (x *OnePresenceCursorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1765,7 +3187,7 @@ func (x *OnePresenceCursorRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnePresenceCursorRequest.ProtoReflect.Descriptor instead.
 func (*OnePresenceCursorRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *OnePresenceCursorRequest) GetId() string {
@@ -1784,7 +3206,7 @@ type MultiPresenceCursorRequest struct {
 
 func (x *MultiPresenceCursorRequest) Reset() {
 	*x = MultiPresenceCursorRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1796,7 +3218,7 @@ func (x *MultiPresenceCursorRequest) String() string {
 func (*MultiPresenceCursorRequest) ProtoMessage() {}
 
 func (x *MultiPresenceCursorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1809,7 +3231,7 @@ func (x *MultiPresenceCursorRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiPresenceCursorRequest.ProtoReflect.Descriptor instead.
 func (*MultiPresenceCursorRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *MultiPresenceCursorRequest) GetIds() []string {
@@ -1817,6 +3239,61 @@ func (x *MultiPresenceCursorRequest) GetIds() []string {
 		return x.Ids
 	}
 	return nil
+}
+
+// 恢复房间归档请求
+type RestoreRoomRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 审计归档记录 ID
+	RecordID string `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	// 恢复原因与用途说明
+	Purpose       string `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestoreRoomRequest) Reset() {
+	*x = RestoreRoomRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestoreRoomRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestoreRoomRequest) ProtoMessage() {}
+
+func (x *RestoreRoomRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestoreRoomRequest.ProtoReflect.Descriptor instead.
+func (*RestoreRoomRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *RestoreRoomRequest) GetRecordID() string {
+	if x != nil {
+		return x.RecordID
+	}
+	return ""
+}
+
+func (x *RestoreRoomRequest) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
 }
 
 type RoomDetailReply struct {
@@ -1859,7 +3336,7 @@ type RoomDetailReply struct {
 
 func (x *RoomDetailReply) Reset() {
 	*x = RoomDetailReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1871,7 +3348,7 @@ func (x *RoomDetailReply) String() string {
 func (*RoomDetailReply) ProtoMessage() {}
 
 func (x *RoomDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1884,7 +3361,7 @@ func (x *RoomDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomDetailReply.ProtoReflect.Descriptor instead.
 func (*RoomDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *RoomDetailReply) GetId() string {
@@ -2008,7 +3485,7 @@ type RoomMultiReply struct {
 
 func (x *RoomMultiReply) Reset() {
 	*x = RoomMultiReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2020,7 +3497,7 @@ func (x *RoomMultiReply) String() string {
 func (*RoomMultiReply) ProtoMessage() {}
 
 func (x *RoomMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2033,7 +3510,7 @@ func (x *RoomMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomMultiReply.ProtoReflect.Descriptor instead.
 func (*RoomMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *RoomMultiReply) GetData() []*RoomDetailReply {
@@ -2085,7 +3562,7 @@ type RoomRowsItem struct {
 
 func (x *RoomRowsItem) Reset() {
 	*x = RoomRowsItem{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2097,7 +3574,7 @@ func (x *RoomRowsItem) String() string {
 func (*RoomRowsItem) ProtoMessage() {}
 
 func (x *RoomRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2110,7 +3587,7 @@ func (x *RoomRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomRowsItem.ProtoReflect.Descriptor instead.
 func (*RoomRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *RoomRowsItem) GetId() string {
@@ -2241,7 +3718,7 @@ type RoomRowsReply struct {
 
 func (x *RoomRowsReply) Reset() {
 	*x = RoomRowsReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2253,7 +3730,7 @@ func (x *RoomRowsReply) String() string {
 func (*RoomRowsReply) ProtoMessage() {}
 
 func (x *RoomRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2266,7 +3743,7 @@ func (x *RoomRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomRowsReply.ProtoReflect.Descriptor instead.
 func (*RoomRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *RoomRowsReply) GetData() []*RoomRowsItem {
@@ -2294,7 +3771,7 @@ type RoomListReply struct {
 
 func (x *RoomListReply) Reset() {
 	*x = RoomListReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2306,7 +3783,7 @@ func (x *RoomListReply) String() string {
 func (*RoomListReply) ProtoMessage() {}
 
 func (x *RoomListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2319,7 +3796,7 @@ func (x *RoomListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomListReply.ProtoReflect.Descriptor instead.
 func (*RoomListReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *RoomListReply) GetData() []*RoomRowsItem {
@@ -2381,7 +3858,7 @@ type RoomPublicDetailReply struct {
 
 func (x *RoomPublicDetailReply) Reset() {
 	*x = RoomPublicDetailReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2393,7 +3870,7 @@ func (x *RoomPublicDetailReply) String() string {
 func (*RoomPublicDetailReply) ProtoMessage() {}
 
 func (x *RoomPublicDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2406,7 +3883,7 @@ func (x *RoomPublicDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomPublicDetailReply.ProtoReflect.Descriptor instead.
 func (*RoomPublicDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *RoomPublicDetailReply) GetName() string {
@@ -2474,7 +3951,7 @@ type RoomPublicMultiReply struct {
 
 func (x *RoomPublicMultiReply) Reset() {
 	*x = RoomPublicMultiReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2486,7 +3963,7 @@ func (x *RoomPublicMultiReply) String() string {
 func (*RoomPublicMultiReply) ProtoMessage() {}
 
 func (x *RoomPublicMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2499,7 +3976,7 @@ func (x *RoomPublicMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomPublicMultiReply.ProtoReflect.Descriptor instead.
 func (*RoomPublicMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *RoomPublicMultiReply) GetData() []*RoomPublicDetailReply {
@@ -2522,7 +3999,7 @@ type RoomPublicListReply struct {
 
 func (x *RoomPublicListReply) Reset() {
 	*x = RoomPublicListReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[35]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2534,7 +4011,7 @@ func (x *RoomPublicListReply) String() string {
 func (*RoomPublicListReply) ProtoMessage() {}
 
 func (x *RoomPublicListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[35]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2547,7 +4024,7 @@ func (x *RoomPublicListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomPublicListReply.ProtoReflect.Descriptor instead.
 func (*RoomPublicListReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *RoomPublicListReply) GetData() []*RoomPublicDetailReply {
@@ -2595,7 +4072,7 @@ type OneRoomRequest struct {
 
 func (x *OneRoomRequest) Reset() {
 	*x = OneRoomRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[36]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2607,7 +4084,7 @@ func (x *OneRoomRequest) String() string {
 func (*OneRoomRequest) ProtoMessage() {}
 
 func (x *OneRoomRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[36]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2620,7 +4097,7 @@ func (x *OneRoomRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneRoomRequest.ProtoReflect.Descriptor instead.
 func (*OneRoomRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{36}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *OneRoomRequest) GetId() string {
@@ -2639,7 +4116,7 @@ type MultiRoomRequest struct {
 
 func (x *MultiRoomRequest) Reset() {
 	*x = MultiRoomRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[37]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2651,7 +4128,7 @@ func (x *MultiRoomRequest) String() string {
 func (*MultiRoomRequest) ProtoMessage() {}
 
 func (x *MultiRoomRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[37]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2664,12 +4141,802 @@ func (x *MultiRoomRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiRoomRequest.ProtoReflect.Descriptor instead.
 func (*MultiRoomRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *MultiRoomRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
+	}
+	return nil
+}
+
+type AddRoomRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// [必填] 场地名称
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 楼层
+	Floor *int32 `protobuf:"varint,3,opt,name=floor,proto3,oneof" json:"floor,omitempty"`
+	// 容纳人数
+	Capacity *int32 `protobuf:"varint,4,opt,name=capacity,proto3,oneof" json:"capacity,omitempty"`
+	// 面积(平方米)
+	Area *float64 `protobuf:"fixed64,5,opt,name=area,proto3,oneof" json:"area,omitempty"`
+	// [必填] 建筑ID
+	BuildingID string `protobuf:"bytes,6,opt,name=buildingID,proto3" json:"buildingID,omitempty"`
+	// [必填] 场地类型
+	Kind string `protobuf:"bytes,7,opt,name=kind,proto3" json:"kind,omitempty"`
+	// 启用
+	Enabled bool `protobuf:"varint,213,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 扩展信息
+	Extra *structpb.Struct `protobuf:"bytes,215,opt,name=extra,proto3" json:"extra,omitempty"`
+	// 简介
+	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
+	// 国际化扩展信息
+	ExtraI18N     map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddRoomRequest) Reset() {
+	*x = AddRoomRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddRoomRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddRoomRequest) ProtoMessage() {}
+
+func (x *AddRoomRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddRoomRequest.ProtoReflect.Descriptor instead.
+func (*AddRoomRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *AddRoomRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *AddRoomRequest) GetFloor() int32 {
+	if x != nil && x.Floor != nil {
+		return *x.Floor
+	}
+	return 0
+}
+
+func (x *AddRoomRequest) GetCapacity() int32 {
+	if x != nil && x.Capacity != nil {
+		return *x.Capacity
+	}
+	return 0
+}
+
+func (x *AddRoomRequest) GetArea() float64 {
+	if x != nil && x.Area != nil {
+		return *x.Area
+	}
+	return 0
+}
+
+func (x *AddRoomRequest) GetBuildingID() string {
+	if x != nil {
+		return x.BuildingID
+	}
+	return ""
+}
+
+func (x *AddRoomRequest) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *AddRoomRequest) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *AddRoomRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *AddRoomRequest) GetExtra() *structpb.Struct {
+	if x != nil {
+		return x.Extra
+	}
+	return nil
+}
+
+func (x *AddRoomRequest) GetSummary() string {
+	if x != nil && x.Summary != nil {
+		return *x.Summary
+	}
+	return ""
+}
+
+func (x *AddRoomRequest) GetExtraI18N() map[string]*structpb.Struct {
+	if x != nil {
+		return x.ExtraI18N
+	}
+	return nil
+}
+
+type BatchAddRoomRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*AddRoomRequest      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchAddRoomRequest) Reset() {
+	*x = BatchAddRoomRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchAddRoomRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchAddRoomRequest) ProtoMessage() {}
+
+func (x *BatchAddRoomRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchAddRoomRequest.ProtoReflect.Descriptor instead.
+func (*BatchAddRoomRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *BatchAddRoomRequest) GetData() []*AddRoomRequest {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type EditRoomRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 场地名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 楼层
+	Floor *int32 `protobuf:"varint,3,opt,name=floor,proto3,oneof" json:"floor,omitempty"`
+	// 容纳人数
+	Capacity *int32 `protobuf:"varint,4,opt,name=capacity,proto3,oneof" json:"capacity,omitempty"`
+	// 面积(平方米)
+	Area *float64 `protobuf:"fixed64,5,opt,name=area,proto3,oneof" json:"area,omitempty"`
+	// 建筑ID
+	BuildingID *string `protobuf:"bytes,6,opt,name=buildingID,proto3,oneof" json:"buildingID,omitempty"`
+	// 场地类型
+	Kind *string `protobuf:"bytes,7,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
+	// 启用
+	Enabled *bool `protobuf:"varint,213,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 扩展信息
+	Extra *structpb.Struct `protobuf:"bytes,215,opt,name=extra,proto3" json:"extra,omitempty"`
+	// 简介
+	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
+	// 国际化扩展信息
+	ExtraI18N map[string]*structpb.Struct `protobuf:"bytes,300,rep,name=extraI18n,proto3" json:"extraI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化扩展信息 为空时忽略更新
+	ExtraI18NIgnoreUpdateIfEmpty bool `protobuf:"varint,6501,opt,name=extraI18nIgnoreUpdateIfEmpty,proto3" json:"extraI18nIgnoreUpdateIfEmpty,omitempty"`
+	// 编辑时显式将楼层清空为 NULL（与 floor 互斥，允许 floor=0 表示地面层）
+	ClearFloor bool `protobuf:"varint,30,opt,name=clearFloor,proto3" json:"clearFloor,omitempty"`
+	// 编辑时显式将容纳人数清空为 NULL（与 capacity 互斥）
+	ClearCapacity bool `protobuf:"varint,31,opt,name=clearCapacity,proto3" json:"clearCapacity,omitempty"`
+	// 编辑时显式将面积清空为 NULL（与 area 互斥）
+	ClearArea     bool `protobuf:"varint,32,opt,name=clearArea,proto3" json:"clearArea,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EditRoomRequest) Reset() {
+	*x = EditRoomRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditRoomRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditRoomRequest) ProtoMessage() {}
+
+func (x *EditRoomRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditRoomRequest.ProtoReflect.Descriptor instead.
+func (*EditRoomRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *EditRoomRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EditRoomRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *EditRoomRequest) GetFloor() int32 {
+	if x != nil && x.Floor != nil {
+		return *x.Floor
+	}
+	return 0
+}
+
+func (x *EditRoomRequest) GetCapacity() int32 {
+	if x != nil && x.Capacity != nil {
+		return *x.Capacity
+	}
+	return 0
+}
+
+func (x *EditRoomRequest) GetArea() float64 {
+	if x != nil && x.Area != nil {
+		return *x.Area
+	}
+	return 0
+}
+
+func (x *EditRoomRequest) GetBuildingID() string {
+	if x != nil && x.BuildingID != nil {
+		return *x.BuildingID
+	}
+	return ""
+}
+
+func (x *EditRoomRequest) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ""
+}
+
+func (x *EditRoomRequest) GetEnabled() bool {
+	if x != nil && x.Enabled != nil {
+		return *x.Enabled
+	}
+	return false
+}
+
+func (x *EditRoomRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *EditRoomRequest) GetExtra() *structpb.Struct {
+	if x != nil {
+		return x.Extra
+	}
+	return nil
+}
+
+func (x *EditRoomRequest) GetSummary() string {
+	if x != nil && x.Summary != nil {
+		return *x.Summary
+	}
+	return ""
+}
+
+func (x *EditRoomRequest) GetExtraI18N() map[string]*structpb.Struct {
+	if x != nil {
+		return x.ExtraI18N
+	}
+	return nil
+}
+
+func (x *EditRoomRequest) GetExtraI18NIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.ExtraI18NIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
+func (x *EditRoomRequest) GetClearFloor() bool {
+	if x != nil {
+		return x.ClearFloor
+	}
+	return false
+}
+
+func (x *EditRoomRequest) GetClearCapacity() bool {
+	if x != nil {
+		return x.ClearCapacity
+	}
+	return false
+}
+
+func (x *EditRoomRequest) GetClearArea() bool {
+	if x != nil {
+		return x.ClearArea
+	}
+	return false
+}
+
+type BatchEditRoomRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*EditRoomRequest     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchEditRoomRequest) Reset() {
+	*x = BatchEditRoomRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchEditRoomRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchEditRoomRequest) ProtoMessage() {}
+
+func (x *BatchEditRoomRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchEditRoomRequest.ProtoReflect.Descriptor instead.
+func (*BatchEditRoomRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *BatchEditRoomRequest) GetData() []*EditRoomRequest {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ListRoomRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 场地名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 楼层
+	Floor *int32 `protobuf:"varint,3,opt,name=floor,proto3,oneof" json:"floor,omitempty"`
+	// 容纳人数
+	Capacity *int32 `protobuf:"varint,4,opt,name=capacity,proto3,oneof" json:"capacity,omitempty"`
+	// 面积(平方米)
+	Area *float64 `protobuf:"fixed64,5,opt,name=area,proto3,oneof" json:"area,omitempty"`
+	// 建筑ID
+	BuildingID *string `protobuf:"bytes,6,opt,name=buildingID,proto3,oneof" json:"buildingID,omitempty"`
+	// 场地类型
+	Kind *string `protobuf:"bytes,7,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 启用
+	Enabled *bool `protobuf:"varint,213,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,214,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 场地名称 模糊匹配
+	NameLike *string `protobuf:"bytes,547,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 楼层 包含
+	FloorIn []int32 `protobuf:"varint,561,rep,packed,name=floorIn,proto3" json:"floorIn,omitempty"`
+	// 容纳人数 包含
+	CapacityIn []int32 `protobuf:"varint,581,rep,packed,name=capacityIn,proto3" json:"capacityIn,omitempty"`
+	// 建筑ID 包含
+	BuildingIDIn []string `protobuf:"bytes,621,rep,name=buildingIDIn,proto3" json:"buildingIDIn,omitempty"`
+	// 场地类型 包含
+	KindIn []string `protobuf:"bytes,641,rep,name=kindIn,proto3" json:"kindIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 备注 模糊匹配
+	RemarkLike *string `protobuf:"bytes,4787,opt,name=remarkLike,proto3,oneof" json:"remarkLike,omitempty"`
+	// 创建人 不等于
+	CreatorByStaffNot *string `protobuf:"bytes,4900,opt,name=creatorByStaffNot,proto3,oneof" json:"creatorByStaffNot,omitempty"`
+	// 创建人 包含
+	CreatorByStaffIn []string `protobuf:"bytes,4901,rep,name=creatorByStaffIn,proto3" json:"creatorByStaffIn,omitempty"`
+	// 创建人 不包含
+	CreatorByStaffNotIn []string `protobuf:"bytes,4902,rep,name=creatorByStaffNotIn,proto3" json:"creatorByStaffNotIn,omitempty"`
+	// 更新人 不等于
+	UpdaterByStaffNot *string `protobuf:"bytes,4920,opt,name=updaterByStaffNot,proto3,oneof" json:"updaterByStaffNot,omitempty"`
+	// 更新人 包含
+	UpdaterByStaffIn []string `protobuf:"bytes,4921,rep,name=updaterByStaffIn,proto3" json:"updaterByStaffIn,omitempty"`
+	// 更新人 不包含
+	UpdaterByStaffNotIn []string `protobuf:"bytes,4922,rep,name=updaterByStaffNotIn,proto3" json:"updaterByStaffNotIn,omitempty"`
+	// 页码
+	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	// 每页条数
+	PageSize *int32 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListRoomRequest) Reset() {
+	*x = ListRoomRequest{}
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRoomRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRoomRequest) ProtoMessage() {}
+
+func (x *ListRoomRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRoomRequest.ProtoReflect.Descriptor instead.
+func (*ListRoomRequest) Descriptor() ([]byte, []int) {
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *ListRoomRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *ListRoomRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *ListRoomRequest) GetFloor() int32 {
+	if x != nil && x.Floor != nil {
+		return *x.Floor
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetCapacity() int32 {
+	if x != nil && x.Capacity != nil {
+		return *x.Capacity
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetArea() float64 {
+	if x != nil && x.Area != nil {
+		return *x.Area
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetBuildingID() string {
+	if x != nil && x.BuildingID != nil {
+		return *x.BuildingID
+	}
+	return ""
+}
+
+func (x *ListRoomRequest) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ""
+}
+
+func (x *ListRoomRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetEnabled() bool {
+	if x != nil && x.Enabled != nil {
+		return *x.Enabled
+	}
+	return false
+}
+
+func (x *ListRoomRequest) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *ListRoomRequest) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *ListRoomRequest) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+func (x *ListRoomRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *ListRoomRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *ListRoomRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *ListRoomRequest) GetNameLike() string {
+	if x != nil && x.NameLike != nil {
+		return *x.NameLike
+	}
+	return ""
+}
+
+func (x *ListRoomRequest) GetFloorIn() []int32 {
+	if x != nil {
+		return x.FloorIn
+	}
+	return nil
+}
+
+func (x *ListRoomRequest) GetCapacityIn() []int32 {
+	if x != nil {
+		return x.CapacityIn
+	}
+	return nil
+}
+
+func (x *ListRoomRequest) GetBuildingIDIn() []string {
+	if x != nil {
+		return x.BuildingIDIn
+	}
+	return nil
+}
+
+func (x *ListRoomRequest) GetKindIn() []string {
+	if x != nil {
+		return x.KindIn
+	}
+	return nil
+}
+
+func (x *ListRoomRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetRemarkLike() string {
+	if x != nil && x.RemarkLike != nil {
+		return *x.RemarkLike
+	}
+	return ""
+}
+
+func (x *ListRoomRequest) GetCreatorByStaffNot() string {
+	if x != nil && x.CreatorByStaffNot != nil {
+		return *x.CreatorByStaffNot
+	}
+	return ""
+}
+
+func (x *ListRoomRequest) GetCreatorByStaffIn() []string {
+	if x != nil {
+		return x.CreatorByStaffIn
+	}
+	return nil
+}
+
+func (x *ListRoomRequest) GetCreatorByStaffNotIn() []string {
+	if x != nil {
+		return x.CreatorByStaffNotIn
+	}
+	return nil
+}
+
+func (x *ListRoomRequest) GetUpdaterByStaffNot() string {
+	if x != nil && x.UpdaterByStaffNot != nil {
+		return *x.UpdaterByStaffNot
+	}
+	return ""
+}
+
+func (x *ListRoomRequest) GetUpdaterByStaffIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffIn
+	}
+	return nil
+}
+
+func (x *ListRoomRequest) GetUpdaterByStaffNotIn() []string {
+	if x != nil {
+		return x.UpdaterByStaffNotIn
+	}
+	return nil
+}
+
+func (x *ListRoomRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListRoomRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
 	}
 	return nil
 }
@@ -2686,7 +4953,7 @@ type RoomChannelDetailReply struct {
 
 func (x *RoomChannelDetailReply) Reset() {
 	*x = RoomChannelDetailReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[38]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2698,7 +4965,7 @@ func (x *RoomChannelDetailReply) String() string {
 func (*RoomChannelDetailReply) ProtoMessage() {}
 
 func (x *RoomChannelDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[38]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2711,7 +4978,7 @@ func (x *RoomChannelDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomChannelDetailReply.ProtoReflect.Descriptor instead.
 func (*RoomChannelDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{38}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *RoomChannelDetailReply) GetId() string {
@@ -2737,7 +5004,7 @@ type RoomChannelMultiReply struct {
 
 func (x *RoomChannelMultiReply) Reset() {
 	*x = RoomChannelMultiReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[39]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2749,7 +5016,7 @@ func (x *RoomChannelMultiReply) String() string {
 func (*RoomChannelMultiReply) ProtoMessage() {}
 
 func (x *RoomChannelMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[39]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2762,7 +5029,7 @@ func (x *RoomChannelMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomChannelMultiReply.ProtoReflect.Descriptor instead.
 func (*RoomChannelMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{39}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *RoomChannelMultiReply) GetData() []*RoomChannelDetailReply {
@@ -2790,7 +5057,7 @@ type RoomChannelListReply struct {
 
 func (x *RoomChannelListReply) Reset() {
 	*x = RoomChannelListReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[40]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2802,7 +5069,7 @@ func (x *RoomChannelListReply) String() string {
 func (*RoomChannelListReply) ProtoMessage() {}
 
 func (x *RoomChannelListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[40]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2815,7 +5082,7 @@ func (x *RoomChannelListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomChannelListReply.ProtoReflect.Descriptor instead.
 func (*RoomChannelListReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{40}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *RoomChannelListReply) GetData() []*RoomChannelDetailReply {
@@ -2863,7 +5130,7 @@ type OneRoomChannelRequest struct {
 
 func (x *OneRoomChannelRequest) Reset() {
 	*x = OneRoomChannelRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[41]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2875,7 +5142,7 @@ func (x *OneRoomChannelRequest) String() string {
 func (*OneRoomChannelRequest) ProtoMessage() {}
 
 func (x *OneRoomChannelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[41]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2888,7 +5155,7 @@ func (x *OneRoomChannelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneRoomChannelRequest.ProtoReflect.Descriptor instead.
 func (*OneRoomChannelRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{41}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *OneRoomChannelRequest) GetId() string {
@@ -2907,7 +5174,7 @@ type MultiRoomChannelRequest struct {
 
 func (x *MultiRoomChannelRequest) Reset() {
 	*x = MultiRoomChannelRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[42]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2919,7 +5186,7 @@ func (x *MultiRoomChannelRequest) String() string {
 func (*MultiRoomChannelRequest) ProtoMessage() {}
 
 func (x *MultiRoomChannelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[42]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2932,7 +5199,7 @@ func (x *MultiRoomChannelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiRoomChannelRequest.ProtoReflect.Descriptor instead.
 func (*MultiRoomChannelRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{42}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *MultiRoomChannelRequest) GetIds() []string {
@@ -2954,7 +5221,7 @@ type RoomRecordDetailReply struct {
 
 func (x *RoomRecordDetailReply) Reset() {
 	*x = RoomRecordDetailReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[43]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2966,7 +5233,7 @@ func (x *RoomRecordDetailReply) String() string {
 func (*RoomRecordDetailReply) ProtoMessage() {}
 
 func (x *RoomRecordDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[43]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2979,7 +5246,7 @@ func (x *RoomRecordDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomRecordDetailReply.ProtoReflect.Descriptor instead.
 func (*RoomRecordDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{43}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *RoomRecordDetailReply) GetId() string {
@@ -3005,7 +5272,7 @@ type RoomRecordMultiReply struct {
 
 func (x *RoomRecordMultiReply) Reset() {
 	*x = RoomRecordMultiReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[44]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3017,7 +5284,7 @@ func (x *RoomRecordMultiReply) String() string {
 func (*RoomRecordMultiReply) ProtoMessage() {}
 
 func (x *RoomRecordMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[44]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3030,7 +5297,7 @@ func (x *RoomRecordMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomRecordMultiReply.ProtoReflect.Descriptor instead.
 func (*RoomRecordMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{44}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *RoomRecordMultiReply) GetData() []*RoomRecordDetailReply {
@@ -3058,7 +5325,7 @@ type RoomRecordListReply struct {
 
 func (x *RoomRecordListReply) Reset() {
 	*x = RoomRecordListReply{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[45]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3070,7 +5337,7 @@ func (x *RoomRecordListReply) String() string {
 func (*RoomRecordListReply) ProtoMessage() {}
 
 func (x *RoomRecordListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[45]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3083,7 +5350,7 @@ func (x *RoomRecordListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoomRecordListReply.ProtoReflect.Descriptor instead.
 func (*RoomRecordListReply) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{45}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *RoomRecordListReply) GetData() []*RoomRecordDetailReply {
@@ -3131,7 +5398,7 @@ type OneRoomRecordRequest struct {
 
 func (x *OneRoomRecordRequest) Reset() {
 	*x = OneRoomRecordRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[46]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3143,7 +5410,7 @@ func (x *OneRoomRecordRequest) String() string {
 func (*OneRoomRecordRequest) ProtoMessage() {}
 
 func (x *OneRoomRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[46]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3156,7 +5423,7 @@ func (x *OneRoomRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneRoomRecordRequest.ProtoReflect.Descriptor instead.
 func (*OneRoomRecordRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{46}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *OneRoomRecordRequest) GetId() string {
@@ -3175,7 +5442,7 @@ type MultiRoomRecordRequest struct {
 
 func (x *MultiRoomRecordRequest) Reset() {
 	*x = MultiRoomRecordRequest{}
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[47]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3187,7 +5454,7 @@ func (x *MultiRoomRecordRequest) String() string {
 func (*MultiRoomRecordRequest) ProtoMessage() {}
 
 func (x *MultiRoomRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[47]
+	mi := &file_shared_facility_v1_auto_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3200,7 +5467,7 @@ func (x *MultiRoomRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiRoomRecordRequest.ProtoReflect.Descriptor instead.
 func (*MultiRoomRecordRequest) Descriptor() ([]byte, []int) {
-	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{47}
+	return file_shared_facility_v1_auto_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *MultiRoomRecordRequest) GetIds() []string {
@@ -3214,7 +5481,12 @@ var File_shared_facility_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"%shared/facility/v1/auto_message.proto\x12\x13api.shared.facility\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xad\x06\n" +
+	"%shared/facility/v1/auto_message.proto\x12\x13api.shared.facility\x1a\x19apicommon/v1/common.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"f\n" +
+	"\x16RestoreBuildingRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\xad\x06\n" +
 	"\x13BuildingDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
@@ -3282,7 +5554,141 @@ const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x14MultiBuildingRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"D\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x8c\x05\n" +
+	"\x12AddBuildingRequest\x12\x1e\n" +
+	"\x04name\x18\x02 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\x04name\x12(\n" +
+	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x00R\bparentID\x88\x01\x01\x12 \n" +
+	"\x04kind\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x01R\x04kind\x88\x01\x01\x12_\n" +
+	"\bnameI18n\x18\x15 \x03(\v25.api.shared.facility.AddBuildingRequest.NameI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18\x7fR\bnameI18n\x12\x19\n" +
+	"\aenabled\x18\xd5\x01 \x01(\bR\aenabled\x12&\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01\x12.\n" +
+	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\x03R\asummary\x88\x01\x01\x12U\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v26.api.shared.facility.AddBuildingRequest.ExtraI18nEntryR\textraI18n\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aU\n" +
+	"\x0eExtraI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
+	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01B\v\n" +
+	"\t_parentIDB\a\n" +
+	"\x05_kindB\t\n" +
+	"\a_remarkB\n" +
+	"\n" +
+	"\b_summary\"b\n" +
+	"\x17BatchAddBuildingRequest\x12G\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.shared.facility.AddBuildingRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xc3\x06\n" +
+	"\x13EditBuildingRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
+	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\x04name\x88\x01\x01\x12(\n" +
+	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x01R\bparentID\x88\x01\x01\x12 \n" +
+	"\x04kind\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x02R\x04kind\x88\x01\x01\x12`\n" +
+	"\bnameI18n\x18\x15 \x03(\v26.api.shared.facility.EditBuildingRequest.NameI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18\x7fR\bnameI18n\x12A\n" +
+	"\x1bnameI18nIgnoreUpdateIfEmpty\x18\x99\a \x01(\bR\x1bnameI18nIgnoreUpdateIfEmpty\x12\x1e\n" +
+	"\aenabled\x18\xd5\x01 \x01(\bH\x03R\aenabled\x88\x01\x01\x12&\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x04R\x06remark\x88\x01\x01\x12.\n" +
+	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\x05R\asummary\x88\x01\x01\x12V\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v27.api.shared.facility.EditBuildingRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
+	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aU\n" +
+	"\x0eExtraI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
+	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01B\a\n" +
+	"\x05_nameB\v\n" +
+	"\t_parentIDB\a\n" +
+	"\x05_kindB\n" +
+	"\n" +
+	"\b_enabledB\t\n" +
+	"\a_remarkB\n" +
+	"\n" +
+	"\b_summary\"d\n" +
+	"\x18BatchEditBuildingRequest\x12H\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.shared.facility.EditBuildingRequestB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xd4\x10\n" +
+	"\x13ListBuildingRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
+	"\bparentID\x18\x03 \x01(\tH\x02R\bparentID\x88\x01\x01\x12\x17\n" +
+	"\x04kind\x18\x04 \x01(\tH\x03R\x04kind\x88\x01\x01\x12R\n" +
+	"\bnameI18n\x18\x15 \x03(\v26.api.shared.facility.ListBuildingRequest.NameI18nEntryR\bnameI18n\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
+	"updateTime\x88\x01\x01\x12\x1e\n" +
+	"\aenabled\x18\xd5\x01 \x01(\bH\x06R\aenabled\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\aR\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\bR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\tR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\n" +
+	"R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\vR\bnameLike\x88\x01\x01\x12_\n" +
+	"\fnameI18nLike\x18\x9f\a \x03(\v2:.api.shared.facility.ListBuildingRequest.NameI18nLikeEntryR\fnameI18nLike\x12h\n" +
+	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2=.api.shared.facility.ListBuildingRequest.NameI18nNotLikeEntryR\x0fnameI18nNotLike\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x10R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x11R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x12R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x13R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x14R\n" +
+	"remarkLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x15R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x16R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x17R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a?\n" +
+	"\x11NameI18nLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aB\n" +
+	"\x14NameI18nNotLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\v\n" +
+	"\t_parentIDB\a\n" +
+	"\x05_kindB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\n" +
+	"\n" +
+	"\b_enabledB\t\n" +
+	"\a_remarkB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotB\a\n" +
+	"\x05_pageB\v\n" +
+	"\t_pageSize\"D\n" +
 	"\x11CameraDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
@@ -3334,7 +5740,74 @@ const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"2\n" +
 	"\x12MultiDeviceRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xc2\x03\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x99\r\n" +
+	"\x11ListDeviceRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
+	"\x06roomID\x18\x05 \x01(\tH\x01R\x06roomID\x88\x01\x01\x12#\n" +
+	"\n" +
+	"deviceType\x18\a \x01(\tH\x02R\n" +
+	"deviceType\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\f \x01(\tH\x03R\x04name\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
+	"updateTime\x88\x01\x01\x12\x1e\n" +
+	"\aenabled\x18\xd5\x01 \x01(\bH\x06R\aenabled\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\aR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\bR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1b\n" +
+	"\broomIDIn\x18\xd9\x04 \x03(\tR\broomIDIn\x12#\n" +
+	"\fdeviceTypeIn\x18\x81\x05 \x03(\tR\fdeviceTypeIn\x12 \n" +
+	"\bnameLike\x18\xeb\x05 \x01(\tH\n" +
+	"R\bnameLike\x88\x01\x01\x12&\n" +
+	"\vnameNotLike\x18\xec\x05 \x01(\tH\vR\vnameNotLike\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x10R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x11R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x12R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x13R\rupdateTimeLte\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x14R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x15R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x16R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x17R\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\t\n" +
+	"\a_roomIDB\r\n" +
+	"\v_deviceTypeB\a\n" +
+	"\x05_nameB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\n" +
+	"\n" +
+	"\b_enabledB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0e\n" +
+	"\f_nameNotLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotB\a\n" +
+	"\x05_pageB\v\n" +
+	"\t_pageSize\"\xc2\x03\n" +
 	"\x17DevicePreRegDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05brand\x18\x02 \x01(\tR\x05brand\x12\x1a\n" +
@@ -3372,7 +5845,77 @@ const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x18MultiDevicePreRegRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"+\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xa9\r\n" +
+	"\x17ListDevicePreRegRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x19\n" +
+	"\x05brand\x18\x02 \x01(\tH\x01R\x05brand\x88\x01\x01\x12\x1f\n" +
+	"\buniqueID\x18\x03 \x01(\tH\x02R\buniqueID\x88\x01\x01\x12\x1b\n" +
+	"\x06roomID\x18\x05 \x01(\tH\x03R\x06roomID\x88\x01\x01\x12#\n" +
+	"\n" +
+	"deviceType\x18\x06 \x01(\tH\x04R\n" +
+	"deviceType\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\a \x01(\tH\x05R\x04name\x88\x01\x01\x12\x1f\n" +
+	"\bdeviceID\x18\b \x01(\tH\x06R\bdeviceID\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\aR\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\bR\n" +
+	"updateTime\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\tR\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\n" +
+	"R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\vR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0eR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x10R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x11R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x12R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x13R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x14R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x15R\n" +
+	"remarkLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x16R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x17R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x18R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x19R\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\b\n" +
+	"\x06_brandB\v\n" +
+	"\t_uniqueIDB\t\n" +
+	"\a_roomIDB\r\n" +
+	"\v_deviceTypeB\a\n" +
+	"\x05_nameB\v\n" +
+	"\t_deviceIDB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\t\n" +
+	"\a_remarkB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\b\n" +
+	"\x06_idNotB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotB\a\n" +
+	"\x05_pageB\v\n" +
+	"\t_pageSize\"+\n" +
 	"\x19PresenceCursorDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"^\n" +
 	"\x18PresenceCursorMultiReply\x12B\n" +
@@ -3388,7 +5931,12 @@ const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"\x18OnePresenceCursorRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x1aMultiPresenceCursorRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xed\x05\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"b\n" +
+	"\x12RestoreRoomRequest\x12&\n" +
+	"\brecordID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordID\x12$\n" +
+	"\apurpose\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\apurpose\"\xed\x05\n" +
 	"\x0fRoomDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x19\n" +
@@ -3497,7 +6045,155 @@ const file_shared_facility_v1_auto_message_proto_rawDesc = "" +
 	"\x0eOneRoomRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"1\n" +
 	"\x10MultiRoomRequest\x12\x1d\n" +
-	"\x03ids\x18\x01 \x03(\tB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x03ids\"I\n" +
+	"\x03ids\x18\x01 \x03(\tB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x03ids\"\x80\x05\n" +
+	"\x0eAddRoomRequest\x12\x1e\n" +
+	"\x04name\x18\x02 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\x04name\x12-\n" +
+	"\x05floor\x18\x03 \x01(\x05B\x12\xbaH\x0f\x1a\r\x10d \xf6\xff\xff\xff\xff\xff\xff\xff\xff\x01H\x00R\x05floor\x88\x01\x01\x12+\n" +
+	"\bcapacity\x18\x04 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x10\x90N(\x00H\x01R\bcapacity\x88\x01\x01\x122\n" +
+	"\x04area\x18\x05 \x01(\x01B\x19\xbaH\x16\x12\x14@\x01\x11\x00\x00\x00\x00\x00\x88\xc3@)\x00\x00\x00\x00\x00\x00\x00\x00H\x02R\x04area\x88\x01\x01\x12*\n" +
+	"\n" +
+	"buildingID\x18\x06 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02(\x0fR\n" +
+	"buildingID\x12\x1e\n" +
+	"\x04kind\x18\a \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02(\x7fR\x04kind\x12\x19\n" +
+	"\aenabled\x18\xd5\x01 \x01(\bR\aenabled\x12&\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x03R\x06remark\x88\x01\x01\x12.\n" +
+	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\x04R\asummary\x88\x01\x01\x12Q\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v22.api.shared.facility.AddRoomRequest.ExtraI18nEntryR\textraI18n\x1aU\n" +
+	"\x0eExtraI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
+	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01B\b\n" +
+	"\x06_floorB\v\n" +
+	"\t_capacityB\a\n" +
+	"\x05_areaB\t\n" +
+	"\a_remarkB\n" +
+	"\n" +
+	"\b_summary\"[\n" +
+	"\x13BatchAddRoomRequest\x12D\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.shared.facility.AddRoomRequestB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x04data\"\xf3\x06\n" +
+	"\x0fEditRoomRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
+	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\x04name\x88\x01\x01\x12-\n" +
+	"\x05floor\x18\x03 \x01(\x05B\x12\xbaH\x0f\x1a\r\x10d \xf6\xff\xff\xff\xff\xff\xff\xff\xff\x01H\x01R\x05floor\x88\x01\x01\x12+\n" +
+	"\bcapacity\x18\x04 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x10\x90N(\x00H\x02R\bcapacity\x88\x01\x01\x122\n" +
+	"\x04area\x18\x05 \x01(\x01B\x19\xbaH\x16\x12\x14@\x01\x11\x00\x00\x00\x00\x00\x88\xc3@)\x00\x00\x00\x00\x00\x00\x00\x00H\x03R\x04area\x88\x01\x01\x12,\n" +
+	"\n" +
+	"buildingID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x04R\n" +
+	"buildingID\x88\x01\x01\x12 \n" +
+	"\x04kind\x18\a \x01(\tB\a\xbaH\x04r\x02(\x7fH\x05R\x04kind\x88\x01\x01\x12\x1e\n" +
+	"\aenabled\x18\xd5\x01 \x01(\bH\x06R\aenabled\x88\x01\x01\x12&\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\aR\x06remark\x88\x01\x01\x12.\n" +
+	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
+	"\asummary\x18\xd9\x01 \x01(\tH\bR\asummary\x88\x01\x01\x12R\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v23.api.shared.facility.EditRoomRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
+	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12\x1e\n" +
+	"\n" +
+	"clearFloor\x18\x1e \x01(\bR\n" +
+	"clearFloor\x12$\n" +
+	"\rclearCapacity\x18\x1f \x01(\bR\rclearCapacity\x12\x1c\n" +
+	"\tclearArea\x18  \x01(\bR\tclearArea\x1aU\n" +
+	"\x0eExtraI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
+	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01B\a\n" +
+	"\x05_nameB\b\n" +
+	"\x06_floorB\v\n" +
+	"\t_capacityB\a\n" +
+	"\x05_areaB\r\n" +
+	"\v_buildingIDB\a\n" +
+	"\x05_kindB\n" +
+	"\n" +
+	"\b_enabledB\t\n" +
+	"\a_remarkB\n" +
+	"\n" +
+	"\b_summary\"]\n" +
+	"\x14BatchEditRoomRequest\x12E\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.shared.facility.EditRoomRequestB\v\xbaH\b\x92\x01\x05\b\x01\x10\xe8\aR\x04data\"\xe4\x0e\n" +
+	"\x0fListRoomRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x19\n" +
+	"\x05floor\x18\x03 \x01(\x05H\x02R\x05floor\x88\x01\x01\x12\x1f\n" +
+	"\bcapacity\x18\x04 \x01(\x05H\x03R\bcapacity\x88\x01\x01\x12\x17\n" +
+	"\x04area\x18\x05 \x01(\x01H\x04R\x04area\x88\x01\x01\x12#\n" +
+	"\n" +
+	"buildingID\x18\x06 \x01(\tH\x05R\n" +
+	"buildingID\x88\x01\x01\x12\x17\n" +
+	"\x04kind\x18\a \x01(\tH\x06R\x04kind\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\aR\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\bR\n" +
+	"updateTime\x88\x01\x01\x12\x1e\n" +
+	"\aenabled\x18\xd5\x01 \x01(\bH\tR\aenabled\x88\x01\x01\x12\x1c\n" +
+	"\x06remark\x18\xd6\x01 \x01(\tH\n" +
+	"R\x06remark\x88\x01\x01\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\vR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\fR\x0eupdaterByStaff\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\x0eR\bnameLike\x88\x01\x01\x12\x19\n" +
+	"\afloorIn\x18\xb1\x04 \x03(\x05R\afloorIn\x12\x1f\n" +
+	"\n" +
+	"capacityIn\x18\xc5\x04 \x03(\x05R\n" +
+	"capacityIn\x12#\n" +
+	"\fbuildingIDIn\x18\xed\x04 \x03(\tR\fbuildingIDIn\x12\x17\n" +
+	"\x06kindIn\x18\x81\x05 \x03(\tR\x06kindIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x10R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x11R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x12R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x13R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x14R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x15R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x16R\rupdateTimeLte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"remarkLike\x18\xb3% \x01(\tH\x17R\n" +
+	"remarkLike\x88\x01\x01\x122\n" +
+	"\x11creatorByStaffNot\x18\xa4& \x01(\tH\x18R\x11creatorByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10creatorByStaffIn\x18\xa5& \x03(\tR\x10creatorByStaffIn\x121\n" +
+	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
+	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x19R\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
+	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1aR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1bR\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\b\n" +
+	"\x06_floorB\v\n" +
+	"\t_capacityB\a\n" +
+	"\x05_areaB\r\n" +
+	"\v_buildingIDB\a\n" +
+	"\x05_kindB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\n" +
+	"\n" +
+	"\b_enabledB\t\n" +
+	"\a_remarkB\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaffB\b\n" +
+	"\x06_idNotB\v\n" +
+	"\t_nameLikeB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\r\n" +
+	"\v_remarkLikeB\x14\n" +
+	"\x12_creatorByStaffNotB\x14\n" +
+	"\x12_updaterByStaffNotB\a\n" +
+	"\x05_pageB\v\n" +
+	"\t_pageSize\"I\n" +
 	"\x16RoomChannelDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
@@ -3550,103 +6246,152 @@ func file_shared_facility_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_shared_facility_v1_auto_message_proto_rawDescData
 }
 
-var file_shared_facility_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 53)
+var file_shared_facility_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 76)
 var file_shared_facility_v1_auto_message_proto_goTypes = []any{
-	(*BuildingDetailReply)(nil),        // 0: api.shared.facility.BuildingDetailReply
-	(*BuildingMultiReply)(nil),         // 1: api.shared.facility.BuildingMultiReply
-	(*BuildingListReply)(nil),          // 2: api.shared.facility.BuildingListReply
-	(*BuildingPublicDetailReply)(nil),  // 3: api.shared.facility.BuildingPublicDetailReply
-	(*BuildingPublicMultiReply)(nil),   // 4: api.shared.facility.BuildingPublicMultiReply
-	(*BuildingPublicListReply)(nil),    // 5: api.shared.facility.BuildingPublicListReply
-	(*OneBuildingRequest)(nil),         // 6: api.shared.facility.OneBuildingRequest
-	(*MultiBuildingRequest)(nil),       // 7: api.shared.facility.MultiBuildingRequest
-	(*CameraDetailReply)(nil),          // 8: api.shared.facility.CameraDetailReply
-	(*CameraMultiReply)(nil),           // 9: api.shared.facility.CameraMultiReply
-	(*CameraListReply)(nil),            // 10: api.shared.facility.CameraListReply
-	(*OneCameraRequest)(nil),           // 11: api.shared.facility.OneCameraRequest
-	(*MultiCameraRequest)(nil),         // 12: api.shared.facility.MultiCameraRequest
-	(*DeviceDetailReply)(nil),          // 13: api.shared.facility.DeviceDetailReply
-	(*DeviceMultiReply)(nil),           // 14: api.shared.facility.DeviceMultiReply
-	(*DeviceListReply)(nil),            // 15: api.shared.facility.DeviceListReply
-	(*OneDeviceRequest)(nil),           // 16: api.shared.facility.OneDeviceRequest
-	(*MultiDeviceRequest)(nil),         // 17: api.shared.facility.MultiDeviceRequest
-	(*DevicePreRegDetailReply)(nil),    // 18: api.shared.facility.DevicePreRegDetailReply
-	(*DevicePreRegMultiReply)(nil),     // 19: api.shared.facility.DevicePreRegMultiReply
-	(*DevicePreRegListReply)(nil),      // 20: api.shared.facility.DevicePreRegListReply
-	(*OneDevicePreRegRequest)(nil),     // 21: api.shared.facility.OneDevicePreRegRequest
-	(*MultiDevicePreRegRequest)(nil),   // 22: api.shared.facility.MultiDevicePreRegRequest
-	(*PresenceCursorDetailReply)(nil),  // 23: api.shared.facility.PresenceCursorDetailReply
-	(*PresenceCursorMultiReply)(nil),   // 24: api.shared.facility.PresenceCursorMultiReply
-	(*PresenceCursorListReply)(nil),    // 25: api.shared.facility.PresenceCursorListReply
-	(*OnePresenceCursorRequest)(nil),   // 26: api.shared.facility.OnePresenceCursorRequest
-	(*MultiPresenceCursorRequest)(nil), // 27: api.shared.facility.MultiPresenceCursorRequest
-	(*RoomDetailReply)(nil),            // 28: api.shared.facility.RoomDetailReply
-	(*RoomMultiReply)(nil),             // 29: api.shared.facility.RoomMultiReply
-	(*RoomRowsItem)(nil),               // 30: api.shared.facility.RoomRowsItem
-	(*RoomRowsReply)(nil),              // 31: api.shared.facility.RoomRowsReply
-	(*RoomListReply)(nil),              // 32: api.shared.facility.RoomListReply
-	(*RoomPublicDetailReply)(nil),      // 33: api.shared.facility.RoomPublicDetailReply
-	(*RoomPublicMultiReply)(nil),       // 34: api.shared.facility.RoomPublicMultiReply
-	(*RoomPublicListReply)(nil),        // 35: api.shared.facility.RoomPublicListReply
-	(*OneRoomRequest)(nil),             // 36: api.shared.facility.OneRoomRequest
-	(*MultiRoomRequest)(nil),           // 37: api.shared.facility.MultiRoomRequest
-	(*RoomChannelDetailReply)(nil),     // 38: api.shared.facility.RoomChannelDetailReply
-	(*RoomChannelMultiReply)(nil),      // 39: api.shared.facility.RoomChannelMultiReply
-	(*RoomChannelListReply)(nil),       // 40: api.shared.facility.RoomChannelListReply
-	(*OneRoomChannelRequest)(nil),      // 41: api.shared.facility.OneRoomChannelRequest
-	(*MultiRoomChannelRequest)(nil),    // 42: api.shared.facility.MultiRoomChannelRequest
-	(*RoomRecordDetailReply)(nil),      // 43: api.shared.facility.RoomRecordDetailReply
-	(*RoomRecordMultiReply)(nil),       // 44: api.shared.facility.RoomRecordMultiReply
-	(*RoomRecordListReply)(nil),        // 45: api.shared.facility.RoomRecordListReply
-	(*OneRoomRecordRequest)(nil),       // 46: api.shared.facility.OneRoomRecordRequest
-	(*MultiRoomRecordRequest)(nil),     // 47: api.shared.facility.MultiRoomRecordRequest
-	nil,                                // 48: api.shared.facility.BuildingDetailReply.NameI18nEntry
-	nil,                                // 49: api.shared.facility.BuildingDetailReply.ExtraI18nEntry
-	nil,                                // 50: api.shared.facility.BuildingPublicDetailReply.NameI18nEntry
-	nil,                                // 51: api.shared.facility.RoomDetailReply.ExtraI18nEntry
-	nil,                                // 52: api.shared.facility.RoomRowsItem.ExtraI18nEntry
-	(*structpb.Struct)(nil),            // 53: google.protobuf.Struct
+	(*RestoreBuildingRequest)(nil),     // 0: api.shared.facility.RestoreBuildingRequest
+	(*BuildingDetailReply)(nil),        // 1: api.shared.facility.BuildingDetailReply
+	(*BuildingMultiReply)(nil),         // 2: api.shared.facility.BuildingMultiReply
+	(*BuildingListReply)(nil),          // 3: api.shared.facility.BuildingListReply
+	(*BuildingPublicDetailReply)(nil),  // 4: api.shared.facility.BuildingPublicDetailReply
+	(*BuildingPublicMultiReply)(nil),   // 5: api.shared.facility.BuildingPublicMultiReply
+	(*BuildingPublicListReply)(nil),    // 6: api.shared.facility.BuildingPublicListReply
+	(*OneBuildingRequest)(nil),         // 7: api.shared.facility.OneBuildingRequest
+	(*MultiBuildingRequest)(nil),       // 8: api.shared.facility.MultiBuildingRequest
+	(*AddBuildingRequest)(nil),         // 9: api.shared.facility.AddBuildingRequest
+	(*BatchAddBuildingRequest)(nil),    // 10: api.shared.facility.BatchAddBuildingRequest
+	(*EditBuildingRequest)(nil),        // 11: api.shared.facility.EditBuildingRequest
+	(*BatchEditBuildingRequest)(nil),   // 12: api.shared.facility.BatchEditBuildingRequest
+	(*ListBuildingRequest)(nil),        // 13: api.shared.facility.ListBuildingRequest
+	(*CameraDetailReply)(nil),          // 14: api.shared.facility.CameraDetailReply
+	(*CameraMultiReply)(nil),           // 15: api.shared.facility.CameraMultiReply
+	(*CameraListReply)(nil),            // 16: api.shared.facility.CameraListReply
+	(*OneCameraRequest)(nil),           // 17: api.shared.facility.OneCameraRequest
+	(*MultiCameraRequest)(nil),         // 18: api.shared.facility.MultiCameraRequest
+	(*DeviceDetailReply)(nil),          // 19: api.shared.facility.DeviceDetailReply
+	(*DeviceMultiReply)(nil),           // 20: api.shared.facility.DeviceMultiReply
+	(*DeviceListReply)(nil),            // 21: api.shared.facility.DeviceListReply
+	(*OneDeviceRequest)(nil),           // 22: api.shared.facility.OneDeviceRequest
+	(*MultiDeviceRequest)(nil),         // 23: api.shared.facility.MultiDeviceRequest
+	(*ListDeviceRequest)(nil),          // 24: api.shared.facility.ListDeviceRequest
+	(*DevicePreRegDetailReply)(nil),    // 25: api.shared.facility.DevicePreRegDetailReply
+	(*DevicePreRegMultiReply)(nil),     // 26: api.shared.facility.DevicePreRegMultiReply
+	(*DevicePreRegListReply)(nil),      // 27: api.shared.facility.DevicePreRegListReply
+	(*OneDevicePreRegRequest)(nil),     // 28: api.shared.facility.OneDevicePreRegRequest
+	(*MultiDevicePreRegRequest)(nil),   // 29: api.shared.facility.MultiDevicePreRegRequest
+	(*ListDevicePreRegRequest)(nil),    // 30: api.shared.facility.ListDevicePreRegRequest
+	(*PresenceCursorDetailReply)(nil),  // 31: api.shared.facility.PresenceCursorDetailReply
+	(*PresenceCursorMultiReply)(nil),   // 32: api.shared.facility.PresenceCursorMultiReply
+	(*PresenceCursorListReply)(nil),    // 33: api.shared.facility.PresenceCursorListReply
+	(*OnePresenceCursorRequest)(nil),   // 34: api.shared.facility.OnePresenceCursorRequest
+	(*MultiPresenceCursorRequest)(nil), // 35: api.shared.facility.MultiPresenceCursorRequest
+	(*RestoreRoomRequest)(nil),         // 36: api.shared.facility.RestoreRoomRequest
+	(*RoomDetailReply)(nil),            // 37: api.shared.facility.RoomDetailReply
+	(*RoomMultiReply)(nil),             // 38: api.shared.facility.RoomMultiReply
+	(*RoomRowsItem)(nil),               // 39: api.shared.facility.RoomRowsItem
+	(*RoomRowsReply)(nil),              // 40: api.shared.facility.RoomRowsReply
+	(*RoomListReply)(nil),              // 41: api.shared.facility.RoomListReply
+	(*RoomPublicDetailReply)(nil),      // 42: api.shared.facility.RoomPublicDetailReply
+	(*RoomPublicMultiReply)(nil),       // 43: api.shared.facility.RoomPublicMultiReply
+	(*RoomPublicListReply)(nil),        // 44: api.shared.facility.RoomPublicListReply
+	(*OneRoomRequest)(nil),             // 45: api.shared.facility.OneRoomRequest
+	(*MultiRoomRequest)(nil),           // 46: api.shared.facility.MultiRoomRequest
+	(*AddRoomRequest)(nil),             // 47: api.shared.facility.AddRoomRequest
+	(*BatchAddRoomRequest)(nil),        // 48: api.shared.facility.BatchAddRoomRequest
+	(*EditRoomRequest)(nil),            // 49: api.shared.facility.EditRoomRequest
+	(*BatchEditRoomRequest)(nil),       // 50: api.shared.facility.BatchEditRoomRequest
+	(*ListRoomRequest)(nil),            // 51: api.shared.facility.ListRoomRequest
+	(*RoomChannelDetailReply)(nil),     // 52: api.shared.facility.RoomChannelDetailReply
+	(*RoomChannelMultiReply)(nil),      // 53: api.shared.facility.RoomChannelMultiReply
+	(*RoomChannelListReply)(nil),       // 54: api.shared.facility.RoomChannelListReply
+	(*OneRoomChannelRequest)(nil),      // 55: api.shared.facility.OneRoomChannelRequest
+	(*MultiRoomChannelRequest)(nil),    // 56: api.shared.facility.MultiRoomChannelRequest
+	(*RoomRecordDetailReply)(nil),      // 57: api.shared.facility.RoomRecordDetailReply
+	(*RoomRecordMultiReply)(nil),       // 58: api.shared.facility.RoomRecordMultiReply
+	(*RoomRecordListReply)(nil),        // 59: api.shared.facility.RoomRecordListReply
+	(*OneRoomRecordRequest)(nil),       // 60: api.shared.facility.OneRoomRecordRequest
+	(*MultiRoomRecordRequest)(nil),     // 61: api.shared.facility.MultiRoomRecordRequest
+	nil,                                // 62: api.shared.facility.BuildingDetailReply.NameI18nEntry
+	nil,                                // 63: api.shared.facility.BuildingDetailReply.ExtraI18nEntry
+	nil,                                // 64: api.shared.facility.BuildingPublicDetailReply.NameI18nEntry
+	nil,                                // 65: api.shared.facility.AddBuildingRequest.NameI18nEntry
+	nil,                                // 66: api.shared.facility.AddBuildingRequest.ExtraI18nEntry
+	nil,                                // 67: api.shared.facility.EditBuildingRequest.NameI18nEntry
+	nil,                                // 68: api.shared.facility.EditBuildingRequest.ExtraI18nEntry
+	nil,                                // 69: api.shared.facility.ListBuildingRequest.NameI18nEntry
+	nil,                                // 70: api.shared.facility.ListBuildingRequest.NameI18nLikeEntry
+	nil,                                // 71: api.shared.facility.ListBuildingRequest.NameI18nNotLikeEntry
+	nil,                                // 72: api.shared.facility.RoomDetailReply.ExtraI18nEntry
+	nil,                                // 73: api.shared.facility.RoomRowsItem.ExtraI18nEntry
+	nil,                                // 74: api.shared.facility.AddRoomRequest.ExtraI18nEntry
+	nil,                                // 75: api.shared.facility.EditRoomRequest.ExtraI18nEntry
+	(*structpb.Struct)(nil),            // 76: google.protobuf.Struct
+	(*v1.SortOrder)(nil),               // 77: api.apicommon.SortOrder
 }
 var file_shared_facility_v1_auto_message_proto_depIdxs = []int32{
-	48, // 0: api.shared.facility.BuildingDetailReply.nameI18n:type_name -> api.shared.facility.BuildingDetailReply.NameI18nEntry
-	53, // 1: api.shared.facility.BuildingDetailReply.extra:type_name -> google.protobuf.Struct
-	49, // 2: api.shared.facility.BuildingDetailReply.extraI18n:type_name -> api.shared.facility.BuildingDetailReply.ExtraI18nEntry
-	0,  // 3: api.shared.facility.BuildingMultiReply.data:type_name -> api.shared.facility.BuildingDetailReply
-	0,  // 4: api.shared.facility.BuildingListReply.data:type_name -> api.shared.facility.BuildingDetailReply
-	50, // 5: api.shared.facility.BuildingPublicDetailReply.nameI18n:type_name -> api.shared.facility.BuildingPublicDetailReply.NameI18nEntry
-	3,  // 6: api.shared.facility.BuildingPublicMultiReply.data:type_name -> api.shared.facility.BuildingPublicDetailReply
-	3,  // 7: api.shared.facility.BuildingPublicListReply.data:type_name -> api.shared.facility.BuildingPublicDetailReply
-	8,  // 8: api.shared.facility.CameraMultiReply.data:type_name -> api.shared.facility.CameraDetailReply
-	8,  // 9: api.shared.facility.CameraListReply.data:type_name -> api.shared.facility.CameraDetailReply
-	13, // 10: api.shared.facility.DeviceMultiReply.data:type_name -> api.shared.facility.DeviceDetailReply
-	13, // 11: api.shared.facility.DeviceListReply.data:type_name -> api.shared.facility.DeviceDetailReply
-	18, // 12: api.shared.facility.DevicePreRegMultiReply.data:type_name -> api.shared.facility.DevicePreRegDetailReply
-	18, // 13: api.shared.facility.DevicePreRegListReply.data:type_name -> api.shared.facility.DevicePreRegDetailReply
-	23, // 14: api.shared.facility.PresenceCursorMultiReply.data:type_name -> api.shared.facility.PresenceCursorDetailReply
-	23, // 15: api.shared.facility.PresenceCursorListReply.data:type_name -> api.shared.facility.PresenceCursorDetailReply
-	53, // 16: api.shared.facility.RoomDetailReply.extra:type_name -> google.protobuf.Struct
-	51, // 17: api.shared.facility.RoomDetailReply.extraI18n:type_name -> api.shared.facility.RoomDetailReply.ExtraI18nEntry
-	28, // 18: api.shared.facility.RoomMultiReply.data:type_name -> api.shared.facility.RoomDetailReply
-	53, // 19: api.shared.facility.RoomRowsItem.extra:type_name -> google.protobuf.Struct
-	52, // 20: api.shared.facility.RoomRowsItem.extraI18n:type_name -> api.shared.facility.RoomRowsItem.ExtraI18nEntry
-	0,  // 21: api.shared.facility.RoomRowsItem.building:type_name -> api.shared.facility.BuildingDetailReply
-	30, // 22: api.shared.facility.RoomRowsReply.data:type_name -> api.shared.facility.RoomRowsItem
-	30, // 23: api.shared.facility.RoomListReply.data:type_name -> api.shared.facility.RoomRowsItem
-	3,  // 24: api.shared.facility.RoomPublicDetailReply.building:type_name -> api.shared.facility.BuildingPublicDetailReply
-	33, // 25: api.shared.facility.RoomPublicMultiReply.data:type_name -> api.shared.facility.RoomPublicDetailReply
-	33, // 26: api.shared.facility.RoomPublicListReply.data:type_name -> api.shared.facility.RoomPublicDetailReply
-	38, // 27: api.shared.facility.RoomChannelMultiReply.data:type_name -> api.shared.facility.RoomChannelDetailReply
-	38, // 28: api.shared.facility.RoomChannelListReply.data:type_name -> api.shared.facility.RoomChannelDetailReply
-	43, // 29: api.shared.facility.RoomRecordMultiReply.data:type_name -> api.shared.facility.RoomRecordDetailReply
-	43, // 30: api.shared.facility.RoomRecordListReply.data:type_name -> api.shared.facility.RoomRecordDetailReply
-	53, // 31: api.shared.facility.BuildingDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	53, // 32: api.shared.facility.RoomDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	53, // 33: api.shared.facility.RoomRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	34, // [34:34] is the sub-list for method output_type
-	34, // [34:34] is the sub-list for method input_type
-	34, // [34:34] is the sub-list for extension type_name
-	34, // [34:34] is the sub-list for extension extendee
-	0,  // [0:34] is the sub-list for field type_name
+	62, // 0: api.shared.facility.BuildingDetailReply.nameI18n:type_name -> api.shared.facility.BuildingDetailReply.NameI18nEntry
+	76, // 1: api.shared.facility.BuildingDetailReply.extra:type_name -> google.protobuf.Struct
+	63, // 2: api.shared.facility.BuildingDetailReply.extraI18n:type_name -> api.shared.facility.BuildingDetailReply.ExtraI18nEntry
+	1,  // 3: api.shared.facility.BuildingMultiReply.data:type_name -> api.shared.facility.BuildingDetailReply
+	1,  // 4: api.shared.facility.BuildingListReply.data:type_name -> api.shared.facility.BuildingDetailReply
+	64, // 5: api.shared.facility.BuildingPublicDetailReply.nameI18n:type_name -> api.shared.facility.BuildingPublicDetailReply.NameI18nEntry
+	4,  // 6: api.shared.facility.BuildingPublicMultiReply.data:type_name -> api.shared.facility.BuildingPublicDetailReply
+	4,  // 7: api.shared.facility.BuildingPublicListReply.data:type_name -> api.shared.facility.BuildingPublicDetailReply
+	65, // 8: api.shared.facility.AddBuildingRequest.nameI18n:type_name -> api.shared.facility.AddBuildingRequest.NameI18nEntry
+	76, // 9: api.shared.facility.AddBuildingRequest.extra:type_name -> google.protobuf.Struct
+	66, // 10: api.shared.facility.AddBuildingRequest.extraI18n:type_name -> api.shared.facility.AddBuildingRequest.ExtraI18nEntry
+	9,  // 11: api.shared.facility.BatchAddBuildingRequest.data:type_name -> api.shared.facility.AddBuildingRequest
+	67, // 12: api.shared.facility.EditBuildingRequest.nameI18n:type_name -> api.shared.facility.EditBuildingRequest.NameI18nEntry
+	76, // 13: api.shared.facility.EditBuildingRequest.extra:type_name -> google.protobuf.Struct
+	68, // 14: api.shared.facility.EditBuildingRequest.extraI18n:type_name -> api.shared.facility.EditBuildingRequest.ExtraI18nEntry
+	11, // 15: api.shared.facility.BatchEditBuildingRequest.data:type_name -> api.shared.facility.EditBuildingRequest
+	69, // 16: api.shared.facility.ListBuildingRequest.nameI18n:type_name -> api.shared.facility.ListBuildingRequest.NameI18nEntry
+	70, // 17: api.shared.facility.ListBuildingRequest.nameI18nLike:type_name -> api.shared.facility.ListBuildingRequest.NameI18nLikeEntry
+	71, // 18: api.shared.facility.ListBuildingRequest.nameI18nNotLike:type_name -> api.shared.facility.ListBuildingRequest.NameI18nNotLikeEntry
+	77, // 19: api.shared.facility.ListBuildingRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	14, // 20: api.shared.facility.CameraMultiReply.data:type_name -> api.shared.facility.CameraDetailReply
+	14, // 21: api.shared.facility.CameraListReply.data:type_name -> api.shared.facility.CameraDetailReply
+	19, // 22: api.shared.facility.DeviceMultiReply.data:type_name -> api.shared.facility.DeviceDetailReply
+	19, // 23: api.shared.facility.DeviceListReply.data:type_name -> api.shared.facility.DeviceDetailReply
+	77, // 24: api.shared.facility.ListDeviceRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	25, // 25: api.shared.facility.DevicePreRegMultiReply.data:type_name -> api.shared.facility.DevicePreRegDetailReply
+	25, // 26: api.shared.facility.DevicePreRegListReply.data:type_name -> api.shared.facility.DevicePreRegDetailReply
+	77, // 27: api.shared.facility.ListDevicePreRegRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	31, // 28: api.shared.facility.PresenceCursorMultiReply.data:type_name -> api.shared.facility.PresenceCursorDetailReply
+	31, // 29: api.shared.facility.PresenceCursorListReply.data:type_name -> api.shared.facility.PresenceCursorDetailReply
+	76, // 30: api.shared.facility.RoomDetailReply.extra:type_name -> google.protobuf.Struct
+	72, // 31: api.shared.facility.RoomDetailReply.extraI18n:type_name -> api.shared.facility.RoomDetailReply.ExtraI18nEntry
+	37, // 32: api.shared.facility.RoomMultiReply.data:type_name -> api.shared.facility.RoomDetailReply
+	76, // 33: api.shared.facility.RoomRowsItem.extra:type_name -> google.protobuf.Struct
+	73, // 34: api.shared.facility.RoomRowsItem.extraI18n:type_name -> api.shared.facility.RoomRowsItem.ExtraI18nEntry
+	1,  // 35: api.shared.facility.RoomRowsItem.building:type_name -> api.shared.facility.BuildingDetailReply
+	39, // 36: api.shared.facility.RoomRowsReply.data:type_name -> api.shared.facility.RoomRowsItem
+	39, // 37: api.shared.facility.RoomListReply.data:type_name -> api.shared.facility.RoomRowsItem
+	4,  // 38: api.shared.facility.RoomPublicDetailReply.building:type_name -> api.shared.facility.BuildingPublicDetailReply
+	42, // 39: api.shared.facility.RoomPublicMultiReply.data:type_name -> api.shared.facility.RoomPublicDetailReply
+	42, // 40: api.shared.facility.RoomPublicListReply.data:type_name -> api.shared.facility.RoomPublicDetailReply
+	76, // 41: api.shared.facility.AddRoomRequest.extra:type_name -> google.protobuf.Struct
+	74, // 42: api.shared.facility.AddRoomRequest.extraI18n:type_name -> api.shared.facility.AddRoomRequest.ExtraI18nEntry
+	47, // 43: api.shared.facility.BatchAddRoomRequest.data:type_name -> api.shared.facility.AddRoomRequest
+	76, // 44: api.shared.facility.EditRoomRequest.extra:type_name -> google.protobuf.Struct
+	75, // 45: api.shared.facility.EditRoomRequest.extraI18n:type_name -> api.shared.facility.EditRoomRequest.ExtraI18nEntry
+	49, // 46: api.shared.facility.BatchEditRoomRequest.data:type_name -> api.shared.facility.EditRoomRequest
+	77, // 47: api.shared.facility.ListRoomRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	52, // 48: api.shared.facility.RoomChannelMultiReply.data:type_name -> api.shared.facility.RoomChannelDetailReply
+	52, // 49: api.shared.facility.RoomChannelListReply.data:type_name -> api.shared.facility.RoomChannelDetailReply
+	57, // 50: api.shared.facility.RoomRecordMultiReply.data:type_name -> api.shared.facility.RoomRecordDetailReply
+	57, // 51: api.shared.facility.RoomRecordListReply.data:type_name -> api.shared.facility.RoomRecordDetailReply
+	76, // 52: api.shared.facility.BuildingDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	76, // 53: api.shared.facility.AddBuildingRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	76, // 54: api.shared.facility.EditBuildingRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	76, // 55: api.shared.facility.RoomDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	76, // 56: api.shared.facility.RoomRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	76, // 57: api.shared.facility.AddRoomRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	76, // 58: api.shared.facility.EditRoomRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	59, // [59:59] is the sub-list for method output_type
+	59, // [59:59] is the sub-list for method input_type
+	59, // [59:59] is the sub-list for extension type_name
+	59, // [59:59] is the sub-list for extension extendee
+	0,  // [0:59] is the sub-list for field type_name
 }
 
 func init() { file_shared_facility_v1_auto_message_proto_init() }
@@ -3654,20 +6399,28 @@ func file_shared_facility_v1_auto_message_proto_init() {
 	if File_shared_facility_v1_auto_message_proto != nil {
 		return
 	}
-	file_shared_facility_v1_auto_message_proto_msgTypes[0].OneofWrappers = []any{}
-	file_shared_facility_v1_auto_message_proto_msgTypes[3].OneofWrappers = []any{}
+	file_shared_facility_v1_auto_message_proto_msgTypes[1].OneofWrappers = []any{}
+	file_shared_facility_v1_auto_message_proto_msgTypes[4].OneofWrappers = []any{}
+	file_shared_facility_v1_auto_message_proto_msgTypes[9].OneofWrappers = []any{}
+	file_shared_facility_v1_auto_message_proto_msgTypes[11].OneofWrappers = []any{}
 	file_shared_facility_v1_auto_message_proto_msgTypes[13].OneofWrappers = []any{}
-	file_shared_facility_v1_auto_message_proto_msgTypes[18].OneofWrappers = []any{}
-	file_shared_facility_v1_auto_message_proto_msgTypes[28].OneofWrappers = []any{}
+	file_shared_facility_v1_auto_message_proto_msgTypes[19].OneofWrappers = []any{}
+	file_shared_facility_v1_auto_message_proto_msgTypes[24].OneofWrappers = []any{}
+	file_shared_facility_v1_auto_message_proto_msgTypes[25].OneofWrappers = []any{}
 	file_shared_facility_v1_auto_message_proto_msgTypes[30].OneofWrappers = []any{}
-	file_shared_facility_v1_auto_message_proto_msgTypes[33].OneofWrappers = []any{}
+	file_shared_facility_v1_auto_message_proto_msgTypes[37].OneofWrappers = []any{}
+	file_shared_facility_v1_auto_message_proto_msgTypes[39].OneofWrappers = []any{}
+	file_shared_facility_v1_auto_message_proto_msgTypes[42].OneofWrappers = []any{}
+	file_shared_facility_v1_auto_message_proto_msgTypes[47].OneofWrappers = []any{}
+	file_shared_facility_v1_auto_message_proto_msgTypes[49].OneofWrappers = []any{}
+	file_shared_facility_v1_auto_message_proto_msgTypes[51].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_facility_v1_auto_message_proto_rawDesc), len(file_shared_facility_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   53,
+			NumMessages:   76,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

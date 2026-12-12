@@ -49,3 +49,31 @@ class SharedChartTest(unittest.TestCase):
                 self.assertEqual(rule["parameters"]["hosts"], [role + ".test"])
                 self.assertEqual(rule["parameters"]["uri"], "/api/shared/content/" + role + "/*")
                 self.assertNotIn("regex_uri", rule["value"]["plugins"]["proxy-rewrite"])
+
+
+    def test_facility_employee_listeners(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "--set", "services.facility.enabled=true,redis.address=redis:6379",
+            "--set", "gateway.manageHost=manage.test,gateway.portalHost=portal.test",
+        ], text=True)
+        configs = {doc["metadata"]["name"]: doc["data"] for doc in yaml.safe_load_all(rendered)
+                   if doc and doc["kind"] == "ConfigMap"}
+        config = yaml.safe_load(configs["shared-facility-config"]["config.yaml"])
+        self.assertEqual(config["manageAuth"], {"type": "iam", "addr": config["services"]["base-iam"]})
+        self.assertNotIn("portalAuth", config)
+        self.assertNotIn("httpPortal", config["server"])
+        rules = {rule["id"]: rule for rule in json.loads(configs["shared-routes"]["apply.json"])["rules"]}
+        route = rules["shared-facility-manage"]["value"]
+        self.assertEqual(route["hosts"], ["manage.test"])
+        self.assertEqual(route["upstream"]["nodes"][0]["port"], 11113)
+        self.assertNotIn("regex_uri", route["plugins"]["proxy-rewrite"])
+        prefix = "/api/shared/facility/manage/"
+        self.assertEqual(len(set(route["uris"])), 43)
+        self.assertTrue(all(path.startswith(prefix) for path in route["uris"]))
+        self.assertIn(prefix + "pairing/approve", route["uris"])
+        self.assertIn(prefix + "device/save", route["uris"])
+        self.assertNotIn(prefix + "pairing/begin", route["uris"])
+        self.assertNotIn(prefix + "preRegistration/claim", route["uris"])
+        self.assertFalse(any(path.startswith(prefix + "terminal/") for path in route["uris"]))
+        self.assertFalse(rules["shared-facility-portal"]["enabled"])

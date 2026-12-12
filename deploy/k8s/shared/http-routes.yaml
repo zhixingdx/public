@@ -246,8 +246,8 @@ calendar:
       - my/occurrences
 facility:
   manage:
-    listener: portal
-    upstreamPrefix: portal
+    listener: manage
+    upstreamPrefix: manage
     paths:
       - building/accessible
       - building/add

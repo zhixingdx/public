@@ -24,7 +24,27 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedFacilityManage_Health_FullMethodName = "/api.shared.facility.SharedFacilityManage/Health"
+	SharedFacilityManage_Health_FullMethodName             = "/api.shared.facility.SharedFacilityManage/Health"
+	SharedFacilityManage_RestoreBuilding_FullMethodName    = "/api.shared.facility.SharedFacilityManage/RestoreBuilding"
+	SharedFacilityManage_AddBuilding_FullMethodName        = "/api.shared.facility.SharedFacilityManage/AddBuilding"
+	SharedFacilityManage_EditBuilding_FullMethodName       = "/api.shared.facility.SharedFacilityManage/EditBuilding"
+	SharedFacilityManage_DetailBuilding_FullMethodName     = "/api.shared.facility.SharedFacilityManage/DetailBuilding"
+	SharedFacilityManage_MultiBuilding_FullMethodName      = "/api.shared.facility.SharedFacilityManage/MultiBuilding"
+	SharedFacilityManage_DelBuilding_FullMethodName        = "/api.shared.facility.SharedFacilityManage/DelBuilding"
+	SharedFacilityManage_ListBuilding_FullMethodName       = "/api.shared.facility.SharedFacilityManage/ListBuilding"
+	SharedFacilityManage_DetailDevice_FullMethodName       = "/api.shared.facility.SharedFacilityManage/DetailDevice"
+	SharedFacilityManage_MultiDevice_FullMethodName        = "/api.shared.facility.SharedFacilityManage/MultiDevice"
+	SharedFacilityManage_ListDevice_FullMethodName         = "/api.shared.facility.SharedFacilityManage/ListDevice"
+	SharedFacilityManage_DetailDevicePreReg_FullMethodName = "/api.shared.facility.SharedFacilityManage/DetailDevicePreReg"
+	SharedFacilityManage_ListDevicePreReg_FullMethodName   = "/api.shared.facility.SharedFacilityManage/ListDevicePreReg"
+	SharedFacilityManage_RestoreRoom_FullMethodName        = "/api.shared.facility.SharedFacilityManage/RestoreRoom"
+	SharedFacilityManage_AddRoom_FullMethodName            = "/api.shared.facility.SharedFacilityManage/AddRoom"
+	SharedFacilityManage_BatchAddRoom_FullMethodName       = "/api.shared.facility.SharedFacilityManage/BatchAddRoom"
+	SharedFacilityManage_EditRoom_FullMethodName           = "/api.shared.facility.SharedFacilityManage/EditRoom"
+	SharedFacilityManage_DetailRoom_FullMethodName         = "/api.shared.facility.SharedFacilityManage/DetailRoom"
+	SharedFacilityManage_MultiRoom_FullMethodName          = "/api.shared.facility.SharedFacilityManage/MultiRoom"
+	SharedFacilityManage_DelRoom_FullMethodName            = "/api.shared.facility.SharedFacilityManage/DelRoom"
+	SharedFacilityManage_ListRoom_FullMethodName           = "/api.shared.facility.SharedFacilityManage/ListRoom"
 )
 
 // SharedFacilityManageClient is the client API for SharedFacilityManage service.
@@ -33,6 +53,46 @@ const (
 type SharedFacilityManageClient interface {
 	// 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 恢复楼栋归档
+	RestoreBuilding(ctx context.Context, in *RestoreBuildingRequest, opts ...grpc.CallOption) (*BuildingDetailReply, error)
+	// 添加楼栋
+	AddBuilding(ctx context.Context, in *AddBuildingRequest, opts ...grpc.CallOption) (*BuildingDetailReply, error)
+	// 编辑楼栋
+	EditBuilding(ctx context.Context, in *EditBuildingRequest, opts ...grpc.CallOption) (*BuildingDetailReply, error)
+	// 获取楼栋详情
+	DetailBuilding(ctx context.Context, in *OneBuildingRequest, opts ...grpc.CallOption) (*BuildingDetailReply, error)
+	// 获取多个楼栋详情
+	MultiBuilding(ctx context.Context, in *MultiBuildingRequest, opts ...grpc.CallOption) (*BuildingMultiReply, error)
+	// 批量删除楼栋
+	DelBuilding(ctx context.Context, in *MultiBuildingRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取楼栋列表
+	ListBuilding(ctx context.Context, in *ListBuildingRequest, opts ...grpc.CallOption) (*BuildingListReply, error)
+	// 获取终端详情
+	DetailDevice(ctx context.Context, in *OneDeviceRequest, opts ...grpc.CallOption) (*DeviceDetailReply, error)
+	// 获取多个终端详情
+	MultiDevice(ctx context.Context, in *MultiDeviceRequest, opts ...grpc.CallOption) (*DeviceMultiReply, error)
+	// 获取终端列表
+	ListDevice(ctx context.Context, in *ListDeviceRequest, opts ...grpc.CallOption) (*DeviceListReply, error)
+	// 获取设备预登记详情
+	DetailDevicePreReg(ctx context.Context, in *OneDevicePreRegRequest, opts ...grpc.CallOption) (*DevicePreRegDetailReply, error)
+	// 获取设备预登记列表
+	ListDevicePreReg(ctx context.Context, in *ListDevicePreRegRequest, opts ...grpc.CallOption) (*DevicePreRegListReply, error)
+	// 恢复房间归档
+	RestoreRoom(ctx context.Context, in *RestoreRoomRequest, opts ...grpc.CallOption) (*RoomDetailReply, error)
+	// 添加房间
+	AddRoom(ctx context.Context, in *AddRoomRequest, opts ...grpc.CallOption) (*RoomDetailReply, error)
+	// 批量添加房间
+	BatchAddRoom(ctx context.Context, in *BatchAddRoomRequest, opts ...grpc.CallOption) (*RoomMultiReply, error)
+	// 编辑房间
+	EditRoom(ctx context.Context, in *EditRoomRequest, opts ...grpc.CallOption) (*RoomDetailReply, error)
+	// 获取房间详情
+	DetailRoom(ctx context.Context, in *OneRoomRequest, opts ...grpc.CallOption) (*RoomDetailReply, error)
+	// 获取多个房间详情
+	MultiRoom(ctx context.Context, in *MultiRoomRequest, opts ...grpc.CallOption) (*RoomMultiReply, error)
+	// 批量删除房间
+	DelRoom(ctx context.Context, in *MultiRoomRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取房间列表
+	ListRoom(ctx context.Context, in *ListRoomRequest, opts ...grpc.CallOption) (*RoomListReply, error)
 }
 
 type sharedFacilityManageClient struct {
@@ -53,12 +113,252 @@ func (c *sharedFacilityManageClient) Health(ctx context.Context, in *emptypb.Emp
 	return out, nil
 }
 
+func (c *sharedFacilityManageClient) RestoreBuilding(ctx context.Context, in *RestoreBuildingRequest, opts ...grpc.CallOption) (*BuildingDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BuildingDetailReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_RestoreBuilding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) AddBuilding(ctx context.Context, in *AddBuildingRequest, opts ...grpc.CallOption) (*BuildingDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BuildingDetailReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_AddBuilding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) EditBuilding(ctx context.Context, in *EditBuildingRequest, opts ...grpc.CallOption) (*BuildingDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BuildingDetailReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_EditBuilding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) DetailBuilding(ctx context.Context, in *OneBuildingRequest, opts ...grpc.CallOption) (*BuildingDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BuildingDetailReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_DetailBuilding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) MultiBuilding(ctx context.Context, in *MultiBuildingRequest, opts ...grpc.CallOption) (*BuildingMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BuildingMultiReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_MultiBuilding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) DelBuilding(ctx context.Context, in *MultiBuildingRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_DelBuilding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) ListBuilding(ctx context.Context, in *ListBuildingRequest, opts ...grpc.CallOption) (*BuildingListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BuildingListReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_ListBuilding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) DetailDevice(ctx context.Context, in *OneDeviceRequest, opts ...grpc.CallOption) (*DeviceDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeviceDetailReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_DetailDevice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) MultiDevice(ctx context.Context, in *MultiDeviceRequest, opts ...grpc.CallOption) (*DeviceMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeviceMultiReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_MultiDevice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) ListDevice(ctx context.Context, in *ListDeviceRequest, opts ...grpc.CallOption) (*DeviceListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeviceListReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_ListDevice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) DetailDevicePreReg(ctx context.Context, in *OneDevicePreRegRequest, opts ...grpc.CallOption) (*DevicePreRegDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DevicePreRegDetailReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_DetailDevicePreReg_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) ListDevicePreReg(ctx context.Context, in *ListDevicePreRegRequest, opts ...grpc.CallOption) (*DevicePreRegListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DevicePreRegListReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_ListDevicePreReg_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) RestoreRoom(ctx context.Context, in *RestoreRoomRequest, opts ...grpc.CallOption) (*RoomDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RoomDetailReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_RestoreRoom_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) AddRoom(ctx context.Context, in *AddRoomRequest, opts ...grpc.CallOption) (*RoomDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RoomDetailReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_AddRoom_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) BatchAddRoom(ctx context.Context, in *BatchAddRoomRequest, opts ...grpc.CallOption) (*RoomMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RoomMultiReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_BatchAddRoom_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) EditRoom(ctx context.Context, in *EditRoomRequest, opts ...grpc.CallOption) (*RoomDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RoomDetailReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_EditRoom_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) DetailRoom(ctx context.Context, in *OneRoomRequest, opts ...grpc.CallOption) (*RoomDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RoomDetailReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_DetailRoom_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) MultiRoom(ctx context.Context, in *MultiRoomRequest, opts ...grpc.CallOption) (*RoomMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RoomMultiReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_MultiRoom_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) DelRoom(ctx context.Context, in *MultiRoomRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_DelRoom_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManageClient) ListRoom(ctx context.Context, in *ListRoomRequest, opts ...grpc.CallOption) (*RoomListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RoomListReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManage_ListRoom_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedFacilityManageServer is the server API for SharedFacilityManage service.
 // All implementations must embed UnimplementedSharedFacilityManageServer
 // for forward compatibility.
 type SharedFacilityManageServer interface {
 	// 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 恢复楼栋归档
+	RestoreBuilding(context.Context, *RestoreBuildingRequest) (*BuildingDetailReply, error)
+	// 添加楼栋
+	AddBuilding(context.Context, *AddBuildingRequest) (*BuildingDetailReply, error)
+	// 编辑楼栋
+	EditBuilding(context.Context, *EditBuildingRequest) (*BuildingDetailReply, error)
+	// 获取楼栋详情
+	DetailBuilding(context.Context, *OneBuildingRequest) (*BuildingDetailReply, error)
+	// 获取多个楼栋详情
+	MultiBuilding(context.Context, *MultiBuildingRequest) (*BuildingMultiReply, error)
+	// 批量删除楼栋
+	DelBuilding(context.Context, *MultiBuildingRequest) (*v1.BigNum, error)
+	// 获取楼栋列表
+	ListBuilding(context.Context, *ListBuildingRequest) (*BuildingListReply, error)
+	// 获取终端详情
+	DetailDevice(context.Context, *OneDeviceRequest) (*DeviceDetailReply, error)
+	// 获取多个终端详情
+	MultiDevice(context.Context, *MultiDeviceRequest) (*DeviceMultiReply, error)
+	// 获取终端列表
+	ListDevice(context.Context, *ListDeviceRequest) (*DeviceListReply, error)
+	// 获取设备预登记详情
+	DetailDevicePreReg(context.Context, *OneDevicePreRegRequest) (*DevicePreRegDetailReply, error)
+	// 获取设备预登记列表
+	ListDevicePreReg(context.Context, *ListDevicePreRegRequest) (*DevicePreRegListReply, error)
+	// 恢复房间归档
+	RestoreRoom(context.Context, *RestoreRoomRequest) (*RoomDetailReply, error)
+	// 添加房间
+	AddRoom(context.Context, *AddRoomRequest) (*RoomDetailReply, error)
+	// 批量添加房间
+	BatchAddRoom(context.Context, *BatchAddRoomRequest) (*RoomMultiReply, error)
+	// 编辑房间
+	EditRoom(context.Context, *EditRoomRequest) (*RoomDetailReply, error)
+	// 获取房间详情
+	DetailRoom(context.Context, *OneRoomRequest) (*RoomDetailReply, error)
+	// 获取多个房间详情
+	MultiRoom(context.Context, *MultiRoomRequest) (*RoomMultiReply, error)
+	// 批量删除房间
+	DelRoom(context.Context, *MultiRoomRequest) (*v1.BigNum, error)
+	// 获取房间列表
+	ListRoom(context.Context, *ListRoomRequest) (*RoomListReply, error)
 	mustEmbedUnimplementedSharedFacilityManageServer()
 }
 
@@ -71,6 +371,66 @@ type UnimplementedSharedFacilityManageServer struct{}
 
 func (UnimplementedSharedFacilityManageServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) RestoreBuilding(context.Context, *RestoreBuildingRequest) (*BuildingDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreBuilding not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) AddBuilding(context.Context, *AddBuildingRequest) (*BuildingDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddBuilding not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) EditBuilding(context.Context, *EditBuildingRequest) (*BuildingDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditBuilding not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) DetailBuilding(context.Context, *OneBuildingRequest) (*BuildingDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailBuilding not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) MultiBuilding(context.Context, *MultiBuildingRequest) (*BuildingMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiBuilding not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) DelBuilding(context.Context, *MultiBuildingRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelBuilding not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) ListBuilding(context.Context, *ListBuildingRequest) (*BuildingListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListBuilding not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) DetailDevice(context.Context, *OneDeviceRequest) (*DeviceDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailDevice not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) MultiDevice(context.Context, *MultiDeviceRequest) (*DeviceMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiDevice not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) ListDevice(context.Context, *ListDeviceRequest) (*DeviceListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDevice not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) DetailDevicePreReg(context.Context, *OneDevicePreRegRequest) (*DevicePreRegDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailDevicePreReg not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) ListDevicePreReg(context.Context, *ListDevicePreRegRequest) (*DevicePreRegListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDevicePreReg not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) RestoreRoom(context.Context, *RestoreRoomRequest) (*RoomDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreRoom not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) AddRoom(context.Context, *AddRoomRequest) (*RoomDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddRoom not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) BatchAddRoom(context.Context, *BatchAddRoomRequest) (*RoomMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchAddRoom not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) EditRoom(context.Context, *EditRoomRequest) (*RoomDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditRoom not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) DetailRoom(context.Context, *OneRoomRequest) (*RoomDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailRoom not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) MultiRoom(context.Context, *MultiRoomRequest) (*RoomMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiRoom not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) DelRoom(context.Context, *MultiRoomRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelRoom not implemented")
+}
+func (UnimplementedSharedFacilityManageServer) ListRoom(context.Context, *ListRoomRequest) (*RoomListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRoom not implemented")
 }
 func (UnimplementedSharedFacilityManageServer) mustEmbedUnimplementedSharedFacilityManageServer() {}
 func (UnimplementedSharedFacilityManageServer) testEmbeddedByValue()                              {}
@@ -111,6 +471,366 @@ func _SharedFacilityManage_Health_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedFacilityManage_RestoreBuilding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreBuildingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).RestoreBuilding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_RestoreBuilding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).RestoreBuilding(ctx, req.(*RestoreBuildingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_AddBuilding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddBuildingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).AddBuilding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_AddBuilding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).AddBuilding(ctx, req.(*AddBuildingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_EditBuilding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditBuildingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).EditBuilding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_EditBuilding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).EditBuilding(ctx, req.(*EditBuildingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_DetailBuilding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneBuildingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).DetailBuilding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_DetailBuilding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).DetailBuilding(ctx, req.(*OneBuildingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_MultiBuilding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiBuildingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).MultiBuilding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_MultiBuilding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).MultiBuilding(ctx, req.(*MultiBuildingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_DelBuilding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiBuildingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).DelBuilding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_DelBuilding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).DelBuilding(ctx, req.(*MultiBuildingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_ListBuilding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBuildingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).ListBuilding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_ListBuilding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).ListBuilding(ctx, req.(*ListBuildingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_DetailDevice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneDeviceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).DetailDevice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_DetailDevice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).DetailDevice(ctx, req.(*OneDeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_MultiDevice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDeviceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).MultiDevice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_MultiDevice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).MultiDevice(ctx, req.(*MultiDeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_ListDevice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDeviceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).ListDevice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_ListDevice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).ListDevice(ctx, req.(*ListDeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_DetailDevicePreReg_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneDevicePreRegRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).DetailDevicePreReg(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_DetailDevicePreReg_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).DetailDevicePreReg(ctx, req.(*OneDevicePreRegRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_ListDevicePreReg_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDevicePreRegRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).ListDevicePreReg(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_ListDevicePreReg_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).ListDevicePreReg(ctx, req.(*ListDevicePreRegRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_RestoreRoom_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreRoomRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).RestoreRoom(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_RestoreRoom_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).RestoreRoom(ctx, req.(*RestoreRoomRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_AddRoom_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddRoomRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).AddRoom(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_AddRoom_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).AddRoom(ctx, req.(*AddRoomRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_BatchAddRoom_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchAddRoomRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).BatchAddRoom(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_BatchAddRoom_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).BatchAddRoom(ctx, req.(*BatchAddRoomRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_EditRoom_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditRoomRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).EditRoom(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_EditRoom_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).EditRoom(ctx, req.(*EditRoomRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_DetailRoom_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneRoomRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).DetailRoom(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_DetailRoom_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).DetailRoom(ctx, req.(*OneRoomRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_MultiRoom_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiRoomRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).MultiRoom(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_MultiRoom_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).MultiRoom(ctx, req.(*MultiRoomRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_DelRoom_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiRoomRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).DelRoom(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_DelRoom_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).DelRoom(ctx, req.(*MultiRoomRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManage_ListRoom_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRoomRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManageServer).ListRoom(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManage_ListRoom_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManageServer).ListRoom(ctx, req.(*ListRoomRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedFacilityManage_ServiceDesc is the grpc.ServiceDesc for SharedFacilityManage service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -121,6 +841,86 @@ var SharedFacilityManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Health",
 			Handler:    _SharedFacilityManage_Health_Handler,
+		},
+		{
+			MethodName: "RestoreBuilding",
+			Handler:    _SharedFacilityManage_RestoreBuilding_Handler,
+		},
+		{
+			MethodName: "AddBuilding",
+			Handler:    _SharedFacilityManage_AddBuilding_Handler,
+		},
+		{
+			MethodName: "EditBuilding",
+			Handler:    _SharedFacilityManage_EditBuilding_Handler,
+		},
+		{
+			MethodName: "DetailBuilding",
+			Handler:    _SharedFacilityManage_DetailBuilding_Handler,
+		},
+		{
+			MethodName: "MultiBuilding",
+			Handler:    _SharedFacilityManage_MultiBuilding_Handler,
+		},
+		{
+			MethodName: "DelBuilding",
+			Handler:    _SharedFacilityManage_DelBuilding_Handler,
+		},
+		{
+			MethodName: "ListBuilding",
+			Handler:    _SharedFacilityManage_ListBuilding_Handler,
+		},
+		{
+			MethodName: "DetailDevice",
+			Handler:    _SharedFacilityManage_DetailDevice_Handler,
+		},
+		{
+			MethodName: "MultiDevice",
+			Handler:    _SharedFacilityManage_MultiDevice_Handler,
+		},
+		{
+			MethodName: "ListDevice",
+			Handler:    _SharedFacilityManage_ListDevice_Handler,
+		},
+		{
+			MethodName: "DetailDevicePreReg",
+			Handler:    _SharedFacilityManage_DetailDevicePreReg_Handler,
+		},
+		{
+			MethodName: "ListDevicePreReg",
+			Handler:    _SharedFacilityManage_ListDevicePreReg_Handler,
+		},
+		{
+			MethodName: "RestoreRoom",
+			Handler:    _SharedFacilityManage_RestoreRoom_Handler,
+		},
+		{
+			MethodName: "AddRoom",
+			Handler:    _SharedFacilityManage_AddRoom_Handler,
+		},
+		{
+			MethodName: "BatchAddRoom",
+			Handler:    _SharedFacilityManage_BatchAddRoom_Handler,
+		},
+		{
+			MethodName: "EditRoom",
+			Handler:    _SharedFacilityManage_EditRoom_Handler,
+		},
+		{
+			MethodName: "DetailRoom",
+			Handler:    _SharedFacilityManage_DetailRoom_Handler,
+		},
+		{
+			MethodName: "MultiRoom",
+			Handler:    _SharedFacilityManage_MultiRoom_Handler,
+		},
+		{
+			MethodName: "DelRoom",
+			Handler:    _SharedFacilityManage_DelRoom_Handler,
+		},
+		{
+			MethodName: "ListRoom",
+			Handler:    _SharedFacilityManage_ListRoom_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
